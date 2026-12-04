@@ -1,0 +1,320 @@
+{
+ "research/R-CL1001-1-stale-close-authority.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1006-1-calibration-bytes-ask.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1015-1-hint-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1017-waiting-carrier.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1021-1-f12-s1-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1057-intraday-baskets.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL106-1-cited-owners-ask.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1065-2-readback-audit-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "7/7 rows checked"
+ },
+ "research/R-CL1065-holdout-wear-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL1072-evidence-export.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1073-g4-refusal-silent.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": false,
+  "refetch": null
+ },
+ "research/R-CL22-1-fold-refit-screen-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL588-1-j1-noise.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL616-7-deferred-ask-tracker.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL616-7-stop-hook-exit-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL691-1-session-routing-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL695-3-pit-capture.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL702-paper-test-residue-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL729-fresh-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL768-1-wrapped-form-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL77-1-phase-end-bhy-reach-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL778-kraken-tier-route.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL779-priceable-span.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL780-2-panel-alarm-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": false,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL799-1-measured-breadth-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "3/3 rows checked"
+ },
+ "research/R-CL801-1-paper-sig-condition-3.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL810-order-race-residue.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL856-aux-availability-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL859-1-interval-rule-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL875-1-gics-2023-keys.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL880-1-forward-reading-ask.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL881-1-breaktest-lens-record-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL914-authority-ladder-boundary-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL951-1-feasibility-obligation.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL958-1-step4-gates-as-release-gates-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL958-2-never-green-timeouts-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL964-1-kraken-tif-fresh-window.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "8/8 rows checked"
+ },
+ "research/R-CL97-1-bad-print-alter.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL973-1-cross2-floor-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL989-experiment-exit.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL990-1-breach-cures-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL993-2-saturated-record-alarms-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL994-1-nested-trial-count-ask.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F130-f59-gate-registration.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F174-2-excess-measure.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F174-swing-overlay-sizing.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F193-readings-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F203-arch-ratifications.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "6/6 rows checked"
+ },
+ "research/R-F268-live-order-path-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "6/6 rows checked"
+ },
+ "research/R-F53-CL825-CL828-rule-a-reader-and-gate.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": false,
+  "refetch": "no external source rows"
+ },
+ "research/R-F70-CL784-CL816-data-gap-rows.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "2/2 rows checked"
+ },
+ "research/R-F85-four-steps-CL286-3-CL797-1.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ }
+}

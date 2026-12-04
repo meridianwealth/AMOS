@@ -451,9 +451,24 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
         if not _QUOTE.search(body):
             v.findings.append("Q1: step 2 carries no verbatim quote from a source")
         from adaptive_apex.governance import refetch_record as RR
-        if (commits[0].date or "")[:10] >= RR.OBLIGATION_FROM:
-            found, facts = RR.owed("\n".join(section(head_text, named[S2][-1]).splitlines()),
-                                   refetch() if refetch else None)
+        begun = (commits[0].date or "")[:10]
+        if begun >= RR.OBLIGATION_FROM:
+            rec = refetch() if refetch else None
+            # CL-1077: the reader reads EVERY step-2 section, as Q1 does (a second leg adds sources, it does
+            # not retire the first leg's), and recognises scheme-less URLs, arXiv ids, DOIs and graded rows
+            # with no locator. It HOLDS a note begun on or after RR.WIDEN_FROM; a note begun earlier keeps the
+            # reader it was begun under, and what the CL-1077 reader would hold is shown as a fact.
+            if begun >= RR.WIDEN_FROM:
+                found, facts = RR.owed(body, rec)
+            else:
+                found, facts = RR.owed("\n".join(section(head_text, named[S2][-1]).splitlines()), rec,
+                                       http_only=True)
+                wide, _ = RR.owed(body, rec)
+                extra = [f for f in wide if f not in found]
+                if extra:
+                    facts = dict(facts)
+                    facts["refetch_not_held"] = (f"{len(extra)} finding(s) the CL-1077 reader holds from "
+                                                 f"{RR.WIDEN_FROM}, shown not held: {extra[0][:200]}")
             v.findings.extend(found)
             v.facts.update(facts)
         bad = [ln.strip()[:90] for ln in body.splitlines()

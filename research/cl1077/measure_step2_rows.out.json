@@ -1,0 +1,2855 @@
+{
+ "summary": {
+  "notes_with_step2": 121,
+  "bound_by_R1": 53,
+  "bound_newest_zero_rows_but_locators": [
+   "research/R-CL1001-1-stale-close-authority.md",
+   "research/R-CL1017-waiting-carrier.md",
+   "research/R-CL1021-1-f12-s1-four-steps.md",
+   "research/R-CL1057-intraday-baskets.md",
+   "research/R-CL1072-evidence-export.md",
+   "research/R-CL22-1-fold-refit-screen-four-steps.md",
+   "research/R-CL588-1-j1-noise.md",
+   "research/R-CL729-fresh-four-steps.md",
+   "research/R-CL768-1-wrapped-form-four-steps.md",
+   "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md",
+   "research/R-CL801-1-paper-sig-condition-3.md",
+   "research/R-CL859-1-interval-rule-four-steps.md",
+   "research/R-CL875-1-gics-2023-keys.md",
+   "research/R-CL914-authority-ladder-boundary-four-steps.md",
+   "research/R-CL958-1-step4-gates-as-release-gates-four-steps.md",
+   "research/R-CL958-2-never-green-timeouts-four-steps.md",
+   "research/R-CL97-1-bad-print-alter.md",
+   "research/R-CL973-1-cross2-floor-four-steps.md",
+   "research/R-CL989-experiment-exit.md",
+   "research/R-CL990-1-breach-cures-four-steps.md",
+   "research/R-CL993-2-saturated-record-alarms-four-steps.md",
+   "research/R-F193-readings-four-steps.md",
+   "research/R-F85-four-steps-CL286-3-CL797-1.md"
+  ],
+  "bound_newest_with_scheme_less": [
+   [
+    "research/R-CL1001-1-stale-close-authority.md",
+    5,
+    0,
+    0
+   ],
+   [
+    "research/R-CL1006-1-calibration-bytes-ask.md",
+    0,
+    0,
+    7
+   ],
+   [
+    "research/R-CL1017-waiting-carrier.md",
+    0,
+    1,
+    2
+   ],
+   [
+    "research/R-CL1021-1-f12-s1-four-steps.md",
+    0,
+    1,
+    4
+   ],
+   [
+    "research/R-CL1057-intraday-baskets.md",
+    0,
+    1,
+    5
+   ],
+   [
+    "research/R-CL106-1-cited-owners-ask.md",
+    0,
+    0,
+    6
+   ],
+   [
+    "research/R-CL1072-evidence-export.md",
+    2,
+    0,
+    1
+   ],
+   [
+    "research/R-CL1073-g4-refusal-silent.md",
+    0,
+    0,
+    1
+   ],
+   [
+    "research/R-CL22-1-fold-refit-screen-four-steps.md",
+    0,
+    1,
+    1
+   ],
+   [
+    "research/R-CL588-1-j1-noise.md",
+    0,
+    1,
+    2
+   ],
+   [
+    "research/R-CL616-7-deferred-ask-tracker.md",
+    0,
+    0,
+    1
+   ],
+   [
+    "research/R-CL616-7-stop-hook-exit-four-steps.md",
+    0,
+    0,
+    4
+   ],
+   [
+    "research/R-CL691-1-session-routing-four-steps.md",
+    0,
+    2,
+    0
+   ],
+   [
+    "research/R-CL695-3-pit-capture.md",
+    0,
+    0,
+    8
+   ],
+   [
+    "research/R-CL702-paper-test-residue-four-steps.md",
+    0,
+    0,
+    10
+   ],
+   [
+    "research/R-CL729-fresh-four-steps.md",
+    0,
+    6,
+    3
+   ],
+   [
+    "research/R-CL768-1-wrapped-form-four-steps.md",
+    8,
+    0,
+    5
+   ],
+   [
+    "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+    0,
+    2,
+    6
+   ],
+   [
+    "research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md",
+    0,
+    1,
+    0
+   ],
+   [
+    "research/R-CL779-priceable-span.md",
+    0,
+    0,
+    6
+   ],
+   [
+    "research/R-CL780-2-panel-alarm-four-steps.md",
+    0,
+    0,
+    7
+   ],
+   [
+    "research/R-CL799-1-measured-breadth-four-steps.md",
+    0,
+    0,
+    1
+   ],
+   [
+    "research/R-CL801-1-paper-sig-condition-3.md",
+    4,
+    0,
+    4
+   ],
+   [
+    "research/R-CL810-order-race-residue.md",
+    0,
+    0,
+    22
+   ],
+   [
+    "research/R-CL859-1-interval-rule-four-steps.md",
+    0,
+    5,
+    8
+   ],
+   [
+    "research/R-CL875-1-gics-2023-keys.md",
+    3,
+    0,
+    1
+   ],
+   [
+    "research/R-CL880-1-forward-reading-ask.md",
+    0,
+    0,
+    5
+   ],
+   [
+    "research/R-CL881-1-breaktest-lens-record-four-steps.md",
+    0,
+    0,
+    10
+   ],
+   [
+    "research/R-CL914-authority-ladder-boundary-four-steps.md",
+    4,
+    6,
+    4
+   ],
+   [
+    "research/R-CL958-1-step4-gates-as-release-gates-four-steps.md",
+    4,
+    2,
+    1
+   ],
+   [
+    "research/R-CL958-2-never-green-timeouts-four-steps.md",
+    0,
+    4,
+    5
+   ],
+   [
+    "research/R-CL964-1-kraken-tif-fresh-window.md",
+    0,
+    3,
+    0
+   ],
+   [
+    "research/R-CL97-1-bad-print-alter.md",
+    0,
+    2,
+    5
+   ],
+   [
+    "research/R-CL973-1-cross2-floor-four-steps.md",
+    0,
+    1,
+    6
+   ],
+   [
+    "research/R-CL989-experiment-exit.md",
+    0,
+    2,
+    3
+   ],
+   [
+    "research/R-CL990-1-breach-cures-four-steps.md",
+    0,
+    2,
+    3
+   ],
+   [
+    "research/R-CL993-2-saturated-record-alarms-four-steps.md",
+    1,
+    1,
+    5
+   ],
+   [
+    "research/R-CL994-1-nested-trial-count-ask.md",
+    0,
+    0,
+    6
+   ],
+   [
+    "research/R-F130-f59-gate-registration.md",
+    0,
+    0,
+    6
+   ],
+   [
+    "research/R-F193-readings-four-steps.md",
+    0,
+    4,
+    0
+   ],
+   [
+    "research/R-F203-arch-ratifications.md",
+    0,
+    0,
+    1
+   ],
+   [
+    "research/R-F53-CL825-CL828-rule-a-reader-and-gate.md",
+    0,
+    0,
+    4
+   ],
+   [
+    "research/R-F85-four-steps-CL286-3-CL797-1.md",
+    3,
+    2,
+    3
+   ]
+  ],
+  "bound_older_step2_rows_unread": [
+   [
+    "research/R-F268-live-order-path-four-steps.md",
+    0,
+    8
+   ]
+  ],
+  "all_notes_scheme_less_total": 164,
+  "all_notes_rows_now_total": 107
+ },
+ "notes": [
+  {
+   "note": "research/R-CL1001-1-stale-close-authority.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 5,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "slurm.schedmd.com/scancel.html",
+     "htcondor.readthedocs.io/en/latest/man-pages/condor_rm.html",
+     "zuul-ci.org/docs/zuul/latest/config/pipeline.html"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 5,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "slurm.schedmd.com/scancel.html",
+     "htcondor.readthedocs.io/en/latest/man-pages/condor_rm.html",
+     "zuul-ci.org/docs/zuul/latest/config/pipeline.html"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL1006-1-calibration-bytes-ask.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL1015-1-hint-four-steps.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL1017-waiting-carrier.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 2,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 2,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL1021-1-f12-s1-four-steps.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL1057-intraday-baskets.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 5,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 5,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL106-1-cited-owners-ask.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL1065-2-readback-audit-four-steps.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 7,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 7,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL1065-holdout-wear-four-steps.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL1072-evidence-export.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": [
+     "git-scm.com/docs/git-archive",
+     "git-scm.com/docs/git-bundle"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": [
+     "git-scm.com/docs/git-archive",
+     "git-scm.com/docs/git-bundle"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL1073-g4-refusal-silent.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL114-freeze-board-unread.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 5,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": [
+     "itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+     "sre.google/sre-book/automation-at-google",
+     "sre.google/workbook/canarying-releases"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 5,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": [
+     "itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+     "sre.google/sre-book/automation-at-google",
+     "sre.google/workbook/canarying-releases"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL22-1-fold-refit-screen-four-steps.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 1,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 1,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL588-1-j1-noise.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 2,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 2,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL616-4-research-leg-four-steps.md",
+   "first": "2026-11-29",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 11,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 11,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL616-6-verifier-four-steps.md",
+   "first": "2026-11-29",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 16,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 16,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL616-7-deferred-ask-tracker.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL676-close-does-the-fold.md",
+   "first": "2026-11-12",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL691-1-session-routing-four-steps.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL695-3-pit-capture.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL702-paper-test-residue-four-steps.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL719-regime-lag-door.md",
+   "first": "2026-11-14",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL722-p1-placement.md",
+   "first": "2026-11-18",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 3,
+    "graded_bare": 6,
+    "examples": [
+     "openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html",
+     "rdrr.io/cran/actuar/man/cm.html"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 3,
+    "graded_bare": 6,
+    "examples": [
+     "openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html",
+     "rdrr.io/cran/actuar/man/cm.html"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL729-fresh-four-steps.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 6,
+    "graded_bare": 3,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 6,
+    "graded_bare": 3,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL729-index-terms.md",
+   "first": "2026-11-16",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 3,
+    "graded_bare": 16,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 3,
+    "graded_bare": 16,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL730-cl832-ruling.md",
+   "first": "2026-11-18",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 5,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 5,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL742-disk-watch-four-step.md",
+   "first": "2026-11-17",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 0,
+    "graded_bare": 3,
+    "examples": [
+     "sre.google/workbook/alerting-on-slos"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 0,
+    "graded_bare": 3,
+    "examples": [
+     "sre.google/workbook/alerting-on-slos"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL743-four-step-redo.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 2,
+    "graded_bare": 7,
+    "examples": [
+     "acsu.buffalo.edu/~wdmccall/os512d/EvidAbs.html",
+     "fda.gov/media/78504/download,"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 2,
+    "graded_bare": 7,
+    "examples": [
+     "acsu.buffalo.edu/~wdmccall/os512d/EvidAbs.html",
+     "fda.gov/media/78504/download,"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL758-basket-regime-label.md",
+   "first": "2026-11-17",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL761-silent-paper-book.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 19,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 19,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL762-four-step-redo.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 8,
+    "id_only": 0,
+    "graded_bare": 5,
+    "examples": [
+     "open-policy-agent.github.io/gatekeeper/website/docs/violations/",
+     "learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-r",
+     "release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 8,
+    "id_only": 0,
+    "graded_bare": 5,
+    "examples": [
+     "open-policy-agent.github.io/gatekeeper/website/docs/violations/",
+     "learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-r",
+     "release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "first": "2026-12-04",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL777-1-cell-closure-ask.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 9,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 9,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL778-kraken-tier-route.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL779-priceable-span.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL780-2-panel-alarm-four-steps.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL780-regime-stall-ungraded.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL788-register-shape-confirm.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 2,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 2,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL79-L05a-step-basis-four-step.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 3,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 3,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL801-1-paper-sig-condition-3.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": [
+     "quantconnect.com/docs/v2/writing-algorithms/reality-modeling/transacti",
+     "zipline.ml4trading.io/api-reference.html",
+     "portfoliooptimizationbook.com/book/8.2-seven-sins.html,"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": [
+     "quantconnect.com/docs/v2/writing-algorithms/reality-modeling/transacti",
+     "zipline.ml4trading.io/api-reference.html",
+     "portfoliooptimizationbook.com/book/8.2-seven-sins.html,"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL803-1-probe-options.md",
+   "first": "2026-11-20",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 3,
+    "id_only": 5,
+    "graded_bare": 12,
+    "examples": [
+     "docs.kraken.com/api/docs/rest-api/add-order",
+     "docs.kraken.com/api/docs/guides/spot-ratelimits",
+     "kraken.com/legal/exchangetradingrules"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL803-2-kraken-tif-with-fees.md",
+   "first": "2026-11-20",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 4,
+    "graded_bare": 14,
+    "examples": [
+     "kraken.com/pro/fees"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL806-1-xrp-declared-unroutable-four-steps.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 9,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": [
+     "fia.org/sites/default/files/2024-07/FIA_WP_AUTOMATED%20TRADING%20RISK%",
+     "fca.org.uk/publication/multi-firm-reviews/algorithmic-trading-complian",
+     "esma.europa.eu/sites/default/files/library/2015/11/2011-456_0.pdf,"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 9,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": [
+     "fia.org/sites/default/files/2024-07/FIA_WP_AUTOMATED%20TRADING%20RISK%",
+     "fca.org.uk/publication/multi-firm-reviews/algorithmic-trading-complian",
+     "esma.europa.eu/sites/default/files/library/2015/11/2011-456_0.pdf,"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL807-cache-readers-and-staleness.md",
+   "first": "2026-11-29",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL810-order-race-residue.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 22,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 22,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL813-isus-proxy-experiments.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 4,
+    "graded_bare": 2,
+    "examples": [
+     "archive.nyu.edu/bitstream/2451/26827/2/S-DRP-02-11.pdf",
+     "efmaefm.org/0EFMSYMPOSIUM/2012/papers/021.pdf"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 4,
+    "graded_bare": 2,
+    "examples": [
+     "archive.nyu.edu/bitstream/2451/26827/2/S-DRP-02-11.pdf",
+     "efmaefm.org/0EFMSYMPOSIUM/2012/papers/021.pdf"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL814-2-attributable-pair.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "ar5iv.labs.arxiv.org/html/1506.02629",
+     "ar5iv.labs.arxiv.org/html/1411.2664",
+     "davidhbailey.com/dhbpapers/deflated-sharpe.pdf"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "ar5iv.labs.arxiv.org/html/1506.02629",
+     "ar5iv.labs.arxiv.org/html/1411.2664",
+     "davidhbailey.com/dhbpapers/deflated-sharpe.pdf"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL814-first-tradable.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "personal.lse.ac.uk/polk/research/TugOfWar.pdf",
+     "bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econo",
+     "federalreserve.gov/supervisionreg/srletters/SR2602.pdf"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "personal.lse.ac.uk/polk/research/TugOfWar.pdf",
+     "bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econo",
+     "federalreserve.gov/supervisionreg/srletters/SR2602.pdf"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL837-1-live-leg-four-steps.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 0,
+    "graded_bare": 12,
+    "examples": [
+     "static.googleusercontent.com/media/research.google.com/en//pubs/archiv",
+     "arxiv.org/html/1810.05286v2,",
+     "abseil.io/resources/swe-book/html/ch23.html"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 0,
+    "graded_bare": 12,
+    "examples": [
+     "static.googleusercontent.com/media/research.google.com/en//pubs/archiv",
+     "arxiv.org/html/1810.05286v2,",
+     "abseil.io/resources/swe-book/html/ch23.html"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL843-reopen-onto-stopped-closer.md",
+   "first": "2026-11-18",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL845-P1-minor-charge-four-step.md",
+   "first": "2026-11-18",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL856-aux-availability-four-steps.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL858-1-roster-read.md",
+   "first": "2026-11-20",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": [
+     "mediawiki.org/wiki/API:Etiquette,",
+     "mediawiki.org/wiki/Wikimedia_APIs/Rate_limits,",
+     "foundation.wikimedia.org/wiki/Policy:User-Agent_policy,"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL859-1-interval-rule-four-steps.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 5,
+    "graded_bare": 8,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 5,
+    "graded_bare": 8,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL875-1-gics-2023-keys.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 3,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": [
+     "msci.com/documents/1296102/29559863/GICS_Structure_Change_Doc_31_March",
+     "msci.com/index/methodology/latest/GICS",
+     "msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Met"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 3,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": [
+     "msci.com/documents/1296102/29559863/GICS_Structure_Change_Doc_31_March",
+     "msci.com/index/methodology/latest/GICS",
+     "msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Met"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL880-1-forward-reading-ask.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 5,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 5,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL881-1-breaktest-lens-record-four-steps.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL888-sim-leg-scope.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL894-1-world-inputs-ask.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 5,
+    "id_only": 1,
+    "graded_bare": 8,
+    "examples": [
+     "docs.pytest.org/en/stable/explanation/fixtures.html",
+     "martinfowler.com/bliki/TestDouble.html",
+     "abseil.io/resources/swe-book/html/ch13.html"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 5,
+    "id_only": 1,
+    "graded_bare": 8,
+    "examples": [
+     "docs.pytest.org/en/stable/explanation/fixtures.html",
+     "martinfowler.com/bliki/TestDouble.html",
+     "abseil.io/resources/swe-book/html/ch13.html"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL895-1-gate-turnover-prior.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 8,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 8,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL902-1-check-on-cycle-ask.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 10,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "docs.python.org/3/library/graphlib.html.",
+     "pubs.opengroup.org/onlinepubs/9799919799/utilities/tsort.html.",
+     "gnu.org/software/make/manual/html_node/Error-Messages.html."
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 10,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "docs.python.org/3/library/graphlib.html.",
+     "pubs.opengroup.org/onlinepubs/9799919799/utilities/tsort.html.",
+     "gnu.org/software/make/manual/html_node/Error-Messages.html."
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL910-fresh-step4.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL910-section18-registration.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 39,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 39,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL911-CL897-four-step-redo.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 1,
+    "graded_bare": 0,
+    "examples": [
+     "ondoc.logand.com/d/8218/txt,",
+     "people.mpi-sws.org/~druschel/publications/nwcs.pdf",
+     "web.mit.edu/Saltzer/www/publications/protection/Basic.html"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 1,
+    "graded_bare": 0,
+    "examples": [
+     "ondoc.logand.com/d/8218/txt,",
+     "people.mpi-sws.org/~druschel/publications/nwcs.pdf",
+     "web.mit.edu/Saltzer/www/publications/protection/Basic.html"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL914-authority-ladder-boundary-four-steps.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 6,
+    "graded_bare": 4,
+    "examples": [
+     "martinfowler.com/articles/nonDeterminism.html",
+     "martinfowler.com/bliki/CircuitBreaker.html",
+     "itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 6,
+    "graded_bare": 4,
+    "examples": [
+     "martinfowler.com/articles/nonDeterminism.html",
+     "martinfowler.com/bliki/CircuitBreaker.html",
+     "itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL917-reused-symbols.md",
+   "first": "2026-11-20",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 0,
+    "graded_bare": 2,
+    "examples": [
+     "eodhd.com/financial-academy/financial-faq/survivorship-bias-free-finan",
+     "eodhd.com/financial-apis/delisted-stock-companies-data-2.",
+     "eodhd.com/financial-apis/exchanges-api-list-of-tickers-and-trading-hou"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL918-evt013-criterion-proposed-or-ratified.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 3,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 3,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL920-ruled-behaviour-plants.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 6,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 6,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL926-3-midbuild-check.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL926-idle-session-wake.md",
+   "first": "2026-11-20",
+   "n_step2": 7,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 16,
+    "examples": [
+     "github.com/kubernetes/community",
+     "github.com/kubernetes/community"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL932-nightly-smoke-budget-options.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 8,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL941-junk-first-bar.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": [
+     "nber.org/papers/w8805.pdf",
+     "mpra.ub.uni-muenchen.de/38303/1/MPRA_paper_38303.pdf"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": [
+     "nber.org/papers/w8805.pdf",
+     "mpra.ub.uni-muenchen.de/38303/1/MPRA_paper_38303.pdf"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL946-close-queue-backlog.md",
+   "first": "2026-11-20",
+   "n_step2": 4,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": [
+     "ar5iv.labs.arxiv.org/html/2308.13129",
+     "hackthology.com/flake-aware-culprit-finding.html",
+     "hackthology.com/saferevert-when-can-breaking-changes-be-automatically-"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 10,
+    "graded_bare": 13,
+    "examples": [
+     "hackthology.com/flake-aware-culprit-finding.html",
+     "arxiv.org/html/2402.05223v3",
+     "par.nsf.gov/biblio/10175678"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL948-leading-block.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 0,
+    "graded_bare": 2,
+    "examples": [
+     "nber.org/papers/w8805.pdf"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 0,
+    "graded_bare": 2,
+    "examples": [
+     "nber.org/papers/w8805.pdf"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL949-gate-cell-planning-value.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 9,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 9,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL951-1-feasibility-obligation.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 4,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL955-turnover-table-four-steps.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 2,
+    "graded_bare": 8,
+    "examples": [
+     "jcgm.bipm.org/vim/en/1.19.html",
+     "jcgm.bipm.org/vim/en/2.9.html"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 2,
+    "graded_bare": 8,
+    "examples": [
+     "jcgm.bipm.org/vim/en/1.19.html",
+     "jcgm.bipm.org/vim/en/2.9.html"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL958-1-step4-gates-as-release-gates-four-steps.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 2,
+    "graded_bare": 1,
+    "examples": [
+     "martinfowler.com/articles/nonDeterminism.html",
+     "abseil.io/resources/swe-book/html/ch23.html",
+     "abseil.io/resources/swe-book/html/ch14.html"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 2,
+    "graded_bare": 1,
+    "examples": [
+     "martinfowler.com/articles/nonDeterminism.html",
+     "abseil.io/resources/swe-book/html/ch23.html",
+     "abseil.io/resources/swe-book/html/ch14.html"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL958-2-never-green-timeouts-four-steps.md",
+   "first": "2026-12-01",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 4,
+    "graded_bare": 5,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 4,
+    "graded_bare": 5,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL962-basket-calendar.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": [
+     "nber.org/system/files/working_papers/w8959/w8959.pdf",
+     "burns-stat.com/pages/Finance/cor_vol_asynchronous.pdf"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": [
+     "nber.org/system/files/working_papers/w8959/w8959.pdf",
+     "burns-stat.com/pages/Finance/cor_vol_asynchronous.pdf"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL964-1-kraken-tif-fresh-window.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 8,
+    "scheme_less": 0,
+    "id_only": 3,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 8,
+    "scheme_less": 0,
+    "id_only": 3,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL966-fx-weekend-bars.md",
+   "first": "2026-11-20",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 4,
+    "id_only": 1,
+    "graded_bare": 0,
+    "examples": [
+     "cboe.com/about/hours/fx.",
+     "eodhd.com/financial-apis/api-for-historical-data-and-volumes.",
+     "eodhd.com/financial-academy/financial-faq/forex-exchange-working-hours"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL967-fx-candle-runner.md",
+   "first": "2026-11-20",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 0,
+    "graded_bare": 2,
+    "examples": [
+     "sre.google/workbook/data-processing."
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL97-1-bad-print-alter.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 5,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL972-1-strict-asof-ask.md",
+   "first": "2026-11-29",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 5,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 5,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md",
+   "first": "2026-11-29",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 8,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 8,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL978-walk-forward-basis.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 3,
+    "graded_bare": 4,
+    "examples": [
+     "people.duke.edu/~charvey"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 3,
+    "graded_bare": 4,
+    "examples": [
+     "people.duke.edu/~charvey"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL979-fx-decision-stamp.md",
+   "first": "2026-11-29",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 1,
+    "graded_bare": 1,
+    "examples": [
+     "cis.upenn.edu/~mkearns/finread/impshort.pdf",
+     "fxcm.com/markets/help/rollover-are-trades-held-over-the-weekend-affect"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 1,
+    "graded_bare": 1,
+    "examples": [
+     "cis.upenn.edu/~mkearns/finread/impshort.pdf",
+     "fxcm.com/markets/help/rollover-are-trades-held-over-the-weekend-affect"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL984-daily-field-alternation.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 1,
+    "graded_bare": 1,
+    "examples": [
+     "portfoliooptimizer.io/blog/adjusted-prices-without-look-ahead-bias/,",
+     "priceactionlab.com/Blog/?p=36957"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 1,
+    "graded_bare": 1,
+    "examples": [
+     "portfoliooptimizer.io/blog/adjusted-prices-without-look-ahead-bias/,",
+     "priceactionlab.com/Blog/?p=36957"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL989-experiment-exit.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 3,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 3,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL990-1-breach-cures-four-steps.md",
+   "first": "2026-12-01",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 3,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 3,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-CL993-2-saturated-record-alarms-four-steps.md",
+   "first": "2026-12-01",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 1,
+    "graded_bare": 5,
+    "examples": [
+     "discovery.ucl.ac.uk/10084236"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 1,
+    "graded_bare": 5,
+    "examples": [
+     "discovery.ucl.ac.uk/10084236"
+    ]
+   }
+  },
+  {
+   "note": "research/R-CL994-1-nested-trial-count-ask.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F03-screening-readers.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 3,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 1,
+    "graded_bare": 3,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F115-basket-paper-route.md",
+   "first": "2026-11-16",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F130-f59-gate-registration.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 6,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F14-lookahead-latency.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 10,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 10,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F168-four-step-redo.md",
+   "first": "2026-11-17",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 11,
+    "examples": [
+     "itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+     "git-scm.com/docs/gitattributes,"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 2,
+    "id_only": 0,
+    "graded_bare": 11,
+    "examples": [
+     "itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+     "git-scm.com/docs/gitattributes,"
+    ]
+   }
+  },
+  {
+   "note": "research/R-F174-2-excess-measure.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F174-swing-overlay-sizing.md",
+   "first": "2026-11-30",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F190-budget-trigger.md",
+   "first": "2026-11-16",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F193-readings-four-steps.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 4,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 4,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F199-cl59-step2-sources.md",
+   "first": "2026-11-17",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 13,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 13,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F199-pit-replay-proofs.md",
+   "first": "2026-11-17",
+   "n_step2": 3,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 1,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "vectorbt.dev/getting-started/features"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 8,
+    "id_only": 0,
+    "graded_bare": 10,
+    "examples": [
+     "quantconnect.com/docs/v2/writing-algorithms/key-concepts/time-modeling",
+     "quantconnect.com/announcements/17380",
+     "kernc.github.io/backtesting.py,"
+    ]
+   }
+  },
+  {
+   "note": "research/R-F203-arch-ratifications.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 6,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 6,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 1,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F242-order-rule-ask.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "ar5iv.labs.arxiv.org/html/2206.07182.",
+     "ar5iv.labs.arxiv.org/html/2204.12893.",
+     "ar5iv.labs.arxiv.org/html/2102.08485."
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 7,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": [
+     "ar5iv.labs.arxiv.org/html/2206.07182.",
+     "ar5iv.labs.arxiv.org/html/2204.12893.",
+     "ar5iv.labs.arxiv.org/html/2102.08485."
+    ]
+   }
+  },
+  {
+   "note": "research/R-F252-handsoff-launcher-cost.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 6,
+    "id_only": 1,
+    "graded_bare": 9,
+    "examples": [
+     "code.claude.com/docs/en/agent-view.md,",
+     "code.claude.com/docs/en/cross-session-messaging.md,",
+     "code.claude.com/docs/en/hooks.md,"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 6,
+    "id_only": 1,
+    "graded_bare": 9,
+    "examples": [
+     "code.claude.com/docs/en/agent-view.md,",
+     "code.claude.com/docs/en/cross-session-messaging.md,",
+     "code.claude.com/docs/en/hooks.md,"
+    ]
+   }
+  },
+  {
+   "note": "research/R-F268-live-order-path-four-steps.md",
+   "first": "2026-12-04",
+   "n_step2": 2,
+   "newest": {
+    "rows_now": 6,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 6,
+    "scheme_less": 8,
+    "id_only": 5,
+    "graded_bare": 9,
+    "examples": [
+     "docs.kraken.com/api/docs/rest-api/cancel-all-orders-after",
+     "docs.kraken.com/api/docs/websocket-v2/add_order",
+     "support.kraken.com/articles/7699391647892"
+    ]
+   }
+  },
+  {
+   "note": "research/R-F43-trusted-prefix-residue.md",
+   "first": "2026-11-19",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 7,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F53-CL825-CL828-rule-a-reader-and-gate.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 4,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F70-CL784-CL816-data-gap-rows.md",
+   "first": "2026-12-02",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 2,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 2,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F85-entitlement-and-what-waits-on-it.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 10,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 2,
+    "graded_bare": 10,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "first": "2026-12-03",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 3,
+    "id_only": 2,
+    "graded_bare": 3,
+    "examples": [
+     "github.com/Voyz/ibind",
+     "limitlessworkstation.com/blog/ibkr-market-data-subscriptions-explained",
+     "github.com/ib-api-reloaded/ib_async/issues/91"
+    ]
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 3,
+    "id_only": 2,
+    "graded_bare": 3,
+    "examples": [
+     "github.com/Voyz/ibind",
+     "limitlessworkstation.com/blog/ibkr-market-data-subscriptions-explained",
+     "github.com/ib-api-reloaded/ib_async/issues/91"
+    ]
+   }
+  },
+  {
+   "note": "research/R-F94-1-roll-print-bounce-four-steps.md",
+   "first": "2026-11-20",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 12,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 12,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/R-L023-forward-expectation.md",
+   "first": "2026-11-16",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 11,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 11,
+    "examples": []
+   }
+  },
+  {
+   "note": "research/SPLIT-breaktest.md",
+   "first": "2026-10-22",
+   "n_step2": 1,
+   "newest": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   },
+   "all": {
+    "rows_now": 0,
+    "scheme_less": 0,
+    "id_only": 0,
+    "graded_bare": 0,
+    "examples": []
+   }
+  }
+ ]
+}

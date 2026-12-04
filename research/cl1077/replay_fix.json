@@ -1,0 +1,320 @@
+{
+ "research/R-CL1001-1-stale-close-authority.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 5 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1006-1-calibration-bytes-ask.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 7 source row(s) of step 2 name no locator a checker can fetch (first: '| A | Croushore and Stark, \"A real-time data set for macroeconomists\", FRB Phila'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1015-1-hint-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: step 2 quotes 2 passage(s) but yields no source row a checker can find; write each source as a table row or list item with its URL, arXiv id or DOI",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1017-waiting-carrier.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1021-1-f12-s1-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1057-intraday-baskets.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL106-1-cited-owners-ask.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 6 source row(s) of step 2 name no locator a checker can fetch (first: '| A | Bailey, D. H. & L\u00f3pez de Prado, M. (2012), \"The Sharpe Ratio Efficient Fro'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1065-2-readback-audit-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "7/7 rows checked"
+ },
+ "research/R-CL1065-holdout-wear-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL1072-evidence-export.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 2 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL1073-g4-refusal-silent.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 1 source row(s) of step 2 name no locator a checker can fetch (first: '| S5 | the same chapter | full text | B (as S4) | **Argues the other way:** *\"Wh'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": false,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL22-1-fold-refit-screen-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL588-1-j1-noise.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL616-7-deferred-ask-tracker.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 1 source row(s) of step 2 name no locator a checker can fetch (first: '| A (peer-reviewed; observational, one cohort) | FULL text | Ancker, Edwards, No'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL616-7-stop-hook-exit-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL691-1-session-routing-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 2 of 6 external source row(s) have no re-fetch verdict for their current text (first: '| E | Gloaguen et al. (ETH Zurich / LogicStar.ai), \"Evaluating AGENTS.md: Are Re')",
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL695-3-pit-capture.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 8 source row(s) of step 2 name no locator a checker can fetch (first: '| 2.1 | Barras, Scaillet & Wermers (2010), \"False Discoveries in Mutual Fund Per'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL702-paper-test-residue-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 10 source row(s) of step 2 name no locator a checker can fetch (first: '| A | 44 U.S.C. 3301 (statute) | full text | (a)(1)(A): a record is information '); give each its URL, arXiv id or DOI, or m",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL729-fresh-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 6 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL768-1-wrapped-form-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 8 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL77-1-phase-end-bhy-reach-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 2 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL778-kraken-tier-route.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: step 2 quotes 2 passage(s) but yields no source row a checker can find; write each source as a table row or list item with its URL, arXiv id or DOI",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL779-priceable-span.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 6 source row(s) of step 2 name no locator a checker can fetch (first: '| A | Patton, A.J. & Weller, B.M. (2020), *JFE* 137(2):515-549, Duke WP p.31 (vi'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL780-2-panel-alarm-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 5 source row(s) of step 2 name no locator a checker can fetch (first: '| B4 (i) false alarms on calendar spacings | S8, Human, Kritzinger & Chakraborti'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": false,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL799-1-measured-breadth-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 1 source row(s) of step 2 name no locator a checker can fetch (first: '| C | CFA Institute refresher, \"Analysis of Active Portfolio Management\" (2025) '); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "3/3 rows checked"
+ },
+ "research/R-CL801-1-paper-sig-condition-3.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 4 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL810-order-race-residue.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL856-aux-availability-four-steps.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL859-1-interval-rule-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 5 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL875-1-gics-2023-keys.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 3 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL880-1-forward-reading-ask.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 5 source row(s) of step 2 name no locator a checker can fetch (first: '| A | Imbens and Lemieux (2008), *J. Econometrics* 142, \"Regression discontinuit'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL881-1-breaktest-lens-record-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 10 source row(s) of step 2 name no locator a checker can fetch (first: '| A | Treadwell, Lucas & Tsou 2014, \"Surgical checklists: a systematic review of'); give each its URL, arXiv id or DOI, or m",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL914-authority-ladder-boundary-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 10 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL951-1-feasibility-obligation.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "4/4 rows checked"
+ },
+ "research/R-CL958-1-step4-gates-as-release-gates-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 6 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL958-2-never-green-timeouts-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 4 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL964-1-kraken-tif-fresh-window.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 3 of 11 external source row(s) have no re-fetch verdict for their current text (first: '| C | DeLise, T., \"The Negative Drift of a Limit Order Fill\", arXiv:2407.16527v1')",
+  "r1": [],
+  "ready": true,
+  "refetch": "8/8 rows checked"
+ },
+ "research/R-CL97-1-bad-print-alter.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 2 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL973-1-cross2-floor-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL989-experiment-exit.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 2 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL990-1-breach-cures-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 2 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL993-2-saturated-record-alarms-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 2 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-CL994-1-nested-trial-count-ask.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 6 source row(s) of step 2 name no locator a checker can fetch (first: '| B (L\u00f3pez de Prado was then a Senior MD at Guggenheim Partners, which sells inv'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F130-f59-gate-registration.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 6 source row(s) of step 2 name no locator a checker can fetch (first: '| O0: the under-fire side unwatched; re-staled silently at F87 | No full-text so'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F174-2-excess-measure.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: step 2 quotes 11 passage(s) but yields no source row a checker can find; write each source as a table row or list item with its URL, arXiv id or DOI",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F174-swing-overlay-sizing.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: step 2 quotes 14 passage(s) but yields no source row a checker can find; write each source as a table row or list item with its URL, arXiv id or DOI",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F193-readings-four-steps.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 4 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ },
+ "research/R-F203-arch-ratifications.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 1 source row(s) of step 2 name no locator a checker can fetch (first: '| S2 | NIST SP 800-53 Rev. 5, AC-2(11) \"Usage Conditions\" and AC-6 \"Least Privil'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "6/6 rows checked"
+ },
+ "research/R-F268-live-order-path-four-steps.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 8 source row(s) of step 2 name no locator a checker can fetch (first: \"| N1 | GDAX ETH-USD flash crash, 2017-06-21, GDAX's statement quoted by Finance \"); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": true,
+  "refetch": "6/6 rows checked"
+ },
+ "research/R-F53-CL825-CL828-rule-a-reader-and-gate.md": {
+  "not_held": "1 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: 4 source row(s) of step 2 name no locator a checker can fetch (first: '| A | EMA/CHMP (2010), *Guideline on Missing Data in Confirmatory Clinical Trial'); give each its URL, arXiv id or DOI, or ma",
+  "r1": [],
+  "ready": false,
+  "refetch": "no external source rows"
+ },
+ "research/R-F70-CL784-CL816-data-gap-rows.md": {
+  "not_held": null,
+  "r1": [],
+  "ready": true,
+  "refetch": "2/2 rows checked"
+ },
+ "research/R-F85-four-steps-CL286-3-CL797-1.md": {
+  "not_held": "2 finding(s) the CL-1077 reader holds from 2026-12-05, shown not held: R1: no re-fetch record for the 5 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+  "r1": [],
+  "ready": true,
+  "refetch": "no external source rows"
+ }
+}

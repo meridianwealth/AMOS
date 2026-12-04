@@ -47,9 +47,11 @@ DENIED = "Read,Grep,Glob,Write,Edit,Bash,PowerShell,NotebookEdit,Agent"
 
 
 def step2_text(text: str) -> str:
-    """The NEWEST step-2 section of a note's text, as `ask_readiness` reads it."""
+    """EVERY step-2 section of a note's text, joined, as `ask_readiness` reads it for R1 since CL-1077 (a
+    second leg adds sources; it does not retire the first leg's). Before CL-1077 this read the newest only,
+    so a first leg's rows were never put to the checker (research/R-F268-live-order-path-four-steps.md)."""
     s2 = [h for lv, h in AR.headings(text) if AR.classify(h, lv) == AR.S2]
-    return AR.section(text, s2[-1]) if s2 else ""
+    return "\n".join(AR.section(text, h) for h in s2)
 
 
 def live_runner(prompt: str) -> Dict[str, object]:
