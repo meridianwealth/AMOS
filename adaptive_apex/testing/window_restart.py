@@ -104,11 +104,11 @@ def starts(repo) -> Dict[str, str]:
 
 def _owner(row_sid: str, sids: Iterable[str]) -> Optional[str]:
     """The restarted strategy a state row belongs to, by the leg convention
-    (`<strategy_id>` or `<strategy_id>|<leg>`), longest match first."""
-    for sid in sorted(sids, key=len, reverse=True):
-        if row_sid == sid or row_sid.startswith(sid + "|"):
-            return sid
-    return None
+    (`<strategy_id>` or `<strategy_id>::<leg>`, the legacy `|<leg>` read too),
+    longest match first. F16 / CL-1058: read through `leg_keys`, which owns
+    the grammar `asset_access.leg_key` writes; this matched `|` only."""
+    from adaptive_apex.testing.leg_keys import owner_of
+    return owner_of(row_sid, sids)
 
 
 def apply(state_rows: Iterable[Mapping], window_starts: Mapping[str, str]) -> List[Mapping]:
@@ -170,12 +170,15 @@ def diff_replays(current: Mapping, candidate: Mapping) -> Dict[str, dict]:
 
 def strategies_to_restart(diff: Mapping[str, Mapping]) -> Dict[str, dict]:
     """{strategy_id: the leg reading that changed} — a strategy whose ANY leg's
-    decisions differ restarts; a leg key `S|inst` belongs to `S`."""
+    decisions differ restarts; a leg key `S::inst` (or the legacy `S|inst`)
+    belongs to `S` (F16 / CL-1058: this split on `|` only, so a `::` leg
+    restarted an id no strategy has)."""
+    from adaptive_apex.testing.leg_keys import strategy_of
     out: Dict[str, dict] = {}
     for key, r in diff.items():
         if r.get("status") != "CHANGED":
             continue
-        sid = key.split("|", 1)[0]
+        sid = strategy_of(key)
         prev = out.get(sid)
         if prev is None or r["bars_differing"] > prev["bars_differing"]:
             out[sid] = dict(r, leg=key)

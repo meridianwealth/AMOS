@@ -140,10 +140,11 @@ def fill_instrument(row: Mapping, default: Optional[str] = None) -> Optional[str
     cost = row.get("cost") or {}
     if cost.get("instrument"):
         return str(cost["instrument"])
-    sid = str(row.get("strategy_id") or "")
-    if "|" in sid:
-        return sid.split("|", 1)[1]
-    return default
+    # F16 / CL-1058: a leg key names its instrument by the one grammar
+    # (`leg_keys`); this read `sid|inst` only, never the written `sid::inst`.
+    from adaptive_apex.testing.leg_keys import instrument_of
+    inst = instrument_of(str(row.get("strategy_id") or ""))
+    return inst if inst is not None else default
 
 
 def fill_price(row: Mapping) -> Optional[float]:

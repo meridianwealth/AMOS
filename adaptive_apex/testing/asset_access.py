@@ -313,7 +313,10 @@ def leg_key(strategy_id: str, instrument: str,
     """Per-leg state/telemetry key. Single-leg strategies keep their bare
     id — the running book's rows stay valid; multi-leg strategies key
     each leg `sid::instrument` (R-CL-26: per-instrument running scores
-    beside the aggregate)."""
-    if len(legs) == 1:
-        return strategy_id
-    return f"{strategy_id}::{instrument}"
+    beside the aggregate).
+
+    F16 / CL-1058: the grammar, and every reader of it, now live in
+    `testing/leg_keys.py`; this delegates so the writer and the readers can
+    never name two separators again."""
+    from adaptive_apex.testing.leg_keys import leg_key as _leg_key
+    return _leg_key(strategy_id, instrument, legs)

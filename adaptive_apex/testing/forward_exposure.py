@@ -76,6 +76,8 @@ import datetime as _dt
 import math
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
+from adaptive_apex.testing.leg_keys import belongs as _leg_belongs
+
 #: The closed exposure vocabulary — every period carries exactly one.
 ACTIVE = "ACTIVE"      #: the engine saw new bars and traded
 QUIET = "QUIET"        #: the engine saw new bars; the rule gave no trade
@@ -107,7 +109,10 @@ class ExposureMisuse(ValueError):
 # ----------------------------------------------------------------- the bars
 
 def _belongs(sid: str, strategy_id: str) -> bool:
-    return sid == strategy_id or sid.startswith(strategy_id + "|")
+    # F16 / CL-1058: the leg grammar's one reader. This read `sid|` only while
+    # `asset_access.leg_key` writes `sid::inst`, so a multi-leg strategy's
+    # bar path, running score and daily returns found no legs.
+    return _leg_belongs(sid, strategy_id)
 
 
 def leg_bar_points(state_rows: Sequence[Mapping], strategy_id: str

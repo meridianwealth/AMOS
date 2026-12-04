@@ -196,6 +196,9 @@ def basket_score_record(eq_rows, sid, legs) -> dict:
     # Read per LEG KEY: `leg_bar_points(rows, sid)` matches `sid|...` only, and a
     # leg is keyed `sid::inst` (`asset_access.leg_key`), so the strategy-level
     # read returns no legs (logged through the door, found by this build).
+    # [F16 / CL-1058, 2026-12-04: `_belongs` now reads `sid::inst` through
+    # `testing/leg_keys`, so the strategy-level read finds the legs too; the
+    # per-key read stays, and returns the same points.]
     pts = {k: leg_bar_points(eq_rows, k).get(k) or {} for k in inst_of}
     pts = {k: v for k, v in pts.items() if v}
     if len(pts) < _bh.MIN_MEMBERS:

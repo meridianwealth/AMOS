@@ -1,0 +1,19 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+........................................................................ [ 77%]
+........................................................................ [ 88%]
+........................................................................ [100%]
+648 passed in 253.50s (0:04:13)
+focused (test-select-4 direct): 42 test file(s) for 8 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/testing/asset_access.py, adaptive_apex/testing/forward_exposure.py, adaptive_apex/testing/forward_intake.py, adaptive_apex/testing/leg_keys.py, adaptive_apex/testing/paper_rate.py, adaptive_apex/testing/window_restart.py, scripts/t1_paper_run.py in a standing loop's reach
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 8 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 8 collected, 8 passed (sealed, read-only, snapshot ae5153089e47, 15.6 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

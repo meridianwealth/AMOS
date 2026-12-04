@@ -66,6 +66,7 @@ from adaptive_apex.research.forward_feedback import F28Profile
 from adaptive_apex.research.held_book import latest_declared_scores
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 from adaptive_apex.governance.locked_append import open_append
+from adaptive_apex.testing.leg_keys import belongs, is_leg  # F16 / CL-1058
 
 SOURCE = "tester.T1"
 KIND = "REAL"
@@ -189,7 +190,10 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
             if scores.get(sid, (None, ""))[0] is None:
                 report["declared_absences_excluded"] += 1
             continue
-        trades = [t for t in trade_rows if t.get("strategy_id") == sid
+        # F16 / CL-1058: a multi-leg strategy's fills are written under its
+        # leg keys (`t1_paper_run._step(strategy_id=key)`), so they are its own.
+        trades = [t for t in trade_rows
+                  if belongs(str(t.get("strategy_id", "")), sid)
                   and str(t.get("decided_on", "")) <= end]
         cost, delay, n_fills = _cost_and_delay(trades)
         # F02 (2026-10-12, CL-65 decision 3, addendum 665): T-R7's cost
@@ -224,10 +228,19 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
                     cost = cost + excess
                     restated_basis += (f"; + {excess:.4f}bps mean partial-order "
                                        "flat excess (F102, CL-348)")
-        eq = [r["equity"] for r in state_rows
-              if (r.get("strategy_id") == sid
-                  or str(r.get("strategy_id", "")).startswith(sid + "|"))
-              and str(r.get("last_date", "")) <= end]
+        # F16 / CL-1058: rows are the strategy's by the one leg grammar
+        # (`leg_keys`); this matched `sid|` only, never the written `sid::inst`.
+        # A multi-leg strategy's drawdown is read on R-CL-26's combined path
+        # (`forward_exposure.bar_path`), never an interleave of raw leg
+        # equities; a bare-keyed strategy's rows are read exactly as before.
+        own = [r for r in state_rows
+               if belongs(str(r.get("strategy_id", "")), sid)
+               and str(r.get("last_date", "")) <= end]
+        if any(is_leg(str(r.get("strategy_id", ""))) for r in own):
+            from adaptive_apex.testing.forward_exposure import bar_path
+            eq = [e for _, e in bar_path(own, sid)]
+        else:
+            eq = [r["equity"] for r in own]
         dd = max_drawdown(eq)
         out.append({
             "telemetry_id": tid, "kind": KIND, "date": end,

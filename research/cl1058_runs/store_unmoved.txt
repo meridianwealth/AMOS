@@ -1,0 +1,7 @@
+measured 2026-12-04 on the live stores (read-only)
+distinct keys: state 49 telemetry 49 registry ids 49
+keys carrying '::' 0 carrying '|' 0
+pairs compared (key x strategy id): 2401
+membership verdicts that differ old vs new: 0
+instrument-from-key readings that differ: 0
+strategy-of-key readings that differ: 0
