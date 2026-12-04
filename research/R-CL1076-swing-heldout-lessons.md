@@ -4,7 +4,9 @@
 
 **The row's own four steps** (vault `05-build/open-items.md`, CL-1076): (1) split held-out returns into gross and cost and add max drawdown; (2) contrast the strongest and weakest held-out strategies by family, regime, turnover and exit style, as hypotheses only (the windows are spent); (3) pre-registered candidate designs (held-out ranking, family-level judging, asymmetric exits, conviction or volatility sizing, regime gating) judged only on replays nobody has seen. Nothing is built or traded until it reads.
 
-**Four-step: step 1 of 4**
+~~Four-step: step 1 of 4~~ (the note has since reached step 2)
+
+**Four-step: step 2 of 4**
 
 ## 0. Frame
 
@@ -77,3 +79,43 @@ Turnover drives cost: across the ADMISSIBLE windows, trades a year and cost drag
 - **H-X (exposure).** The equity rules lose to buy-and-hold mainly by being out of the market (21%). *Break:* an exposure increase is not timing; a rule that is long more often earns more of the drift and more of the falls, which R-CL695-3 measured as the same share. Raising exposure is a beta choice, not an edge, and a sizing choice already ruled on in form (R-CL695-1).
 - **H-C (crypto cost).** At ~220 bps round trip nothing in crypto survives. *Break:* the gross is negative too, so a cheaper venue alone would not make these rules positive (median gross -24%).
 - **H-S (selection).** Ranking on held-out evidence would have picked seasonality, stoch_rsi, rsi2_trend first. *Break:* that ranking is read off these very windows; it is the reused holdout itself and can only be tested on replays appended after a pre-registration.
+
+## 2. Step 2: sources, graded, one per lever with its contrary source
+
+Read by a research leg on 2026-12-04. Depth is stated per source: **ABSTRACT** means the publisher's or RePEc's abstract was read verbatim; **SECONDARY** means a search excerpt or third-party summary. No full text was read (the PDFs fetched did not decode and SSRN refused), so every figure carries only its abstract's conditions. The house notes already on record were read first: `research/R-CL04-regime-sizing-multipliers.md`, `research/R-F174-swing-overlay-sizing.md` (Cederburg at primary depth, p.97), `research/R-F175-reversion-exits.md`, `research/R-F01-selection-overfit.md`.
+
+| Grade | Source | Depth | Finding (verbatim where quoted) | Scope, and what it does not cover | Lever |
+|---|---|---|---|---|---|
+| A | Sullivan, Timmermann & White (1999), J. Finance 54(5):1647-91 | ABSTRACT | "evaluate simple technical trading rules while quantifying the data-snooping bias and fully adjusting for its effect" | DJIA daily, 100 years; costs not stated in the abstract | 1 |
+| A | Bajgrowicz & Scaillet (2012), JFE 106(3):473-91 | ABSTRACT | an investor "would never have been able to select ex ante the future best-performing rules"; "the performance is completely offset by the introduction of low transaction costs" | DJIA daily 1897-2011; "low" costs, far below ours | 1, 2, 6 (contrary) |
+| A | Chordia, Goyal & Saretto (2020), RFS 33(5):2134-79 | ABSTRACT | t thresholds "at 3.8 and 3.4"; false rejections "about 45%" ignoring multiple testing | equity cross-section, not timing rules | 1 |
+| A | Jensen, Kelly & Pedersen (2023), J. Finance 78(5):2465-2518 | ABSTRACT | most factors "work out-of-sample"; evidence "strengthened (not weakened) by the large number of observed factors"; clustered "into 13 themes" | equity factors, long/short; the dissent on haircut size, and the support for pooling by theme | 1 (contrary), 2 |
+| B | Bailey & Lopez de Prado (2014), JPM 40(5):94-107 (authors sell quant advisory and books) | SECONDARY | DSR "corrects for two leading sources of performance inflation" | a method; no evidence that ranking by it improves held-out results | 1 |
+| A | Neely, Rapach, Tu & Zhou (2014), Mgmt Sci 60(7):1772-91 | ABSTRACT | technical indicators "display statistically and economically significant in-sample and out-of-sample predictive power" | US equity premium, monthly, combination forecasts; not net-of-cost trading | 2 |
+| A | Zakamulin (2014), J. Asset Mgmt 15(4):261-78 | ABSTRACT | "the performance of market timing strategies is highly overstated, to say the least" | US index, MA and TSMOM long/flat, realistic costs | 2, 5, 6 (contrary) |
+| A | Kaminski & Lo (2014), J. Fin. Markets 18:234-54 | ABSTRACT | "certain stop-loss policies can increase expected return while substantially reducing volatility" (at longer sampling frequencies) | applied to buy-and-hold; stops help only with positive serial correlation (SECONDARY for that condition) | 3 |
+| A | Lo & Remorov (2017), J. Fin. Markets 34:1-15 | SECONDARY | "tight stop-loss strategies tend to underperform the buy-and-hold policy ... due to excessive trading costs" | US stocks daily, after costs | 3 (contrary) |
+| C | Han, Zhou & Zhu, "Taming Momentum Crashes" (working paper, via CXO Advisory, which sells a research subscription) | SECONDARY | gross, not net; worst month -49.8% to -17.4% at a 15% stop | long/short cross-sectional momentum, gross of cost | 3 (not leaned on) |
+| D | `research/R-F175-reversion-exits.md` line 47, our own measurement | own | on our reversion rules, exits lowered Sharpe; mean trade -0.10 to -0.16 pp | our population | 3 (contrary) |
+| A | Moreira & Muir (2017), J. Finance 72(4):1611-44 | ABSTRACT | managed portfolios "produce large alphas, substantially increase factor Sharpe ratios" | equity factors and FX carry, monthly, ex-post constant | 4 |
+| A | Barroso & Santa-Clara (2015), JFE 116(1):111-20 | ABSTRACT | managing risk "virtually eliminates crashes and nearly doubles the Sharpe ratio" | long/short stock momentum | 4 |
+| B | Harvey et al. (2018), JPM 45(1):14-33 (Man Group page; Man sells vol-targeted funds) | SECONDARY | improves Sharpe for equities and credit; "negligible" for bonds, FX, commodities; fewer extreme returns everywhere | 60+ assets; turnover and cost not stated | 4 |
+| A | Cederburg, O'Doherty, Wang & Yan (2020), JFE 138(1):95-117 | ABSTRACT | "do not systematically outperform their corresponding unmanaged portfolios"; real-time versions earn "lower ... Sharpe ratios" | 103 US equity strategies, real time | 4 (contrary) |
+| A | Barroso & Detzel (2021), JFE 140(3):744-67 | ABSTRACT | after costs, factors other than the market "generally produces zero abnormal returns and significantly reduces Sharpe ratios"; the market's version "robust to transaction costs" but superior "only ... when sentiment is high" | US equity factors; the survivor is the long market, the case nearest ours | 4 (contrary) |
+| A | Moskowitz, Ooi & Pedersen (2012), JFE 104(2):228-50 | ABSTRACT | time-series momentum "for each of the 58 liquid instruments" | diversified futures, long/short | 5 |
+| A | Huang, Li, Wang & Zhou (2020), JFE 135(3):774-94 | ABSTRACT | "asset-by-asset time series regressions reveal little evidence of TSM, both in- and out-of-sample" | same universe; directly the single-instrument case | 5 (contrary) |
+| A | Marmi, Pacati, Reno & Risso (2013), IJCEE 3(1/2):91-101 | ABSTRACT | on Faber's SMA filter: "We reject this conclusion, showing that a lot of caution should be used" | bootstrap re-test | 5 (contrary) |
+| B | Faber (2007) (Cambria sells ETFs and funds) | not read | 10-month SMA long/flat | not read; listed for the record only | 5 |
+| A | Liu & Tsyvinski (2021), RFS 34(6):2689-2727 | ABSTRACT | "there is a strong time-series momentum effect" | BTC, ETH, XRP; predictability, not net-of-cost rules | 5 |
+| A | Hudson & Urquhart (2021), Ann. Oper. Res. 297(1):191-220 | ABSTRACT | "there is no predictability for Bitcoin in the out-of-sample period, although predictability remains in other cryptocurrency markets" | ~15,000 rules, five coins | 5 (contrary for BTC) |
+| A | Grobys, Ahmed & Sapkota (2020), FRL 32:101396 | ABSTRACT | excluding Bitcoin, a 20-day MA "generates an excess return of 8.76% p.a." | 11 coins, 2016-2018 only; costs not stated | 5 |
+| A | Novy-Marx & Velikov (2016), RFS 29(1):104-47 | ABSTRACT | "Introducing a buy/hold spread, with more stringent requirements for establishing positions than for maintaining them, is the most effective cost mitigation technique" | monthly equity anomalies, not daily single-instrument rules | 6 |
+| A | Hsu, Taylor & Wang (2016), J. Int. Econ. 102:188-208 | ABSTRACT | "substantial predictability and excess profitability in both developed and emerging currencies" | FX, 45 years, data-snooping controlled; FX costs far below crypto taker | 6 (contrary) |
+
+### 2.1 What step 2 changes
+
+- **No lever has A-grade evidence that it turns a long/flat single-instrument technical rule profitable after costs, out of sample.** Each lever's supporting A source is on a different object (diversified, long/short, monthly, gross, or index-level). Each has an A contrary source on the object nearest ours (Bajgrowicz & Scaillet; Zakamulin; Huang et al.; Cederburg et al.; Barroso & Detzel; Lo & Remorov).
+- **The best-supported lever is cost mitigation by a buy/hold band** (Novy-Marx & Velikov, A): a stricter rule to enter than to stay. It is measured on monthly equity anomalies, so on our daily rules it is E, worth pre-registering.
+- **Vol scaling: the one A survivor after costs is the broad long market** (Barroso & Detzel), which is the case nearest a long/flat single instrument; but "only when sentiment is high", and Cederburg finds no systematic real-time gain. It is E, and its turnover must be charged at our registry costs.
+- **Exits: A theory and our own D measurement agree against stops on reversion rules** (negative serial correlation). Exits are E only for the trend families, if at all.
+- **Selection-corrected ranking and family pooling** are E: no source measures them on our object, and our 2x development-to-held-out decay is the test bed.
