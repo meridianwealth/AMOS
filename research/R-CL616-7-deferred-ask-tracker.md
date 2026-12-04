@@ -228,3 +228,36 @@ waiting at the end of the replay.
 
 **Not tested by this gate, stated:** the key route (`D<n>`) and the reminder's effect on the coordinator, since
 neither existed in the history; both are the build's unit tests and A5's one-week review.
+
+## 6. Step 4: results (registered at c84db7b9; gate 4af9dde8)
+
+Run 2026-12-04 at 4af9dde8, each run's JSON in `research/rcl616_7_tracker/gate/` (stdout redirected).
+
+| Run | K1 | K2 | K3 | K4 | K5 | K6 | Verdict | Predicted |
+|---|---|---|---|---|---|---|---|---|
+| clean | pass | pass | pass | pass | **FAIL** | pass | RED, exit 1 | GREEN |
+| `--plant-session-state` | FAIL | FAIL | pass | pass | pass | pass | RED | RED on K1 |
+| `--plant-lifo` | pass | FAIL | pass | pass | FAIL | pass | RED | RED on K2 |
+| `--plant-loose-match` | pass | pass | **pass** | pass | FAIL | pass | RED, but GREEN on its named K3 | RED on K3 |
+| `--plant-no-pass` | pass | pass | pass | FAIL | FAIL | pass | RED | RED on K4 |
+
+Clean totals: 171 deferred, 346 reminders over 694 messages from him, 3 clears (all `match`), 127 passes, 41
+items still waiting at the end.
+
+**Against the registered reading: the clean run is RED, so the recommendation is WITHDRAWN and step 3 is redone.**
+And one plant (`--plant-loose-match`) is GREEN on its named criterion: the gate could not reject a loose matcher
+on K3. Reported, not repaired in place (R3); the redo carries a new pre-registration and a new gate.
+
+**Why K5 failed, read from the run's own rows.** Rule 4 cleared only the HEAD of the queue. In the replay the
+queue carried a backlog: at Q088's asking reply the head was D46 while Q088's own item was D112; at Q173's the head
+was D128 against D167. The item WAS asked and could not clear, because it was not first. Q030 (head D12, its own)
+cleared by `match`.
+
+**Why the loose-match plant could not fail K3, from the same rows.** The jumped items (Q091, Q100, Q141) were not
+the head at their jumping replies either, so no matcher, loose or strict, was ever applied to them there. K3 was
+blind for the same reason K5 failed.
+
+**Where the backlog came from.** The replay blocks every TRUE row, but the history's coordinator was never blocked,
+so it re-sent the same pair (the 101 pairs were 30 episodes, step 1): each re-send deferred the same ask again.
+Under the real switch the record starts empty and a block stops a re-send, so the backlog is smaller; it is not
+zero (any ask never returned to stays), and a rule that only clears the head fails wherever one does.
