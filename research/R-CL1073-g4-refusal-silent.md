@@ -7,6 +7,8 @@ are recorded here. CL-974 and CL-1038, the cluster's other rows, are FIXED in th
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 Two asks, one note, each with its own options and recommendation:
 - **R-CL1073-1**: at what tier, and keyed on what, a failed or refused backup is TOLD.
 - **R-CL1073-2**: whether G4 may skip a hit whose value is a registered estate identifier. This re-opens CL-727's
@@ -81,3 +83,31 @@ public cluster key, so this is a false positive of a correct rule, CL-727's clas
 | G-B | G-A, plus skip an assignment hit whose value fullmatches `cluster_numbers.CLUSTER_KEY` AND is a key in the cluster table | Skips 1 of 6: be4a4175e9 only. The 3 real hits are not cluster-shaped (they carry lowercase, `+`, `/`, `=`). STAMP_KEY is not a registered key, so it still needs its entry. Break: a value that IS a registered key but is a secret would pass. A cluster key is written in `tools/fold_clusters.py` in the clear by construction, so such a value is already published in tracked code. Break 2: whose table? Reading HEAD's table admits a key registered after the commit; the key is public either way. |
 | G-C | An entropy floor (skip below H bits/char) | ALONE_KEY 3.75 sits ABOVE STAMP_KEY 3.50 and is near the test plant's 4.75; any floor that passes ALONE_KEY passes a low-entropy passphrase of upper-case words joined by `-` (same character classes as STAMP_KEY). This is CL-727's rejected option 3. |
 | G-D | A shape rule: skip all-uppercase-with-hyphens values | The same break as G-C: an upper-case passphrase has this shape. Option 3 again. |
+
+## 2. Step 2 — the sources at each break, graded
+
+Every quote below was checked verbatim against the raw full text fetched into this session's scratchpad (2026-12-04
+~17:40Z): the arXiv HTML, the SRE book page, the detect-secrets README, and the NDSS PDF read with pypdf. A research
+leg found the sources; its quotes came through a summariser and were re-checked, not carried.
+
+| # | Source | Read | Grade | Quote (verbatim) | Bears on |
+|---|---|---|---|---|---|
+| S1 | Basak, Cox, Reaves, Williams, "A Comparative Study of Software Secrets Reporting by Secret Detection Tools", ESEM 2023, arXiv:2307.00714 (https://arxiv.org/html/2307.00714v1) | full text | A (peer-reviewed; no replication found) | *"false positives are due to employing generic regular expressions and ineffective entropy calculation. In contrast, false negatives are due to faulty regular expressions, skipping specific file types, and insufficient rulesets."* and *"Though the core Shannon entropy algorithm is correct, differentiating secrets from false positives is not always effective."* | G4's rule is a generic regex: false positives are its expected cost (G-A, G-B). Entropy does not cure them (against G-C). |
+| S2 | Meli, McNiece, Reaves, "How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories", NDSS 2019 (https://ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_04B-3_Meli_paper.pdf) | full text (pypdf) | A | *"Naively using tools from prior work, such as scanning for high entropy strings or writing regular expressions matching known secret formats, may result in high numbers of false positives as strings detected by these methods are not guaranteed to be secret."* Its Words Filter: *"a random string should not contain linguistic sequences of characters"*. | Supports filtering, but its filters assume a RANDOM secret (API keys). A words or shape filter rejects a passphrase of English words: the recall break of G-C and G-D. |
+| S3 | Yelp, detect-secrets README (https://github.com/Yelp/detect-secrets) | full text | B (Yelp sells no scanner; the maintainer describing its own open-source tool) | Keyword Detector: *"This ignores the secret value, and searches for variable names that are often associated with assigning secrets"*; caveat: *"This is not meant to be a sure-fire solution to prevent secrets from entering the codebase."*; the per-line allowlist `# pragma: allowlist secret`. | **Argues the other way on entropy:** a keyword rule deliberately does NOT read the value, because low-entropy passwords are secrets too; G-C and G-D re-introduce exactly that blind spot. The baseline/allowlist is the industry form of G-A. |
+| S4 | Google, *Site Reliability Engineering*, "Monitoring Distributed Systems" (https://sre.google/sre-book/monitoring-distributed-systems/) | full text | B (Google sells cloud services) | *"Every page should be actionable."* *"If a page merely merits a robotic response, it shouldn't be a page."* | A refused push needs a human act (an acknowledgement under its ruling, or a fix): actionable, so it is told (against T0). |
+| S5 | the same chapter | full text | B (as S4) | **Argues the other way:** *"When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts, sometimes even ignoring a \"real\" page"* | Against T3 (one page a night) and against P0 for a non-money condition (T1). |
+
+**Not used.** Saha et al., COMSNETS 2020 (only title and a second-hand figure reached); Amvrosiadis and Bhadkamkar,
+USENIX ATC 2016 (abstract only); ISA-18.2 and EEMUA 191 (not obtainable). No source measures an exact-match
+exemption against a project's own registry (G-B): **E**, worth testing on our own history, which step 4 does.
+
+**At each break.**
+- T0: S4 says an actionable condition is paged; the record shows 20 RED grades and 0 sends.
+- T1, T3: S5, fatigue; the outbox already carries about 16 P1 keys a day.
+- T4's break (one page read past): S5 again; the reply is the key, not the tier: one page per episode, a NEW page
+  when the refusal names a new commit or path.
+- G-C, G-D: S1 and S2 (entropy and shape do not separate secrets from non-secrets) and S3 (a keyword rule must not
+  read the value, or low-entropy passwords escape).
+- G-B: no source; S3's allowlist is the nearest form, and it is per-finding, like G-A. G-B's argument is ours: an
+  exact match on an id the estate itself publishes in tracked code cannot hide a secret that is not already public.
