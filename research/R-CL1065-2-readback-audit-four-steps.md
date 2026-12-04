@@ -5,7 +5,7 @@ successor to `research/R-CL1065-holdout-wear-four-steps.md` (R-CL1065-1), whose 
 open: the read-back audit of re-entry and fade, and a successor per-period wear reading. Research first; no
 claim held.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -149,3 +149,63 @@ order, and none is counted here.
 taken one output in its history, which Dwork's Theorem 9 reads as near-zero leakage today, but the output range
 it COULD take is every subset of 15 arms, and Lo & MacKinlay is the finance case where such aggregate choices
 on shared data did harm. Nothing found measures O2's effect at our n; that is an experiment (E), not a source.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What a function-level census adds to step 1
+
+Read with `ast` over every top-level definition in `adaptive_apex/research/*.py`, `adaptive_apex/prospecting/*.py`
+and `scripts/loop_background.py` that names a held-out term (`FINAL PASS`, `final_pass`, `g1_state`, a
+`"holdout"` key, `bg_passes`, `bg_failures`): 56 definitions in 28 files. Four readers step 1's table did not
+name, each classified in its own docstring: `fit_arms.ArmScore` (CL-45's measurement on one reserved holdout,
+not imported by the loop), `forward_edge_check` (the forward edge lab, *"is a passed strategy's edge still
+there on FRESH data?"*), `sufficiency_attribution` (*"WHY the sample-sufficiency door failed"*, a record) and
+`performance_profile.record` (*"RECORDED, never SELECTS"*). None chooses a rule. The modules that DO choose a
+rule (`screen_core`, `shape_prior`, `parameter_plateau`, `pilot_test`) name no held-out term today. So step 1's
+finding holds at function level: no G1 path.
+
+### 3.2 The refined options
+
+- **R-1 (recommended, build PROVISIONAL): the read-back census as a standing guard.** A module
+  `adaptive_apex/research/readback_census.py` holding (a) the search terms and scope above, (b) every current
+  reader declared by (file, definition) with its role from table 1.1 (ALLOCATION, ADVERSARIAL, COUNTED_RETRY,
+  FORWARD, RECORD, WRITER, STEERS_AWAY, JUDGE), and (c) the rule-choosing modules, where any held-out read is
+  FORBIDDEN. `check(sources)` returns the undeclared readers, the forbidden ones, and declarations that no
+  longer read (stale). A test pins the tree clean. It is the reverse of the valve `spawn_priors` already has
+  (`tests/test_overlay_adoption_2026_09_03.py::test_the_judge_has_no_access_to_stamps`, the judge may not read
+  the spawner's stamps); this one says the rule-chooser may not read the judge's answers. **What it does that
+  no check requires:** it makes every NEW read-back a declared, reviewed act with a role, so a G2 path is
+  visible when added and a G1 path is refused, instead of found by an audit months later.
+- **R-2 (recommended, record only): finds per distinct instrument beside the allocator's finds.** In
+  `hunt_allocation.fold_arms`, each arm also records how many distinct instruments its finds rest on
+  (`equity@1d` 16 on 9, `forex@1d` 7 on 3 today). It feeds no index, no focus and no budget; changing the yield
+  the index uses would be a new number in a decision path and is not proposed.
+- **R-3, the per-ARM pooled wear reading (O2): an experiment, not built.** No source measures it at our n
+  (step 2), and the one live path has taken one output in its history. It is owed when either event that makes
+  G2 live beyond that one output happens: the allocator's focus moves, or the family prior's reading turns
+  ADOPTED and starts ordering families. R-1's census names both paths, so the event is visible.
+- **O1 (per-period reading) dropped**: no G1 path to read for (sections 1.1, 3.1), and under-powered where it
+  was tested (R-CL1065-1 section 7).
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout:** R-1 is the mechanism that keeps reuse non-adaptive; R-2 reads existing rows only.
+- **Hindsight labels:** none; roles are read from each reader's code at the commit it is pinned on.
+- **Small N per cell:** not a statistic. R-3, the one statistical reading, is deferred for exactly this reason.
+- **Uncounted trials:** neither adds a trial.
+- **Cost differences:** none.
+- **A settled ruling it re-opens:** none. R-A's yield definition (addendum 289) is untouched by R-2; R-CL-30's
+  valve is mirrored, not changed; R-d stays with Hussain.
+- **An existing module it duplicates:** `capability_inventory --check` for 'readback', 'one-way valve',
+  'holdout reader', 'held-out read' finds only `spawn_priors` (R-CL-30), the opposite direction. R-1 extends
+  that pattern rather than duplicating it. **Its limit, stated:** a census by search terms cannot see a
+  held-out answer read under another name or through a derived store; and inside `run_cell_pipeline`, which
+  both screens and judges, it cannot tell the screen's lines from the judge's, so that definition is declared
+  JUDGE and its screen relies on `dated[:dev_n]`, read at step 1.
+
+### 3.4 The recommendation
+
+**R-1 and R-2, built PROVISIONAL; R-3 recorded as the owed experiment with its two triggers.** Step 4
+pre-registers R-1's gate: a held-out read planted in a rule-choosing module must be FORBIDDEN, the same plant
+reading a development-side field must be silent (the twin), an undeclared reader planted elsewhere must be
+named, and the tree as it stands must read clean.
