@@ -119866,3 +119866,54 @@ RULINGS: none taken. Three provisionals go to Hussain through amos-assistant, ea
 FILES. `research/R-F268-live-order-path-four-steps.md` (new, with its `.verify.json`); `research/measure_f268_exit_options.py` (new); `scripts/mc_f268_live_order_path.py` (new); `scripts/mc_f268_record_run.py` (new); `artifacts/mc_f268_live_order_path_2026-12-04.txt` (new); `adaptive_apex/runtime/exit_plan.py` (new); `adaptive_apex/runtime/operator_flatten.py` (new); `adaptive_apex/scenarios/decline_staleness.py` (dated note and two surface entries); `tests/test_f268_live_order_path.py` (new, 21); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: R-CL809-1 enabling and wiring wait on his ruling — `RULING CL-809`; R-F23-1 switch of condition (d) to the sequence width waits on his ruling — `RULING CL-809`; R-CL809-3 enabling and an operator command wait on his ruling — `RULING CL-809`; CL-809 (b) the cash ledger leg, (d) classify_outage's caller and a neutral probe, (e) IBKR's resting-order echo, none built — `CL-809`
+
+## Addendum 1623 — F118 / CL-932 BUILT PROVISIONAL (R-CL932-1): the nightly smoke test's bound is a hang guard that ENDS what it bounds, read from the per-test deadline less a measured cleanup allowance (140 s), and a red names the step the nightly was in; the 1,105 s speed budget is retired, and the speed claim goes to F275 (session A7, worktree wt-A7, 2026-12-04)
+
+**Route (R4).** Steps 1 and 5 answered it, our own stores.
+- `data/governance/test_durations.jsonl` (live, read-only; evidence@d901d6325c05:data/governance/test_durations.jsonl) holds **82 post-fix rows** (commit contains 27ace47f). Of those, **18 whole-test runs were over 1,105 s and 2 were timeouts** (1,335 s, 1,308 s); day medians rose from 580 s (11-20) to 1,158 s (12-03). `research/measure_cl932_step3_postfix.py`, output at 05c166c0.
+- A stamped run of the nightly in an estate copy at 05c166c0 (`research/R-CL932-stamped-run-2026-12-04.txt`): copy 182.6 s, clone 22.9 s, **nightly 930.7 s**. The longest steps were 8 (221 s, about 2x R-CL909's profile), 6j (179 s) and 6t-c (94 s). Steps added since the fix take 113 s.
+- 27ace47f's code cannot read today's stores (*"SuiteRecord.__init__() got an unexpected keyword argument 'carried_from'"*), so code growth and store growth are not split.
+- Step 6za (4,153 s of the 12-04 LIVE nightly, re-verifying every closed assignment) is not this test's grower.
+- The 203 s red (dd7350f1, one 12-worker run, four reds together) does not reproduce at HEAD. Its cause is UNREAD: the store keeps no failure text (R4 (b)).
+
+**Gap (R3).** The bound was a speed budget (3x one solo run) that the nightly outgrew. And as written, `subprocess.run(capture_output=True, timeout=)`, it did not end a child that held its pipe. That is `release_gates._default_runner`'s measured three-day hang of 2026-10-20, reproduced by the gate's H1. A red also carried no reading of where the time went.
+
+**Four steps.** `research/R-CL932-nightly-smoke-budget-options.md`:
+- step 1 ec60c7ed, returned to at 3 and at e6a52c83;
+- step 2 cf2ed603;
+- step 3 579d8b7f, recommendation O5';
+- pre-registration 158137c0; gate ALONE d0f7bc5a (`scripts/mc_r_cl932_1_hang_guard.py`);
+- results 9e624e73, **PASS**. `tools/ask_readiness.py` reads READY.
+
+Results:
+- **H1:** the as-built call had NOT returned at 80 s (the hazard, reproduced).
+- **H2:** `guarded_run` cut at 21.6 s, with both PIDs dead.
+- **H3:** the cut names the open step.
+- **H4:** the twin reads rc 0.
+- **C1:** cleanups took 69.9, 58.6 and 59.3 s, so **CLEANUP_S = 140 s** (derived from data, 2x the worst; the factor 2 is a priori, Berndt's cap). The bound today is 3,600 − 205 − 140 = **3,255 s**.
+- **R1:** 0 of 82 post-fix rows over it.
+
+**Built.**
+- 97dd9d79, `adaptive_apex/governance/test_deadline.py`:
+  - `remaining_s` reads the bound from the deadline in force. It is DEADLINE_S where the deadline is disabled, so a plain run is bounded too.
+  - `guarded_run` writes output to a FILE, starts a new process group and calls `release_gates.kill_tree` at the bound.
+  - `nightly_reading` gives a cut run's open step, as a floor, from its own `nightly_phases` stamps.
+- 52dd5f38, `tests/test_health_nightly_smoke.py`:
+  - the nightly runs through `guarded_run` inside `remaining_s(used, CLEANUP_S)`;
+  - a red message names the step;
+  - `NIGHTLY_BUDGET_S = 1105` is struck with its dated note.
+
+**What it does that the check does not require:** it ends the whole tree on every path. It moves with the per-test deadline instead of being re-measured. A red names where the hours went.
+
+**Tests.** `tests/test_cl932_guarded_run.py` (new): 3 plants and 2 twins. All 5 were RED on 579d8b7f: `test_deadline` had none of the three functions, and the smoke test held `capture_output=True`. After the build: 5 collected, 5 passed. Focused (with `-p amos_test_deadline`): 18 collected, 18 passed: `test_health_nightly_smoke` (1,237 s whole test, under the new bound), `test_cl932_guarded_run`, `test_cl860_release_suite_deadline`, `test_cl877_sealed_suite_deadline`, `test_close_test_deadline`, `test_health_nightly_attributes_resolve`. fix_blast: RUNNING at landing (`scripts/fix_blast.py --base d0f7bc5a --run-on 2026-12-04`); nothing waits on it (addendum 1615 item 1).
+
+**Learn (step 23).** CL-597 set a budget on one run without the four steps, and CL-909 cured the slow check without asking whether the bound could end a hang. The skipped step was 14 (break-test before adopting): the bound's own mechanism was never planted.
+
+RULINGS: R-CL932-1 PROVISIONAL, self-resolved under Hussain's standing rule of 2026-12-01 (ledger 0766b79b) and BUILT. The ask: retire the 1,105 s budget's form for this test, and bound the nightly by the per-test deadline less CLEANUP_S = 140 s, through `guarded_run`. Its break-test is the gate d0f7bc5a, PASS at 9e624e73. It goes to amos-assistant with the note. Addendum 984's 3x rule governs `release_gates.GATE_BUDGETS_S` (step 2), so it is neither applied nor re-opened.
+
+LEFTOVERS:
+- a slowed nightly below about 3,000 s is no longer caught by this test; the speed claim is the per-step budget's — `PEER — F275-NIGHTLY-STEP-BUDGET (drafted, held by amos-assistant)`
+- the live nightly's step 6za took 4,153 s of 5,131 s on 2026-12-04, re-verifying every closed assignment with its tests, and it grows with each close — `LIMIT — measured, outside CL-932, for amos-assistant to route`
+- the 203 s red of 2026-12-04 (dd7350f1) has no failure text on any store — `LIMIT — unread, not reproduced at HEAD`
+
+FILES. `adaptive_apex/governance/test_deadline.py` (`remaining_s`, `guarded_run`, `_stamp`, `nightly_reading`; 97dd9d79), `tests/test_health_nightly_smoke.py` and `tests/test_cl932_guarded_run.py` (new) (52dd5f38), `scripts/mc_r_cl932_1_hang_guard.py` (d0f7bc5a), `research/R-CL932-nightly-smoke-budget-options.md`, `research/R-CL932-stamped-run-2026-12-04.txt`, `research/R-CL932-1-gate-result-2026-12-04.txt`. `MILESTONE_LEDGER.md` (this addendum).
