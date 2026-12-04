@@ -3,7 +3,6 @@
 Session A2, worktree wt-A2, 2026-12-04. The route is `research/R-CL1007-negated-self-resolved.md`. This note runs
 the four steps for the ruling it asks.
 
-**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -144,3 +143,36 @@ full sentence is kept only if it survives outside the quotes.
 
 ADD-612 is reported as is and not scored (step 1: another cause). One run, no re-runs, no amendments. On any
 miss, D' is not built.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_r_cl1007_1_cue_and_dispositions.py` (a3a063e8), committed alone after the
+pre-registration (c6cbfdb1). It was compiled, never run, before commit. Run once, with the output kept verbatim
+in `research/f35_runs/mc_r_cl1007_1_run.txt`: **RED, on C4 alone.**
+
+On the live ledger: T 178 items, B 184, D' 181.
+
+| criterion | result |
+|---|---|
+| C1 | True: nothing queued today is lost under D' |
+| C2 | True: 766, 945 and 1515 are disposed by name; ADD-1636 and ADD-1636.s2 are queued. ADD-1562 is NOT on the sitting, so ADD-664 stays QUEUED, as pre-registered (its carry note is not written) |
+| C3 | True: B re-queues all three answered raises (the R2 break) |
+| C5 | True: "not self-resolved" reads OWED under the new cue and PROVISIONAL today |
+| **C4** | **False: the plant read SILENT, not PROVISIONAL** |
+
+**Why C4 failed:** the fixture sentence I wrote is not a raise in the reader's grammar (`_AFFIRM` finds no raise
+in it), so it reads SILENT under either cue. It tests nothing about quotations. **The plant was malformed. The cue
+is not refuted.** By the pre-registration, D' is NOT built. Nothing was re-run or amended.
+
+**A second defect in this note, recorded:** the pre-registration's pattern lost its two `\b` word boundaries to a
+shell escape and reads `b(?:not...)b`. The gate implements the word-bounded form that section 4 states.
+
+**What a run 2 needs** (a new pre-registration): a C4 plant that the reader reads as a raise, copied from a real
+provisional RULINGS sentence of the ledger with his quoted words inserted, and checked to read PROVISIONAL under
+today's cue before the run.
+
+**Recommendation stands: D'.** The four criteria that tested it held on the live record. ADD-612 is in none of the
+arms: another cause, not this row's.
+
+**Agreement:** step 1's measurement and the run agree on the cue (six restored, nothing lost) and on B's R2 break.
+They DISAGREE with nothing yet on quotations: that leg was never measured, because the plant was malformed.
