@@ -89,3 +89,36 @@ rephrased NEXTs (Q018, Q035) and all three rephrased re-asks of the first (Q009,
   would duplicate, or bend).**
 
 **Four-step: step 1 of 4**
+
+## 3. Step 2: graded sources, at each break
+
+One research-leg run, 2026-12-04, on one question: is a deferred intention resumed without a cue, what cue works,
+does a hard block beat a reminder, and (against) do repeated reminders wear out. **Depth is stated per row.** Most
+publishers refused the fetch, so only one source was read in full. Per the readiness rule, a source read at
+abstract depth is NOT USED: no figure or decision below rests on it, and it is listed so a later reader knows it
+was looked for.
+
+| Grade | Depth | Source | Quote | Bears on |
+|---|---|---|---|---|
+| A (peer-reviewed; observational, one cohort) | FULL text | Ancker, Edwards, Nosal, Hauser, Mauer, Kaushal, "Effects of workload, work complexity, and repeated alerts on alert fatigue in a clinical decision support system", BMC Med Inform Decis Mak 17:36 (2017), Europe PMC PMC5387195 | *"Likelihood of reminder acceptance dropped by 30% for each additional reminder received per encounter,"*; *"if the first instance was overridden, the chance of subsequent instances being overridden was 87.9%."*; and, the other way, *"no evidence… of desensitization over time for a newly deployed alert"* | **ARGUES THE OTHER WAY** against O2 as a reminder repeated at every message: the same reminder repeated within one encounter loses force, and once passed over it is passed over again. Scope: 112 clinicians on one EHR; the authors say *"we developed novel metrics because no validated metrics existed"*. |
+| A (theory) | abstract-only, NOT USED | Altmann & Trafton, "Memory for goals: an activation-based model", Cognitive Science 26 (2002) | *"the priming constraint, which makes predictions about the role of cues in retrieving pending goals."* | Framing only (a pending goal is retrieved by a cue). No figure taken. |
+| A (framing) | abstract-only, NOT USED | Dodhia & Dismukes, "Interruptions create prospective memory tasks", Appl. Cogn. Psychol. 23 (2009) | *"Interruptions often abruptly divert attention, which may prevent adequate encoding of an intention"* | Framing only: a deferred ask is a prospective-memory task. No figure taken. |
+| A (one peer-reviewed study) | abstract-only, NOT USED | DeLine & Parnin, "Evaluating Cues for Resuming Interrupted Programming Tasks", CHI 2010 | *"developers using either cue completed their tasks with twice the success rate"* | An item-specific automatic cue against self-made notes. Not used: abstract depth. |
+| A (RCT, one trial) | abstract-only, NOT USED | Strom et al., "Unintended effects of a CPOE nearly hard-stop alert", Arch Intern Med 170(17) (2010) | *"this intervention precipitated clinically important treatment delays in 4 patients"* | A hard stop's unintended cost. Not used: abstract depth; the control arm was not verified. |
+| A | abstract-only, NOT USED | Vance et al., "Tuning Out Security Warnings", MIS Quarterly 42(2) (2018) | *"users' warning adherence substantially decreased over the three weeks."* | Habituation to a repeated identical warning. Not used: abstract depth. |
+| E | none | Guynn, McDaniel & Einstein 1998, "Prospective memory: when reminders fail"; Trafton et al. 2003; QUD-stack dialogue work | NOT USED: snippet or metadata only | None. No source measuring harm from a rigid queue order when the person redirects was found. |
+
+**What the sources settle, and what they do not.**
+* **Settled on the one full-text source, against O2 as first sketched:** a reminder repeated over and over loses
+  force, and a reminder passed over once is likely passed over again (Ancker, 87.9%). So a reminder that never
+  clears is the wrong shape. Step 3 bounds it.
+* **The transfer is partial.** Here the reminder lands on the model, not a person; the model does not tire. What
+  carries over is the second finding: a cue already passed over predicts the next pass. A reminder that keeps
+  firing after the coordinator chose otherwise buys little and costs context each message.
+* **Not settled by any source:** a number of reminders before a cue stops working in this setting, or the cost of
+  a rigid order when the person redirects. Our own measure stands in for the second: in 12 of 30 episodes his
+  message carried a question of his own and the coordinator served it first (step 1).
+* **On blocking (O3):** no source read in full compares a block with a reminder. O3 already breaks on our own
+  measure (precision 0.25 against the ruled 0.60).
+
+**Four-step: step 2 of 4**
