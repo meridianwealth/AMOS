@@ -120266,3 +120266,51 @@ FILES. `MILESTONE_LEDGER.md` (this addendum only).
 LEFTOVERS:
 - the register cells for CL-616, CL-695 and CL-809 are written from per-row dated notes after F35's writer fixes land (A2, CL-1066 and CL-968) `LIMIT — record_ruling pairs quotes wrongly on a many-row line until F35 lands`
 - R-F23-1's coefficient research and R-CL809-1's wiring are later work in F268 or its own row `LIMIT — owed by A11`
+
+## Addendum 1631 — F08 / CL-77, R-CL77-1 O2c BUILT PROVISIONAL: the ruled phase-end BHY can now discover at a phase's real m, because each look's own seeded null stream continues past the 999 draws its 5% verdict reads, to a cap sized to the forecast m, and is topped up at phase end from its saved snapshot (session A8, worktree wt-A8; 2026-12-04)
+
+Session A8, worktree wt-A8. Cluster F08-HUNT-BY-SHAPE, row CL-77, component (5): every look's p-value logged and BHY over the vector at phase end. Hussain ruled it on 2026-10-07 (note under addendum 481, "yes"). The claim is PROVISIONAL on the READY note `research/R-CL77-1-phase-end-bhy-reach-four-steps.md`. Its four steps were each committed separately: step 1 608f75da, step 2 114f17f9, step 3 604fe51d, pre-registration a0d6fa32 with the C4 amendment a5079526, and the gate `scripts/mc_cl77_bhy_reach.py`, committed alone at 11353cf7. The results are at fd1e66d8 and the verify record at 3007014e.
+
+**The gap (R3).** A calibrated p cannot fall below 1/(draws+1). BHY's lone-discovery bar at the sweep's real m (about 15,448 looks a quarter, note step 1) is about 3.2e-7, far below 1/1000. So at 999 draws the ruled phase-end control could discover nothing, however strong the edge. Running every look to `draws_needed(m)` (O1) costs about 24 CPU-hours a day. What the estate did in the mechanism's absence: `shape_hunt.plan_phase` sized every look to `draws_needed(m)`, and `run_phase` refused the phase as COMPUTE-BOUND, so the ruled control never ran at the real m. The gate's `--plant-no-continue` reproduced the empty control at m = 100: power 0.000 against the oracle's 0.470.
+
+**Built at fda7206a.**
+- `adaptive_apex/research/screen_core.py`:
+  - `_null_exceeds` is the one null draw. `calibrated_p` and the continuation both take it, so the continued stream's first draws are the calibrated p's draws by construction;
+  - `CONTINUATION_EXCEEDANCES = 10`. R1 basis, primary source cited: Besag & Clifford 1991's sequential p, and Sandve et al. 2011, *"suggest setting h=10 or 20"*, the lower end, which the gate measured valid (C1) and loses no power against the oracle (C3);
+  - `PhaseP`, `statistic_callable` (`run_screen` and `top_up` build the statistic in one place), `continued_p` and `top_up`. `top_up` resumes from the saved `bit_generator.state` and the frame snapshot. It REFUSES a lost snapshot rather than re-read the series, because a re-read is a different test: the vendor restates history (`series/fingerprint.py`; the note's O2b);
+  - `run_screen(phase_cap=)` carries `outcome.phase`. The verdict, `p_value` and the summary's `p=` prefix are unchanged, and the phase p is appended at the END of the summary.
+- `adaptive_apex/research/look_ledger.py`: `CONTINUATION_HEADROOM = 1.5` and `continuation_cap`. R1 basis: chosen a priori, note step 3 (Q3 to Q4 grew 1.77x on the pro-rata projection). The cap decides nothing, because every look still capped at phase end is topped up.
+- `adaptive_apex/research/shape_hunt.py`:
+  - `PhasePlan.cap` and `forecast_m`, and `plan_phase(last_phase_m=, pro_rata_m=)`;
+  - `run_phase(continuation=True)`;
+  - `LookResult.phase_p` and `phase`;
+  - `close_phase` tops capped looks up to `draws_needed(m_final)`. A look it cannot top up enters BHY at its capped p, still counted in m, and is named in the control's notes. It is never dropped.
+- What the mechanism does that the check does not require (R3):
+  - it keeps the per-look 5% verdict bit for bit, so CL-76 and the HELD R-CL22-1 read what they read;
+  - it snapshots only looks that continue (about 2.3% of real looks, note E1);
+  - it refuses a top-up on re-read bytes;
+  - it counts a failed top-up in m instead of dropping it.
+
+**Proof.**
+- `tests/test_cl77_o2c_continuation.py`, the plant and its twin first:
+  - all 10 tests RED on HEAD dea5e320 (the plant `test_red_a_999_draw_phase_cannot_discover_and_the_continuation_does` and the twin `test_green_twin_the_5pct_verdict_reads_the_999_draw_p_bit_for_bit` among them);
+  - then 11 collected, 11 passed, including the IDENTITY against the gate's own `o2c_live` and `top_up` on shared seeds, which the pre-registration requires (`test_identity_with_the_gates_o2c_live_and_top_up`), and the amended C4 claim that a topped-up p equals the look run straight to the final cap;
+  - `tests/test_screen_core.py`, `tests/test_shape_hunt.py` and `tests/test_look_ledger.py` pass unedited.
+- Focused (`tools/suite_time.py focused`, test-select-4): before 174 collected, 174 passed; after 185 collected, 185 passed (+11, the new file). Not a closure set.
+- `scripts/fix_blast.py` was not run for this build. Its own no-op reading (CL-1068's) is still in flight, below.
+
+**Classification.** None of the eight HALT classes applies:
+- no money, no venue order, no universe change and no compliance change;
+- no new number in a live decision path. The two constants feed `shape_hunt`, which no standing loop reaches (benchmark L22.a), and the continuation is opt-in.
+
+**Agreement.** All three legs agree on O2c. The code shows the 999-draw core and the O1 sizing that refuses. The vault shows CL-77 (a) ruled full coverage with BHY at phase end. The research (Besag & Clifford, Sandve, Phipson & Smyth) gives the sequential estimator. They disagree in one place: the planner's `MAX_DRAWS_PER_LOOK` compute bound assumes every look runs the full draws. Under the continuation that is no longer the cost, so it still guards the fixed-draws path only.
+
+RULINGS: R-CL77-1 PROVISIONAL, self-resolved by its four steps (READY on `tools/ask_readiness.py`, gate GREEN on both seeds, all three plants RED), sent to amos-assistant with its recommendation and break-test. One provisional default inside it: the continuation is OPT-IN (`run_phase(continuation=True)`), and the fixed-draws path stays the default until the hunt is wired into a loop and R-CL77-1 is ruled. R-CL22-1 stays HELD (addendum 1609), untouched by this build.
+
+LEFTOVERS:
+* the default path (continuation opt-in vs default) — `RULING CL-77`
+* wiring shape_hunt and look_ledger into the creation sweep so a real phase runs the continuation (benchmark L22.a) — `LIMIT — CL-77's own open work, a change to what spawns with its own before-and-after, not this build's act`
+* the cause of stretch's small-p rate on real closes (21 of 412 looks below about 5e-4, note E1) — `LIMIT — a reading the note measured but did not explain, and by R4 (c) it bounds nothing`
+* BHY's own power at the real m — `LIMIT — the ruled control's own price, measured at m = 100 only by the gate`
+
+FILES. `adaptive_apex/research/screen_core.py`, `adaptive_apex/research/look_ledger.py`, `adaptive_apex/research/shape_hunt.py`, `tests/test_cl77_o2c_continuation.py` (new); this addendum.

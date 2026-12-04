@@ -431,3 +431,11 @@ C4 would have seen here but did not see in the 4-world smoke run that prompted t
 
 **Recommendation stands: O2c, to be built PROVISIONAL.** The build is tested for identity against this gate's
 `o2c_live` and `top_up` on shared seeds, as the pre-registration requires.
+
+## 7. The build, PROVISIONAL (fda7206a, ledger addendum 1631)
+
+*Dated addition, 2026-12-04 (A8), after the results; nothing above changes.* O2c is built in `screen_core.continued_p` / `top_up`, `look_ledger.continuation_cap` and `shape_hunt` (`run_phase(continuation=True)`, `close_phase` top-up), tested for identity against this gate's `o2c_live` and `top_up` on shared seeds.
+
+**Simulation leg:** scripts/mc_cl77_bhy_reach.py
+
+**Agreement:** the three legs agree on O2c: the code (the 999-draw core, and the O1 sizing that refuses as COMPUTE-BOUND), the vault (CL-77 (a), full coverage with BHY at phase end) and the research (Besag & Clifford, Sandve et al., Phipson & Smyth). They disagree on one point: `shape_hunt.MAX_DRAWS_PER_LOOK` assumes every look runs the full draws, which under the continuation is no longer the cost, so it now guards only the fixed-draws path.
