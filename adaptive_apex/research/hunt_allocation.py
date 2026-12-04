@@ -223,6 +223,29 @@ def fold_arms(progress_rows: Sequence[Mapping]) -> Dict[str, dict]:
     return out
 
 
+def find_instruments(progress_rows: Sequence[Mapping]) -> Dict[str, int]:
+    """Per arm, how many DISTINCT instruments its finds rest on: RECORDED beside
+    `finds` on the plan, read by nothing that decides (F217 / CL-1065, R-2 of
+    research/R-CL1065-2-readback-audit-four-steps.md).
+
+    `fold_arms` counts a FINAL PASS row per look, so a cell re-asked on an
+    overlapping held-out period that passes again is a second find. On the live
+    stores of 2026-12-04, equity@1d's 16 finds rest on 9 instruments (AMD.US 7)
+    and forex@1d's 7 on 3. The index keeps R-A's own yield (addendum 289); this
+    only shows how few periods the focus stands on. Rows are filtered exactly
+    as `fold_arms` filters them (charged looks, relooks apart)."""
+    from adaptive_apex.research.cost_relook import is_relook_row
+    seen: Dict[str, set] = {}
+    for r in progress_rows:
+        cell = str(r.get("cell", ""))
+        arm = arm_of_cell_key(cell)
+        if arm is None or "|" not in cell or not is_charged(r) or is_relook_row(r):
+            continue
+        if "FINAL PASS" in str(r.get("outcome", "")):
+            seen.setdefault(arm, set()).add(cell.split("|")[0])
+    return {a: len(s) for a, s in seen.items()}
+
+
 def count_unparsed(progress_rows: Sequence[Mapping]) -> int:
     return sum(1 for r in progress_rows if str(r.get("cell", ""))
                and arm_of_cell_key(str(r.get("cell", ""))) is None)
@@ -503,11 +526,14 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
         cells = water_fill(sh, budget, cap)
     q_rows, q_rep = quota
     ok, why = density_gate
+    # F217 / CL-1065 (R-2): recorded beside `finds`, read by nothing that decides
+    fi = find_instruments(progress_rows)
     arms = {}
     for arm in sorted(fold):
         looks, finds = fold[arm]["looks"], fold[arm]["finds"]
         arms[arm] = {
             "looks": looks, "finds": finds,
+            "find_instruments": fi.get(arm, 0),
             "yield_per_cell": (finds / looks) if looks else None,
             "index": indices[arm].value, "index_basis": indices[arm].basis,
             "capacity_per_day": cap[arm], "share": sh[arm], "cells": cells[arm],
