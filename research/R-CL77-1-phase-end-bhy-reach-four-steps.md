@@ -8,6 +8,8 @@ period's wear is unmeasured) is kept in view; this note changes nothing about th
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## The question
 
 CL-77 (a) was RULED by Hussain on 2026-10-07 (note under ledger addendum 481). Put to him: *"set the budget as
@@ -137,3 +139,53 @@ build.
 **What step 1 leaves standing.** Only O2 keeps the ruling's words, the exact p (no tail model) and a compute
 the machine has. It leaves two things open, both named: the edge-side cost, which is unmeasured until a
 calibrated week exists, and the gap between the cap and the final m.
+
+## 2. Step 2 — graded sources, full text, at each break
+
+*Sources gathered by a research leg on 2026-12-04, then read against step 1 by A8. PDFs could not be rendered in
+this run. "Full text" means an HTML or XML rendering, and locations are section numbers. Every source seen only
+as an abstract is marked abstract-only and NOT USED. Three store notes carry earlier full-text reads, cited
+where they are used: `research/R-CL136-shuffle-plant-bar.md`, `research/R-CL467-1-arm2-bound.md` and
+`research/R-F08-hunt-by-shape.md`.*
+
+| Grade | Source | Read | Quote | Bears on |
+|---|---|---|---|---|
+| A | Benjamini & Yekutieli 2001, *Ann. Statist.* 29(4), Theorem 1.3 | full text, quoted in `look_ledger.py` and R-F08-hunt-by-shape | *"When the Benjamini Hochberg procedure is conducted with q/(Σ_{i=1}^m 1/i) taking the place of q in (1), it always controls the FDR at level less than or equal to m0/m q."* | the ruled control; arbitrary dependence, so no PRDS assumption is needed for valid inputs |
+| A | Phipson & Smyth 2010, *SAGMB* 9(1) | body quoted in R-CL136 | *"the exact Monte Carlo p-value is pu = P(B≤ b) = (b + 1)/(m + 1)"* | O1 and O2's fallback branch; the floor 1/(draws+1) that makes the bar unreachable |
+| A | Gandy 2009, *JASA* 104(488), §1 | introduction read in full (R-CL467-1) | resampling risk is *"the probability that p^ and the true p are on different sides of the threshold"*; *"Monte Carlo tests do not satisfy this law"* | M3's 3 to 4 flips in 300 at the 5% line |
+| B (preprint; the authors sell nothing) | Stoepker & Castro 2024, arXiv 2409.18908v1, §3.3 | full text (HTML) | *"The ensuing p-value is unconditionally valid"*; *"but the methodology comes with no conditional validity guarantees."*; *"Only the estimate at termination should be used."*; *"If p*(x) is small, then the procedure is likely to keep sampling until its maximum M, whereas for large p*(x) values the threshold h is reached earlier."* | O2's validity, and its cost being in the edges |
+| B (preprint; the authors sell nothing) | Fischer, Barry & Ramdas, arXiv 2404.15586v4 (rev. 2025-08-28) | full text (HTML) | §3, Theorem 3.1: a monotone procedure with *"FWER (or FDR) control under arbitrary dependence of the p-values"* keeps that control with their anytime-valid permutation p-values, naming *"the Benjamini-Yekuteli procedure"*. **Against O2**, §2: Besag & Clifford *"only allows to stop at the particular time"* and *"therefore only saves computations under the null hypothesis, but not when the evidence against the null is strong."* | O2's edge-side cost; a candidate refinement for step 3 |
+| A (peer-reviewed, not replicated) | Sandve, Ferkingstad & Nygård 2011, *Bioinformatics* 27(23) | full text (Europe PMC XML) | Besag & Clifford *"suggest setting h=10 or 20"*; **against a low cap**: *"a maximum of 10 000 samples for sequential MC missed all significant results"*; **against per-test stopping**: it *"could introduce a bias toward stopping sampling at estimates lower than the underlying P-value"*; FDR control shown empirically only: *"we are not aware of any setting for which the MCFDR scheme would fail to work as intended"* | h = 10; the cap must be the full `draws_needed`, never a convenience number |
+| A (peer-reviewed, not replicated) | Knijnenburg et al. 2009, *Bioinformatics* 25(12) | full text (Europe PMC) | *"In general, >N permutations are required to reliably estimate a P-value of 1/N."*; **against its own tail fit**: *"If a good fit is never reached, the GPD cannot be used."*, and *"there is a large variance (or large confidence bounds) on the estimator"* | O1's arithmetic; why a tail model is no cheaper honest route (O3's sibling) |
+| B (the authors' own free tool) | Robertson, Liou, Ramdas & Karp, onlineFDR documentation | full text (HTML) | SAFFRON *"controls the FDR for independent p-values, but not in general for positively dependent p-values."*; LORD is *"not guaranteed to control the FDR for positively dependent p-values, even with the default settings"* | O4's online variant |
+| A | Besag & Clifford 1991, *Biometrika* 78(2) | abstract-only, NOT USED | — | the estimator is taken from Stoepker & Castro §3.3, second-hand, and stated as such |
+| A | Gandy & Hahn 2014 (MMCTest), 2016 (framework), 2017 (QuickMMCTest) | abstract-only, NOT USED | — | — |
+| A | Jiang & Salzman 2012, *Biometrika* 99(4) | abstract-only, NOT USED | — | — |
+| A | Fan, Hall & Yao 2007, *JASA* 102 | abstract-only, NOT USED | — | — |
+| A | Javanmard & Montanari 2018; Ramdas et al. 2018 (SAFFRON) | abstract-only, NOT USED | — | — |
+
+**The source that argues the other way** is Fischer, Barry & Ramdas §2: the Besag & Clifford p saves draws on
+nulls only. Sandve et al.'s capped run is the measured case of the same failure, *"missed all significant
+results"*. Neither says O2 is invalid. Both say its saving does not reach the looks that matter, and that a cap
+below the bar silently empties the control.
+
+### What the full texts change against step 1
+
+* **O2's validity is sourced; its cost bound is not.** Stoepker & Castro give unconditional validity for the
+  estimate at termination. Combined with BY's Theorem 1.3 (arbitrary dependence), a vector of valid p-values
+  fed to BHY keeps the ruled FDR level. No source measures the draws spent on block-bootstrap nulls of market
+  returns. Step 1's M3 (about 42 a null look) is the only figure, and it is our own (D).
+* **O2's edge-side cost is confirmed by the source arguing against it**, and is not cured by it. Fischer et al.'s
+  anytime-valid p-values stop early on strong evidence too, but only by reading the procedure's threshold. BHY's
+  threshold depends on the phase's final m and the whole vector, which exist only at phase end. That route needs
+  every look's draw stream to be resumable at phase end, and step 3 must break that before leaning on it.
+* **The cap is not a tuning knob.** Sandve et al.'s 10,000 cap lost every discovery. A cap below
+  `draws_needed(m_final)` reproduces addendum 627's empty control. Step 1's second O2 break (cap fixed before m is
+  known) is therefore the one that decides whether O2 works at all.
+* **O3 is not rescued.** Knijnenburg et al.'s own words put a GPD tail at p near 1e-7 outside what a valid p
+  can claim. The one paper on normal calibration across many tests (Fan, Hall & Yao) was abstract-only and is
+  not used. Step 1's finding stands: the analytic tail's error at the bar is unmeasured, and R4 (c) forbids
+  reading that as small.
+* **O4's online form breaks on dependence.** SAFFRON and LORD are not guaranteed under positive dependence, and
+  the store already simulated LORD on CL-697's worlds and found it dominated (`research/R-CL697-sample-size-and-basket.md`).
+  `trend` and `stretch` on one instrument are not even PRDS (look_ledger's docstring). O4 stays broken.
