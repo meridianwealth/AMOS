@@ -1,0 +1,252 @@
+{
+ "version": 1,
+ "note": "research/R-CL995-1-misshaped-at-pin.md",
+ "claims": [
+  {
+   "key": "013eaeceeea0500f",
+   "claim": "Run once, output kept verbatim in research/f35_runs/mc_r_cl995_1_run.txt: RED, on G1 alone.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "Output RED; only G1 False",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "0c57f2a014590945",
+   "claim": "M1 builds its names from _fault_rows, which never yields the misshaped rows, so it cannot name CL-76.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rulings.py",
+   "why": "_fault_rows yields only width rows; misshaped are not yielded",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "0e81c39f56791a8c",
+   "claim": "a reader that both names a row and queues it under its own id loses nothing (scored as today when named but also queued: listed, and the asked check passes either way);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Break-test reasoning stated only in the note",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "20498e11febb670c",
+   "claim": "a row malformed by the gate's split but well-formed to the reader is scored as today, since (2) fails;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Break-test reasoning stated only in the note",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "24915233d724a36a",
+   "claim": "Recommendation stands as A' in principle, with the oracle replaced.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Recommendation text exists only in the note",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "46eaa837183d9c9f",
+   "claim": "(2) refuses the excusal, so LS1:CL-76 scores HIDDEN.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "M2 A' LS1 hidden CL-76",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5639573fb90c7d51",
+   "claim": "The recorded side-check did NOT show as expected: naive A under M1 still hides LS1:CL-76 (n 3).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "M1 A LS1 n=3 hidden CL-76",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "72acbde9ba96253b",
+   "claim": "It is built PROVISIONAL under the standing rule (a ruling never parks a build), with overturn = revert the gate commit.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Classification text only in note; A' never built",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "7524181c900174a1",
+   "claim": "The gate reads GREEN.",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "Run output ends RED, not GREEN",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "774bd66718203d17",
+   "claim": "The 8 existing plants stay RED on their own legs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Gate does not re-score the eight existing plants",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "82e5daf1e4c0ec17",
+   "claim": "(1) refuses the excusal for every well-formed row, so L1 and both label sets read hidden.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "M1 A' hides rows on LS1 and LS2",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "8523988b39999701",
+   "claim": "The gate is scripts/mc_r_cl995_1_misshape_excusal.py (da93b901), committed alone after the pre-registration (72fb9cda).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:da93b901",
+   "why": "Gate script exists; commit follows pre-reg 72fb9cda",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "8906355953d6cef4",
+   "claim": "Its misshape is a BARE | with no surrounding spaces, which only the register's own parser (id_registry._cells, 14 cells) splits.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Bare pipe and 14 cells only asserted in note",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "a46058545b26643a",
+   "claim": "Until a run 2 is GREEN, C (an accepted_reds entry for the LS1:CL-76 clause) is the honest interim. Both are for Hussain to rule (R-CL995-1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Interim recommendation text only in the note",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "a5c87c1c76bbaf59",
+   "claim": "LS1 scores 89 rows, with hidden 0.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Expectation only; 89/0 seen under A, A' gave 92",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "a872900e95e66bc8",
+   "claim": "CL-995 stays OPEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1636 routes CL-995 awaiting ruling, not closed",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "b3bee111505f4e80",
+   "claim": "the gate's OWN reading finds the pinned line misshaped: ln.split(\" | \") does not give the header's 10 cells.",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "A' lists nothing; gate split does not find CL-76 misshaped",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "b50dc566978cbf40",
+   "claim": "Expected on the shipped reader: LS1 lists CL-15, CL-76 and CL-77 as MISSHAPED-AT-PIN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl995_1_misshape_excusal.py",
+   "why": "G1 encodes expected listed CL-15, CL-76, CL-77",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "ba5cee9ff3e8b7fc",
+   "claim": "Two new plants, each must read RED:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl995_1_misshape_excusal.py",
+   "why": "M1 and M2 mutants exist and G2/G3 test them",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "cf0519f65abd8d6a",
+   "claim": "G1 False. The shipped reader under A' still hides LS1:CL-76, and nothing is listed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "A' LS1 hidden CL-76, listed empty",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d0bf1fa101801670",
+   "claim": "G3 True. M2 (misshape_silently) under A' hides LS1:CL-76.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "M2 A' LS1 hidden CL-76; G3 True",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d314618836d388fb",
+   "claim": "G4 True. S reproduces today's RED: LS1 hidden exactly [CL-76].",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "SHIPPED S LS1 hidden exactly CL-76",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d361b956e20fd315",
+   "claim": "By the pre-registration, A' is NOT built. Nothing was re-run or amended.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fc785e70",
+   "why": "Commit message: A' not built; RED, run kept",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "ed67640867a32ce8",
+   "claim": "The listing is printed with DRIFTED and UNLABELLED (CL-460's form, Weyuker's stated partial oracle).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL995-1-misshaped-at-pin.md",
+   "why": "Gate script prints no DRIFTED/UNLABELLED; only note says so",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524"
+  },
+  {
+   "key": "fc772d855248629c",
+   "claim": "The pre-registered independent oracle, the gate's own ln.split(\" | \"), reads CL-76's pinned line as 10 cells.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl995_1_run.txt",
+   "why": "A' lists nothing, so gate split sees CL-76 well-formed",
+   "run": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "override": "the checker read VERIFIED on a note-only source"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ded15dbd-2fa4-4826-851a-de416c051524",
+   "cost_usd": 0.3206441,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  }
+ ]
+}
