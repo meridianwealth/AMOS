@@ -627,3 +627,18 @@ blob 4f1e57a1. Run on 2026-12-04, seeds 20261204, 20261205 and 739954: exit 1, *
 output byte-identical to §6 and §8**. The results of record are §6.1-§6.4 unchanged, and so is
 the `**Agreement:**` line. **E3 sequenced and H3 stand. R-F23-1's Z2 is overturned, and the
 recommendation falls to Z3, held for the ruling.**
+
+## 10. Step 4a, amended pre-registration (3): the test's own gate named
+
+**Why this exists.** §7 pinned the gate under test but named no gate of the test's own. The
+wrapper (§9) was committed before any pre-registration named it, so the order cannot be read as
+true from §7 and §9. That is my form error again. §8 and §9 stand as evidence, and the run of
+record is re-taken after this section.
+
+* **The gate under test**, unchanged: scripts/mc_f268_live_order_path.py at blob 4f1e57a1.
+* **The test's own gate** is the wrapper, scripts/mc_f268_record_run.py. It is re-committed
+  ALONE after this section, its docstring citing this section, and nothing else in it changes.
+  It runs the gate under test only at that gate's pinned blob.
+* **Unchanged:** every arm, criterion, seed and amendment of §4, §5 and §7. Same-day seeds are
+  20261204, 20261205 and 739954. The output is predicted byte-identical to §6, §8 and §9, and any
+  difference is reported.
