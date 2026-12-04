@@ -120004,3 +120004,61 @@ FILES. adaptive_apex/research/readback_census.py, adaptive_apex/research/hunt_al
 
 LEFTOVERS: R-3, a per-arm pooled wear reading, is owed when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and no source measures allocation-level read-back at our n — `CL-1065`
 LEFTOVERS: R-d, the §46.9 cut, is with Hussain as a §51 question, never taken in a build — `LIMIT — §51, Hussain's`
+
+## Addendum 1626 — F268 / CL-809 legs (b) and (d) BUILT: the reconciler's cash leg gets BOTH sides from a fill-based cash ledger that says UNPRICED when it cannot know, and the outage classifier gets its caller and a neutral probe; leg (e) was already built (CL-536); the cash gate's two owners disagree, logged CL-1075, cash still gates nothing (session A11, worktree wt-A11; 2026-12-04)
+
+**Handed** by amos-assistant after the F268 hand-off (addendum 1622): build legs (b), (d), (e), no ruling needed. Their rows read `eng | no` (vault `05-build/open-items.md`: CL-176, CL-175, CL-179). The claim was refused at first because CL-809's three rulings are open. Hussain ran it with `--no-ruling-check`. The skip is honest: none of R-CL809-1, R-F23-1 or R-CL809-3 covers these legs, and nothing here sends an order. The research note is `research/R-F268-legs-b-d-e.md`.
+
+**Leg (e), IBKR's client-id echo (CL-179): ALREADY BUILT, not rebuilt.** Commit 7b9af242 (F135 / CL-536, session A8, 2026-11-11) does it: *"IBKR orders now carry cOID, and find_order_by_client_id reads the executions' order_ref and then the session list"*. CL-179's cell, verified 2026-10-09, is stale. Routed at R4 step 5.
+
+**Leg (b), the cash ledger (CL-176). Gap:** the bot passed neither side of the cash leg, so every reconcile read CASH_UNOBSERVED.
+* **Built:** `adaptive_apex/runtime/cash_ledger.py`, one quote currency.
+  * Seeded from the venue's own cash, but only at a quiet, agreed reconcile: nothing open, pending or in flight.
+  * Each booked fill moves it. The Kraken fee's currency comes from `oflags` `fciq`/`fcib`; IBKR's fee is in price units.
+  * It turns UNPRICED, with the reason, on a fee whose currency is unstated or withheld, on a repair, or on a re-read fill.
+  * It is never re-seeded over a priced figure, so a mismatch persists and the drift meter ages it.
+* `ROUNDING_PER_EVENT = 0.0001` quote units per fill, chosen a priori. Basis: our own two Kraken sells carry cost and fee to 5 places. A 4-place balance is assumed and UNVERIFIED. The figure is on a report path only.
+* `Reconciler.reconcile` takes an optional per-call `cash_tolerance`.
+* `LiveBot` reads `get_cash`, passes both sides, books each journaled fill, and reports cash in the result and the RECONCILE row.
+
+**Leg (d), the outage classifier (CL-175). Gap:** `classify_outage` had no caller and no neutral endpoint.
+* **Built:** `venue_guard.tcp_neutral_probe`, a TCP connect to 1.1.1.1 OR 8.8.8.8 that sends nothing.
+  * The hosts are chosen a priori: two operators. Kraken is fronted by Cloudflare, so 1.1.1.1 alone would share its failure domain.
+  * The timeout is 3 s, under the 5 s poll.
+  * Wired at `run_live_bot` and `run_live_loop`.
+* `LiveBot._classify_outage` runs at the breaker's half-open probe.
+  * It journals the class when the class changes.
+  * After THEIRS it holds `reconciliation_required` until a reconcile agrees. Reason: Kraken *"all orders will be cancelled when the trading engine comes back from downtime"*.
+  * A venue that answers "not online" keeps the breaker open.
+
+**FINDING, logged CL-1075 (vault 6301848c, door lines a432c3f8): the cash gate has two owners and they disagree (R4 (a)).**
+* `account_sync.DISAGREE` contains CASH_MISMATCH.
+* The same module's docstring says *"The gate is this subset"*.
+* My plant `test_plant_a_transfer_at_the_venue_reads_mismatch_and_gates_nothing` went RED on the first build: one 0.01 venue transfer held the bot, exits included, and nothing released it.
+* **Existing behaviour is kept** (G1): cash has never gated. `LiveBot._picture_only` hands `account_sync` the picture without its cash verdict.
+* **No ruling is self-resolved.** Whether cash should ever gate is left on the record. The engineering view, with its break-test, is in the note §11: report-only while a second writer (the T2 station) can trade the account.
+
+**Proof.**
+* Build commit 20bcb62f.
+* Simulation: `research/sim_f268_cash_ledger.py`, GREEN on seeds 268, 809, 20261204 and fresh 741852.
+  * Healthy: 2000/2000 MATCHED.
+  * Zero tolerance: 1990-1997/2000 false alarms.
+  * Every plant alarmed or went UNPRICED, 2000/2000.
+  * The bound's sim is circular on its rounding assumption, as stated.
+* `tests/test_f268_cash_and_outage.py`, 17 tests.
+  * On HEAD 41fa3419 the file is a collection error.
+  * With the new modules copied onto HEAD's bot, 13 of 17 fail.
+* Focused: 358 collected, 358 passed.
+* After the sync: 75 collected, 75 passed (the new file, test_reconciler, test_reconciler_is_wired, test_f23_testing_engine).
+* Door tests: 37 collected, 37 passed.
+
+**Stakes today: none moved.** Measured on the live tree: `data/live/` holds no order journal and no reconciliation store, and `data/live_state.json` is dated 2026-05-01. `run_live_loop` runs `validate_only=True`.
+
+RULINGS: none yet. None is asked by this build. CL-809's three asks (R-CL809-1, R-F23-1, R-CL809-3) stay open, from addendum 1622.
+
+LEFTOVERS:
+* `CL-1075` — account_sync's DISAGREE contradicts its docstring, OPEN in F268, needs no ruling
+* `RULING CL-809` — R-CL809-1, R-F23-1, R-CL809-3 wait on Hussain
+* `LIMIT` — the 4-place balance precision behind ROUNDING_PER_EVENT is unverified; a shared account reads CASH_MISMATCH by design
+
+FILES. `adaptive_apex/runtime/cash_ledger.py` (new), `adaptive_apex/runtime/reconciler.py`, `adaptive_apex/runtime/live_bot.py`, `adaptive_apex/runtime/venue_guard.py`, `adaptive_apex/run_live_bot.py`, `adaptive_apex/run_live_loop.py`, `tests/test_f268_cash_and_outage.py` (new), `research/R-F268-legs-b-d-e.md` (new), `research/sim_f268_cash_ledger.py` (new); door lines `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; this addendum.
