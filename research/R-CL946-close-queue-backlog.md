@@ -2305,6 +2305,34 @@ RULINGS: R-CL946-5 (the batched close, shadow first; touches 937, 990, 1110, 773
 said "yes" to the shadow BUILD only; the ruling is asked with the shadow result. The H1 repair is a new
 pre-registration, not a ruling.
 
+## 37. Repair pre-registration of H1 (CL-1081), committed alone before any scored shadow night (session A9, F257, 2026-12-04)
+
+**Why (CL-1081, logged through the door).** Section 35 counts "the masked-second check RED" as a refutation of a
+bisected culprit (step 7 and H1). That check reads RED at the culprit's next commit whenever the window did not
+revert the culprit, which is the normal case. On the gate (df520e27, seeds 946 and 20261204), every correctly named P1
+culprit read it RED. A clause that fires on right answers cannot reject a wrong one. Section 35's own rule is to repair
+it under a new pre-registration and never in place. **No shadow night has been read** (0 of the floor), so this repair
+sees no trial data.
+
+**What changes. Only this; every other clause of section 35 stands as written.**
+- **H1, repaired.** Of the bisected REDs, the share whose culprit is REFUTED is at most **20%** (the figure and its
+  basis unchanged, section 35). A refutation is one of:
+  - (i) the impact check failing (UNATTRIBUTED);
+  - (ii) a later re-run of the gate at the culprit's parent C^ reading RED (ENV after the fact);
+  - (iii) NEW: the culprit's cluster, once the gate is GREEN again on a later night, had NO commit in the window from
+    that night back to the culprit that touches the gate's closure. A fix came from elsewhere, so the named cluster
+    was not the cause.
+  - Basis for (iii): chosen a priori. A true culprit's cluster is, in the commonest case, the one that repairs it. A
+    repair by another session is evidence against the attribution, though not proof, and it is read only once the
+    gate is GREEN again. A culprit whose gate is still red at the trial's end is not scored on (iii).
+- **The masked-next reading** (step 7) is RECORDED and never a refutation. It reads RED (inconclusive) or GREEN. A GREEN
+  at C's next commit with no revert of C is recorded as a FLAKE signal, counted beside H1, not in it.
+
+**The gate.** `scripts/mc_cl946_batched_close.py` (df520e27) is unchanged. Its plants test the attribution's labels,
+not H1's scoring, and none of them reads the masked clause.
+
+**Uncounted trials.** This is a repair of cycle 6's one scored trial before it starts, not a second trial.
+
 ## Sources
 
 | Grade | Source | Used for |
