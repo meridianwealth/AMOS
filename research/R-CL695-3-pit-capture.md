@@ -18,7 +18,7 @@ An exposure cut with no timing has E[U] = E[D] = its mean exposure, so S = 0. Ti
 
 ## 1. Step 1: each option broken alone, on our stores
 
-### 1.1 What exists (S3), and the stores read first (R4 step 1)
+### 1.1 What exists (S3), and the stores read first (R4's first routing step)
 
 - `adaptive_apex/research/pit_replay.py` (CL-57/58/59, CL-721) is the point-in-time replay. The creation judge runs the SHIPPED paper engine over each judged cell's held-out window in the same act as it reads the holdout. It records one row per look in `data/trials/pit_replays.jsonl`, labelled `ADMISSIBLE` (the window was reserved before the family's first look) or `WINDOW-CONTAMINATED`. The candidate basis is always `pre-registered`; `full-series` is refused.
 - `pit_replay.timing_skill` already reports Masters' signal permutation p on the replayed positions, record-only. Every one of the 244 rows has `timing: null`, so no p has ever been recorded.
