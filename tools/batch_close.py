@@ -149,6 +149,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-runs", action="store_true")
     ap.add_argument("--no-cheap", action="store_true", help="do not run the cheap checks (they read as not run)")
+    ap.add_argument("--nightly", action="store_true",
+                    help="the nightly's launch: defer while a promotion attempt runs; never batch a night twice")
     a = ap.parse_args(argv)
     live = Path(LR.live_root(REPO))
     ns = nights(live)
@@ -157,6 +159,18 @@ def main(argv=None) -> int:
         print(f"no promotion night with a night before it{' on ' + a.on if a.on else ''}")
         return 1
     prev, cur = ns[idx - 1], ns[idx]
+    if a.nightly:
+        from adaptive_apex.governance import promotion as P
+        why = BC.nightly_owed(_jsonl(live / RECORD), night_on=cur["on"], night_commit=cur["commit"],
+                              running_attempt=P.running_attempt(live))
+        if why:
+            print(f"BATCH NOT RUN: {why}")
+            if why.startswith("deferred") and not a.dry_run:
+                LA.append_line(live / RECORD, json.dumps({"event": "deferred", "shadow": True, "on": cur["on"],
+                                                          "commit": cur["commit"], "why": why,
+                                                          "read_on": _dt.date.today().isoformat()},
+                                                         sort_keys=True))
+            return 0
     rows = _jsonl(live / "data/governance/gate_verdicts.jsonl")
     pv, cv = verdicts_at(rows, prev["commit"]), verdicts_at(rows, cur["commit"])
     new, base = BC.new_failures(pv, cv), BC.baseline(pv, cv)

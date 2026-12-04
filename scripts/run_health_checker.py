@@ -878,6 +878,32 @@ def main() -> int:
     from adaptive_apex.health.release_promotion import promotion_receipt, start_daily_attempt
     receipts.append(promotion_receipt(
         run_on, ".", shadow="HC.release.promotion" in in_shadow))
+    # F257 / CL-946 (R-CL946-5 PROVISIONAL, SHADOW; research/R-CL946-close-queue-backlog.md sections 35-37): the
+    # batched close reads the last finished promotion night, DETACHED and BEFORE tonight's attempt starts. It closes
+    # nothing; `tools/batch_close.py --nightly` defers while any attempt runs (it never borrows the promotion's gate
+    # slots) and batches a night at most once. Live tree only; never takes the nightly down.
+    try:
+        from adaptive_apex.governance import live_tree as _LT
+        if _LT.is_live_tree("."):
+            import subprocess as _sp
+            from pathlib import Path as _P
+            from adaptive_apex.health.release_promotion import _DETACHED
+            _blog = _P("data/governance/batch_close_runs") / f"{run_on}.log"
+            _blog.parent.mkdir(parents=True, exist_ok=True)
+            _bfh = open(_blog, "a", encoding="utf-8")
+            _bkw = {"cwd": ".", "stdout": _bfh, "stderr": _sp.STDOUT, "stdin": _sp.DEVNULL,
+                    "env": dict(os.environ, PYTHONIOENCODING="utf-8")}
+            _bargv = [sys.executable, os.path.join("tools", "batch_close.py"), "--nightly"]
+            if os.name == "nt":
+                try:
+                    _sp.Popen(_bargv, creationflags=_DETACHED, **_bkw)
+                except OSError:
+                    _sp.Popen(_bargv, creationflags=_DETACHED & ~0x01000000, **_bkw)
+            else:
+                _sp.Popen(_bargv, start_new_session=True, **_bkw)
+            print(f"BATCH CLOSE SHADOW ({run_on}): launched detached, log {_blog}")
+    except Exception as _exc:                     # never takes the nightly down
+        print(f"BATCH CLOSE SHADOW ({run_on}): not launched — {type(_exc).__name__}: {_exc}")
     try:
         _started, _why = start_daily_attempt(".", ".", run_on=run_on)
         print(f"PROMOTION ATTEMPT ({run_on}): {'STARTED' if _started else 'not started'} — {_why}")

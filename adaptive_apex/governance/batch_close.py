@@ -177,6 +177,20 @@ def verdicts(queued: Sequence[Mapping], findings: Sequence[Finding], *, owned_ba
     return out
 
 
+def nightly_owed(records: Iterable[Mapping], *, night_on: str, night_commit: str,
+                 running_attempt: Optional[Mapping]) -> Optional[str]:
+    """Why the nightly must NOT run the batch now, or None when it is owed. A promotion attempt running means the
+    batch would take the promotion's own gate slots (section 35's harm), so it defers; a night already batched is
+    never batched twice. `records` are `batch_close.jsonl`'s rows."""
+    if running_attempt:
+        return (f"deferred: a promotion attempt is running (pid {running_attempt.get('pid')}, "
+                f"{str(running_attempt.get('commit'))[:12]}); the batch never borrows its gate slots")
+    for r in records:
+        if r.get("event") == "batch" and r.get("on") == night_on and r.get("commit") == night_commit:
+            return f"night {night_on} ({night_commit[:12]}) is already batched"
+    return None
+
+
 def night_record(*, on: str, prev_commit: str, commit: str, window: Sequence[Commit], new: Sequence[str],
                  base: Sequence[str], findings: Sequence[Finding], closes: Sequence[dict],
                  cost_s: float) -> dict:

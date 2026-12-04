@@ -129,6 +129,15 @@ def test_owned_baseline_red_and_cheap_checks_block_only_their_cluster():
     assert len(out[2]["why"]) == 5     # no cheap reading is NOT a pass
 
 
+def test_nightly_defers_while_a_promotion_runs_and_never_batches_a_night_twice():
+    run = {"pid": 54228, "commit": "1eb1feb7" * 5}
+    assert BC.nightly_owed([], night_on="2026-12-05", night_commit="ab" * 20, running_attempt=run).startswith("deferred")
+    done = [{"event": "batch", "on": "2026-12-05", "commit": "ab" * 20}]
+    assert "already batched" in BC.nightly_owed(done, night_on="2026-12-05", night_commit="ab" * 20,
+                                                running_attempt=None)
+    assert BC.nightly_owed(done, night_on="2026-12-06", night_commit="cd" * 20, running_attempt=None) is None
+
+
 def test_cluster_of_takes_the_newest_claim_on_or_before_the_day():
     claims = [{"verb": "claim", "session": "A9", "cluster": "OLD", "on": "2026-12-01"},
               {"verb": "claim", "session": "A9", "cluster": "NEW", "on": "2026-12-04"},
