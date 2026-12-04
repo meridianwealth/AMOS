@@ -120062,3 +120062,35 @@ LEFTOVERS:
 * `LIMIT` — the 4-place balance precision behind ROUNDING_PER_EVENT is unverified; a shared account reads CASH_MISMATCH by design
 
 FILES. `adaptive_apex/runtime/cash_ledger.py` (new), `adaptive_apex/runtime/reconciler.py`, `adaptive_apex/runtime/live_bot.py`, `adaptive_apex/runtime/venue_guard.py`, `adaptive_apex/run_live_bot.py`, `adaptive_apex/run_live_loop.py`, `tests/test_f268_cash_and_outage.py` (new), `research/R-F268-legs-b-d-e.md` (new), `research/sim_f268_cash_ledger.py` (new); door lines `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; this addendum.
+
+## Addendum 1627 — F268 / CL-1075 FIXED: account_sync's gate set now matches its own docstring (CASH_MISMATCH is not a picture disagreement), and the caller-side filter of addendum 1626 is retired, so the rule has one owner (session A11, worktree wt-A11; 2026-12-04)
+
+**Handed** by amos-assistant after it recorded the 1626 hand-off: *"CL-1075 needs no ruling and is open in F268, so it's yours to build in the same cluster"*. The claim was refused because CL-809's three rulings are open. Hussain ran it with `--no-ruling-check`. The skip is honest: CL-1075 is `eng | no`, none of R-CL809-1, R-F23-1 or R-CL809-3 covers it, and nothing here sends an order.
+
+**The gap (R3):** the gate had two owners and they disagreed.
+* `adaptive_apex/runtime/account_sync.py` listed CASH_MISMATCH in `DISAGREE`.
+* The same module's docstring says *"The gate is this subset"* (positions and orders).
+* 1626 made cash observable, so one 0.01 venue transfer would have held the bot, exits included, with no repair to release it. 1626 guarded its one caller instead (`LiveBot._picture_only`), which left the trap for any second caller.
+
+**Built:**
+* `DISAGREE` drops CASH_MISMATCH. The old line is struck in place with a dated note.
+* `LiveBot._picture_only` is removed. `LiveBot` hands `assess` the whole report again.
+* **No behaviour moves.** Cash has never gated:
+  * before 20bcb62f, because it was never observed;
+  * after 20bcb62f, because of the filter;
+  * now, because of the set itself.
+* Not provisional: the docstring states the rule, and the code now says it.
+
+**Proof.** The note is `research/R-F268-legs-b-d-e.md` §12.
+* Plant `test_plant_cl1075_a_cash_mismatch_is_not_a_picture_disagreement`: RED on HEAD 20bcb62f's code, green after.
+* Twin `test_twin_cl1075_a_quantity_mismatch_still_disagrees`: green on both.
+* The bot-level `test_plant_a_transfer_at_the_venue_reads_mismatch_and_gates_nothing` stays green with the filter gone.
+* `tests/test_f268_cash_and_outage.py`: 19 collected, 19 passed.
+* Focused: 333 collected, 333 passed. Build commit 4f408c1f.
+
+RULINGS: none yet. None is asked by this build. CL-809's three asks stay open, from addendum 1622.
+
+LEFTOVERS:
+* `RULING CL-809` — R-CL809-1, R-F23-1, R-CL809-3 wait on Hussain
+
+FILES. `adaptive_apex/runtime/account_sync.py`, `adaptive_apex/runtime/live_bot.py`, `tests/test_f268_cash_and_outage.py`, `research/R-F268-legs-b-d-e.md`; this addendum.
