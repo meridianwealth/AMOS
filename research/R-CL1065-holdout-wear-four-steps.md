@@ -114,7 +114,7 @@ for"). That stands in as the other-way reading.
   - Whether any of them steers a NEW candidate onto the SAME period is step 3's first check.
 - Step 1's (b) rise (2.28% to 7.7%) is therefore read in two ways that step 3 must separate. Under adaptive
   read-back it would be wear; with no read-back it is code age or family mix.
-- The fraction: no source measures one. Two abstract-only sources disagree on a single most-recent cut, each
+- The fraction: no source measures one. Two abstract-only sources (both NOT USED, abstract only) disagree on a single most-recent cut, each
   in its own setting. §46.9's 0.25 stands, and any change remains §51's.
 
 ## 3. Step 3: refined options and the recommendation
