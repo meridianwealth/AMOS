@@ -59,10 +59,12 @@ def holder_path(directory, i: int) -> Path:
     return Path(directory) / f"slot-{i}.holder.json"
 
 
-def _pid_alive(pid) -> Optional[bool]:
+def _pid_alive(pid, written_at: Optional[float] = None) -> Optional[bool]:
+    """CL-1078: promotion's reading, so a holder this session may not open reads HELD, and a pid
+    created after its record was written (a reused pid) reads STALE."""
     try:
         from adaptive_apex.governance import promotion as P
-        return P._pid_alive(int(pid))
+        return P._pid_alive(int(pid), written_at=written_at)
     except Exception:                            # noqa: BLE001 - a reading, never a decision
         return None
 
@@ -85,7 +87,11 @@ def holders(directory, cap: int = 2) -> List[dict]:
         except (OSError, ValueError):
             row["state"] = "UNREADABLE"
         else:
-            alive = _pid_alive(rec.get("pid"))
+            try:
+                written_at = hp.stat().st_mtime
+            except OSError:
+                written_at = None
+            alive = _pid_alive(rec.get("pid"), written_at)
             row.update({k: rec.get(k) for k in ("pid", "label", "since")})
             row["alive"] = alive
             row["state"] = "STALE" if alive is False else "HELD"

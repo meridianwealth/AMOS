@@ -656,24 +656,82 @@ def attempt_path(live) -> Path:
     return Path(live) / ATTEMPT_REL
 
 
-def _pid_alive(pid: int) -> bool:
+#: OpenProcess's two failures that answer the question (Microsoft, System Error Codes): the pid
+#: names no process (87), or it names one this process may not open (5) -- which EXISTS (CL-1078).
+_ERROR_ACCESS_DENIED = 5
+_ERROR_INVALID_PARAMETER = 87
+#: a writer's process is created BEFORE it writes its record; this much clock slack is allowed
+#: (chosen a priori: the 2 s the estate's other create-time readers use, loop_record.process_alive
+#: and daemon_manager._alive)
+_CREATED_SLACK_S = 2.0
+
+
+def _open_state(pid: int):
+    """Windows: ("OPEN", exit_code_or_None, 0), ("NONE", None, err) when the pid names no process,
+    or ("REFUSED", None, err) when it names one this process may not open, or another failure."""
+    import ctypes
+    import ctypes.wintypes as W
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.restype = W.HANDLE
+    h = k.OpenProcess(0x1000, False, int(pid))             # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        err = ctypes.get_last_error()
+        return ("NONE" if err == _ERROR_INVALID_PARAMETER else "REFUSED"), None, err
+    try:
+        code = W.DWORD()
+        ok = k.GetExitCodeProcess(h, ctypes.byref(code))
+        return "OPEN", (int(code.value) if ok else None), 0
+    finally:
+        k.CloseHandle(h)
+
+
+def _created_at(pid: int) -> Optional[float]:
+    """The process's creation time (epoch s), or None when it cannot be read. psutil reads it
+    for a process that refuses OpenProcess too (from the system's process list)."""
+    try:
+        import psutil
+        return float(psutil.Process(int(pid)).create_time())
+    except Exception:                                      # noqa: BLE001 - None is "not read"
+        return None
+
+
+def _pid_alive(pid: int, *, written_at: Optional[float] = None) -> bool:
+    """Is the process `pid` running -- and, given `written_at` (when its record was written, epoch
+    s), is it the record's writer? F118 / CL-1078: a process this session may not OPEN (another
+    user's, an elevated S4U task's, CL-1049) EXISTS; only "no such process" reads as gone. A
+    failure that cannot be told apart reads as running: every caller treats "dead" as licence to
+    reap, record LOST or replace, and "running" only as wait. A pid alive now but created after
+    `written_at` is a REUSED pid (LWN 794707), not the writer, and reads as gone; without
+    `written_at`, or when the creation time cannot be read, a reused pid still reads as running."""
     if not pid or pid <= 0:
         return False
     if os.name == "nt":
-        import ctypes
-        k = ctypes.windll.kernel32
-        h = k.OpenProcess(0x1000, False, int(pid))         # PROCESS_QUERY_LIMITED_INFORMATION
-        if not h:
+        state, code, _err = _open_state(int(pid))
+        if state == "NONE":
             return False
-        code = ctypes.c_ulong()
-        ok = k.GetExitCodeProcess(h, ctypes.byref(code))
-        k.CloseHandle(h)
-        return bool(ok) and code.value == 259               # STILL_ACTIVE
+        if state == "OPEN" and code is not None and code != 259:     # STILL_ACTIVE
+            return False
+    else:
+        try:
+            os.kill(int(pid), 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            pass                                           # EPERM: it exists, it is not ours
+        except OSError:
+            return False
+    if written_at is not None:
+        ct = _created_at(int(pid))
+        if ct is not None and ct > float(written_at) + _CREATED_SLACK_S:
+            return False
+    return True
+
+
+def _written_at(p: Path) -> Optional[float]:
     try:
-        os.kill(pid, 0)
-        return True
+        return p.stat().st_mtime
     except OSError:
-        return False
+        return None
 
 
 def running_attempt(live) -> Optional[dict]:
@@ -683,7 +741,7 @@ def running_attempt(live) -> Optional[dict]:
         doc = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    return doc if _pid_alive(int(doc.get("pid") or 0)) else None
+    return doc if _pid_alive(int(doc.get("pid") or 0), written_at=_written_at(p)) else None
 
 
 RUNS_DIR = os.path.join("data", "governance", "promotion_runs")
@@ -693,13 +751,14 @@ def lost_attempt(live) -> Optional[dict]:
     """F119 / CL-953: the marker of an attempt that was KILLED, or None. `attempt_lock` removes its
     marker on every ending a process sees (a pass, a failure, an exception), so a marker whose pid is
     dead was left by an ending it never saw: a restart, a kill. Read-only. The pid test is the one
-    `running_attempt` uses, with its limit: a reused pid reads as running (LWN 794707)."""
+    `running_attempt` uses, with its limit: a reused pid reads as running (LWN 794707).
+    CL-1078: unless its creation time is read and is after the marker was written."""
     p = attempt_path(live)
     try:
         doc = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    if not isinstance(doc, dict) or _pid_alive(int(doc.get("pid") or 0)):
+    if not isinstance(doc, dict) or _pid_alive(int(doc.get("pid") or 0), written_at=_written_at(p)):
         return None
     out = dict(doc)
     try:
