@@ -6,7 +6,9 @@
 
 ~~Four-step: step 1 of 4~~ (the note has since reached step 2)
 
-**Four-step: step 2 of 4**
+~~Four-step: step 2 of 4~~ (the note has since reached step 3)
+
+**Four-step: step 3 of 4**
 
 ## 0. Frame
 
@@ -119,3 +121,55 @@ Read by a research leg on 2026-12-04. Depth is stated per source: **ABSTRACT** m
 - **Vol scaling: the one A survivor after costs is the broad long market** (Barroso & Detzel), which is the case nearest a long/flat single instrument; but "only when sentiment is high", and Cederburg finds no systematic real-time gain. It is E, and its turnover must be charged at our registry costs.
 - **Exits: A theory and our own D measurement agree against stops on reversion rules** (negative serial correlation). Exits are E only for the trend families, if at all.
 - **Selection-corrected ranking and family pooling** are E: no source measures them on our object, and our 2x development-to-held-out decay is the test bed.
+
+## 3. Step 3: the options refined, reconciled, broken, and the recommendation
+
+### 3.1 Reconciliation: code, vault and research
+
+- **The code (what runs).** The creation loop already has four of the row's five levers in some form:
+  - a **toll gate**: a cell is spawned only if its measured capture per trip on the TRAINING span is at least `min_capture_toll_multiple` x the registry round trip (`scripts/loop_background.py:5392`; `config/hunt_config.yaml:62`, `1.0`, *"chosen a priori at 1.0, the arithmetic floor"*);
+  - a **turnover cap** that is switched off (`max_trips_per_year: null`, *"the toll gate below already prices frequency honestly"*);
+  - **family-level judging**: the judge judges the station, the averaged position over the family's pre-registered grid (F12, addendum 814; `testing/averaged_position.py`);
+  - a **buy-and-hold benchmark** in KC1 (`kc1_ratio`, `kc1_benchmark_met` on every judged row);
+  - `research/deflated_sharpe.py` exists and is not used to rank.
+- **The vault (what was ruled).** R-CL695-1: no core-plus-overlay (no partial exit). R-L02-2: a replay is never forward evidence for sizing. CL-1076: research only, nothing built until it reads.
+- **The research (section 2).** No lever has A evidence for our object; the best-supported cost lever is a stricter entry than stay (Novy-Marx & Velikov); selection decays in-sample winners (Bajgrowicz & Scaillet; Sullivan, Timmermann & White).
+
+**Where they disagree, and why.** The toll gate's 1.0 is an **assumption the store has since overturned**: it is read on the span the rule was selected on, where rules read about twice their held-out figure (R-CL695-3: development S +0.0132 against held-out +0.0065). Measured now on the 107 reproduced ADMISSIBLE windows (derived from data, step 1's output): held-out GROSS capture per completed round trip against the charged round trip has a **median ratio of 0.96**: crypto -0.34 (median capture -74 bps against 220 bps; 0 of 15 at 1x), equity 1.62 (22.5 bps against 14 bps; 52 of 92 at 1x, 38 at 2x). A floor of 1.0 on an inflated span lands the held-out median exactly at break-even, which is what the net median (-0.3%) shows. The turnover cap's comment (*"the toll gate ... already prices frequency honestly"*) rests on the same assumption.
+
+### 3.2 The options, each against its break
+
+| Option | Kept as | Why |
+|---|---|---|
+| K1 **buy/hold band**: enter on a stricter signal than the one that keeps a position, plus a minimum hold, on the SAME judged rules | **pre-register (E)** | Aims at G1 where it bites: turnover and cost drag rank-correlate +0.62; macd and hull_ma lose 19-24 pts to cost. Best-supported cost lever (Novy-Marx & Velikov, A, on another object). Full position in or out, so it is not R-CL695-1's overlay. Break: it cannot fix crypto's negative gross, and a band can delay entries that carried the edge; the paired test measures both. |
+| K2 **selection-aware ranking**: rank on the deflated Sharpe (existing module) rather than the raw development Sharpe | **pre-register (E)** | Aims at G2's selection half. Break: Bajgrowicz & Scaillet (A) found correction does not make rules persist; so the test is whether the rank PREDICTS held-out net better, not whether it makes anything profitable. |
+| K3 **toll multiple read against selection decay** | **a finding for Hussain, and a pre-registered measurement** | The 1.0 floor on an inflated span is the measured mechanism of break-even held-out results (3.1). Changing the multiple is a NEW NUMBER in a decision path (FIX_DRILL step 6): Hussain's, not built here. What can be pre-registered is the measurement that would size it: on unseen replays, held-out capture over development capture per round trip. |
+| K4 family-level judging | **dropped: exists** | The station is the family's averaged grid (F12). Extending it is not shown to help by any source (Bajgrowicz & Scaillet's rule portfolio still failed after cost). |
+| K5 asymmetric exits (stops, targets) | **dropped** | A theory (Kaminski & Lo; Lo & Remorov) and our own D (`R-F175-reversion-exits.md`: exits lowered Sharpe on our reversion rules) agree against stops where serial correlation is negative; the two trend families with more than three windows hold 16 between them (hull_ma 7, macd 9), too few to pre-register a family-specific claim. |
+| K6 volatility or conviction sizing | **dropped** | A contrary on the nearest object (Cederburg et al.; Barroso & Detzel after cost). Sizing evidence must be forward (R-L02-2), so a replay could not support it anyway, and a conviction-scaled partial position is close to the form R-CL695-1 declined. |
+| K7 regime gating / raising exposure | **dropped** | Step 1's H-X: the equity rules trail buy-and-hold by being out of the market; raising exposure buys the drift, which is beta, not an edge (R-CL695-3: equal shares of rises and falls). Huang et al. (A) find little single-asset time-series momentum. |
+| K8 crypto cost | **a finding, no option** | 0 of 31 crypto windows positive after cost; the gross is negative too (step 1). Nothing to build: the honest statement is that daily crypto swing rules at ~220 bps round trip are uneconomic on this evidence. |
+
+### 3.3 Recommendation
+
+1. **Tell Hussain the answer to his question plainly, as the step-1 decomposition reads it** (amos-assistant's to route): the swing book loses for two different reasons. Crypto rules lose before cost and cost makes it worse; equity rules are cheap and mostly positive but are mostly exposure cuts that trail buy-and-hold. And the loop's own toll gate admits cells at break-even on the span that flatters them by about 2x, so the held-out median lands at break-even.
+2. **Pre-register K1 and K2 together** (step 4), each paired on the SAME unseen ADMISSIBLE windows as its unchanged twin, judged once, at registry cost on the shipped engine; and **pre-register K3's measurement** (development against held-out capture per trip) on the same windows.
+3. **Put K3's number to Hussain only after its measurement reads** (a new number in the decision path; S10). Nothing is built, traded or re-ruled here.
+
+### 3.4 What the mechanism does that the check does not require (R3)
+
+CL-1076's check is "can the record say whether cost or the signal loses the money". The step-1 decomposition answers it once. What the recommendation adds: it names the **mechanism in the code** (the toll floor read on the selection span) that produces break-even held-out results, and it pre-registers the two changes and the one measurement with the best support, on windows nobody has seen, against their own unchanged twins. The replay ledger's lack of gross, cost and drawdown columns is a record gap that the measurement script works around; recording them per row is `pit_replay.record_replay`'s change and is listed as a LEFTOVER for F199's owner, not built here (research only).
+
+### 3.5 Seven-item break of the recommendation (FIX_DRILL step 14)
+
+| Item | Reading |
+|---|---|
+| Reused holdout | The 130 ADMISSIBLE windows are spent. K1, K2 and K3 are judged only on replays whose `replay_on` is after the step-4 pre-registration commit's date and whose `look_number` is 1. Nothing in step 1 or 2 selected them except as hypotheses. |
+| Hindsight labels | ADMISSIBLE is `pit_replay`'s label written at replay time; not chosen here. |
+| Small N per cell | Per family the cells are 2-18 windows: no per-family claim is pre-registered. K1 and K2 are pooled and paired; step 4 fixes N from simulated power. |
+| Uncounted trials | Counted: the decomposition, the per-family contrast (10 families read), the capture ratio, the 8 options. The confirmatory tests are three, named in step 4, with one family-wise correction. |
+| Cost differences | Every arm runs on the shipped engine at the judge's charged round trip; the twin and the variant pay the same cost per trip, so K1's gain, if any, is turnover, not a cheaper fill. |
+| A settled ruling it re-opens | None. K1 trades full position (not R-CL695-1's overlay); K6 is dropped partly for that reason; nothing reads a replay as sizing evidence (R-L02-2). K3's number is put to Hussain, not changed. |
+| An existing module it duplicates | K2 uses `research/deflated_sharpe.py`; K4 is dropped because stations exist; the measurement reuses `pit_replay.replay_window` and `judged_positions`. A band (K1) has no module: `capability_inventory --check hysteresis` finds only scheduler and telemetry uses, `no_trade` nothing. |
+
+**Prediction, declared before step 4** (chosen a priori from section 2's contrary weight and step 1's +0.62): K1 raises median paired net on the high-turnover half of windows and leaves the low-turnover half unchanged, about 0.6 probability; K2's rank predicts held-out net no better than the raw development Sharpe, about 0.6; K3 reads held-out capture at about half of development capture, about 0.7.
