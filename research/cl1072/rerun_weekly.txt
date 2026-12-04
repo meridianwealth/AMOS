@@ -1,0 +1,17 @@
+tip 429fb57e355b: 117 snapshots, 2026-10-12 .. 2026-12-04; plant weekly; seeds [1072, 20261204, 3413877612] (fresh 3413877612)
+{"seed": 1072, "k": 1, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2, "I3_pruned_share": 0.0, "T-A_median_lag": 0}
+{"seed": 1072, "k": 2, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2.0, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+{"seed": 1072, "k": 3, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2.0, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+{"seed": 1072, "k": 5, "uploads": 5, "I1_misses": 0, "I2_median_lag": 3, "I3_pruned_share": 0.0, "T-A_median_lag": 0}
+{"seed": 1072, "k": 7, "uploads": 4, "I1_misses": 0, "I2_median_lag": 2.0, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+{"seed": 20261204, "k": 1, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2, "I3_pruned_share": 0.0, "T-A_median_lag": 0}
+{"seed": 20261204, "k": 2, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2, "I3_pruned_share": 0.0, "T-A_median_lag": 0}
+{"seed": 20261204, "k": 3, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2.0, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+{"seed": 20261204, "k": 5, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2.5, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+{"seed": 20261204, "k": 7, "uploads": 3, "I1_misses": 0, "I2_median_lag": 3, "I3_pruned_share": 0.0, "T-A_median_lag": 0}
+{"seed": 3413877612, "k": 1, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2, "I3_pruned_share": 0.0, "T-A_median_lag": 0}
+{"seed": 3413877612, "k": 2, "uploads": 7, "I1_misses": 0, "I2_median_lag": 2.5, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+{"seed": 3413877612, "k": 3, "uploads": 5, "I1_misses": 0, "I2_median_lag": 3.0, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+{"seed": 3413877612, "k": 5, "uploads": 7, "I1_misses": 0, "I2_median_lag": 3, "I3_pruned_share": 0.0, "T-A_median_lag": 0}
+{"seed": 3413877612, "k": 7, "uploads": 2, "I1_misses": 0, "I2_median_lag": 2.5, "I3_pruned_share": 0.0, "T-A_median_lag": 0.0}
+I1 HELD on this run

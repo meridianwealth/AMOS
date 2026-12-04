@@ -353,3 +353,16 @@ test with its gate pinned. The run under it is the run of record.
 - **What the run of section 5 tells this one:** that run is known, so this re-run cannot be blind to its
   result. What it can still show is that the verdict holds on a FRESH seed. A fresh-seed failure of I1 in the
   unplanted run is a FAIL, whatever section 5 read.
+
+## 8. Step 4 — results of record, against the pre-registration of section 7 (bef34b77), gate 41d79e70
+
+Every run's whole output was committed under `research/cl1072/rerun_*.txt`. All were run once, at the pinned
+tip 429fb57e.
+
+| Run | Fresh seed | Result |
+|---|---|---|
+| unplanted | 2799991089 | **I1 held in all 15 seed×k cells.** Max I3 pruned share 0.667 |
+| `--plant previous` | 16577739 | **I1 failed in 11 of 15 cells,** at k in {2, 3, 5, 7} |
+| `--plant weekly` | 3413877612 | **T-C's median lag exceeded T-A's in every cell** |
+
+**Verdict: PASS, on the fresh seeds as on section 5's.** R-CL1072-1 stands PROVISIONAL as step 3 recommends.
