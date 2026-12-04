@@ -198,3 +198,53 @@ judged passes against ~74 expected from noise. Raise R-d (the cut itself) to Hus
 this note as its evidence, never in this build. Step 4 pre-registers the gate: a planted WORN period
 (candidates steered by earlier held-out answers) must read worn, and a FRESH twin (the same number of
 non-adaptive uses) must read fresh.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1065_holdout_wear.py` exists)
+
+The gate this governs is `scripts/mc_cl1065_holdout_wear.py`. It is committed alone after this, and is not
+edited before the results. Everything below is fixed now.
+
+### 4.1 What is under test
+
+R-b's wear reading on ONE held-out period: flag WORN when the observed held-out passes over U uses exceed
+the one-sided 99% binomial upper bound at the no-wear pass rate p0. The test is whether it tells adaptive
+reuse from non-adaptive reuse.
+
+### 4.2 World (fixed)
+
+- One held-out period of H = 500 bars, returns r_t ~ N(0, 1): pure noise, so every pass is false.
+- K = 10 noise features x_t ~ N(0, 1), independent of r.
+- A candidate is a weight vector w; its position is sign(w·x_t); its held-out return is position × r_t.
+- A held-out PASS is the one-sided t-statistic of those returns > 1.645 (a stand-in for the held-out door).
+- Per draw a fresh period is drawn. D = 200 draws per (arm, U). U ∈ {20, 64, 200}: 64 is the most-used
+  period on our stores (step 1).
+
+### 4.3 Arms
+
+- **GREEN twin T-FRESH (non-adaptive):** U candidates, each w drawn i.i.d. N(0, I), independent of every
+  earlier answer.
+- **RED plant P-WORN (adaptive read-back):** the first w is drawn as in T-FRESH. Each next candidate is the
+  best-so-far w (by held-out t-statistic) plus N(0, 0.3²·I) noise. That is the read-back: each choice uses
+  earlier held-out answers.
+- **same_path:** both arms are scored by the same `reading()` call. p0 is the T-FRESH pass rate measured in
+  the gate on its fixed seed, as production would use the NULL-plant rate.
+
+### 4.4 Seeds
+
+Fixed 1065 and 20261204. One fresh seed is passed by `--seed`, and must differ from both fixed seeds: the
+gate refuses with exit 2 if it does not. The rule must hold on all three.
+
+### 4.5 The decision rule (fixed now)
+
+**ADOPT R-b** if and only if, on every seed:
+1. T-FRESH is flagged WORN in at most 5% of draws at every U; and
+2. P-WORN is flagged WORN in at least 90% of draws at U = 64 and at U = 200.
+
+U = 20 is reported and is not a criterion: the power there is what the stores' median of 4 uses already
+says is low. If (1) fails, the reading cries wolf and is NOT adopted. If (2) fails, it cannot see wear at
+our scale and is NOT adopted. Each failure is reported as found, and nothing is re-run with changed worlds.
+
+### 4.6 Store replay (reported, not a criterion)
+
+The gate also prints the aggregate reading on the live stores: judged finals against expected false finals
+at the NULL-plant final rate, with the same binomial bound.
