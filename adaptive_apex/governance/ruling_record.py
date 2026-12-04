@@ -382,6 +382,48 @@ def segment_quote(seg: str, block: str) -> Tuple[Optional[str], str]:
     return verbatim_quote(block), ""
 
 
+# ------------------------------------ CL-1066: a many-ruling segment pairs each row with ITS OWN clause's quote
+#: a PART of a row ruled in its own sentence ("CL-616 RULED in part by Hussain, *"..."*"): read only where a
+#: part is asked for (`--still-open`), never by `ruled_segments`, whose reading the CL-394 gate freezes
+_RULED_PART_BY = re.compile(r"\b(ruled|ratified)\s+(?:in\s+part\s+)?by\s+Hussain\b", re.I)
+
+
+def _distinct_quotes(text: str) -> List[str]:
+    return list(dict.fromkeys(re.sub(r"\s+", " ", q).strip() for q in _QUOTE.findall(text)))
+
+
+def row_clause(seg: str, row: str, *, ruling_ids: bool = False) -> Optional[Tuple[str, Optional[str], str]]:
+    """CL-1066 (F35, session A2; `research/R-CL1066-clause-quote-pairing.md`): (clause, quote, why refused) for
+    `row` in a RULINGS segment that carries TWO OR MORE distinct quotes of his; None for any other segment,
+    which reads exactly as before (`segment_quote`, `whole_reading`).
+
+    Addendum 1609's line rules ten rows in ten sentences, each with his own words, and no `;` between them, so
+    the whole line was one segment and every row bound its FIRST quote (CL-695 read "yes" for "dont adopt it,
+    so your recommendation basically"). A row now binds the quote of the ONE ruled sentence that names it
+    (Hussain's verb in that sentence, `sentences` never splitting inside a quotation or parentheses). It is
+    REFUSED, never guessed, when no ruled sentence names it, when two do, or when its sentence carries no
+    quote or two distinct ones (1609's "CL-748 and CL-781 ... *"yes"* and *"recommendation taken"*": which
+    quote is which row's is a reading of order, not of the record). With `ruling_ids` (a part is asked for)
+    a sentence ruled "in part by Hussain" names its row too."""
+    if len(_distinct_quotes(seg)) < 2:
+        return None
+    verb = _RULED_PART_BY if ruling_ids else _RULED_BY
+    hits = [s.strip() for s in sentences(seg)
+            if verb.search(s) and not _NONE_LEAD.match(s)
+            and any(not verb_negated(s, v.start()) for v in verb.finditer(s))
+            and names_row(s, row, ruling_ids=ruling_ids)]
+    if len(hits) != 1:
+        return ("", None, (f"the segment carries {len(_distinct_quotes(seg))} distinct quotes and "
+                           f"{'no' if not hits else len(hits)} ruled sentence(s) of it name {row.upper()}: "
+                           "which quote is this row's cannot be read (CL-1066)"))
+    qs = _distinct_quotes(hits[0])
+    if len(qs) == 1:
+        return hits[0], qs[0], ""
+    return hits[0], None, (f"the ruled sentence naming {row.upper()} carries "
+                           f"{'no quote' if not qs else f'{len(qs)} distinct quotes'}: "
+                           "which is this row's cannot be read (CL-1066)")
+
+
 @dataclass
 class LedgerRuling:
     addendum: int
@@ -391,6 +433,7 @@ class LedgerRuling:
     date: str = ""              #: the ruling's own date (a note's, never the block's)
     source: str = "RULINGS"     #: RULINGS | NOTE
     quote_refused: str = ""     #: why no quote could be bound to this row (CL-382); `quote` is then ""
+    clause: str = ""            #: CL-1066: the row's OWN ruled sentence, where its segment rules several
 
 
 # ------------------------------------------------- (a') a dated note that records a ruling (CL-313)
@@ -459,7 +502,12 @@ def note_clause_failed(seg: str, head: str) -> str:
     return ""
 
 
+#: CL-1066: "R-CL616-7 only ...; R-CL616-4, R-CL616-5 and R-CL616-6 stay open" in a one-row note's body rules a
+#: PART of the row, though its head names the row whole (1609's third note, measured)
 _BODY_PARTIAL = re.compile(r"\b(?:question|sub-ruling|decision)\s+\d+\s+of\b", re.I)
+#: read in the record's OWN words only: his quoted words saying "the rest is still open" are his, never the
+#: record's partial claim (CL-313, pinned by CL-638's `test_break_his_quoted_words_...`)
+_BODY_OPEN = re.compile(r"\b(?:stays?|remains?|still)\s+(?:\S+\s+){0,2}?open\b|\bin\s+part\b", re.I)
 _ITEM_SUBJECT = re.compile(r"^\W*(ADD-\d+(?:\.[\w]+)*|RT-\d+)\b")
 
 
@@ -484,7 +532,9 @@ def _note_record(seg: str, head: str, addendum: int, k: int) -> Optional[LedgerR
     rec = LedgerRuling(int(addendum), ids[0] if ids else "", head.strip(), quote,
                        date=d.group(1) if d else "", source=f"NOTE{k}")
     body = seg[len(head) + 2:][:300] if head and seg.startswith("*" + head) else seg[:300]
-    rec.partial = bool(_NOTE_PARTIAL.search(head) or _BODY_PARTIAL.search(body))   # type: ignore[attr-defined]
+    own = _PLAIN_QUOTE.sub(" ", _QUOTE.sub(" ", body))                          # CL-1066: his words set aside
+    rec.partial = bool(_NOTE_PARTIAL.search(head) or _BODY_PARTIAL.search(body)   # type: ignore[attr-defined]
+                       or _BODY_OPEN.search(own))
     rec.ids = ids                                           # type: ignore[attr-defined]
     rec.item = item.group(1) if item else ""                # type: ignore[attr-defined]
     return rec
@@ -545,20 +595,25 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
             for seg in ruled_segments(block):
                 if allow_partial:
                     if names_row(seg, row, ruling_ids=True):
-                        sq, why = segment_quote(seg, block)   # CL-382: the segment's own quote
+                        rc = row_clause(seg, row, ruling_ids=True)        # CL-1066: the row's own clause
+                        sq, why = (rc[1], rc[2]) if rc else segment_quote(seg, block)   # CL-382
                         hit = LedgerRuling(n, row.upper(), seg, sq or "", date=_segment_date(seg),
-                                           quote_refused=why)
+                                           quote_refused=why, clause=rc[0] if rc else "")
                         fallback = fell_back(seg, sq)
                         break
                     continue
                 wr = whole_reading(seg, block)                # CL-413: partial scoped to its sentence
                 if wr is not None and names_row(wr.text, row):
-                    hit = LedgerRuling(n, row.upper(), seg, wr.quote or "", date=_segment_date(seg),
-                                       quote_refused=wr.quote_refused)
-                    fallback = fell_back(seg, wr.quote, wr.scoped)
+                    rc = row_clause(wr.text, row)                         # CL-1066: the row's own clause
+                    sq, why = (rc[1], rc[2]) if rc else (wr.quote, wr.quote_refused)
+                    hit = LedgerRuling(n, row.upper(), seg, sq or "", date=_segment_date(seg),
+                                       quote_refused=why, clause=rc[0] if rc else "")
+                    fallback = fell_back(seg, sq, wr.scoped or rc is not None)
                     break
-        if hit is not None and fallback:
-            hit = _same_addendum_note(block, n, row, allow_partial) or hit     # CL-384
+        if hit is not None and (fallback or not hit.quote):
+            # CL-384: a note of THIS addendum ruling the row wins over a RULINGS reading that fell back to the
+            # block's first quote; CL-1066: and over one that could bind no quote of its own to the row
+            hit = _same_addendum_note(block, n, row, allow_partial) or hit
         if hit is None:
             for rec in note_rulings(block, n):
                 if row.upper() in rec.ids and (allow_partial or not rec.partial):      # type: ignore[attr-defined]
@@ -601,7 +656,8 @@ def newest_ruling(block: str, n: int, row: str) -> Optional[LedgerRuling]:
         h = first[0]
         k = int(h.source[4:]) if h.source.startswith("NOTE") and h.source[4:].isdigit() else 0
         if h.source == "RULINGS":
-            pos, text = block.find(h.segment), h.segment
+            # CL-1066: a row paired with its own sentence closes or stays open in THAT sentence's words
+            pos, text = block.find(h.segment), h.clause or h.segment
         else:
             pos, text = (starts[k - 1], note_text(k)) if 0 < k <= len(starts) else (-1, h.segment)
         if closes(text):
@@ -639,14 +695,19 @@ def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
                 wr = whole_reading(seg, block)                # CL-413: partial scoped to its sentence
                 if wr is None:
                     continue
-                sq = wr.quote                                 # CL-382: a refused quote retires nothing
-                if not sq:
-                    continue
+                many = len(_distinct_quotes(wr.text)) >= 2    # CL-1066: each row binds its own clause
+                if not wr.quote and not many:
+                    continue                                  # CL-382: a refused quote retires nothing
                 for cid in _CL_ID.finditer(wr.text):
                     rid = f"CL-{cid.group(1)}"
+                    rc = row_clause(wr.text, rid) if many else None
+                    sq = rc[1] if rc else wr.quote
+                    if not sq:
+                        continue                              # CL-1066: a row no own quote binds retires nothing
                     if rid not in out or out[rid].addendum < n:
-                        out[rid] = LedgerRuling(n, rid, seg, sq, date=_segment_date(seg))
-                        if fell_back(seg, sq, wr.scoped):
+                        out[rid] = LedgerRuling(n, rid, seg, sq, date=_segment_date(seg),
+                                                clause=rc[0] if rc else "")
+                        if fell_back(seg, sq, wr.scoped or rc is not None):
                             fell.add(rid)
         for rec in note_rulings(block, n):
             if rec.partial:                                                      # type: ignore[attr-defined]
