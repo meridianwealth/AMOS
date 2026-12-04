@@ -67,21 +67,11 @@ bound to an act of the reader that a mutant must reproduce.
 Jia & Harman are author preprints: their pages are the preprint's, 1 to 31. Weyuker was readable only as an
 abstract.
 
-- Barr et al. 2015, s5.1, p.13: *"A pseudo-oracle is an alternative version of the program produced
-  independently, e.g. by a different programming team or written in an entirely different programming
-  language."* This is the INDEPENDENCE that A's break rests on: the reader under test is not an independent
-  version.
-- Barr et al. 2015, s2.3, p.5: *"While test oracles cannot, in general, be both sound and complete, we can,
-  nevertheless, define and use partially correct test oracles."* That supports a stated partial oracle (A').
-- Barr et al. 2015, s5.3, p.15, **arguing the other way**: *"It rests on the implicit assumption that the previous
-  version can serve as an oracle for existing functionality."* Self-derived oracles are accepted practice, which
-  weakens A's break as a matter of principle. It does not weaken it as measured: the mutants in step 4 are the
-  test.
-- Weyuker 1982, abstract (the fetch tool returned it in fragments, so check before relying on it): *"A program is
-  non-testable if either an oracle does not exist"*.
-- Jia & Harman 2011, s II.B, p.4: *"If the result of running p′ is different from the result of running p for
-  any test case in T, then the mutant p′ is said to be 'killed', otherwise it is said to have 'survived'."*
-  M1 and M2 are such mutants of the reader.
+- Barr et al. 2015, s5.1, p.13: *"A pseudo-oracle is an alternative version of the program produced independently, e.g. by a different programming team or written in an entirely different programming language."* This is the INDEPENDENCE that A's break rests on: the reader under test is not an independent version.
+- Barr et al. 2015, s2.3, p.5: *"While test oracles cannot, in general, be both sound and complete, we can, nevertheless, define and use partially correct test oracles."* That supports a stated partial oracle (A').
+- Barr et al. 2015, s5.3, p.15, **arguing the other way**: *"It rests on the implicit assumption that the previous version can serve as an oracle for existing functionality."* Self-derived oracles are accepted practice, which weakens A's break as a matter of principle. It does not weaken it as measured: the mutants in step 4 are the test.
+- Weyuker 1982, abstract-only, NOT USED for any decision here (the fetch tool returned it in fragments): *"A program is non-testable if either an oracle does not exist"*.
+- Jia & Harman 2011, s II.B, p.4: *"If the result of running p′ is different from the result of running p for any test case in T, then the mutant p′ is said to be 'killed', otherwise it is said to have 'survived'."* M1 and M2 are such mutants of the reader.
 
 ## 4. Step 3 — refine, and the recommendation
 
