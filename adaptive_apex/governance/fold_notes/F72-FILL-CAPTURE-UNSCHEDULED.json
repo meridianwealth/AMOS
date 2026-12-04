@@ -1,9 +1,10 @@
 {
- "addendum": 1443,
+ "addendum": 1619,
  "cluster": "F72-FILL-CAPTURE-UNSCHEDULED",
  "dispositions": {
+  "1036": "DONE",
   "992": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A12"
+ "session": "A1"
 }
