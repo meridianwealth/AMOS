@@ -113,3 +113,65 @@ claim no more than it does. A row reachable only as a search snippet is **NOT US
 * **Powers's workaround finding has a direct analogue (E, worth pre-registering).** Under blocking, a coordinator
   may write its second ask without a question mark. That is exactly the counter's miss class, so the measured
   precision would hold while the misses grew. Step 4 registers a measure of it.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3: refine, and the recommendation
+
+**What "the week's rate holds" can mean, with a basis.** Hussain's question was *"then blocking if the week's
+rate holds?"*. No source in step 2 supplies a bar. The ledger already carries one he ruled for this same row
+(CL-616): *"a model holds a judgement role only when the Wilson 95% lower bound of its pass rate on the drawn
+history cases is at least 0.60"* (dated note, 2026-11-10, ledger line 97059). **That bar is used here by analogy,
+chosen a priori**: the counter is a judge of one fact, and the same lower bound is asked of it. It is not a new
+number. The week reads 83 of 101, lower bound **0.736**. The fixed counter after the week reads 29 of 33, lower
+bound **0.727**. Both clear 0.60. The pilot's 0.90 is inside the week's error (step 1, p 0.155). **On the ruled
+reading, the rate holds.**
+
+**Refinements each option needs, from step 1's breaks and step 2's sources:**
+* **A and D's cost is tokens, not Hussain.** A block makes the model continue (vendor's reference). About 14 blocks
+  a day at the week's rate is about 8M mostly cached tokens a day, 1.4M of them on false blocks. At the
+  after-week rate (fixed counter: 39 flags over 943 ends in about 13 days) it is about 3 a day. Hussain reads one
+  short follow-up per block. A false block costs him one line that asks again.
+* **The workaround risk (Powers, E) needs a measure, or blocking could look like a success while it hides asks.**
+  Registered in step 4: re-sample 60 unflagged ends after one week of blocking, on the same pool rule. If the
+  miss rate exceeds the week's upper bound (0.318), the asks have moved where the counter cannot see them, and
+  that is reported.
+* **C alone leaves the Stop decision untaken.** The exit asks for the switch with the measured rate. C answers a
+  different question.
+* **E is the same data a second time.** The fixed counter's after-week rows are already a second window.
+* **B is (c) in effect.**
+
+### Recommendation: **D, both entries to `--mode block`, with a one-week review registered now**
+1. **His act:** in `.claude/settings.json`, change `"--mode", "report"` to `"--mode", "block"` on both
+   `coordinator_stop.py` entries (Stop and UserPromptSubmit). It is a settings write, so it is his to type, as the
+   wiring was (679fd0bb). No code changes: the block mode is built, and CL-1062's fix (bea114e9) is on HEAD.
+2. **The review, seven days after his act, owed by whoever holds F149:**
+   * label every `blocked` row as step 1 did (two blind readers, adjudicated);
+   * re-sample 60 unflagged ends.
+   * **Revert to report** (the settings line back, his act again) if either holds:
+     * the blocks' Wilson lower bound is under 0.60 (the ruled bar);
+     * the miss rate's point estimate is over 0.318.
+   * Either way, the review goes to him with its numbers.
+3. **Declared in `experiment_exits`** as a new trial window, the way R-CL989-1's trial 2 was, so the review cannot
+   lapse silently the way this exit did. That is code, built at the review's landing, not before his word.
+
+**Why D over C.** Powers (A, the opposing source) found hard stops beat soft notes in 3 of 4 trials. Here the hard
+stop lands on the model, so it carries none of the clinical setting's alarm fatigue. Its cost is tokens, measured
+above. C is kept inside D: the bare-yes note is the only check that fires at the moment of harm, and costs about
+45 tokens.
+
+**What would change it.** If Hussain weighs about 8M cached tokens a day as too dear, **C alone** is the fallback.
+It costs almost nothing, and it guards the harm itself (a bare yes after two asks) without forcing follow-ups.
+
+**Break of the recommendation, the seven items:**
+* **Reused holdout:** the week was labelled after the counter was shaped on the pilot's transcripts, so the week
+  is a fresh window. The after-week rows shaped CL-1062's fix; that fix has no free parameter.
+* **Hindsight labels:** the readers were blind to dates and to the detector. The 13 adjudications and the 7 new
+  flags were read by A5 alone, stated.
+* **Small N per cell:** the bare-yes note rests on 9 rows. That is why it rides with D and is not the reason for D.
+* **Uncounted trials:** none. One counter (with CL-1062's one fix) was read on one record.
+* **Cost differences:** stated above in tokens. The pilot's figure of about 556k a call is the coordinator's
+  measured context, not re-measured today.
+* **A settled ruling it re-opens:** none. It completes c86eda07's exit and uses CL-616's ruled bar.
+* **A module it duplicates:** none. The switch is a settings word, and the review reuses
+  `experiment_exits`.
