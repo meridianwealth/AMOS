@@ -1,0 +1,63 @@
+{"step": "start", "n": 400, "rss_mb": 26.6, "peak_mb": 27.1, "t": 0.4}
+{"step": "legs_start", "i": 1, "rss_mb": 33.8, "peak_mb": 35.6, "t": 0.5}
+{"step": "l3_start", "i": 1, "rss_mb": 36.0, "peak_mb": 36.0, "t": 5.5}
+{"step": "l3_end", "i": 1, "rss_mb": 64.6, "peak_mb": 226.2, "t": 1098.5}
+{"step": "legs_end", "i": 1, "red": true, "rss_mb": 64.6, "peak_mb": 226.2, "t": 1098.5}
+{"step": "legs_start", "i": 2, "rss_mb": 64.6, "peak_mb": 226.2, "t": 1098.5}
+{"step": "l3_start", "i": 2, "rss_mb": 47.2, "peak_mb": 226.2, "t": 1103.5}
+{"step": "l3_end", "i": 2, "rss_mb": 63.8, "peak_mb": 226.5, "t": 1130.0}
+{"step": "legs_end", "i": 2, "red": true, "rss_mb": 63.8, "peak_mb": 226.5, "t": 1130.0}
+{"step": "legs_start", "i": 3, "rss_mb": 63.8, "peak_mb": 226.5, "t": 1130.0}
+{"step": "l3_start", "i": 3, "rss_mb": 61.1, "peak_mb": 226.5, "t": 1134.7}
+{"step": "l3_end", "i": 3, "rss_mb": 65.8, "peak_mb": 227.8, "t": 2113.2}
+{"step": "legs_end", "i": 3, "red": true, "rss_mb": 65.8, "peak_mb": 227.8, "t": 2113.2}
+{"step": "legs_start", "i": 4, "rss_mb": 65.8, "peak_mb": 227.8, "t": 2113.2}
+{"step": "l3_start", "i": 4, "rss_mb": 50.2, "peak_mb": 227.8, "t": 2117.9}
+{"step": "l3_end", "i": 4, "rss_mb": 64.5, "peak_mb": 227.8, "t": 2145.2}
+{"step": "legs_end", "i": 4, "red": true, "rss_mb": 64.5, "peak_mb": 227.8, "t": 2145.2}
+{"step": "legs_start", "i": 5, "rss_mb": 64.5, "peak_mb": 227.8, "t": 2145.2}
+{"step": "l3_start", "i": 5, "rss_mb": 52.5, "peak_mb": 227.8, "t": 2150.2}
+{"step": "l3_end", "i": 5, "rss_mb": 64.0, "peak_mb": 227.8, "t": 2177.2}
+{"step": "legs_end", "i": 5, "red": true, "rss_mb": 64.0, "peak_mb": 227.8, "t": 2177.2}
+{"step": "legs_start", "i": 6, "rss_mb": 64.0, "peak_mb": 227.8, "t": 2177.2}
+{"step": "l3_start", "i": 6, "rss_mb": 55.1, "peak_mb": 227.8, "t": 2182.3}
+{"step": "l3_end", "i": 6, "rss_mb": 67.1, "peak_mb": 228.4, "t": 2211.7}
+{"step": "legs_end", "i": 6, "red": true, "rss_mb": 67.1, "peak_mb": 228.4, "t": 2211.7}
+{"step": "legs_start", "i": 7, "rss_mb": 67.1, "peak_mb": 228.4, "t": 2211.7}
+{"step": "l3_start", "i": 7, "rss_mb": 57.8, "peak_mb": 228.4, "t": 2216.0}
+{"step": "l3_end", "i": 7, "rss_mb": 67.3, "peak_mb": 228.8, "t": 2245.3}
+{"step": "legs_end", "i": 7, "red": true, "rss_mb": 67.3, "peak_mb": 228.8, "t": 2245.3}
+{"step": "legs_start", "i": 8, "rss_mb": 67.3, "peak_mb": 228.8, "t": 2245.3}
+{"step": "l3_start", "i": 8, "rss_mb": 58.4, "peak_mb": 228.8, "t": 2251.2}
+{"step": "l3_end", "i": 8, "rss_mb": 67.1, "peak_mb": 229.6, "t": 2280.4}
+{"step": "legs_end", "i": 8, "red": true, "rss_mb": 67.1, "peak_mb": 229.6, "t": 2280.4}
+{"step": "legs_start", "i": 9, "rss_mb": 67.1, "peak_mb": 229.6, "t": 2280.4}
+{"step": "l3_start", "i": 9, "rss_mb": 59.4, "peak_mb": 229.6, "t": 2285.0}
+{"step": "l3_end", "i": 9, "rss_mb": 69.5, "peak_mb": 230.7, "t": 2324.6}
+{"step": "legs_end", "i": 9, "red": true, "rss_mb": 69.5, "peak_mb": 230.7, "t": 2324.6}
+{"step": "legs_start", "i": 10, "rss_mb": 69.5, "peak_mb": 230.7, "t": 2324.6}
+{"step": "l3_start", "i": 10, "rss_mb": 60.4, "peak_mb": 230.7, "t": 2330.0}
+{"step": "l3_end", "i": 10, "rss_mb": 69.6, "peak_mb": 232.2, "t": 2358.9}
+{"step": "legs_end", "i": 10, "red": true, "rss_mb": 69.6, "peak_mb": 232.2, "t": 2358.9}
+{"step": "legs_start", "i": 11, "rss_mb": 69.6, "peak_mb": 232.2, "t": 2358.9}
+{"step": "l3_start", "i": 11, "rss_mb": 61.4, "peak_mb": 232.2, "t": 2366.8}
+{"step": "l3_end", "i": 11, "rss_mb": 71.5, "peak_mb": 232.9, "t": 2397.7}
+{"step": "legs_end", "i": 11, "red": true, "rss_mb": 71.5, "peak_mb": 232.9, "t": 2397.7}
+{"step": "legs_start", "i": 12, "rss_mb": 71.5, "peak_mb": 232.9, "t": 2397.7}
+{"step": "l3_start", "i": 12, "rss_mb": 61.5, "peak_mb": 232.9, "t": 2405.8}
+{"step": "l3_end", "i": 12, "rss_mb": 71.5, "peak_mb": 232.9, "t": 2432.9}
+{"step": "legs_end", "i": 12, "red": true, "rss_mb": 71.5, "peak_mb": 232.9, "t": 2432.9}
+RED — 11 of 11 plants RED; shipped: L1 0/1200 ledgers misrouted, L2 0/1200 prose worlds misread, L4 0/1200 config worlds misclassified, L3 6/7 live checks
+  L3 live: {'no_item_lost': False, 'held_items_watched': True, 'add_665_queued': True, 'cl242_sentences_owed': True, 'prefilter_equals_full_search': True, 'config_pairs_both_rulings': True, 'haircut_conditional_never_agree': True} gained ['ADD-1018', 'ADD-1034.s2', 'ADD-1143', 'ADD-1143.r2', 'ADD-1185', 'ADD-1216', 'ADD-1221', 'ADD-1334.s2', 'ADD-1338.s2', 'ADD-1338.s3', 'ADD-1372.s2', 'ADD-1378.r4', 'ADD-1544.r2', 'ADD-1544.s2', 'ADD-1544.s3', 'ADD-588.r2', 'ADD-640.s2', 'ADD-640.s3', 'ADD-665', 'ADD-748.s2', 'ADD-769.s2', 'ADD-777.r2', 'ADD-824.r2', 'ADD-835.r2', 'ADD-926.r2', 'ADD-926.r2.s2', 'ADD-926.r2.s3', 'ADD-969.s2']
+  plant first_paragraph_only: RED  L1 605  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant filed_under_retires: RED  L1 329  L2 0  L4 0  L3 failed ['no_item_lost', 'add_665_queued', 'prefilter_equals_full_search']
+  plant restatement_asked_again: RED  L1 691  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant bare_retires_later_note: RED  L1 69  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant prose_in_queue: RED  L1 853  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant quotes_per_sentence: RED  L1 0  L2 174  L4 0  L3 failed ['no_item_lost']
+  plant negation_ignored: RED  L1 0  L2 169  L4 0  L3 failed ['no_item_lost']
+  plant prefilter_addendum_only: RED  L1 421  L2 0  L4 0  L3 failed ['no_item_lost', 'prefilter_equals_full_search']
+  plant conditional_read_as_stating: RED  L1 0  L2 0  L4 954  L3 failed ['no_item_lost', 'haircut_conditional_never_agree']
+  plant yaml_reader_absent: RED  L1 0  L2 0  L4 1200  L3 failed ['no_item_lost', 'config_pairs_both_rulings', 'haircut_conditional_never_agree']
+  plant held_item_unwatched: RED  L1 0  L2 0  L4 0  L3 failed ['no_item_lost', 'held_items_watched']
+{"step": "end", "rc": 1, "rss_mb": 67.0, "peak_mb": 232.9, "t": 2433.1}
