@@ -120344,3 +120344,39 @@ LEFTOVERS:
 - CL-1078's register row is in the vault working copy, not yet committed by its logger, so its Status cell is not written here — `PEER — A9 (F257) commits the row; A7 writes FIXED after`
 
 FILES. `adaptive_apex/governance/promotion.py`, `adaptive_apex/governance/gate_slots.py`, `tests/test_cl1078_refused_open_is_alive.py` (new), `research/R-CL1078-refused-open-reads-dead.md` (new) (a72eb59a). Vault `05-build/open-items.md` (a058cc94). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1633 — F149 / CL-1077 FIXED: the re-fetch obligation no longer passes VACUOUSLY on a step 2 whose sources are written without `https://`, cite an arXiv id or a DOI, or name no locator at all; R1 now reads every step-2 section, as Q1 does; held from WIDEN_FROM 2026-12-05 (PROVISIONAL), shown before it (session A3, worktree wt-A3, 2026-12-04)
+
+**The hand.** CL-1077, logged by amos-assistant 2026-12-04 into F149-AGENT-ROLE-REGISTRY (vault row 8488b5e6, door lines 94af45bb). No ruling was needed for the defect. The obligation it repairs, R-CL616-4 D2 (D2-g), was RULED *"yes"* under addendum 1630, item 1.
+
+**The gap (R3).** `refetch_record.source_rows` read only `http(s)://` URLs. A step 2 citing `docs.kraken.com/...` therefore yielded no rows, and `owed` answered *"no external source rows"*: the ask read READY with nothing re-read. The R-CL809-1 ask reached Hussain that way. R4 clause (a): `ask_readiness.judge` read Q1 over every step-2 section but R1 over the newest only, and `tools/refetch_check.py` matched R1. On the F268 note this means its second leg (§12) passes while §2.1's eight scheme-less rows are never put to the checker.
+
+**Measured on this tree** (`research/cl1077/measure_step2_rows.py`, output beside it): 53 notes are bound by R1. **24 of the 53 read 0 rows in their newest step 2** while carrying scheme-less locators or arXiv/DOI ids. The vacuous pass affected nearly half the notes it binds, not one note.
+
+**Built, 5bb6783a.**
+- `refetch_record.locator`: reads an http(s) URL first; else a scheme-less host/path as https (never a repository path or a host ending in a file extension); else an arXiv id; else a DOI.
+- `unlocated_rows`: holds a row of a graded source table whose grade is an external A, B, C or E and which names no locator.
+- `owed`: a step 2 that quotes a source yet yields no row is owed, never "no external source rows".
+- R1 reads EVERY step-2 section, and `tools/refetch_check.py` `step2_text` puts the same rows to the checker.
+- Row keys are unchanged, so every committed re-fetch record keeps its verdicts.
+- **What it does that the check does not require:** arXiv and DOI locators; a graded source with no locator at all held; a first leg never retired by a second; and the checker fed exactly the rows R1 owes.
+- Research note `research/R-CL1077-refetch-scheme-less.md`. Sources: RFC 3986 (A: a scheme-less locator is a relative reference that needs a base). The GFM spec §6.9 argues the other way (B, GitHub: a bare domain autolinks only after `www.`), which is why repository paths and file extensions are refused.
+
+**WIDEN_FROM = 2026-12-05, PROVISIONAL.** Chosen a priori by OBLIGATION_FROM's own rule: the day after the build, so that no note in flight turns NOT READY under a peer's queued close. A note begun before it keeps the reader it began under. What the new reader would hold is shown as the fact `refetch_not_held`. **Replay over all 53 bound notes** (`research/cl1077/replay_head.json` against `replay_fix.json`): 0 verdicts moved, READY 50 under both readers, 48 carry the fact. The first findings are: 26 owe a record for rows never seen, 16 cite a graded source with no locator, 4 quote sources yet yield no row, and 2 have rows edited since their verdict. The alternative, holding every bound note now, is one constant: `WIDEN_FROM = OBLIGATION_FROM`.
+
+**Corrected during the build:** the first replay took rows of tables whose "Grade" column holds a label (`B4 (i)`, `O0:`) as sources. The rule now takes only an external grade token.
+
+**Tests.** `tests/test_cl1077_refetch_scheme_less.py` is new, with 17 tests: 9 FAIL on HEAD 567f5098's code (the plants) and all 17 pass with the build. `tests/test_cl616_refetch_obligation.py` passes 11/11 unchanged. Focused (`tools/suite_time.py focused --paths` on the four changed paths, `--run`): focused: 122 collected, 122 passed. fix_blast not run (CL-1068).
+
+**Stated limits.**
+- A scheme-less locator is a heuristic URL (RFC 3986 §5.1). One the checker cannot fetch reads UNFETCHABLE and is listed, never passed.
+- A source cited in prose outside any table or list, with no locator, is seen only through the quotes-no-row rule.
+- A step 2 quoting only our own records is held from WIDEN_FROM. Under addendum 411 step 2 is external sources.
+
+RULINGS: none given in this addendum. PROVISIONAL (self-resolved, engineering default): WIDEN_FROM 2026-12-05, routed to amos-assistant with its break-test and its one-constant alternative. The 48 in-flight notes that carry `refetch_not_held` are listed to amos-assistant for a re-fetch before any of them is presented.
+
+LEFTOVERS: refetch_record.py's module docstring still reads D2-g PROVISIONAL, although R-CL616-4 D2 is RULED under addendum 1630 — `CL-616`
+
+LEFTOVERS: the 48 bound notes whose sources the CL-1077 reader finds unread, shown not held until WIDEN_FROM — `CL-1077`
+
+FILES. `adaptive_apex/governance/refetch_record.py`, `adaptive_apex/governance/ask_readiness.py`, `tools/refetch_check.py`, `tests/test_cl1077_refetch_scheme_less.py` (new), `research/R-CL1077-refetch-scheme-less.md` (new), `research/cl1077/` (new), all 5bb6783a; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, 94af45bb); `MILESTONE_LEDGER.md` (this addendum).
