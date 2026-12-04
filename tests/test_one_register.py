@@ -1568,8 +1568,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "7a586a0511f2bfbd00c3958a0625afbce6b7e2d5"~~   # its pin, struck 2026-12-04 by the F20 / CL-1068 fold below
 #: ~~UNFOLDED_CL_BASELINE = 128~~   # struck 2026-12-04 by the F260 / CL-955, CL-965, CL-1067 fold below; was: 2026-12-04 by the F20 / CL-1068 fold (A8, ledger addendum 1616; left since the pin 7a586a0: CL-1068; arrived: none) MEASURED with tools/ratchet_pin.py at vault fe3cc22
 #: ~~UNFOLDED_CL_VAULT = "fe3cc223f7be323a6b587378aa222f6fea7f6967"~~   # its pin, struck 2026-12-04 by the F260 fold below
-UNFOLDED_CL_BASELINE = 125   # 2026-12-04 by the F260 / CL-955, CL-965, CL-1067 fold (A5, ledger addendum 1617; left since the pin fe3cc22: CL-955, CL-965, CL-1067; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3980c9
-UNFOLDED_CL_VAULT = "d3980c9720c1d1c7eeb36042b1b6c584f4c7dd45"
+#: ~~UNFOLDED_CL_BASELINE = 125~~   # struck 2026-12-04 by the F03 / F25 / F57 fold below; was: 2026-12-04 by the F260 / CL-955, CL-965, CL-1067 fold (A5, ledger addendum 1617; left since the pin fe3cc22: CL-955, CL-965, CL-1067; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3980c9
+#: ~~UNFOLDED_CL_VAULT = "d3980c9720c1d1c7eeb36042b1b6c584f4c7dd45"~~   # its pin, struck 2026-12-04 by the F03 / F25 / F57 fold below
+UNFOLDED_CL_BASELINE = 123   # 2026-12-04 by the F03 / F25 / F57 fold of CL-1026, CL-918, CL-1032, CL-813 (A1; left since the pin d3980c9: CL-813, CL-918, CL-1026, CL-1032; arrived: CL-1069, CL-1071) MEASURED with tools/ratchet_pin.py at vault 27f50e8
+UNFOLDED_CL_VAULT = "27f50e8ab7708305f76dbb72592c335285a2caf4"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -3024,6 +3026,10 @@ FOLDED_CL_IDS = frozenset({
     "955",  # FOLDED_DONE - TURNOVER labelled as data, re-measure keyed on a trace, no schedule (F260, 42b32490, addendum 1617)
     "965",  # FOLDED_DONE - the six run-start entries re-measured in flips on their own ETF basket (F260, 42b32490, addendum 1617)
     "1067",  # FOLDED_DONE - the 2026-09-01 entries labelled mean through their cut, all reproduce (F260, b18d4844, addendum 1617)
+    "1026",  # FOLDED_DONE - zero-volume bars read by the data gate (F03, 2cb13a03, addendum 1545)
+    "918",  # FOLDED_DONE - R-COV-12 is LEDGER_FORMULATION with a dated correction (F25, 8ccc9431, addendum 1508)
+    "1032",  # FOLDED_DONE - H37 dated note corrects the awaited opportunity list (F25, 8ccc9431, addendum 1508)
+    "813",  # FOLDED_DONE - ISUS proxy experiments run, R-F57-1 ruled 1595 (F57, e99e9427, addendum 1562)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

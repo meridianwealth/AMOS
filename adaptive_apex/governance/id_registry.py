@@ -3467,6 +3467,15 @@ CL_DISPOSITION: dict = {
     "955": FOLDED_DONE,
     "965": FOLDED_DONE,
     "1067": FOLDED_DONE,
+    # F03 / F25 / F57 fold (session A1, 2026-12-04): the four rows built and recorded, their Status cells FIXED or
+    # RULED, but the disposition was never written, so open_rows still read them OPEN and the queued closes
+    # F03-...-429, F25-...-411 and F57-...-437 were certain to fail R (the CL-1058 miss, 0ffb0d5a).
+    # CL-1026 zero-volume bars, build 2cb13a03, addendum 1545. CL-918 and CL-1032 build 8ccc9431, addendum 1508.
+    # CL-813 ISUS proxy experiments, e99e9427, addendum 1562, R-F57-1 ruled 1595
+    "1026": FOLDED_DONE,
+    "918": FOLDED_DONE,
+    "1032": FOLDED_DONE,
+    "813": FOLDED_DONE,
 }
 
 
