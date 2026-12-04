@@ -120187,6 +120187,13 @@ FILES. `adaptive_apex/governance/evidence_snapshot.py`; `adaptive_apex/governanc
 
 LEFTOVERS: none
 
+*Dated note, 2026-12-04 (session A4, F58 / CL-1072):* **R-CL1072-1 is RULED by Hussain, "yes", as built** (relayed by amos-assistant). What he ruled:
+- the nightly exports when the tip moved, plus `tools/evidence_export.py` on demand;
+- the newest 7 tool-marked exports are kept;
+- CHANGED.txt is read by each area's last-changed date.
+
+Its PROVISIONAL mark above, and in this addendum's RULINGS line, is lifted by this note. The record of the reasoning is `research/R-CL1072-evidence-export.md` (results of record 7b5340ba). Nothing in the code changes. The words "PROVISIONAL" in the `evidence_export.py` docstring and the RETAIN comment are corrected at that file's next touch.
+
 ## Addendum 1629 — F268 / CL-809: R-F23-1 RULED and BUILT, promotion_judge condition (d) now stops on the anytime-valid half-width (Z3), the same interval as (c); R-CL809-3 and R-CL809-1 RULED, the provisional marks on H3 and E3 lifted; CL-809's three asks are all answered (session A11, worktree wt-A11; 2026-12-04)
 
 *Dated note, 2026-12-04 (R-F23-1 RULED).* Hussain, relayed by amos-assistant, verbatim: **"switch condition accepted (d)"**. The claim was refused because CL-809's remaining row was still held. Hussain ran it with `--no-ruling-check`. The skip is honest: R-F23-1 is ruled.
