@@ -25,6 +25,9 @@ cite:
   G1  the pre-registration names its gate (`scripts/mc_*.py`), and each gate was first committed
       strictly after the pre-registration and strictly before the results, in a commit carrying
       nothing but gate scripts, and was not edited again before the results;
+      *(F249 / CL-1060, 2026-12-04: except an EXISTING gate the test runs, which the pre-registration pins
+      by its git blob and which is that blob at the results commit: it is the gate under test, fixed
+      before the pre-registration, and the test's own gate (the wrapper that runs it) is held to G1;)*
   C1  the results cite the pre-registration's commit (seven hex characters or more).
 READY means no finding. A step whose heading carries none of those words is UNREADABLE, and an
 unreadable note is NOT READY: a false NOT READY costs the builder a heading rename, a false READY
@@ -89,6 +92,9 @@ _RESULT = re.compile(r"\bresults?\b", re.I)
 _PARENS = re.compile(r"\([^()]*\)")
 _LEAD = re.compile(rf"^{_NUM}(?:the\s+)?(pre-?regist|results?\b)", re.I)
 _GATE = re.compile(r"scripts/(mc_[A-Za-z0-9_]+\.py)")
+# F249 / CL-1060: a pre-registration PINS an existing gate under test by naming it and its git blob on one
+# line ("`scripts/mc_f12_station.py` at blob `16ec6346...`"); a hex that does not follow "blob" is a commit
+_PIN_BLOB = re.compile(r"\bblob\b[\s`*:]*([0-9a-f]{7,40})\b")
 _QUOTE = re.compile(r'\*"[^"\n]{12,}"\*|“[^”\n]{12,}”|^\s*>\s*\S.{11,}|"[^"\n]{20,}"', re.M)
 _ABSTRACT = re.compile(r"abstract[- ]only", re.I)
 _SOURCE_ROW = re.compile(r"^\s*(\||[-*]\s|\d+[.)]\s)")   # a table row or a list item names a source
@@ -176,6 +182,19 @@ def prereg_text(text: str, heading: str) -> str:
     (`scripts/mc_rf28_1_short_entry.py`)') read as 'names no gate script', with no cure once the
     results had landed. The results are read the same way (`r_text` in `judge`)."""
     return "\n".join((heading, section(text, heading)))
+
+
+def pins(text: str) -> Dict[str, str]:
+    """The gates `text` pins by blob: {"scripts/mc_x.py": blob}, read line by line (F249 / CL-1060). A line
+    pins a gate only when it names exactly ONE gate and a blob id after the word "blob"; a line naming two
+    gates does not say which one the blob is, so it pins neither (fails closed)."""
+    out: Dict[str, str] = {}
+    for ln in text.splitlines():
+        g = set(_GATE.findall(ln))
+        b = _PIN_BLOB.findall(ln)
+        if len(g) == 1 and len(set(b)) == 1:
+            out["scripts/" + g.pop()] = b[0]
+    return out
 
 
 def near_misses(text: str) -> List[Tuple[str, str]]:
@@ -324,12 +343,20 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
           is_before: Optional[Callable[[str, str], bool]] = None,
           refetch: Optional[Callable[[], Optional[dict]]] = None,
           verify: Optional[Callable[[], Optional[dict]]] = None,
-          records: Optional[Callable[[str, str], Dict[str, object]]] = None) -> Verdict:
+          records: Optional[Callable[[str, str], Dict[str, object]]] = None,
+          blob_at: Optional[Callable[[str, str], Optional[str]]] = None) -> Verdict:
     """The verdict on `note`, its history `commits` oldest first. `gates(path)` reads a gate's
     commits; `is_before(a, b)` is True when commit a is a strict ancestor of b; `refetch()` reads the
     note's re-fetch record (`refetch_record`), or None when it has none; `verify()` reads its verify
     record (`verify_record`), or None; `records(results_sha, results_text)` reads the gate records the
-    results stand on ({path: parsed JSON}), for F1 and F2 (F259 / CL-951).
+    results stand on ({path: parsed JSON}), for F1 and F2 (F259 / CL-951); `blob_at(path, sha)` reads a
+    file's git blob id at a commit, or None, for G1's gate under test (F249 / CL-1060; without it no gate
+    is read as under test, which is G1 as it was).
+
+    G1's gate UNDER TEST (F249 / CL-1060): a gate the pre-registration pins by blob (`pins`), whose blob at
+    the results commit IS that blob, is the existing gate the test runs, not a gate of the test: it was
+    fixed before the pre-registration was written, so the order and gate-alone checks are not asked of it.
+    Every other gate named is held to them as before, and at least one must remain (the test's own).
 
     R1 (F149 / CL-616 role 4 decision 2, D2-g, PROVISIONAL): a note first committed on or after
     `refetch_record.OBLIGATION_FROM` owes a current, clean re-fetch verdict for every external source
@@ -452,8 +479,31 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
     # the gate under test is the one the pre-registration AND the results name; a gate the
     # pre-registration cites only as context (F168 names CL-683's) is not this run's
     paths = sorted(named_p & named_r or named_p)
+    # F249 / CL-1060: a gate the pre-registration pins by blob, and that is that blob as run, is the gate
+    # UNDER TEST; it existed before the pre-registration and is not a gate of this test
+    under: List[str] = []
+    if paths and blob_at is not None:
+        # the pin is read from the pre-registration AS COMMITTED at its own commit: a blob named later
+        # (in the results, or under a level-1 pre-registration heading whose section runs on) is not a pin
+        pinned = pins(prereg_text(commits[p].text, p_head))
+        for path in [x for x in paths if x in pinned]:
+            as_run = blob_at(path, r_sha)
+            if as_run and as_run.startswith(pinned[path]):
+                under.append(path)
+            else:
+                v.findings.append(f"G1: the gate {path} is pinned at blob {pinned[path][:8]} by the "
+                                  f"pre-registration {_short(p_sha)}, but as run by the results {_short(r_sha)} "
+                                  f"it is blob {(as_run or 'absent')[:8]}: it is not the gate under test, "
+                                  f"and is held to the order")
+        if under:
+            v.facts["under_test"] = ", ".join(f"{x} @{pinned[x][:8]}" for x in under)
+            paths = [x for x in paths if x not in under]
+            if not paths:
+                v.findings.append(f"G1: the pre-registration ({_short(p_sha)}) pins every gate it names as under "
+                                  f"test ({', '.join(under)}); the test has no gate of its own committed alone "
+                                  f"after it")
     v.facts["gates"] = ", ".join(paths)
-    if not paths:
+    if not paths and not under:
         v.findings.append(f"G1: the pre-registration ({_short(p_sha)}) names no gate script (scripts/mc_*.py)")
     alone = re.compile(r"scripts/mc_[A-Za-z0-9_]+\.py")
     for path in paths:
@@ -587,6 +637,17 @@ def record_reader(root) -> Callable[[str, str], Dict[str, object]]:
     return read
 
 
+def blob_reader(root) -> Callable[[str, str], Optional[str]]:
+    """A file's git blob id at a commit (`git rev-parse SHA:PATH`), or None where the commit has no such
+    file (F249 / CL-1060)."""
+    def read(path: str, sha: str) -> Optional[str]:
+        try:
+            return _git(root, "rev-parse", f"{sha}:{path}").strip() or None
+        except RuntimeError:
+            return None
+    return read
+
+
 def ancestry(root) -> Callable[[str, str], bool]:
     from adaptive_apex.governance.git_env import scrubbed
 
@@ -604,7 +665,8 @@ def check(root, note: str, rev: str = "HEAD") -> Verdict:
     if Path(note).is_absolute():
         note = Path(note).resolve().relative_to(Path(root).resolve()).as_posix()
     return judge(note, history(root, note, rev), gate_reader(root, rev), ancestry(root),
-                 refetch_reader(root, note, rev), verify_reader(root, note, rev), record_reader(root))
+                 refetch_reader(root, note, rev), verify_reader(root, note, rev), record_reader(root),
+                 blob_reader(root))
 
 
 _NOTE_REF = re.compile(r"research/R-[A-Za-z0-9_.\-]+?\.md")
