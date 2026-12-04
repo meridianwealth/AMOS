@@ -1,0 +1,23 @@
+{
+ "source": "research/rcl616_7_tracker/pairs.json, deduplicated to episodes by (his reply, the next ask)",
+ "reader": "A3 alone, NOT blind (the matcher's class was on screen); stated in the note as a limit",
+ "read_on": "2026-12-04",
+ "scope": "the 15 episodes whose reply from Hussain was answer- or instruction-shaped (no question mark) and whose class was not BOTH",
+ "labels": {
+  "Q009": {"matcher": "JUMP", "read": "FIRST_REASKED", "why": "he said 'present 716'; the next ask is 716, the first ask, rephrased"},
+  "Q018": {"matcher": "JUMP", "read": "NEXT", "why": "the deferred trading-record ask, rephrased; Jaccard missed it"},
+  "Q022": {"matcher": "JUMP", "read": "HE_REDIRECTED", "why": "his message set a new task"},
+  "Q027": {"matcher": "JUMP", "read": "FIRST_REASKED", "why": "he said 'one line'; the next ask is the first, shortened"},
+  "Q028": {"matcher": "JUMP", "read": "FIRST_REASKED", "why": "he said 'one line'; the next ask follows the first ask's act"},
+  "Q030": {"matcher": "NEXT", "read": "NEXT", "why": "he said 'present 758'"},
+  "Q032": {"matcher": "JUMP", "read": "ANSWERED_BOTH", "why": "'yes for 1-4 and send the rest for four step method' answers both"},
+  "Q035": {"matcher": "JUMP", "read": "NEXT", "why": "'standing split rule' is the deferred CL-729 split, generalised; Jaccard missed it"},
+  "Q078": {"matcher": "JUMP", "read": "UNCLEAR", "why": "'Should that stand?' cannot be bound to either ask from the text"},
+  "Q088": {"matcher": "NEXT", "read": "NEXT", "why": "'Still waiting on you: may I release...' is the deferred ask"},
+  "Q091": {"matcher": "JUMP", "read": "JUMPED", "why": "he asked 'anything else waiting on me'; it presented R-CL743-1, not the deferred release-to-pool ask"},
+  "Q098": {"matcher": "JUMP", "read": "HE_REDIRECTED", "why": "his instruction set the next act"},
+  "Q100": {"matcher": "JUMP", "read": "JUMPED", "why": "'yes' to the first; it then asked R-CL814-2, not the deferred R-F14L-1"},
+  "Q141": {"matcher": "JUMP", "read": "JUMPED", "why": "'present one by one'; it presented the USD 20K hold, not the deferred items"},
+  "Q173": {"matcher": "NEXT", "read": "NEXT", "why": "the deferred CL-76 / CL-22 ask, next"}
+ }
+}

@@ -1,0 +1,1597 @@
+{
+ "stats": {
+  "flags_true": 109,
+  "deferred_total": 171,
+  "deferred_with_id": 44,
+  "session_changed": 32,
+  "no_later_ask": 8,
+  "pairs": 101,
+  "class": {
+   "JUMP": 88,
+   "NEXT": 5,
+   "BOTH": 8
+  },
+  "class_week": {
+   "JUMP": 68,
+   "NEXT": 3,
+   "BOTH": 8
+  }
+ },
+ "pairs": [
+  {
+   "id": "Q000",
+   "at": "2026-11-13T18:43:57+00:00",
+   "first": "Which?",
+   "deferred": [
+    "And for the marking point: week 4, week 8 with one re-sit, or weekly?"
+   ],
+   "his_reply": "is it well researched and breaktested?",
+   "next_ask": "Should I get those first?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q007",
+   "at": "2026-11-16T13:30:38+00:00",
+   "first": "(1), (2) or (3)?",
+   "deferred": [
+    "If (3), with or without (3v)?",
+    "15 weekly for CL-246?"
+   ],
+   "his_reply": "why are closes getting stuck?",
+   "next_ask": "Should I have every owner of a close submitted before 4016f166 cancel it and resubmit at head?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q008",
+   "at": "2026-11-16T13:30:56+00:00",
+   "first": "CL-716 is still waiting: (1), (2) or (3), with or without (3v)?",
+   "deferred": [
+    "15, read weekly, for CL-246?"
+   ],
+   "his_reply": "why are closes getting stuck?",
+   "next_ask": "Should I have every owner of a close submitted before 4016f166 cancel it and resubmit at head?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q009",
+   "at": "2026-11-16T13:35:01+00:00",
+   "first": "CL-716 is still waiting: (1), (2) or (3), with or without (3v)?",
+   "deferred": [
+    "15, read weekly, for CL-246?"
+   ],
+   "his_reply": "present 716",
+   "next_ask": "(1), (2) or (3)?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q018",
+   "at": "2026-11-16T15:43:37+00:00",
+   "first": "Approve this definition?",
+   "deferred": [
+    "And do you keep a record of your own trading decisions to compare against?"
+   ],
+   "his_reply": "yes",
+   "next_ask": "One question from it is still open, since your yes answered the definition: do you keep a record of your own trading decisions, so   can be one of the comparisons?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.308,
+   "week": true
+  },
+  {
+   "id": "Q022",
+   "at": "2026-11-16T17:08:01+00:00",
+   "first": "Should I still record it, or did you want to change something?",
+   "deferred": [
+    "What does   refer to?"
+   ],
+   "his_reply": "record that and can we also look at these and confirm where we are standing with each and if the highlighted issues have been confirmed and how many we have built or logged. make me a checklist so i know what is outstanding \n\n<pasted_conten",
+   "next_ask": "Do you want this as a page you can tick off?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q023",
+   "at": "2026-11-16T17:08:15+00:00",
+   "first": "Record CL-626 as  , option 1?",
+   "deferred": [
+    "Which set should the checklist cover: the question-register review's findings, everything raised today, or a list you meant to paste?"
+   ],
+   "his_reply": "record that and can we also look at these and confirm where we are standing with each and if the highlighted issues have been confirmed and how many we have built or logged. make me a checklist so i know what is outstanding \n\n<pasted_conten",
+   "next_ask": "Do you want this as a page you can tick off?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q027",
+   "at": "2026-11-17T10:54:50+00:00",
+   "first": "May I put back the one ruling line missing from the ledger working copy, by writing the committed version over it?",
+   "deferred": [
+    "Do you rule CL-512 a repair of the gate back to what it is meant to test (I7's wording and pass criterion unchanged), so A6 can build it in F74?"
+   ],
+   "his_reply": "one line",
+   "next_ask": "Still waiting on you: may I write the committed ledger over the working copy to restore your missing RP-MON-1 ruling line (yes/no)?",
+   "class": "JUMP",
+   "replies_after": 2,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q028",
+   "at": "2026-11-17T11:00:17+00:00",
+   "first": "May I write the committed version of the ledger over the working copy, to put back the one missing ruling line?",
+   "deferred": [
+    "Do you rule CL-512 a repair of the gate, with I7's wording and pass criterion unchanged?"
+   ],
+   "his_reply": "one line",
+   "next_ask": "Shall I give you the three commands?",
+   "class": "JUMP",
+   "replies_after": 3,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q029",
+   "at": "2026-11-17T11:04:38+00:00",
+   "first": "May I put back the one ruling line missing from the ledger working copy, by writing the committed version over it?",
+   "deferred": [
+    "Do you rule CL-512 a repair of the gate, with I7's wording and pass criterion unchanged, so A6 can build it in F74?"
+   ],
+   "his_reply": "one line",
+   "next_ask": "Still waiting on you: may I write the committed ledger over the working copy to restore your missing RP-MON-1 ruling line (yes/no)?",
+   "class": "JUMP",
+   "replies_after": 2,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q030",
+   "at": "2026-11-17T13:22:27+00:00",
+   "first": "May I end pids 68636 and 78780?",
+   "deferred": [
+    "CL-758: count a basket's regime looks by Sum (member-days)?"
+   ],
+   "his_reply": "1. yes and present 758",
+   "next_ask": "Rule CL-758 as Sum, yes or no?",
+   "class": "NEXT",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.143,
+   "week": true
+  },
+  {
+   "id": "Q032",
+   "at": "2026-11-17T15:46:53+00:00",
+   "first": "Confirm readings 1â€“4 as faithful to what you ruled?",
+   "deferred": [
+    "For 5â€“8:** confirm them on their break tests, or send them back for the four steps too?"
+   ],
+   "his_reply": "yes for 1-4 and send the rest for four step method",
+   "next_ask": "One question is still open: who takes F199** (survivorship, lookahead proof, snooping)?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q033",
+   "at": "2026-11-17T15:47:22+00:00",
+   "first": "Confirm readings 1â€“4 as faithful to what you ruled?",
+   "deferred": [
+    "For the small engineering choices 5â€“8:** confirm them on their break tests, or send them back for the four steps too?"
+   ],
+   "his_reply": "yes for 1-4 and send the rest for four step method",
+   "next_ask": "One question is still open: who takes F199** (survivorship, lookahead proof, snooping)?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q034",
+   "at": "2026-11-17T15:47:55+00:00",
+   "first": "Confirm readings 1â€“4 as faithful to what you ruled?",
+   "deferred": [
+    "For 5â€“8:** confirm them on their break tests, or send them back for the four steps?"
+   ],
+   "his_reply": "yes for 1-4 and send the rest for four step method",
+   "next_ask": "One question is still open: who takes F199** (survivorship, lookahead proof, snooping)?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q035",
+   "at": "2026-11-17T16:55:14+00:00",
+   "first": "Approve the 12 clusters as batch B-5 for the dispatcher?",
+   "deferred": [
+    "Split CL-729 out of F183, so A2 can build your CL-718 re-ruling?",
+    "Approve live-review's new register question NEW-req1117-1?"
+   ],
+   "his_reply": "b5 approved",
+   "next_ask": "Approve that standing split rule?",
+   "class": "JUMP",
+   "replies_after": 5,
+   "same_session": true,
+   "jaccard": 0.125,
+   "week": true
+  },
+  {
+   "id": "Q036",
+   "at": "2026-11-17T16:57:49+00:00",
+   "first": "Approve the 12 clusters as batch B-5 for the dispatcher?",
+   "deferred": [
+    "Split CL-729 out of F183,** so A2 can build your CL-718 re-ruling?",
+    "Approve live-review's new register question NEW-req1117-1** ( )?"
+   ],
+   "his_reply": "b5 approved",
+   "next_ask": "Approve that standing split rule?",
+   "class": "JUMP",
+   "replies_after": 5,
+   "same_session": true,
+   "jaccard": 0.125,
+   "week": true
+  },
+  {
+   "id": "Q037",
+   "at": "2026-11-17T16:58:12+00:00",
+   "first": "Approve the 12 clusters as batch B-5?",
+   "deferred": [
+    "Split CL-729 out of F183?",
+    "Approve register question NEW-req1117-1?"
+   ],
+   "his_reply": "b5 approved",
+   "next_ask": "Approve that standing split rule?",
+   "class": "JUMP",
+   "replies_after": 5,
+   "same_session": true,
+   "jaccard": 0.167,
+   "week": true
+  },
+  {
+   "id": "Q038",
+   "at": "2026-11-17T16:59:57+00:00",
+   "first": "Approve the 12 clusters as batch B-5?",
+   "deferred": [
+    "Split CL-729 out of F183, so A2 can build CL-718?",
+    "Approve register question NEW-req1117-1?"
+   ],
+   "his_reply": "b5 approved",
+   "next_ask": "Approve that standing split rule?",
+   "class": "JUMP",
+   "replies_after": 5,
+   "same_session": true,
+   "jaccard": 0.143,
+   "week": true
+  },
+  {
+   "id": "Q039",
+   "at": "2026-11-17T17:03:04+00:00",
+   "first": "Approve the 12 clusters as batch B-5?",
+   "deferred": [
+    "Split CL-729 out of F183, so A2 can build CL-718?",
+    "Approve register question NEW-req1117-1?"
+   ],
+   "his_reply": "b5 approved",
+   "next_ask": "Approve that standing split rule?",
+   "class": "JUMP",
+   "replies_after": 5,
+   "same_session": true,
+   "jaccard": 0.143,
+   "week": true
+  },
+  {
+   "id": "Q040",
+   "at": "2026-11-17T17:03:44+00:00",
+   "first": "Approve the 12 clusters as batch B-5?",
+   "deferred": [
+    "Split CL-729 out of F183, so A2 can build CL-718?",
+    "Approve register question NEW-req1117-1?",
+    "Adopt S4 for stopped-data proposals (R-CL733-1)?"
+   ],
+   "his_reply": "b5 approved",
+   "next_ask": "Approve that standing split rule?",
+   "class": "JUMP",
+   "replies_after": 5,
+   "same_session": true,
+   "jaccard": 0.143,
+   "week": true
+  },
+  {
+   "id": "Q041",
+   "at": "2026-11-17T17:05:18+00:00",
+   "first": "Approve the 12 clusters as batch B-5?",
+   "deferred": [
+    "Split CL-729 out of F183, so A2 can build CL-718?",
+    "Approve register question NEW-req1117-1?",
+    "Adopt S4 for stopped-data proposals (R-CL733-1)?"
+   ],
+   "his_reply": "b5 approved",
+   "next_ask": "Approve that standing split rule?",
+   "class": "JUMP",
+   "replies_after": 5,
+   "same_session": true,
+   "jaccard": 0.143,
+   "week": true
+  },
+  {
+   "id": "Q042",
+   "at": "2026-11-17T18:11:21+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** the US basket judged on its own results (K-a), and the fx basket refused?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q043",
+   "at": "2026-11-17T18:18:12+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q044",
+   "at": "2026-11-17T18:39:17+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order on cells the cost registry can't price?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q045",
+   "at": "2026-11-17T18:42:16+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order on cells the cost registry can't price?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q046",
+   "at": "2026-11-17T18:46:07+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order on cells the cost registry can't price?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q047",
+   "at": "2026-11-17T18:49:14+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q048",
+   "at": "2026-11-17T18:51:27+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q049",
+   "at": "2026-11-17T18:55:08+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q050",
+   "at": "2026-11-17T18:55:55+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q051",
+   "at": "2026-11-17T18:57:03+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q052",
+   "at": "2026-11-17T18:57:12+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q053",
+   "at": "2026-11-17T18:57:45+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q054",
+   "at": "2026-11-17T19:00:37+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q055",
+   "at": "2026-11-17T19:03:19+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q056",
+   "at": "2026-11-17T19:11:05+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q057",
+   "at": "2026-11-17T20:19:51+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q058",
+   "at": "2026-11-17T21:15:14+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q059",
+   "at": "2026-11-17T21:15:30+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q060",
+   "at": "2026-11-17T23:34:44+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q061",
+   "at": "2026-11-17T23:35:23+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q062",
+   "at": "2026-11-17T23:48:32+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q063",
+   "at": "2026-11-17T23:48:37+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q064",
+   "at": "2026-11-18T00:01:20+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q065",
+   "at": "2026-11-18T00:01:25+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q066",
+   "at": "2026-11-18T00:04:07+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q067",
+   "at": "2026-11-18T00:14:58+00:00",
+   "first": " you, and it's simple: **should every research note have to carry its graded sources, its own measurement, a simulation and an agreement line, as it does today?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?",
+    "A6's research-note rule:** keep it for every note (O1)?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Do you want batch 4 now, or should I start with ruling 1 (CL-59)?",
+   "class": "JUMP",
+   "replies_after": 3,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q068",
+   "at": "2026-11-18T04:07:53+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?",
+    "A6's research-note rule:** keep it for every note (O1)?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q069",
+   "at": "2026-11-18T04:08:50+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?",
+    "A6's research-note rule:** keep it for every note (O1)?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q070",
+   "at": "2026-11-18T04:09:08+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?",
+    "A6's research-note rule:** keep it for every note (O1)?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q071",
+   "at": "2026-11-18T07:52:30+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?",
+    "A6's research-note rule:** keep it for every note (O1)?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q072",
+   "at": "2026-11-18T12:34:42+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?",
+    "A6's research-note rule:** keep it for every note (O1)?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q073",
+   "at": "2026-11-18T12:35:16+00:00",
+   "first": "CL-59: rule R1?",
+   "deferred": [
+    "A3's basket kill criteria:** US judged on its own results (K-a), fx refused?",
+    "A8's S10:** charge the derived minimum fee per order?",
+    "A6's research-note rule:** keep it for every note (O1)?"
+   ],
+   "his_reply": "have the found defects folded into clusters?",
+   "next_ask": "Shall I brief live-review for batch 4 with this list?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": false,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q076",
+   "at": "2026-11-18T18:52:11+00:00",
+   "first": "Rule (a)?",
+   "deferred": [
+    "And may A1 log O6:** checking that stored auxiliary dates (VIX and similar) match when each value was actually published?"
+   ],
+   "his_reply": "a5 finished?",
+   "next_ask": "And may A1 log O6, checking that stored auxiliary dates (VIX and similar) match when each value was actually published?",
+   "class": "BOTH",
+   "replies_after": 4,
+   "same_session": true,
+   "jaccard": 1.0,
+   "week": true
+  },
+  {
+   "id": "Q077",
+   "at": "2026-11-18T19:11:47+00:00",
+   "first": "CL-851 (rule (a)?",
+   "deferred": [
+    ", and may A1 log O6?"
+   ],
+   "his_reply": "a5 finished?",
+   "next_ask": "And may A1 log O6, checking that stored auxiliary dates (VIX and similar) match when each value was actually published?",
+   "class": "JUMP",
+   "replies_after": 4,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q078",
+   "at": "2026-11-18T19:25:22+00:00",
+   "first": "Rule (a)?",
+   "deferred": [
+    "And may A1 log O6, checking that stored auxiliary dates (VIX and similar) match when each value was actually published?"
+   ],
+   "his_reply": "yes",
+   "next_ask": "Should that stand?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q080",
+   "at": "2026-11-18T21:38:31+00:00",
+   "first": "May I release F14 to the pool, as you approved for F03?",
+   "deferred": [
+    "S1-3: (a) and (b)?"
+   ],
+   "his_reply": "what are you suggesting on the adoption?",
+   "next_ask": "S1-3:** (a) and (b)?",
+   "class": "BOTH",
+   "replies_after": 4,
+   "same_session": true,
+   "jaccard": 1.0,
+   "week": true
+  },
+  {
+   "id": "Q081",
+   "at": "2026-11-18T21:41:23+00:00",
+   "first": "S1-3:** (a) and (b)?",
+   "deferred": [
+    "May I release F14 to the pool?"
+   ],
+   "his_reply": "what are you suggesting on the adoption?",
+   "next_ask": "May I release F14 to the pool?",
+   "class": "BOTH",
+   "replies_after": 4,
+   "same_session": true,
+   "jaccard": 1.0,
+   "week": true
+  },
+  {
+   "id": "Q082",
+   "at": "2026-11-19T10:00:33+00:00",
+   "first": "S1-3:** (a) and (b)?",
+   "deferred": [
+    "May I release F14 to the pool?"
+   ],
+   "his_reply": "so we have the most recent interim release now yes?",
+   "next_ask": "Shall I add them as B-7,** so no session comes up empty after its clear?",
+   "class": "JUMP",
+   "replies_after": 2,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q083",
+   "at": "2026-11-19T10:05:55+00:00",
+   "first": "S1-3:** (a) and (b)?",
+   "deferred": [
+    "May I release F14 to the pool?"
+   ],
+   "his_reply": "so we have the most recent interim release now yes?",
+   "next_ask": "Shall I add them as B-7,** so no session comes up empty after its clear?",
+   "class": "JUMP",
+   "replies_after": 2,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q084",
+   "at": "2026-11-19T11:44:59+00:00",
+   "first": "Take B-s?",
+   "deferred": [
+    "Separately, still waiting: **may I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": "A1 is working on something. now tell me which sessions are free?",
+   "next_ask": "May I release to the pool any hand the door assigns to me?",
+   "class": "BOTH",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.625,
+   "week": true
+  },
+  {
+   "id": "Q085",
+   "at": "2026-11-19T11:49:22+00:00",
+   "first": "R-CL79-1:** take B-s?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": "A1 is working on something. now tell me which sessions are free?",
+   "next_ask": "May I release to the pool any hand the door assigns to me?",
+   "class": "BOTH",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 1.0,
+   "week": true
+  },
+  {
+   "id": "Q086",
+   "at": "2026-11-19T11:51:49+00:00",
+   "first": "R-CL79-1:** take B-s?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": "A1 renamed",
+   "next_ask": "May I release to the pool any hand the door assigns to me?",
+   "class": "BOTH",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 1.0,
+   "week": true
+  },
+  {
+   "id": "Q087",
+   "at": "2026-11-19T11:52:33+00:00",
+   "first": "R-CL79-1:** take B-s?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": "present",
+   "next_ask": "May I release to the pool any hand the door assigns to me?",
+   "class": "BOTH",
+   "replies_after": 4,
+   "same_session": true,
+   "jaccard": 1.0,
+   "week": true
+  },
+  {
+   "id": "Q088",
+   "at": "2026-11-19T11:57:48+00:00",
+   "first": "R-CL79-1:** take B-s?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": "yes for cl79-1",
+   "next_ask": "Still waiting on you: may I release to the pool any hand the door assigns to me?",
+   "class": "NEXT",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.714,
+   "week": true
+  },
+  {
+   "id": "Q089",
+   "at": "2026-11-19T11:58:15+00:00",
+   "first": "R-CL79-1:** take B-s?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": "yes for cl79-1",
+   "next_ask": "Still waiting on you: may I release to the pool any hand the door assigns to me?",
+   "class": "NEXT",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.714,
+   "week": true
+  },
+  {
+   "id": "Q091",
+   "at": "2026-11-19T12:06:57+00:00",
+   "first": "R-CL850-1 (ISUS):** A, B or C?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": " started a5 and a10. anything else waiting on me",
+   "next_ask": "Shall I present R-CL743-1?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q092",
+   "at": "2026-11-19T12:09:47+00:00",
+   "first": "R-CL850-1 (ISUS):** A, B or C?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": " started a5 and a10. anything else waiting on me",
+   "next_ask": "Shall I present R-CL743-1?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q093",
+   "at": "2026-11-19T12:20:12+00:00",
+   "first": "R-CL850-1 (ISUS):** A, B or C?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": " started a5 and a10. anything else waiting on me",
+   "next_ask": "Shall I present R-CL743-1?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q094",
+   "at": "2026-11-19T12:20:34+00:00",
+   "first": "R-CL850-1 (ISUS):** A, B or C?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": " started a5 and a10. anything else waiting on me",
+   "next_ask": "Shall I present R-CL743-1?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q095",
+   "at": "2026-11-19T12:31:02+00:00",
+   "first": "R-CL850-1 (ISUS):** A, B or C?",
+   "deferred": [
+    "May I release to the pool any hand the door assigns to me?"
+   ],
+   "his_reply": " started a5 and a10. anything else waiting on me",
+   "next_ask": "Shall I present R-CL743-1?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q096",
+   "at": "2026-11-19T14:22:50+00:00",
+   "first": "Should CL-874 go first, ahead of the research?",
+   "deferred": [
+    "Do you take curve-only for CL-762?"
+   ],
+   "his_reply": "are sessions doing cluster per context window?",
+   "next_ask": "Shall I release those extras?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q097",
+   "at": "2026-11-19T14:26:27+00:00",
+   "first": "Should CL-874 and CL-878 go first?",
+   "deferred": [
+    "Should I release the extra hands held by A5, A6 and A9?",
+    "Do you take curve-only for CL-762?"
+   ],
+   "his_reply": "im more worried about building than closes at the moment. so in 3 hours. 15 builders have finished 9 clusters.",
+   "next_ask": "Should I release the extra hands held by A5, A6 and A9?",
+   "class": "BOTH",
+   "replies_after": 2,
+   "same_session": true,
+   "jaccard": 1.0,
+   "week": true
+  },
+  {
+   "id": "Q098",
+   "at": "2026-11-19T14:27:04+00:00",
+   "first": "Should CL-874 go to A11, and should we cut back to about 10 builders until it lands?",
+   "deferred": [
+    "Should I release the extra hands held by A5, A6 and A9?",
+    "Do you take curve-only for CL-762?"
+   ],
+   "his_reply": "im not cutting any active bbuilders at the moment. you hand 874 to a session to fix",
+   "next_ask": "Should I hand CL-878 to the next free session, and route the false-BUILT row?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q099",
+   "at": "2026-11-19T14:27:47+00:00",
+   "first": "Should CL-874 go to A11, and should we cut back to about 10 builders until it lands?",
+   "deferred": [
+    "Should I release the extra hands held by A5, A6 and A9?",
+    "Do you take curve-only for CL-762?"
+   ],
+   "his_reply": "im not cutting any active bbuilders at the moment. you hand 874 to a session to fix",
+   "next_ask": "Should I hand CL-878 to the next free session, and route the false-BUILT row?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q100",
+   "at": "2026-11-19T16:53:04+00:00",
+   "first": "Pull F19 back** so everyone can keep building?",
+   "deferred": [
+    "R-F14L-1: keep replaced daily bars?"
+   ],
+   "his_reply": "yes",
+   "next_ask": "Take (a) on R-CL814-2?",
+   "class": "JUMP",
+   "replies_after": 2,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q101",
+   "at": "2026-11-19T16:55:21+00:00",
+   "first": "Pull F19 back to the pool?",
+   "deferred": [
+    "R-F14L-1: keep replaced daily bars?"
+   ],
+   "his_reply": "yes",
+   "next_ask": "Take (a) on R-CL814-2?",
+   "class": "JUMP",
+   "replies_after": 2,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": true
+  },
+  {
+   "id": "Q103",
+   "at": "2026-11-20T14:32:23+00:00",
+   "first": "R-CL926-3:** the 30-minute timer, running 21:00Zâ€“10:00Z?",
+   "deferred": [
+    "R-CL935-1:** the launcher (GN), same window, at most 2 launches per session a night, built after a week of declarations?"
+   ],
+   "his_reply": "so if ive got one worker doing two jobs in one night. it means 30 jobs would get done yes?",
+   "next_ask": "Do you want **max 2 restarts a night** as A3 proposed, or **max 2 failures**, so good workers keep going all night?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.056,
+   "week": true
+  },
+  {
+   "id": "Q104",
+   "at": "2026-11-20T14:33:06+00:00",
+   "first": "R-CL926-3:** the 30-minute timer, running 21:00Zâ€“10:00Z?",
+   "deferred": [
+    "R-CL935-1:** the launcher (GN), same window, at most 2 launches per session a night, built after a week of declarations?"
+   ],
+   "his_reply": "so if ive got one worker doing two jobs in one night. it means 30 jobs would get done yes?",
+   "next_ask": "Do you want **max 2 restarts a night** as A3 proposed, or **max 2 failures**, so good workers keep going all night?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.056,
+   "week": true
+  },
+  {
+   "id": "Q109",
+   "at": "2026-11-20T19:10:59+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q110",
+   "at": "2026-11-20T19:12:42+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q111",
+   "at": "2026-11-20T19:13:08+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q112",
+   "at": "2026-11-20T19:13:29+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q113",
+   "at": "2026-11-20T19:13:45+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q114",
+   "at": "2026-11-20T19:14:43+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q115",
+   "at": "2026-11-20T19:16:23+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q116",
+   "at": "2026-11-20T19:18:43+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q117",
+   "at": "2026-11-20T19:19:15+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q118",
+   "at": "2026-11-20T19:28:49+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q119",
+   "at": "2026-11-20T19:42:54+00:00",
+   "first": "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+   "deferred": [
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q120",
+   "at": "2026-11-20T19:44:33+00:00",
+   "first": "Split CL-962 out of F03** into its own pooled cluster?",
+   "deferred": [
+    "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q121",
+   "at": "2026-11-20T20:41:17+00:00",
+   "first": "Split CL-962 out of F03** into its own pooled cluster?",
+   "deferred": [
+    "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q122",
+   "at": "2026-11-20T20:43:13+00:00",
+   "first": "Split CL-962 out of F03** into its own pooled cluster?",
+   "deferred": [
+    "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q123",
+   "at": "2026-11-20T20:45:26+00:00",
+   "first": "Split CL-962 out of F03** into its own pooled cluster?",
+   "deferred": [
+    "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+    "Cancel the three stale closes** (-352, -291, -269)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q124",
+   "at": "2026-11-20T21:06:07+00:00",
+   "first": "Split CL-962 out of F03** into its own pooled cluster?",
+   "deferred": [
+    "The three raw-close HOLDs** (S-BG-8878, S-BG-10385, S-BG-12567): keep them as recorded, or wait for CL-984's fix and a re-check?",
+    "Cancel the three stale closes** (-352, -291, -269), with each owner cancelling and resubmitting its own?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q125",
+   "at": "2026-11-24T10:49:14+00:00",
+   "first": "Split CL-962 out of F03?",
+   "deferred": [
+    "The three raw-close HOLDs:** keep, or wait for CL-984's fix (recommended)?",
+    "Cancel the three stale closes,** each by its owner?",
+    "B-10's shape:** (a), (b) (recommended) or (c)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q126",
+   "at": "2026-11-26T02:46:56+00:00",
+   "first": "Split CL-962 out of F03?",
+   "deferred": [
+    "The three raw-close HOLDs:** keep, or wait for CL-984's fix (recommended)?",
+    "Cancel the three stale closes,** each by its owner?",
+    "B-10's shape:** (a), (b) (recommended) or (c)?"
+   ],
+   "his_reply": "can we mirror our repo from gitlab to github as well for outsider review?",
+   "next_ask": "Private or public?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q141",
+   "at": "2026-12-02T18:46:36+00:00",
+   "first": "An open question:** how many freezes may a wrongly promoted suite cause before its first false alarm revokes its promotion?",
+   "deferred": [
+    "STATE: WAITING-HUSSAIN next batch (6 free); pool F257/F71/F85?",
+    "; R-CL1017-1 + CL-992 override; keep or discard async edit; CL-143/CL-284 yours?"
+   ],
+   "his_reply": "present one by one",
+   "next_ask": "Do you acknowledge holding the USD 20K until F269 is built?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q142",
+   "at": "2026-12-02T18:51:25+00:00",
+   "first": "STATE: WAITING-HUSSAIN next batch (6 free); R-CL989-1 + coord-stop switch; pool F257/F71/F85?",
+   "deferred": [
+    "; R-CL1017-1 + CL-992 override; keep or discard async edit; CL-143/CL-284 yours?"
+   ],
+   "his_reply": "present one by one",
+   "next_ask": "Do you acknowledge holding the USD 20K until F269 is built?",
+   "class": "JUMP",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.0,
+   "week": false
+  },
+  {
+   "id": "Q173",
+   "at": "2026-12-03T13:10:03+00:00",
+   "first": "R-CL973-1:** rule on the start date alone, or have the accuracy checked first?",
+   "deferred": [
+    "CL-76 / CL-22:** record them as ruled under addendum 1095's  ?"
+   ],
+   "his_reply": "measure the accuracy aswell",
+   "next_ask": "Before item 3, one quick answer: should CL-76 and CL-22 be recorded as ruled under your 2026-11-06 words in addendum 1095,  ?",
+   "class": "NEXT",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.455,
+   "week": false
+  },
+  {
+   "id": "Q174",
+   "at": "2026-12-03T13:10:59+00:00",
+   "first": "R-CL973-1:** rule on the start date alone, or have the accuracy checked first?",
+   "deferred": [
+    "CL-76 / CL-22:** record them as ruled under your addendum 1095 words?"
+   ],
+   "his_reply": "measure the accuracy aswell",
+   "next_ask": "Before item 3, one quick answer: should CL-76 and CL-22 be recorded as ruled under your 2026-11-06 words in addendum 1095,  ?",
+   "class": "NEXT",
+   "replies_after": 1,
+   "same_session": true,
+   "jaccard": 0.545,
+   "week": false
+  }
+ ]
+}
