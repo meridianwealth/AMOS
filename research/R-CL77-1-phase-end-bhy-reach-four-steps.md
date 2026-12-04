@@ -387,6 +387,10 @@ changes: worlds, counts, seeds, C1 to C3, the other two plants, the deciding inp
 **Prediction for C4, written now:** 0 mismatched p unplanted. `--plant-restated` gives a positive count of
 mismatched p and turns C4 RED.
 
+*Dated note, 2026-12-04, after the results (A8):* `tools/ask_readiness.py` reads this subsection as the pre-registration, so the gate and the deciding inputs that a0d6fa32 registered are restated here. No content changes. The gate this amendment governs is scripts/mc_cl77_bhy_reach.py.
+
+**Deciding inputs:** null_looks_I1, edge_looks_I3
+
 ## 6. Step 4 — results, against the pre-registration a0d6fa32 (C4 amended a5079526)
 
 *Gate `scripts/mc_cl77_bhy_reach.py` at 11353cf7, committed alone after both pre-registration commits and not
