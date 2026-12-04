@@ -120226,7 +120226,7 @@ LEFTOVERS: none
 RULINGS: R-F23-1 RULED by Hussain 2026-12-04, "switch condition accepted (d)"; built here. R-CL809-3 RULED by Hussain 2026-12-04, "yes" (H3 as built, the planner only). R-CL809-1 RULED by Hussain 2026-12-04, "yes for e3" (E3 sequenced as built, the planner only). R-F23-1's own send-back (Singham & Schruben in full, and a calibration of (d) on our skewed shortfalls at realistic look counts) is open, by four steps, with the switch standing meanwhile.
 
 LEFTOVERS:
-* `LIMIT` — mc_cl65_sesoi_v2 was not re-run after the switch (it needs the live stores)
-* `LIMIT` — R-F23-1 calibration send-back owed (Singham & Schruben full text; skewed shortfalls at realistic looks)
+* ~~`LIMIT` — mc_cl65_sesoi_v2 was not re-run after the switch (it needs the live stores)~~ *(struck 2026-12-04: the tag form, handoff_check reads LIMIT — reason)* mc_cl65_sesoi_v2 not re-run after the switch — `LIMIT — it reads the live tree's data stores, which a worktree does not hold; owed a re-run where they are`
+* ~~`LIMIT` — R-F23-1 calibration send-back owed (Singham & Schruben full text; skewed shortfalls at realistic looks)~~ *(struck 2026-12-04: the tag form)* R-F23-1's calibration send-back — `LIMIT — Singham and Schruben in full and a calibration of (d) on our skewed shortfalls at realistic look counts, owed by four steps; the Z3 switch stands meanwhile`
 
 FILES. `adaptive_apex/testing/promotion_judge.py`, `tests/test_r_f23_1_switch.py` (new), `tests/test_f268_live_order_path.py` (docstring note only); this addendum.
