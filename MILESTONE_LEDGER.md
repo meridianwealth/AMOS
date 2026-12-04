@@ -119184,3 +119184,45 @@ LEFTOVERS:
 FILES. Build bf664a6b: `adaptive_apex/testing/leg_keys.py` (new), `adaptive_apex/testing/asset_access.py`, `adaptive_apex/testing/forward_exposure.py`, `adaptive_apex/testing/forward_intake.py`, `adaptive_apex/testing/window_restart.py`, `adaptive_apex/testing/paper_rate.py`, `scripts/t1_paper_run.py` (a comment), `tests/test_cl1058_leg_key_owner.py` (new), `research/R-CL1058-leg-key-owner.md` (new), `research/cl1058_runs/` (plants_on_head_1eb1feb7.txt, plants_after_fix.txt, store_unmoved.txt, focused_after_fix.txt). `MILESTONE_LEDGER.md` (this addendum).
 
 ---
+
+## Addendum 1605 — F246 / CL-920 R-CL920-1 E-B and E-C BUILT as RULED (addendum 1591), extended to every hand-flagged shadow (CL-1054) and to the shadow-skip work orders (CL-1055): a shadowed question leaves shadow on a reader's "caught" to a raised line, never a hand-typed flag; the 2026-12-04 prediction HELD (session A15, worktree wt-A15, 2026-12-04)
+
+**Authority.** R-CL920-1 RULED by Hussain, *"provisional accepted"* (addendum 1591): E-B, an event exit read by a reader; E-C reported; a kill never called enforced. 1591 named CL-1054 as the place E-B is extended to the other hand-typed flags and CL-1055 as the shadow-skip orders' row. Both rows moved into F246 at amos-assistant's word (74530900). Health-checker work, no money path, no new number in a decision path.
+
+**The prediction recorded before it ran (step 4 results, 3f8e9ccc) HELD.** The 2026-12-04 nightly reads R-COV-13 REGRESSED, and the exit raises exactly one line, for `R-COV-13 gut:adaptive_apex/scenarios/apex_harness_m11.py::_applicability_kind`, first on 2026-12-04 (measured on the live `data/health/harness_ledger.jsonl`, snapshot evidence@731e55f35aaf:data/health/harness_ledger.jsonl, 13 receipts, by `scripts/mc_cl920_shadow_exit.py --live`). L1 had FAILED on 2026-12-03 for the reason stated there.
+
+**The gaps (R3).**
+- CL-920 / CL-1054: the detector gate held 25 registered changes in shadow behind `prospective_by_hand=(False, ...)`, typed by hand. Nothing raised it, so a shadowed question that caught an unseen instance stayed in shadow until someone remembered to type True.
+- CL-1055: a capped shadow receipt is SKIPPED, and `receipt_findings` filed it under `_RUNBOOK_SKIP`, *"supply it or retire the question"*: an input that exists. The open act, a reader judging the would-be alarm, was named nowhere (eight orders OPEN so on 2026-12-03).
+
+**Built at faf8cb11.**
+- `ruled_behaviour.shadow_exit_lines` and `self_killed_count` are the gate's candidate, copied. `scripts/mc_cl920_shadow_exit.py --module adaptive_apex.health.ruled_behaviour` reads GREEN: C1-C5 and T1-T5 at rate 1.0 on seeds 920 and 20261203.
+- E-C goes on the nightly receipt: *"E-C: k of n declared plant(s) killed only by a test file born on or after the plant (keys)"*. The dates come from read-only `git log` under a scrubbed environment. Reported, never graded.
+- `adaptive_apex/health/shadow_exit.py` (new) reads the receipts in two shapes. For ruled behaviour, a proof alarm is read per (ruling, plant). For the 24 other hand-flagged shadows, a would-be-alarm EPISODE is read per question id. Registration days come from data: the first commit of `detector_changes.py` carrying each change's `_c("<id>"`, in `REGISTERED_ON`, pinned to the gate's list by a test. The answer store is `shadow_exit.ANSWERS`, a new live store with no rows yet (E, registered in `governance/live_stores.py`).
+- The door is `tools/shadow_exit.py answer QUESTION "KEY" caught|false --by --why`. It refuses a key that is not raised.
+- `detector_changes.by_exit`: a "caught" PASSES a hand-typed False prospective check, quoting reader, day, key and reason. Nothing sets a flag False.
+- `tools/hooks/session_start.shadow_exit_lines` shows the lines to amos-assistant only, at each session start, until answered.
+- `receipt_findings`: a SKIPPED group the gate capped files with fix class G and a cause naming the exit. A plain SKIPPED keeps class D.
+
+**Measured on the live store before landing; the extension changed three times (counted, research note "Build").** The first reading raised 574 lines on 2026-12-04, 559 of them `HC.governance.assignments` sub-questions. That is the alarm cost step 1 broke O5 on. Three fixes, each pinned by a test:
+1. A sub-question episode now ends on a run day it does not alarm.
+2. An episode is UNSEEN only after a healthy post-registration night of its family.
+3. The reader sees one line per question (its oldest open key and the count waiting), because one "caught" adopts the whole question (C4).
+
+After the fixes: 6 lines. `HC.arch.ruled_behaviour` (R-COV-13), `HC.arch.artifact_records`, `HC.governance.assignments` (701 more keys), `HC.nightly.task_result`, `HC.release.authority`, `HC.release.promotion`. None is labelled a catch; each is the reader's.
+
+**Tests.**
+- `scripts/mc_cl920_shadow_exit.py --module adaptive_apex.health.ruled_behaviour`: GREEN on both seeds, re-run after the three refinements.
+- `tests/test_cl1054_shadow_exit.py` (new, 20): on HEAD 1eb1feb7, 17 RED where the module or names were absent; 20 of 20 GREEN built.
+- Focused (`tools/suite_time.py focused --run`, 9 paths with scanners, base 1eb1feb7): 2,123 collected, 2,121 passed, 1 failed, 1 error. The failure is `tests/test_cl853_tool_console_utf8.py` on `tools/queue_ab_readout.py`: red on the base, not mine, logged through the door as CL-1064 (F08, owned by A8). The error is `tests/test_cl397_cl581_citation_reading.py::test_twin_cl581_the_same_token_unstruck_is_still_refused`, a setup error under the parallel run that passes alone (1 passed). Live lane: 8 collected, 8 passed (sealed).
+- No existing test file edited. These are register rows, not `fix_loop` queue rows, so `fix_loop prove` was not run.
+
+RULINGS: none taken. CL-920 is RULED by Hussain, *"provisional accepted"* (addendum 1591, R-CL920-1); this addendum builds it. The CL-1054 extension and CL-1055 are health-checker engineering (Hussain, 2026-10-05: health-checker upgrades need no ruling).
+
+LEFTOVERS: an episode sees a new condition only after a healthy night; a new instance inside a standing would-be alarm is invisible to the exit — `LIMIT — reported to amos-assistant`
+LEFTOVERS: 702 keys wait on HC.governance.assignments, offered one at a time, so a run of false answers there is long — `LIMIT — reported to amos-assistant`
+LEFTOVERS: the eight shadow-skip orders already chained keep the DIAGNOSED cause they were chained with (closure_chain writes a diagnosis only when it first chains an order); their refiled findings carry the new cause — `LIMIT — reported to amos-assistant`
+
+FILES. `adaptive_apex/health/ruled_behaviour.py`, `adaptive_apex/health/shadow_exit.py` (new), `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/receipt_findings.py`, `adaptive_apex/governance/live_stores.py`, `scripts/run_health_checker.py`, `tools/hooks/session_start.py`, `tools/shadow_exit.py` (new), `tests/test_cl1054_shadow_exit.py` (new), `research/R-CL920-ruled-behaviour-plants.md` (section "Build"), all in faf8cb11; `MILESTONE_LEDGER.md` (this addendum).
+
+---
