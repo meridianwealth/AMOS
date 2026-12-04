@@ -26,7 +26,7 @@ provisional (addenda 615, 718's backlog, 83583's "None is RATIFIED by this act")
 disposition of CL-174's exit design or CL-71's hand-trading cell exists on the ledger or the
 vault rows. None of the three is a re-ask.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 Measurements: `research/measure_f268_exit_options.py`, read-only over the live tree
 `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod` on 2026-12-04 (output quoted below).
@@ -488,3 +488,103 @@ a data-dependent stop is a different claim: the one T-R3 REPORTS.
   removes nothing from it.
 * A numerical fix with no effect on any figure: n = 1's sequence width is set to infinity before
   it is multiplied by a zero sd. Under the n >= 30 floor no world could stop there.
+
+## 6. Step 4c — results, against the pre-registration c1d71a18 as amended by f7a442bd
+
+Gate `scripts/mc_f268_live_order_path.py` at b14b1212 (blob 4f1e57a1), committed alone and not
+edited since. Run of record 2026-12-04. Seeds **20261204**, **20261205**, and fresh **739954** (the
+run day's ordinal). **VERDICT RED**, from arm Z alone. Arms X and H are GREEN on every seed.
+
+### 6.1 Arm X — the exit design: GREEN, CX1-CX3 hold on all three seeds and both distances
+
+p95 loss beyond the stop, in bps of entry (worlds triggered in brackets):
+
+| seed | d | E1 client stop | E3 sequenced | P-deadman | E0, loss at 720 h, p95 |
+|---|---|---|---|---|---|
+| 20261204 | 2% | 251.6 (1,568) | **31.1** (1,570) | 76.3 | 2,660 |
+| 20261204 | 5% | 316.5 (1,064) | **25.2** (1,069) | 135.6 | 2,622 |
+| 20261205 | 2% | 273.7 (1,547) | **30.9** (1,550) | 55.1 | 2,591 |
+| 20261205 | 5% | 335.0 (1,075) | **26.3** (1,079) | 121.0 | 2,563 |
+| 739954 | 2% | 247.1 (1,537) | **31.1** (1,538) | 66.7 | 2,619 |
+| 739954 | 5% | 352.4 (1,081) | **27.0** (1,089) | 135.1 | 2,420 |
+
+E3 sequenced had **0** refused sells and **0** self-quarantines on every seed. The plants read RED:
+* **P-unseq:** 430-931 refused sells per cell.
+* **P-book:** 176,057-309,051 self-quarantine reconciles.
+* **P-deadman:** p95 above E3's in every cell.
+
+**Read with its limit:** E3's figure is M3's five-day minute overshoot, and the cascade tail
+(N1) is not in the worlds. The ordering E3 below E1 is robust, at about 8 to 13 times. E3's
+absolute tail is not established.
+
+### 6.2 Arm Z — the stopping coefficient: RED; CZ1, CZ2 and CZ3 all fail
+
+Coverage of the reported 95% interval, and (after the slash) the share of stops whose true 95%
+half-width is within the limit (CZ3). Seed 20261204; the other two seeds agree to within 0.02.
+
+| dist | arm | 10 looks | 50 looks | 1,000 looks | median stop n |
+|---|---|---|---|---|---|
+| normal | Z1 | 0.928 / 0.327 | 0.938 / 0.471 | 0.938 / 0.471 | 34 |
+| normal | **Z2** | 0.858 / 0.596 | 0.938 / **0.972** | 0.939 / **0.973** | 59 |
+| normal | Z3 | 1.000 / 0.667 | 0.994 / 1.000 | 0.997 / 1.000 | 89 |
+| t3 | Z1 | 0.942 / 0.123 | 0.945 / 0.251 | 0.946 / 0.261 | 30 |
+| t3 | **Z2** | 0.929 / 0.303 | 0.940 / 0.657 | 0.942 / 0.683 | 42 |
+| t3 | Z3 | 0.996 / 0.588 | 0.998 / 0.967 | 0.999 / 0.978 | 70 |
+| skew | Z1 | 0.889 / 0.142 | 0.907 / 0.316 | 0.908 / 0.325 | 30 |
+| skew | **Z2** | 0.794 / 0.264 | 0.898 / 0.648 | 0.904 / 0.687 | 45 |
+| skew | Z3 | 0.821 / 0.492 | 0.974 / 0.929 | 0.985 / 0.958 | 74 |
+
+* **CZ1 fails:** Z2's mean coverage is 0.78-0.94, below 0.95 in every cell on every seed.
+* **CZ3 fails:** Z2 holds the precision claim only on normal shortfalls from 50 looks on (0.97).
+  On t3 and skew it holds it at 0.63-0.69. It stops on a sample sd that happened to come in
+  low, which is exactly the selection 615 named.
+* **CZ2 fails on its twin half:** Z1 reads RED as planted. Z3, the healthy twin, falls below
+  0.95 at 10 looks on skew, at **0.808-0.827** on few stops (370-ish of 20,000).
+* **Magnitude, derived and not judged:** no world stops below n = 30. At n = 30 the true
+  half-width is 1.96/sqrt(30) = 0.358 against a limit of 0.333, so **a stop that breaks the
+  precision claim misses it by at most about 7.6%** in this design.
+
+**A contradiction with 615, named (R4 clause (a)).** Addendum 615 §5 measured Z2's claim at
+**0.990 / 0.990 / 0.977**, and this gate measures **0.97 / 0.68 / 0.69** (normal / t3 / skew).
+These are two owners measuring one constant. The likely cause is design: here the limit puts the
+expected stop at n* = 60, near the 30 floor, so early low-sd stops are common, and 615's arena set
+its own limit. That cause is a reading, not a measurement. **This note does not choose between
+the two; the contradiction itself is the finding**, and it goes to the ask.
+
+### 6.3 Arm H — the quarantined book: GREEN, CH1 and CH2 hold on all three seeds
+
+* **H3:** frozen 0, oversell 0, unattributed 0 on every seed.
+* **H1:** frozen 1,487-1,515.
+* **H2:** unattributed 1,487-1,515, oversell 344-400, false-alarm sells 742-791.
+* **H4:** false-alarm sells 2,501-2,524, oversell 1,207-1,261.
+
+These check the policy's logic on a priori episode rates (§4). They say nothing about the market.
+
+### 6.4 What the results do to each recommendation (§3.3, applied as written)
+
+* **R-CL809-1: E3 sequenced STANDS.** CX1-CX3 hold, with the kept breaks of §3.2 (cascade tail,
+  maintenance, the dead-man experiment).
+* **R-F23-1: Z2 is OVERTURNED by CZ1, as §3.3 said it would be if CZ1 failed.** The
+  recommendation falls to **Z3**: the shipped `containment.uniform_half_width` for condition (d),
+  as it already serves (c). Z3 is not clean: on skewed shortfalls it under-covers at 10 looks.
+  Because Z3 moves a NEW figure into a promotion decision path (drill step 6), **no change to
+  `promotion_judge` is built**. The finding is pinned by a planted test, and the switch waits on
+  his ruling. Nothing has reached the 30 floor (M5), so no promotion has been decided on Z2.
+* **R-CL809-3: H3 STANDS.**
+
+**Agreement:** the three legs agree on the exit design and the quarantined book: our stores
+(M1-M4, 17,849 BLOCKED_FOREVER), the sources (K5/K7, RTS 6, FIA) and the gate (arms X, H). They
+**disagree** on R-F23-1: 615's own simulation reads Z2 as holding the claim at 0.98-0.99, while
+this gate reads it as failing on heavy and skewed shortfalls. The source that grounded Z2
+(Singham & Schruben) could not be re-read in full text. Where the legs disagree, the
+recommendation is the conservative one (Z3), held for the ruling.
+
+The sources that carry weight, grade first (the same rows as §2, restated so that R-24's reader can read them):
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| A | S1 Howard, Ramdas, McAuliffe & Sekhon 2021 | Z3 costs less than twice the fixed-n width |
+| A | S3 Waudby-Smith et al. (preprint as fetched) | nonasymptotic sequences need distributional assumptions; borne out by Z3 on skew at 10 looks |
+| A | S4 Johari, Pekelis & Walsh | peeking inflates error (significance setting) |
+| B | K5 / K7 Kraken Support (Kraken sells exchange services) | a stop is a taker market order; a resting stop can block the client's exit sell |
+| B | Q4 IBKR TWS API (IBKR sells brokerage) | a hand order is visible to client 0 only |
