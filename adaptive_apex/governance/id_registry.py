@@ -3460,6 +3460,13 @@ CL_DISPOSITION: dict = {
     # F20 (session A8, 2026-12-04, ledger addendum 1616; vault fe3cc223): CL-1068 fix_blast's before-copy is built
     # by the after-copy's builder, the heartbeat is set aside, an empty blast says NOT A READING. Build 3cef024a
     "1068": FOLDED_DONE,
+    # F260 (session A5, 2026-12-04, ledger addendum 1617; vault 48c47418, d3980c97): CL-955 and CL-965 the six
+    # run-start TURNOVER entries re-measured in flips on their own basket, every entry labelled as data, a sealed
+    # trace test (R-CL955-1). Build 42b32490. CL-1067 the 2026-09-01 entries labelled mean, through their cut.
+    # Fix b18d4844
+    "955": FOLDED_DONE,
+    "965": FOLDED_DONE,
+    "1067": FOLDED_DONE,
 }
 
 
