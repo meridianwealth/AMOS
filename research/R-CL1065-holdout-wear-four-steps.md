@@ -4,7 +4,7 @@ Cluster F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, row CL-1065 (logged by amos-assist
 2026-12-04). Session A10, worktree wt-A10, 2026-12-04. Research first; no claim (A13 holds the cluster for
 door lines).
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -248,3 +248,46 @@ our scale and is NOT adopted. Each failure is reported as found, and nothing is 
 
 The gate also prints the aggregate reading on the live stores: judged finals against expected false finals
 at the NULL-plant final rate, with the same binomial bound.
+
+## 5. Step 4 results, against the pre-registration at e098dabb (gate committed alone at 4d5aba11)
+
+**Simulation leg:** scripts/mc_cl1065_holdout_wear.py (R24 literal; run at 4d5aba11, output
+`research/R-CL1065-gate/run_4d5aba11.json`, seeds 1065, 20261204 and fresh 2026120414).
+
+**Verdict by the pre-registered rule: NOT ADOPTED.** Both clauses failed on every seed. p0 (T-FRESH's single
+use pass rate, measured in the gate) = 0.045.
+
+| U | bound (passes reading WORN) | T-FRESH flagged (≤ 5% required) | P-WORN flagged (≥ 90% required at 64, 200) | mean passes fresh / worn |
+|---|---|---|---|---|
+| 20 | 5 | 0.5–2.0% | 19–24.5% (not a criterion) | ~1.0 / ~2.8 |
+| 64 | 8 | **5.5–8.0%** | **55.5–61.5%** | ~3.3 / ~19.4 |
+| 200 | 17 | **11.5–13.5%** | **78.0–78.5%** | ~9.9 / ~96 |
+
+**Store replay (reported, not a criterion):** 7,108 judged, 57 final passes; NULL-plant final rate 2 of 192
+(0.0104), so 74.0 false finals expected and the bound is 96. The reading says NOT WORN. By this gate's own
+results, that reading is not one to lean on.
+
+**What failed, and why (the finding, R3):**
+- **The binomial count is the wrong null for reuse of ONE period.** Uses of one held-out period share its
+  single noise path, so their passes are CORRELATED. A fresh rule that happens to fit the period's noise
+  makes its near-relatives fit too. The count of passes is therefore overdispersed against Binomial(U, p0),
+  and a non-adaptive period crosses the bound in up to 13.5% of draws. A per-use noise rate (here, or the
+  NULL-plant rate in production) does not count independent tries. This applies equally to step 1's
+  aggregate comparison (57 against ~74), which therefore stands as a description and NOT as evidence of
+  "no wear". Step 3's "reads NOT WORN" is withdrawn to that weaker form.
+- **Adaptive wear is visible in the MEAN (6–10x more passes) but bimodal per period.** The hill-climb either
+  takes off or stalls, so a per-period count misses up to 44% of worn periods at U = 64.
+
+**Agreement:** the legs agree that reuse is harmless only without read-back, and that per-cell counting cannot
+see a period's uses: the literature (Dwork et al.) by definition, the code by the per-cell keys, and the
+simulation by P-WORN's 6–10x mean. **They disagree on the instrument:** step 3 assumed a binomial count against
+a per-use noise rate would read wear, and the simulation breaks that assumption at the correlation the
+literature's static case does not discuss.
+
+### 5.1 What this does to R-CL1065-1
+
+R-b is NOT adopted and nothing is built. Per R3, the build that would not move the verdict is not attempted
+again on the same reading. What the evidence points to, for a FRESH pre-registration and never in this act:
+a per-period null drawn on the period ITSELF (fresh random rules re-scored on that period's own held-out
+bars, so the correlation is in the null), in place of a per-use rate. R-d (the cut itself) is raised to
+Hussain as a §51 question, with this note as evidence. The reading is not one to rest a "not worn" on today.

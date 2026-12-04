@@ -1,0 +1,164 @@
+{
+ "gate": "mc_cl1065_holdout_wear",
+ "prereg": "e098dabb",
+ "R24": {
+  "plants": [
+   "P-WORN"
+  ],
+  "twin": "T-FRESH",
+  "red": [
+   "P-WORN: candidates steered by earlier held-out answers (best-so-far plus noise) must be flagged WORN in at least 90% of draws at U = 64 and U = 200"
+  ],
+  "green": [
+   "T-FRESH: the same number of non-adaptive uses must be flagged WORN in at most 5% of draws at every U"
+  ],
+  "same_path": "both arms go through the same reading() call against the same p0",
+  "seeds": {
+   "fixed": [
+    1065,
+    20261204
+   ],
+   "fresh": "passed as --seed, distinct from both (pre-registered at e098dabb)"
+  }
+ },
+ "p0": 0.045,
+ "runs": [
+  {
+   "seed": 1065,
+   "uses": {
+    "20": {
+     "bound": 5,
+     "flag_share": {
+      "T-FRESH": 0.005,
+      "P-WORN": 0.245
+     },
+     "mean_passes": {
+      "T-FRESH": 0.98,
+      "P-WORN": 2.94
+     }
+    },
+    "64": {
+     "bound": 8,
+     "flag_share": {
+      "T-FRESH": 0.07,
+      "P-WORN": 0.555
+     },
+     "mean_passes": {
+      "T-FRESH": 3.4,
+      "P-WORN": 18.59
+     }
+    },
+    "200": {
+     "bound": 17,
+     "flag_share": {
+      "T-FRESH": 0.135,
+      "P-WORN": 0.78
+     },
+     "mean_passes": {
+      "T-FRESH": 10.14,
+      "P-WORN": 99.38
+     }
+    }
+   },
+   "twin_T-FRESH_green": false,
+   "plant_P-WORN_red": false,
+   "rule1": false,
+   "rule2": false
+  },
+  {
+   "seed": 20261204,
+   "uses": {
+    "20": {
+     "bound": 5,
+     "flag_share": {
+      "T-FRESH": 0.02,
+      "P-WORN": 0.23
+     },
+     "mean_passes": {
+      "T-FRESH": 1.08,
+      "P-WORN": 2.81
+     }
+    },
+    "64": {
+     "bound": 8,
+     "flag_share": {
+      "T-FRESH": 0.055,
+      "P-WORN": 0.605
+     },
+     "mean_passes": {
+      "T-FRESH": 3.02,
+      "P-WORN": 19.84
+     }
+    },
+    "200": {
+     "bound": 17,
+     "flag_share": {
+      "T-FRESH": 0.115,
+      "P-WORN": 0.785
+     },
+     "mean_passes": {
+      "T-FRESH": 9.66,
+      "P-WORN": 95.29
+     }
+    }
+   },
+   "twin_T-FRESH_green": false,
+   "plant_P-WORN_red": false,
+   "rule1": false,
+   "rule2": false
+  },
+  {
+   "seed": 2026120414,
+   "uses": {
+    "20": {
+     "bound": 5,
+     "flag_share": {
+      "T-FRESH": 0.01,
+      "P-WORN": 0.19
+     },
+     "mean_passes": {
+      "T-FRESH": 0.91,
+      "P-WORN": 2.63
+     }
+    },
+    "64": {
+     "bound": 8,
+     "flag_share": {
+      "T-FRESH": 0.08,
+      "P-WORN": 0.615
+     },
+     "mean_passes": {
+      "T-FRESH": 3.37,
+      "P-WORN": 19.7
+     }
+    },
+    "200": {
+     "bound": 17,
+     "flag_share": {
+      "T-FRESH": 0.135,
+      "P-WORN": 0.785
+     },
+     "mean_passes": {
+      "T-FRESH": 9.99,
+      "P-WORN": 93.72
+     }
+    }
+   },
+   "twin_T-FRESH_green": false,
+   "plant_P-WORN_red": false,
+   "rule1": false,
+   "rule2": false
+  }
+ ],
+ "verdict": "NOT ADOPTED",
+ "replay": {
+  "judged": 7108,
+  "final_passes": 57,
+  "null_plants": 192,
+  "null_final_passes": 2,
+  "p_null": 0.010416666666666666,
+  "expected_false_finals": 74.0,
+  "worn_bound": 96,
+  "reads_worn": false
+ }
+}
