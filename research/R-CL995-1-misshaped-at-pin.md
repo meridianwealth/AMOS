@@ -2,7 +2,7 @@
 
 Session A2, worktree wt-A2, 2026-12-04. Base `29d9bce9`.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The route and the cause are in `research/R-CL995-cl132-gate-red.md`. This note runs the four steps for the ruling it asks.
 
@@ -59,3 +59,37 @@ labels, and C on a false verdict line.
 DISAGREE on whether a partial oracle is acceptable: Weyuker says yes, if it is stated, and Barr warns about
 dependence on the system under test. The refinement in step 3 takes both: the excusal is stated, and it is
 bound to an act of the reader that a mutant must reproduce.
+
+## 4. Step 3 — refine, and the recommendation
+
+**A' (refined A).** In L2, a labelled row is excused from scoring, and LISTED as `MISSHAPED-AT-PIN` with the
+item that asked it, only when BOTH of these hold:
+1. **the gate's OWN reading** finds the pinned line misshaped: `ln.split(" | ")` does not give the header's 10
+   cells. That is an independent oracle, so the reader under test cannot excuse a row by saying so (Barr's
+   break).
+2. **the shipped reader ASKED it as a repair:** its `UNREADABLE-fault-log` item names the row id. That is the
+   reader's act, which a mutant must reproduce (Jia & Harman's test).
+
+Every other labelled row is scored exactly as today. The listing is printed with DRIFTED and UNLABELLED (CL-460's
+form, Weyuker's stated partial oracle).
+
+**Two new plants**, each must read RED:
+- `name_everything`: the reader names every row misshaped and asks only the one repair item. (1) refuses the
+  excusal for every well-formed row, so L1 and both label sets read hidden. This kills A as first stated.
+- `misshape_silently`: the reader names a misshaped row and asks NOTHING about it. (2) refuses the excusal, so
+  LS1:CL-76 scores HIDDEN.
+
+**Expected on the shipped reader:** LS1 lists CL-15, CL-76 and CL-77 as `MISSHAPED-AT-PIN`. LS1 scores 89 rows,
+with hidden 0. LS2 and L1 are unchanged. The 8 existing plants stay RED on their own legs. The gate reads GREEN.
+
+**Recommendation: A'.** B is not taken: LS3 is a separate recorded act, owed whenever the label sets should
+cover today's log, and it is not needed for this repair. C is the interim if A' is overturned.
+
+**Break-test of A':**
+- a row malformed by the gate's split but well-formed to the reader is scored as today, since (2) fails;
+- a reader that both names a row and queues it under its own id loses nothing (scored as today when named
+  but also queued: listed, and the asked check passes either way);
+- the existing `unreadable_dropped` plant is unaffected (UNREADABLE cells, not misshaped rows).
+
+**Classification:** a change to a check (R3), so it is his. It is built PROVISIONAL under the standing rule (a
+ruling never parks a build), with overturn = revert the gate commit.
