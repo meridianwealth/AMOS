@@ -360,3 +360,35 @@ the switch removes. **The replay of an unblocked history cannot test rules that 
 **What a third pass would need, stated and not run (a new pre-registration, never a repair in place):** a
 BLOCKED replay, the history with every re-send of a deferred ask between its flag and his next message removed,
 as D would remove it; then K1 to K7 as registered. That is a third design trial, counted.
+
+## 11. Step 4, third pass: pre-registration on a BLOCKED replay
+
+**This is the THIRD design trial, counted** (head-only, gate 4af9dde8; all-items, gate 5bfffd59; now the same
+all-items rules in a changed replay world). Route given by amos-assistant, 2026-12-04, under Hussain's standing
+direction that a ruling never parks a build (2026-12-01): the replay method is engineering.
+
+**Why the replay world changes.** Section 10 measured that 140 of the 146 clean-run clears came before any message
+from Hussain after the deferral: the unblocked history re-sent the pair. Under D's block that re-send cannot happen
+(the block's follow-up asks only the first). The rules under test are section 8's, UNCHANGED. Only the replay
+changes: **between a deferral and his next message, a deferred item cannot clear** (no key, STATE id or matcher
+clear is applied to it in that window), which is what removing the re-sends from the history does to the tracker.
+Everything after his next message is the history as it was.
+
+**The gate:** `scripts/mc_rcl616_7_tracker_v3.py`, a NEW file committed ALONE after this section and before any
+run; gates 4af9dde8 and 5bfffd59 are not edited. Same stores, same refused bytes, section 8's reference rules,
+deterministic (no seed).
+
+**The criteria:** K1 to K7 exactly as sections 5 and 9 register them.
+
+**Plants, each must exit RED with the named criterion failed:** session-state (K1), lifo (K2), loose-match (K3),
+no-pass (K4), head-only (K5), dup (K7). **Healthy:** the clean run exits 0, GREEN.
+
+**Predictions:** clean GREEN; each plant RED on its named criterion. Not predicted with confidence: section 10's
+loose-match and head-only plants were GREEN on their criteria; if either stays GREEN here, that criterion cannot
+discriminate on these episodes, and is reported as such.
+
+**Reading, registered:** clean GREEN with every plant RED on its named criterion: the provisional build proceeds,
+its tests carrying the plants on the shipped code. Clean GREEN with a plant GREEN on its criterion: the build
+proceeds on the criteria that discriminate, and the blind criterion is stated as untested, its plant carried as a
+unit test on synthetic turns instead. **Clean RED: recorded as the finding; no fourth trial on this reading (R3);
+the tracker goes back to amos-assistant as not buildable.**
