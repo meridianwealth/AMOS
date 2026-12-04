@@ -642,3 +642,12 @@ record is re-taken after this section.
 * **Unchanged:** every arm, criterion, seed and amendment of §4, §5 and §7. Same-day seeds are
   20261204, 20261205 and 739954. The output is predicted byte-identical to §6, §8 and §9, and any
   difference is reported.
+
+## 11. Step 4c — results of record, against the pre-registration 0bc6bfed
+
+The test's own gate is scripts/mc_f268_record_run.py, re-committed alone at b21ed873 after
+0bc6bfed. It runs the gate under test, scripts/mc_f268_live_order_path.py, at its pinned blob.
+Run on 2026-12-04, seeds 20261204, 20261205 and 739954: exit 1, **VERDICT RED, output
+byte-identical to §6**. The results of record are §6.1-§6.4, and so is the `**Agreement:**`
+line. **E3 sequenced (R-CL809-1) and H3 (R-CL809-3) stand. R-F23-1's Z2 is overturned and the
+recommendation falls to Z3, held for the ruling.**
