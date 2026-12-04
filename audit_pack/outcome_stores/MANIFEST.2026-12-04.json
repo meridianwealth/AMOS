@@ -1,0 +1,363 @@
+[
+ {
+  "source_path": "data/forward/fills_unattributed.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 5803,
+  "source_sha256": "2cfd3b1a78a4c9eb0300791d7167ad17464b2922da0da67d3c289bddf7abec92",
+  "row_count": 14,
+  "unparsed_rows": 0,
+  "first_date": "2026-08-28",
+  "last_date": "2026-11-20",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__forward__fills_unattributed.jsonl.2026-12-04.gz",
+    "bytes": 1135
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/forward/fill_capture_runs.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 607250,
+  "source_sha256": "f7da7665f4c2b3454da3a1022858e200b8712eaff258cbaca5bcb0c5a8e2a02a",
+  "row_count": 2408,
+  "unparsed_rows": 0,
+  "first_date": "2026-10-15",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__forward__fill_capture_runs.jsonl.2026-12-04.gz",
+    "bytes": 12298
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/forward/telemetry.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 494581,
+  "source_sha256": "08dd292fe015969755c16e3c245b84a3249ffbc02a27d992b01b17c49a8ad81a",
+  "row_count": 554,
+  "unparsed_rows": 0,
+  "first_date": "2026-08-28",
+  "last_date": "2026-12-03",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__forward__telemetry.jsonl.2026-12-04.gz",
+    "bytes": 15014
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/tester/telemetry.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 63904490,
+  "source_sha256": "b20fa8e076b23e1911bffbef0bd86eabf9fda66e20004dc68ada8107b7842215",
+  "row_count": 65303,
+  "unparsed_rows": 0,
+  "first_date": "2026-08-30",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__tester__telemetry.jsonl.2026-12-04.gz",
+    "bytes": 1508025
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/health/harness_ledger.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 32464509,
+  "source_sha256": "90854785dd0c3c08b725cb96a9416f067d55e838b93f7397f28e7d92ac7098c7",
+  "row_count": 66793,
+  "unparsed_rows": 0,
+  "first_date": "2026-08-27",
+  "last_date": "2026-12-05",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__health__harness_ledger.jsonl.2026-12-04.gz",
+    "bytes": 2901388
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/prospecting/fabric_ledger.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 100758151,
+  "source_sha256": "0eca0945b99e10a4403f0fcd93cc6376458b36e6ed75018cec3b38049c512d7f",
+  "row_count": 148554,
+  "unparsed_rows": 0,
+  "first_date": "2026-09-01",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__prospecting__fabric_ledger.jsonl.2026-12-04.gz",
+    "bytes": 3816889
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/governance/gate_verdicts.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 9748569,
+  "source_sha256": "3ec9de49338caff60a18f702306333aec71329292d448284863ce5bec1189021",
+  "row_count": 25557,
+  "unparsed_rows": 0,
+  "first_date": "2026-11-06",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__governance__gate_verdicts.jsonl.2026-12-04.gz",
+    "bytes": 2227312
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/loop_state/bg_passes.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 167569,
+  "source_sha256": "a4759651543b10458f69cd730178f311b322835fe5fa8f966161bc2b1da7198b",
+  "row_count": 57,
+  "unparsed_rows": 0,
+  "first_date": "2026-08-28",
+  "last_date": "2026-10-29",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__loop_state__bg_passes.jsonl.2026-12-04.gz",
+    "bytes": 12088
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/loop_state/bg_failures.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 48463313,
+  "source_sha256": "aa81b81af0f8ea21df51123bc400358fa64d9201edc63c5ecd89edf43ab1f24f",
+  "row_count": 7051,
+  "unparsed_rows": 0,
+  "first_date": "2022-01-16",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__loop_state__bg_failures.jsonl.2026-12-04.gz",
+    "bytes": 4824803
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/loop_state/bg_progress.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 111259383,
+  "source_sha256": "155e70f75d5ebd83e02cb1f754038a83553a7bafdbf3535aa0baa121d7fc161d",
+  "row_count": 524621,
+  "unparsed_rows": 0,
+  "first_date": "2005-11-14",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__loop_state__bg_progress.jsonl.2026-12-04.gz",
+    "bytes": 7523211
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/loop_state/bg_predictions.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 124270556,
+  "source_sha256": "53159bdc4dca8e16781ee5b8d985a38901bdb46c22acace2085490c2914bceae",
+  "row_count": 113629,
+  "unparsed_rows": 0,
+  "first_date": "2026-08-28",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__loop_state__bg_predictions.jsonl.2026-12-04.gz",
+    "bytes": 8384421
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/loop_state/bg_hunt_allocation.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 9790504,
+  "source_sha256": "4885ecebdea13510f69da9c81740a50f12df4ca2f2fa3174603899114efa274c",
+  "row_count": 591,
+  "unparsed_rows": 0,
+  "first_date": "2026-09-18",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__loop_state__bg_hunt_allocation.jsonl.2026-12-04.gz",
+    "bytes": 303937
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/tester/t1_state.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 6496092,
+  "source_sha256": "65d016069ea9e994ff90d538d58fd83534e2de24ecca5ee6bb746508144afae4",
+  "row_count": 31111,
+  "unparsed_rows": 0,
+  "first_date": "2026-09-01",
+  "last_date": "2026-12-04",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__tester__t1_state.jsonl.2026-12-04.gz",
+    "bytes": 67701
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/tester/t2_status.json",
+  "export_date": "2026-12-04",
+  "source_bytes": 736694,
+  "source_sha256": "4023332f91ec240c22d8f8422350d57e2d974280edae35dd018260fb6b1a801d",
+  "row_count": 1,
+  "row_note": "a single JSON document",
+  "first_date": "2016-12-03",
+  "last_date": "2026-12-04",
+  "date_basis": "min and max date-like value in the document",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__tester__t2_status.json.2026-12-04.gz",
+    "bytes": 50784
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/tester/stage_events.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 409,
+  "source_sha256": "536d31fae26b9deab87d0110d2d4814f053c3f16d86eb0640e7e1fe133ae0d5d",
+  "row_count": 1,
+  "unparsed_rows": 0,
+  "first_date": "2026-11-19",
+  "last_date": "2026-11-19",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__tester__stage_events.jsonl.2026-12-04.gz",
+    "bytes": 265
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/tester/registry.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 14484,
+  "source_sha256": "59c4aad40204a2c355d69fd015be67658387a0543ab6b1d190ea2609863d715f",
+  "row_count": 49,
+  "unparsed_rows": 0,
+  "first_date": "2026-08-30",
+  "last_date": "2026-10-29",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__tester__registry.jsonl.2026-12-04.gz",
+    "bytes": 1527
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/prospecting/decay_flags.json",
+  "export_date": "2026-12-04",
+  "source_bytes": 425,
+  "source_sha256": "677e601dfbf901410f3afe544ef7fa70c5e8cfc37adaa690660e97e4719d14d6",
+  "row_count": 1,
+  "row_note": "a single JSON document",
+  "first_date": "2026-12-04",
+  "last_date": "2026-12-04",
+  "date_basis": "min and max date-like value in the document",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__prospecting__decay_flags.json.2026-12-04.gz",
+    "bytes": 260
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/prospecting/bucket_odds_v1.json",
+  "export_date": "2026-12-04",
+  "source_bytes": 11020,
+  "source_sha256": "9836acadb49c0213c57588d67d68c9f4ae36ec174e713b37f7d080dc8846ce17",
+  "row_count": 1,
+  "row_note": "a single JSON document",
+  "first_date": "2026-09-02",
+  "last_date": "2026-12-04",
+  "date_basis": "min and max date-like value in the document",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__prospecting__bucket_odds_v1.json.2026-12-04.gz",
+    "bytes": 1333
+   }
+  ],
+  "status": "EXPORTED"
+ },
+ {
+  "source_path": "data/prospecting/router_credits.jsonl",
+  "export_date": "2026-12-04",
+  "source_bytes": 703,
+  "source_sha256": "49d757895827df89a51af9de18ddfe96b6c709df61a8f3f4f52e92d5d5001a9b",
+  "row_count": 1,
+  "unparsed_rows": 0,
+  "first_date": "2026-10-01",
+  "last_date": "2026-10-01",
+  "date_basis": "the first date-like value in each row (min and max over rows)",
+  "redactions": {},
+  "files": [
+   {
+    "name": "data__prospecting__router_credits.jsonl.2026-12-04.gz",
+    "bytes": 345
+   }
+  ],
+  "status": "EXPORTED"
+ }
+]

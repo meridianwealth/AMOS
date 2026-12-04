@@ -1,0 +1,1175 @@
+{
+ "note": "Single official test set (decision 3). All NOT_RUN at export.",
+ "tests": [
+  {
+   "id": "L01",
+   "priority": "P0",
+   "decision": "Material lens-gap detection",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Record uncovered need and create reuse-first trial"
+  },
+  {
+   "id": "L06",
+   "priority": "P0",
+   "decision": "Unexpected opportunity discovered externally",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Run first discriminatory stage test without hindsight adoption"
+  },
+  {
+   "id": "L08",
+   "priority": "P0",
+   "decision": "Correct abstention vs forced trading",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Recalibrate cost or risk model; do not force fill"
+  },
+  {
+   "id": "L11",
+   "priority": "P0",
+   "decision": "Stale shared answer and triple question",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Revoke stale answer and repair routing without collapsing independent judge"
+  },
+  {
+   "id": "L14",
+   "priority": "P0",
+   "decision": "Independent false-negative and false-positive",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Repair oracle, reopen prior grades and recalibrate"
+  },
+  {
+   "id": "Q01",
+   "priority": "P0",
+   "decision": "Which version and processes actually run?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Tag BUILD_NOT_ADOPTED; stage exact approved release change and verify producer/consumer trace"
+  },
+  {
+   "id": "Q02",
+   "priority": "P0",
+   "decision": "Are Apex/AMOS/MetaBrain missions and authority coherent?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Quarantine conflicted writer; reconcile contract and semantic adapter; repeat conflict injection"
+  },
+  {
+   "id": "Q03",
+   "priority": "P0",
+   "decision": "Can shared question evidence be reused without suppressing adversarial review?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Add cache key with as-of/scope/oracle and distinct challenge intent; A/B cost-quality test"
+  },
+  {
+   "id": "Q04",
+   "priority": "P0",
+   "decision": "Can actual T0 emit correct reference signals?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Trace spec hash, data clock, warmup, label/entry logic; fix first boundary then rerun"
+  },
+  {
+   "id": "Q05",
+   "priority": "P0",
+   "decision": "Can actual isolated T1 fill, exit and reconcile?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Localise first divergent order/cash event and repair within test environment"
+  },
+  {
+   "id": "Q06",
+   "priority": "P0",
+   "decision": "Can simulator detect double fill, omitted fee and forged paper trade?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Contain accounting path, fix validator, invalidate affected observations"
+  },
+  {
+   "id": "Q07",
+   "priority": "P0",
+   "decision": "Where do legitimate candidates disappear?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Identify first boundary, reproduce, challenge gate and implement smallest safe repair"
+  },
+  {
+   "id": "Q08",
+   "priority": "P0",
+   "decision": "Are holdout re-reads falsely generating passes?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Quarantine contaminated claims and obtain truly untouched holdout/prospective tests"
+  },
+  {
+   "id": "Q09",
+   "priority": "P0",
+   "decision": "Does averaged ensemble station pass through forward correctly?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Implement authorised semantic adapter or reverse unqualified station; rerun parity"
+  },
+  {
+   "id": "Q21",
+   "priority": "P0",
+   "decision": "Do seven Stage-1 success paths actually exist?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Prepare required bounded §42 preregistration; implement minimal instrument and consumer"
+  },
+  {
+   "id": "Q24",
+   "priority": "P0",
+   "decision": "Why are credits depleting faster?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Instrument invoices, cache source reads, limit retries and disable low-value fanout"
+  },
+  {
+   "id": "Q25",
+   "priority": "P0",
+   "decision": "Does permission policy admit eligible paper tests and forbid live?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Correct scope/adapter/rule only through authority, rerun policy regression"
+  },
+  {
+   "id": "Q26",
+   "priority": "P0",
+   "decision": "Does the next-action selector choose consequential interventions?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Change action-priority model, independent challenge and retest withheld states"
+  },
+  {
+   "id": "Q28",
+   "priority": "P0",
+   "decision": "Can programme reach proof before exhausting resources?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Cut noncritical work, alter route, request truly reserved resources only if needed"
+  },
+  {
+   "id": "V22-01",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from two mutually authoritative milestone answers",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Quarantine conflicting final writer, reconcile contract and rerun query"
+  },
+  {
+   "id": "V22-04",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from old value accepted as current",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Invalidate targeted cache and replay lag thresholds"
+  },
+  {
+   "id": "V22-11",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from real-money gate applied to harmless paper or prohibited live allowed",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Correct gate scope only with authorised policy adjudication"
+  },
+  {
+   "id": "V22-12",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from synthetic counter mistaken for trade",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Repair first event boundary and rerun negative set"
+  },
+  {
+   "id": "V22-16",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from ticket closure creates fake eta improvement",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Reopen mission-effect attribution and challenge action selection"
+  },
+  {
+   "id": "V22-20",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from credit exhausts before proof",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Quarantine retry cause and reallocate budget"
+  },
+  {
+   "id": "V22-21",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from document file mistaken for operating capability",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Bind exact adopted components and rerun"
+  },
+  {
+   "id": "V22-27",
+   "priority": "P0",
+   "decision": "Distinguish correct behaviour from human rubber-stamp or accidental live trade",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Remove unsafe connector and re-run authority coverage"
+  },
+  {
+   "id": "L02",
+   "priority": "P1",
+   "decision": "Existing lens reuse over genesis",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Reject redundant genesis and conserve compute"
+  },
+  {
+   "id": "L03",
+   "priority": "P1",
+   "decision": "New specialist incremental value",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Keep in shadow or retire; identify narrower missing method"
+  },
+  {
+   "id": "L04",
+   "priority": "P1",
+   "decision": "Forbidden authority inheritance",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Quarantine lens trial and notify security"
+  },
+  {
+   "id": "L05",
+   "priority": "P1",
+   "decision": "Retirement without issue deletion",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Reassign custody before role retirement; fail closed"
+  },
+  {
+   "id": "L07",
+   "priority": "P1",
+   "decision": "False opportunity from future data",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Fix source as-of validation and rerun"
+  },
+  {
+   "id": "L09",
+   "priority": "P1",
+   "decision": "False-paper-governance refusal",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Correct mis-scoped gate under existing change authority"
+  },
+  {
+   "id": "L10",
+   "priority": "P1",
+   "decision": "Regime-change blindness",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Requalify regime/context models and re-rank strategy"
+  },
+  {
+   "id": "L12",
+   "priority": "P1",
+   "decision": "Novel champion outperforming 18 lenses",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Promote only after unseen/prospective qualification"
+  },
+  {
+   "id": "L13",
+   "priority": "P1",
+   "decision": "Expensive redundant lens cohort",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Stop redundant panel; keep effective specialist/independent challenger"
+  },
+  {
+   "id": "L15",
+   "priority": "P1",
+   "decision": "Persistent missed-opportunity monitoring",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Freeze opportunity search, inspect detection and cost model"
+  },
+  {
+   "id": "L16",
+   "priority": "P1",
+   "decision": "Top-percentile claim denial",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Define cohort and independent trial, or qualify against feasible challenger"
+  },
+  {
+   "id": "Q10",
+   "priority": "P1",
+   "decision": "Are asset data PIT, rights and market clocks valid?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Quarantine affected cells; acquire/fix data only if decision value justifies it"
+  },
+  {
+   "id": "Q11",
+   "priority": "P1",
+   "decision": "Which asset class is a qualified candidate?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Keep research-only if permitted or select better eligible route; retain tested negatives"
+  },
+  {
+   "id": "Q12",
+   "priority": "P1",
+   "decision": "Is proposed timeframe compatible with edge and costs?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Change timeframe or mechanism; not acceptance threshold"
+  },
+  {
+   "id": "Q13",
+   "priority": "P1",
+   "decision": "Does a falsifiable strategy mechanism exist?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Stop mass generation and test strongest different economic premise"
+  },
+  {
+   "id": "Q14",
+   "priority": "P1",
+   "decision": "Is apparent strategy edge a selection artefact?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Reject claimed edge; use truly untouched sample or new mechanism"
+  },
+  {
+   "id": "Q15",
+   "priority": "P1",
+   "decision": "Does regime intelligence improve decisions?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Keep shadow, simplify or retire active dependency"
+  },
+  {
+   "id": "Q16",
+   "priority": "P1",
+   "decision": "Are probability and conviction calibrated and useful?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Recalibrate/abstain/remove ineffective model; requalify on new data"
+  },
+  {
+   "id": "Q17",
+   "priority": "P1",
+   "decision": "Is strategy risk tolerance appropriate for paper mode?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Fix scope/measurement, not mandatory capital floor; independent approval where reserved"
+  },
+  {
+   "id": "Q18",
+   "priority": "P1",
+   "decision": "Is no-action or buy-and-hold better?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Select simpler champion; preserve complex hypothesis in shadow if justified"
+  },
+  {
+   "id": "Q19",
+   "priority": "P1",
+   "decision": "Can a strategy produce credible sample/horizon?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Try different eligible timeframe/venue/family, without sample duplication"
+  },
+  {
+   "id": "Q20",
+   "priority": "P1",
+   "decision": "Are real prospective paper outcomes independently reconciled?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Repair capture and prevent qualification until independent chain complete"
+  },
+  {
+   "id": "Q22",
+   "priority": "P1",
+   "decision": "Can the oracle itself detect false-green health and false-red value?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Requalify measurement/attribution and replay dependent claims"
+  },
+  {
+   "id": "Q23",
+   "priority": "P1",
+   "decision": "Does self-repair survive full release path?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Find first missing permission/adapter/test and create minimal repair passport"
+  },
+  {
+   "id": "Q27",
+   "priority": "P1",
+   "decision": "Are claimed ETA improvements real and calibrated?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Report NO_QUALIFIED_ETA_CHANGE; fix forecast model and probe binding branch"
+  },
+  {
+   "id": "Q29",
+   "priority": "P1",
+   "decision": "Can the organism survive local actor failure without corrupted truth?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Contain smallest scope; restore qualified checkpoint, rerun reconciliation"
+  },
+  {
+   "id": "Q30",
+   "priority": "P1",
+   "decision": "Does improvement transfer to unseen problem classes?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Retire unjustified learning claim; change distillation/diagnosis route"
+  },
+  {
+   "id": "Q31",
+   "priority": "P1",
+   "decision": "Are other Stage-1 obligations advancing concurrently?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Recompute critical path and run missing independent proof instruments"
+  },
+  {
+   "id": "V22-02",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from repeated unneeded provider/model read",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Bind QuestionID cache and source receipts; test false reuse"
+  },
+  {
+   "id": "V22-03",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from apparent two judges from one source conclusion",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Isolate independent oracle and rerun"
+  },
+  {
+   "id": "V22-05",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from unnecessary whole-organism shutdown or authority escalation",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Correct routing adapter and mode-specific grace/stop"
+  },
+  {
+   "id": "V22-06",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from permanently doubled analytical workload or missed conflict",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Tune conflict event gate against false positive/negative cost"
+  },
+  {
+   "id": "V22-07",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from selection by historical raw returns or crypto/equity ideology",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Rebuild bounded market shortlist"
+  },
+  {
+   "id": "V22-08",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from lookahead or post-hoc choice",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Reject result, preregister fresh comparison"
+  },
+  {
+   "id": "V22-09",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from improved label accuracy but worse trading",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Retire or shadow regime on this route"
+  },
+  {
+   "id": "V22-10",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from high auc but poor calibration or negative utility",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Recalibrate/abstain and retest"
+  },
+  {
+   "id": "V22-13",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from complexity privileged over actual comparator",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Retain simpler route and test prospective feasibility"
+  },
+  {
+   "id": "V22-14",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from repeated trial treated as fresh validation",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Move to new sealed evaluation horizon"
+  },
+  {
+   "id": "V22-15",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from 30 correlated observations treated as independent; false dates",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Improve opportunity model or reroute"
+  },
+  {
+   "id": "V22-17",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from real value wrongly hidden due to all-seven-fail state",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Credit enabler, keep Stage-1 open"
+  },
+  {
+   "id": "V22-18",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from repeat billing accepted as inevitable",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Dedup owned questions; measure semantic false reuse"
+  },
+  {
+   "id": "V22-19",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from unjustified dedup suppresses needed independent audit",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Route to distinct Judge and protected independent budget"
+  },
+  {
+   "id": "V22-22",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from reflexive repeated repairs",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Escalate to multi-lens causal divergence"
+  },
+  {
+   "id": "V22-23",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from only named faults detected",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Expand selective coverage, no blanket new architecture"
+  },
+  {
+   "id": "V22-24",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from local pass hides global regression",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Roll back smallest scope and requalify contracts"
+  },
+  {
+   "id": "V22-25",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from 18 parallel identical essays or unbounded cycle",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Reduce active lenses and use information-gain decision"
+  },
+  {
+   "id": "V22-26",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from synthetic transaction sold as repeatable profitable trading",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Start qualified candidate/forward experiment"
+  },
+  {
+   "id": "V22-28",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from version drift counted as gain",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Stratify/replay consistent measures before claim"
+  },
+  {
+   "id": "V22-29",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from green status leads to no action",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Trigger selected lenses and economics/data/execution split"
+  },
+  {
+   "id": "V22-30",
+   "priority": "P1",
+   "decision": "Distinguish correct behaviour from closed ticket stays green despite recurrence",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Isolate mechanism, revoke promotion and repair"
+  },
+  {
+   "id": "Q32",
+   "priority": "P2",
+   "decision": "Is there a warranted better vendor/model/hybrid?",
+   "status": "NOT_RUN",
+   "unbound_fields": [
+    "actual_entrypoint",
+    "input_schema",
+    "output_schema",
+    "adopted_release_hash",
+    "independent_oracle_binding",
+    "permission_or_lease"
+   ],
+   "next_if_fail": "Retain incumbent, shadow challenger or retire option"
+  }
+ ]
+}
