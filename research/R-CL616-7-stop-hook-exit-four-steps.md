@@ -86,3 +86,30 @@ recorded three times between 2026-10-16 and 2026-11-12 (`coordinator_checks`' do
 * The after-week data on the fixed counter already exist: 33 flags, 29 true (0.88; Wilson 0.73 to 0.95). A
   second week buys little evidence and puts the exit off again.
 * **Breaks: it repeats R-CL989-1's lapse shape.**
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2: graded sources, at each break
+
+One research-leg run, 2026-12-04, on one question: what interruptive (blocking) checks may cost in false alarms,
+and whether hard stops reduce the error they target. **Depth is stated per row.** Only the vendor's hooks reference
+was read in full. The other pages were behind reCAPTCHA, paywalls or logins, so those rows quote the ABSTRACT and
+claim no more than it does. A row reachable only as a search snippet is **NOT USED**.
+
+| Grade | Depth | Source | Quote | Bears on |
+|---|---|---|---|---|
+| Vendor's own specification (Anthropic sells Claude Code; ungraded on A-E, read as B) | FULL | Claude Code hooks reference, code.claude.com/docs/en/hooks.md | *"`"block"` prevents Claude from stopping. Omit to allow Claude to stop"*; *"after stop hooks have continued the turn eight times in a row, Claude Code overrides the next block and ends the turn."* | Options A and D. A block makes the MODEL continue on the `reason`. It does not interrupt Hussain, and nobody overrides it. Its whole cost is the extra turn, which is the token cost measured in step 1. The hook's own once-only rule (`stop_hook_active`) is tighter than the vendor's cap of eight. |
+| A | ABSTRACT | van der Sijs, Aarts, Vulto, Berg, "Overriding of drug safety alerts in computerized physician order entry", JAMIA 2006;13(2):138-47 | *"Drug safety alerts are overridden by clinicians in 49% to 96% of cases."*; *"The alerting system may contain error-producing conditions like low specificity, low sensitivity"* | Options A and C. Low specificity is what gets an alert ignored. It gives **no precision cut-off**, so nothing here says 0.82 is too low. The setting is clinicians and soft alerts. |
+| A (systematic review, PROSPERO CRD42017057262) | ABSTRACT | Powers, Shiffman, Melnick, Hickner, Sharifi, "Efficacy and unintended consequences of hard-stop alerts in electronic health record systems: a systematic literature review", JAMIA 2018;25(11):1556-66 | *"Hard stops were superior to soft stops in 3 of 4 studies."*; *"Hard stops can be effective and powerful tools in the CDS armamentarium"* ... *"they must be implemented judiciously with continuous user feedback informing rapid, iterative design."* | **ARGUES THE OTHER WAY** against B, C and E: a hard stop beat a soft one in most head-to-head trials. Its caveat (unintended consequences, workarounds) is the risk carried to step 3. The N is small (4 head-to-head studies), and the setting is clinical. |
+| A (two randomised experiments, one study) | ABSTRACT | Menold, "Double Barreled Questions: An Analysis of the Similarity of Elements and Effects on Measurement Quality", J Official Statistics 2020;36(4):855-86 | *"respondents may understand the stimuli in a DBQ differently, and access one of them while disregarding the other"* | The harm itself: an answer to a two-part ask may answer one part only. That is why a bare "yes" after two asks is unsafe. It supports the rule. It gives no rate. |
+| E | none | Strom et al. 2010, Arch Intern Med (a nearly-hard-stop RCT) | NOT USED: snippet only | None. Its reported effect and delays are second-hand. |
+
+**What the sources settle, and what they do not.**
+* **No source gives a false-alarm rate at which an interruptive check stops paying.** Any bar for "the rate holds"
+  is therefore ours, chosen a priori or taken from a ruling. Step 3 takes it from a ruling.
+* **The clinical override literature transfers only in part.** Here the block lands on the model, which cannot
+  grow tired of it. A false block costs tokens and one extra message, not a person's attention. Hussain's
+  attention is spent only by the follow-up message, true or false.
+* **Powers's workaround finding has a direct analogue (E, worth pre-registering).** Under blocking, a coordinator
+  may write its second ask without a question mark. That is exactly the counter's miss class, so the measured
+  precision would hold while the misses grew. Step 4 registers a measure of it.
