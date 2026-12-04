@@ -119573,3 +119573,34 @@ RULINGS: CL-616 RULED in part by Hussain, *"i rule here in this session"* (R-CL6
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1616 — F20 / CL-1068 FIXED: every fix_blast since 2026-12-02 moved the same 111 questions because its before-copy was built by a hand-kept clone of the after-copy's builder; the two copies are now built by one builder, the clock-coupled heartbeat is set aside, and an empty blast says NOT A READING (session A8, worktree wt-A8; 2026-12-04)
+
+Session A8, worktree wt-A8. Cluster F20-HEALTH-ESTATE, row CL-1068. amos-assistant logged it (vault 7a586a05) and Hussain raised it on 2026-12-04: *"a lot of the builders are waiting on something called fixed blast results?"*. He then said at A8's terminal: *"fix it"*. F20 was claimed for `scripts/fix_blast.py`, the test and the note. The door lines (FAULT_CLASS "CL-1068": "K05", F20 rows += "1068") were landed by A13 in 57e3336c.
+
+**Routed (R4).** The question was answered at step 1 (our own records) and step 2 (the failing thing's docstring); the note is `research/R-CL1068-fix-blast-noise-floor.md`.
+- In the live tree's `artifacts/fix_blast/`, the four blasts since 2026-12-02 each moved 111. 110 were `ARCH.append_only.*` going SKIPPED -> GREEN, and 1 was `WATCH.heartbeat` going GREEN -> RED.
+- `make_before` rebuilt the copy by hand. It never called what `benchmark.make_estate_copy` does: seed the live append-only baseline (`_seed_tamper_baseline`, CL-896), write births, and write the copy scope (CL-931).
+- The asymmetry sat dormant from 2026-11-20 (CL-896) until CL-993 (72805209, 2026-11-30) made both copies take the LIVE stores. The row's inferred cause, CL-1011, is not supported. Both builds involved are A8's.
+- `WATCH.heartbeat` compares the copy's frozen heartbeat file with the run's wall clock. The after-copy's nightly starts about 1.9 h after the before-copy's.
+- **A second finding, R4 (c).** Every "0 moved" blast before 2026-12-02 answered only 266 to 283 questions, against about 610 since. cl1001_2026-11-30 answered 0, with both nightlies at rc 1. Those blasts were partly or wholly blind, not clean.
+
+**The gap (R3).** One copy builder for both sides of a blast was missing. Without it, every later fix to the after-copy skipped the before-copy silently, and each blast carried a fixed floor of 111 moves that hid a real move.
+
+**Built at 3cef024a.**
+- `scripts/fix_blast.py`:
+  - `make_before` is `make_estate_copy`, with the working tree's code removed and the revision's laid over it (`tracked_at`), then `scrub_copy` again (the F105 pin). Root `*.md` records come from the working tree in both copies, as in the after-copy.
+  - `STATE_COUPLED` += `WATCH.heartbeat`.
+  - `reading()`: a side that answered 0 questions, or a failed nightly, prints NOT A READING and exits 1.
+- What it does that the check does not require (R3): a future change to the after-copy's builder reaches the before-copy by construction, and an empty blast can no longer be cited as clean.
+
+**Proof.**
+- `tests/test_cl1068_fix_blast_copies.py`: 7 collected. On HEAD 9db14cab all 7 RED (the before-copy reads SKIPPED where the after-copy reads GREEN). On the build, 7 passed.
+- Focused set (`tools/suite_time.py focused`, 5 files): 116 collected, 116 passed.
+- A real no-op blast (base HEAD, clean tree) is RUNNING (`artifacts/fix_blast/cl1068_2026-12-04_noop.json`, about 5.8 h). It is expected to read 0 moved. Per addendum 1615 nobody waits on it, and its result goes to amos-assistant when it lands.
+
+RULINGS: none. No figure in a decision path moves. Whether a hand-off waits on a multi-hour blast (FIX_DRILL step 18) is the cluster's question, now answered for the interim by Hussain's word in addendum 1615.
+
+FILES. `scripts/fix_blast.py`, `tests/test_cl1068_fix_blast_copies.py`, `research/R-CL1068-fix-blast-noise-floor.md`, `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: the no-op blast's record, cited when it lands
