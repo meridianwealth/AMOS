@@ -26,7 +26,7 @@ provisional (addenda 615, 718's backlog, 83583's "None is RATIFIED by this act")
 disposition of CL-174's exit design or CL-71's hand-trading cell exists on the ledger or the
 vault rows. None of the three is a re-ask.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Measurements: `research/measure_f268_exit_options.py`, read-only over the live tree
 `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod` on 2026-12-04 (output quoted below).
@@ -285,3 +285,85 @@ papers; the CME Globex Kill Switch page (timed out); Cboe CFE kill switch.
 * **Bainbridge (Q6) is the honest opposite**: a person takes over at the worst moment, with
   degraded skill. That argues for H3's narrow, scripted door over H2's open one. It does not
   argue for H4, because selling on a suspect picture is neither simple nor cheap.
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+No new option is added here. Each recommendation is an option from step 1, with conditions
+taken from that option's own breaks in step 1 and step 2. Every condition below was already
+broken in step 1: E3's cancel-then-sell window is in §1.1 (vi), H3's sizing from the venue in
+§1.3 (ii), and Z2's unbounded looks in §1.2 (i).
+
+### 3.1 Refinements considered
+
+* **E3 sequenced.** E3's two breaks are the double sell (step 1 (vi)) and the stop blocking the
+  client's own exit (K7). Both disappear if the strategy exit is **cancel the stop, wait for the
+  venue's confirmation, then sell**. What remains is the cancel-then-sell window, which step 1
+  named. That window is open only while the bot is up and acting, so it lasts seconds; E1's
+  blind time is hours (M1).
+* **E2/E3's stop-level provenance (step 6 of the drill).** The level comes only from the
+  strategy's own declared stop rule. **A strategy with no stop rule gets no live entry**: the
+  entry is refused, and no level is invented. That is fail-closed, and it creates no new number.
+* **E2/E3 and the book.** The stop is entered into the order book before it is sent, as any
+  order is (write-ahead journal, 615), so `account_sync` sees it as ours and never as FOREIGN.
+* **E2/E3 and the dead-man switch.** The switch stays armed **only while an entry rests**, as
+  615 built it. It is never armed while a stop rests, because K1 says it cancels *"all client
+  orders"*. Whether Kraken's switch spares a trigger order is E-grade and is not relied on.
+* **Z2 and the looks.** The statistic changes only when a fill arrives. An hourly re-read with
+  the same n is the same look, not a new one. So the number of distinct looks is the number of
+  fills between the 30 floor and the stop, not the number of hours. Whether that number stays
+  near the ten that 2.576 roughly covers (S6) is measurable, and step 4 measures it.
+* **H3's door.** It sizes the sell from the **venue's** quantity, never the picture's. It refuses
+  unless the bot is halted (kill switch engaged), an operator is named, and the reason is
+  journaled before the order. It allows a sell only, never a buy (risk-reducing only, Q3 §1.5).
+* **H2 stays possible at the UI and cannot be prevented.** So a venue fill that has no journal
+  row is named UNATTRIBUTED and alarms, rather than being silently adopted.
+
+### 3.2 The recommendation, each with its reason
+
+* **R-CL809-1 — E3 sequenced.** A venue-held stop on every live position, at the level of the
+  strategy's own stop rule, entered in the book before it is sent. The strategy's own exit runs
+  client-side as **cancel, confirm, then sell**. No stop rule, no live entry. The dead-man switch
+  is never armed over a stop.
+  **Reason:** E0 is the gap. E1 overshoots by p95 241–366 bps on an hourly read, is blind for
+  hours when our host is (M1, M4), and is blocked while the book is quarantined. E2 alone has no
+  way for the strategy to exit except at the stop. E3 unsequenced fails at K7. Sequenced E3 keeps
+  E2's protection through blind time and quarantine, and keeps the strategy's own exit. The cost
+  is the same taker fee (K5) and an unprotected window of seconds, while we are watching.
+  **Kept breaks:** the stop's tail in a cascade (N1); maintenance mode (K9), where no stop of any
+  kind works; and the dead-man question (K1), which stays an experiment.
+* **R-F23-1 — Z2 stands (z = 2.576 to stop, 95% reported), confirmed only if step 4 shows it
+  holds coverage over the distinct looks the station actually makes.**
+  **Reason:** Z1 is broken on our own figures (0.912 under skew). Z3 costs about 2x the width
+  (S1), which is 2.1–2.4x the fills (615), at a fill rate where nothing has yet reached 30. Z2's
+  one open break, unbounded looks, applies to fills, not hours (§3.1), and is measurable.
+  **What overturns it:** if step 4 finds Z2's coverage below 0.95 at the look counts the station
+  reaches, the recommendation falls to Z3, which is already shipped as `testing/containment.py`.
+  Its own basis is not re-verified: Singham & Schruben is NOT USED this run, so Z2 rests on our D
+  measurement and the second-hand Pocock reading.
+* **R-CL809-3 — H3: trade out of a quarantined book only through the bot's operator door.** The
+  bot must be halted, an operator named, the reason journaled write-ahead, the order a sell only,
+  sized at no more than the venue's own quantity. A reconcile follows. A hand trade at the venue
+  UI (H2) cannot be prevented, so it is **detected and named UNATTRIBUTED**, never silently
+  adopted. H1 and H4 are refused.
+  **Reason:** H1 freezes the BLOCKED_FOREVER class for good (17,849 harness schedules). H4 sells on
+  a suspect picture, against the bot's own rule (`live_bot.py:965`), and fires about 19.6 times a
+  world on false alarms (451). H2 is the Knight pattern (Q1 ¶27) and leaves the order
+  unattributed (Q2 Art 12(3)). H3 is the shape both RTS 6 (Art 15(6)) and FIA (§1.5, p.9)
+  describe. Bainbridge (Q6) argues against any hand takeover. That is answered by making the door
+  narrow and scripted, not by removing it, because a frozen position with no exit is the worse
+  case.
+
+### 3.3 What step 4 must be able to overturn
+
+* **Exit:** sequenced E3 must lose less beyond its stop than E1 at p95 on the same worlds, across
+  blind windows and quarantine episodes, with **zero refused exit sells**. The unsequenced plant
+  (sell before cancel) must produce refusals. If sequenced E3 does not beat E1 at p95, the
+  recommendation falls to E1.
+* **Z2:** coverage of 0.95 or more at every distinct-look horizon the station reaches, on normal,
+  t3 and skewed shortfalls. If it fails, the recommendation falls to Z3.
+* **H3:** over quarantine episodes, H3 must leave no position frozen at the end, make no sell
+  larger than the venue's quantity, and produce no unattributed fill. The H4 plant must sell on
+  false alarms, and the H2 plant must leave unattributed fills.
+
+**Pooling, fixed here before any prediction:** each criterion is judged per distribution and per
+seed, never pooled across them.
