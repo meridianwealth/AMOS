@@ -303,3 +303,27 @@ its "what would change it" and its seven-item break stands, with these two chang
 * **Uncounted trials:** two designs are now counted (head-only, then all-items), one matcher bar (0.5), unchanged.
 
 **Four-step: step 3 again**
+
+## 9. Step 4 again: pre-registration of the restated recommendation
+
+**The gate:** `scripts/mc_rcl616_7_tracker_v2.py`, a NEW file committed ALONE after this section and before any
+run; the first gate (4af9dde8) is not edited. It reads the same stores, refusing the same bytes, and replays
+section 8's rules: section 5's reference with rule 1 not deferring an ask that matches a waiting item, and rule 4
+trying the three clears on every waiting item. Deterministic; one run is the run; no seed.
+
+**The criteria:** K1 to K6 exactly as section 5 registers them, and:
+* **K7, never deferred twice.** No deferred row matches an item waiting at the moment it is added (count 0).
+
+**Plants, each must exit RED with the named criterion failed:**
+* `--plant-session-state`: fails K1. `--plant-lifo`: fails K2. `--plant-no-pass`: fails K4.
+* `--plant-loose-match` (Jaccard bar 0.1): fails K3.
+* `--plant-head-only` (section 5's rule 4, the head only): fails K5.
+* `--plant-dup` (section 5's rule 1, every ask deferred): fails K7.
+* **Healthy:** the clean run exits 0, GREEN.
+
+**Predictions:** clean GREEN on K1 to K7, with fewer items deferred (36 distinct, about, per section 7) and fewer
+waiting at the end than section 6's 41; each plant RED on its named criterion.
+
+**Reading, registered:** as section 5's: all as predicted, the provisional build proceeds and its tests carry the
+same plants on the shipped code; the clean run RED, the recommendation is withdrawn again and the ask goes to
+amos-assistant as NOT BUILDABLE with both runs; a plant GREEN on its named criterion is reported, not repaired.
