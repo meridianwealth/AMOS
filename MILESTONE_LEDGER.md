@@ -119437,3 +119437,19 @@ LEFTOVERS: the re-open of CL-1057 when CL-1061 is fixed and a basket KC is ruled
 RULINGS: R-CL1057-1 RULED by Hussain, *"recommendation taken"* (addendum 1609): option (A) with its re-open conditions. Nothing else is open.
 
 FILES. `research/R-CL1057-intraday-baskets.md`, `research/R-CL1057-intraday-baskets.verify.json`, `research/cl1057/measure_step1.py`, `research/cl1057/measure_step1b.py` (each with its `.out.json`), `research/cl1057/gate_run_subday_cost.json`, `scripts/mc_cl1057_subday_basket_cost.py`, `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION), `tests/test_one_register.py` (the fold lists), `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (CL-1057 row).
+
+## Addendum 1611 — F252 / CL-935: R-CL935-1's day window built as RULED, at most 2 launches per session by day as by night, at dd7350f1; the PROVISIONAL `DAY_CAP = None` of addendum 1582 overturned (session A2, worktree wt-A2; 2026-12-04)
+
+Session A2, worktree wt-A2, 2026-12-04. Hussain ruled R-CL935-1's day window *"keep it same as night"* (addendum 1609, b08508b1, item 8): at most 2 launches per session in the day window as well. amos-assistant relayed it to A2 as one constant and its plant.
+
+**The gap (R3).** Missing: a launch bound inside the day window (10:00Z-21:00Z). In its absence `decide` in `adaptive_apex/governance/launcher.py` launched a session by day however many times it had launched that day, bounded only by the HOLD on a failed start and never-twice-into-one-declaration (addendum 1582's PROVISIONAL). Built: `DAY_CAP = 2` (was `None`; basis: Hussain's ruling, addendum 1609, "keep it same as night", i.e. `NIGHT_CAP`'s 2), so the existing day branch of `decide` refuses a third launch of a session in one day window with `DAY_BOUND`, whose words now name the 2. The bound counts launches in this day window only: a night's launches and yesterday's do not count against it.
+
+**Plants.** RED `tests/test_cl935_launcher.py::test_p9_day_two_launches_already_today_third_refused` (two day launches today, the third refused with DAY_BOUND; asserts `DAY_CAP == NIGHT_CAP == 2`): failed on 8228fd62, passes at dd7350f1. The PROVISIONAL no-cap twin `test_green_twin_by_day_three_launches_already_today_still_launches` is removed by function identity and replaced by `test_green_twin_by_day_one_launch_today_or_two_yesterday_still_launches` (one launch today, two yesterday, two tonight: each still launches). Build note dated: `research/R-CL935-launcher-build.md` (its PROVISIONAL marked overturned).
+
+**Tests.** `tests/test_cl935_launcher.py`: 15 collected, 15 passed before; 16 collected, 16 passed after. Closure set `py -3.14 tools/suite_time.py select --paths <the three files> --run` (selector test-select-4, 1 of 1229 test files): 16 collected, 16 passed.
+
+The launcher stays NOT WIRED: the tick and the move to background sessions are Hussain's acts under R-CL935-1 (addendum 1582).
+
+RULINGS: none yet; none needed. R-CL935-1's day window is RULED (addendum 1609, b08508b1); this addendum builds it and lifts the PROVISIONAL of addendum 1582.
+
+FILES. `adaptive_apex/governance/launcher.py`, `tests/test_cl935_launcher.py`, `research/R-CL935-launcher-build.md` (build dd7350f1); `MILESTONE_LEDGER.md` (this addendum).
