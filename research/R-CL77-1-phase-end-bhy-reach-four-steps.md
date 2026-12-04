@@ -361,3 +361,28 @@ Each is counted from the worlds as generated, before any p is scored, and handed
   cap, where O2c's estimator is the oracle's.
 * C4 holds exactly (E2).
 * A wrong prediction is recorded as the finding. The criteria are not changed to meet it.
+
+## 5. Step 4 — pre-registration, amended before the gate is committed: C4 reads each topped-up p
+
+*Committed before the gate. No run of record exists. The section above (a0d6fa32) stands as written, and this
+section supersedes its C4 only.*
+
+**Why.** The gate was written and smoke-run under `--quick`, which is never a verdict of record (4 worlds, 600
+I1 looks). `--plant-restated` did NOT go RED: 25 looks were capped and topped up on the back-adjusted frame,
+and 0 discovery sets moved. The cause, read from the arithmetic: a frame multiplied by 1.01 and shifted by 1e-5
+moves `on_off`'s null draws by 1% and the shift cancels between the two sides; `direction` changes the sign of
+only the returns within 1e-5 of zero. Each topped-up p moves a little, and at m = 100 no little move crosses the
+BHY line. **A criterion that compares discovery sets cannot see a top-up that ran on the wrong bytes until the
+error is large.** The mechanism's claim is stronger: E2 says a resumed stream EQUALS an uninterrupted one. So
+the check is tightened to that claim. It is not loosened.
+
+**C4, amended:** in every world,
+* every look capped at the under-forecast cap and topped up at phase end has a phase p EQUAL, bit for bit, to
+  the same look's O2c p run straight to the full cap; AND
+* the discovery sets are equal, as before.
+
+The count read is `mismatched_p` (the first part) beside `mismatched_looks` (the second). Nothing else
+changes: worlds, counts, seeds, C1 to C3, the other two plants, the deciding inputs and the prediction.
+
+**Prediction for C4, written now:** 0 mismatched p unplanted. `--plant-restated` gives a positive count of
+mismatched p and turns C4 RED.
