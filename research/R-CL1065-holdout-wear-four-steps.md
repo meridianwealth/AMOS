@@ -4,7 +4,7 @@ Cluster F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, row CL-1065 (logged by amos-assist
 2026-12-04). Session A10, worktree wt-A10, 2026-12-04. Research first; no claim (A13 holds the cluster for
 door lines).
 
-**Four-step: step 1 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -116,3 +116,85 @@ for"). That stands in as the other-way reading.
   read-back it would be wear; with no read-back it is code age or family mix.
 - The fraction: no source measures one. Two abstract-only sources disagree on a single most-recent cut, each
   in its own setting. §46.9's 0.25 stands, and any change remains §51's.
+
+## 3. Step 3: refined options and the recommendation
+
+Measured by `research/R-CL1065-gate/step3_measure.py` (read-only, live root, 2026-12-04); output
+`research/R-CL1065-gate/step3_run.log`. Derived from data.
+
+### 3.1 A correction to step 1, found here
+
+Step 1's 1st-use rate of **2.28% is an artefact of my own measurement.** `step1_measure.py` sorted each
+period's rows as tuples `(run_on, door, final)`, so rows sharing a `run_on` (one sweep writes many) were
+tie-broken by the door's STRING, and "FAILED" sorts before "PASSED". A failed row was therefore always
+counted first. Sorted by `run_on` alone (stable, in store order), the 1st-use rate is 79 of 1,448 (5.5%),
+against 7.3% for the 2nd–5th and 6.1% for the 6th–20th uses. Step 1's section 1.3 rise is therefore mostly
+gone. Step 1 stays as written, per this note's own append-only use; this paragraph is its correction. The
+step skipped was the measurement's own check: rows with equal times have no order, and none should have
+been invented.
+
+### 3.2 What the de-confounded reading shows
+
+- By convention version: version None 6.2% / 7.8% / 6.3% / 0.4% (1st / 2–5 / 6–20 / 21+); version 1
+  1.0% / 5.0% / 5.3% / 0%.
+- By run month (the largest): September 5.7% / 6.9% / 3.5% / 0.5%; November 1.0% / 5.8% / 5.2% / 0%;
+  October 13.0% / 8.5% / 11.8% / 0%.
+- By family it is mixed: some rise (divergence 0% → 14% → 17%, stoch_rsi 4.8% → 9.2% → 14.9%), others fall
+  (ts_momentum 8.1% → 5.2% → 1.5%, ma_crossover 3.8% → 5.0% → 2.0%).
+- **There is no consistent rise with order of use within a stratum.** The 21+ band is about 0% everywhere,
+  and those are a few periods (DOGE-USD.CC sub-day and similar), so an instrument effect is not separable
+  from an order effect.
+- With step 1's aggregate (0.80% judged final passes against 1.04% on NULL plants), **no wear in the
+  dangerous sense is visible today.** That is a reading of what has happened. It is not a bound on what
+  could (R4 (c)): no store measures adaptive read-back, and the NULL rate's transfer to our instruments is
+  unmeasured.
+
+### 3.3 Read-back, the crux from step 2
+
+- Non-adaptive, as read: the spawner's try order (`prior_order`, *"never visible to the judge"*) and the
+  pilot's thresholds (`min_trades_for`).
+- CL-774's retry reads a held-out FAILURE back, then requires a block of NEW bars before a counted retry.
+  The boundary is `int(total * (1 - 0.25))`, so as a series grows the held-out period moves forward and
+  overlaps, but is not identical to, the one that failed. This IS a read-back onto an overlapping period,
+  bounded by the MinTRL block (R-CL774-1 (d)). The wear reading must count it.
+- `testing/reentry.py` reads `bg_failures`, and `family_fade_report` reads forward telemetry. Whether either
+  steers a new candidate onto the same period is not settled here. The wear reading names both as possible
+  read-backs, and the gate plants that case.
+
+### 3.4 The refined options
+
+- **R-a (as built):** per-cell read counts only. Dropped: it cannot see a period's uses across families.
+- **R-b (recommended):** a WEAR READING, record only, no criterion. Per held-out period (instrument,
+  interval, boundary as derived from `data.consumed` and `performance.holdout.n`):
+  - uses, held-out door passes and judged final passes, against the expected false finals at the judge's
+    own NULL-plant rate with a binomial upper bound;
+  - one aggregate line (observed against expected);
+  - read-backs named per use (a retry after a failure, a re-entry).
+  It is reported beside the health checker's plant tally and decides nothing.
+- **R-c:** a Thresholdout-style budget on each period (Dwork et al.). Dropped here: it changes what the
+  judge reports, which is a new number in a decision path (HALT), and §46.9's held-out is §51's.
+- **R-d:** a rolling or multiple cut. Not built; a §51 amendment, raised to Hussain with this note as its
+  evidence, never taken with a build (R3).
+
+### 3.5 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout:** the reading counts it; this is the row's own subject.
+- **Hindsight labels:** none; a use is counted at its own run time.
+- **Small N per cell:** a median of 4 uses per period, so a per-period reading is mostly UNREADABLE. R-b
+  reports the binomial bound, and reads a period only above a stated use count. The aggregate carries the
+  signal.
+- **Uncounted trials:** the reading adds no trial; it reads the existing rows.
+- **Cost differences:** none; the held-out door is cost-free (sample sufficiency).
+- **A settled ruling it re-opens:** none. §46.9's fraction is untouched, and R-CL774-1 (d)'s retry is
+  counted, not changed.
+- **An existing module it duplicates:** `selection_overfit` counts reads per CELL, and R-b counts per PERIOD.
+  It extends that module's holdout block rather than adding a new one (step 4's build). `plant_weekly` supplies
+  the NULL rate, read, not copied.
+
+### 3.6 The recommendation
+
+**R-b.** Build the per-period wear reading as a record only. Today it reads NOT WORN in aggregate: 57
+judged passes against ~74 expected from noise. Raise R-d (the cut itself) to Hussain as a §51 question with
+this note as its evidence, never in this build. Step 4 pre-registers the gate: a planted WORN period
+(candidates steered by earlier held-out answers) must read worn, and a FRESH twin (the same number of
+non-adaptive uses) must read fresh.
