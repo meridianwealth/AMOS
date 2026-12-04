@@ -176,3 +176,82 @@ used (the sequence documentation) and that our landing rate is not the low-conte
 retry wins (Agrawal et al., second-hand). They disagree on order: the research accepts out-of-order allocation,
 and the ledger's readers take the newest as the last block. Answered: after the rebase, the caller's block is
 always last at its own landing. The simulation's verdict goes in a Results section once it has run.
+
+*Dated line, 2026-12-04 ~21:50Z (A5):* CL-1069 moved from F21-GOVERNANCE-TOOLING to **F192-LEDGER-NUL-BYTE** (Hussain
+"yes", board commit 21a7feae, batch B-2026-12-04f). The cluster named in this note's header is F21 as it stood when
+the note was written; the build, the addendum, the fold and the close are F192's.
+
+## Results (against the pre-registration 2f50427f)
+
+The scored run is the one the pre-registration names: the first run after commit 2f50427f, started at
+2026-12-04T17:19:30Z on 2f50427f, fixed seeds then one fresh seed, 300 worlds each, ended at 21:45:33Z, both
+exiting 0. The outputs are kept whole: `research/cl1069/mc_fixed.out`, `mc_fixed.json`, `mc_fresh.out` and
+`mc_fresh.json`.
+
+**Declared, one duplicate run, stopped unread.** At 18:25Z, after a context clear, I read the empty `mc_fixed.out`
+as a dead run and started a second chain with the same arguments. At 18:50Z I found the 17:19Z process still alive
+(it prints only at the end) and stopped the duplicate. Its redirect had truncated `mc_fixed.out`, which then held 0
+bytes because the scored run had written none. The duplicate wrote no artifact and no output was read. The scored
+run's own outputs were written after that, at 20:58Z and 21:45Z.
+
+| Seed | Arm | Landed | Lost | Stale citations | Gave up | Gaps |
+|---|---|---|---|---|---|---|
+| 1069 | S (today) | 10424 | 50327 | 4192 | 794 | |
+| 1069 | R (reserve only) | 10424 | 50327 |  | 794 | 212 |
+| 1069 | B (rebase only) | 11139 | 16060 | 4105 | 79 | |
+| 1069 | **RB (the build)** | **11218** | **0** | **0** | **0** | 212 |
+| 20261204 | S | 10155 | 44565 | 3999 | 684 | |
+| 20261204 | R | 10155 | 44565 |  | 684 | 192 |
+| 20261204 | B | 10744 | 14469 | 3913 | 95 | |
+| 20261204 | **RB** | **10839** | **0** | **0** | **0** | 192 |
+| 1147018773 (fresh) | S | 10225 | 42385 | 4024 | 559 | |
+| 1147018773 | R | 10225 | 42385 |  | 559 | 183 |
+| 1147018773 | B | 10744 | 12221 | 3920 | 40 | |
+| 1147018773 | **RB** | **10784** | **0** | **0** | **0** | 183 |
+
+("Lost" counts refused landing attempts. A lander retries up to the bound of 20, so lost exceeds landed. A cell the
+gate did not report is left blank and is not a zero. RB's zeros come from the gate's own checks: lost = 0 and
+stale = 0 are checked, and gave-up = 0 follows from lost = 0, because a lander gives up only after 20 refusals.)
+
+**Verdict: GREEN, on both fixed seeds and on the fresh seed.** Every RED criterion fired: S lost landings and left
+stale citations, R lost landings, and B left stale citations. Every GREEN criterion held for RB: 0 lost, 0 stale
+citations, 0 duplicate numbers landed, 0 byte-check failures.
+
+**Findings read off the table, no criterion changed:**
+- **Reserve alone (R) saves no landing.** Its landed and lost counts equal S's on every seed. Its stale citations
+  are not reported (the gate's R criterion is about losses only); by construction its number is fixed when issued. But the stale-base refusal still costs every landing it cost before. That is G2 of the Differential,
+  confirmed. A reservation without the rebase would not have saved A13's day.
+- **Rebase alone (B) cuts lost landings by about 70 per cent but leaves the citations stale** (3913-4105 per seed):
+  G1 confirmed. Only the two together reach zero.
+- **The stated limit, gaps:** RB leaves 183-212 numbers unused per 300 worlds, all from drawn abandonments. They are
+  listed by `status` and never reissued, as pre-mortem item 2 accepts.
+
+**Scenario check:** the research covered abandonment (holes), out-of-order allocation and union-merge disorder. Holes
+are measured above. Order: RB lands a later-issued number before an earlier one whenever the earlier lands later,
+which the ledger already tolerates (37 inversions), and its own block is last at its own landing. Union disorder
+cannot arise because no union merge is used (`_merge_file` never passes `--union`). One scenario the simulation does
+not cover is a peer's in-place edit next to a dated note. That is refused, and is pinned by
+`tests/test_cl1069_addendum_number.py::test_an_overlap_with_the_peers_change_is_refused_and_nothing_lands`.
+
+**Simulation leg (planted run):** tests/test_cl1069_addendum_number.py
+
+## Build (F192 / CL-1069)
+
+- `tools/safe_commit.py`: `ledger_rebase` re-applies the caller's ledger change onto the line's head INSIDE the
+  landing turn. Its base is `--base` or the claim's head for a `--blob`, and the tree's HEAD for a linked
+  worktree's own file. A refusal from `addendum_number.rebase` is the landing's refusal. The dry-run pin binds the
+  caller's OWN bytes, which is pre-mortem item 4's comparison: re-applying the same bytes onto the same head is
+  deterministic. `ledger_reasons` adds the issuer's refusal and prints its hint. `_ledger_forward` replaces a
+  linked tree's ledger with the landed bytes only when that copy is byte for byte the caller's change.
+- `adaptive_apex/governance/safe_commit.py` `plan(bases=)`: a per-path base. A path rebuilt on the line's own head
+  is not stale, and `worktree_landing_reasons` skips it.
+- `tools/addendum_number.py`: the door for `take`, `release` and `status`. The clock is read at the door and
+  threaded into the issuer (S8).
+- **What the mechanism does that the check does not require (R3):** the number is fixed before it is first cited,
+  and a dated note survives a moving line as well. The pin still binds the reviewed delta across the rebase, and a
+  linked tree is brought forward without a manual sync.
+- **Plants:** 11 route tests in `tests/test_cl1069_addendum_number.py`, run through `tools/safe_commit.py`'s own
+  `main` in throwaway repositories. Run against HEAD 73484955's `tools/safe_commit.py` (a scratch overlay), 7 are
+  RED (the peer landing after the build, the peer landing between the dry run and the commit, the overlap reason,
+  the held number, the unissued-number hint, the worktree plan, the tree copy brought forward). Their twins are
+  green there.

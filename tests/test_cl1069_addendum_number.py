@@ -206,3 +206,207 @@ def test_rebase_onto_a_line_ending_without_a_newline():
     mine = base + b"\n## Addendum 3\nRULINGS: none\nFILES. c\n"
     r = AN.rebase(base, mine, head)
     assert r.kind == "APPENDED" and r.data == head + b"\n" + mine[len(base):]
+
+
+# ------------------------------------------------- the route, end to end (F192 / CL-1069)
+# Real git in a throwaway repository, driven through `tools/safe_commit.py`'s own `main`; nothing in this tree
+# is written. The shape is A13's loss (CL-1061): a peer lands between this session's build and its commit.
+
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import os  # noqa: E402
+import subprocess  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from adaptive_apex.governance import git_env  # noqa: E402
+from adaptive_apex.governance import safe_commit as SC  # noqa: E402
+from tools import addendum_number as TAN  # noqa: E402
+from tools import safe_commit as TSC  # noqa: E402
+
+L = "MILESTONE_LEDGER.md"
+SEED = "# Ledger\n\n## Addendum 10 — seed\r\nbody seed\r\nRULINGS: none\r\nFILES. seed\r\n"
+
+
+def _git(d, *a):
+    return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True, encoding="utf-8",
+                          env=git_env.scrubbed(), check=True).stdout.strip()
+
+
+@pytest.fixture
+def repo(tmp_path):
+    d = str(tmp_path / "r")
+    os.makedirs(d)
+    for a in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"), ("config", "user.name", "t"),
+              ("config", "core.autocrlf", "false"), ("config", "commit.gpgsign", "false")):
+        _git(d, *a)
+    Path(d, L).write_bytes(SEED.encode())
+    _git(d, "add", "-A")
+    _git(d, "commit", "-q", "-m", "seed")
+    Path(d, ".git", "claims.jsonl").touch()
+    return d
+
+
+def _tool(d, *args, session="s1"):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = TSC.main(["--claims", os.path.join(d, ".git", "claims.jsonl"), "--session", session,
+                         "--repo", d, *args], repo=d)
+    return code, buf.getvalue()
+
+
+def _mine(d, base_bytes: bytes, n: int, who: str) -> str:
+    f = os.path.join(d, ".git", f"mine-{who}")
+    Path(f).write_bytes(base_bytes + _block(n, who).encode())
+    return f
+
+
+def _peer_lands(d, n: int):
+    """A peer's addendum lands through the route, moving the line."""
+    head = SC.raw_blob(d, f"HEAD:{L}")
+    f = _mine(d, head, n, "peer")
+    code, out = _tool(d, "-m", f"peer {n}", "--blob", f"{L}={f}", "--base", SC.rev(d, "HEAD"),
+                      "--mine", str(n), session="peer")
+    assert code == 0, out
+
+
+def test_plant_a_peer_landing_after_my_build_no_longer_refuses_my_ledger(repo):
+    """RED on HEAD before the build: "changed since your base ... rebuild it on the current HEAD". Now the route
+    re-applies my block onto the moved line, and both blocks land, the peer's first."""
+    base = SC.rev(repo, "HEAD")
+    f = _mine(repo, SEED.encode(), 12, "me")
+    _peer_lands(repo, 11)
+    code, out = _tool(repo, "-m", "mine 12", "--blob", f"{L}={f}", "--base", base, "--mine", "12")
+    assert code == 0, out
+    assert "REBASED (APPENDED)" in out
+    landed = SC.raw_blob(repo, f"HEAD:{L}")
+    assert landed == SEED.encode() + _block(11, "peer").encode() + _block(12, "me").encode()
+
+
+def test_twin_an_unmoved_line_lands_my_bytes_without_a_rebase(repo):
+    base = SC.rev(repo, "HEAD")
+    f = _mine(repo, SEED.encode(), 12, "me")
+    code, out = _tool(repo, "-m", "mine 12", "--blob", f"{L}={f}", "--base", base, "--mine", "12")
+    assert code == 0, out
+    assert "REBASED" not in out
+    assert SC.raw_blob(repo, f"HEAD:{L}") == Path(f).read_bytes()
+
+
+def test_plant_a_peer_landing_between_my_dry_run_and_my_commit(repo):
+    """The pin binds my OWN bytes, so the peer's landing in between neither refuses nor re-asks the review."""
+    base = SC.rev(repo, "HEAD")
+    f = _mine(repo, SEED.encode(), 12, "me")
+    code, out = _tool(repo, "--dry-run", "--blob", f"{L}={f}", "--base", base, "--mine", "12")
+    assert code == 0, out
+    _peer_lands(repo, 11)
+    code, out = _tool(repo, "-m", "mine 12", "--blob", f"{L}={f}", "--base", base, "--mine", "12")
+    assert code == 0, out
+    assert "CHANGED since your dry run" not in out
+
+
+def test_twin_my_bytes_changed_after_the_dry_run_are_still_refused(repo):
+    base = SC.rev(repo, "HEAD")
+    f = _mine(repo, SEED.encode(), 12, "me")
+    _tool(repo, "--dry-run", "--blob", f"{L}={f}", "--base", base, "--mine", "12")
+    _peer_lands(repo, 11)
+    Path(f).write_bytes(SEED.encode() + _block(12, "me, edited after review").encode())
+    code, out = _tool(repo, "-m", "mine 12", "--blob", f"{L}={f}", "--base", base, "--mine", "12")
+    assert code == 1 and "CHANGED since your dry run" in out
+
+
+def test_an_overlap_with_the_peers_change_is_refused_and_nothing_lands(repo):
+    base = SC.rev(repo, "HEAD")
+    f = os.path.join(repo, ".git", "mine-note")
+    Path(f).write_bytes(SEED.encode().replace(b"body seed\r\n", b"body seed\r\n*Dated note:* mine\r\n"))
+    peer = os.path.join(repo, ".git", "peer-strike")
+    Path(peer).write_bytes(SEED.encode().replace(b"body seed\r\n", b"~~body seed~~ body SEED\r\n"))
+    _git(repo, "update-index", "--add", "--cacheinfo",
+         f"100644,{_git(repo, 'hash-object', '-w', peer)},{L}")
+    _git(repo, "commit", "-q", "-m", "peer strike")
+    head = SC.rev(repo, "HEAD")
+    code, out = _tool(repo, "-m", "note", "--blob", f"{L}={f}", "--base", base, "--note-under", "10")
+    assert code == 1 and "could not be re-applied" in out and "CL-1069" in out
+    assert SC.rev(repo, "HEAD") == head
+
+
+def test_plant_a_number_another_session_holds_is_refused_at_landing(repo):
+    store = AN.store_path(repo)
+    assert AN.take(store, SEED, "peer", at="2026-12-04T18:00:00Z") == 11
+    f = _mine(repo, SEED.encode(), 11, "me")
+    code, out = _tool(repo, "-m", "mine 11", "--blob", f"{L}={f}", "--base", SC.rev(repo, "HEAD"),
+                      "--mine", "11")
+    assert code == 1 and "addendum 11 is HELD by peer" in out
+
+
+def test_twin_the_holder_of_a_number_lands_it(repo):
+    store = AN.store_path(repo)
+    assert AN.take(store, SEED, "s1", at="2026-12-04T18:00:00Z") == 11
+    f = _mine(repo, SEED.encode(), 11, "me")
+    code, out = _tool(repo, "-m", "mine 11", "--blob", f"{L}={f}", "--base", SC.rev(repo, "HEAD"),
+                      "--mine", "11")
+    assert code == 0, out
+    assert "was not issued" not in out
+
+
+def test_an_unissued_number_lands_with_the_hint(repo):
+    f = _mine(repo, SEED.encode(), 11, "me")
+    code, out = _tool(repo, "-m", "mine 11", "--blob", f"{L}={f}", "--base", SC.rev(repo, "HEAD"),
+                      "--mine", "11")
+    assert code == 0 and "addendum 11 was not issued" in out
+
+
+def test_a_worktree_ledger_rebased_onto_the_line_is_not_a_worktree_conflict(repo, tmp_path):
+    """From a LINKED worktree: the line's ledger moved since the tree's HEAD. Without the per-path base the plan
+    refuses under 28.F(ii); with the rebased blob and the line's head as its base it does not."""
+    wt = str(tmp_path / "wt")
+    _git(repo, "worktree", "add", "-q", "-b", "s/x", wt)
+    Path(wt, L).write_bytes(SEED.encode() + _block(12, "me").encode())
+    _peer_lands(repo, 11)
+    claims = os.path.join(repo, ".git", "claims.jsonl")
+    head = SC.rev(repo, "main")
+    p = SC.plan(wt, [L], base=SC.rev(wt, "HEAD"), claims_ledger=claims, estate=False)
+    assert any("changed on the working line" in r for r in p.reasons)          # today's refusal
+    with __import__("tempfile").TemporaryDirectory() as td:
+        blobs, bases, rb = TSC.ledger_rebase(wt, [L], {}, None, td)
+        assert rb is not None and rb.kind == "APPENDED" and bases == {L: head}
+        p = SC.plan(wt, [L], blobs=blobs, base=SC.rev(wt, "HEAD"), bases=bases, claims_ledger=claims,
+                    estate=False)
+        assert p.reasons == [], p.reasons
+        assert SC.blob_text(wt, p.paths[0].blob).endswith(_block(11, "peer") + _block(12, "me"))
+
+
+def test_the_tree_copy_is_brought_forward_only_when_it_is_exactly_my_change(repo, tmp_path):
+    wt = str(tmp_path / "wt")
+    _git(repo, "worktree", "add", "-q", "-b", "s/x", wt)
+    mine = SEED.encode() + _block(12, "me").encode()
+    Path(wt, L).write_bytes(mine)
+    _peer_lands(repo, 11)
+    landed = SEED.encode() + _block(11, "peer").encode() + _block(12, "me").encode()
+    blob =os.path.join(repo, ".git", "landed")
+    Path(blob).write_bytes(landed)
+    tree_new = SC.git(repo, "hash-object", "-w", blob).stdout.strip()
+    idx = os.path.join(repo, ".git", "tmpidx")
+    env = {"GIT_INDEX_FILE": idx}
+    SC.git(repo, "read-tree", "main", env=env)
+    SC.git(repo, "update-index", "--add", "--cacheinfo", f"100644,{tree_new},{L}", env=env)
+    tree = SC.git(repo, "write-tree", env=env).stdout.strip()
+    new = SC.git(repo, "commit-tree", tree, "-p", "main", "-m", "landed").stdout.strip()
+    rb = TSC.LedgerRebase("APPENDED", mine=mine, wc=os.path.join(wt, L))
+    assert "replaced by the landed bytes" in TSC._ledger_forward(wt, rb, new)
+    assert Path(wt, L).read_bytes() == landed
+    Path(wt, L).write_bytes(mine + b"an uncommitted line of mine\n")
+    rb2 = TSC.LedgerRebase("APPENDED", mine=mine, wc=os.path.join(wt, L))
+    assert "left as it is" in TSC._ledger_forward(wt, rb2, new)
+    assert Path(wt, L).read_bytes().endswith(b"an uncommitted line of mine\n")
+
+
+def test_the_door_issues_from_the_working_line_and_lists_status(repo, capsys):
+    assert TAN.main(["take", "--session", "s1", "--purpose", "x"], repo=repo, now="2026-12-04T18:00:00Z") == 0
+    assert capsys.readouterr().out.splitlines()[0] == "11"
+    assert TAN.main(["take", "--session", "s2"], repo=repo, now="2026-12-04T18:01:00Z") == 0
+    assert capsys.readouterr().out.splitlines()[0] == "12"
+    assert TAN.main(["release", "12", "--session", "s2", "--why", "abandoned"], repo=repo,
+                    now="2026-12-04T18:02:00Z") == 0
+    assert TAN.main(["status"], repo=repo) == 0
+    out = capsys.readouterr().out
+    assert "OPEN" in out and "RELEASED" in out
+    assert TAN.main(["release", "11", "--session", "s2", "--why", "not mine"], repo=repo) == 1

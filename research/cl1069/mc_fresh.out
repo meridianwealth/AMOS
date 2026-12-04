@@ -1,0 +1,41 @@
+fresh seed: 1147018773
+{
+ "results": {
+  "1147018773": {
+   "S": {
+    "landed": 10225,
+    "lost": 42385,
+    "stale_citations": 4024,
+    "gave_up": 559
+   },
+   "R": {
+    "landed": 10225,
+    "lost": 42385,
+    "gaps": 183,
+    "gave_up": 559
+   },
+   "B": {
+    "landed": 10744,
+    "lost": 12221,
+    "stale_citations": 3920,
+    "gave_up": 40
+   },
+   "RB": {
+    "landed": 10784,
+    "gaps": 183
+   }
+  }
+ },
+ "checks": {
+  "1147018773": {
+   "RED S lost>0 and stale>0": true,
+   "RED R lost>0": true,
+   "RED B lost>0 or stale>0": true,
+   "GREEN RB lost=0": true,
+   "GREEN RB stale=0": true,
+   "GREEN RB duplicates=0": true,
+   "GREEN RB byte_failures=0": true
+  }
+ },
+ "gate": "GREEN"
+}

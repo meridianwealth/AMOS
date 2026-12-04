@@ -69,6 +69,96 @@ from adaptive_apex.governance import safe_commit as SC  # noqa: E402
 LEDGER = "MILESTONE_LEDGER.md"
 
 
+class LedgerRebase:
+    """F192 / CL-1069: what `ledger_rebase` did to this landing's ledger."""
+
+    def __init__(self, kind: str, built_on: str = "", head: str = "", why: str = "",
+                 mine_sha: str = "", source: str = "", mine: bytes = b"", wc: str = ""):
+        self.kind, self.built_on, self.head, self.why = kind, built_on, head, why
+        self.mine_sha, self.source, self.mine, self.wc = mine_sha, source, mine, wc
+
+    def describe(self) -> str:
+        if self.kind == "REFUSED":
+            return (f"{LEDGER}: your ledger change (built on {self.built_on[:9]}) could not be "
+                    f"re-applied onto the line's {self.head[:9]}: {self.why} (CL-1069)")
+        return (f"  {LEDGER}: REBASED ({self.kind}) — your change, built on {self.built_on[:9]}, "
+                f"re-applied onto the line's {self.head[:9]} on bytes, inside this landing; "
+                "proved to be the line's ledger plus exactly your lines (CL-1069)")
+
+
+def ledger_rebase(repo: str, paths, blobs: dict, base, tmpdir: str):
+    """F192 / CL-1069: re-apply the caller's OWN ledger change onto the ledger as the
+    working line carries it NOW, instead of refusing because peers landed meanwhile.
+
+    The caller's change is base -> mine: for a `--blob`, `--base` (or the claim's
+    head) -> the blob; from a LINKED worktree's own file, the tree's HEAD -> the
+    file. The main tree's own file is the shared copy, built on the line already,
+    and is left as it is. `addendum_number.rebase` does the work and PROVES the
+    result is the line's bytes plus exactly the caller's delta; a refusal there is
+    this landing's refusal. Run inside the landing turn for a real run, so the
+    head it rebases onto is the head the CAS expects.
+
+    Returns (blobs, bases, LedgerRebase or None): the ledger's blob replaced by
+    the rebased bytes and its per-path base set to the line's head
+    (`safe_commit.plan`'s `bases`)."""
+    from adaptive_apex.governance import addendum_number as AN
+    key = next((k for k in blobs if FCL.norm_path(k) == LEDGER), None)
+    if key is None and LEDGER not in {FCL.norm_path(x) for x in paths}:
+        return blobs, {}, None
+    main = SC.working_tree_main(repo)
+    head = SC.rev(repo, SC.branch_ref(str(main)) if main is not None else SC.branch_ref(repo))
+    if key is not None:
+        if not base:
+            return blobs, {}, None                       # plan refuses a blob without --base
+        src, built_on, source = blobs[key], SC.rev(repo, base), f"blob:{blobs[key]}"
+    elif main is not None:
+        src, built_on, source = os.path.join(repo, LEDGER), SC.rev(repo, "HEAD"), "worktree"
+    else:
+        return blobs, {}, None
+    if built_on == head or not os.path.isfile(src):
+        return blobs, {}, None
+    base_b = SC.raw_blob(repo, f"{built_on}:{LEDGER}") or b""
+    head_b = SC.raw_blob(repo, f"{head}:{LEDGER}") or b""
+    if base_b == head_b:
+        return blobs, {}, None                           # the line moved, the ledger did not
+    with open(src, "rb") as fh:
+        mine = fh.read()
+    r = AN.rebase(base_b, mine, head_b)
+    if r.data is None:
+        return blobs, {}, LedgerRebase("REFUSED", built_on, head, r.why)
+    out = os.path.join(tmpdir, "ledger-rebased")         # a private temp file, never a shared one
+    from adaptive_apex.runtime import durable_replace as DR
+    DR.write_bytes(out, r.data)
+    mine_sha = SC.git(repo, "hash-object", "-w", f"--path={LEDGER}", src).stdout.strip()
+    new_blobs = {k: v for k, v in blobs.items() if k != key}
+    new_blobs[LEDGER] = out
+    return new_blobs, {LEDGER: head}, LedgerRebase(r.kind, built_on, head, mine_sha=mine_sha,
+                                                   source=source, mine=mine,
+                                                   wc=os.path.join(repo, LEDGER))
+
+
+def _ledger_forward(repo: str, rb: "LedgerRebase", new: str) -> str:
+    """CL-1069, after a rebased ledger landed FROM a linked worktree: the tree's
+    own ledger still holds its OLD base plus the caller's lines, and git refuses
+    to fast-forward the tree over a staged copy that differs from the commit. When
+    that copy is byte for byte the caller's own change, it is replaced by the
+    landed bytes (the line's ledger plus exactly those lines, so nothing of it is
+    lost). Any other copy holds edits this landing did not carry: left as it is."""
+    if not rb.wc or not os.path.isfile(rb.wc):
+        return f"  {LEDGER} in this tree: absent, nothing brought forward"
+    with open(rb.wc, "rb") as fh:
+        have = fh.read()
+    if have != rb.mine:
+        return (f"  {LEDGER} in this tree: holds edits beyond the landed change; left as it is "
+                "(the fast-forward may refuse: `tools/worktree.py sync`)")
+    landed = SC._checkout_bytes(repo, f"{new}:{LEDGER}")
+    if landed is None:
+        return f"  {LEDGER} in this tree: the landed bytes could not be read; left as it is"
+    from adaptive_apex.runtime import durable_replace as DR
+    DR.write_bytes(rb.wc, landed)
+    return f"  {LEDGER} in this tree: replaced by the landed bytes (it held exactly your change)"
+
+
 def ledger_reasons(repo: str, p, a) -> list:
     """The ledger stager's proof, on the blob this plan would commit.
 
@@ -100,7 +190,18 @@ def ledger_reasons(repo: str, p, a) -> list:
         if not c.mine and c.state in ("NO_TOKEN", "UNHELD"):
             print(f"  travelling addendum {c.number} cites live store {c.rel} "
                   f"with no evidence snapshot (named, not refused): {c.detail}")
-    out = [f"{LEDGER}: {r}" for r in (*v.reasons, *e.reasons, *snap_reasons)]
+    # F192 / CL-1069: a NEW addendum whose number ANOTHER session was issued is
+    # refused; one nobody was issued lands, with a hint (`addendum_number`)
+    from adaptive_apex.governance import addendum_number as AN
+    try:
+        rows = AN.read_rows(AN.store_path(repo))
+    except (AN.Refused, OSError) as exc:
+        rows = []
+        print(f"  the addendum number store could not be read ({exc}); no number is refused")
+    held = AN.landing_reasons(head, new, a.session, rows)
+    for note in AN.landing_notes(head, new, a.session, rows):
+        print(f"  {note}")
+    out = [f"{LEDGER}: {r}" for r in (*v.reasons, *e.reasons, *snap_reasons, *held)]
     if not v.ok and not v.reasons:
         out.append(f"{LEDGER}: the ledger proof refused it")
     if not e.ok and not e.reasons:
@@ -240,21 +341,39 @@ def main(argv=None, repo: str = None) -> int:
 
 def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: bool = False) -> int:
     """Plan, check and land: `main`'s body from the plan on, run inside the
-    landing turn for a real run (F232 / CL-874) and outside it for a dry run."""
+    landing turn for a real run (F232 / CL-874) and outside it for a dry run.
+
+    F192 / CL-1069: the ledger is first re-applied onto the line as it stands
+    (`ledger_rebase`), here, inside the turn, so a peer's landing between this
+    session's dry run and its commit no longer refuses it."""
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="cl1069-") as tmpdir:
+        return _land_in(a, repo, estate, message, blobs, ledger, base, in_turn, tmpdir)
+
+
+def _land_in(a, repo, estate, message, blobs, ledger, base, in_turn, tmpdir) -> int:
     try:
         untrack = list(a.untrack)
         if a.untrack_file:
             untrack += [ln.strip() for ln in Path(a.untrack_file).read_text(
                 encoding="utf-8").splitlines() if ln.strip()]
+        blobs, bases, rb = ledger_rebase(repo, a.paths, blobs, base, tmpdir)
+        if rb is not None and rb.kind == "REFUSED":
+            print(f"REFUSED: {rb.describe()}")
+            print("Nothing committed.")
+            return 1
         p = SC.plan(repo, a.paths, blobs=blobs, base=base, session=a.session,
                     claims_ledger=ledger, untrack=untrack,
                     allow_revert=a.allow_revert, estate=estate,
                     allow_eol_rewrite=a.allow_eol_rewrite,
                     allow_control_byte=a.allow_control_byte,
-                    allow_register_schema=a.allow_register_schema)
+                    allow_register_schema=a.allow_register_schema,
+                    bases=bases)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
         return 1
+    if rb is not None:
+        print(rb.describe())
     print(f"SAFE COMMIT on {p.branch} over {p.expected[:9]}"
           f"{' (dry run)' if a.dry_run else ''}")
     for pp in p.paths:
@@ -272,6 +391,11 @@ def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: boo
     p.reasons.extend(ledger_reasons(repo, p, a))
     planned = {pp.path: (pp.source.split(":")[0], pp.blob) for pp in p.paths
                if pp.source != "untrack"}
+    if rb is not None and LEDGER in planned:
+        # CL-1069: the pin binds the caller's OWN bytes. Re-applying the same bytes
+        # onto the same head is deterministic, so an unchanged own change is an
+        # unchanged reviewed delta, whichever head the dry run saw
+        planned[LEDGER] = (rb.source.split(":")[0], rb.mine_sha)
     if not a.dry_run:
         p.reasons.extend(CG.pin_reasons(repo, a.session, planned))
     texts = {pp.path: pp.text for pp in p.paths if pp.source != "untrack"}
@@ -375,6 +499,8 @@ def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: boo
         # tree fast-forwards behind it and the shared tree is merged forward
         print(f"COMMITTED {new} on {p.branch} (from the worktree {repo})")
         CG.clear_pin(repo, a.session)
+        if rb is not None:
+            print(_ledger_forward(repo, rb, new))
         landed = [pp.path for pp in p.paths if pp.source != "untrack"]
         for ln in SC.after_worktree_landing(repo, wt_main, landed, new,
                                             {pp.path: (pp.head_text, pp.text) for pp in p.paths}):

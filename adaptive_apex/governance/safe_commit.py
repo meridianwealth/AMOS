@@ -415,8 +415,16 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
          estate: bool = True,
          allow_eol_rewrite: Optional[List[str]] = None,
          allow_control_byte: Optional[List[str]] = None,
-         allow_register_schema: Optional[List[str]] = None) -> Plan:
+         allow_register_schema: Optional[List[str]] = None,
+         bases: Optional[Dict[str, str]] = None) -> Plan:
     """Everything decided BEFORE anything is written. `reasons` empty = ok.
+
+    F192 / CL-1069 (2026-12-04): `bases` — {path: commit} a PER-PATH base
+    that overrides `base` for that path. The route passes the working line's
+    own head for a ledger it has just re-applied onto that head
+    (`addendum_number.rebase`, proved on bytes): such a path was built on the
+    line itself, so it is not stale and conflicts with nothing the line
+    changed under a worktree (`worktree_landing_reasons` skips it).
 
     F58 / CL-167 (2026-10-12). `untrack`: tracked paths to take OUT of the
     tree while the file stays on disk (`git rm --cached`'s effect, on the
@@ -459,7 +467,8 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
     main = working_tree_main(repo)
     branch = branch_ref(str(main)) if main is not None else branch_ref(repo)
     expected = rev(repo, branch)
-    base_sha = rev(repo, base) if base else None
+    base_default = rev(repo, base) if base else None
+    path_bases = {FCL.norm_path(k): rev(repo, v) for k, v in (bases or {}).items()}
     reasons: List[str] = []
     st = FCL.fold(FCL.load(claims_ledger)) if claims_ledger else FCL.State()
     out: List[PathPlan] = []
@@ -489,6 +498,7 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         if os.path.isdir(full):
             reasons.append(f"{p}: a directory — name files explicitly")
             continue
+        base_sha = path_bases.get(p, base_default)    # CL-1069: a per-path base
         head_txt = show(repo, expected, p)
         if p in blobs:
             if base_sha is None:
@@ -600,7 +610,9 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
                             a, r_, sorted(touched) if touched is not None else None,
                             sorted(new), head_txt, new_txt, bc))
     if main is not None:
-        reasons += worktree_landing_reasons(repo, expected, [pp.path for pp in out])
+        # CL-1069: a path rebuilt on the working line's own head changed nothing the line did
+        reasons += worktree_landing_reasons(repo, expected, [pp.path for pp in out
+                                                             if path_bases.get(pp.path) != expected])
     if not out and not reasons:
         reasons.append("nothing to commit: every path equals HEAD")
     return Plan(branch, expected, out, reasons)

@@ -1139,6 +1139,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F192 / CL-1069 (2026-12-04, A5): the commit route's ledger rebase. One temp file inside the landing's own
+    # tempfile.TemporaryDirectory, read once by `git hash-object`; and the linked tree's ledger copy replaced by the
+    # landed bytes only when it is byte for byte the caller's own change. Neither is a record of a run
+    'tools/safe_commit.py': {
+        'DR.write_bytes(out, r.data)':
+            "the rebased ledger's temp file inside the landing's TemporaryDirectory (ledger_rebase, CL-1069); never a live store, never under artifacts/",
+        'DR.write_bytes(rb.wc, landed)':
+            "a linked tree's MILESTONE_LEDGER.md brought to the landed commit's bytes when it held exactly the caller's change (_ledger_forward, CL-1069); the tracked ledger, never under artifacts/",
+    },
     # F118 / CL-1024 (2026-12-02, A7): done_index's on-disk blame cache, one JSON entry per (resolved commit,
     # path), written to a temp name and replaced; it lives outside the tree (AMOS_BLAME_CACHE, default the
     # user's local cache folder), never under data/ or artifacts/, and is no record of a run

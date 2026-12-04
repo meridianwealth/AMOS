@@ -1,0 +1,73 @@
+{
+ "results": {
+  "1069": {
+   "S": {
+    "landed": 10424,
+    "lost": 50327,
+    "stale_citations": 4192,
+    "gave_up": 794
+   },
+   "R": {
+    "landed": 10424,
+    "lost": 50327,
+    "gave_up": 794,
+    "gaps": 212
+   },
+   "B": {
+    "landed": 11139,
+    "lost": 16060,
+    "stale_citations": 4105,
+    "gave_up": 79
+   },
+   "RB": {
+    "landed": 11218,
+    "gaps": 212
+   }
+  },
+  "20261204": {
+   "S": {
+    "landed": 10155,
+    "lost": 44565,
+    "stale_citations": 3999,
+    "gave_up": 684
+   },
+   "R": {
+    "landed": 10155,
+    "lost": 44565,
+    "gave_up": 684,
+    "gaps": 192
+   },
+   "B": {
+    "landed": 10744,
+    "lost": 14469,
+    "stale_citations": 3913,
+    "gave_up": 95
+   },
+   "RB": {
+    "landed": 10839,
+    "gaps": 192
+   }
+  }
+ },
+ "checks": {
+  "1069": {
+   "RED S lost>0 and stale>0": true,
+   "RED R lost>0": true,
+   "RED B lost>0 or stale>0": true,
+   "GREEN RB lost=0": true,
+   "GREEN RB stale=0": true,
+   "GREEN RB duplicates=0": true,
+   "GREEN RB byte_failures=0": true
+  },
+  "20261204": {
+   "RED S lost>0 and stale>0": true,
+   "RED R lost>0": true,
+   "RED B lost>0 or stale>0": true,
+   "GREEN RB lost=0": true,
+   "GREEN RB stale=0": true,
+   "GREEN RB duplicates=0": true,
+   "GREEN RB byte_failures=0": true
+  }
+ },
+ "gate": "GREEN"
+}
