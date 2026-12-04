@@ -18,6 +18,10 @@ before any build code. Both rulings are PROVISIONAL (self-resolved, routed to am
   K3  no record folder: nothing; an unreadable record: a diagnostic.
   K4  the real record replayed prefix by prefix: 3 distinct REFUSED keys; none on an OK prefix.
 
+Re-committed ALONE (docstring only, no code change) after the build: its first commit, 8157d7a5, also carried
+its NON_RECORD_SITES entry in gate_report.py, which the commit guard requires in the same commit and
+ask_readiness G1 refuses in a gate's commit. The run of record is at the gate's ALONE commit.
+
 No value is printed or recorded: values are random and live only in memory, and the record carries counts.
 Planted names are built at runtime so this file is not itself a G4 hit.
 """
