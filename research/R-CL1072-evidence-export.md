@@ -384,3 +384,19 @@ committed alone after it"*. Section 7 pinned the gate committed at 41d79e70, whi
 - **The run of record** is the next run after the gate's commit, written whole to
   `research/cl1072/record_*.txt`. A fresh-seed I1 failure in the unplanted run is a FAIL, whatever sections 5
   and 8 read.
+
+## 10. Step 4 — results of record, against the pre-registration of section 9 (aad3cea4), gate 9b85ac48
+
+Every run's whole output was committed under `research/cl1072/record_*.txt`. All were run once, at the pinned
+tip 429fb57e.
+
+| Run | Fresh seed | Result |
+|---|---|---|
+| unplanted | 1912472179 | **I1 held in all 15 seed×k cells** |
+| `--plant previous` | 1336878574 | **I1 failed in 11 of 15 cells,** at k in {2, 3, 5, 7} |
+| `--plant weekly` | 2592706538 | **T-C's median lag exceeded T-A's in every cell** |
+
+**Verdict: PASS.** R-CL1072-1 stands PROVISIONAL as step 3 recommends:
+- the trigger is the nightly when the tip moved, plus the tool;
+- the newest 7 marked exports are kept;
+- CHANGED.txt is read by last-changed date.
