@@ -119663,7 +119663,7 @@ LEFTOVERS:
 
 **Tests.**
 - Plants: `tests/test_cl1061_cost_door_one_annualisation.py` (new, 8 nodes), 8 RED on HEAD f928c5aa and 8 GREEN built. Six fail on HEAD with AttributeError (no reader exists). The judge-wiring plant fails with *"judge_survivor:2755 annualises with sqrt(252)"*. The twins hold the daily reading equal to HEAD's arithmetic bit for bit, and keep the two edge cases at their recorded values.
-- Focused (`tools/suite_time.py focused --run`, 2 paths, 119 files with the loop census): 2,108 collected, 2,107 passed, 1 skipped. Live lane: 41 collected, 41 passed (sealed, snapshot 7e1236f3d147). No existing test file was edited.
+- ~~Focused (`tools/suite_time.py focused --run`, 2 paths, 119 files with the loop census): 2,108 collected, 2,107 passed, 1 skipped. Live lane: 41 collected, 41 passed (sealed, snapshot 7e1236f3d147). No existing test file was edited.~~ Focused (`tools/suite_time.py focused --run`, 2 paths, 119 files with the loop census): 2,108 collected, 2,107 passed, 1 skipped. Live lane: 41 collected, 41 passed (sealed). No existing test file was edited.
 - fix_blast: started against f928c5aa and stopped unfinished, by Hussain's word of 2026-12-04 relayed by amos-assistant (*"if the fix blast is an error message each builder to continue their work"*). NOT ISOLATING, CL-1068 noise floor.
 - CL-1061 is a register row, not a `fix_loop` queue row, so `fix_loop prove` was not run.
 
@@ -119674,10 +119674,15 @@ LEFTOVERS:
 RULINGS: none taken. CL-1061 is engineering (`eng | no`); no ruling owed.
 
 LEFTOVERS: BARS_PER_YEAR's 24/7 count for session-hours classes reaches the retry gate's MinTRL — `CL-1063`
-LEFTOVERS: scripts/mc_judge_fill_cost_configs.py's source assert now refuses on the moved vol line, by design; it is a 2026-10-08 record nothing runs — `LIMIT — reported to amos-assistant`
-LEFTOVERS: the recorded SR-a-year figures at sub-day keep the iid sqrt(q) scaling (Lo 2002); the door's ratio is immune, the figures are not — `LIMIT — reported to amos-assistant`
+~~LEFTOVERS: scripts/mc_judge_fill_cost_configs.py's source assert now refuses on the moved vol line, by design; it is a 2026-10-08 record nothing runs — `LIMIT — reported to amos-assistant`~~
+~~LEFTOVERS: the recorded SR-a-year figures at sub-day keep the iid sqrt(q) scaling (Lo 2002); the door's ratio is immune, the figures are not — `LIMIT — reported to amos-assistant`~~
 
 FILES. `scripts/loop_background.py` (`cost_door_reading` new, `judge_survivor`), `tests/test_cl1061_cost_door_one_annualisation.py` (new), `research/R-CL1061-cost-door-one-annualisation.md` (new), `research/cl1061/measure_verdict_reach.py` and `.out.json` (new), all in 8423e0af; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, 57e3336c); vault `05-build/open-items.md` (CL-1063, 808a77ad); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-04 (F10 / CL-1061, session A13), under addendum 1618:* `tools/handoff_check.py` read two defects in this addendum, both mine and both struck in place above. (1) The live lane's snapshot id is an evidence snapshot, not a commit of this line, and check A read it as a cited commit off HEAD. The focused-set figures are unchanged. (2) Two LEFTOVERS lines carried a semicolon, which the close splits on, so their tags read as untagged. They are restated here with the same words and no semicolon:
+
+LEFTOVERS: scripts/mc_judge_fill_cost_configs.py's source assert now refuses on the moved vol line by design, and it is a 2026-10-08 record nothing runs — `LIMIT — reported to amos-assistant`
+LEFTOVERS: the recorded SR-a-year figures at sub-day keep the iid sqrt(q) scaling (Lo 2002), and the door's ratio is immune while the figures are not — `LIMIT — reported to amos-assistant`
 
 ## Addendum 1619 — F72 / CL-1036 FIXED and CL-1017's occasion reader WIRED onto the DEFERRED list (R-CL1017-1): the execution record reads [] only for an ABSENT store, and `tools/rulings_tickets.py` prints each deferred row's occasion reading from the live tree (session A1, worktree wt-A1, 2026-12-04)
 
