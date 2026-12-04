@@ -1283,7 +1283,19 @@ def surface() -> tuple:
 #: breadth before this module, which keeps that input CURRENT and adds none, so the conjunction does
 #: not move. C6-4 waits on A REGISTERED CROSS-CLASS UNIVERSE, a capital-allocation decision, not data.
 #: The module places, sizes and sends nothing and no scenario module imports it. No decline changes.
-VERIFIED_ON = "2026-11-20"
+#: **ARRIVAL, 2026-12-04 (F268 / CL-809, session A11; PROVISIONAL builds under Hussain's word, ledger addendum
+#: 1612 item 5): `runtime/exit_plan.py` and `runtime/operator_flatten.py` enter the surface. HARVEST NIL,
+#: re-read:** both are PURE planners (R-CL809-1 E3 sequenced; R-CL809-3 the operator door) that return actions
+#: and send nothing; no module of `adaptive_apex/` or `scripts/` imports either (pinned by
+#: `tests/test_f268_live_order_path.py`), and each carries `ENABLED_ON_LIVE_BOT = False` until his ruling. Every
+#: DeclineEvidence of both harnesses (20 read by an AST walk of the dict literals of apex_harness and
+#: apex_harness_m11; the 2026-11-20 note counted 28, a different reading, not reconciled here) was searched by
+#: word for exit, stop, quarantine, manual, operator, flatten, kill, dead-man, venue-held, cancel, reduce and
+#: hand: no hit. The harness text was grepped for the same words: C3-4 (the exit side of the book) is BLOCKED on
+#: a market segment the record is not in; D4-3 needs `sizing.py` to read exit latency; D4-1 and D1-4 are
+#: order-gated (#54). None is discharged by a planner no path calls. No decline changes.
+#: ~~VERIFIED_ON = "2026-11-20"~~ (struck 2026-12-04 by the note above)
+VERIFIED_ON = "2026-12-04"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1483,6 +1495,7 @@ VERIFIED_SURFACE = (
     "runtime/execution_record.py",  # arrived 2026-11-19 (F72 / CL-798), re-read 2026-11-20 (CL-904), harvest NIL
     "runtime/execution_token.py",
     "runtime/executor_record.py",      # arrived 2026-10-08 (F52), harvest NIL: A5-3 needs a trading ORDER, not a command nonce
+    "runtime/exit_plan.py",              # arrived 2026-12-04 (F268), harvest NIL
     "runtime/exposure_ladder.py",
     "runtime/fee_change.py",
     "runtime/inflight_poll.py",  # arrived 2026-10-14 (F28), harvest NIL: B3-1/J3-2 need an ORDER
@@ -1505,6 +1518,7 @@ VERIFIED_SURFACE = (
     "runtime/money_path.py",  # arrived 2026-10-23 (F105), harvest NIL: where the money path's files live and who may send; no decline turns on it
     "runtime/numeric_integrity.py",
     "runtime/open_positions.py",
+    "runtime/operator_flatten.py",       # arrived 2026-12-04 (F268), harvest NIL
     "runtime/order_event_log.py",        # arrived 2026-10-07 (F23), harvest NIL
     "runtime/order_race_harness.py",   # arrived 2026-09-30, harvest NIL (a measurement, not a capability)
     "runtime/order_rejection.py",
