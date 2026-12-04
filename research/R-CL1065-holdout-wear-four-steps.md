@@ -297,3 +297,38 @@ Hussain as a §51 question, with this note as evidence. The reading is not one t
 The checker saw their quotes only through a fetch tool's summary, so section 2's PRIMARY depth is
 unconfirmed verbatim, and the rows are listed for Hussain by the record's own rule. The verdict does not lean
 on them: NOT ADOPTED rests on the pre-registered simulation (section 5) and the store measurements, grade D.
+
+## 6. Step 4: pre-registration, run 2 (committed BEFORE its gate `scripts/mc_cl1065_period_null.py` exists)
+
+Run 1 (section 5) failed because a binomial count against a per-use rate ignores the correlation of uses
+that share one period. Run 2 tests the reading section 5.1 named. Its gate is
+`scripts/mc_cl1065_period_null.py`, committed alone after this and not edited before its results.
+Everything below is fixed now.
+
+### 6.1 The reading under test (R-b2)
+
+For one period with U observed uses and k observed passes, draw M = 100 null use-sets. Each is U FRESH random
+rules (w ~ N(0, I)) scored on the period's OWN held-out bars and features, so the null carries the period's
+correlation. The reading is WORN when k exceeds the 99th percentile of the null's pass counts (strictly
+greater).
+
+### 6.2 World, arms and seeds: as run 1 (section 4.2 to 4.4), unchanged
+
+H = 500, K = 10, U ∈ {20, 64, 200}, the same T-FRESH twin and P-WORN plant (step sd 0.3), and the same pass
+(one-sided t > 1.645). **D = 100 draws per (arm, U)**, not 200, chosen a priori for run time (the null
+multiplies the work by M). Fixed seeds 1065 and 20261204, and one fresh seed by `--seed`, refused (exit 2)
+if it equals a fixed seed or run 1's fresh seed 2026120414.
+
+### 6.3 The decision rule (fixed now)
+
+**ADOPT R-b2** if and only if, on every seed:
+1. T-FRESH is flagged WORN in at most 5% of draws at every U; and
+2. P-WORN is flagged WORN in at least 90% of draws at U = 64 and at U = 200.
+
+If either fails, R-b2 is NOT adopted and is reported as found. No third reading is tried in this note.
+
+### 6.4 What is NOT claimed
+
+The gate's null re-draws rules from the gate's own generator. In production the null would need rules from
+the creation loop's own family generators on the instrument's own features. Whether that generator's
+fresh rules are as correlated as a period's real uses is not tested here, and is stated as a limit.
