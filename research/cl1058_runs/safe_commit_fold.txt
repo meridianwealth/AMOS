@@ -1,0 +1,14 @@
+  landing turn WAIT A2 safe_commit: 30 s; held by pid 63412 A7 safe_commit since 2026-12-04T14:33:58Z
+  landing turn WAIT A2 safe_commit: 60 s; held by pid 47652 A11 safe_commit since 2026-12-04T14:34:42Z
+  landing turn WAIT A2 safe_commit: 90 s; held by pid 63212 A3 safe_commit since 2026-12-04T14:34:54Z
+  landing turn TAKEN after 108 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 4af9dde8e
+  adaptive_apex/governance/id_registry.py  +3 -0  from worktree  touches module::CL_DISPOSITION
+    bytes 253,198 -> 253,428, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_one_register.py  +5 -2  from worktree  touches module::FOLDED_CL_IDS, module::UNFOLDED_CL_BASELINE, module::UNFOLDED_CL_VAULT
+    bytes 388,818 -> 389,356, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 15 module(s), 29.7 s
+COMMITTED 0ffb0d5a45622ecc0b4f8a547045397bd327086a on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to 0ffb0d5a4
+  shared tree adaptive_apex/governance/id_registry.py: MERGED
+  shared tree tests/test_one_register.py: MERGED
