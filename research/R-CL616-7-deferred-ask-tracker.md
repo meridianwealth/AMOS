@@ -182,3 +182,49 @@ a reminder is not enough, and a block on the key (not on the matcher) is the nex
   (`adaptive_apex/alerts/rulings.py`) holds a different object (step 1, O4).
 
 **Four-step: step 3 of 4**
+
+## 5. Step 4: pre-registration
+
+**The gate:** `scripts/mc_rcl616_7_tracker.py`, committed ALONE after this section and before any run, and before
+any build code. It carries a REFERENCE implementation of step 3's rules 1 to 5 (deferral with keys, the queue read
+from rows, the reminder, the three clears, the pass-over) and replays them on the stores. It reads only:
+* the live `data/governance/coordinator_checks.jsonl`, its first 177 rows, refusing other bytes (the sha256 of
+  those 177 lines, prefix a9913363e980515e as A5's gate pins);
+* `research/rcl616_7/labels.json` (the TRUE one-question rows are the replayed blocks, in time order);
+* `research/rcl616_7_tracker/episode_labels.json` (step 1's reading);
+* the coordinator transcripts the record names (his messages and the end_turn replies, in time order).
+It writes nothing; the caller redirects its JSON. The replay is deterministic (no draws), so one run is the run;
+there is no seed to vary, and none is claimed.
+
+**The criteria, all registered here:**
+* **K1, a clear loses nothing.** In each episode whose next ask came in another Claude session (2, step 1), the
+  deferred item is still in the queue, and reminded, at the first message from him in the new session.
+* **K2, the second before the third.** No reminder names a newer item while an older one waits (count 0).
+* **K3, no false clear.** At the reply that jumped the deferred ask in each read-JUMPED episode (Q091, Q100,
+  Q141), the item is not `cleared`.
+* **K4, passed over once, not reminded again.** No item has a `reminded` row after its `passed` row (count 0),
+  and at least one read-JUMPED item whose message from him had no question mark is `passed` (Q100 is one).
+* **K5, an asked item clears.** In each episode read NEXT that the matcher also calls NEXT (Q030, Q088, Q173),
+  the item is `cleared` at that reply.
+* **K6, his question is not a pass-over.** No item is `passed` at a reply whose message from him carries a
+  question mark (count 0).
+* **Plants, each must exit RED with the named criterion failed:**
+  * `--plant-session-state`: the queue keyed by Claude session id (O1). Fails K1.
+  * `--plant-lifo`: the newest item reminded first. Fails K2.
+  * `--plant-loose-match`: the matcher's Jaccard bar at 0.1. Fails K3.
+  * `--plant-no-pass`: no pass-over rule; an item is reminded until cleared. Fails K4.
+* **Healthy:** the clean run exits 0, GREEN.
+
+**Predictions** (before the gate exists): clean GREEN on K1 to K6; each plant RED on its named criterion. Totals
+reported, not judged: deferred items (171 if every TRUE row blocks), reminders, clears by how, passes, items still
+waiting at the end of the replay.
+
+**Reading, registered:**
+* all as predicted: the rules hold on the stores; the provisional build proceeds and its tests carry the same
+  plants against the shipped code;
+* the clean run RED: the recommendation is withdrawn and step 3 is redone;
+* a plant GREEN: the gate cannot reject on that criterion; reported and NOT repaired in place (R3); a repair is a
+  new pre-registration.
+
+**Not tested by this gate, stated:** the key route (`D<n>`) and the reminder's effect on the coordinator, since
+neither existed in the history; both are the build's unit tests and A5's one-week review.
