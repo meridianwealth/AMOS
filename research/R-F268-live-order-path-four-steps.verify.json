@@ -8,8 +8,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Pooling rule appears only in note",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Pooling rule only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "0e34acceb8cba868",
@@ -17,35 +17,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Dead-man claim only in research note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "2470479fa5240e30",
    "claim": "H3 is the shape both RTS 6 (Art 15(6)) and FIA (§1.5, p.9) describe.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Regulatory citations only in research note",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "External RTS 6 and FIA sources",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "24cab17b6e6c66cc",
    "claim": "Reason: H1 freezes the BLOCKED_FOREVER class for good (17,849 harness schedules).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Figure 17,849 only in research note",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
-  },
-  {
-   "key": "49f02612acff85bb",
-   "claim": "R-F23-1's Z2 is overturned, and the recommendation falls to Z3, held for the ruling.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:bf9d4c72",
-   "why": "Commit says Z2 overturned to Z3, ruling pending",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "file": "artifacts/mc_f23_testing_engine.json",
+   "why": "BLOCKED_FOREVER count 17849 recorded",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+  },
+  {
+   "key": "36bab628a2f1ead9",
+   "claim": "The test's own gate is scripts/mc_f268_record_run.py, re-committed alone at b21ed873 after 0bc6bfed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:b21ed873",
+   "why": "Commit re-committed wrapper alone after 0bc6bfed",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "4eb4bd53545540ef",
@@ -53,8 +53,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Reasoning stated only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "50a5924c99b83706",
@@ -62,8 +62,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "No ledger entry for R-CL809-3; note only",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Recommendation only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+  },
+  {
+   "key": "5147a3a95f65ebf5",
+   "claim": "R-F23-1's Z2 is overturned and the recommendation falls to Z3, held for the ruling.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "CZ1 false; Z2 coverage below 0.95",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "5d5a365801ade1f8",
@@ -71,8 +80,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "containment.py exists; claim itself note-only",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Overturn rule only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "66b82f7f85e25f46",
@@ -80,8 +89,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Ledger has R-F23-1 provisional; reasoning only in note",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Recommendation text only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "6a9bda685c6e3910",
@@ -89,8 +98,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Pre-registered criterion appears only in note",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Pre-registered criterion only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "6c8aba9a03e3f007",
@@ -98,8 +107,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Cites external and ledger figures via note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "7b682ca335b5a380",
@@ -107,17 +116,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Proposed design, no code or ledger source found",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+  },
+  {
+   "key": "7e44988f84636083",
+   "claim": "It runs the gate under test, scripts/mc_f268_live_order_path.py, at its pinned blob.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f268_record_run.py",
+   "why": "Runs gate script at pinned blob 4f1e57a1",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "84cd0730578da598",
    "claim": "H2 is the Knight pattern (Q1 ¶27) and leaves the order unattributed (Q2 Art 12(3)).",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Regulatory citations only in research note",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "External regulatory sources, not readable here",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "8b7f446909831239",
@@ -125,17 +143,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "No ledger entry for R-CL809-1; note only",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
-  },
-  {
-   "key": "930c2f5894263b09",
-   "claim": "The run was made through scripts/mc_f268_record_run.py, committed alone at cfc3ae7f after e91d586d.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:cfc3ae7f",
-   "why": "Commit subject states alone, after pre-registration e91d586d",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Recommendation in note; ledger row not found",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "a0232662224613aa",
@@ -143,17 +152,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
-   "key": "b8f12d18c327d4da",
-   "claim": "It runs the gate under test, scripts/mc_f268_live_order_path.py, only at its pinned blob 4f1e57a1.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_f268_record_run.py",
-   "why": "PINNED_BLOB 4f1e57a1 enforced, gate script named",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "key": "ae3d2819b6ace257",
+   "claim": "Run on 2026-12-04, seeds 20261204, 20261205 and 739954: exit 1, VERDICT RED, output byte-identical to §6.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "Seeds match, green false; exit and identity unseen",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "b9c2493de9b4f2a0",
@@ -161,8 +170,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "ba08334231c14344",
@@ -170,8 +179,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Figures appear only in the research note",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Gate p95 values near range but bounds unconfirmed",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "cef8c33e79698b84",
@@ -179,26 +188,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "Design statement only in research note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
-   "key": "da0a737ec18acea9",
-   "claim": "Run on 2026-12-04, seeds 20261204, 20261205 and 739954: exit 1, VERDICT RED, output byte-identical to §6 and §8.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:bf9d4c72",
-   "why": "Commit records RED verdict, byte-identical, three seeds",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "key": "d99b709b836d7e6a",
+   "claim": "E3 sequenced (R-CL809-1) and H3 (R-CL809-3) stand.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Stand decision only in note",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "dce43de38251a3cd",
    "claim": "H4 sells on a suspect picture, against the bot's own rule (live_bot.py:965), and fires about 19.6 times a world on false alarms (451).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "adaptive_apex/runtime/live_bot.py",
-   "why": "Line 965 supports the rule; 19.6 figure is note-only",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 451 records 19.6 false alarms per world",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   },
   {
    "key": "dd5a704f43985a10",
@@ -206,8 +215,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "e388d142-5ad5-42dc-b938-4c4f6fbbb5ab"
+   "why": "E3 design proposal; no stop-order code to check",
+   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
   }
  ],
  "runs": [
@@ -236,6 +245,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 23,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1",
+   "cost_usd": 0.34617850000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
    "as_of": "2026-12-04"
   }
  ]
