@@ -680,7 +680,7 @@ CLUSTERS = (
                   "lifecycle in ERROR and blocks the bot for good (two call "
                   "sites, both `mark_error`), and nothing stops two live "
                   "runners trading one account",
-        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257", "479", "492", "493", "497"),
+        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257", "479", "492", "493", "497", "1085"),
         founded_on=("121", "122"),
         files=("adaptive_apex/run_live_loop.py",),
         tier=2,
@@ -2984,6 +2984,7 @@ CARRIES: dict = {
     "807": ("CR-CACHE-PAIR-WRITE",),          # L06
     "808": ("CR-FORWARD-EXPOSURE",),          # L12 (b), (c)
     "809": ("CR-LIVE-ORDER-PATH",),           # L19 (b)-(e)
+    "1085": ("CR-LIVE-ORDER-PATH",),          # L19 (c) residue: E3/H3 wiring into LiveBot (A11, 2026-12-04; CL-809 folded under 1629)
     "810": ("CR-LIVE-PATH-RESIDUE",),         # L23 (a), (c)-(g)
     "811": ("CR-CROSS-ASSET-PANEL",),         # L27 (c)
     "812": ("CR-CHECK-CAN-ANSWER",),          # L14 (a), (f)
