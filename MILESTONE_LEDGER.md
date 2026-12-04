@@ -119226,3 +119226,58 @@ LEFTOVERS: the eight shadow-skip orders already chained keep the DIAGNOSED cause
 FILES. `adaptive_apex/health/ruled_behaviour.py`, `adaptive_apex/health/shadow_exit.py` (new), `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/receipt_findings.py`, `adaptive_apex/governance/live_stores.py`, `scripts/run_health_checker.py`, `tools/hooks/session_start.py`, `tools/shadow_exit.py` (new), `tests/test_cl1054_shadow_exit.py` (new), `research/R-CL920-ruled-behaviour-plants.md` (section "Build"), all in faf8cb11; `MILESTONE_LEDGER.md` (this addendum).
 
 ---
+
+## Addendum 1606 — F149 / CL-616 role 2: the coordinator Stop hook's report-only week LABELLED at last (EX-COORD-STOP-REPORT, ruled c86eda07, DUE since 2026-11-20) and put to Hussain as R-CL616-7 (four steps READY: switch both entries to block, with a one-week review); found on the way and FIXED, CL-1062: the one-question counter read the turn's own STATE declaration as a second ask (session A5, worktree wt-A5, 2026-12-04)
+
+**The hand.** F149-AGENT-ROLE-REGISTRY (CL-616, CL-690, CL-763), dispatched from batch B-2026-12-04 (Hussain, 2026-12-04: *"thats okay create a new batch with those 8"*). CL-690 and CL-763 are FIXED (addendum 1358). CL-616 is open on R-CL616-4, R-CL616-5 and R-CL616-6 (addenda 1442 and 1495), none ruled, read 2026-12-04, and on one owed act: the report-only week's exit. The dated note under addendum 1182 (c86eda07) ruled *"a"* to *"report-only for one week, then blocking if the week's rate holds?"*, with the exit *"After seven days the week's flags are labelled and the switch to blocking is presented to him with the measured rate"*. Nobody did either: `experiment_exits` read it DUE from 2026-11-20, and the coordinator told him on 2026-12-02 that the switch *"never did"* come to him. This addendum does both.
+
+**The labels.** `data/governance/coordinator_checks.jsonl` (live tree, first 177 rows, sha256 a9913363e980515e; the store as of today, 178 rows, is evidence@3fa5e2fde7f8:data/governance/coordinator_checks.jsonl) was labelled by two blind general-purpose readers. The rows were shuffled with seed 20261204; the readers saw no dates and were not told about the detector. They agreed on 164 of 177 rows, Cohen's kappa 0.84, and A5 adjudicated the 13 disagreements. A third blind reader labelled 60 seeded unflagged week ends that carry a `?`. Labels and scripts are under `research/rcl616_7/`.
+
+**CL-1062 (K05, two owners disagree), logged through the door (vault dc3e879c, door lines b8396ea6) and FIXED at bea114e9.**
+- **The fault.** The turn-state hook (F250 / CL-926, wired 66d48b6d on 2026-11-20) has every turn end on `STATE: WAITING-HUSSAIN <the ask>`. `coordinator_checks.asks` counted that line as a second decision ask.
+- **What the record shows.** After 2026-11-20, all 67 one-question flags carry the line, and only 26 are true. In the ruled week it was 83 of 101.
+- **The fix.** `coordinator_checks.strip` now removes every line the declaration's own owner reads (`session_state._LINE`) before the decision end is cut. The Stop block, its report row and the bare-yes grounding note are fixed together.
+- **Replayed.** The week is unmoved: 110 transcript flags before and after. After the week, HEAD flags 72 and the fix flags 39. Of the 7 flags the fix adds, 6 are real multi-ask endings that the line had pushed out of the two-paragraph end, read by A5 alone. The labelled flags read 29 true of 33.
+- **What it does that the check does not require.** It recovers the displaced asks, fixes the bare-yes note by the same path, and keys on the owner's line, so a change to the declaration grammar cannot reopen it silently.
+- **Research.** `research/R-CL1062-state-line-ask.md`, with Route, Differential, Gap, Classification, Pre-mortem, Research, Reconciliation, Measured and Break test.
+
+**R-CL616-7, four steps.** Note `research/R-CL616-7-stop-hook-exit-four-steps.md`: step 1 65d27fd6, step 2 c955a68a, step 3 7992052b, pre-registration cb779174, gate `scripts/mc_rcl616_7_stop_switch.py` 0b228558 (committed alone), results 27af637c, verify record 568deb8a. `tools/ask_readiness.py` reads READY.
+- **Step 1, the week's measured rate.**
+  - Precision 83 of 101: 0.82, Wilson lower bound 0.736. The pilot read 63 of 70, 0.90; the two are not distinguishable at this N (z 1.42, p 0.155).
+  - Flags ran at 14.4 a day, so false blocks would run at 2.6 a day, against the pilot's 0.4.
+  - Misses: 12 of 60 sampled unflagged ends carry two asks.
+  - No ambiguous-yes incident is recorded after the ruling (ledger searched from line 99790).
+- **Step 2, sources.**
+  - The Claude Code hooks reference, read in full: a block makes the MODEL continue, and nobody overrides it.
+  - Powers et al. 2018 (A, abstract depth), the source that argues the other way: hard stops beat soft ones in 3 of 4 trials, with workarounds as the risk.
+  - van der Sijs et al. 2006 (A, abstract depth): low specificity is what gets alerts overridden.
+  - No source gives a false-alarm cut-off.
+- **Step 3, the reading of "the week's rate holds".** It is read on CL-616's own ruled bar, used by analogy: Wilson 95% lower bound >= 0.60 (ledger line 97059). The week reads 0.736 and the fixed counter after it 0.727. **Recommended D:** both `coordinator_stop.py` settings entries go to `--mode block`.
+  - It is his typed act, and needs no code.
+  - A one-week review follows. It relabels the blocks, and reverts if their lower bound is under 0.60 or if a re-sampled miss rate is over 0.318 (the workaround measure).
+  - The review window is declared in `experiment_exits` when the review lands.
+  - The cost is about 8M mostly cached tokens a day at the week's rate, about 3 blocks a day at the later rate.
+  - **Fallback C:** the bare-yes note only.
+- **Step 4, the gate.** Clean runs are GREEN at seeds 20261204 and 20261205. The week reads 0.736 and after the week 0.751. No double block. Bootstrap p5 0.752 and 0.762.
+  - Plants: prefix-counter RED on K1 (after the week 26 of 67, lower bound 0.280); double-block RED on K2; flip-labels RED on K1 and K3. All as predicted.
+  - One deviation, recorded and not repaired: the gate's minute-keyed lookup counted 5 of the 7 new flags. No verdict turns on it; the worst case, 28 of 33, has a lower bound of 0.691.
+- **V1.** 40 claims in 2 runs, USD 0.59. None held WRONG or STALE; 26 rest on the note (LEAD) and 12 no source settles, both listed in the ask.
+
+**Tests.**
+- `tests/test_cl1062_state_line_ask.py` (new): 8 collected. On HEAD 1eb1feb7, 5 RED plants failed and 3 twins passed. After the fix, 8 passed.
+- Focused (`tools/suite_time.py focused --run`, test-select-4): 21 collected, 21 passed.
+- Adjacent (every test naming `coordinator_checks`, `coordinator_stop` or `session_state`): 361 collected, 361 passed on HEAD bytes; 369 collected, 369 passed after.
+- No existing test file edited. CL-1062 is a door row, not a `fix_loop` queue row (`fix_loop take` refuses it), so `fix_loop prove` was not run.
+
+**Learn (step 23).** The exit lapsed for 14 days because a report-only week has no reader of its own; R-CL989-2's exit register (addendum 1526) now raises it, and it was raised there from that day without an owner picking it up. A ruled hook (CL-926) changed the input of an earlier ruled hook (CL-616 role 2), and neither had a test of the other. The plant `test_red_plant_one_ask_and_its_state_line_is_one_ask` is that test now.
+
+RULINGS: none taken. ASKED through amos-assistant: **R-CL616-7** (switch both coordinator Stop hook entries to block with the one-week review, recommendation D; fallback C). Still asked: R-CL616-4, R-CL616-5, R-CL616-6 (addenda 1442, 1495). CL-1062 needs no ruling.
+
+LEFTOVERS: switching the coordinator_stop.py settings entries to --mode block is Hussain's typed act on R-CL616-7 — `RULING CL-616`
+LEFTOVERS: the one-week review after his act (relabel the blocks, re-sample the misses, declare the window in experiment_exits) is owed by F149's holder — `RULING CL-616`
+LEFTOVERS: the counter cannot see a decision asked without a question mark, about 12 in 60 unflagged ends — `LIMIT — regex extraction`
+LEFTOVERS: the gate's transcript lookup keys turn ends by minute and missed 2 of 7 new flags — `LIMIT — gate-only, no verdict turns on it`
+
+FILES. `adaptive_apex/governance/coordinator_checks.py`, `tests/test_cl1062_state_line_ask.py` (new), `research/R-CL1062-state-line-ask.md` (new), `research/R-CL616-7-stop-hook-exit-four-steps.md` (new) and its `.verify.json`, `research/rcl616_7/` (labels, scripts, gate runs), `scripts/mc_rcl616_7_stop_switch.py` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1062 door lines), `adaptive_apex/governance/fold_notes/F149-AGENT-ROLE-REGISTRY.json`, `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (CL-1062 row and its Status cell; CL-616 Status cell).
+
+---
