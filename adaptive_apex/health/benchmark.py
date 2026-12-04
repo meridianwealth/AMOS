@@ -2887,6 +2887,11 @@ FAULT_CLASS: Dict[str, str] = {
     # account_sync.DISAGREE holds CASH_MISMATCH against its docstring (cash
     # would gate)
     "CL-1075": "K05",
+    # a tool landed without the console guard its pin requires
+    "CL-1064": "K10",
+    # a record field promised by its writer's docstring is never passed by the
+    # only caller
+    "CL-1070": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

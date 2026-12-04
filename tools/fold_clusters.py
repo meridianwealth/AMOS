@@ -249,7 +249,7 @@ CLUSTERS = (
                   "mechanism proposer exists so a UU lead has no path to a "
                   "stated mechanism; and a screen's trial id is keyed on the "
                   "SHAPE so 10 of 16 effects inherit another rule's verdict",
-        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269", "22", "76", "975"),
+        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269", "22", "76", "975", "1064"),
         founded_on=("21", "34", "77", "113"),
         files=("adaptive_apex/research/edge_screen.py",
                "adaptive_apex/research/screen_core.py"),
@@ -2166,7 +2166,7 @@ CLUSTERS = (
     Cluster(
         key="F199-PIT-REPLAY-PROOFS",
         mechanism="`research/pit_replay.py` `replay_judged` and its one caller in `scripts/loop_background.py`: the replay through the paper engine is wired record-only (CL-721) but proves nothing it claims: `timing_skill` (the per-replay permutation) has no production caller so every row carries timing None, `candidate_basis` is a literal the caller declares, `admissibility` never receives the family-fix date or map version, and the universe half (`prospecting/departures.py`) has no caller, so a replay trades survivors only",
-        rows=("57", "58", "59", "851", "905", "906", "969", "972"),
+        rows=("57", "58", "59", "851", "905", "906", "969", "972", "1070"),
         founded_on=("57",),
         files=("adaptive_apex/research/pit_replay.py", "scripts/loop_background.py", "adaptive_apex/prospecting/departures.py"),
         tier=1,
