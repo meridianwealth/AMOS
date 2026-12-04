@@ -345,7 +345,7 @@ were never kept. A scratchpad harness that mirrors the test and keeps stdout ran
   with `faulthandler` `exit=True`. If it fires here, the nightly child and the estate copy are left behind
   (nothing in the test's `finally` runs).
 
-### What this return changes for step 3
+### What this return leaves for the next step
 
 1. O1 (keep 1,105 s) is refuted on post-fix data: 2 timeouts in 82 runs, and the nightly alone at 931 s
    today, 84% of the bound, while its steps keep being added (113 s since the fix).
@@ -359,3 +359,91 @@ were never kept. A scratchpad harness that mirrors the test and keeps stdout ran
 no longer holds it under load. They disagree with step 1 on the copy time (205-217 s measured against
 90 s assumed), and step 1 is corrected here. The code reading (release_gates' measured three-day hang)
 adds what neither store shows: the bound as built may not end a hang.
+
+## 5. Step 3 — the options refined from steps 1 and 2 and section 4, and the recommendation
+
+*(2026-12-04, at step 3:)* **Four-step: step 3 of 4**
+
+### Where each option stands after section 4
+
+- **O1, keep 1,105 s: REFUTED** on post-fix data (section 4, item 1).
+- **O3 and O6, a bound fitted to the series: REFUTED as a source of the figure** (section 3: lag-1 0.665,
+  a quiet-day fit failing 22 of 48 the next day; O6 ratchets with every slow run). Kept as checks only.
+- **O4, cut the nightly until 3x fits: INFEASIBLE** (368 s needed, 931 s measured).
+- **O2, 3x one measured run:** 3 × 930.7 s = 2,792 s today. It still draws one run from a 2x spread
+  (section 1), it has to be re-measured as the nightly grows, and each re-measure widens it. It is a
+  SPEED claim the test cannot keep: the nightly has gained 113 s of steps in two weeks.
+- **O5, a hang guard set from purpose, with the run time tracked apart:** strengthened by section 4. The
+  speed claim has an owner being drafted (F275-NIGHTLY-STEP-BUDGET, on the nightly's own stamps). But
+  section 4 found two defects O5 must answer, or it is no guard at all:
+  - (a) the pipe hazard: `subprocess.run(timeout=)` waits on a pipe a surviving child holds;
+  - (b) the deadline hazard: if the per-test deadline fires first, nothing cleans the copy or the child.
+
+### Refinement: O5', the guard ends what it guards and says where it was
+
+O5 refined, and the only new option this step adds. It was broken alone in section 4's terms before
+being written here:
+1. **The figure is read, not written.** The nightly's bound is the time left under the per-test deadline,
+   less a cleanup allowance:
+   `bound = test_deadline.deadline_s() − (seconds this test has already used) − CLEANUP_S`.
+   - `deadline_s()` is the plugin's own reading (3,600 s, or `AMOS_TEST_DEADLINE_S`), imported, never
+     copied, so the guard moves with the deadline.
+   - With today's 205 s of copy and clone, the bound is about 3,600 − 205 − CLEANUP_S.
+   - `CLEANUP_S` is the ONE new number: the time to kill the tree, read the output and remove the copy.
+     It is **derived from data in step 4**, as 2x the measured worst of those three acts. Chosen a priori
+     for the factor of 2, from Berndt's cap (section 2), which is the only multiplier on a maximum the
+     sources support. If the measured cleanup cannot fit (bound under 1,200 s, about 1.3x today's nightly),
+     O5' is dropped, not tuned.
+2. **The guard ends the whole tree.** Run the nightly as `release_gates._default_runner` does: output to a
+   FILE, never a pipe, in a new process group, `p.wait(timeout=bound)`, then `release_gates.kill_tree`
+   (imported, not copied; checklist item 7).
+3. **A red names where the hours went.** On a timeout or a non-zero exit, the assertion message carries
+   `nightly_phases`'s reading of the nightly's own stamps: the step open at the cut (a floor) and the
+   longest finished steps. A red of this test then says which step grew, without anyone re-running it.
+   That is what the 203 s red lacked.
+
+**What it does that the check does not require (R3):** it ends the nightly's whole process tree and the
+copy on every path; it moves with the per-test deadline instead of being re-measured; it names the step on
+a red. The test's assertions are unchanged.
+
+**What it gives up, stated:** this test no longer says "the nightly got slow" below about 3,000 s. That
+claim moves to F275's per-step budget on the live nightly's stamps, which run the same step code every
+night. Until F275 is built, a slowing nightly is visible in the live nightly's receipt
+(`nightly_phases.report_line`, the step that grew most against the previous night), and alarms nowhere.
+That is a LIMIT carried to the addendum, not hidden.
+
+### Settled rulings it touches (checklist item 6)
+
+- **Addendum 984's 3x rule.** Step 2 read its text: it governs `release_gates.GATE_BUDGETS_S`, not this
+  test. O5' sets no speed budget, so it neither applies nor re-opens 984. The figure 1,105 s carried
+  984's form ("3x a solo run"); O5' retires that form here, and says so in the test's own dated note.
+- **CL-597 (addendum 1255)** set the 1,105 s literal. O5' replaces it; CL-597's reason (a close timing out
+  on unchanged code) is the reason for the change.
+- **R-CL720 / F140, the per-test deadline:** read, not changed.
+
+### The recommendation: O5'. Reasons, from the steps
+
+1. It is the only option that survives section 4. O1 and O4 are refuted, O3 and O6 are refuted as
+   sources, and O2 makes a speed claim that grows out of date as steps are added.
+2. Its one new number is a cleanup allowance, measured in step 4. It is not a guess at the nightly's
+   speed.
+3. It closes the hang the bound exists for: the pipe-holding child that hung a gate for three days
+   (release_gates, 2026-10-20), and the orphaned copy if the per-test deadline fires.
+4. It duplicates nothing: the kill, the deadline and the stamp reader are imported. And it builds
+   nothing that F275 owns.
+
+### The pre-registration's form, fixed here before step 4 runs anything
+
+Step 4 commits its pre-registration before any gate script or test. It must contain at least:
+- **P-hang (RED plant):** a stand-in nightly that leaves a child holding stdout and sleeps.
+  - Under the shape as built (`subprocess.run`, `capture_output`, `timeout`), the call does NOT return by
+    `timeout + 60 s`. This is the hazard, expected RED.
+  - Under O5', the guard returns by `bound + 60 s`, and no process of the tree survives.
+- **P-slow (RED plant):** a stand-in that stamps three steps and sleeps in the third. The red message names
+  the third step as open, with its floor.
+- **Twin (GREEN):** a stand-in that exits 0 at once. Clean, no kill.
+- **CLEANUP_S measured:** kill, read and removal of a real estate copy, timed on this tree. The figure is
+  2x the worst of N ≥ 3 runs, and N is stated in the pre-registration.
+- **Replay on the 82 post-fix rows:** with each row's nightly estimate taken as whole − 205 s, the count
+  that would have hit O5's bound. Expected 0. It is reported whatever it is.
+- **Not reached by step 4:** the real nightly hanging. No hang has been observed; the plants stand in.
