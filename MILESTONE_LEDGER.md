@@ -119768,3 +119768,22 @@ LEFTOVERS: the one-week review after his switch, which reads coordinator_deferre
 LEFTOVERS: K3 and K5 untested on the stores and pinned on synthetic turns only — `LIMIT — measured, gate v3 91fdac67`
 
 FILES. `adaptive_apex/governance/coordinator_checks.py`, `tools/hooks/coordinator_stop.py`, `tests/test_cl616_deferred_ask_tracker.py` (new), all 9cfb1f04; `research/R-CL616-7-deferred-ask-tracker.md` (new) and `research/rcl616_7_tracker/` (new); `scripts/mc_rcl616_7_tracker.py`, `scripts/mc_rcl616_7_tracker_v2.py`, `scripts/mc_rcl616_7_tracker_v3.py` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1621 — F217 / CL-1063 BUILT: the loop's annualisation counts a sub-day series' OWN bars a year (AMD.US 1h 1,975, not 8,760); and F217 / CL-1065 RESEARCHED: two pre-registered held-out wear readings, both NOT ADOPTED, nothing built (session A10, worktree wt-A10, 2026-12-04)
+
+**CL-1063 BUILT at 07a53f4a.** `scripts/loop_background.py` gains `series_bars_per_year(series, interval)`: the median bar count over the series' full calendar years, capped at the 24/7 `BARS_PER_YEAR` entry, which stays as the cap and as the 1d convention. A series with no full calendar year reads the table. `run_cell_pipeline` now hands that figure to the judge (`bars_per_year`, read by `holdout_discipline.mintrl_at_target` for R-CL774-1 (d)'s retry block) and to the trips-a-year cap, in place of `BARS_PER_YEAR[hunt_iv]`. The pattern is `session_floor_bars`' (CL-16). Measured on the live cache: AMD.US 1h 1,975, EURUSD 1h 6,188, BTC-USD 1h 8,760 (the table gave 8,760 for all three); no crypto figure moves. Rows already stored keep the bars_per_year they recorded. Research note `research/R-CL1063-bars-per-year.md`. Tests: `tests/test_cl1063_bars_per_year.py` HEAD 8 collected 8 failed, build 8 passed; focused (19 test files naming bars per year) before 322 collected 314 passed 8 failed, after 322 collected 322 passed. fix_blast not run (CL-1068, Hussain 2026-12-04: no hand-off waits on it).
+
+**CL-1065 RESEARCHED, four steps READY** in `research/R-CL1065-holdout-wear-four-steps.md`: step 1 4cde567a, step 2 c10a9153, step 3 9c1cc300, pre-registration e098dabb, gate `scripts/mc_cl1065_holdout_wear.py` alone 4d5aba11, results 5f24bc1b; run 2 pre-registration 2ec8c6d7, gate `scripts/mc_cl1065_period_null.py` alone 60a789c6, results 5706cf95; records 92ce6f05, 12237b1e, d326ec85.
+- Stores: 7,108 judged rows over 1,448 held-out periods (median 4 uses, max 64). The judged final pass rate is 0.80%, against 1.04% on honest NULL plants (57 passes against ~74 expected), a description only (run 1).
+- Step 1's 1st-use rate of 2.28% was my own sort-tie artefact; it is 5.5%, with no consistent rise by order of use within version, month or family (step 3.1).
+- Literature (Dwork et al. 2015): reuse overfits only with adaptive read-back. The spawner order and the pilot thresholds are non-adaptive. CL-774's retry is a bounded read-back onto an overlapping later period.
+- Run 1: a binomial count at a per-use rate cries wolf, flagging fresh reuse in up to 13.5% of draws, because uses of one period are correlated. Run 2: a null drawn on the period's own bars is calibrated (fresh flagged 0–3%), but catches only 49–88% of adaptively worn periods against 90% required.
+- Both NOT ADOPTED, by their pre-registered rules. Nothing is built.
+
+RULINGS: R-d (is ARCH-06 §46.9's single 25% most-recent cut right?) is a §51 question, queued by amos-assistant to Hussain with the CL-1065 note as evidence. The recommendation is to keep the cut unchanged: no source measures a fraction; revisit when a per-period reading passes its gate. CL-1063 needed no ruling (eng).
+
+FILES. scripts/loop_background.py, tests/test_cl1063_bars_per_year.py, research/R-CL1063-bars-per-year.md (07a53f4a); research/R-CL1065-holdout-wear-four-steps.md with its .refetch.json and .verify.json, research/R-CL1065-gate/, scripts/mc_cl1065_holdout_wear.py, scripts/mc_cl1065_period_null.py; this addendum.
+
+LEFTOVERS: CL-1065 has no calibrated per-period wear reading with the power the pre-registration asked: run 2's null is recorded for a successor, a fresh pre-registration in its own note — `CL-1065`
+LEFTOVERS: R-d, the §46.9 cut, is with Hussain as a §51 question, never taken in a build — `LIMIT — §51, Hussain's`
+LEFTOVERS: the read-back audit of testing/reentry.py and family_fade_report onto the same held-out period is not finished (step 3.3) — `CL-1065`
