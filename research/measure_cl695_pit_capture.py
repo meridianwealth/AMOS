@@ -131,7 +131,7 @@ def hm_gamma(p, r):
     return float(beta[2]), (float(beta[2] / se) if se else None)
 
 
-def measure(row, bar_size, *, lag, shifts, seed, span="window"):
+def measure(row, bar_size, *, lag, shifts, seed, span="window", paths=None):
     sym, iv = bar_size.rsplit(" ", 1)
     base = {"strategy_id": row["strategy_id"], "family": row["family"], "instrument": sym,
             "interval": iv, "admissibility": (row.get("admissibility") or {}).get("state"),
@@ -152,7 +152,7 @@ def measure(row, bar_size, *, lag, shifts, seed, span="window"):
         return dict(base, state="POSITIONS-FAILED", why=f"{type(exc).__name__}: {str(exc)[:160]}")
     closes = [float(b[1]) for b in series]
     ws = str(row["window_start"])
-    P, R = [], []
+    P, R, T = [], [], []
     for k in range(len(pos)):
         i = rs.WARMUP + k
         j = i + lag
@@ -165,6 +165,7 @@ def measure(row, bar_size, *, lag, shifts, seed, span="window"):
             continue
         P.append(float(pos[k]))
         R.append(closes[j] / closes[j - 1] - 1.0)
+        T.append(str(series[j][0]))
     if len(P) < 30:
         return dict(base, state="SHORT", n=len(P))
     U, D = capture(P, R)
@@ -174,6 +175,8 @@ def measure(row, bar_size, *, lag, shifts, seed, span="window"):
     rng = np.random.default_rng([seed, zlib.crc32(row["strategy_id"].encode())])
     null = shift_null(P, R, shifts, rng)
     g, gt = hm_gamma(P, R)
+    if paths is not None:
+        paths[row["strategy_id"]] = {"dates": T, "p": P, "r": R}
     return dict(base, state="MEASURED", n=len(P), exposure=float(np.mean(P)),
                 pos_min=float(min(P)), pos_max=float(max(P)), U=U, D=D, S=S,
                 flips=int(sum(1 for a, b in zip(P, P[1:]) if a != b)),
@@ -190,6 +193,9 @@ def main(argv=None):
     ap.add_argument("--lag", type=int, default=2)
     ap.add_argument("--shifts", type=int, default=999)
     ap.add_argument("--seed", type=int, default=695)
+    ap.add_argument("--paths", default=None,
+                    help="also write each measured rule's dated (p, r) path as one JSON object, "
+                         "for the joint calendar-time null")
     ap.add_argument("--span", choices=("window", "dev"), default="window",
                     help="window: the held-out replay window (the statistic); dev: the development "
                          "span before it, IN-SAMPLE, measured only to show the selection break")
@@ -200,16 +206,19 @@ def main(argv=None):
         setattr(md, name, _no_fetch)
     replays = _rows(root / "data" / "trials" / "pit_replays.jsonl")
     sizes = bar_sizes(root / "data" / "trials" / "kc4_pool.jsonl", {r["strategy_id"] for r in replays})
-    out = []
+    out, paths = [], ({} if a.paths else None)
     for row in replays:
         bs = sizes.get(row["strategy_id"])
         if not bs:
             out.append({"strategy_id": row["strategy_id"], "state": "NO-BAR-SIZE"})
             continue
-        out.append(measure(row, bs, lag=a.lag, shifts=a.shifts, seed=a.seed, span=a.span))
+        out.append(measure(row, bs, lag=a.lag, shifts=a.shifts, seed=a.seed, span=a.span,
+                           paths=paths))
         print(out[-1]["strategy_id"], out[-1]["state"], out[-1].get("S"), flush=True)
     from adaptive_apex.governance.gate_report import write_record
     write_record("".join(json.dumps(o, sort_keys=True) + "\n" for o in out), a.out)
+    if a.paths:
+        write_record(json.dumps(paths, sort_keys=True), a.paths)
 
 
 if __name__ == "__main__":

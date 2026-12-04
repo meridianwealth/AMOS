@@ -208,3 +208,32 @@ The correlation of +0.24 between a rule's development S and its window S is the 
 5. **A convexity plant** stands in for the unread dissent (2.9).
 
 **Agreement (so far):** the code (`pit_replay` records admissibility; no up-share and down-share measure exists), the vault (R-CL695-1 asks for held-out, multiple-tested and pooled) and the research (2.4, 2.8: out of sample is the test; 2.2, 2.6: a joint, dependence-keeping null) agree on the shape of the test. They disagree on one thing: the research's pooled methods assume a common sample span, and ours is ragged. Step 3 has to say how the joint null handles windows that do not overlap.
+
+## 3. Step 1, returned to: the options step 2 added, each broken alone on the stores
+
+**Four-step: step 1 of 4** (returned to, for the options step 2 added)
+
+Step 2 added two options:
+
+- **O8, the pooled mean S against a JOINT calendar-time null.** One calendar offset D, in days, is drawn per replicate and applied to EVERY rule's position path. Each path is shifted by D within its own window and wrapped there. Rules on the same instrument and dates therefore shift together, keeping their cross-correlation, and each path keeps its own autocorrelation (2.2, 2.6).
+- **O9, per-rule p-values read off the same joint replicates,** with one-sided BH, BY and a Romano-Wolf max-z stepdown (2.5, 2.6).
+
+**How they were measured** (on this tree's live stores, 2026-12-04, derived from data):
+
+- `research/measure_cl695_pit_capture.py --paths` dumps each measured rule's dated (p, r) window path. Its run reproduced the door run's S on 244 of 244.
+- The joint null was computed by a scratch script, 999 replicates, D uniform on 0.05-0.95 of 3,650 days.
+- Its logic moves into the step 4 gate, which is the one that will be pinned.
+
+| Set | rules (instruments) | mean S | joint pooled p, seed 695 / seed 20261204 | independent-shift pooled p | joint null sd / independent sd | per rule: p < 0.05, BH, BY, Romano-Wolf |
+|---|---|---|---|---|---|---|
+| ADMISSIBLE | 115 (86) | +0.00655 | 0.049 / 0.059 | 0.030 / 0.031 | 1.26 / 1.31 | 10, 0, 0, 0 / 9, 0, 0, 0 |
+| WINDOW-CONTAMINATED | 112 (92) | +0.01316 | 0.005 (seed 695) | 0.002 | 1.63 | 11, 0, 0, 0 |
+
+**Breaks, each measured:**
+
+- **O8a. The dependence is real, and the independent null understates it.** Holding the joint null fixed, the null sd of the pooled mean is 1.26-1.31x the independent one (1.63x on contaminated). Every rule pair's windows overlap in calendar time: 1.000 of pairs, because the windows all end at their replay date, 2026-11-18 to 2026-12-04. Step 1's O2 t of 2.02 is therefore too large, and the joint p of about 0.05 is the honest one. **O8 survives this break. It is the reason O8 exists.**
+- **O8b. The answer is ON the line, so Monte Carlo error decides it at 999 replicates.** p = 0.049 on one seed and 0.059 on another. The binomial sd at p 0.05 with 999 replicates is about 0.007. **Fix:** the scored run uses 9,999 replicates, two pre-declared seeds, and a pre-declared reading of a split (both seeds must agree).
+- **O8c. Unequal windows wrap at different points.** A common D wrapped modulo each window's own span is a near-identity shift (under 2% of the window) for 3.7% of (offset, rule) pairs (measured over 5,000 offsets on the 115 spans). A near-identity shift returns the observed S, so the null's right tail is pushed up: conservative, by an amount the step 4 plant must size.
+- **O8d. REUSED HOLDOUT: this look is now taken.** The pooled p on these 115 rules has been read here, so a step 4 "scored run" on the same 115 is not a fresh test, whatever it pre-registers. It can only re-read this figure with more replicates. **Fix:** the 115 are frozen as the look already taken (ledger rows with replay_on up to 2026-12-04). The confirmatory test is the ADMISSIBLE replays the creation judge appends AFTER this note's pre-registration commit, and nobody can have seen those. The store grows by about 11 a day (244 rows in 17 days, 2026-11-18 to 2026-12-04; 130 of 244 ADMISSIBLE).
+- **O8e. Power is unknown.** A null at 115 rules is "not detected at power P" (2.3). Step 4 owes P at the observed effect (+0.0065 at exposure 0.28) and at multiples of it.
+- **O9. Power, per rule.** 0 of 115 survive BH, BY or Romano-Wolf on either seed. The smallest joint p is 0.002-0.003, which BH at m = 115 needs to be 0.05/115 = 0.00043 to pass. No rule's timing is distinguishable from an exposure cut. The finding is identical to O1's: the joint null changes the pooled answer, not the per-rule one.
