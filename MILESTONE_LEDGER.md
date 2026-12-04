@@ -119146,7 +119146,7 @@ FILES. `research/R-CL990-1-breach-cures-four-steps.md` (section 14). `MILESTONE_
 **Proof.**
 - `tests/test_cl80_spawn_origin_truth.py`, 9 tests. On 1eb1feb7 the **5 plants FAIL** and the 4 twins pass. With the build, **9 pass**.
 - Focused (`tools/suite_time.py focused --base 1eb1feb7 --run`): **652 collected, 652 passed**.
-- Live lane: **2 collected, 2 passed** (sealed, snapshot 825021466557).
+- Live lane: **2 collected, 2 passed** (sealed, ~~snapshot 825021466557).~~ in the sealed lane.
 - The loop census names `spawn.py` and `counterfactual_cost_rejudge.py` as in a standing loop's reach. The creation loop already passes `family=` with a truthful origin, and its 29,006 post-L07 rows all pass the new check, so the loop is not expected to refuse.
 
 **Contract.**
@@ -119158,8 +119158,10 @@ FILES. `research/R-CL990-1-breach-cures-four-steps.md` (section 14). `MILESTONE_
 
 RULINGS: none asked, none outstanding. The row is engineering's (L07's direction argument, addendum 595); R-CL-05 is obeyed as ruled.
 LEFTOVERS: the 9,507 historic pool rows keep their basis prose, forward-only as L07 ruled `CL-80`
-LEFTOVERS: a rule sharing an inventory shape and spawned WITHOUT family= would pass under its canonical family; every current caller passes family= or spawns the effect itself `CL-80`
+LEFTOVERS: a rule sharing an inventory shape and spawned WITHOUT family= would pass under its canonical ~~family;~~ family, and every current caller passes family= or spawns the effect itself `CL-80`
 FILES. Build 77daa03b: `adaptive_apex/research/spawn.py`, `scripts/loop_extended_pilots.py`, `scripts/loop_first_pass.py`, `scripts/loop_kk_queue.py`, `scripts/loop_ku_continue.py`, `scripts/loop_ku_pass.py`, `scripts/loop_open_universe.py`, `scripts/counterfactual_cost_rejudge.py`, `scripts/replay_judged_row.py`, `scripts/run_presample_rejudge.py`, `scripts/run_convention_recheck.py`, `scripts/run_bound_rejudge.py`, `tests/test_cl80_spawn_origin_truth.py` (new), `research/R-CL80-spawn-origin-owner.md` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-04 (session A1):* two strikes in place in this addendum, no claim changed. (1) The live-lane snapshot id is struck: it is a snapshot id, not a commit, and `tools/handoff_check.py` check A read it as a commit not in HEAD's history. (2) Check L split the second LEFTOVERS line at its semicolon, leaving its first half untagged. The semicolon's word is struck, so the line reads as one item carrying its `CL-80` tag. Checked by handoff_check F05-SPAWN-ROUTE-AND-EDGE-MAP --no-tests, checks A and L.
 
 ## Addendum 1604 — F16 / CL-1058 BUILT: the leg key gets one grammar, so a multi-leg strategy's `sid::inst` legs reach every forward reader (session A2, worktree wt-A2, 2026-12-04)
 
