@@ -713,3 +713,49 @@ pages were fetched and their markup stripped. Grades follow addendum 411.
 * **No source addresses venue-held against client-side execution**, or the cancel-confirm-sell
   race. Both legs searched. That stays our own measurement (§6.1) plus Kraken's own pages
   (K1-K9).
+
+## 13. Step 3, restated for R-CL809-1 after the second leg (§12)
+
+**Refinements the second leg raises, each broken before it is taken:**
+
+* **R1: keep a sell stop out of the zone just below a round number (O2).** Breaks:
+  (i) it moves the stop off the strategy's own rule level, which is the rule E3 rests on, and
+  which A1 finds is the strongest form (a fixed level); (ii) materiality: O1's measured effect of
+  crossing a round number is about 1 bp at 15 minutes (*"0.0130 percent"*, dollar-yen), against
+  E3's p95 overshoot of 25-31 bps (§6.1). It would add a rule to buy roughly 1 bp, on FX evidence
+  that has not been shown to transfer. **Not taken.** It is recorded as a candidate to measure
+  once live stops exist.
+* **R2: a stop-LIMIT instead of a stop-market (bounds the K10 tail).** Breaks: (i) a limit that
+  does not fill in a real decline leaves an unprotected spot position, which is the exact E0 gap
+  E3 closes, with no bound on the loss; (ii) A1, the one A-grade full-text study that models
+  flash crashes explicitly, finds the stop still helps with gap-through execution; (iii) K10's
+  60% fills reverted within about 20 minutes, which is a loss for a stop-market but nothing a
+  stop-limit can tell apart from a real move at trigger time. **Not taken.** The K10 tail stays
+  a kept break, now A-graded.
+* **R3: a venue-side cascade guard, CME Stop Logic style (K10 note 1).** Kraken's own pages
+  (K1-K9) name none, and building one is the venue's act, not ours. **Not available.**
+
+**The recommendation is UNCHANGED: R-CL809-1 — E3 sequenced** (§3.2, as written). A venue-held
+stop-market at the strategy's own stop level, booked before it is sent. Exit runs cancel,
+confirm, sell. No stop rule, no live entry. The dead-man switch is never armed over a stop.
+
+**Reason, with the second leg's evidence added:**
+* A stop at a fixed level helps in risk-adjusted terms even through gaps and flash crashes (A1,
+  A-grade, full text).
+* The stop-market's cost is a tail, not the median. Stop cascades are real (O1, A) and average
+  basis points over hours, while the worst cases fill 60% or more away (K10, A, quoting the
+  CFTC-SEC record) and into buyer shortages (D1', A).
+* No A-grade source compares a venue-held stop with a client-side one. That leg stays our own
+  measurement: §6.1, an hourly client stop p95 247-352 bps against E3's 25-31.
+
+**Kept breaks, restated:**
+* The cascade tail (K10, N1, D1'), now A-graded.
+* Maintenance mode (K9).
+* Whether the dead-man spares a trigger order (K1), which stays an experiment.
+* Kaminski & Lo 2014's random-walk result, which is still unread in full text. If a strategy's
+  returns have no serial correlation, any stop lowers expected return. That bears on whether a
+  strategy should HAVE a stop rule, not on how a rule it has is executed.
+
+**Step 4 is NOT re-run:** the recommendation did not change, as the send-back allows. The
+results of record stay §11 (pre-registration 0bc6bfed). The planner stays PROVISIONAL and
+unwired (`adaptive_apex/runtime/exit_plan.py`, `ENABLED_ON_LIVE_BOT` False).
