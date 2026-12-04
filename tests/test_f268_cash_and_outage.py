@@ -260,3 +260,30 @@ def test_both_running_entry_points_wire_the_neutral_probe():
     for name in ("run_live_bot.py", "run_live_loop.py"):
         assert "neutral_probe=venue_guard.tcp_neutral_probe()" in (
             root / name).read_text(encoding="utf-8"), name
+
+
+# ------------------------------------------------------------ CL-1075
+def test_plant_cl1075_a_cash_mismatch_is_not_a_picture_disagreement():
+    """account_sync's docstring: "The gate is this subset" (positions and
+    orders). RED on HEAD 20bcb62f, whose DISAGREE carried CASH_MISMATCH: the
+    gate's one owner must say so itself, not rely on a caller's filter."""
+    from adaptive_apex.runtime.account_sync import DISAGREE, AccountSync
+    assert CASH_MISMATCH not in DISAGREE
+    report = {"verdicts": [{"kind": CASH_MISMATCH, "identity": "cash",
+                            "detail": "venue 999.99 vs ledger 1000.0"}]}
+    sync = AccountSync()
+    for _ in range(3):                                   # beyond K_MISSES
+        r = sync.assess(report, venue_positions=[], local_positions=[],
+                        venue_orders=[], local_order_ids=set())
+        assert r.agrees and r.quarantined == [] and r.cash_observed
+
+
+def test_twin_cl1075_a_quantity_mismatch_still_disagrees():
+    from adaptive_apex.runtime.account_sync import AccountSync
+    from adaptive_apex.runtime.reconciler import QTY_MISMATCH
+    report = {"verdicts": [{"kind": QTY_MISMATCH, "identity": "BTC-USD",
+                            "detail": "venue 1 vs local 2"}]}
+    r = AccountSync().assess(report, venue_positions=[{"symbol": "BTC-USD", "quantity": 1}],
+                             local_positions=[{"symbol": "BTC-USD", "quantity": 2}],
+                             venue_orders=[], local_order_ids=set())
+    assert not r.agrees

@@ -210,3 +210,16 @@ trading, only shows; it is bounded by the bot's own risk limits and by the drift
 Goes to amos-assistant as a FINDING (the contradiction) with this break-test, and the dead member is logged through the door.
 
 **Agreement:** code, vault and research agree on what was missing (no ledger cash, no venue cash read, no classifier caller, no neutral endpoint) and that (e) is built; they disagree twice: the venue's sequenced ledger is the precise cash design and the estate has no stream to read it (an unbuilt intent), and the cash gate's two owners disagree (section 11, a contradiction kept as the finding; the build keeps the existing behaviour that cash never gates).
+
+## 12. CL-1075 built (2026-12-04, later; amos-assistant: "CL-1075 needs no ruling ... Build it next")
+
+The gate's two owners now agree, at the owner: `account_sync.DISAGREE` no longer holds
+CASH_MISMATCH (struck in place, dated), matching its docstring's *"The gate is this subset"*.
+`LiveBot._picture_only`, the caller-side filter of section 11, is retired, so the rule has
+one copy. No behaviour moves: cash has never gated, before 20bcb62f because it was never
+observed, after it because of the filter, and now because of the set itself. Plant
+`test_plant_cl1075_a_cash_mismatch_is_not_a_picture_disagreement` is RED on HEAD 20bcb62f's
+`account_sync.py` and green after; twin `test_twin_cl1075_a_quantity_mismatch_still_disagrees`
+is green on both; the bot-level `test_plant_a_transfer_at_the_venue_reads_mismatch_and_gates_nothing`
+stays green with the filter gone. Not provisional: the docstring states the rule, and the build
+makes the code say it.

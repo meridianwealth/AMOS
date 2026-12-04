@@ -987,17 +987,10 @@ class LiveBot:
         if getattr(self.reconciler, "resolves_individual_orders", False) \
                 and isinstance(result, dict) and "verdicts" in result:
             self._last_venue_positions = list(venue_positions or [])
-            # F268 / CL-809 (b): the cash verdict is REPORTED, not gated, here.
-            # `account_sync.DISAGREE` lists CASH_MISMATCH while its docstring
-            # says "the gate is this subset" (positions and orders); the line
-            # was unreachable while cash was never observed. Gating on it now
-            # would hold the bot, exits included, on any fill this ledger
-            # cannot see (an account shared with the T2 station), with nothing
-            # that releases it. Cash has never gated (it was never observed),
-            # so this keeps existing behaviour; the contradiction is the
-            # finding (R4 (a)), research/R-F268-legs-b-d-e.md section 11.
+            # F268 / CL-809 (b): the cash verdict is REPORTED, not gated:
+            # `account_sync.DISAGREE` holds the picture's kinds only (CL-1075).
             sync = self.account_sync.assess(
-                self._picture_only(result), venue_positions=venue_positions,
+                result, venue_positions=venue_positions,
                 local_positions=local_positions, venue_orders=venue_orders,
                 local_order_ids={str(o.get("order_id")) for o in local_orders})
             repaired = self._apply_repairs(sync.repairs)
@@ -1018,9 +1011,8 @@ class LiveBot:
                     local_orders=[vars(o) if not isinstance(o, dict) else o
                                   for o in self.order_book.open_orders()],
                     **cash_kw["kw"])
-                picture_agrees = not any(
-                    v.get("kind") in DISAGREE
-                    for v in self._picture_only(again).get("verdicts", []))
+                picture_agrees = not any(v.get("kind") in DISAGREE
+                                         for v in again.get("verdicts", []))
                 if picture_agrees:
                     self.account_sync.runs.clear()
             self.quarantined = [] if picture_agrees else [
@@ -1547,13 +1539,6 @@ class LiveBot:
                                 "so the order picture waits for a reconcile that agrees")
             self.reconciliation_required = True
         return cls
-
-    @staticmethod
-    def _picture_only(report: dict) -> dict:
-        """The reconciler's report without its cash verdict: the picture the
-        gate reads (positions and orders), per `account_sync`'s docstring."""
-        return dict(report, verdicts=[v for v in report.get("verdicts") or []
-                                      if v.get("identity") != "cash"])
 
     def _cash_sides(self) -> dict:
         """F268 / CL-809 (b): the venue's cash in ONE quote currency and the

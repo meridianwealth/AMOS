@@ -56,7 +56,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
 from adaptive_apex.runtime.reconciler import (
-    CASH_MISMATCH, MISSING_AT_VENUE, MISSING_LOCALLY, QTY_MISMATCH,
+    MISSING_AT_VENUE, MISSING_LOCALLY, QTY_MISMATCH,
     UNIDENTIFIABLE,
 )
 
@@ -82,8 +82,16 @@ K_MISSES = 2
 MIN_COUNT_GAP_S = 55.0
 
 #: Verdict kinds that mean the picture DISAGREES with the venue.
+#: ~~`DISAGREE = frozenset({..., UNIDENTIFIABLE, CASH_MISMATCH})`~~ (struck
+#: 2026-12-04, F268 / CL-1075, session A11, ledger addendum 1627): CASH_MISMATCH
+#: is not a picture disagreement. The module docstring says "the gate is this
+#: subset" (positions and orders), and the member was unreachable while no
+#: reconcile observed cash. Once `runtime/cash_ledger.py` observed it, one 0.01
+#: transfer held the bot, exits included, and quarantined "cash" with no repair
+#: that releases it. Cash is reported and recorded (`reconcile_ledger`), never
+#: gated, which is what it has always done.
 DISAGREE = frozenset({MISSING_AT_VENUE, MISSING_LOCALLY, QTY_MISMATCH,
-                      UNIDENTIFIABLE, CASH_MISMATCH})
+                      UNIDENTIFIABLE})
 
 ADOPT_POSITION = "ADOPT_POSITION"          # venue holds it, we hold nothing
 TAKE_VENUE_QTY = "TAKE_VENUE_QTY"          # both hold it, quantities differ
