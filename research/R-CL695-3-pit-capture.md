@@ -488,3 +488,10 @@ The checker read 109 claims: 43 VERIFIED, the rest LEAD or UNVERIFIABLE, plus tw
    - O8 is withdrawn (6.3, 1).
    - The pooled p on the 115 is 0.054 / 0.055 at B = 9,999 (6.2).
    - The 0.049 / 0.059 were 999-replicate readings of the date-by-date scratch mapping (section 3).
+
+### Break test F174-SWING-OVERLAY-SIZING#1
+- attack the check's own claim :: the pre-registered pooled test was run against its own criteria and FAILED C1 and C2, recorded in `artifacts/cl695_pit_capture/sim.json` (fixed_seeds_all_pass false); the note's claims were re-derived by a checker, `research/R-CL695-3-pit-capture.verify.json` (2 WRONG and 2 STALE corrected in 6.5, then none)
+- include files I did not write :: `adaptive_apex/research/pit_replay.py:829` and `adaptive_apex/research/pit_replay.py:863` (the ledger never receives the timing p: CL-1070, logged); positions rebuilt with `pit_replay.judged_positions`, not a copy; series read through `market_data.get_bars` with fetches refused (`research/measure_cl695_pit_capture.py`)
+- vary the world size :: power at M = 115, 230, 345 and 460 for q = 0.009, 0.018 and 0.027, in `artifacts/cl695_pit_capture/sim.json` (W3 block); window length varied 300 to 2,900 bars inside every world
+- try the obvious fix and show it is wrong :: the obvious way to get n and power is to pool contaminated windows (O7) or read the whole history (O5). Measured at commit `dcac4642` (sections 1.3 and 1.4): both read about 2x the admissible window (+0.0132 against +0.0065), which is selection, not timing
+- find the dated entry; never a draft, never chat :: `MILESTONE_LEDGER.md:119377` (addendum 1609 item 5, R-CL695-1 as ruled, "dont adopt it" and "that is clear yes")
