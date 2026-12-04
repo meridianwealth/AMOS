@@ -176,3 +176,32 @@ arms: another cause, not this row's.
 
 **Agreement:** step 1's measurement and the run agree on the cue (six restored, nothing lost) and on B's R2 break.
 They DISAGREE with nothing yet on quotations: that leg was never measured, because the plant was malformed.
+
+## 7. Step 4 — pre-registration, run 2
+
+**Simulation leg:** scripts/mc_r_cl1007_1_run2.py
+
+Written and committed BEFORE its gate, `scripts/mc_r_cl1007_1_run2.py`, which is committed alone after this
+section. Run 1's gate and record are kept exactly as they are; nothing in them is amended. Run 2 repairs the one
+malformed plant and adds one found while repairing it.
+
+**Measured before writing this** (`research/measure_cl1007_run2.py`, live ledger): a QUOTE-BLIND variant (both
+the cue and the negation read with his quotations set aside entirely) adds seven items, run 1's six plus
+**ADD-1508**. 1508's sentence reports what he was asked, *"may I build F25 now (CL-918 as ruled, CL-106
+provisional on R-CL106-1)"*, answered *"yes"* in the same paragraph, so making it OWED would re-ask an answered
+question. The run-1 cue is therefore kept unchanged: a provisional-cue match is set aside only when a negation
+OUTSIDE his quotations covers it. Today's plant sentences, as read by today's reader at 1c092a01:
+- `One raised for Hussain: R-ZZ-1 (his note: *"not self-resolved yet"*).` reads PROVISIONAL;
+- `One raised for Hussain, not self-resolved: R-ZZ-2.` reads PROVISIONAL;
+- `One raised for Hussain: R-ZZ-3.` reads OWED.
+
+**Arms:** T, B and D' exactly as run 1 (section 5), and **Q**, the quote-blind variant.
+
+**Criteria, fixed now.** GREEN iff all hold:
+- **C1, C2, C3 and C5** as in section 5.
+- **C4'.** R-ZZ-1 reads PROVISIONAL under the new cue: a negation inside his quote does not negate. It must read
+  PROVISIONAL under today's cue too, as a validity check of the plant; if not, the run is RED.
+- **C6.** ADD-1508 is in Q and not in B. This is the false re-ask the quote-blind variant would make and the
+  kept cue does not.
+
+Fixed seed 1007, declared and unused. One run, no re-runs, no amendments. On any miss, D' is not built.
