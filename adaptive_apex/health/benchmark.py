@@ -2879,6 +2879,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1071": "K05",
     # the same refusal recorded night after night and escalated by nothing
     "CL-1073": "K12",
+    # account_sync.DISAGREE holds CASH_MISMATCH against its docstring (cash
+    # would gate)
+    "CL-1075": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
