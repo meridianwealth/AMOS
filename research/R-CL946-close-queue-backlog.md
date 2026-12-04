@@ -1998,6 +1998,45 @@ commit (TIMEOUT excluded). Distance is from the commit's changed files to the ga
 - M6: `release_gates.gate_index`, `gate_modules` and `module_graph`.
 - M7: the attribution rows paired by `git rev-parse <c>^`, and `git show --name-only`, as distance over `module_graph`.
 
+## 32. Step 2 (cycle 6) — graded sources on shallow against transitive test selection (session A9, F257, 2026-12-04)
+
+**Four-step: step 2 of 4 (cycle 6).** Fetched 2026-12-04 by a research-leg agent under this session's brief. The PDFs
+were read in full text; Machalica was read as full HTML (ar5iv). Grades are addendum 411's scale. Industry papers are
+peer-reviewed but not replicated, and their authors sell nothing, so they are graded B, with the reason given.
+
+| Grade | Interest | Source | Quote (verbatim, full text) | Bears on | Scope limit |
+|---|---|---|---|---|---|
+| B (peer-reviewed industry track, Google data, not replicated, sells nothing) — **ARGUES THE OTHER WAY** | none sold | Memon et al., "Taming Google-Scale Continuous Testing", ICSE-SEIP 2017 | *"This shows that most of our non-flaky edge test targets have MinDists between 5 and 10."* / *"we could save 42% and 55% resources if we executed only test targets within MinDist=10 and MinDist=6, respectively. We also note that for this simulation we did not miss a single breakage or fix."* | On Google's graph a depth-2 cut would drop most breaking targets; cuts at 6 and 10 lost none | Bazel package graph, one month in 2016, post-submit; a hop there is not a Python import hop; the authors say the relationships *"may not generalize"* |
+| A-candidate (peer-reviewed FSE; replication not checked) — **ARGUES THE OTHER WAY** | none sold | Legunsen et al., "An Extensive Study of Static Regression Test Selection", FSE 2016 | *"any RTS technique can be simply made faster by not selecting to run some tests, but then it risks missing regressions."* / *"An unsafe RTS technique is bad in a non-obvious way because it can be deceivingly fast but risk missing regressions"* | Safety is defined as the full transitive closure; static closure was unsafe in only 0.2% of revisions (reflection) and imprecise in 33.0% | 22 single-module Java projects; no depth-limited selection tested |
+| A-candidate (peer-reviewed ISSRE; replication not checked) | none sold | Gyori et al., "Evaluating Regression Test Selection Opportunities in a Very Large Open-Source Ecosystem", ISSRE 2018 | *"various class-level RTS variants select, on average, 7.8%–17.4% of tests selected by project-level RTS."* | Where closure selects nearly everything, the measured remedy is a FINER dependency unit, keeping the closure transitive: about 10x fewer | Maven Central; selection ratios only, no miss measurement |
+| B (peer-reviewed industry track, Facebook data, not replicated, sells nothing) | none sold | Machalica et al., "Predictive Test Selection", ICSE-SEIP 2019 | *"we can catch over 95% of individual test failures and over 99.9% of faulty code changes."* / *"Note that any faulty change that makes it into the master branch will be detected in the stabilization stage."* / on distance: *"although important, it is not sufficient to conduct accurate test selection on its own."* | Industry accepts unsafe pre-merge selection when a full post-merge run is the net | Facebook monorepo, learned selector, not depth-k; backstop runs every few hours |
+| B (peer-reviewed FSE, Google dataset, not replicated, sells nothing) | none sold | Elbaum, Rothermel and Penix, "Techniques for Improving Regression Testing in Continuous Integration Development Environments", FSE 2014 | *"Since delayed test suites are eventually executed during post-submit testing, delayed faults are still detected later"* | A full post-submit run carries the faults a pre-submit selection defers (20 to 30% of failing suites there) | Selection by failure history, not distance; post-submit latency 1.2 to 2.5 h |
+| abstract-only, **NOT USED** | — | Shi, Zhao and Marinov, "Understanding and Improving Regression Test Selection in Continuous Integration", ISSRE 2019 | — | — | search snippet only |
+
+**What step 2 changes against step 1.**
+1. **(c), a depth-2 cut, is weakened.** The one large dataset that measures distance against failure (Memon) puts most
+   breaks at 5 to 10 hops. Our 7 of 8 at distance 2 or less is a small sample on a different graph. A depth cut is not
+   adoptable on our 8.
+2. **The literature's remedy for a dense closure is a finer unit, not a shorter radius** (Gyori, Legunsen). Here that
+   means cutting the `__init__` re-export edges that make 160 modules select about 580 gates, or tracing the imports a
+   gate actually loads at run time. That is grade E: pre-register before relying on it.
+3. **Every practitioner source runs a full post-merge pass as the net, and accepts unsafe selection only before it**
+   (Machalica, Elbaum, Memon). That is the shape of Hussain's batched close (amos-assistant, 2026-12-04): one full
+   suite and G on the tip per cycle, with per-cluster cheap checks, and culprit-finding only on NEW failures.
+   - Cycle 4 (sections 25 to 29) replayed a batched read and found 2% G-clean. It did so with each cluster's window
+     reaching back to its earliest fold commit, and with linear-pair attribution costed per window.
+   - The new design bisects only NEW failures against the last green batch tip, one test or gate at a time (log2 of
+     the commits). That is a different design, owed its own step 1.
+4. **What no source answers:**
+   - the miss rate of a depth-k cut on a Python import graph;
+   - how a NIGHTLY (not hourly) net changes the cost of a deferred miss;
+   - whether simulation gates behave like unit tests for selection.
+
+**The next act (cycle 6 step 1, continued):** the batched close as Hussain directed. Its own measurements go in a
+section of their own: the known-failure baseline, the commits per batch window, the bisection cost per new failure,
+and the edges amos-assistant named (flaky or ENV, two clusters on one test, a commit outside any cluster, live-store
+tests).
+
 ## Sources
 
 | Grade | Source | Used for |
