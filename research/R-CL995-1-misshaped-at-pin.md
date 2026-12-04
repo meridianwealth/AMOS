@@ -2,8 +2,9 @@
 
 Session A2, worktree wt-A2, 2026-12-04. Base `29d9bce9`.
 
-**Four-step: step 1 of 4** The route and the cause are in
-`research/R-CL995-cl132-gate-red.md`. This note runs the four steps for the ruling it asks.
+**Four-step: step 2 of 4**
+
+The route and the cause are in `research/R-CL995-cl132-gate-red.md`. This note runs the four steps for the ruling it asks.
 
 ## 1. The question
 
@@ -44,3 +45,17 @@ The live log has 1073 rows, and the reader names none of them misshaped.
 
 **Agreement:** every option breaks alone. A breaks on trusting the reader under test, B on the append-only
 labels, and C on a false verdict line.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+| Grade | Source | At which break, and what it says |
+|---|---|---|
+| A | Barr, Harman, McMinn, Shahbaz, Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015, s5.3 (this gate's own basis for append-only label sets, CL-460) | **B's break.** A labelled oracle judges one input, and grows by adding labelled inputs, D(i+1) = D(i) + delta-D, never by editing old labels. So B cannot repair LS1, as measured. **A's break**: an oracle that defers to the system under test for which outputs to score is a "pseudo-oracle" in name only. Its verdicts are no longer independent of the system. |
+| A | Weyuker, *On Testing Non-Testable Programs*, The Computer Journal 25(4), 1982 | **A's break, the other way.** When an exact oracle is unavailable, partial oracles are legitimate if what they leave unscored is stated and bounded. Listing an excused row by name, with a reason, is such a statement. |
+| A | Jia & Harman, *An Analysis and Survey of the Development of Mutation Testing*, IEEE TSE 37(5), 2011 | **The repair of A.** A change to a check is honest only if a mutant of the system that the change would excuse is still killed. Here that mutant is a reader that names a row misshaped and asks nothing about it. |
+| B | `adaptive_apex/governance/accepted_reds.py` (R-CL474, this estate; practitioner record, nothing sold) | **C's break.** An accepted red is matched on the gate's printed clause. That shaped the judgement that C is fragile on a one-row set, and decides nothing. |
+
+**Agreement:** the A sources agree that B cannot fix LS1 and that A as first stated is not independent. They
+DISAGREE on whether a partial oracle is acceptable: Weyuker says yes, if it is stated, and Barr warns about
+dependence on the system under test. The refinement in step 3 takes both: the excusal is stated, and it is
+bound to an act of the reader that a mutant must reproduce.
