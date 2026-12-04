@@ -1,0 +1,6 @@
+T 178  B 184  D' 181  ADD-1562 in B: False
+restored by the cue (B - T): ['ADD-1515', 'ADD-1636', 'ADD-1636.s2', 'ADD-664', 'ADD-766', 'ADD-945']
+lost under D' (T - D'): []
+ADD-612 in T/B/D': False False False
+C1 True  C2 True  C3 True  C4' True (new PROVISIONAL, today PROVISIONAL)  C5 True (new OWED, today PROVISIONAL)  C6 True (Q - B: ['ADD-1508'])
+GREEN: the cue reads the record's own negation and the dispositions retire by name

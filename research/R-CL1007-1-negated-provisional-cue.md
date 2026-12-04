@@ -205,3 +205,30 @@ OUTSIDE his quotations covers it. Today's plant sentences, as read by today's re
   kept cue does not.
 
 Fixed seed 1007, declared and unused. One run, no re-runs, no amendments. On any miss, D' is not built.
+
+## 8. Step 4 — results, run 2
+
+The gate is `scripts/mc_r_cl1007_1_run2.py` (126f6ea7), committed alone after the run-2 pre-registration
+(e29a4e73). It was compiled, never run, before commit. Run once, with the output kept verbatim in
+`research/f35_runs/mc_r_cl1007_1_run2.txt`: **GREEN**.
+
+On the live ledger: T 178 items, B 184, D' 181.
+
+| criterion | result |
+|---|---|
+| C1 | True: nothing queued today is lost |
+| C2 | True: 766, 945 and 1515 are disposed by name; 1636 and 1636.s2 are queued; ADD-664 stays QUEUED because ADD-1562 is not on the sitting |
+| C3 | True: the cue alone re-asks all three answered raises |
+| C4' | True: R-ZZ-1 reads PROVISIONAL under the new cue and today |
+| C5 | True: "not self-resolved" reads OWED, where today it reads PROVISIONAL |
+| C6 | True: the quote-blind variant adds ADD-1508 and the kept cue does not |
+
+Nothing was re-run or amended. **D' is adopted as the build, PROVISIONAL** under the standing rule, pending
+Hussain's ruling on R-CL1007-1. Overturn = revert the cue commit and strike the three dispositions.
+
+**Agreement:** step 1, the run-2 measurement and the gate agree:
+- the negation-aware cue restores exactly six items and loses none;
+- the written dispositions retire the three answered raises by name;
+- a quote-blind cue would re-ask 1508.
+
+They DISAGREE with nothing measured. ADD-612's loss remains another cause, named in the row.
