@@ -1,0 +1,808 @@
+{
+ "gate": "CL-1086 d-gate calibration",
+ "quick": false,
+ "store_samples": {
+  "btc_store": 1678,
+  "chfzar_store": 155
+ },
+ "seeds": [
+  20261205,
+  7,
+  739955
+ ],
+ "runs": {
+  "20261205": {
+   "normal": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 181.818182,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9407,
+     "p99_err_over_limit": 0.0026,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 2.941176,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9387,
+     "p99_err_over_limit": 0.1599,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 1.538462,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9408,
+     "p99_err_over_limit": 0.306,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.333333,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.0,
+     "coverage": 0.9475,
+     "p99_err_over_limit": 0.8317,
+     "median_stop_n": 88
+    }
+   },
+   "t3": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 314.918329,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.943,
+     "p99_err_over_limit": 0.0028,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 5.094267,
+     "stop_share": 1.0,
+     "stops": 19999,
+     "floor_share": 0.9991,
+     "coverage": 0.9484,
+     "p99_err_over_limit": 0.1712,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 2.664694,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9912,
+     "coverage": 0.9462,
+     "p99_err_over_limit": 0.3189,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.57735,
+     "stop_share": 0.9961,
+     "stops": 19922,
+     "floor_share": 0.0078,
+     "coverage": 0.9392,
+     "p99_err_over_limit": 0.8085,
+     "median_stop_n": 70
+    }
+   },
+   "lognormal": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 209.301253,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9004,
+     "p99_err_over_limit": 0.0028,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 3.385756,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9059,
+     "p99_err_over_limit": 0.1729,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 1.771011,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.994,
+     "coverage": 0.9057,
+     "p99_err_over_limit": 0.3146,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.383719,
+     "stop_share": 0.9988,
+     "stops": 19977,
+     "floor_share": 0.0228,
+     "coverage": 0.8859,
+     "p99_err_over_limit": 1.0369,
+     "median_stop_n": 73
+    }
+   },
+   "three_point": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 425.482355,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.8629,
+     "p99_err_over_limit": 0.0031,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 6.882803,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.8668,
+     "p99_err_over_limit": 0.1897,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 3.600235,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.997,
+     "coverage": 0.8636,
+     "p99_err_over_limit": 0.3626,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.780051,
+     "stop_share": 0.9992,
+     "stops": 19984,
+     "floor_share": 0.0715,
+     "coverage": 0.8612,
+     "p99_err_over_limit": 0.8764,
+     "median_stop_n": 32
+    }
+   },
+   "btc_store": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 40.11305,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.5586,
+     "p99_err_over_limit": 0.0035,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 0.648888,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.5629,
+     "p99_err_over_limit": 0.2141,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 0.339418,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9597,
+     "coverage": 0.5558,
+     "p99_err_over_limit": 0.3464,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.073541,
+     "stop_share": 0.9908,
+     "stops": 19816,
+     "floor_share": 0.5462,
+     "coverage": 0.5561,
+     "p99_err_over_limit": 0.4522,
+     "median_stop_n": 30
+    }
+   },
+   "chfzar_store": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 20.64916,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9387,
+     "p99_err_over_limit": 0.0026,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 0.334031,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9368,
+     "p99_err_over_limit": 0.1624,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 0.174724,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9375,
+     "p99_err_over_limit": 0.3036,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.037857,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.0001,
+     "coverage": 0.9431,
+     "p99_err_over_limit": 0.8653,
+     "median_stop_n": 88
+    }
+   }
+  },
+  "7": {
+   "normal": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 181.818182,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9369,
+     "p99_err_over_limit": 0.0025,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 2.941176,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9408,
+     "p99_err_over_limit": 0.1603,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 1.538462,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9387,
+     "p99_err_over_limit": 0.3103,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.333333,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.0,
+     "coverage": 0.9449,
+     "p99_err_over_limit": 0.8546,
+     "median_stop_n": 88
+    }
+   },
+   "t3": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 314.918329,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9456,
+     "p99_err_over_limit": 0.0029,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 5.094267,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9989,
+     "coverage": 0.9452,
+     "p99_err_over_limit": 0.1695,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 2.664694,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9908,
+     "coverage": 0.944,
+     "p99_err_over_limit": 0.3159,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.57735,
+     "stop_share": 0.9963,
+     "stops": 19926,
+     "floor_share": 0.0086,
+     "coverage": 0.9442,
+     "p99_err_over_limit": 0.8092,
+     "median_stop_n": 70
+    }
+   },
+   "lognormal": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 209.301253,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9059,
+     "p99_err_over_limit": 0.0028,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 3.385756,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9999,
+     "coverage": 0.9067,
+     "p99_err_over_limit": 0.1712,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 1.771011,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9952,
+     "coverage": 0.9056,
+     "p99_err_over_limit": 0.3175,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.383719,
+     "stop_share": 0.9992,
+     "stops": 19984,
+     "floor_share": 0.0193,
+     "coverage": 0.8887,
+     "p99_err_over_limit": 1.0117,
+     "median_stop_n": 74
+    }
+   },
+   "three_point": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 425.482355,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.8645,
+     "p99_err_over_limit": 0.0031,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 6.882803,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.8621,
+     "p99_err_over_limit": 0.1897,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 3.600235,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9962,
+     "coverage": 0.8646,
+     "p99_err_over_limit": 0.3676,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.780051,
+     "stop_share": 0.9992,
+     "stops": 19983,
+     "floor_share": 0.0735,
+     "coverage": 0.8575,
+     "p99_err_over_limit": 0.8764,
+     "median_stop_n": 32
+    }
+   },
+   "btc_store": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 40.11305,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.5602,
+     "p99_err_over_limit": 0.0035,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 0.648888,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.5606,
+     "p99_err_over_limit": 0.214,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 0.339418,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9617,
+     "coverage": 0.5584,
+     "p99_err_over_limit": 0.3443,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.073541,
+     "stop_share": 0.9917,
+     "stops": 19834,
+     "floor_share": 0.5466,
+     "coverage": 0.5578,
+     "p99_err_over_limit": 0.4498,
+     "median_stop_n": 30
+    }
+   },
+   "chfzar_store": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 20.64916,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9361,
+     "p99_err_over_limit": 0.0026,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 0.334031,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9345,
+     "p99_err_over_limit": 0.1595,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 0.174724,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9365,
+     "p99_err_over_limit": 0.3055,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.037857,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.0001,
+     "coverage": 0.9411,
+     "p99_err_over_limit": 0.87,
+     "median_stop_n": 88
+    }
+   }
+  },
+  "739955": {
+   "normal": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 181.818182,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9407,
+     "p99_err_over_limit": 0.0026,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 2.941176,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9402,
+     "p99_err_over_limit": 0.1625,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 1.538462,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9395,
+     "p99_err_over_limit": 0.3102,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.333333,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.0,
+     "coverage": 0.9475,
+     "p99_err_over_limit": 0.8373,
+     "median_stop_n": 88
+    }
+   },
+   "t3": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 314.918329,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9473,
+     "p99_err_over_limit": 0.0028,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 5.094267,
+     "stop_share": 1.0,
+     "stops": 19999,
+     "floor_share": 0.9989,
+     "coverage": 0.9437,
+     "p99_err_over_limit": 0.1696,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 2.664694,
+     "stop_share": 1.0,
+     "stops": 19999,
+     "floor_share": 0.9917,
+     "coverage": 0.9446,
+     "p99_err_over_limit": 0.3146,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.57735,
+     "stop_share": 0.9966,
+     "stops": 19931,
+     "floor_share": 0.0089,
+     "coverage": 0.9433,
+     "p99_err_over_limit": 0.8126,
+     "median_stop_n": 70
+    }
+   },
+   "lognormal": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 209.301253,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.904,
+     "p99_err_over_limit": 0.0028,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 3.385756,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9999,
+     "coverage": 0.9068,
+     "p99_err_over_limit": 0.1719,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 1.771011,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9946,
+     "coverage": 0.9072,
+     "p99_err_over_limit": 0.3267,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.383719,
+     "stop_share": 0.9992,
+     "stops": 19985,
+     "floor_share": 0.0227,
+     "coverage": 0.8844,
+     "p99_err_over_limit": 1.0388,
+     "median_stop_n": 74
+    }
+   },
+   "three_point": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 425.482355,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.8653,
+     "p99_err_over_limit": 0.0031,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 6.882803,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.863,
+     "p99_err_over_limit": 0.1897,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 3.600235,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9968,
+     "coverage": 0.8662,
+     "p99_err_over_limit": 0.3626,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.780051,
+     "stop_share": 0.9992,
+     "stops": 19985,
+     "floor_share": 0.0735,
+     "coverage": 0.8564,
+     "p99_err_over_limit": 0.8764,
+     "median_stop_n": 32
+    }
+   },
+   "btc_store": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 40.11305,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.5621,
+     "p99_err_over_limit": 0.0035,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 0.648888,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.5537,
+     "p99_err_over_limit": 0.2188,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 0.339418,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.9624,
+     "coverage": 0.5527,
+     "p99_err_over_limit": 0.3361,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.073541,
+     "stop_share": 0.992,
+     "stops": 19841,
+     "floor_share": 0.5448,
+     "coverage": 0.5558,
+     "p99_err_over_limit": 0.4468,
+     "median_stop_n": 30
+    }
+   },
+   "chfzar_store": {
+    "0.0055": {
+     "ratio": 0.0055,
+     "limit": 20.64916,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9345,
+     "p99_err_over_limit": 0.0026,
+     "median_stop_n": 30
+    },
+    "0.34": {
+     "ratio": 0.34,
+     "limit": 0.334031,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.937,
+     "p99_err_over_limit": 0.16,
+     "median_stop_n": 30
+    },
+    "0.65": {
+     "ratio": 0.65,
+     "limit": 0.174724,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 1.0,
+     "coverage": 0.9379,
+     "p99_err_over_limit": 0.3029,
+     "median_stop_n": 30
+    },
+    "3.0": {
+     "ratio": 3.0,
+     "limit": 0.037857,
+     "stop_share": 1.0,
+     "stops": 20000,
+     "floor_share": 0.0,
+     "coverage": 0.939,
+     "p99_err_over_limit": 0.8654,
+     "median_stop_n": 88
+    }
+   }
+  }
+ },
+ "fails": [
+  "C1 seed 20261205 btc_store r=0.65: floor share 0.9597",
+  "C1 seed 7 btc_store r=0.65: floor share 0.9617",
+  "C1 seed 739955 btc_store r=0.65: floor share 0.9624"
+ ],
+ "notes": [
+  "C3 seed 20261205: BTC floor coverage 0.5586 (< 0.95: replicates step 1)",
+  "C3 seed 7: BTC floor coverage 0.5602 (< 0.95: replicates step 1)",
+  "C3 seed 739955: BTC floor coverage 0.5621 (< 0.95: replicates step 1)"
+ ],
+ "verdict": "RED",
+ "R24": {
+  "red": [
+   "P1 (plant): at sd/limit = 3.0 on normal shortfalls the share of stops at n = 30 is < 0.5 (the regime reading must see the width regime)",
+   "C1 fails: share of stops at n = 30 < 0.99 at a measured ratio",
+   "C2 fails: p99 |mean - true mean| among stops > the limit at a measured ratio"
+  ],
+  "green": [
+   "T1: normal shortfalls at sd/limit = 0.34, coverage of the reported interval >= 0.93",
+   "C1 and C2 hold at every measured ratio, shape and seed"
+  ],
+  "same_path": "every arm reads the shipped containment.uniform_half_width and FLOOR_N; only the shape and the limit change between cells",
+  "seeds": {
+   "fixed": [
+    20261205,
+    7
+   ],
+   "fresh": "the run day's ordinal (date.toordinal())"
+  }
+ }
+}
+VERDICT RED

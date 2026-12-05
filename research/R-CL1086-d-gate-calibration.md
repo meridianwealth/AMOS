@@ -333,3 +333,65 @@ falls.
 
 **Also reported, not judged:** every cell at r = 3.0 on every shape (the regime the F268 gate
 measured), and the stop share.
+
+## 5. Step 4c — results, against the pre-registration abaf0c90
+
+The gate, scripts/mc_cl1086_d_gate_calibration.py, was committed ALONE at 8ab4ff01 after abaf0c90.
+Run of record on 2026-12-05, seeds 20261205, 7 and 739955 (the day's ordinal): exit 1, **VERDICT
+RED**. Raw output: `artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt`.
+
+### 5.1 The cells (seed 20261205; the other two seeds agree to within 0.004 on every judged figure)
+
+Each cell gives stop share / share of stops at n = 30 / coverage of the reported interval / p99 of
+|mean − true mean| ÷ limit / median stop n.
+
+| shape | r = 0.0055 | r = 0.34 | r = 0.65 (stress) | r = 3.0 (planted, not judged) |
+|---|---|---|---|---|
+| normal | 1.0 / 1.0 / 0.941 / 0.003 / 30 | 1.0 / 1.0 / **0.939** / 0.160 / 30 | 1.0 / 1.0 / 0.941 / 0.306 / 30 | 1.0 / **0.0** / 0.948 / 0.832 / 88 |
+| t3 | 1.0 / 1.0 / 0.943 / 0.003 / 30 | 1.0 / 0.999 / 0.948 / 0.171 / 30 | 1.0 / 0.991 / 0.946 / 0.319 / 30 | 0.996 / 0.008 / 0.939 / 0.809 / 70 |
+| lognormal | 1.0 / 1.0 / 0.900 / 0.003 / 30 | 1.0 / 1.0 / 0.906 / 0.173 / 30 | 1.0 / 0.994 / 0.906 / 0.315 / 30 | 0.999 / 0.023 / 0.886 / **1.037** / 73 |
+| three-point (S3) | 1.0 / 1.0 / 0.863 / 0.003 / 30 | 1.0 / 1.0 / 0.867 / 0.190 / 30 | 1.0 / 0.997 / 0.864 / 0.363 / 30 | 0.999 / 0.072 / 0.861 / 0.876 / 32 |
+| BTC store | 1.0 / 1.0 / **0.559** / 0.004 / 30 | 1.0 / 1.0 / 0.563 / 0.214 / 30 | 1.0 / **0.960** / 0.556 / 0.346 / 30 | 0.991 / 0.546 / 0.556 / 0.452 / 30 |
+| CHFZAR store | 1.0 / 1.0 / 0.939 / 0.003 / 30 | 1.0 / 1.0 / 0.937 / 0.162 / 30 | 1.0 / 1.0 / 0.938 / 0.304 / 30 | 1.0 / 0.000 / 0.943 / 0.865 / 88 |
+
+### 5.2 Each criterion, as written
+
+* **C1 FAILS in one cell on every seed:** the BTC store at the stress ratio 0.65 stops at n = 30 in
+  **0.960 / 0.962 / 0.962** of stops (seeds 20261205 / 7 / 739955), against >= 0.99. Everywhere else
+  C1 holds (lowest 0.991, t3 at 0.65). The mechanism is the BTC shape's spikes: a sample of 30 that
+  does contain one has an s large enough that the width, not the floor, decides. Ratio 0.65 is the
+  pre-registered stress (BTC's sd against the tightest FX limit), a pairing no strategy has. The
+  measured pairings (0.0055 and 0.34) hold C1 at 1.0. **That is a reason to read the failure, not to
+  set it aside.**
+* **C2 HOLDS everywhere:** the largest p99 of |mean − true mean| among stops at a measured ratio is
+  **0.363 × the limit** (three-point, 0.65). The mean is known to within the limit the gate claims.
+* **C3 replicates on every seed:** coverage at the floor on the BTC store at r = 0.0055 is **0.559 /
+  0.560 / 0.562**, as step 1 measured (0.562).
+* **P1 reads as planted:** at r = 3.0 on normal shortfalls the floor share is **0.0** on every seed.
+  The regime reading tells the two regimes apart.
+* **T1 holds:** normal at r = 0.34, coverage **0.939** (>= 0.93) on every seed.
+* **Reported, not judged:** at the planted ratio 3.0, lognormal's p99 error reaches **1.04 × the
+  limit**. The one material miss in the run is in the regime the F268 gate designed, which no measured
+  strategy is in.
+
+### 5.3 What the results do to the recommendation (§3.3, applied as written)
+
+* **C1 failed, so by §3.3 "K6 is asked for now".** Reason 1 of §3.2 ("the width is not where coverage
+  is decided today") holds at both measured ratios and fails at the stress ratio. On a shape like BTC's
+  the width can decide a few percent of stops before any strategy's dispersion approaches its limit.
+  **K6 (a declared per-venue shortfall range and an empirical-Bernstein width) moves from "ask later"
+  to an ask now**, as R-CL1086-2. Its range is a new decision-path number, so it is Hussain's (drill
+  step 6), and it is sent with this note.
+* **C2 held, so reason 3 stands:** no miss at a measured or stress ratio is material.
+* **K7 stands and is built:** P1 shows the regime reading can be trusted, and C3 shows the record's
+  "anytime-valid" wording overstates coverage on our most skewed shape.
+* **The stop itself is unchanged.** Z3 stays exactly as ruled.
+
+**Agreement:** the three legs AGREE that the width is idle wherever the floor decides, and that the
+plug-in variance, not the coefficient, is what fails on skewed data. Our stores (step 1: 0.56 at the
+floor on BTC), the literature (S3 p. 18: the plug-in normal mixture *"does not guarantee coverage"*;
+S1: *"more research is needed"* for unknown distributions) and the simulation (C3: 0.559-0.562) all
+say so. They DISAGREE on one point: S1's remedy (raise the coefficient) cannot help a sample whose s is
+near zero, and our stores are that case. The simulation also finds what neither source predicted: at
+the stress ratio, the same spikes that make s ≈ 0 in most samples move the stop off the floor in
+about 4% of them (C1).
