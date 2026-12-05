@@ -5,7 +5,7 @@ bisected both reds to 934635d0, whose parent 4e01f529 is GREEN). The route and t
 assistant before this note: the gates' pinned expectations are stale against a DELIBERATE change, not a reader
 regression.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -65,3 +65,38 @@ R-CL995-1 step 2):
 **Agreement:** the sources agree that a previous-version oracle must be re-pointed when the version deliberately
 changes (Barr, s5.3), and that the re-pointed check must still kill a wrong change (Jia & Harman). That is A, with
 a mutant in step 4.
+
+## 4. Step 3 — refine, and the recommendation
+
+**A, recommended, by list.** Two re-points, each a check's expectation moved by §46.3 with this note's evidence:
+
+1. **mc_cl406 `RATIFIED_DELTA`.** `ids_only_D1` gains CL-1047's 53 row tokens (listed in section 5), each verified
+   in step 1: 52 by `ruled_rows` at the same addendum, and CL-314 by reading 792. `addenda_changed` becomes the 61
+   addenda the gate now measures. `ids_only_D0` and `ids_moved` stay empty: nothing is lost or moved.
+2. **mc_cl413 S7.** Its adopt delta is a different comparison: CL-413's pre-fold module against the shipped
+   reader, on 413's own frozen ledger. Re-run 2026-12-05, it measures:
+   - gained ids: CL-02, CL-03, CL-26, R-CL-15, R-ECON-1;
+   - changed: CL-335;
+   - addenda gained: 619, 620, 622, 623, 820 (unchanged).
+
+   The CL gains and the CL-335 move are **exactly** what S6 already ratifies for the sitting's `ruled_rows`
+   (*"gains CL-26, CL-02, CL-03 and moves CL-335"*). After CL-1047, the adopt reader agrees with the sitting. S7
+   is re-pointed to *"gains exactly the labelled R ids not already held, plus the CL rows S6 gains; changes only
+   the CL row S6 moves; addenda gain 619 620 622 623 820"*. The re-point is BOUND to S6's own delta, not a
+   second list.
+
+**Stated, not repaired:** CL-314. The adopt reader binds a plain-quoted ruling, and `ruled_rows` refuses it
+(CL-382). That divergence between the two readers predates CL-1047 and is its own question.
+
+**What A does that the RED does not require.** It keeps both gates killing a WRONG gain. Any token outside the
+list, any loss and any move are still RED, and S7 is tied to S6's sitting delta, so the adopt reader cannot drift
+from the sitting unseen.
+
+**Break-test, to pre-register:**
+- a mutant reader that gains ONE unverified token reads RED under the re-pointed I4;
+- a mutant whose adopt gains a CL row S6 does not gain reads RED under the re-pointed S7;
+- every listed token is re-verified in the run.
+
+**Recommendation: A.** It is built PROVISIONAL only on Hussain's word (a check change). The record says:
+*"Where the check appears wrong, that is §46.3's repair route ... each with its own evidence and its own ruling,
+and never taken in the same act as a build."* Overturn = revert the gate commit. F100's close waits on it.
