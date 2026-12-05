@@ -5,7 +5,7 @@ bisected both reds to 934635d0, whose parent 4e01f529 is GREEN). The route and t
 assistant before this note: the gates' pinned expectations are stale against a DELIBERATE change, not a reader
 regression.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -47,3 +47,21 @@ stated here, not repaired.
   A rule plus an exception list is A in disguise.
 
 **Agreement:** B and C break on the record. D breaks on CL-314. A survives, at the cost of a list.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+Read in full on 2026-12-04 by a research leg, author preprints, pages being the preprint's (the same reading as
+R-CL995-1 step 2):
+
+| Grade | Source | At which break |
+|---|---|---|
+| A | Barr, Harman, McMinn, Shahbaz, Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015 | A and D: a re-pointed oracle is a partial oracle, stated |
+| A | Jia & Harman, *An Analysis and Survey of the Development of Mutation Testing*, IEEE TSE 37(5), 2011 | A: the re-pointed gate must still kill a wrong gain |
+
+- Barr et al. 2015, s2.3, p.5: *"While test oracles cannot, in general, be both sound and complete, we can, nevertheless, define and use partially correct test oracles."* For A: a list re-point keeps I4 a sound oracle for every token NOT on the list. Any other gain is still RED.
+- Barr et al. 2015, s5.3, p.15, **arguing the other way**: *"It rests on the implicit assumption that the previous version can serve as an oracle for existing functionality."* I4 IS that assumption (D0 as the oracle for D1). It is legitimate only while D1 is meant to agree with D0, and CL-1047 deliberately does not. So I4 must be re-pointed or it tests nothing true.
+- Jia & Harman 2011, s II.B, p.4: *"If the result of running p′ is different from the result of running p for any test case in T, then the mutant p′ is said to be 'killed', otherwise it is said to have 'survived'."* For A's break-test: a mutant reader that gains ONE unverified token must still be killed by the re-pointed I4.
+
+**Agreement:** the sources agree that a previous-version oracle must be re-pointed when the version deliberately
+changes (Barr, s5.3), and that the re-pointed check must still kill a wrong change (Jia & Harman). That is A, with
+a mutant in step 4.
