@@ -3,7 +3,7 @@
 Row: CL-1091 (vault `05-build/open-items.md`, logged by A9 under F257, measured 2026-12-05). Base 667fad23
 (wt-A12 synced 2026-12-05 ~12:45Z).
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 pre-registered below; results to follow)
 
 **Why this note has four steps.** The row is engineering. But the fix adds a test to the builder's focused set,
 and Hussain RULED that set's shape (FIX_DRILL.md dated addition 2026-11-16, ledger 24e394f9: the one-liner plus
@@ -144,3 +144,32 @@ equally, but the build named only the three tests that read the loops.
 7. *An existing module it duplicates*: `capability_inventory --check "store census"` finds no match.
    `governance/test_scanners.py` selects by FOLDER, the ruled-off route. `store_write_census.loop_reach` covers
    loops only. Nothing selects by a census's own walk.
+
+## 8. Step 4: pre-registration (committed alone, before the gate)
+
+**Gate:** `scripts/mc_r_cl1091_1_census_trigger.py`, committed ALONE after this pre-registration. It reads the
+selector from this tree's `tools/suite_time.py` (the O1 build, uncommitted until the results land).
+
+**Worlds.** Every file the census walks (`append_census.files`, 1,239 on 667fad23). Each world is a PLANTED SLIP
+on that file: the file's source with a bare `with open(p, "a", encoding="utf-8") as fh:` writer function
+appended. The two recorded slips (867cf91e, 245af6d6) are replayed by their real changed-path lists.
+
+**Arms on the same path (R-24).** The same `focused` call is made in both arms. The only difference: RED is
+`STORE_CENSUS = {}` (the pre-build verb), and GREEN is the build. The TWIN is the build on paths the census does
+NOT walk: every `tests/*.py`, every `scripts/mc_*.py`, and the files under `research/`.
+
+**Seeds.** The census check (does `append_census.sites` read the planted append as a FINDING?) and the GREEN
+selection run over ALL walked files. The RED arm's `focused` call (import-edge index) runs on a sample of 100
+walked files per seed. Fixed seeds are 1091 and 20261205, and the fresh seed is the run day as YYYYMMDD.
+
+**Pass criteria, fixed now:**
+- P1: the census reads the planted append as a FINDING in 100% of walked files. A miss is named, and it means the
+  plant, not the selector, is wrong for that file.
+- P2: GREEN selects test_f200 for 100% of walked files and for both recorded slips.
+- P3: the TWIN adds test_f200 for 0 non-walked paths.
+- P4 (materiality, against the pre-build verb): RED misses test_f200 for at least half of each seed's sample.
+  Otherwise the build adds little over the import edges, and that is the finding.
+- P5: the ruled shape otherwise holds: scanners are empty and the loop census is unchanged (`reach=set()`).
+
+Any failed criterion is recorded as found, and the build is not landed on a failed P1, P2 or P3. **Agreement**
+is read across the three legs: stores (step 1), sources (step 2), and this gate.
