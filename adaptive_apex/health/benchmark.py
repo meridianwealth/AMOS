@@ -2929,6 +2929,9 @@ FAULT_CLASS: Dict[str, str] = {
     # fix_blast's AFTER is the working tree, never a named revision, so a
     # landed build on the shared trunk cannot be isolated
     "CL-1088": "K05",
+    # a deliberate reader change (CL-1047) left two gates that replay the
+    # committed ledger RED; found by bisect after F100's close
+    "CL-1089": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

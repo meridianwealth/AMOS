@@ -2202,7 +2202,7 @@ CLUSTERS = (
     Cluster(
         key="F203-ARCH-RATIFICATIONS-UNRULED",
         mechanism="architecture and scope questions (authority model, gate set, RECOVERY modelling, scenario applicability, a code collision) that are built or defaulted in code and never ruled, so the code governs on a default nobody ratified",
-        rows=("790", "791", "792", "793", "794", "795", "1047"),
+        rows=("790", "791", "792", "793", "794", "795", "1047", "1089"),
         founded_on=("790",),
         files=("adaptive_apex/governance/authority.py", "adaptive_apex/runtime/universe_applicability.py"),
         tier=2,
