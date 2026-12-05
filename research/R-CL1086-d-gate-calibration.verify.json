@@ -1,0 +1,413 @@
+{
+ "version": 1,
+ "note": "research/R-CL1086-d-gate-calibration.md",
+ "claims": [
+  {
+   "key": "002832785fec4cc8",
+   "claim": "K6 (a declared per-venue shortfall range and an empirical-Bernstein width) moves from \"ask later\" to an ask now, as R-CL1086-2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "R-CL1086-2 ask not found in ledger",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "030acbe0e99eced6",
+   "claim": "Raw output: artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "file exists with claimed content",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "03723085e0c2976b",
+   "claim": "C2 HOLDS everywhere: the largest p99 of |mean − true mean| among stops at a measured ratio is 0.363 × the limit (three-point, 0.65).",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "seed 7 three_point 0.65 p99 is 0.3676, not 0.363",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "1c1891f3a9d12cc8",
+   "claim": "18) says \"does not guarantee coverage\" on asymmetric, heavy-tailed data.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "S3 quote appears only in the research note",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "1f0a48dfbd1e2f54",
+   "claim": "Reported, not judged: at the planted ratio 3.0, lognormal's p99 error reaches 1.04 × the limit.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "lognormal r=3.0 p99 1.012-1.039 across seeds",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "2448e976d0c825f0",
+   "claim": "The simulation also finds what neither source predicted: at the stress ratio, the same spikes that make s ≈ 0 in most samples move the stop off the floor in about 4% of them (C1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "BTC 0.65 floor_share 0.96, so about 4% off floor",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "2e4dd58b98b17951",
+   "claim": "K7 stands and is built: P1 shows the regime reading can be trusted, and C3 shows the record's \"anytime-valid\" wording overstates coverage on our most skewed shape.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "K7 build not found in code; P1 and C3 verified",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "32d73b467c0d9538",
+   "claim": "The one material miss in the run is in the regime the F268 gate designed, which no measured strategy is in.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "only lognormal r=3.0 exceeds 1.0 p99; fails list only C1",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "3a2a862c98991d62",
+   "claim": "Planted and healthy: at the F268 design ratio (sd / limit = 3.0) the regime must read \"width\" for most stops (a plant that the regime reading can tell the two regimes apart); on normal data at a measured ratio, coverage at the floor must be",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1086_d_gate_calibration.py",
+   "why": "P1 floor share below 0.5; T1 at least 0.93",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "3b117d402d639f6f",
+   "claim": "Our stores (step 1: 0.56 at the floor on BTC), the literature (S3 p.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "fragment; 0.56 BTC floor matches artifact, citation only note",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "heading label exists only in note",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "445d430e93b8778e",
+   "claim": "The stop itself is unchanged. Z3 stays exactly as ruled.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "Z3 unchanged asserted only in note",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "5750e912bb446f43",
+   "claim": "C2 held, so reason 3 stands: no miss at a measured or stress ratio is material.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "no p99 error exceeds limit at measured or stress ratios",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "590c24220716465f",
+   "claim": "If, at those ratios, the mean's error among stops ever exceeds the limit at its 99th percentile (on any shape, including the resampled BTC and CHFZAR shapes and S3's three-point law), reason 3 falls.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1086_d_gate_calibration.py",
+   "why": "judge() C2 p99 over 1.0 fails, all shapes",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "5ba2c40fce2cb398",
+   "claim": "shape: CHFZAR store; r = 0.0055: 1.0 / 1.0 / 0.939 / 0.003 / 30; r = 0.34: 1.0 / 1.0 / 0.937 / 0.162 / 30; r = 0.65 (stress): 1.0 / 1.0 / 0.938 / 0.304 / 30; r = 3.0 (planted, not judged): 1.0 / 0.000 / 0.943 / 0.865 / 88",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "CHFZAR row matches seed 20261205 values",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "5f318fbc9d203ad6",
+   "claim": "The 0.81-0.83 cell belongs to a regime (sd / limit near 3) that no measured instrument is in.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "r=3.0 p99 cells 0.809-0.832; measured ratios max 0.65",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "6147a7df24b22d0e",
+   "claim": "The miss is immaterial today. The worst miss is 0.038 bps against BTC's 40 bps limit, and the precision claim holds by orders of magnitude at the floor.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "0.038 bps figure absent from run; p99 differs",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "652c6b14bb690a50",
+   "claim": "The mechanism is the BTC shape's spikes: a sample of 30 that does contain one has an s large enough that the width, not the floor, decides.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "mechanism stated only in the note; artifact shows effect only",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "68f7270a8446b3b5",
+   "claim": "shape: t3; r = 0.0055: 1.0 / 1.0 / 0.943 / 0.003 / 30; r = 0.34: 1.0 / 0.999 / 0.948 / 0.171 / 30; r = 0.65 (stress): 1.0 / 0.991 / 0.946 / 0.319 / 30; r = 3.0 (planted, not judged): 0.996 / 0.008 / 0.939 / 0.809 / 70",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "t3 row matches seed 20261205 values",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "6bdadce4185907f4",
+   "claim": "shape: normal; r = 0.0055: 1.0 / 1.0 / 0.941 / 0.003 / 30; r = 0.34: 1.0 / 1.0 / 0.939 / 0.160 / 30; r = 0.65 (stress): 1.0 / 1.0 / 0.941 / 0.306 / 30; r = 3.0 (planted, not judged): 1.0 / 0.0 / 0.948 / 0.832 / 88",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "normal row matches seed 20261205 values",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "715ea85a7b061e65",
+   "claim": "C1 FAILS in one cell on every seed: the BTC store at the stress ratio 0.65 stops at n = 30 in 0.960 / 0.962 / 0.962 of stops (seeds 20261205 / 7 / 739955), against >= 0.99.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "floor shares 0.9597/0.9617/0.9624 round correctly",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "7a1c078b362a47d1",
+   "claim": "S1: \"more research is needed\" for unknown distributions) and the simulation (C3: 0.559-0.562) all say so.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "S1 quote external; C3 0.559-0.562 matches artifact",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "838b98f435df5346",
+   "claim": "If, in simulated worlds at our measured sd / limit ratios, (d) does NOT stop at the floor in at least 99% of the worlds that stop, reason 1 falls.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1086_d_gate_calibration.py",
+   "why": "judge() C1 floor share below 0.99 fails",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "89381300a436f9ab",
+   "claim": "P1 reads as planted: at r = 3.0 on normal shortfalls the floor share is 0.0 on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "normal r=3.0 floor_share 0.0 on all three seeds",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "8b5bfca2431cc25d",
+   "claim": "shape: lognormal; r = 0.0055: 1.0 / 1.0 / 0.900 / 0.003 / 30; r = 0.34: 1.0 / 1.0 / 0.906 / 0.173 / 30; r = 0.65 (stress): 1.0 / 0.994 / 0.906 / 0.315 / 30; r = 3.0 (planted, not judged): 0.999 / 0.023 / 0.886 / 1.037 / 73",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "lognormal row matches seed 20261205 values",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "9b6ab313a3d2b177",
+   "claim": "R-CL1086-1: keep the ruled switch (Z3) exactly as it stops today, and build K7: record which regime decided each (d) verdict, and correct the record's claim about the interval.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "recommendation only in note; no ledger entry",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "a0c1199e0f1ea914",
+   "claim": "The calibration Hussain asked for is measured, and it says the width is not where coverage is decided today. On every measured instrument (d) stops at the 30 floor (step 1, M5).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "floor share 1.0 at measured ratios, at least 0.96 stress",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "a2be205ae062b273",
+   "claim": "shape: BTC store; r = 0.0055: 1.0 / 1.0 / 0.559 / 0.004 / 30; r = 0.34: 1.0 / 1.0 / 0.563 / 0.214 / 30; r = 0.65 (stress): 1.0 / 0.960 / 0.556 / 0.346 / 30; r = 3.0 (planted, not judged): 0.991 / 0.546 / 0.556 / 0.452 / 30",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "BTC row matches seed 20261205 values",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "a8ef9e5f7793426b",
+   "claim": "18: the plug-in normal mixture \"does not guarantee coverage\";",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "external literature quote, no readable source",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "b08ae077de3dba11",
+   "claim": "C1 failed, so by §3.3 \"K6 is asked for now\". Reason 1 of §3.2 (\"the width is not where coverage is decided today\") holds at both measured ratios and fails at the stress ratio.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "C1 fail confirmed in artifact; reasoning and ask only in note",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "b349bd728af3793b",
+   "claim": "It re-opens nothing. The switch to Z3 is ruled (addendum 1629), T-R3's floor stays 30, and the 95% figure stays T-R3's reported figure.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1629: Z3 ruled, floor 30, 95% reported",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "b6f4910ca5b6c86b",
+   "claim": "Its per-venue range is a new decision-path number (drill step 6), so it is not built here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "K6 deferral stated only in research note",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "bcfd5b4fc02c8bcf",
+   "claim": "The measured pairings (0.0055 and 0.34) hold C1 at 1.0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "BTC floor_share 1.0 at 0.0055 and 0.34, all seeds",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "c09d7d253a9bea89",
+   "claim": "T1 holds: normal at r = 0.34, coverage 0.939 (>= 0.93) on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "normal 0.34 coverage 0.9387-0.9408, all at least 0.93",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "c7686d0d00333b87",
+   "claim": "Each cell gives stop share / share of stops at n = 30 / coverage of the reported interval / p99 of",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1086_d_gate_calibration.py",
+   "why": "run_cell emits exactly these fields",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "c8b7230cabca8051",
+   "claim": "If K0 at the floor covers at least 0.95 on the resampled BTC shape, step 1's finding did not replicate.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1086_d_gate_calibration.py",
+   "why": "C3 note flags BTC coverage at least 0.95",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "cfc3a7a9707ad638",
+   "claim": "shape: three-point (S3); r = 0.0055: 1.0 / 1.0 / 0.863 / 0.003 / 30; r = 0.34: 1.0 / 1.0 / 0.867 / 0.190 / 30; r = 0.65 (stress): 1.0 / 0.997 / 0.864 / 0.363 / 30; r = 3.0 (planted, not judged): 0.999 / 0.072 / 0.861 / 0.876 / 32",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "three-point row matches seed 20261205 values",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "d542f5453674e14e",
+   "claim": "Where the floor decides, no width fixes coverage on skewed data (step 1, M7: 0.562 to 0.717 on BTC's shape across K0-K3).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "0.562-0.717 range from step 1, not in run",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "e34010e2983dc1b0",
+   "claim": "Two readings beside (d)'s verdict, neither of which decides anything: regime, \"floor\" when the stop came at the first look (n = 30, the width already inside the limit there) and \"width\" otherwise; and the reason text corrected, so it no lon",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "K7 design appears only in note; ledger has no K7",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "e8fd4c9b89d47d9d",
+   "claim": "Run of record on 2026-12-05, seeds 20261205, 7 and 739955 (the day's ordinal): exit 1, VERDICT RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "seeds, ordinal, VERDICT RED; script exits 1 on RED",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "ec83ecaf4d9f95d9",
+   "claim": "The gate, scripts/mc_cl1086_d_gate_calibration.py, was committed ALONE at 8ab4ff01 after abaf0c90.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:8ab4ff01",
+   "why": "commit message says committed alone after abaf0c90",
+   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+  },
+  {
+   "key": "f1217cfc8c43330b",
+   "claim": "C3 replicates on every seed: coverage at the floor on the BTC store at r = 0.0055 is 0.559 / 0.560 / 0.562, as step 1 measured (0.562).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "BTC coverage 0.5586/0.5602/0.5621 at r=0.0055",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  },
+  {
+   "key": "f8456652456455ff",
+   "claim": "Ratio 0.65 is the pre-registered stress (BTC's sd against the tightest FX limit), a pairing no strategy has.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1086-d-gate-calibration.md",
+   "why": "stress definition only in note; BTC limit 0.339 consistent",
+   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d423cfd6-afb8-4fb0-95ef-00254556bed8",
+   "cost_usd": 0.4845844000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "057d0a93-b36d-4b1d-8592-c62689f93956",
+   "cost_usd": 0.3578603,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
+   "as_of": "2026-12-05"
+  }
+ ]
+}

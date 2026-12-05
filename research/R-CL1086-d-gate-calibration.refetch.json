@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1086-d-gate-calibration.md",
+ "rows": [
+  {
+   "key": "6c44f95fb1d7eb68",
+   "url": "https://arxiv.org/pdf/1810.08240",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via ar5iv tool summary, not verbatim",
+   "run": "237241a4-4c90-4a53-85c4-b26254781a86"
+  },
+  {
+   "key": "6f519852c90b3ff9",
+   "url": "https://calhoun.nps.edu/server/api/core/bitstreams/849dbbf4-e658-410c-91cf-c5c46d9fe9be/content",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF streams compressed; no readable text obtained",
+   "run": "237241a4-4c90-4a53-85c4-b26254781a86"
+  },
+  {
+   "key": "a11755535c62568b",
+   "url": "https://www.informs-sim.org/wsc09papers/070.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF streams compressed; no readable text obtained",
+   "run": "237241a4-4c90-4a53-85c4-b26254781a86"
+  },
+  {
+   "key": "e4edde1b3dc10490",
+   "url": "https://arxiv.org/pdf/1411.5279",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes surfaced via tool summary; §8 quote truncated",
+   "run": "237241a4-4c90-4a53-85c4-b26254781a86"
+  },
+  {
+   "key": "ef49bcb9f9f63a20",
+   "url": "https://arxiv.org/pdf/2010.09686",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract only paraphrased; quotes not seen verbatim",
+   "run": "237241a4-4c90-4a53-85c4-b26254781a86"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "237241a4-4c90-4a53-85c4-b26254781a86",
+   "cost_usd": 0.22753430000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

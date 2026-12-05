@@ -364,7 +364,9 @@ Each cell gives stop share / share of stops at n = 30 / coverage of the reported
   measured pairings (0.0055 and 0.34) hold C1 at 1.0. **That is a reason to read the failure, not to
   set it aside.**
 * **C2 HOLDS everywhere:** the largest p99 of |mean − true mean| among stops at a measured ratio is
-  **0.363 × the limit** (three-point, 0.65). The mean is known to within the limit the gate claims.
+  ~~**0.363 × the limit** (three-point, 0.65)~~ *(struck 2026-12-05: that is seeds 20261205 and
+  739955; `tools/verify_claims.py` read the run and found seed 7 higher)* **0.368 × the limit**
+  (three-point, 0.65, seed 7; 0.363 on the other two seeds). The mean is known to within the limit the gate claims.
 * **C3 replicates on every seed:** coverage at the floor on the BTC store at r = 0.0055 is **0.559 /
   0.560 / 0.562**, as step 1 measured (0.562).
 * **P1 reads as planted:** at r = 3.0 on normal shortfalls the floor share is **0.0** on every seed.
@@ -395,3 +397,14 @@ say so. They DISAGREE on one point: S1's remedy (raise the coefficient) cannot h
 near zero, and our stores are that case. The simulation also finds what neither source predicted: at
 the stress ratio, the same spikes that make s ≈ 0 in most samples move the stop off the floor in
 about 4% of them (C1).
+
+### 5.4 Dated note, 2026-12-05: the two checkers' records
+
+* `tools/verify_claims.py` (record `research/R-CL1086-d-gate-calibration.verify.json`) found one
+  claim WRONG: C2's maximum was stated from one seed. It is corrected in place above. It changes no
+  criterion (0.368 is far under 1.0). Its UNVERIFIABLE line is S3's quote, an external source.
+* `tools/refetch_check.py` (record `research/R-CL1086-d-gate-calibration.refetch.json`) could not read
+  the PDFs itself: S01 and S02 UNFETCHABLE (compressed streams), S03-S05 SUMMARY-ONLY. Its record is
+  committed as it reads. Every step-2 quote was checked by this session against pypdf text of the
+  served bytes, and the sha256 prefix of each PDF is in §2.1, so anyone can re-fetch and compare.
+  The checker's own run did not confirm them, and the ask carries that fact.
