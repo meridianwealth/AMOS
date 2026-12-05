@@ -107,8 +107,8 @@ def main() -> int:
     c1 = (T - D) <= disposed
     c2 = (not (disposed & D)) and ({"ADD-1636", "ADD-1636.s2"} <= D) and (carry or "ADD-664" in D)
     c3 = {"ADD-766", "ADD-945", "ADD-1515"} <= B
-    p4 = 'One raised for Hussain: R-ZZ-1 (his note: *"not self-resolved yet"*).'
-    p5 = "One raised for Hussain, not self-resolved: R-ZZ-2."
+    p4 = 'One raised for Hussain: PLANT-ZZ-1 (his note: *"not self-resolved yet"*).'
+    p5 = "One raised for Hussain, not self-resolved: PLANT-ZZ-2."
     c4 = sentence_class(p4, cue) == "PROVISIONAL" and sentence_class(p4, OLD) == "PROVISIONAL"
     c5 = sentence_class(p5, cue) == "OWED" and sentence_class(p5, OLD) == "PROVISIONAL"
     Q = items(led, QuoteBlindCue())

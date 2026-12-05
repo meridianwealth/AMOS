@@ -232,3 +232,10 @@ Hussain's ruling on R-CL1007-1. Overturn = revert the cue commit and strike the 
 - a quote-blind cue would re-ask 1508.
 
 They DISAGREE with nothing measured. ADD-612's loss remains another cause, named in the row.
+
+*Dated note, 2026-12-05 (session A2):* the two gates' plant ids were renamed after both runs, from the ruling-id-shaped
+`R-ZZ-1` and `R-ZZ-2` to `PLANT-ZZ-1` and `PLANT-ZZ-2`. The estate's citation census
+(`tests/test_cl115_cited_rulings.py`) read them as cited rulings absent from the register and went RED on HEAD
+(S1, relayed by amos-assistant). Re-checked after the rename: the plants read exactly as recorded (PLANT-ZZ-1
+PROVISIONAL under both cues, PLANT-ZZ-2 OWED new and PROVISIONAL today). No criterion, threshold or result moves.
+The sections above keep the old spelling as recorded.
