@@ -3,7 +3,7 @@
 Row: CL-1091 (vault `05-build/open-items.md`, logged by A9 under F257, measured 2026-12-05). Base 667fad23
 (wt-A12 synced 2026-12-05 ~12:45Z).
 
-**Four-step: step 3 of 4** (step 4 pre-registered below; results to follow)
+~~Four-step: step 3 of 4 (step 4 pre-registered below; results to follow)~~ *(struck 2026-12-05: step 4's results landed, section 9)*
 
 **Why this note has four steps.** The row is engineering. But the fix adds a test to the builder's focused set,
 and Hussain RULED that set's shape (FIX_DRILL.md dated addition 2026-11-16, ledger 24e394f9: the one-liner plus
@@ -173,3 +173,43 @@ walked files per seed. Fixed seeds are 1091 and 20261205, and the fresh seed is 
 
 Any failed criterion is recorded as found, and the build is not landed on a failed P1, P2 or P3. **Agreement**
 is read across the three legs: stores (step 1), sources (step 2), and this gate.
+
+## 9. Step 4: results (against the pre-registration 54138a86)
+
+**Simulation leg:** scripts/mc_r_cl1091_1_census_trigger.py (gate 0466401c, committed alone after 54138a86).
+
+Run 2026-12-05 on this tree, with the O1 build in the working tree. Result: **GREEN, P1 to P5 all held.**
+
+| Criterion | Result |
+|---|---|
+| P1 census reads the plant | 1,239 of 1,239 walked files read the planted append as a FINDING, 0 missed |
+| P2 GREEN selects test_f200 | all 1,239 walked files; both recorded slips (867cf91e, 245af6d6) through `focused` itself; 0 misses in each seed's 100-file sample |
+| P3 twin | 0 of 3,289 non-walked paths (tests/*.py, scripts/mc_*.py, research/) get test_f200 |
+| P4 materiality vs the pre-build verb | RED missed test_f200 in 100 of 100 files on seed 1091 and 100 of 100 on seed 20261205 (share 1.0, bar 0.5): import edges never selected it |
+| P5 ruled shape | scanners empty, loop census unchanged, and GREEN minus RED is exactly {test_f200} in every sampled world |
+
+**Disclosed:**
+- **The fresh seed collapsed.** The pre-registration set the fresh seed to "the run day as YYYYMMDD", which is
+  20261205, the same as a fixed seed. One more run on a distinct fresh seed, 51205, is a SUPPLEMENT outside the
+  pre-registration: GREEN, with RED missing 100 of 100 and GREEN missing 0 of 100.
+- **A smoke run** at SAMPLE 2 before the gate commit is unscored.
+- **The build was drafted before step 1** (see the head of the note). The gate tests that draft unchanged.
+
+**Agreement:** the three legs agree:
+- the stores: 2 of 2 recorded slips caught by O1, 0 by O2;
+- the sources: the A-graded safe rule is to select a test when a file it reads changes;
+- this gate: every walked file is caught, nothing outside the walk is touched, and the import edges alone caught
+  none of the 200 sampled.
+
+**Where they disagree, carried:** the row also names the loop censuses and the nightly's loop reach. On the
+record, selecting those for the nightly proves nothing (O2), so that part is a LEFTOVER about the F98 census's
+own scope. The cost figure (~51 s) is measured on one machine at one load and is not a gate criterion.
+
+## 10. Leftovers (named, not built)
+
+- Three other estate-wide walkers have the same selection hole, but they are not store-write censuses:
+  `governance/git_env` (`tests/test_git_env_census.py`), `governance/salted_hash_scan.py`, `health/structure.py`
+  (each has `ROOTS = ("adaptive_apex", "scripts", "tools")`). Each would register as one more `STORE_CENSUS`-style
+  line once its walker is exposed. A new row is recommended.
+- Whether the nightly health checker (a scheduled process, not a `daemon_manager` loop) belongs under the F98
+  in-place write census. That widens a census, so it needs its own row.
