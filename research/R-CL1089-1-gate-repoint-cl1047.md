@@ -54,8 +54,8 @@ R-CL995-1 step 2):
 
 | Grade | Source | At which break |
 |---|---|---|
-| A | Barr, Harman, McMinn, Shahbaz, Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015 | A and D: a re-pointed oracle is a partial oracle, stated |
-| A | Jia & Harman, *An Analysis and Survey of the Development of Mutation Testing*, IEEE TSE 37(5), 2011 | A: the re-pointed gate must still kill a wrong gain |
+| A | Barr, Harman, McMinn, Shahbaz, Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015, read at https://web.eecs.umich.edu/~weimerw/2018-481/readings/testoracles.pdf | A and D: a re-pointed oracle is a partial oracle, stated |
+| A | Jia & Harman, *An Analysis and Survey of the Development of Mutation Testing*, IEEE TSE 37(5), 2011, read at https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf | A: the re-pointed gate must still kill a wrong gain |
 
 - Barr et al. 2015, s2.3, p.5: *"While test oracles cannot, in general, be both sound and complete, we can, nevertheless, define and use partially correct test oracles."* For A: a list re-point keeps I4 a sound oracle for every token NOT on the list. Any other gain is still RED.
 - Barr et al. 2015, s5.3, p.15, **arguing the other way**: *"It rests on the implicit assumption that the previous version can serve as an oracle for existing functionality."* I4 IS that assumption (D0 as the oracle for D1). It is legitimate only while D1 is meant to agree with D0, and CL-1047 deliberately does not. So I4 must be re-pointed or it tests nothing true.
