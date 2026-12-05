@@ -60,6 +60,13 @@ def test_plant_a_shape_only_drive_refuses_the_rule_convention_families(monkeypat
 
     def shape_only(pool_path, **kw):
         kw.pop("family", None)
+        # F05 / CL-1090 (session A1, 2026-12-05): a shape-only caller derives
+        # its origin from what it passes, as CL-80 requires of every caller.
+        # Without this the kept 'mechanism-cited' origin was refused by CL-80
+        # BEFORE the spec check, so this plant read SpawnRefused, not the
+        # SpecSilent defect it plants. A test-side repair of the plant only:
+        # what the gate requires is unchanged.
+        kw["origin"] = g.sp.origin_for(kw["shape"], None)
         return real(pool_path, **kw)
 
     monkeypatch.setattr(g.sp, "spawn", shape_only)
