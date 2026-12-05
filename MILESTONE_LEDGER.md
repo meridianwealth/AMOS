@@ -120730,3 +120730,28 @@ LEFTOVERS:
 - a gate death on an exhausted machine reads RED, not as a non-verdict — `LIMIT — deferred by amos-assistant until it recurs`
 
 FILES. `research/R-CL1084-cl242-memory.md`, `research/measure_cl1084_cl242_memory.py`, `research/measure_cl1084_cl242_memory.out.txt` (a869559a, efdfc477). `research/R-CL990-1-breach-cures-four-steps.md` (section 15), `research/measure_cl404_world_profile.py`, `research/measure_cl404_pool_scaling.py`, `research/measure_cl404_whole_gate_2026-12-04.out.txt` (77e78d6f). `artifacts/fix_blast/cl956_2026-12-04.json` (000e07a6), `artifacts/fix_blast/2026-12-04.json` (c4b97175). Vault `05-build/open-items.md` (1aba7f35, c5415ead). `MILESTONE_LEDGER.md` (this addendum, and the notes under 1614 and 1623 at f9aea181).
+
+## Addendum 1640 — F05 / CL-1090 FIXED at f6a316a8: the spawn-provenance gate's RED plant derives its origin with `spawn.origin_for`, so it again isolates the SpecSilent defect it plants. A test-side repair of a plant; what the gate requires is unchanged (session A1, worktree wt-A1)
+
+**The hand.** amos-assistant, 2026-12-05: CL-1090 is an S1 break in A1's own F05, to be built now through the drill. The row was logged by A1 at the assistant's request, vault f1c5a939, door lines 999b1847.
+
+**Route (R4).** The claim was that `tests/test_spawn_provenance_gate.py::test_plant_a_shape_only_drive_refuses_the_rule_convention_families` is red at HEAD: *"assert 'SpecSilent' in "low_volatility: spawn raised SpawnRefused: origin 'mechanism-cited' on shape 'cross_sectional' filed as 'xs_momentum'..."*. Step 2, the failing thing's own docstring, answered it: *"RED plant: the gate's drive with `family=` stripped is HEAD's defect — every rule-convention family breaches I7 as SPEC SILENT."* The plant names SpecSilent as its defect. Since 77daa03b, `adaptive_apex/research/spawn.py` `spawn` refuses a 'mechanism-cited' origin that cannot cite an inventory effect, and that check runs before the spec check. A shape-only drive that keeps the gate's literal origin is refused for the CL-80 reason first. The first bad commit was found by bisect, running only this test in clean git-archive exports: bea114e9 passes; 77daa03b and b932bb4b fail.
+
+**Differential.** (a) The plant is stale: a correct CL-80 refusal masks the planted defect. (b) CL-80's refusal is wrong. The GREEN twin separates them: the shipped drive with family spawns 30 of 30 families clean, so CL-80 refuses only an origin its caller did not derive. That is the behaviour addendum 1603 built and named. (a) holds.
+
+**Gap (R3).** The plant's drive keeps an origin that CL-80 obliges every caller to derive (`spawn.origin_for`, addendum 1603), so today it tests CL-80 rather than SpecSilent. **Classification:** a test-side repair of a plant. No money, venue, universe, compliance, amendment or new number. **What the mechanism does that the check does not require:** the plant's drive now builds its spawn as a real shape-only caller would after CL-80, deriving the origin from what it passes. So the plant keeps meaning *"a shape-only bind is SpecSilent"* through any later change to the origin rules. **Pre-mortem:** if `origin_for` someday returned an origin that refuses for a third reason, the plant would go red again for the wrong reason. The plant's own SpecSilent assertion catches that, as it caught this.
+
+**Build.** `tests/test_spawn_provenance_gate.py`, the plant's `shape_only`: `kw["origin"] = g.sp.origin_for(kw["shape"], None)` after `family` is stripped, with a dated comment. Nothing else moves. The twin, the gate (`scripts/mc_spawn_provenance.py`) and `spawn()` are unchanged.
+
+**Proof.**
+- On 77daa03b's clean export, the old plant gives 1 failed, 5 passed, and the repaired file gives 6 passed.
+- Sensitivity: a healthy drive (family kept, origin derived with `origin_for(shape, family)`) gives breaches {} with 30 of 30 families, so the plant's own I7 assertion fails when the defect is absent.
+- `tests/test_spawn_provenance_gate.py`: 6 collected before (5 passed, 1 failed), 6 collected and 6 passed after. Focused: 6 collected, 6 passed (`tools/suite_time.py focused`, 1 file).
+
+**Learn (step 23).** A1's F05 build skipped drill step 3, check what exists, for the tests that drive `spawn()`. Addendum 1603's focused set (652/652) did not select this gate's test file, which reaches `spawn` only through `scripts/mc_spawn_provenance.py` loaded by path. A test that loads a gate by file path is invisible to an import-based selector. Before a refusal moves into a shared owner, grep the tests for the owner's name.
+
+RULINGS: none yet; none needed (a test-side plant repair; CL-80 stands as built under addendum 1603).
+
+FILES. Build f6a316a8: `tests/test_spawn_provenance_gate.py` (`test_plant_a_shape_only_drive_refuses_the_rule_convention_families`). Fault row: vault f1c5a939; door lines 999b1847 (`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`).
+
+LEFTOVERS: none
