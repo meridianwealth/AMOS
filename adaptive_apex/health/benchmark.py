@@ -2941,6 +2941,24 @@ FAULT_CLASS: Dict[str, str] = {
     # the same promotion failure recorded night after night and swept by
     # nothing
     "CL-1092": "K12",
+    # measured: unbudgeted gates outgrow the 900 s default on the slowed
+    # machine
+    "CL-1093": "K00:measured",
+    # research-record gates that never read GREEN are selected as release
+    # gates
+    "CL-1094": "K12",
+    # gates that were GREEN read RED with their cited rows closed
+    "CL-1095": "K12",
+    # scratch-git gates still fail on held or refused git under load
+    "CL-1096": "K12",
+    # gates fetch with no vendor key in the release environment
+    "CL-1097": "K12",
+    # gates pin text or blobs of modules that have changed
+    "CL-1098": "K12",
+    # a MemoryError on an exhausted machine reads as a code red
+    "CL-1099": "K12",
+    # sealed-lane tests fail on environment and print readers with no row
+    "CL-1100": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
