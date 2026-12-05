@@ -9,6 +9,8 @@ MemoryError reds recur. They recurred on 2026-12-04 (mc_uu_none_path, mc_f36_sta
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## 1. Step 1 — each option, broken alone on our stores
 
 ### The question
@@ -119,3 +121,54 @@ No A source exists for this question. No source read separates resource exhausti
 - O2's tail match must read numpy's "Unable to allocate" as well as "MemoryError" (numpy source).
 - O3 is supported by the shared-commit mechanism (Microsoft), and limited by the rerun literature: a rerun is evidence, not proof (Haben et al.). So the rerun's verdict is read as its own, and a second memory death reads ERROR, never GREEN.
 - O4's counters exist, but sampled after death they read the machine after the pressure; no source measures that pairing. It is graded E, worth pre-registering, and is not adopted.
+
+## 3. Step 3 — the options refined from steps 1 and 2, and the recommendation
+
+### Where each option stands
+
+- **O1 (keep RED):** broken on the record. 5 of 5 memory deaths were reds no commit caused, each charged to
+  a gate that passes most nights.
+- **O2 (read ERROR):** fail-closed on the night's outcome, but blind to a leak. It must match numpy's "Unable
+  to allocate" form as well as "MemoryError" (step 2).
+- **O3 (rerun once alone):** decides by experiment. The shared-commit mechanism says a machine exhaustion
+  need not recur alone (Microsoft). The rerun literature says a rerun is evidence, not proof (Haben et al.):
+  a rerun that passes may still hide a real fault.
+- **O4 (sample commit at death):** graded E. Sampled after death, it reads the machine after the pressure.
+  It needs a per-gate number nobody has measured. Not adopted. It is recorded as a pre-registrable
+  experiment.
+
+### Refinement: O3', rerun alone once, read by what the rerun shows
+
+1. A gate run whose tail's last traceback line is a MemoryError (`MemoryError`, or numpy's `Unable to
+   allocate ...`) and whose rc is non-zero is **not read yet**. It is run once more, in a slot, alone among
+   its own selection.
+2. **The rerun's verdict stands as the verdict**, with one exception (3). A RED or TIMEOUT that reproduces
+   on the gate's own verdict line is charged to the gate as before. A GREEN stands, and the first death is
+   recorded beside it (`memory_rerun: {first_tail, rerun_verdict}`) so the record keeps it. Haben's caution
+   is answered by keeping the evidence, not by discarding the pass.
+3. **A second death on memory reads ERROR** ("died on memory twice; machine commit exhausted or a leak:
+   unread"). ERROR fails the night as TIMEOUT does. It is never GREEN, and never charged to the code as a
+   RED. Two deaths in a row cannot be told apart from a leak without O4's sample, so the reading says so.
+4. A death on any other exception is untouched: it stays RED (CL-997's rule, that a refusal on anything a
+   run computed stays RED, is not re-opened).
+
+**What it does that the check does not require:** a memory death becomes an experiment with a record. The
+promotion and close records keep every first death with its rerun's verdict, so a gate that dies on memory
+again and again shows as a pattern for its owner even when each rerun passes.
+
+### Pre-adoption checklist (addendum 411)
+
+- reused holdout, hindsight labels, small N per cell: the record has 5 deaths. The rule is not fitted to
+  them. It is decided on the mechanism, and the gate tests it on planted runs.
+- uncounted trials: no figure is fitted.
+- cost differences: one extra run per memory death, about 1 every 4 nights on the record; each gate's
+  own length.
+- a settled ruling it re-opens: CL-997 (a refusal on a computed value stays RED) is untouched. Addendum
+  984's cap holds, because the rerun takes a slot.
+- an existing module it duplicates: `release_gates.read_run` and the runner own the reading. The rerun
+  uses the runner's own slot path; no second runner.
+
+### Recommendation
+
+**O3'**, built PROVISIONAL under Hussain's standing rule of 2026-12-01 (ledger 0766b79b). Its break-test is
+the pre-registered gate of step 4.
