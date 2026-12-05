@@ -3,7 +3,7 @@
 Row: CL-1091 (vault `05-build/open-items.md`, logged by A9 under F257, measured 2026-12-05). Base 667fad23
 (wt-A12 synced 2026-12-05 ~12:45Z).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Why this note has four steps.** The row is engineering. But the fix adds a test to the builder's focused set,
 and Hussain RULED that set's shape (FIX_DRILL.md dated addition 2026-11-16, ledger 24e394f9: the one-liner plus
@@ -102,3 +102,45 @@ A research leg (research-leg agent, 2026-12-05) read the three PRIMARY rows in f
 | ungraded, NOT USED (abstract only) | Memon et al., "Taming Google-Scale Continuous Testing", ICSE-SEIP 2017. https://research.google/pubs/taming-google-scale-continuous-testing/ | Not read in full. | Silent on file-reading tests. NOT USED. |
 
 **Decided on A:** a selector that follows only code edges is unsafe for a test that reads files. The safe rule is to select the test when a file it reads has changed (Ekstazi, Celik). That rule is O1, worked out from the census's own walk instead of watched at run time. **Both papers also track files that do not yet exist.** O1's walk reads the working tree on disk, so an ADDED file is walked as soon as it exists. **The opposing source** is about cost, not safety. Its trade-off assumes delayed detection is cheap. Here delayed detection lands on a peer's close (O0, broken above).
+
+## 7. Step 3: options refined, and the recommendation
+
+**One refinement considered and broken.** O1' adds test_f200 only when the changed file's TEXT shows an append
+open, such as `open(..., "a")`. That would avoid O1's ~51 s on most builds. It is broken because the census
+classifies AST shapes: `Path.open("a")`, a mode held in a name, and `.open(` on any expression. A text test would
+be a second, weaker copy of the census, which would drift from it. Item 7 of the break-test ("an existing module
+it duplicates") rules it out.
+
+**O1 refined.** The trigger is the census's own walk (`"module:function"`), called at selection time, not a copy
+of its folder list. A census that widens or narrows its ROOTS or its skips moves its trigger with it. A future
+estate census registers as one line in `STORE_CENSUS`. The verb prints which census it added and which changed
+paths that census's walk read, so the builder sees why the set grew. **What it does that the check does not
+require:** a hard-coded "add test_f200 for `scripts/`" would turn the plant green. It would not follow the
+census's skips, and it would not take a second census.
+
+**RECOMMENDATION: O1, with the census's own walk as the trigger.** The reason: it is the A-graded safe rule
+(select a test when a file it reads changed; Ekstazi, Celik). It catches 2 of the 2 recorded slips, where O2
+catches 0 and O3 reverses a settled ruling. Its cost is ~51 s of pool time on a code build, against an S1 repair
+plus a peer's NOT_CLOSED per slip. It is PROVISIONAL as R-CL1091-1, because it adds a test to the RULED focused
+set (24e394f9). The two pins of the ruled shape in `tests/test_cl706_focused_verb.py` are amended by function
+identity to read "the one-liner plus the loop census plus the store-write census". If Hussain says no, the
+revert is one constant: `STORE_CENSUS = {}`.
+
+**Reconciliation.** The code (what runs) adds import-edge tests and loop censuses only. The vault (what was
+ruled): CL-706's follow-up chose a census trigger over folder scanners for loop reach. The research (what is
+known) says the same rule is the safe one for any test that reads files. The disagreement is an **unbuilt
+intent**. The 2026-11-16 reasoning ("no import edge and no folder scan selects those tests") covers test_f200
+equally, but the build named only the three tests that read the loops.
+
+**Break-test before adopting (addendum 411's seven), on O1.**
+1. *Reused holdout*: there is no fitted parameter. The two slips found the gap AND are its replay, so the step-4
+   gate tests every file the census walks, not the two slips.
+2. *Hindsight labels*: "would have caught" is computed by the shipped selector, not by reading.
+3. *Small N per cell*: N = 2 slips, so no rate is claimed. The gate's N is the 1,239 walked files.
+4. *Uncounted trials*: O0 to O3 and O1' are counted here, and one design is built.
+5. *Cost differences*: ~51 s on a focused set that touches code under the census roots.
+6. *A settled ruling it re-opens*: scanners stay off (24e394f9), and a test pins it. It EXTENDS the ruled set,
+   hence PROVISIONAL.
+7. *An existing module it duplicates*: `capability_inventory --check "store census"` finds no match.
+   `governance/test_scanners.py` selects by FOLDER, the ruled-off route. `store_write_census.loop_reach` covers
+   loops only. Nothing selects by a census's own walk.
