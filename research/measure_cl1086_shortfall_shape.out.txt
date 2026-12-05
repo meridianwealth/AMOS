@@ -1,0 +1,220 @@
+{
+ "root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "m1_paper": {
+  "strategies_with_fills": 48,
+  "fills": 77,
+  "strategies_one_distinct_value": 44,
+  "top5": [
+   [
+    "S-BG-0239",
+    {
+     "fills": 7,
+     "distinct": [
+      5.51
+     ],
+     "sd": 0.0,
+     "first": "2026-09-01",
+     "last": "2026-12-02"
+    }
+   ],
+   [
+    "S-BG-10924",
+    {
+     "fills": 5,
+     "distinct": [
+      5.51
+     ],
+     "sd": 0.0,
+     "first": "2026-09-23",
+     "last": "2026-12-01"
+    }
+   ],
+   [
+    "S-BG-14325",
+    {
+     "fills": 5,
+     "distinct": [
+      5.51
+     ],
+     "sd": 0.0,
+     "first": "2026-09-25",
+     "last": "2026-11-24"
+    }
+   ],
+   [
+    "S-BG-0238",
+    {
+     "fills": 4,
+     "distinct": [
+      5.51
+     ],
+     "sd": 0.0,
+     "first": "2026-09-10",
+     "last": "2026-11-23"
+    }
+   ],
+   [
+    "S-BG-7669",
+    {
+     "fills": 4,
+     "distinct": [
+      6.2,
+      29.45
+     ],
+     "sd": 11.625,
+     "first": "2026-09-13",
+     "last": "2026-11-27"
+    }
+   ]
+  ]
+ },
+ "m2_live": {
+  "live_orders_store_exists": false,
+  "rows": 0
+ },
+ "m3_half_spread_bps": {
+  "venue_fee_measurements.jsonl:BTC-USD": {
+   "n": 1678,
+   "mean": 0.0381,
+   "sd": 0.2207,
+   "skew": 9.494,
+   "exkurt": 110.471
+  },
+  "ibkr_quote_spreads.jsonl:CHFZAR.FOREX": {
+   "n": 155,
+   "mean": 0.6491,
+   "sd": 0.1139,
+   "skew": -0.668,
+   "exkurt": 0.313
+  },
+  "ibkr_quote_spreads.jsonl:CHFZAR": {
+   "n": 12,
+   "mean": 0.6015,
+   "sd": 0.1842,
+   "skew": -0.084,
+   "exkurt": -1.105
+  },
+  "ibkr_quote_spreads.jsonl:EURUSD.FOREX": {
+   "n": 29,
+   "mean": 0.0615,
+   "sd": 0.025,
+   "skew": 1.103,
+   "exkurt": 0.211
+  }
+ },
+ "m4_limits": {
+  "as_of": "2026-12-05",
+  "strategies_with_dial": 46,
+  "limit_bps_min": 0.338,
+  "limit_bps_p25": 3.599,
+  "limit_bps_median": 5.461,
+  "limit_bps_max": 40.0,
+  "tightest3": [
+   [
+    0.338,
+    "S-BG-7669",
+    4
+   ],
+   [
+    0.427,
+    "S-BG-7685",
+    4
+   ],
+   [
+    2.412,
+    "S-BG-0238",
+    4
+   ]
+  ]
+ },
+ "m5_stop_n": {
+  "sd=0.025 limit_bps_min=0.338": {
+   "fixed_stop_n": 30,
+   "uniform_stop_n": 30
+  },
+  "sd=0.2207 limit_bps_min=0.338": {
+   "fixed_stop_n": 30,
+   "uniform_stop_n": 30
+  },
+  "sd=0.025 limit_bps_median=5.461": {
+   "fixed_stop_n": 30,
+   "uniform_stop_n": 30
+  },
+  "sd=0.2207 limit_bps_median=5.461": {
+   "fixed_stop_n": 30,
+   "uniform_stop_n": 30
+  },
+  "sd above which the 30 floor no longer decides (uniform), limit_bps_min=0.338": 0.506,
+  "sd above which the 30 floor no longer decides (uniform), limit_bps_median=5.461": 8.18
+ },
+ "m6_floor_coverage": {
+  "ibkr_quote_spreads.jsonl:CHFZAR.FOREX": {
+   "samples": 155,
+   "n": 30,
+   "draws": 20000,
+   "seed": 20261205,
+   "fixed_1.96_coverage": 0.9345,
+   "uniform_coverage": 0.9976
+  },
+  "venue_fee_measurements.jsonl:BTC-USD": {
+   "samples": 1678,
+   "n": 30,
+   "draws": 20000,
+   "seed": 20261205,
+   "fixed_1.96_coverage": 0.5564,
+   "uniform_coverage": 0.5716
+  }
+ },
+ "m7_options_at_floor": {
+  "ibkr_quote_spreads.jsonl:CHFZAR.FOREX": {
+   "store_mean_bps": 0.6491,
+   "seed": 20261205,
+   "draws": 20000,
+   "K0": {
+    "n": 30,
+    "coverage": 0.9345,
+    "worst_miss_beyond_interval_bps": 0.0498
+   },
+   "K1": {
+    "n": 30,
+    "coverage": 0.9981,
+    "worst_miss_beyond_interval_bps": 0.021
+   },
+   "K2": {
+    "n": 60,
+    "coverage": 0.9447,
+    "worst_miss_beyond_interval_bps": 0.0314
+   },
+   "K3": {
+    "n": 30,
+    "coverage": 0.9356,
+    "worst_miss_beyond_interval_bps": 0.0566
+   }
+  },
+  "venue_fee_measurements.jsonl:BTC-USD": {
+   "store_mean_bps": 0.0381,
+   "seed": 20261205,
+   "draws": 20000,
+   "K0": {
+    "n": 30,
+    "coverage": 0.5622,
+    "worst_miss_beyond_interval_bps": 0.0378
+   },
+   "K1": {
+    "n": 30,
+    "coverage": 0.5667,
+    "worst_miss_beyond_interval_bps": 0.032
+   },
+   "K2": {
+    "n": 60,
+    "coverage": 0.7167,
+    "worst_miss_beyond_interval_bps": 0.0319
+   },
+   "K3": {
+    "n": 30,
+    "coverage": 0.5646,
+    "worst_miss_beyond_interval_bps": 0.032
+   }
+  }
+ }
+}
