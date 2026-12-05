@@ -152,3 +152,72 @@ is about 0.56 for every width, because the samples cannot see the tail; the miss
 that instrument's limit. The 0.81-0.83 cell is real for Z3 at sd / limit near 3, a regime no measured
 instrument is in. Every option that would raise coverage on the skewed shape (K2, K4, K6) needs a new
 or re-opened decision-path number.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources, fetched, quoted from FULL TEXT, and graded
+
+Every quote below was checked by this session against the text extracted with pypdf from the PDF
+the URL served (whitespace, hyphenation and ligatures normalised; nothing else). The PDFs' sha256
+prefixes are given so the bytes can be re-fetched and compared. Grades use addendum 411's scale.
+
+### 2.1 Sources read in full text
+
+| # | Source (full https:// URL that served the text) | Grade | Quote (full text, verified) | Bears on |
+|---|---|---|---|---|
+| S1 | Singham & Schruben, "Finite-sample performance of absolute precision stopping rules", INFORMS J. Computing 24(4):624-635, 2012; https://calhoun.nps.edu/server/api/core/bitstreams/849dbbf4-e658-410c-91cf-c5c46d9fe9be/content (sha256 63d27532e93983ba; a U.S. Government work) | A (peer-reviewed; replicated only by the authors' own analytics against their own simulation) | abstract, p. 624: *"we show that this rule will lead to a bias in coverage even if all of the assumptions supporting the procedure are true"*; *"it is optimal to increase the confidence coefficient used in the stopping rule"*. §1, p. 624: *"Stopping may occur when the sample variance is small, but the observations may not be centered near the true mean."* §6, p. 632: *"coverage is worse than what it would be for standard normal data, because the assumptions of the procedure are not met."* p. 633: *"The confidence coefficient of the procedure must be much higher than the coverage desired to compensate for the nonnormality or dependence of the underlying data."* p. 633: *"More research is needed to determine what adjustments must be made in the cases where the output distribution is completely unknown."* §3, p. 627: *"most practitioners start with a higher value of k to avoid stopping early."* §6, p. 633: *"One rule checks the stopping condition every five observations instead of after each one."* | R-F23-1's own grade-A basis, now read in full. The quote at `promotion_judge.py` (the STOP_Z comment) is verbatim. **Scope that the quote did not carry:** the rule studied starts at k = 2, not 30, and reports X̄ ± δ; the analytic results are for normal data only; the skewed case is Exp(1) by simulation; heavy tails beyond Exp(1) and starting samples above 2 are not studied |
+| S2 | Singham & Schruben, "Analysis of sequential stopping rules", Proc. 2009 Winter Simulation Conference, pp. 723-730; https://www.informs-sim.org/wsc09papers/070.pdf (sha256 afc12151e6d1f9e9) | B (conference proceedings, review not established; the authors' own earlier version; nothing sold) | §1, p. 723: *"The extent of the loss depends on the level of output precision required by the procedure."* §4, p. 727: *"If the first few observations happen to be close together, the stopping rule could be met before a sample that represents the variance of the data can be collected."* §2, p. 724: *"Sequential stopping rules will lead to coverage that is less than desired."* | The mechanism step 1 measured on BTC's shape (a sample that has not seen the variance), named by the source |
+| S3 | Howard, Ramdas, McAuliffe & Sekhon, "Time-uniform, nonparametric, nonasymptotic confidence sequences", Ann. Statist. 2021; https://arxiv.org/pdf/1810.08240 (v10, sha256 af405f91fa3fde0e) | A | p. 2, (P3): *"we make no assumptions on the stopping rule used by an experimenter to decide when to end the experiment, or when to act on certain inferences"*. §5, p. 18, on the "Naive SN" strategy, which *"plugs the empirical variance estimate ... into the two-sided normal mixture (14)"*: *"It ignores the facts that the observations are not sub-Gaussian with respect to their true variance and that the variance is estimated. This strategy is similar to that of Johari et al. (2017) and does not guarantee coverage."*; *"coverage rates can easily be inflated for asymmetric, heavy-tailed distributions, as we illustrate"*; on Ber(0.01): *"The naive self-normalized strategy, on the other hand, yields confidence intervals that are too small and fail to control false positive rate."*; on a three-point law that *"takes value 20 with probability 0.01"*: *"In this most difficult case, only the empirical-Bernstein strategy yields tight intervals while controlling false positive rates."* | **The decisive source.** `containment.uniform_half_width` plugs the sample variance into the two-sided normal mixture: it IS the "Naive SN" strategy. The paper that supplies its formula says it does not guarantee coverage on rare-spike data, which is BTC's shape (step 1, §1.1). The anytime guarantee (P3) belongs to the known-variance boundary, not to Z3 as shipped |
+| S4 | Waudby-Smith & Ramdas, "Estimating means of bounded random variables by betting", JRSS-B 2024; https://arxiv.org/pdf/2010.09686 (sha256 d783b1200025fbdf) | A (as fetched a preprint, v. 2022-08-29) | abstract, p. 1: *"the classical problem of estimating an unknown mean from bounded observations"*; *"our bounds are adaptive to the unknown variance, and empirically vastly outperform existing approaches based on Hoeffding or empirical Bernstein inequalities"* | K6: the honest repair needs a KNOWN bound on each observation. A per-fill shortfall bound per venue is a number nobody has declared |
+| S5 | Hesterberg, "What teachers should know about the bootstrap", The American Statistician 69(4), 2015; https://arxiv.org/pdf/1411.5279 (sha256 80e30e7435f9860a) | A (published version; the 5000 figure is the author's asymptotics plus his own simulation) | §4.5: *"The usual rule in statistics, of using classical t methods if n ≥ 30 and the data are not too skewed, is imprecise and inadequate."*; *"requires n ≥ 5000 for a 95% interval or two-sided α = 0.05 test, for an exponential population."* §5.6: *"All of the intervals badly under-cover on the right—the intervals are not long enough on the right side."* §8: *"For small samples it would be reasonable to make less than a full correction for skewness, because skewness is hard to estimate in small samples."* | **Argues the other way from T-R3's floor:** n = 30 is far from enough under skew 2; BTC's is 9.5. Also against K3 (a skew correction estimated from 30 points) |
+| S6 | Boos & Hughes-Oliver, "How large does n have to be for Z and t intervals?", The American Statistician 54(2), 2000; read as the 1998 preprint https://www4.stat.ncsu.edu/~boos/papers/clt5.pdf (sha256 eb29a9ff899a7af9) | A for the journal text; the preprint may differ | §1: *"it depends mostly on the skewness of the X density"* (verified with the text layer's letter-spacing removed; the rest of the text layer is too garbled to verify) | Supports S5's direction only. Its rule of thumb and tables could not be verified from the bytes and are NOT USED |
+
+### 2.2 NOT USED (full text not reached, or not verifiable by this session)
+
+Chow & Robbins 1965 and Glynn & Whitt 1992 (Project Euclid served empty pages twice); Johnson 1978
+(JSTOR, not reached even at abstract depth); Rhiel & Chaffin 1996 (read by a research leg through a
+summariser only, so its quotes are not verified against bytes); Singham's 2010 thesis (downloaded,
+not read); Boos & Hughes-Oliver's tables and rule of thumb (garbled text layer). S1 cites Chow-Robbins
+and Glynn-Whitt for asymptotic validity as δ → 0; that is second-hand here and decides nothing.
+
+### 2.3 What the full texts change against step 1
+
+* **R-F23-1's grade-A basis, read at last, supports the direction it was cited for and not the
+  regime we are in.** S1 recommends raising the stopping coefficient for normal data starting at
+  k = 2. Our rule starts at 30, the stop is decided by the floor on every measured instrument (step 1,
+  M5), and S1 says plainly that for an unknown distribution *"more research is needed"*. The STOP_Z
+  comment quoted S1 accurately; what it left out is the scope.
+* **Z3 as shipped is S3's "Naive SN", which S3 says does not guarantee coverage on asymmetric,
+  heavy-tailed data.** That is what step 1 measured (0.567 at the floor on BTC's shape). The ruled
+  switch is still better than Z2 in the near-floor regime (the F268 gate's own table). But the claim
+  that (d) is "anytime-valid" holds only where the sample variance is close to the true one. The
+  record's word "anytime-valid" (promotion_judge's reason text) overstates it on skewed data.
+* **The honest repair S3 and S4 offer (empirical Bernstein or betting) needs a declared range per
+  observation.** That is K6, and its bound is a new decision-path number (drill step 6). No module in
+  the estate computes either: `tools/capability_inventory.py --check bernstein` and `--check hoeffding`
+  find no module; `--check "confidence sequence"` finds only the mc_ harnesses
+  (`scripts/mc_anytime_valid_gate.py`, `scripts/mc_live_edge_monitor.py`, `scripts/mc_prior_update.py`).
+* **S5 and S6 argue the other way from the 30 floor itself.** On BTC's shape no floor this estate's
+  fill rate can reach would bring coverage to 0.95 (step 1: 0.717 at 60). So coverage at the floor
+  cannot be repaired by n. It can be repaired only by a bound (K6), or made honest by saying what the
+  reading does and does not claim (K7).
+* **Materiality is the source-free fact that decides the urgency.** On BTC's shape the worst miss is a
+  thousandth of the limit. The precision claim (true half-width within the limit) holds by orders of
+  magnitude wherever the floor decides. The coverage failure is real; on today's stores it does not
+  move any verdict.
+
+### 2.4 Routing the two §1.3 observations (R4)
+
+Step 1 noted that the tightest pool's limit (S-BG-7669, 0.338 bps) sits below every value in its own
+sample (6.2 and 29.45 bps), and that a two-valued entry/exit sample is read as noise. R4, in order:
+(1) our cached data: `t2_status.json` gives `dial_bps` 1.3522 (rates only) beside an at-notional
+total of 3,203.55 bps; (2) `shortfall_ci_gate`'s own docstring: *"95% CI half-width of mean shortfall
+≤ 25% of the cost dial"*, and nothing on which dial; (3) provenance: the F68 note in
+`t2_promotion_gate` says (d) is *"unchanged: its "25% of the dial" with n counted in fills is the
+testing spec's own words (T1_exit_up)"*; (4) consumer: `t2_promotion_gate` passes the same
+`cost_dial_bps` to (d) that `contain_cost` reads as the ROUND-TRIP dial and halves. **Clause (a): two
+owners read one value two ways.** (c) converts the round trip to per fill; (d) sets per-fill
+shortfalls against 25% of the round trip. That is a contradiction between owners and is the finding,
+not a question of which is right. It is outside CL-1086's ask (which is (d)'s width, not its limit),
+and its effect here is conservative: (d) holds. **It is a candidate fault for the door, sent to
+amos-assistant with this note**, not built here.
