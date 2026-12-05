@@ -2938,6 +2938,9 @@ FAULT_CLASS: Dict[str, str] = {
     # focused set: the store-write censuses are built and not reached by the
     # builder's pre-landing run for the nightly script
     "CL-1091": "K03",
+    # the same promotion failure recorded night after night and swept by
+    # nothing
+    "CL-1092": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
