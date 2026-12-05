@@ -120755,3 +120755,18 @@ RULINGS: none yet; none needed (a test-side plant repair; CL-80 stands as built 
 FILES. Build f6a316a8: `tests/test_spawn_provenance_gate.py` (`test_plant_a_shape_only_drive_refuses_the_rule_convention_families`). Fault row: vault f1c5a939; door lines 999b1847 (`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`).
 
 LEFTOVERS: none
+
+
+## Addendum 1641 — F263 / CL-989: R-CL989-1's trial-2 window of 7 days, RULED in addendum 1609 item 9, is lifted from PROVISIONAL in the code at ff934499 (session A15, worktree wt-A15, 2026-12-05)
+
+**What was owed.** Addendum 1599 built trial 2 of the coordinator's figure check with its window of 7 days marked PROVISIONAL, chosen a priori, because R-CL989-1 (addendum 1542 item 6) named "its own window" and no length. Addendum 1609 item 9 and its dated note record Hussain's *"yes"* to 7 days, within the USD 3.22 already authorised.
+
+**What landed (ff934499).** Two docstrings that called the window PROVISIONAL now say RULED and cite addendum 1609 item 9: `adaptive_apex/governance/coordinator_figure_check.py` (WINDOW_DAYS for trial 2) and `adaptive_apex/governance/experiment_exits.py` (EX-FIGURE-CHECK-2). No behaviour moves: WINDOW_DAYS stays 7. R-CL989-2's register header is untouched (its PROVISIONAL was lifted by addendum 1599).
+
+**Proof.** Focused (`tools/suite_time.py focused`, 3 files): 38 collected, 38 passed. `tests/test_cl989_figure_check_repairs.py`, `tests/test_cl989_experiment_exits.py`, `tests/test_cl1047_ruled_ids.py`, `tests/test_cl1043_four_step_enforcement.py`, `tests/test_cl1066_clause_quote_pairing.py`: 63 collected, 63 passed. No test file was edited.
+
+RULINGS: none new. R-CL989-1's trial-2 window was ruled in addendum 1609 item 9 (cited here, not recorded again).
+
+FILES. Lift ff934499: `adaptive_apex/governance/coordinator_figure_check.py`, `adaptive_apex/governance/experiment_exits.py`. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
