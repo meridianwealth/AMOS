@@ -100,3 +100,32 @@ from the sitting unseen.
 **Recommendation: A.** It is built PROVISIONAL only on Hussain's word (a check change). The record says:
 *"Where the check appears wrong, that is §46.3's repair route ... each with its own evidence and its own ruling,
 and never taken in the same act as a build."* Overturn = revert the gate commit. F100's close waits on it.
+
+## 5. Step 4 — pre-registration
+
+**Simulation leg:** scripts/mc_r_cl1089_1_repoint.py
+
+Written and committed BEFORE its gate, `scripts/mc_r_cl1089_1_repoint.py`, which is committed alone after this
+section. The gate reads the two gates' frozen inputs through their own functions (`mc_cl406_adopt_negation.load_head`
+and `arm_ledger`, `mc_cl413_partial_scope.run`). It changes neither gate, prints to stdout and writes nothing. R24
+seed 1089 is fixed and passed to mc_cl413's synthetic leg, whose worlds are counted apart and not scored here.
+
+**The re-pointed expectations, fixed now:**
+- `TOKENS53` = ["CL-01", "CL-02", "CL-03", "CL-105", "CL-131", "CL-140", "CL-143", "CL-244", "CL-253", "CL-254", "CL-26", "CL-265", "CL-266", "CL-267", "CL-268", "CL-270", "CL-273", "CL-279", "CL-282", "CL-284", "CL-298", "CL-301", "CL-308", "CL-310", "CL-314", "CL-317", "CL-318", "CL-320", "CL-322", "CL-326", "CL-328", "CL-330", "CL-334", "CL-335", "CL-341", "CL-342", "CL-343", "CL-346", "CL-347", "CL-364", "CL-367", "CL-368", "CL-380", "CL-381", "CL-382", "CL-384", "CL-398", "CL-402", "CL-403", "CL-45", "CL-51", "CL-65", "CL-72"]
+- `ADDENDA61` = [619, 620, 621, 622, 623, 624, 633, 642, 643, 718, 723, 724, 728, 729, 734, 737, 751, 759, 765, 767, 768, 779, 783, 792, 799, 807, 808, 809, 810, 813, 814, 815, 816, 819, 820, 821, 822, 830, 831, 834, 837, 838, 839, 841, 845, 851, 852, 854, 863, 864, 868, 870, 873, 874, 876, 882, 884, 886, 914, 920, 922]
+
+**Criteria.** GREEN iff all four hold:
+- **K1.** mc_cl406's ledger leg (D0 at PRE_FOLD against the shipped D1) equals exactly
+  {ids_only_D0: [], ids_only_D1: ["R-CL-15", "R-ECON-1"] + TOKENS53, ids_moved: [], addenda_changed: ADDENDA61}.
+- **K2, mutant.** The same leg with D1's `ruled_index` wrapped to add ONE unverified token (`CL-99999`, at addendum
+  792) does NOT equal K1's expectation.
+- **K3.** Every token in TOKENS53 except CL-314 is in `ruling_record.ruled_rows` (frozen ledger) at the same
+  addendum as the adopt index. CL-314 resolves to 792, and its 792 segment carries his plain-quoted words
+  ("okay fix accepted").
+- **K4.** mc_cl413's run, at seed 1089:
+  - adopt gains exactly (the labelled R ids not already held) ∪ (S6's sitting gains);
+  - adopt changes exactly S6's sitting moves;
+  - addenda gain is [619, 620, 622, 623, 820];
+  - S6's sitting gains and moves are ["CL-02", "CL-03", "CL-26"] and ["CL-335"].
+
+One run, no re-runs, no amendments. On any miss, A is not built.
