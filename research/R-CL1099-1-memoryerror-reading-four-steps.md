@@ -7,6 +7,8 @@ MemoryError reds recur. They recurred on 2026-12-04 (mc_uu_none_path, mc_f36_sta
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## 1. Step 1 — each option, broken alone on our stores
 
 ### The question
@@ -85,3 +87,35 @@ commit charge (R4 (b)).
 - Step 2 owes graded full-text sources: the MemoryError semantics in CPython and numpy; Windows commit
   accounting; the flaky-test literature on rerun policies (which argues both ways: reruns hide real
   failures); and one source arguing that a resource failure is a test failure.
+
+## 2. Step 2 — every source in full text, graded
+
+Read by a research-leg agent on 2026-12-05, full text unless marked. Grades on addendum 411's scale.
+
+### Sources used
+
+| Grade | Source | What it says (verbatim) | Scope | Used for |
+|---|---|---|---|---|
+| B | Python documentation, built-in exceptions, `MemoryError` (the PSF documents its own language; sells nothing) | "Raised when an operation runs out of memory but the situation may still be rescued ... (C's `malloc()` function), the interpreter may not always be able to completely recover" | CPython; says nothing of WHICH limit failed (system, job, process) | a death on memory is a failed allocation; the exception alone cannot tell machine from leak |
+| B | numpy source, `numpy/_core/_exceptions.py` (the project's own code; sells nothing) | `class _ArrayMemoryError(MemoryError): """ Thrown when an array cannot be allocated"""`, message "Unable to allocate {size_str} for an array with shape..." | numpy | the numpy form is a MemoryError subclass whose last line does NOT say "MemoryError"; a tail match must name both |
+| B | Microsoft Learn, "Introduction to the page file" (Microsoft sells Windows) | "The system commit memory limit is the sum of physical memory and all page files combined." "The system commit charge is the total committed or 'promised' memory of all committed virtual memory in the system. If the system commit charge reaches the system commit limit, the system and processes might not get committed memory." | Windows 10 page; "might not" is not a guarantee | commit is shared by the whole machine: an 8.57 MiB allocation fails when OTHER processes have used the commit, so the dying gate need not be the consumer. That last step is an inference from "all committed virtual memory in the system", not a quote |
+| B | Microsoft Learn, `VirtualAlloc` and "Page State" (same seller) | MEM_COMMIT "Allocates memory charges (from the overall size of memory and the paging files on disk)"; on failure "the return value is NULL" | Win32 | the mechanism of the failure; the counters `\Memory\Committed Bytes` and `\Memory\Commit Limit` exist to be sampled (O4) |
+| B (argues the other way) | Haben et al., "The Importance of Discerning Flaky from Fault-triggering Test Failures: A Case Study on the Chromium CI", arXiv:2302.10594 (preprint, not replicated; authors sell nothing) | "1/3 of all fault-triggering failures are due to tests that have exhibited flakiness behaviour"; "no amount of reruns can guarantee that a test is not flaky" | Chromium CI, 10,000 builds, 1.8 M failures, 2022; does not separate memory exhaustion from other causes | **why a rerun must not simply clear a red**: tests that flake also find real faults, so a pass on rerun is evidence, not proof. O3's rerun reads its own verdict, and a second death on memory is never read GREEN |
+| B | Alshammari, Ammann, Hilton, Bell, "230,439 Test Failures Later", arXiv:2401.15788 (preprint) | rerunning "is not guaranteed to detect all flaky failures, since a flaky test may also persistently fail" | Java projects | a failure that reproduces alone is not proof of a code defect either, which is why O3's second memory death reads ERROR, not RED |
+
+No A source exists for this question. No source read separates resource exhaustion from other flakiness, so our own record (5 of 2,370, each on a gate that passes most nights) is the strongest evidence, graded D (our measurement). Decided on the reconciled picture below.
+
+### NOT USED (not read in full text, or second-hand only; nothing above rests on them)
+
+- Luo et al., FSE 2014; Lam et al., ISSRE 2020; Parry et al., TOSEM 2021: PDFs unreadable in this run.
+- Russinovich, "Pushing the Limits of Windows: Virtual Memory": the fetch returned empty.
+- Google, "Flaky Tests at Google" (2016): only comments were returned.
+- Rahman and Rigby, ESEC/FSE 2018 (Firefox crashes after flaky failures were ignored): abstract and second-hand figures only.
+- Gruber and Fraser, ICST 2022: abstract only.
+- The figures Alshammari et al. quote from Lam and Bell (half of flaky tests persist in isolation; Maven's rerun confirmed 23%): second-hand.
+
+### What step 2 changes in step 1
+
+- O2's tail match must read numpy's "Unable to allocate" as well as "MemoryError" (numpy source).
+- O3 is supported by the shared-commit mechanism (Microsoft), and limited by the rerun literature: a rerun is evidence, not proof (Haben et al.). So the rerun's verdict is read as its own, and a second memory death reads ERROR, never GREEN.
+- O4's counters exist, but sampled after death they read the machine after the pressure; no source measures that pairing. It is graded E, worth pre-registering, and is not adopted.
