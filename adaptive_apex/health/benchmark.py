@@ -2935,6 +2935,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-80's refusal order in spawn() and the plant's asserted breach reason
     # no longer say the same thing
     "CL-1090": "K05",
+    # focused set: the store-write censuses are built and not reached by the
+    # builder's pre-landing run for the nightly script
+    "CL-1091": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
