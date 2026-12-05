@@ -5,47 +5,57 @@
   {
    "key": "088b50b1c3ccc250",
    "claim": "The cue half is a reader change on his sitting, so it ~~is built~~ (struck 2026-12-04, A2: not built, section 6) would be built PROVISIONAL under the standing rule, with overturn = revert.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/alerts/rulings.py",
-   "why": "cue at line 609 has no negation clause; unbuilt",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "Provisional-build statement only in research note",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "0a78a8d7e78ec3bc",
    "claim": "a quote-blind cue would re-ask 1508.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C6 shows Q-B adds ADD-1508; only research/ source",
-   "run": "036322d3-e8a4-43cd-91d1-6a626ff84dfa"
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "Script defines criterion C6 only; no recorded run result",
+   "run": "245ae655-5056-411d-8267-1ef4b71b130d"
+  },
+  {
+   "key": "1b6138f410047b4b",
+   "claim": "The estate's citation census (tests/test_cl115_cited_rulings.py) read them as cited rulings absent from the register and went RED on HEAD (S1, relayed by amos-assistant).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:7e21177f",
+   "why": "Commit message says census read plants as absent rulings, RED on HEAD",
+   "run": "245ae655-5056-411d-8267-1ef4b71b130d"
   },
   {
    "key": "241c044cf1e183ee",
    "claim": "Agreement: step 1, the run-2 measurement and the gate agree:",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "Run-2 output shows C1-C6 GREEN; 'step 1' unconfirmed outside research/",
-   "run": "036322d3-e8a4-43cd-91d1-6a626ff84dfa"
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "Only the research note records the agreement; no run output found",
+   "run": "245ae655-5056-411d-8267-1ef4b71b130d"
   },
   {
    "key": "2dfd0a453ad6f4e3",
    "claim": "the six restored items each end queued or disposed by name, never silently dropped;",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C2 True supports; per-item dispositions are proposals",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "why": "C2 True; restored items disposed or queued",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "34cd388354ac199a",
    "claim": "a negated cue inside his QUOTED words is his, never the record's: the cue reads the record's own words, as CL-313 rules.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C4'/C6 consistent; CL-313 ruling not checked",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "Negations inside quotes are skipped by the cue",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "4f9404e8d302b7a9",
@@ -53,18 +63,28 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "output kept, ends GREEN",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "Kept output ends GREEN",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "51b962e4df4b8ab0",
    "claim": "D' does not make mc_cl242 GREEN by itself: ADD-612's loss has another cause (not restored by the cue, step 1), and that stays named, not hidden.",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "612 absent in T/B/D'; cause only in note",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "why": "ADD-612 absent in T, B and D'; cause other",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "525de812c8dd13dd",
+   "claim": "Re-checked after the rename: the plants read exactly as recorded (PLANT-ZZ-1 PROVISIONAL under both cues, PLANT-ZZ-2 OWED new and PROVISIONAL today).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:7e21177f",
+   "why": "Commit says plants re-checked, same classes as recorded",
+   "run": "245ae655-5056-411d-8267-1ef4b71b130d"
   },
   {
    "key": "55a7e307a3aa228c",
@@ -72,36 +92,36 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C2 True; 1562 in B False",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "C2 True; ADD-1562 not in B so 664 queued",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "56be5b158675a058",
    "claim": "D' was not built, section 6) A dated note, to be written per restored raise the record shows answered, in the one form _item_retired already reads (\"a dated note that names ONE item ... followed on the same line by a disposition in capitals",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "no dated disposition notes written; D' unbuilt in rulings.py",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "Only the research note carries this struck text",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "5dbde836ae3473d3",
    "claim": "and ADD-664 CARRIED BY ADD-1562, where 1562's re-raise of R-F57-1 is itself on the sitting, so the question is asked once.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "output shows 1562 not on sitting; rule text unseen",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "CARRY note for ADD-664 by ADD-1562 present in script",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "65e287211027456d",
    "claim": "ADD-1515 RULED, citing R-CL825-2 at 1540, \"yes\";",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "proposal content only in the research note",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "DISPOSITIONS fixture: ADD-1515 RULED, R-CL825-2, addendum 1540",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "6b8bb5298142f453",
@@ -109,9 +129,18 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "B-T includes 766, 945, 1515",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "B minus T includes 766, 945, 1515",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "8a4bb48ff8cd6e9c",
+   "claim": "Dated note, 2026-12-05 (session A2): the two gates' plant ids were renamed after both runs, from the ruling-id-shaped R-ZZ-1 and R-ZZ-2 to PLANT-ZZ-1 and PLANT-ZZ-2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:7e21177f",
+   "why": "Commit renames R-ZZ ids to PLANT-ZZ; scripts show new ids",
+   "run": "245ae655-5056-411d-8267-1ef4b71b130d"
   },
   {
    "key": "acfa92f194bcf022",
@@ -119,18 +148,18 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C1 True, nothing lost",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "C1 True; lost set empty",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "adb76b44b8f81c9e",
    "claim": "ADD-945 RULED, citing CL-416 at 972;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "proposal content only in the research note",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "DISPOSITIONS fixture: ADD-945 RULED, CL-416, addendum 972",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "b31bd183e73abb90",
@@ -138,27 +167,27 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C4' True, PROVISIONAL new and today",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "C4' True, PROVISIONAL both; ids since renamed PLANT-ZZ",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "bdf0a6f130453a0c",
    "claim": "ADD-766 RATIFIED, citing 804's \"accept\";",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "proposal content only in the research note",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "DISPOSITIONS fixture: ADD-766 RATIFIED, ledger addendum 804, accept",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "c9a88b6aaa4de83f",
    "claim": "D' is adopted as the build, PROVISIONAL under the standing rule, pending Hussain's ruling on R-CL1007-1.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "adoption decision not found in primary source",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "Adoption stated only in note; rulings.py cue unchanged",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "cac8b1c1bb157a29",
@@ -166,8 +195,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C6 True, Q-B is ADD-1508",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "C6 True; Q minus B is ADD-1508",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -175,9 +204,9 @@
    "claim": "Recommendation: D'. A is not taken (step 1: 89 of 183 retired by co-occurrence).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "89-of-183 step-1 figure not primary-checked",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "89 of 183 figure only in research note",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "d1f3fd662256d31e",
@@ -185,8 +214,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "lost under D' is empty list",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "Lost under D' is empty",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -194,9 +223,9 @@
    "claim": "ADD-612's loss remains another cause, named in the row.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "ADD-612 absent in all arms; named-cause text only in research note",
-   "run": "036322d3-e8a4-43cd-91d1-6a626ff84dfa"
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "ADD-612 cause only stated in research note",
+   "run": "245ae655-5056-411d-8267-1ef4b71b130d"
   },
   {
    "key": "de5bf5111d8b5ab6",
@@ -204,8 +233,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C5 True: 'not self-resolved' reads OWED under new cue",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "C5 True: new cue reads OWED, today PROVISIONAL",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -213,27 +242,27 @@
    "claim": "The gate is scripts/mc_r_cl1007_1_run2.py (126f6ea7), committed alone after the run-2 pre-registration (e29a4e73).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:126f6ea7",
-   "why": "gate script exists; commit order per recent log",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "Docstring cites e29a4e73; commit sha and 'alone' unchecked",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "edbcbcfe99d17963",
    "claim": "C hides 664.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "option C analysis only in research note",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "Option C reasoning only in research note",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "f9e6366f926377d0",
    "claim": "The record. ~~A dated note under 1636 per restored raise the record shows answered~~ (struck 2026-12-04, A2: proposed, never written;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "no dispositions for these items exist in the ledger",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1007-1-negated-provisional-cue.md",
+   "why": "Struck-text quote exists only in the research note",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   },
   {
    "key": "fae98480ce27a17a",
@@ -241,8 +270,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "T 178 B 184 D' 181 printed",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "Line 1: T 178 B 184 D' 181",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -251,8 +280,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1007_1_run2.txt",
-   "why": "C5 True, new OWED today PROVISIONAL",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d",
+   "why": "C5 True: new OWED, today PROVISIONAL",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -260,9 +289,9 @@
    "claim": "The cue. ~~rulings._LEDGER_PROVISIONAL_CUE is matched~~ (struck 2026-12-04, A2: a proposal, not built, section 6) The proposal: rulings._LEDGER_PROVISIONAL_CUE would be matched on the sentence with (not|never|nor) [been|was|were] self-resol",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_r_cl1007_1_run2.py",
-   "why": "docstring states the negation proposal; cue unbuilt in rulings.py",
-   "run": "87ad6ba5-599a-4853-a8a7-d21ae6b6b81d"
+   "file": "adaptive_apex/alerts/rulings.py",
+   "why": "Cue at line 609 has no negation handling; not built",
+   "run": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d"
   }
  ],
  "runs": [
@@ -337,6 +366,60 @@
    ],
    "claims": 3,
    "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "478bcfed-1797-416c-903d-7561c7b0582b",
+   "cost_usd": 0.36536540000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "e96d8a0c-fe87-4671-b920-587148e50366",
+   "cost_usd": 0.2379592,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "eba7a983-7226-435e-b330-d24d9cb3b277",
+   "cost_usd": 0.1413005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "3178c270-1409-4ca2-9427-bb7c91403243",
+   "cost_usd": 0.0833638,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "a4f14a32-47eb-49d0-a3e5-2f833beafd6d",
+   "cost_usd": 0.1494817,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "245ae655-5056-411d-8267-1ef4b71b130d",
+   "cost_usd": 0.0870543,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-05"
   }
  ]
 }
