@@ -2926,6 +2926,9 @@ FAULT_CLASS: Dict[str, str] = {
     # measured: the machine runs gates about 2x slower per unit of work than
     # when their budgets were set, on unchanged code, and nothing watches it
     "CL-1087": "K00:measured",
+    # fix_blast's AFTER is the working tree, never a named revision, so a
+    # landed build on the shared trunk cannot be isolated
+    "CL-1088": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
