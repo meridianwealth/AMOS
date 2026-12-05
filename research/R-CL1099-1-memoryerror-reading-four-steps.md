@@ -201,3 +201,35 @@ Each policy reads every run: O1 (RED), O2 (ERROR), O3' (section 3).
 - **P3:** a rerun that clears a real RED. It must break C3.
 
 **Seeds:** fixed 1099 and 20261205; fresh: the ordinal of `--run-on`.
+
+## 5. Step 4 — results against the pre-registration (8fe48957; gate 5b37d459)
+
+Run 2026-12-05, 20 worlds per seed, seeds 1099, 20261205 and fresh 739955. Records:
+`research/cl1099_1/gate_run_2026-12-05.txt`, and `research/cl1099_1/plant_P{1,2,3}_2026-12-05.txt`.
+Disclosed: a one-world smoke run was seen before the gate was committed (5b37d459's message). It showed C4
+false. No criterion was changed after it.
+
+| Criterion | 1099 | 20261205 | 739955 |
+|---|---|---|---|
+| C1 (no cleared machine death reads RED) | pass | pass | pass |
+| C2 (no leak night reads GREEN) | pass | pass | pass |
+| C3 (every real RED reads RED) | pass | pass | pass |
+| C4 (extra runs <= 1 per 200) | **FAIL**, 2.417 | **FAIL**, 2.417 | **FAIL**, 2.399 |
+| C5 (O1 reproduces the hazard) | pass, 1,503 false reds | pass, 1,501 | pass, 1,438 |
+
+Twice-drawn machine deaths read ERROR: 4, 3 and 4. The plants: P1, P2 and P3 were each **CAUGHT** (the gate
+read RED).
+
+**Verdict as pre-registered: RED (C4).** O3' is **not adopted** as registered.
+
+**Why C4 fails, read from the gate's own counts.** The pre-registered 1% of leaking gates is 6 of 600. Each
+dies on every run and is rerun every night, which is about 1 rerun per 100 runs from leaks alone. The
+machine deaths add about 0.4 per 200 (the record's rate is 1 per 474). The cost bound was set without
+counting the leak fraction the same pre-registration planted. That is an error in the pre-registration,
+not a property found in O3'. The record holds no leaking gate, so on the record O3"s cost is about 0.4
+per 200.
+
+**What returns to step 3** (a dated return, not a change of this verdict): a refinement that bounds a
+leak's cost, for example "a gate that died on memory on its previous run is not rerun and reads ERROR at
+once". It needs its own pre-registration, with C4 split into machine-death reruns and leak reruns, before
+any build. No build is made on this verdict.
