@@ -221,3 +221,63 @@ shortfalls against 25% of the round trip. That is a contradiction between owners
 not a question of which is right. It is outside CL-1086's ask (which is (d)'s width, not its limit),
 and its effect here is conservative: (d) holds. **It is a candidate fault for the door, sent to
 amos-assistant with this note**, not built here.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 3.1 Refinements considered (no new option is added, so step 1 needs no new leg)
+
+* **K7 sharpened.** Steps 1 and 2 give K7 its content. Two readings beside (d)'s verdict, neither of
+  which decides anything: **`regime`**, `"floor"` when the stop came at the first look (n = 30, the
+  width already inside the limit there) and `"width"` otherwise; and **the reason text corrected**,
+  so it no longer says the stopping width is "anytime-valid" without qualification. It says it is the
+  normal-mixture boundary with the sample variance plugged in, which S3 (p. 18) says *"does not
+  guarantee coverage"* on asymmetric, heavy-tailed data. No threshold is introduced: `regime` is read
+  from n alone, and the wording is a fact about the arithmetic. A "tail-blind" flag (step 1, K7 (ii))
+  is dropped: it would need a threshold, which is a new number.
+* **K6 kept as the honest repair, and deferred.** S3 and S4 agree that only a bounded-range method
+  (empirical Bernstein or betting) controls coverage on rare-spike data. Its per-venue range is a new
+  decision-path number (drill step 6), so it is not built here. It becomes worth asking for when (d)
+  first reads a live sample whose regime is `"width"`, because that is when coverage can move a verdict.
+* **K1, K2, K3, K4, K5 stay broken** as step 1 left them: none lifts coverage on BTC's shape (0.567,
+  0.717, 0.565, —, = K0), and K2 and K4 need a re-opened or new number.
+
+### 3.2 The recommendation, and its reason
+
+**R-CL1086-1: keep the ruled switch (Z3) exactly as it stops today, and build K7: record which regime
+decided each (d) verdict, and correct the record's claim about the interval. Ask for K6 (a declared
+per-venue shortfall range and an empirical-Bernstein width) only when (d) first reads a live sample
+in the `"width"` regime.**
+
+Reasons, each from steps 1 and 2:
+
+1. **The calibration Hussain asked for is measured, and it says the width is not where coverage is
+   decided today.** On every measured instrument (d) stops at the 30 floor (step 1, M5). The 0.81-0.83
+   cell belongs to a regime (sd / limit near 3) that no measured instrument is in.
+2. **Where the floor decides, no width fixes coverage on skewed data** (step 1, M7: 0.562 to 0.717 on
+   BTC's shape across K0-K3). S3 says why: the plug-in variance is the weak part, not the coefficient.
+3. **The miss is immaterial today.** The worst miss is 0.038 bps against BTC's 40 bps limit, and the
+   precision claim holds by orders of magnitude at the floor. Building a repair that needs a new
+   decision-path number, for a miss that moves no verdict, outruns its evidence (S9).
+4. **The record must not claim more than the arithmetic gives.** Today's reason text says
+   "anytime-valid". On skewed data that is not true (S3). K7 makes the claim honest at no cost and
+   records the one fact (the regime) that says when K6 becomes worth asking for.
+5. **It re-opens nothing.** The switch to Z3 is ruled (addendum 1629), T-R3's floor stays 30, and the
+   95% figure stays T-R3's reported figure. It duplicates no module: `regime` is computed from (d)'s
+   own n.
+
+### 3.3 What step 4 must be able to overturn
+
+* **If, in simulated worlds at our measured sd / limit ratios, (d) does NOT stop at the floor in at
+  least 99% of the worlds that stop,** reason 1 falls. K7 alone is then not enough, and K6 is asked
+  for now.
+* **If, at those ratios, the mean's error among stops ever exceeds the limit at its 99th percentile**
+  (on any shape, including the resampled BTC and CHFZAR shapes and S3's three-point law), reason 3
+  falls. The miss would then be material, and K6 is asked for now.
+* **If K0 at the floor covers at least 0.95 on the resampled BTC shape,** step 1's finding did not
+  replicate. The correction of the record's wording (K7's second half) then rests on S3 alone, and the
+  note says so.
+* **Planted and healthy:** at the F268 design ratio (sd / limit = 3.0) the regime must read `"width"`
+  for most stops (a plant that the regime reading can tell the two regimes apart); on normal data at a
+  measured ratio, coverage at the floor must be at least 0.93 (the healthy twin).
