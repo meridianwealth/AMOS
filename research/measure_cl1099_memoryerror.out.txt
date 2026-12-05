@@ -1,0 +1,6 @@
+{"promotion_attempts_with_runs": 21, "gate_runs_seen": 2370, "memoryerror_deaths": 5}
+{"t": "2026-11-10", "gate": "scripts/mc_f36_stage_report_notes.py", "verdict": "RED", "line": "MemoryError", "verdicts_that_day": ["GREEN", "GREEN", "GREEN", "RED"], "green_runs_ever": 36, "runs_ever": 42}
+{"t": "2026-11-10", "gate": "scripts/mc_uu_finder.py", "verdict": "RED", "line": "able to allocate 8.57 MiB for an array with shape (1122751,) and data type int64", "verdicts_that_day": ["GREEN", "RED", "TIMEOUT"], "green_runs_ever": 33, "runs_ever": 38}
+{"t": "2026-11-11", "gate": "scripts/mc_cl460_label_drift.py", "verdict": "RED", "line": "MemoryError", "verdicts_that_day": ["GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "GREEN", "RED", "TIMEOUT"], "green_runs_ever": 367, "runs_ever": 433}
+{"t": "2026-12-04", "gate": "scripts/mc_f36_stage_report_notes.py", "verdict": "RED", "line": "MemoryError", "verdicts_that_day": ["RED"], "green_runs_ever": 36, "runs_ever": 42}
+{"t": "2026-12-04", "gate": "scripts/mc_uu_none_path.py", "verdict": "RED", "line": "MemoryError", "verdicts_that_day": ["RED"], "green_runs_ever": 36, "runs_ever": 41}
