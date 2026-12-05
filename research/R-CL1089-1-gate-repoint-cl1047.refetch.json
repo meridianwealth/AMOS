@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1089-1-gate-repoint-cl1047.md",
+ "rows": [
+  {
+   "key": "53de4dc3152386d4",
+   "url": "https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text readable",
+   "run": "71cc5a29-34c5-49b9-a935-8bb169d3c3ee"
+  },
+  {
+   "key": "a261ea68c7563e3e",
+   "url": "https://web.eecs.umich.edu/~weimerw/2018-481/readings/testoracles.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text readable",
+   "run": "71cc5a29-34c5-49b9-a935-8bb169d3c3ee"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "71cc5a29-34c5-49b9-a935-8bb169d3c3ee",
+   "cost_usd": 0.1111107,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
