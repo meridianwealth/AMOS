@@ -2932,6 +2932,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a deliberate reader change (CL-1047) left two gates that replay the
     # committed ledger RED; found by bisect after F100's close
     "CL-1089": "K00:design",
+    # CL-80's refusal order in spawn() and the plant's asserted breach reason
+    # no longer say the same thing
+    "CL-1090": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

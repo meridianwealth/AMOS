@@ -201,7 +201,7 @@ CLUSTERS = (
                   "`edge_map` arrives as the constant `\"flat\"`, and "
                   "\"mechanism\" means two different things across the estate "
                   "with the glossary defining neither",
-        rows=("42", "43", "47", "56", "143", "310", "80"),
+        rows=("42", "43", "47", "56", "143", "310", "80", "1090"),
         founded_on=("42", "43", "47", "56"),
         files=("adaptive_apex/research/spawn.py",
                "adaptive_apex/research/family_mechanism.py",
