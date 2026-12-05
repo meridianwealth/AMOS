@@ -9,7 +9,7 @@
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
    "why": "R-CL1086-2 ask not found in ledger",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "030acbe0e99eced6",
@@ -17,26 +17,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "file exists with claimed content",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "file exists with run output",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
-   "key": "03723085e0c2976b",
-   "claim": "C2 HOLDS everywhere: the largest p99 of |mean − true mean| among stops at a measured ratio is 0.363 × the limit (three-point, 0.65).",
-   "verdict": "WRONG",
-   "said": "WRONG",
+   "key": "123b747844ad7020",
+   "claim": "0.363 on the other two seeds).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "seed 7 three_point 0.65 p99 is 0.3676, not 0.363",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "other two seeds 0.3626 round to 0.363",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "1c1891f3a9d12cc8",
    "claim": "18) says \"does not guarantee coverage\" on asymmetric, heavy-tailed data.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "S3 quote appears only in the research note",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "quoted 18) wording not found in primary source",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "1f0a48dfbd1e2f54",
@@ -44,8 +44,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "lognormal r=3.0 p99 1.012-1.039 across seeds",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "lognormal r=3.0 p99 1.0369 and 1.0388",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
+  },
+  {
+   "key": "1ff7c6c4cdd3d6e0",
+   "claim": "Its record is committed as it reads.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1086-d-gate-calibration.refetch.json",
+   "why": "commit state unreadable without git",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "2448e976d0c825f0",
@@ -53,17 +62,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "BTC 0.65 floor_share 0.96, so about 4% off floor",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "BTC 0.65 floor share 0.96, about 4% off",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "2e4dd58b98b17951",
    "claim": "K7 stands and is built: P1 shows the regime reading can be trusted, and C3 shows the record's \"anytime-valid\" wording overstates coverage on our most skewed shape.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "K7 build not found in code; P1 and C3 verified",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/testing/containment.py",
+   "why": "no K7 regime code found; built unconfirmed",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "32d73b467c0d9538",
@@ -71,8 +80,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "only lognormal r=3.0 exceeds 1.0 p99; fails list only C1",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "only lognormal r=3.0 exceeds limit; planted regime",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "3a2a862c98991d62",
@@ -80,8 +89,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1086_d_gate_calibration.py",
-   "why": "P1 floor share below 0.5; T1 at least 0.93",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "P1 floor share <0.5 at 3.0; T1 coverage >=0.93",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "3b117d402d639f6f",
@@ -89,17 +98,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "fragment; 0.56 BTC floor matches artifact, citation only note",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "0.56 matches artifact; citation only in note",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "3cb4bc3490a4073d",
    "claim": "Four-step: step 4 of 4",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "heading label exists only in note",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:5f805a16",
+   "why": "commit message names step 4c results",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "445d430e93b8778e",
@@ -108,7 +117,16 @@
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
    "why": "Z3 unchanged asserted only in note",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
+  },
+  {
+   "key": "54181b1c5d22ef81",
+   "claim": "Every step-2 quote was checked by this session against pypdf text of the served bytes, and the sha256 prefix of each PDF is in §2.1, so anyone can re-fetch and compare.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1086-d-gate-calibration.refetch.json",
+   "why": "pypdf check is the session's own claim",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "5750e912bb446f43",
@@ -116,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "no p99 error exceeds limit at measured or stress ratios",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "max judged p99 0.3676, below the limit",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "590c24220716465f",
@@ -125,8 +143,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1086_d_gate_calibration.py",
-   "why": "judge() C2 p99 over 1.0 fails, all shapes",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "C2 fails if p99 err/limit exceeds 1.0 on any shape",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "5ba2c40fce2cb398",
@@ -134,26 +152,36 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "CHFZAR row matches seed 20261205 values",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "all CHFZAR cells match seed 20261205 values",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "5f318fbc9d203ad6",
    "claim": "The 0.81-0.83 cell belongs to a regime (sd / limit near 3) that no measured instrument is in.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "r=3.0 p99 cells 0.809-0.832; measured ratios max 0.65",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "file": "scripts/mc_cl1086_d_gate_calibration.py",
+   "why": "MEASURED ratios 0.0055/0.34/0.65; 3.0 only planted",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
+  },
+  {
+   "key": "5fe967c2c6d02379",
+   "claim": "tools/refetch_check.py (record research/R-CL1086-d-gate-calibration.refetch.json) could not read the PDFs itself: S01 and S02 UNFETCHABLE (compressed streams), S03-S05 SUMMARY-ONLY.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1086-d-gate-calibration.refetch.json",
+   "why": "S01/S02 UNFETCHABLE, three SUMMARY-ONLY",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "6147a7df24b22d0e",
    "claim": "The miss is immaterial today. The worst miss is 0.038 bps against BTC's 40 bps limit, and the precision claim holds by orders of magnitude at the floor.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "0.038 bps figure absent from run; p99 differs",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "0.038 bps figure not derivable from gate output",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "652c6b14bb690a50",
@@ -161,8 +189,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "mechanism stated only in the note; artifact shows effect only",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "mechanism stated only in note; artifact shows effect only",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "68f7270a8446b3b5",
@@ -170,8 +198,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "t3 row matches seed 20261205 values",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "all t3 cells match seed 20261205 values",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "6bdadce4185907f4",
@@ -179,8 +207,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "normal row matches seed 20261205 values",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "all normal cells match seed 20261205 values",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "715ea85a7b061e65",
@@ -188,8 +216,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "floor shares 0.9597/0.9617/0.9624 round correctly",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "BTC r=0.65 floor 0.9597/0.9617/0.9624 on three seeds",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "7a1c078b362a47d1",
@@ -197,8 +225,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "S1 quote external; C3 0.559-0.562 matches artifact",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "S1 quote external; 0.559-0.562 matches artifact",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "838b98f435df5346",
@@ -206,8 +234,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1086_d_gate_calibration.py",
-   "why": "judge() C1 floor share below 0.99 fails",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "C1 requires floor share >= 0.99 at measured ratios",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "89381300a436f9ab",
@@ -215,8 +243,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "normal r=3.0 floor_share 0.0 on all three seeds",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "normal r=3.0 floor_share 0.0 all seeds",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "8b5bfca2431cc25d",
@@ -224,8 +252,18 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "lognormal row matches seed 20261205 values",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "all lognormal cells match seed 20261205 values",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
+  },
+  {
+   "key": "8b92a6168e23d7c4",
+   "claim": "tools/verify_claims.py (record research/R-CL1086-d-gate-calibration.verify.json) found one claim WRONG: C2's maximum was stated from one seed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1086-d-gate-calibration.verify.json",
+   "why": "one WRONG: seed 7 three_point 0.3676",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "9b6ab313a3d2b177",
@@ -233,8 +271,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "recommendation only in note; no ledger entry",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "R-CL1086-1 ask only in research note; no ledger entry",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "a0c1199e0f1ea914",
@@ -242,8 +280,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "floor share 1.0 at measured ratios, at least 0.96 stress",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "measured ratios stop at floor 30, BTC 0.96 at stress",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "a2be205ae062b273",
@@ -251,26 +289,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "BTC row matches seed 20261205 values",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "all BTC cells match seed 20261205 values",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
+  },
+  {
+   "key": "a44014a0893b1730",
+   "claim": "C2 HOLDS everywhere: the largest p99 of |mean − true mean| among stops at a measured ratio is ~~0.363 × the limit (three-point, 0.65)~~ (struck 2026-12-05: that is seeds 20261205 and 739955; tools/verify_claims.py read the run and found see",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "seed 7 0.3676; other seeds 0.3626",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "a8ef9e5f7793426b",
    "claim": "18: the plug-in normal mixture \"does not guarantee coverage\";",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "external literature quote, no readable source",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "file": "research/R-CL1086-d-gate-calibration.refetch.json",
+   "why": "external paper quote; PDF unreadable",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "b08ae077de3dba11",
    "claim": "C1 failed, so by §3.3 \"K6 is asked for now\". Reason 1 of §3.2 (\"the width is not where coverage is decided today\") holds at both measured ratios and fails at the stress ratio.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "C1 fail confirmed in artifact; reasoning and ask only in note",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
+   "why": "C1 fails only BTC 0.65; measured ratios hold",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "b349bd728af3793b",
@@ -278,8 +325,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1629: Z3 ruled, floor 30, 95% reported",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "Addendum 1629 rules Z3 switch; FLOOR_N is 30",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "b6f4910ca5b6c86b",
@@ -287,8 +334,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "K6 deferral stated only in research note",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "K6 deferral reasoning appears only in research note",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "bcfd5b4fc02c8bcf",
@@ -296,8 +343,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "BTC floor_share 1.0 at 0.0055 and 0.34, all seeds",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "BTC floor_share 1.0 at 0.0055 and 0.34",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "c09d7d253a9bea89",
@@ -305,8 +352,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "normal 0.34 coverage 0.9387-0.9408, all at least 0.93",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "normal 0.34 coverage 0.9387-0.9408",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "c7686d0d00333b87",
@@ -314,8 +361,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1086_d_gate_calibration.py",
-   "why": "run_cell emits exactly these fields",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "cell fields match stop/floor/coverage/p99/median n",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "c8b7230cabca8051",
@@ -323,8 +370,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1086_d_gate_calibration.py",
-   "why": "C3 note flags BTC coverage at least 0.95",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "C3 note threshold 0.95 on BTC floor coverage",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "cfc3a7a9707ad638",
@@ -332,8 +379,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "three-point row matches seed 20261205 values",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "all three-point cells match seed 20261205 values",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "d542f5453674e14e",
@@ -341,8 +388,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "0.562-0.717 range from step 1, not in run",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "step 1 M7 range 0.562-0.717 not in primary source",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "e34010e2983dc1b0",
@@ -350,8 +397,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "K7 design appears only in note; ledger has no K7",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "K7 proposal only in research note; code text unchanged",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "e8fd4c9b89d47d9d",
@@ -359,8 +406,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "seeds, ordinal, VERDICT RED; script exits 1 on RED",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "seeds and RED match; ordinal 739955 correct; exit unchecked",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "ec83ecaf4d9f95d9",
@@ -368,8 +415,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "git:8ab4ff01",
-   "why": "commit message says committed alone after abaf0c90",
-   "run": "d423cfd6-afb8-4fb0-95ef-00254556bed8"
+   "why": "reflog: gate committed ALONE after pre-registration abaf0c90",
+   "run": "d9cff79a-b225-4f8a-85f5-7225f747c7de"
   },
   {
    "key": "f1217cfc8c43330b",
@@ -377,8 +424,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1086_d_gate_calibration/run_2026-12-05.txt",
-   "why": "BTC coverage 0.5586/0.5602/0.5621 at r=0.0055",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "BTC coverage 0.5586/0.5602/0.5621",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   },
   {
    "key": "f8456652456455ff",
@@ -386,8 +433,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1086-d-gate-calibration.md",
-   "why": "stress definition only in note; BTC limit 0.339 consistent",
-   "run": "057d0a93-b36d-4b1d-8592-c62689f93956"
+   "why": "stress definition only in note; script has 0.65",
+   "run": "814b8a27-1157-4087-a072-88535836cb1f"
   }
  ],
  "runs": [
@@ -407,6 +454,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 18,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "d9cff79a-b225-4f8a-85f5-7225f747c7de",
+   "cost_usd": 0.37845369999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "814b8a27-1157-4087-a072-88535836cb1f",
+   "cost_usd": 0.36244889999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
    "as_of": "2026-12-05"
   }
  ]
