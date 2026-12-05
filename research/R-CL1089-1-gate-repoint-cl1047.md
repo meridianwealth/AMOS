@@ -5,7 +5,6 @@ bisected both reds to 934635d0, whose parent 4e01f529 is GREEN). The route and t
 assistant before this note: the gates' pinned expectations are stale against a DELIBERATE change, not a reader
 regression.
 
-**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -129,3 +128,24 @@ seed 1089 is fixed and passed to mc_cl413's synthetic leg, whose worlds are coun
   - S6's sitting gains and moves are ["CL-02", "CL-03", "CL-26"] and ["CL-335"].
 
 One run, no re-runs, no amendments. On any miss, A is not built.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_r_cl1089_1_repoint.py` (1fb80af8), committed alone after the pre-registration (aedf72fa).
+It was compiled, never run, before commit. Run once, with the output kept verbatim in
+`research/f35_runs/mc_r_cl1089_1_run.txt`: **GREEN**.
+
+| criterion | result |
+|---|---|
+| K1 | True: mc_cl406's ledger leg equals the re-pointed delta exactly (ids_only_D0 0, ids_only_D1 55 = 2 ratified + 53, ids_moved 0, addenda_changed 61) |
+| K2 | True: a mutant gaining one unverified token (CL-99999) does not match, so the re-pointed I4 still kills a wrong gain |
+| K3 | True: 52 tokens match `ruled_rows` at their addendum; CL-314 resolves to 792 on his plain-quoted words |
+| K4 | True: mc_cl413's adopt gains CL-02, CL-03, CL-26, R-CL-15 and R-ECON-1 and changes CL-335. That equals the labelled R ids not already held (R-CL-15, R-ECON-1) plus S6's sitting gains (CL-02, CL-03, CL-26), and S6's move (CL-335). Addenda gain 619, 620, 622, 623, 820 |
+
+Nothing was re-run or amended. **A is recommended to Hussain as R-CL1089-1.** The gate edits (re-pointed
+`RATIFIED_DELTA` in `scripts/mc_cl406_adopt_negation.py`; S7 bound to S6 in `scripts/mc_cl413_partial_scope.py`)
+are built only on his word, with this note as the evidence. That is §46.3, never in the same act as a build.
+
+**Agreement:** step 1's measurement, the sources (re-point a previous-version oracle when the version deliberately
+changes, and keep killing wrong changes) and the run agree. The one divergence, CL-314's plain quote, is the two
+readers' older difference, stated in step 3 and not moved here.
