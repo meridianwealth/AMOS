@@ -281,3 +281,55 @@ Reasons, each from steps 1 and 2:
 * **Planted and healthy:** at the F268 design ratio (sd / limit = 3.0) the regime must read `"width"`
   for most stops (a plant that the regime reading can tell the two regimes apart); on normal data at a
   measured ratio, coverage at the floor must be at least 0.93 (the healthy twin).
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1086_d_gate_calibration.py (a gate with an R24 literal). It is
+committed ALONE after this section and before any run of record. Seeds: fixed **20261205** and
+**7**; fresh, **the run day's ordinal** (`date.toordinal()`), printed in the results. Every
+criterion is judged **per seed, per shape and per ratio**, never pooled. Inputs are read-only from
+the live tree: `data/health/venue_fee_measurements.jsonl` and `data/health/ibkr_quote_spreads.jsonl`
+(the counted two-sided half-spreads, as step 1's M3 reads them).
+
+* **Worlds:** 20,000 per seed per (shape, ratio). A world draws per-fill shortfalls iid from its
+  shape and looks once per fill from n = 30 up to a horizon of 230 fills (200 distinct looks). It
+  stops the FIRST time the shipped stopping width, `containment.uniform_half_width(s², n)`, is at or
+  below the limit. That is (d)'s rule as built at 103a0de8. The reported interval is
+  mean ± 1.96·s/√n, as `shortfall_ci_gate` reports.
+* **Shapes (6):** normal; t with 3 degrees of freedom; lognormal sigma 0.75 (the F268 gate's
+  skewed shape); S3's three-point law (−1.408 and 1 with probability 0.495 each, 20 with probability
+  0.01); the resampled BTC-USD half-spread store (1,678 samples); the resampled CHFZAR.FOREX
+  half-spread store (155 samples). The true mean and sd are the shape's own (the store's own for the
+  resampled ones).
+* **Ratios r = sd / limit (limit = sd / r):** the measured ratios **0.0055** (BTC's spread sd against
+  its own 40 bps limit), **0.34** (CHFZAR's sd against the tightest FX limit, 0.338) and **0.65** (a
+  stress: the largest measured sd against the smallest measured limit); and the planted ratio
+  **3.0** (the F268 gate's design, sd 1 against a limit of 0.333).
+* **Read per cell:** the share of worlds that stop; among stops, the share stopping at n = 30
+  (`regime` = `"floor"`); the coverage of the reported interval; the 99th percentile of
+  |mean − true mean| / limit.
+
+**Criteria** (each judged at every measured ratio, on every shape, on every seed):
+
+* **C1 (reason 1, §3.3):** the share of stops at n = 30 is **>= 0.99**. If it fails anywhere, K6 is
+  asked for now.
+* **C2 (reason 3, §3.3; materiality):** the 99th percentile of |mean − true mean| among stops is
+  **<= 1.0 × the limit**. The gate claims the mean is known to within the limit, so a larger error is
+  material. If it fails anywhere, K6 is asked for now.
+* **C3 (replication; reported, not a RED):** K0's coverage at the floor on the resampled BTC shape at
+  r = 0.0055 is **< 0.95**. If it is >= 0.95 on a seed, the note says that the K7 wording rests on S3
+  alone.
+* **P1 (plant, RED as planted):** at r = 3.0 on the normal shape, the share of stops at n = 30 is
+  **< 0.5**. The regime reading must tell the width regime from the floor regime. If P1 does not read
+  as planted, the regime field cannot be trusted and K7 is not built as specified.
+* **T1 (healthy twin):** at r = 0.34 on the normal shape, coverage of the reported interval is
+  **>= 0.93**.
+
+**Verdict:** GREEN when C1 and C2 hold in every measured cell, P1 reads as planted and T1 holds, on
+every seed. C3 is reported beside it. Any other outcome is RED, and §3.3 says which recommendation
+falls.
+
+**Also reported, not judged:** every cell at r = 3.0 on every shape (the regime the F268 gate
+measured), and the stop share.
