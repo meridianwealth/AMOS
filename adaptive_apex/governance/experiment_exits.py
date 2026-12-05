@@ -40,7 +40,8 @@ LIMITS, stated:
   * TRIALS (R-CL989-1 RULED, addendum 1542 item 6; session A15, 2026-12-03): an experiment kept "as a new ask
     with its own window" is declared again with its `trial`, and each entry reads only its own trial's rows
     (a row without `trial` is trial 1). EX-FIGURE-CHECK is trial 1 (disposed by 1542); EX-FIGURE-CHECK-2 is
-    trial 2, its 7 days PROVISIONAL (the ruling names no length). Its window opens at its own first row.
+    trial 2, its 7 days RULED (Hussain, "yes", ledger addendum 1609 item 9; built PROVISIONAL, as the first
+    ruling names no length). Its window opens at its own first row.
 
 Pure apart from `read_store`; the run day is passed in (S8).
 """

@@ -29,8 +29,9 @@ figure check only as a new ask with its own window and the two repairs"). Sessio
   * Every row now carries `trial` (TRIAL = 2); a row without it is trial 1. `run` admits on the rows of
     its own trial only, so trial 2's window starts at its own first row ("from the day it is wired", as the
     first ruling read) and its spend and caps are its own. `admit` and `spent` stay pure over the rows given.
-    WINDOW_DAYS 7 for trial 2 is PROVISIONAL, chosen a priori: the ruling names "its own window" and no
-    length, and seven days at the ruled caps is the magnitude already authorised (USD 3.22).
+    WINDOW_DAYS 7 for trial 2 is RULED: chosen a priori when built (the ruling names "its own window" and
+    no length; seven days at the ruled caps is the magnitude already authorised, USD 3.22), then RULED by
+    Hussain, "yes" (ledger addendum 1609 item 9 and its dated note: 7 days, within the USD 3.22).
   * REPAIR (i), the source rule: `read_verdicts` reads a verdict LEAD when the source field of its line
     names only research notes or memory files (`MEMORY.md`, `project_*.md` / `feedback_*.md` / `user_*.md`
     / `reference_*.md`, a "(memory)" mark) and no other file or store. UNVERIFIABLE stays UNVERIFIABLE.
