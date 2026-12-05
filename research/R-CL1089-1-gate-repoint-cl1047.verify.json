@@ -1,0 +1,280 @@
+{
+ "version": 1,
+ "note": "research/R-CL1089-1-gate-repoint-cl1047.md",
+ "claims": [
+  {
+   "key": "1e4e63052167be75",
+   "claim": "S7 bound to S6 in scripts/mc_cl413_partial_scope.py) are built only on his word, with this note as the evidence.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl413_partial_scope.py",
+   "why": "S7 not yet bound to S6; his-word condition unsourced",
+   "run": "25454ab6-fdfc-4a4b-9824-d65bb3210ee6"
+  },
+  {
+   "key": "24ba0a009191e7bc",
+   "claim": "criterion: K3; result: True: 52 tokens match ruled_rows at their addendum; CL-314 resolves to 792 on his plain-quoted words",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "K3 True, no unverified tokens",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2adb68c29be702d7",
+   "claim": "changed: CL-335;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "changed ['CL-335']",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "362ee71f5e211b41",
+   "claim": "S7 is re-pointed to \"gains exactly the labelled R ids not already held, plus the CL rows S6 gains; changes only the CL row S6 moves; addenda gain 619 620 622 623 820\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1089_1_repoint.py",
+   "why": "K4 logic encodes exactly the proposed S7 wording",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "3c1988c4b44034f3",
+   "claim": "Re-run 2026-12-05, it measures:",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "Run output exists dated; K4 line reports measurements",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "3e0294e920abe45d",
+   "claim": "criterion: K4; result: True: mc_cl413's adopt gains CL-02, CL-03, CL-26, R-CL-15 and R-ECON-1 and changes CL-335. That equals the labelled R ids not already held (R-CL-15, R-ECON-1) plus S6's sitting gains (CL-02, CL-03, CL-26), and S6's mo",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "K4 line matches claimed gains, change, addenda",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "489f1e73a29eb4f9",
+   "claim": "The one divergence, CL-314's plain quote, is the two readers' older difference, stated in step 3 and not moved here.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:3c1d1947",
+   "why": "Step 3 commit states CL-314 as pre-existing divergence; gate special-cases it",
+   "run": "25454ab6-fdfc-4a4b-9824-d65bb3210ee6"
+  },
+  {
+   "key": "4ba350331d2d1ab0",
+   "claim": "a mutant reader that gains ONE unverified token reads RED under the re-pointed I4;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "K2 mutant CL-99999 differs from re-pointed delta",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4f2a13d6ae6c7c2e",
+   "claim": "criterion: K1; result: True: mc_cl406's ledger leg equals the re-pointed delta exactly (ids_only_D0 0, ids_only_D1 55 = 2 ratified + 53, ids_moved 0, addenda_changed 61)",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "K1 delta 0,55,0,61 True",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "543a2f662b492599",
+   "claim": "Any token outside the list, any loss and any move are still RED, and S7 is tied to S6's sitting delta, so the adopt reader cannot drift from the sitting unseen.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1089_1_repoint.py",
+   "why": "K1 exact-equality plus K4 tie S7 to S6",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "589e7cde1824ea7d",
+   "claim": "Stated, not repaired: CL-314.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1089_1_repoint.py",
+   "why": "CL-314 treated separately, resolved via 792 plain-quoted",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "69e70413a0100fbc",
+   "claim": "The CL gains and the CL-335 move are exactly what S6 already ratifies for the sitting's ruled_rows (\"gains CL-26, CL-02, CL-03 and moves CL-335\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl413_partial_scope.py",
+   "why": "S6 invariant: gains CL-26,CL-02,CL-03, moves CL-335",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "79eeb50615b73df7",
+   "claim": "Recommendation: A. It is built PROVISIONAL only on Hussain's word (a check change).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1089_1_repoint.py",
+   "why": "Recommendation and ruling-gate statement; no primary record",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "85142f08dbfb38ca",
+   "claim": "addenda gained: 619, 620, 622, 623, 820 (unchanged).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "addenda 619,620,622,623,820 gained, matching existing RATIFIED_DELTA",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "86896b18587b01af",
+   "claim": "A is recommended to Hussain as R-CL1089-1. The gate edits (re-pointed RATIFIED_DELTA in scripts/mc_cl406_adopt_negation.py;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl406_adopt_negation.py",
+   "why": "Edits not applied in tree; ruling ask unrecorded",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "876d5cb4df22c7ca",
+   "claim": "The gate is scripts/mc_r_cl1089_1_repoint.py (1fb80af8), committed alone after the pre-registration (aedf72fa).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1fb80af8",
+   "why": "Commit message says gate committed alone after aedf72fa",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "9287db89c0cb1174",
+   "claim": "gained ids: CL-02, CL-03, CL-26, R-CL-15, R-ECON-1;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "adopt gained list matches exactly",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "92e784e61722fc88",
+   "claim": "F100's close waits on it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "F100 close dependency not found in readable sources",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "94f5dda41a0999cf",
+   "claim": "The adopt reader binds a plain-quoted ruling, and ruled_rows refuses it (CL-382).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/ruling_record.py",
+   "why": "ruled_rows binds only from a quote, CL-382",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "9f93ef1f07591e96",
+   "claim": "mc_cl413 S7. Its adopt delta is a different comparison: CL-413's pre-fold module against the shipped reader, on 413's own frozen ledger.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl413_partial_scope.py",
+   "why": "S7 compares pre-fold arm against shipped adopt reader",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "aa7421e940be438b",
+   "claim": "That divergence between the two readers predates CL-1047 and is its own question.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/ruling_record.py",
+   "why": "CL-382 fix ruled addendum 870, before CL-1047",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "d2abb7a9806e6e04",
+   "claim": "Run once, with the output kept verbatim in research/f35_runs/mc_r_cl1089_1_run.txt: GREEN.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "Output file ends GREEN line",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d9227b9d7982c090",
+   "claim": "criterion: K2; result: True: a mutant gaining one unverified token (CL-99999) does not match, so the re-pointed I4 still kills a wrong gain",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "K2 mutant differs: True",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e3cbdf6c6d348a1e",
+   "claim": "a mutant whose adopt gains a CL row S6 does not gain reads RED under the re-pointed S7;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1089_1_repoint.py",
+   "why": "No S7 mutant is run; only I4 mutant tested",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "e4d07e1e13b4fdca",
+   "claim": "What A does that the RED does not require. It keeps both gates killing a WRONG gain.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1089_1_repoint.py",
+   "why": "K2 mutant and K4 binding kill wrong gain",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "f8494798e2667d29",
+   "claim": "mc_cl406 RATIFIED_DELTA. ids_only_D1 gains CL-1047's 53 row tokens (listed in section 5), each verified in step 1: 52 by ruled_rows at the same addendum, and CL-314 by reading 792. addenda_changed becomes the 61 addenda the gate now measure",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1089_1_repoint.py",
+   "why": "53 tokens, 61 addenda, K3 verifies 52 plus CL-314 at 792",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1"
+  },
+  {
+   "key": "fdb20f64b0370ebf",
+   "claim": "After CL-1047, the adopt reader agrees with the sitting.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1089_1_run.txt",
+   "why": "K4 True: adopt delta equals sitting delta plus R ids",
+   "run": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "override": "the checker read VERIFIED on a note-only source"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "893b65f9-d9f5-421a-b7d7-2012a7cfbfa1",
+   "cost_usd": 0.3534653,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "25454ab6-fdfc-4a4b-9824-d65bb3210ee6",
+   "cost_usd": 0.21846849999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-05"
+  }
+ ]
+}
