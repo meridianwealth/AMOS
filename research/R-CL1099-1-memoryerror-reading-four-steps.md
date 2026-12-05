@@ -172,3 +172,32 @@ again and again shows as a pattern for its owner even when each rerun passes.
 
 **O3'**, built PROVISIONAL under Hussain's standing rule of 2026-12-01 (ledger 0766b79b). Its break-test is
 the pre-registered gate of step 4.
+
+## 4. Pre-registration (fixed before the gate is written; the gate is `scripts/mc_r_cl1099_1_memory_rerun.py`)
+
+**Worlds.** Each world is 600 gates over 60 nights. Each gate run first draws its truth:
+- a **machine death**, with probability p_m = 5 / 2,370 = 0.0021 per run (derived from data, section 1),
+  drawn again and independently for a rerun. That is the conservative case: a rerun alone is no less exposed;
+- or, for a **leaking gate** (1% of gates, chosen a priori as a fraction larger than anything on the record),
+  a memory death on every run, rerun included;
+- or a **real RED** (2% of gates a night, a priori), which reproduces on rerun with its own verdict line;
+- otherwise GREEN.
+
+A memory death's tail is "MemoryError" or numpy's "Unable to allocate 8.57 MiB ..." with equal chance.
+Each policy reads every run: O1 (RED), O2 (ERROR), O3' (section 3).
+
+**Criteria** (every one must hold on every fixed and fresh seed):
+- **C1:** under O3', no machine-only death that the rerun clears reads RED. False code-reds come only from
+  a machine death drawn twice, and are read ERROR, never RED.
+- **C2:** no leaking gate's night reads GREEN under O3' (each reads ERROR).
+- **C3:** every real RED reads RED under O3' (charged to the gate as before).
+- **C4:** O3"s extra runs are at most 1 per 200 gate runs (cost bound, a priori: about 2.5x the record's
+  rate of 1 per 474).
+- **C5:** O1's false code-reds are more than zero in every world: the hazard is reproduced, not assumed.
+
+**Plants** (each must turn the gate RED):
+- **P1:** a rerun that reads GREEN after a second memory death. It must break C2.
+- **P2:** a reader without numpy's form. It must break C1, because numpy deaths read RED.
+- **P3:** a rerun that clears a real RED. It must break C3.
+
+**Seeds:** fixed 1099 and 20261205; fresh: the ordinal of `--run-on`.
