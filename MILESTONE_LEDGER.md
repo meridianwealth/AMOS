@@ -120952,3 +120952,35 @@ FILES. `adaptive_apex/alerts/rulings.py`, `scripts/mc_cl132_sitting_route.py`, `
 LEFTOVERS:
 - CL-1082 (the sitting re-asks a raise whose own ruling id a later addendum ratified, ADD-1529) stays OPEN in F35 — `ROW CL-1082`
 - CL-1083's kept_kinds word match is A15's in F272 — `LIMIT — kept_kinds reads a mentioned word`
+
+## Addendum 1647 — F10 / CL-1080 RESEARCH DONE: the toll multiple taken through the four steps; held out, a cell keeps about half (equity) to a third (pooled) of the development capture the toll gate reads, marginal admits keep least, crypto pays at no multiple; the pre-registered read cannot confirm a change at a feasible size, so the toll stays 1.0 (CL-14 stands) and the shrink goes to Hussain as a finding (session A13, worktree wt-A13; 2026-12-07)
+
+Hussain, 2026-12-04, *"tyes"* to taking the admission multiple through the four steps (addendum 1635's sitting item 6; CL-1080 logged into F10 for A13, research only). The note is `research/R-CL1080-toll-multiple-heldout.md`: step 1 eb4b1314, step 2 1ce3545a, step 3 426f6ab2, pre-registration 37f2ab4f, gate `scripts/mc_r_cl1080_toll_multiple.py` alone at de3b9dd7, results 0cabbbf4, correction 4f8186fb (+ 00e322da, records 8029ac32). `tools/ask_readiness.py`: READY (refetch 7/7 rows, all SUMMARY-ONLY and listed; verify 54/54, no WRONG). `config/hunt_config.yaml` is UNCHANGED.
+
+**What was measured** (derived from data; `research/measure_cl1080_toll_shrink.py`, read-only, 221 usable replays of `data/trials/pit_replays.jsonl` (held at evidence@1f0db48e3468:data/trials/pit_replays.jsonl, 256 rows on 2026-12-07; step 1 read its first 248), rebuilt net within 1e-6 of the recorded figure). The judged row's `f28.cost_dial_bps` IS the toll gate's development capture per trip. Over cost (x) against the same statistic on the held-out window (y):
+- the median y / x is 0.35 on ADMISSIBLE windows and 0.51 on ADMISSIBLE equity;
+- the shrink is nonlinear: x in [1, 3) keeps 0.24 to 0.51x cost held out, while x in [3, 5) keeps 2.93x;
+- crypto is 0 of 15 positive after cost at any multiple.
+The cost in admitted cells, over 1,433 judged rows: a multiple of 2.0 keeps 0.74 and 3.0 keeps 0.58. No pass on record carries an x.
+
+Seven options were broken alone:
+- the confidence-bound option and the trials-scaled option are broken;
+- a per-class multiple is a crypto exclusion under another name (CL-1076's K8).
+
+Sources: seven, graded and read in full text (Harvey and Liu; McLean and Pontiff; Falck et al., B; Wiecki et al., B; Jensen et al., contrary; Bailey et al.; Bajgrowicz and Scaillet). They conflict on the shrink's shape; our store sides with the theory.
+
+**The pre-registered test** (37f2ab4f; gate de3b9dd7, seeds 1080 and 20261207, fresh 20261208, 1,000 worlds). Size C1-C3 reads 0.001 to 0.023 and the harm world never reads SUPPORTED, but power C4 FAILS at every N up to 120 (0.70 / 0.72). So the confirmatory read is NOT run, and the pre-registration's default stands.
+
+**Correction, found by the claim verifier.** The step-3 recommendation (raise to 2.0) said it re-opened no settled ruling. It re-opens CL-14 (ruled 2026-10-12: the toll stays 1.0, on `scripts/mc_f10_rulings.py`) and leans against addendum 624 (CL-65: do not lose real edges early). The claim is struck in place, and the recommendation is RESTATED in the note's section 6 as KEEP 1.0. The drill step I skipped was R2's record check.
+
+What is new since CL-14 is held-out evidence. At 2.0 the toll would stop 32 cells below cost and 20 at or above (about 0.6 lost for each one stopped). CL-14 simulated 1.2 to 3.6. The two figures are not the same object. Every replayed strategy was judged FAILED downstream anyway, at the judge's three-times cost door and R-ECON-1's four times.
+
+RULINGS: none yet. One ask is raised for Hussain through amos-assistant, not self-resolved: **R-CL1080-1**, what to do with the measured shrink. The recommendation is to keep 1.0, so CL-14 stands. He chooses between two routes, neither of which changes the config now:
+- **(a)** a new pre-registration at about 150 windows, about 4 weeks of replays, before any change;
+- **(b)** read the shrink at the judge's cost doors instead.
+Crypto stays a finding for CL-1076's K8.
+
+FILES. `research/R-CL1080-toll-multiple-heldout.md` (+ `.refetch.json`, `.verify.json`), `research/measure_cl1080_toll_shrink.py`, `scripts/mc_r_cl1080_toll_multiple.py` (de3b9dd7), `research/cl1080_runs/`; `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- The replay ledger carries no per-row development capture or held-out capture, so every reading re-runs the engine (about 2 hours for 248 windows) — `pit_replay.record_replay could record x and y per row, F199's owner`
