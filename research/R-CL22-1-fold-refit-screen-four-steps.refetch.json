@@ -6,14 +6,23 @@
    "key": "57097e0cb6bc5d7b",
    "url": "https://arxiv.org/abs/1809.09446",
    "verdict": "VERIFIED",
-   "why": "Title, authors match; paper argues flat cross-validation usually suffices.",
-   "run": "bb0b3097-4d76-47dc-85dc-7c309a9b4cd9"
+   "why": "Title, authors match; paper argues against routine nested cross-validation.",
+   "run": "40bef948-61fa-45a5-aed3-a358fb66636d"
   }
  ],
  "runs": [
   {
    "session_id": "bb0b3097-4d76-47dc-85dc-7c309a9b4cd9",
    "cost_usd": 0.1191339,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
+  },
+  {
+   "session_id": "40bef948-61fa-45a5-aed3-a358fb66636d",
+   "cost_usd": 0.0673796,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
