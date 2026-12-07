@@ -547,3 +547,45 @@ the predictions. Only three things change:
 It is counted from the outer selection alone, with no door scored, and handed to
 `prereg_feasibility.require_inputs` as a `times_entry` with the declared minimum of 1,000, before any door is
 scored.
+
+## 9. Step 4 — the replication's results, against the pre-registration 6ee91395
+
+**Runs.**
+* The gate is `scripts/mc_cl22_fold_leak.py` at 2ace18e2, committed alone after 6ee91395.
+* 24 workers, 2026-12-07, 10:46 to 11:01Z. No smoke test or other run touched these seeds before the scored
+  runs.
+* Records:
+  * fixed seed 20261209: `artifacts/mc_cl22_fold_leak_seed20261209.json`;
+  * fresh seed 20261210: `artifacts/mc_cl22_fold_leak_seed20261210.json`;
+  * plant: `artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261209.json`.
+* Feasibility was read before any door in all three: FEASIBLE, with null_reach_O1 at 1,595, 1,672 and 1,595
+  against the minimum of 1,000.
+
+| | Fixed 20261209 | Fresh 20261210 | Plant, peek-fold (20261209) |
+|---|---|---|---|
+| judge-reaching null cells (of 60,000) | 1,595 | 1,672 | 1,595 |
+| **C1**: O1 null door false pass (band upper) | **0.038** (0.065) HOLDS | **0.033** (0.064) HOLDS | **0.070** (0.065) BREACHED |
+| O3 null door false pass | 0.051 | 0.049 | 0.051 |
+| **C4**: O1-only / O3-only (one-sided exact McNemar p) | 23 / 45 (0.998) HOLDS | 23 / 50 (1.000) HOLDS | **62 / 32 (0.0013) BREACHED** |
+| verdict (exit) | **GREEN** (0) | **GREEN** (0) | **RED** (1): not blind |
+
+### What the replication says
+
+* **It agrees with the first run (section 7) on every reading.**
+  * O1 passes nulls at 0.033 to 0.038, against 0.035 on both of the first seeds.
+  * On every one of the four seeds, O1 passes FEWER nulls than O3 on the same cells.
+  * The plant breaches both criteria on both of its seeds.
+* **The plant's margin on C4 is narrower here:** p = 0.0013, against 6.3e-6 in section 7. Both are under the
+  0.01 line. Stated so that nobody reads the gate as having a wide margin on every seed.
+* **The break-test of section 7 carries over unchanged.** The one item that changes is reused holdout: none,
+  because these seeds were read by no smoke test.
+* **The F2 form defect of section 6 is repaired by this section's declaration line.** No figure depended on it.
+
+**Agreement:** section 7's agreement stands, and two independent seed pairs now support it. **Disagreement,
+still open:** the power reading of section 5 (O1 passes a quarter to a third fewer edge cells than O2, not
+significant at 1%), which goes to Hussain with the ask.
+
+**Recommendation, unchanged: O1**, built PROVISIONAL at 7b1b7ae4. The leak check Hussain held R-CL22-1 for is
+done (addendum 1609), and R-CL22-1 is ready to be asked again.
+
+**Simulation leg:** scripts/mc_cl22_fold_leak.py

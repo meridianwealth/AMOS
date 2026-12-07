@@ -1,0 +1,67 @@
+{
+  "C1": {
+    "O1_null_false_pass": 0.07021943573667712,
+    "band99_upper": 0.064576802507837,
+    "holds": false,
+    "n": 1595
+  },
+  "C4": {
+    "O1_only": 62,
+    "O3_only": 32,
+    "holds": false,
+    "mcnemar_exact_one_sided_p": 0.001293654478460654
+  },
+  "R24": {
+    "green": [
+      "unplanted: O1's null door false pass within the one-sided 99% band of 0.05 (C1) and O1 not significantly above O3 on the same judge-reaching null cells (C4); exit 0"
+    ],
+    "red": [
+      "--plant-peek-fold: O1's fold selector also reads its own test span; O1-only null door passes exceed O3-only on the same cells, one-sided exact McNemar p <= 0.01 (C4) -> RED (exit 1); a plant that does not breach C4 makes the gate BLIND"
+    ],
+    "same_path": "fold_refit.calibrated_screen (screen_core.run_screen), fold_refit.refit_reading, fold_refit.max_hold_bars, fold_refit.capture_per_trip, station_doors.build, deflated_sharpe.minimum_track_record_length",
+    "seeds": {
+      "fixed": [
+        20261209
+      ],
+      "fresh": [
+        20261210
+      ]
+    }
+  },
+  "feasibility": {
+    "deciding": {
+      "null_reach_O1": 1595
+    },
+    "infeasible": [],
+    "inputs": {
+      "null_reach_O1": {
+        "count": 1595,
+        "count_from": "decision_times",
+        "minimum": 1000
+      }
+    },
+    "minimum": {
+      "null_reach_O1": 1000
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "null": {
+    "cells": 60000,
+    "pass_count": {
+      "O1": 112,
+      "O3": 82
+    },
+    "pass_rate_among_reached": {
+      "O1": 0.07021943573667712,
+      "O3": 0.05141065830721003
+    },
+    "reached_judge": 1595
+  },
+  "plant_peek_fold": true,
+  "prereg": "research/R-CL22-1-fold-refit-screen-four-steps.md section 8, 6ee91395",
+  "quick": false,
+  "seed": 20261209,
+  "verdict": "RED",
+  "workers": 24
+}
