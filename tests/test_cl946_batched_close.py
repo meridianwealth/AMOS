@@ -129,7 +129,14 @@ def test_owned_baseline_red_and_cheap_checks_block_only_their_cluster():
     assert len(out[2]["why"]) == 5     # no cheap reading is NOT a pass
 
 
-def test_nightly_defers_while_a_promotion_runs_and_never_batches_a_night_twice():
+def test_harm_stop_stops_the_nightly_batch_whatever_else_holds():
+    assert BC.HARM_STOP
+    assert BC.nightly_owed([], night_on="2026-12-08", night_commit="ef" * 20,
+                           running_attempt=None).startswith("HARM STOP")
+
+
+def test_nightly_defers_while_a_promotion_runs_and_never_batches_a_night_twice(monkeypatch):
+    monkeypatch.setattr(BC, "HARM_STOP", "")
     run = {"pid": 54228, "commit": "1eb1feb7" * 5}
     assert BC.nightly_owed([], night_on="2026-12-05", night_commit="ab" * 20, running_attempt=run).startswith("deferred")
     done = [{"event": "batch", "on": "2026-12-05", "commit": "ab" * 20}]

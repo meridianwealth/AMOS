@@ -51,6 +51,11 @@ CLOSABLE, BLOCKED = "CLOSABLE", "BLOCKED"
 CHEAP = ("R", "B", "A", "L", "H")
 #: Section 35 step 4: the bisection runs each probe at twice the gate's cap.
 BISECT_CAP_MULTIPLE = 2
+#: Section 35's HARM STOP, read 2026-12-07 (session A9): the nightly batch ran inside the promotion's window on 12-05
+#: (that attempt LOST) and 12-07. Non-empty stops the nightly batch; cleared only by the act that moves the bisection
+#: outside the promotion's window, recorded and never folded into H1-H3.
+HARM_STOP = ("the batch ran inside the promotion's window on 2026-12-05 (attempt b9bdd1cf LOST) and 2026-12-07; "
+             "stopped until the bisection runs outside that window")
 
 
 @dataclass(frozen=True)
@@ -181,7 +186,14 @@ def nightly_owed(records: Iterable[Mapping], *, night_on: str, night_commit: str
                  running_attempt: Optional[Mapping]) -> Optional[str]:
     """Why the nightly must NOT run the batch now, or None when it is owed. A promotion attempt running means the
     batch would take the promotion's own gate slots (section 35's harm), so it defers; a night already batched is
-    never batched twice. `records` are `batch_close.jsonl`'s rows."""
+    never batched twice. `records` are `batch_close.jsonl`'s rows.
+
+    HARM STOP (section 35, read 2026-12-07): the nightly launched the batch seconds BEFORE it started the night's
+    attempt, so the at-launch check never saw one, and the batch ran inside the promotion's window on 12-05 (the
+    12-05 attempt b9bdd1cf was recorded LOST) and 12-07. As pre-registered, the shadow STOPS until the bisection is
+    moved outside the promotion's window; `HARM_STOP` says so, and while it is set nothing runs."""
+    if HARM_STOP:
+        return f"HARM STOP: {HARM_STOP}"
     if running_attempt:
         return (f"deferred: a promotion attempt is running (pid {running_attempt.get('pid')}, "
                 f"{str(running_attempt.get('commit'))[:12]}); the batch never borrows its gate slots")
