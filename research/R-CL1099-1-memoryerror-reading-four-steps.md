@@ -255,7 +255,7 @@ leak bound to O3' before a new pre-registration.
 - **For:** stateless, one constant, inside `release_gates` alone. Past the cap the reading is O2's ERROR,
   still fail-closed and never RED, so C1, C2 and C3 hold for every death past the cap as well. The cost is
   bounded by construction: at most R extra runs per release run, whatever leaks.
-- **R = 2** (chosen a priori: the record's rate is 5 deaths in 21 attempts, about 0.24 a night; 2 is about
+- **R = 2** (chosen a priori: the record's rate is 5 deaths in 21 attempts as read 2026-12-05 *(2026-12-07: 5 in 22 attempts, 2,568 runs, the store having grown by one attempt)*, about 0.24 a night; 2 is about
   8x that, so on the record the cap is ~~never reached~~ *(struck 2026-12-07: reached, never exceeded; see the dated note at the end)*).
 - **Broken:** with many leaks, the first R deaths of a run take the reruns, and a machine death later in
   the same run reads ERROR without one. That costs no correctness (ERROR, not RED), only the experiment
