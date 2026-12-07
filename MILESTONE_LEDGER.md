@@ -120882,3 +120882,39 @@ FILES. `scripts/fix_blast.py`, `tests/test_cl1088_fix_blast_after_rev.py`, `rese
 
 LEFTOVERS: a merge commit's `--commit` blasts its whole first-parent range, and the trunk is linear under safe_commit's fast-forward, so it has not arisen — `LIMIT — merge commit blasts first-parent range`
 LEFTOVERS: a real --commit blast is not run, and nothing waits on it per Hussain's word under CL-1068 — `LIMIT — real commit blast not run`
+
+## Addendum 1645 — F140 / CL-1091 BUILT PROVISIONAL on R-CL1091-1: the builder's focused set now adds every estate-wide store-write census whose OWN file walk reads a changed path, so a bare store append outside the loops can no longer land green on the focused set (session A12, worktree wt-A12, 2026-12-07)
+
+**The gap (R3).** `tools/suite_time.py` `focused` selected tests by import edges and, since 24e394f9, by loop reach. The append census `tests/test_f200_append_census.py` reads every `.py` under `adaptive_apex/`, `scripts/` and `tools/`, and neither route selected it. Two slips are recorded. 867cf91e (A9, `scripts/run_health_checker.py`) was repaired at 69502641. 245af6d6 (A1, `adaptive_apex/health/ruled_behaviour.py`) was repaired at 55858062. Each landed with a green focused set and turned HEAD red, and the red landed on a PEER's close (F06 NOT_CLOSED).
+
+**Built (14c12693).** `STORE_CENSUS` maps each census test to its own walker (`"module:function"`). The first entry is test_f200, mapped to `append_census.files`. `focused` adds a census whenever that walk reads a changed path, and returns the hits as `store_census`. `run_focused` prints which census was added and which paths caused it. **What the mechanism does that the check does not require:** the trigger IS the census's walk, so it follows the census's ROOTS and skips (it skips `scripts/mc_*.py`), and a later estate census registers in one line. A hard-coded "add test_f200 for scripts/" would turn the plant green and do neither. Scanners stay OFF and the loop census is unchanged, both as ruled (24e394f9).
+
+**Four steps (research/R-CL1091-focused-store-census.md, READY on `tools/ask_readiness.py`).**
+- Step 1, a4e7f729: each option broken alone on our stores.
+  - O0, post-submit only: the red lands on peers.
+  - O2, the nightly into loop reach: catches 0 of the 2 slips, because the loop censuses read only `daemon_manager` LOOPS.
+  - O3, scanners on: reverses a settled ruling.
+- Step 2, 0d35cff8: Ekstazi (ISSTA 2015) and Celik et al. (FSE 2017), both A. A selector that follows only code edges is unsafe for a test that reads files, and the 2017 paper names "tests [that] traverse all files from the root of the project". Elbaum et al. (FSE 2014) argues the other way, but on cost: its delayed-detection costs were "not considered".
+- Step 3, 5a9c9be1: the recommendation is O1, the census walk as the trigger.
+- Pre-registration 54138a86, gate `scripts/mc_r_cl1091_1_census_trigger.py` 0466401c, results 4a1cd490, all GREEN:
+  - 1,239 of 1,239 walked files are caught by the census and by the selector.
+  - Both recorded slips are caught.
+  - 0 of 3,289 non-walked paths are touched.
+  - The pre-build verb missed 200 of 200 sampled.
+  - The ruled shape is otherwise intact.
+- Records 8e8127e7: verify 36/36 checked. One step-3 claim was struck in place with a dated note: the census does NOT read an append whose mode sits in a name.
+
+**Disclosed:**
+- The selector and its plant were drafted, and the plant run, before the reading was recognised as touching a ruled set. Nothing of the build was committed before the results.
+- The pre-registered fresh seed (the run day, 20261205) collapsed onto a fixed seed. A distinct seed, 51205, was run as a supplement outside the pre-registration: GREEN.
+- No break-test prescription was registered with `tools/breaktest_register.py`. The break test had already run in step 3, and a prescription written afterwards would record a false order.
+
+RULINGS: R-CL1091-1 PROVISIONAL, self-resolved and routed to amos-assistant: whether the builder's RULED focused set (24e394f9) may carry the store-write census. The recommendation is yes, as built. If no, `STORE_CENSUS = {}` reverts it.
+
+FILES. `tools/suite_time.py`, `tests/test_cl1091_store_census_trigger.py` (new), `tests/test_cl706_focused_verb.py` (two pins amended by function identity, 4 collected before and after), `FIX_DRILL.md` (dated addition), all at 14c12693. `research/R-CL1091-focused-store-census.md` with its `.refetch.json` and `.verify.json`. `scripts/mc_r_cl1091_1_census_trigger.py`. `MILESTONE_LEDGER.md` (this addendum).
+
+Tests: `tests/test_cl1091_store_census_trigger.py`: on 667fad23 4 failed and 1 passed; with the build 5 passed. Focused (17 files): 611 collected, 611 passed.
+
+LEFTOVERS:
+- LIMIT — three other estate-wide walkers have the same selection hole but are not store-write censuses (`governance/git_env` with `tests/test_git_env_census.py`, `governance/salted_hash_scan.py`, `health/structure.py`). A new row is recommended to amos-assistant, and each would register as one line once its walker is exposed.
+- LIMIT — whether the nightly health checker, a scheduled process and not a daemon_manager loop, belongs under the F98 in-place write census. That widens a census, so it was not taken in the same act as this build (R3). A new row is recommended.
