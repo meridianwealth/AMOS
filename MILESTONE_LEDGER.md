@@ -120641,6 +120641,25 @@ FILES. `adaptive_apex/governance/batch_close.py` (new), `tools/batch_close.py` (
 
 *Dated note, 2026-12-04 (F257 / CL-946, session A9), under addendum 1637: the shadow is WIRED, not yet live.* At 867cf91e (agreed with amos-assistant), `scripts/run_health_checker.py` step 6zi launches `tools/batch_close.py --nightly` DETACHED before tonight's promotion attempt, on the live tree only, and never takes the nightly down. `batch_close.nightly_owed` DEFERS the batch while any promotion attempt runs, because the batch's probes take the same 4 shared gate slots. Measured 2026-12-04 about 21:00Z: the 12-04 attempt (pid 54228, commit 1eb1feb7) was still waiting on those slots about 17 h after its 03:50Z start. A deferral is recorded, and a night is batched at most once. **Reach, stated:** the nightly runs from the current release (9af1181e). The hook acts only after a release built from a commit at or after 867cf91e is adopted, which is Hussain's act, carried by amos-assistant. Until then A9 runs the shadow by hand. Night 1 is the first promotion night recorded after 52ccee96, and the gate's fresh-seed leg runs that night. Proof: `tests/test_cl946_batched_close.py` 12 collected, 12 passed (`test_nightly_defers_while_a_promotion_runs_and_never_batches_a_night_twice` added). Focused (4 paths, 40 files): 444 passed, 0 failed, re-run after a missing-`Path` fix in the hook. Live lane: 4 collected, 4 passed. `--nightly --dry-run` read now: deferred, the 12-04 attempt running. Nothing else above changes.
 
+*Dated correction, 2026-12-07 (F257 / CL-946, session A9), under addendum 1637: the wiring was LIVE on landing, and the shadow is HARM-STOPPED.* The note above says ~~"The hook acts only after a release built from a commit at or after 867cf91e is adopted"~~. That was wrong. It was checked against the Windows task scheduler: the task "AMOS Health Checker Nightly" runs `scripts/run_health_checker_nightly.cmd` in the LIVE working tree, not `releases\current` (only "AMOS Loop Manager" runs from the release). The hook therefore ran from the first nightly after 867cf91e landed. Its own record shows this: `data/health/runner.log` prints "BATCH CLOSE SHADOW (2026-12-05): launched detached" and then, on the next line, "PROMOTION ATTEMPT (2026-12-05): STARTED". The same pair appears on 12-06 and 12-07.
+
+**The harm (section 35's HARM STOP, met).**
+- The `--nightly` guard checks for a running attempt at launch. The nightly launches the batch seconds BEFORE it starts the night's attempt, so the guard never saw one: a design error of mine (step 7, pre-mortem, skipped).
+- **2026-12-05:** the batch for night 12-04 ran inside that night's promotion window, about 03:30Z to 11:51Z (25,616 s of solo and bisection runs on the shared gate slots). The 12-05 attempt (b9bdd1cf) is recorded `promotion_lost` in `promotion_acts.jsonl`, and its log stops at 13:26Z.
+- **2026-12-07:** the batch for night 12-06 ran 8,066 s inside the 12-07 attempt's window.
+- Causation for the lost attempt is not proven. The stop is pre-registered on the co-occurrence, and the co-occurrence holds.
+
+**Done (3c372d81).** `batch_close.HARM_STOP` is set. `nightly_owed` returns it before anything else, so the nightly batch runs nothing. On the live tree, `tools/batch_close.py --nightly --dry-run` reads "BATCH NOT RUN: HARM STOP". `tests/test_cl946_batched_close.py`: 13 collected, 13 passed. Focused: 13 passed.
+
+**The trial's count.**
+- Both batch records (`data/governance/batch_close.jsonl`, held at evidence@cc01df22a257 with `promotion_acts.jsonl`: night 12-04, and night 12-06 read on 12-07) ran inside a promotion window. As section 35 says, they are recorded and NOT folded into H1-H3. Night 12-04's promotion also started before the pre-registration.
+- **0 nights count.** The trial restarts only when the bisection runs outside the promotion's window, a new act recorded with its own date.
+- What the two records show, as data only: 9 and 5 new failures; 0 culprits; 6 ENV, 1 UNKNOWN, 1 UNATTRIBUTED, 3 GROWTH, 4 LOAD; 112 of 139 and 119 of 148 queued closes CLOSABLE.
+
+**The fresh-seed gate leg owed above** ran on 2026-12-07 (seed 20261207): GREEN.
+
+Nothing else above changes.
+
 ## Addendum 1638 — F192 / CL-1069 BUILT: a ledger addendum's number is now ISSUED (`tools/addendum_number.py take`), a landing whose new addendum carries another session's number is refused, and a ledger built on an older line is REBASED inside the landing turn instead of refused (session A5, worktree wt-A5, 2026-12-04)
 
 **Handed:** CL-1069 moved from F21-GOVERNANCE-TOOLING to F192-LEDGER-NUL-BYTE on Hussain's "yes" (board commit 21a7feae, batch B-2026-12-04f). The row reads `eng | no`. This addendum's own number, 1638, was issued by the new door at 2026-12-04T22:00:59Z, before it was written or cited.
