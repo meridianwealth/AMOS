@@ -120918,3 +120918,37 @@ Tests: `tests/test_cl1091_store_census_trigger.py`: on 667fad23 4 failed and 1 p
 LEFTOVERS:
 - LIMIT — three other estate-wide walkers have the same selection hole but are not store-write censuses (`governance/git_env` with `tests/test_git_env_census.py`, `governance/salted_hash_scan.py`, `health/structure.py`). A new row is recommended to amos-assistant, and each would register as one line once its walker is exposed.
 - LIMIT — whether the nightly health checker, a scheduled process and not a daemon_manager loop, belongs under the F98 in-place write census. That widens a census, so it was not taken in the same act as this build (R3). A new row is recommended.
+
+## Addendum 1646 — F35 / CL-1007 and CL-995 BUILT PROVISIONAL at a3018291 on Hussain's "ys" (2026-12-05), with the ruling check overridden for CL-1083's false positive; three answered raises disposed by name (session A2, worktree wt-A2, 2026-12-07)
+
+**His word.** Hussain, relayed by amos-assistant 2026-12-05: *"ys"* to build R-CL1007-1 D' and R-CL995-1 A'' PROVISIONAL with the ruling check overridden. The claim was run at A2's terminal (`fold_claim.py claim F35-SITTING-RULING-ROUTE --session A2 --file adaptive_apex/alerts/rulings.py --file scripts/mc_cl132_sitting_route.py --no-ruling-check`), because this session's permission check refused the override and it was not routed around. **Why the override:** `provisional_build.kept_kinds` refused the cluster on the word "compliance" in CL-876's row, which only lists FIX_DRILL step 6's park reasons. That is the false positive logged as CL-1083 (F272). Addendum 1508 records the earlier instance (CL-918's "Sharia"); it is cited as an instance, never as authority for this build.
+
+**CL-1007 / R-CL1007-1 D'** (`research/R-CL1007-1-negated-provisional-cue.md` READY; gate `scripts/mc_r_cl1007_1_run2.py` GREEN, run 2 after run 1's malformed plant).
+- `rulings.provisional_cued` sets aside a provisional-cue match that a negation in the RECORD's own words covers ("not self-resolved"). It is used at `ruling_sentence` and `prose_sentence`, and the compiled cue is unchanged for its other readers.
+- A negation inside his quotation is his (CL-313). A cue word inside one still counts: 1508 reports what he was asked, and a quote-blind cue would re-ask it.
+- Live: 184 ledger items. ADD-664, ADD-766, ADD-945, ADD-1515, ADD-1636 and ADD-1636.s2 are restored, and ADD-1508 is not re-asked, as the gate's B arm.
+
+**CL-995 / R-CL995-1 A''** (`research/R-CL995-1-misshaped-at-pin.md` READY; gate `scripts/mc_r_cl995_1_run2.py` GREEN, run 2 after run 1's blind oracle).
+- `scripts/mc_cl132_sitting_route.py`'s `score` lists a labelled row as MISSHAPED-AT-PIN, never scored, only when the gate's own GFM table-grammar oracle finds it misshaped AND the reader's `UNREADABLE-fault-log` item names it.
+- Two new plants: `name_everything` and `misshape_silently`.
+- mc_cl132 reads GREEN, with 10 of 10 plants RED. LS1 lists CL-15, CL-76 and CL-77.
+
+*Dated note, 2026-12-07 (session A2, F35 / CL-1007):* ADD-766 RATIFIED by Hussain, "accept" (R-F86-A, ledger addendum 804).
+
+*Dated note, 2026-12-07 (session A2, F35 / CL-1007):* ADD-945 RULED by Hussain, "yes" (CL-416, ledger addendum 972).
+
+*Dated note, 2026-12-07 (session A2, F35 / CL-1007):* ADD-1515 RULED by Hussain, "yes" (R-CL825-2, ledger addendum 1540).
+
+ADD-664 stays QUEUED: R-F57-1 has never been ruled, and ADD-1562 is not on the sitting, so no carry note is written.
+
+**Tests.** `tests/test_cl1007_negated_provisional_cue.py` and `tests/test_cl995_misshaped_at_pin.py`: 5 plants RED on HEAD, 5 twins GREEN.
+
+Focused set, the ruling readers' 53 test files plus these two: 867 collected, 866 passed. `tests/test_f27_door_and_views.py::test_plant_status_packs_no_ruling_blocked_cluster` failed under `-n 6` and passes alone, on this change (424 s) and on HEAD (345 s): the environment.
+
+RULINGS: none yet. R-CL1007-1 and R-CL995-1 BUILT PROVISIONAL on Hussain's "ys" (2026-12-05), each for his confirm or overturn. Overturn means reverting a3018291's file and striking the three dispositions above (R-CL1007-1), or reverting the gate file (R-CL995-1).
+
+FILES. `adaptive_apex/alerts/rulings.py`, `scripts/mc_cl132_sitting_route.py`, `tests/test_cl1007_negated_provisional_cue.py`, `tests/test_cl995_misshaped_at_pin.py` (build a3018291); `MILESTONE_LEDGER.md` (this addendum and its three dated notes).
+
+LEFTOVERS:
+- CL-1082 (the sitting re-asks a raise whose own ruling id a later addendum ratified, ADD-1529) stays OPEN in F35 — `ROW CL-1082`
+- CL-1083's kept_kinds word match is A15's in F272 — `LIMIT — kept_kinds reads a mentioned word`
