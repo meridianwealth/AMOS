@@ -608,6 +608,25 @@ _NOT_HIS = re.compile(r"\bnot a ruling\b|\bengineering reading\b|\bas findings\b
 #: confirm" (592) and "it is raised for his confirm" (613) both read OWED to a cue that knew only "self-resolved"
 _LEDGER_PROVISIONAL_CUE = re.compile(r"self[- ](?:resolved|ruled)|\bprovisional(?:ly)?\b|RESOLVED-PROVISIONAL"
                                      r"|\b(?:for|until|awaiting|awaits|pending) (?:his|Hussain's) confirm", re.I)
+#: CL-1007 (F35, session A2; R-CL1007-1 D', PROVISIONAL on Hussain's "ys" 2026-12-05;
+#: `research/R-CL1007-1-negated-provisional-cue.md`, gate `scripts/mc_r_cl1007_1_run2.py` GREEN): "ONE raised for
+#: Hussain ... so not self-resolved" (664) and "One raised for Hussain, not self-resolved: CL-416" (945) read
+#: PROVISIONAL on the bare cue and left his queue by the 722/1096 blanket ratifications. A cue match a negation in
+#: the RECORD's own words covers is set aside; a negation inside his quotation is his, never the record's (CL-313),
+#: and a cue word inside a quotation still counts (1508 reports what he was asked: a quote-blind cue re-asks it).
+_NEGATED_SELF = re.compile(r"\b(?:not|never|nor)\s+(?:been\s+|was\s+|were\s+)?self[- ](?:resolved|ruled)\b", re.I)
+_QUOTATION = re.compile(r'\*"[^"]*"\*|"[^"]*"|“[^”]*”')
+
+
+def provisional_cued(text: str) -> bool:
+    """`_LEDGER_PROVISIONAL_CUE` matches `text` somewhere a negation outside his quotations does not cover."""
+    quoted = [m.span() for m in _QUOTATION.finditer(text)]
+    negs = [m.span() for m in _NEGATED_SELF.finditer(text)
+            if not any(qa <= m.start() and m.end() <= qb for qa, qb in quoted)]
+    return any(not any(na <= m.start() and m.end() <= nb for na, nb in negs)
+               for m in _LEDGER_PROVISIONAL_CUE.finditer(text))
+
+
 _MARKER = re.compile(r"^\W{0,4}(?:(?:and|or)\s+)?(?:\(([a-z]|[ivx]{1,4}|\d{1,2})\)|([A-Z]{1,3}\d{2,3}\.[a-z]))(?=\W)")
 _CL_REF = re.compile(r"\bCL-(\d{1,3})\b")
 #: a clause that names ENGINEERING as the owner of what it describes — "(engineering's, per that note)",
@@ -657,7 +676,7 @@ def ruling_sentence(sentence: str) -> str:
     rest = _POST_NEGATED.sub(" ", _NEGATED_RAISE.sub(" ", flat))
     if not _AFFIRM.search(rest):
         return _LEDGER_NEGATED if (_NEGATED_RAISE.search(flat) or _POST_NEGATED.search(flat)) else _LEDGER_SILENT
-    if _LEDGER_PROVISIONAL_CUE.search(flat):
+    if provisional_cued(flat):                 # CL-1007: a negated cue in the record's own words is set aside
         return _LEDGER_PROVISIONAL
     if _NOT_HIS.search(flat):
         return _LEDGER_NOT_HIS
@@ -1042,7 +1061,7 @@ def prose_sentence(sentence: str) -> str:
     rest = _PROSE_NEGATED.sub(" ", flat)
     if not _PROSE_OWED.search(rest):
         return ""
-    if _LEDGER_PROVISIONAL_CUE.search(flat) or _PROSE_NOT_HIS.search(flat) or _PROSE_GIVEN.search(flat):
+    if provisional_cued(flat) or _PROSE_NOT_HIS.search(flat) or _PROSE_GIVEN.search(flat):   # CL-1007
         return ""
     return PROSE_OWED
 

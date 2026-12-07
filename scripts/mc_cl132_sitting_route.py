@@ -33,7 +33,8 @@ TWO LEGS, both on the SHIPPED reader and, on the same path, on each plant:
                  reader routes on differs from the newest set that labelled it, and UNLABELLED when no set
                  holds it. A set whose commit the vault cannot show reads UNMEASURED, never GREEN.
 
-THE PLANTS, each MUST read RED: the old substring route (L1, L2); struck text read as live (L1); the FIRST
+THE PLANTS, each MUST read RED: (CL-995, R-CL995-1 A'') a reader naming every row misshaped (L1) and one dropping its
+misshaped rows silently (L2: LS1's CL-76); the old substring route (L1, L2); struck text read as live (L1); the FIRST
 disposition governing instead of the newest (L1); RULED retiring without ledger corroboration (L1); an
 unreadable cell dropped from the queue (L1); a leading condition read as `no` (L1, L2 — the watch loses
 CL-128). The old route plant carries the old evidence regex too, which on L2 hides CL-59.
@@ -187,14 +188,37 @@ def write_ledger(tmp: Path, held) -> str:
     return str(repo)
 
 
+#: CL-995 (F35, session A2; R-CL995-1 A'', PROVISIONAL on Hussain's "ys" 2026-12-05;
+#: `research/R-CL995-1-misshaped-at-pin.md`, gate `scripts/mc_r_cl995_1_run2.py` GREEN). Since CL-788 the shipped
+#: reader asks a row it cannot split as ONE `UNREADABLE-fault-log` repair item naming it, never under the row's own
+#: id, and LS1's pinned bytes hold three such rows (CL-15, CL-76, CL-77: a bare pipe). A labelled row is excused
+#: from scoring, and LISTED as MISSHAPED-AT-PIN, only when BOTH this gate's own GFM table-grammar oracle finds it at a
+#: width other than the header's AND the reader's repair item names it; anything else is scored as before.
+_UNREADABLE = "UNREADABLE-fault-log"
+_GFM_PIPE = re.compile("(?<!" + re.escape(chr(92)) + ")" + re.escape("|"))   # a pipe not escaped by a backslash
+_WIDTH = 10
+
+
+def _gfm_misshaped(vault: str) -> set:
+    path = Path(vault) / "05-build" / "open-items.md"
+    if not path.exists():
+        return set()
+    return {ln.split("|")[1].strip(" *") for ln in path.read_text(encoding="utf-8").splitlines()
+            if ln.startswith("| **CL-") and len(_GFM_PIPE.split(ln.strip().strip("|"))) != _WIDTH}
+
+
 def score(vault: str, repo: str, truth: dict) -> dict:
-    queued = {it.id for it in RL._fault_log_items(vault, {}, repo)}
+    items = RL._fault_log_items(vault, {}, repo)
+    queued = {it.id for it in items}
+    named = {m for it in items if it.id == _UNREADABLE for m in re.findall(r"\bCL-\d+\b", it.waits_on)}
+    listed = sorted(k for k in truth if k in named and k in _gfm_misshaped(vault))       # CL-995: A''
+    truth = {k: t for k, t in truth.items() if k not in listed}
     watched = {r["id"] for r in RL.conditional_watch(vault)}
     fp = sorted(k for k, t in truth.items() if k in queued and t != "queued")
     fn = sorted(k for k, t in truth.items() if k not in queued and t == "queued")
     wmiss = sorted(k for k, t in truth.items() if t == "watched" and k not in watched)
     return {"n": len(truth), "wrongly_asked": len(fp), "wrongly_hidden": len(fn), "watch_missed": len(wmiss),
-            "examples": (fp + fn + wmiss)[:6]}
+            "examples": (fp + fn + wmiss)[:6], "misshaped_at_pin": listed}
 
 
 def l1(seed: int, n: int, tmp: Path) -> dict:
@@ -342,8 +366,26 @@ def _cell_condition_as_no(cell):
     return (RL.NOT_OWED, why) if RL._LEAD_CONDITION.match(live) else (cls, why)
 
 
+_SHIPPED_ITEMS = RL._fault_log_items
+
+
+def _name_everything(vault, unblocks, repo=None):
+    """CL-995 plant: the reader names EVERY row misshaped and asks only the one repair item."""
+    path = Path(vault) / "05-build" / "open-items.md"
+    ids = [ln.split("|")[1].strip(" *") for ln in path.read_text(encoding="utf-8").splitlines()
+           if ln.startswith("| **CL-")] if path.exists() else []
+    return [RL.Item(id=_UNREADABLE, source="fault_log", title="all", waits_on="repair the rows: " + ", ".join(ids))]
+
+
+def _misshape_silently(vault, unblocks, repo=None):
+    """CL-995 plant: the reader drops its misshaped rows and asks nothing about them."""
+    return [i for i in _SHIPPED_ITEMS(vault, unblocks, repo) if i.id != _UNREADABLE]
+
+
 _SHIPPED_CELL = RL.ruling_cell
 PLANTS = {
+    "name_everything":      {"_fault_log_items": _name_everything},
+    "misshape_silently":    {"_fault_log_items": _misshape_silently},
     "old_substring_route":  {"_fault_log_items": _old_items},
     "struck_read_as_live":  {"ruling_cell": _cell_struck_live},
     "first_disposition":    {"ruling_cell": _cell_first_governs},
@@ -402,7 +444,8 @@ def main(argv=None) -> int:
     g2 = out["green"]["L2"]
     for sid, s in g2["sets"].items():
         print(f"L2 real {sid} (pinned), shipped: n={s['n']} asked-wrongly={s['wrongly_asked']} "
-              f"hidden={s['wrongly_hidden']} watch-missed={s['watch_missed']} {s['examples']}")
+              f"hidden={s['wrongly_hidden']} watch-missed={s['watch_missed']} {s['examples']}"
+              + (f" MISSHAPED-AT-PIN (asked as a repair, never scored)={s['misshaped_at_pin']}" if s.get('misshaped_at_pin') else ""))
     for sid, why in g2["unmeasured"].items():
         print(f"L2 real {sid}: UNMEASURED - {why}")
     print(f"L2 live, listed and never scored: drifted={g2['drifted']} unlabelled={g2['unlabelled']}")
