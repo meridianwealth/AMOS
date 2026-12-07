@@ -2376,6 +2376,34 @@ the file's last write is its end; next start taken as about 03:30Z, the nightly'
   machine probe, CL-1087).
 - Both must also yield to closes, which hold the same slots.
 
+## 39. Step 2 (cycle 7) — graded sources on running a batch in another job's gaps (session A9, F257, 2026-12-07)
+
+**Four-step: step 2 of 4 (cycle 7).** Gathered by a research-leg agent this session. The depth read is stated per row.
+
+| # | Source | Depth | Finding | Scope | Grade |
+|---|---|---|---|---|---|
+| 1 | Litzkow, Livny, Mutka, "Condor: A Hunter of Idle Workstations", UW TR730, 1987 (http://digital.library.wisc.edu/1793/58896) (NOT USED: a scanned PDF with no text read) | none | not read | | n/a |
+| 2 | UW, "Hunting for wasted computing power" (https://chtc.wisc.edu/doc/WiscIdea.html) | SECONDARY | when the owner returns the job "must be interrupted and moved"; without a fresh checkpoint that "can mean losing up to an hour's work" | institutional narrative, desktop era | C |
+| 3 | HTCondor admin manual, policy configuration (https://htcondor.readthedocs.io/en/latest/admin-manual/ep-policy-configuration.html) | PRIMARY (partial) | PREEMPT is true when "the resource owner has started using the" machine; MaxJobRetirementTime "determines how long to wait" | the tool's own specification, not evidence it works | B (open-source project documenting its own tool; sells nothing) |
+| 4 | Ryu & Hollingsworth, "Linger-Longer", SC98 (https://www.cs.umd.edu/users/hollings/papers/sc98.pdf) | PRIMARY (garbled text) | "improve the throughput of foreign jobs on cluster by 60% with only a 0.5% slow-down of foreground jobs", the parallel case only at local CPU use "20% or less" | trace-driven simulation; memory and cache not measured | A (replication not verified) |
+| 5 | Mu'alem & Feitelson, IEEE TPDS 12(6), 2001 (https://cris.huji.ac.il/en/publications/utilization-predictability-workloads-and-user-runtime-estimates-i/) | ABSTRACT | "Backfilling actually works better when users overestimate the runtime by a substantial factor." | IBM SP2 logs, parallel jobs | A |
+| 6 | Tsafrir, Etsion, Feitelson, IEEE TPDS 18(6), 2007 (https://cris.huji.ac.il/en/publications/backfilling-using-system-generated-predictions-rather-than-user-r/) | ABSTRACT | "Users will not tolerate jobs being killed just because system predictions were too short"; fix by "divorcing kill-time from the runtime prediction" | HPC logs | A |
+| 7 | Lifka, EASY, 1995 (doi:10.1007/3-540-60153-8_35) (NOT USED: not retrieved) | none | not read | | n/a |
+| 8 | Ambati et al., Harvest VMs, OSDI 2020 (https://www.usenix.org/conference/osdi20/presentation/ambati) | ABSTRACT | a Harvest VM "is only evicted/killed when the provider needs its minimum set of resources"; "65% of the Harvest VMs will survive more than a week" | Azure, cloud scale; says nothing of harm to the primary | A (Microsoft authors, who run Azure) |
+| 9 | Mars et al., Bubble-Up, MICRO 2011 (https://research.google/pubs/bubble-up-increasing-utilization-in-modern-warehouse-scale-computers-via-sensible-co-locations/) | ABSTRACT | **against:** "performance degradation due to contention for shared resources" has led to "simply disallowing the co-location of high-priority, latency-sensitive tasks" | Google warehouse servers, memory contention | A |
+| 10 | Lo et al., Heracles, ISCA 2015 (https://research.google/pubs/heracles-improving-resource-efficiency-at-scale/) | ABSTRACT | **against:** "the contention for shared resources can cause latency spikes that violate the service-level objectives"; held only by active isolation | Google latency-critical services | A |
+
+**Decide on A, let B shape.**
+- Harvesting works only when the primary can take the resource back at once (rows 3, 4, 8).
+- Work that does not fit a window must checkpoint, or it loses what it did (row 2, C, noted only).
+- Runtime estimates are wrong as a rule, and a kill set by an estimate is what users reject (rows 5, 6). So the stop
+  deadline must be the next nightly's start, never the batch's own estimate.
+- **Arguing the other way (rows 9, 10):** co-location harms the primary through shared cache, memory and disk unless
+  actively isolated. That matches what we measured: the 12-05 attempt was lost with the batch inside its window.
+
+**E, owed a pre-registration:** the interference of a batch run in the free window with the closes that hold the same
+slots. No source measured a batch-primary, shared-slot machine.
+
 ## Sources
 
 | Grade | Source | Used for |
