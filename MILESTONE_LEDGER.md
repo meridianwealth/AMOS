@@ -121033,3 +121033,52 @@ LEFTOVERS:
 - the 14-night trial and its reading (H1, H2, materiality) — `LIMIT — by design, pre-registered in research/R-CL1087-machine-speed-baseline.md section 4`
 - the gate's fresh-seed leg on a run day after 2026-12-07 — `LIMIT — the run day equals the fixed seed 20261207 (the CL-1004 collapse)`
 FILES. `adaptive_apex/health/machine_probe.py` (new), `adaptive_apex/health/gate_budgets.py` (`budget_breach_receipt`, `machine_vote_tail`), `scripts/run_health_checker.py` (`main`), `tests/test_cl1087_machine_probe.py` (new), in ab20a3b3; `scripts/mc_cl1087_machine_probe.py` (new), in fc355cc1; `research/R-CL1087-machine-speed-baseline.md`, `research/measure_cl1087_machine_index.py`, `research/R-CL1087-machine-speed-baseline.verify.json`, `research/R-CL1087-machine-speed-baseline.refetch.json`, in 87a169a2, 0b74429e, 8cf4ac99, 2590bb04, 07218d63, 82ef427e, d4cfce55; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1649 — F257 / CL-946 BUILT PROVISIONAL (R-CL946-6): the batched-close shadow now runs only in the promotion's free window, launched by the health watcher, stopping before any probe on an attempt or the 02:30-06:00Z quiet hours, yielding slots to closes, and resuming a paused night; the HARM STOP is cleared by this act (session A9, worktree wt-A9, 2026-12-07)
+
+Session A9, worktree wt-A9. Cluster F257-CLOSE-QUEUE-BACKLOG, row CL-946.
+
+**The harm being answered.** Section 35's HARM STOP was met and taken at 3c372d81 (the correction under addendum 1637). The nightly runs the LIVE tree, and it launched the batch seconds before starting the promotion attempt. On 12-05 the batch ran 7.1 h inside the attempt's window, and that attempt (b9bdd1cf) was recorded LOST; on 12-07 it ran 2.2 h inside it.
+
+amos-assistant, 2026-12-07: *"then the new step 3 on CL-946 (run after the attempt ends, or on idle slots only), re-registered fresh."* The four steps of cycle 7 are in `research/R-CL946-close-queue-backlog.md`, which reads READY on `tools/ask_readiness.py`:
+- section 38 (step 1): 758ac79b. The promotion runs 8 to 19 h, and the free window before the next nightly is 4.3 to 15.8 h (median 8.0).
+- section 39 (step 2): 9c33b8fa. Graded sources: harvesting works only where the primary reclaims at once; a kill set by an estimate is rejected (Tsafrir, Etsion, Feitelson 2007, A); co-location harms the primary unless isolated (Bubble-Up 2011, Heracles 2015, A, arguing the other way).
+- section 40 (step 3): 18fbe5b0.
+- section 41 (the pre-registration, committed alone): d7616f39.
+- section 42 (the results): 7ee3a530.
+
+**What landed.**
+- a915cae0:
+  - the nightly's batch launch is REMOVED from `scripts/run_health_checker.py`;
+  - `scripts/run_health_watcher.py` launches `tools/batch_close.py --window` DETACHED only with no attempt running, outside the quiet hours, and with no batch alive (`batch_close.running_batch`);
+  - before every probe, `batch_close.window_stop` raises Paused on an attempt or the quiet hours, and `may_take_slot` waits while more than 2 of 4 gate slots are HELD;
+  - findings are appended as they complete, and a paused night resumes without probing any gate twice (`found_so_far`, `walk`);
+  - `HARM_STOP` is cleared;
+  - the `append_census` SINK moves with the launch line.
+- 0e6cad87: `scripts/mc_cl946_window_batch.py`, committed alone.
+
+**R3: what the mechanism does that the check does not require.** The batch can never start a probe inside an attempt, and never takes the last free slot beside the two close slots. A night too large for one window finishes across windows.
+
+**Proved (S2).**
+- `tests/test_cl946_batched_close.py`: 18 collected, 18 passed.
+- With the four store-write censuses: 83 collected, 83 passed.
+- Focused (6 paths, 43 files): 470 passed, 0 failed. Live lane: 4 collected, 4 passed.
+- The gate, run after its commit on seeds 946, 20261207 and fresh 20261208, drives the shipped `walk` on a simulated clock: **GREEN**. No probe started inside an attempt, inside the quiet hours or with 3 slots held. No gate was probed twice. P5 took 3 to 4 windows, and the twin finished in one.
+- A mutation check before the gate's commit: with the guard forced open, P1 to P3 each read wrong.
+
+**The trial.** Its floor is 10 nights whose batch ran wholly under these rules, and 10 bisected REDs; H1 is as repaired in section 37 (CL-1081), H2 and H3 are unchanged. Its new HARM STOP fires on any probe started during an attempt, or on close slot waits above 1.25x their median. The two harm-stopped records (`data/governance/batch_close.jsonl`, held at evidence@cc01df22a257) stay outside H1-H3. 0 nights so far.
+
+**Break-test (the seven items).**
+- Holdout: the trial reads only nights after d7616f39.
+- Small N: the floor is unchanged.
+- Uncounted trials: cycle 7, with cycle 6 harm-stopped on record.
+- Cost: the same probes, now only in free windows; a night may take 2 to 4 windows.
+- Settled rulings: none re-opened; R-CL946-5 stays unruled.
+- Duplicates: none (`promotion.running_attempt`, `gate_slots.holders` and the watcher are reused).
+
+**Learn (drill step 23).** The skipped step was step 7, the pre-mortem. Cycle 6 never asked where the nightly runs or what starts after the launch line. The correction under 1637 names it.
+
+RULINGS: R-CL946-6 (the windowed batch) is PROVISIONAL, self-resolved on the note with its break-test. R-CL946-5 (the batched close; touches 937, 990, 1110, 773/CL-572) stays unruled, and is asked with the shadow result.
+LEFTOVERS:
+- the shadow trial: 10 nights under section 41's rules, then H1-H3 read and R-CL946-5 asked — `LIMIT — by design, pre-registered in research/R-CL946-close-queue-backlog.md section 41`
+FILES. `adaptive_apex/governance/batch_close.py`, `tools/batch_close.py`, `scripts/run_health_checker.py` (`main`), `scripts/run_health_watcher.py` (`main`), `adaptive_apex/governance/append_census.py` (`DECLARED_SITES`), `tests/test_cl946_batched_close.py`, in a915cae0; `scripts/mc_cl946_window_batch.py` (new), in 0e6cad87; `research/R-CL946-close-queue-backlog.md` sections 38-42, in 758ac79b, 9c33b8fa, 18fbe5b0, d7616f39, 7ee3a530; `MILESTONE_LEDGER.md` (this addendum).
