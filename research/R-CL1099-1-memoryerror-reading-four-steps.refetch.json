@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1099-1-memoryerror-reading-four-steps.md",
+ "rows": [
+  {
+   "key": "18fa7e0d71411a98",
+   "url": "https://arxiv.org/abs/2302.10594",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only through fetch model's extraction, not raw.",
+   "run": "1dca7771-6ddc-4d4d-85c5-2aaf71e26491"
+  },
+  {
+   "key": "31259f665f3fd218",
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file",
+   "verdict": "VERIFIED",
+   "why": "Quotes in raw text; Windows 10 scope; inference flagged.",
+   "run": "1dca7771-6ddc-4d4d-85c5-2aaf71e26491"
+  },
+  {
+   "key": "4f962d9dd2dd2022",
+   "url": "https://github.com/numpy/numpy/blob/main/numpy/_core/_exceptions.py",
+   "verdict": "PARTIAL",
+   "why": "Quotes present; 'last line does not say MemoryError' is wrong.",
+   "run": "1dca7771-6ddc-4d4d-85c5-2aaf71e26491"
+  },
+  {
+   "key": "85bd8b6dcd037988",
+   "url": "https://arxiv.org/abs/2401.15788",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only through fetch model's extraction, not raw.",
+   "run": "1dca7771-6ddc-4d4d-85c5-2aaf71e26491"
+  },
+  {
+   "key": "adfbdf1cfb6a37e6",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc",
+   "verdict": "VERIFIED",
+   "why": "Quotes in raw text; counter names are on S03's page.",
+   "run": "1dca7771-6ddc-4d4d-85c5-2aaf71e26491"
+  },
+  {
+   "key": "c181f16a890fd868",
+   "url": "https://docs.python.org/3/library/exceptions.html#MemoryError",
+   "verdict": "VERIFIED",
+   "why": "Both quoted fragments are in raw MemoryError entry.",
+   "run": "1dca7771-6ddc-4d4d-85c5-2aaf71e26491"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1dca7771-6ddc-4d4d-85c5-2aaf71e26491",
+   "cost_usd": 0.30613049999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}

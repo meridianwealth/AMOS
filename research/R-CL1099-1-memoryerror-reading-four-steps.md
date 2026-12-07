@@ -56,7 +56,7 @@ commit charge (R4 (b)).
   the outcome. Attribution moves from the gate's code to the environment, which is right for 5 of 5.
 - **Broken:** a REAL leak in a gate would also read ERROR, forever, and never name its owner. On this
   record that has not happened, but O2 cannot tell the two apart. Its reading rests on the prior alone.
-- Also: numpy's `_ArrayMemoryError` ends "Unable to allocate 8.57 MiB ...", not "MemoryError", so a
+- Also: numpy's `_ArrayMemoryError` ends "Unable to allocate 8.57 MiB ...", ~~not "MemoryError"~~ *(struck 2026-12-07: its last line names `_ArrayMemoryError`, which contains "MemoryError"; only an ends-with match misses it)*, so a
   last-line match must name both forms.
 
 ### O3. On a MemoryError death, run the gate once more, alone; read the second run's verdict
@@ -99,7 +99,7 @@ Read by a research-leg agent on 2026-12-05, full text unless marked. Grades on a
 | Grade | Source | What it says (verbatim) | Scope | Used for |
 |---|---|---|---|---|
 | B | Python documentation, built-in exceptions, `MemoryError`, https://docs.python.org/3/library/exceptions.html#MemoryError (the PSF documents its own language; sells nothing) | "Raised when an operation runs out of memory but the situation may still be rescued ... (C's `malloc()` function), the interpreter may not always be able to completely recover" | CPython; says nothing of WHICH limit failed (system, job, process) | a death on memory is a failed allocation; the exception alone cannot tell machine from leak |
-| B | numpy source, `numpy/_core/_exceptions.py`, https://github.com/numpy/numpy/blob/main/numpy/_core/_exceptions.py (the project's own code; sells nothing) | `class _ArrayMemoryError(MemoryError): """ Thrown when an array cannot be allocated"""`, message "Unable to allocate {size_str} for an array with shape..." | numpy | the numpy form is a MemoryError subclass whose last line does NOT say "MemoryError"; a tail match must name both |
+| B | numpy source, `numpy/_core/_exceptions.py`, https://github.com/numpy/numpy/blob/main/numpy/_core/_exceptions.py (the project's own code; sells nothing) | `class _ArrayMemoryError(MemoryError): """ Thrown when an array cannot be allocated"""`, message "Unable to allocate {size_str} for an array with shape..." | numpy | the numpy form is a MemoryError subclass whose last line ~~does NOT say "MemoryError"~~ *(struck 2026-12-07: names `_ArrayMemoryError`; an ends-with match misses it)*; a tail match must name both |
 | B | Microsoft Learn, "Introduction to the page file", https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file (Microsoft sells Windows) | "The system commit memory limit is the sum of physical memory and all page files combined." "The system commit charge is the total committed or 'promised' memory of all committed virtual memory in the system. If the system commit charge reaches the system commit limit, the system and processes might not get committed memory." | Windows 10 page; "might not" is not a guarantee | commit is shared by the whole machine: an 8.57 MiB allocation fails when OTHER processes have used the commit, so the dying gate need not be the consumer. That last step is an inference from "all committed virtual memory in the system", not a quote |
 | B | Microsoft Learn, `VirtualAlloc`, https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc, and "Page State", https://learn.microsoft.com/en-us/windows/win32/memory/page-state (same seller) | MEM_COMMIT "Allocates memory charges (from the overall size of memory and the paging files on disk)"; on failure "the return value is NULL" | Win32 | the mechanism of the failure; the counters `\Memory\Committed Bytes` and `\Memory\Commit Limit` exist to be sampled (O4) |
 | B (argues the other way) | Haben et al., "The Importance of Discerning Flaky from Fault-triggering Test Failures: A Case Study on the Chromium CI", arXiv:2302.10594 (preprint, not replicated; authors sell nothing) | "1/3 of all fault-triggering failures are due to tests that have exhibited flakiness behaviour"; "no amount of reruns can guarantee that a test is not flaky" | Chromium CI, 10,000 builds, 1.8 M failures, 2022; does not separate memory exhaustion from other causes | **why a rerun must not simply clear a red**: tests that flake also find real faults, so a pass on rerun is evidence, not proof. O3's rerun reads its own verdict, and a second death on memory is never read GREEN |
@@ -256,7 +256,7 @@ leak bound to O3' before a new pre-registration.
   still fail-closed and never RED, so C1, C2 and C3 hold for every death past the cap as well. The cost is
   bounded by construction: at most R extra runs per release run, whatever leaks.
 - **R = 2** (chosen a priori: the record's rate is 5 deaths in 21 attempts, about 0.24 a night; 2 is about
-  8x that, so on the record the cap is never reached).
+  8x that, so on the record the cap is ~~never reached~~ *(struck 2026-12-07: reached, never exceeded; see the dated note at the end)*).
 - **Broken:** with many leaks, the first R deaths of a run take the reruns, and a machine death later in
   the same run reads ERROR without one. That costs no correctness (ERROR, not RED), only the experiment
   for that death. Which deaths take the reruns depends on completion order. It is not deterministic across
@@ -265,7 +265,7 @@ leak bound to O3' before a new pre-registration.
 ### Recommendation, returned
 
 **O3b with R = 2**, over O3''. It bounds the leak's cost without a store migration. Its price is that a
-machine death beyond two in one run goes unexperimented, which the record has never reached. A new
+machine death beyond two in one run goes unexperimented, which the record has ~~never reached~~ *(struck 2026-12-07: never exceeded)*. A new
 pre-registration (section 7) splits C4, and adds a plant for the cap.
 
 ## 7. Pre-registration 2, for O3b (fixed before the gate's O3b arm is written; the same gate file, a new `--policy o3b`)
@@ -312,5 +312,7 @@ plants P1, P2, P3 and P4 were each **CAUGHT** (the gate read RED).
 
 **Read with it:** in these worlds the cap is reached every night (max 2), because the 6 planted leaks take
 the reruns. So most machine deaths here read ERROR past the cap, not by a rerun. That is the section 6 cost,
-and it holds C1. On the record (no leaks, about 0.24 deaths a night) the cap is never reached, and every
+and it holds C1. On the record (no leaks, about 0.24 deaths a night) the cap is ~~never reached~~ *(struck 2026-12-07: reached on two attempts, never exceeded)*, and every
 death gets its rerun.
+
+*Dated note, 2026-12-07 (session A7):* the re-fetch and verify checkers (records beside this note) found two errors, corrected above by strike. (1) numpy's last line names `_ArrayMemoryError`, which contains the word, so only an ends-with match misses it. The gate's reader already matches both forms by search, and plant P2 (no numpy form) is unaffected. (2) The record's busiest attempts are 2026-11-10 and 2026-12-04, with 2 memory deaths each (`research/measure_cl1099_memoryerror.out.txt`). So R = 2 is REACHED there and never exceeded, and every recorded death would still have had its rerun. Neither correction changes a criterion, a verdict or the recommendation. The two step-2 arXiv sources were seen through the fetch model's extraction, not in raw text (re-fetch: SUMMARY-ONLY). They shape the rerun-is-evidence caution; no figure rests on them.

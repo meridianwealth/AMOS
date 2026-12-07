@@ -1,0 +1,227 @@
+{
+ "version": 1,
+ "note": "research/R-CL1099-1-memoryerror-reading-four-steps.md",
+ "claims": [
+  {
+   "key": "13876726e34bfe22",
+   "claim": "Step 4 (section 5) read RED on C4.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_run_2026-12-05.txt",
+   "why": "C4 false on all three seeds; verdict RED.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "29b099b9716fc423",
+   "claim": "Criterion: C4a (machine reruns <= 1 per 200); 1099: pass; 20261205: pass; 739957: pass",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "C4a true on all three seeds.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "32798da6ac051eec",
+   "claim": "All extra runs together: 0.667 per 200 runs.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "0.667 extra runs per 200 on every seed.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "361dca2753d9a1c7",
+   "claim": "No o3b run was seen before the arm was committed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1099_1_memory_rerun.py",
+   "why": "No record can show nothing was seen; git unavailable.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "3c1d701b6c2ffbd7",
+   "claim": "Criterion: C5 (O1 reproduces the hazard); 1099: pass, 1,441 false reds; 20261205: pass, 1,460; 739957: pass, 1,539",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "C5 true; counts 1441, 1460, 1539 match.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4e83667d1a3a16b0",
+   "claim": "R = 2 (chosen a priori: the record's rate is 5 deaths in 21 attempts, about 0.24 a night;",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "data/governance/promotion_acts.jsonl",
+   "why": "22 attempts with runs by 12-06, not 21.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "5d465088347fb59c",
+   "claim": "The plants P1, P2, P3 and P4 were each CAUGHT (the gate read RED).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/plant_o3b_P4_2026-12-07.txt",
+   "why": "P4 caught; P1 to P3 records also read CAUGHT.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "60a9167e8bc5ca4f",
+   "claim": "Criterion: C2 (no leak night reads GREEN); 1099: pass; 20261205: pass; 739957: pass",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "C2 true on all three seeds.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "75e4e712af13d5ea",
+   "claim": "Past the cap the reading is O2's ERROR, still fail-closed and never RED, so C1, C2 and C3 hold for every death past the cap as well.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1099_1_memory_rerun.py",
+   "why": "Exhausted budget returns ERROR for memory deaths, never RED.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "8598349405216608",
+   "claim": "O3b with R = 2, over O3''.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1099_1_memory_rerun.py",
+   "why": "O3b R=2 present; no O3'' found in primary source.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "8d2e84f6497797d8",
+   "claim": "Criterion: C3 (every real RED reads RED); 1099: pass; 20261205: pass; 739957: pass",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "C3 true on all three seeds.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "920c51806150591b",
+   "claim": "Machine deaths read ERROR after two draws: 0, 1 and 2.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "Twice-error counts are 0, 1 and 2.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "974b28ad09414968",
+   "claim": "Records: research/cl1099_1/gate_o3b_2026-12-07.txt and research/cl1099_1/plant_o3b_P{1,2,3,4}_2026-12-07.txt.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "Gate record and four plant records all exist.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a43bd9a5d346eb08",
+   "claim": "Verdict as pre-registered: GREEN. O3b with R = 2 is adopted, to be built PROVISIONAL.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:ddd676ef",
+   "why": "Commit states GREEN, adopted, to be built PROVISIONAL.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "b281703c82a697f2",
+   "claim": "2 is about 8x that, so on the record the cap is never reached).",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "data/governance/promotion_acts.jsonl",
+   "why": "Two attempts had two deaths each, reaching cap 2.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "d0dc580ea8f91694",
+   "claim": "On the record (no leaks, about 0.24 deaths a night) the cap is never reached, and every death gets its rerun.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "data/governance/promotion_acts.jsonl",
+   "why": "Cap of 2 reached on 11-10 and 12-04.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "d9a4dfca52f65ecb",
+   "claim": "Run 2026-12-07 with --policy o3b, 20 worlds per seed, seeds 1099, 20261205 and fresh 739957.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "Record shows date, policy, worlds and seeds.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e4a18c9aedc7e280",
+   "claim": "Criterion: C1 (no machine-only death reads RED); 1099: pass; 20261205: pass; 739957: pass",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "C1 true on all three seeds.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ec8d80740579d1cb",
+   "claim": "Its own counts show why: 6 leaking gates, rerun every night, cost about 1 rerun per 100 runs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1099_1_memory_rerun.py",
+   "why": "600 gates, 1% leak: six reruns nightly, 1/100.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "f4e2bb6ee42c6a6d",
+   "claim": "Read with it: in these worlds the cap is reached every night (max 2), because the 6 planted leaks take the reruns.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1099_1_memory_rerun.py",
+   "why": "Six always-dying leaks exhaust the two reruns nightly.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  },
+  {
+   "key": "f6ca4e0b5451bba1",
+   "claim": "Criterion: C4b (<= 2 reruns a night); 1099: pass, max 2; 20261205: pass, max 2; 739957: pass, max 2",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1099_1/gate_o3b_2026-12-07.txt",
+   "why": "C4b true; max extra per night is 2.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fbc8ce4eed092610",
+   "claim": "That costs no correctness (ERROR, not RED), only the experiment for that death.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1099_1_memory_rerun.py",
+   "why": "Past cap: ERROR without rerun, never RED.",
+   "run": "da4e3cc0-7ad1-44ab-82fa-789a7578b494"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "da4e3cc0-7ad1-44ab-82fa-789a7578b494",
+   "cost_usd": 0.44954120000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-07"
+  }
+ ]
+}
