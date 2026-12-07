@@ -519,3 +519,31 @@ the coin gone from both sites, is this gate's C1 and C4 on the shipped calibrate
 be asked again.
 
 **Simulation leg:** scripts/mc_cl22_fold_leak.py
+
+## 8. Step 4 — the leak check's replication pre-registration (a form defect in section 6, repaired forward)
+
+*Session A8, worktree wt-A8, 2026-12-07. Committed ALONE, before the gate is pointed at it and before any
+run on its seeds.*
+
+**Why this section exists.** `tools/ask_readiness.py` F2 (R-CL951-1 o4e, ratified in ledger addendum 1542)
+reads a pre-registration's deciding inputs from its one `Deciding inputs:` line, as a comma list. Section 6's
+line ran on into prose ("null_reach_O1. It is counted from the outer selection alone, with no door scored,
+and"), so F2 read three declared inputs where the records name one, and the note reads NOT READY. The meaning
+was never ambiguous: the records' block names `null_reach_O1` alone. But section 6 stands as committed at
+8b518da4 and is not edited after its results. So the leak check is replicated forward, under a line that
+reads as declared, on seeds nobody has read.
+
+**Everything is section 6's, unchanged:** the shipped path, the 60,000 NULL worlds, the arms O1 and O3, the
+door, C1, C4, the verdict rule, the plant and its BLIND rule, the declared minimum of 1,000 and its basis, and
+the predictions. Only three things change:
+* **Seeds:** fixed 20261209, fresh 20261210. The plant runs on 20261209. All are new, and none has been read.
+* **The gate:** `scripts/mc_cl22_fold_leak.py` gains this section's seeds in its R24 literal, names this
+  section as its pre-registration, and changes nothing else. It is committed alone after this section.
+* **Sections 6 and 7 stand as a first run.** If this replication disagrees with them, the disagreement is the
+  finding and is reported. Neither run is preferred.
+
+**Deciding inputs:** null_reach_O1
+
+It is counted from the outer selection alone, with no door scored, and handed to
+`prereg_feasibility.require_inputs` as a `times_entry` with the declared minimum of 1,000, before any door is
+scored.
