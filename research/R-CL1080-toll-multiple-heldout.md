@@ -235,6 +235,8 @@ Rejection rates (T1, T2) at N = 30 / 45 / 60 / 90 / 120:
 
 ## 6. Correction after the results (dated 2026-12-07, session A13): a settled ruling the step-3 break missed
 
+The results of section 5 stand unchanged against the pre-registration 37f2ab4f and its gate de3b9dd7; this section corrects the record around them.
+
 **What was checked and how.** `tools/verify_claims.py` read two claims WRONG against `MILESTONE_LEDGER.md`: section 3.1's *"no ruling has ever calibrated it"* and section 3.4's *"A settled ruling it re-opens: None"*. Both are wrong. The ledger's dated note of 2026-10-12 under addendum 665 (the rulings sitting; addendum 685 dispositions CL-14 as closed by it) reads: *"CL-14 CLOSED as answered (RULED) ... the toll (`config/hunt_config.yaml` `min_capture_toll_multiple: 1.0`) stays at break-even, screening out only cells that cannot pay their own trading cost; the edge bar stays where it is ruled, R-ECON-1 at four times cost at the deployed size (addenda 619 and 665) with the judge's existing three-times cost door before it; raising the toll loses more than one real edge per bad strategy stopped at every step above 1x (1.2 to 3.6 under the 60%-null prior, 4.7 to 12.9 uniform ...), which addendum 624 ruled against"*, and Hussain answered *"yes"*. Addendum 624 (CL-65), his words: *"what I dont want is us missing real edges because we were being too careful. things get proven after backtests in forward as well"*. Both are struck in place above, and the size figure the verifier also caught (0.027) is corrected. **Drill step skipped: R2's "check the record for an existing disposition", and FIX_DRILL step 14's "a settled ruling it re-opens", which I answered without searching the ledger for `toll`.**
 
 **What it changes.**
