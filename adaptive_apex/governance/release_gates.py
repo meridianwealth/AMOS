@@ -733,7 +733,54 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
     for t_ in solo:
         g, res = one(t_)
         results[g] = {**res, "scheduled": "SOLO"}
+    # F118 / CL-1099, R-CL1099-1 (PROVISIONAL, O3b): a gate that died on a MemoryError gave no verdict on its code.
+    # It is rerun ONCE, alone, after every pool (at most MEMORY_RERUNS a release run, in gate-name order); the
+    # rerun's verdict stands, the first death recorded beside it. A second memory death, or one past the cap,
+    # reads ERROR: it fails as TIMEOUT does, and is never GREEN and never a code RED.
+    by_item = {t[0]: t for t in todo + solo}
+    budget_left = MEMORY_RERUNS
+    for g in sorted(results):
+        res = results[g]
+        if res.get("verdict") != RED or not died_on_memory(res.get("rc"), res.get("tail")):
+            continue
+        first = {"first_last_line": _last_line(res.get("tail")), "first_seconds": res.get("seconds")}
+        if budget_left <= 0 or g not in by_item:
+            results[g] = {**res, "verdict": ERROR, "memory_rerun": first,
+                          "why": f"died on memory; the release run's rerun budget ({MEMORY_RERUNS}) was spent"}
+            print(f"  gate {g}: ERROR (died on memory; rerun budget spent)", flush=True)
+            tell(g, results[g])
+            continue
+        budget_left -= 1
+        print(f"  gate {g}: died on memory; rerun once, alone (CL-1099)", flush=True)
+        _g, again = _run_one(by_item[g])
+        again = {**again, "memory_rerun": first}
+        if again.get("verdict") == RED and died_on_memory(again.get("rc"), again.get("tail")):
+            again = {**again, "verdict": ERROR,
+                     "why": "died on memory twice (machine commit exhausted, or a leak: unread)"}
+            tell(g, again)
+        results[g] = {**again, **({"scheduled": "SOLO"} if res.get("scheduled") == "SOLO" else {})}
     return dict(sorted(results.items()))
+
+
+#: F118 / CL-1099, R-CL1099-1 (O3b): reruns of memory deaths per release run. Chosen a priori: the promotion
+#: record holds 5 memory deaths in 22 attempts, at most 2 in one (2026-11-10, 2026-12-04), so 2 is reached
+#: and never exceeded on the record; the cap bounds a leaking gate's cost whatever leaks.
+MEMORY_RERUNS = 2
+
+_MEMORY_LAST = re.compile(r"(?:^|[.\s])_?(?:Array)?MemoryError\b|\bUnable to allocate\b")
+
+
+def _last_line(tail) -> str:
+    lines = [ln for ln in str(tail or "").strip().splitlines() if ln.strip()]
+    return lines[-1].strip()[-200:] if lines else ""
+
+
+def died_on_memory(rc, tail) -> bool:
+    """A non-zero exit whose LAST line is a MemoryError: CPython's `MemoryError` or numpy's
+    `_ArrayMemoryError: Unable to allocate ...` (a MemoryError subclass). Any other last line is not."""
+    if rc in (0, None, "error", HARNESS_ERROR_RC):
+        return False
+    return bool(_MEMORY_LAST.search(_last_line(tail)))
 
 
 def declared_state(root: Path) -> Dict[str, List[str]]:
