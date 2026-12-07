@@ -2962,6 +2962,9 @@ FAULT_CLASS: Dict[str, str] = {
     # fix_blast tracked_at reads the root file set from the working tree, not
     # the revision
     "CL-1101": "K05",
+    # (c) halves the round-trip dial, (d) does not: one value, two units (F68
+    # / CL-208's slip, on (d))
+    "CL-1102": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

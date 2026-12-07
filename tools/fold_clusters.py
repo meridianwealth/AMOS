@@ -1072,7 +1072,7 @@ CLUSTERS = (
     Cluster(
         key="F68-FORWARD-COST-BASIS",
         mechanism="the forward stage's cost comparisons pair figures in different units or name different quantities with one word, so a test reads stricter than it is",
-        rows=("208", "209", "210", "225", "258", "276"),
+        rows=("208", "209", "210", "225", "258", "276", "1102"),
         founded_on=("208", "209", "210"),
         files=("adaptive_apex/testing/containment.py", "adaptive_apex/research/forward_feedback.py", "adaptive_apex/research/forward_edge_check.py", "adaptive_apex/testing/budget_estimator.py"),
         tier=2,
