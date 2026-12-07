@@ -121082,3 +121082,59 @@ RULINGS: R-CL946-6 (the windowed batch) is PROVISIONAL, self-resolved on the not
 LEFTOVERS:
 - the shadow trial: 10 nights under section 41's rules, then H1-H3 read and R-CL946-5 asked — `LIMIT — by design, pre-registered in research/R-CL946-close-queue-backlog.md section 41`
 FILES. `adaptive_apex/governance/batch_close.py`, `tools/batch_close.py`, `scripts/run_health_checker.py` (`main`), `scripts/run_health_watcher.py` (`main`), `adaptive_apex/governance/append_census.py` (`DECLARED_SITES`), `tests/test_cl946_batched_close.py`, in a915cae0; `scripts/mc_cl946_window_batch.py` (new), in 0e6cad87; `research/R-CL946-close-queue-backlog.md` sections 38-42, in 758ac79b, 9c33b8fa, 18fbe5b0, d7616f39, 7ee3a530; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1650 — F118 / CL-1092 red-gate sweep: every failing node of the 2026-12-04 promotion routed (eight batch rows, CL-1093 to CL-1100); CL-1099 BUILT PROVISIONAL (R-CL1099-1, O3b: a MemoryError death is rerun once alone, at most two a release run); CL-1097 cleared for the adopt; CL-990's breaching gates all read (session A7, worktree wt-A7, 2026-12-05 to 2026-12-07)
+
+**The hand.** amos-assistant, 2026-12-05, on Hussain's "yes": CL-1092, the red-gate sweep. The nightly promotion has failed every night since 2026-11-26. On 2026-12-04 it failed 101 nodes (96 gates, 5 sealed-suite tests) carried by no fault id. CL-1092 landed: vault 196d129d, door lines 667fad23.
+
+**Route (R4 step 1, our own data).** The 2026-12-04 record (`data/governance/promotion_acts.jsonl` row 28, commit 1eb1feb7; evidence@45e0ad91e2a5:data/governance/promotion_acts.jsonl and evidence@45e0ad91e2a5:data/governance/gate_verdicts.jsonl) was run through the CL-958 router (`red_routing.route`) against the live register: `research/sweep_cl1092_route.py`, with the live tree as repo, since `live_open_rows` reads nothing from a worktree, by design. Histories came from `data/governance/gate_verdicts.jsonl` (`research/sweep_cl1092_history.py`).
+- Before: 19 owned, **82 UNOWNED**.
+- `research/sweep_cl1092_batches.py` sorts the 82 by tail and history into one cause each.
+- After eight door rows (vault 9e7c0330, door lines 92fcb5d4, each Where cell naming its gates by exact path): **88 DECLARED, 6 OWN ROW, 2 ACCEPTED, 5 cured**.
+- The 5 cured are the cl697 basket gates. CL-956 (b38e7ceb) landed after 1eb1feb7, and they read NEEDS_ARGS at b9bdd1cf.
+
+| Row | Batch | Gates | Route |
+|---|---|---|---|
+| CL-1093 | unbudgeted gates past the 900 s default | 23 | addendum 984: a solo run, then a 3x budget |
+| CL-1094 | research gates that have never read GREEN | 27 | R-CL958-1 class entries where eligible |
+| CL-1095 | gates that were GREEN now read RED, their cited rows closed | 9 | per gate |
+| CL-1096 | scratch-git gates still failing under load | 5 | past CL-550/627's retry |
+| CL-1097 | gates fetching with no EODHD key in the release environment | 3 | the gate lane only (below) |
+| CL-1098 | stale pins | 4 | 46.3 repairs |
+| CL-1099 | MemoryError deaths read RED | 2 | built (below) |
+| CL-1100 | sealed-lane tests | 5 | per test |
+
+**CL-1097, read before the adopt of r20261205-667fad2.** Each release's own code was probed with EODHD_API_KEY removed from the environment. The probe printed only whether a key resolves and from where, never the value (S11). Both the current r20261118-9af1181 and the new release resolve the key from the live tree's `.env` (`secret_env.env_file_path` through `live_root`). Only gates run inside a promotion's temporary estate copy lack it. That is no adopt blocker.
+
+**CL-1099, four steps** (`research/R-CL1099-1-memoryerror-reading-four-steps.md`, ask_readiness READY).
+- Steps: 1ca02eff, 884b716f, c47ee55a; pre-registration 8fe48957; gate alone 5b37d459.
+- On the record: 5 memory deaths in 2,370 runs (22 attempts and 2,568 runs by 2026-12-07), each on a gate that passes most nights.
+- **O3' read RED on C4.** Its own pre-registered 1% of leaking gates rerun nightly; that error was mine, and the criterion was not moved after a disclosed smoke run.
+- A dated return to step 3 (f0e9b4f1) chose **O3b**: at most R = 2 reruns a release run, chosen a priori.
+- Pre-registration 2 (6568833a) and gate arm cb2348b8 read **GREEN** on every seed, with plants P1-P4 caught (ddd676ef).
+- The checkers' records (0de35cd3) caught two claims of mine, struck by dated note: numpy's last line names `_ArrayMemoryError`; R = 2 is reached on two attempts, never exceeded.
+
+**Built PROVISIONAL, f4a72d63.** `adaptive_apex/governance/release_gates.py`:
+- `run_gates` reruns a memory death once, alone, after every pool, in gate-name order, at most `MEMORY_RERUNS = 2` a run.
+- The rerun's verdict stands, with `memory_rerun` recording the first death.
+- A second memory death, or one past the cap, reads ERROR.
+- `died_on_memory` reads both forms on the last line. Any other failure stays RED (CL-997).
+
+**What it does that the check does not require:** every memory death is kept on the result beside its rerun's verdict, so a gate that keeps dying on memory shows its owner a pattern even when each rerun passes.
+
+Tests: `tests/test_cl1099_memory_rerun.py`, 4 plants RED on 0de35cd3 and 4 twins; 8 collected, 8 passed after. Focused: 457 collected, 457 passed. The vault cell reads FIXED PROVISIONAL (a86bd7f7).
+
+**CL-990's remainder.** A9's solo runs, recorded in R-CL990-1 section 16 (db2041f8): mc_cl460_label_drift GREEN at 0.60x of its budget, mc_executor GREEN at 0.36x. With cl242 (machine) and cl404 (GREEN alone, section 15), all four breaching gates read, and none is growth.
+
+**CL-1093.** Its 23 solo runs died in the 2026-12-07 system restart with no gate finished. Restarted at 0ba5bb7e, writing to `C:/Users/info/a7_cl1093/solo_1093.jsonl`, outside temp; still running.
+
+RULINGS: R-CL1099-1 (O3b, R = 2) PROVISIONAL, self-resolved under Hussain's standing rule of 2026-12-01 (ledger 0766b79b), BUILT. Its break-test is the gate `scripts/mc_r_cl1099_1_memory_rerun.py --policy o3b`, GREEN at ddd676ef. It goes to amos-assistant with the note. No other ruling is asked.
+
+LEFTOVERS:
+- the 23 solo measurements and the budgets they give are still running — `CL-1093`
+- 27 never-GREEN research gates to enter under R-CL958-1 or route — `CL-1094`
+- 9 regressed gates, routed one at a time — `CL-1095`
+- the scratch-git, vendor-key, stale-pin and sealed-test batches — `CL-1096`
+- a MemoryError rerun past two in one run goes unexperimented and reads ERROR — `LIMIT — the cap's chosen price (R-CL1099-1 section 6)`
+
+FILES. `adaptive_apex/governance/release_gates.py` and `tests/test_cl1099_memory_rerun.py` (f4a72d63). `scripts/mc_r_cl1099_1_memory_rerun.py` (5b37d459, cb2348b8). `research/R-CL1099-1-memoryerror-reading-four-steps.md` with its `.refetch.json` and `.verify.json`, `research/cl1099_1/`, `research/measure_cl1099_memoryerror.py` and its output, `research/measure_cl1093_solo.py`. `research/sweep_cl1092.py`, `research/sweep_cl1092_history.py`, `research/sweep_cl1092_route.py` and `research/sweep_cl1092_batches.py` (92fcb5d4). `research/R-CL990-1-breach-cures-four-steps.md` (section 16, db2041f8). `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (667fad23, 92fcb5d4). Vault `05-build/open-items.md` (196d129d, 9e7c0330, a86bd7f7). `MILESTONE_LEDGER.md` (this addendum).
