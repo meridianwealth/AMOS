@@ -48,6 +48,15 @@
    "run": "c4f337db-efa8-4255-9f41-28867b500a91"
   },
   {
+   "key": "23ec17a2a506f27f",
+   "claim": "The results of section 5 stand unchanged against the pre-registration 37f2ab4f and its gate de3b9dd7; this section corrects the record around them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1080_toll_multiple.py",
+   "why": "Gate cites prereg 37f2ab4f; reflog order confirms; no diff run.",
+   "run": "2cf05b73-7698-4887-9516-8d4d4b0a2744"
+  },
+  {
    "key": "29a6ca653f940c03",
    "claim": "One number in both places: the fold refit reads the same multiple (F176 / CL-697), so 2.0 raises the folds' bar too.",
    "verdict": "VERIFIED",
@@ -652,6 +661,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 3,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "2cf05b73-7698-4887-9516-8d4d4b0a2744",
+   "cost_usd": 0.2497077,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
    "as_of": "2026-12-07"
   }
  ]
