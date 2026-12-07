@@ -32,12 +32,18 @@ def test_plant_focused_is_the_ruled_one_liner():
     # 2026-11-16, CL-706 follow-up RULED (ledger 24e394f9): outside every loop's reach the set is exactly the
     # one-liner's; inside it, the one-liner's plus the loop census and nothing else.
     m = _tool()
+    # F140 / CL-1091 (session A12, 2026-12-05; PROVISIONAL R-CL1091-1, research/R-CL1091-focused-store-census.md):
+    # the verb also adds each estate-wide store-write census whose own file walk reads a changed path
+    # (`STORE_CENSUS`), and nothing else. The two equalities this test asserted until then, kept struck:
+    #   ~~assert r["tests"] == _one_liner(PATHS)~~
+    #   ~~assert set(inside["tests"]) == set(_one_liner(PATHS)) | set(m.LOOP_CENSUS)~~
     r = m.focused(PATHS, reach=set())
+    store = set(m.store_census_hits(PATHS))
     assert r["label"] == "focused"
-    assert r["tests"] == _one_liner(PATHS)
+    assert r["tests"] == sorted(set(_one_liner(PATHS)) | store)
     assert "tests/test_cl689_close_line_room.py" in r["tests"]
     inside = m.focused(PATHS, reach={PATHS[0]})
-    assert set(inside["tests"]) == set(_one_liner(PATHS)) | set(m.LOOP_CENSUS)
+    assert set(inside["tests"]) == set(_one_liner(PATHS)) | set(m.LOOP_CENSUS) | store
 
 
 def test_twin_select_still_gives_the_closure_set():
@@ -45,7 +51,10 @@ def test_twin_select_still_gives_the_closure_set():
     m = _tool()
     closure = TS.select(PATHS, REPO)["tests"]
     # the loop census (24e394f9) is the one ruled addition the closure need not hold
-    assert set(m.focused(PATHS, reach=set())["tests"]) <= set(closure)
+    # F140 / CL-1091 (2026-12-05, PROVISIONAL R-CL1091-1): so is the store-write census (`STORE_CENSUS`), which
+    # no import edge selects, the closure's included. Asserted until then, kept struck:
+    #   ~~assert set(m.focused(PATHS, reach=set())["tests"]) <= set(closure)~~
+    assert set(m.focused(PATHS, reach=set())["tests"]) <= set(closure) | set(m.STORE_CENSUS)
 
 
 def test_scanners_add_the_folder_scanners_and_say_which():

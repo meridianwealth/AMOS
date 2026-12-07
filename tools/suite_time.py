@@ -158,6 +158,34 @@ LOOP_CENSUS = ("tests/test_cl544_nul_tail_readers.py", "tests/test_f98_store_wri
                "tests/test_cl731_loop_reach.py")
 
 
+#: F140 / CL-1091 (session A12, 2026-12-05): the ESTATE-WIDE store-write censuses, each with the census's OWN
+#: file walk ("module:function", called with the repo root). A census here is added to the focused set whenever
+#: its walk reads a changed path. The loop censuses above read `daemon_manager.LOOPS` only, so a bare append in a
+#: file outside every loop (867cf91e, scripts/run_health_checker.py) was selected by nothing and turned HEAD red.
+#: The trigger is the census's own walk, not a folder list, so it cannot drift from what the census reads.
+STORE_CENSUS = {"tests/test_f200_append_census.py": "adaptive_apex.governance.append_census:files"}
+
+
+def _walker(spec: str):
+    import importlib
+    mod, _, fn = spec.partition(":")
+    return getattr(importlib.import_module(mod), fn)
+
+
+def store_census_hits(paths, root=REPO) -> dict:
+    """{census test: [the changed paths its own walk reads]}, for the censuses in STORE_CENSUS whose test exists."""
+    paths = sorted({str(p).replace("\\", "/") for p in paths})
+    out = {}
+    for test, spec in STORE_CENSUS.items():
+        if not (Path(root) / test).is_file():
+            continue
+        walked = set(_walker(spec)(Path(root)))
+        hit = [p for p in paths if p in walked]
+        if hit:
+            out[test] = hit
+    return out
+
+
 def loop_reach_files(root=REPO) -> set:
     """Every repo file any standing loop reaches, by the census's own walker (about a minute)."""
     from adaptive_apex.governance import store_write_census as SWC
@@ -170,7 +198,8 @@ def loop_reach_files(root=REPO) -> set:
 
 def focused(paths, root=REPO, *, scanners: bool = False, reach=None) -> dict:
     """The builder's set (CL-706): each changed test, `test_select.direct` of every changed path, the loop
-    census (`LOOP_CENSUS`) when a changed path is in a standing loop's reach, and with `scanners` the tests
+    census (`LOOP_CENSUS`) when a changed path is in a standing loop's reach, each estate-wide store-write census
+    (`STORE_CENSUS`, CL-1091) whose own file walk reads a changed path, and with `scanners` the tests
     that scan a changed file's folder. Paths that do not exist (a deletion) are still read for the tests that
     name them. `reach` is the loops' reach; None measures it."""
     paths = [str(p).replace("\\", "/") for p in paths]
@@ -180,13 +209,15 @@ def focused(paths, root=REPO, *, scanners: bool = False, reach=None) -> dict:
     in_reach = sorted(p for p in paths if p in reach)
     if in_reach:
         tests |= {t for t in LOOP_CENSUS if (Path(root) / t).is_file()}
+    store = store_census_hits(paths, root)      # CL-1091: the estate-wide censuses whose own walk reads a path
+    tests |= set(store)
     scan = []
     if scanners:
         from adaptive_apex.governance import test_scanners as TSC
         scan = sorted(set(TSC.scanners(paths, str(root))) - tests)
         tests |= set(scan)
     return {"label": FOCUSED_LABEL, "version": TS.VERSION, "changed": sorted(paths),
-            "tests": sorted(tests), "scanners": scan, "loop_census": in_reach,
+            "tests": sorted(tests), "scanners": scan, "loop_census": in_reach, "store_census": store,
             # F234 / CL-837: the declared live-state nodes of the set, which a worktree's lane deselects
             "live": LLC.live_nodes(tests, LN.load(root))}
 
@@ -203,6 +234,8 @@ def run_focused(paths, *, scanners: bool, run: bool, n: int, base=None, no_live:
           f"{len(r['tests'])} test file(s) for {len(r['changed'])} changed path(s)")
     if r["loop_census"]:
         print(f"  loop census added (CL-706, 24e394f9): {', '.join(r['loop_census'])} in a standing loop's reach")
+    for t, hit in r["store_census"].items():
+        print(f"  store-write census added (CL-1091): {t}, whose own walk reads {', '.join(hit)}")
     if not run:
         for t in r["tests"]:
             print("  " + t)
