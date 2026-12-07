@@ -3,7 +3,6 @@
 Session A2, worktree wt-A2, 2026-12-07. CL-1082 was logged by A2 through the door (vault 9c616329). amos-assistant
 asked for its four steps in F35, PROVISIONAL, so the cluster can close.
 
-**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -127,3 +126,26 @@ measured false match: the finder is imperfect by design). It does not report ADD
 
 **Criteria, fixed now.** GREEN iff P1 is reported, P2 to P5 are not, and every live condition holds. One run, no
 re-runs, no amendments. On any miss, C' is not built.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_r_cl1082_1_answered_later.py` (301a2e1f), committed alone after the pre-registration
+(b08f6df0). It was compiled, never run, before commit. Run once, with the output kept verbatim in
+`research/f35_runs/mc_r_cl1082_1_run.txt`: **RED, on P3 alone.**
+
+- P1, P2, P4 and P5 hold.
+- Live: 19 reported, including ADD-1529, ADD-1634 and ADD-760. None of ADD-789, ADD-790, ADD-1541 or ADD-1624 is
+  reported. Membership is unchanged.
+- **P3 fails.** In `X1 RULED by Hussain, *"yes"*; part 2 still open.` the partial clause sits in its own `;`
+  segment and names no id, so the finder reads the first sentence as a clean ruling. That is CL-413's anaphor
+  case: an id-less partial sentence qualifies the ruling before it, which `whole_reading` refuses and the finder
+  does not. 1609's real line has the same shape (CL-616's "still open" in the next segment).
+
+**By the pre-registration, C' is NOT built.** Nothing was re-run or amended.
+
+**Run 2 needs**, as a new pre-registration: the finder reads a ruled sentence through `ruling_record.whole_reading`
+over the whole RULINGS line (CL-413's anaphor guard). It must also refuse a ruling followed in the same line by an
+id-less partial sentence.
+
+**Agreement:** the live leg and four plants agree with step 3. P3 refutes the finder's reading of partial words. It
+is the same lesson CL-413 learned, and the build must reuse that reader instead of its own sentence filter.

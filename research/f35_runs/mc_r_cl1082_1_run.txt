@@ -1,0 +1,8 @@
+P1: items ['ADD-9001'] reported True (want True)
+P2: items ['ADD-9001'] reported False (want False)
+P3: items ['ADD-9001'] reported True (want False)
+P4: items ['ADD-9001'] reported False (want False)
+P5: items ['ADD-9001'] reported False (want False)
+live reported 19 ['ADD-1016', 'ADD-1034', 'ADD-1034.s2', 'ADD-1054', 'ADD-1378.r4', 'ADD-1499', 'ADD-1500', 'ADD-1513', 'ADD-1517', 'ADD-1519', 'ADD-1525', 'ADD-1526', 'ADD-1529', 'ADD-1531', 'ADD-1634', 'ADD-760', 'ADD-867', 'ADD-924', 'ADD-926.r2.s2']
+live: must all present, mustnot none reported; membership unchanged by the finder True
+RED
