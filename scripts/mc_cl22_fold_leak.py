@@ -107,7 +107,9 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=20261207)
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--plant-peek-fold", action="store_true")
-    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    # a shared machine; and Windows refuses a ProcessPoolExecutor above 61 workers (the first launch, 2026-12-07,
+    # died at pool creation on 62, before any world was read)
+    ap.add_argument("--workers", type=int, default=max(1, min(24, (os.cpu_count() or 2) - 2)))
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     n_null = N_QUICK if a.quick else N_NULL
