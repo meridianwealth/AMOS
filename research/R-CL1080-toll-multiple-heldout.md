@@ -10,6 +10,8 @@
 
 **Four-step: step 3 of 4**
 
+(Kept as declared until the step-4 results land: R-24 (c) admits the note on this line while its gate does not yet exist, which the pre-registration-before-gate order requires.)
+
 ## 0. Frame
 
 **Route (R4).** The claim, with its file and quote: `config/hunt_config.yaml:62`, `min_capture_toll_multiple: 1.0`, *"R1 — BASIS: chosen a priori at 1.0, the arithmetic floor; anything below funds the venue, not the estate"*, read by `scripts/loop_background.py` (`if capture_per_trip < toll_multiple * cost:` refuses the cell) on the DEVELOPMENT span (`fold_refit.capture_per_trip(series, posmap, iidx, [d for d, _ in dated[:dev_n]], ...)`). Step 1 of the routing (our own cached data) answers what the floor does: every judged row records the gate's own figure as `f28.cost_dial_bps` (`creation_feedback.f28_block(capture_per_trip_bps=...)`, fed `capture_per_trip * 1e4` at the gate) beside `cost.round_trip_bps`, and every replayed window can be re-run through the shipped engine (A12's `research/measure_r_cl1076.py`). Step 2 (the docstring) states the floor's own scope: *"the arithmetic floor"*, a break-even bar on the span it is read on. Step 3 (provenance and its scope): **chosen a priori**, and its scope is the development span; clause (c): the declared basis explains why the number is 1.0, never what 1.0 admits held out. That is what this note measures.
@@ -156,3 +158,45 @@ No option was added in this step, so nothing new needs breaking (the four-step r
 | An existing module it duplicates | None. The statistic is `fold_refit.capture_per_trip`'s; the engine re-run is A12's; `research/cost_sensitivity.py` measures the toll curve against COST, not against held-out evidence, and is cited for the count. |
 
 **Prediction, declared before step 4** (chosen a priori from step 1's 0.51 and step 2's 43-58%): on unseen replays, cells at x >= 2 earn a higher held-out capture than cells at 1 <= x < 2 (about 0.7 probability), and the median of the kept cells is above 1x cost (about 0.6).
+
+## 4. Step 4: pre-registration (committed alone, before any gate code is written or run)
+
+**Simulation leg:** `scripts/mc_r_cl1080_toll_multiple.py` (a gate with an R24 literal; committed alone after this section, run only after its own commit).
+
+Every number below is **chosen a priori** with its reason (R1), or **derived from data** where it says so (the spent windows of step 1, used ONLY to shape the power world, never to judge).
+
+### 4.1 What is tested
+
+The recommendation (3.3): a cell's held-out capture per trip over cost, y, is higher when the gate's development ratio x is at least 2.0, and the cells 2.0 keeps earn more than their cost held out. The alternative arm 3.0 is tested beside it.
+
+- **T1 (primary, 2.0 separates):** one-sided Mann-Whitney U, H1: y(x >= 2) stochastically greater than y(1 <= x < 2).
+- **T2 (primary, 2.0 pays):** one-sided exact sign test on the kept cells (x >= 2), H1: P(y > 1) > 0.5.
+- **T3 (secondary, 3.0 over 2.0):** one-sided Mann-Whitney U, H1: y(x >= 3) greater than y(2 <= x < 3).
+- **Levels:** family-wise 0.05 split Bonferroni over the three tests, **0.0167 each** (chosen a priori: three confirmatory tests, no ordering assumed).
+- **Materiality:** T1 counts only if the median y of the kept cells minus the median y of the removed is at least **0.5** (half a round-trip cost per trip, chosen a priori as the smallest gap that changes whether a typical cell pays); T2 only if the kept median y is at least **1.0**; T3 only if its median gap is at least **0.5**.
+- **Verdict on the read:** 2.0 is SUPPORTED if T1 and T2 both reject and are material. 3.0 is put instead only if, in addition, T3 rejects and is material. Anything less resolves to the DEFAULT: **keep 1.0 and report the measured figures** (a test that fails to reject never moves the number; materiality memory, addendum 892's rule).
+
+### 4.2 The worlds (all synthetic; the R24 literal carries every number)
+
+x is drawn lognormal with log-median ln 2.15 and log-sd 0.77 (derived from data: step 1.1's ADMISSIBLE quantiles 1.20 / 8.51 at 10% / 90%), redrawn below 1.0 (the gate's floor). y = mu(x) + 2.9 e, e Student-t with 3 degrees of freedom (scale derived from data: step 1.1's ADMISSIBLE interquartile range of y, -1.22 to 3.17, over the t3 interquartile width 1.53).
+
+| World | mu(x) | Plants | What it checks |
+|---|---|---|---|
+| W0 null | 0.82 for every x | no link from x to y (step 1's pooled median) | C1: T1 rejects at most 0.07; C2: T2 rejects at most 0.07 (kept median 0.82 < 1) |
+| W0b T2 edge | 1.0 for every x | kept median exactly at cost | C3: T2 rejects at most 0.07 |
+| W1 power | 0.35 below 2, 2.25 at 2 and above (step 1.3's removed and kept medians, derived) | the recommendation's world | C4: T1 and T2 each reject at least 0.80 |
+| W2 harm | 2.25 below 2, 0.35 at 2 and above | the multiple removes the winners | C5: T1 rejects at most 0.07; the verdict never reads SUPPORTED |
+| W3 T3 power | 0.35 below 2, 0.31 for 2 to 3, 2.93 at 3 and above (step 1.1's bins, derived) | 3.0 is the better floor | reported, no criterion (T3 is secondary) |
+
+Fixed seeds **1080** and **20261207**; one fresh seed **20261208** reported, not judged. **1,000 worlds** per cell (chosen a priori: a rejection rate's Monte Carlo standard error is at most 0.016).
+
+### 4.3 N
+
+**N** is the smallest of **{30, 45, 60, 90, 120}** usable windows at which C1-C5 all hold on both fixed seeds. If none does, the confirmatory read is NOT run, and that is the result.
+
+### 4.4 The confirmatory read (declared now, run later, once)
+
+- **Rows:** `data/trials/pit_replays.jsonl` rows with `admissibility.state` ADMISSIBLE, `look_number` 1, `replay_on` on or after **2026-12-08** (strictly after this commit's date), measured by `research/measure_cl1080_toll_shrink.py` at its step-1 blob (eb4b1314) and usable by step 1's rule (rebuilt net within 1e-6 of the recorded figure; x and y defined); the first N in ledger order. A12's CL-1076 read draws on windows from 2026-12-05 for a different, descriptive question (its K3); the overlap is declared, and this read uses only its own floor.
+- **Read once,** by a script committed before the read, after N such rows exist. At step 1's rate (108 usable ADMISSIBLE windows over 2026-11-18 to 2026-12-04, about 6 a day, derived from data) N = 60 takes about 10 days.
+- **What each outcome means:** SUPPORTED: the recommendation goes to Hussain as 2.0 (or 3.0 under 4.1's rule) with the read's figures; it is his number (the row's ruling cell). Not supported: the default, keep 1.0, with the read's figures; the measured shrink stays on record for him.
+- **Predictions** (3.4, unchanged): T1 about 0.7; kept median above 1x about 0.6.
