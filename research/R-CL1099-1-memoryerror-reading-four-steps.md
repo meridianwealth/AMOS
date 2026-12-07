@@ -233,3 +233,37 @@ per 200.
 leak's cost, for example "a gate that died on memory on its previous run is not rerun and reads ERROR at
 once". It needs its own pre-registration, with C4 split into machine-death reruns and leak reruns, before
 any build. No build is made on this verdict.
+
+## 6. Step 3, returned to after step 4 (dated 2026-12-07) — the leak bound, each refinement broken alone
+
+Step 4 (section 5) read RED on C4. Its own counts show why: 6 leaking gates, rerun every night, cost about
+1 rerun per 100 runs. The record holds no leaking gate. This return keeps section 5's verdict, and adds a
+leak bound to O3' before a new pre-registration.
+
+### O3''. No rerun for a gate whose previous run also died on memory: read ERROR at once
+
+- **For:** a leak costs one rerun at its onset and none after. It needs no number.
+- **Broken:** it needs a record of WHY a gate's previous run ended. `data/governance/gate_verdicts.jsonl`
+  (`RECORD_REL` in `adaptive_apex/governance/gate_verdicts.py`) keeps the verdict and the seconds, not the
+  cause. O3'' therefore adds a field to a live store's schema, written by every runner that writes
+  verdicts. That is a second module and a store migration for a cost the record has never paid. It also
+  reads per gate and per night, and a gate that runs in a close and in the promotion on the same day has
+  two "previous runs".
+
+### O3b. At most R reruns per release run, across all gates; past R, a memory death reads ERROR
+
+- **For:** stateless, one constant, inside `release_gates` alone. Past the cap the reading is O2's ERROR,
+  still fail-closed and never RED, so C1, C2 and C3 hold for every death past the cap as well. The cost is
+  bounded by construction: at most R extra runs per release run, whatever leaks.
+- **R = 2** (chosen a priori: the record's rate is 5 deaths in 21 attempts, about 0.24 a night; 2 is about
+  8x that, so on the record the cap is never reached).
+- **Broken:** with many leaks, the first R deaths of a run take the reruns, and a machine death later in
+  the same run reads ERROR without one. That costs no correctness (ERROR, not RED), only the experiment
+  for that death. Which deaths take the reruns depends on completion order. It is not deterministic across
+  runs, but each reading is still one of ERROR or the rerun's own verdict.
+
+### Recommendation, returned
+
+**O3b with R = 2**, over O3''. It bounds the leak's cost without a store migration. Its price is that a
+machine death beyond two in one run goes unexperimented, which the record has never reached. A new
+pre-registration (section 7) splits C4, and adds a plant for the cap.
