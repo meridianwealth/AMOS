@@ -878,6 +878,18 @@ def main() -> int:
     from adaptive_apex.health.release_promotion import promotion_receipt, start_daily_attempt
     receipts.append(promotion_receipt(
         run_on, ".", shadow="HC.release.promotion" in in_shadow))
+    # F257 / CL-1087 (R-CL1087-1 PROVISIONAL): the machine probe, once a night, BEFORE the batch launch and the
+    # promotion attempt: a fixed CPU and FILE workload timed with the load at that instant, holding no gate slot, one
+    # line to data/health/machine_probe.jsonl. HC.gates.budget_breach reads it as a vote; it never takes the nightly
+    # down. The clock is read here, at the edge (S8).
+    try:
+        from adaptive_apex.governance import live_tree as _LT2
+        if _LT2.is_live_tree("."):
+            from adaptive_apex.health import machine_probe as _MP
+            _mp = _MP.record(".", run_on, time.monotonic)
+            print(f"MACHINE PROBE ({run_on}): CPU {_mp['cpu_s']} s, FILE {_mp['file_s']} s, load {_mp['load']}")
+    except Exception as _exc:                     # never takes the nightly down
+        print(f"MACHINE PROBE ({run_on}): not run — {type(_exc).__name__}: {_exc}")
     # F257 / CL-946 (R-CL946-5 PROVISIONAL, SHADOW; research/R-CL946-close-queue-backlog.md sections 35-37): the
     # batched close reads the last finished promotion night, DETACHED and BEFORE tonight's attempt starts. It closes
     # nothing; `tools/batch_close.py --nightly` defers while any attempt runs (it never borrows the promotion's gate

@@ -247,4 +247,26 @@ def budget_breach_receipt(run_on: str, repo_root: str = ".", shadow: bool = Fals
         readings, undated = read(entries(budgets, source, first_day), load_rows(path), run_on)
     except (OSError, ValueError, KeyError, TypeError) as e:
         return _receipt(run_on, "ERROR", RECORD_REL, f"the budgets or the verdict store could not be read: {e}"), []
-    return receipt_from(run_on, readings, undated, shadow), readings
+    import dataclasses
+    rec = receipt_from(run_on, readings, undated, shadow)
+    rec = dataclasses.replace(rec, detail=rec.detail + machine_vote_tail(readings, repo_root))
+    return rec, readings
+
+
+def machine_vote_tail(readings: Sequence[Reading], repo_root: str = ".") -> str:
+    """F257 / CL-1087 (PROVISIONAL R-CL1087-1): the machine probe's latest reading against its baseline and, per
+    BREACHED gate, a MACHINE / GATE vote. A reading for a person: it changes no outcome, budget or alarm, and a
+    probe that cannot be read says so and is never an error of this question."""
+    try:
+        from adaptive_apex.health import machine_probe as MP
+        probe = MP.read(os.path.join(repo_root, MP.RECORD_REL))
+        tail = " || " + MP.summary_line(probe)
+        r = MP.latest_ratios(probe)
+        for x in readings:
+            if x.state == BREACHED:
+                over = (x.min_after / x.entry.measured if x.min_after is not None and x.entry.measured
+                        else float(MULTIPLE))
+                tail += f"; {x.entry.gate}: {MP.vote(r, over)} (overrun {over:.2f}x)"
+        return tail
+    except Exception as exc:                                    # noqa: BLE001 - a vote never breaks the question
+        return f" || machine probe: not read ({type(exc).__name__})"
