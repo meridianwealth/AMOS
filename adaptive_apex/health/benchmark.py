@@ -2965,6 +2965,12 @@ FAULT_CLASS: Dict[str, str] = {
     # (c) halves the round-trip dial, (d) does not: one value, two units (F68
     # / CL-208's slip, on (d))
     "CL-1102": "K05",
+    # a census the focused selector cannot reach (CL-1091 shape, other estate
+    # walkers)
+    "CL-1103": "K03",
+    # a standing writer outside the store-write census scope (nightly not in
+    # LOOPS)
+    "CL-1104": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
