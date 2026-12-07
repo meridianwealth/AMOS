@@ -6,7 +6,9 @@
 
 ~~Four-step: step 1 of 4~~ (the note has since reached step 2)
 
-**Four-step: step 2 of 4**
+~~Four-step: step 2 of 4~~ (the note has since reached step 3)
+
+**Four-step: step 3 of 4**
 
 ## 0. Frame
 
@@ -106,3 +108,51 @@ Derived by me from the sources' own numbers: McLean-Pontiff Table II col 3 gives
 What step 2 changes: (a) size: measured Sharpe/mean decay 26% (mining upper bound) to 43-74%; none per trade over cost. (b) flat vs nonlinear: the sources CONFLICT: theory (Harvey-Liu, Bailey) says marginal rules shrink most; published-factor data (McLean-Pontiff, JKP, Falck) say flat or strongest shrink most. Plausible reason, untested: near-noise grids vs real but arbitraged factors; our grids are the former. Our own store decides it for our object (step 1). (c) trials: theory supports, empirics weak; E. Bajgrowicz-Scaillet: cost must be endogenous to selection, which is what a toll gate is.
 
 **Against our own store (step 1).** The sources' conflict on shape is settled for OUR object by step 1.1, not by choosing a source: on the gate's per-trip figure, marginal admits (x < 3) keep about 0.2 to 0.5x cost held out and x from 3 to 5 keeps about 2.9x, the theory's direction (Harvey and Liu; Bailey et al.), not the published-factor data's. That fits the plausible reason above (our grids are near-noise rules, not published factors). Step 1's O7 break also bears on (c): the gate reads an unselected base candidate, so the trial-count inflation the theory prices enters after the gate, which is consistent with the weak empirical trial evidence and gives no basis for a trials-scaled multiple at the gate.
+
+## 3. Step 3: the options reconciled, and the recommendation
+
+### 3.1 Reconciliation: code, vault and research
+
+- **The code (what runs).** One multiple, `min_capture_toll_multiple: 1.0`, read on the development span of the cell's BASE candidate (`scripts/loop_background.py`, `if capture_per_trip < toll_multiple * cost`), and re-asked by every fold refit through `_fold_select(..., _mult=toll_multiple, ...)` (F176 / CL-697). `max_trips_per_year: null`, because *"the toll gate below already prices frequency honestly"*.
+- **The vault (what was ruled).** The 1.0 is *"chosen a priori at 1.0, the arithmetic floor"* (`config/hunt_config.yaml:62`); no ruling has ever calibrated it. CL-1080's ruling cell: the number is Hussain's after the four steps. CL-1076 (A12) found the floor lands held-out capture at break-even and named it K3, descriptive only.
+- **The research (step 2).** In-sample edge shrinks out of sample by 26% (mining alone, an upper bound) to 43-74% on factor data; theory puts the largest proportional shrink on marginal rules; no source measures a per-trade cost hurdle.
+
+**Where they disagree, and why.** The code and the vault say 1.0 is break-even; the store (step 1) says 1.0 on the development span is about 0.82x cost held out at the median (equity 1.59x, crypto -1.19x), and that marginal admits keep almost nothing. **Why: an assumption the store has since overturned**: the floor's basis assumes the development figure is the held-out figure, and it is about 2x (equity) to 3x (pooled) too high, more so near the floor. The turnover cap's comment rests on the same assumption. Research and store agree on the direction and the shape; they disagree only on size, because the sources measure Sharpe or mean return on factors and we measure per-trip gross edge on single-instrument rules.
+
+### 3.2 The options after steps 1 and 2
+
+| Option | After steps 1 and 2 |
+|---|---|
+| O1 keep 1.0 | **Rejected**: break-even held out by construction (1.3), and its basis is overturned (3.1). |
+| O2 1.5 | **Dropped**: under-cuts the measured shrink; keeps the [1.5, 3) bins that earn 0.24 to 0.31x held out. |
+| O3 2.0 | **Recommended** (3.3). |
+| O4 3.0 | **Kept as the alternative arm in step 4**, not recommended: its edge over 2.0 rests on a bin boundary read off spent windows, and it costs 42% of admitted cells. |
+| O5 per-class | **Dropped as a toll option**: no crypto multiple makes crypto pay (0 of 15 at any m). Crypto is a FINDING for the universe question (A12's K8), routed, not decided here. |
+| O6 confidence bound | **Dropped** (broken, 1.3). |
+| O7 trials-scaled | **Dropped** (broken, 1.3; step 2's (c)). |
+
+No option was added in this step, so nothing new needs breaking (the four-step rule: a step-3 option is broken alone on the stores in its own commit).
+
+### 3.3 Recommendation
+
+**Raise `min_capture_toll_multiple` from 1.0 to 2.0, PROVISIONALLY, and only once step 4's read on unseen replays holds; until then change nothing (S9, S10; the row's ruling cell).** Reasons, from steps 1 and 2:
+
+1. **2.0 is the reciprocal of the measured equity shrink** (median held-out / development 0.51, derived from data, step 1.1), and equity is 93 of the 108 usable ADMISSIBLE windows and 1,359 of the 1,433 judged cells. It also sits inside the research's measured range: 43-58% decay on factor data (McLean and Pontiff; Falck et al.; Jensen et al.) is a retention of 0.42-0.57, a multiple of 1.8-2.4.
+2. **On the spent windows it moves the held-out median from 0.82x to 2.25x cost** and net > 0 from 49% to 61%, at a cost of 26% of judged cells (step 1.2), with no pass on record lost.
+3. **3.0 reads better on the same windows but is not recommended**: the improvement comes from the [2, 3) bin (14 windows, median 0.31x, interval -1.81 to 3.10), which is too few windows to set a number on, and 3.0 costs a further 16 points of admitted cells and 6 more held-out winners. Step 4 carries 3.0 as its alternative arm, so the unseen read can overturn this.
+4. **Crypto is not fixed by any multiple** and must not be read as fixed by this one: under 2.0, 26% of crypto cells are still admitted, and on the spent windows none of them paid. Stated to Hussain beside the number.
+5. **One number in both places**: the fold refit reads the same multiple (F176 / CL-697), so 2.0 raises the folds' bar too. That is intended (one statistic, one bar), and it is said so that the change to fold verdicts is not a surprise.
+
+### 3.4 Seven-item break of the recommendation (FIX_DRILL step 14)
+
+| Item | Reading |
+|---|---|
+| Reused holdout | Steps 1-3 read the 221 spent windows. The number is decided only on replays with `replay_on` after the step-4 pre-registration's commit, `look_number` 1. A12's CL-1076 pre-registration also reads windows from 2026-12-05 (K3, descriptive). Those are a different question on the same windows; both are named, and this note's read uses its own date floor. |
+| Hindsight labels | x is the gate's own recorded figure, written at judgement (`f28.cost_dial_bps`); ADMISSIBLE is `pit_replay`'s label. Neither is chosen here. |
+| Small N per cell | Bins hold 14 to 31 windows; that is why 3.0 is not recommended off a bin edge. Step 4 fixes N by simulated power. |
+| Uncounted trials | Counted: 7 options, 8 multiples tabled, 5 bins, 2 passes. The confirmatory test in step 4 is one per arm (2.0 primary, 3.0 secondary), with the split stated there. |
+| Cost differences | Every figure is at the judge's charged round trip (`cost.round_trip_bps`), the same cost the gate reads. |
+| A settled ruling it re-opens | None. It sizes no position (R-L02-2), adds no overlay (R-CL695-1), keeps F198's trade unit and F176's one statistic. Changing the 1.0 is the open ruling CL-1080 itself asks. |
+| An existing module it duplicates | None. The statistic is `fold_refit.capture_per_trip`'s; the engine re-run is A12's; `research/cost_sensitivity.py` measures the toll curve against COST, not against held-out evidence, and is cited for the count. |
+
+**Prediction, declared before step 4** (chosen a priori from step 1's 0.51 and step 2's 43-58%): on unseen replays, cells at x >= 2 earn a higher held-out capture than cells at 1 <= x < 2 (about 0.7 probability), and the median of the kept cells is above 1x cost (about 0.6).
