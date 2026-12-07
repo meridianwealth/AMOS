@@ -348,3 +348,93 @@ minimum is declared.
   Re-scoring that gate as committed reads the coin, so the re-score is (1).
 
 **Simulation leg:** scripts/mc_cl22_fold_screen.py
+
+## 6. Step 4 — the leak check's pre-registration (owed item (1); R-CL22-1 HELD, addendum 1609)
+
+*Session A8, worktree wt-A8, 2026-12-07, base 0ba5bb7e. This is the leak check Hussain held R-CL22-1 for (ledger
+addendum 1609, item 11: "hold until the check is done as we may need to rearrange certain things for creation to
+work properly"). It is a NEW pre-registration. Gate 5fb5e240 and its three records stand unedited. This section
+is committed ALONE. The new gate, `scripts/mc_cl22_fold_leak.py`, is committed alone after it and before any
+scored run.*
+
+### Why the first gate could not answer, and what this one changes
+
+Section 5 recorded the defect. At 180 judge-reaching null cells, C1's one-sided 99% band reaches 0.094. The
+peek-fold plant moved O1's null false pass from 0.017 to 0.072 and stayed inside that band. Two changes, each
+chosen a priori:
+
+* **Ten times the null worlds, 60,000.** This is the figure presented to Hussain at the hold. At the first gate's
+  reach rate (180 of 6,000, 3.0%) it gives about 1,800 judge-reaching cells, where the band's upper end is
+  0.064 (computed now: `binom.ppf(0.995, 1800, 0.05) / 1800`). The plant's 0.072 measured at n = 180 has a
+  95% interval of roughly 0.04 to 0.12, so this change alone may still miss it. That is why the second change
+  is the deciding one.
+* **A paired leak test against O3, deciding.** C1 asks whether O1 passes nulls more than 5% of the time. That
+  is a calibration test, and it is weak against a leak, because an honest O1 runs well under 5% (0.017 and
+  0.037). The leak question is a different one: does O1's fold selection carry information from the test span?
+  **O3** is the same world, the same outer screen and the same folds with NO fold screen. It cannot leak
+  through fold selection, because it selects nothing.
+  * Under the null, the world's shocks are iid Student-t with phi = 0, and purge = embargo = `max_hold_bars`.
+    So a fold selector that reads only its training span decides independently of that fold's test returns.
+    It can change which folds trade, but in expectation it cannot raise the test returns.
+  * A selector that reads its test span (the plant) decides WITH them, and that shows up as O1 passing nulls
+    that O3 fails.
+  * The reasoning is chosen a priori. One limit is stated with it: fewer trading folds give fewer
+    observations, and MinTRL then demands a higher Sharpe, so honest selection should if anything lower O1
+    against O3. Section 5 measured O1 0.017 against O3 0.022, and 0.037 against 0.049.
+
+### The pre-registration
+
+**The gate runs the shipped path**, as section 4 lists it, and imports the first gate's world, selector and door
+functions unchanged (`scripts/mc_cl22_fold_screen.py` at 5fb5e240): `fold_refit.calibrated_screen` with
+shape `trend`, `fold_refit.refit_reading`, `fold_refit.max_hold_bars`, `fold_refit.capture_per_trip`,
+`station_doors.build` and `deflated_sharpe.minimum_track_record_length`.
+* **Worlds:** CL-697's gate's NULL worlds, unchanged (section 4).
+* **Count:** 60,000 NULL worlds. No EDGE worlds: the power finding (section 5, C2) is already measured and
+  reported, and is not what was held.
+* **Seeds:** fixed 20261207, fresh 20261208. Both are new: neither seed of the first gate is reused, so no
+  held-out world is read twice.
+* **Arms:**
+  * **O1**, calibrated outer screen (trial `CL22G-<w>`) and calibrated fold screens (`CL22G-<w>#fold<k>`).
+  * **O3**, calibrated outer screen and no fold screen.
+  * Both are the first gate's functions.
+* **Reaching the judge:** a null cell reaches the judge only where its calibrated outer screen passes on the
+  full development span, which is the same set for O1 and O3.
+* **Door:** as section 4.
+* **Parallelism:** the worlds may be spread over worker processes. Each world's seed is its own SeedSequence
+  child, as in the first gate, so the result does not depend on the number of workers. This is stated so that
+  a run with a different worker count is read as the same run.
+
+**Criteria:**
+* **C1 (deciding):** O1's null door false pass is at most the upper end of the binomial 99% band of 0.05 at
+  O1's judge-reaching count. One-sided, as in section 4.
+* **C4 (deciding, the leak):** on the judge-reaching null cells, count the cells where O1 passes and O3 fails
+  (b) and the cells where O3 passes and O1 fails (c). The test is an exact ONE-sided McNemar test, binomial
+  P(X >= b | b + c, 0.5). C4 HOLDS when p > 0.01. It also holds when b + c = 0.
+* **C3 (reported, never graded):** O1's and O3's null pass counts and rates, b, c and the reach count.
+
+**Verdict:**
+* GREEN = C1 and C4 both hold, exit 0.
+* RED = either fails, exit 1.
+* INFEASIBLE = exit 3, as below.
+
+**Plant (R24), the red leg:** `--plant-peek-fold`, the first gate's plant unchanged: O1's fold selector also
+reads its own test span.
+* It must go RED through C4. A plant that does not breach C4 makes the gate BLIND. A blind gate gives no
+  verdict on R-CL22-1, and that would be reported as the finding, never repaired by editing this gate.
+* The plant runs on the fixed seed only.
+
+**Deciding inputs:** null_reach_O1. It is counted from the outer selection alone, with no door scored, and
+handed to `prereg_feasibility.require_inputs` as a `times_entry` before any door is scored.
+* **Declared minimum: 1,000.** Chosen a priori: at n = 1,000 the band's upper end is 0.069, below the plant's
+  measured 0.072. Below that, C1 cannot see the plant even at its point estimate, and the gate exits
+  INFEASIBLE.
+
+**Prediction, written now:**
+* C1 holds, and O1's false pass is about 0.02 to 0.04, as on the first gate.
+* C4 holds, with b no larger than c (honest selection lowers O1 against O3).
+* The plant breaches C4 with p well under 0.01. At the first gate's rates, about 130 O1-only against about 40
+  O3-only cells at n = 1,800.
+* What would change the recommendation: a GREEN gate whose plant breaches leaves O1 standing, and the ask goes
+  to Hussain again after the break-test. An unplanted C4 failure means O1's fold screen leaks through a path
+  the selector code does not show. That is a defect claim, routed through R4 before anything else. A BLIND
+  gate means the leak question stays open, and R-CL22-1 stays held.
