@@ -2404,6 +2404,52 @@ the file's last write is its end; next start taken as about 03:30Z, the nightly'
 **E, owed a pre-registration:** the interference of a batch run in the free window with the closes that hold the same
 slots. No source measured a batch-primary, shared-slot machine.
 
+## 40. Step 3 (cycle 7) — the options broken, and the recommendation (session A9, F257, 2026-12-07)
+
+**Four-step: step 3 of 4 (cycle 7).**
+
+| Option | What it is | Breaks on | Carried |
+|---|---|---|---|
+| (a) launch from the nightly, before the attempt (built, 867cf91e) | as built | ran inside the window on 12-05 and 12-07; that attempt LOST (section 38) | **dropped** (HARM STOP) |
+| (b) start when the attempt ENDS, run to a hard deadline, resume next window | the free window, 4.3 to 15.8 h | a night's batch (7.1 h) does not fit 6 of 15 windows, so without resume it never finishes; a deadline set by an estimate is rejected (section 39, rows 5 and 6), so the deadline is the next attempt's start, not the batch's estimate | **recommended** |
+| (c) idle slots only | take a slot only while enough stay free | alone it still overlaps an attempt; closes hold the same slots (section 39 E) | **with (b)**, as its per-probe guard |
+| (d) a second machine | no contention | no such machine; an external spend | out of scope |
+
+**RECOMMENDATION: (b) + (c), PROVISIONAL R-CL946-6. The HARM STOP is cleared only by this act.**
+1. **The trigger is the health watcher** (every 5 minutes, live tree). It launches `tools/batch_close.py --window`
+   detached only when ALL of these hold:
+   - no promotion attempt is running (`promotion.running_attempt`);
+   - a night is owed, or a part-done night is open;
+   - no batch process is alive (its own pid file);
+   - the time is before the deadline.
+
+   The nightly no longer launches it.
+2. **Per probe, the batch re-checks before taking a slot.** If an attempt is running, or the time is past the
+   deadline, it STOPS, keeping what is done. If more than 2 of the 4 slots are HELD (`gate_slots.holders`), it waits
+   and re-reads (a priori: one slot is always left beside the two close slots, `CLOSE_SLOTS = 2`).
+3. **The deadline is 02:30Z** (a priori: 20 minutes before the earliest attempt start measured, 02:50Z, section 38). It
+   is a time of day, never an estimate of the batch.
+4. **Resume.** Each finding is appended as it completes (`event: "finding"`). A stopped night has `event: "paused"`.
+   The next launch for that night skips the gates already found. Only when every new failure is read does it write the
+   night's `event: "batch"` record.
+5. The trial restarts from the first night whose batch ran wholly under these rules. The two harm-stopped records stay
+   outside H1-H3 (section 35).
+
+**What it does that the check does not require (R3):** the batch can never run inside an attempt, and it can never
+take the last free slot from a close. A night too big for one window still finishes, across windows.
+
+**Break-test (the seven items).**
+- Holdout and hindsight: the free-window figures are measured, and the trial reads only nights after the new
+  pre-registration.
+- Small N: 15 windows measured; the trial floor stays 10 nights.
+- Uncounted trials: cycle 7 of CL-946, with cycle 6's shadow harm-stopped on record.
+- Cost: the same probes as before, now only in free windows. A night may take two or three windows (stated).
+- A settled ruling it re-opens: none new. R-CL946-5 is still unruled, and this changes only WHEN the shadow runs.
+- An existing module it duplicates: none. It reuses `promotion.running_attempt`, `gate_slots.holders` and the
+  watcher.
+- What would overturn it: a close's slot wait rising while the batch runs (section 39's E). The new
+  pre-registration's harm stop reads it.
+
 ## Sources
 
 | Grade | Source | Used for |
