@@ -180,3 +180,37 @@ units about 2.4 to 2.75x slower across weeks, N = 5 to 6) and the research leg (
 agree that a fixed reference is missing. They disagree on what it can show: the research leg says a single scalar
 cannot separate per-gate noise (source 7), and that a probe on the wrong resource misleads (source 4). Hence two
 parts and a vote, never a divisor.
+
+## 5. Step 4 results — the build and its gate (session A9, 2026-12-07)
+
+**Built as section 4 says, nothing more** (ab20a3b3):
+- `adaptive_apex/health/machine_probe.py`;
+- the nightly's probe line at step 6zi, before the batch launch and the promotion attempt;
+- `gate_budgets.machine_vote_tail`.
+
+No outcome, budget or alarm moves. The probe holds no gate slot. Its scratch files go under the system temporary
+folder and are removed; nothing is written under `data/` but its one record line.
+- **The CPU part was retuned before any reading.** 400 rounds timed 0.18 s on this machine, too short to time against
+  scheduler noise, so `CPU_ROUNDS` is 4,000 (about 1.7 s). No probe line had been written, so no baseline moved.
+- **One reading by hand, on 2026-12-07 under load:** CPU 0.18 s at 400 rounds, FILE 2.13 s. The load read 4 gate
+  slots HELD, 2 closes RUNNING, promotion running. It is not recorded: the store starts at the first nightly.
+
+**Proved.**
+- `tests/test_cl1087_machine_probe.py`: 8 collected. RED on HEAD (module absent); on the build 8 passed.
+- With the four store-write censuses (`test_f200_append_census`, `test_f98_store_writes`,
+  `test_cl544_nul_tail_readers`, `test_cl731_loop_reach`, run by hand as CL-1091 requires) and both gate-budget test
+  files: 93 collected, 93 passed.
+- Focused (4 paths, 40 files): 440 passed, 0 failed. Live lane: 4 collected, 4 passed.
+
+**The gate** (`scripts/mc_cl1087_machine_probe.py`, fc355cc1, committed alone). Run after its commit on seeds 1087
+and 20261207: **GREEN.**
+- P1 reads MACHINE, P2 MACHINE through FILE, P3 GATE, P4 BASELINE FORMING. The twin prints no vote
+  (CPU 0.99 to 1.01x, FILE 1.03x).
+- Before the commit it was smoke-run on unscored seed 1 only.
+- **The fresh leg collapsed:** the run day 20261207 equals a fixed seed (CL-1004). It is owed on a later run day.
+
+**What is not yet known:** the trial (14 nights: H1, H2, materiality) starts at the first nightly after landing.
+The baseline forms over the first 7 of those nights, and until then the vote reads BASELINE FORMING.
+
+RULINGS: R-CL1087-1 (a two-part canary probe that votes, never divides) is PROVISIONAL, self-resolved on this note.
+No budget is normalised by it; doing so would be a new number in a decision path, and its own ruling.
