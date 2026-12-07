@@ -104,3 +104,26 @@ wrong match costs a line of text, never a hidden owed question.
 **Recommendation: C'.** A breaks on inference and B on discovery (step 1). It is built PROVISIONAL under the
 standing rule; overturn = revert. The dispositions for the reported items are written in the same act only where a
 session has read both records, and none of them is written by the finder.
+
+## 5. Step 4 — pre-registration
+
+**Simulation leg:** scripts/mc_r_cl1082_1_answered_later.py
+
+Written and committed BEFORE its gate, `scripts/mc_r_cl1082_1_answered_later.py`, which is committed alone after
+this section. The gate implements C''s finder exactly as step 3 states it, over synthetic plant ledgers and the live
+ledger. It prints to stdout and writes nothing. R24 seed 1082 is fixed, declared and unused: nothing is sampled.
+
+**Plants**, each a fixture ledger of two addenda, a raise at N and a later ruling at N+5:
+- P1: one id, ruled cleanly later. MUST be reported.
+- P2: two ids, only one ruled later. MUST NOT be reported.
+- P3: the later sentence says the ruling is partial ("R-X-1 RULED by Hussain, *"yes"*; part 2 still open"). MUST NOT
+  be reported.
+- P4: the later sentence negates the verb ("R-X-1 NOT ruled by Hussain"). MUST NOT be reported.
+- P5: the later sentence holds it ("R-X-1 HELD by Hussain"). MUST NOT be reported.
+
+**Live, on the ledger as read at the run.** The finder reports ADD-1529 and ADD-1634, and reports ADD-760 (the
+measured false match: the finder is imperfect by design). It does not report ADD-789, ADD-790, ADD-1541 or ADD-1624
+(the measured multi-id breaks). The sitting's item membership is identical with and without the report prefix.
+
+**Criteria, fixed now.** GREEN iff P1 is reported, P2 to P5 are not, and every live condition holds. One run, no
+re-runs, no amendments. On any miss, C' is not built.
