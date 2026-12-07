@@ -120851,3 +120851,34 @@ FILES. `research/R-CL1086-d-gate-calibration.md` (+ `.verify.json`, `.refetch.js
 LEFTOVERS:
 - R-CL1086-2 K6 the per-venue shortfall range and the empirical-Bernstein width `RULING CL-1086`
 - the (c)/(d) dial-unit contradiction of item 6 `LIMIT — a candidate fault sent to amos-assistant for the door`
+
+## Addendum 1644 — F20 / CL-1088, CL-1101 BUILT: fix_blast can blast one landed commit alone (`--after REV`, `--commit SHA`), and its revision copy names its files from the revision's own tree (session A10, worktree wt-A10; 2026-12-07)
+
+Session A10, worktree wt-A10. Cluster F20-HEALTH-ESTATE. CL-1088 was dispatched from batch B-2026-12-05a (Hussain, "yes") and moved from A8, who read `scripts/fix_blast.py` at 667fad23 and sent three notes through amos-assistant. CL-1101 was logged by A10 through the door on 2026-12-07 from A8's second note, reproduced before logging. The claim was F20 on `scripts/fix_blast.py` and `tests/test_fix_blast.py`, at 0ba5bb7e. The note is `research/R-CL1088-fix-blast-after-rev.md`.
+
+**Routed (R4).** Answered at step 2, the tool's own docstring: *"AFTER the working tree as it is now."* `main()` builds AFTER with `bm.make_estate_copy(REPO, after_dir)` and offers no revision. Step 1, measured on this tree: A6's void blast `--base 8157d7a5` (after a3a080b5 landed) spanned 24 commits and 27 differing code files, where a3a080b5 alone is 4. CL-1101: `tracked_at` named the root files with `git ls-files` on the working tree, then asked `git archive REV` for them. `tracked_at('b0ee3059^')` printed *"fatal: pathspec 'amos_health_checker_v10.yaml' did not match any files"* (exit 128). The root script throwaway_phase_eight, present at that revision and deleted since, was silently missing from its copy. The plants found a third instance: a `CODE_DIRS` entry the revision lacks fails the same way.
+
+**The gap (R3).** Missing: an AFTER side named as a revision and built as BEFORE is, and a revision copy whose file list is that revision's. Today a landed commit's blast on the moving trunk carries every peer commit after it, and a base older than a root file cannot be blasted at all. What the mechanism does that the check does not require: the artifact records `after` and `after_sha` (null for the working tree), so any reader can tell a pinned blast from a working-tree one.
+
+**Built at 34d67a69.** In `scripts/fix_blast.py`:
+- `tracked_at` takes its names from `git ls-tree -z --name-only REV`.
+- `--after REV` builds AFTER with `make_before`. This is CL-1068's one builder, reused, not cloned.
+- `--commit SHA` is `--base SHA^ --after SHA`. It is refused together with `--base` or `--after`, and an unresolvable revision exits 2 before any copy (`sides`, `rev_sha`).
+- `changed_files(rev, after)`: with a pinned AFTER, the list is `git diff base after` only, with no untracked files.
+- The headline prints `base -> after_sha`.
+The default (base HEAD, AFTER the working tree) is unchanged.
+
+**Proof.**
+- `tests/test_cl1088_fix_blast_after_rev.py`: 9 collected, on a throwaway git repository. On HEAD (trunk cb2348b8): 8 failed, 1 passed. The failures were git archive exit 128, no AFTER argument, no `sides`, and `KeyError: 'after'`. On the build: 9 passed.
+- Focused set (`tools/suite_time.py focused`, 6 files): before 116 collected, 116 passed; after 125 collected, 125 passed.
+- Measured with the build: `--commit a3a080b5` resolves to (`a3a080b5^`, `a3a080b5`) and lists the commit's own 4 files. `tracked_at('b0ee3059^')` returns 784 files, that deleted root script among them.
+- A real `--commit` blast (about 5.8 h) is not run. Per Hussain's word under CL-1068 nothing waits on it. fix_blast was not run on this build.
+
+**Door lines.** CL-1101's vault row (open-items.md:1696), its `FAULT_CLASS` line (`adaptive_apex/health/benchmark.py`, "CL-1101": "K05") and its F20 rows entry (`tools/fold_clusters.py`) were written by the door. They are uncommitted while A7 / F118 holds `FAULT_CLASS`; A10's claim on them is reserved (CL-930). They land vault row first, then the two repo lines, when it is released.
+
+RULINGS: none. Engineering: no figure, threshold or policy moves.
+
+FILES. `scripts/fix_blast.py`, `tests/test_cl1088_fix_blast_after_rev.py`, `research/R-CL1088-fix-blast-after-rev.md` (34d67a69); `MILESTONE_LEDGER.md` (this addendum). Pending on A7's release: vault `05-build/open-items.md` (the CL-1101 row), `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`.
+
+LEFTOVERS: a merge commit's `--commit` blasts its whole first-parent range, and the trunk is linear under safe_commit's fast-forward, so it has not arisen — `LIMIT — merge commit blasts first-parent range`
+LEFTOVERS: a real --commit blast is not run, and nothing waits on it per Hussain's word under CL-1068 — `LIMIT — real commit blast not run`
