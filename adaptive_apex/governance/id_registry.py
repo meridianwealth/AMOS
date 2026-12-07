@@ -3481,6 +3481,10 @@ CL_DISPOSITION: dict = {
     # F192 / CL-1069 (session A5, 2026-12-04, ledger addendum 1638; vault 906d964d): the addendum number is issued
     # before it is cited and the ledger is rebased inside the landing turn. Build dd8145ab
     "1069": FOLDED_DONE,
+    # F20 (session A10, 2026-12-07, ledger addendum 1644; vault 1590ca2e): CL-1088 fix_blast --after REV / --commit SHA
+    # blasts one landed commit alone; CL-1101 tracked_at names files from the revision (git ls-tree). Build 34d67a69
+    "1088": FOLDED_DONE,
+    "1101": FOLDED_DONE,
 }
 
 

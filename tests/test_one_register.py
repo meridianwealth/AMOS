@@ -3033,6 +3033,8 @@ FOLDED_CL_IDS = frozenset({
     "1032",  # FOLDED_DONE - H37 dated note corrects the awaited opportunity list (F25, 8ccc9431, addendum 1508)
     "813",  # FOLDED_DONE - ISUS proxy experiments run, R-F57-1 ruled 1595 (F57, e99e9427, addendum 1562)
     "1069",  # FOLDED_DONE - addendum numbers issued, the ledger rebased in the landing turn (F192, dd8145ab, addendum 1638)
+    "1088",  # FOLDED_DONE - fix_blast --after REV / --commit SHA blasts one landed commit alone (F20, 34d67a69, addendum 1644)
+    "1101",  # FOLDED_DONE - fix_blast tracked_at names files from the revision, git ls-tree (F20, 34d67a69, addendum 1644)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
