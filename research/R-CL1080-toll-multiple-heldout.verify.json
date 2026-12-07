@@ -1,0 +1,658 @@
+{
+ "version": 1,
+ "note": "research/R-CL1080-toll-multiple-heldout.md",
+ "claims": [
+  {
+   "key": "0174ef96ead319d3",
+   "claim": "2.0 is the reciprocal of the measured equity shrink (median held-out / development 0.51, derived from data, step 1.1), and equity is 93 of the 108 usable ADMISSIBLE windows and 1,359 of the 1,433 judged cells.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "Counts and 0.51 ratio have no committed output.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "13d9db4d14fbfa06",
+   "claim": "The research (step 2). In-sample edge shrinks out of sample by 26% (mining alone, an upper bound) to 43-74% on factor data; theory puts the largest proportional shrink on marginal rules; no source measures a per-trade cost hurdle.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger shows 26% and 58%; 43-74% range not found.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "16b09a4b1bade9a5",
+   "claim": "Crypto is not fixed by any multiple and must not be read as fixed by this one: under 2.0, 26% of crypto cells are still admitted, and on the spent windows none of them paid.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No crypto winners recorded; 26% admitted share not found.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "1dca3f320a8b4b9c",
+   "claim": "The claim stands on its primary sources as stated.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Names no identifiable claim or sources; nothing to check.",
+   "run": "67f30d5e-8086-4895-97a5-4a260a71b2c2"
+  },
+  {
+   "key": "1f047ce40faae704",
+   "claim": "The vault (what was ruled). The 1.0 is \"chosen a priori at 1.0, the arithmetic floor\" (config/hunt_config.yaml:62); ~~no ruling has ever calibrated it.~~ (struck 2026-12-07, A13: wrong;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "config/hunt_config.yaml",
+   "why": "Comment says a priori 1.0; later ruling exists in ledger.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "29a6ca653f940c03",
+   "claim": "One number in both places: the fold refit reads the same multiple (F176 / CL-697), so 2.0 raises the folds' bar too.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/loop_background.py",
+   "why": "_fold_select binds _mult=toll_multiple and applies it.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "33278dc534fd7f54",
+   "claim": "Item: A settled ruling it re-opens; Reading: ~~None.~~ (struck 2026-12-07, A13: wrong; raising the multiple re-opens CL-14 (ruled 2026-10-12: stays 1.0) and leans against addendum 624 (CL-65: the backtest hurdle leans toward not missing rea",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-14 kept 1.0; 624 leans against missing edges.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "3672bb7385c1436f",
+   "claim": "The ledger's Jensen citation (addendum 713, L26) is about replication of signs, not a decay size.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger says signs replicate, citing addendum 713 L26.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "36810ee8dcefc07b",
+   "claim": "The restated recommendation: KEEP 1.0.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "config/hunt_config.yaml",
+   "why": "Config reads 1.0; the recommendation itself is unrecorded.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "398d425c0afb578f",
+   "claim": "Item: Reused holdout; Reading: Steps 1-3 read the 221 spent windows. The number is decided only on replays with replay_on after the step-4 pre-registration's commit, look_number 1. A12's CL-1076 pre-registration also reads windows from 2026",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Date floor confirmed; 221-window count has no primary record.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "3cb8fbf32bb2ab92",
+   "claim": "That is the strongest reading of CL-14's \"screening out only cells that cannot pay their own trading cost\".",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Quote exists; 'strongest reading' is a judgement.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "4511716dbcede93e",
+   "claim": "CL-1076 (A12) found the floor lands held-out capture at break-even and named it K3, descriptive only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1635: floor gives break-even; K3 capture decay descriptive.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "47d54e2e95cec7bf",
+   "claim": "The toll is not the only cost bar. Downstream, the judge's three-times cost door and R-ECON-1 (four times cost at the deployed size) already stand, and every replayed strategy was judged FAILED (the 248 step 1 read, and all 256 in data/tria",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/trials/pit_replays.jsonl",
+   "why": "256 rows; no replayed id appears in bg_passes.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "509d81e845622fd7",
+   "claim": "Falck et al., an OOS-on-IS slope of 0.57 (p.12), a 43% decay;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/reading_reports/REPORT_G2.md",
+   "why": "Records slope 0.57, p.12, 43% drop; paper not opened.",
+   "run": "67f30d5e-8086-4895-97a5-4a260a71b2c2"
+  },
+  {
+   "key": "5138e55df7a83dcb",
+   "claim": "Addendum 624 (CL-65), his words: \"what I dont want is us missing real edges because we were being too careful. things get proven after backtests in forward as well\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Quoted words appear verbatim under addendum 624.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "51bbcc4f3558f30c",
+   "claim": "CL-14 was RULED on 2026-10-12, \"the toll multiple stays 1.0\", on scripts/mc_f10_rulings.py, under addendum 624; found by the claim verifier, section 6.) CL-1080's ruling cell: the number is Hussain's after the four steps.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Dated note 2026-10-12 closes CL-14; multiple stays 1.0.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "5670e988fa3263df",
+   "claim": "Crypto stays a finding for CL-1076's K8.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1076-swing-heldout-lessons.md",
+   "why": "K8 crypto finding found only in a research note.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "5ea83e19c8759eca",
+   "claim": "Two options go with it, and he chooses: (a) a new pre-registration at about 150 windows, about 4 weeks of replays, before any change; or (b) leave the toll and read the shrink where it bites, at the judge's cost doors, which this note did n",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/cl1080_runs/mc_r_cl1080_run.txt",
+   "why": "Grid stops at 120; 150 windows, 4 weeks unsupported.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "65304e25b47b0deb",
+   "claim": "Dated note, 2026-12-07 (A13), on a verifier reading of section 3.3's \"43-58% decay on factor data (McLean and Pontiff;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Fragment about an unseen note; nothing primary settles it.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "6a1d997d3a055c77",
+   "claim": "Option: O2 1.5; After steps 1 and 2: Dropped: under-cuts the measured shrink; keeps the [1.5, 3) bins that earn 0.24 to 0.31x held out.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "Bin figures have no committed output; could not recompute.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "6a26e7dc11117ce0",
+   "claim": "Option: O5 per-class; After steps 1 and 2: Dropped as a toll option: no crypto multiple makes crypto pay (0 of 15 at any m). Crypto is a FINDING for the universe question (A12's K8), routed, not decided here.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0 of 15 crypto positive net, so no subset pays.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "6aa3095c03167cc4",
+   "claim": "Where they disagree, and why. The code and the vault say 1.0 is break-even; the store (step 1) says 1.0 on the development span is about 0.82x cost held out at the median (equity 1.59x, crypto -1.19x), and that marginal admits keep almost n",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "No output record; ledger 1635 reports a different measure.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "6ccf76dd488afc83",
+   "claim": "CL-14 and 624 stand, and step 4 could not confirm a change. The held-out shrink (step 1) is put to Hussain as a FINDING: the development figure overstates held-out capture about 2x (equity) to 3x (pooled).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/cl1080_runs/mc_r_cl1080_run.txt",
+   "why": "Read not run confirmed; 2x to 3x split unchecked.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "74d9a468746abfd5",
+   "claim": "Raise min_capture_toll_multiple from 1.0 to 2.0, PROVISIONALLY, and only once step 4's read on unseen replays holds; until then change nothing (S9, S10; the row's ruling cell). Reasons, from steps 1 and 2:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No primary record of this 2.0 recommendation found.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "74dd2fe608c0f1f3",
+   "claim": "Item: An existing module it duplicates; Reading: None. The statistic is fold_refit.capture_per_trip's; the engine re-run is A12's; research/cost_sensitivity.py measures the toll curve against COST, not against held-out evidence, and is cite",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/cost_sensitivity.py",
+   "why": "Measures toll curve against cost; capture_per_trip lives in fold_refit.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "75e3f75de9a8646c",
+   "claim": "On it, at 2.0 the toll would stop 52 ADMISSIBLE cells, 32 below 1x cost held out and 20 at or above: about 0.6 cells at or above cost lost for each one stopped below.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "Per-cell output not committed; 52, 32, 20 unchecked.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "77749d73975ef248",
+   "claim": "Why: an assumption the store has since overturned: the floor's basis assumes the development figure is the held-out figure, and it is about 2x (equity) to 3x (pooled) too high, more so near the floor.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "About 2x recorded; 3x pooled and floor effect unfound.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "7a3d485499abc2ea",
+   "claim": "3.0 reads better on the same windows but is not recommended: the improvement comes from the [2, 3) bin (14 windows, median 0.31x, interval -1.81 to 3.10), which is too few windows to set a number on, and 3.0 costs a further 16 points of adm",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "Bin count, median and interval have no committed output.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "8302b290ea615ff4",
+   "claim": "Item: Small N per cell; Reading: Bins hold 14 to 31 windows; that is why 3.0 is not recommended off a bin edge. Step 4 fixes N by simulated power.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "No committed output records bins of 14 to 31.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "8b263b7467f83046",
+   "claim": "But the ask must carry CL-14's grounds beside the new evidence, and it now does.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Concerns the ask's contents; no primary source records it.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "8c63815d3f2c14bc",
+   "claim": "What is new since CL-14. CL-14 was decided on a simulation under priors (grade D, a 60%-null prior E), before any held-out replay existed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Grades D and E recorded; replays seen start November.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "8d9c80b42fd29f1b",
+   "claim": "Step 4 carries 3.0 as its alternative arm, so the unseen read can overturn this.",
+   "verdict": "LEAD",
+   "said": "STALE",
+   "file": "research/cl1080_runs/mc_r_cl1080_run.txt",
+   "why": "3.0 arm exists, but gate says unseen read not run.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91",
+   "override": "the checker read STALE on a note-only source"
+  },
+  {
+   "key": "8fef6fc789af18dd",
+   "claim": "The step-3 recommendation (raise to 2.0) re-opens CL-14 and leans against 624. CL-1080 was opened at Hussain's word to take the multiple through the four steps, so asking again is his act, not a re-ask made by a session.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1642 logs CL-1080 on Hussain's word, research only.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "91740b03ffcaf330",
+   "claim": "The ledger's dated note of 2026-10-12 under addendum 665 (the rulings sitting; addendum 685 dispositions CL-14 as closed by it) reads: \"CL-14 CLOSED as answered (RULED) ... the toll (config/hunt_config.yaml min_capture_toll_multiple: 1.0) s",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Dated note, quote, yes and addendum 685 disposition match.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "97c70e5df4dbd588",
+   "claim": "The code (what runs). One multiple, min_capture_toll_multiple: 1.0, read on the development span of the cell's BASE candidate (scripts/loop_background.py, if capture_per_trip < toll_multiple * cost), and re-asked by every fold refit through",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/loop_background.py",
+   "why": "Base candidate, dev span, same multiple in folds; null cap.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "9840d55f24f13ae5",
+   "claim": "It also sits inside the research's measured range: 43-58% decay on factor data (McLean and Pontiff;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "McLean-Pontiff 58% recorded; Jensen 43% figure not found.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "990f0fbc9c52af9e",
+   "claim": "On the spent windows it moves the held-out median from 0.82x to 2.25x cost and net > 0 from 49% to 61%, at a cost of 26% of judged cells (step 1.2), with no pass on record lost.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "No output record for medians, shares or passes lost.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "a246c54c470580ac",
+   "claim": "Prediction, declared before step 4 (chosen a priori from step 1's 0.51 and step 2's 43-58%): on unseen replays, cells at x >= 2 earn a higher held-out capture than cells at 1 <= x < 2 (about 0.7 probability), and the median of the kept cell",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1080_toll_multiple.py",
+   "why": "Declared probabilities appear in no primary source I read.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "ac4b2b9b50d80af3",
+   "claim": "Option: O4 3.0; After steps 1 and 2: Kept as the alternative arm in step 4, not recommended: its edge over 2.0 rests on a bin boundary read off spent windows, and it costs 42% of admitted cells.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1080_toll_multiple.py",
+   "why": "Alternative arm exists; 42% cell cost not confirmable.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "acc6d5ff7a9143ae",
+   "claim": "(Superseded 2026-12-07 by section 6: this recommendation re-opens CL-14, ruled 2026-10-12, which the break below missed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-14 ruled 2026-10-12 against raising; raising re-opens it.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "b4c83211817505f5",
+   "claim": "Checked instead against the primary sources as read in full text in step 2: McLean and Pontiff, 58% lower post-publication (abstract);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger records 58% post-publication; paper itself not reread.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "b5106bd3ac7ac2ad",
+   "claim": "Option: O3 2.0; After steps 1 and 2: Recommended (3.3).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No ledger record of a 2.0 recommendation found.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "c526f1e3c6b46093",
+   "claim": "CL-14 simulated 1.2 to 3.6.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Note gives 1.2 to 3.6 under 60%-null prior.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "d16b1c9eb81bd2b9",
+   "claim": "Held-out replays were first measured after CL-14 (A15's R-CL695-3, addendum 1624;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1624 dated 2026-12-04, well after CL-14.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "dd5d9796b6f67c4e",
+   "claim": "A12's CL-1076, addendum 1635, both 2026-12-04); step 1 is the first to read them per cell against the gate's own x.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1635 confirmed; 'first per cell' not exhaustively checked.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "e1862145552b9492",
+   "claim": "Option: O1 keep 1.0; After steps 1 and 2: Rejected: break-even held out by construction (1.3), and its basis is overturned (3.1).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "Option disposition and its basis found in no primary source.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "e56a19d8a850d15a",
+   "claim": "No option was added in this step, so nothing new needs breaking (the four-step rule: a step-3 option is broken alone on the stores in its own commit).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "Commit history unreadable; no primary record of options added.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "e5a63caecb4ec6fa",
+   "claim": "But one window's y at or above 1 is not a \"real edge\" (a single noisy look, step 4's scale 2.9 cost units), so the two figures measure different objects, and neither settles the other.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1080_toll_multiple.py",
+   "why": "Y_SCALE is 2.9; remainder is interpretive.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "e9bb061e7fdfd010",
+   "claim": "Item: Uncounted trials; Reading: Counted: 7 options, 8 multiples tabled, 5 bins, 2 passes. ~~The confirmatory test in step 4 is one per arm (2.0 primary, 3.0 secondary)~~ (corrected 2026-12-07: three tests, T1 and T2 on 2.0 and T3 on 3.0, s",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1080_toll_multiple.py",
+   "why": "Three tests and eight multiples match; other counts unchecked.",
+   "run": "afc5b6a3-1593-4640-946b-8020f5bb7761"
+  },
+  {
+   "key": "ea696747e285f9e9",
+   "claim": "Option: O7 trials-scaled; After steps 1 and 2: Dropped (broken, 1.3; step 2's (c)).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/measure_cl1080_toll_shrink.py",
+   "why": "O7 break and disposition found in no primary source.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "f1356ec7c89b6811",
+   "claim": "The restated recommendation is to keep 1.0.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No primary record of the restated recommendation found.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  },
+  {
+   "key": "fa621f8e9d0c4ca4",
+   "claim": "Jensen et al. p.30, in-sample alpha 0.49%/mo against 0.26%/mo post-sample, a 47% decay.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/reading_reports/REPORT4_A.md",
+   "why": "Report reads 0.45/0.31 at p.37; cited version not readable.",
+   "run": "67f30d5e-8086-4895-97a5-4a260a71b2c2"
+  },
+  {
+   "key": "fa7235948acbea1d",
+   "claim": "Jensen et al.) is a retention of 0.42-0.57, a multiple of 1.8-2.4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Arithmetic from 43-58% decay holds; 43% input unsourced.",
+   "run": "c4f337db-efa8-4255-9f41-28867b500a91"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d0ab6c1a-0f4f-4117-9b68-d8b81378bf58",
+   "cost_usd": 0.46762019999999993,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "4b129895-adc2-4714-ab59-6348bc40816b",
+   "cost_usd": 0.43920010000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "a7a1654a-fdd7-4177-857b-e89e4770fb99",
+   "cost_usd": 0.2508272,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "ac403063-d699-4a03-8f21-a2a04671b5bc",
+   "cost_usd": 0.4810548,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "111ab85e-cd31-4692-b3db-396a54244967",
+   "cost_usd": 0.6119174000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "b3236b08-5ec8-4f40-99db-ecc9e7e5a816",
+   "cost_usd": 0.5493199999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "73aaf336-4bb4-420d-b2cb-1531ba7fec0c",
+   "cost_usd": 0.5857357999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "58df3c31-7eda-49df-9d69-0a3f43bbeb75",
+   "cost_usd": 0.5270853,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "32105f4b-6a64-43f1-9e9b-c9751f3b11d2",
+   "cost_usd": 0.6192842000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "d0ac4eee-8ebd-43b3-bfca-f400d2910590",
+   "cost_usd": 0.32561640000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "d6cedb6e-d4ae-495b-a6d0-d893ea4ead53",
+   "cost_usd": 0.7613392000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "bc01301b-b43a-4913-aaf3-a6462622a4b4",
+   "cost_usd": 0.5341122,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "fe10f996-8788-4e99-9d03-2aa0a958efa0",
+   "cost_usd": 0.5958260999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "ee6f6412-1a65-4d81-9e5f-cba40079b2a7",
+   "cost_usd": 0.4539686,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "1856983b-5f1a-4083-80d3-37e913974f2d",
+   "cost_usd": 0.6170958000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "2786366f-7964-4a8a-93a2-fccb66cabbce",
+   "cost_usd": 0.3035285,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "c4f337db-efa8-4255-9f41-28867b500a91",
+   "cost_usd": 0.5099035,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "afc5b6a3-1593-4640-946b-8020f5bb7761",
+   "cost_usd": 0.5329479,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "67f30d5e-8086-4895-97a5-4a260a71b2c2",
+   "cost_usd": 0.32592219999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
+   "as_of": "2026-12-07"
+  }
+ ]
+}

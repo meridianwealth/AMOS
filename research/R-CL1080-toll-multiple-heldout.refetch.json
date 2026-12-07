@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-CL1080-toll-multiple-heldout.md",
+ "rows": [
+  {
+   "key": "07eb8d2d947fbb38",
+   "url": "https://c.mql5.com/forextsd/forum/208/All%20that%20Glitters%20Is%20Not%20Gold%20-%20Comparing%20Backtest%20and%20Out-of-Sample%20Performance%20on%20a%20Large%20Cohort%20o.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes relayed by extractor; no raw text seen.",
+   "run": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd"
+  },
+  {
+   "key": "0d9aeeddf894a056",
+   "url": "https://carmamaths.org/jon/backtest.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes relayed by extractor; no raw text seen.",
+   "run": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd"
+  },
+  {
+   "key": "38a11f7cc25f3112",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes relayed by extractor; Exhibit 1 figures mostly unseen.",
+   "run": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd"
+  },
+  {
+   "key": "928d04d83354ae14",
+   "url": "https://research-api.cbs.dk/ws/portalfiles/portal/95651880/theis_ingerslev_jensen_et_al_is_there_a_replication_crisis_in_finance_publishersversion.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and 0.26 slope relayed; 0.03 intercept unseen.",
+   "run": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd"
+  },
+  {
+   "key": "9af195ac15e29699",
+   "url": "https://arxiv.org/pdf/2105.01380",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen via extractor on ar5iv; page numbers unchecked.",
+   "run": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd"
+  },
+  {
+   "key": "bd9de53621c99016",
+   "url": "https://Www.Gwern.net/doc/economics/2016-mclean.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and Table II figures match, via extractor only.",
+   "run": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd"
+  },
+  {
+   "key": "fcb8dbcdb80c0b49",
+   "url": "https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Bajgrowicz_Scaillet.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Extractor only; Table 4 minus signs not confirmed.",
+   "run": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a70bc2af-3eb8-4660-bbf0-7f2a8f611acd",
+   "cost_usd": 0.24163300000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
