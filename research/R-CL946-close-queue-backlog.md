@@ -2333,6 +2333,49 @@ not H1's scoring, and none of them reads the masked clause.
 
 **Uncounted trials.** This is a repair of cycle 6's one scored trial before it starts, not a second trial.
 
+## 38. Step 1 (cycle 7) — where a batch can run without contending with the promotion (session A9, F257, 2026-12-07)
+
+**Four-step: step 1 of 4 (cycle 7).** The shadow is HARM-STOPPED (3c372d81; the correction under addendum 1637). On
+12-05 and 12-07 the nightly launched the batch seconds before it started the attempt, so the two always ran together.
+The 12-05 attempt was LOST. amos-assistant, 2026-12-07: *"then the new step 3 on CL-946 (run after the attempt ends,
+or on idle slots only), re-registered fresh."*
+
+**M10, the promotion's own window** (`data/governance/promotion_runs/<day>.log`: the first UTC stamp is its start, and
+the file's last write is its end; next start taken as about 03:30Z, the nightly's measured launch):
+
+| Day | End | Free until the next nightly (h) |
+|---|---|---|
+| 11-22 | 21:56 | 5.6 |
+| 11-23 | 22:22 | 5.1 |
+| 11-24 | 18:12 | 9.3 |
+| 11-25 | 17:56 | 9.6 |
+| 11-26 | 23:13 | 4.3 |
+| 11-27 | 19:48 | 7.7 |
+| 11-28 | 18:27 | 9.1 |
+| 11-29 | 19:28 | 8.0 |
+| 11-30 | 21:44 | 5.8 |
+| 12-02 | 16:34 | 11.0 |
+| 12-03 | 22:17 | 5.2 |
+| 12-04 | 22:23 | 5.1 |
+| 12-05 | 13:26 (LOST) | 14.1 |
+| 12-06 | 15:42 | 11.8 |
+| 12-07 | 11:42 | 15.8 |
+
+- Attempts start 02:50Z to 06:00Z and run 8 to 19 h. **The free window after one is 4.3 to 15.8 h, median 8.0 h.**
+- **The batch's measured cost** (both runs inside a window, so an upper reading): night 12-04 took 25,616 s (7.1 h),
+  9 new failures, 210 commits. Night 12-06 took 8,066 s (2.2 h), 5 new failures, 365 commits.
+- At 7.1 h, night 12-04's batch would NOT fit 6 of the 15 windows above.
+- **Measured 2026-12-07 at about 12:00Z** (the machine probe's load reading): with no attempt running, 0 gate slots
+  were held and 0 closes ran. Closes and the batch compete for the same 4 slots outside the window, but no promotion
+  does.
+
+**What this says for step 3 (not decided here):**
+- "Run after the attempt ends" fits only with a stop deadline before the next nightly, and with RESUME, since one
+  night's batch can exceed a window.
+- "Idle slots only" needs a reading of the slots before each probe. `gate_slots.holders` gives it (used by the
+  machine probe, CL-1087).
+- Both must also yield to closes, which hold the same slots.
+
 ## Sources
 
 | Grade | Source | Used for |
