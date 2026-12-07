@@ -3,7 +3,7 @@
 Session A2, worktree wt-A2, 2026-12-07. CL-1082 was logged by A2 through the door (vault 9c616329). amos-assistant
 asked for its four steps in F35, PROVISIONAL, so the cluster can close.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -55,3 +55,21 @@ R-CL994-1 at 1542, and ADD-1634 / R-CL1073-1 and -2 at 1642).
   written act per item, which is B's. It is the finder B lacks.
 
 **Agreement:** A breaks on the module's own rule and on 760 and 1054. B breaks on discovery. C survives as B's finder.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+Read by a research leg on 2026-12-07. The fetch tool returned longer sentences in consecutive pieces, joined here
+as the tool gave them.
+
+| Grade | Source | Depth, and use |
+|---|---|---|
+| A | Parasuraman, Sheridan, Wickens, *A model for types and levels of human interaction with automation*, IEEE Trans. SMC-A 30(3):286-297, 2000, DOI 10.1109/3468.844354, read at https://www.slideshare.net/slideshow/psw-67316430/67316430 | full text (an unofficial upload, not checked against the IEEE copy; the first 100,000 of 180,956 characters read): A's and C's break |
+| A | Parasuraman & Manzey, *Complacency and Bias in Human Use of Automation: An Attentional Integration*, Human Factors 52(3):381-410, 2010, DOI 10.1177/0018720810376055 | abstract-only, NOT USED for the decision: quoted as the argument the other way |
+
+- Parasuraman et al. 2000, s IV.C: *"For decision and action automation, however, high levels should be implemented only for low-risk situations (indicated by the upper arrow in the middle scale in Fig. 4)."* That is A's break. Retiring a raise from his sitting is decision automation over an owed ruling, which is not low-risk: a wrong retirement hides his question.
+- Parasuraman et al. 2000, s IV.C: *"High levels of information acquisition and analysis automation can be pursued and implemented if the resulting system can be shown to be reliable."* That is C: a reader that FINDS and REPORTS candidates is information automation.
+- Parasuraman & Manzey 2010, abstract, **arguing the other way**: *"Automation bias results in making both omission and commission errors when decision aids are imperfect."* A report-only aid is still over-trusted. C's reader is imperfect (ADD-760 is a false match), so the session that writes the disposition must read both records, not the report.
+
+**Agreement:** the two sources agree that automating the DECISION is the risk, and that even an information aid
+is over-trusted. Step 1's measurement shows the aid IS imperfect (760). That points to C with a required reading
+step, never to A.
