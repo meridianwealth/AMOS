@@ -2959,6 +2959,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1099": "K12",
     # sealed-lane tests fail on environment and print readers with no row
     "CL-1100": "K12",
+    # fix_blast tracked_at reads the root file set from the working tree, not
+    # the revision
+    "CL-1101": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
