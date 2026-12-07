@@ -1,0 +1,386 @@
+{
+ "version": 1,
+ "note": "research/R-CL1091-focused-store-census.md",
+ "claims": [
+  {
+   "key": "05771176972d561d",
+   "claim": "The gate's N is the 1,239 walked files.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/append_census.py",
+   "why": "Counted walk in wt-A12: 1,232 non-empty plus 7 empty.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "1c03dce10525af11",
+   "claim": "Criterion: P3 twin; Result: 0 of 3,289 non-walked paths (tests/.py, scripts/mc_.py, research/) get test_f200",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:4a1cd490",
+   "why": "Commit records 0 of 3,289 twin paths touched",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "20ab945929040ea3",
+   "claim": "An existing module it duplicates: capability_inventory --check \"store census\" finds no match. governance/test_scanners.py selects by FOLDER, the ruled-off route. store_write_census.loop_reach covers loops only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tools/capability_inventory.py",
+   "why": "No matching names or module docstrings found; scopes confirmed.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "2544adaa2845df04",
+   "claim": "The 2026-11-16 reasoning (\"no import edge and no folder scan selects those tests\") covers test_f200 equally, but the build named only the three tests that read the loops.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tools/suite_time.py",
+   "why": "Comment gives that reasoning; LOOP_CENSUS names three loop tests.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "3df269131020e67e",
+   "claim": "The two slips found the gap AND are its replay, so the step-4 gate tests every file the census walks, not the two slips.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1091_1_census_trigger.py",
+   "why": "Gate plants every walked file, beyond the two slips.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "4c0a3a5d4501ad30",
+   "claim": "Run 2026-12-05 on this tree, with the O1 build in the working tree.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1091-focused-store-census.md",
+   "why": "No primary record of the 12-05 working-tree run.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "4c8e66c394a0334d",
+   "claim": "That would avoid O1's ~51 s on most builds.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "data/governance/test_durations.jsonl",
+   "why": "Cost seen; share of builds avoided by O1' unmeasured.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "4e43d4a8f8f6961b",
+   "claim": "The vault (what was ruled): CL-706's follow-up chose a census trigger over folder scanners for loop reach.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1248: loop-census trigger ruled, folder scanners off.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "4f081ce5ce5b2e1b",
+   "claim": "The cost figure (~51 s) is measured on one machine at one load and is not a gate criterion.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1091-focused-store-census.md",
+   "why": "51 s measurement found only in the research note",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "5b9f7e22b0809c2d",
+   "claim": "On the record, selecting those for the nightly proves nothing (O2), so that part is a LEFTOVER about the F98 census's own scope.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1091-focused-store-census.md",
+   "why": "O2 judgement and F98 leftover found only in note",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "6dea62a8ca1ea368",
+   "claim": "Small N per cell: N = 2 slips, so no rate is claimed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1091_1_census_trigger.py",
+   "why": "Exactly two slips listed; gate computes no slip rate.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "6e24306301ef205a",
+   "claim": "the stores: 2 of 2 recorded slips caught by O1, 0 by O2;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1091-focused-store-census.md",
+   "why": "O2 zero-catch figure found in no primary source",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "6e864d657c052f59",
+   "claim": "Criterion: P1 census reads the plant; Result: 1,239 of 1,239 walked files read the planted append as a FINDING, 0 missed",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1091-focused-store-census.md",
+   "why": "File count matches; run result has no primary record.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "7712c563b7416473",
+   "claim": "The break of O1' stands on the two shapes that remain.) A text test would be a second, weaker copy of the census, which would drift from it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/store_write_census.py",
+   "why": "Remaining AST shapes exist; text test would only approximate.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "8ebf39481542f988",
+   "claim": "It EXTENDS the ruled set, hence PROVISIONAL.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl706_focused_verb.py",
+   "why": "Ruled set extended with store census, marked PROVISIONAL.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "97db7206a0e8ef04",
+   "claim": "An open(p, m) whose mode sits in a name is NOT read as a finding. Path(p).open(\"a\") is.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/store_write_census.py",
+   "why": "Non-literal mode gives '?', not APPEND; Path.open('a') is.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "9a5a549fbf289384",
+   "claim": "What it does that the check does not require: a hard-coded \"add test_f200 for scripts/\" would turn the plant green.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1091_store_census_trigger.py",
+   "why": "Plant only checks one scripts/ path; hard-code would pass.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "9cf669d1e34386e1",
+   "claim": "Simulation leg: scripts/mc_r_cl1091_1_census_trigger.py (gate 0466401c, committed alone after 54138a86).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:0466401c",
+   "why": "Reflog shows gate commit after 54138a86 pre-registration.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "a0db46550a26d44b",
+   "claim": "Its cost is ~51 s of pool time on a code build, against an S1 repair plus a peer's NOT_CLOSED per slip.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/test_durations.jsonl",
+   "why": "Census runs about 33-70s; slips caused peer reds.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "a21099759a797863",
+   "claim": "The fresh seed collapsed. The pre-registration set the fresh seed to \"the run day as YYYYMMDD\", which is 20261205, the same as a fixed seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1091_1_census_trigger.py",
+   "why": "Fixed seed 20261205 equals run-day fresh seed",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "a2869a074bc0aacb",
+   "claim": "A settled ruling it re-opens: scanners stay off (24e394f9), and a test pins it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1091_store_census_trigger.py",
+   "why": "Test asserts scanners stay empty; ledger records the ruling.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "a902f7036a9586e4",
+   "claim": "this gate: every walked file is caught, nothing outside the walk is touched, and the import edges alone caught none of the 200 sampled.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:4a1cd490",
+   "why": "All walked caught, twin untouched, 200 of 200 missed",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "b043c57be8a73ba8",
+   "claim": "Uncounted trials: O0 to O3 and O1' are counted here, and one design is built.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tools/suite_time.py",
+   "why": "One design built; option list not in primary sources.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "b0f8d5365dfc8ff6",
+   "claim": "One refinement considered and broken. O1' adds test_f200 only when the changed file's TEXT shows an append open, such as open(..., \"a\").",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tools/suite_time.py",
+   "why": "No primary source records refinement O1' being considered.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "b41549ecf501e027",
+   "claim": "Result: GREEN, P1 to P5 all held.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1091-focused-store-census.md",
+   "why": "No committed GREEN record; only a later head RED.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "b55b6a15250238a8",
+   "claim": "The two pins of the ruled shape in tests/test_cl706_focused_verb.py are amended by function identity to read \"the one-liner plus the loop census plus the store-write census\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl706_focused_verb.py",
+   "why": "Both pin functions amended to include store census, wt-A12.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "c51e23b2feaadcf4",
+   "claim": "Cost differences: ~51 s on a focused set that touches code under the census roots.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/test_durations.jsonl",
+   "why": "test_f200 durations cluster around 33-70 seconds, 51 plausible.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "d607bcb09eb55f3c",
+   "claim": "It is PROVISIONAL as R-CL1091-1, because it adds a test to the RULED focused set (24e394f9).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl706_focused_verb.py",
+   "why": "Comment marks PROVISIONAL R-CL1091-1 over ruled 24e394f9 set.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "d60a611e23be4c34",
+   "claim": "Criterion: P4 materiality vs the pre-build verb; Result: RED missed test_f200 in 100 of 100 files on seed 1091 and 100 of 100 on seed 20261205 (share 1.0, bar 0.5): import edges never selected it",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:4a1cd490",
+   "why": "Commit: pre-build verb missed 200 of 200 sampled",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "dac40f6eac62e7ac",
+   "claim": "A smoke run at SAMPLE 2 before the gate commit is unscored.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:0466401c",
+   "why": "Gate commit says SAMPLE 2 smoke run, unscored",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "ec2c9459c18ce5c5",
+   "claim": "Break-test before adopting (addendum 411's seven), on O1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "FIX_DRILL.md",
+   "why": "Step 14 lists seven break-tests before adopting.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "ee71338c1e191206",
+   "claim": "It catches 2 of the 2 recorded slips, where O2 catches 0 and O3 reverses a settled ruling.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1091_1_census_trigger.py",
+   "why": "Two slips listed; O2 and O3 undefined in primary sources.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  },
+  {
+   "key": "f607249067e7b516",
+   "claim": "Criterion: P5 ruled shape; Result: scanners empty, loop census unchanged, and GREEN minus RED is exactly {test_f200} in every sampled world",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:4a1cd490",
+   "why": "GREEN on P1-P5; gate code checks this shape",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "fa815df7eca17ac5",
+   "claim": "One more run on a distinct fresh seed, 51205, is a SUPPLEMENT outside the pre-registration: GREEN, with RED missing 100 of 100 and GREEN missing 0 of 100.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1091-focused-store-census.md",
+   "why": "Commit confirms supplement GREEN; seed and counts note-only",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "fb160a66ef535449",
+   "claim": "Criterion: P2 GREEN selects test_f200; Result: all 1,239 walked files; both recorded slips (867cf91e, 245af6d6) through focused itself; 0 misses in each seed's 100-file sample",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:4a1cd490",
+   "why": "Commit: 1,239 of 1,239 caught, both slips; not re-run",
+   "run": "62a1a337-7720-499d-9f6a-f52ce874f162"
+  },
+  {
+   "key": "fc7602639c62ecbb",
+   "claim": "It is broken because the census classifies AST shapes: Path.open(\"a\"), ~~a mode held in a name,~~ and .open( on any expression (struck 2026-12-07, A12: tools/verify_claims.py read this WRONG, and a direct run of append_census.sites confirme",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/store_write_census.py",
+   "why": "AST reads .open on any expression; named mode not append.",
+   "run": "7f13e50a-3274-404c-b018-cc0882e81b82"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b33d8912-01dc-491e-b452-c727cf9a0dbb",
+   "cost_usd": 0.39073169999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "588b6494-46c0-4e41-99cd-c5b748602e69",
+   "cost_usd": 0.27038949999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 9,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "8d23a7ff-c1c3-4116-a0a4-abd24ca9a1d5",
+   "cost_usd": 0.7817568000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "6fea394a-c472-42a3-9781-8923c8bc8211",
+   "cost_usd": 0.44799249999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 9,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "7f13e50a-3274-404c-b018-cc0882e81b82",
+   "cost_usd": 0.7124206000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-05"
+  },
+  {
+   "session_id": "62a1a337-7720-499d-9f6a-f52ce874f162",
+   "cost_usd": 0.4297036000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-05"
+  }
+ ]
+}

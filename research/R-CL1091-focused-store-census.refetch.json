@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1091-focused-store-census.md",
+ "rows": [
+  {
+   "key": "0a87580f70661391",
+   "url": "https://par.nsf.gov/servlets/purl/10055460",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "c76c9863-946e-427e-8996-fbc69d8610f2"
+  },
+  {
+   "key": "31b0bb54f5e3074e",
+   "url": "https://cs.uwaterloo.ca/~m2nagapp/courses/CS846/1171/papers/elbaum_fse14.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "c76c9863-946e-427e-8996-fbc69d8610f2"
+  },
+  {
+   "key": "d47aa492e7538a06",
+   "url": "https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "c76c9863-946e-427e-8996-fbc69d8610f2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c76c9863-946e-427e-8996-fbc69d8610f2",
+   "cost_usd": 0.15362779999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}

@@ -107,7 +107,7 @@ A research leg (research-leg agent, 2026-12-05) read the three PRIMARY rows in f
 
 **One refinement considered and broken.** O1' adds test_f200 only when the changed file's TEXT shows an append
 open, such as `open(..., "a")`. That would avoid O1's ~51 s on most builds. It is broken because the census
-classifies AST shapes: `Path.open("a")`, a mode held in a name, and `.open(` on any expression. A text test would
+classifies AST shapes: `Path.open("a")`, ~~a mode held in a name,~~ and `.open(` on any expression *(struck 2026-12-07, A12: `tools/verify_claims.py` read this WRONG, and a direct run of `append_census.sites` confirmed it. An `open(p, m)` whose mode sits in a name is NOT read as a finding. `Path(p).open("a")` is. The break of O1' stands on the two shapes that remain.)* A text test would
 be a second, weaker copy of the census, which would drift from it. Item 7 of the break-test ("an existing module
 it duplicates") rules it out.
 
