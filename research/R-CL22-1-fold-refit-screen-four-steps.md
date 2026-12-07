@@ -438,3 +438,84 @@ handed to `prereg_feasibility.require_inputs` as a `times_entry` before any door
   to Hussain again after the break-test. An unplanted C4 failure means O1's fold screen leaks through a path
   the selector code does not show. That is a defect claim, routed through R4 before anything else. A BLIND
   gate means the leak question stays open, and R-CL22-1 stays held.
+
+## 7. Step 4 — the leak check's results, against the pre-registration 8b518da4
+
+**Runs.**
+* The gate is `scripts/mc_cl22_fold_leak.py`. It was committed alone at 6386cbaf, after 8b518da4.
+* d974e03a changed one thing: the default worker count, capped at 24. The first launch of all three runs
+  died at process-pool creation ("max_workers must be <= 61", a default of 62 on 64 CPUs) before any world
+  was read. No criterion, count, seed or arm changed.
+* All three scored runs used 24 workers, on 2026-12-07, 10:18 to 10:34Z.
+* Records:
+  * fixed seed 20261207: `artifacts/mc_cl22_fold_leak.json`;
+  * fresh seed 20261208: `artifacts/mc_cl22_fold_leak_seed20261208.json`;
+  * plant: `artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json`.
+* Feasibility was read before any door was scored in all three. It read FEASIBLE, with null_reach_O1 at
+  1,706, 1,592 and 1,706 against the declared minimum of 1,000.
+
+| | Fixed 20261207 | Fresh 20261208 | Plant, peek-fold (20261207) |
+|---|---|---|---|
+| judge-reaching null cells (of 60,000) | 1,706 | 1,592 | 1,706 |
+| **C1**: O1 null door false pass (band upper) | **0.035** (0.064) HOLDS | **0.035** (0.065) HOLDS | **0.069** (0.064) BREACHED |
+| O3 null door false pass | 0.045 | 0.048 | 0.045 |
+| **C4**: O1-only / O3-only (one-sided exact McNemar p) | 18 / 36 (0.995) HOLDS | 21 / 41 (0.996) HOLDS | **64 / 23 (6.3e-6) BREACHED** |
+| verdict (exit) | **GREEN** (0) | **GREEN** (0) | **RED** (1): the red leg holds, the gate is NOT blind |
+
+### What the results say, in plain terms
+
+1. **O1's fold screen does not leak, as far as a gate that can see the planted leak can tell.**
+   * On both seeds, O1 passes FEWER null cells than O3 (18 against 36, and 21 against 41), on the same cells.
+     O3 is the arm with no fold screen at all.
+   * The planted leak reverses that: 64 against 23, at p = 6.3e-6. C4 tells a peeking fold from an honest one
+     with a wide margin.
+   * C1 also catches the plant now (0.069 against a band of 0.064), but only just. The paired test is the
+     reason this gate can answer where section 5's could not.
+2. **O1's null false pass is 0.035 on both seeds,** under the ruled 5% and inside the band.
+3. **Against the predictions written at 8b518da4:**
+   * C1 held at 0.035, inside the predicted 0.02 to 0.04.
+   * C4 held with b below c, as predicted.
+   * The plant breached C4 at p well under 0.01, as predicted. The counts were smaller than predicted: 64
+     against 23, where about 130 against 40 was forecast. That forecast scaled pass RATES into DISCORDANT
+     counts, and most passes are concordant. The verdict does not depend on it.
+
+### Break-test before adopting (drill step 14)
+
+* **Reused holdout.** Both seeds are new. One disclosure: a `--quick` smoke test on 20261207 before the scored
+  runs read the first 600 of that seed's 60,000 worlds (0 door passes in either arm). The fresh seed was
+  never read before its scored run, and it agrees.
+* **Hindsight labels.** None. Null worlds are null by construction (phi = 0).
+* **Small N per cell.** 1,706 and 1,592 judge-reaching cells, above the declared 1,000. The red leg breached
+  at p = 6.3e-6.
+* **Uncounted trials, all listed:**
+  * one launch that read no world;
+  * two `--quick` smoke tests, seed 99 at 1 and at 8 workers (identical output);
+  * one `--quick` smoke test on 20261207 (above);
+  * the three scored runs.
+  * No criterion was chosen or changed after any of them.
+* **Cost differences.** None between the arms: both pay CL-697's cost of 0.001 on the same worlds.
+* **A settled ruling it re-opens.** None. CL-697's *"as one look"* stands: the fold reuses its parent's trial
+  id with a `#fold<k>` seed suffix and opens no trial. No figure in a decision path moves.
+* **An existing module it duplicates.** None. The gate imports the first gate's world, selectors, plant and
+  door unchanged, and adds only the C4 count and the worker pool.
+* **Scope, stated as a limit.**
+  * The worlds are iid Student-t, so this shows O1 does not leak THROUGH ITS SELECTOR CODE, with purge and
+    embargo as built.
+  * It does not test leakage through serial dependence longer than the purge in a real series. That is
+    `max_hold_bars`' question, and CL-697's gate's.
+  * O3's role as the no-leak reference rests on the a-priori argument of section 6.
+
+**Agreement:**
+* **Agree:** the ledger (CL-697's refit list, *"as one look"*), the A source (Varma & Simon, the same steps in
+  each loop), the store measurement (section 1's M2) and now a simulation able to see a leak of the planted
+  size all point to O1, and O1 does not leak.
+* **Disagree, still open:** the power reading. Section 5's C2 found O1 passing a quarter to a third fewer edge
+  cells than O2, not significant at 1%. This check did not re-measure it, and it goes to Hussain with its size
+  as section 5 committed.
+
+**Recommendation, unchanged: O1**, built PROVISIONAL at 7b1b7ae4. Owed item (1) of section 5 is DONE. Owed
+item (2) is the power finding, put to Hussain with the ask. Owed item (3), the re-score of CL-697's gate with
+the coin gone from both sites, is this gate's C1 and C4 on the shipped calibrated path. R-CL22-1 is ready to
+be asked again.
+
+**Simulation leg:** scripts/mc_cl22_fold_leak.py
