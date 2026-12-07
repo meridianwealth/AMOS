@@ -67,3 +67,39 @@ proposed here and would be its own ruling.
 - The probe measures CPU while the gates are I/O-bound, so the two diverge. Mitigation: the probe carries both a CPU
   part and a file part.
 - Nobody reads it. Mitigation: `HC.gates.budget_breach` names the index beside each breach.
+
+## 2. Step 2 — graded sources: a fixed probe, duet runs, and load context (session A9, 2026-12-07)
+
+**Four-step: step 2 of 4**
+
+Gathered by a research-leg agent this session. The depth read is stated per row: PRIMARY means full text, ABSTRACT
+means abstract only, SECONDARY means search summaries.
+
+| # | Source | Depth | Finding | Scope | Grade |
+|---|---|---|---|---|---|
+| 1 | Mytkowicz, Diwan, Hauswirth, Sweeney, ASPLOS 2009 | ABSTRACT | "measurement bias is significant and commonplace"; remedies: causal analysis, setup randomisation | SPEC CPU2006 C, gcc/icc, Pentium 4/Core 2; not concurrent load | A |
+| 2 | Georges, Buytaert, Eeckhout, OOPSLA 2007 | ABSTRACT | prevalent methods "can even lead to incorrect conclusions" without statistical rigour | Java runtimes; no probes, no load | A |
+| 3 | Kalibera & Jones, ISMM 2013 | ABSTRACT | repetition where uncertainty arises; report an effect-size confidence interval | DaCapo, SPEC CPU, three platforms; not shared-machine load | A |
+| 4 | Bulej, Horký, Tůma et al., "Duet Benchmarking", ICPE 2020 | PRIMARY | pair runs at the same time, ratio by geometric mean: accuracy 5.0x better (DaCapo), 37.4x (SPEC 2017); fails "when comparing workloads with very different bottleneck resources" | AWS, Travis, GitLab CI, Proxmox; not Windows, not Python | A (replication by the same group) |
+| 5 | Laaber, Scheuner, Leitner, EMSE 2019 | SECONDARY | cloud variability differs by benchmark and instance; rank tests detect smaller slowdowns | Java/Go micro on four clouds; figures second-hand | A (figures unread) |
+| 6 | Ingo & Daly, MongoDB blog, "Reducing Variability in Performance Tests on EC2" | PRIMARY | non-product "canary" benchmarks run beside every task decide whether a regression is real, not to normalise; a canary caught the 30% Spectre/Meltdown drop | EC2 clusters | B (MongoDB sells a database) |
+| 7 | Vuetify PR #749 | PRIMARY | **against normalising:** "Dividing by the scale roughly tripled the disagreement between measurements of identical code"; 87 to 99.9% of noise is per-benchmark, "no global scalar can touch"; replaced by a fixed host, median of 3, and a recorded environment fingerprint | 433 JS benches, one host | B (Vuetify sells a UI framework) |
+| 8 | rustls ci-bench README | PRIMARY | instruction counts are low-noise but blind to cache and I/O | Rust on bare metal | C |
+| 9 | recording load context per run and conditioning on it | none found | Sources 6 and 7 record the environment; neither tests whether it explains the variance | | E |
+
+**What the sources settle, and what they do not.**
+- **Decide on A:** environment bias is real and common (1-3, 5). A same-time pair cancels shared noise, but only
+  when the two stress the same resource (4).
+  - Our measured case is exactly that failure mode: A7 found cl404 I/O-bound (14 workers cost 1.4x per world, file
+    I/O). A CPU-only probe would track the wrong resource.
+- **Let B shape:**
+  - A probe works as a VOTE on whether a slowdown is the machine (6), not as a divisor (7). Dividing tripled the
+    error on identical code.
+  - The environment is recorded, not corrected for (6, 7).
+- **Never lean on C:** source 8 is noted only for its blind spot.
+- **E, owed a pre-registration:** whether recorded load (slots held, concurrent closes, the promotion running)
+  explains a gate's slowdown on our machine. No source measured it.
+
+**Arguing the other way (source 7):** a single scalar normalisation is the design most likely to mislead. It is the
+design CL-1087's own wording ("per unit of work") invites, so it is NOT the build. That fits step 1's
+classification: normalising a budget would be a new number in a decision path anyway.
