@@ -120770,3 +120770,39 @@ RULINGS: none new. R-CL989-1's trial-2 window was ruled in addendum 1609 item 9 
 FILES. Lift ff934499: `adaptive_apex/governance/coordinator_figure_check.py`, `adaptive_apex/governance/experiment_exits.py`. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1642 — Hussain's fourth ruling run of 2026-12-04/05 in amos-assistant's session: six provisionals ruled (R-CL1073-1, R-CL1073-2, R-CL77-1, R-CL1072-1, R-CL1065-2, and R-CL1089-1's gate repair), A2's two F35 builds admitted past CL-1083's false positive, the batched close's shadow approved, three research or sweep rows opened (CL-1080, CL-1092) and F20 re-handed, and a release ordered (session amos-assistant; 2026-12-07)
+
+Presented one by one in amos-assistant's session on 2026-12-04 and 2026-12-05; his answers are quoted verbatim. Each research note named carries the full text. Written on 2026-12-07 after a system restart; the answers were held in the session's scratch file in between.
+
+**1. R-CL1073-1 (F104 / CL-1073; A6, `research/R-CL1073-g4-refusal-silent.md`, READY).** T4: one P1 per refused-backup episode, keyed on the state and the refusal's identity. Hussain, *"yes"*.
+
+**2. R-CL1073-2 (F104 / CL-1073).** G-B: the backup's G4 scan skips an assignment hit whose value exactly matches a registered cluster key in the pushed head; it adds to CL-727's ruled option 1 and keeps option 3 rejected. Hussain, *"yes"*.
+
+**3. R-CL77-1 (F08 / CL-77; A8, `research/R-CL77-1-phase-end-bhy-reach-four-steps.md`, READY).** O2c: the phase-end p continues each look's seeded stream to a cap at 1.5x the forecast m and is topped up at phase end; the 999-draw p and its 5% verdict are unchanged; opt-in until the wiring act. Presented with the caveat that Besag & Clifford was read only as an abstract; the re-fetch of its two arXiv sources read SUMMARY-ONLY (e2f56a64). Hussain, *"yes"*.
+
+**4. R-CL1072-1 (F58 / CL-1072; A4, `research/R-CL1072-evidence-export.md`, READY, sources re-fetched VERIFIED at e2f56a64).** The evidence export runs nightly when the branch tip moved and on demand; the newest 7 tool-marked exports are kept; `CHANGED.txt` gives each area's last-changed date. Hussain, *"yes"*.
+
+**5. R-CL1065-2 (F217 / CL-1065; A10, `research/R-CL1065-2-readback-audit-four-steps.md`, READY).** R-1, the census of the 56 creation-path readers of a held-out answer, and R-2, the instruments behind each arm's finds. He asked whether it had been through the four steps; answered yes, with its outside sources read only through summaries. Hussain, *"yes"*.
+
+**6. The toll multiple (A12's finding under addendum 1635: admitted swing cells earn about 0.96x cost held out).** Asked whether a builder should take the toll gate's multiple through the four steps. Hussain, *"tyes"*. Logged CL-1080 into F10 (A13), research only; the multiple stays his to set.
+
+**7. The batched close (F257 / CL-946; A9, `research/R-CL946-close-queue-backlog.md`).** His own design, asked as "one close with queuing each cluster one by one", with *"give it to A9 and also see how we can run it so we're able to check exactly which cluster is failing"*. Presented as R-CL946-5's shadow build; Hussain, *"yes"*. Built in shadow (28dcb78f) and wired into the nightly (867cf91e); it closes nothing. The rulings it would change (937, 990, 1110, 773 / CL-572) come to him with the trial's result.
+
+**8. The red-gate sweep.** On 2026-12-04, 96 of 614 promotion gates failed (53 RED, 43 TIMEOUT) and 101 failing nodes had no fault id. Asked whether to hand a sweep to a free builder. Hussain, *"yes"*. Logged CL-1092 into F118 (A7); A7 has since given all 101 an owner or cure (CL-1093 to CL-1100).
+
+**9. F20 (CL-1088, fix_blast cannot isolate one commit) moved from A8 to A10.** Hussain, *"yes"* (batch B-2026-12-05a).
+
+**10. The release.** Hussain, *"lts adopt a nw release"*. Live-ready has never existed and every promotion since 2026-11-26 failed, so the build is `--unpromoted` and the adopt will be `--interim`. Two builds were cut off by session restarts mid-inventory (r20261205-19a84b9, r20261205-667fad2); a third was started detached on 2026-12-07 from HEAD 0ba5bb7e. His word naming the release id is asked after the build; no adopt is made on this addendum.
+
+**11. A2's two F35 builds.** R-CL995-1 (A'') and R-CL1007-1 (D') were refused by `provisional_build.kept_kinds`, which read the word "compliance" in CL-876's row (CL-1083). Hussain, *"ys"*: build both PROVISIONAL with `--no-ruling-check`, CL-1083 stated as the reason. A2's own permission check refused the override, and Hussain ran the claim at A2's terminal (*"don"*). Two corrections were given to him the same turn: the override skips only the rulings-queue check, not file claims; and addendum 1508 does record the same false positive on CL-918 and his "yes" at A1's terminal (ledger line 115783 onward), which the figure check had misread from 1508's heading.
+
+**12. R-CL1089-1 (F203 / CL-1089; A2, `research/R-CL1089-1-gate-repoint-cl1047.md`, READY).** The §46.3 repair: re-point mc_cl406's RATIFIED_DELTA to the 53 verified CL-1047 row tokens and 61 addenda, and bind mc_cl413's S7 to S6's sitting delta. Hussain, *"yes"*.
+
+RULINGS: CL-1073 RULED by Hussain, *"yes"* (R-CL1073-1 T4) and *"yes"* (R-CL1073-2 G-B). CL-77 RULED in part by Hussain, *"yes"* (R-CL77-1 O2c, opt-in until the wiring act). CL-1072 RULED by Hussain, *"yes"* (R-CL1072-1). CL-1065 RULED in part by Hussain, *"yes"* (R-CL1065-2); R-d stays his. CL-1089 RULED by Hussain, *"yes"* (R-CL1089-1). CL-946 shadow build approved by Hussain, *"yes"* (R-CL946-5, shadow only).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS:
+- each RULED row's register cell is written from a one-row dated note per row, because several rows share this RULINGS line `LIMIT — written by amos-assistant through record_ruling after this landing`
+- the release adopt waits on the build and on his word naming the release id `LIMIT — his act, asked after the build`
