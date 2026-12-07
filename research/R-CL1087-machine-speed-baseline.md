@@ -144,3 +144,39 @@ records the machine nightly so a later break can be dated. A check would need on
 - An existing module it duplicates: none (step 1's inventory). It reads `gate_budgets`' readings and adds a line.
 - What would overturn it: the probe disagrees with A7's by-hand re-times (option c). In the step 4 trial, the probe's
   ratio is read against the next by-hand duet re-time any session makes.
+
+## 4. Step 4 — pre-registration, committed alone before any code (session A9, 2026-12-07)
+
+**What is built** is section 3's (b)+(d), nothing more: `adaptive_apex/health/machine_probe.py`, the nightly's one
+probe line, `data/health/machine_probe.jsonl`, and one vote line in `HC.gates.budget_breach`. It changes no verdict,
+budget or alarm.
+
+**Simulation leg:** scripts/mc_cl1087_machine_probe.py
+- It runs the vote's pure functions on synthetic nights: probe parts against a baseline, and breach overruns.
+- Plants (each must read RED on a naive reader that calls every breach the gate's own growth):
+  - **P1 machine slowed:** CPU and FILE both 2x, a breach overrun 2x. The vote reads MACHINE.
+  - **P2 I/O only:** FILE 2x, CPU 1x, breach 2x. The vote reads MACHINE through FILE, never cleared by CPU.
+  - **P3 the gate grew:** probe 1.0x on both, breach 2x. The vote reads GATE.
+  - **P4 baseline forming:** 6 readings. The vote reads "baseline forming", never a vote.
+- **Twin:** probe 1.0x and no breach. No vote is printed for any gate.
+- Seeds 1087 and 20261207 (fixed), and the run day (fresh). Each draws the factors around the plant's value
+  (jitter ±5%).
+- VOID if a plant reads wrong or the twin votes. A repair goes under a new pre-registration, never in place.
+
+**The trial (read after landing, on the live record).**
+- **Floor:** 14 nights after the build lands.
+- **H1, it runs:** at least 12 of the 14 nights carry a probe line. (A priori: two missed nights allow for a reboot
+  or a failed nightly, the record's own rate.)
+- **H2, it agrees with a duet:** every by-hand duet re-time any session makes in the window (A7's method, option c) is
+  read against the vote for that gate and night. At least 2 of every 3 must agree. With fewer than 3 duets, H2 is
+  VOID by count and stated so.
+- **Materiality:** if breaches continue while both probe ratios stay within ±10% of baseline all 14 nights, the
+  machine is not the cause, and that is the finding (R3).
+- **Harm stop:** if the probe line ever delays the nightly by more than 5 minutes, or holds a gate slot, it is
+  removed.
+
+**Agreement:** the code leg (`gate_budgets` reads breaches against fixed budgets), the record leg (byte-identical
+units about 2.4 to 2.75x slower across weeks, N = 5 to 6) and the research leg (a canary votes, it does not divide)
+agree that a fixed reference is missing. They disagree on what it can show: the research leg says a single scalar
+cannot separate per-gate noise (source 7), and that a probe on the wrong resource misleads (source 4). Hence two
+parts and a vote, never a divisor.
