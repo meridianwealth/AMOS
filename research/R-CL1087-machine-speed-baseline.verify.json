@@ -8,8 +8,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "data/governance/test_durations.jsonl",
-   "why": "Line 9123: seven named files, 93 tests, 0 failed.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Seven named files: 93 tests, zero failed.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "0f512f53e8252a36",
@@ -17,8 +17,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Returns BASELINE FORMING until seven readings exist.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Under seven readings: no ratios, BASELINE FORMING.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "1784a90813806065",
@@ -27,16 +27,16 @@
    "said": "UNVERIFIABLE",
    "file": "git:07218d63",
    "why": "Start confirmed; 14 nights, H1, H2, materiality not found.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "18403fc5bf57996b",
    "claim": "Option: (c) duet re-time; What it is: the breaching gate's old commit run beside its new one; Breaks on: the right answer per gate (source 4) but costs two full gate runs per breach on the shared slots: the harm CL-946's shadow just met; Ca",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/machine_probe.py",
-   "why": "No primary source for duet costs or CL-946 harm.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1087-machine-speed-baseline.md",
+   "why": "Duet reasoning and by-hand retention found only in note.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "1c33b81cb9060a78",
@@ -44,8 +44,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "sha256 loop over generated 1 MiB block.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "sha256 loop only, over fixed generated 1 MiB block.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "27efd69e290f2c9a",
@@ -53,17 +53,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Marked PROVISIONAL; two parts, votes, never divides budgets.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "why": "Marked PROVISIONAL; two parts, votes, divides no budget.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "2f19d73fe3bc495c",
    "claim": "Section 3 said the CPU part is ~~\"a fixed hash and arithmetic loop\"~~.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Concerns note's earlier wording; no independent source read.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "file": "git:82ef427e",
+   "why": "Commit mentions strike but does not quote old wording.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "4e48dadc60fa891a",
@@ -71,8 +71,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "git:8cf4ac99",
-   "why": "Reflog shows STEP 3 commit between steps 2 and 4.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Reflog shows R-CL1087 STEP 3 commit, before step 4.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "520e0e390797a957",
@@ -80,8 +80,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "git:fc355cc1",
-   "why": "Commit states smoke-run on unscored seed 1 only.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "why": "Commit message: smoke-run on unscored seed 1 only.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "545bdb54d55fac53",
@@ -89,8 +89,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "BASELINE_N is 7; vote returns BASELINE FORMING before then.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "why": "BASELINE_N is 7; vote returns BASELINE FORMING until then.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "59990e781aeb8a6c",
@@ -98,26 +98,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Only sha256 updates over 1 MiB, CPU_ROUNDS times.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "why": "run() loops sha256 over 1 MiB, CPU_ROUNDS times only.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "6f971347b78ae5eb",
    "claim": "The load read 4 gate slots HELD, 2 closes RUNNING, promotion running.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/machine_probe.py",
-   "why": "No stored record of that load reading found.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1087-machine-speed-baseline.md",
+   "why": "Hand load reading unstored; slot cap 4 permits it.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "735d051def752b19",
    "claim": "Uncounted trials: CL-1087's first design.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "No ledger entry; trial count not recorded anywhere found.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1087-machine-speed-baseline.md",
+   "why": "Trial-count statement has no primary record I found.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "79c62f59b9c9dd54",
@@ -125,8 +125,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Locked append of times, run_on and load.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Locked append of times, run_on and three load fields.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "7b5a6502d4034173",
@@ -134,26 +134,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1087_machine_probe.py",
-   "why": "Fixed seed 20261207 equals the run day's fresh seed.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "why": "Fixed seed 20261207 equals run-day seed on 2026-12-07.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "84abedfb111d1ffb",
    "claim": "RED on HEAD (module absent); on the build 8 passed.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:ab20a3b3",
-   "why": "Commit states RED on HEAD; store shows 8 passing.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "file": "data/governance/test_durations.jsonl",
+   "why": "Eight ran, zero failed; module new in build commit.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "8feca36fd40c39b2",
    "claim": "Dated correction, 2026-12-07 (session A9), found by tools/verify_claims.py reading section 3 against the build (two claims WRONG):",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "tools/verify_claims.py",
-   "why": "No readable record of that run or its verdicts.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:82ef427e",
+   "why": "Commit records dated correction of two WRONG claims.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "92b5bff6c4971d93",
@@ -161,8 +161,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "git:fc355cc1",
-   "why": "Gate script committed alone, directly after the build.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Reflog commit says gate committed alone; script exists.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "957be7ea406bc360",
@@ -170,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "CPU_ROUNDS 4000; comment records 0.18 s at 400.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "CPU_ROUNDS 4000; comment records 400 read 0.18 s.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "969bdc0485cfb85a",
@@ -179,17 +179,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "run() does fixed CPU part and FILE part.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "run() times a fixed CPU part and FILE part.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "9ad34edbd13b6a4b",
    "claim": "Built as section 4 says, nothing more (ab20a3b3):",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "git:ab20a3b3",
-   "why": "Section 4 not read, so 'nothing more' unchecked.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Build commit and code match the described two-part probe.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "9ad91659bd6171f5",
@@ -197,8 +197,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "git:ab20a3b3",
-   "why": "Commit message only: live lane 4 collected, 4 passed.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Commit message only; no live-lane run record found.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "9beb646fe61b3534",
@@ -207,7 +207,7 @@
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
    "why": "Write, fsync, read, delete in system temp folder.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "aa2c98237ca67959",
@@ -215,8 +215,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "tests/test_cl1087_machine_probe.py",
-   "why": "Eight test functions; duration store also records eight.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "File defines eight test functions.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "adb9a65dee078840",
@@ -224,17 +224,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "data/governance/test_durations.jsonl",
-   "why": "Line 9130: 40 files, 440 tests, 0 failed.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "40 files, 440 tests, zero failed.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "af20ef12afc2d0e3",
    "claim": "RECOMMENDATION: (b) + (d), PROVISIONAL R-CL1087-1.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Docstring names option (b)+(d), PROVISIONAL R-CL1087-1.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "file": "git:ab20a3b3",
+   "why": "Build commit carries R-CL1087-1 PROVISIONAL, options (b)+(d).",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "b79babc7a71a5dd6",
@@ -242,35 +242,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "BASELINE_N 7, median per part of first readings.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "BASELINE_N 7, per-part median of first readings.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "c00a7c10eb430f5b",
    "claim": "Option: (a) normalise budgets by a probe; What it is: budget x (probe now / probe baseline); Breaks on: source 7: tripled the error on identical code; source 4: a probe on the wrong resource; a new number in a decision path (step 1); Carrie",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Drop confirmed; cited source findings only restated by author.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1087-machine-speed-baseline.md",
+   "why": "Source breaks rest on note; code only echoes them.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "c2457a0d6b2625cc",
    "claim": "One reading by hand, on 2026-12-07 under load: CPU 0.18 s at 400 rounds, FILE 2.13 s.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/machine_probe.py",
-   "why": "No stored reading; FILE 2.13 s figure unrecorded.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1087-machine-speed-baseline.md",
+   "why": "No stored reading; FILE 2.13 s only in note.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "c44d65f925aebd6d",
    "claim": "The twin prints no vote (CPU 0.99 to 1.01x, FILE 1.03x).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "scripts/mc_cl1087_machine_probe.py",
-   "why": "No record of twin ratios found; could not run gate.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "file": "git:07218d63",
+   "why": "No-vote stated; ratio figures found in no primary source.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "cbd3c97c4135717e",
@@ -278,8 +278,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "git:07218d63",
-   "why": "Commit reports GREEN on both seeds; gate not re-run.",
-   "run": "1ef3282b-1e9d-4094-b957-3b32dae1fc72"
+   "why": "Commit message records GREEN on both seeds; no record file.",
+   "run": "b2d8f884-70f3-41d2-8375-cfd72506e03a"
   },
   {
    "key": "de0e6c93738841fb",
@@ -287,17 +287,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "git:2590bb04",
-   "why": "Step 4 pre-registration commit precedes build and results.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Reflog shows STEP 4 pre-registration commit at that sha.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "e4b1bcd196fcae8d",
    "claim": "What would overturn it: the probe disagrees with A7's by-hand re-times (option c).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Forward-looking criterion; no primary source states it.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1087-machine-speed-baseline.md",
+   "why": "Overturn condition is stated only in the note.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "ea01edc79add917c",
@@ -305,8 +305,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/machine_probe.py",
-   "why": "Load recorded with each reading; source 9 remark unchecked.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Load recorded per reading; source 9 citation not checked.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   },
   {
    "key": "fd776439929c2a86",
@@ -314,8 +314,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/run_health_checker.py",
-   "why": "Probe runs at 6zi; breach receipt prints the vote.",
-   "run": "70c63055-8523-4e6c-8e68-5083ee9edf2b"
+   "why": "Probe runs at 6zi; breach receipt prints vote.",
+   "run": "6d5bde60-6591-45d1-8c31-1b5826660eb6"
   }
  ],
  "runs": [
@@ -367,6 +367,60 @@
   {
    "session_id": "1ef3282b-1e9d-4094-b957-3b32dae1fc72",
    "cost_usd": 0.334838,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "a1864b34-0c32-4cb1-a354-874d86968eb6",
+   "cost_usd": 0.5032455,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "3a8befe5-5d52-4b92-a52a-6c843b02a634",
+   "cost_usd": 0.3430719,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "821cd900-83ad-49b8-915f-5b68c4017934",
+   "cost_usd": 0.40707590000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "661b57c2-152f-4b8c-8a64-198288d9f385",
+   "cost_usd": 0.28656919999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "6d5bde60-6591-45d1-8c31-1b5826660eb6",
+   "cost_usd": 0.5080457,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "b2d8f884-70f3-41d2-8375-cfd72506e03a",
+   "cost_usd": 0.17205160000000003,
    "model_ids": [
     "claude-sonnet-5-5"
    ],

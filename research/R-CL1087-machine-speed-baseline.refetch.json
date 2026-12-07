@@ -1,0 +1,100 @@
+{
+ "version": 1,
+ "note": "research/R-CL1087-machine-speed-baseline.md",
+ "rows": [
+  {
+   "key": "165cc719cd16959c",
+   "url": "https://evaluate.inf.usi.ch/node/364",
+   "verdict": "VERIFIED",
+   "why": "Repetition, effect-size interval, benchmarks and platforms fragments match.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  },
+  {
+   "key": "3e7d35548c69f1a4",
+   "url": "https://evaluate.inf.usi.ch/node/2",
+   "verdict": "VERIFIED",
+   "why": "Quoted phrase present; abstract ties it to statistical rigour.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  },
+  {
+   "key": "5118546f253bf839",
+   "url": "https://research.chalmers.se/en/publication/?id=511491",
+   "verdict": "VERIFIED",
+   "why": "Abstract fragments support variability and rank-test claims.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  },
+  {
+   "key": "621c9c273713e7c2",
+   "url": "https://mongodb.com/blog/post/reducing-variability-performance-tests-ec2-setup-key-results",
+   "verdict": "VERIFIED",
+   "why": "Canary rerun, data cleaning and 30% drop fragments match.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  },
+  {
+   "key": "8d461f62ef3b9021",
+   "url": "https://github.com/rustls/rustls/blob/main/ci-bench/README.md",
+   "verdict": "VERIFIED",
+   "why": "Low noise; cache misses and mispredictions not counted.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  },
+  {
+   "key": "a4e133e0fda95391",
+   "url": "https://github.com/vuetifyjs/0/pull/749",
+   "verdict": "VERIFIED",
+   "why": "Both quotes, 433 benches and fingerprint returned exactly.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  },
+  {
+   "key": "a5b7b67caacdf49a",
+   "url": "https://sape.inf.usi.ch/publications/asplos09.html",
+   "verdict": "VERIFIED",
+   "why": "Quote and both remedies returned exactly from abstract page.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  },
+  {
+   "key": "f9ab223f0b191f6a",
+   "url": "https://arxiv.org/abs/2001.05811",
+   "verdict": "VERIFIED",
+   "why": "Corrected figures and bottleneck qualifier match paper's text.",
+   "run": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fafc65d2-594e-4cab-9585-435e8359d591",
+   "cost_usd": 0.2459375,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "1f4a1955-4a0c-410e-b6fd-68bfd2a1c357",
+   "cost_usd": 0.23356079999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "5dd657e6-3bde-4018-a99c-f8bdf83517d2",
+   "cost_usd": 0.22282780000000005,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "b55cb797-3dfc-4a8b-a91a-064e6924dd4a",
+   "cost_usd": 0.2028894,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
