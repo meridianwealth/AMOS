@@ -2450,6 +2450,46 @@ take the last free slot from a close. A night too big for one window still finis
 - What would overturn it: a close's slot wait rising while the batch runs (section 39's E). The new
   pre-registration's harm stop reads it.
 
+## 41. Step 4 (cycle 7) — pre-registration of the windowed batch (committed alone, before any build or gate code) (session A9, F257, 2026-12-07)
+
+**Four-step: step 4 of 4 (cycle 7), the pre-registration.** It replaces section 35's WHEN, and nothing of its WHAT:
+the batch's attribution (steps 1 to 8 of section 35) is unchanged. H1 is as repaired in section 37.
+
+**What is built, and no more:**
+- the nightly's batch launch is REMOVED;
+- `tools/batch_close.py --window` and the window guard (pure, in `batch_close.py`): stop on a running attempt or at
+  02:30Z, wait while more than 2 of 4 slots are HELD, append each finding, pause and resume;
+- one launch line in the health watcher: no attempt running, a night owed or part-done, no batch alive, before the
+  deadline;
+- `HARM_STOP` cleared in the same commit, citing this section.
+
+**Simulation leg:** scripts/mc_cl946_window_batch.py
+- It runs the window guard and the resume reader on synthetic nights. Each night has a list of new failures, probe
+  times, attempt start and end times, and a slot-held trace.
+- Plants (each must read RED on the as-built cycle 6 reader, which never stops):
+  - **P1 an attempt starts mid-batch:** the batch stops before its next probe and the night reads PAUSED. No probe
+    starts while the attempt runs.
+  - **P2 the deadline passes:** it stops at the first probe after 02:30Z, with no probe started after it.
+  - **P3 slots busy:** 3 of 4 held for a stretch. No probe starts in that stretch; it resumes when one is freed.
+  - **P4 resume:** a paused night relaunched skips every gate already found. No gate is probed twice.
+  - **P5 a night larger than a window** finishes across two or three windows, with every new failure read once.
+- **Twin:** a free window with no attempt and the slots idle. The night finishes in one window with the same findings
+  as an unguarded run.
+- Seeds 946 and 20261207 (fixed), and a run day that is NOT a fixed seed (fresh). The two collapses on 12-04 and 12-07
+  are why the fresh day must differ.
+- VOID if a plant reads wrong or the twin differs. A repair goes under a new pre-registration, never in place.
+
+**The trial.** It replaces section 35's harm stop. Its floor, H1 (as repaired), H2 and H3 are unchanged.
+- **Floor:** 10 nights whose batch ran wholly under these rules, and at least 10 bisected REDs.
+- **HARM STOP:**
+  - any probe recorded as started while an attempt ran, read from `batch_close_runs` against `promotion_attempt`
+    and its log; or
+  - the closes' summed slot waits on batch days above 1.25x their median over the 7 days before the build.
+
+  Either one stops the batch again.
+- **H3 is read per window:** solo and bisection gate-hours at most 10% of the same nights' promotion gate-hours, as
+  section 35 has it.
+
 ## Sources
 
 | Grade | Source | Used for |
