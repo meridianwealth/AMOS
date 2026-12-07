@@ -8,9 +8,9 @@
 
 ~~Four-step: step 2 of 4~~ (the note has since reached step 3)
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (the note has since reached step 4: pre-registration 37f2ab4f, gate de3b9dd7, results section 5)
 
-(Kept as declared until the step-4 results land: R-24 (c) admits the note on this line while its gate does not yet exist, which the pre-registration-before-gate order requires.)
+(That line was kept, as declared, until the results landed: R-24 (c) admits the note on it while its gate does not yet exist.)
 
 ## 0. Frame
 
@@ -200,3 +200,33 @@ Fixed seeds **1080** and **20261207**; one fresh seed **20261208** reported, not
 - **Read once,** by a script committed before the read, after N such rows exist. At step 1's rate (108 usable ADMISSIBLE windows over 2026-11-18 to 2026-12-04, about 6 a day, derived from data) N = 60 takes about 10 days.
 - **What each outcome means:** SUPPORTED: the recommendation goes to Hussain as 2.0 (or 3.0 under 4.1's rule) with the read's figures; it is his number (the row's ruling cell). Not supported: the default, keep 1.0, with the read's figures; the measured shrink stays on record for him.
 - **Predictions** (3.4, unchanged): T1 about 0.7; kept median above 1x about 0.6.
+
+## 5. Step 4: results, against the pre-registration 37f2ab4f
+
+**Gate.** `scripts/mc_r_cl1080_toll_multiple.py`, committed alone at de3b9dd7 after the pre-registration and run after that commit: 1,000 worlds a cell, fixed seeds 1080 and 20261207, fresh seed 20261208 reported. Before the scored run, a 2-world execute-only smoke run (output discarded) checked only that it runs; nothing was scored before de3b9dd7. Record: `research/cl1080_runs/mc_r_cl1080_run.json` and `.txt`.
+
+### 5.1 The criteria
+
+Rejection rates (T1, T2) at N = 30 / 45 / 60 / 90 / 120:
+
+| World | seed 1080 | seed 20261207 | fresh 20261208 | Criterion |
+|---|---|---|---|---|
+| W0 T1 | 0.014 / 0.019 / 0.019 / 0.013 / 0.008 | 0.018 / 0.016 / 0.018 / 0.020 / 0.023 | 0.015 / 0.017 / 0.023 / 0.012 / 0.019 | C1 <= 0.07: **PASS** |
+| W0 T2 | 0.005 / 0.008 / 0.005 / 0.007 / 0.003 | 0.001 / 0.003 / 0.008 / 0.005 / 0.005 | 0.006 / 0.007 / 0.005 / 0.008 / 0.004 | C2 <= 0.07: **PASS** |
+| W0b T2 | 0.014 / 0.009 / 0.015 / 0.016 / 0.013 | 0.013 / 0.010 / 0.011 / 0.013 / 0.018 | 0.005 / 0.010 / 0.011 / 0.008 / 0.008 | C3 <= 0.07: **PASS** |
+| W1 T1 | 0.194 / 0.282 / 0.389 / 0.552 / **0.702** | 0.200 / 0.318 / 0.398 / 0.594 / **0.715** | 0.200 / 0.323 / 0.397 / 0.561 / 0.670 | C4 >= 0.80: **FAIL at every N** |
+| W1 T2 | 0.134 / 0.236 / 0.343 / 0.547 / **0.666** | 0.156 / 0.247 / 0.351 / 0.571 / **0.679** | 0.137 / 0.243 / 0.346 / 0.538 / 0.682 | C4 >= 0.80: **FAIL at every N** |
+| W2 T1; SUPPORTED | 0 to 0 at every N; 0 | 0; 0 | 0 to 0.001; 0 | C5 <= 0.07: **PASS** |
+| W3 T3 (no criterion) | 0.219 / 0.319 / 0.443 / 0.640 / 0.786 | 0.224 / 0.339 / 0.465 / 0.614 / 0.785 | 0.207 / 0.333 / 0.427 / 0.622 / 0.782 | reported |
+
+**Verdict, as section 4.3 wrote it:** C1, C2, C3 and C5 hold on both fixed seeds at every N; **C4 holds at no N in the grid, so the confirmatory read is NOT run, and that is the result.** Nothing about the gate, the worlds or the criteria is changed to accommodate it (R3).
+
+### 5.2 What the result means
+
+1. **The tests are honest and the read is too small.** Size is 0.001 to 0.027 against 0.0167 (C1-C3), and the harm world never reads SUPPORTED (C5). But in the recommendation's own world, built from step 1's medians (removed 0.35x, kept 2.25x cost), held-out y per cell is so noisy (scale 2.9 cost units, t3 tails, derived from step 1's spread) that 120 windows detect the separation only about 70% of the time. Step 1's gap is real on the spent windows; a confirmatory read that would see it again needs more windows than the grid allowed.
+2. **By the pre-registration's own rule the default stands: keep 1.0 for now**, with the measured figures on record. The recommendation (3.3, 2.0 provisionally) is NOT confirmed. It is not refuted either; it is untested at a feasible size.
+3. **The next act, not taken here:** a NEW pre-registration, committed alone and disclosed as made after this gate, with a larger N grid (the W1 power curve, derived from this gate, reaches about 0.80 a little beyond 150 windows; at about 6 usable ADMISSIBLE windows a day that is about 4 weeks), or a pooled read that also counts CONTAMINATED windows, which A12's admissibility rule would have to allow. A pre-registration is not edited after its gate reads (R3). Whether to wait 4 weeks for the read, or to set the number now on the spent evidence, is Hussain's call (the row's ruling cell; S10).
+4. **T3 (3.0 over 2.0)** reaches 0.79 power at 120 in its world, so it is no more decidable than T1.
+5. **Predictions (3.4):** not read; the read did not run.
+
+**Agreement:** the three legs agree on the DIRECTION. The code's 1.0 floor is read on the development span; the store (step 1) shows that span overstates held-out capture about 2x for equity and 3x pooled, with marginal admits shrinking most; the research (step 2) measures 26-74% decay and, in theory, the largest proportional shrink on marginal rules. They agree that **crypto is outside any multiple's reach**. They DISAGREE on whether the evidence is enough to set a number: the spent-window figures favour 2.0 (or 3.0), and the simulation shows that a fresh read of the size the replay rate allows within about 3 weeks could not confirm either. **Why they disagree: per-cell held-out capture is noisy and the fresh-window supply is slow**, so evidence that is suggestive in aggregate cannot be confirmed in a few weeks. Resolving it (wait, or set the number now on spent evidence) is Hussain's.
