@@ -38,7 +38,10 @@ def test_plant_the_gate_no_longer_stops_on_stop_z():
     assert STOP_Z * s / math.sqrt(N) <= LIMIT < uniform_half_width(s * s, N)
     r = shortfall_ci_gate(xs, cost_dial_bps=DIAL)
     assert not r.met
-    assert "anytime-valid" in r.reason
+    # ~~assert "anytime-valid" in r.reason~~ (F277 / CL-1086, R-CL1086-1, 2026-12-07: the reason
+    # no longer calls the plug-in width "anytime-valid" (Howard et al. 2021 p. 18); what this
+    # plant protects is that (d) stops on containment's width, which the reason names)
+    assert "containment.uniform_half_width" in r.reason and r.regime == "width"
 
 
 def test_the_stopping_half_width_is_containments_uniform_half_width():

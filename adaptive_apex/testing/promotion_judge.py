@@ -94,6 +94,11 @@ class PrecisionResult:
     half_width: float
     limit: float
     reason: str
+    #: F277 / CL-1086 (R-CL1086-1, K7): which constraint decided (d), recorded and never
+    #: deciding. "floor": the sample's stopping width is inside the limit already at T-R3's
+    #: n = 30, so the floor, not the width, binds; "width": it is not, so the width binds.
+    #: None below the floor. research/R-CL1086-d-gate-calibration.md.
+    regime: Optional[str] = None
 
 
 def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
@@ -125,14 +130,25 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     # `containment.uniform_half_width`, the same interval condition (c)
     # reads. STOP_Z covered the mean at only 0.78-0.94 on skewed shortfalls
     # (research/R-F268-live-order-path-four-steps.md section 6.2).
-    from adaptive_apex.testing.containment import uniform_half_width
+    from adaptive_apex.testing.containment import FLOOR_N, uniform_half_width
     stop_hw = uniform_half_width(var, n)
+    # F277 / CL-1086 (R-CL1086-1, K7; research/R-CL1086-d-gate-calibration.md): the
+    # stop above is unchanged. Two things are recorded beside it, deciding nothing.
+    # (1) The REGIME: on every measured instrument the 30 floor, not the width, decides
+    # (step 1, M5; gate 8ab4ff01, C1), and there the width is idle. (2) The claim the
+    # width carries: it is the normal mixture with the sample variance plugged in, Howard
+    # et al.'s (2021) "Naive SN", which "does not guarantee coverage" on asymmetric,
+    # heavy-tailed data (p. 18). On BTC's spread shape it covered 0.559-0.562 at the
+    # floor (C3). ~~"anytime-valid (containment.uniform_half_width)"~~ overstated that.
+    regime = "floor" if uniform_half_width(var, FLOOR_N) <= limit else "width"
     return PrecisionResult(stop_hw <= limit, n, hw, limit,
                            f"half-width {hw:.3f}bps vs limit "
                            f"{limit:.3f}bps at n={n} (stopping half-width "
-                           f"{stop_hw:.3f}bps, anytime-valid "
-                           f"(containment.uniform_half_width), re-read "
-                           f"every cycle)")
+                           f"{stop_hw:.3f}bps, regime {regime}: the normal-mixture "
+                           f"boundary with the sample variance plugged in "
+                           f"(containment.uniform_half_width), not a coverage "
+                           f"guarantee on skewed fills, R-CL1086-1; re-read "
+                           f"every cycle)", regime=regime)
 
 
 #: THE STOPPING COEFFICIENT (F23, CL-68; self-resolved ruling `R-F23-1`,
