@@ -98,10 +98,10 @@ Read by a research-leg agent on 2026-12-05, full text unless marked. Grades on a
 
 | Grade | Source | What it says (verbatim) | Scope | Used for |
 |---|---|---|---|---|
-| B | Python documentation, built-in exceptions, `MemoryError` (the PSF documents its own language; sells nothing) | "Raised when an operation runs out of memory but the situation may still be rescued ... (C's `malloc()` function), the interpreter may not always be able to completely recover" | CPython; says nothing of WHICH limit failed (system, job, process) | a death on memory is a failed allocation; the exception alone cannot tell machine from leak |
-| B | numpy source, `numpy/_core/_exceptions.py` (the project's own code; sells nothing) | `class _ArrayMemoryError(MemoryError): """ Thrown when an array cannot be allocated"""`, message "Unable to allocate {size_str} for an array with shape..." | numpy | the numpy form is a MemoryError subclass whose last line does NOT say "MemoryError"; a tail match must name both |
-| B | Microsoft Learn, "Introduction to the page file" (Microsoft sells Windows) | "The system commit memory limit is the sum of physical memory and all page files combined." "The system commit charge is the total committed or 'promised' memory of all committed virtual memory in the system. If the system commit charge reaches the system commit limit, the system and processes might not get committed memory." | Windows 10 page; "might not" is not a guarantee | commit is shared by the whole machine: an 8.57 MiB allocation fails when OTHER processes have used the commit, so the dying gate need not be the consumer. That last step is an inference from "all committed virtual memory in the system", not a quote |
-| B | Microsoft Learn, `VirtualAlloc` and "Page State" (same seller) | MEM_COMMIT "Allocates memory charges (from the overall size of memory and the paging files on disk)"; on failure "the return value is NULL" | Win32 | the mechanism of the failure; the counters `\Memory\Committed Bytes` and `\Memory\Commit Limit` exist to be sampled (O4) |
+| B | Python documentation, built-in exceptions, `MemoryError`, https://docs.python.org/3/library/exceptions.html#MemoryError (the PSF documents its own language; sells nothing) | "Raised when an operation runs out of memory but the situation may still be rescued ... (C's `malloc()` function), the interpreter may not always be able to completely recover" | CPython; says nothing of WHICH limit failed (system, job, process) | a death on memory is a failed allocation; the exception alone cannot tell machine from leak |
+| B | numpy source, `numpy/_core/_exceptions.py`, https://github.com/numpy/numpy/blob/main/numpy/_core/_exceptions.py (the project's own code; sells nothing) | `class _ArrayMemoryError(MemoryError): """ Thrown when an array cannot be allocated"""`, message "Unable to allocate {size_str} for an array with shape..." | numpy | the numpy form is a MemoryError subclass whose last line does NOT say "MemoryError"; a tail match must name both |
+| B | Microsoft Learn, "Introduction to the page file", https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file (Microsoft sells Windows) | "The system commit memory limit is the sum of physical memory and all page files combined." "The system commit charge is the total committed or 'promised' memory of all committed virtual memory in the system. If the system commit charge reaches the system commit limit, the system and processes might not get committed memory." | Windows 10 page; "might not" is not a guarantee | commit is shared by the whole machine: an 8.57 MiB allocation fails when OTHER processes have used the commit, so the dying gate need not be the consumer. That last step is an inference from "all committed virtual memory in the system", not a quote |
+| B | Microsoft Learn, `VirtualAlloc`, https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc, and "Page State", https://learn.microsoft.com/en-us/windows/win32/memory/page-state (same seller) | MEM_COMMIT "Allocates memory charges (from the overall size of memory and the paging files on disk)"; on failure "the return value is NULL" | Win32 | the mechanism of the failure; the counters `\Memory\Committed Bytes` and `\Memory\Commit Limit` exist to be sampled (O4) |
 | B (argues the other way) | Haben et al., "The Importance of Discerning Flaky from Fault-triggering Test Failures: A Case Study on the Chromium CI", arXiv:2302.10594 (preprint, not replicated; authors sell nothing) | "1/3 of all fault-triggering failures are due to tests that have exhibited flakiness behaviour"; "no amount of reruns can guarantee that a test is not flaky" | Chromium CI, 10,000 builds, 1.8 M failures, 2022; does not separate memory exhaustion from other causes | **why a rerun must not simply clear a red**: tests that flake also find real faults, so a pass on rerun is evidence, not proof. O3's rerun reads its own verdict, and a second death on memory is never read GREEN |
 | B | Alshammari, Ammann, Hilton, Bell, "230,439 Test Failures Later", arXiv:2401.15788 (preprint) | rerunning "is not guaranteed to detect all flaky failures, since a flaky test may also persistently fail" | Java projects | a failure that reproduces alone is not proof of a code defect either, which is why O3's second memory death reads ERROR, not RED |
 
@@ -112,8 +112,8 @@ No A source exists for this question. No source read separates resource exhausti
 - Luo et al., FSE 2014; Lam et al., ISSRE 2020; Parry et al., TOSEM 2021: PDFs unreadable in this run.
 - Russinovich, "Pushing the Limits of Windows: Virtual Memory": the fetch returned empty.
 - Google, "Flaky Tests at Google" (2016): only comments were returned.
-- Rahman and Rigby, ESEC/FSE 2018 (Firefox crashes after flaky failures were ignored): abstract and second-hand figures only.
-- Gruber and Fraser, ICST 2022: abstract only.
+- Rahman and Rigby, ESEC/FSE 2018 (Firefox crashes after flaky failures were ignored): abstract and second-hand figures only. NOT USED.
+- Gruber and Fraser, ICST 2022: abstract only. NOT USED.
 - The figures Alshammari et al. quote from Lam and Bell (half of flaky tests persist in isolation; Maven's rerun confirmed 23%): second-hand.
 
 ### What step 2 changes in step 1
@@ -287,6 +287,8 @@ tails). One release run is one night. **R = 2** (section 6).
 
 **Seeds:** fixed 1099 and 20261205; fresh, the ordinal of `--run-on`. Section 4's criteria and section 5's
 verdict for O3' are not changed. The gate keeps its O3' arm as registered.
+
+*Dated line, 2026-12-07 (session A7):* the gate this pre-registration names is `scripts/mc_r_cl1099_1_memory_rerun.py`, run with `--policy o3b`; restated by path because the heading says only "the same gate file". No content changes.
 
 ## 8. Step 4 — results against pre-registration 2 (6568833a; gate arm cb2348b8)
 
