@@ -267,3 +267,23 @@ leak bound to O3' before a new pre-registration.
 **O3b with R = 2**, over O3''. It bounds the leak's cost without a store migration. Its price is that a
 machine death beyond two in one run goes unexperimented, which the record has never reached. A new
 pre-registration (section 7) splits C4, and adds a plant for the cap.
+
+## 7. Pre-registration 2, for O3b (fixed before the gate's O3b arm is written; the same gate file, a new `--policy o3b`)
+
+**Worlds:** exactly section 4's (600 gates, 60 nights, p_m 0.0021, 1% leaking, 2% real RED, both memory
+tails). One release run is one night. **R = 2** (section 6).
+
+**Criteria** (every one on every fixed and fresh seed):
+- **C1:** under O3b, no machine-only death reads RED (a death past the cap reads ERROR; a twice-drawn
+  death reads ERROR).
+- **C2:** no leaking gate's night reads GREEN.
+- **C3:** every real RED reads RED.
+- **C4a:** extra runs from machine deaths are at most 1 per 200 gate runs.
+- **C4b:** extra runs are at most R = 2 in every night, leaks included.
+- **C5:** O1 reads machine-only deaths RED in every world.
+
+**Plants** (each must turn the gate RED): P1, P2 and P3 as in section 4, applied to O3b. Plus:
+- **P4:** the cap ignored (O3' unchanged). It must break C4b.
+
+**Seeds:** fixed 1099 and 20261205; fresh, the ordinal of `--run-on`. Section 4's criteria and section 5's
+verdict for O3' are not changed. The gate keeps its O3' arm as registered.
