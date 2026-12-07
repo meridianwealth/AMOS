@@ -2490,6 +2490,45 @@ the batch's attribution (steps 1 to 8 of section 35) is unchanged. H1 is as repa
 - **H3 is read per window:** solo and bisection gate-hours at most 10% of the same nights' promotion gate-hours, as
   section 35 has it.
 
+## 42. Step 4 results (cycle 7) — the windowed batch built, and its gate (session A9, F257, 2026-12-07)
+
+**Read against the pre-registration d7616f39 (section 41). Built as section 41 says, nothing more** (a915cae0):
+- the nightly's batch launch is removed;
+- the health watcher launches `tools/batch_close.py --window` only with no attempt running, outside the 02:30-06:00Z
+  quiet hours, and with no batch alive (`batch_close.running_batch`);
+- before every probe, `window_stop` raises Paused on an attempt or the quiet hours, and `may_take_slot` waits while
+  more than 2 of 4 slots are HELD;
+- each finding is appended as it completes, and a paused night resumes, skipping the gates already found
+  (`found_so_far`, `walk`);
+- `HARM_STOP` is cleared by this act.
+
+**Proved.**
+- `tests/test_cl946_batched_close.py`: 18 collected, 18 passed.
+- With the four store-write censuses: 83 collected, 83 passed.
+- Focused (6 paths, 43 files): 470 passed, 0 failed. Live lane: 4 collected, 4 passed.
+
+**The gate** (`scripts/mc_cl946_window_batch.py`, 0e6cad87, committed alone). It drives the shipped `walk`,
+`window_stop` and `may_take_slot` on a simulated clock. Run after its commit on seeds 946 and 20261207 (fixed) and
+20261208 (fresh): **GREEN.**
+- On every seed, every plant finished with no probe started inside an attempt, inside the quiet hours, or with 3
+  slots held, and no gate was probed twice.
+- P5 (20 to 23 gates) took 3 or 4 windows. The twin finished in one.
+- **The fresh seed is the day after the run** (20261208). The run day, 20261207, is itself a fixed seed: the
+  CL-1004 collapse, which section 41 told the gate to refuse.
+
+**Before the gate's commit** (unscored seeds 1 to 3 only):
+- One set-up fix: the twin drew a night too large for one window, which section 41's twin excludes.
+- A mutation check: with `window_stop` forced to None and `may_take_slot` forced True (the cycle 6 reader), P1, P2
+  and P3 each read wrong ("probed inside an attempt at 16:01", "probed in the quiet hours at 02:42", "probed with 3
+  slots held at 13:18").
+
+**The trial** starts at the first night the watcher batches wholly under these rules. The two harm-stopped records
+stay outside H1-H3. 0 nights so far.
+
+RULINGS: R-CL946-6 (the batch runs only in the promotion's free window, stops on an attempt or the quiet hours, yields
+slots to closes, and resumes) is PROVISIONAL, self-resolved here. R-CL946-5 (the batched close itself; touches 937,
+990, 1110, 773) stays unruled, and is asked with the shadow result.
+
 ## Sources
 
 | Grade | Source | Used for |
