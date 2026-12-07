@@ -120984,3 +120984,52 @@ FILES. `research/R-CL1080-toll-multiple-heldout.md` (+ `.refetch.json`, `.verify
 
 LEFTOVERS:
 - The replay ledger carries no per-row development capture or held-out capture, so every reading re-runs the engine (about 2 hours for 248 windows) — `pit_replay.record_replay could record x and y per row, F199's owner`
+
+## Addendum 1648 — F257 / CL-1087 BUILT PROVISIONAL (R-CL1087-1): the machine's own speed is measured nightly by a fixed two-part probe with its load, and every gate budget breach carries a MACHINE or GATE vote; nothing is normalised, no verdict, budget or alarm moves (session A9, worktree wt-A9, 2026-12-07)
+
+Session A9, worktree wt-A9. Cluster F257-CLOSE-QUEUE-BACKLOG, row CL-1087 (logged by A7). amos-assistant, 2026-12-07: *"CL-1087: yes, build it under F257 now (/build-method, four steps, PROVISIONAL): the machine-speed baseline, and reporting the gates' slowdown."* The four steps are in `research/R-CL1087-machine-speed-baseline.md`, which reads READY on `tools/ask_readiness.py`:
+- step 1: 87a169a2
+- step 2: 0b74429e
+- step 3: 8cf4ac99
+- pre-registration, committed alone: 2590bb04
+- results: 07218d63
+- repairs: 82ef427e and d4cfce55 (source locators, three re-fetch corrections, two step 3 claims struck; re-fetch 8 of 8 VERIFIED; verify_claims 0 WRONG)
+
+**The gap (R3).** No fixed reference is timed on this machine, so every budget breach, TIMEOUT and slow close is read as the gate's own growth. The record cannot supply one: of 1,800 byte-identical gate units seen on two or more days, only 6 (11-26, median 2.40x) and 5 (12-02, 2.75x) reach back to 11-09..11-11, because closure digests change with 100 to 400 commits a day (step 1, `research/measure_cl1087_machine_index.py`).
+
+**What landed.**
+- ab20a3b3, `adaptive_apex/health/machine_probe.py`: a fixed CPU part (sha256 loop) and FILE part (300 small files written, fsynced, read and deleted under the system temporary folder). It records the load at that instant (gate slots HELD per `gate_slots.holders`, closes RUNNING, promotion running) and holds no gate slot. It writes one line a night to `data/health/machine_probe.jsonl` (absent before the first nightly, recorded absent at evidence@1acf004b2cc1:data/health/machine_probe.jsonl) by locked append; the baseline is the median of the first 7 readings.
+- ab20a3b3, `scripts/run_health_checker.py` step 6zi runs it once, before the batch launch and the promotion attempt. The nightly runs the LIVE tree, so it is live at the next nightly.
+- ab20a3b3, `gate_budgets.machine_vote_tail` appends the probe's reading and a vote per BREACHED gate to `HC.gates.budget_breach`'s detail. The vote is MACHINE when either part slowed at least as much as the breach overran, else GATE.
+- fc355cc1, `scripts/mc_cl1087_machine_probe.py`, committed alone.
+
+**R3: what the mechanism does that the check does not require.** It names WHICH resource slowed (CPU or FILE) and under what load, and dates the machine nightly so a later break can be placed.
+
+**Why a vote and not a divisor (step 2, graded).** Bulej et al. 2020 (A): pairing "may not improve accuracy when comparing workloads with very different bottleneck resources", and A7 found cl404 I/O-bound. Vuetify PR 749 (B, a UI framework vendor), arguing the other way: dividing by a scale "roughly tripled the disagreement between measurements of identical code". MongoDB (B, a database vendor): canaries decide whether a regression is real. Normalising a budget would also be a new number in a decision path, so it is not built.
+
+**Proved (S2).**
+- `tests/test_cl1087_machine_probe.py` (new): 8 collected. RED on HEAD (module absent); on the build 8 passed.
+- With the four store-write censuses, run by hand as CL-1091 requires, and both gate-budget test files: 93 collected, 93 passed.
+- Focused (4 paths, 40 files): 440 passed, 0 failed. Live lane: 4 collected, 4 passed.
+- The gate, run after its commit on seeds 1087 and 20261207: **GREEN**. P1 reads MACHINE, P2 MACHINE through FILE, P3 GATE, P4 BASELINE FORMING, and the twin casts no vote. The fresh leg collapsed into 20261207 (CL-1004) and is owed on a later run day.
+- One reading by hand, 2026-12-07 under load (4 slots HELD, 2 closes RUNNING, promotion running): CPU 0.18 s at the first 400 rounds, retuned to 4,000 before any recorded reading; FILE 2.13 s.
+
+**Break-test (the seven items).**
+- Holdout and hindsight: the baseline is the probe's own first week; nothing is fit on history.
+- Small N: one reading a night, and no vote before 7.
+- Uncounted trials: option (a), normalising, was dropped on record.
+- Cost: seconds, no slot.
+- Settled rulings: none re-opened; budgets and `BUDGET_MULTIPLE` are untouched.
+- Duplicates: none (step 1 inventory).
+
+**The trial (pre-registered).** 14 nights from the first nightly after ab20a3b3.
+- H1: probe lines on at least 12 nights.
+- H2: the vote agrees with at least 2 of every 3 by-hand duet re-times; void under 3.
+- Materiality: both ratios within 10% while breaches continue means not the machine.
+- Harm stop: more than 5 minutes added to the nightly, or any slot held.
+
+RULINGS: R-CL1087-1 (a two-part canary probe that votes and never divides) is PROVISIONAL, self-resolved on `research/R-CL1087-machine-speed-baseline.md`, with its break-test above. Normalising any budget by it would be its own ruling and is not proposed.
+LEFTOVERS:
+- the 14-night trial and its reading (H1, H2, materiality) — `LIMIT — by design, pre-registered in research/R-CL1087-machine-speed-baseline.md section 4`
+- the gate's fresh-seed leg on a run day after 2026-12-07 — `LIMIT — the run day equals the fixed seed 20261207 (the CL-1004 collapse)`
+FILES. `adaptive_apex/health/machine_probe.py` (new), `adaptive_apex/health/gate_budgets.py` (`budget_breach_receipt`, `machine_vote_tail`), `scripts/run_health_checker.py` (`main`), `tests/test_cl1087_machine_probe.py` (new), in ab20a3b3; `scripts/mc_cl1087_machine_probe.py` (new), in fc355cc1; `research/R-CL1087-machine-speed-baseline.md`, `research/measure_cl1087_machine_index.py`, `research/R-CL1087-machine-speed-baseline.verify.json`, `research/R-CL1087-machine-speed-baseline.refetch.json`, in 87a169a2, 0b74429e, 8cf4ac99, 2590bb04, 07218d63, 82ef427e, d4cfce55; `MILESTONE_LEDGER.md` (this addendum).
