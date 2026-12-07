@@ -1,9 +1,9 @@
 """MC gate — F08 / CL-22, R-CL22-1 (HELD, ledger addendum 1609): does O1's fold screen LEAK?
 Session A8, 2026-12-07. Pre-registration: research/R-CL22-1-fold-refit-screen-four-steps.md
-section 6 (commit 8b518da4), committed before this file.
+section 6 (commit 8b518da4), committed before this file; replicated under section 8 (6ee91395) on new seeds.
 
-    py -3.14 scripts/mc_cl22_fold_leak.py                     # fixed seed 20261207
-    py -3.14 scripts/mc_cl22_fold_leak.py --seed 20261208     # fresh seed
+    py -3.14 scripts/mc_cl22_fold_leak.py                     # fixed seed 20261209 (section 8)
+    py -3.14 scripts/mc_cl22_fold_leak.py --seed 20261210     # fresh seed (section 8)
     py -3.14 scripts/mc_cl22_fold_leak.py --plant-peek-fold   # must go RED through C4 (exit 1)
     py -3.14 scripts/mc_cl22_fold_leak.py --quick             # smoke, never a verdict of record
 
@@ -51,7 +51,7 @@ R24 = {
     "same_path": "fold_refit.calibrated_screen (screen_core.run_screen), fold_refit.refit_reading, "
                  "fold_refit.max_hold_bars, fold_refit.capture_per_trip, station_doors.build, "
                  "deflated_sharpe.minimum_track_record_length",
-    "seeds": {"fixed": [20261207], "fresh": [20261208]},
+    "seeds": {"fixed": [20261209], "fresh": [20261210]},   # section 8 (6ee91395); section 6 ran 20261207 / 20261208
 }
 OUT = os.path.join("artifacts", "mc_cl22_fold_leak.json")
 N_NULL, N_QUICK = 60000, 600
@@ -104,7 +104,7 @@ def run(seed, n_null, plant, workers, min_reach):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seed", type=int, default=20261207)
+    ap.add_argument("--seed", type=int, default=20261209)
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--plant-peek-fold", action="store_true")
     # a shared machine; and Windows refuses a ProcessPoolExecutor above 61 workers (the first launch, 2026-12-07,
@@ -122,7 +122,9 @@ def main(argv=None):
         return 3
     res.update({"seed": a.seed, "plant_peek_fold": a.plant_peek_fold, "quick": a.quick, "R24": R24,
                 "workers": a.workers,
-                "prereg": "research/R-CL22-1-fold-refit-screen-four-steps.md section 6, 8b518da4"})
+                "prereg": ("research/R-CL22-1-fold-refit-screen-four-steps.md section 6, 8b518da4"
+                           if a.seed in (20261207, 20261208) else
+                           "research/R-CL22-1-fold-refit-screen-four-steps.md section 8, 6ee91395")})
     code = 0 if (res["C1"]["holds"] and res["C4"]["holds"]) else 1
     res["verdict"] = "GREEN" if code == 0 else "RED"
     if a.plant_peek_fold and res["C4"]["holds"]:
@@ -136,7 +138,7 @@ def main(argv=None):
     elif a.plant_peek_fold:
         out = os.path.join("artifacts", f"mc_cl22_fold_leak_plant_peek_fold_seed{a.seed}.json")
     else:
-        out = OUT if a.seed == 20261207 else os.path.join("artifacts", f"mc_cl22_fold_leak_seed{a.seed}.json")
+        out = os.path.join("artifacts", f"mc_cl22_fold_leak_seed{a.seed}.json")
     if out:
         write_record(text + "\n", os.path.join(REPO, out) if not os.path.isabs(out) else out)
     return code
