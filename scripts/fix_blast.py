@@ -10,7 +10,7 @@ reading, not a belief.
 WHAT THIS DOES. Two copies of the estate, both with tonight's live stores:
   BEFORE   the tracked files as they are at a git revision (HEAD by default),
            taken with `git archive` — never a stash, never a checkout;
-  AFTER    the working tree as it is now.
+  AFTER    the working tree as it is now, or a second revision (--after).
 The real nightly runs in each (same run day, same seed) and the receipts are
 diffed per question: outcome moved, question appeared, question vanished.
 The tool LISTS; it does not grade — a moved question is intended or it is a
@@ -22,8 +22,13 @@ anything else, as far as the nightly can tell. A fix that moves an
 unclaimed question has, by definition.
 
 Usage:
-    python scripts/fix_blast.py [--base HEAD] [--run-on YYYY-MM-DD] [--seed 7]
+    python scripts/fix_blast.py [--base HEAD] [--after REV | --commit SHA]
+                                [--run-on YYYY-MM-DD] [--seed 7]
                                 [--out artifacts/fix_blast/<run_on>.json]
+F20 / CL-1088 (2026-12-07): --after REV builds the AFTER copy from a revision
+exactly as BEFORE is built; --commit SHA is --base SHA^ --after SHA. A landed
+commit on the shared trunk is blasted alone, not with every peer commit after
+it. The artifact records `after` and `after_sha` (null: the working tree).
 Writes the diff; prints the moved questions.
 """
 from __future__ import annotations
@@ -81,12 +86,18 @@ def tracked_at(rev: str, dest: str, include_config: bool) -> List[str]:
     stash, never a checkout). Returns the extracted paths. `git archive`
     stamps every file with the commit time; the caller restores the live
     tree's mtimes so age-based readings do not differ by construction."""
-    roots = list(CODE_DIRS) + (["config"] if include_config else [])
+    # F20 / CL-1101 (2026-12-07): the names come from the REVISION's own tree (`git ls-tree REV`), never from
+    # the working tree's index. Before, `git ls-files` on the working tree named root files the revision did not
+    # carry (git archive: "pathspec did not match", the blast could not run) and missed root files the revision
+    # carried but the working tree had since deleted (a before-copy short of its own code, silently).
+    at_rev = subprocess.run(["git", "ls-tree", "-z", "--name-only", rev],
+                            cwd=REPO, capture_output=True, text=True, check=True).stdout.split(chr(0))
+    at_rev = [n for n in at_rev if n]
+    roots = [d for d in list(CODE_DIRS) + (["config"] if include_config else []) if d in at_rev]
     # F20 / CL-1068: root *.md files are RECORDS (the ledger, CLAUDE.md, POINTERS.md: append-only stores the
     # nightly watches), not code; both copies take them from the working tree, as `make_estate_copy` does
-    tracked_root = subprocess.run(["git", "ls-files", "-z", "--", "*.py", "*.yaml", "*.yml", "*.txt"],
-                                  cwd=REPO, capture_output=True, text=True).stdout.split(chr(0))
-    roots += [n for n in tracked_root if n and "/" not in n and not n.startswith(("~$", ".env"))]
+    roots += [n for n in at_rev if n.lower().endswith((".py", ".yaml", ".yml", ".txt"))
+              and not n.startswith(("~$", ".env"))]
     tar = os.path.join(dest, "_rev.tar")
     with open(tar, "wb") as fh:
         subprocess.run(["git", "archive", "--format=tar", rev, *roots],
@@ -138,14 +149,43 @@ def make_before(live: str, dest: str, rev: str, include_config: bool = False,
     scrub_copy(dest)
 
 
-def changed_files(rev: str) -> List[str]:
-    """Tracked files that differ between the revision and the working tree —
-    in a shared tree, not all of them are this change's; the reader attributes."""
+def changed_files(rev: str, after: Optional[str] = None) -> List[str]:
+    """Tracked files that differ between the revision and the AFTER side.
+
+    With ``after`` None the after side is the working tree, untracked files
+    included — in a shared tree, not all of them are this change's; the reader
+    attributes. F20 / CL-1088: with ``after`` a revision, the diff is between
+    two commits and nothing else, so the list IS the change's."""
+    if after is not None:
+        out = subprocess.run(["git", "diff", "--name-only", "-z", rev, after, "--"] + list(CODE_DIRS),
+                             cwd=REPO, capture_output=True, text=True, check=True).stdout.split(chr(0))
+        return sorted(n for n in out if n)
     out = subprocess.run(["git", "diff", "--name-only", rev, "--"] + list(CODE_DIRS),
                          cwd=REPO, capture_output=True, text=True).stdout.split()
     untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--"] + list(CODE_DIRS),
                                cwd=REPO, capture_output=True, text=True).stdout.split()
     return sorted(set(out) | {u + " (untracked)" for u in untracked})
+
+
+def sides(base: Optional[str], after: Optional[str], commit: Optional[str]):
+    """F20 / CL-1088: which two trees a blast compares, as (base, after).
+
+    ``after`` None means the working tree (the default, as before). A builder
+    whose commit has landed on a moving trunk names it: ``--commit SHA`` is
+    ``--base SHA^ --after SHA``, the commit alone, whatever peers landed after
+    it. ``--commit`` with ``--base`` or ``--after`` is refused: two answers to
+    one question."""
+    if commit is not None:
+        if base is not None or after is not None:
+            raise SystemExit("fix_blast: --commit names both sides; do not pass --base or --after with it")
+        return commit + "^", commit
+    return (base or "HEAD"), after
+
+
+def rev_sha(rev: str) -> str:
+    """The short sha ``rev`` names, or '' when git cannot resolve it."""
+    return subprocess.run(["git", "rev-parse", "--short", "--verify", "--quiet", rev + "^{commit}"],
+                          cwd=REPO, capture_output=True, text=True).stdout.strip()
 
 
 def run_nightly(work: str, run_on: str, seed: str) -> dict:
@@ -233,7 +273,12 @@ def main() -> int:
     from adaptive_apex.governance.console import utf8_stdio
     utf8_stdio()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="HEAD")
+    ap.add_argument("--base", default=None, help="the BEFORE revision (default HEAD)")
+    ap.add_argument("--after", default=None,
+                    help="the AFTER revision (default: the working tree). F20 / CL-1088: pin it to isolate a "
+                         "landed commit from peers' commits after it")
+    ap.add_argument("--commit", default=None,
+                    help="shorthand for --base COMMIT^ --after COMMIT: this commit's blast alone")
     ap.add_argument("--run-on", default=_dt.date.today().isoformat())
     ap.add_argument("--seed", default="7")
     ap.add_argument("--out", default=None)
@@ -241,11 +286,22 @@ def main() -> int:
     ap.add_argument("--include-config", action="store_true",
                     help="take config/ from the revision too (a config fix's blast)")
     args = ap.parse_args()
+    args.base, args.after = sides(args.base, args.after, args.commit)
+    base_sha = rev_sha(args.base)
+    after_sha = rev_sha(args.after) if args.after is not None else None
+    if not base_sha or (args.after is not None and not after_sha):
+        print(f"fix_blast: cannot resolve {args.base if not base_sha else args.after} to a commit")
+        return 2
+    after_name = args.after if args.after is not None else "working tree"
     scratch = tempfile.mkdtemp(prefix="fix_blast_")
     before_dir, after_dir = os.path.join(scratch, "before"), os.path.join(scratch, "after")
     try:
         make_before(REPO, before_dir, args.base, args.include_config)
-        bm.make_estate_copy(REPO, after_dir)
+        if args.after is None:
+            bm.make_estate_copy(REPO, after_dir)
+        else:
+            # F20 / CL-1088: the AFTER side is built exactly as the BEFORE side, from its own revision
+            make_before(REPO, after_dir, args.after, args.include_config)
         rb = run_nightly(before_dir, args.run_on, args.seed)
         ra = run_nightly(after_dir, args.run_on, args.seed)
         b = receipts_for(before_dir, args.run_on)
@@ -253,21 +309,20 @@ def main() -> int:
         # the noise pair: the after-copy run again, same code, same inputs
         ra2 = run_nightly(after_dir, args.run_on, args.seed)
         a2 = receipts_for(after_dir, args.run_on)
-        base_sha = subprocess.run(["git", "rev-parse", "--short", args.base], cwd=REPO,
-                                  capture_output=True, text=True).stdout.strip()
         result = {"run_on": args.run_on, "seed": args.seed, "base": args.base, "base_sha": base_sha,
-                  "code_files_differing": changed_files(args.base),
+                  "after": after_name, "after_sha": after_sha,
+                  "code_files_differing": changed_files(args.base, args.after),
                   "before_run": rb, "after_run": ra, "after_run_2": ra2, **blast(b, a, a2),
                   "reading": reading(b, a, (rb["rc"], ra["rc"])),
                   "basis": "the real nightly on two estate copies with tonight's stores: "
-                           "code at the base revision vs the working tree"}
+                           f"code at the base revision vs {'the working tree' if args.after is None else 'the after revision ' + after_sha}"}
         out = args.out or os.path.join(REPO, "artifacts", "fix_blast", f"{args.run_on}.json")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as fh:
             json.dump(result, fh, indent=1, sort_keys=True)
         if result["reading"] != "READING":
             print(f"FIX BLAST {base_sha}: {result['reading']}")
-        print(f"FIX BLAST {base_sha} -> working tree, run day {args.run_on}: "
+        print(f"FIX BLAST {base_sha} -> {after_sha or 'working tree'}, run day {args.run_on}: "
               f"{len(result['moved'])} moved beyond noise, {len(result['appeared'])} appeared, "
               f"{len(result['vanished'])} vanished, {len(result['set_aside'])} set aside "
               f"(before rc={rb['rc']} {rb['seconds']}s, after rc={ra['rc']} {ra['seconds']}s)")
