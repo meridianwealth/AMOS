@@ -52,10 +52,16 @@ CHEAP = ("R", "B", "A", "L", "H")
 #: Section 35 step 4: the bisection runs each probe at twice the gate's cap.
 BISECT_CAP_MULTIPLE = 2
 #: Section 35's HARM STOP, read 2026-12-07 (session A9): the nightly batch ran inside the promotion's window on 12-05
-#: (that attempt LOST) and 12-07. Non-empty stops the nightly batch; cleared only by the act that moves the bisection
-#: outside the promotion's window, recorded and never folded into H1-H3.
-HARM_STOP = ("the batch ran inside the promotion's window on 2026-12-05 (attempt b9bdd1cf LOST) and 2026-12-07; "
-             "stopped until the bisection runs outside that window")
+#: (that attempt LOST) and 12-07. ~~Set at 3c372d81~~; CLEARED by the windowed batch (section 41, R-CL946-6): the
+#: nightly launch is removed and the batch runs only in the promotion's free window, under `window_stop`.
+HARM_STOP = ""
+#: Section 41: the window's deadline and its quiet hours, UTC. No probe starts from 02:30Z (20 minutes before the earliest
+#: attempt start measured, 02:50Z, section 38) to 06:00Z (the latest measured start). A time of day, never an estimate of
+#: the batch (section 39, rows 5 and 6). Outside these hours an attempt that is running stops the batch.
+QUIET_FROM, QUIET_TO = "02:30", "06:00"
+#: Section 41: a probe takes a slot only while at most this many of the 4 are HELD, so one stays free beside the two
+#: close slots (`close_queue.CLOSE_SLOTS = 2`). A priori, section 40.
+MAX_HELD_TO_PROBE = 2
 
 
 @dataclass(frozen=True)
@@ -182,24 +188,73 @@ def verdicts(queued: Sequence[Mapping], findings: Sequence[Finding], *, owned_ba
     return out
 
 
-def nightly_owed(records: Iterable[Mapping], *, night_on: str, night_commit: str,
-                 running_attempt: Optional[Mapping]) -> Optional[str]:
-    """Why the nightly must NOT run the batch now, or None when it is owed. A promotion attempt running means the
-    batch would take the promotion's own gate slots (section 35's harm), so it defers; a night already batched is
-    never batched twice. `records` are `batch_close.jsonl`'s rows.
-
-    HARM STOP (section 35, read 2026-12-07): the nightly launched the batch seconds BEFORE it started the night's
-    attempt, so the at-launch check never saw one, and the batch ran inside the promotion's window on 12-05 (the
-    12-05 attempt b9bdd1cf was recorded LOST) and 12-07. As pre-registered, the shadow STOPS until the bisection is
-    moved outside the promotion's window; `HARM_STOP` says so, and while it is set nothing runs."""
+def window_stop(now_hm: str, running_attempt: Optional[Mapping]) -> Optional[str]:
+    """Why no probe may START now, or None (section 41). `now_hm` is "HH:MM" UTC, read by the caller (S8)."""
     if HARM_STOP:
         return f"HARM STOP: {HARM_STOP}"
     if running_attempt:
-        return (f"deferred: a promotion attempt is running (pid {running_attempt.get('pid')}, "
-                f"{str(running_attempt.get('commit'))[:12]}); the batch never borrows its gate slots")
+        return (f"a promotion attempt is running (pid {running_attempt.get('pid')}, "
+                f"{str(running_attempt.get('commit'))[:12]}): the batch never runs inside its window")
+    if QUIET_FROM <= now_hm < QUIET_TO:
+        return f"inside the quiet hours {QUIET_FROM}-{QUIET_TO}Z, when the nightly's attempt starts"
+    return None
+
+
+def may_take_slot(held: Optional[int]) -> bool:
+    """A probe takes a gate slot only while at most `MAX_HELD_TO_PROBE` are HELD; an unreadable count waits."""
+    return held is not None and held <= MAX_HELD_TO_PROBE
+
+
+def night_done(records: Iterable[Mapping], night_on: str, night_commit: str) -> bool:
+    return any(r.get("event") == "batch" and r.get("on") == night_on and r.get("commit") == night_commit
+               for r in records)
+
+
+def found_so_far(records: Iterable[Mapping], night_on: str, night_commit: str) -> Dict[str, dict]:
+    """{gate: its finding} already appended for this night by earlier windows (section 41's resume); a gate is never
+    probed twice for one night."""
+    out: Dict[str, dict] = {}
     for r in records:
-        if r.get("event") == "batch" and r.get("on") == night_on and r.get("commit") == night_commit:
-            return f"night {night_on} ({night_commit[:12]}) is already batched"
+        if r.get("event") == "finding" and r.get("on") == night_on and r.get("commit") == night_commit:
+            f = r.get("finding") or {}
+            if f.get("gate"):
+                out[f["gate"]] = f
+    return out
+
+
+class Paused(Exception):
+    """A probe may not start now (section 41): the walk stops, keeping every finding it appended."""
+
+
+def walk(new: Sequence[str], done: Mapping[str, dict], *, gate_now: Callable[[], None],
+         attribute_one: Callable[[str], "Finding"], on_finding: Callable[["Finding"], None]) -> List["Finding"]:
+    """Section 41's walk over a night's new failures: skip the gates an earlier window found, call `gate_now()` (which
+    raises Paused, or waits for a slot) before each gate's first probe, and hand each finding to `on_finding` as it
+    completes. `attribute_one(gate)` runs the gate's solo reading and bisection; its probes call `gate_now()` too.
+    Returns every finding of the night, earlier windows' first. Raises Paused with the work so far kept."""
+    out = [Finding(**f) for f in done.values()]
+    for g in new:
+        if g in done:
+            continue
+        gate_now()
+        f = attribute_one(g)
+        on_finding(f)
+        out.append(f)
+    return out
+
+
+def running_batch(records: Sequence[Mapping], alive: Callable[[int], Optional[bool]]) -> Optional[int]:
+    """The pid of a batch still running: its newest "started" row has no later "paused" or "batch" row from the same pid,
+    and `alive(pid)` does not read False. None when none runs (section 41: the watcher never launches a second)."""
+    seen_end = set()
+    for r in reversed(list(records)):
+        pid = r.get("pid")
+        if r.get("event") in ("paused", "batch") and pid is not None:
+            seen_end.add(pid)
+        elif r.get("event") == "started" and pid is not None:
+            if pid in seen_end:
+                return None
+            return pid if alive(pid) is not False else None
     return None
 
 

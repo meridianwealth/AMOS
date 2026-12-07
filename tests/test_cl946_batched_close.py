@@ -4,6 +4,8 @@ failure) and must be read right by the batch; the twin is an all-GREEN window wh
 CLOSABLE."""
 from __future__ import annotations
 
+from dataclasses import asdict
+
 from adaptive_apex.governance import batch_close as BC
 
 GATE = "scripts/mc_planted.py"
@@ -129,20 +131,49 @@ def test_owned_baseline_red_and_cheap_checks_block_only_their_cluster():
     assert len(out[2]["why"]) == 5     # no cheap reading is NOT a pass
 
 
-def test_harm_stop_stops_the_nightly_batch_whatever_else_holds():
-    assert BC.HARM_STOP
-    assert BC.nightly_owed([], night_on="2026-12-08", night_commit="ef" * 20,
-                           running_attempt=None).startswith("HARM STOP")
+def test_harm_stop_is_cleared_by_the_windowed_batch():
+    assert BC.HARM_STOP == ""
 
 
-def test_nightly_defers_while_a_promotion_runs_and_never_batches_a_night_twice(monkeypatch):
-    monkeypatch.setattr(BC, "HARM_STOP", "")
-    run = {"pid": 54228, "commit": "1eb1feb7" * 5}
-    assert BC.nightly_owed([], night_on="2026-12-05", night_commit="ab" * 20, running_attempt=run).startswith("deferred")
-    done = [{"event": "batch", "on": "2026-12-05", "commit": "ab" * 20}]
-    assert "already batched" in BC.nightly_owed(done, night_on="2026-12-05", night_commit="ab" * 20,
-                                                running_attempt=None)
-    assert BC.nightly_owed(done, night_on="2026-12-06", night_commit="cd" * 20, running_attempt=None) is None
+def test_w1_a_running_attempt_stops_every_probe():
+    run = {"pid": 37572, "commit": "0ba5bb7e" * 5}
+    assert "promotion attempt is running" in BC.window_stop("12:00", run)
+
+
+def test_w2_the_quiet_hours_stop_a_probe_and_their_edges_hold():
+    assert BC.window_stop("02:29", None) is None
+    assert "quiet hours" in BC.window_stop("02:30", None)
+    assert "quiet hours" in BC.window_stop("05:59", None)
+    assert BC.window_stop("06:00", None) is None
+
+
+def test_w3_busy_slots_wait_and_an_unreadable_count_waits():
+    assert BC.may_take_slot(0) and BC.may_take_slot(2)
+    assert not BC.may_take_slot(3) and not BC.may_take_slot(None)
+
+
+def test_w4_a_paused_night_resumes_without_probing_a_gate_twice():
+    f = asdict(BC.Finding("scripts/mc_a.py", BC.LOAD, BC.LOAD))
+    recs = [{"event": "finding", "on": "2026-12-08", "commit": "ab" * 20, "finding": f},
+            {"event": "paused", "on": "2026-12-08", "commit": "ab" * 20, "window_cost_s": 10.0},
+            {"event": "finding", "on": "2026-12-07", "commit": "cd" * 20, "finding": dict(f, gate="scripts/mc_x.py")}]
+    got = BC.found_so_far(recs, "2026-12-08", "ab" * 20)
+    assert list(got) == ["scripts/mc_a.py"] and BC.Finding(**got["scripts/mc_a.py"]).outcome == BC.LOAD
+    assert not BC.night_done(recs, "2026-12-08", "ab" * 20)
+    assert BC.night_done(recs + [{"event": "batch", "on": "2026-12-08", "commit": "ab" * 20}], "2026-12-08", "ab" * 20)
+
+
+def test_w5_the_watcher_never_launches_a_second_batch():
+    started = {"event": "started", "pid": 11}
+    assert BC.running_batch([started], lambda pid: True) == 11
+    assert BC.running_batch([started], lambda pid: False) is None
+    assert BC.running_batch([started, {"event": "paused", "pid": 11}], lambda pid: True) is None
+    assert BC.running_batch([started, {"event": "batch", "pid": 11}], lambda pid: True) is None
+    assert BC.running_batch([], lambda pid: True) is None
+
+
+def test_twin_a_free_window_lets_every_probe_start():
+    assert BC.window_stop("14:00", None) is None and BC.may_take_slot(0)
 
 
 def test_cluster_of_takes_the_newest_claim_on_or_before_the_day():

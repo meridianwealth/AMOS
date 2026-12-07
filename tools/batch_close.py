@@ -10,7 +10,9 @@ each NEW failure alone at the night's commit (`gate_copy.run`, the close's own h
 RED that reproduces over the window at twice its cap, and writes ONE line to `data/governance/batch_close.jsonl`
 through the estate's locked append: what the batch WOULD close (`adaptive_apex/governance/batch_close.py`).
 
-It CLOSES NOTHING, edits no close record and writes no gate verdict. Wiring it into the nightly is a separate act.
+It CLOSES NOTHING, edits no close record and writes no gate verdict. The health watcher launches it with
+`--window` in the promotion's free window (section 41, R-CL946-6); every run stops on a running attempt or the
+02:30-06:00Z quiet hours, waits while more than 2 of 4 gate slots are held, and resumes a paused night.
 The date and the run timer are read here, at the edge (S8). Exit 0 written (or printed), 1 no night to read, 2 misuse.
 """
 from __future__ import annotations
@@ -19,10 +21,12 @@ import argparse
 import contextlib
 import datetime as _dt
 import json
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
+from dataclasses import asdict
 from typing import Dict, List, Optional
 
 REPO = Path(__file__).resolve().parents[1]
@@ -137,10 +141,20 @@ def owned_baseline(base: List[str], event: dict) -> Dict[str, List[str]]:
     return out
 
 
+def slots_held(live) -> Optional[int]:
+    try:
+        from adaptive_apex.governance import gate_slots as GS
+        from adaptive_apex.governance import release_gates as RG
+        return sum(1 for h in GS.holders(GS.slot_dir(live), cap=RG.BUDGETED_CONCURRENCY) if h.get("state") == "HELD")
+    except Exception:                                           # noqa: BLE001 - unreadable waits (may_take_slot)
+        return None
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance import close_queue as CQ
     from adaptive_apex.governance import live_root as LR
     from adaptive_apex.governance import locked_append as LA
+    from adaptive_apex.governance import promotion as P
     from adaptive_apex.governance import release_gates as RG
     from adaptive_apex.governance.console import utf8_stdio
     utf8_stdio()
@@ -149,8 +163,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-runs", action="store_true")
     ap.add_argument("--no-cheap", action="store_true", help="do not run the cheap checks (they read as not run)")
-    ap.add_argument("--nightly", action="store_true",
-                    help="the nightly's launch: defer while a promotion attempt runs; never batch a night twice")
+    ap.add_argument("--window", action="store_true",
+                    help="the health watcher's launch (section 41); the window guard applies to every run either way")
     a = ap.parse_args(argv)
     live = Path(LR.live_root(REPO))
     ns = nights(live)
@@ -159,17 +173,34 @@ def main(argv=None) -> int:
         print(f"no promotion night with a night before it{' on ' + a.on if a.on else ''}")
         return 1
     prev, cur = ns[idx - 1], ns[idx]
-    if a.nightly:
-        from adaptive_apex.governance import promotion as P
-        why = BC.nightly_owed(_jsonl(live / RECORD), night_on=cur["on"], night_commit=cur["commit"],
-                              running_attempt=P.running_attempt(live))
+    records = _jsonl(live / RECORD)
+    if BC.night_done(records, cur["on"], cur["commit"]):
+        print(f"BATCH NOT RUN: night {cur['on']} ({cur['commit'][:12]}) is already batched")
+        return 0
+    writing = not (a.dry_run or a.no_runs)
+
+    def note(row: dict) -> None:
+        if writing:
+            LA.append_line(live / RECORD, json.dumps(dict(row, shadow=True, on=cur["on"], commit=cur["commit"],
+                                                          pid=os.getpid()), sort_keys=True))
+
+    def now_hm() -> str:                                        # the clock, read here at the edge (S8)
+        return _dt.datetime.now(_dt.timezone.utc).strftime("%H:%M")
+
+    def gate_now() -> None:
+        """Before a probe takes a slot: stop on an attempt or the quiet hours; wait while the slots are busy."""
+        while True:
+            why = BC.window_stop(now_hm(), P.running_attempt(live))
+            if why:
+                raise BC.Paused(why)
+            if BC.may_take_slot(slots_held(live)):
+                return
+            time.sleep(60)
+
+    if not a.no_runs:
+        why = BC.window_stop(now_hm(), P.running_attempt(live))
         if why:
             print(f"BATCH NOT RUN: {why}")
-            if why.startswith("deferred") and not a.dry_run:
-                LA.append_line(live / RECORD, json.dumps({"event": "deferred", "shadow": True, "on": cur["on"],
-                                                          "commit": cur["commit"], "why": why,
-                                                          "read_on": _dt.date.today().isoformat()},
-                                                         sort_keys=True))
             return 0
     rows = _jsonl(live / "data/governance/gate_verdicts.jsonl")
     pv, cv = verdicts_at(rows, prev["commit"]), verdicts_at(rows, cur["commit"])
@@ -179,25 +210,44 @@ def main(argv=None) -> int:
     index = RG.gate_index(REPO)
     declared = RG.declared_state(REPO)
     on = _dt.date.today().isoformat()
+    done = BC.found_so_far(records, cur["on"], cur["commit"])
     print(f"night {cur['on']} {cur['commit'][:10]} against {prev['on']} {prev['commit'][:10]}: {len(w)} commit(s), "
-          f"{len(new)} new failure(s), {len(base)} baseline", flush=True)
+          f"{len(new)} new failure(s), {len(base)} baseline, {len(done)} already found", flush=True)
+    note({"event": "started", "read_on": on})
     t0 = time.monotonic()
-    findings = []
-    for g in new:
+    findings: list = []
+
+    def attribute_one(g: str):
         solo = None if a.no_runs else run_one(cur["commit"], g, on)
 
-        def red_at(i: int, g=g) -> Optional[bool]:
+        def red_at(i: int) -> Optional[bool]:
+            gate_now()
             sha = prev["commit"] if i == 0 else w[i - 1].sha
             with cap_multiple(g, BC.BISECT_CAP_MULTIPLE):
                 v = run_one(sha, g, on)
             return None if v is None else v != "GREEN"
 
-        f = BC.attribute(g, solo, w, red_at=red_at, changed_of=lambda s: _git(live, "diff-tree", "--no-commit-id",
-                                                                               "--name-only", "-r", s).split(),
+        f = BC.attribute(g, solo, w, red_at=red_at,
+                         changed_of=lambda s: _git(live, "diff-tree", "--no-commit-id", "--name-only", "-r", s).split(),
                          closure=index.get(g), claims=claims, live_state=g in declared)
         print(f"  {g}: {f.outcome} {f.commit[:10] if f.commit else ''} {f.cluster or ''} {f.why}", flush=True)
+        return f
+
+    def on_finding(f) -> None:
         findings.append(f)
-    cost = time.monotonic() - t0
+        note({"event": "finding", "finding": asdict(f)})
+
+    try:
+        findings = BC.walk(new, done, gate_now=(lambda: None) if a.no_runs else gate_now,
+                           attribute_one=attribute_one, on_finding=on_finding)
+    except BC.Paused as why:
+        cost = time.monotonic() - t0
+        print(f"BATCH PAUSED: {why} ({len(done) + len(findings)} of {len(new)} found; resumes in the next free window)")
+        note({"event": "paused", "why": str(why), "window_cost_s": round(cost, 1), "read_on": on})
+        return 0
+    cost = time.monotonic() - t0 + sum(float(r.get("window_cost_s") or 0) for r in records
+                                       if r.get("event") == "paused" and r.get("on") == cur["on"]
+                                       and r.get("commit") == cur["commit"])
     jobs = CQ.fold(CQ.read(CQ.record_path(live)))
     queued = [{"id": j.id, "cluster": j.cluster} for j in jobs.values() if j.state == CQ.QUEUED and j.at_head and
               subprocess.run(["git", "-C", str(live), "merge-base", "--is-ancestor", j.at_head, cur["commit"]],
@@ -207,8 +257,9 @@ def main(argv=None) -> int:
     rec = BC.night_record(on=cur["on"], prev_commit=prev["commit"], commit=cur["commit"], window=w, new=new,
                           base=base, findings=findings, closes=closes, cost_s=cost)
     rec["read_on"] = on
+    rec["pid"] = os.getpid()
     print(f"enrolled {rec['enrolled']}, CLOSABLE {rec['closable']}, solo+bisect {rec['cost_s']} s", flush=True)
-    if a.dry_run:
+    if not writing:
         print(json.dumps(rec)[:4000])
         return 0
     LA.append_line(live / RECORD, json.dumps(rec, sort_keys=True))

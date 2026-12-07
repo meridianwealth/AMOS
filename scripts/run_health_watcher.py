@@ -61,6 +61,44 @@ def main() -> int:
     except Exception:
         pass
 
+    # F257 / CL-946 (R-CL946-6 PROVISIONAL, section 41): launch the batched-close shadow DETACHED only in the
+    # promotion's free window: no attempt running, outside the 02:30-06:00Z quiet hours, and no batch already running.
+    # The batch re-checks before every probe; it closes nothing. Live tree only; never breaks the cycle.
+    try:
+        from adaptive_apex.governance import live_tree as _LT
+        if _LT.is_live_tree("."):
+            import subprocess as _sp
+            from adaptive_apex.governance import batch_close as _BC
+            from adaptive_apex.governance import gate_slots as _GS
+            from adaptive_apex.governance import promotion as _P
+            _hm = _dt.datetime.fromtimestamp(now, _dt.timezone.utc).strftime("%H:%M")
+            _recs = []
+            if os.path.exists("data/governance/batch_close.jsonl"):
+                with open("data/governance/batch_close.jsonl", encoding="utf-8", errors="replace") as _fh:
+                    for _ln in _fh:
+                        try:
+                            _recs.append(json.loads(_ln))
+                        except ValueError:
+                            pass
+            if (_BC.window_stop(_hm, _P.running_attempt(".")) is None
+                    and _BC.running_batch(_recs, lambda pid: _GS._pid_alive(pid)) is None):
+                from adaptive_apex.health.release_promotion import _DETACHED
+                _blog = os.path.join("data", "governance", "batch_close_runs", f"{day}.log")
+                os.makedirs(os.path.dirname(_blog), exist_ok=True)
+                _bfh = open(_blog, "a", encoding="utf-8")
+                _bkw = {"cwd": ".", "stdout": _bfh, "stderr": _sp.STDOUT, "stdin": _sp.DEVNULL,
+                        "env": dict(os.environ, PYTHONIOENCODING="utf-8")}
+                _bargv = [sys.executable, os.path.join("tools", "batch_close.py"), "--window"]
+                if os.name == "nt":
+                    try:
+                        _sp.Popen(_bargv, creationflags=_DETACHED, **_bkw)
+                    except OSError:
+                        _sp.Popen(_bargv, creationflags=_DETACHED & ~0x01000000, **_bkw)
+                else:
+                    _sp.Popen(_bargv, start_new_session=True, **_bkw)
+    except Exception:                # the shadow never breaks the watcher's cycle
+        pass
+
     if receipts or seeded:
         print(f"{day}: watcher cycle — {len(receipts)} alarm(s)"
               + (f", funnel history seeded {seeded} day(s)" if seeded

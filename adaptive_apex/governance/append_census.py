@@ -125,8 +125,8 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
     ("adaptive_apex/health/release_promotion.py", "start_daily_attempt", 'fh = open(log, "a", encoding="utf-8")'):
         ("SINK", "stdout of the day's promotion run: promotion_runs/<day>.log"),
     # F257 / CL-946 (session A9, 2026-12-05): the nightly's detached batched-close shadow run, the same shape
-    ("scripts/run_health_checker.py", "main", '_bfh = open(_blog, "a", encoding="utf-8")'):
-        ("SINK", "stdout of the detached batched-close shadow run: batch_close_runs/<day>.log"),
+    ("scripts/run_health_watcher.py", "main", '_bfh = open(_blog, "a", encoding="utf-8")'):
+        ("SINK", "stdout of the detached batched-close shadow run, launched by the watcher (section 41): batch_close_runs/<day>.log"),
     ("adaptive_apex/health/ruled_behaviour.py", "start_due_rerun", 'fh = open(log, "a", encoding="utf-8")'):
         ("SINK", "stdout of the night's detached ruled-behaviour renewal (F256 / CL-944): "
                  "data/health/ruled_behaviour/rerun.log, a log (L); its record goes through append_line"),
