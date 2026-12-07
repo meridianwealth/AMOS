@@ -920,3 +920,31 @@ no re-budget** (R-CL990-1 ruled). Its exposure is the lane's load, which is CL-9
 - Alone, the gate peaks at 233 MB and runs 2,433.1 s against its 3,065 s budget (79%).
 - Its MemoryError was a machine-wide commit exhaustion, cause unread.
 - It stays RED on its own check, which is CL-1007's (F35).
+
+## 16. CL-990's remainder read: mc_cl460_label_drift and mc_executor are load, not growth; all four breaching gates read (2026-12-07, A9's runs, recorded by session A7; derived from data)
+
+A9 (F257) ran both gates through `gate_copy.run` at twice their budget, one after the other, starting only once
+`promotion.running_attempt` read None on the live tree (after the 12-07 attempt ended at 17:29Z). Run commit:
+wt-A9 HEAD 38691254. Record: `C:/Users/info/a9_f257_handover/solo_990_b.out`. An earlier run that started
+inside the 12-07 attempt was stopped and discarded.
+
+| Gate | Verdict | Seconds | Budget (x1) | Ratio | Slot wait |
+|---|---|---|---|---|---|
+| mc_cl460_label_drift | GREEN | 3,388.2 | 5,676 | 0.60x | 232 s |
+| mc_executor | GREEN | 1,213.0 | 3,349 | 0.36x | 3,224 s |
+
+Both are well inside their budgets alone, so their breaches are pool load. Under R-CL990-1 (section 6 of
+its four steps) there is no re-budget and no cure. mc_executor's 3,224 s slot wait is itself load: closes
+held the other slots outside any attempt.
+
+**All four of CL-990's breaching gates are now read, and none is growth:**
+
+| Gate | Reading | Where |
+|---|---|---|
+| mc_cl242_sitting_reach | machine (MemoryError; CL-1084 closed as measured); stands RED on CL-1007's L3 check | `research/R-CL1084-cl242-memory.md` |
+| mc_cl404_receipt_chain_anchor | GREEN alone in 2,095.4 s against 3,032; code unchanged since 2026-10-29 | section 15 |
+| mc_cl460_label_drift | GREEN alone, 0.60x budget | this section |
+| mc_executor | GREEN alone, 0.36x budget | this section |
+
+The machine slowdown under them is CL-1087, and the memory deaths are CL-1099 (built PROVISIONAL at
+f4a72d63).
