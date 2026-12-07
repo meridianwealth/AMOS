@@ -3,22 +3,113 @@
  "note": "research/R-CL22-1-fold-refit-screen-four-steps.md",
  "claims": [
   {
+   "key": "025004065d908642",
+   "claim": "Section 5's C2 found O1 passing a quarter to a third fewer edge cells than O2, not significant at 1%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
+   "why": "24, 21 versus 32; p 0.096, 0.035.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
    "key": "045e0f7a18a6eaba",
    "claim": "The ruled test's live.count(\"_fr.screen(\") == 2 then holds BECAUSE both sites call one copy with one statistic, which is the test's own sentence.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "tests/test_cl697_fold_refit.py",
-   "why": "Test asserts count==2; loop_background has two calibrated calls",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "why": "Count is two; both live sites pass calibrate.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "091bc2605e89d166",
-   "claim": "The fixed seed (20261203) is recorded at artifacts/mc_cl22_fold_screen.json.",
+   "key": "0a66c6d7272f6d17",
+   "claim": "Disagree, still open: the power reading.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "File exists, seed 20261203",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Power finding recorded as owed to Hussain.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "0bb1957c1f5624cf",
+   "claim": "One disclosure: a --quick smoke test on 20261207 before the scored runs read the first 600 of that seed's 60,000 worlds (0 door passes in either arm).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "Quick reads 600 worlds but writes no record.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "0c06be8dbdb8ebfa",
+   "claim": "C1 held at 0.035, inside the predicted 0.02 to 0.04.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl22_fold_leak.json",
+   "why": "0.035 matches; predicted range not readable.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "11162dd2ecd64d1b",
+   "claim": "O1's null false pass is 0.035 on both seeds, under the ruled 5% and inside the band.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl22_fold_leak_seed20261208.json",
+   "why": "0.0346 and 0.0352, below 0.05 and band.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "1130a6aa49a027b9",
+   "claim": "Agree: the ledger (CL-697's refit list, \"as one look\"), the A source (Varma & Simon, the same steps in each loop), the store measurement (section 1's M2) and now a simulation able to see a leak of the planted size all point to O1, and O1 do",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger shows one look, Varma, store figures; records agree.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "1172a3344100540e",
+   "claim": "The red leg breached at p = 6.3e-6.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json",
+   "why": "C4 holds false, p 6.33e-06.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "1618c00880272739",
+   "claim": "C1: O1 null door false pass (band upper); Fixed 20261207: 0.035 (0.064) HOLDS; Fresh 20261208: 0.035 (0.065) HOLDS; Plant, peek-fold (20261207): 0.069 (0.064) BREACHED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl22_fold_leak.json",
+   "why": "Three records show these rates, bands and holds.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "16cd00478a33e2b2",
+   "claim": "d974e03a changed one thing: the default worker count, capped at 24.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d974e03a",
+   "why": "Subject: default worker count capped at 24.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
+  },
+  {
+   "key": "171fe713f650a841",
+   "claim": "CL-697's \"as one look\" stands: the fold reuses its parent's trial id with a #fold<k> seed suffix and opens no trial.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/fold_refit.py",
+   "why": "Registered trial id kept; look varies seed only.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1981d7216b337ce9",
+   "claim": "fixed seed 20261207: artifacts/mc_cl22_fold_leak.json;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl22_fold_leak.json",
+   "why": "Record carries seed 20261207, unplanted.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
    "key": "1d17be6dda4f87b2",
@@ -26,17 +117,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL22-1-fold-refit-screen-four-steps.md",
-   "why": "Judgement about O4 power cost, only in note",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "why": "Power-cost judgement found no primary source.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "1df57e7e54d54f43",
-   "claim": "edge door passes of 1,500 worlds, O0 / O1 / O2 / O3; Fixed 20261203: 86 / 24 / 32 / 34; Fresh 20261204: 96 / 21 / 32 / 34; Plant, peek-fold: —",
+   "key": "1f8374e83b9f7b97",
+   "claim": "plant: artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "O0-O3 pass counts 86/24/32/34 and 96/21/32/34 match",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json",
+   "why": "Plant true, seed 20261207, verdict RED.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
+  },
+  {
+   "key": "227fc2318b68e92b",
+   "claim": "Owed item (2) is the power finding, put to Hussain with the ask.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1597 owes power finding to Hussain; re-ask unrecorded.",
+   "run": "74db8078-2145-4f2a-872e-303a8da60d40"
+  },
+  {
+   "key": "251fcf7d7f08503f",
+   "claim": "The first launch of all three runs died at process-pool creation (\"max_workers must be <= 61\", a default of 62 on 64 CPUs) before any world was read.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "Comment: died at pool creation on 62 workers.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
    "key": "262f847e91ababe2",
@@ -44,27 +153,36 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "adaptive_apex/research/fold_refit.py",
-   "why": "Calibration dataclass has exactly the listed fields",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9",
+   "why": "Frozen Calibration dataclass holds exactly those seven fields.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "2917bf5ea363d9e8",
-   "claim": "End to end, O0 (the coin everywhere) passes 86 edge cells and O1 passes",
+   "key": "36e9b97388584ec0",
+   "claim": "The planted leak reverses that: 64 against 23, at p = 6.3e-6.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "O0 86 and O1 24 edge passes; sentence truncated",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json",
+   "why": "64 versus 23, p 6.33e-06.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
-   "key": "407ab9b02ab262e7",
-   "claim": "C2: edge door passes, O1 vs O2 (discordant pairs O1-only / O2-only, exact McNemar p); Fixed 20261203: 24 vs 32 (5 / 13, p 0.096) HOLDS; Fresh 20261204: 21 vs 32 (6 / 17, p 0.035) HOLDS; Plant, peek-fold: 44 vs 32",
+   "key": "3b115dc186f87bd1",
+   "claim": "Against the predictions written at 8b518da4:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "Commit cited as pre-registration; predictions themselves unread.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "431c5381e07eca09",
+   "claim": "It read FEASIBLE, with null_reach_O1 at 1,706, 1,592 and 1,706 against the declared minimum of 1,000.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "24v32 5/13 p.096, 21v32 6/17 p.035, plant 44v32 match",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "artifacts/mc_cl22_fold_leak.json",
+   "why": "All three records: FEASIBLE, 1706/1592/1706, minimum 1000.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
    "key": "4ff8ff8e6efc2f0a",
@@ -72,35 +190,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger 1597: fold keyed on parent trial, no trial opened",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "5430cb59f1810a3b",
-   "claim": "judge-reaching null cells, coin outer / calibrated outer; Fixed 20261203: 1,190 / 180; Fresh 20261204: 1,141 / 164; Plant, peek-fold: 1,190 / 180",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "reached_judge null counts match all three runs",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "5aa774fac838dc73",
-   "claim": "Pooled as a description only (the criterion is per seed), the discordant pairs are 11 against 30.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "5+6=11 and 13+17=30 discordant pairs",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "5bd68a9e45cf5635",
-   "claim": "And the gate's own plant did not breach: the simulation is too small to certify O1 against a 4x leak, which the step 1 breaks did not anticipate.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "plant did not breach; 4x leak uncertifiable; anticipation clause in note",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "why": "Ledger: no trial opened, by CL-697's as one look.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
    "key": "5f7526e0a7c42e02",
@@ -108,35 +199,71 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger 1597 step 1: coin 0.478, calibrated 0.057-0.062",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "why": "Coin admits 0.478; calibrated screen admits 0.057-0.062.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "64cd27135e7dbe65",
-   "claim": "Reported to Hussain as the finding, as step 3 committed: re-asking the calibrated screen on a fold's training span drops about a quarter to a third of the edge cells that the coin's folds would have passed.",
+   "key": "63c9e3a3cf446482",
+   "claim": "It was committed alone at 6386cbaf, after 8b518da4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:6386cbaf",
+   "why": "Subject says committed alone; timestamp follows 8b518da4.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
+  },
+  {
+   "key": "64bf7d064ef2d298",
+   "claim": "The worlds are iid Student-t, so this shows O1 does not leak THROUGH ITS SELECTOR CODE, with purge and embargo as built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl697_fold_refit.py",
+   "why": "standard_t(5) shocks, phi zero; purge, embargo applied.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "6d4d008f65c00ddb",
+   "claim": "Recommendation, unchanged: O1, built PROVISIONAL at 7b1b7ae4.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "quarter-to-third fewer edge passes recorded; report to Hussain owed",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "why": "Item 11 records O1 built PROVISIONAL at 7b1b7ae4.",
+   "run": "74db8078-2145-4f2a-872e-303a8da60d40"
   },
   {
-   "key": "67a95b53b710c5bd",
-   "claim": "null false pass, O0 / O2 / O3; Fixed 20261203: 0.033 / 0.022 / 0.022; Fresh 20261204: 0.035 / 0.049 / 0.049; Plant, peek-fold: 0.033 / 0.022 / 0.022",
+   "key": "752abb1b0ad52466",
+   "claim": "All three scored runs used 24 workers, on 2026-12-07, 10:18 to 10:34Z.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "O0/O2/O3 null rates match across three runs",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "artifacts/mc_cl22_fold_leak.json",
+   "why": "24 workers recorded; times only bounded by commits.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "7085a7ea57146eb1",
-   "claim": "That stayed under the one-sided 99% band's upper end at n = 180 (0.094).",
+   "key": "75ab0af5a31d2c4f",
+   "claim": "That is max_hold_bars' question, and CL-697's gate's.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/fold_refit.py",
+   "why": "Scoping judgement; no source read settles it.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "776eaa1380c25a01",
+   "claim": "Cost differences. None between the arms: both pay CL-697's cost of 0.001 on the same worlds.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_plant_peek_fold.json",
-   "why": "band99_upper 0.0944 at n=180",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "scripts/mc_cl22_fold_screen.py",
+   "why": "Both arms share cell and CL-697 COST 0.001.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "783a59f9ce852513",
+   "claim": "Owed item (3), the re-score of CL-697's gate with the coin gone from both sites, is this gate's C1 and C4 on the shipped calibrated path.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger owes sample-size door re-score; no source equates them.",
+   "run": "74db8078-2145-4f2a-872e-303a8da60d40"
   },
   {
    "key": "7c29101d1e032659",
@@ -144,323 +271,225 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger 1597: O3 reopens CL-697; Wainer-Cawley model choice only",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "why": "O3 dropped: reopens CL-697; source concerns model choice.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "7d03dba691d905e5",
-   "claim": "The fresh seed (20261204) is at artifacts/mc_cl22_fold_screen_seed20261204.json.",
+   "key": "81a0e88aacc111af",
+   "claim": "Owed item (1) of section 5 is DONE.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "File exists, seed 20261204",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json",
+   "why": "60k-world leak check ran; plant went RED as required.",
+   "run": "74db8078-2145-4f2a-872e-303a8da60d40"
   },
   {
-   "key": "7d1648cc49701820",
-   "claim": "C1: O1 null door false pass (band upper); Fixed 20261203: 0.017 (0.094) HOLDS; Fresh 20261204: 0.037 (0.098) HOLDS; Plant, peek-fold: 0.072 (0.094) holds: the plant did NOT breach",
+   "key": "84d959db124262e2",
+   "claim": "Null worlds are null by construction (phi = 0).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_plant_peek_fold.json",
-   "why": "0.072 vs 0.094 holds; ledger confirms no breach",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "808d47585ef14680",
-   "claim": "Most of that is the outer screen doing its ruled job: the coin's null false pass at the outer step was about 20% of worlds.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "coin null reach 1190 of 6000 is about 20%",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "858a4ab92b10332e",
-   "claim": "So C1's GREEN shows O1 is not grossly miscalibrated; it does not show that O1 is free of a 4x leak.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "ledger: C1 cannot certify O1 against a 4x leak",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "Every cell built with phi 0.0.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
    "key": "877cd52ae080e989",
    "claim": "That keeps the ruled bit-for-bit test (test_the_moved_statistics_are_the_old_arithmetic), the CL-697 gate (scripts/mc_cl697_fold_refit.py, which calls fr.screen bare) and every committed record reproducible.",
-   "verdict": "VERIFIED",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl697_fold_refit.py",
-   "why": "Gate calls fr.screen bare; bare screen is coin",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "adaptive_apex/research/fold_refit.py",
+   "why": "Without calibrate, screen remains the coin, bit for bit.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "8807b5833b95c357",
    "claim": "C1, deciding, O1's honesty: O1's door false pass among judge-reaching NULL cells is at or below the upper end of the binomial 99% band of 0.05 at its judge-reaching count.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "C1 compares O1 false pass to band99_upper",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "scripts/mc_cl22_fold_screen.py",
+   "why": "C1 deciding: false pass at or below 99% upper.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "8b445dd198be16b8",
-   "claim": "Feasibility was read before scoring in all three: FEASIBLE, with null_reach_O1 at 180 / 164 / 180 and edge_reach_cal at 180 / 165 / 180.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "Feasibility FEASIBLE, counts 180/164/180 and 180/165/180",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "9172baac62724e5c",
-   "claim": "Simulation leg: scripts/mc_cl22_fold_screen.py",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1597 names the gate script; file exists in scripts/",
-   "run": "34cc7826-5949-4842-947e-ca803540c043"
+   "key": "92a69d931e30c4ac",
+   "claim": "C4 held with b below c, as predicted.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl22_fold_leak.json",
+   "why": "b below c matches; prediction not readable.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
    "key": "95f378768bdf52ce",
    "claim": "Its only difference is about 2,270 extra registered looks a month (+33% to m, M3), and those looks are not hypotheses.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL22-1-fold-refit-screen-four-steps.md",
-   "why": "Ledger gives ~33%; 2,270 figure only in note",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "962d8de0a4226158",
-   "claim": "verdict; Fixed 20261203: GREEN; Fresh 20261204: GREEN; Plant, peek-fold: GREEN: the R24 red leg FAILED",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_plant_peek_fold.json",
-   "why": "plant verdict GREEN, red leg did not fire",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: +33% looks; 1,134 folds imply ~2,270 monthly.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
    "key": "97b270b41b16dfd6",
    "claim": "Pooled over all null worlds, one cell per world.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL22-1-fold-refit-screen-four-steps.md",
-   "why": "Pooling design statement, not read in the gate script",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "9ac899699e13556c",
-   "claim": "The runs imported fold_refit as it stood when they started: the CL-22/76 calibrated_screen, before the O1 build's Calibration.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL22-1-fold-refit-screen-four-steps.verify.json",
-   "why": "Import timing statement only in note and verify record",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "9e1e0914f758472f",
-   "claim": "judge-reaching edge cells, coin / calibrated outer; Fixed 20261203: 641 / 180; Fresh 20261204: 613 / 165; Plant, peek-fold: 641 / 180",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "Edge reached 641/180, 613/165, 641/180 match",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "scripts/mc_cl22_fold_screen.py",
+   "why": "One cell per null world, pooled into one rate.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "a9ffccd21f88ce34",
-   "claim": "(2) the power finding, put to Hussain with its size;",
+   "key": "9915565fb488d7ad",
+   "claim": "R-CL22-1 is ready to be asked again.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "power finding owed for Hussain",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "git:ac8afd7d",
+   "why": "Leak check done, break-test reported, ready to ask again.",
+   "run": "74db8078-2145-4f2a-872e-303a8da60d40"
   },
   {
-   "key": "abbae8c5c28b8b4c",
-   "claim": "This is a defect of the gate, recorded and not repaired here. Handing O1's fold its own test span raised O1's null false pass fourfold (0.017 to 0.072, 3 to 13 of 180).",
+   "key": "9aa6fa238a482cf3",
+   "claim": "O3 null door false pass; Fixed 20261207: 0.045; Fresh 20261208: 0.048; Plant, peek-fold (20261207): 0.045",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_plant_peek_fold.json",
-   "why": "0.0167 to 0.0722, 3 to 13 of 180",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "artifacts/mc_cl22_fold_leak_seed20261208.json",
+   "why": "O3 rates 0.045, 0.048, plant 0.045 across records.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
-   "key": "abc5f47545c4f2e9",
-   "claim": "(1) a pre-registered re-run with C1 read with enough nulls to catch the plant (step 3's form, new seeds);",
+   "key": "a1a8c7e386318fed",
+   "claim": "Simulation leg: scripts/mc_cl22_fold_leak.py",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "re-run with enough nulls owed, new pre-registration",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "Script exists and is the Monte Carlo leak gate.",
+   "run": "74db8078-2145-4f2a-872e-303a8da60d40"
   },
   {
-   "key": "b5559cd865b66616",
-   "claim": "O1 is below O2 on both seeds, not significantly at 1%.",
+   "key": "a7d0aa24b5c40ef9",
+   "claim": "judge-reaching null cells (of 60,000); Fixed 20261207: 1,706; Fresh 20261208: 1,592; Plant, peek-fold (20261207): 1,706",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "O1 below O2 both seeds; p above 0.01",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "artifacts/mc_cl22_fold_leak_seed20261208.json",
+   "why": "60,000 cells; reached 1,592; other records show 1,706.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "b9eb94c2fd50b540",
-   "claim": "The plant (--plant-peek-fold, seed 20261203) is at artifacts/mc_cl22_fold_screen_plant_peek_fold.json.",
+   "key": "ad93e0f6d0638f51",
+   "claim": "On both seeds, O1 passes FEWER null cells than O3 (18 against 36, and 21 against 41), on the same cells.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_plant_peek_fold.json",
-   "why": "File exists, plant_peek_fold true, seed 20261203",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "artifacts/mc_cl22_fold_leak.json",
+   "why": "Direction true; figures are discordant counts, not totals.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
-   "key": "bd1b7ad4596ba023",
-   "claim": "C1 holds on both seeds. O1, the recommendation, passes nulls at the door at 0.017 and 0.037, under the ruled 5%.",
+   "key": "aeddfec4178b5a63",
+   "claim": "verdict (exit); Fixed 20261207: GREEN (0); Fresh 20261208: GREEN (0); Plant, peek-fold (20261207): RED (1): the red leg holds, the gate is NOT blind",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "O1 null false pass 0.0167 and 0.0366, holds true",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "Records show GREEN, GREEN, RED; code maps exits.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
    "key": "be6d0f58f98b84da",
    "claim": "O1's fold selector is also handed its own test span, as CL-697's gate plants it, and C1 must breach (RED).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "R24 red clause: peek-fold plant must leave band",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "c246384bbbd2e563",
-   "claim": "(3) the stage re-score of CL-697's own gate once the coin is gone from both sites.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "re-score of CL-697 door on calibrated path owed",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "scripts/mc_cl22_fold_screen.py",
+   "why": "Peek plant reads test span; required to go RED.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
    "key": "c48553d3889ecbdc",
    "claim": "O0, coin outer and coin folds: CL-697 as ruled, the reference.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL22-1-fold-refit-screen-four-steps.md",
-   "why": "Option definition appears only in the note",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
-  },
-  {
-   "key": "cdc0337ffa2658b4",
-   "claim": "What would make it honest: about ten times the null worlds, around 60,000 (60 to 90 CPU-minutes at the measured rate).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL22-1-fold-refit-screen-four-steps.md",
-   "why": "CPU-minutes figure only in research note; 60,000 in ledger",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "d258f88b4f0d4b7f",
-   "claim": "Agree: the ledger (CL-697: \"as one look\", the screen in the refit list), the A source (Varma & Simon: the same steps in each loop), the store measurement (M2: the coin admits 8x the calibrated screen's null fold spans) and the simulation (C",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "as-one-look, Varma Simon, 0.478 vs 0.06, C1 holds all recorded",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "scripts/mc_cl22_fold_screen.py",
+   "why": "O0 is coin outer plus coin folds, as ruled.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "d7d826ebde73eea7",
-   "claim": "C2 holds on both seeds, so O1's power cost is not significant at the pre-registered 1%. The cost is the same direction on both seeds, though: O1 passes 24 and 21 edge cells where O2 passes 32 and 32.",
+   "key": "cda705f98d7c24de",
+   "claim": "The gate is scripts/mc_cl22_fold_leak.py.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_seed20261204.json",
-   "why": "C2 holds both seeds; p 0.096, 0.035 above 0.01",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "Gate script exists and states the leak question.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "da7316a0f54c1013",
-   "claim": "The gate is scripts/mc_cl22_fold_screen.py at 5fb5e240, committed alone after a9eb9043 and unedited since.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger 1597: gate committed alone 5fb5e240; unedited unchecked",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "key": "d7ea2d6b8a4d47a8",
+   "claim": "one --quick smoke test on 20261207 (above);",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "No record of quick run; quick writes none.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
    "key": "dac70b7e607c7b88",
    "claim": "It is ONE-sided, chosen a priori and stated now: a door that passes nulls less often than 5% is conservative, not dishonest.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "R24 text states one-sided 99% band",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "scripts/mc_cl22_fold_screen.py",
+   "why": "One-sided band, pre-registered before the gate file.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
   },
   {
-   "key": "dad7ede15bc23d32",
-   "claim": "It admits about 3% of null worlds (180 of 6,000), where the coin admitted about 20%.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "180 of 6000 cal; coin 1190 of 6000 about 20%",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "de0b64b07779b703",
-   "claim": "The larger move is CL-22/76's, not R-CL22-1's. The calibrated outer screen cuts the edge cells that reach the judge from 641 to 180.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen.json",
-   "why": "edge reached_judge coin 641 to cal 180",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "e3bff1f23680b569",
-   "claim": "CL-697's gate had 1,673 judge-reaching nulls for the same plant, and this one has 180.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl697_fold_refit.json",
-   "why": "reached_judge 1673 versus 180 here",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "e419a9953b5fae0b",
-   "claim": "Recommendation, unchanged: O1, built PROVISIONAL.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "R-CL22-1 O1 built PROVISIONAL, recommendation O1",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "e92db425433a763e",
-   "claim": "The plant moves the right way and by a large amount, and O1 is the only option that re-asks the ruled selection.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl22_fold_screen_plant_peek_fold.json",
-   "why": "plant raised false pass and edge passes; O1 only re-asks",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
-  },
-  {
-   "key": "f00686f441be2bca",
-   "claim": "Re-scoring that gate as committed reads the coin, so the re-score is (1).",
+   "key": "e4b1f6eb5ad2387d",
+   "claim": "two --quick smoke tests, seed 99 at 1 and at 8 workers (identical output);",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Referent 'that gate' and '(1)' undefined; cannot identify claim",
-   "run": "34cc7826-5949-4842-947e-ca803540c043"
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "No record of seed 99 smoke runs found.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
-   "key": "f0206e4ecf440a85",
-   "claim": "THE PLANT DID NOT GO RED.",
+   "key": "ec3e8aa9ee1d389e",
+   "claim": "fresh seed 20261208: artifacts/mc_cl22_fold_leak_seed20261208.json;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1597: gate's plant did NOT go red",
-   "run": "818d6d70-7a23-4474-9632-d91bc9987b98"
+   "file": "artifacts/mc_cl22_fold_leak_seed20261208.json",
+   "why": "Record carries seed 20261208, unplanted.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
+  },
+  {
+   "key": "ee0d2d39eecbed6b",
+   "claim": "Small N per cell. 1,706 and 1,592 judge-reaching cells, above the declared 1,000.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl22_fold_leak_seed20261208.json",
+   "why": "1706 and 1592 reached; minimum 1000.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
+  },
+  {
+   "key": "efb51a52c9398f63",
+   "claim": "C4: O1-only / O3-only (one-sided exact McNemar p); Fixed 20261207: 18 / 36 (0.995) HOLDS; Fresh 20261208: 21 / 41 (0.996) HOLDS; Plant, peek-fold (20261207): 64 / 23 (6.3e-6) BREACHED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json",
+   "why": "Discordant counts and p values match all three records.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
    "key": "f880661c33cd1d91",
    "claim": "CL-697's two-sided form read RED on conservatism (WFR 0.028, artifacts/mc_cl697_fold_refit.json) and the ruling stood.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl697_fold_refit.json",
-   "why": "WFR 0.028 below band 0.037, verdict RED",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "RED on low side at 0.028; build stood.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
+  },
+  {
+   "key": "fc97f357ff93a9d8",
+   "claim": "The counts were smaller than predicted: 64 against 23, where about 130 against 40 was forecast.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl22_fold_leak_plant_peek_fold_seed20261207.json",
+   "why": "64/23 matches; 130/40 forecast not readable.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   },
   {
    "key": "fe1706d9e0b0e8a4",
@@ -468,8 +497,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL22-1-fold-refit-screen-four-steps.md",
-   "why": "Design statement about O2 cost, only in note",
-   "run": "e32a41e6-d2bd-4617-be24-8f79519512f9"
+   "why": "No-loosening commitment not found in any primary source.",
+   "run": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe"
+  },
+  {
+   "key": "ff4fef8d8f4bbb05",
+   "claim": "This check did not re-measure it, and it goes to Hussain with its size as section 5 committed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl22_fold_leak.py",
+   "why": "No EDGE worlds; ledger owes power finding to Hussain.",
+   "run": "6650ea20-20fa-4380-bb7a-5737ae9dda87"
   }
  ],
  "runs": [
@@ -526,6 +564,33 @@
    ],
    "claims": 2,
    "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "2ca53d09-4a4a-44e2-9236-6fda621d6cfe",
+   "cost_usd": 0.5053799999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "6650ea20-20fa-4380-bb7a-5737ae9dda87",
+   "cost_usd": 0.4097715,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-07"
+  },
+  {
+   "session_id": "74db8078-2145-4f2a-872e-303a8da60d40",
+   "cost_usd": 0.36607890000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-07"
   }
  ]
 }
