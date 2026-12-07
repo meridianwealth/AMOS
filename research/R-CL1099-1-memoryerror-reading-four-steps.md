@@ -287,3 +287,28 @@ tails). One release run is one night. **R = 2** (section 6).
 
 **Seeds:** fixed 1099 and 20261205; fresh, the ordinal of `--run-on`. Section 4's criteria and section 5's
 verdict for O3' are not changed. The gate keeps its O3' arm as registered.
+
+## 8. Step 4 — results against pre-registration 2 (6568833a; gate arm cb2348b8)
+
+Run 2026-12-07 with `--policy o3b`, 20 worlds per seed, seeds 1099, 20261205 and fresh 739957. Records:
+`research/cl1099_1/gate_o3b_2026-12-07.txt` and `research/cl1099_1/plant_o3b_P{1,2,3,4}_2026-12-07.txt`. No
+o3b run was seen before the arm was committed.
+
+| Criterion | 1099 | 20261205 | 739957 |
+|---|---|---|---|
+| C1 (no machine-only death reads RED) | pass | pass | pass |
+| C2 (no leak night reads GREEN) | pass | pass | pass |
+| C3 (every real RED reads RED) | pass | pass | pass |
+| C4a (machine reruns <= 1 per 200) | pass | pass | pass |
+| C4b (<= 2 reruns a night) | pass, max 2 | pass, max 2 | pass, max 2 |
+| C5 (O1 reproduces the hazard) | pass, 1,441 false reds | pass, 1,460 | pass, 1,539 |
+
+All extra runs together: 0.667 per 200 runs. Machine deaths read ERROR after two draws: 0, 1 and 2. The
+plants P1, P2, P3 and P4 were each **CAUGHT** (the gate read RED).
+
+**Verdict as pre-registered: GREEN.** O3b with R = 2 is adopted, to be built PROVISIONAL.
+
+**Read with it:** in these worlds the cap is reached every night (max 2), because the 6 planted leaks take
+the reruns. So most machine deaths here read ERROR past the cap, not by a rerun. That is the section 6 cost,
+and it holds C1. On the record (no leaks, about 0.24 deaths a night) the cap is never reached, and every
+death gets its rerun.

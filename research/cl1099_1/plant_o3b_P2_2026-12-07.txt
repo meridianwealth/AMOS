@@ -1,0 +1,51 @@
+{
+ "run_on": "2026-12-07",
+ "policy": "o3b",
+ "plant": "P2",
+ "seeds": [
+  1099,
+  20261205,
+  739957
+ ],
+ "worlds_per_seed": 20,
+ "by_seed": {
+  "1099": {
+   "C1": false,
+   "C2": true,
+   "C3": true,
+   "C4a": true,
+   "C4b": true,
+   "C5": true,
+   "o3_max_extra_night": 2,
+   "o1_machine_red_total": 1449,
+   "o3_extra_runs_per_200": 0.642,
+   "o3_machine_twice_error": 0
+  },
+  "20261205": {
+   "C1": false,
+   "C2": true,
+   "C3": true,
+   "C4a": true,
+   "C4b": true,
+   "C5": true,
+   "o3_max_extra_night": 2,
+   "o1_machine_red_total": 1469,
+   "o3_extra_runs_per_200": 0.643,
+   "o3_machine_twice_error": 0
+  },
+  "739957": {
+   "C1": false,
+   "C2": true,
+   "C3": true,
+   "C4a": true,
+   "C4b": true,
+   "C5": true,
+   "o3_max_extra_night": 2,
+   "o1_machine_red_total": 1518,
+   "o3_extra_runs_per_200": 0.641,
+   "o3_machine_twice_error": 1
+  }
+ }
+}
+PLANT P2: CAUGHT (RED)
+rc=0
