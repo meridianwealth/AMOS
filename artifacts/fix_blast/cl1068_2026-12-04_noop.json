@@ -1,0 +1,78 @@
+{
+ "after_run": {
+  "rc": 0,
+  "seconds": 5401.0,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4696.4,
+  "stderr_tail": ""
+ },
+ "appeared": [
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1634",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1636",
+  "HC.governance.assignments.RELEASED_OPEN.F58-TRACKED-LIVE-STORES"
+ ],
+ "base": "dea5e320",
+ "base_sha": "dea5e320",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 10158.9,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/alerts/rules.py",
+  "adaptive_apex/governance/ask_readiness.py",
+  "adaptive_apex/governance/backup.py",
+  "adaptive_apex/governance/backup_verdict.py",
+  "adaptive_apex/governance/fold_notes/F268-LIVE-ORDER-PATH-RESIDUE.json",
+  "adaptive_apex/governance/fold_notes/F276-SWING-HELDOUT-LESSONS.json",
+  "adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json",
+  "adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json",
+  "adaptive_apex/governance/gate_slots.py",
+  "adaptive_apex/governance/promotion.py",
+  "adaptive_apex/governance/refetch_record.py",
+  "adaptive_apex/governance/ruling_record.py",
+  "adaptive_apex/health/benchmark.py",
+  "adaptive_apex/research/look_ledger.py",
+  "adaptive_apex/research/screen_core.py",
+  "adaptive_apex/research/shape_hunt.py",
+  "adaptive_apex/testing/promotion_judge.py",
+  "scripts/mc_cl1073_backup_told.py",
+  "scripts/mc_r_cl1076_heldout.py",
+  "scripts/mc_r_cl1076_heldout_v2.py",
+  "tests/test_cl1073_backup_refusal_told.py",
+  "tests/test_cl1077_refetch_scheme_less.py",
+  "tests/test_cl1078_refused_open_is_alive.py",
+  "tests/test_cl77_o2c_continuation.py",
+  "tests/test_cl876_ruling_on_a_no_row.py",
+  "tests/test_cl945_note_citation_and_row_quotes.py",
+  "tests/test_cl968_later_part_under_one_addendum.py",
+  "tests/test_cl971_by_reference_ratification.py",
+  "tests/test_f268_live_order_path.py",
+  "tests/test_r_f23_1_switch.py",
+  "tools/fold_clusters.py",
+  "tools/record_ruling.py",
+  "tools/refetch_check.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.coordinator_deferred.jsonl",
+  "HC.false_alarms"
+ ],
+ "questions_after": 612,
+ "questions_before": 609,
+ "reading": "READING",
+ "run_on": "2026-12-04",
+ "seed": "7",
+ "set_aside": {
+  "WATCH.heartbeat": {
+   "after": "RED",
+   "before": "GREEN",
+   "why": "coupled to live state, not to the code"
+  }
+ },
+ "vanished": []
+}
