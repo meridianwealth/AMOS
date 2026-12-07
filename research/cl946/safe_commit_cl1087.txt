@@ -1,0 +1,37 @@
+base: 2590bb049 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over e393731b0
+  adaptive_apex/health/gate_budgets.py  +23 -1  from worktree  touches budget_breach_receipt, machine_vote_tail  [new: machine_vote_tail]
+    bytes 12,960 -> 14,199, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/machine_probe.py  +164 -0  from worktree  touches <docstring>, <imports>, baseline, latest_ratios, load_now, module::<assign>, module::BASELINE_N, module::CPU_ROUNDS, module::FILE_BYTES, module::FILE_COUNT, module::RECORD_REL, module::WORK_VERSION, ratios, read, record, run, summary_line, vote  [new: <docstring>, <imports>, baseline, latest_ratios, load_now, module::<assign>, module::BASELINE_N, module::CPU_ROUNDS, module::FILE_BYTES, module::FILE_COUNT, module::RECORD_REL, module::WORK_VERSION, ratios, read, record, run, summary_line, vote]
+    bytes 0 -> 7,956, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/run_health_checker.py  +12 -0  from worktree  touches main
+    bytes 66,505 -> 67,417, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1087_machine_probe.py  +65 -0  from worktree  touches <docstring>, <imports>, _naive, _nights, test_a_changed_work_version_never_mixes_into_the_baseline, test_a_probe_that_cannot_be_read_never_breaks_the_question, test_p1_machine_slowed_on_both_parts_votes_machine, test_p2_a_slow_disk_votes_machine_whatever_the_cpu, test_p3_a_gate_that_grew_on_a_steady_machine_votes_gate, test_p4_no_vote_while_the_baseline_forms, test_the_probe_does_its_fixed_work_and_leaves_no_file, test_twin_no_breach_no_vote  [new: <docstring>, <imports>, _naive, _nights, test_a_changed_work_version_never_mixes_into_the_baseline, test_a_probe_that_cannot_be_read_never_breaks_the_question, test_p1_machine_slowed_on_both_parts_votes_machine, test_p2_a_slow_disk_votes_machine_whatever_the_cpu, test_p3_a_gate_that_grew_on_a_steady_machine_votes_gate, test_p4_no_vote_while_the_baseline_forms, test_the_probe_does_its_fixed_work_and_leaves_no_file, test_twin_no_breach_no_vote]
+    bytes 0 -> 2,560, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 3 module(s), 11.3 s
+COMMITTED ab20a3b3146b40fafdd6bddffce66b6e3b3738f4 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to ab20a3b31
+  shared tree adaptive_apex/health/gate_budgets.py: MERGED
+  shared tree adaptive_apex/health/machine_probe.py: CREATED
+  shared tree scripts/run_health_checker.py: MERGED
+  shared tree tests/test_cl1087_machine_probe.py: CREATED
+base: 2590bb049 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ab20a3b31
+  scripts/mc_cl1087_machine_probe.py  +96 -0  from worktree  touches <docstring>, <imports>, main, module::<if>, module::R24, module::REPO, module::__main__, nights, plant  [new: <docstring>, <imports>, main, module::<if>, module::R24, module::REPO, module::__main__, nights, plant]
+    bytes 0 -> 4,776, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 10.9 s
+COMMITTED fc355cc11b264387c639289dcdbbb1b08f9aa2af on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to fc355cc11
+  shared tree scripts/mc_cl1087_machine_probe.py: CREATED
+base: 82ef427e6 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over d4cfce551
+  MILESTONE_LEDGER.md  +49 -0  from worktree
+    bytes 11,520,526 -> 11,526,461, CR 104,831 -> 104,831, 0 unchanged line(s) re-terminated
+COMMITTED 399a7b80662c97c8abd56d84fa0ae3082437f649 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 399a7b806
+  shared tree MILESTONE_LEDGER.md: MERGED
+SAFE COMMIT on refs/heads/master over 5975c2c81
+  05-build/open-items.md  +1 -1  from blob:C:/Users/info/AppData/Local/Temp/claude/f1322a47ce305f2c/a01e590d-3187-4183-a885-a43d633bf3fb/scratchpad/oi_blob5.md
+    bytes 2,932,701 -> 2,933,069, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 4f3ac271fe91cf7e5bbb19965104e0daf5c839b2 on refs/heads/master
+  working tree 05-build/open-items.md: CURRENT

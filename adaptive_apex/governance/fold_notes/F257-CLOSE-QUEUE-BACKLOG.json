@@ -1,8 +1,9 @@
 {
- "addendum": 1637,
+ "addendum": 1648,
  "cluster": "F257-CLOSE-QUEUE-BACKLOG",
  "dispositions": {
   "1081": "DONE",
+  "1087": "DONE",
   "946": "DONE"
  },
  "schema": "fold-note-1",
