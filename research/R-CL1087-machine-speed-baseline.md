@@ -77,15 +77,15 @@ means abstract only, SECONDARY means search summaries.
 
 | # | Source | Depth | Finding | Scope | Grade |
 |---|---|---|---|---|---|
-| 1 | Mytkowicz, Diwan, Hauswirth, Sweeney, ASPLOS 2009 | ABSTRACT | "measurement bias is significant and commonplace"; remedies: causal analysis, setup randomisation | SPEC CPU2006 C, gcc/icc, Pentium 4/Core 2; not concurrent load | A |
-| 2 | Georges, Buytaert, Eeckhout, OOPSLA 2007 | ABSTRACT | prevalent methods "can even lead to incorrect conclusions" without statistical rigour | Java runtimes; no probes, no load | A |
-| 3 | Kalibera & Jones, ISMM 2013 | ABSTRACT | repetition where uncertainty arises; report an effect-size confidence interval | DaCapo, SPEC CPU, three platforms; not shared-machine load | A |
-| 4 | Bulej, Horký, Tůma et al., "Duet Benchmarking", ICPE 2020 | PRIMARY | pair runs at the same time, ratio by geometric mean: accuracy 5.0x better (DaCapo), 37.4x (SPEC 2017); fails "when comparing workloads with very different bottleneck resources" | AWS, Travis, GitLab CI, Proxmox; not Windows, not Python | A (replication by the same group) |
-| 5 | Laaber, Scheuner, Leitner, EMSE 2019 | SECONDARY | cloud variability differs by benchmark and instance; rank tests detect smaller slowdowns | Java/Go micro on four clouds; figures second-hand | A (figures unread) |
-| 6 | Ingo & Daly, MongoDB blog, "Reducing Variability in Performance Tests on EC2" | PRIMARY | non-product "canary" benchmarks run beside every task decide whether a regression is real, not to normalise; a canary caught the 30% Spectre/Meltdown drop | EC2 clusters | B (MongoDB sells a database) |
-| 7 | Vuetify PR #749 | PRIMARY | **against normalising:** "Dividing by the scale roughly tripled the disagreement between measurements of identical code"; 87 to 99.9% of noise is per-benchmark, "no global scalar can touch"; replaced by a fixed host, median of 3, and a recorded environment fingerprint | 433 JS benches, one host | B (Vuetify sells a UI framework) |
-| 8 | rustls ci-bench README | PRIMARY | instruction counts are low-noise but blind to cache and I/O | Rust on bare metal | C |
-| 9 | recording load context per run and conditioning on it | none found | Sources 6 and 7 record the environment; neither tests whether it explains the variance | | E |
+| 1 | Mytkowicz, Diwan, Hauswirth, Sweeney, ASPLOS 2009 (https://sape.inf.usi.ch/publications/asplos09.html) | ABSTRACT | "measurement bias is significant and commonplace"; remedies: causal analysis, setup randomisation | SPEC CPU2006 C, gcc/icc, Pentium 4/Core 2; not concurrent load | A |
+| 2 | Georges, Buytaert, Eeckhout, OOPSLA 2007 (https://evaluate.inf.usi.ch/node/2) | ABSTRACT | prevalent methods "can even lead to incorrect conclusions" without statistical rigour | Java runtimes; no probes, no load | A |
+| 3 | Kalibera & Jones, ISMM 2013 (https://evaluate.inf.usi.ch/node/364) | ABSTRACT | repetition where uncertainty arises; report an effect-size confidence interval | DaCapo, SPEC CPU, three platforms; not shared-machine load | A |
+| 4 | Bulej, Horký, Tůma et al., "Duet Benchmarking", ICPE 2020 (https://arxiv.org/abs/2001.05811) | PRIMARY | pair runs at the same time, ratio by geometric mean: accuracy 5.0x better (DaCapo), 37.4x (SPEC 2017); fails "when comparing workloads with very different bottleneck resources" | AWS, Travis, GitLab CI, Proxmox; not Windows, not Python | A (replication by the same group) |
+| 5 | Laaber, Scheuner, Leitner, EMSE 2019 (https://research.chalmers.se/en/publication/?id=511491) | SECONDARY | cloud variability differs by benchmark and instance; rank tests detect smaller slowdowns | Java/Go micro on four clouds; figures second-hand | A (figures unread) |
+| 6 | Ingo & Daly, MongoDB blog, "Reducing Variability in Performance Tests on EC2" (https://mongodb.com/blog/post/reducing-variability-performance-tests-ec2-setup-key-results) | PRIMARY | non-product "canary" benchmarks run beside every task decide whether a regression is real, not to normalise; a canary caught the 30% Spectre/Meltdown drop | EC2 clusters | B (MongoDB sells a database) |
+| 7 | Vuetify PR #749 (https://github.com/vuetifyjs/0/pull/749) | PRIMARY | **against normalising:** "Dividing by the scale roughly tripled the disagreement between measurements of identical code"; 87 to 99.9% of noise is per-benchmark, "no global scalar can touch"; replaced by a fixed host, median of 3, and a recorded environment fingerprint | 433 JS benches, one host | B (Vuetify sells a UI framework) |
+| 8 | rustls ci-bench README (https://github.com/rustls/rustls/blob/main/ci-bench/README.md) | PRIMARY | instruction counts are low-noise but blind to cache and I/O | Rust on bare metal | C |
+| 9 | recording load context per run and conditioning on it (NOT USED: no source found) | none found | Sources 6 and 7 record the environment; neither tests whether it explains the variance | | E |
 
 **What the sources settle, and what they do not.**
 - **Decide on A:** environment bias is real and common (1-3, 5). A same-time pair cancels shared noise, but only
@@ -111,13 +111,13 @@ classification: normalising a budget would be a new number in a decision path an
 | Option | What it is | Breaks on | Carried |
 |---|---|---|---|
 | (a) normalise budgets by a probe | budget x (probe now / probe baseline) | source 7: tripled the error on identical code; source 4: a probe on the wrong resource; a new number in a decision path (step 1) | **dropped** |
-| (b) a canary probe that votes | a fixed workload with a CPU part and a FILE part, timed by the nightly at its start, compared with its own baseline; `HC.gates.budget_breach` prints the vote beside each breach | the probe runs under whatever load is up (pre-mortem 1); a single probe is n = 1 per night | **recommended, with (d)** |
+| (b) a canary probe that votes | a fixed workload with a CPU part and a FILE part, timed by the nightly ~~at its start~~ (at step 6zi, see the correction in section 5), compared with its own baseline; `HC.gates.budget_breach` prints the vote beside each breach | the probe runs under whatever load is up (pre-mortem 1); a single probe is n = 1 per night | **recommended, with (d)** |
 | (c) duet re-time | the breaching gate's old commit run beside its new one | the right answer per gate (source 4) but costs two full gate runs per breach on the shared slots: the harm CL-946's shadow just met | kept as the by-hand route (A7's method), not built |
 | (d) record the load | with each probe reading: gate slots held, closes running, promotion running | explains nothing alone (source 9, E) | **with (b)**, so (b)'s vote can be read against it |
 
 **RECOMMENDATION: (b) + (d), PROVISIONAL R-CL1087-1.**
 1. `adaptive_apex/health/machine_probe.py` (pure plus a timer seam). A fixed workload with two parts:
-   - CPU: a fixed hash and arithmetic loop over generated bytes;
+   - CPU: ~~a fixed hash and arithmetic loop~~ a fixed hash loop (correction, section 5) over generated bytes;
    - FILE: write, fsync, read and delete a fixed set of small files in a temporary folder on the estate's own disk,
      the I/O shape A7 found in cl404.
 
@@ -183,7 +183,7 @@ parts and a vote, never a divisor.
 
 ## 5. Step 4 results — the build and its gate (session A9, 2026-12-07)
 
-**Built as section 4 says, nothing more** (ab20a3b3):
+**Read against the pre-registration 2590bb04 (section 4). Built as section 4 says, nothing more** (ab20a3b3):
 - `adaptive_apex/health/machine_probe.py`;
 - the nightly's probe line at step 6zi, before the batch launch and the promotion attempt;
 - `gate_budgets.machine_vote_tail`.
@@ -214,3 +214,13 @@ The baseline forms over the first 7 of those nights, and until then the vote rea
 
 RULINGS: R-CL1087-1 (a two-part canary probe that votes, never divides) is PROVISIONAL, self-resolved on this note.
 No budget is normalised by it; doing so would be a new number in a decision path, and its own ruling.
+
+*Dated correction, 2026-12-07 (session A9), found by `tools/verify_claims.py` reading section 3 against the build
+(two claims WRONG):*
+- Section 3 said the CPU part is ~~"a fixed hash and arithmetic loop"~~. The build is a sha256 loop only
+  (`machine_probe.run`, `CPU_ROUNDS` rounds over 1 MiB).
+- Section 3 said the probe is timed ~~"at its start"~~ of the nightly. The build runs it at step 6zi of
+  `scripts/run_health_checker.py`: before the batch launch and the promotion attempt, as section 4 and the build say,
+  not the nightly's first step.
+
+Both are struck where they stand. Neither changes the design or the gate.
