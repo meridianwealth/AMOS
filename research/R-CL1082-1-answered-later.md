@@ -3,7 +3,7 @@
 Session A2, worktree wt-A2, 2026-12-07. CL-1082 was logged by A2 through the door (vault 9c616329). amos-assistant
 asked for its four steps in F35, PROVISIONAL, so the cluster can close.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -73,3 +73,34 @@ as the tool gave them.
 **Agreement:** the two sources agree that automating the DECISION is the risk, and that even an information aid
 is over-trusted. Step 1's measurement shows the aid IS imperfect (760). That points to C with a required reading
 step, never to A.
+
+## 4. Step 3 — refine, and the recommendation
+
+**C' (refined C), recommended.** Information automation only, never decision automation (Parasuraman et al.,
+s IV.C):
+1. **The finder:** `rulings.answered_later(ledger_text)`. For each live ledger raise it returns the raise's question
+   ids that a LATER addendum rules in a SENTENCE with an affirmed ruled-by-Hussain verb and no partial or deferral
+   word. It reports only when EVERY question id the raise names is so ruled (step 1's ALL-ids rule, 19 today).
+2. **The report:** each such sitting item's `waits_on` is prefixed `ANSWERED LATER? <ids> at <addendum>: read both
+   records and write the disposition, or say why it stands`. The item **stays on the queue**. Nothing is retired by
+   the finder.
+3. **The act:** a session reads both records and writes the one-line item disposition `_item_retired` already reads,
+   or leaves the item where the reading refutes the match.
+
+**The reading step is required, not optional.** It is the measured answer to Parasuraman & Manzey's automation
+bias: ADD-760 is a false match, which the report would surface and a reading must refuse.
+
+**What C' does that the check does not require.** CL-1082 asks only that ADD-1529 stop being re-asked. C' finds
+every such raise (19), tells the reader WHY each is suspected, and leaves the decision with a reading session, so a
+wrong match costs a line of text, never a hidden owed question.
+
+**Break-test, to pre-register:**
+- a raise with ONE id, ruled cleanly later, is reported;
+- one with two ids, only one ruled later, is not;
+- a later sentence that is partial, deferred, negated or HELD is not a ruling;
+- the queue's membership is unchanged by the finder;
+- ADD-760, the measured false match, is REPORTED (the finder is imperfect by design) and is not retired.
+
+**Recommendation: C'.** A breaks on inference and B on discovery (step 1). It is built PROVISIONAL under the
+standing rule; overturn = revert. The dispositions for the reported items are written in the same act only where a
+session has read both records, and none of them is written by the finder.
