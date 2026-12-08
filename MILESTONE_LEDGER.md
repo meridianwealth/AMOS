@@ -121138,3 +121138,22 @@ LEFTOVERS:
 - a MemoryError rerun past two in one run goes unexperimented and reads ERROR — `LIMIT — the cap's chosen price (R-CL1099-1 section 6)`
 
 FILES. `adaptive_apex/governance/release_gates.py` and `tests/test_cl1099_memory_rerun.py` (f4a72d63). `scripts/mc_r_cl1099_1_memory_rerun.py` (5b37d459, cb2348b8). `research/R-CL1099-1-memoryerror-reading-four-steps.md` with its `.refetch.json` and `.verify.json`, `research/cl1099_1/`, `research/measure_cl1099_memoryerror.py` and its output, `research/measure_cl1093_solo.py`. `research/sweep_cl1092.py`, `research/sweep_cl1092_history.py`, `research/sweep_cl1092_route.py` and `research/sweep_cl1092_batches.py` (92fcb5d4). `research/R-CL990-1-breach-cures-four-steps.md` (section 16, db2041f8). `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (667fad23, 92fcb5d4). Vault `05-build/open-items.md` (196d129d, 9e7c0330, a86bd7f7). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1651 — ADOPTION OF r20261207-0ba5bb7 RULED by Hussain in amos-assistant's session: the release built from 0ba5bb7e (2026-12-07), unpromoted, adopted --interim (session amos-assistant; 2026-12-08)
+
+Asked on 2026-12-05 whether to adopt a new release, Hussain: *"lts adopt a nw release"* (addendum 1642, item 10). Two builds were cut off by session restarts mid-inventory (r20261205-19a84b9, r20261205-667fad2); the third was started detached on 2026-12-07 from HEAD 0ba5bb7ee0424febd18a0257772587d1b4f7e0bc and finished at 2026-12-08 ~04:00Z.
+
+**The release presented: r20261207-0ba5bb7**, commit 0ba5bb7e, at `C:\dev\AdaptiveApex\releases\r20261207-0ba5bb7`.
+- `tools/release.py verify r20261207-0ba5bb7`: VERIFIED; release environment _env/d444991f2ac3817a OK, 6,343 hashed files as built; environment SAME as the running release (cpython 3.14.3, 32 distributions).
+- Promotion: UNPROMOTED. Live-ready has never existed and every nightly promotion since 2026-11-26 failed, so the build is `--unpromoted` (ARCH-06 §28.A, recorded on the stamp).
+- Gate: FAIL. Suite in the release: 18,505 collected, 18,303 passed, 97 failed, 69 skipped (3,020.3 s); against the running release r20261118-9af1181, NEW failures: none. Replay: RUN, 49 unchanged, 0 changed. mc gates: 86 of 642 selected failing, each owned under A7's CL-1092 sweep (CL-1093..1100) or an earlier row. Every release since 2026-10-20 has read gate FAIL, the current one included; so the adopt is `--interim`, which bypasses the gate's PASS and the environment pins, never the authority and never the digest.
+- The data-vendor key: A7 checked (CL-1097) that this release resolves the EODHD key from the live tree's `.env` exactly as the current release does; only three gates in a temporary estate copy run keyless.
+- What it brings to the standing loops: everything committed from 9af1181e (2026-11-18) to 0ba5bb7e, among it the backup refusal alert (CL-1073), the evidence export (CL-1072), the refused-OpenProcess liveness fix (CL-1078), the addendum number issuer (CL-1069), the Z3 switch of condition (d) (R-F23-1) and the CL-1090 plant repair. The nightly health checker and the health watcher already run the live tree and are not changed by this act.
+
+Presented on 2026-12-08 with the build's figures above and *"Shall I adopt r20261207-0ba5bb7 now?"*. Hussain, verbatim: *"adopt"*.
+
+RULINGS: ADOPTION OF r20261207-0ba5bb7 RULED by Hussain, *"adopt"* (release id r20261207-0ba5bb7, commit 0ba5bb7e; --interim, by his earlier *"lts adopt a nw release"* and this word naming it).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
