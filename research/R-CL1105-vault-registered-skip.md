@@ -107,3 +107,22 @@ the nightly records each skip with `by: registered_id` and no value.
 
 **Agreement:** the code (`registry=None` refuses, the code registry passes), the store (the three refused nights name
 the same commits the measurement skips) and the ruling (option (a)) agree. No leg disagrees.
+
+### Break test F104-NO-BACKUP#1
+- attack the check's own claim :: `tests/test_cl1105_vault_registered_skip.py::test_an_unregistered_cluster_shaped_value_still_refuses` and `::test_an_unreadable_registry_fails_closed` (three ways the registry can be absent: each still refuses)
+- include files I did not write :: the live vault's own commits 3b9b28633c and 814fc0716c, read by `scripts/run_backup.py --dry-run --no-copy` (2026-12-08: vault 54 outgoing, PASS; both skipped by registered_id)
+- vary the world size :: one planted commit in `tests/test_cl1105_vault_registered_skip.py` against the live vault's 54-commit outgoing range in `scripts/run_backup.py --dry-run --no-copy`; the same two hits, no others
+- try the obvious fix and show it is wrong :: option (b), an exact acknowledgement in `adaptive_apex/governance/backup.py` ACKNOWLEDGED, cures only these two commits and refuses again on the next register row that quotes an estate id; a shape filter stays rejected (`research/R-CL1073-g4-refusal-silent.md` section 2, S2)
+- run it where I did not write the tests :: the live estate, `scripts/run_backup.py --dry-run --no-copy` from wt-A11 against the live tree and live vault
+- reproduce on the unchanged code first :: 2cdaf73b: 8 of 9 tests RED; the live vault guard with `registry=None` reads G4 (section Measurement)
+- walk it on the AST, not on a string :: `adaptive_apex/governance/cluster_numbers.py:33` `cluster_keys` reads CLUSTERS by ast; a key in a comment or string elsewhere in the table registers nothing
+
+### Break test F104-NO-BACKUP#2
+Registered by mistake (a probe of the tool's claim-length check, 2026-12-08); a duplicate of #1 with no claim of its own.
+- attack the check's own claim :: NOT PERFORMED
+- include files I did not write :: NOT PERFORMED
+- vary the world size :: NOT PERFORMED
+- try the obvious fix and show it is wrong :: NOT PERFORMED
+- run it where I did not write the tests :: NOT PERFORMED
+- reproduce on the unchanged code first :: NOT PERFORMED
+- walk it on the AST, not on a string :: NOT PERFORMED
