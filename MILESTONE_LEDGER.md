@@ -121157,3 +121157,30 @@ RULINGS: ADOPTION OF r20261207-0ba5bb7 RULED by Hussain, *"adopt"* (release id r
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+
+## Addendum 1652 — F104 / CL-1105 FIXED: the vault's nightly push reads G4's registered ids from the CODE repo's committed cluster table, by Hussain's option (a); the four refused vault nights (2026-12-05 to 2026-12-08) now read PASS on a dry run, the two CL-1073-row hits skipped by exact hash (session A11, worktree wt-A11, 2026-12-08)
+
+Session A11, worktree wt-A11. Cluster F104-NO-BACKUP, row CL-1105 (logged by amos-assistant 2026-12-08; re-handed from A6). Hussain, 2026-12-08, verbatim: *"this same issue we fixed it before but i guess you didnt do it for the vault. give it to a free builder to do it"*, recorded by amos-assistant as option (a): extend R-CL1073-2's registered-id skip to the vault target, reading the cluster keys from the code repo's committed `tools/fold_clusters.py` at the head being pushed for the repo; not option (b), a one-off CL-727 acknowledgement.
+
+**The defect.** The backup run record, as quoted in the committed note `research/R-CL1105-vault-registered-skip.md` (Route), refuses the vault on every night stamped 2026-12-05 to 2026-12-08 (the repo pushes on each): *"G4 secret pattern added in the outgoing range: ['assignment'] in ['05-build/open-items.md'] at commits ['3b9b28633c', '814fc0716c']"*. `registered_ids` read `<rev>:tools/fold_clusters.py` from the repository being pushed; the vault has none, so its skip set was empty and the vault's own CL-1073 row refused it. Cause: an unbuilt intent, as R-CL1073-2 was built and planted on the repo alone.
+
+**The build (80cab93c).**
+- `adaptive_apex/governance/backup.py` `guard` takes `registry=(repo, rev)`: whose committed table supplies the registered ids. `None` reads the pushed repo's own head, as CL-1073 built.
+- `scripts/run_backup.py` `code_registry(ts, name)`: the repo target reads its own head; every other target reads the code repo at the ref the repo target pushes; no repo target declared gives `None`, which fails closed.
+- Unchanged: assignment kind only, exact sha256 match, an unreadable repo, ref or table skips nothing, a skip is recorded `by: registered_id` with no value. CL-727's option 3 (shape or entropy) stays rejected.
+- Door lines landed with it: `FAULT_CLASS` CL-1105 K12 and 1105 in F104's rows; the vault row at d5b7b8c5.
+
+**Measured on the live estate** (`scripts/run_backup.py --dry-run --no-copy` from wt-A11, 2026-12-08): *"repo: 1 outgoing, PASS"*, *"vault: 54 outgoing, PASS"*. Calling the guard directly: with the code registry, acknowledged `3b9b28633c 05-build/open-items.md:1668 registered_id` and `814fc0716c 05-build/open-items.md:1668 registered_id`; with `registry=None` (the code before), `['G4']`. The next nightly push will move the vault's off-site copy; nothing was pushed by this act.
+
+**Proof.** `tests/test_cl1105_vault_registered_skip.py`, 9 tests: the plant (a registered key in a vault-shaped repo with no table, skipped by the code repo's table) and 7 more RED on HEAD 2cdaf73b; the twin (no registry, the vault still refuses) GREEN before and after. Focused: 1092 collected, 1092 passed (`tools/suite_time.py focused`, 56 files, with the loop and store-write censuses). Note `research/R-CL1105-vault-registered-skip.md`.
+
+**Residual, stated.** On a night the repo's own push is refused, the vault reads the repo's local ref, not yet public. A cluster key is an estate identifier, not a secret, and the ruling names the head being pushed, so this stands as built.
+
+**Drill step skipped (step 23):** none found.
+
+RULINGS: none outstanding. One ruling applied, as recorded by amos-assistant: Hussain 2026-12-08, option (a) for CL-1105.
+
+FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `tests/test_cl1105_vault_registered_skip.py`, `research/R-CL1105-vault-registered-skip.md`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (80cab93c); vault `05-build/open-items.md` (d5b7b8c5 the row, d07c62e0 the Status cell); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
