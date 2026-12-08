@@ -1,11 +1,12 @@
 {
- "addendum": 1634,
+ "addendum": 1652,
  "cluster": "F104-NO-BACKUP",
  "dispositions": {
   "1038": "DONE",
   "1073": "DONE",
+  "1105": "DONE",
   "974": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A6"
+ "session": "A11"
 }
