@@ -46,6 +46,17 @@ def targets(live: str, vault: str):
                      "refs/heads/master")]
 
 
+def code_registry(ts, name: str):
+    """The (repository, ref) whose committed `tools/fold_clusters.py` supplies G4's registered ids for target
+    `name` (F104 / CL-1105, Hussain 2026-12-08, option (a)). The repo target reads its own pushed head (None, as
+    CL-1073 built); every other target (the vault, which has no table) reads the CODE repo at the ref the repo
+    target pushes. No repo target declared: None, and the vault's own absent table skips nothing (fails closed)."""
+    if name == "repo":
+        return None
+    code = next((t for t in ts if t.name == "repo"), None)
+    return (code.path, code.ref) if code is not None else None
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio
     utf8_stdio()
@@ -90,7 +101,7 @@ def main(argv=None) -> int:
         if err:
             guards[t.name] = (None, err)
             continue
-        guards[t.name] = (B.guard(t.path, t, rh, allowed=ts), None)
+        guards[t.name] = (B.guard(t.path, t, rh, allowed=ts, registry=code_registry(ts, t.name)), None)
     if a.dry_run:
         for t in ts:
             g, err = guards[t.name]

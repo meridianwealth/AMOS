@@ -496,9 +496,13 @@ def guard_range(repo: str, old: str, new: str, *, delete_fraction: float = DELET
 
 def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Target],
           extra_identities: Iterable[str] = (), delete_fraction: float = DELETE_FRACTION,
-          fsck: bool = True, acknowledged: Sequence[Acknowledged] = ACKNOWLEDGED) -> GuardResult:
+          fsck: bool = True, acknowledged: Sequence[Acknowledged] = ACKNOWLEDGED,
+          registry: Optional[Tuple[str, str]] = None) -> GuardResult:
     """Every finding that refuses a push of `target` from `repo` when the remote
-    head is `rh` (read by `remote_head`). Empty findings = the push may run."""
+    head is `rh` (read by `remote_head`). Empty findings = the push may run.
+    `registry` is the (repository, rev) whose committed cluster table supplies G4's registered ids; None reads
+    `repo`'s own head being pushed (CL-1073). F104 / CL-1105 (Hussain, 2026-12-08, option (a)): the vault has no
+    table, so the nightly names the CODE repo and the head it pushes for the repo; an unreadable one skips nothing."""
     lh_r = _git(repo, "rev-parse", "--verify", "-q", target.ref + "^{commit}")
     lh = lh_r.stdout.strip() or None
     res = GuardResult(target.name, lh, rh)
@@ -529,7 +533,8 @@ def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Tar
     if lh == rh:
         return res
     f.extend(_range_findings(repo, rng, lh, rh if rh_known else None, delete_fraction, extra_identities,
-                             acknowledged, res.acknowledged, registered=registered_ids(repo, lh)))
+                             acknowledged, res.acknowledged,
+                             registered=registered_ids(*(registry or (repo, lh)))))
     # G5(d)
     cfg = _git(repo, "config", "--local", "--list").stdout
     if re.search(r"(?m)^core\.worktree=", cfg):

@@ -2971,6 +2971,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a standing writer outside the store-write census scope (nightly not in
     # LOOPS)
     "CL-1104": "K03",
+    # vault push refused on the CL-1073 false positive quoted in the vault's
+    # own row; registered-id skip reads a table the vault lacks
+    "CL-1105": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
