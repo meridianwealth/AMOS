@@ -3250,6 +3250,18 @@ FAULT_CLASS: Dict[str, str] = {
     # lesson closure: forward_judge folds two closing stores,
     # boundary_learning reads only the row field no writer sets
     "CL-1211": "K05",
+    # blind read grades a runner failure (rc 1, no output) as a reader failure
+    # inside R-CL619-2's block
+    "CL-1212": "K00:measured",
+    # self_test drills read recall 1.0 whatever the checker does (correct
+    # drills a blind gate only; three drills have no twin)
+    "CL-1213": "K01",
+    # run_health_benchmark.py reached by no loop or schedule; its history's
+    # age read by no health question
+    "CL-1214": "K03",
+    # FIX_DRILL step 16's disagreement escalation (second reader, then
+    # sitting) has no code in the close's blind read
+    "CL-1215": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
