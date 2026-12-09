@@ -147,3 +147,41 @@ tree, landed after this note reads READY):
 *Re-fetch of step 2's sources, 2026-12-09 (`tools/refetch_check.py`), dated note:* a first re-fetch read rows 1 and 2 as summaries only and could not fetch row 3 (its DOI only redirects; the NBER working paper w25426 returned 502). An in-place edit of rows 1 and 3 to point the checker at the PROV-O hadPrimarySource anchor and at the NBER page was refused as a rewrite of a committed step and is withdrawn; the rows stand as committed at c5a5bae0 and were re-fetched as they stand. None is VERIFIED verbatim, so none bears weight beyond what step 1's own route established on our code and stores. The decision rests on that route.
 
 RULINGS: R-CL1154-1 (option (b)): PROVISIONAL, self-resolved, awaiting Hussain's confirm.
+
+## 6. Step 4 — pre-registration, replicated with its gate (session A9, 2026-12-09)
+
+**Four-step: step 4 of 4, the pre-registration, replicated.** `tools/ask_readiness.py` read section 4 NOT READY on G1:
+it named no gate script, only the planted test. Section 5's run stands as a record, but it is not this
+replication's result. The build is section 4's, unchanged and still uncommitted. This section adds only the gate.
+
+**Gate:** `scripts/mc_cl1154_data_venue.py`, committed ALONE after this section and before the results.
+
+**Seeds:** fixed 1154 and 20261209. Fresh: `--seed N` with N = 1209, stated here before any run.
+
+**D1, seeded worlds:** 400 generated sidecars per seed, run through the shipped `load_provenance` and
+`CSVReplayAdapter`:
+- `venue` drawn from kraken, ibkr and coinbase;
+- `data_venue` drawn from absent, the same as `venue`, and another venue;
+- an explicit pricing venue passed in half of the cases;
+- a `source` text that names Binance in a third of the cases.
+
+**GREEN, every world:**
+- the loaded `data_venue` equals the sidecar's declaration, or None when it declares none;
+- the adapter's `venue` equals the explicit venue, else the sidecar's `venue` (it never moves);
+- `cross_venue` is stated if and only if `data_venue` is present and differs from that pricing venue.
+
+**Plants, each of which must turn D1 RED:**
+- **P1:** a loader that drops `data_venue`, HEAD's behaviour.
+- **P2:** option (a), the replay priced at the data venue.
+- **P3:** a statement inferred from the `source` text instead of the field.
+
+**D2, the real store:** every tracked `*.provenance.json` in this tree. GREEN:
+- every one loads;
+- `data_venue` is set on exactly `data/BTCUSDT_1d_full.csv.provenance.json` and
+  `data/btc_1m_march.csv.provenance.json`, both "binance";
+- each loads `venue` equal to that file's `venue` at the pre-registration commit b80ee8bd.
+
+**Verdict:** GREEN only if D1 is GREEN on every seed, all three plants read RED, and D2 is GREEN. Anything else is RED.
+A RED stops the landing.
+
+**Unmoved:** as in section 4. The planted test `tests/test_cl1154_data_venue.py` and the three existing files pass.
