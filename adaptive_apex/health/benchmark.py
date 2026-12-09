@@ -3097,6 +3097,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1153": "K12",
     # provenance venue field and its own source field disagree
     "CL-1154": "K05",
+    # presence refresh raises every fabric cycle on a new creation outcome
+    # kind, escalated by nothing
+    "CL-1155": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
