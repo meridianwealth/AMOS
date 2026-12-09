@@ -3169,6 +3169,9 @@ FAULT_CLASS: Dict[str, str] = {
     # bar loop marks a MISSING bar consumed; no retry, no expired record
     # (FP19, audit R05)
     "CL-1191": "K00:design",
+    # IBKR quote grade (quote_mode, field 6509) and quote age are written by
+    # the adapter and read by no order path (audit R05)
+    "CL-1202": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
