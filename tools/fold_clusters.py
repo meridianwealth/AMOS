@@ -1405,7 +1405,7 @@ CLUSTERS = (
     Cluster(
         key="F104-NO-BACKUP",
         mechanism="nothing copies the estate off its one disk: the repo branch, the vault and the evidence branch are hundreds of commits ahead of their remotes and the live stores, releases and evidence snapshots exist on C: only",
-        rows=("368", "472", "727", "749", "974", "1038", "1073", "1105"),
+        rows=("368", "472", "727", "749", "974", "1038", "1073", "1105", "1198"),
         founded_on=("368",),
         files=("adaptive_apex/governance/live_stores.py", "adaptive_apex/governance/evidence_snapshot.py"),
         tier=1,
@@ -1536,7 +1536,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1186"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
@@ -1563,7 +1563,7 @@ CLUSTERS = (
     Cluster(
         key="F121-AGENT-LAW-HOOKS",
         mechanism="the standing rules and the session's binding are presented by a Claude Code SessionStart hook and enforced at the shell by a PreToolUse hook that records (one report-only week, then refuses) each forbidden form into a locked refusal record, on which alone a four-rung sanction ladder acts (R-LAW-1, R-LAW-2, R-LAW-4)",
-        rows=("446", "447", "448", "451", "458", "768"),
+        rows=("446", "447", "448", "451", "458", "768", "1204"),
         founded_on=("446", "447", "448"),
         files=("tools/hooks/session_start.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py", "adaptive_apex/governance/sanction_ladder.py", ".claude/settings.json"),
         tier=1,

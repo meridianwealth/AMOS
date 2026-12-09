@@ -3154,6 +3154,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1173": "K00:design",
     # no domain validation was designed for the S1-6 equity input
     "CL-1174": "K00:design",
+    # a suite comparison whose base collected 10 of 18,505 cannot reject a
+    # regression and reports none
+    "CL-1186": "K01",
     # T2 re-sends a strategy's pilot entry on every --live run: no
     # held/working check before the send (audit R05)
     "CL-1187": "K00:venue",
@@ -3169,6 +3172,8 @@ FAULT_CLASS: Dict[str, str] = {
     # bar loop marks a MISSING bar consumed; no retry, no expired record
     # (FP19, audit R05)
     "CL-1191": "K00:design",
+    # no off-machine copy of the live stores and no declared RPO or RTO
+    "CL-1198": "K00:design",
     # IBKR quote grade (quote_mode, field 6509) and quote age are written by
     # the adapter and read by no order path (audit R05)
     "CL-1202": "K07",
@@ -3182,6 +3187,9 @@ FAULT_CLASS: Dict[str, str] = {
     # missing feature inputs are coerced to a constant valid-looking value
     # (0.0, 0.5, True) instead of a typed UNKNOWN
     "CL-1195": "K02",
+    # no enforcement of S11: agents read every credential, allow rules
+    # pre-approve Get-Content and Remove-Item, egress open
+    "CL-1204": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
