@@ -3172,6 +3172,16 @@ FAULT_CLASS: Dict[str, str] = {
     # IBKR quote grade (quote_mode, field 6509) and quote age are written by
     # the adapter and read by no order path (audit R05)
     "CL-1202": "K07",
+    # the viability test pairs a GBP cost floor with an unconverted,
+    # whole-history, double-multiplied (crypto) dollar volume: one word,
+    # different quantities
+    "CL-1192": "K05",
+    # a green health line stands on an accuracy record of the retired
+    # FILTERED-1 labeller; age and version are never read
+    "CL-1194": "K04",
+    # missing feature inputs are coerced to a constant valid-looking value
+    # (0.0, 0.5, True) instead of a typed UNKNOWN
+    "CL-1195": "K02",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

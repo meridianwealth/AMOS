@@ -306,7 +306,7 @@ CLUSTERS = (
                   "and reaches no consumer, one FAILED and the file does not "
                   "say so, and R-CL-09's station between the ensemble and the "
                   "judge is skipped",
-        rows=("04", "05", "52", "725", "782"),
+        rows=("04", "05", "52", "725", "782", "1195"),
         founded_on=("04", "05", "52"),
         files=("adaptive_apex/runtime/regime_exit.py",
                "adaptive_apex/runtime/regime_forecast.py",
@@ -1072,7 +1072,7 @@ CLUSTERS = (
     Cluster(
         key="F68-FORWARD-COST-BASIS",
         mechanism="the forward stage's cost comparisons pair figures in different units or name different quantities with one word, so a test reads stricter than it is",
-        rows=("208", "209", "210", "225", "258", "276", "1102"),
+        rows=("208", "209", "210", "225", "258", "276", "1102", "1192"),
         founded_on=("208", "209", "210"),
         files=("adaptive_apex/testing/containment.py", "adaptive_apex/research/forward_feedback.py", "adaptive_apex/research/forward_edge_check.py", "adaptive_apex/testing/budget_estimator.py"),
         tier=2,
@@ -1644,7 +1644,7 @@ CLUSTERS = (
     Cluster(
         key="F130-F59-GATE-REGISTRATION",
         mechanism="`scripts/mc_f59_regime_proposals.py`'s worlds, size floor and power record were registered on the unbounded labeller; the live code runs the bounded one, so the gate's proof and the code disagree and its RED is accepted by ruling rather than measured",
-        rows=("516",),
+        rows=("516", "1194"),
         founded_on=("516",),
         files=("scripts/mc_f59_regime_proposals.py",),
         tier=3,
