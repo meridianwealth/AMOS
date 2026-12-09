@@ -639,7 +639,7 @@ CLUSTERS = (
                   "conforms to `FAULT_LOG_HEADER` before it lands, and "
                   "assigning it to a cluster is unaided manual judgement — so "
                   "the path from a found fault to buildable work has no owner",
-        rows=("117", "159", "166", "363", "380", "402", "505", "641", "642", "645", "657", "705", "834", "939", "942", "986"),
+        rows=("117", "159", "166", "363", "380", "402", "505", "641", "642", "645", "657", "705", "834", "939", "942", "986", "1228"),
         founded_on=("117",),
         files=("tools/fold_pending/L02_apply_fold.py",
                "tools/fold_pending/CL111_log_fault.py",
@@ -946,7 +946,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174", "1182", "1193", "1219"),
+        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174", "1182", "1193", "1219", "1220", "1221", "1227"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
@@ -2409,7 +2409,7 @@ CLUSTERS = (
     Cluster(
         key="F238-WC-HEAD-DISAGREE",
         mechanism="the dispatcher and the close's R/B checks read the vault WORKING COPY alone, and nothing names a disagreement between the working copy and HEAD, so a stale working-copy cell hands out a phantom cluster",
-        rows=("890",),
+        rows=("890", "1222"),
         founded_on=("890",),
         files=("adaptive_apex/governance/dispatcher.py", "adaptive_apex/governance/handoff_check.py"),
         tier=2,
@@ -2580,7 +2580,7 @@ CLUSTERS = (
     Cluster(
         key="F257-CLOSE-QUEUE-BACKLOG",
         mechanism="the close queue's service rate (two slots, runs of hours) is below its arrival rate and nothing measures, bounds or reports the lag, so the backlog and each verdict's delay grow without limit",
-        rows=("946", "1081", "1087"),
+        rows=("946", "1081", "1087", "1223"),
         founded_on=("946",),
         files=("adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=1,
@@ -2756,6 +2756,51 @@ CLUSTERS = (
         files=("adaptive_apex/runtime/economics.py", "adaptive_apex/runtime/data_integrity.py"),
         tier=3,
         note="logged by audit role R15 (W04.05, dossier CASE E02); both gates are on the RuntimePipeline path, which no daemon loop runs today DECLINED PROPOSALS at intake — F14-VENDOR-FETCH-AND-TIME: vendor fetch timing, not numeric domain; F25-GOV-CITED-RULINGS: that cluster is about rulings cited without a ledger entry; this is numeric-domain handling in the gate; F74-STANDING-REDS-UNOWNED: that cluster is about standing RED gates with no owner; this is a gate that cannot refuse NaN.",
+    ),
+    Cluster(
+        key="F287-SENSITIVITY-LEG-UNRESOLVABLE",
+        mechanism="the weekly judged cost-sensitivity sample is sized by a fixed compute budget, not by the count its own censoring rule needs, so it resolves no point and skips the high-cost tail",
+        rows=("1232",),
+        founded_on=("1232",),
+        files=("scripts/cost_sensitivity_weekly.py", "adaptive_apex/research/cost_sensitivity.py"),
+        tier=3,
+        note="logged by audit role R15 (W04.05 sensitivity analysis) DECLINED PROPOSALS at intake — F20-HEALTH-ESTATE: generic health estate; the mechanism here is a sampling design; F75-WEEKLY-JOB-RERUNS-ON-RESTART: that cluster is the job re-running on every daemon start; this is the sample size of a run that runs once.",
+    ),
+    Cluster(
+        key="F288-CONFIG-KEYS-UNCONSUMED",
+        mechanism="configuration keys declared and versioned in CONFIG_KEYS that no decision code reads, so changing them changes the config identity and nothing else",
+        rows=("1233",),
+        founded_on=("1233",),
+        files=("adaptive_apex/config.py", "adaptive_apex/runtime/config_resolution.py", "adaptive_apex/runtime/pipeline.py"),
+        tier=3,
+        note="logged by audit role R15 (W04.05, dossier CASE X01) DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: cost inputs to the loops, not unconsumed gate keys; F207-TRADED-UNIVERSE-ONE-SOURCE: two sources for the traded universe, not an unread key; F25-GOV-CITED-RULINGS: rulings cited without ledger text, not unread keys; F74-STANDING-REDS-UNOWNED: standing RED gates with no owner, not configuration keys that no code reads.",
+    ),
+    Cluster(
+        key="F289-SHORTFALL-SIDE-BLIND",
+        mechanism="the estate's implementation-shortfall arithmetic (Perold's four parts) carries no order side, so a sell's shortfall is recorded with the buy's sign",
+        rows=("1234",),
+        founded_on=("1234",),
+        files=("adaptive_apex/research/implementation_shortfall.py", "adaptive_apex/testing/t1_paper.py"),
+        tier=3,
+        note="logged 2026-12-09 by A12 as audit role R05 (W07.06) at amos-assistant's word; latent (no production consumer); placeholder owner amos-assistant DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the creation judge's validation set; this is the shortfall estimator's sign, sharing t1_paper.py by file only; F134-QUEUED-CARRY-UNGRADED: F134 grades the delayed twin's carried orders; this is the sign convention of the Perold parts, not carry; F14-VENDOR-FETCH-AND-TIME: F14 is vendor fetch and time; shares t1_paper.py by file only.",
+    ),
+    Cluster(
+        key="F290-DRAWDOWN-NONPOSITIVE-EQUITY",
+        mechanism="the forward drawdown measure filters out every equity point at or below zero before measuring, so a path that reaches zero reads no drawdown and a total loss reads as partial",
+        rows=("1235",),
+        founded_on=("1235",),
+        files=("adaptive_apex/testing/forward_intake.py", "adaptive_apex/research/forward_feedback.py"),
+        tier=3,
+        note="logged 2026-12-09 from A4 as audit role R05 (W01.04, dossier FP07) draft; latent (no equity <= 0 today); intake owner amos-assistant at Hussain's word DECLINED PROPOSALS at intake — F256-RULED-BEHAVIOUR-RESIDUE: F256 holds ruled behaviours not yet in code; this is an arithmetic domain error in an existing measure; F50-PASS-CANNOT-BE-REVOKED: F50 is revocation of a pass; this is the drawdown input that revocation would read, sharing forward_feedback.py by file only; F68-FORWARD-COST-BASIS: F68 is the cost basis of forward and paper figures; this is the drawdown measure discarding non-positive equity, sharing forward_intake.py and forward_feedback.py by file only.",
+    ),
+    Cluster(
+        key="F291-BUCKET-COST-IGNORED",
+        mechanism="the bucket forecaster stores its own round-trip cost and never passes it to the bucket statistics, so every bucket is fitted at the 80 bps default whatever cost the model was built with",
+        rows=("1236",),
+        founded_on=("1236",),
+        files=("adaptive_apex/research/bucket_model.py", "adaptive_apex/research/calibration_dataset.py"),
+        tier=3,
+        note="logged 2026-12-09 from A11 as audit role R05 (W04.04, dossier E01) draft; dormant (EmpiricalBucketForecastModel unregistered); intake owner amos-assistant at Hussain's word",
     ),
 )
 

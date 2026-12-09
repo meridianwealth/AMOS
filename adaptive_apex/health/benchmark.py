@@ -3292,6 +3292,34 @@ FAULT_CLASS: Dict[str, str] = {
     # the sizing stage's minimum and FX-age refusals fail open on NaN,
     # unparseable and future inputs
     "CL-1231": "K01",
+    # CL-NNNN: cost-sensitivity judged leg is censored by its own budget at
+    # every point
+    "CL-1232": "K00:design",
+    # CL-NNNN: economics config keys enabled / require_long_direction read by
+    # no consumer
+    "CL-1233": "K07",
+    # Perold shortfall computed with no side term; sells read with the wrong
+    # sign (audit R05)
+    "CL-1234": "K00:design",
+    # drawdown reader drops non-positive equity: a total loss reads 0
+    "CL-1235": "K00:design",
+    # a model's cost parameter is stored and never passed to the fit that
+    # should use it; the consumer is unregistered
+    "CL-1236": "K03",
+    # the exit predicate cannot reject on the scorer's own integrity findings
+    "CL-1220": "K01",
+    # a reading's date is not checked against the scoring date
+    "CL-1221": "K11",
+    # the governing vault text differs between its working copy and its git
+    # record, unflagged
+    "CL-1222": "K05",
+    # the close route's yield and lag leave fixes unverified, and the residual
+    # left its open row
+    "CL-1223": "K00:design",
+    # an ask's date is the writer's, not the record's own
+    "CL-1227": "K11",
+    # two open rows own one mechanism, unflagged
+    "CL-1228": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
