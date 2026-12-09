@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1154"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",

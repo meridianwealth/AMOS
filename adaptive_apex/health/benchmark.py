@@ -3095,6 +3095,8 @@ FAULT_CLASS: Dict[str, str] = {
     # superseded step-4 research gates on an OPEN row whose recorded REDs fail
     # every promotion
     "CL-1153": "K12",
+    # provenance venue field and its own source field disagree
+    "CL-1154": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
