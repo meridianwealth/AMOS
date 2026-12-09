@@ -262,3 +262,66 @@ refetch carries it forward, with no list of files to maintain.
   optionally, and the gate's writer leg loads the written sidecar back through it.
 - Residual noise: `CSVReplayAdapter` prints one line per construction on a cross-venue file. That is the stated
   choice the adapter's comment requires, and it is printed once per adapter, not once per bar.
+
+## 9. Step 4 — pre-registration of (b2), with its gate (session A9, 2026-12-09)
+
+**Four-step: step 4 of 4, the pre-registration for section 8's recommendation.** It supersedes sections 4 and 6, whose
+scope (b1) was rejected in section 8. Committed ALONE, before the gate and before any code of (b2) lands.
+
+**What is built, and no more:**
+- `SeriesProvenance.data_venue`, optional, read only when a sidecar declares it (as section 4);
+- `CSVReplayAdapter.cross_venue`, the stated line (as section 4);
+- `market_data._completeness_sidecar(..., data_venue=None)`: when the argument is given, the written declaration
+  carries `"data_venue"`. The Binance intraday fetch passes `data_venue="binance"`, and the OHLCV companion inherits
+  it through the declaration it already copies;
+- `"data_venue": "binance"` in the five tracked hand-made Binance sidecars:
+  - `data/BTCUSDT_1d_full.csv.provenance.json`
+  - `data/btc_1m_march.csv.provenance.json`
+  - `data/markets/real/BTCUSDT_BINANCE_1d.jsonl.provenance.json`
+  - `data/markets/real/BTCUSDT_BINANCE_4h.jsonl.provenance.json`
+  - `data/markets/regime/ETH_USD_BINANCE_1d.jsonl.provenance.json`
+- the first file's writer path corrected (as section 4).
+
+`venue` is untouched everywhere. No live cache sidecar is rewritten.
+
+**Gate:** `scripts/mc_cl1154_data_venue.py`, committed ALONE after this section and before the results.
+
+**Seeds:** fixed 1154 and 20261209. Fresh: `--seed 1209`, stated here before any run.
+
+**D1, seeded worlds:** 400 sidecars per seed through the shipped `load_provenance` and `CSVReplayAdapter`:
+- `venue` drawn from kraken, ibkr and coinbase;
+- `data_venue` absent, the same as `venue`, or another venue among kraken, ibkr, coinbase and binance;
+- an explicit pricing venue in half of the cases;
+- a `source` naming Binance in a third of the cases.
+
+**GREEN, every world:**
+- the loaded `data_venue` is the declaration, or None when there is none;
+- the adapter's `venue` is the explicit venue, else the sidecar's `venue`;
+- `cross_venue` is stated if and only if `data_venue` is present and differs from that pricing venue.
+
+**D2, the writer:**
+- `_completeness_sidecar` on seeded crypto series (the same seeds; `BTC-USD.CC`; intervals 15m and 1h), called with
+  `data_venue="binance"`, writes `data_venue` "binance" and `venue` "kraken", and that declaration loads back through
+  `provenance_from_text` with the same two values;
+- called without the argument, it writes no `data_venue`;
+- the Binance intraday fetch's own call passes `data_venue="binance"` (read from its source with `inspect`).
+
+**D3, the tracked store:** every tracked `data/**/*.provenance.json`:
+- each loads;
+- `data_venue` is "binance" on exactly the five files above, and on no other;
+- each `venue` equals that file's `venue` at b80ee8bd.
+
+**Plants, each must turn its leg RED:**
+- **P1:** a loader that drops `data_venue`, HEAD's behaviour (D1).
+- **P2:** option (a), priced at the data venue (D1).
+- **P3:** a statement inferred from `source` instead of the field (D1).
+- **P4:** the writer ignores its argument (D2).
+
+**Verdict:** GREEN only if D1, D2 and D3 are GREEN on every seed and all four plants read RED. Anything else is RED,
+and a RED stops the landing.
+
+**Unmoved:**
+- `tests/test_csv_replay_adapter.py`, `tests/test_series_provenance_and_alignment.py` and
+  `tests/test_trusted_bar_count.py` pass unchanged;
+- the market-data and bar-completeness tests the focused set selects pass;
+- `tests/test_cl1154_data_venue.py` (plant, twin, explicit venue) stays RED on HEAD and GREEN after.
