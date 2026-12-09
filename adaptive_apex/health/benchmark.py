@@ -3274,6 +3274,15 @@ FAULT_CLASS: Dict[str, str] = {
     # no agent resource meter; S1-6 running cost unreconciled with measured
     # consumption (R07 audit, W10.02)
     "CL-1219": "K00:design",
+    # a standing P1 alert held silently after one repeat; escalated by nothing
+    # (alerts/queue.py plan)
+    "CL-1224": "K12",
+    # an acknowledged alert key never resolves, so its recurrence is skipped
+    # silently (alerts/queue.py plan)
+    "CL-1225": "K12",
+    # an incident whose source went unreadable is marked resolved, neither
+    # restored nor accounted (alerts/queue.py plan)
+    "CL-1226": "K15",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

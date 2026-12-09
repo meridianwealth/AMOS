@@ -2739,6 +2739,15 @@ CLUSTERS = (
         tier=3,
         note="audit intake 2026-12-09 (V-107); moved out of F14-VENDOR-FETCH-AND-TIME by amos-assistant at A9's route (F14 is ruling-blocked by CL-1111 and CL-979, and its mechanism is vendor fetch-and-time, not the provenance schema); Hussain 2026-12-09 'get it done now'. Tier 3, provisional.",
     ),
+    Cluster(
+        key="F285-ALERT-INCIDENT-LIFECYCLE",
+        mechanism="the notifier's incident state is not the condition's state: a standing P1 goes silent after one repeat, an acknowledged key is never resolved so its recurrence is never sent, an unreadable or stale source resolves an open incident, and the notifier's own death is recorded where only the notifier could deliver it",
+        rows=("1224", "1225", "1226"),
+        founded_on=("1224",),
+        files=("adaptive_apex/alerts/queue.py", "adaptive_apex/alerts/outbox.py", "adaptive_apex/alerts/rules.py", "scripts/loop_alerts.py", "adaptive_apex/health/watcher.py"),
+        tier=2,
+        note="Opened 2026-12-09 by session A10 acting as audit role R16 (automation observability) in the V1.5 breadth pass, logging only; held by amos-assistant for a builder's hand. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input and its registration-need page, it shares queue.py only for the baseline shelf; F104-NO-BACKUP: the backup copy rule, a condition, not the queue's incident lifecycle; F116-RECEIPT-CHAIN-WATCH: the receipt chain's readiness condition, shares rules.py only. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input and the registration-need page; this is the queue's incident lifecycle for every P1; F104-NO-BACKUP: the backup copy condition rule; shares rules.py only; F116-RECEIPT-CHAIN-WATCH: the receipt chain's readiness condition; shares rules.py only; F129-TELEGRAM-ACTIVITY-FEED: F129 renders the day's activity on the channel; this is the incident lifecycle of conditions already sent, the repeat and escalation of a standing P1.",
+    ),
 )
 
 
