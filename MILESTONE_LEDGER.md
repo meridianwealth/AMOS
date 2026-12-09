@@ -121200,3 +121200,5 @@ RULINGS: CL-1117 RULED by Hussain, *"yes"*: its fix is HELD until CL-1187 and CL
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: the R10 judge is not started, by the wave's prompt `NEXT — the judge waits on Hussain`
+
+*Dated note under addendum 1653, 2026-12-09 (amos-assistant), restating one ruling with its own quote so the record writer can bind it:* RULINGS: CL-1209 RULED by Hussain, *"yes. these faults should be logged atleast. they can stay disarmed no problem"*: the weekly probe stays DISARMED until this row is fixed.
