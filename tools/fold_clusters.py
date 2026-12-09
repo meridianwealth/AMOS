@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
@@ -414,7 +414,7 @@ CLUSTERS = (
                   "and there is no closed circuit from a failed strategy to "
                   "the next spawn's convention (the pieces exist and nothing "
                   "joins them)",
-        rows=("07", "50", "555", "671", "1138", "1146"),
+        rows=("07", "50", "555", "671", "1138", "1146", "1211"),
         founded_on=("07", "50"),
         files=("adaptive_apex/research/creation_score.py",
                "Strategy-Intake-Feasibility-Checklist.md"),
@@ -2112,7 +2112,7 @@ CLUSTERS = (
     Cluster(
         key="F193-GATE-MEASUREMENT-UNCALLED",
         mechanism="the ratified H45 measurement of the judge's doors on live cells is built but no loop, nightly or check calls it, so false rejections at the doors are never measured",
-        rows=("748", "781", "1139"),
+        rows=("748", "781", "1139", "1210"),
         founded_on=("748",),
         files=("adaptive_apex/health/gate_measurement.py", "adaptive_apex/health/full_assurance.py"),
         tier=2,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,

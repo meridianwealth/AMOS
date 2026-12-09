@@ -3233,6 +3233,23 @@ FAULT_CLASS: Dict[str, str] = {
     # weekly evidence snapshot due-test never comes out due (0 weekly of
     # 123)
     "CL-1203": "K01",
+    # section 29's 120-day Sharia eligibility validity vs a register with no
+    # expiry and a six-month registry window
+    "CL-1205": "K05",
+    # section 29's ethical and sanctions status: ruled, no record or check
+    "CL-1206": "K09",
+    # graduated kill-switch tiers built and tested, reached by no order path
+    "CL-1207": "K03",
+    # probe sender retries an accepted market SELL blind
+    "CL-1208": "K00:design",
+    # probe safety guards written as assert, removed under -O
+    "CL-1209": "K00:design",
+    # health/decision_quality.py: ratified H71 classifier with no standing
+    # caller and no receipt
+    "CL-1210": "K03",
+    # lesson closure: forward_judge folds two closing stores,
+    # boundary_learning reads only the row field no writer sets
+    "CL-1211": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
