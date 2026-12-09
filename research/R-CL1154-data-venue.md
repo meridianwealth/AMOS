@@ -185,3 +185,46 @@ replication's result. The build is section 4's, unchanged and still uncommitted.
 A RED stops the landing.
 
 **Unmoved:** as in section 4. The planted test `tests/test_cl1154_data_venue.py` and the three existing files pass.
+
+## 7. Step 1 — corrected: the measurement was wrong, 767 cross-venue sidecars, not 2 (session A9, 2026-12-09)
+
+**Four-step: step 1 again, a correction.** ~~measured 5,317 live sidecars: only BTCUSDT_1d_full and btc_1m_march carry
+another exchange's bars~~ — **wrong.** Section 1's measurement found too few. This section re-measures it.
+
+**How it was found:** sections 4 and 6 relied on that count. When I scoped the gate's real-store leg, the tracked
+sidecars under `data/markets/` declared `venue` "kraken" and a Binance `source`. The count could not include those, so
+I re-measured.
+
+**Re-measured on the live store** (derived from data, `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data`, every
+`*.provenance.json`, 2026-12-09): **767 of 5,317** sidecars name Binance in `source` and declare `venue` "kraken".
+
+| Where | Source | Files |
+|---|---|---|
+| `data/cache/` | `binance-public-klines` | 539 |
+| `data/cache/binance_ohlcv/` | `binance-public-klines` | 223 |
+| `data/` | `BTCUSDT_1d_full.csv` and `btc_1m_march.csv` | 2 |
+| `data/markets/real/` | `BTCUSDT_BINANCE_1d.jsonl` and `BTCUSDT_BINANCE_4h.jsonl` | 2 |
+| `data/markets/regime/` | `ETH_USD_BINANCE_1d.jsonl` | 1 |
+
+No other exchange names appear in `source` under a different `venue`.
+
+**By file age:** 490 were written in the last day, 44 in the last week, 229 in the last 30 days, and 4 are older.
+
+**The writer:** `adaptive_apex/data_vendors/market_data.py` `_completeness_sidecar`.
+- The cache rows are written by the Binance intraday fetch (the `_completeness_sidecar(...)` call before
+  `_write_companion`), with `source="binance-public-klines"`.
+- The venue is set as `venue=_bc.venue_for(symbol) or "unregistered"`, and `bar_completeness.venue_for` quotes
+  *"The venue whose calendar closes this symbol's bar"*. It returns "kraken" for every crypto symbol.
+- The OHLCV companion copies that declaration (`declared = dict(completeness or {})`).
+- The close sidecar's own `note` already says *"RESEARCH data only — execution venue and costs stay on the registry's
+  Kraken schedule"*, but in free text that no reader parses.
+
+**The minute-bar writer** (`series/minute_bars.py`) writes no `venue` and is not a provenance-schema sidecar. It has
+no label to contradict, so it is out of scope.
+
+**The gap, restated:** no field names where the bars came from, AND the one writer that fetches another exchange's
+bars writes none. Fixing two hand-made files leaves 765 files silent, and leaves every refetch writing new ones.
+Section 3's recommendation is re-scoped in section 8. Sections 5 and 6 stand as records of the earlier scope.
+
+**LEARN (drill step 23):** step 10 (measure on our stores) was done on a name pattern. It should have read the
+`source` field of every sidecar, which is what the re-measure did.
