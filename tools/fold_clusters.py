@@ -142,7 +142,7 @@ CLUSTERS = (
                   "doors whose own record shows they have never come out the "
                   "other way, and a creation score that is recorded and never "
                   "compared to anything",
-        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79", "1140"),
+        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79", "1140", "1163"),
         founded_on=("01", "02", "03", "13", "65"),
         files=("adaptive_apex/research/robustness_gate.py",
                "adaptive_apex/research/drawdown_limit.py",
@@ -1126,7 +1126,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136", "1161", "1162"),
         founded_on=("239",),
         files=("tools/known_failures.py",),
         tier=3,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,

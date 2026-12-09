@@ -3114,6 +3114,20 @@ FAULT_CLASS: Dict[str, str] = {
     # an off-by-one in a designed expression; no K class names an arithmetic
     # slip
     "CL-1160": "K00:design",
+    # reconsider's refusal test and the economics gate disagree on what
+    # refused means
+    "CL-1161": "K05",
+    # fee-change watch built and never constructed by a production pipeline
+    "CL-1162": "K03",
+    # E2-4 oracle cannot reject a single price-improved fill
+    "CL-1163": "K01",
+    # execution-record writer exists only on a sender that never sends
+    "CL-1164": "K03",
+    # the ramp above the pilot is built and has no caller
+    "CL-1165": "K03",
+    # strategy registry and order edges name instruments differently with no
+    # translation
+    "CL-1166": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
