@@ -3154,6 +3154,21 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1173": "K00:design",
     # no domain validation was designed for the S1-6 equity input
     "CL-1174": "K00:design",
+    # T2 re-sends a strategy's pilot entry on every --live run: no
+    # held/working check before the send (audit R05)
+    "CL-1187": "K00:venue",
+    # bar loop books the DECISION as the held position whatever the order did;
+    # an unheld SELL follows a refused entry (FP08, audit R05)
+    "CL-1188": "K00:venue",
+    # bar loop treats an ACK with no venue order id as SENT and never resolves
+    # it by client id (FP18, audit R05)
+    "CL-1189": "K00:venue",
+    # bar loop proves IBKR absence on an unsent deadline and one run's polls;
+    # T2 counts distinct runs (FP13, audit R05)
+    "CL-1190": "K05",
+    # bar loop marks a MISSING bar consumed; no retry, no expired record
+    # (FP19, audit R05)
+    "CL-1191": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
