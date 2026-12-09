@@ -3108,6 +3108,12 @@ FAULT_CLASS: Dict[str, str] = {
     # earned_authority reads one ruling per row while its docstring and S1-5
     # count every ruling
     "CL-1158": "K05",
+    # a measured power property of the ruled S1-1 rule, not a defect in a
+    # record
+    "CL-1159": "K00:measured",
+    # an off-by-one in a designed expression; no K class names an arithmetic
+    # slip
+    "CL-1160": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
