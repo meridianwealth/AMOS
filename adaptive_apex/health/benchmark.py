@@ -3367,6 +3367,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a bare import of a module below a root folder is not resolved by the
     # selector; CL-623's fix covered dotted names and path strings only
     "CL-1252": "K00:design",
+    # 46.3 says effective N is computed from the 180-scenario register (81.82,
+    # passes); the gate computes it from the 147 scored (66.82, fails)
+    "CL-1253": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
