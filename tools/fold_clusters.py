@@ -946,7 +946,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127"),
+        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
@@ -1941,7 +1941,7 @@ CLUSTERS = (
     Cluster(
         key="F168-TRADING-FIRST",
         mechanism="build capacity is allocated toward the trading pipeline on a measured basis, routine decisions are delegated by class, and one weekly headline reports edge and paper trades",
-        rows=("683", "684", "685", "817", "892"),
+        rows=("683", "684", "685", "817", "892", "1158"),
         founded_on=("683",),
         files=("adaptive_apex/governance/dispatcher.py", "tools/fold_clusters.py"),
         tier=2,

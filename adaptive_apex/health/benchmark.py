@@ -3102,6 +3102,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1155": "K12",
     # discovery catalogue snapshots stopped being refreshed and are still read
     "CL-1156": "K04",
+    # S1-5 adoption class counts release acts, not distinct rulings: a
+    # re-adopt under one authority and a FREE_TEXT rollback inflate it
+    "CL-1157": "K08",
+    # earned_authority reads one ruling per row while its docstring and S1-5
+    # count every ruling
+    "CL-1158": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
