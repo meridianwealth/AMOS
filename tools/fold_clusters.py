@@ -142,7 +142,7 @@ CLUSTERS = (
                   "doors whose own record shows they have never come out the "
                   "other way, and a creation score that is recorded and never "
                   "compared to anything",
-        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79"),
+        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79", "1140"),
         founded_on=("01", "02", "03", "13", "65"),
         files=("adaptive_apex/research/robustness_gate.py",
                "adaptive_apex/research/drawdown_limit.py",
@@ -336,7 +336,7 @@ CLUSTERS = (
                   "reachability is not derived from the mandate, breadth "
                   "admission is never measured, and the ruled "
                   "two-variants-per-theme bound is enforced by no module",
-        rows=("18", "32", "33", "35", "98", "220", "259", "799"),
+        rows=("18", "32", "33", "35", "98", "220", "259", "799", "1143", "1144"),
         founded_on=("18", "32", "33", "35", "98"),
         files=("adaptive_apex/research/trial_clustering.py",
                "adaptive_apex/compliance/sharia.py",
@@ -414,7 +414,7 @@ CLUSTERS = (
                   "and there is no closed circuit from a failed strategy to "
                   "the next spawn's convention (the pieces exist and nothing "
                   "joins them)",
-        rows=("07", "50", "555", "671"),
+        rows=("07", "50", "555", "671", "1138", "1146"),
         founded_on=("07", "50"),
         files=("adaptive_apex/research/creation_score.py",
                "Strategy-Intake-Feasibility-Checklist.md"),
@@ -469,7 +469,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101", "1141"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
@@ -1171,7 +1171,7 @@ CLUSTERS = (
     Cluster(
         key="F79-VENUE-FILL-FIELDS",
         mechanism="a live venue adapter returns a fill without a field the forward stage's realised-cost reading needs, so that venue's fills are counted and never costed (IBKR: the commission)",
-        rows=("277", "278", "713"),
+        rows=("277", "278", "713", "1145"),
         founded_on=("277",),
         files=("adaptive_apex/execution/live_ibkr_adapter.py",),
         tier=3,
@@ -2112,7 +2112,7 @@ CLUSTERS = (
     Cluster(
         key="F193-GATE-MEASUREMENT-UNCALLED",
         mechanism="the ratified H45 measurement of the judge's doors on live cells is built but no loop, nightly or check calls it, so false rejections at the doors are never measured",
-        rows=("748", "781"),
+        rows=("748", "781", "1139"),
         founded_on=("748",),
         files=("adaptive_apex/health/gate_measurement.py", "adaptive_apex/health/full_assurance.py"),
         tier=2,
@@ -2472,7 +2472,7 @@ CLUSTERS = (
     Cluster(
         key="F245-AUTHORITY-LADDER-NEVER-STEPS",
         mechanism="the authority ladder's one promotion and repair step, SuiteRecord.step_at_boundary, is called by no nightly, loop or tool, so no health suite can earn RED or leave quarantine and the freeze board is inert with no until; what a boundary is for a nightly suite is not ruled",
-        rows=("914",),
+        rows=("914", "1142"),
         founded_on=("914",),
         files=("adaptive_apex/health/authority.py", "scripts/run_health_checker.py"),
         tier=2,
@@ -2715,7 +2715,7 @@ CLUSTERS = (
     Cluster(
         key="F283-ROUTER-MATURATION-UNREACHABLE",
         mechanism="the FABRIC return router credits only matured legs, and its maturation rule (63 paper periods AND >= 30 fills) is unreachable for one-fill hold legs and years away for the rest, so scope receives no outcome feedback",
-        rows=("1134",),
+        rows=("1134", "1137"),
         founded_on=("1134",),
         files=("adaptive_apex/prospecting/boundary_learning.py",),
         tier=3,

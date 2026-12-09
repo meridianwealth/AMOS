@@ -3042,6 +3042,38 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1135": "K00:design",
     # E1-3 fails in every gate run and nothing escalates it
     "CL-1136": "K12",
+    # router_credits.jsonl appended at each boundary; no module reads it (the
+    # allocator and the index named as readers do not)
+    "CL-1137": "K07",
+    # fade_rate_for joins lessons to the family on edge_class/family, which no
+    # lesson row carries; 114 decay lessons match no class
+    "CL-1138": "K14",
+    # own_grid_pass_rate (R-F08-2's ruled re-open reading) is built and tested
+    # and no loop, nightly or check calls it
+    "CL-1139": "K03",
+    # H32.creation.improving compares focus with the arms the same fold put
+    # below the pool, GREEN on 430 of 430 plan rows
+    "CL-1140": "K01",
+    # spec component 8 'Index accuracy vs matured truth (correlation)' has no
+    # implementing check for the hunt index, attention index or pass_yield
+    "CL-1141": "K09",
+    # BudgetGovernor.update_dual_price is built and tested and no tick or
+    # sweep calls it; every dual price is 0.0 for ever
+    "CL-1142": "K03",
+    # the tester's near-duplicate surfacing has never fired (0 in 2,471
+    # cycles); keyed on labels it cannot see a cross-family copy
+    "CL-1143": "K01",
+    # rho-bar's pair coverage was never designed into the estimator's result;
+    # a scalar cannot say how much of the set it measured
+    "CL-1144": "K00:design",
+    # the held row's status says tagging has not arrived where the module's
+    # CL-538 note says it resolves through the journal, and the row drops the
+    # ref that would let it
+    "CL-1145": "K05",
+    # addendum 662 files a decay lesson on an ABSENT-check retirement; the
+    # refused-mean ABSENT retirement addendum 678 added fires `stopout` and
+    # files none
+    "CL-1146": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
