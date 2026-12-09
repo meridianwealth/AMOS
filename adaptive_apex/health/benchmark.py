@@ -3320,6 +3320,35 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1227": "K11",
     # two open rows own one mechanism, unflagged
     "CL-1228": "K05",
+    # CL: artifact_records watcher saturated by a repaired incident; reads
+    # AMBER every night, held in shadow
+    "CL-1237": "K12",
+    # a superseded notifier process kept writing the outbox after its restart
+    # and resolved the new release's incidents
+    "CL-1238": "K13",
+    # T-R14 edge check: 165 of 165 recorded readings UNDECIDED; the floor is
+    # unreachable in the forward horizon
+    "CL-1239": "K01",
+    # lessons.jsonl: the decay monitor's lesson id carries the telemetry day,
+    # so one condition repeats as a new id daily
+    "CL-1240": "K08",
+    # processed.jsonl: telemetry held for no profile is marked processed and
+    # never re-offered
+    "CL-1241": "K15",
+    # telemetry.jsonl regime_edge_faded: False on every row, an unmeasured
+    # input read as an observed negative
+    "CL-1242": "K02",
+    # a released loop executes a sibling tree's file the release manifest does
+    # not pin; an absent file skips the gate
+    "CL-1243": "K00:design",
+    # a command input is authorised by a free-text requester; no signature
+    # exists in the contract
+    "CL-1244": "K00:design",
+    # CL: evidence expiry compares timestamps as strings, offset-blind
+    "CL-1245": "K11",
+    # one order-capable Kraken key held by three read-only standing loops; its
+    # rights unrecorded
+    "CL-1246": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

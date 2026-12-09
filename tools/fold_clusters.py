@@ -919,7 +919,7 @@ CLUSTERS = (
     Cluster(
         key="F50-PASS-CANNOT-BE-REVOKED",
         mechanism="the forward stage that addendum 643 hands a passed cell's later life to has no standing judge: `promotion_judge` is built and tested, its only first-party caller is a script absent from `daemon_manager.LOOPS`, and the decay monitor the tester loop does run files lessons that no consumer turns into a state change",
-        rows=("150", "162", "169", "199", "395"),
+        rows=("150", "162", "169", "199", "395", "1239", "1240", "1241", "1242"),
         founded_on=("150",),
         files=("adaptive_apex/testing/promotion_judge.py", "scripts/t2_live_run.py", "adaptive_apex/research/decay_monitor.py"),
         tier=2,
@@ -1054,7 +1054,7 @@ CLUSTERS = (
     Cluster(
         key="F66-ARTIFACT-RECORDS-UNGUARDED",
         mechanism="the standing rule that `artifacts/` is append-only is enforced by no writer and watched by no nightly question, so a gate run replaces the record an addendum cites",
-        rows=("205", "232", "235", "255", "262", "263", "303", "390"),
+        rows=("205", "232", "235", "255", "262", "263", "303", "390", "1237"),
         founded_on=("205",),
         files=("adaptive_apex/governance/gate_report.py", "scripts/run_health_checker.py", "adaptive_apex/health/checkers/architecture.py"),
         tier=2,
@@ -1434,7 +1434,7 @@ CLUSTERS = (
     Cluster(
         key="F107-CODE-IDENTITY",
         mechanism="records cannot name the code that wrote them: harness receipts carry no identity and a strict reader refuses a new key, the nightly grades from uncommitted bytes, and two code versions write one ledger",
-        rows=("372", "376", "377"),
+        rows=("372", "376", "377", "1238"),
         founded_on=("372", "376", "377"),
         files=("adaptive_apex/health/ledger.py", "scripts/run_health_checker.py"),
         tier=2,
@@ -1444,7 +1444,7 @@ CLUSTERS = (
     Cluster(
         key="F108-ENVIRONMENT-PINS",
         mechanism="the interpreter and packages are unpinned and a release stamp records no environment, so an upgrade changes live behaviour with no commit and no release",
-        rows=("379",),
+        rows=("379", "1243"),
         founded_on=("379",),
         files=("requirements.txt", "requirements-dev.txt", "adaptive_apex/governance/release.py"),
         tier=3,
@@ -1454,7 +1454,7 @@ CLUSTERS = (
     Cluster(
         key="F109-ADOPT-AUTHORITY",
         mechanism="who may adopt is agreed, not enforced: --by is free text, the gate verdict is read from a mutable stamp in the release folder, and --interim bypasses it",
-        rows=("367", "406", "407", "463", "665"),
+        rows=("367", "406", "407", "463", "665", "1244"),
         founded_on=("367",),
         files=("tools/release.py",),
         tier=2,
@@ -2801,6 +2801,24 @@ CLUSTERS = (
         files=("adaptive_apex/research/bucket_model.py", "adaptive_apex/research/calibration_dataset.py"),
         tier=3,
         note="logged 2026-12-09 from A11 as audit role R05 (W04.04, dossier E01) draft; dormant (EmpiricalBucketForecastModel unregistered); intake owner amos-assistant at Hussain's word",
+    ),
+    Cluster(
+        key="F292-EVIDENCE-EXPIRY-TEXT-TIME",
+        mechanism="a lifecycle time comparison done on timestamp text rather than on parsed, timezone-normalised instants, with no invalid or date-only rule",
+        rows=("1245",),
+        founded_on=("1245",),
+        files=("adaptive_apex/runtime/evidence_ledger.py",),
+        tier=3,
+        note="audit R12 W02.01; dossier FP26 DECLINED PROPOSALS at intake — F205-VENUE-IDENTITY: F205 is which venue an instrument trades on; this is the evidence ledger comparing expiry instants as text, sharing pipeline.py by file only; F268-LIVE-ORDER-PATH-RESIDUE: F268 is the live order path; evidence expiry is a lifecycle time comparison in the evidence ledger, not an order-path step; F288-CONFIG-KEYS-UNCONSUMED: F288 is config keys no code reads; this is a time comparison done on timestamp text, a different mechanism.",
+    ),
+    Cluster(
+        key="F293-CREDENTIAL-SCOPE",
+        mechanism="a credential is not scoped to the process that needs it: any caller can read any secret, and read-only work holds order-capable (and unattested) venue rights",
+        rows=("1246",),
+        founded_on=("1246",),
+        files=("adaptive_apex/secret_env.py", "scripts/capture_venue_telemetry.py", "scripts/venue_fee_measure.py", "scripts/measure_per_instrument_cost.py"),
+        tier=2,
+        note="found by the R06 audit session 2026-12-09 (W03.01); dossier CASE T07 DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: its mechanism is the cost inputs the loops read, not which credential they hold; F132-LOOP-SCHEDULER: F132 is the loop scheduler; the fault is that read-only loops hold an order-capable, unattested key, which no scheduling change touches; F139-SUITE-TIME-ONE-RUNNER: suite runtime, unrelated; F14-VENDOR-FETCH-AND-TIME: vendor fetch timing, not credential scope; F72-FILL-CAPTURE-UNSCHEDULED: F72 is when fill capture runs; this is which venue rights the credential it loads carries, a credential-scope mechanism.",
     ),
 )
 
