@@ -95,3 +95,33 @@ the replay then says so on its record. The audit's one file is fixed, and so is 
 - A settled ruling it re-opens: none. `venue`'s meaning, as R-TB-1's sidecar declares it, stands.
 - An existing module it duplicates: none. `SeriesProvenance` is extended, not copied.
 - What would overturn it: a reader that took `venue` as the origin. Step 1's route found none.
+
+## 4. Step 4 — pre-registration, committed alone before the code lands (session A9, 2026-12-09)
+
+**Four-step: step 4 of 4, the pre-registration.**
+
+**What is built, and no more:**
+- `SeriesProvenance.data_venue`, optional, read only when a sidecar declares it;
+- `CSVReplayAdapter.cross_venue`: a stated line when `data_venue` differs from the venue the replay prices at, printed
+  once;
+- `"data_venue": "binance"` in `data/BTCUSDT_1d_full.csv.provenance.json` and `data/btc_1m_march.csv.provenance.json`;
+- the first file's `source` writer path corrected to `legacy/apex_root_runners/consolidate_binance_daily.py`.
+
+`venue` is untouched in every sidecar.
+
+**Simulation leg (planted run):** tests/test_cl1154_data_venue.py
+- **Plant:** a Binance-sourced sidecar priced at Kraken. It must load `data_venue == "binance"` with `venue` still
+  "kraken". The adapter must price at Kraken and state the cross-venue choice.
+- **Twin:** a sidecar whose bars come from its own pricing venue states nothing, and an old sidecar without the field
+  loads with `data_venue` None.
+- An explicit pricing venue is stated against the data venue too.
+- RED on HEAD (the field and the statement are absent), GREEN after.
+- **Unmoved:** the existing adapter and provenance tests (`tests/test_csv_replay_adapter.py`,
+  `tests/test_series_provenance_and_alignment.py`, `tests/test_trusted_bar_count.py`) pass unchanged. No replay's venue
+  moves.
+
+**Agreement:** the code leg (five readers take `venue` as the pricing and calendar venue), the store leg (5,317
+sidecars, only two cross-exchange) and the research leg (origin is its own relation; a venue code is its own
+identifier) agree that origin needs its own field. They disagree only on how much the mislabel costs: Makarov & Schoar
+say usually little, but unboundedly in episodes. That is why the build states the choice rather than moving the
+pricing.
