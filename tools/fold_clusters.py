@@ -142,7 +142,7 @@ CLUSTERS = (
                   "doors whose own record shows they have never come out the "
                   "other way, and a creation score that is recorded and never "
                   "compared to anything",
-        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79", "1140", "1163"),
+        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79", "1140", "1163", "1169", "1170"),
         founded_on=("01", "02", "03", "13", "65"),
         files=("adaptive_apex/research/robustness_gate.py",
                "adaptive_apex/research/drawdown_limit.py",
@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,

@@ -3128,6 +3128,20 @@ FAULT_CLASS: Dict[str, str] = {
     # strategy registry and order edges name instruments differently with no
     # translation
     "CL-1166": "K05",
+    # order path asks class sign-off only; per-instrument eligibility and
+    # AuthorityModel are never asked (V-609)
+    "CL-1167": "K05",
+    # T-R9 net_book_check built, never called; pilot ceiling and venue capital
+    # never summed before a send (V-609)
+    "CL-1168": "K03",
+    # require_authority cannot refuse a malformed, string-typed, expired or
+    # revoked sign-off (V-609, FP10)
+    "CL-1169": "K01",
+    # g1_ready cannot reject an expired traded-universe screening record
+    # (V-609)
+    "CL-1170": "K01",
+    # T2 (b) range (1, 10**6) admits every count above zero
+    "CL-1171": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
