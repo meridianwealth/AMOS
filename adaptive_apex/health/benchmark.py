@@ -3262,6 +3262,9 @@ FAULT_CLASS: Dict[str, str] = {
     # FIX_DRILL step 16's disagreement escalation (second reader, then
     # sitting) has no code in the close's blind read
     "CL-1215": "K09",
+    # provisional made_on is the heading's first quoted date, not the
+    # addendum's own date
+    "CL-1216": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
