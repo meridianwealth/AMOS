@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "note": "research/R-CL1154-data-venue.md",
+ "claims": [
+  {
+   "key": "19acc7f19d6092de",
+   "claim": "A settled ruling it re-opens: none. venue's meaning, as R-TB-1's sidecar declares it, stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "no-reopened-ruling claim only in research note",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "32ba936d7d068fc6",
+   "claim": "On the build: 3 passed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_cl1154_data_venue.py",
+   "why": "no recorded run; could not execute tests",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1d5de784",
+   "why": "Step 3 commit records options broken and recommendation",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "7b5c24e4d2e12c36",
+   "claim": "The two real files, read through the build: data/BTCUSDT_1d_full.csv and data/btc_1m_march.csv load venue \"kraken\" and data_venue \"binance\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A9/data/btc_1m_march.csv.provenance.json",
+   "why": "venue kraken and data_venue binance in both sidecars",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "8462090543220803",
+   "claim": "Read against the pre-registration b80ee8bd (section 4). Built as section 4 says, nothing more (in the working tree, landed after this note reads READY):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:b80ee8bd",
+   "why": "pre-registration commit exists; wt-A9 holds the listed build",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "8d7ab974a49c4b77",
+   "claim": "RECOMMENDATION: (b), PROVISIONAL R-CL1154-1. amos-assistant relayed it on 2026-12-09 (\"(b).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "relay quote appears only in research note",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "922921b0263cb599",
+   "claim": "The planted run. tests/test_cl1154_data_venue.py, 3 tests:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A9/tests/test_cl1154_data_venue.py",
+   "why": "file exists with exactly three tests",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "a09bd6cc4d4e35c1",
+   "claim": "Option: (c) rename venue to pricing_venue everywhere; What it is: the schema says what it means; Breaks on: a migration across 5,317 sidecars and every reader, far wider than the row; it renames a meaning nobody misreads except where origin",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1d5de784",
+   "why": "commit rejects (c) as 5,317-sidecar migration",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "b28b42c44eacb30a",
+   "claim": "Build it now, PROVISIONAL\").",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "quote appears only in research note",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "bdef019587ec311d",
+   "claim": "On HEAD's code: 3 failed (the field and the statement are absent).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_cl1154_data_venue.py",
+   "why": "no recorded run; could not execute tests",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "c42db0f8cd2ea606",
+   "claim": "The audit's one file is fixed, and so is the second file the measurement found (btc_1m_march.csv), which the audit did not name.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A9/data/BTCUSDT_1d_full.csv.provenance.json",
+   "why": "both sidecars in wt-A9 carry data_venue binance",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "c4c9921d956d781a",
+   "claim": "With the unmoved files tests/test_csv_replay_adapter.py, tests/test_series_provenance_and_alignment.py and tests/test_trusted_bar_count.py: 72 collected, 72 passed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_csv_replay_adapter.py",
+   "why": "72 collected/passed not recorded; could not run",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "cd92aaec006cc5e3",
+   "claim": "Option: (a) rewrite venue to \"binance\"; What it is: the label names the origin; Breaks on: csv_replay_adapter.py:137 takes the replay's cost schedule from it; the registry has no Binance schedule, so a replay of these files raises CostSched",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/replay/csv_replay_adapter.py",
+   "why": "line 137 uses provenance venue; registry lacks binance; 5317 sidecars",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  },
+  {
+   "key": "eda45cfdab558fda",
+   "claim": "RULINGS: R-CL1154-1 (option (b)): PROVISIONAL, self-resolved, awaiting Hussain's confirm.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1d5de784",
+   "why": "commit labels PROVISIONAL R-CL1154-1; no ledger ruling exists",
+   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "50efd92d-dba9-41b1-b3a7-a9bc0777ec06",
+   "cost_usd": 0.3398318,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-09"
+  },
+  {
+   "session_id": "333fa89e-eb9d-4b27-8311-3039449e8ac2",
+   "cost_usd": 0.1606278,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-09"
+  }
+ ]
+}

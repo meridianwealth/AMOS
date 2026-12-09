@@ -125,3 +125,25 @@ sidecars, only two cross-exchange) and the research leg (origin is its own relat
 identifier) agree that origin needs its own field. They disagree only on how much the mislabel costs: Makarov & Schoar
 say usually little, but unboundedly in episodes. That is why the build states the choice rather than moving the
 pricing.
+
+## 5. Step 4 results — the build and its planted run (session A9, 2026-12-09)
+
+**Read against the pre-registration b80ee8bd (section 4).** Built as section 4 says, nothing more (in the working
+tree, landed after this note reads READY):
+- `SeriesProvenance.data_venue`;
+- `CSVReplayAdapter.cross_venue`;
+- `"data_venue": "binance"` in the two Binance sidecars;
+- the writer path corrected.
+
+**The planted run.** `tests/test_cl1154_data_venue.py`, 3 tests:
+- On HEAD's code: **3 failed** (the field and the statement are absent).
+- On the build: **3 passed**.
+- With the unmoved files `tests/test_csv_replay_adapter.py`, `tests/test_series_provenance_and_alignment.py` and
+  `tests/test_trusted_bar_count.py`: **72 collected, 72 passed**.
+
+**The two real files, read through the build:** `data/BTCUSDT_1d_full.csv` and `data/btc_1m_march.csv` load `venue`
+"kraken" and `data_venue` "binance". Their replays price at Kraken as before, and now say so.
+
+*Re-fetch of step 2's sources, 2026-12-09 (`tools/refetch_check.py`), dated note:* a first re-fetch read rows 1 and 2 as summaries only and could not fetch row 3 (its DOI only redirects; the NBER working paper w25426 returned 502). An in-place edit of rows 1 and 3 to point the checker at the PROV-O hadPrimarySource anchor and at the NBER page was refused as a rewrite of a committed step and is withdrawn; the rows stand as committed at c5a5bae0 and were re-fetched as they stand. None is VERIFIED verbatim, so none bears weight beyond what step 1's own route established on our code and stores. The decision rests on that route.
+
+RULINGS: R-CL1154-1 (option (b)): PROVISIONAL, self-resolved, awaiting Hussain's confirm.
