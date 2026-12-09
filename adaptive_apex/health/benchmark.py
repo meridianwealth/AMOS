@@ -3370,6 +3370,113 @@ FAULT_CLASS: Dict[str, str] = {
     # 46.3 says effective N is computed from the 180-scenario register (81.82,
     # passes); the gate computes it from the 147 scored (66.82, fails)
     "CL-1253": "K00:design",
+    # IBKR submit without an order id booked SUBMITTED under the sentinel
+    # 'UNKNOWN'
+    "CL-1254": "K00:venue",
+    # two live Sharia eligibility sources against section 29's one
+    "CL-1255": "K05",
+    # bar loop ignores the venue's never_existed answer on a SENT order
+    "CL-1256": "K00:venue",
+    # bar loop resolves and polls orders in memory only; no RESOLVED_* or
+    # ORDER_STATUS row is journaled (FP18, audit R12)
+    "CL-1257": "K06",
+    # approval ledger passes a string to the structured authority resolver and
+    # reads its exception as 'no approval required' (FP25, audit R12)
+    "CL-1258": "K01",
+    # T2 per-strategy melt hard-codes ruled_dd_limit 0.30; the book tier reads
+    # L from config; latent drift (audit R12)
+    "CL-1259": "K05",
+    # bar-loop sender divides GBP pilot by a quote-currency close with no
+    # FX/pence conversion (second copy of CL-1118)
+    "CL-1260": "K00:venue",
+    # test failures that entered the adopted release are owned by no row and
+    # triaged by no session
+    "CL-1261": "K15",
+    # findings entered the estate in an external audit report and were neither
+    # logged nor dispositioned
+    "CL-1262": "K15",
+    # K00:design: the manager's refusals and boot starts have no store to
+    # plant a missing row in
+    "CL-1263": "K00:design",
+    # K09: section 28 states recovery holds authority at A0 and no code enters
+    # RECOVERY on a reboot
+    "CL-1264": "K09",
+    # K07: the watcher's RED receipt for a dead notifier is recorded and
+    # nothing carries it to a person
+    "CL-1265": "K07",
+    # 1308.HK ex-dividend 2026-12-04 consumed before the vendor back-adjusted
+    # history: distribution never credited to T1 equity
+    "CL-1266": "K15",
+    # completeness trusts the whole prefix from the last-index bar's close;
+    # unordered input admits an open interior bar (FP37, latent)
+    "CL-1267": "K11",
+    # the sidecar declares the adjusted field while a row may carry the raw
+    # close; two owners of 'which field is this row' disagree
+    "CL-1268": "K05",
+    # the caller's holdout boundary and the recorded reservation disagree, and
+    # the caller's wins
+    "CL-1269": "K05",
+    # rows judged by the pre-BHY release after the control was built enter the
+    # weekly close unmarked, keyed by data date at p = 1
+    "CL-1270": "K13",
+    # g3/g4 record unruled and gate nothing; no alternative exit or sizing
+    # policy is compared on the same signal
+    "CL-1271": "K00:design",
+    # T-R14 edge check basis names the cost registry when the cause is no T2
+    # deployment (forward_edge_check.edge_state)
+    "CL-1272": "K05",
+    # question_proof grades a question PLANTED on a benchmark plant of any age
+    # (health/question_proof.py read_questions)
+    "CL-1273": "K04",
+    # design: every agent role runs on one model vendor with no second-vendor
+    # qualification or declared fallback (governance/agent_roles.py)
+    "CL-1274": "K00:design",
+    # CL-xxxx: milestone_score._jsonl drops a torn store line silently (FP46
+    # part 2)
+    "CL-1275": "K10",
+    # CL-xxxx: current_milestone selects the contract without run_on (FP46
+    # part 3); a design absence, no record to plant
+    "CL-1276": "K00:design",
+    # CL-xxxx: _stale outside score()'s try turns a bad as_of into 'goal
+    # contract unreadable'
+    "CL-1277": "K00:design",
+    # T-R4 pilot_size admits NaN impact and NaN dial and returns a NaN
+    # minimum; no caller (FP11, audit R12)
+    "CL-1278": "K01",
+    # forward judge: T-R7/T-R14 NOT ASKABLE without an F28 profile and
+    # stop-out unmeasured, so 40 of 47 strategies can only be held
+    # (testing/forward_judge.py)
+    "CL-1279": "K01",
+    # K00:design: an ack row has no provenance field to plant a wrong value
+    # into
+    "CL-1280": "K00:design",
+    # K13: an old release's loop kept writing live stores after its
+    # replacement started
+    "CL-1281": "K13",
+    # a NaN/inf/future timestamp cannot be rejected by the staleness gate's
+    # comparisons
+    "CL-1282": "K01",
+    # a NaN or length-mismatched pair yields a correlation that no threshold
+    # can reject
+    "CL-1283": "K01",
+    # closure re-probe callback ignores its seed and returns the night's
+    # green, so it cannot reject (FP49, audit R12)
+    "CL-1284": "K01",
+    # register reads FIXED while the adopted release lacks the build; no
+    # reader compares the two (audit R12)
+    "CL-1285": "K05",
+    # close_queue.py status/report start the close runner as a side effect of
+    # a read (audit R12)
+    "CL-1286": "K00:design",
+    # K00:design: no rights record or export check for vendor-licensed content
+    # exists to plant against
+    "CL-1287": "K00:design",
+    # K00:design: no host-offset measurement exists in any standing path to
+    # plant against
+    "CL-1288": "K00:design",
+    # the returned bar and the window's own newest_close disagree on which bar
+    # is latest
+    "CL-1289": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
