@@ -228,3 +228,37 @@ Section 3's recommendation is re-scoped in section 8. Sections 5 and 6 stand as 
 
 **LEARN (drill step 23):** step 10 (measure on our stores) was done on a name pattern. It should have read the
 `source` field of every sidecar, which is what the re-measure did.
+
+## 8. Step 3 — re-scoped on section 7's corrected count, and the recommendation (session A9, 2026-12-09)
+
+**Four-step: step 3 again, after the corrected step 1.** Section 3 rejected options (a) and (c), and those rejections
+stand: 767 files make (a) and (c) wider still. What changes is (b)'s reach.
+
+| Option | What it is | Breaks on | Carried |
+|---|---|---|---|
+| (b1) two files only, sections 4 and 6 | `data_venue` on two hand-made sidecars | leaves 765 sidecars silent, and the Binance fetch keeps writing new ones on every refetch: it is scoped to the audit's one file, which R3 calls the check, not the gap | **REJECTED** |
+| (b2) the writer and the five hand-made files | `_completeness_sidecar` takes an explicit `data_venue` argument, and the Binance intraday fetch passes "binance". The OHLCV companion copies the declaration, as it already copies the rest. The five tracked hand-made files declare it. `venue` is untouched everywhere. | the 762 live cache sidecars stay silent until their next refetch; 490 were rewritten in the last day and 4 are older than 30 days | **RECOMMENDED** |
+| (b3) (b2) plus a one-off backfill of the 762 live cache sidecars | a session rewrites live cache sidecars | it writes a live store under the cache-pair protocol while the loops read it, for files that are disposable by design (addendum 132) and refetched on their own schedule; it adds a live-store mutation to a labelling fix | **REJECTED** |
+
+**RECOMMENDATION: (b2), PROVISIONAL R-CL1154-1.** It is (b) of section 3 with the writer in scope. It is
+self-resolved, awaits Hussain's confirm, and has been sent to amos-assistant.
+
+**Not inferred from `source`.** The argument is explicit at the one call site that knows it fetches Binance. A
+`source` string is never parsed into a venue, which is R-TB-1's posture and plant P3's target.
+
+**What it does that the check does not require (R3):** the declaration is made where the bars are fetched. Every
+refetch carries it forward, with no list of files to maintain.
+
+**Break-test (the seven items).**
+- Holdout, hindsight, small N: nothing is fitted.
+- Uncounted trials: this is the second scope of one design. (b1) is recorded in sections 4 to 6, and is not counted as
+  a result.
+- Cost differences: none. `venue` is untouched, so the replay's schedule, the freshness calendar and the completeness
+  calendar read exactly as before.
+- A settled ruling it re-opens: none. The cache notes' own *"execution venue and costs stay on the registry's Kraken
+  schedule"* is what `venue` keeps saying.
+- An existing module it duplicates: none. `_completeness_sidecar` is extended in place.
+- What would overturn it: a strict reader that refuses unknown sidecar keys. `provenance_from_text` reads extras
+  optionally, and the gate's writer leg loads the written sidecar back through it.
+- Residual noise: `CSVReplayAdapter` prints one line per construction on a cross-venue file. That is the stated
+  choice the adapter's comment requires, and it is printed once per adapter, not once per bar.
