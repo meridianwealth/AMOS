@@ -62,7 +62,14 @@ Sharpe of 0.07 over 130 point-in-time windows.
 3. Asks for Hussain, through amos-assistant (engineering raises, does not pick):
    (a) should the water-filling overflow from capacity-bound focus arms keep going to arms with 0 finds in 100k+
        looks (crypto at every bar size, every sub-day arm)?
-   (b) should crypto, 47% of the universe and 0 finds, keep its share of the budget at Kraken's 160 bps round trip?
+   (b) should crypto, 47% of the universe (556 instruments) and 0 finds, keep its share of the hunt budget? The
+       binding reason is GROSS edge, not cost: of 84,312 crypto toll-gate cells, 64.4% are negative before any
+       cost, and the share clearing each rung of the Kraken cost ladder (`execution/fee_ladder.py`,
+       `cost_registry.py:647`) is 0.3% at 160 bps, 1.8% at 120, 3.9% at 80, 5.4% at 60, 20.2% at the 10 bps floor
+       and 35.6% at zero cost; 2 of 2,281 judged crypto cells passed and none became a find. *(Corrected
+       2026-12-09 before landing: the first draft framed this on "Kraken's 160 bps round trip"; Hussain pointed to
+       the cost ladder, and since 2026-12-01 the toll gate charges 215-223 bps a crypto round trip, so cost was
+       neither the figure nor the reason.)*
 4. From the CR-DQN citation review of the same day (literature graded by three research legs): (i) the stepwise SPA
    of Hsu, Hsu & Kuan 2010 — `hansen_spa.py` lines 416-421 compute its first step only (a ruling on KC4's method);
    (ii) volatility-conditioned rules (Han, Yang & Zhou 2013; `research/regime_proposals.py:667` marks
