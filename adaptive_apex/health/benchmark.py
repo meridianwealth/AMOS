@@ -3358,6 +3358,15 @@ FAULT_CLASS: Dict[str, str] = {
     # bar loop --live restart: section 30 restart discipline not built on the
     # registered live path
     "CL-1249": "K09",
+    # T1's scoring series for the ISUS leg is never refreshed; bar refresh and
+    # the freshness watch key on the research series
+    "CL-1250": "K04",
+    # the whole-suite set never took in the root package __init__'s own
+    # import-time imports; an absence of design, not a plantable record
+    "CL-1251": "K00:design",
+    # a bare import of a module below a root folder is not resolved by the
+    # selector; CL-623's fix covered dotted names and path strings only
+    "CL-1252": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

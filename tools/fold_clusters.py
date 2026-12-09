@@ -982,7 +982,7 @@ CLUSTERS = (
     Cluster(
         key="F57-ISUS-RESEARCH-PROXY",
         mechanism="t0_parity.SERIES_SPEC substitutes SPY.US (USD, S&P 500) for ISUS (GBX, MSCI USA Islamic) with no stated basis or measured fit, and every tester stage scores the holding on the substitute",
-        rows=("164", "187", "188", "813"),
+        rows=("164", "187", "188", "813", "1250"),
         founded_on=("164",),
         files=("adaptive_apex/testing/t0_parity.py",),
         tier=2,
@@ -1716,7 +1716,7 @@ CLUSTERS = (
     Cluster(
         key="F139-SUITE-TIME-ONE-RUNNER",
         mechanism="the estate's proving work is repeated and serialised where its answer is already on record: every build owes a full suite twice by hand while the nightly promotion runs it daily and attributes it; the close's test step is serial and its base-side gates re-run verdicts of commits that cannot change; the only import-closure selector picks gates, never tests; no per-test duration is recorded",
-        rows=("554", "560", "574", "623", "625"),
+        rows=("554", "560", "574", "623", "625", "1251", "1252"),
         founded_on=("554",),
         files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "scripts/run_module_selftest.py", "FIX_DRILL.md", "conftest.py"),
         tier=2,
