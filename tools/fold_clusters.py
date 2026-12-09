@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -946,7 +946,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174", "1182", "1193"),
+        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174", "1182", "1193", "1219"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
@@ -1536,7 +1536,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1186"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1186", "1218"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,

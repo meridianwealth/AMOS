@@ -3265,6 +3265,15 @@ FAULT_CLASS: Dict[str, str] = {
     # provisional made_on is the heading's first quoted date, not the
     # addendum's own date
     "CL-1216": "K05",
+    # single-witness price data under the Stage 1 paper book; no fallback for
+    # 11 of 15 routes (R07 audit, W10.03)
+    "CL-1217": "K00:design",
+    # no retirement route for MC gates; 166 never-GREEN gates selected
+    # forever; promotion 0 passes in 33 nights (R07 audit, W10.06)
+    "CL-1218": "K00:design",
+    # no agent resource meter; S1-6 running cost unreconciled with measured
+    # consumption (R07 audit, W10.02)
+    "CL-1219": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
