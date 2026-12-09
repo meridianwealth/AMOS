@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -395,7 +395,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808", "1058"),
+        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808", "1058", "1116"),
         founded_on=("08", "63"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",
@@ -427,7 +427,7 @@ CLUSTERS = (
         mechanism="estate-wide statistical policy with no owner — MinTRL is "
                   "the binding gate and it is a bar-length problem, and no "
                   "outlier or winsorization policy exists anywhere",
-        rows=("15", "97"),
+        rows=("15", "97", "1112", "1128"),
         founded_on=("15", "97"),
         files=("adaptive_apex/research/deflated_sharpe.py",),
         tier=3,
@@ -680,7 +680,7 @@ CLUSTERS = (
                   "lifecycle in ERROR and blocks the bot for good (two call "
                   "sites, both `mark_error`), and nothing stops two live "
                   "runners trading one account",
-        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257", "479", "492", "493", "497", "1085"),
+        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257", "479", "492", "493", "497", "1085", "1109"),
         founded_on=("121", "122"),
         files=("adaptive_apex/run_live_loop.py",),
         tier=2,
@@ -856,7 +856,7 @@ CLUSTERS = (
     Cluster(
         key="F43-TRUSTED-PREFIX-UNENFORCED",
         mechanism="R-TB-4's trusted-prefix exclusion is ruled and reaches no loop: `series/provenance.py` `trusted_prefix` has one first-party caller, `research/bar_io.py`, which is unreached, while the creation loop's own loader `held_book.load_adjusted_series` reads the CSV whole — 315 of 1,340 cached series fitted one bar past their declared prefix",
-        rows=("142", "182", "183", "482", "62", "83", "864", "873", "957"),
+        rows=("142", "182", "183", "482", "62", "83", "864", "873", "957", "1115"),
         founded_on=("142",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
@@ -946,7 +946,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740", "745", "746", "747", "825", "828"),
+        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
@@ -1090,7 +1090,7 @@ CLUSTERS = (
     Cluster(
         key="F70-DATA-GAP-OPEN-ITEMS",
         mechanism="`adaptive_apex/research/data_gaps.py` holds one open item per distinct missing data input the creation gate parks cells on (more history, a clean series, a field the rule reads); each item's opportunity cost is the refreshed gap fold, and the item closes when its kind has no parked cell and no SHORT near-miss",
-        rows=("212", "213", "243", "261", "271", "272", "273", "274", "285", "784", "816"),
+        rows=("212", "213", "243", "261", "271", "272", "273", "274", "285", "784", "816", "1114"),
         founded_on=("212", "213"),
         files=("adaptive_apex/research/data_gaps.py", "data/loop_state/bg_data_gap_state.json"),
         tier=2,
@@ -1108,7 +1108,7 @@ CLUSTERS = (
     Cluster(
         key="F72-FILL-CAPTURE-UNSCHEDULED",
         mechanism="the venue fill capture (`scripts/capture_venue_telemetry.py`) has no scheduled runner, so every reader of the captured fills (the book ladder in `adaptive_apex/testing/venue_book.py`) reads UNMEASURED",
-        rows=("227", "530", "798", "904", "992", "1017", "1036"),
+        rows=("227", "530", "798", "904", "992", "1017", "1036", "1106"),
         founded_on=("227",),
         files=("scripts/capture_venue_telemetry.py", "adaptive_apex/testing/venue_book.py"),
         tier=2,
@@ -2265,7 +2265,7 @@ CLUSTERS = (
     Cluster(
         key="F212-KRAKEN-TIER-ROUTE",
         mechanism="Kraken's 60 bps taker tier is not reached: the operator act and the choice between the assets-on-platform and volume routes are undecided, so the registry charges 80 (register row X17, CP-KRAKEN-TIER)",
-        rows=("778",),
+        rows=("778", "1108", "1110"),
         founded_on=("778",),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,

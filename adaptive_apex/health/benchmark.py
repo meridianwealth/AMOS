@@ -2974,6 +2974,57 @@ FAULT_CLASS: Dict[str, str] = {
     # vault push refused on the CL-1073 false positive quoted in the vault's
     # own row; registered-id skip reads a table the vault lacks
     "CL-1105": "K12",
+    # IBKR ConnectionError recorded run after run (161 consecutive), nothing
+    # restarts the gateway
+    "CL-1106": "K12",
+    # IBKR confirmation questions auto-answered on the live order path
+    "CL-1107": "K00:venue",
+    # no venue-alternative cost comparison for crypto was ever designed
+    "CL-1108": "K00:design",
+    # cross-process nonce ordering on one Kraken key; exists only against the
+    # venue
+    "CL-1109": "K00:venue",
+    # registry comment and the venue's public schedule disagree
+    "CL-1110": "K05",
+    # dividend withholding was never modelled
+    "CL-1111": "K00:design",
+    # print repair built and tested, reached by the creation loop only, not
+    # paper or live
+    "CL-1112": "K03",
+    # venue calendar built, not consulted by the paper step loop
+    "CL-1113": "K03",
+    # vendor split record and the served series disagree
+    "CL-1114": "K05",
+    # bar treated as closed before the venue forms its closing price
+    "CL-1115": "K11",
+    # no step-time field was designed for the T1 snapshot
+    "CL-1116": "K00:design",
+    # the send path is built and tested (factory monkeypatched) but no caller
+    # reaches a working adapter
+    "CL-1117": "K03",
+    # order sizing at the live send
+    "CL-1118": "K00:venue",
+    # probe-era base-unit cap on the Kraken send
+    "CL-1119": "K00:venue",
+    # no adapter-level size bound on the IBKR send
+    "CL-1120": "K00:venue",
+    # live settlement and reconciliation never exercised
+    "CL-1121": "K00:venue",
+    # no deployed-size book record was designed for S1-6
+    "CL-1122": "K00:design",
+    # the ruled ground-truth limb of section 46.7 is unbuilt and the scorer
+    # has no instrument
+    "CL-1123": "K09",
+    # record_ask built and tested, called by nothing
+    "CL-1124": "K03",
+    # scorer's reported distance and the binding own-fill count disagree
+    "CL-1125": "K05",
+    # the scorer's equity sum and the book's UNMEASURED venue reading disagree
+    "CL-1126": "K05",
+    # no ask route for proposals the exit counts was designed
+    "CL-1127": "K00:design",
+    # CL-97's outlier policy built, not reached by the S1-1 read
+    "CL-1128": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
