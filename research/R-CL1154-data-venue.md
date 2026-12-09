@@ -70,3 +70,28 @@ a cost path, and is rejected below.
 - Row 3, arguing the other way: the price gap between Binance BTCUSDT and Kraken BTC-USD is usually small. So the label's
   practical cost is usually small too. But it is unbounded in episodes, and a reader cannot see which kind of bar they
   hold without knowing the origin. That supports naming it, not changing what it is priced at.
+
+## 3. Step 3 — the options broken, and the recommendation (session A9, 2026-12-09)
+
+**Four-step: step 3 of 4**
+
+| Option | What it is | Breaks on | Carried |
+|---|---|---|---|
+| (a) rewrite `venue` to "binance" | the label names the origin | `csv_replay_adapter.py:137` takes the replay's cost schedule from it; the registry has no Binance schedule, so a replay of these files raises `CostScheduleAbsent` (or prices at a schedule we never measured); the freshness calendar moves; it contradicts 5,315 other sidecars' meaning; a cost path moving is a ruling | **REJECTED** |
+| (b) add `data_venue` | `venue` unchanged; `SeriesProvenance.data_venue` optional and read when present; the two Binance files declare it; the replay STATES a cross-venue pricing | none found: no schedule, calendar or figure moves | **RECOMMENDED** |
+| (c) rename `venue` to `pricing_venue` everywhere | the schema says what it means | a migration across 5,317 sidecars and every reader, far wider than the row; it renames a meaning nobody misreads except where origin differs, which (b) names | **REJECTED** |
+
+**RECOMMENDATION: (b), PROVISIONAL R-CL1154-1.** amos-assistant relayed it on 2026-12-09 ("(b). Build it now,
+PROVISIONAL"). It is self-resolved and awaits Hussain's confirm.
+
+**What it does that the check does not require (R3):** any future cross-exchange series can declare its origin, and
+the replay then says so on its record. The audit's one file is fixed, and so is the second file the measurement found
+(`btc_1m_march.csv`), which the audit did not name.
+
+**Break-test (the seven items).**
+- Holdout, hindsight, small N: nothing is fitted.
+- Uncounted trials: this is the first design.
+- Cost differences: none move. `venue` is untouched, and the replay prices exactly as before.
+- A settled ruling it re-opens: none. `venue`'s meaning, as R-TB-1's sidecar declares it, stands.
+- An existing module it duplicates: none. `SeriesProvenance` is extended, not copied.
+- What would overturn it: a reader that took `venue` as the origin. Step 1's route found none.
