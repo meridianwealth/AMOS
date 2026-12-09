@@ -3142,6 +3142,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1170": "K01",
     # T2 (b) range (1, 10**6) admits every count above zero
     "CL-1171": "K01",
+    # the weekly sealed-plant seed stopped being produced after 20261108 and
+    # is still read by the doors/power/leak readings (recurrence after
+    # CL-1028's fix)
+    "CL-1175": "K04",
     # declined scenarios enter the artifact stage and six are neither counted
     # nor accounted for
     "CL-1172": "K15",
