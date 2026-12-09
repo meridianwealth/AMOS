@@ -53,3 +53,20 @@ a cost path, and is rejected below.
   when present and never inferred. The two known cross-exchange files carry it.
 - The statement is printed and not seen. Mitigation: it is an attribute of the adapter (`cross_venue`) that any
   record can carry.
+
+## 2. Step 2 — graded sources on naming where data came from apart from where it is priced (session A9, 2026-12-09)
+
+**Four-step: step 2 of 4**
+
+| # | Source | Finding | Scope | Grade |
+|---|---|---|---|---|
+| 1 | W3C, PROV-O: The PROV Ontology, W3C Recommendation 2013 (https://www.w3.org/TR/prov-o/) | provenance records an entity's origin as its own relation (`prov:hadPrimarySource`, `prov:wasDerivedFrom`), apart from the entity's other attributes | a data-model standard, not a measurement | A (a W3C Recommendation; sells nothing) |
+| 2 | ISO 10383, Market Identifier Codes (https://www.iso20022.org/market-identifier-codes) | a MIC identifies a trading venue; the venue a price was formed on is an identifier in its own right | the standard's registry page | A (an ISO standard; sells nothing) |
+| 3 | Makarov & Schoar, "Trading and arbitrage in cryptocurrency markets", Journal of Financial Economics 135(2), 2020 (https://doi.org/10.1016/j.jfineco.2019.07.001) | **arguing the other way:** cross-exchange bitcoin price deviations are large in episodes and small outside them, so pricing one exchange's bars as another's is often close | 2017-2018 exchange data | A |
+
+**What it settles.**
+- Decide on A: origin is its own fact (rows 1 and 2). A single field cannot carry both where a price formed and where
+  a series is priced.
+- Row 3, arguing the other way: the price gap between Binance BTCUSDT and Kraken BTC-USD is usually small. So the label's
+  practical cost is usually small too. But it is unbounded in episodes, and a reader cannot see which kind of bar they
+  hold without knowing the origin. That supports naming it, not changing what it is priced at.
