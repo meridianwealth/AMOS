@@ -3025,6 +3025,23 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1127": "K00:design",
     # CL-97's outlier policy built, not reached by the S1-1 read
     "CL-1128": "K03",
+    # no rule or check for account identifiers in tracked files was ever
+    # designed
+    "CL-1129": "K00:design",
+    # no refusal of an undeclared interval was designed
+    "CL-1130": "K00:design",
+    # specification text and coded entry disagree
+    "CL-1131": "K05",
+    # coded signal line and the standard the rule names disagree
+    "CL-1132": "K05",
+    # tie handling of the breakout entry was never designed
+    "CL-1133": "K00:design",
+    # the maturation gate has never come out matured
+    "CL-1134": "K01",
+    # benchmark-relative sizing was never designed
+    "CL-1135": "K00:design",
+    # E1-3 fails in every gate run and nothing escalates it
+    "CL-1136": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

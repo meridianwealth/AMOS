@@ -1063,7 +1063,7 @@ CLUSTERS = (
     Cluster(
         key="F67-LIBRARY-RULE-FIDELITY",
         mechanism="a library rule whose coded behaviour is not the strategy its name and hypothesis state, or whose grid crosses a parameter the rule never reads",
-        rows=("206", "297"),
+        rows=("206", "297", "1131", "1132", "1133"),
         founded_on=("206",),
         files=("scripts/run_specifications.py", "scripts/loop_background.py"),
         tier=3,
@@ -1126,7 +1126,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136"),
         founded_on=("239",),
         files=("tools/known_failures.py",),
         tier=3,
@@ -1653,7 +1653,7 @@ CLUSTERS = (
     Cluster(
         key="F131-INTRADAY-HORIZON",
         mechanism="the hunt runs daily rules on sub-day bars and scopes every newer family to 1d, and the judge prices a sub-day decision at the next close while the fill delay is unmeasured, so no intraday horizon has ever been tested or could pass",
-        rows=("517", "519", "568", "578", "815"),
+        rows=("517", "519", "568", "578", "815", "1130"),
         founded_on=("517",),
         files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/theme_variants.py", "scripts/run_specifications.py", "adaptive_apex/research/fill_convention.py"),
         tier=2,
@@ -2702,6 +2702,33 @@ CLUSTERS = (
         files=("adaptive_apex/testing/promotion_judge.py", "adaptive_apex/testing/containment.py"),
         tier=3,
         note="Split from F268 at Hussain's send-back of R-F23-1 (2026-12-04), so F268 closes on its rows; research by the four steps DECLINED PROPOSALS at intake — F03-DATA-GATE-GATES-NOTHING: its mechanism is a data gate that refuses nothing; condition (d) does gate, and the question is whether its interval covers at the station's look counts; F181-G62-GATES-NOTHING: its mechanism is the G6-2 edge gate deciding nothing; this row is the calibration of T-R3's cost-precision interval, a different gate and quantity; F68-FORWARD-COST-BASIS: its mechanism is units and naming in the forward stage's cost comparisons; this row is the coverage of a sequential stopping interval, a statistical calibration.",
+    ),
+    Cluster(
+        key="F280-ACCOUNT-ID-IN-PUBLIC-TREE",
+        mechanism="a live broker account identifier is committed in clear text across tracked files of a repository mirrored publicly, and no check (the backup's G4 scans secret patterns only) looks for account identifiers",
+        rows=("1129",),
+        founded_on=("1129",),
+        files=("config/system.yaml", "config/config_loader.py"),
+        tier=2,
+        note="audit intake 2026-12-09 (V-105); tier 2 by the stated definition (undetectable by the health estate), provisional DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation loop's cost input; this is an account identifier published in tracked files, not a cost figure; F132-LOOP-SCHEDULER: F132 is the tester loop's cadence and work; this is a disclosure of an account id in the tree, unrelated to scheduling; F204-KILL-SCOPE-UNCONSULTED: F204 is kill-switch scopes nobody consults; this is an identifier committed in clear text, not a switch.",
+    ),
+    Cluster(
+        key="F283-ROUTER-MATURATION-UNREACHABLE",
+        mechanism="the FABRIC return router credits only matured legs, and its maturation rule (63 paper periods AND >= 30 fills) is unreachable for one-fill hold legs and years away for the rest, so scope receives no outcome feedback",
+        rows=("1134",),
+        founded_on=("1134",),
+        files=("adaptive_apex/prospecting/boundary_learning.py",),
+        tier=3,
+        note="audit intake 2026-12-09 (V-210); tier 3 by the stated definition, provisional DECLINED PROPOSALS at intake — F15-PREMIUM-AND-BUCKET-ROUTE: F15 is the fabric-to-creation handover of family and bucket; this is the router's maturation rule that no leg can meet, so it never learns.",
+    ),
+    Cluster(
+        key="F284-EDGE-AGAINST-ZERO",
+        mechanism="the evidence sizer and the G6-2 scale gate measure edge against zero, while the stage exit measures against a baseline; no benchmark, beta or excess term exists in testing, governance or runtime",
+        rows=("1135",),
+        founded_on=("1135",),
+        files=("adaptive_apex/testing/evidence_sizing.py",),
+        tier=3,
+        note="audit intake 2026-12-09 (V-403); tier 3 by the stated definition, provisional DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is the sizer's paper returns omitting the deployed flat fee; this is the sizer and G6-2 measuring edge against zero instead of a benchmark; F122-SIZE-BY-EVIDENCE-RULING: F122 is the unrouted ruling on the evidence shrink; this is the missing benchmark or excess term in the edge itself; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is oversampling and quiet-versus-stuck forward evidence; this is what the sizing edge is measured against.",
     ),
 )
 
