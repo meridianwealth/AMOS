@@ -3074,6 +3074,27 @@ FAULT_CLASS: Dict[str, str] = {
     # refused-mean ABSENT retirement addendum 678 added fires `stopout` and
     # files none
     "CL-1146": "K09",
+    # a gate whose fixture is sampled from the live register, so its verdict
+    # follows the register's owed-row count
+    "CL-1147": "K05",
+    # an accepted-red gate that times out on every run and nothing escalates
+    # it
+    "CL-1148": "K12",
+    # a no-op gate whose record has never come out GREEN, red on live-store
+    # reads and an unnormalised partial
+    "CL-1149": "K01",
+    # a gate's stand-in for a shipped object no longer has the interface the
+    # shipped reader calls
+    "CL-1150": "K05",
+    # a step-4 research gate whose recorded RED fails every promotion and
+    # nothing carries it
+    "CL-1151": "K12",
+    # a step-4 research gate on an OPEN row whose recorded RED fails every
+    # promotion
+    "CL-1152": "K12",
+    # superseded step-4 research gates on an OPEN row whose recorded REDs fail
+    # every promotion
+    "CL-1153": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -784,7 +784,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066", "1082"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066", "1082", "1147", "1150", "1151", "1152"),
         founded_on=("132",),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
@@ -1536,7 +1536,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
@@ -1797,7 +1797,7 @@ CLUSTERS = (
     Cluster(
         key="F149-AGENT-ROLE-REGISTRY",
         mechanism="roles exist only as briefs; one vendor-neutral role registry (authority, route, tools, HALT classes, required records, model tier, qualifying replay) with generated adapters for Claude, Codex and a local model",
-        rows=("616", "618", "619", "630", "690", "763", "1062", "1077"),
+        rows=("616", "618", "619", "630", "690", "763", "1062", "1077", "1153"),
         founded_on=("616",),
         files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py"),
         tier=2,
