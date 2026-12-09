@@ -1,0 +1,55 @@
+# R-CL1154 — a sidecar names the venue its bars came from (CL-1154, session A9)
+
+Four steps, PROVISIONAL R-CL1154-1, option (b). amos-assistant, 2026-12-09 (Hussain: "get it done now"):
+*"(b). Build it now, PROVISIONAL (R-CL1154-1)... Leave venue untouched in all 5,317 sidecars. Record (a) and (c) as
+rejected options in the note, with your reasons."*
+
+## 1. Step 1 — route, what exists, the gap, measured on our stores (session A9, 2026-12-09)
+
+**Four-step: step 1 of 4**
+
+**The claim** (audit V-107, register CL-1154): `data/BTCUSDT_1d_full.csv.provenance.json` carries `"venue": "kraken"`,
+but the bars are Binance BTCUSDT daily klines (`legacy/apex_root_runners/consolidate_binance_daily.py`), and research
+reads the file. A reader cannot tell the source venue from the label.
+
+**Route (R4).**
+- **Step 2, the failing thing's own docstring, answers what `venue` MEANS.** `adaptive_apex/replay/csv_replay_adapter.py`
+  says `venue` "is the venue whose measured cost schedule the replay is priced against". At line 137:
+  `self.venue = venue or self.provenance.venue`. And: "a caller may legitimately replay one venue's bars priced against
+  another's schedule and that is a stated choice rather than a silent one".
+- **Step 4, who consumes the value:**
+  - `run_replay.py:34` builds `CSVReplayAdapter(csv_path=args.csv)` with no venue, so the field picks the cost
+    schedule;
+  - `bar_completeness.venue_for` is "The venue whose calendar closes this symbol's bar";
+  - `freshness.py:163` picks the session calendar from a sidecar's `venue`;
+  - `market_data.py:1085`: "kraken is the trading venue, not the data vendor".
+- **Step 5, the store** (measured on the live tree, every `data/**/*.provenance.json`, 5,317 sidecars):
+  - `venue` names the trading or calendar venue throughout: ibkr 1,924, kraken 1,175, fx 466, plus krx and tsx.
+  - Where the data came from is free text in `source` (mostly eodhd).
+  - **Exactly two files carry bars from a different EXCHANGE than their `venue`:** `data/BTCUSDT_1d_full.csv` and
+    `data/btc_1m_march.csv`, both Binance BTCUSDT under venue "kraken".
+- **Clause (a), two owners:** the label and the source text disagree about the exchange. That IS the finding. The
+  label is right by the schema's meaning, and the schema has no field for the other fact.
+
+**What exists (S3).** `SeriesProvenance` (`adaptive_apex/series/provenance.py`) has `venue` and `source`, and no field
+for the bars' origin venue. Nothing reads `source` as data.
+
+**Differential.**
+- (A) The label is wrong: `venue` should read binance.
+- (B) The schema lacks an origin-venue field, so a cross-exchange series is a silent choice.
+
+What separates them: the five readers above take `venue` as the PRICING and CALENDAR venue. Under (A), replays of these
+files would price at a schedule the registry does not have and raise. The evidence supports (B).
+
+**The gap (R3).** No sidecar can say where its bars came from. A series traded on one exchange and priced at another is
+silent, and the adapter's docstring requires it to be stated. In its absence, a Binance USDT series is read as Kraken
+USD with nothing to tell a reader otherwise.
+
+**Classification.** Engineering. No cost schedule, calendar, figure or universe moves under (b). Option (a) WOULD move
+a cost path, and is rejected below.
+
+**Pre-mortem.**
+- A later sidecar from another exchange omits `data_venue`, and the silence returns. Mitigation: the field is read
+  when present and never inferred. The two known cross-exchange files carry it.
+- The statement is printed and not seen. Mitigation: it is an attribute of the adapter (`cross_venue`) that any
+  record can carry.
