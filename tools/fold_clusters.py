@@ -2748,6 +2748,15 @@ CLUSTERS = (
         tier=2,
         note="Opened 2026-12-09 by session A10 acting as audit role R16 (automation observability) in the V1.5 breadth pass, logging only; held by amos-assistant for a builder's hand. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input and its registration-need page, it shares queue.py only for the baseline shelf; F104-NO-BACKUP: the backup copy rule, a condition, not the queue's incident lifecycle; F116-RECEIPT-CHAIN-WATCH: the receipt chain's readiness condition, shares rules.py only. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input and the registration-need page; this is the queue's incident lifecycle for every P1; F104-NO-BACKUP: the backup copy condition rule; shares rules.py only; F116-RECEIPT-CHAIN-WATCH: the receipt chain's readiness condition; shares rules.py only; F129-TELEGRAM-ACTIVITY-FEED: F129 renders the day's activity on the channel; this is the incident lifecycle of conditions already sent, the repeat and escalation of a standing P1.",
     ),
+    Cluster(
+        key="F286-NONFINITE-GATE-INPUTS",
+        mechanism="gates whose refusals are written as `<`/`>` comparisons admit NaN, because every comparison with NaN is False; no finite-domain check at the gate's inputs or parameters",
+        rows=("1229", "1230", "1231"),
+        founded_on=("1229",),
+        files=("adaptive_apex/runtime/economics.py", "adaptive_apex/runtime/data_integrity.py"),
+        tier=3,
+        note="logged by audit role R15 (W04.05, dossier CASE E02); both gates are on the RuntimePipeline path, which no daemon loop runs today DECLINED PROPOSALS at intake — F14-VENDOR-FETCH-AND-TIME: vendor fetch timing, not numeric domain; F25-GOV-CITED-RULINGS: that cluster is about rulings cited without a ledger entry; this is numeric-domain handling in the gate; F74-STANDING-REDS-UNOWNED: that cluster is about standing RED gates with no owner; this is a gate that cannot refuse NaN.",
+    ),
 )
 
 

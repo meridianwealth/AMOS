@@ -3283,6 +3283,15 @@ FAULT_CLASS: Dict[str, str] = {
     # an incident whose source went unreadable is marked resolved, neither
     # restored nor accounted (alerts/queue.py plan)
     "CL-1226": "K15",
+    # CL-NNNN: economics gate passes NaN gross edge / confidence; NaN
+    # thresholds accepted
+    "CL-1229": "K01",
+    # CL-NNNN: data-integrity gate passes NaN close, then raises on every
+    # later event
+    "CL-1230": "K01",
+    # the sizing stage's minimum and FX-age refusals fail open on NaN,
+    # unparseable and future inputs
+    "CL-1231": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
