@@ -3100,6 +3100,8 @@ FAULT_CLASS: Dict[str, str] = {
     # presence refresh raises every fabric cycle on a new creation outcome
     # kind, escalated by nothing
     "CL-1155": "K12",
+    # discovery catalogue snapshots stopped being refreshed and are still read
+    "CL-1156": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
