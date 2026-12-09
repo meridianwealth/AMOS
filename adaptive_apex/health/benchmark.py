@@ -3349,6 +3349,15 @@ FAULT_CLASS: Dict[str, str] = {
     # one order-capable Kraken key held by three read-only standing loops; its
     # rights unrecorded
     "CL-1246": "K00:design",
+    # presence_records ALIVE deadline widened by the store's own outage
+    # spacings (XmR over every gap)
+    "CL-1247": "K04",
+    # fabric presence_refresh_error on every cycle, graded GREEN by stage
+    # census, alerted by nothing
+    "CL-1248": "K12",
+    # bar loop --live restart: section 30 restart discipline not built on the
+    # registered live path
+    "CL-1249": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
