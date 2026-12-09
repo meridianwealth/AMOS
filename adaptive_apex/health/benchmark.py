@@ -3142,6 +3142,14 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1170": "K01",
     # T2 (b) range (1, 10**6) admits every count above zero
     "CL-1171": "K01",
+    # declined scenarios enter the artifact stage and six are neither counted
+    # nor accounted for
+    "CL-1172": "K15",
+    # no date binding between the S1-6 equity reading and the window it prices
+    # was designed
+    "CL-1173": "K00:design",
+    # no domain validation was designed for the S1-6 equity input
+    "CL-1174": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
