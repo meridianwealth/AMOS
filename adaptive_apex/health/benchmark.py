@@ -3154,6 +3154,30 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1173": "K00:design",
     # no domain validation was designed for the S1-6 equity input
     "CL-1174": "K00:design",
+    # the ex-ante window gate has refused every low_vol_rank cell that could
+    # hold
+    "CL-1176": "K01",
+    # vrp_timing built and scoped, reached by no standing loop
+    "CL-1177": "K03",
+    # no standing route for the cross-sectional family was designed
+    "CL-1178": "K00:design",
+    # no horizon longer than daily was designed into the hunt
+    "CL-1179": "K00:design",
+    # bar-loop exit quantity from decision notional/price, not the filled
+    # position
+    "CL-1180": "K05",
+    # exit gated by the entry's T2_READY state
+    "CL-1181": "K00:venue",
+    # S1-6 paper-to-pounds at 1.0 vs T-R8 paper weight 0.5
+    "CL-1182": "K05",
+    # budget basis claims ES clamp; compute_envelope has no production caller
+    "CL-1183": "K03",
+    # a ruled control applied only forward leaves the admitted population it
+    # was ruled for uncontrolled
+    "CL-1184": "K00:design",
+    # a GBP notional read as USD at the deployed-size cost dial while the
+    # estate's own GBPUSD cache says 1.30
+    "CL-1185": "K05",
     # a suite comparison whose base collected 10 of 18,505 cannot reject a
     # regression and reports none
     "CL-1186": "K01",
@@ -3190,6 +3214,25 @@ FAULT_CLASS: Dict[str, str] = {
     # no enforcement of S11: agents read every credential, allow rules
     # pre-approve Get-Content and Remove-Item, egress open
     "CL-1204": "K00:design",
+    # S1-1 comparator read from research_symbol while the leg scores on
+    # scoring_spec since CL-813
+    "CL-1193": "K05",
+    # venue book: bankroll plus fills, never conserved against the venue's
+    # balances or ledger
+    "CL-1196": "K15",
+    # Perold parts on mixed denominators; no production caller
+    "CL-1197": "K00:design",
+    # evidence sizer's floor and SE count held bars, not trades
+    "CL-1199": "K08",
+    # a bar trusted at its nominal close while the vendor is still writing it
+    # (publication lag, not the close time)
+    "CL-1200": "K11",
+    # the vendor verification gate's contract forbids the bypass every
+    # production fetch passes
+    "CL-1201": "K05",
+    # weekly evidence snapshot due-test never comes out due (0 weekly of
+    # 123)
+    "CL-1203": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

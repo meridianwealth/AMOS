@@ -183,7 +183,7 @@ CLUSTERS = (
                   "families trade six shapes, three of eight published "
                   "effects can never spawn, and four implemented non-price "
                   "families are unreachable from the hunt",
-        rows=("11", "23", "30", "31", "44", "254", "473", "570", "571"),
+        rows=("11", "23", "30", "31", "44", "254", "473", "570", "571", "1176", "1177", "1178"),
         founded_on=("11", "23", "30", "31", "44"),
         files=("adaptive_apex/research/shape_family_map.py",
                "adaptive_apex/research/known_knowns.py"),
@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -395,7 +395,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808", "1058", "1116"),
+        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808", "1058", "1116", "1199"),
         founded_on=("08", "63"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",
@@ -856,7 +856,7 @@ CLUSTERS = (
     Cluster(
         key="F43-TRUSTED-PREFIX-UNENFORCED",
         mechanism="R-TB-4's trusted-prefix exclusion is ruled and reaches no loop: `series/provenance.py` `trusted_prefix` has one first-party caller, `research/bar_io.py`, which is unreached, while the creation loop's own loader `held_book.load_adjusted_series` reads the CSV whole — 315 of 1,340 cached series fitted one bar past their declared prefix",
-        rows=("142", "182", "183", "482", "62", "83", "864", "873", "957", "1115"),
+        rows=("142", "182", "183", "482", "62", "83", "864", "873", "957", "1115", "1200"),
         founded_on=("142",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
@@ -946,7 +946,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174"),
+        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174", "1182", "1193"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
@@ -991,7 +991,7 @@ CLUSTERS = (
     Cluster(
         key="F58-TRACKED-LIVE-STORES",
         mechanism="live daemon stores tracked by git are rewound by whole-tree git operations in a shared tree",
-        rows=("167", "237", "240", "253", "264", "265", "404", "636", "637", "1071", "1072", "1074"),
+        rows=("167", "237", "240", "253", "264", "265", "404", "636", "637", "1071", "1072", "1074", "1203"),
         founded_on=("167",),
         files=("scripts/daemon_manager.py", ".gitignore"),
         tier=2,
@@ -1072,7 +1072,7 @@ CLUSTERS = (
     Cluster(
         key="F68-FORWARD-COST-BASIS",
         mechanism="the forward stage's cost comparisons pair figures in different units or name different quantities with one word, so a test reads stricter than it is",
-        rows=("208", "209", "210", "225", "258", "276", "1102", "1192"),
+        rows=("208", "209", "210", "225", "258", "276", "1102", "1185", "1192", "1197"),
         founded_on=("208", "209", "210"),
         files=("adaptive_apex/testing/containment.py", "adaptive_apex/research/forward_feedback.py", "adaptive_apex/research/forward_edge_check.py", "adaptive_apex/testing/budget_estimator.py"),
         tier=2,
@@ -1378,7 +1378,7 @@ CLUSTERS = (
     Cluster(
         key="F101-SIZER-OMITS-DEPLOYED-FLAT",
         mechanism="the evidence sizer reads the paper path's returns, which carry the paper charge only, while T2 restates every fill with the deployed size's fixed fee; the two readers of one fill disagree on its cost",
-        rows=("346", "1039"),
+        rows=("346", "1039", "1183"),
         founded_on=("346",),
         files=("adaptive_apex/testing/evidence_sizing.py", "scripts/t2_live_run.py"),
         tier=3,
@@ -1653,7 +1653,7 @@ CLUSTERS = (
     Cluster(
         key="F131-INTRADAY-HORIZON",
         mechanism="the hunt runs daily rules on sub-day bars and scopes every newer family to 1d, and the judge prices a sub-day decision at the next close while the fill delay is unmeasured, so no intraday horizon has ever been tested or could pass",
-        rows=("517", "519", "568", "578", "815", "1130"),
+        rows=("517", "519", "568", "578", "815", "1130", "1179"),
         founded_on=("517",),
         files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/theme_variants.py", "scripts/run_specifications.py", "adaptive_apex/research/fill_convention.py"),
         tier=2,
@@ -2004,7 +2004,7 @@ CLUSTERS = (
     Cluster(
         key="F176-MULTI-INSTRUMENT-LANE",
         mechanism="`research/spawn.py` and the creation cell are one rule on one instrument; no object runs a rule across many instruments, the breadth route MinTRL names",
-        rows=("697", "759", "765", "829", "838", "976", "1057"),
+        rows=("697", "759", "765", "829", "838", "976", "1057", "1184"),
         founded_on=("697",),
         files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/research/sufficiency_attribution.py", "adaptive_apex/research/premium_stage.py", "adaptive_apex/research/cell_cost.py"),
         tier=2,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1187", "1188", "1189", "1190", "1191", "1202"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,
