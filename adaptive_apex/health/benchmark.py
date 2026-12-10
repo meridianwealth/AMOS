@@ -3488,6 +3488,8 @@ FAULT_CLASS: Dict[str, str] = {
     # two money-path readers disagree on a kept _ohlcv stem with no file moved
     # (CL-631 recurrence)
     "CL-1293": "K05",
+    # six testing components built and tested, reached by no standing loop
+    "CL-1294": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
