@@ -121202,3 +121202,44 @@ FILES. `MILESTONE_LEDGER.md` (this addendum only).
 LEFTOVERS: the R10 judge is not started, by the wave's prompt `NEXT — the judge waits on Hussain`
 
 *Dated note under addendum 1653, 2026-12-09 (amos-assistant), restating one ruling with its own quote so the record writer can bind it:* RULINGS: CL-1209 RULED by Hussain, *"yes. these faults should be logged atleast. they can stay disarmed no problem"*: the weekly probe stays DISARMED until this row is fixed.
+
+## Addendum 1654 — Depth-pass sitting with Hussain: the sixteen waiting items answered one by one, R-CL1086-2 RULED, the regime predictor commissioned (CL-1370, F11), and every deferral recorded with its trigger (session amos-assistant, live tree, 2026-12-10)
+
+**Context.** The audit depth pass finished on 2026-12-10: 23 sessions, report at audit/handbacks/depth/_REPORT_COMPILED.md. At Hussain's *"yes"* its 44 distinct faults landed as CL-1326 to CL-1369 (vault 139ece7e, repo 7ba1a613), with the ownerless and new clusters taken by amos-assistant for intake and released parked. Hussain then walked the report's sixteen waiting items one at a time. His answers are below, verbatim, each with the question it answered. The recommendations put to him on items 1 to 13 were the assistant's judgement, not four-step research; only item 14 was presented from a note that ask_readiness reads READY.
+
+**The answers.**
+1. Transcript retention before 2026-12-13 (RP-COORD-1's evidence, A6). Asked: "Do you want the retention raised?" (recommendation: raise cleanupPeriodDays). Answer: *"recommendation taken"*. Hussain ran the command himself; user settings read cleanupPeriodDays 365, checked by amos-assistant. Whether RP-COORD-1 is re-baselined, scored on what remains, or retired stays open.
+2. IBKR gateway, GATEWAY_DOWN since 2026-12-02 13:54Z. Answer: *"login done"*, then *"its says logged in"*. A read-only auth-status read at 15:12:21Z returned AUTHENTICATED, connected, not competing. Fills from 12-02 and 12-03 are past the capture's 7-day lookback (CL-280's fourth hole).
+3. Kraken key permissions (CL-1246). Readback by Hussain: every permission was ticked, including Withdraw, Deposit, Earn and Export data; asked "Are all of these ticked on the estate's key, including Withdraw?", answer *"yes"*. Asked "Will you untick those four now?", answer *"done"*. Not verified from the venue side.
+4. The full IBKR account number in a cost-preview store and in git history before the stores left git (A15). Asked whether to run a read-only exposure check. Answer: *"skip"*. Not acted on.
+5. The paper-book hold (the T1 state store since 2026-11-16). Asked: "Keep the hold?" Answer: *"yes"*.
+6. One real IBKR Flex statement to settle the pence unit (CL-1350). Answer: *"keep it open"*.
+7. One read-only IBKR contract-details pull. Answer: *"yes"*. Done: 40 of 45 paper legs resolved; 1308.HK trades in board lots of 1,000 with no fractions, BHP.AU and PME.AU take whole shares only, the rest are fraction-eligible; the two .KO legs and the three FX pairs did not resolve in the one-off read. The raw answers carried the full account number 40 times; it was masked before the file was kept (audit/venue_reads/, untracked).
+8. The S4U sandbox test of CL-1238's cause (A5). Asked: "Allow it?" Answer: *"yes"*. BLOCKED: Windows refused to register the task from a non-elevated session ("Access is denied"); nothing was created and nothing is left behind.
+9. An elevated read of the loops' loaded code. Answer: *"yes"*. Run by Hussain as Administrator: all fifteen recorded loop processes run releases\r20261207-0ba5bb7's scripts on the release's own environment (releases\_env\d444991f2ac3817a). Command lines only; module lists not read.
+10. A read-only Kraken TradesHistory read. Answer: *"yes"*. The venue returned 14 fills; all 14 held fills match field by field, none missing, none extra.
+11. A settled-cash witness (A1). Answer: *"skip"*.
+12. Venue evidence for routes outside the registry (A8). Asked: "Fold it into the BTC ruling?" Answer: *"yes"*.
+13. Model spend to replay the agent-role competence cases (A6, W10.01). Asked: "Hold off on the spend?" Answer: *"yes"*.
+14. R-CL1086-2 (addendum 1643 item 5; research/R-CL1086-d-gate-calibration.md reads READY). Asked: "Approve R-CL1086-2 (per-venue shortfall range + empirical-Bernstein width), built when (d) first reads a live width-regime sample?" Answer: *"yes"*. F277 now waits on that trigger, not on Hussain. The related contradiction A11 routed (item 6 of 1643) is already logged as CL-1102.
+15. R-CL04-1's re-ask (regime sizing). Hussain rejected testing the labeller alone: *"but then we're checking something wrong as ive created a regime decay monitor along with the estimator"*. Asked: "Commission a four-step on fragility-keyed sizing (estimator + decay monitor) using the recorded forward calls?" Answer: *"yes and can we make sure by the end of it we have on module where those two components are folded in as thats what makes it the regime predictor"*. CL-1370 logged in F11 (vault b97efc40, repo 346439ae); F11's stale queued close was cancelled by Hussain; F11 handed to A1 with the four steps and the one regime-predictor module to build. Option A stays in force meanwhile. The research note R-CL04-regime-sizing-multipliers.md reads NOT READY (C1, O1, G1) and is repaired inside that hand.
+16. Owners for the clusters with no open assignment: settled at the landing (amos-assistant intake, released parked).
+
+**A standing rule, relayed by live-review (Hussain at live-review's terminal).** On 2026-12-09: *"join by mechanism and message amos-assistant about it so it can have those clusters removed from the close queue"*. On 2026-12-10: *"i want that as a standing rule"*. Read as: a new fault row joins the cluster of its mechanism even when that cluster's close is QUEUED, and amos-assistant cancels that queued close. Applied today, each cancel typed by Hussain because the assistant's permission check refuses the command: F256, F119, F246, F22, F233, F03, F57, F142 and F11.
+
+**Asked and answered in the same sitting.** Hussain asked whether the depth report's 35 new rulings had been through the four-step method. They have not; that is recorded here and nothing was presented as if they had.
+
+FILES. None changed by this addendum; it records a sitting. The landings it cites are named in the Context and item 15 (vault 139ece7e, b97efc40; repo 7ba1a613, 346439ae).
+
+RULINGS: CL-1086 RULED by Hussain, *"yes"*: R-CL1086-2 approved, a declared per-venue upper range on a per-fill shortfall and an empirical-Bernstein width for condition (d), built when (d) first reads a live sample whose regime is "width".
+OPEN with Hussain, each with the trigger that brings it back:
+- The paper-book hold: kept; it returns when the cohort is judged at the Stage 1 exit reading.
+- CL-1350's Flex statement: kept open; it returns at the first IBKR fill after the grant, or at a build on CL-1350.
+- CL-1238's S4U cause test: blocked on elevation; it returns at Hussain's next elevated session, or at a build on CL-1238.
+- CL-1168's settled-cash witness: skipped; it returns at a build on CL-1168 that needs test data.
+- The agent-role replay spend: held; it returns with the four-step research wave or the next audit wave.
+- The BTC pilot pair (BTC-USD with its conversion, or BTC-GBP, the pair traded since 2026-09-03), with the route evidence folded in: open, not yet four-stepped.
+- Whether a sender that finds the account lock busy waits or queues instead of refusing (A2): open.
+- RP-COORD-1's re-baseline, re-score or retirement: open.
+- The depth report's 35 new rulings: open, none through the four steps; their research is Hussain's call to start.
+- The account-number exposure check: skipped, no trigger.
