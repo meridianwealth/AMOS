@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "note": "research/R-CL1343-held-series.md",
+ "claims": [
+  {
+   "key": "00ce7ced931231bf",
+   "claim": "The capital framework reads every one of the 13 non-US legs against every US leg the same way today.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Capital framework reader behaviour not checked in code",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "19d4106f743e85cd",
+   "claim": "pairs: 28 US; route daily: MAE, median bias: 0.025, +0.004; SPY.US daily: MAE, median bias: 0.311, +0.316",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "US n28: 0.0253/+0.004, spy 0.3106/+0.3163",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "1f3d252d97017364",
+   "claim": "The gate under test, scripts/mc_cl1343_held_series.py, committed alone in b96bf23b after the pre-registration 0db3738a, ran once to artifacts/mc_cl1343_held_series/run_20261210.json; then the wrapper scripts/mc_cl1343_held_series_rep.py, co",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "Prereg 0db3738a matches; commit shas and blob unreadable without git",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "1fca74650164def3",
+   "claim": "Recommendation, PROVISIONAL (R-CL1343-1): O1, the trade route, for all four of T2's readers and for the capital framework's per-instrument risk and correlation, resolved through one accessor (t0_parity.held_series), with the venue unit conv",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Recommendation not yet in the ledger; no CL-1343 entry",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "21447a63c22bb256",
+   "claim": "pairs: 13 non-US; route daily: MAE, median bias: 0.040, -0.008; SPY.US daily: MAE, median bias: 0.132, +0.016",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "non-US n13: 0.0398/-0.0075, spy 0.1316/+0.0157",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "23fb630264db2c66",
+   "claim": "The feasibility block was read before any correlation: heldout_pairs 41 against a minimum of 10, FEASIBLE.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "heldout_pairs 41, minimum 10, FEASIBLE, read before scoring",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "287a14c190f9c6cf",
+   "claim": "It is logged as its own fault through the door, not built here.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No fault logged via the door found",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "402bc9b8c20026af",
+   "claim": "Plants: GREEN bias +0.028 (seed 1343) and -0.039 (seed 20261210), both inside +/- 0.05;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "green_bias 0.0278 and -0.0389, both ok",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "41600fa28d0a5bd5",
+   "claim": "A US-close reading of the HELD fund does not exist in our stores, since ISUS.LSE trades only on the London clock.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1343_held_series.py",
+   "why": "Only the route cache is read; absence of a US-close reading not shown",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "4aa5ee30cd4daef4",
+   "claim": "RED bias -0.094 and -0.175, both below -0.08.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "red_bias -0.094 and -0.1747, both ok",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "4b4a5d7cf072bf78",
+   "claim": "pairs: all 41; route daily: MAE, median bias: 0.030, +0.004; SPY.US daily: MAE, median bias: 0.254, +0.275",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "all: 0.0299/+0.0037, spy 0.2538/+0.2753",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "4d225c3cc32c0abb",
+   "claim": "Reused holdout: the held-out window was not read before the gate ran; step 1's window was, and that is said.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1343_held_series.py",
+   "why": "Holdout read history not checkable without git",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "5538a928428c35f8",
+   "claim": "The route's daily reading is close to its weekly one in the held-out window: there, its median bias against US legs is +0.004, against step 1's -0.138.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "+0.004 confirmed; step 1's -0.138 not in primary source",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "6d3c25b51a47c1b3",
+   "claim": "Among the daily readings, the route's has the smallest error against the weekly reference (step 1: MAE 0.117 vs 0.144).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step 1 MAE figures have no primary source readable",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "6ffee424929051c0",
+   "claim": "The recommendation, PROVISIONAL, goes to Hussain via amos-assistant: O1 as stated in step 3.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No ledger record of the recommendation being sent",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "7ca4eaba4311f0e4",
+   "claim": "Cost differences: the cost dial keeps the registry key ISUS and its schedule (verified: the ISUS schedule needs no share price, needs_share_price false, dial 30.57 bps at any of three prices).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/execution/cost_registry.py",
+   "why": "needs_share_price exists; ISUS value and 30.57 bps unchecked",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "96663cf5e477e1fc",
+   "claim": "Small N per cell: 41 pairs in the held-out run, 13 in the smallest group, which decides nothing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "n=41 overall, smallest group non-US n=13",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "9fbe931597a3d3f5",
+   "claim": "T1 still scores on the route and the held book still reads the research object.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1343_held_series.py",
+   "why": "T1 scoring and held book readers not checked",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "b18914c2edf68b87",
+   "claim": "O2 cannot be made honest from what we hold. max(route, SPY.US) does not beat O1 overall (MAE 0.128 vs 0.117).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step 1 figures live only in research notes; no addendum found",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "b2803d3fde3a18e2",
+   "claim": "So the asynchrony bias that step 1 measured and step 2's sources predict did NOT replicate in 2008-2016.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "Held-out side confirmed; step 1 comparison unreadable",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "b303e7c3d452125a",
+   "claim": "Reproduced exactly: 0 differing fields (rep_20261210_verdict.json).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/rep_20261210_verdict.json",
+   "why": "reproduced true, differing_fields empty",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "bf218c52c9c910a9",
+   "claim": "Outcome: O1 STANDS. Over the window 2008-01-22 to 2016-12-10, against the weekly reference:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "outcome O1 STANDS, window 2008-01-22 to 2016-12-10",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "d1a5652d7f5c1399",
+   "claim": "Reading, including where it disagrees with step 1. The research object misreads the held fund's co-movement in both windows, by more in the held-out one (+0.316 against US legs).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1343_held_series/run_20261210.json",
+   "why": "+0.316 held-out confirmed; step 1 window comparison not",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "d23ab2516817e5f1",
+   "claim": "R-F57-1 (H) is untouched;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-F57-1 status not found in primary sources",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  },
+  {
+   "key": "fefc922810c09ac8",
+   "claim": "What O1 leaves, stated and not hidden: the route's daily correlation with US legs reads about 0.13 low (step 1, step 2's A rows), so the book treats ISUS as more diversifying than it is.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step 1/2 correlation figures not in primary sources",
+   "run": "c923e52c-01e4-4ce0-8577-897a702797c6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c923e52c-01e4-4ce0-8577-897a702797c6",
+   "cost_usd": 0.3003508,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1343-held-series.md",
+ "rows": [
+  {
+   "key": "8a8d4515f21c5131",
+   "url": "https://doi.org/10.3905/jod.1998.408000",
+   "verdict": "UNFETCHABLE",
+   "why": "DOI redirects to a paywall login; no text read",
+   "run": "6d5915fe-c856-495e-9669-74240b7ab1e1"
+  },
+  {
+   "key": "cc64329dbb4457b4",
+   "url": "https://ideas.repec.org/a/eee/empfin/v13y2006i4-5p462-494.html",
+   "verdict": "UNFETCHABLE",
+   "why": "IDEAS page has no abstract; full text not reached",
+   "run": "6d5915fe-c856-495e-9669-74240b7ab1e1"
+  },
+  {
+   "key": "f87e7b64e2366fa8",
+   "url": "https://doi.org/10.1016/s0378-4266(00",
+   "verdict": "UNFETCHABLE",
+   "why": "Elsevier returned only a redirect; quoting paper not reached",
+   "run": "6d5915fe-c856-495e-9669-74240b7ab1e1"
+  },
+  {
+   "key": "f9fe5a4ba2587896",
+   "url": "https://www.r-bloggers.com/2011/11/asynchrony-in-market-data/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via fetch tool's extracted answer",
+   "run": "6d5915fe-c856-495e-9669-74240b7ab1e1"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6d5915fe-c856-495e-9669-74240b7ab1e1",
+   "cost_usd": 0.1312682,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
