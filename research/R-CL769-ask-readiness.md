@@ -268,3 +268,71 @@ through the door, not built under this reading.
 their plan, and C3 admits the code under test changing with its gate. C2 survives step 1 with a cost: a
 pre-registration amended in the gate's commit goes unread. Each strict reading costs, measured, no verdict that
 another finding does not already hold.
+
+## R-CL769-1, Step 2 — graded sources, full text, at each break
+
+*A research leg (2026-12-10) fetched and read each source below. Every quote except Saltzer & Schroeder's was
+re-checked by this session, word for word, against the downloaded full text (pypdf extraction, whitespace and
+hyphenation normalised). Saltzer & Schroeder's was read from the HTML in fragments of at most 125 characters and
+rejoined. It is marked so, and it is the one quote not re-checked.*
+
+**No source speaks to a commit hash (b) or a gate-only commit (c) as such.** Every mapping below to (a), (b) or
+(c) is this note's inference, not the source's claim.
+
+| Grade | Source | Depth | Bears on |
+|---|---|---|---|
+| A (peer-reviewed design principle; not a measurement) | Saltzer & Schroeder, *The Protection of Information in Computer Systems*, Proc. IEEE 63(9), 1975, https://www.cs.virginia.edu/~evans/cs551/saltzer/ | full text, first 100,000 of 206,437 characters, §I.A.3 read | (a), for strict |
+| A (peer-reviewed perspective; its own evidence is thin, see below) | Nosek, Ebersole, DeHaven, Mellor, *The preregistration revolution*, PNAS 115(11):2600-2606, 2018, doi:10.1073/pnas.1708274114 (read at https://errorstatistics.com/wp-content/uploads/2017/07/nosek-et-al-preregistration-revolution.pdf, the 2017 manuscript) | full text | (b), (c): for strict, and one passage toward relaxing |
+| A (peer-reviewed argument, not empirical) | Rubin, *Preregistration does not improve the transparent evaluation of severity in Popper's philosophy of science or when deviations are allowed*, Synthese 206, art. 111, 2025, arXiv:2408.12347 | full text, v8 | **against** preregistration's value; within its frame, for strict over relaxed |
+| A (peer-reviewed opinion, not empirical) | Szollosi, Kellen, Navarro, Shiffrin, van Rooij, Van Zandt, Donkin, *Is preregistration worthwhile?*, Trends Cogn. Sci. 24(2):94-95, 2020, https://psyarxiv.com/x36pz | full text, preprint | **against** preregistration's value |
+| B (Google measuring its own tools; nothing sold in the paper, figures from internal surveys) | Sadowski, Aftandilian, Eagle, Miller-Cushon, Jaspan, *Lessons from Building Static Analysis Tools at Google*, CACM 61(4):58-66, 2018, doi:10.1145/3188720 | full text | (a): **against** a blocking check that is noisy |
+| — | Simmons, Nelson, Simonsohn, *False-positive psychology*, Psychol. Sci. 22(11), 2011, doi:10.1177/0956797611417632 | NOT READ (refused by SAGE and SSRN); NOT USED | — |
+
+**At A2's break (an unread step passes).**
+- Saltzer & Schroeder, rejoined from fragments: *"A design or implementation mistake in a mechanism that gives
+  explicit permission tends to fail by refusing permission, a safe situation, since it will be quickly
+  detected."* A1 is that mechanism. The reader grants READY only on what it can read, and its mistakes (step 1's
+  vocabulary miss) show up as a NOT READY someone sees.
+- **Arguing the other way**, Sadowski et al.: *"If a tool wastes developer time with false positives and
+  low-priority issues, developers will lose faith and ignore results."* For a check that stops work they require
+  *"no effective false positives (the analysis should never stop the build for correct code)"*. A1's unread
+  heading is an effective false positive when the steps were in fact run. Two facts scope this:
+  - The verdict here refuses nothing: it is printed, and the close's check A reads it.
+  - Step 1 measured the effective false positives: of the 72 unread headings, none decides a verdict alone.
+  - The cure, a rename that keeps its landing (CL-922), costs one commit.
+
+**At B2's break (results need not cite the pre-registration's commit).**
+- Nosek et al.: *"The registry preserves the preregistration and makes it discoverable."* In this estate the
+  registry is git, and the citation is what makes the pre-registration a results section tests discoverable from
+  that section.
+- Rubin: *"preregistration involves the time-stamped documentation of a study's planned hypotheses, methods, and
+  analyses."* The commit is the time stamp, and an uncited time stamp is not a link.
+
+**At C3's and C2's breaks (the gate may share its commit).**
+- Nosek et al.: *"In prediction, the problem of forking paths is avoided because the analytic pipeline is
+  specified prior to observing the data."* A gate committed with the module it evaluates (step 1's seven)
+  specifies a pipeline whose object moved in the same act.
+- Rubin, **in favour of strict over relaxed**: *"if preregistration is only a plan, and not a prison, then it will
+  not improve the transparent evaluation of Mayoian severity beyond that of non-preregistered research because
+  potential deviations from that plan inflate the 'actual' Type I error rate by an unknown extent."* A
+  pre-registration amended silently in the gate's commit (C2's break) is a deviation the reader cannot see.
+- **Toward relaxing**, Nosek et al.: *"If the outcomes have not yet been observed, Jolene can document the
+  changes to her preregistration without undermining diagnosticity."* A change before the outcomes is
+  legitimate when it is DOCUMENTED. Here that is a re-registration in its own commit (R-F53's section 7), which
+  the strict reading admits. A change folded silently into the gate's commit is not documented.
+
+**Arguing the other way on the method as a whole.**
+- Szollosi et al.: *"Preregistration is not diagnostic of, nor does it necessitate, good science."* The reader
+  agrees and says so in its LIMITS: it reads form and order, never substance.
+- Szollosi et al.'s own scope: *"we do not discuss the role that preregistration plays in increasing the
+  transparency of studies and methods in depth."* Readings (b) and (c) are transparency and fixity mechanisms,
+  so most of that argument does not reach them.
+- Nosek et al. on their own evidence: *"there is not yet sufficient experimental evidence establishing its
+  superiority for reproducibility."* So the four-step method rests on Hussain's ruling, not on a measured effect.
+  This note does not re-open the method; it only reads it.
+
+**Agreement:** the sources and step 1 agree on (b) and on (c)'s C3. They DISAGREE in part on (a): Sadowski's bar
+for a blocking check is zero effective false positives. Step 1 measured that bar as met in effect (no verdict is
+decided by an unread heading alone), but not met in form: the vocabulary miss is a real false NOT READY. On C2,
+Nosek's "document the changes" supports allowing a documented change, not an undocumented one in the gate's
+commit.
