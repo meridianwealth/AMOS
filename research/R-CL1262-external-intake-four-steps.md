@@ -133,15 +133,15 @@ text extractor, so some quotes are sentence fragments, each verbatim). Grades on
 
 | # | Source | Grade | Interest (B) | Read |
 |---|---|---|---|---|
-| S1 | IIA, Global Internal Audit Standards (2024), Standards 11.5, 14.4, 15.2 | B | the IIA sells certification and quality assessments | full text |
-| S2 | GAO, Government Auditing Standards 2018 (GAO-18-568G), paras 8.30, 9.50-9.53 | B | US standards body, sells nothing | full text |
-| S3 | NIST SP 800-53 Rev. 5, control CA-5 (Plan of Action and Milestones), p. 89 | B | US standards body, sells nothing | full text |
-| S4 | ISO 19011 clause 6.7, as quoted in J.P. Russell's column (2015) | C, second-hand | consultant | full text of the column; the standard itself NOT USED (not fetched, 403) |
-| S5 | Borg, Runeson, Johansson, Mantyla, ESEM 2014, replication of Runeson et al. ICSE 2007 | A (replication) | | full text |
-| S6 | Bettenburg, Premraj, Zimmermann, Kim, ICSM 2008 | A- (peer-reviewed, no replication found) | | full text |
-| S7 | Anvik, Hiew, Murphy 2005 (UBC TR-2005-20) | B (workshop paper; no seller) | | full text |
-| S8 | Rakha, Bezemer, Hassan, TSE 2018 (argues the other way on recall) | A- | | full text |
-| S9 | Runeson, Alexandersson, Nyholm, ICSE 2007 | abstract-only, NOT USED (S5 restates its measured figure) | | abstract-only |
+| S1 | IIA, Global Internal Audit Standards (2024), Standards 11.5, 14.4, 15.2 | B | the IIA sells certification and quality assessments | full text (https://www.theiia.org/globalassets/site/standards/globalinternalauditstandards_2024january9_printable.pdf) |
+| S2 | GAO, Government Auditing Standards 2018 (GAO-18-568G), paras 8.30, 9.50-9.53 | B | US standards body, sells nothing | full text (https://www.nist.gov/system/files/documents/2018/11/28/693136.pdf) |
+| S3 | NIST SP 800-53 Rev. 5, control CA-5 (Plan of Action and Milestones), p. 89 | B | US standards body, sells nothing | full text (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf) |
+| S4 | ISO 19011 clause 6.7, as quoted in J.P. Russell's column (2015) | C, second-hand | consultant | full text of the column; the standard itself NOT USED (not fetched, 403) (https://www.theauditoronline.com/conducting-the-audit-follow-up-when-to-verify/) |
+| S5 | Borg, Runeson, Johansson, Mantyla, ESEM 2014, replication of Runeson et al. ICSE 2007 | A (replication) | | full text (https://mmantyla.github.io/2014_Borg_ESEM_pre_print_A%20replicated%20study%20on%20duplicate%20detection.pdf) |
+| S6 | Bettenburg, Premraj, Zimmermann, Kim, ICSM 2008 | A- (peer-reviewed, no replication found) | | full text (https://people.csail.mit.edu/hunkim/images/b/b2/Papers_Bettenburg2008icsm.pdf) |
+| S7 | Anvik, Hiew, Murphy 2005 (UBC TR-2005-20) | B (workshop paper; no seller) | | full text (https://www.cs.ubc.ca/sites/default/files/tr/2005/TR-2005-20_0.pdf) |
+| S8 | Rakha, Bezemer, Hassan, TSE 2018 (argues the other way on recall) | A- | | full text (https://sail.cs.queensu.ca/data/pdfs/TSE2017_RevisitingThePerformanceEvaluationOfAutomatedApproachesForTheRetrievalOfDuplicateIssueReports.pdf) |
+| S9 | Runeson, Alexandersson, Nyholm, ICSE 2007 | abstract-only, NOT USED (S5 restates its measured figure) | | abstract-only (https://lup.lub.lu.se/record/643449) |
 
 **Q1, must every external finding be tracked to a disposition?**
 
