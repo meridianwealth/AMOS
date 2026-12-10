@@ -438,3 +438,22 @@ Both are counted from the world grid before any visit is scored.
 **Seeds:** 9611, 9612 and 9613; the plants on 9611. Expected: records identical to section 9's, and the
 verdict RED on 9612 (C2). A different record is itself a finding (non-determinism). The records go to
 `artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/`.
+
+## 11. Step 4 — results against pre-registration 4 (a11f3155; wrapper 1018c100, gate under test at blob 3b163285)
+
+Run 2026-12-10. The wrapper exited 1. Seeds 9611 GREEN, **9612 RED (C2)**, 9613 GREEN; plants P1, P2 and
+P3 RED. Every record is byte-identical to section 9's (line endings aside): `artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9611.json`,
+`artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9613.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/plant_P1.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/plant_P2.json`,
+`artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/plant_P3.json`. Each carries the o4e block, read before scoring. The figures are section 9's table.
+
+**Pre-registration 4 reads RED, as expected:** section 9 is reproduced, and the gate is deterministic.
+Section 9's conclusion stands. O3' is NOT adopted by these four steps and nothing is built. R-CL96-1
+goes to Hussain as (a) O3', with its cost stated (C1 and C3 on 9 of 9 seeds; C2 on 8 of 9, failing by
+0.12 points; power difference about −0.3 points on average, worst −2.1), or (b) O1 (in force).
+Recommended: (a).
+
+**Agreement:**
+- The code's record (R-L02-1), the research (Arnott et al., A; Dwork's static case, A) and the
+  measurement (C1 and C3, 9 of 9) agree that the reservation should fix every stage of a revisit.
+- They DISAGREE on its cost. Bailey et al. (A) predicts lost power, and the simulation finds it near zero
+  on average but past the a-priori 2-point bound on one seed of nine. That disagreement is the ruling.
