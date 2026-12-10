@@ -336,7 +336,7 @@ CLUSTERS = (
                   "reachability is not derived from the mandate, breadth "
                   "admission is never measured, and the ruled "
                   "two-variants-per-theme bound is enforced by no module",
-        rows=("18", "32", "33", "35", "98", "220", "259", "799", "1143", "1144"),
+        rows=("18", "32", "33", "35", "98", "220", "259", "799", "1143", "1144", "1398", "1399"),
         founded_on=("18", "32", "33", "35", "98"),
         files=("adaptive_apex/research/trial_clustering.py",
                "adaptive_apex/compliance/sharia.py",

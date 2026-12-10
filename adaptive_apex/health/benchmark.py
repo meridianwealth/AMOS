@@ -3774,6 +3774,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1396": "K00:measured",
     # T1 equity step x1001 with no rebase marker and no price move (S-BG-7900)
     "CL-1397": "K10",
+    # a same-exposure copy across instruments is surfaced by nothing
+    # (CL-1143's open half)
+    "CL-1398": "K01",
+    # the s46 effective-instrument verdict stands on a partial pair set
+    # (CL-1144's compliance half)
+    "CL-1399": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
