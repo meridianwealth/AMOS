@@ -1,0 +1,142 @@
+{
+ "gate": "scripts/mc_r_cl100_1_lock_every_append.py",
+ "R24": {
+  "red": [
+   "a bare append whose path is a parameter, planted in a census-walked file: the census must read it as a FINDING (P1); the bare arms of mc_f200_append_lock.py must lose or tear rows (P4)"
+  ],
+  "green": [
+   "the same function through open_append on the same path: LOCKED, no new FINDING (P2); the locked arms of mc_f200_append_lock.py read 0 torn, 0 lost (P4)"
+  ],
+  "same_path": "one sites() call per plant on the same file's source; RED and GREEN differ only by open vs open_append; mc_f200's arms share writers and draws",
+  "seeds": {
+   "fixed": [
+    100,
+    20261119
+   ],
+   "fresh": "a 32-bit integer drawn from the OS at run time"
+  },
+  "PREREG": "a90770c0",
+  "GATE_UNDER_TEST": "scripts/mc_f200_append_lock.py",
+  "GATE_BLOB": "914a9b35",
+  "SAMPLE": 40,
+  "P3_UNREADABLE_SHARE": 0.5
+ },
+ "run_day": "2026-12-10",
+ "fresh_seed": 1906997142,
+ "gate_blob_matches": true,
+ "census_worlds": [
+  {
+   "seed": 100,
+   "sample": 40,
+   "red_caught": 40,
+   "green_quiet": 40,
+   "o2_unreadable": 40,
+   "misses": []
+  },
+  {
+   "seed": 20261119,
+   "sample": 40,
+   "red_caught": 40,
+   "green_quiet": 40,
+   "o2_unreadable": 40,
+   "misses": []
+  },
+  {
+   "seed": 1906997142,
+   "sample": 40,
+   "red_caught": 40,
+   "green_quiet": 40,
+   "o2_unreadable": 40,
+   "misses": []
+  }
+ ],
+ "loss_worlds": [
+  {
+   "seed": 100,
+   "arms": {
+    "bare_single": {
+     "torn": 121,
+     "lost": 245
+    },
+    "bare_split": {
+     "torn": 416,
+     "lost": 548
+    },
+    "locked_split": {
+     "torn": 0,
+     "lost": 0
+    },
+    "locked_mixed": {
+     "torn": 0,
+     "lost": 0
+    }
+   },
+   "bare_lost_or_torn": true,
+   "locked_clean": true,
+   "rc": 0
+  },
+  {
+   "seed": 20261119,
+   "arms": {
+    "bare_single": {
+     "torn": 103,
+     "lost": 236
+    },
+    "bare_split": {
+     "torn": 317,
+     "lost": 422
+    },
+    "locked_split": {
+     "torn": 0,
+     "lost": 0
+    },
+    "locked_mixed": {
+     "torn": 0,
+     "lost": 0
+    }
+   },
+   "bare_lost_or_torn": true,
+   "locked_clean": true,
+   "rc": 0
+  },
+  {
+   "seed": 1906997142,
+   "arms": {
+    "bare_single": {
+     "torn": 132,
+     "lost": 276
+    },
+    "bare_split": {
+     "torn": 383,
+     "lost": 504
+    },
+    "locked_split": {
+     "torn": 0,
+     "lost": 0
+    },
+    "locked_mixed": {
+     "torn": 0,
+     "lost": 0
+    }
+   },
+   "bare_lost_or_torn": true,
+   "locked_clean": true,
+   "rc": 0
+  }
+ ],
+ "whole_tree": {
+  "sites": 236,
+  "store_unreadable": 201,
+  "share": 0.852,
+  "findings": 0,
+  "stale": 0
+ },
+ "criteria": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "verdict": "GREEN"
+}

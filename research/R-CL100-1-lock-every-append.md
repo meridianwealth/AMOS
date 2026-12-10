@@ -1,7 +1,5 @@
 # R-CL100-1 — CL-100's "name the multi-writer stores": lock every append and name the exceptions, or name the stores? (F200, session A15, 2026-12-10)
 
-**Four-step: step 3 of 4**
-
 Session A15, worktree wt-A15, built on af91a9f2. Cluster
 F200-MULTI-WRITER-APPEND-CENSUS, row CL-100.
 
@@ -87,16 +85,16 @@ it breaks:
 
 Fetched 2026-12-10 by a research leg in this session, full text. Grades by addendum 411's scale.
 
-| # | Grade | Source (for B: what the publisher sells) | Verbatim | Bears on |
+| Grade | # | Source (for B: what the publisher sells) | Verbatim | Bears on |
 |---|---|---|---|---|
-| S1 | A | POSIX.1-2024 `write()`, The Open Group, https://pubs.opengroup.org/onlinepubs/9799919799/functions/write.html (normative standard) | "the file offset shall be set to the end of the file prior to each write" and "no intervening file modification operation shall occur between changing the file offset and the write operation"; "This volume of POSIX.1-2024 does not specify the behavior of concurrent writes to a regular file from multiple threads," ... "except that each write is atomic"; "Writes of greater than {PIPE_BUF} bytes may have data interleaved, on arbitrary boundaries," | O4: the promise is per `write()` call on a POSIX system. It does not reach Windows, and not a record that a buffered text handle sends as several writes |
-| S2 | B | Microsoft C runtime `_open`, https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/open-wopen (Microsoft sells Windows and Visual Studio) | "`_O_APPEND` \| Moves the file pointer to the end of the file before every write operation." | O4: no atomicity or cross-process promise on our platform |
-| S3 | B | Win32 `WriteFile`, https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile (same seller) | "Although a single-sector write is atomic, a multi-sector write is not guaranteed to be atomic unless you are using a transaction" | O4: sector atomicity is about the disk, not where an append lands |
-| S4 | B | Win32 `LockFileEx`, https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-lockfileex (same seller) | "If a process terminates with a portion of a file locked or closes a file that has outstanding locks, the locks are unlocked by the operating system. However, the time it takes for the operating system to unlock these locks depends upon available system resources." | O1: a killed holder leaves no stale lock, but the release can lag, which the 30 s timeout absorbs |
-| S5 | B | Python `msvcrt`, https://docs.python.org/3/library/msvcrt.html (the PSF sells nothing; project documentation, not measurement) | LK_LOCK: "If the bytes cannot be locked, the program immediately tries again after 1 second. If, after 10 attempts, the bytes cannot be locked, OSError is raised." | O1: a lock wait has a bound and raises, never loses silently |
-| S6 | B | Python `io`, https://docs.python.org/3/library/io.html (same) | BufferedWriter flushes "when the buffer gets too small for all pending data;" ... "when the `BufferedWriter` object is closed or destroyed." | O1's design: the lock is held until the handle closes, not only around one write call |
-| S7 | B | Python Logging Cookbook, https://docs.python.org/3/howto/logging-cookbook.html (same) | "logging to a single file from _multiple processes_ is _not_ supported, because there is no standard way to serialize access to a single file across multiple processes in Python." and "one way of doing this is to have all the processes log to a `SocketHandler`, and have a separate process which implements a socket server which reads from the socket and logs to file." | O5 is the standard library's own recommendation for one log; it gives no loss figures and no comparison with a file lock |
-| S8 | C | **Argues the other way.** Chris Wellons, "Appending to a File from Multiple Processes", 2016-08-03, https://nullprogram.com/blog/2016/08/03/ (personal blog, sells nothing; no test matrix) | "opening a file with the `O_APPEND` flag will guarantee that writes always safely append"; "On Win32, writes on local files up to the underlying drive's sector size (typically 512 bytes to 4kB) are atomic." | Argues O4 is safe. **Refuted on this machine for Python text appends**: step 1's bare arms lose 206-490 of 1,200. Its own limit: "not all filesystems are POSIX-compatible". Never leaned on (grade C) |
+| A | S1 | POSIX.1-2024 `write()`, The Open Group, https://pubs.opengroup.org/onlinepubs/9799919799/functions/write.html (normative standard) | "the file offset shall be set to the end of the file prior to each write" and "no intervening file modification operation shall occur between changing the file offset and the write operation"; "This volume of POSIX.1-2024 does not specify the behavior of concurrent writes to a regular file from multiple threads," ... "except that each write is atomic"; "Writes of greater than {PIPE_BUF} bytes may have data interleaved, on arbitrary boundaries," | O4: the promise is per `write()` call on a POSIX system. It does not reach Windows, and not a record that a buffered text handle sends as several writes |
+| B | S2 | Microsoft C runtime `_open`, https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/open-wopen (Microsoft sells Windows and Visual Studio) | "`_O_APPEND` \| Moves the file pointer to the end of the file before every write operation." | O4: no atomicity or cross-process promise on our platform |
+| B | S3 | Win32 `WriteFile`, https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile (same seller) | "Although a single-sector write is atomic, a multi-sector write is not guaranteed to be atomic unless you are using a transaction" | O4: sector atomicity is about the disk, not where an append lands |
+| B | S4 | Win32 `LockFileEx`, https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-lockfileex (same seller) | "If a process terminates with a portion of a file locked or closes a file that has outstanding locks, the locks are unlocked by the operating system. However, the time it takes for the operating system to unlock these locks depends upon available system resources." | O1: a killed holder leaves no stale lock, but the release can lag, which the 30 s timeout absorbs |
+| B | S5 | Python `msvcrt`, https://docs.python.org/3/library/msvcrt.html (the PSF sells nothing; project documentation, not measurement) | LK_LOCK: "If the bytes cannot be locked, the program immediately tries again after 1 second. If, after 10 attempts, the bytes cannot be locked, OSError is raised." | O1: a lock wait has a bound and raises, never loses silently |
+| B | S6 | Python `io`, https://docs.python.org/3/library/io.html (same) | BufferedWriter flushes "when the buffer gets too small for all pending data;" ... "when the `BufferedWriter` object is closed or destroyed." | O1's design: the lock is held until the handle closes, not only around one write call |
+| B | S7 | Python Logging Cookbook, https://docs.python.org/3/howto/logging-cookbook.html (same) | "logging to a single file from _multiple processes_ is _not_ supported, because there is no standard way to serialize access to a single file across multiple processes in Python." and "one way of doing this is to have all the processes log to a `SocketHandler`, and have a separate process which implements a socket server which reads from the socket and logs to file." | O5 is the standard library's own recommendation for one log; it gives no loss figures and no comparison with a file lock |
+| C | S8 | **Argues the other way.** Chris Wellons, "Appending to a File from Multiple Processes", 2016-08-03, https://nullprogram.com/blog/2016/08/03/ (personal blog, sells nothing; no test matrix) | "opening a file with the `O_APPEND` flag will guarantee that writes always safely append"; "On Win32, writes on local files up to the underlying drive's sector size (typically 512 bytes to 4kB) are atomic." | Argues O4 is safe. **Refuted on this machine for Python text appends**: step 1's bare arms lose 206-490 of 1,200. Its own limit: "not all filesystems are POSIX-compatible". Never leaned on (grade C) |
 
 No source was read from an abstract only; none is marked NOT USED. The research leg could not confirm S8's
 quotes character for character against the raw page (its fetch tool extracted them), and S1's two O_APPEND
@@ -179,3 +177,41 @@ record. The run day is not used as a seed, because 20261210 already ran in step 
 Any failed criterion is recorded as found, and the recommendation is not sent on a failed P1, P2, P4 or P5.
 **Agreement** is read across the three legs: the stores (step 1), the sources (step 2), and this gate. The
 record is written to `artifacts/mc_r_cl100_1/run_<run day>.json`.
+
+## 6. Step 4: results (against the pre-registration a90770c0)
+
+Gate `scripts/mc_r_cl100_1_lock_every_append.py` (ba1ac358), run once, 2026-12-10, on this tree at ba1ac358.
+Record: `artifacts/mc_r_cl100_1/run_2026-12-10.json`. The gate under test, `scripts/mc_f200_append_lock.py`,
+matched its pinned blob 914a9b35. Fresh seed 1906997142 (OS-drawn). **VERDICT GREEN on P1-P5.**
+
+| Seed | P1 RED caught | P2 twin quiet | P3 plant unreadable to O2 | bare_single torn/lost | bare_split torn/lost | locked_split | locked_mixed |
+|---|---|---|---|---|---|---|---|
+| 100 (fixed) | 40/40 | 40/40 | 40/40 | 121 / 245 | 416 / 548 | 0 / 0 | 0 / 0 |
+| 20261119 (fixed) | 40/40 | 40/40 | 40/40 | 103 / 236 | 317 / 422 | 0 / 0 | 0 / 0 |
+| 1906997142 (fresh) | 40/40 | 40/40 | 40/40 | 132 / 276 | 383 / 504 | 0 / 0 | 0 / 0 |
+
+- **P3 materiality:** 201 of 236 sites (0.852) have a store the code cannot read, against the 0.5 bar.
+  *Disclosed:* step 1 read 199 of 236 by running the measure directly. The gate imports it, and the measure's
+  builtin-name test reads `dir(__builtins__)`, which is a module when run and a dict when imported, so two
+  sites class differently. Both readings clear the bar by a wide margin, and no criterion moves.
+- **P5:** the whole-tree census reads 0 FINDINGS and 0 stale declarations.
+
+**Simulation leg:** `scripts/mc_r_cl100_1_lock_every_append.py` (R24 literal; the existing gate
+`scripts/mc_f200_append_lock.py` run under it at blob 914a9b35). RED reproduced on every seed (a bare append
+with a caller-chosen path is a FINDING, and bare arms lose 236-548 of 1,200), GREEN held on every seed (the
+twin is LOCKED, and locked arms lose 0). **Scenario coverage:** the sources' two failure shapes, a move to the
+end that races (S2) and a record sent in several writes (S1, S6), are the bare_single and bare_split arms.
+Crash atomicity is out of scope and stated (R-F200 §6).
+
+**Agreement:** the three legs agree that the loss is real on this machine and that a lock held per record
+closes it. The stores show 22 multi-writer stores by their own rows, the sources give no append promise on
+our platform for a record sent in several writes, and the gate's locked arms lose 0 where bare arms lose
+hundreds. **They disagree on whether the stores can be NAMED.** The row asked for a list, and S7 (one writer
+per log) assumes the writers of a file are known. The code reads the store at only 35-37 of 236 sites, and the
+stores record a writer in only 29 of 186. Our own two legs override the row's assumption, and the
+recommendation (O1, lock every append and name the exceptions) stands on that disagreement. The live stores'
+0 torn lines (R-F200 §4) against the gate's hundreds lost is the other disagreement. Both are true: the
+exposure is latent at today's write rates and is not bounded at zero.
+
+**Leftovers, named and not built.** The 13 OWED bare sites leave when A3's F176 and A14's F201 claims land.
+O3', a store-side writer census as a warning, is not built.
