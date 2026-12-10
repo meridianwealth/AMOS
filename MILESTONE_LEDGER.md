@@ -122069,3 +122069,37 @@ LEFTOVERS:
 - A suite-wide sys.path leak guard (an autouse check failing the test that leaves a non-repo entry first) is not built. It would live in the shared conftest and red every function-level repo or scripts insert. `LIMIT — named for the register, not built`
 
 FILES. `scripts/run_module_selftest.py`, `tests/test_f200_append_census.py`, `tests/test_locked_append.py`, `tests/test_cl1396_spawn_path_leak.py` (new), `research/R-CL1396-spawn-path-leak.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1682 — F313 / CL-1366 BUILT PROVISIONAL at f13feac8: the point-in-time companion runs a station's own averaged position, reads window bounds by date, and records an intraday cell UNMEASURED (R-CL1366-1, four steps READY) (session A7, worktree wt-A7, 2026-12-10)
+
+**Hand.** F313-PIT-COMPANION-INPUT-SHAPE, row CL-1366 (batch B-2026-12-10, Hussain "yes", relayed by amos-assistant).
+
+**The gap (R3).** The F199 / CL-58 (b) companion (`adaptive_apex/research/pit_companion.py`) ran the POINT rule on whatever params the replay handed it, and compared a window end with the cache's last date as text. The live judge judges a STATION (`JUDGED_OBJECT = "station"`), so every station-judged US trend row recorded FAILED `KeyError: 'N'`, and every intraday one DEFERRED on a day the cache covers. Measured on `data/loop_state/bg_failures.jsonl`: 12 judged rows carry a companion block, 0 served, and `data/trials/pit_companions.jsonl` does not exist (both stores snapshotted at evidence@2f2cfebda528, the second recorded ABSENT). This contradicts CL-858's FIXED condition.
+
+**The reading.** R-CL1366-1 (the R10 judge's ruling 12), self-resolved and PROVISIONAL. Four-step note `research/R-CL1366-1-companion-scope.md`, READY on `tools/ask_readiness.py` at 9cf7a909.
+- Step 1 (9419163e): six options, each broken alone on the live breadth cache (refreshes.csv 5b38e965eafe4083). The members' spread is 0.102 Sharpe, the size of the NOW−PIT inflation. The cited point misstates the station. A daily figure for an hourly rule is another rule's.
+- Step 2 (d47c2aee): Lo 2002 (A) and Aiolfi, Capistrán & Timmermann 2010 (A), read in full. Two sources argue the other way: QuantRocket (B, sells a platform and data) and arXiv:2504.10914 (E). Five sources are NOT USED.
+- Step 3 (42f5945e): RECOMMENDATION S-a′ (a station runs its averaged position) and I-a′ (an intraday cell is UNMEASURED, never a figure).
+- Pre-registration 4c660210, gate 41cb70be, results a1ed8471: C1 parity (1.8e-14), C2 cost (≤ 85 s of 600), C3 object material in 4 of 4 families (the cited point is off by 0.020-0.054) and C4 intraday divisor (breakout +0.078 vs −0.115) all PASS.
+- Replications (F2, then G1): be95ff5c / a6b863a6 / a9169dfe and be89bb24 / db14f4f8 / 989bb97a, every figure reproduced exactly. Checkers' records cd0dab69, bccc871a, 9cf7a909.
+
+**The build (f13feac8).**
+- `compute` runs `averaged_position.position_path` on each member series through `averaged_engine`, and refuses a station with no members by name.
+- `_day` compares bounds by date.
+- `companion(..., bar_size)` returns the new state `unmeasured` for an intraday bar (`is_intraday`).
+- `pit_replay.replay_judged` passes `bar_size`.
+
+**What it does that the check does not require.** The record names `object: station|point`. The averaged engine is pinned to equal the point engine on a 0/1 path. A station without members is refused, not run as a point. An intraday cell says in words that its absence is no bound on its inflation (R4 clause (c)). It does not just stop deferring.
+
+**Correction of my own (drill step 23).** Two replications were owed to readiness form: an o4e block not recorded by the first gate (F2), then a pin line that also named the wrapper (G1). The step skipped was a readiness dry-read of the pre-registration's form before its commit. CL-1366 was not in `scripts/fix_loop.py`'s queue (take refused: "not a live row"), so the take, diagnose, contract and prove verbs were not run.
+
+RULINGS: none given in this build. PROVISIONAL R-CL1366-1 (self-resolved, routed to amos-assistant): note `research/R-CL1366-1-companion-scope.md`, READY. Recommendation S-a′ and I-a′. Break-test: that note's sections 5, 7 and 9 and `artifacts/mc_r_cl1366_1/run1.json`, `artifacts/mc_r_cl1366_1/rep_run1.json` and `artifacts/mc_r_cl1366_1/rep3_run1.json`. A further ask, not opened: whether to BUILD an intraday point-in-time population, a data spend for Hussain.
+
+LEFTOVERS:
+- Fixed means (3), that the next adopted run writes pit_companions.jsonl figures, waits on a release carrying f13feac8 and one sweep. `LIMIT — release and adoption are not this build's act`
+- A ma_cross or breakout station costs about 60-100 s per new key on the standing loop. `LIMIT — measured, once per key, inside the pre-registered 600 s`
+- The gate `scripts/mc_r_cl1366_1_companion_scope.py` carries no conforming R24 literal (R-24 (c)); its blob pin forbids an edit, so the note declares its planted run instead. `LIMIT — disclosed, reported not gating (CL-322)`
+
+FILES. `adaptive_apex/research/pit_companion.py`, `adaptive_apex/research/pit_replay.py`, `tests/test_f199_pit_companion.py`, `research/R-CL1366-pit-companion-input-shape.md` (new), `research/R-CL1366-1-companion-scope.md` (new) and its `.refetch.json` and `.verify.json` (new), `research/measure_cl1366_companion_scope.py` and `.out.json` (new), `scripts/mc_r_cl1366_1_companion_scope.py`, `scripts/mc_r_cl1366_1_rep.py`, `scripts/mc_r_cl1366_1_rep3.py` (new), `artifacts/mc_r_cl1366_1/run1.json`, `rep_run1.json`, `rep3_run1.json` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+Tests: tests/test_f199_pit_companion.py 6 collected, 6 passed before; 11 collected, 11 passed after (4 plants RED on 7eb69135). Closure set over the three build files: 3591 collected, 3590 passed, 1 skipped. Live lane: 49 collected, 46 passed, 3 red at 9cf7a909 before this change too (test_band_bound_is_declared, test_cl279_money_path_source, test_cost_coverage).

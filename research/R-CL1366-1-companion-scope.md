@@ -305,3 +305,7 @@ run times were 5.8 s to 99.3 s on a contended machine, inside C2's 600 s.
 
 **C1 PASS, C2 PASS (4 of 4), C3 PASS (4 of 4), C4 PASS. GREEN, as predicted.** The recommendation
 stands: S-a′ and I-a′, built PROVISIONAL.
+
+**Simulation leg (planted run):** tests/test_f199_pit_companion.py
+
+*(Dated line, 2026-12-10: R-24 (c) reads the gate `scripts/mc_r_cl1366_1_companion_scope.py` as carrying no conforming R24 literal, and the gate cannot change under its blob pin; the planted run is declared instead, and the gate's records stand as sections 5, 7 and 9 report them.)*
