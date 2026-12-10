@@ -84,7 +84,7 @@ def _world(rng: random.Random, d: pathlib.Path) -> dict:
     k = rng.randrange(3)
     data_venue = None if k == 0 else venue if k == 1 else rng.choice([v for v in DATA_VENUES if v != venue])
     explicit = rng.choice([v for v in VENUES]) if rng.random() < 0.5 else None
-    source = "Binance /api/v3/klines, test" if rng.random() < 1 / 3 else "eodhd composite, test"
+    source = "binance-public-klines, test" if rng.random() < 1 / 3 else "eodhd composite, test"
     d.mkdir(parents=True)
     csv = d / "S_1d.csv"
     _create(csv, ROWS)
