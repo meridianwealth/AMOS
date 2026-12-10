@@ -187,3 +187,59 @@ M8(b)). CL-1298 is about the alarm reaching someone, and only CL-1382 can delive
 6. **A settled ruling it re-opens:** none. The hold (1609 item 15) is honoured: this note answers nothing.
    E-B's "a reader's caught adopts" is applied as ruled.
 7. **An existing module it duplicates:** none. No code is proposed; the inlet gap is CL-1382's, not built here.
+
+## 4. Step 4a: pre-registration of the R-24 two-way ratchet
+
+**Four-step: step 4 of 4 (pre-registration, committed before any gate code)**
+
+**The gates.** The gate under test is `scripts/mc_git_promotion.py`, an EXISTING gate. Its arm R is the
+detector's own ratchet (plants RED or AMBER, twins GREEN), pinned here by its git blob
+`d0644dfa0e74ebd3c3463a60e4461209615beaa4` and unchanged at the results commit. This test's own gate is
+`scripts/mc_cl1298_promotion_line.py`, the wrapper, committed ALONE after this pre-registration and before the
+results. It runs four arms. It fits nothing to data, writes nothing under the live root, and writes its record
+through `gate_report.write_record` to `artifacts/cl1298_promotion_line/`.
+
+**Seeds.** Fixed seeds 11, 23 and 47, plus the fresh seed 1298 (chosen a priori: the row's number, never run
+before this pre-registration). Arm D passes the fresh seed with the pinned gate's `--seed 1298`.
+
+**Deciding inputs:** X_worlds, L_live_receipts, D_runs, I_probes
+
+Each input's decisions are counted by `prereg_feasibility.require` before any outcome is scored, floor 1
+(FLOOR):
+- X_worlds = 4 seeds x 50 worlds = 200. The count of 50 is chosen a priori: enough for each of the five world
+  kinds below to appear about 10 times a seed.
+- L_live_receipts = the live root's `HC.release.promotion` receipts, 38 on 2026-12-10.
+- D_runs = 2 (fixed seeds, then the fresh seed).
+- I_probes = 2.
+
+**Arms and predictions.** Every prediction is all-or-nothing: one failing world fails its arm. The materiality
+of each arm's fail is stated with it.
+- **D, the detector ratchet (P1).** The pinned `scripts/mc_git_promotion.py` exits 0 on its fixed seeds and
+  again with `--seed 1298`. Its own invariants P1-P6, arm R included, hold. *Material:* a fail means the
+  detector itself misreads a plant or a twin, so "caught" would adopt a broken lens and D' is withdrawn.
+- **X, the exit's two-way ratchet on synthetic histories (P2).** Each world has a registration day R and one
+  of five histories, each run through `shadow_exit.state`, `detector_changes.by_exit` and
+  `detector_changes.gate`:
+  (U) a quiet run day after R, then would-RED nights. PLANTED ALARM: exactly one raised key,
+  `"HC.release.promotion since <first would-RED day>"`.
+  (S) would-RED from a day on or before R. Standing condition: no key.
+  (H) healthy twin, quiet every night: no key.
+  (C) an episode that clears for one quiet night and restarts: the open key names the restart day.
+  (A) the answers, on a U world. "caught" on the raised key makes the gate adopt; "false" leaves it refused
+  with false count 1; and `shadow_exit.answer` on a key that is not raised raises ValueError (written only
+  into a temporary root).
+  *Material:* a fail means the exit would adopt on a standing condition or miss a fresh one, and the line's
+  "caught" would not mean what the ruling says.
+- **L, live replay, read-only (P3).** On the live root, `shadow_exit.state` for `HC.release.promotion` on the
+  newest receipt's day raises exactly one key, `HC.release.promotion since 2026-10-30`, unanswered with 0 false.
+  Every would-RED night has a `promotion_fail` or `promotion_lost` as the chain's newest attempt on or before it
+  (0 disagreements after 2026-10-29). *Material:* a fail means the line or its truth differs from step 1, and
+  the recommendation is re-made.
+- **I, the inlet, recorded as the break (P4).** `order_freshness.mechanical_receipt_keeps` on an adopted RED
+  receipt of this question with checker CAPABILITY is False, which is CL-1382 open, predicted. The twin is the
+  same receipt with checker CORRECT: True, and `receipt_findings.mechanical_findings` files it as exactly one
+  finding. *Material:* a True on the CAPABILITY probe would mean CL-1382 was fixed before the results, which
+  changes D' to A.
+
+**Verdict rule.** GREEN when P1-P4 all hold as predicted. Any miss is recorded in the results as it fell and is
+not repaired in the same act (R3).
