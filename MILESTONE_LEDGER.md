@@ -122103,3 +122103,45 @@ LEFTOVERS:
 FILES. `adaptive_apex/research/pit_companion.py`, `adaptive_apex/research/pit_replay.py`, `tests/test_f199_pit_companion.py`, `research/R-CL1366-pit-companion-input-shape.md` (new), `research/R-CL1366-1-companion-scope.md` (new) and its `.refetch.json` and `.verify.json` (new), `research/measure_cl1366_companion_scope.py` and `.out.json` (new), `scripts/mc_r_cl1366_1_companion_scope.py`, `scripts/mc_r_cl1366_1_rep.py`, `scripts/mc_r_cl1366_1_rep3.py` (new), `artifacts/mc_r_cl1366_1/run1.json`, `rep_run1.json`, `rep3_run1.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 Tests: tests/test_f199_pit_companion.py 6 collected, 6 passed before; 11 collected, 11 passed after (4 plants RED on 7eb69135). Closure set over the three build files: 3591 collected, 3590 passed, 1 skipped. Live lane: 49 collected, 46 passed, 3 red at 9cf7a909 before this change too (test_band_bound_is_declared, test_cl279_money_path_source, test_cost_coverage).
+
+## Addendum 1683 — F101 / CL-1183 BUILT PROVISIONAL at ca3db690 (R-CL1183-1, self-resolved): the T2 budget record stops claiming a book-level ES clamp that nothing computes, recommends no range from a floor above the bounded point (NOT FUNDABLE AT FRAMEWORK SIZE), and holds the range's top to the framework bound; the book ES feed to `_budget_for` and `book_tier` follows (session A4, worktree wt-A4, 2026-12-11)
+
+**Context.** amos-assistant handed CL-1183, judged UPHELD with "RISKS CAPITAL WHEN LIVE" (`audit/handbacks/judge/R10 judge scope 4 of 6.txt`), together with the depth report's item 20 (a floor above the framework bound: "not fundable at framework size" or the floor). Both are self-resolved PROVISIONALLY as R-CL1183-1, under the standing instruction that a ruling never parks a build. Four-step note `research/R-CL1183-book-es-budget.md`, READY at a24045c1.
+
+**THE GAP (R3).** `budget_estimator.estimate_budget` wrote *"the book-level ES budget still clamps at allocation (dynamic_envelope layer 1)"*, yet `es_budget_fraction` and `compute_envelope` have no production caller, and `book_tier`'s ES arm always reads 0.0. Measured on the live store on 2026-12-10, derived from data: 2 of 2 recommended ranges carried the claim. Both were degenerate at the cost floor: S-BG-0238 at GBP 714 against a GBP 4 point and a GBP 76 framework bound, and S-BG-14325 at GBP 363 against GBP 193.
+
+**BUILT (ca3db690).**
+- `estimate_budget` takes `book_es_fraction` and `book_es_basis`.
+  - The book ES budget caps the point in the MIN direction (R-F02-5, addendum 685).
+  - A budget of 0.0 recommends no range and says UNMEASURED or non-positive, with the book's basis (addendum 153's hard zeros).
+  - With no budget supplied, the record says "NO book-level ES budget was supplied: no tail clamp applies"; it never claims one.
+- The range's top is held to the framework's deployed bound; it reached 1.5x that bound.
+- A floor above the bounded range reads NOT FUNDABLE AT FRAMEWORK SIZE, with the floor, the point and their ratio.
+- `BudgetEstimate.point_gbp` records the point after every cap.
+
+**What the mechanism does that the check does not require:** the cap order (ES, then the framework bound, then the floor test) keeps every bound in the MIN direction, and a zero budget names its book and its floor. NOT FUNDABLE keeps the numbers, so the distance between cost and evidence stays readable.
+
+**THE RECOMMENDATION'S SOURCE.** E-C, the book ES budget on the PAPER book: the equal-weight mean of the budgeted strategies' restated paths. MAR33 calibrates ES on a proxy history rather than waiting for the book's own; the venue books observe equity only at fills (kraken: 4 points against 30). Today the paper book has 90 of the resampler's 100 days, so once wired the budget reads UNMEASURED and both live ranges go to "pilot only". It starts binding in about 10 book days. No order sits above the GBP 25 pilot (CL-1165).
+
+**PROOF.**
+- The gate `scripts/mc_cl1183_book_es.py`: its pre-registration c2e31677 was committed alone, and the gate dfcd7270 alone.
+  - **Run 1 FAILED I1 by the letter.** Every excess is within the record's penny rounding (max GBP 0.0100, measured in `research/cl1183/i1_excess_seed1183.json`).
+  - On amos-assistant's route under R3, the dated correction 4.1 was committed alone at df1bd08e, the corrected gate alone at 3e940e57, and the build was untouched between runs.
+  - **Run 2 PASS** on seeds 1183, 20261210 and fresh 2639139285 (I4 on 381, 366 and 351 worlds); the floor and claim plants read RED on both fixed seeds.
+- `tests/test_cl1183_book_es_budget.py`: 5 plants FAILED on HEAD's module, and 6 of 6 pass now.
+- Focused: 1002 collected, 1001 passed. Live lane: 5 collected, 5 passed. **The one red is not this build's:** `tests/test_cl807_cache_pair_and_staleness.py::test_no_standing_loop_reads_a_sidecar_apart_from_its_pair_undeclared` names `adaptive_apex/prospecting/departures.py` line 250 (`read_listing`), last changed by A3's F314 / CL-1367 build d69aa54f. Reported to amos-assistant.
+- Note records: re-fetch (`research/R-CL1183-book-es-budget.refetch.json`) and verify (`.verify.json`, 38 claims, 0 WRONG after the in-place strike of a wrong citation: R-F02-5 is addendum 685, not 665).
+
+**Corrections of my own (drill step 23).**
+- Step 2 first read two sources past their abstracts (Altarovici et al.: "trading is rarer as the fee grows"; Korn: "optimal to trade only finitely often"). The re-fetch caught both, and they are struck in place. The step skipped was reading the source at the depth claimed.
+- The R-F02-5 citation was taken from `budget_estimator`'s comment, not the ledger: R4 step 6 (the ledger) read second-hand.
+
+**FOUND ON THE WAY, logged by amos-assistant:** CL-1396 (F200's cross-process append test: spawned children fail to import the module under `-n 8`), and S-BG-7900's x1001 unmarked T1 equity step (draft sent).
+
+LEFTOVERS:
+- `_budget_for` passes no book ES budget yet, so the live record says no clamp applies. `LIMIT — waits on A1's F57 claim on that function; built next by this session with main`
+- `book_tier`'s es_used_fraction is still unfed in `t2_live_run.main`. `LIMIT — the same wiring, same wait`
+
+FILES. `adaptive_apex/testing/budget_estimator.py` (`BudgetEstimate`, `estimate_budget`), `tests/test_cl1183_book_es_budget.py` (new), `scripts/mc_cl1183_book_es.py` (new), `research/R-CL1183-book-es-budget.md` (new, with its `.refetch.json` and `.verify.json`), `research/measure_cl1183_options.py`, `research/cl1183_find_step.py`, `research/R-CL1183-measure-2026-12-10.txt`, `research/cl1183/` (runs 1 and 2, diagnosis, focused record), vault `05-build/open-items.md` (the CL-1183 cell), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: R-CL1183-1 self-resolved PROVISIONAL (F-B + E-C, research/R-CL1183-book-es-budget.md section 3), with its break-test in section 6, sent to amos-assistant for Hussain's confirm or overturn. No ruling was given in this build.
