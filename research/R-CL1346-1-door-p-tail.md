@@ -4,7 +4,7 @@ F18-STATISTICAL-POLICY / CL-1346, session A2, worktree wt-A2. Handed by amos-ass
 batch B-2026-12-10, Hussain "yes"). The judge's verdict is STANDS NARROWED, RULING NEEDED (depth judge g4,
 ruling 1: `audit/handbacks/depth_judge/R10 judge scope 4 of 6 (part 2 of 2).txt`, section 4 item 1).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -139,3 +139,56 @@ NOT USED. D rests on step 1's own measurement alone: it is grade D, our simulati
 
 **What the sources leave open, grade E.** No source read here measures any candidate near 1e-4 at kurtosis 30 to
 100. That is the experiment step 4 pre-registers.
+
+## 4. Step 3 — refine, and the recommendation
+
+Step 1 shows the error comes from the fourth moment. door_p's variance term carries the sample kurtosis, and a
+few bars with kurtosis in the hundreds make both the estimate and the normal tail wrong. Dependence is not the
+cause: IID resampling equals CBB. A valid p must therefore not rest on the sample kurtosis of single bars. Three
+refinements:
+
+- **E2, the aggregated door, recommended if valid.** door_p is computed as today, by the same PSR function, but over
+  non-overlapping sums of g consecutive bars, with g = floor(n / 64), so about 64 aggregated observations. Under
+  independence, the excess kurtosis of a sum of g bars falls about as 1/g. This is chosen a priori from the
+  cumulant additivity of independent sums, a textbook identity, not a cited source. So the moment that breaks
+  door_p is tamed, while the statistic, its threshold and the BHY input keep their meaning (a one-sided p for
+  Sharpe > 0). It costs nothing to compute and is deterministic.
+- **E1, batch means capped.** D with k = 8, plus p = 1 when the door series' raw kurtosis exceeds 100: a series
+  whose mean one bar carries is not evidence. D was the closest measured, at 2.75 times at 2e-5, and step 1 puts
+  the worst cells at kurtosis 600 and above.
+- **E3, the honest fallback.** Keep door_p, and record in each week's batch block the measured over-rejection at
+  that week's rank-1 bar, so that the effective FDR is read beside q.
+
+**Selection rule, fixed now.** E2 is adopted if it is valid. Else E1 is adopted if it is valid. Else E3 is adopted,
+and the ruling goes to Hussain stating that no measured p is valid. "Valid" means that on the step-1 store series
+(null, CBB L 20), on daily and intraday separately, the rejection ratio's point estimate is at most 1.5 at 1e-4 and
+at 2e-5, and its cell-resampled upper bound is at most 3.0. The threshold 1.5 is chosen a priori: at a factor of 1.5,
+BY's bound becomes at most 0.075 at q 0.05, by the a-priori scaling in section 3. Among valid candidates power
+decides the order above, and E2 comes first because it keeps 64 observations where E1 keeps 8.
+
+**What E2 does that the check does not require.** The row asks only that door_p stop over-rejecting. E2 keeps the
+same statistic and the same meaning for every reader of `door_p` (the MinTRL equivalence at 0.05 is restated over
+aggregated bars). It also removes the dependence effect step 1's AR(1) control showed: block sums absorb short
+memory.
+
+**Break-test, to pre-register:**
+- a heavy-tailed null, a planted Student-t(2.5) with n 2,000, makes door_p read RED (ratio > 1.5 at 1e-4) and must
+  read E2 at or below 1.5;
+- IID normal reads nominal for every candidate, as the healthy twin;
+- an AR(1) phi 0.3 null reads E2 at or below 1.5;
+- power at annualised SR 1.0 on the daily store series is reported for each candidate, and E2 must keep at least
+  half of door_p's power at 2e-5 (0.44 measured), or it is not adopted even if valid.
+
+**Pre-adoption checklist.**
+- Reused holdout: none; the store series are read for the null only, centred.
+- Hindsight labels: none.
+- Small N per cell: 64 aggregated observations is the stated design minimum, and a series with n < 128 (g < 2)
+  keeps today's door_p (the 315-bar minimum gives g = 4).
+- Uncounted trials: the three candidates are named here and counted.
+- Cost: none.
+- A settled ruling it re-opens: f5c169cc rules BHY at q 0.05 and never names the p. The p's method is the judge's
+  ruling 1, which this note answers. It is built PROVISIONAL.
+- An existing module it duplicates: none; it reuses `probabilistic_sharpe` and `batch_control.door_p`.
+
+**Recommendation: E2, on the rule above,** built PROVISIONAL in `batch_control.door_p` (an aggregation argument) and
+at the loop's stamp. Overturn = revert.
