@@ -121673,3 +121673,34 @@ LEFTOVERS: the dossier (167 cases) and the 2026-12-04 Trading Edge master have n
 LEFTOVERS: no alarm reads a PENDING finding's age, because that would be a new number and the ruling decides it — `LIMIT — no pending-age alarm`
 
 RULINGS: none new (R-CL1262-1 stands as recorded in this addendum).
+
+## Addendum 1667 — F74 / CL-1380 FIXED at e2ac9265: the scenario declines RE-READ against `runtime/cash_ledger.py`, which F268 / CL-809's build added without the re-read it owed; harvest NIL. CL-1390 logged: the builder's focused set reaches this tripwire only under `--scanners` (session A6, worktree wt-A6, 2026-12-10)
+
+**The row (R4, with file and quote).** CL-1380 (vault `05-build/open-items.md`, cluster F74-STANDING-REDS-UNOWNED), handed by amos-assistant in creation batch B-2026-12-10 (Hussain, *"yes"*). `tests/test_decline_staleness.py` `test_the_declines_have_been_verified_against_the_current_surface` read, at line 28: *"THE GROUND THE SCENARIO DECLINES STAND ON HAS MOVED. ... ARRIVED (1): runtime/cash_ledger.py"*. The module arrived in 20bcb62f (F268 / CL-809 leg (b), session A11, 2026-12-04). The red failed check T on the closes of F197, F195, F09 and F200 on 2026-12-10, cause UNKNOWN.
+
+**The gap.** Nothing was missing from the system for this row; a step was missing from the arriving build, the same as CL-904 (addendum 1370). A new module in a watched folder owes a re-read of every decline before it lands. The CL-809 build did not do it, so from 20bcb62f to e2ac9265 the pin was red and no decline had been read against the cash ledger. Why the build missed it is CL-1390, below.
+
+**The re-read** (measured on this tree at 200345c1, 2026-12-10). All 40 `DeclineEvidence` of both harnesses were read by walking the dict, list and tuple values of `adaptive_apex/scenarios/apex_harness.py` and `apex_harness_m11.py`. The 2026-12-04 note's AST walk counted 20 and the 2026-11-20 note's counted 28; these are different readings and are not reconciled here. Each decline was searched by word, struck text excluded, for cash, balance, reconcil, ledger, fee, transfer, deposit, withdraw, mismatch, account, quote currency, unpriced, seed and fill. Every hit was read in context:
+  * H3-2's *"registered cash"* is the scenario's cash budget against `spent`, which grows only where `decision == BUY and order_size_gbp > 0` (#54). H3-1's "balance" is rebalance.
+  * E1-4's "fee" needs producers for `fee_tier` and `cumulative_volume_gbp`, which this module does not supply, and an order path (#54).
+  * The "ledger" hits (F7-1, A1-3, A5-3, B3-1, G2-4, J1-1, K1-1, G4-3) are the ledger addendum R-CL794-1 cites, or other ledgers. The "fill" hits (J1-1, D1-4) are order-gated (#54).
+
+`runtime/cash_ledger.py` is pure. It gates nothing, and it places, sizes and sends nothing. Only `runtime/live_bot.py`, `runtime/reconciler.py`, `runtime/account_sync.py` and `health/benchmark.py` import it, and no scenario module does (grep on HEAD). **HARVEST NIL. No decline changes.** The drafted note was written in the previous window, and the search was re-run on HEAD before landing with the same 40 declines and the same hits.
+
+**What was changed.** `adaptive_apex/scenarios/decline_staleness.py`: a dated note of the re-read was added above `VERIFIED_ON`. The old date is struck and left, `VERIFIED_ON` is 2026-12-10, and `runtime/cash_ledger.py` is in `VERIFIED_SURFACE` in its sorted place. Nothing about the test, the watched folders or any decline was changed (R3: the check is untouched).
+
+**What was NOT run, said plainly.** No research note and no simulation: no figure, threshold or policy moves, and the act is a reading of our own code against our own declines. The search script lives in the session scratchpad and is not committed. Its method is stated above so it can be re-run.
+
+**Tests.** `tests/test_decline_staleness.py` on HEAD bytes: 8 collected, 7 passed, 1 failed. With the note: 8 collected, 8 passed. Focused (the seven files that import `decline_staleness`): 112 collected, 111 passed, 1 skipped.
+
+**CL-1390 logged, and the correction it carries (drill step 23).** CL-904's learn step (addendum 1370) said a build adding a module under `runtime/`, `execution/` or `data_vendors/` runs `tests/test_decline_staleness.py` *"whatever the selector returns"*. CL-980 (addendum 1429, mine) made the close's scanner selection reach the tripwire. Neither reached the BUILDER. Measured 2026-12-10 at e2ac9265:
+  * `tools/suite_time.py focused --paths adaptive_apex/runtime/cash_ledger.py` names the test 0 times, and 1 time with `--scanners`, which is off by default.
+  * `suite_time.py select --base 20bcb62f~1 --head 20bcb62f` selects 93 of 1274 files and not this one.
+
+A11's focused set (358/358) was therefore green, and the red landed on peers' closes. CL-1380 is the second round of every queued close failing on the same red. Drafted by this session through the door (dry run conforms) and logged by amos-assistant as CL-1390 (K03, F140-CLOSE-COST, owner A12; vault b084c3ae, door lines 8912de35), next to CL-1103, which is the same class for the censuses.
+
+RULINGS: none. A check repair by re-reading, within the delegation interval; no ruling is opened or re-opened.
+
+FILES. Fix commit e2ac9265: `adaptive_apex/scenarios/decline_staleness.py`. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (the CL-1380 cell, e1382996). `adaptive_apex/governance/id_registry.py` (CL-1380 FOLDED_DONE) and `tests/test_one_register.py` (`FOLDED_CL_IDS` gains 1380; 19 collected before and after, 18 passed then 19).
+LEFTOVERS:
+- The builder's focused set reaches the decline tripwire only under `--scanners`, so the next arrival repeats this row. `CL-1390`

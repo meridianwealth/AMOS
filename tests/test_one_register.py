@@ -3038,6 +3038,7 @@ FOLDED_CL_IDS = frozenset({
     "1345",  # FOLDED_DONE - theme map reads a family parked when it has only parked since it last progressed (F142, 0f5a6104, addendum 1660)
     "1228",  # FOLDED_DONE - the fault door's shared-locus screen asks and records a relation per OPEN row (F27, 28f06a15, addendum 1665)
     "1262",  # FOLDED_DONE - external findings intake lists read against the register, PROVISIONAL R-CL1262-1 (F27, 28f06a15, addendum 1665)
+    "1380",  # FOLDED_DONE - the scenario declines re-read against runtime/cash_ledger.py, harvest NIL (F74, e2ac9265, addendum 1667)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

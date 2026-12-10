@@ -3493,6 +3493,9 @@ CL_DISPOSITION: dict = {
     # lists read against the register, PROVISIONAL R-CL1262-1 (READY four-step note). Build 28f06a15
     "1228": FOLDED_DONE,
     "1262": FOLDED_DONE,
+    # F74 (session A6, 2026-12-10, ledger addendum 1667; vault e1382996): the scenario declines re-read against
+    # runtime/cash_ledger.py, harvest NIL, VERIFIED_ON 2026-12-10 (CL-1380). Build e2ac9265
+    "1380": FOLDED_DONE,
 }
 
 
