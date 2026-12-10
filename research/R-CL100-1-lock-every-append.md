@@ -147,3 +147,35 @@ on that store alone; or a writer field carried by every store, which would make 
 - **A settled ruling it re-opens:** none. I53 / addendum 582 ruled the lock; O1 extends its reach.
 - **An existing module it duplicates:** none. `open_append` sits beside `append_line` and shares its
   `<path>.lock`; the census reuses F98's `store_write_census.write_sites`.
+
+## 5. Step 4: pre-registration (committed alone, before the gate)
+
+**Gate:** `scripts/mc_r_cl100_1_lock_every_append.py`, committed ALONE after this pre-registration. It runs the
+EXISTING gate `scripts/mc_f200_append_lock.py`, pinned here by its git blob **914a9b35**, which is the gate
+under test and is not edited. It imports the step-1 measure `research/measure_r_cl100_1_options.py` as
+committed at c195710b.
+
+**Worlds.**
+- **Census worlds.** A sample of 40 files per seed from `append_census.files()`. Each gets two plants on the
+  same path, the file's own source with one function appended. RED: a bare
+  `with open(path, "a", encoding="utf-8") as fh: fh.write(...)` whose `path` is a PARAMETER, the shape O2
+  cannot read. GREEN twin: the same function through `open_append(path, "a", encoding="utf-8")`.
+- **Loss worlds.** `mc_f200_append_lock.py --seed S` at each seed: 4 processes x 300 rows, bare and locked arms
+  on the same writers and draws.
+
+**Seeds.** Fixed: 100 and 20261119. Fresh: a 32-bit integer drawn from the OS at run time and printed in the
+record. The run day is not used as a seed, because 20261210 already ran in step 1.
+
+**Pass criteria, fixed now:**
+- P1: the census reads the RED plant as a FINDING in 40 of 40 files on every seed.
+- P2: the census reads the GREEN twin as LOCKED, with no new FINDING, in 40 of 40 files on every seed.
+- P3: O2's reading (the step-1 classifier) calls the RED plant's store unreadable (PARAM) in 40 of 40 files.
+  Materiality: on the whole tree, at least half of all append sites have a store the code cannot read
+  (PARAM or LOCAL). Below half, O2 is viable for most sites, and that is the finding.
+- P4: on every seed, some bare arm loses or tears at least one row, AND every locked arm reads 0 torn and 0
+  lost.
+- P5: the whole-tree census reads 0 FINDINGS and 0 stale declarations.
+
+Any failed criterion is recorded as found, and the recommendation is not sent on a failed P1, P2, P4 or P5.
+**Agreement** is read across the three legs: the stores (step 1), the sources (step 2), and this gate. The
+record is written to `artifacts/mc_r_cl100_1/run_<run day>.json`.
