@@ -1563,7 +1563,7 @@ CLUSTERS = (
     Cluster(
         key="F121-AGENT-LAW-HOOKS",
         mechanism="the standing rules and the session's binding are presented by a Claude Code SessionStart hook and enforced at the shell by a PreToolUse hook that records (one report-only week, then refuses) each forbidden form into a locked refusal record, on which alone a four-rung sanction ladder acts (R-LAW-1, R-LAW-2, R-LAW-4)",
-        rows=("446", "447", "448", "451", "458", "768", "1204"),
+        rows=("446", "447", "448", "451", "458", "768", "1204", "1386", "1387"),
         founded_on=("446", "447", "448"),
         files=("tools/hooks/session_start.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py", "adaptive_apex/governance/sanction_ladder.py", ".claude/settings.json"),
         tier=1,

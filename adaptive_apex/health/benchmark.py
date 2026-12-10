@@ -3744,6 +3744,11 @@ FAULT_CLASS: Dict[str, str] = {
     # c19 reads a retired door's lag dial as a live input; no writer, AMBER
     # forever
     "CL-1385": "K04",
+    # a PowerShell `$x = <command>` assignment hid every shell-law rule
+    "CL-1386": "K02",
+    # pytest tracebacks print subprocess env dicts carrying session
+    # credentials
+    "CL-1387": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
