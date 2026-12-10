@@ -802,3 +802,69 @@ exposure change, turnover reported. A settled ruling it re-opens: none — A sta
 R-CL04-1's own clause, and R-EST-16 is applied as ruled. An existing module it duplicates: none — the
 predictor is built INTO `regime_forecast`, the existing seam, not beside it; `tools/capability_inventory.py
 --check predictor` finds no library module that composes them (only gate scripts).
+
+## 18. Step 4 — pre-registration of the regime-predictor sizing run (session A1, 2026-12-10, before any gate code)
+
+Written and committed after section 17 and before `scripts/mc_cl1370_predictor_sizing.py` exists. The
+gate is committed alone after this; the results cite this section's commit.
+
+**Gate:** `scripts/mc_cl1370_predictor_sizing.py`. It imports the step-1 machinery from
+`research/R-CL04-step1-break.py` (committed in a7b09d81) and `scripts/mc_cl04_regime_sizing.py`'s
+loaders, read-only on the live root. It never reads `data/tester/t1_state.jsonl` (HELD).
+
+**Worlds.**
+- **U, the untouched universe (deciding).** From the live cache, every `*_US_daily.csv` with at least
+  5,000 rows, sorted by name; drop `mc_f11_regime_modules.SINGLE_UNIVERSE`, drop the first 12 so
+  chosen (the F11 holdout, already read), drop any whose symbol is a held-book instrument; take the
+  next 12. Each is held long (position 1 on every bar), equity side cost from the registry
+  (`SIDE_COST_BY_CLASS["equity"]`). Closes read by `mc_f11_regime_modules._load_closes`.
+- **S-book (deciding).** The 13-strategy held book, world S of section 15.
+- **X-book (reported, decides nothing).** World X of section 15, window 2023-07-31 to the newest call,
+  which holds the 2026-11-20..23 and 11-25 dislocations.
+- U and S: labels `regime_estimator.filtered_labels` per instrument; monitor `regime_exit.fit` on each
+  world's own bars through **2019-12-31**, effective 2020-01-01, covariates
+  `mc_f11_regime_modules._single_covariates`; scored window 2020-01-01 to each series' newest bar.
+
+**Schemes** (section 17): A constant; (b) inverse vol, cap 1, σ* the median EWMA on bars through the
+fit end; B-S tiers m_s = min(1, σ_calm/σ_s) from fit-window bars; C-S rank m = 1 − 0.5 F(p); D-S
+m = t_s + (1 − t_s) F_s(p) in a stressed state and 1 in calm, F_s the within-state CDF of p on the fit
+window. In X-book: B-X and C-cut-X as section 15. A BASE_RATE answer never moves size. Every
+multiplier is decided at t−1's close and pays the side cost on every exposure change.
+
+**Deciding inputs, each with its basis (R1):**
+- U_window_bars: decision bars of world U in the window, counted from its decision times before any return is read; minimum 250, R-EST-5's floor (cited in `regime_exit` and `parameter_store`)
+- S_window_bars: decision bars of world S-book in the window, counted the same way; minimum 250, the same floor
+- fit end 2019-12-31: chosen a priori before section 15's first run, so 2020 and 2022 are scored
+- 0.5 cut floor and the σ rule: section 6, chosen a priori
+- materiality 0.05 Calmar: chosen a priori, about 5 % of A's Calmar in world S (1.043, section 15), so a difference smaller than one twentieth of the baseline is not read as a gain
+- placebo 200 rotations of at least 60 bars: section 6, chosen a priori
+
+Deciding inputs: U_window_bars, S_window_bars
+
+**Seeds.** Placebo seed 20261210 (fixed) and 20261211 (fresh). A verdict stands only where both seeds
+give it.
+
+**Decision rule, fixed now.** A scheme PASSES in a world when all hold, on the equal-weight book:
+1. max drawdown improves by at least 20 % relative to A;
+2. Calmar is at least its exposure-matched constant's plus 0.05;
+3. Calmar beats at least 95 % of the placebo draws, under each seed;
+4. at L = 3 bars later, at least half of its Calmar gain over the matched constant remains.
+
+A scheme is RECOMMENDED for ruling only if it PASSES in U AND in S-book. **The decay monitor adds
+value** (Hussain's question) only if D-S is recommended AND D-S's Calmar exceeds B-S's by at least 0.05
+in U AND in S-book. If no scheme is recommended, A stands and the predictor ships wired to nothing.
+
+**Plants.**
+- GREEN: A reproduces each series' unmanaged path (every multiplier 1, zero sizing turnover).
+- GREEN (the test can see timing): B-S on `regime_estimator.smoothed_labels` (hindsight) must beat at
+  least 95 % of its placebos in U. If it does not, the placebo cannot detect timing and the run reads
+  INCONCLUSIVE, not FAIL.
+- RED: D-S with p shuffled WITHIN each state (seed 20261210) must NOT satisfy the "monitor adds value"
+  clause. If it does, that clause cannot tell the monitor from noise and the run reads INCONCLUSIVE.
+
+**Reported beside, deciding nothing:** turnover per scheme; per-strategy figures with MCK (S-BG-14325)
+and PSO (S-BG-15164) named; every scheme in X-book and in S-book over 2023-07-31 onward, the November
+dislocations included, with each scheme's multiplier on 2026-11-20, 11-23 and 11-25.
+
+**Counted trials.** Section 15: 3 schemes × 2 worlds, plus the contaminated re-run. This run: 5
+schemes in U and S-book, 2 in X-book, 2 plants. All are reported.
