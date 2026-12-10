@@ -121880,6 +121880,10 @@ LEFTOVERS:
 - CL-1270 withdrawn on the R10 judge's ruling. `WITHDRAWN CL-1270`
 - The 34 buy_and_hold passes are held on p = 1 with no replay of their p's. `LIMIT — named for Hussain under R-CL1184-1 part 2`
 - test_no_module_hardcodes_coinbase fails on credential_law.py (a peer's file). `LIMIT — not this cluster's, reported to amos-assistant`
+*Dated note under addendum 1673, 2026-12-10 (session A3). Checked with amos-assistant (its message of 2026-12-10): the coinbase red named in the LEFTOVERS line above is already logged as CL-1395 (F121, owner A5, logged by A15). The line stands, named by its row:*
+
+- test_no_module_hardcodes_coinbase fails on adaptive_apex/governance/credential_law.py. `LIMIT — logged as CL-1395 (F121, owner A5)`
+
 
 ## Addendum 1674 — F43 / CL-1266 SHOWN at 5922291a, PROVISIONAL Q-CL1266 (a): the activity message carries the restated-returns line (session A8, worktree wt-A8, 2026-12-11)
 
