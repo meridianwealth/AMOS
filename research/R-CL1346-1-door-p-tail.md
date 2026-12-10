@@ -4,7 +4,7 @@ F18-STATISTICAL-POLICY / CL-1346, session A2, worktree wt-A2. Handed by amos-ass
 batch B-2026-12-10, Hussain "yes"). The judge's verdict is STANDS NARROWED, RULING NEEDED (depth judge g4,
 ruling 1: `audit/handbacks/depth_judge/R10 judge scope 4 of 6 (part 2 of 2).txt`, section 4 item 1).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -86,3 +86,56 @@ the estate's own series. The question as put (keep, resample, or range) has no a
 and keeps the candidates. Step 3 must look beyond the three. Two leads come from this step: a p whose size does
 not depend on the fourth moment (D is closest), and an honest statement of the residual error that the control
 carries meanwhile.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+A research leg for session A2 read these on 2026-12-10. Its table and quotes are kept as returned in
+`research/cl1346_runs/sources_leg_2026-12-10.md`. Every quote below came through the fetch tool's text extractor.
+PDF text could not be extracted in that run, so the primary texts of Opdyke 2007, Bailey and Lopez de Prado 2012,
+Ledoit and Wolf 2008, Ibragimov and Mueller 2010 and Athreya 1987 were NOT read. None of them is used.
+
+| Grade | Source | URL | Depth | Bears on |
+|---|---|---|---|---|
+| A | Knijnenburg, Wessels, Reinders, Shmulevich (2009), *Bioinformatics* 25(12):i161-i168 | https://academic.oup.com/bioinformatics/article/25/12/i161/188104 | full text | B: resampling floor; GPD tail |
+| A | Phipson and Smyth (2010), "Permutation P-values Should Never Be Zero" | https://ar5iv.labs.arxiv.org/html/1603.05766 | full text | B: exact resampling p; what an anti-conservative p does |
+| A | Shao and Zhou (2016), *Bernoulli*, DOI 10.3150/15-BEJ719 | https://ar5iv.labs.arxiv.org/html/1405.1218 | first 100k characters | A: tail accuracy of a studentized normal approximation |
+| B | Pav (2019), arXiv:1906.00573. Self-published; the author wrote the free SharpeR package, and nothing sold was found | https://ar5iv.labs.arxiv.org/html/1906.00573 | primary | A: argues the other way |
+| E | Smerlak, arXiv:2302.08829v2 | https://arxiv.org/html/2302.08829v2 | primary | A: argues the other way |
+| E | Peschel, Boulesteix, von Mutius, Mueller (2026), arXiv:2602.22975 | https://arxiv.org/html/2602.22975v1 | first half | B: argues against GPD |
+| E | Barber and Samworth (2025), arXiv:2507.21465 | https://arxiv.org/html/2507.21465v1 | first 100k characters | what BHY needs |
+| E | Armstrong, arXiv:2209.13686v2 | https://arxiv.org/html/2209.13686v2 | primary | what BHY needs |
+
+Read at abstract depth only, NOT USED: Ibragimov and Mueller (2010), *JBES* 28(4),
+https://spiral.imperial.ac.uk/entities/publication/651db680-95fd-4163-b596-ae55ddef49aa; Ledoit and Wolf (2008),
+https://ideas.repec.org/a/eee/empfin/v15y2008i5p850-859.html; Athreya (1987), not read.
+
+**At A's break (door_p's tail).** Shao and Zhou bound the relative error of a self-normalised normal approximation
+only near the centre:
+*"Cramér type moderate deviation theorems quantify the accuracy of the relative error of the normal approximation."*
+The zone where it holds is *"holds uniformly for 0≤x≤o(n^{1/6})"* (iid, finite third moment). That is an order, not a
+number. n^(1/6) is 3.6 at this estate's median n of 2,255, while BHY's bar sits near z 4.1 (2e-5). So no theorem
+read here covers the region that decides a discovery. Arguing the other way, Pav finds the kurtosis-corrected
+variance adequate:
+*"with the correction it is slightly conservative."*
+Its scope is multivariate t5, n 1,260 and conventional alpha. Smerlak says *"asymptotic theory provides a good
+approximation of the distribution of Sharpe ratios"*, for the bulk only. Both agree with step 1 at the bulk:
+door_p reads 1.18 at 1e-2. Neither reaches the tail or kurtosis 30.
+
+**At B's break (resampling).** Knijnenburg: *"the smallest achievable P-value is 1/N"*. Phipson and Smyth: the exact
+p is *"pu=(b+1)/(m+1)"*. Together they give step 1's floor of B >= 49,999 for 2e-5. Knijnenburg's GPD tail cuts
+the cost: *"For not too small P-values, such as from 10−3 to 10−5, about 5 to 10 times fewer permutations are
+necessary."* Its scope is iid permutation nulls. Peschel argues against it in the tail:
+*"quickly generates zeros even for moderate sample sizes"*. No source read here says a bootstrap p is
+calibrated in the far tail of heavy-tailed series, and step 1 measured it at about 3 times at 1e-3.
+
+**What BHY needs, and what an anti-conservative p does.** Barber and Samworth state the requirement:
+*"pᵢ is superuniform for any true null"*. Phipson and Smyth show the cost of a slightly anti-conservative p over
+many tests: *"it is highly likely that at least one null hypothesis will be rejected at any reasonable
+significance level"*. That a factor-c anti-conservative null p inflates BY's FDR bound by about c follows from the
+proof's structure. No source read here states it, so it is chosen a priori, not cited.
+
+**At D's break (batch-means t).** Its validity source, Ibragimov and Mueller, was read at abstract depth only and is
+NOT USED. D rests on step 1's own measurement alone: it is grade D, our simulation.
+
+**What the sources leave open, grade E.** No source read here measures any candidate near 1e-4 at kurtosis 30 to
+100. That is the experiment step 4 pre-registers.
