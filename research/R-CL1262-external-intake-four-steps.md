@@ -251,3 +251,66 @@ finding PENDING until disposed; the receiving session, today amos-assistant, see
 CL-1228**, each subject to the gate in section 4. Built PROVISIONAL: Hussain may rule a narrower intake (for
 example, significant findings only), and the list's shape carries that as a REJECTED or DEFERRED reason without
 code change.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1262_intake.py` exists)
+
+### 4.1 The world
+
+The register as the vault working copy holds it when the gate runs (`05-build/open-items.md`, its sha256 and
+row counts printed by the gate), read in memory; plants edit drafts, rows and intake lists in memory only.
+Nothing is written. No clock: the intake reader's `on` is a parameter (the gate passes 2026-12-10).
+
+### 4.2 The mechanisms under test (carried in the gate, moved unchanged into the library by the build)
+
+- `loci(text)`: the keys a row or a draft cites. A (file, line) key in the three forms the register uses
+  (`x.py:207`, `x.py:205-211`, and `x.py` followed within 40 characters by "line N" or "lines N-M"), kept
+  only for spans of 30 lines or fewer (`MAX_SPAN`, chosen a priori as a function-sized span; measured
+  2026-12-10, 105 of the register's 125 range citations span 30 or fewer, median 9). A backticked code quote
+  of 25 or more characters with no file extension (`QUOTE_MIN`, chosen a priori: shorter quotes are
+  identifiers, which recur across unrelated rows). A qualified external finding id `<REPORT>:<ID>`.
+- `shared(draft, rows)`: every OPEN row citing a key the draft cites; line keys match when their spans
+  overlap in the same file.
+- `relation_problems`: every shared row the draft gives no relation of 20 or more characters
+  (`MIN_RELATION`, the door's existing `NOT_JOINED_MIN_CHARS`); `relation_text`: the sentence the door appends
+  to the new row's Today cell, naming each row, the shared keys and the relation.
+- `intake_status(lists, rows, withdrawn, on)`: one reading per finding, OK / WRONG / PENDING / DUE, with
+  CITED meaning a register row carries the QUALIFIED id.
+
+### 4.3 The arms
+
+Plants (each must read as stated, RED): P-DUP-LINE, P-DUP-QUOTE, P-DUP-SOURCE (a draft sharing a seeded
+OPEN row's line span, quote or qualified id, with no relation, is asked for one naming that row);
+P-ROW-ABSENT and P-ROW-WITHDRAWN (a disposition naming a row the register does not hold, or a withdrawn id,
+reads WRONG); P-BARE-ONLY (a finding whose bare id alone is in the register reads PENDING, not CITED);
+P-SOURCE-UNKNOWN (a qualified id no list holds is named). Twins (GREEN): T-RELATED (the same three drafts
+with a relation per shared row pass, and each relation reads back from the composed sentence); T-FRESH (a
+draft citing a span no OPEN row cites passes silent); T-QUAL (a disposition naming an existing row that cites
+the qualified id reads OK and CITED). HEAD: leave-one-out over the OPEN rows must flag the CL-1228 pair,
+CL-1180 and CL-1188.
+
+### 4.4 Seeds
+
+Fixed 1262 and 20261210; one fresh seed passed as `--seed`, distinct from both, chosen when the gate is run
+and printed with the results.
+
+### 4.5 The decision rule (fixed now)
+
+- **D3 (the locus screen) ADOPT** if every plant reads RED and every twin GREEN on all three seeds AND the
+  HEAD arm flags CL-1180 / CL-1188. Otherwise DO NOT ADOPT, and CL-1228 stays open on this reading.
+- **The quote leg ADOPT** only if leave-one-out over the OPEN rows, with quotes, fires on at most half of them
+  (`QUOTE_LEG_MAX_FIRE` = 0.5, chosen a priori: a check that asks on most drafts stops being read, which is
+  the pre-mortem's reason (2)); otherwise the screen ships with lines and sources only.
+- **O4 (the intake list and reader) ADOPT** if P-ROW-ABSENT, P-ROW-WITHDRAWN, P-BARE-ONLY, P-SOURCE-UNKNOWN
+  read RED and T-QUAL GREEN on all three seeds.
+- Reported, deciding nothing: the leave-one-out fire rates with and without quotes, and which of the known
+  pairs (CL-1180/1188, CL-1118/1260, CL-1343/1361, CL-1338/716, CL-1338/1168, CL-1356/1226) are flagged and
+  both OPEN.
+
+No time series is read, so no feasibility block is owed (no decision counts; the register is read whole).
+
+### 4.6 What is NOT claimed
+
+The screen sees shared text, not shared mechanisms: two rows on one defect that cite different lines and no
+common quote pass unflagged (pre-mortem (4)), and a flagged pair may be distinct defects at one site (1.1). The
+door asks for the relation and records it; the judgement stays the session's. The intake reader reads
+dispositions against the register; whether a COVERED row truly covers its finding is the disposer's claim.
