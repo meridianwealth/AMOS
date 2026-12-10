@@ -181,3 +181,38 @@ fresh seed and each plant turns its own invariant RED; otherwise the
 recommendation is restated or withdrawn in the results.
 **Materiality:** a record differing from truth is a wrong count on the
 fabric's map; I4's bound states the most hits C may cost.
+
+## Results (step 4), against the pre-registration at 27a9e74b
+
+Gate `scripts/mc_cl1155_presence_vocab.py` as committed alone at c77ed791,
+run 2026-12-10, unedited since. Simulation (grade D, our own).
+
+| run | I1 records off | I2 made present (A) | I3 hit rate truth / B | I4 loss (C) | verdict |
+|---|---|---|---|---|---|
+| fixed 20261210 | 0 | 180 | 0.2287 / 0.1792 | 0.0487 | all GREEN |
+| fixed 20261211 | 0 | 123 | 0.2956 / 0.2313 | 0.0625 | all GREEN |
+| fresh 777001 | 0 | 139 | 0.2798 / 0.2267 | 0.0653 | all GREEN |
+| --plant-exante-as-hit | 270 / 230 | — | — | — | I1 RED only |
+| --plant-no-exante | 0 | 0 / 0 | — | — | I2 RED only |
+| --plant-frozen-heavy | 0 | — | — | 0.3063 / 0.278 | I4 RED only |
+
+**Decision rule met: option C SUPPORTED.** C reproduces truth exactly on
+every record with no post-screen row; A manufactures presence on 123-180 of
+400 records; B pulls the hit rate down by 0.05-0.07. C's cost is the
+post-screen kind alone, and it tracks the freeze rate (0.049-0.065 against
+q_frozen 0.05), inside the pre-registered 0.075.
+
+**What the simulation adds beyond Step 1's full count of the live store.**
+Step 1 measured that C changes no record on today's rows, but the store has
+no truth to compare against, and no `frozen:` row. The gate supplies both: a
+known truth, and the size of C's one weakness.
+
+**Limits, stated.** The world is a priori, not fitted. I3 stayed GREEN under
+`--plant-no-exante` because B also counts frozen rows as misses; I3 had no
+plant of its own in the pre-registration. I4's margin is close on the fresh
+seed (0.0653 of 0.075), as expected when the loss IS the freeze rate.
+
+**Simulation leg:** scripts/mc_cl1155_presence_vocab.py
+**Simulation leg (planted run):** tests/test_cl1155_presence_vocabulary.py
+
+**Agreement:** the three legs agree. The store (Step 1: C loses no record and lowers no count; A and B move 61), the sources (S1 against run-time tolerance, S3 for a build-time contract) and the gate (C equals truth; A and B do not) all point to C with M1 + M3. They disagree in one place. S2 (Postel) would keep the recut running on an unnamed kind. That reading is rejected for a counted field, and the disagreement is recorded rather than resolved by the gate.
