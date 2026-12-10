@@ -118,7 +118,11 @@ def _node_to_json(n: InstrumentNode) -> dict:
     }
 
 
-def save(snapshot: UniverseSnapshot, path) -> int:
+def save(snapshot: UniverseSnapshot, path,
+         extra: Optional[Mapping[str, object]] = None) -> int:
+    """Write the dated snapshot. `extra` adds record keys beside the core
+    ones and may not replace any (F314 / CL-1367: `departures.write_snapshot`
+    adds `departures`, `listing_basis`, `relisted`); `load` ignores them."""
     payload = {
         "store_version": STORE_VERSION,
         "version": snapshot.version,
@@ -126,6 +130,11 @@ def save(snapshot: UniverseSnapshot, path) -> int:
         "node_count": len(snapshot.all_nodes),
         "nodes": [_node_to_json(n) for n in snapshot.all_nodes],
     }
+    for key, value in (extra or {}).items():
+        if key in payload:
+            raise UniverseGraphMisuse(
+                f"{key}: an extra key may not replace a core snapshot key")
+        payload[key] = value
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe

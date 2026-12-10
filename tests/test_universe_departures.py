@@ -45,22 +45,25 @@ def _listing(*symbols):
 # THE ESTATE AS IT STANDS — the measurement the row rests on
 # --------------------------------------------------------------------------
 
-def test_the_live_ledger_has_never_recorded_a_departure():
-    """**The defect, asserted against the real files.**
+def test_the_live_ledger_holds_only_the_status_vocabulary():
+    """**Retired defect pin, replaced 2026-12-10 (F314 / CL-1367).**
 
-    If this ever fails, the departure path has executed and the row can
-    be re-read rather than assumed.
+    This function was `test_the_live_ledger_has_never_recorded_a_departure`,
+    which asserted the status field held only 'listed' and said of itself
+    "if this ever fails, the departure path has executed". F314 wires that
+    path into `run_prospecting` (`departures.write_snapshot`), so it now
+    executes by design. What still holds on the real files: every status is
+    from the vocabulary, and a snapshot written through the wiring carries
+    its `departures` list and the `listing_basis` it derived from.
     """
     files = sorted(glob.glob("data/prospecting/universe_u-*.json"))
     if len(files) < 2:
         pytest.skip("no snapshot history in this environment")
-    seen = set()
     for path in files:
         snap = json.loads(open(path, encoding="utf-8").read())
-        seen.update(str(n.get("status")) for n in snap["nodes"])
-    assert seen == {LISTED}, (
-        f"the status field now holds {sorted(seen)} — it held only "
-        "'listed' across 19,280 observations when CP-SURV-1 was built")
+        assert {str(n.get("status")) for n in snap["nodes"]} <= {LISTED, DELISTED}, path
+        if "listing_basis" in snap:
+            assert isinstance(snap.get("departures"), list), path
 
 
 # --------------------------------------------------------------------------

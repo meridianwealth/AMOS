@@ -39,7 +39,6 @@ from adaptive_apex.prospecting.screening_gate import (  # noqa: E402
     crypto_screener_v1,
     equity_screener_v1,
 )
-from adaptive_apex.prospecting.universe_graph import save as save_universe  # noqa: E402
 
 OUT = REPO / "data" / "prospecting"
 
@@ -250,7 +249,12 @@ def main() -> int:
 
     snapshot = build_universe_v1(version=f"u-{on}", taken_on=on,
                                  hand_universe=_merged)
-    save_universe(snapshot, OUT / f"universe_u-{on}.json")
+    # F314 / CL-1367: the dated record is written through the departure
+    # derivation (statuses from each venue's cached listing, delisted nodes
+    # retained, departures carried). `snapshot` stays the BUILT one for every
+    # reading below, so nothing the loop looks at moves.
+    from adaptive_apex.prospecting.departures import write_snapshot
+    write_snapshot(snapshot, out_dir=OUT, cache_dir=REPO / "data" / "cache")
 
     allocator = None
     focus_ranks: dict = {}

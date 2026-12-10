@@ -1017,7 +1017,7 @@
    ],
    "reason": "without live content it reads SKIPPED: no Binance 1h cache on this machine \u2014 e2e path verified live per addendum 182"
   },
-  "tests/test_universe_departures.py::test_the_live_ledger_has_never_recorded_a_departure": {
+  "tests/test_universe_departures.py::test_the_live_ledger_holds_only_the_status_vocabulary": {
    "basis": "measured",
    "reads": [
     "data/prospecting/",
