@@ -213,3 +213,58 @@ nothing is filled in from memory.
    question, deciding on a worse-but-sooner value against a better-but-later one. S5 says only that
    a backtest scored on revised data flatters itself, which is the T0/T1 parity concern. **Step 3's
    gate must therefore price the delay, not only the error.**
+
+## 3. Step 3 — the recommendation, stated before any pre-registration (2026-12-10)
+
+**Recommendation: O5, stated as a rule and not as a number.** For each class c (crypto, fx, US
+equity, other equity, LSE), a daily bar counts as COMPLETE only at its nominal close plus **L_c**.
+L_c is computed by a fixed procedure from the vintage ledgers (section 1.4's measure); nobody picks it:
+
+1. Take the own-bar revisions of class c (back-adjustments excluded, which are CL-1266's), with
+   their lag lower bounds lo > 0. Revisions before the close are already withheld as open bars.
+2. Sort the lo values and split them at their LARGEST GAP. Below the gap is the BULK, the vendor's
+   routine settling. Above it is the TAIL, late corrections.
+3. **L_c = the largest lag UPPER bound (hi) in the bulk**, the first fetch that saw each bulk bar
+   final. Rounding goes up to the whole hour.
+4. A class with fewer than **10** post-close own-bar revisions gets **no L_c**. Its bars stay on
+   today's rule, and the record says "UNMEASURED". The 10 is chosen a priori: below it the largest
+   gap is undefined in practice. Clause (c) applies: the absence of a measurement is not a zero.
+   On section 1.4's figures this leaves LSE and other equity unmeasured.
+5. The TAIL is not waited for. It is FLAGGED after consumption by CL-1266's mechanism (a consumed
+   return restated by the vendor is flagged, never silently kept). So O5 needs CL-1266's flag, and
+   the two are built together.
+
+`bar_completeness` reads L_c from one registered table, with the basis `MEASURED_SETTLE` and the
+procedure's run named beside each figure (R1: derived from data, store named). A new run of the
+procedure is a new version of the table. It is never an edit in place.
+
+**What this does that the check does not require:** it states the class's settle lag beside its
+evidence, so a vendor change shows up as a moved figure in the next run rather than as silent
+provisional consumption. It also leaves the rare corrections to a flag instead of letting them
+set a five-day wait.
+
+**Step-1 options, carried:** O1 (the max) loses to the tail. O2 (a quantile) is a chosen number.
+O3 (flag only) leaves the defect. O4 (two-fetch stability) is kept as the gate's COMPARATOR, because
+it is the one option that needs no table.
+
+### 3.1 What the gate must answer (designed here, pre-registered next, committed alone)
+
+It replays the vintage ledgers, deterministically, with no clock:
+
+- **Held out.** L_c is fitted by the procedure on the FIRST half of each class's vintage window and
+  scored on the SECOND. A lag fitted and scored on the same week is the reused-holdout failure.
+- **Error leg.** On the scored half, count the share of consumable returns that differ from the
+  live (final) value by more than 1 bp: today's rule (L = 0), O5 (L_c), and O4. Report the size
+  distribution too.
+- **Delay leg (the cost, from step 2's finding 4).** For each rule, the hours by which each bar's
+  first consumption is deferred, and the number of T1 steps (one per run day, from
+  `data/tester/consumed_bars.jsonl`'s consumed_on cadence) that would have consumed one bar fewer.
+  A strategy-level price of delay is NOT claimed: the T1 legs' signal horizons are not in this
+  ledger. The delay is reported in bars and steps, and the ask says so.
+- **Plants.** A planted vendor that rewrites every bar at close + 40 h must move crypto's L_c past
+  40 h (the procedure must SEE it). A planted vendor that never rewrites must give L_c = none
+  (UNMEASURED), never 0. A healthy twin is today's ledgers unchanged.
+- **Stability.** The procedure is run on a fixed and a second split (first half against odd days)
+  and must give the same bulk/tail split per class.
+
+The deciding inputs, the criteria and their materiality are fixed in the pre-registration, not here.
