@@ -1,6 +1,6 @@
 # R-CL1343 — the series the account HOLDS, read by T2 and kept current for T1 (F57 / CL-1343, CL-1250, CL-1361; session A1, 2026-12-10)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Cluster F57-ISUS-RESEARCH-PROXY, re-opened 2026-12-10 when amos-assistant cancelled close
 F57-20261203T015138Z-437 for the new rows CL-1250 and CL-1343 (close queue record, "new open row
@@ -142,3 +142,26 @@ pair. This is a measurement on one window, and step 4 repeats it on data this st
 right. T2 sizes the account's holding, whose risk is the route in GBP. R-F57-1 (H)'s own words,
 "split by purpose", fit both: research questions on the research object, money questions on the
 held instrument.
+
+## Step 2 — research at each break, full text, graded (R-CL1343-1; session A1, 2026-12-10)
+
+Fetched this session by a research leg, with the estate's earlier full-text reads checked first and
+cited where they were read (R4 step 1: our own cached research before any literature).
+
+| Grade | Source | Read | Verbatim | What it shapes here |
+|---|---|---|---|---|
+| A | Burns, Engle & Mezrich, "Correlations and volatilities of asynchronous data", J. Derivatives (1998) | full text, read for `research/R-CL410-series-clock.md` section 2 (quotes carried from there with its page numbers) | p.1 *"correlations are understated"*; p.9 S&P-Nikkei *".146 in daily data ... .298 synchronized"*; p.12 weekly data *"reduce these biases, though not to zero"* | O1's break is the known direction: the route's daily correlation reads LOW against US closes. Weekly is a reference that shrinks the bias, not one that removes it |
+| A | Schotman & Zalewska, J. Empirical Finance 13:462-494 (2006) | full text, read for `research/R-CL147-held-book-series-key.md` | *"using weekly frequency does not sidestep the consequences of the time-match problem but leads to significant loss of information"* | ARGUES THE OTHER WAY on step 1's reference: the weekly correlation is itself biased and noisier, so it cannot be treated as truth. Step 4 therefore asks only which DAILY reading is closer to it, and reports both errors |
+| A | Martens & Poon, J. Banking & Finance 25:1805-1827 (2001), quoted in Schotman & Zalewska (2006) p.466 (the full text read for R-CL147) | full text of the quoting paper | *"The use of close-to-close returns underestimates returns correlation because international stock markets have different trading hours"*; S&P 500 vs FTSE 100 *"increases from 0.37 to 0.63"* on synchronous prices | Our pair is this city pair. The size of the bias is large, consistent with step 1's -0.138 median for US legs |
+| A | Campbell, Serfaty-de Medeiros & Viceira, "Global Currency Hedging", J. Finance 65:87-121 (2010) | abstract-only, NOT USED | (abstract) currencies co-move with world equity markets | NOT USED to decide. It points the same way as our own measurement below, and nothing rests on it |
+| B | Burns, "Asynchrony in market data", Portfolio Probe blog (2011); he sells Portfolio Probe portfolio software | full text | *"correlations appear to be too small"*; *"the diversification of portfolios will look too good"* | Names the sizing consequence of O1's break: ISUS would look more diversifying than it is. Shapes, does not decide |
+| D | Our measurement, `research/R-CL147-held-book-series-key.md` (data/cache, 2026-10-08) | our store | SPY(USD) vs ISUS(GBX) weekly since 2008 0.62; with SPY in GBP 0.77 | The FX term is large: SPY.US in USD is not the GBP holding's co-movement. This is O3's and O2's break, measured on our own data |
+
+**Abstract-only and NOT USED** (the research leg could read only these abstracts): Kahya, Multinational
+Finance J. 1(2) (1997); Lo & MacKinlay, J. Econometrics 45 (1990); Engle & Rangel, Banco de Mexico
+WP 2009-17. Each agrees on the direction (daily close-to-close correlation biased downward), and none
+is leaned on. Not reached this run: Epps (1979), Dimson (1979), Scholes & Williams (1977).
+
+**A source arguing that the bias is small or ignorable for risk sizing:** searched for and NOT FOUND
+(the leg's searches are recorded in its report). Schotman & Zalewska is the dissent on step 1's method,
+and is carried as such.
