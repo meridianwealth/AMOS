@@ -199,3 +199,33 @@ clear, it refuses self-clearing, it puts every clear in front of his review, and
 **Stated limits.** A clearer can be asked by the builder to clear (two sessions can collude); the record
 names both and his review sees it. The locus list is a list, and a new kept module outside it is caught only
 by its words or tag, as today.
+
+## 9. Step 4: pre-registration (committed alone, before the gate)
+
+Gate `scripts/mc_r_cl1083_1_kept_kind_clear.py`, committed ALONE after this section; it imports no estate
+module and reads only `research/data/R-CL1083-1/row_flags.json` (frozen at 08590809: 441 open rows of 136
+clusters; per row `struct`, `tag_old`, `word`, `sha`, `truth`). A cluster MUST keep when its key is F203 or
+any open row's truth is KEPT or UNCLEAR. Policies:
+- **TODAY**: keep iff F203, or a row with `tag_old` or `word`.
+- **O8**: keep iff F203, or a row with `struct`, or a row with `word` that is not cleared. A clear counts only
+  on a row without `struct`, by a clearer that is not the claimant, with the row's `sha` unchanged.
+The clearer reads each word-only row once: a truth-NOT row is read NOT (cleared) with probability 1; a
+KEPT or UNCLEAR row is read NOT (a WRONG clear) with probability `e`. `e` in {0, 0.05, 0.10, 0.20}; 0.10 is
+chosen a priori from the truth leg's own disagreement rate (14 UNCLEAR of 146 rows, 0.096). 400 worlds per
+(seed, e). Seeds 1083 and 20261210 fixed, and a fresh seed drawn from the OS and printed.
+Plants (R-24): each is the O8 policy with one guard removed, and must RED:
+- **P-STRUCT** (structure clearable): at e = 0.10, at least one world misses a cluster that structure keeps.
+- **P-SELF** (a claimant's own clear counts): the claimant clears every word-only row of its cluster; misses
+  at least one must-keep cluster. O8 with the guard: 0.
+- **P-EDIT** (the hash ignored): after every truth-NOT row is cleared, 10% of cleared rows (seeded) are
+  edited to a kept subject (truth KEPT, `sha` changed); the plant misses at least one; O8 re-keeps them: 0.
+Healthy twin: O8 at e = 0.
+Criteria, fixed now:
+- **K1** O8 at e = 0 misses 0 must-keep clusters and 0 must-keep rows, on every seed.
+- **K2** O8 at e = 0 keeps strictly fewer false clusters than TODAY (TODAY's count is read from the data,
+  29 by step 1), and frees F35-SITTING-RULING-ROUTE.
+- **K3** across every world and every e, O8 never misses a cluster that structure keeps (misses arise only
+  in word-only clusters).
+- **K4** each plant REDs on every seed; the twin is GREEN on every seed.
+- **K5** reported, not judged: O8's mean and worst cluster misses at e = 0.05, 0.10, 0.20, beside TODAY's 0.
+A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
