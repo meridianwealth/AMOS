@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "note": "research/R-CL1262-external-intake-four-steps.md",
+ "claims": [
+  {
+   "key": "06d03274b25927d6",
+   "claim": "An existing module it duplicates: fault_intake.propose_clusters proposes CLUSTERS by module overlap; this screen relates ROWS by shared site, a different object. capability_inventory --check for \"external audit\", \"intake list\", \"finding dis",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/fault_intake.py",
+   "why": "propose_clusters scores clusters by module basename overlap",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "0d1e998d106fb6f9",
+   "claim": "The seeded line loci included a range (loop_tester.py:295-324) and single lines.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "picks include loop_tester.py:295-324 range",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "0ddfd24352addc39",
+   "claim": "CL-716 is closed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:\\Users\\info\\Documents\\AMOS-vault\\05-build\\open-items.md",
+   "why": "CL-716 row marked FIXED 2026-11-16",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "0e63e46759fd15c8",
+   "claim": "What breaks and is fixed: the bare-id collision (fixed by qualified ids); the exact-line miss (fixed by spans); boilerplate relations (not fixable by a length rule; stated as a limit, the relation is at least visible).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "break-and-fix summary only in research note",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "33d72cd33fe33ed8",
+   "claim": "R-c (recommended for CL-1228): D3 refined. The door reads the draft's loci (span-aware lines, code quotes of 25+ characters, qualified source ids), finds every OPEN row citing one, and refuses until the draft gives each a relation of 20+ ch",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1262_intake.py",
+   "why": "gate code matches relation rule; recommendation itself unbuilt",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "4fde543314e06718",
+   "claim": "HEAD. Leave-one-out flags CL-1180 with CL-1188: GREEN.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "head_cl1228_pair_flagged true; CL-1180/1188 flagged",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6884b6213597d74d",
+   "claim": "Recommend R-a for R-CL1262-1 (every commissioned external report gets an intake list on receipt, every finding PENDING until disposed; the receiving session, today amos-assistant, seeds it), and R-c for CL-1228, each subject to the gate in ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "recommendation, only in research note",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "68c3ad50c4bab35c",
+   "claim": "Simulation leg: scripts/mc_cl1262_intake.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:305746d2",
+   "why": "script exists, committed as the R-CL1262 gate",
+   "run": "015e309d-8778-43e7-aa57-1c3bff409aa1"
+  },
+  {
+   "key": "68f425846cc2607d",
+   "claim": "Agreement: the three legs agree that the door should link rather than refuse (the stores: most shared-site pairs are distinct defects; the research: no source supports refusal, S6 argues merge; the simulation: the relation route catches eve",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "none",
+   "why": "claim text truncated mid-sentence; cannot be re-derived",
+   "run": "015e309d-8778-43e7-aa57-1c3bff409aa1"
+  },
+  {
+   "key": "84c1b4774ab21bf5",
+   "claim": "R-a (recommended for CL-1262): O4, the intake list. One tracked list per commissioned report under governance/external_intake/<REPORT>.json: the report id, its date received, who carries it, and every finding with a disposition, PENDING by ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "recommendation text; no external_intake directory built yet",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "8c12aee286bb5e2a",
+   "claim": "HC-39d's posture (\"The register is governance and no tool edits it\") is kept: the door still writes only what its invoker supplies; the relation and the source ids are the invoker's words.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/governance/fault_intake.py",
+   "why": "HC-39d text exists; kept-posture claim is research",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "9107716c20c95ae6",
+   "claim": "Built PROVISIONAL: Hussain may rule a narrower intake (for example, significant findings only), and the list's shape carries that as a REJECTED or DEFERRED reason without code change.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "provisional-build statement only in research note",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "9c49abb5a7880068",
+   "claim": "Measured 2026-12-10 on the vault working copy: the register carries 125 range citations after a .py path (median span 9 lines;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1262_intake.py",
+   "why": "code comment records 125 range citations, median 9",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "a06e42a82244b0f9",
+   "claim": "About one draft in three is expected to be asked for at least one relation (0.31 of today's OPEN rows share a site with another), which is the price of the cross-reference; one known duplicate in five is still missed, so the relation is a n",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "draft-rate estimate only in research; 0.31 matches gate",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "b32e0176cf41b668",
+   "claim": "Known pairs (reported, deciding nothing). Of the five pairs with both rows OPEN, four are flagged (CL-1180/1188, CL-1118/1260, CL-1343/1361, CL-1356/1226);",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "five both-open pairs, four flagged as listed",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bb129e7ea96bbfe2",
+   "claim": "Reused holdout, hindsight labels: the gate's HEAD arm is the CL-1228 pair, named BEFORE the screen was refined; the refinement (ranges) was found on the register's citation forms in general (3.1), and the pre-registration fixes the arm befo",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "pre-registration reasoning lives in research note only",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "bba4c5488b4da7e3",
+   "claim": "Run 2026-12-10 by py -3.14 scripts/mc_cl1262_intake.py --seed 31337 (fresh seed 31337, distinct from 1262 and 20261210), on the vault working copy's register (sha256 prefix 1af3b883945788fd, 1,377 rows, 304 OPEN); output research/R-CL1262-g",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "1377 rows, 304 open, sha 1af3b883, seed 31337",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bbc6e07ac8215748",
+   "claim": "105 of them span 30 lines or fewer), 360 x.py:N citations and 268 \"line N\" citations after a path.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1262_intake.py",
+   "why": "105 of 125 confirmed; 360 and 268 counts not found",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "bf77a1a5d3ec9018",
+   "claim": "CL-1338/1168 is not (they share no cited span or quote: the mechanism-without-shared-text case section 4.6 names).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "CL-1338/CL-1168 both open, flagged false",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c6d17ad37fd594cb",
+   "claim": "Ids are QUALIFIED (<REPORT>:<ID>), because 7 of 25 bare ids collide with register row ids (1.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "7 of 25 collision count found only in research",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "cc3ee5ec3ef4d6e2",
+   "claim": "The recommendation stands as stated in 3.4: R-a for R-CL1262-1 (built PROVISIONAL, Hussain's call on whether every finding must be disposed and who carries the intake), R-c for CL-1228 with all three legs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "recommendation restated only in research note",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "d0d22d14b5b2c7d5",
+   "claim": "P-SOURCE-UNKNOWN named the id) and every twin read GREEN (T-RELATED, T-FRESH, T-QUAL).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "all plants and twins true across three seeds",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d4fc5587d0f9081d",
+   "claim": "Step 1's exact (file, line) reading flagged CL-1180 with CL-1228 at loop_bars.py:207, but NOT CL-1180 with CL-1188, the very pair CL-1228 names: CL-1188 cites the same code as \"scripts/loop_bars.py (order_step, lines 205-211 ...)\", a RANGE ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:\\Users\\info\\Documents\\AMOS-vault\\05-build\\open-items.md",
+   "why": "CL-1188 row cites 'order_step, lines 205-211' range after parenthetical",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "e3e13dd5cf72ef2a",
+   "claim": "The quote leg. Leave-one-out fire rate over the 304 OPEN rows: 0.2336 with lines and sources only (71 rows), 0.3092 with quotes (94 rows), at or under the pre-registered 0.5: the quote leg ADOPTS.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "0.2336/71 and 0.3092/94 recorded; quote leg ADOPT",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e3ee095f6a2d0daa",
+   "claim": "Small N per cell: 303 OPEN rows, six known pairs; the pairs are descriptive only.",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/R-CL1262-gate/gate_run.json",
+   "why": "gate record shows 304 OPEN rows, six pairs",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "e4bcf8b57a516849",
+   "claim": "The 2026-10-08 clustering correction is kept (membership by mechanism; the screen decides nothing).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "2026-10-08 correction kept; only research asserts it",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  },
+  {
+   "key": "ee9fcb81ea25fc09",
+   "claim": "That is the mechanism doing more than the check: the check (CL-1228's pair) needs only one range; the screen reads every form the register uses.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1262-external-intake-four-steps.md",
+   "why": "design argument appears only in research note",
+   "run": "7771b20e-a7e0-4844-ab86-595ffcbc76f5"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7771b20e-a7e0-4844-ab86-595ffcbc76f5",
+   "cost_usd": 0.39354859999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "015e309d-8778-43e7-aa57-1c3bff409aa1",
+   "cost_usd": 0.18886440000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-10"
+  }
+ ]
+}
