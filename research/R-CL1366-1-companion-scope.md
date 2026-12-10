@@ -111,3 +111,47 @@ replicated, B practitioner self-published (seller named), C anecdote, E worth pr
    the series' serial correlation, and ours are two rules besides. The dissent (B) is right that the
    bias belongs to the universe at every bar; it does not supply an intraday point-in-time population,
    and we hold none.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the options refined from steps 1 and 2, and the recommendation
+
+### Dropped, with the step that broke them
+
+- **S-b (members)**: several figures and no rule for which one the replay is read against; their
+  spread (0.102 and 0.053 Sharpe, step 1) is the size of the effect guarded; averaging them is not
+  the averaged object (step 1: −0.008, +0.007; step 2: the Sharpe identity, E).
+- **S-c (cited point)**: a figure for a rule the judge did not judge, off by +0.015 and +0.017
+  (step 1), with a sign the reader cannot see. The dissent in step 2 (arXiv:2504.10914) speaks to
+  which object performs better, never to one standing in for the other.
+- **I-b (daily cache, bar params unchanged)**: another rule's figure, the 250-DAY average for a
+  250-HOUR one (step 1); figures at two frequencies are not comparable without a conversion that
+  needs the series itself (Lo 2002, A).
+- **I-c (N rescaled)**: still another rule, and its figure moves 0.021 on a divisor chosen a priori
+  (step 1): a new number in the figure.
+
+### Refined
+
+- **S-a′**: the station's averaged position `averaged_position.position_path` (the shipped station
+  arithmetic, so the companion replays exactly the object the replay replays) on each member series,
+  traded on a fractional engine with the replay's one-bar delay and `rebalance`'s costs, the delisting
+  haircut applied to the HELD value only. The record names `object: station`. A station spec with no
+  members is REFUSED by name (FAILED with its reason), never a point standing in.
+- **I-a′**: an intraday cell reads a distinct state, `unmeasured`, with the reason (daily closes only,
+  no point-in-time population at the cell's bar) and the words "no bound on this cell's survivorship
+  inflation, never a reading of none" (R4 clause (c)). It is not `not_applicable`: the ruling's scope
+  covers the cell, and only the measurement is missing. The window is still compared BY DATE (fix 2),
+  so a daily window ending on a stamp is served, and a future intraday population needs one branch
+  removed.
+
+### Recommendation
+
+**S-a′ and I-a′.** The companion exists so that a replay pass on a survivor-only universe can be
+read against the point-in-time population of THE SAME RULE (addendum 1316). For a station only S-a′ is
+the same rule (step 1, I1 at 2.9e-14; step 2, A). For an intraday cell no option produces the same
+rule's figure from a daily cache, so the honest record is a named absence, not a figure for another
+rule; the dissent (B) that the bias exists at every bar is accepted and is why the state says
+UNMEASURED rather than not applicable. Its cost is stated: S-a′ takes 6 s to 98 s per key on our
+cache against 2 s to 36 s for one point (step 1). A RULING remains Hussain's: whether an intraday
+population should be BUILT (an intraday point-in-time cache with departed members) is a data spend
+this note does not open.
