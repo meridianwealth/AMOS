@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "note": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+ "claims": [
+  {
+   "key": "0703eba75213a21d",
+   "claim": "Covers none of the 16 machine-down events.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "16 machine-down events only in note",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "10a6208bbac32ac6",
+   "claim": "Arm (latency in minutes): T-SHORT; seed 1265: GREEN; seed 20261210: GREEN; seed 73907: GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "T-SHORT green on all three seeds",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "2047e48882bcbb47",
+   "claim": "This also answers the half of CL-1353 that the nightly cannot: \"nothing else pages on a dead watcher\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "CL-1353 quote only in note; ledger has no entry",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "2481678cbf219796",
+   "claim": "One mechanism can cover four failures. If the on-machine side pings the receiver only when the WATCHER's cycle completed AND the NOTIFIER's heartbeat is fresh (the watcher's existing 30-minute bound, ALERTS_HEARTBEAT_STALE_S), then the ping",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "machine, watcher and torn plants all paged; notifier plant paged at 60",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "2d7ff8ab44b45003",
+   "claim": "Both runs failed on my statement of the notifier-death latency, not on a missed outage: P-MACHINE, P-WATCHER, P-TORN and P-NOTIFIER-90 paged on all six seeds of the two runs, and no twin paged on a healthy week or a blip.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "outage plants paged all seeds; twins green; -90 only run2",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "38ffa60b14c96cc2",
+   "claim": "R-b. Built PROVISIONAL, short of the live act: a pinger in adaptive_apex/alerts/ that reads its URL from .env, pings only when the watcher cycle completed and the notifier heartbeat is fresh, records each attempt's outcome (never the URL), ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/watcher.py",
+   "why": "no pinger module found in alerts/ anywhere",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "3cdbc37d26c86950",
+   "claim": "The ping is one HTTPS request every 5 minutes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "design statement; no pinger code found",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "49061b0bcdfc2c53",
+   "claim": "Step that was skipped (drill step 23): step 13's \"check it misses no scenario\" was run on the mechanism, but the latency the plants were held to was derived by hand twice instead of being read off the replay first.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "process account appears only in the note",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "4c176f25ffda53b9",
+   "claim": "Addendum 1134 (asks go to his phone): the receiver's page goes where he chooses, his act.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "addendum 1134 not checked against ledger",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "4c97c5859d72c58a",
+   "claim": "Small N per cell: 2 dark spells over 30 minutes and 1 notifier RED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "N counts only in note; the 2 is contradicted",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "5348a53fb1e9704d",
+   "claim": "Content rule 3 (R-CL514-1): the ping carries no content.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "R-CL514-1 rule cited only in note",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "5ba9480eabfd9c5f",
+   "claim": "a route on the host (a second bot, e-mail, an OS notification, or the existing bot from the watcher) sent nothing in the one outage on record, nor in a replayed watcher outage (run 1, R-a: 0 and 0);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run1.json",
+   "why": "ra_sends zero in spell and watcher outage",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "6136c4a64b1d8c7b",
+   "claim": "Agreement: the three legs agree that a same-host route cannot report the outage on record: the measurement (a whole-machine unclean reboot), the replay (R-a sent 0 in both outages) and the sources (S1, S2, S4: the alarm on a failed pipeline",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "replay half verified; source grades only in note",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "6d3acd72a9fae612",
+   "claim": "Arm (latency in minutes): P-NOTIFIER-90 (<= 70); seed 1265: RED (60); seed 20261210: RED (60); seed 73907: RED (60)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "P-NOTIFIER-90 red latency 60 on all three seeds",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "6ef6c5d9ec6f002d",
+   "claim": "A 60-minute notifier death ends exactly at the page time, and cycle jitter of under a second decides it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "jitter explanation not checkable from records",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "724c240031b3eaa3",
+   "claim": "So there is no ADOPTED recommendation to build on. Nothing is built for R-b.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:70ace5ca",
+   "why": "commit says nothing built for R-b, no third run",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "8134a2e9ba2d2a76",
+   "claim": "Whole record: grace 15, 2 pages; grace 30, 1; grace 60, 0, equal to run 1's.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "2/1/0 pages, identical to run1.json",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "8255920d68615752",
+   "claim": "Until then the seam reads UNCONFIGURED on the nightly, never GREEN.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/watcher.py",
+   "why": "no pinger or deadman receipt code found",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "8c46d747cda58cd9",
+   "claim": "Arm (latency in minutes): P-NOTIFIER-60 (must not page); seed 1265: SILENT; seed 20261210: PAGED; seed 73907: PAGED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "P-NOTIFIER-60 silent/paged/paged on the three seeds",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "90497b8becd41313",
+   "claim": "No rate is claimed from them; the claim is structural (a same-host sender is down when the host is) and holds at N = 1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "reasoning statement only in note",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "94b285a487101691",
+   "claim": "Arm (latency in minutes): T-HEALTHY; seed 1265: GREEN; seed 20261210: GREEN; seed 73907: GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "T-HEALTHY green on all three seeds",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "987e1223cc663167",
+   "claim": "2026-11-05, 0.83 h, the unclean reboot); over 60 minutes, 1.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "grace-60 page list empty; 0.83h is under 60 min",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "98bbb30c8539446f",
+   "claim": "For Hussain: whether to adopt R-b, which receiver, and its grace (this note's data: 30 minutes would have paged twice in 83 days, 15 minutes four times).",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "quoted page counts 2 and 4 contradicted: 1 and 2",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "a0e498593f720ce0",
+   "claim": "Arm (latency in minutes): P-WATCHER (<= 40); seed 1265: RED (30); seed 20261210: RED (30); seed 73907: RED (30)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "P-WATCHER red latency 30 on all three seeds",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "a8409bd6e9f84c06",
+   "claim": "Arm (latency in minutes): P-TORN (<= 40); seed 1265: RED (30); seed 20261210: RED (30); seed 73907: RED (30)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "P-TORN red latency 30 on all three seeds",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "b16f9b20368fd3f1",
+   "claim": "Arm (latency in minutes): P-MACHINE (<= 40); seed 1265: RED (35); seed 20261210: RED (35); seed 73907: RED (35)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "P-MACHINE red latency 35 on all three seeds",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "b6083a2a3732deea",
+   "claim": "The 83 days that motivated R-b also give its page count; the gate (step 4) replays the same days, so its page count is a description of them, not a forecast.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "design statement only in note",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "bfc1584db6fca9c3",
+   "claim": "A settled ruling it re-opens: CL-89 component 7 ruled a dead-man on the notifier;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "CL-89 ruling not found in ledger by grep",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "c0619f4e69f3f4a0",
+   "claim": "Run 2026-12-10 ~22:55Z by py -3.14 scripts/mc_cl1265_deadman_run2.py --seed 73907 --out artifacts/mc_cl1265_deadman/run2.json (fresh seed 73907, distinct from 1265, 20261210 and 48611).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "seeds include 73907; gate mc_cl1265_deadman_run2 recorded",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "c10e45baaf6eaccd",
+   "claim": "R-a is NOT built (S6, S7: a duplicate page for no measured case).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "no R-a code exists, but only the note says so",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "cc78ca8e8c123813",
+   "claim": "The fatigue cost can be read from our own record. A receiver expecting a ping every 5 minutes with a grace G pages on every dark spell longer than about G + 5 minutes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "structural claim, only the note states it",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "d5cc7c59d7cb6a6a",
+   "claim": "an off-machine dead-man, pinged by the watcher while the notifier is fresh, paged on every machine, watcher, torn-heartbeat and long notifier plant in both runs (latency 30 to 35 minutes;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "latencies 30-35 min, healthy twins green",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "db88dd3d5c93910d",
+   "claim": "Simulation leg: scripts/mc_cl1265_deadman.py (run 1, record artifacts/mc_cl1265_deadman/run1.json) and scripts/mc_cl1265_deadman_run2.py (run 2, record artifacts/mc_cl1265_deadman/run2.json); both NOT ADOPTED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "both scripts and records exist, both DO NOT ADOPT",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "e3d806ab51c66844",
+   "claim": "Cadence sha256 8d6bab271878f933 (the live store had grown by one cycle since run 1), 23,702 cycles.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "sha 8d6bab271878f933 and 23702 cycles match",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "e68d9035fe88143d",
+   "claim": "Hindsight labels: the 11-05 outage is labelled machine-wide by the System log's own Kernel-Power 41, written at the time, not by us.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "Kernel-Power 41 log not readable here",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "e6d7a53fd8006c19",
+   "claim": "VERDICT by the rule fixed at 91d105c5: DO NOT ADOPT. By that rule there is no third run on this mechanism, and CL-1265 stays open on this reading.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "verdict DO NOT ADOPT, prereg 91d105c5, no third run",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "ea8aceb0cfc899ae",
+   "claim": "60 for a notifier death), and never on a healthy week, at 1 page in 83 days at grace 30 (2 at grace 15);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "60 min notifier; pages 1 at grace 30, 2 at 15",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "ef38e322c60813c1",
+   "claim": "So a 30-minute grace would have paged twice in 83 days, both on real outages with the notifier down or about to be; a 15-minute grace four times.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "1 page at grace 30, 2 at grace 15",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "f06b9de52df454d0",
+   "claim": "The mechanism did what it is for, every time; the twin I set was on the boundary. With pings only at 5-minute cycles, the last fresh ping after a notifier stops is at 25 minutes (the 30-minute cycle reads 30 minutes plus the notifier's last",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "60-min latency verified; cycle mechanism only in note",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  },
+  {
+   "key": "f80998ca1305fa19",
+   "claim": "From watcher_cadence.jsonl (83 days): dark spells over 15 minutes, 4; over 30 minutes, 2 (2026-11-04, 0.49 h;",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "only 1 page at grace 30; 0.49h is under 30 min",
+   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+  },
+  {
+   "key": "fd9945dcb38288b1",
+   "claim": "They disagree on whether to add an off-host route: the sources and the replay support it, the alarm-fatigue source (S6, grade A) argues against frequent pages, and our record says the page would have been rare (1 in 83 days at grace 30).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "S6 grade A argument only in note; 1-in-83 verified",
+   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "16e26c57-a3ae-41fc-a103-3e131a245d30",
+   "cost_usd": 0.34517129999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "99d5392a-c50d-4266-bf09-0f2c57b72dea",
+   "cost_usd": 0.2771004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

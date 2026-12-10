@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+ "rows": [
+  {
+   "key": "4731c81d1f7ceffe",
+   "url": "https://prometheus.io/docs/practices/alerting/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via tool summary",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  },
+  {
+   "key": "5ee8601cb21997ce",
+   "url": "https://healthchecks.io/docs/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via tool summary",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  },
+  {
+   "key": "6038fc1d2275e60e",
+   "url": "https://www.infoq.com/news/2022/05/monitoring-monitoring/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Fragments seen only via tool summary",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  },
+  {
+   "key": "72c664bef106f16e",
+   "url": "https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via tool summary; page partly unread",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  },
+  {
+   "key": "83f4f7bbe1a3a5c6",
+   "url": "https://sre.google/workbook/monitoring/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via tool summary",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  },
+  {
+   "key": "91adeb257af00394",
+   "url": "https://sre.google/sre-book/practical-alerting/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Clause seen only via tool summary",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  },
+  {
+   "key": "a6588c2cdff510c8",
+   "url": "https://prometheus.io/docs/practices/alerting/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary; sentence continues",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  },
+  {
+   "key": "d3ce17ee1b64b113",
+   "url": "https://runbooks.prometheus-operator.dev/runbooks/general/watchdog/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via tool summary; slight paraphrase",
+   "run": "8f8c67d4-fb98-45d9-a446-350525edf3f5"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8f8c67d4-fb98-45d9-a446-350525edf3f5",
+   "cost_usd": 0.12386270000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
