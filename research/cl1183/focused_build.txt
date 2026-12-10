@@ -1,0 +1,7 @@
+F101 / CL-1183 build focused set, 2026-12-11, wt-A4 (tools/suite_time.py focused --paths adaptive_apex/testing/budget_estimator.py tests/test_cl1183_book_es_budget.py --scanners --run)
+focused: 1002 collected, 1001 passed (62 test files); live lane: 5 collected, 5 passed (sealed, snapshot 9e1066af42e2)
+the one red, named by a rerun of the same 62 files with -rf -n 8 (again 1 failed, 1001 passed):
+  tests/test_cl807_cache_pair_and_staleness.py::test_no_standing_loop_reads_a_sidecar_apart_from_its_pair_undeclared
+  run alone: fails the same way, naming adaptive_apex/prospecting/departures.py line 250 (read_listing, PLAIN read)
+  departures.py was last changed by A3's F314 / CL-1367 build d69aa54f; this build touches neither it nor the census. NOT this build's; reported to amos-assistant.
+tests/test_cl1183_book_es_budget.py: 5 plants FAILED on HEAD's budget_estimator, 6/6 on the build.

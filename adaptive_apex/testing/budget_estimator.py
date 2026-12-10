@@ -116,6 +116,9 @@ class BudgetEstimate:
     basis: str
     evidence: Optional[dict] = None      # evidence_sizing record (item 11)
     bound: str = ""                      # the 2x-Kelly bound, in words
+    #: F101 / CL-1183 (R-CL1183-1, PROVISIONAL): the point after every cap (ES budget, framework bound),
+    #: GBP, as a NUMBER beside the words; None where nothing was sized.
+    point_gbp: Optional[float] = None
 
 
 def cost_floor_gbp(*, venue: str, declared_side_cost_bps: float) -> float:
@@ -219,8 +222,15 @@ def estimate_budget(*, strategy_id: str, venue: str,
                     book_multiplier: Optional[float] = None,
                     floor: Optional[dict] = None,
                     fixed_fees: Optional[Sequence[float]] = None,
-                    fees_in_path: bool = False
+                    fees_in_path: bool = False,
+                    book_es_fraction: Optional[float] = None,
+                    book_es_basis: Optional[str] = None
                     ) -> BudgetEstimate:
+    # `book_es_fraction` (F101 / CL-1183, R-CL1183-1 PROVISIONAL, research/R-CL1183-book-es-budget.md):
+    # dynamic_envelope's layer-1 book ES budget, `es_budget_fraction` of the book the caller measured,
+    # with `book_es_basis` saying which book and how long. It CAPS the point. 0.0 (a book below its floors,
+    # a refusing machine, or a non-positive book: addendum 153's hard zeros) recommends NO range and says so.
+    # None means no budget was supplied, and the record says that no tail clamp applies; it never claims one.
     # `fixed_fees` (F101 / CL-346, RULED addendum 837): the deployed size's
     # per-fill fixed fee per return step, netted by `evidence_sizing` before
     # sizing; None keeps the record exactly as it was. `fees_in_path`
@@ -320,8 +330,50 @@ def estimate_budget(*, strategy_id: str, venue: str,
             + " bounds the point")
     if framework:
         gaps.append("capital framework (addendum 665): " + "; ".join(framework))
+    # F101 / CL-1183 (R-CL1183-1, PROVISIONAL): the book-level ES budget caps the point, in the MIN direction
+    # with the framework's bound; it is never claimed without being applied.
+    if book_es_fraction is None:
+        es_words = ("NO book-level ES budget was supplied: no tail clamp applies to this range "
+                    "(dynamic_envelope layer 1 not computed by this caller; CL-1183)")
+    elif float(book_es_fraction) <= 0.0:
+        return BudgetEstimate(
+            strategy_id=strategy_id, viable=True,
+            floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+            recommended_gbp=None, sizing_fraction=None,
+            basis=(f"the book-level ES budget is 0.0, UNMEASURED or non-positive "
+                   f"({book_es_basis or 'no basis given'}): addendum 153's hard zero, so no range is "
+                   f"recommended above the pilot; the evidence alone would size GBP{point:,.0f} "
+                   f"(CL-1183); {es.basis}" + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound, point_gbp=round(point, 2))
+    else:
+        es_cap = float(book_es_fraction) * capital_gbp
+        es_words = (f"book-level ES budget {float(book_es_fraction):.4f} of capital = GBP{es_cap:,.0f} "
+                    f"({book_es_basis or 'no basis given'})")
+        if es_cap < point:
+            point = es_cap
+            fraction = point / capital_gbp
+            es_words += " caps the point"
+        else:
+            es_words += " does not bind"
+    hi_bound = 1.5 * point
+    if framework_notional_gbp is not None:
+        # the range's top never exceeds the framework's own deployed size (CL-1183: hi was 1.5x that bound)
+        hi_bound = min(hi_bound, float(framework_notional_gbp) * (
+            1.0 if book_multiplier is None else float(book_multiplier)))
     lo = max(floor, 0.5 * point)
-    hi = min(ceiling, max(1.5 * point, floor))
+    hi = min(ceiling, hi_bound)
+    if floor > hi:
+        # R-CL1183-1 (the depth report's item 20): a floor above the bounded point's range is not a size to
+        # recommend; the numbers stay beside the verdict
+        return BudgetEstimate(
+            strategy_id=strategy_id, viable=True,
+            floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+            recommended_gbp=None, sizing_fraction=round(fraction, 4),
+            basis=(f"NOT FUNDABLE AT FRAMEWORK SIZE: the cost floor GBP{floor:,.0f} is "
+                   f"{floor / max(hi, 1e-9):.1f}x the top of the bounded range GBP{hi:,.0f} "
+                   f"(point GBP{point:,.0f}); no range is recommended at the floor (CL-1183); {es_words}; "
+                   f"{bound}; {RULED_BASIS}" + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound, point_gbp=round(point, 2))
     if lo > hi:
         lo = hi
     return BudgetEstimate(
@@ -336,8 +388,7 @@ def estimate_budget(*, strategy_id: str, venue: str,
                f"range = +-50% (a priori, grade E) clipped to "
                f"[cost floor GBP{floor:,.0f}, "
                f"min(capital, {CAPACITY_PARTICIPATION:.0%} ADV) "
-               f"GBP{ceiling:,.0f}]; the book-level ES budget still "
-               f"clamps at allocation (dynamic_envelope layer 1); {bound}; "
+               f"GBP{ceiling:,.0f}] and the framework's bound; {es_words}; {bound}; "
                f"{RULED_BASIS}"
                + ("; " + "; ".join(gaps) if gaps else "")),
-        evidence=ev, bound=bound)
+        evidence=ev, bound=bound, point_gbp=round(point, 2))
