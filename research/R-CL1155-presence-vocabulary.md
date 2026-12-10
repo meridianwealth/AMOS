@@ -94,3 +94,27 @@ And for the MECHANISM, three options, each broken alone:
   `presence_refresh_error`. Breaks alone: it shortens an outage, it does not
   prevent one; on the live tree today it reads RED, "FAILED on the last 50
   cycle(s), since the cycle of 2026-12-08".
+
+## Step 2 — sources, fetched and quoted from full text
+
+Fetched 2026-12-10 by a research-leg agent; grades on addendum 411's scale.
+None of them speaks to a new label INSIDE a counted classification, which is
+our case; each is scoped below.
+
+| # | Source | Grade | Verbatim | Bears on |
+|---|---|---|---|---|
+| S1 | Thomson & Schinazi, RFC 9413 "Maintaining Robust Protocols" (IAB, June 2023), https://www.rfc-editor.org/rfc/rfc9413.html | A by analogy (IETF/IAB consensus review; not an empirical study, nothing sold) | §4.2: "Tolerating unexpected input instead conceals problems, making it harder, if not impossible, to fix them later." §2.2: "relying on implementations to consistently handle unexpected input is not a good strategy for extensibility." | against M2 (run-time tolerance); new values only through a declared extension route, which is the dated section |
+| S2 | Postel, RFC 761 §2.10 (1980), https://www.rfc-editor.org/rfc/rfc761.html; Braden (ed.), RFC 1122 §1.2.2 (1989), https://www.rfc-editor.org/rfc/rfc1122.html | A by analogy (IETF standards) — **the source that argues the other way** | RFC 761: "be conservative in what you do, be liberal in what you accept from others." RFC 1122: "the software must not break when a fifth code shows up." | for M2: keep running on an unnamed code. Scope: packet interoperability on hostile networks, where the receiver does not COUNT the code |
+| S3 | Robinson, "Consumer-Driven Contracts: A Service Evolution Pattern" (martinfowler.com, 2006), https://martinfowler.com/articles/consumerDrivenContracts.html | B — practitioner text on the site of Thoughtworks' chief scientist; Thoughtworks sells consulting; nothing measured | "By going a little further and introducing unit tests that assert each expectation, we can ensure that contracts are described and enforced in a repeatable, automated fashion with each build." | for M1: the consumer's expectation run as a test against the producer, at build time |
+| S4 | Fowler, "TolerantReader" (bliki, 2011), https://martinfowler.com/bliki/TolerantReader.html | B — same seller as S3; close to C | "only take the elements you need, ignore anything you don't." | for M2, but only for elements the reader does not use; our recut USES the outcome |
+| — | Lakens (2024) "When and how to deviate from a preregistration", Collabra: Psychology 10(1) | abstract-only, NOT USED (HTTP 403 on every copy) | — | — |
+| — | Nosek et al. (2018) "The preregistration revolution", PNAS 115(11) | abstract-only, NOT USED (403, reCAPTCHA, no text extract) | — | — |
+
+**Read against our case.** S2 is the opposing view and it does not survive
+the scope: Postel's receiver forwards or ignores an unknown code, while the
+recut must put each row in a count, and any guess moves a count (Step 1: A and
+B each move 61 records). S1 holds that intolerance is right where the
+specification is silent and that new values come through a declared
+extension; the pre-registration's dated section is that extension. S3 moves
+the failure from run time to build time, which is M1. Decided on S1, shaped
+by S3; S2 and S4 recorded and not leaned on for a counted field.
