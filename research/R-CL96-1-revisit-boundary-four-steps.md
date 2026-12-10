@@ -419,3 +419,22 @@ NOT adopted by these four steps and nothing is built.** The trade is put to Huss
 The recommendation is still (a), with the cost stated. Whether a −2.1-point power tail is acceptable is a
 tolerance chosen a priori in section 4 that the data has now touched. Re-setting it is his, not this
 note's.
+
+## 10. Pre-registration 4 — section 9 reproduced through a wrapper, so the gate under test is held to G1 (fixed before the wrapper is written)
+
+Why: G1 (F249 / CL-1060) accepts the pinned gate only when the test has a gate of its own, committed alone
+after the pre-registration. No new seeds are drawn, so section 9's RED is not re-mined. The wrapper
+`scripts/mc_r_cl96_1_rep_wrapper.py` runs the gate under test on EXACTLY section 9's seeds and plants and
+writes the records again.
+
+The gate under test: `scripts/mc_r_cl96_1_revisit_boundary.py` at blob `3b16328502734aee7867e137eac4dbb445ab34d8`
+
+Section 4's criteria are kept, and the wrapper's verdict is the gate's verdict on each seed.
+
+**Deciding inputs:** null_cells, edge_cells
+
+Both are counted from the world grid before any visit is scored.
+
+**Seeds:** 9611, 9612 and 9613; the plants on 9611. Expected: records identical to section 9's, and the
+verdict RED on 9612 (C2). A different record is itself a finding (non-determinism). The records go to
+`artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/`.
