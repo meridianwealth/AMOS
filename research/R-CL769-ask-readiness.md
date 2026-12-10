@@ -194,3 +194,77 @@ have changed. Nothing is refused either way, because the verdict is printed.
 Goes quiet: an ask presented while its note reads NOT READY, once the assistant reads the printed verdict.
 Must not move: `tools/assignments.py report`'s recording (the verdict prints after REPORT RECORDED, and refuses
 nothing), and r24_conformance. By 2026-11-26.
+
+## R-CL769-1, Step 1 — each strict reading relaxed alone, broken on our stores
+
+*Session A6, worktree wt-A6, 2026-12-10. The four steps for R-CL769-1 run here, after its build: the close of
+F197 came back NOT_CLOSED on check A (F272 / CL-1043), because this note carried the reading without them.
+Nothing above this heading is edited.*
+
+**The question.** The reader (`adaptive_apex/governance/ask_readiness.py`) applies three strict readings of the
+ruled four-step method. Is each kept strict, or relaxed?
+- **(a)** A step whose heading does not name it is UNREADABLE, and an unreadable note is NOT READY.
+  - Option **A1** keeps this (today).
+  - Option **A2** drops it: an unread step is not a finding.
+- **(b)** The results cite the pre-registration's OWN commit (C1).
+  - Option **B1** keeps this (today).
+  - Option **B2** drops C1.
+- **(c)** The gate as run sits in a commit of gate scripts alone (G1 "also carries").
+  - Option **C1** keeps this (today).
+  - Option **C2** also lets the note through in the gate's commit.
+  - Option **C3** lets anything through.
+
+**Measured on this tree** (derived from data: git history at a9841c39, read-only, by the shipped reader
+`ask_readiness.check`). The script is `research/measure_cl769_1.py`; its output is kept whole in
+`research/data/R-CL769-1/step1_asks.json` (default population) and `research/data/R-CL769-1/step1_wide.json`
+(`--wide`). Each relaxation is a FILTER on the shipped verdict's findings, so the strict reader is
+never edited. A "flip" is a note that is NOT READY strictly and READY with that one class of finding dropped.
+
+| population | notes | READY strictly | (a) hits / flips | (b) hits / flips | (c) hits / flips |
+|---|---|---|---|---|---|
+| asks: notes the ledger cites on a RULINGS line carrying PROVISIONAL | 10 | 6 | 4 / **4** | 0 / 0 | 0 / 0 |
+| wide: every research note whose text carries a step heading | 290 | 107 | 72 / 0 | 50 / 1 | 21 / 0 |
+
+**A2, broken.** In the asks population, A2 reads 4 of the 10 sent provisionals READY:
+- `R-F46-register-shape.md`;
+- `R-F58-live-stores-build.md`;
+- `R-F200-multi-writer-append.md`;
+- this note.
+
+Not one of the four carries a heading that opens any step. A2 makes a note with NO four steps pass: an empty pass,
+and the exact state of the ask this cluster was built for. In the wide population, every one of the 72 unread
+headings comes with another finding, so A2 changes no verdict there. Its only effect is on the notes that carry
+nothing.
+
+**B2, broken?** C1 fires on 50 notes, and 49 carry other findings. The one flip,
+`R-F53-CL825-CL828-rule-a-reader-and-gate.md`, is not a citation gap. Its results (8ba53c0d) cite bc67dec3, the
+commit of section 7, *"Step 4d — re-registration of D1 as D1′"*. The reader does not class "re-registration" as
+a pre-registration (`_PREREG` is `pre-?regist`), so it lists only 41b73e18. **B1 costs no measured false NOT READY;
+the one flip is a vocabulary miss of the classifier (recorded below), not of (b).** B2 would remove the only link
+from the results to the plan they claim to test.
+
+**C3, broken.** Of the 21 gate commits carrying other files:
+- **7 carried code or tests** (`adaptive_apex/` or `tests/`, or the ledger). Among them:
+  - `R-CL1069` landed `adaptive_apex/governance/addendum_number.py` with its gate;
+  - `R-CL762` landed `adaptive_apex/research/delay_sweep.py`, the module the gate evaluates;
+  - `R-CL742` landed `adaptive_apex/health/disk_watch.py`.
+  In each, the thing under test changed in the same act that fixed the gate.
+- **2 carried artifacts** (`R-CL743-four-step-redo`, `R-F199`): a record in the gate's own commit means the gate
+  ran before it was committed.
+
+C3 admits all nine.
+
+**C2, broken?** 12 of the 21 carried only the note (sometimes with a `research/measure_*.py`). A note edit in the
+gate's commit can amend the pre-registration after the gate was written, and nothing else in the reader dates a
+body edit. C2 admits that silently. The cost of C1 is one more commit each, and none of the 21 flips under C2 or
+C3 alone: each carries another finding.
+
+**Also found, recorded and not fixed here:** the reader does not read "re-registration" (or "Step 4d —
+re-registration") as a pre-registration, so a RULED re-registration's results read C1-NOT-READY
+(`R-F53-CL825-CL828-rule-a-reader-and-gate.md`, sections 7 and 8). This is a false NOT READY. It is to be logged
+through the door, not built under this reading.
+
+**Agreement:** each relaxation breaks on the record. A2 passes four stepless asks, B2 cuts the results' link to
+their plan, and C3 admits the code under test changing with its gate. C2 survives step 1 with a cost: a
+pre-registration amended in the gate's commit goes unread. Each strict reading costs, measured, no verdict that
+another finding does not already hold.

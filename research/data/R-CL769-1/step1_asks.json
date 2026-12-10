@@ -1,0 +1,139 @@
+{
+ "summary": {
+  "population": 10,
+  "read": 10,
+  "errors": 0,
+  "ready_strict": 6,
+  "a_len_hit": 4,
+  "b_len_hit": 0,
+  "c_len_hit": 0,
+  "a_len_flips": [
+   "research/R-F46-register-shape.md",
+   "research/R-F58-live-stores-build.md",
+   "research/R-F200-multi-writer-append.md",
+   "research/R-CL769-ask-readiness.md"
+  ],
+  "b_len_flips": [],
+  "c_len_flips": []
+ },
+ "rows": [
+  {
+   "note": "research/R-F46-register-shape.md",
+   "ready": false,
+   "findings": [
+    "UNREADABLE: no heading opens any step (a heading BEGINS 'Step k', after any section number or row id, at levels 1 to 4); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words u"
+   ],
+   "a_len": true,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F58-live-stores-build.md",
+   "ready": false,
+   "findings": [
+    "UNREADABLE: no heading opens any step (a heading BEGINS 'Step k', after any section number or row id, at levels 1 to 4); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words u"
+   ],
+   "a_len": true,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F200-multi-writer-append.md",
+   "ready": false,
+   "findings": [
+    "UNREADABLE: no heading opens any step (a heading BEGINS 'Step k', after any section number or row id, at levels 1 to 4); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words u"
+   ],
+   "a_len": true,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL769-ask-readiness.md",
+   "ready": false,
+   "findings": [
+    "UNREADABLE: no heading opens any step (a heading BEGINS 'Step k', after any section number or row id, at levels 1 to 4); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words u"
+   ],
+   "a_len": true,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1021-1-f12-s1-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F252-handsoff-launcher-cost.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1072-evidence-export.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1087-machine-speed-baseline.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  }
+ ]
+}

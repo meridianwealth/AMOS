@@ -1,0 +1,3799 @@
+{
+ "summary": {
+  "population": 290,
+  "read": 290,
+  "errors": 0,
+  "ready_strict": 107,
+  "a_len_hit": 72,
+  "b_len_hit": 50,
+  "c_len_hit": 21,
+  "a_len_flips": [],
+  "b_len_flips": [
+   "research/R-F53-CL825-CL828-rule-a-reader-and-gate.md"
+  ],
+  "c_len_flips": []
+ },
+ "rows": [
+  {
+   "note": "research/R-ADOPT-UNDER-COOLDOWN.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 088a3627; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL04-regime-sizing-multipliers.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1001-1-stale-close-authority.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1006-1-calibration-bytes-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1007-1-negated-provisional-cue.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1015-1-hint-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1017-waiting-carrier.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1021-1-f12-s1-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1035-parked-release.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 4f0453af (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 4f0453af (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 4f0453af (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl1035_parked_release.py as run (4f0453af) was not committed after the pre-registration 4f0453af",
+    "G1: the gate scripts/mc_cl1035_parked_release.py's commit 4f0453af also carries research/R-CL1035-parked-release.md, research/measure_cl1035_rehands.py; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL1039-sizer-flat-cross-term.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (15173e80) cite no pre-registration commit; pre-registrations on record: 15173e80",
+    "O3: the pre-registration and the results landed in one commit (15173e80)",
+    "O1: no 'Step 1' heading landed before the pre-registration 15173e80 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 15173e80 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 15173e80 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "V1: no verify record for the 14 internal claim(s) of step 3 and the results; run py -3.14 tools/verify_claims.py run <note> and commit its record",
+    "G1: the gate scripts/mc_cl1039_flat_replay.py landed in the results commit 15173e80; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1057-intraday-baskets.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL106-1-cited-owners-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1065-2-readback-audit-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1065-holdout-wear-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1069-addendum-number-race.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 2f50427f (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 2f50427f (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 2f50427f (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "V1: no verify record for the 30 internal claim(s) of step 3 and the results; run py -3.14 tools/verify_claims.py run <note> and commit its record",
+    "G1: the gate scripts/mc_cl1069_addendum_race.py as run (2f50427f) was not committed after the pre-registration 2f50427f",
+    "G1: the gate scripts/mc_cl1069_addendum_race.py's commit 2f50427f also carries adaptive_apex/governance/addendum_number.py, research/R-CL1069-addendum-number-race.md, tests/test_cl1069_addendum_number.py; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL1072-evidence-export.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1073-g4-refusal-silent.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1076-swing-heldout-lessons.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1080-toll-multiple-heldout.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1082-1-answered-later.md",
+   "ready": false,
+   "findings": [
+    "R1: no re-fetch record for the 1 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+    "V1: no verify record for the 21 internal claim(s) of step 3 and the results; run py -3.14 tools/verify_claims.py run <note> and commit its record"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1086-d-gate-calibration.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1087-machine-speed-baseline.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1089-1-gate-repoint-cl1047.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1091-focused-store-census.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1099-1-memoryerror-reading-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL114-freeze-board-unread.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL1154-data-venue.md",
+   "ready": false,
+   "findings": [
+    "V1: 8 of 15 internal claim(s) have no verdict for their current text (first: 'Four-step: step 3 again, after the corrected step 1. Section 3 rejected options ')",
+    "G1: the pre-registration (b80ee8bd) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL216-CL217-cost-notional-and-grids.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 7712531f; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL22-1-fold-refit-screen-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL225-containment-fidelity.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at c6f6fcbc; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL226-inflight-order-poll.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 89636323; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL228-ibkr-fill-time.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 695d6867; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL231-series-scope.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 324ac35b; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL244-release-model.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 3ced892e; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL258-fidelity-readers.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 1c3d57cd; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL276-venue-fill-cost.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 0c887a5d; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL279-money-path-source.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 6fd71544; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL295-occasion-evidence-window.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 7c543daa; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL307-RULING-RECORD.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 22618f24; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL312-citation-site.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at f272f27f; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL322-o5-results.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 30037003; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL322-scope-results.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 3 at 6f38889b, pre-registration at 6f38889b; NOT READ: step 1, step 2; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps t"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL363-door-index.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 95e251d2; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL378-sealed-suite.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (ca4ac3a7) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL380-door-gate-repair.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at d83ade08; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL394-ruled-negation.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 55056fae; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL411-CL412-sealed-suite-residue.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (fac591de) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL413-partial-scope.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at e8f48334; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL417-fence-identity.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (30462eac) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL464-fence-roots.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (afa0700f) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL479-equity-order-session.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at d3f34b5b; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL48-TIER-RERULE-ACTION.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 4590c949; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL481-hold-selection.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 11504916; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL482-forward-trusted-prefix.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 2abd1139; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL484-premium-judged-bytes.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at cce869ab; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL486-forward-aux-replay.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (0e571f0d) cite no pre-registration commit; pre-registrations on record: 0e571f0d",
+    "O3: the pre-registration and the results landed in one commit (0e571f0d)",
+    "O1: no 'Step 1' heading landed before the pre-registration 0e571f0d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 0e571f0d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 0e571f0d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (0e571f0d) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL489-j1-breach-reading.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (d5dd4560) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL490-whole-window-parity.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 577e2539; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL496-wilder-seed.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 2f52e494; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL501-ambiguous-judgement-anchor.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 28d17145; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL505-cluster-mechanism-reading.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 65a99400; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL520-rejudge-policy.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (3ca38e5e) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL520-rerun-admission.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (4fa37000) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL520-t1-reentry.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (4845c66d) cite no pre-registration commit; pre-registrations on record: 4845c66d",
+    "O3: the pre-registration and the results landed in one commit (4845c66d)",
+    "O1: no 'Step 1' heading landed before the pre-registration 4845c66d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 4845c66d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 4845c66d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (4845c66d) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL521-ii-bound-pricing.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (90e51d76) cite no pre-registration commit; pre-registrations on record: 90e51d76",
+    "O3: the pre-registration and the results landed in one commit (90e51d76)",
+    "O1: no 'Step 1' heading landed before the pre-registration 90e51d76 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 90e51d76 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 90e51d76 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (90e51d76) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL521-judge-late-fill.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a27e128d; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL521-per-bar-writes.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 6a0fdbd9; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL521-tif.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (86775ac6) cite no pre-registration commit; pre-registrations on record: 86775ac6",
+    "O3: the pre-registration and the results landed in one commit (86775ac6)",
+    "O1: no 'Step 1' heading landed before the pre-registration 86775ac6 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 86775ac6 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 86775ac6 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (86775ac6) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL523-CL525-twin-delay.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 2adf8045; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL537-release-temp-estates.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 1a2f26db; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL538-order-tag-grammar.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at d24dfd3a; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL545-period-word.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a6763cb4; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL550-627-defender-prereg.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (9d9af16b) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL554-suite-time-build.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at ae245438; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL565-h1-after-sync.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (f66eab7c) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL566-run-write-proof.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (cfd9aad6) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL584-one-point-station.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (c1e13eb7) cite no pre-registration commit; pre-registrations on record: c1e13eb7",
+    "O3: the pre-registration and the results landed in one commit (c1e13eb7)",
+    "O1: no 'Step 1' heading landed before the pre-registration c1e13eb7 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration c1e13eb7 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration c1e13eb7 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl584_one_point_station.py landed in the results commit c1e13eb7; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL588-1-j1-noise.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL591-CL592-close-selection-and-reuse.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (9b48c0b8) cite no pre-registration commit; pre-registrations on record: 9b48c0b8",
+    "O3: the pre-registration and the results landed in one commit (9b48c0b8)",
+    "O1: no 'Step 1' heading landed before the pre-registration 9b48c0b8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 9b48c0b8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 9b48c0b8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl591_cl592_close_cost.py landed in the results commit 9b48c0b8; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL614-nr4-second-point.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 78172f6c (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 78172f6c (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 78172f6c (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl577_rule_programme.py as run (cee38277) was not committed after the pre-registration 78172f6c",
+    "G1: the gate scripts/mc_cl577_rule_programme.py's commit cee38277 also carries MILESTONE_LEDGER.md, adaptive_apex/health/full_assurance.py, adaptive_apex/research/family_mechanism.py, adaptive_apex/research/family_scope.py ...; the gate is "
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL616-4-research-leg-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL616-6-verifier-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL616-7-deferred-ask-tracker.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL616-robust-szz.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration a53d93e8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration a53d93e8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration a53d93e8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl616_robust_szz.py landed in the results commit dff0f91e; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL616-role-4-d2-prereg.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at f6e844b4; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL616-role-6-sim-prereg.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 185fe028; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL616-szz-challenges.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 862f1527 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 862f1527 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 862f1527 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl616_szz_challenges.py landed in the results commit b6c74ca9; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL619-close-blind-read.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a2d63b99; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL622-hunted-coverage.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 6ccff80d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 6ccff80d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 6ccff80d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl622_hunted_coverage.py's commit 0d095cbd also carries adaptive_apex/health/full_assurance.py, adaptive_apex/research/rule_programme.py, artifacts/mc_cl622_hunted_coverage/gate_seed20261111.json, artifacts/mc_cl622_"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL636-CL637-ignore-at-birth.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 98c9ca89; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL655-vrp-path-key.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 3b5ca4bc (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 3b5ca4bc (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 3b5ca4bc (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (3b5ca4bc) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL662-breadth-pause.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration fedf5b7b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration fedf5b7b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration fedf5b7b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl662_breadth_pause.py landed in the results commit 12856a7f; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL663-params-provenance.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (10b4bb36) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL667-dispatch-on-submit.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 4d2095f3; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL671-scoped-convention.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (4b82fe69) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL676-close-does-the-fold.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 5f8511d5 (it landed after)",
+    "O1: no 'Step 2' heading landed before the pre-registration 5f8511d5 (it landed after)",
+    "O1: no 'Step 3' heading landed before the pre-registration 5f8511d5 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl676_fold_designs.py as run (5f8511d5) was not committed after the pre-registration 5f8511d5",
+    "G1: the gate scripts/mc_cl676_fold_designs.py's commit 5f8511d5 also carries research/R-CL676-close-does-the-fold.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL691-1-session-routing-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL695-3-pit-capture.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL702-paper-test-residue-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL719-regime-lag-door.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at 6d9f827d, step 2 at b118ab41, step 3 at b118ab41, pre-registration at d98b4476; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings onl"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL722-p1-placement.md",
+   "ready": false,
+   "findings": [
+    "Q2: step 3 states no recommendation",
+    "G1: the gate scripts/mc_cl722_p1_placement.py as run (68b3caf3) was not committed after the pre-registration 68b3caf3",
+    "G1: the gate scripts/mc_cl722_p1_placement.py's commit 68b3caf3 also carries research/R-CL722-p1-placement.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL729-fresh-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL729-index-terms.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (b1d80654) cite no pre-registration commit; pre-registrations on record: 0f0204de",
+    "O1: no 'Step 1' heading landed before the pre-registration 0f0204de (it landed after)",
+    "O4: step 1 landed between the pre-registration 0f0204de and the results b1d80654 (at 511d674d): the simulation ran before that step",
+    "O1: no 'Step 2' heading landed before the pre-registration 0f0204de (it landed after)",
+    "O1: no 'Step 3' heading landed before the pre-registration 0f0204de (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl729_index_terms.py as run (0f0204de) was not committed after the pre-registration 0f0204de",
+    "G1: the gate scripts/mc_cl729_index_terms.py's commit 0f0204de also carries research/R-CL729-index-terms.md, research/measure_cl729_index_terms.py; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL730-cl832-ruling.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at fd2a7a85, step 2 at c6cfccf6, step 3 at f4a4aaf1, pre-registration at 33ba4775; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings onl"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL733-1-defer-four-step.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 767b9a30 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 767b9a30 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 767b9a30 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl733_1_stopped_series.py as run (767b9a30) was not committed after the pre-registration 767b9a30",
+    "G1: the gate scripts/mc_cl733_1_stopped_series.py's commit 767b9a30 also carries research/R-CL733-1-defer-four-step.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL735-f93-i8-gap-shape.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (26dded17) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL737-shared-ledger-copy-behind-head.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 7963516d; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); '12. Dated addition, 2026-11-17 ~17:40Z: STEP 1 of four, each' names step 1 but is not read as it: rename "
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL742-disk-watch-four-step.md",
+   "ready": false,
+   "findings": [
+    "O3: the pre-registration and the results landed in one commit (4d549c4c)",
+    "O1: no 'Step 1' heading landed before the pre-registration 4d549c4c (it landed after)",
+    "O1: no 'Step 2' heading landed before the pre-registration 4d549c4c (it landed after)",
+    "O1: no 'Step 3' heading landed before the pre-registration 4d549c4c (it landed after)",
+    "G1: the gate scripts/mc_cl717_disk_watch.py as run (0070d78b) was not committed after the pre-registration 4d549c4c",
+    "G1: the gate scripts/mc_cl717_disk_watch.py's commit 0070d78b also carries adaptive_apex/alerts/rules.py, adaptive_apex/health/disk_watch.py, artifacts/mc_cl717_disk_watch/gate_seeds_20261113_717_182.json, research/R-F182-live-disk-watch.md"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL743-cutover-close-or-second-read.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 9708597c (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 9708597c (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 9708597c (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl743_second_read.py as run (9708597c) was not committed after the pre-registration 9708597c",
+    "G1: the gate scripts/mc_cl743_second_read.py's commit 9708597c also carries research/R-CL743-cutover-close-or-second-read.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL743-four-step-redo.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (f58c4691) cite no pre-registration commit; pre-registrations on record: b1dec7ef, bfc8ef0d",
+    "O2: the newest step 1 (a8454818) landed after the newest step 3 (b0f81f9e): restate the recommendation in a step 3 after it",
+    "G1: the gate scripts/mc_cl743_final_read.py's commit c87a2d73 also carries artifacts/mc_cl743_final_read/run2_2026-11-19.json, research/R-CL743-four-step-redo.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL751-CL822-dispatch-idle-hands.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at bc17b335; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL758-basket-regime-label.md",
+   "ready": false,
+   "findings": [
+    "G1: the gate scripts/mc_cl758_dependence.py landed in the results commit 77ca6b13; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL761-silent-paper-book.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at 5d625beb, step 2 at 6ef59229, step 3 at a65b0c38, pre-registration at a033a8e7; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings onl"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL762-delay-sweep.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 301ccc55 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 301ccc55 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 301ccc55 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl762_delay_sweep.py as run (301ccc55) was not committed after the pre-registration 301ccc55",
+    "G1: the gate scripts/mc_cl762_delay_sweep.py's commit 301ccc55 also carries adaptive_apex/research/delay_sweep.py, research/R-CL762-delay-sweep.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL762-four-step-redo.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL763-role-write-record.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 1baca1e4 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 1baca1e4 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 1baca1e4 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (1baca1e4) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL767-parked-viewer.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 6d51902c; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); '13. Dated addition, 2026-11-18 ~19:10Z: STEP 1 of four, each' names step 1 but is not read as it: rename "
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL768-wrapped-forms.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 1e3a7b9f (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 1e3a7b9f (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 1e3a7b9f (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (1e3a7b9f) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL777-1-cell-closure-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL777-rule-programme-wave3.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (138d7c4e) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL777-rule-programme-wave4.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (016c6e5f) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL778-kraken-tier-route.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL779-priceable-span.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL780-2-panel-alarm-four-steps.md",
+   "ready": false,
+   "findings": [
+    "V1: no verify record for the 30 internal claim(s) of step 3 and the results; run py -3.14 tools/verify_claims.py run <note> and commit its record",
+    "G1: the gate scripts/mc_cl780_2_panel_alarm.py's commit 81050ecf also carries adaptive_apex/governance/gate_report.py; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL780-regime-stall-ungraded.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL782-regime-station-wire.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at b18de256; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL788-register-shape-confirm.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL79-L05a-step-basis-four-step.md",
+   "ready": false,
+   "findings": [
+    "Q1: a source read at abstract depth is neither read in full nor marked NOT USED: | A | Saltelli, A. & Annoni, P. (2010), \"How to avoid a perfunctory sensitivity analysis\",",
+    "Q1: a source read at abstract depth is neither read in full nor marked NOT USED: | A | Saltelli, A. et al. (2019), \"Why so many published sensitivity analyses are false\", ",
+    "G1: the gate scripts/mc_cl79_l05a_step_basis.py landed in the results commit 00771e76; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL796-kill-scope-consumers.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 895d957f; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL801-1-paper-sig-condition-3.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL803-1-probe-options.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL803-2-kraken-tif-with-fees.md",
+   "ready": false,
+   "findings": [
+    "F1: the record artifacts/mc_cl803_2_tif_fees/run1_seeds_803_1065_80302.json shows a deciding input with no decisions (seeds/1065/deciding/1/cells/R2|momentum; seeds/1065/deciding/1/cells/R2|reversal; seeds/1065/deciding/15/cells/R2|momentum"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL805-preview-pence.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (c2043837) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL806-1-xrp-declared-unroutable-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL807-cache-readers-and-staleness.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL810-order-race-residue.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL812-aimed-plants.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 3e07fdcc (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 3e07fdcc (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 3e07fdcc (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (3e07fdcc) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL813-isus-proxy-experiments.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL814-2-attributable-pair.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL814-first-tradable.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL831-cycle-station-stubs.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at b92094f7; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL837-1-live-leg-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL843-reopen-onto-stopped-closer.md",
+   "ready": false,
+   "findings": [
+    "G1: the gate scripts/mc_cl843_reopen_release.py landed in the results commit 930bd83b; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL845-P1-minor-charge-four-step.md",
+   "ready": false,
+   "findings": [
+    "Q1: a source read at abstract depth is neither read in full nor marked NOT USED: | A | Dyhrberg, Foley, Svec, \"How investible is Bitcoin?\", *Economics Letters* 171 (2018) ",
+    "Q1: a source read at abstract depth is neither read in full nor marked NOT USED: | A | McInish & Wood, \"An Analysis of Intraday Patterns in Bid/Ask Spreads for NYSE Stocks",
+    "Q1: a source read at abstract depth is neither read in full nor marked NOT USED: | A | **Argues the other way:** Petersen & Fialkowski, \"Posted versus effective spreads: G",
+    "G1: the gate scripts/mc_cl845_p1_sampling.py's commit a8b20e7b also carries research/R-CL845-P1-minor-charge-four-step.md, research/data/R-CL845-P1/s1_output.txt; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL856-aux-availability-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL858-1-roster-read.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL859-1-interval-rule-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL859-timing-verdict.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 5febc1b1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 5febc1b1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 5febc1b1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl655_vrp_path_key.py landed in the results commit 442dc8eb; it is committed alone, after the pre-registration and before any scored run",
+    "G1: the gate scripts/mc_cl859_timing_rule.py as run (5febc1b1) was not committed after the pre-registration 5febc1b1",
+    "G1: the gate scripts/mc_cl859_timing_rule.py's commit 5febc1b1 also carries research/R-CL859-timing-verdict.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL861-first-run-pin-and-machine-stop.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 1b312637; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL865-CL907-route-targets.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 8e0e58e5 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 8e0e58e5 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 8e0e58e5 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (8e0e58e5) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL874-commit-starvation.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 1bc0c13b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 1bc0c13b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 1bc0c13b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (1bc0c13b) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL875-1-gics-2023-keys.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL878-close-localisation-cost.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration a2711644 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration a2711644 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration a2711644 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl878_turn_hint.py as run (a2711644) was not committed after the pre-registration a2711644",
+    "G1: the gate scripts/mc_cl878_turn_hint.py's commit a2711644 also carries research/R-CL878-close-localisation-cost.md, research/measure_cl878_close_localisation.py; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-CL880-1-forward-reading-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL880-rejected-cell-outcomes.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at aac75347; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL881-1-breaktest-lens-record-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL888-sim-leg-scope.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL891-close-phase-split.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (9879c1c9) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL894-1-world-inputs-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL894-noop-gate-data-layer.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (3d7fcd36) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL895-1-gate-turnover-prior.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL896-copy-baseline.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 9b6448c8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 9b6448c8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 9b6448c8 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (9b6448c8) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL902-1-check-on-cycle-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL910-fresh-step4.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL910-section18-registration.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL911-CL897-four-step-redo.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL911-CL897-pooled-and-stale-holds.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at da081ba3; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL914-authority-ladder-boundary-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL917-reused-symbols.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL918-evt013-criterion-proposed-or-ratified.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL92-reverse-drift.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 1d2f5434; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL920-ruled-behaviour-plants.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL926-3-midbuild-check.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL926-idle-session-wake.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL932-nightly-smoke-budget-options.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL941-junk-first-bar.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL946-close-queue-backlog.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL948-leading-block.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL949-gate-cell-planning-value.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL951-1-feasibility-obligation.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL955-turnover-table-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL957-barclose-stale-world.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (130e9f06) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL958-1-step4-gates-as-release-gates-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL958-2-never-green-timeouts-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL962-basket-calendar.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL964-1-kraken-tif-fresh-window.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL966-fx-weekend-bars.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL967-fx-candle-runner.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at 43523ba0, step 2 at 96032270, step 3 at 2133c161; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of th"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL97-1-bad-print-alter.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL972-1-strict-asof-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL978-walk-forward-basis.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL979-fx-decision-stamp.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL980-scanner-package-folders.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (fa0f03df) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL984-daily-field-alternation.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL987-CL1015-turn-persistence.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at dcd8b4ce; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL989-experiment-exit.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL990-1-breach-cures-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL993-2-saturated-record-alarms-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL994-1-nested-trial-count-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CL995-1-misshaped-at-pin.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CLEAR-PER-CLUSTER.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at bd42c7ad; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-CREATION-COMPLETENESS.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (110bc400) cite no pre-registration commit; pre-registrations on record: 110bc400",
+    "O3: the pre-registration and the results landed in one commit (110bc400)",
+    "O1: no 'Step 1' heading landed before the pre-registration 110bc400 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 110bc400 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 110bc400 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_creation_completeness.py landed in the results commit 110bc400; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F03-screening-readers.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at bdac416a, step 2 at 06b2cf79, step 3 at 223fcc88, pre-registration at b07ccf66; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings onl"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F05-spawn-route-and-edge-map.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at e23404c2; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F09-loop-record.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 9aea6349; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at b1624f6f; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); '12.2 R4 \u2014 routed, and the contradiction resolved at step 1' names step 1 but is not read as it: rename it"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F10-late-cost-input.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a1feed3c; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F100-vault-readers.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 48f896f3; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F102-forward-averaged-trading.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 9141f0de; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F115-basket-paper-route.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F12-ensemble-rule.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a375446c; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F12-station-build.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at cf839b35; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F12-station-four-step.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 7c623f77 (UNREADABLE: no heading opens it; '3. Break-test of every option (step 1), against the seven it' names step 1 but is not read as it: rename it to begin 'Step 1' in a commit",
+    "O1: no 'Step 2' heading landed before the pre-registration 7c623f77 (UNREADABLE: no heading opens it; '4. Research at the breaks, sources re-read (step 2)' names step 2 but is not read as it: rename it to begin 'Step 2' in a commit that cha",
+    "O1: no 'Step 3' heading landed before the pre-registration 7c623f77 (UNREADABLE: no heading opens it; '5. Refined proposals (step 3) \u2014 one ask per row' names step 3 but is not read as it: rename it to begin 'Step 3' in a commit that changes",
+    "G1: the gate scripts/mc_f12_station_rejudge.py landed in the results commit ab39b642; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F127-hold-route-in-pass-readers.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 35ef28e0; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F130-f59-gate-registration.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F131-bar-scheduler.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at f131a93e; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F139-selector-reach.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (d26e88ed) cite no pre-registration commit; pre-registrations on record: d26e88ed",
+    "O3: the pre-registration and the results landed in one commit (d26e88ed)",
+    "O1: no 'Step 1' heading landed before the pre-registration d26e88ed (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration d26e88ed (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration d26e88ed (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_cl554_suite_time.py as run (1d778110) was not committed after the pre-registration d26e88ed",
+    "G1: the gate scripts/mc_cl554_suite_time.py's commit 1d778110 also carries adaptive_apex/governance/gate_verdicts.py, artifacts/cl607_heavy_gates/mc_cl607_2026-11-10.json, tests/test_cl554_suite_time.py, tests/test_cl604_cl606_reuse.py ...;"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-F14-fx-aligned-candle.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 71d27778; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F14-lookahead-latency.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F14-vendor-fetch-and-time.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 2c2c6f8e; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F140-close-cost.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 42cb5bba; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F140-rerun-pin-and-env-label.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 86a323c8; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F16-holder-restatement.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 34a5b3cb; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F161-temp-scratch-litter.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at c60a0de9; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F164-pointer-use.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (7c725c9e) cite no pre-registration commit; pre-registrations on record: d198b251, d198b251, d198b251, 5bd71486",
+    "O1: no 'Step 1' heading landed before the pre-registration 5bd71486 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 5bd71486 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 5bd71486 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (5bd71486) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F164B-routing.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a0ae79f7; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F168-four-step-redo.md",
+   "ready": false,
+   "findings": [
+    "G1: the gate scripts/mc_f168_falling_rule.py landed in the results commit 4cf4dd57; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F17-creation-feedback-circuit.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (fc50d5ca) cite no pre-registration commit; pre-registrations on record: fc50d5ca",
+    "O3: the pre-registration and the results landed in one commit (fc50d5ca)",
+    "O1: no 'Step 1' heading landed before the pre-registration fc50d5ca (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration fc50d5ca (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration fc50d5ca (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (fc50d5ca) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F170-shadow-promotion-applied.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 7b5b0979; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F174-2-excess-measure.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F174-swing-overlay-sizing.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F179-funnel-tail-window.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 472fafc7; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F180-hold-g3-persisted-shape.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a084825f; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F182-live-disk-watch.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 0070d78b; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F183-shadow-comparator.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (f98b5b4d) cite no pre-registration commit; pre-registrations on record: f98b5b4d",
+    "O3: the pre-registration and the results landed in one commit (f98b5b4d)",
+    "O1: no 'Step 1' heading landed before the pre-registration f98b5b4d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration f98b5b4d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration f98b5b4d (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_f183_shadow_comparator.py landed in the results commit f98b5b4d; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F183-tenure-under-d.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration a7c21e28 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration a7c21e28 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration a7c21e28 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_f183_tenure_under_d.py as run (a7c21e28) was not committed after the pre-registration a7c21e28",
+    "G1: the gate scripts/mc_f183_tenure_under_d.py's commit a7c21e28 also carries research/R-F183-tenure-under-d.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-F190-budget-trigger.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at 0730ad8c, step 2 at 0730ad8c, step 3 at 0730ad8c, pre-registration at 93c26677; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings onl"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F193-readings-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F199-cl59-step2-sources.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 2 at ee02d312, pre-registration at ee02d312; NOT READ: step 1, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps t"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F199-pit-replay-proofs.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (bc40ad9a) cite no pre-registration commit; pre-registrations on record: 679cd7e3, bae1fd7b",
+    "O4: step 2 landed between the pre-registration bae1fd7b and the results bc40ad9a (at f38a5590): the simulation ran before that step",
+    "G1: the gate scripts/mc_f199_cl851_stepview.py's commit d4ae7816 also carries artifacts/f199_cl851/gate_seed20261118.json, artifacts/f199_cl851/gate_seed851.json, research/R-F199-pit-replay-proofs.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-F203-arch-ratifications.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F242-order-rule-ask.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F247-claim-ruling-check.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration ed63c6c9 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration ed63c6c9 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration ed63c6c9 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_f247_wait_reserves.py as run (ed63c6c9) was not committed after the pre-registration ed63c6c9",
+    "G1: the gate scripts/mc_f247_wait_reserves.py's commit ed63c6c9 also carries research/R-F247-claim-ruling-check.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-F252-handsoff-launcher-cost.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F256-ruled-behaviour-residue.md",
+   "ready": false,
+   "findings": [
+    "O1: no 'Step 1' heading landed before the pre-registration 1fcee00b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 1fcee00b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 1fcee00b (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (1fcee00b) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F268-live-order-path-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F29-restated-caches.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 9465cf17; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F33-cross-asset-panel.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (346b10c3) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F40-cross-asset-scales.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 599f5217; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F43-trusted-prefix-residue.md",
+   "ready": false,
+   "findings": [
+    "G1: the gate scripts/mc_f43_cl62_venues.py as run (5b77fd29) was not committed after the pre-registration 5b77fd29",
+    "G1: the gate scripts/mc_f43_cl62_venues.py's commit 5b77fd29 also carries research/R-F43-trusted-prefix-residue.md; the gate is committed alone"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": true
+  },
+  {
+   "note": "research/R-F45-citation-artifacts-path.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at aa26f86d; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F49-windowed-rho.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 599f5217; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F53-CL825-CL828-rule-a-reader-and-gate.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (8ba53c0d) cite no pre-registration commit; pre-registrations on record: 41b73e18"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": true,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F53-S1-breadth.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 0552f3e4; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); '1. S1-3 n_eff \u2014 STEP 1 of four, each option broken ALONE on ' names step 1 but is not read as it: rename "
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F53-milestone-score.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (599f5217) cite no pre-registration commit; pre-registrations on record: 599f5217",
+    "O3: the pre-registration and the results landed in one commit (599f5217)",
+    "O1: no 'Step 1' heading landed before the pre-registration 599f5217 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 599f5217 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 599f5217 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_f53_milestone_score.py landed in the results commit 599f5217; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F67-library-rule-fidelity.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (a5943ed1) cite no pre-registration commit; pre-registrations on record: a5943ed1",
+    "O3: the pre-registration and the results landed in one commit (a5943ed1)",
+    "O1: no 'Step 1' heading landed before the pre-registration a5943ed1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration a5943ed1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration a5943ed1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_f67_rule_fidelity.py landed in the results commit a5943ed1; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F68-forward-cost-basis.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at d61e2793; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F70-CL784-CL816-data-gap-rows.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F72-fill-capture-schedule.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 489d87d5; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F81-us-equity-spread-point.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 023cf515; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F85-entitlement-and-what-waits-on-it.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F86-work-order-retirement.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at a74b5c78; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F87-3-4-arm-blocking-and-all-calm.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (81f24379) cite no pre-registration commit; pre-registrations on record: 81f24379",
+    "O3: the pre-registration and the results landed in one commit (81f24379)",
+    "O1: no 'Step 1' heading landed before the pre-registration 81f24379 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 81f24379 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 81f24379 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the gate scripts/mc_f87_arm_blocking.py landed in the results commit 81f24379; it is committed alone, after the pre-registration and before any scored run"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F88-creation-form.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 5d1cb86b; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F90-metal-contract.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 0265d3be; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F91-session-accountability.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 47a30072; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F92-candidate-basis.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far pre-registration at 4a9b9c1e; NOT READ: step 1, step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing o"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-F94-1-roll-print-bounce-four-steps.md",
+   "ready": true,
+   "findings": [],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-FABRIC-CONTRACT-2026-12-10.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at 862bca28; NOT READ: step 2, step 3; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under "
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-FOCUSED-RULE-breaktest.md",
+   "ready": false,
+   "findings": [
+    "O3: the pre-registration and the results landed in one commit (474494a1)",
+    "O1: no 'Step 1' heading landed before the pre-registration 474494a1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 2' heading landed before the pre-registration 474494a1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "O1: no 'Step 3' heading landed before the pre-registration 474494a1 (UNREADABLE: no heading opens it; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and keeps the landing of the words under it)",
+    "G1: the pre-registration (474494a1) names no gate script (scripts/mc_*.py)"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I49-harness-crash.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (0a8d0990) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I49-power-line.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (8763d07a) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I51-cited-values.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (816020b7) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I52-governance-interval.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (8763d07a) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I56-component-vetting.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (47b6b5c9) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I58-append-only-monitor.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (e947fb06) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I58-fix-loop-detector.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (a53b5b34) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-I58-forgets-correctly.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (e947fb06) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-L023-forward-expectation.md",
+   "ready": false,
+   "findings": [
+    "IN PROGRESS: read so far step 1 at e17dee43, step 2 at e17dee43, step 3 at e17dee43, pre-registration at e17dee43; no results heading yet (step 4 not reached); a heading may be renamed to begin 'Step k' in a commit that changes headings onl"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-LIVE-DISPATCHER.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (48ae51a3) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-VERIFY-DESIGN-2026-12-10.md",
+   "ready": false,
+   "findings": [
+    "R1: no re-fetch record for the 6 external source row(s) of step 2; run py -3.14 tools/refetch_check.py run <note> and commit its record",
+    "V1: no verify record for the 45 internal claim(s) of step 3 and the results; run py -3.14 tools/verify_claims.py run <note> and commit its record",
+    "G1: the pre-registration (70bbe8bf) names no gate script (scripts/mc_*.py)",
+    "F2: deciding inputs declared ((each with its basis, R1):) and no record carries an o4e block read before scoring (`prereg_feasibility.require_inputs`) (R-CL951-1 o4e, ratified in addendum 1542)"
+   ],
+   "a_len": false,
+   "a_len_hit": false,
+   "b_len": false,
+   "b_len_hit": false,
+   "c_len": false,
+   "c_len_hit": false
+  },
+  {
+   "note": "research/R-X07-effective-n.md",
+   "ready": false,
+   "findings": [
+    "C1: the results (1b5491fa) cite no pre-registration commit; pre-registrations on record: none",
+    "UNREADABLE: no pre-registration heading before the results"
+   ],
+   "a_len": false,
+   "a_len_hit": true,
+   "b_len": false,
+   "b_len_hit": true,
+   "c_len": false,
+   "c_len_hit": false
+  }
+ ]
+}
