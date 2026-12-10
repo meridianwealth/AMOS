@@ -1,0 +1,232 @@
+{
+ "root": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "as_of": "2026-12-10",
+ "old_parked": [
+  "aux_trend"
+ ],
+ "new_parked": {
+  "abnormal_day_momentum": "",
+  "abnormal_drop": "2026-12-09",
+  "abnormal_fall_fx": "2026-12-09",
+  "abnormal_rise_fx": "2026-12-08",
+  "intraday_momentum": "",
+  "lead_lag": "2026-12-09",
+  "low_vol_rank": "2026-11-10",
+  "opex_week": "2026-11-20",
+  "vrp_timing": ""
+ },
+ "themes": {
+  "momentum": {
+   "old": "LIVE",
+   "new": "LIVE",
+   "old_live": [
+    "ts_momentum",
+    "breakout",
+    "ma_cross",
+    "ma_crossover",
+    "bollinger_squeeze",
+    "macd",
+    "hull_ma",
+    "vcp",
+    "lead_lag",
+    "intraday_momentum",
+    "abnormal_rise_fx",
+    "abnormal_day_momentum"
+   ],
+   "new_live": [
+    "ts_momentum",
+    "breakout",
+    "ma_cross",
+    "ma_crossover",
+    "bollinger_squeeze",
+    "macd",
+    "hull_ma",
+    "vcp",
+    "aux_trend"
+   ],
+   "new_parked": [
+    "lead_lag",
+    "intraday_momentum",
+    "abnormal_rise_fx",
+    "abnormal_day_momentum"
+   ]
+  },
+  "short_term_reversal": {
+   "old": "LIVE",
+   "new": "LIVE",
+   "old_live": [
+    "stretch_reversion",
+    "rsi_reversion",
+    "stoch_rsi",
+    "log_corridor",
+    "divergence",
+    "dead_cat",
+    "rsi2_trend",
+    "abnormal_drop",
+    "abnormal_fall_fx"
+   ],
+   "new_live": [
+    "stretch_reversion",
+    "rsi_reversion",
+    "stoch_rsi",
+    "log_corridor",
+    "divergence",
+    "dead_cat",
+    "rsi2_trend"
+   ],
+   "new_parked": [
+    "abnormal_drop",
+    "abnormal_fall_fx"
+   ]
+  },
+  "seasonality": {
+   "old": "LIVE",
+   "new": "LIVE",
+   "old_live": [
+    "seasonality",
+    "opex_week"
+   ],
+   "new_live": [
+    "seasonality"
+   ],
+   "new_parked": [
+    "opex_week"
+   ]
+  },
+  "low_risk": {
+   "old": "LIVE",
+   "new": "LIVE_PARKED",
+   "old_live": [
+    "low_vol_rank"
+   ],
+   "new_live": [],
+   "new_parked": [
+    "low_vol_rank"
+   ]
+  },
+  "skewness": {
+   "old": "REACHABLE_NO_FAMILY",
+   "new": "REACHABLE_NO_FAMILY",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "liquidity": {
+   "old": "LIVE",
+   "new": "LIVE",
+   "old_live": [
+    "volume_spike"
+   ],
+   "new_live": [
+    "volume_spike"
+   ],
+   "new_parked": []
+  },
+  "regime_fragility": {
+   "old": "LIVE",
+   "new": "LIVE",
+   "old_live": [
+    "aux_extreme",
+    "vrp_timing"
+   ],
+   "new_live": [
+    "aux_extreme"
+   ],
+   "new_parked": [
+    "vrp_timing"
+   ]
+  },
+  "value": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "quality": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "profitability": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "investment": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "accruals": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "debt_issuance": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "leverage": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "profit_growth": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "size": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  },
+  "carry": {
+   "old": "OUT_OF_MANDATE",
+   "new": "OUT_OF_MANDATE",
+   "old_live": [],
+   "new_live": [],
+   "new_parked": []
+  }
+ },
+ "moved": [
+  "low_risk"
+ ],
+ "new_summary": [
+  "momentum             LIVE                 runs ['ts_momentum', 'breakout', 'ma_cross', 'ma_crossover', 'bollinger_squeeze', 'macd', 'hull_ma', 'vcp', 'aux_trend'] parked ['lead_lag', 'intraday_momentum', 'abnormal_rise_fx', 'abnormal_day_momentum'] (lead_lag last progressed 2026-12-09; intraday_momentum last progressed never; abnormal_rise_fx last progressed 2026-12-08; abnormal_day_momentum last progressed never) paused ['nr7_close']",
+  "short_term_reversal  LIVE                 runs ['stretch_reversion', 'rsi_reversion', 'stoch_rsi', 'log_corridor', 'divergence', 'dead_cat', 'rsi2_trend'] parked ['abnormal_drop', 'abnormal_fall_fx'] (abnormal_drop last progressed 2026-12-09; abnormal_fall_fx last progressed 2026-12-09)",
+  "seasonality          LIVE                 runs ['seasonality'] parked ['opex_week'] (opex_week last progressed 2026-11-20)",
+  "low_risk             LIVE_PARKED          runs [] parked ['low_vol_rank'] (low_vol_rank last progressed 2026-11-10)",
+  "skewness             REACHABLE_NO_FAMILY ",
+  "liquidity            LIVE                 runs ['volume_spike']",
+  "regime_fragility     LIVE                 runs ['aux_extreme'] parked ['vrp_timing'] (vrp_timing last progressed never)",
+  "value                OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "quality              OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "profitability        OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "investment           OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "accruals             OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "debt_issuance        OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "leverage             OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "profit_growth        OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "size                 OUT_OF_MANDATE       \u2014 ruled out (addendum 1005, CL-247, 2026-10-30): the fundamentals panel the estate holds is survivorship-biased (current constituents only) and narrow; reopens when a point-in-time panel carrying delisted names is held, a purchase and a ruling of its own (option C)",
+  "carry                OUT_OF_MANDATE       \u2014 blocked: rates / FX carry: SHARIA: riba: the premium is the interest differential (Koijen-Moskowitz-Pedersen-Vrugt 2018 p.3); the estate measured the spot leg at -0.59%/yr, the interest leg 2.69%/yr (addendum 665, CL-23)"
+ ]
+}

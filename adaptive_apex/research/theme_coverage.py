@@ -509,6 +509,9 @@ class ThemeCoverage:
     families_paused: Tuple[Tuple[str, str], ...] = ()
     #: CL-247: the ruled decision's reading for this theme, "" when none rules it.
     vocabulary_decision: str = ""
+    #: CL-1345: (family, the data day it last progressed, "" for never) for each parked family, when the caller
+    #: passed `parked` as `history_parked`'s mapping; () when it passed bare names.
+    families_parked_since: Tuple[Tuple[str, str], ...] = ()
 
     def as_dict(self) -> dict:
         return {"theme": self.theme, "in_vocabulary": self.in_vocabulary,
@@ -521,7 +524,9 @@ class ThemeCoverage:
                 "vocabulary_act_owed": self.vocabulary_act_owed,
                 "existence": self.existence, "long_leg": dict(self.long_leg),
                 "families_paused": [{"family": f, "why": w} for f, w in self.families_paused],
-                "vocabulary_decision": self.vocabulary_decision}
+                "vocabulary_decision": self.vocabulary_decision,
+                "families_parked_since": [{"family": f, "last_progress": d or None}
+                                          for f, d in self.families_parked_since]}
 
 
 def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
@@ -532,13 +537,16 @@ def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
     cell is parked on its data; `paused` (CL-662) maps a family the hunt
     pauses on the day asked to the hunt's reason, as
     `rule_programme.hunt_holds` reads it. A paused family is listed in
-    `families_paused` and is neither live nor parked; None reads as before."""
+    `families_paused` and is neither live nor parked; None reads as before.
+    CL-1345: `parked` may be `history_parked`'s mapping (family -> the day it
+    last progressed); its dates are carried in `families_parked_since`."""
     names = tuple(sfm.THEMES) + tuple(sfm.OUT_OF_MANDATE_THEMES)
     missing = [t for t in names if t not in THEME_REQUIREMENTS]
     if missing:
         raise CoverageMisuse(
             f"no requirements recorded for {missing}: every vocabulary name "
             f"({sfm.THEME_VOCABULARY_VERSION}) carries its requirements here")
+    since = dict(parked) if isinstance(parked, Mapping) else {}
     parked = set(parked)
     paused = dict(paused or {})
     out: Dict[str, ThemeCoverage] = {}
@@ -581,7 +589,8 @@ def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
             existence=req.existence,
             long_leg={r.name: r.long_leg for r in req.routes},
             families_paused=paused_here,
-            vocabulary_decision=decided)
+            vocabulary_decision=decided,
+            families_parked_since=tuple((f, str(since[f] or "")) for f in held if f in since))
     return out
 
 
@@ -589,7 +598,13 @@ def parked_families(root: str = ".", kind: str = "AUX_FEED") -> FrozenSet[str]:
     """Families every one of whose park rows on the NEWEST park date is a
     data park of `kind` — read from `data/loop_state/bg_parked.jsonl`, the
     creation gate's own record. A family that also ran that day is not
-    parked; the store says nothing about it, so it is not listed."""
+    parked; the store says nothing about it, so it is not listed.
+
+    *Dated note, 2026-12-10 (F142 / CL-1345, session A3):* the coverage map no
+    longer reads this. It saw one kind, and only the single newest park date
+    across ALL families, so a family parking MORE_HISTORY for a month
+    (low_vol_rank) or never progressing (vrp_timing) read LIVE. The map reads
+    `history_parked`. Kept, unchanged, for its pinned test."""
     path = os.path.join(root, "data", "loop_state", "bg_parked.jsonl")
     rows = []
     try:
@@ -610,6 +625,59 @@ def parked_families(root: str = ".", kind: str = "AUX_FEED") -> FrozenSet[str]:
     return frozenset(r["family"] for r, d in zip(rows, dated) if d == newest)
 
 
+def _family_rows(path: str):
+    """Each JSON row of `path` that carries a family. A line naming no family is skipped before it is parsed (the
+    progress store is ~115 MB; its legacy rows carry neither a family nor a date). An absent store yields nothing."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if '"family"' not in line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(r, dict) and r.get("family"):
+                    yield r
+    except OSError:
+        return
+
+
+def history_parked(root: str = ".", *, as_of: str) -> Dict[str, str]:
+    """F142 / CL-1345: the families that have done nothing but park since they last progressed, as of data day
+    `as_of`, each with that day ("" when it never progressed).
+
+    A family is parked when its newest park row (`data/loop_state/bg_parked.jsonl`, any kind: the store holds the
+    creation gate's DATA parks only, MORE_HISTORY, AUX_FEED, FIELD_VOLUME, CLEAN_SERIES) is dated after its newest
+    progress row (`data/loop_state/bg_progress.jsonl`; a judged outcome is a progress row), or it has a park and no
+    progress at all. A family that parks some cells and progresses others on the same day is NOT parked: that is
+    most families on most days. Each family is read against its OWN newest dates, never the store's.
+
+    Dates: a park's `run_on` (the data day); a progress row's `data_as_of`, else the day of its `t`. Rows dated
+    after `as_of` are not read (point in time; the day is passed in, never the clock).
+
+    LIMIT, stated: inside a pass, a family whose park rows for the day are written before its progress rows reads
+    parked until they land. It errs toward PARKED, the side on which breadth is never overstated, and the summary
+    line names the day it last progressed, so one day behind reads apart from a month behind."""
+    base = os.path.join(root, "data", "loop_state")
+    park: Dict[str, str] = {}
+    for r in _family_rows(os.path.join(base, "bg_parked.jsonl")):
+        d = str(r.get("run_on") or r.get("date") or "")[:10]
+        if d and d <= as_of and d > park.get(r["family"], ""):
+            park[r["family"]] = d
+    if not park:
+        return {}
+    last: Dict[str, str] = {}
+    for r in _family_rows(os.path.join(base, "bg_progress.jsonl")):
+        f = r["family"]
+        if f not in park:
+            continue
+        d = str(r.get("data_as_of") or r.get("t") or "")[:10]
+        if d and d <= as_of and d > last.get(f, ""):
+            last[f] = d
+    return {f: last.get(f, "") for f, d in sorted(park.items()) if last.get(f, "") < d}
+
+
 def summary_lines(cov: Mapping[str, ThemeCoverage]) -> Tuple[str, ...]:
     """One line per theme, the vocabulary first, for the tool and the record."""
     lines = []
@@ -619,6 +687,9 @@ def summary_lines(cov: Mapping[str, ThemeCoverage]) -> Tuple[str, ...]:
             tail = f" runs {list(c.families_live)}"
             if c.families_parked:
                 tail += f" parked {list(c.families_parked)}"
+                if c.families_parked_since:      # CL-1345: a stale park and a pass in flight read apart
+                    tail += " (" + "; ".join(f"{f} last progressed {d or 'never'}"
+                                             for f, d in c.families_parked_since) + ")"
             if c.families_paused:
                 tail += f" paused {[f for f, _w in c.families_paused]}"
         if c.vocabulary_act_owed:

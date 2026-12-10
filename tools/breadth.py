@@ -104,9 +104,15 @@ def paused_as_of(as_of: str) -> dict:
     return rp.hunt_holds(rp.load(REPO), as_of, root=REPO, wiring=False)
 
 
+def _parked(as_of: str) -> dict:
+    """F142 / CL-1345: the families that have only parked since they last progressed, as of data day `as_of`, each
+    with that day. Replaces `parked_families` here, which saw AUX_FEED alone and only on the store's newest day."""
+    return tc.history_parked(REPO, as_of=as_of)
+
+
 def cmd_coverage(a) -> int:
     perm = tc.permissions_from(REPO)
-    cov = tc.coverage(perm, _effects(), _plan(), tc.parked_families(REPO), paused=paused_as_of(a.as_of))
+    cov = tc.coverage(perm, _effects(), _plan(), _parked(a.as_of), paused=paused_as_of(a.as_of))
     print(f"THEME COVERAGE ({tc.COVERAGE_VERSION}, vocabulary "
           f"{tc.sfm.THEME_VOCABULARY_VERSION}; hunt pause read as of {a.as_of})")
     print(f"  permitted instruments {sorted(perm.instruments)}; signed "
