@@ -80,6 +80,41 @@ def fisher_lower(r: float, n: int, z: float = Z_95) -> Optional[float]:
     return math.tanh(math.atanh(r) - z / math.sqrt(n - 3))
 
 
+#: Fieller, Hartley & Pearson (1957, Biometrika 44): the variance of Fisher's
+#: z applied to Spearman's r_s is about 1.06/(n - 3). R1: primary source cited
+#: (as commonly cited; the paper was not read in this build's run).
+SPEARMAN_Z_VARIANCE = 1.06
+
+
+def _ranks(v: Sequence[float]) -> List[float]:
+    """Average ranks (ties share the mean of their positions)."""
+    order = sorted(range(len(v)), key=lambda i: v[i])
+    ranks = [0.0] * len(v)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = (i + j) / 2.0 + 1.0
+        i = j + 1
+    return ranks
+
+
+def spearman(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
+    """Spearman's r_s: Pearson on average ranks; None on a constant leg."""
+    return _pearson(_ranks(x), _ranks(y))
+
+
+def rank_lower(r_s: float, n: int, z: float = Z_95) -> Optional[float]:
+    """Lower two-sided bound of r_s by Fisher's z with Fieller-Hartley-Pearson's
+    variance 1.06/(n - 3); None when n - 3 < 1."""
+    if n - 3 < 1:
+        return None
+    r_s = max(-0.999999999, min(0.999999999, r_s))
+    return math.tanh(math.atanh(r_s) - z * math.sqrt(SPEARMAN_Z_VARIANCE / (n - 3)))
+
+
 def same_exposure_pairs(series: Mapping[str, Mapping[str, float]], *,
                         linkage: float = CLUSTER_LINKAGE,
                         z: float = Z_95) -> List[SameExposure]:

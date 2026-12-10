@@ -212,3 +212,26 @@ far worse (98-100% in SHOCK), so re-keying on a point r would have been worse th
 
 Counted trials: this is trial 1 of the surfacing rule. The successor (section 14) is trial 2, pre-registered
 before it runs, on the SAME worlds and the SAME decision criteria; nothing about the check is changed.
+
+## 14. Simulation leg, trial 2 — pre-registration (committed WITH its gate `scripts/mc_cl1143_same_exposure_rank.py`, before any run)
+
+**Why a rank rule, from the sources already graded (not from peeking):** Bishara & Hittner 2017 (A, abstract):
+of the intervals they tested, rank-based ones held coverage under non-normality where Fisher-on-Pearson fell to
+68%; Forbes & Rigobon 2002 (A, abstract): Pearson is conditional on volatility, and a rank coefficient bounds the
+weight of the two shock days. A copy keeps r_s near 1, so the rank rule should keep the plant.
+
+**Rule (trial 2).** Spearman r_s on the shared dates (average ranks for ties), Fisher z with variance
+1.06/(n-3) (Fieller, Hartley & Pearson 1957, Biometrika 44; cited as commonly cited, not read in this run),
+two-sided 95% (`Z_95`); surfaced iff the lower bound exceeds `CLUSTER_LINKAGE` 0.70. Library functions
+`exposure_overlap.spearman` and `rank_lower`, landed with this gate (`same_exposure_pairs` still runs trial 1's
+rule until a verdict).
+
+**Unchanged from section 10:** the worlds (N, T3, SHOCK; n 26, 29, 60; rho 0.0 to 0.99, the world parameter
+being the Pearson rho of the latent construction), D 4,000, P-COPY (rho 0.99, T3, n 26, >= 95% else VOID),
+T-SECTOR (rho 0.6, T3, n 26, <= 5%), and the decision: ADOPT iff on every seed the rate is <= 0.10 in every world
+with rho <= 0.70 and >= 0.95 in every world with rho >= 0.95. Seeds 1143 and 20261210, plus one fresh seed that
+must differ from both and from trial 1's 2026121021.
+
+**Known limit, stated before the run:** paper returns carry many exact zeros (days out of the market); two
+strategies flat on the same days share tie blocks that raise r_s. The worlds carry no zero days. Reported with
+the live reading, not a criterion.
