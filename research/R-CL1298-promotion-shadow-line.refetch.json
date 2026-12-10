@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "note": "research/R-CL1298-promotion-shadow-line.md",
+ "rows": [
+  {
+   "key": "079842ed65f23715",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes returned by extractor; matches, not seen verbatim",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "096baec7dfaff687",
+   "url": "https://www.elastic.co/docs/solutions/security/detect-and-alert/validate-and-test-rules",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes returned via extractor; match row",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "0dc355650ee8719f",
+   "url": "https://sre.google/workbook/monitoring/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned via extractor; no raw page text",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "34389af5ca7bbac5",
+   "url": "https://panther.com/blog/introducing-a-safer-smarter-way-to-launch-detections",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sentence returned via extractor; matches row",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "363bcf5eaf5f2280",
+   "url": "https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Stable entry returned via extractor; matches row",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "36791cc89fbebd73",
+   "url": "https://sre.google/sre-book/practical-alerting/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned via extractor only; matches row",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "90923fb09044e511",
+   "url": "https://docs.google.com/document/d/199PqyG3UsyXlwieHaqbGiWVa8eMWi8zzAn0YfcApr8Q",
+   "verdict": "UNFETCHABLE",
+   "why": "Google Doc returned only interface chrome, no body text",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "b7d99d5dae912a67",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned truncated by extractor; no raw text seen",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "be3cd7c409ba7a10",
+   "url": "https://sre.google/workbook/alerting-on-slos/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Three definitions returned via extractor; match row",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "cc10d44b82df99cd",
+   "url": "https://www.timeshighereducation.com/node/7434",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned via extractor; source is Davies article on Vaughan",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "e400c18da1046f7c",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5387195/fullTextXML",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote truncated; IRR figures only paraphrased by extractor",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "f515a1f3de731da4",
+   "url": "https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes via extractor, shortened; not verbatim page",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  },
+  {
+   "key": "f57285ca268d54ef",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110274",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sentence returned by extractor; page text not seen",
+   "run": "b1c71096-aad6-4485-b3c4-424add98d6c3"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b1c71096-aad6-4485-b3c4-424add98d6c3",
+   "cost_usd": 0.1511822,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 13
+  }
+ ]
+}

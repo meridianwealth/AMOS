@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "note": "research/R-CL1298-promotion-shadow-line.md",
+ "claims": [
+  {
+   "key": "02b7f2e6eec52b54",
+   "claim": "With --seed 1298 it exited rc 1 with nothing on stdout: it ended before printing its verdict, so no invariant was scored as missed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "seed 1298 run rc 1, empty tail",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "16fe8e993f88e313",
+   "claim": "The detector's reading of its plants and twins is GREEN on every run that produced a verdict, fixed seeds and fresh: 3 fixed and 2 fresh, 0 misses.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/cl1298_promotion_line/gate_run1.json",
+   "why": "verdict runs show no misses; 3 fixed/2 fresh count unconfirmed",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "201bf3afc96ee210",
+   "claim": "That row names scripts/mc_git_promotion.py among five git-heavy gates that \"fail on their own scratch repository's git under promotion load: exit 128 on git add/git commit ... so a harness failure reads RED\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "quote only in research note, register row unread",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "2099ab58551a8e3d",
+   "claim": "Counting section 5's run, the fresh seed has read GREEN 2 times in 3, and the third run produced no verdict.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/cl1298_promotion_line/gate_run1.json",
+   "why": "records show one GREEN fresh, one no verdict; third unrecorded",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "225f9a99bd7bfc58",
+   "claim": "P4: reproduced. The CAPABILITY probe was not kept; the CORRECT twin was kept with one finding (CL-1382).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "P4_holds true; capability not kept, twin kept, one finding",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "23b8fea35a714db8",
+   "claim": "E-B's \"a reader's caught adopts\" is applied as ruled.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "E-B ruled in add. 1591; application only in note",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "30bc52649f448c0c",
+   "claim": "Small N per cell: STANDS, stated.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Break-test statement in the note only",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "3552733fa3f15a2d",
+   "claim": "The o4e block was read before scoring: FEASIBLE, with entries X_worlds 200, L_live_receipts 38, D_runs 2 and I_probes 2, each count_from decision_times.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "FEASIBLE; 200, 38, 2, 2; count_from decision_times",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "356484503acc13f6",
+   "claim": "The exit's ratchet (P2's held kinds), the live line (P3) and the inlet break (P4) reproduce exactly.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "checks P2 exact, P3 same key, P4 true",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "35e9c43472c4b1a3",
+   "claim": "C (hold until a promotion passes) is dropped on step 1 (no pass in 34 attempts, CL-1092 open) and on Vaughan's reading in step 2: the known-true red held silent while each release is adopted \"interim\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Dropping C is judgement; 34 attempts not recounted",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "3bc26064e527e058",
+   "claim": "A (\"caught\", CL-1298 closed on it) is dropped.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Option-drop reasoning appears only in the note",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Section label in the research note only",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "5e1bb449d2de76a8",
+   "claim": "It is consistent with CL-1096 (logged 2026-12-05, OPEN).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1096 scratch-git row in 2026-12-05 addendum; OPEN status unchecked",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "620d8e8e4f53058c",
+   "claim": "Step 1 M1 has 37 of 37 nights true against an independent store, and no source treats a true condition as a false alarm.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "data/health/harness_ledger.jsonl",
+   "why": "38 receipts and 32 fails fit; 37/37 not re-derived",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "64a6038f1dd46422",
+   "claim": "Step 1 M8 shows the adopted RED reaches no inlet, and step 2's sources agree that an alert's value is its responder (\"the correct engineers will be alerted\").",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "M8 code-reading not re-derived; note is only source",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "6cbaed9328958da8",
+   "claim": "Four-step: step 4 of 4 (results, against the pre-registration 8e635b55)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Section heading in the note",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "6e991cb641bd1de3",
+   "claim": "No code is proposed; the inlet gap is CL-1382's, not built here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Note's own scope statement",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "81246bb1c292a94f",
+   "claim": "CL-1298 stays OPEN, carried by CL-1382 (the inlet, F246, A15), and CL-1298 closes when an adopted CAPABILITY RED of this question files a work order on the live store.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Recommendation text only in the note",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "84742993a2b2d0f6",
+   "claim": "Consistent is not proven: with no stderr the attribution is UNATTRIBUTED, CL-1096 named as the likely carrier.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "no stderr recorded; attribution is judgement, honestly hedged",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "9611295425479468",
+   "claim": "Gate scripts/mc_cl1298_promotion_line_rep.py, committed alone at 1d7362d2, run once with --record on 2026-12-10, read-only against the live root.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "Record names gate and prereg; sha 1d7362d2 unchecked",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "a5b98092b49807a3",
+   "claim": "RECOMMENDATION: D'. Answer \"caught\" on HC.release.promotion since 2026-10-30 once ruled, and keep CL-1298 open until CL-1382 routes the adopted RED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Recommendation exists only in the note",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "a659e1eeaa03b649",
+   "claim": "The 37 nights are ONE episode of one standing condition, so they measure precision only (step 2, point 3).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Interpretation in the note only",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "ba79f9d635f0a35d",
+   "claim": "The repeat-alert risk that Ewaschuk and Ancker name is checked where it would arise, in CL-1382's build: one condition keyed on the question (M3), never a nightly page.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Design intent for CL-1382 build, note only",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "c1eed34ebfa042ca",
+   "claim": "The other five stay held under 1609 item 15 and are not counted or answered by this note.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Hold 1609 item 15 not read in ledger",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "c596614bd866aaa6",
+   "claim": "The hold (1609 item 15) is honoured: this note answers nothing.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Note's own statement; 1609 not read",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "cc1042788ec0666e",
+   "claim": "The stated limit carried with D': the detector's own gate has an intermittent harness failure (CL-1096), so \"the detector ratchet holds\" rests on the runs that completed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1096 row exists; intermittency and hedge rest on research note",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "cd692a8a067d712f",
+   "claim": "The exit's ruled rule (R-CL920-1 E-B) asks for one caught unseen instance, which is what this is.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "E-B ruled in add. 1591; wording not confirmed",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "db1d45ccc5c626f4",
+   "claim": "P1: NOT reproduced. The pinned scripts/mc_git_promotion.py read \"GREEN (6 of 6 invariants)\", rc 0, on its fixed seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "default run GREEN 6 of 6 rc 0; P1_holds false",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "db6821be4dbcdecb",
+   "claim": "A misread prints the gate's JSON with its misses and then exits 1, while this run printed nothing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_git_promotion.py",
+   "why": "main returns 1 when verdict not GREEN, JSON with misses printed",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "db6ba4c0aa65308e",
+   "claim": "(The \"false\" miss is now logged by amos-assistant as CL-1389, F246.)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "data/governance/repo_watch.jsonl",
+   "why": "CL-1389 not found; only CL-1382 seen",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "ea43267d0b960b6b",
+   "claim": "P3: reproduced. 38 receipts, the one key HC.release.promotion since 2026-10-30, 0 disagreements.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "P3 true, 38 receipts, one key, no disagreements",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "eade0cbd1f8f8002",
+   "claim": "The record is artifacts/cl1298_promotion_line/rep_run1.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "File exists in the artifacts directory",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "ec3b844dd306f8cd",
+   "claim": "The line's answer is Hussain's to rule under addendum 1609 item 15; amos-assistant presents it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1609 item 15: six shadow-exit lines, his ruling",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "ee228ce7ad1e2963",
+   "claim": "A diagnostic rerun of the same command with stderr captured, outside any gate (scratchpad, not a record), read GREEN 6 of 6, rc 0.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "scratchpad rerun not a record; nothing readable settles it",
+   "run": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3"
+  },
+  {
+   "key": "ef29fbb06ee7dd3c",
+   "claim": "CL-1298 is about the alarm reaching someone, and only CL-1382 can deliver that.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "Judgement; only the note states it",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "f1dda9bf7b3a7211",
+   "claim": "Both pins held at the run (186bfd52, d0644dfa).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "Pins 186bfd52 and d0644dfa recorded, blob_pinned true",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "f81e1e6a93661080",
+   "claim": "The lens was registered 2026-10-28, before any attempt existed (M7), so the 37 nights could not have shaped it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1298-promotion-shadow-line.md",
+   "why": "REGISTERED_ON not found in code; note only",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  },
+  {
+   "key": "fb984d5d27279af8",
+   "claim": "P2: reproduced exactly. On each of seeds 11, 23, 47 and 1298: 10 kind-C key misses, 10 kind-A \"false\" misses, no other miss.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1298_promotion_line/rep_run1.json",
+   "why": "Each seed shows C|key 10 and A|false 10 only",
+   "run": "644a051d-2488-42a5-aa39-ed414789fcb9"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "644a051d-2488-42a5-aa39-ed414789fcb9",
+   "cost_usd": 0.39454170000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "328faf3d-d32a-4ff9-b6ac-133bc9e94ab3",
+   "cost_usd": 0.42493100000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-10"
+  }
+ ]
+}
