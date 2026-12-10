@@ -3769,6 +3769,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a module landed with a literal its pin forbids, for a reason the pin
     # cannot see
     "CL-1395": "K10",
+    # spawned test children re-import the test module before their own
+    # sys.path insert
+    "CL-1396": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

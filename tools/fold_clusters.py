@@ -2175,7 +2175,7 @@ CLUSTERS = (
     Cluster(
         key="F200-MULTI-WRITER-APPEND-CENSUS",
         mechanism="`governance/locked_append.py` `append_line` and its call sites: the ledger, harness ledger, findings, work orders and closure chain append under the lock (addendum 583), but no census names which other stores have more than one appending PROCESS, so the ~60 bare `open(..., \"a\")` writers (e.g. `alerts/outbox.py`, `alerts/rulings.py`, `research/trial_registry.py`) are neither proven single-writer nor moved onto the lock",
-        rows=("100", "893"),
+        rows=("100", "893", "1396"),
         founded_on=("100",),
         files=("adaptive_apex/governance/locked_append.py",),
         tier=2,
