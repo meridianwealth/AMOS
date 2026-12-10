@@ -121755,3 +121755,38 @@ LEFTOVERS:
 FILES. `scripts/mc_cl1039_flat_replay.py` (`run_seed`, `_run_seed`), `tests/test_cl1384_gate_pins_aux.py` (new), `research/R-CL1384-gate-aux-pin.md` (new), `research/cl1039/cl1384_*` (runs and focused record), `adaptive_apex/governance/fold_notes/F101-SIZER-OMITS-DEPLOYED-FLAT.json` (CL-1384 DONE), vault `05-build/open-items.md` (the CL-1384 cell), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none given and none self-resolved in this build.
+
+## Addendum 1670 — F272 / CL-1083 BUILT PROVISIONAL at 3c1f1da1: the kept-kind reading keeps its wide words, adds a structural keep that is never cleared, and lets another session's recorded reading lift a word-only keep (R-CL1083-1, four steps READY) (session A15, worktree wt-A15, 2026-12-10)
+
+**Hand.** F272-FOUR-STEP-ENFORCEMENT-GAP, row CL-1083, re-opened after the close of 2026-12-03 (it was QUEUED; amos-assistant cancelled it under Hussain's standing join rule).
+
+**The gap (R3).** `provisional_build.kept_kinds` kept a cluster for Hussain on any Sharia or money WORD in any cell of an open row. Nothing but his word could lift a false keep. Measured on the live register (136 clusters with open rows, 441 rows) against an independent blind reading of every candidate row: 29 clusters were kept falsely, F35 (refused today) and F272 among them. Three kept rows were read by no tag, because the tag test was an exact match (`[SIZER]`, `[EXECUTION]`).
+
+**The reading.** R-CL1083-1, self-resolved and PROVISIONAL. Four-step note `research/R-CL1083-1-kept-kind-reading.md`, READY on `tools/ask_readiness.py`: step 1 e9b95aca, step 2 3ab612d1, step 3 9777560f, pre-registration 2bb78bf6 (its gate b5cb528b ran GREEN, but its R24 literal lacked the declared form, so that run is not cited), replication pre-registration 65f42a51, gate 2f6e7415 (runs b5cb528b unchanged, pinned at blob 66f9c850), results dd1026e8, checkers' records 121ba784.
+- Step 1: eight readings, each broken alone. Today's reading misses 0 kept clusters and keeps 29 falsely. Every narrower word or cell rule misses 4-8 kept clusters, because the consequences live in the why and evidence cells. 33 clusters are kept by words alone: 25 false, 8 true.
+- Step 2: one source read in full (Shu et al. 2019, A): keyword-mention pruning went with low recall. Seven abstract-only sources are marked NOT USED.
+- Step 3: RECOMMENDATION O8, with a break-test on addendum 411's seven items.
+- Step 4: GREEN on K1-K4 at seeds 1083, 20261210 and fresh 105019509. False keeps fall from 29 to 7 (25 freed; the 7 left are structural). There are 0 misses with a correct reader. The price is 0.31-1.46 mean kept clusters per register pass at a wrong-clear rate of 0.05-0.20, never a cluster structure keeps.
+
+**The build (3c1f1da1).**
+- `provisional_build`: `structure_of` reads tag components against `KEPT_TAG_PARTS` and the Where cell against `KEPT_LOCI`; a structural keep is never cleared. `words_of` is the old wide reading. `kept_reading` returns the clears it stood on.
+- `record_clear` and `load_clears` keep the clears store (`provisional_build.CLEARS_REL`, under the live root; empty until a first clear), written through `locked_append.append_line`. A clear is bound to the cells' SHA-256 and counts only for a claimant other than its author.
+- `Admission.cleared` is recorded on the claim row.
+- `dispatch_reader` reads the clears live.
+- `tools/fold_claim.py clear-kind ROW --session S --why TEXT`. It refuses a row of a cluster the session holds, a structural keep, a row with no kept word, and an empty reason.
+
+**What it does that the check does not require.** It re-keeps a row on any edit after its clear. It refuses self-clears at the claim. It lists every clear for Hussain's review. It closes the compound-tag and code-locus recall hole, which the row never asked about.
+
+**Correction of my own (drill step 23).** I committed the first gate before checking its R24 literal against `tools/r24_conformance.py`, so the note was refused at the results commit and a replication was owed. The step skipped was the conformance check of drill step 13, before the gate's commit.
+
+**Found on the way.** CL-1394 (tools/batch_close.py lands without the console guard, F08, owner A8) and CL-1395 (credential_law.py's COINBASE_* names red the single-venue pin, F121, owner A5). Both are logged through the door: vault 30fe436e, door lines e0e53624.
+
+RULINGS: none given in this build. PROVISIONAL R-CL1083-1 (self-resolved, routed to amos-assistant): four-step note `research/R-CL1083-1-kept-kind-reading.md`, READY. Recommendation O8. Break-test: that note's section 8 and the gate record `artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json`. Hussain may strike the clear route alone and keep the structure, which only widens what waits for him.
+
+LEFTOVERS:
+- F272's own claim at build start was an ordinary claim; under this reading F272 is kept by words alone (CL-1043, CL-1083), so a later provisional claim of it needs another session's clear. `LIMIT — disclosed, the claim predates the build`
+- Struck text is still read by the word reading. `LIMIT — measured to move nothing today, not built`
+
+FILES. `adaptive_apex/governance/provisional_build.py`, `tools/fold_claim.py`, `tests/test_cl1083_kept_kind_reading.py` (new), `research/R-CL1083-1-kept-kind-reading.md` (new) and its `.refetch.json` and `.verify.json` (new), `research/data/R-CL1083-1/` (new), `scripts/mc_r_cl1083_1_kept_kind_clear.py` (new), `scripts/mc_r_cl1083_1_rep.py` (new), `artifacts/mc_r_cl1083_1/run_2026-12-10.json` and `rep_run_2026-12-10.json` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines), `MILESTONE_LEDGER.md` (this addendum).
+
+Tests: tests/test_cl1083_kept_kind_reading.py 22 collected, 22 passed (20 fail on 200345c1's code). Focused: 1154 collected, 1151 passed, 3 failed, none this build's (CL-1394, CL-1395, and one git object write refused in the pytest tmp, ENV). Live lane: 4 collected, 4 passed.
