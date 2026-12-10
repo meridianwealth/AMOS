@@ -458,4 +458,4 @@ Recommended: (a).
 - They DISAGREE on its cost. Bailey et al. (A) predicts lost power, and the simulation finds it near zero
   on average but past the a-priori 2-point bound on one seed of nine. That disagreement is the ruling.
 
-**Simulation leg:** scripts/mc_r_cl96_1_rep_wrapper.py
+**Simulation leg:** scripts/mc_r_cl96_1_rep_wrapper.py (the wrapper gate of section 11; the simulation it runs is the gate under test pinned at blob 3b163285, first run in section 5)

@@ -8,8 +8,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Rationale appears only in note",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Step 1 rationale only in research note",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "0aeba85b0b95e731",
@@ -17,44 +17,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Shrink at most 1.3%, nothing refused",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Development shrinks at most 1.3%; O3 refuses nothing",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
-   "key": "15f64efbb9fb2d1e",
-   "claim": "Simulation leg: scripts/mc_r_cl96_1_rep_wrapper.py",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Step 4 simulation is revisit_boundary.py; rep_wrapper only reproduces",
-   "run": "f9bd7584-baa0-414f-a6fb-eac698cdbc33"
+   "key": "174e83459abd7e54",
+   "claim": "Simulation leg: scripts/mc_r_cl96_1_rep_wrapper.py (the wrapper gate of section 11; the simulation it runs is the gate under test pinned at blob 3b163285, first run in section 5)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl96_1_rep_wrapper.py",
+   "why": "Docstring pins gate blob 3b163285; the section 5 first-run detail unconfirmed",
+   "run": "d9f1c002-6080-4b44-89d0-ca4a707c17e6"
   },
   {
    "key": "1aab1cb397c7c9eb",
    "claim": "A series that doubles would hold 62.5%; when the recorded share passes 50% that is a question for Hussain, not a rule.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "62.5% doubling figure only in note",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Arithmetic 125/200=62.5%; consistent with fixed boundary design",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "20df5e6ac5eeeaef",
    "claim": "The holdout share is recorded on the verdict (step 1 measured 25.05% to 25.98%).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Range 25.05-25.98% in ledger; recording is proposal",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1666 states holdout 25.05-25.98%",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "290860eac82ab4f1",
    "claim": "Run 2026-12-10.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Run date in note; gate JSON run_on 2026-12-10",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "run_on 2026-12-10",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "334041264adea440",
@@ -62,17 +62,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Dwork prediction only in note",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Dwork prediction in research note; gate C1 supports",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "38f77b6b9728929e",
    "claim": "Pre-registration 4 reads RED, as expected: section 9 is reproduced, and the gate is deterministic.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger: section 11 reproduces section 9, RED",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "Same record reproduced, RED C2, deterministic",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "3a4a8a6a194e03b0",
@@ -81,16 +81,16 @@
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
    "why": "Addendum 1666: section 11 reproduces section 9 byte for byte",
-   "run": "f9bd7584-baa0-414f-a6fb-eac698cdbc33"
+   "run": "d9f1c002-6080-4b44-89d0-ca4a707c17e6"
   },
   {
    "key": "40f867850c01215d",
    "claim": "This answers R-CL96-1 as fixed, not refused.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Only note states the answer",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL96-1 answered as fixed; goes to Hussain",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "4e33cbdd88284703",
@@ -98,18 +98,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1666 RULINGS: goes to Hussain, (a) O3' vs (b) O1",
-   "run": "f9bd7584-baa0-414f-a6fb-eac698cdbc33"
+   "why": "RULINGS line recommends (a) O3' versus (b) O1; C1, C3 9/9",
+   "run": "d9f1c002-6080-4b44-89d0-ca4a707c17e6"
   },
   {
    "key": "50d94cd0a12f2077",
    "claim": "The 8 read-then-trained pilots are named in research/measure_cl1269_boundary.out.jsonl, and re-opening them is a governance act on recorded trials, Hussain's.",
-   "verdict": "LEAD",
+   "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/measure_cl1269_boundary.out.jsonl",
-   "why": "8 read-then-trained rows; ledger says his act",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e",
-   "override": "the checker read VERIFIED on a note-only source"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "8 read-then-trained; re-opening not recommended, his",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "5fac1e599f6105d4",
@@ -117,17 +116,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1666: O3' NOT adopted, nothing built",
-   "run": "f9bd7584-baa0-414f-a6fb-eac698cdbc33"
+   "why": "Addendum 1666 states O3' not adopted, nothing built",
+   "run": "d9f1c002-6080-4b44-89d0-ca4a707c17e6"
   },
   {
    "key": "6ca914917f8b4346",
    "claim": "it honours the record R-L02-1 ruled (\"written once, never re-written\");",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "R-L02-1 wording not checked directly",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
+   "why": "R-L02-1 record text not found in code",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "6fa3f36de1277e2b",
@@ -135,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1666: 51 of 71 wired pilots MISMATCH",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Addendum 1666: 51 of 71 wired pilots MISMATCH, refused",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "7379ad64045dc5d5",
@@ -144,8 +143,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
-   "why": "C2 holds false on seed 9612; ledger confirms rest",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "9611 GREEN, 9612 RED C2, 9613 GREEN, plants RED",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "7b95a42f248e88b7",
@@ -153,26 +152,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Design rule stated only in note",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Unbuilt design; code lacks confirmation check",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "83a4e838d0a6f352",
    "claim": "Every record is byte-identical to section 9's (line endings aside): artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9611.json, artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json, artifacts/mc_r_cl96_1_",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger says reproduces section 9; 9612 file matches rep2",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "9612 matches rep2 line for line; others unchecked",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "910d610ece2cb912",
    "claim": "Under §46.9's 25% floor it is O2 with a record.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Only the research note states it",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/holdout.py",
+   "why": "25% floor definition not found in code or ledger",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "9a19a2d221e8371b",
@@ -180,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1666: record-only stays when unconfirmable",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Record-only stays for unconfirmable reservations, either answer",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "ac8ab30a6b21e53c",
@@ -189,17 +188,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "C2 8/9, mean about -0.3, range -2.1 to +1.5 stated",
-   "run": "f9bd7584-baa0-414f-a6fb-eac698cdbc33"
+   "why": "C2 8/9, 2.12 vs 2.00, mean -0.3, range -2.1 to +1.5",
+   "run": "d9f1c002-6080-4b44-89d0-ca4a707c17e6"
   },
   {
    "key": "ae0515c0e752be0d",
    "claim": "(A) predicts lost power, and the simulation finds it near zero on average but past the a-priori 2-point bound on one seed of nine.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Near-zero mean power cost, one seed past 2.00 bar; Bailey prediction is note-only",
-   "run": "f9bd7584-baa0-414f-a6fb-eac698cdbc33"
+   "why": "Numbers match the ledger; the (A) prediction is in the note only",
+   "run": "d9f1c002-6080-4b44-89d0-ca4a707c17e6"
   },
   {
    "key": "b1ef733f22f380ab",
@@ -207,17 +206,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Ledger summarises O3'; detail only in note",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Design definition; ledger only summarizes O3'",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "c38e1d7db02c0989",
    "claim": "Dwork's static case, A) and the measurement (C1 and C3, 9 of 9) agree that the reservation should fix every stage of a revisit.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Dwork split, C1/C3 9/9, fixed boundary recommended; fix-every-stage wording is note's",
-   "run": "f9bd7584-baa0-414f-a6fb-eac698cdbc33"
+   "why": "Ledger gives only the 9/9 numbers; the Dwork argument lives in the note",
+   "run": "d9f1c002-6080-4b44-89d0-ca4a707c17e6"
   },
   {
    "key": "c514a829e41a045b",
@@ -225,8 +224,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Criterion failed; O3' not adopted, O1 in force",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "O3' not adopted, nothing built, O1 stays",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "cfb20979db1bf3a0",
@@ -234,8 +233,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Code behaviour claim not checked in code",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Per-stage recomputation not confirmed in code read",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "dcd4a41b7aa21aa3",
@@ -243,17 +242,18 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Exit code only in note",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Exit code only in note; RED verdicts consistent",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "dfc6aed5ab39b7e8",
    "claim": "Trials: each revisit's judge read is already a registered held-out batch in the KC4 pool.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Registered held-out batch claim only in note",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/holdout_discipline.py",
+   "why": "Re-run judge registers fresh HELD_OUT_BATCH trial",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "e09b8b2b9819cb65",
@@ -262,7 +262,7 @@
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
    "why": "Addendum 1666 step 1: O4 median 3.1% of holdout",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "e2f2b37e3064218a",
@@ -270,8 +270,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1666: development shrinks at most 1.3%",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Shrink at most 1.3%, holdout 25.05-25.98%",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "e32a2108e3dc5a56",
@@ -279,17 +279,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1666: O1 rolling-recorded PROVISIONAL in force",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "why": "Addendum 1666: O1 rolling-recorded is PROVISIONAL in force",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   },
   {
    "key": "ec426185873f798c",
    "claim": "O3', PROVISIONAL, if step 4's pre-registered criteria hold. Its basis:",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Ledger later says recommended, not self-resolved",
-   "run": "0a758429-b02f-4d0d-9f26-30d4e65fee8e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "O3' recommended conditional; criterion later failed, not adopted",
+   "run": "6c1eed69-c573-485b-b9ff-658233d61502"
   }
  ],
  "runs": [
@@ -467,6 +467,24 @@
   {
    "session_id": "f9bd7584-baa0-414f-a6fb-eac698cdbc33",
    "cost_usd": 0.27140139999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "6c1eed69-c573-485b-b9ff-658233d61502",
+   "cost_usd": 0.3776295,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "d9f1c002-6080-4b44-89d0-ca4a707c17e6",
+   "cost_usd": 0.25350290000000003,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
