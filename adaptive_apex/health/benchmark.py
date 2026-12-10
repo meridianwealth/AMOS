@@ -3755,6 +3755,9 @@ FAULT_CLASS: Dict[str, str] = {
     # shadow exit reads a same-day answer only from the next run day, against
     # its docstring (CL-1298 gate arm X)
     "CL-1389": "K05",
+    # CL-NNNN: focused set reaches the decline tripwire only under --scanners
+    # (default off)
+    "CL-1390": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
