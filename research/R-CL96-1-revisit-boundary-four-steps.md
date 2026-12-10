@@ -377,3 +377,45 @@ Both are counted from the world grid before any visit is scored.
 
 **Seeds:** 9611, 9612 and 9613, fixed here before any of them is run. The plants run on 9611. GREEN = C1, C2
 and C3 on all three seeds. The records go to `artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/`.
+
+## 9. Step 4 — results against pre-registration 3 (cb22f386; gate at blob 3b163285)
+
+Run 2026-12-10, 20 worlds a seed. Records: `artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/gate_seed9611.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/gate_seed9612.json`,
+`artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/gate_seed9613.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/plant_P1.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/plant_P2.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/plant_P3.json`. Each carries the o4e
+block, read before scoring.
+
+| | 9611 | 9612 | 9613 |
+|---|---|---|---|
+| FP: O1 / O3' / O2 | 0.1511 / 0.1344 / 0.0524 | 0.1485 / 0.1340 / 0.0524 | 0.1467 / 0.1250 / 0.0483 |
+| **C1** O3' ≤ O1 + 0.01 | pass | pass | pass |
+| POW: O1 / O3' / O2 | 0.5887 / 0.5837 / 0.3463 | 0.6025 / 0.5813 / 0.3225 | 0.5800 / 0.5775 / 0.3113 |
+| **C2** O3' ≥ O1 − 0.02 | pass (−0.5 pt) | **FAIL (−2.12 pt; the bar is −2.00)** | pass (−0.25 pt) |
+| **C3** trained on a read bar: O3' fixed / O1 | 0 / 40,000 | 0 / 40,000 | 0 / 40,000 |
+| O3' UNLOCATED | 4,300 | 4,105 | 3,910 |
+| **Verdict** | GREEN | **RED** | GREEN |
+
+**Plants, seed 9611:** P1 RED (C3 40,000), P2 RED (C3 4,300, the trimmed visits), P3 RED (C3 40,000).
+
+**Pre-registration 3 reads RED: C2 fails on seed 9612 by 0.12 points.** No criterion is changed after
+seeing it.
+
+**Across all nine scored seeds (sections 5, 7 and 9), reported, not a criterion:**
+- C1 holds on 9 of 9: O3' FP is lower than O1's by 1.2 to 2.2 points.
+- C3 holds on 9 of 9.
+- C2 holds on 8 of 9. The power difference O3' − O1 is −1.0, −1.6, 0.0, +1.25, +1.5, +0.12, −0.5, −2.12
+  and −0.25 points: a mean of about −0.3, a range of −2.1 to +1.5, and its sign varies with the seed.
+- So the fixed boundary's power cost is near zero on average, but not bounded within 2 points on every
+  seed. Bailey et al.'s concern (the newest bars kept out of development) is real at the margin.
+
+**What this means for the recommendation (R3: where the verdict does not move, that is the finding).**
+O3' passes the two criteria it exists for (C1 false passes and C3 no training on read bars) everywhere.
+It fails the cost bound once, marginally. Under this note's own rule (section 3, *"If a criterion fails,
+O3' is not adopted, the PROVISIONAL stays O1"*), and as with R-CL1099-1's O3' (results 07d0c65d), **O3' is
+NOT adopted by these four steps and nothing is built.** The trade is put to Hussain as R-CL96-1:
+- (a) O3', fixed and confirmed: about 1.5 points fewer cumulative false passes, and no training on read
+  bars, against a power change of about −0.3 points on average and down to −2.1 on a bad seed;
+- (b) O1, rolling and recorded (in force).
+
+The recommendation is still (a), with the cost stated. Whether a −2.1-point power tail is acceptable is a
+tolerance chosen a priori in section 4 that the data has now touched. Re-setting it is his, not this
+note's.
