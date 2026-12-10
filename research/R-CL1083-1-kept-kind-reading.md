@@ -1,6 +1,6 @@
 # R-CL1083-1 — CL-1083: how should the claim route tell a row ABOUT a kept kind from a row that only NAMES one? (F272, session A15, 2026-12-10)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Self-resolved reading R-CL1083-1, PROVISIONAL, built under Hussain's direction
 of 2026-11-20 (ledger note 0766b79b) and sent to amos-assistant with its break-test. The kept kinds
@@ -113,3 +113,31 @@ Each option broken alone:
 **Finding of step 1:** no word or cell reading tried separates ABOUT from MENTION on this register without
 missing a kept cluster (G-A and G-B are real but not the gap); the gap is G-C, and only a reading can close
 it. G-D (compound tags, locus) is a recall hole every option can close at no miss cost.
+
+## 7. Step 2: sources, fetched and quoted
+
+Fetched 2026-12-10 by a research leg in this session. Grades by addendum 411's scale. Most publishers'
+full texts were refused to the fetch tool (NCBI, ScienceDirect, ACM) or came back as unreadable PDF: those
+sources were read at ABSTRACT depth only, and every one of them is marked **NOT USED** below. They are listed
+because they are the literature the question belongs to, and because three of them argue the other way. The
+estate's own store was read first: research/R-CL394-ruled-negation.md, research/R-CL1007-1-negated-provisional-cue.md
+and research/R-CL196-ledger-raises.md cite NegEx and ConText at abstract depth; nothing in the store covers
+keyword gates, e-discovery or code ownership.
+
+| Grade | # | Source (for B: what the publisher sells) | Depth | Verbatim | Bears on |
+|---|---|---|---|---|---|
+| A | S1 | Shu, Xia, Williams & Menzies, "Better Security Bug Report Classification via Hyperparameter Optimization", 2019, https://ar5iv.labs.arxiv.org/html/1905.06872 (acceptance at ASE 2019 not confirmed; graded A as a peer-reviewed line of work, the FARSEC figures it reports are SECOND-HAND from Peters et al., TSE 2017, not fetched) | full text | "The purpose of filtering in FARSEC is to remove not-security bug reports with security related keywords." and "with data pre-processing optimization, there is no added benefit to FARCEC's irrelevancy pruning." FARSEC median recalls "15,33,23,17,38%" against "77,66,67,44,62%" tuned. | **Argues the other way.** The closest analogue: issue text where category words appear without the issue being about the category. Pruning those mentions by keyword went with LOW recall, and the gain came from a learned reading, not from a narrower keyword list. Against O2, O3, O6. |
+| A | S2 | Blair & Maron, "An evaluation of retrieval effectiveness for a full-text document-retrieval system", CACM 28(3), 1985, https://api.openalex.org/works/doi:10.1145/3166.3197 | abstract only, **NOT USED** | the system was found "to be retrieving less than 20 percent of documents relevant to a particular search" | Argues the other way: keyword recall starts low, so narrowing starts from a low base. Not relied on. |
+| A | S3 | Chapman et al., NegEx, J Biomed Inform 34(5), 2001, Europe PMC abstract | abstract only, **NOT USED** | "NegEx had a specificity of 94.5% (versus 85.3% for the baseline)"; "sensitivity of 77.8% (versus 88.3% for the baseline)" | Argues the other way on mention-stripping: a surface filter that removes "not about" spans also removes true ones (sensitivity fell). Not relied on. |
+| A | S4 | Harkema et al., ConText, J Biomed Inform 42(5), 2009, Europe PMC abstract | abstract only, **NOT USED** | deciding the status "requires knowledge above and beyond the surface clues picked up by ConText" | Surface cues do not settle about-versus-mention. Not relied on. |
+| A | S5 | Tong, Feng & Li, "Neyman-Pearson classification algorithms and NP receiver operating characteristics", Sci Adv 4(2), 2018, https://arxiv.org/abs/1608.03109 | abstract only, **NOT USED** | practitioners "face great needs to control type I errors" "so that it remains below a desired threshold" | The operating point: bound the costly error first, then cut the other. Not relied on. |
+| A | S6 | Grossman & Cormack, Richmond JOLT 17(3), 2011 | abstract only, **NOT USED** | technology-assisted processes "can also yield results superior to those of exhaustive manual review, as measured by recall and precision" | A human reading is not a perfect reference either (bears on the truth leg and on O8's clearer). Not relied on. |
+| A | S7 | Bird et al., "Don't Touch My Code", FSE 2011, Microsoft Research page | abstract only, **NOT USED** | ownership measures "have a relationship with both pre-release faults and post-release failures" | Structural (where the code lives) signal for change risk. Not relied on. |
+| A | S8 | Greiler, Herzig & Czerwonka, ownership replication, MSR 2015, Microsoft Research page | abstract only, **NOT USED** | "The results confirm the original findings by Bird et al. [1] that code ownership correlates with code quality." | The same; replicated, not universally. Not relied on. |
+
+**What step 2 settles, from the one source read in full (S1):** removing keyword hits that are "not about"
+the category, by a keyword rule, did not buy precision without recall loss in the closest published
+analogue; the improvement came from a reading of the text, not a narrower list. That agrees with step 1
+(O2, O3, O6 each miss kept clusters) and points at O8's shape: keep the wide list, add structure, and let a
+READING, not a rule, clear a word-only hit. No source measures a keyword gate on governance change requests
+(the leg searched for it and found none): that is E, and step 4's gate is that experiment on our register.
