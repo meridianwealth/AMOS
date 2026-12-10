@@ -64,6 +64,11 @@ def tests_reaching(root: str, module_rel: str) -> list:
     selector the close reads, plus the import-line scan it grew from. A test that
     reaches the module through a second import used to read as untested."""
     out = set(tests_importing(root, module_rel))
+    # F200 / CL-1396: sys.path is put back exactly as found. The insert below
+    # was never taken out, so an in-process caller (a test under xdist) kept
+    # `root` first for the rest of its life, and a child spawned with that
+    # sys.path resolved `adaptive_apex` from whatever tree `root` was.
+    saved = list(sys.path)
     try:
         from pathlib import Path
         sys.path.insert(0, root)
@@ -71,6 +76,8 @@ def tests_reaching(root: str, module_rel: str) -> list:
         out |= set(TS.select(["adaptive_apex/" + module_rel], Path(root))["tests"])
     except Exception as exc:                            # noqa: BLE001
         print(f"closure not read ({type(exc).__name__}: {exc}); the import-line scan stands", flush=True)
+    finally:
+        sys.path[:] = saved
     return sorted(out)
 
 

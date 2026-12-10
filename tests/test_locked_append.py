@@ -7,8 +7,8 @@ newline in it is refused. The bare shared append's loss is measured by
 from __future__ import annotations
 
 import json
-import multiprocessing as mp
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -20,18 +20,31 @@ sys.path.insert(0, str(REPO))
 from adaptive_apex.governance import locked_append as la  # noqa: E402
 
 
-def _worker(path, who, n):
-    sys.path.insert(0, str(REPO))
-    from adaptive_apex.governance.locked_append import append_line
-    for i in range(n):
-        append_line(path, json.dumps({"who": who, "i": i, "pad": "x" * 500}))
+# F200 / CL-1396: each worker is its OWN interpreter (-I), handed the repo as
+# argv. A multiprocessing child inherited the parent's sys.path and re-imported
+# this module, so a foreign `adaptive_apex` first on a worker's sys.path killed
+# it before the lock was reached.
+_WORKER = (
+    "import json, sys\n"
+    "repo, path, who, n = sys.argv[1:5]\n"
+    "sys.path.insert(0, repo)\n"
+    "from adaptive_apex.governance.locked_append import append_line\n"
+    "for i in range(int(n)):\n"
+    "    append_line(path, json.dumps({'who': int(who), 'i': i, 'pad': 'x' * 500}))\n"
+)
+
+
+def _run_workers(path, k, n, timeout=120):
+    ws = [subprocess.Popen([sys.executable, "-I", "-c", _WORKER, str(REPO), path, str(w), str(n)],
+                           cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+          for w in range(k)]
+    return [(w.wait(timeout), w.stderr.read().decode("utf-8", "replace")) for w in ws]
 
 
 def test_four_processes_through_the_lock_lose_and_tear_nothing(tmp_path):
     p = str(tmp_path / "shared.jsonl")
-    ws = [mp.Process(target=_worker, args=(p, k, 150)) for k in range(4)]
-    [w.start() for w in ws]
-    [w.join() for w in ws]
+    done = _run_workers(p, 4, 150)
+    assert [rc for rc, _ in done] == [0] * 4, [err[-400:] for _, err in done]
     rows = [json.loads(l) for l in open(p, encoding="utf-8")]
     assert len(rows) == 600
     assert {(r["who"], r["i"]) for r in rows} == {(k, i) for k in range(4) for i in range(150)}

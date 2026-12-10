@@ -10,7 +10,6 @@ held lock times out with nothing written."""
 from __future__ import annotations
 
 import json
-import multiprocessing as mp
 import os
 import pathlib
 import subprocess
@@ -107,11 +106,18 @@ def test_no_module_rebinds_stdout_at_import():
 
 # ------------------------------------------------------------- the mechanism
 
-def _writer(path, who, n, pad, how):
-    sys.path.insert(0, str(REPO))
+# F200 / CL-1396: each writer is its OWN interpreter (-I), handed the repo as
+# argv and putting it first itself. A multiprocessing child was spawned with the
+# parent's sys.path and re-imported this module to unpickle its target, so a
+# foreign `adaptive_apex` another test left first on a worker's sys.path killed
+# every writer before the lock was reached: the test measured the harness.
+_WRITER = textwrap.dedent('''
+    import json, sys
+    repo, path, who, n, pad, how = sys.argv[1:7]
+    sys.path.insert(0, repo)
     from adaptive_apex.governance.locked_append import append_line, open_append
-    for i in range(n):
-        row = json.dumps({"who": who, "i": i, "pad": "x" * pad})
+    for i in range(int(n)):
+        row = json.dumps({"who": int(who), "i": i, "pad": "x" * int(pad)})
         if how == "line":
             append_line(path, row)
         else:
@@ -119,17 +125,25 @@ def _writer(path, who, n, pad, how):
             with open_append(path, "a", encoding="utf-8") as fh:
                 half = len(row) // 2
                 fh.write(row[:half]); fh.flush()
-                fh.write(row[half:] + "\n")
+                fh.write(row[half:] + "\\n")
+''')
+
+
+def _run_writers(path, hows, n, pad, timeout=120):
+    """Start every writer before waiting on any, so they contend; returns each one's
+    (returncode, stderr)."""
+    ws = [subprocess.Popen([sys.executable, "-I", "-c", _WRITER, str(REPO), path, str(k), str(n), str(pad), how],
+                           cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+          for k, how in enumerate(hows)]
+    return [(w.wait(timeout), w.stderr.read().decode("utf-8", "replace")) for w in ws]
 
 
 def test_open_append_and_append_line_serialise_across_processes(tmp_path):
     p = str(tmp_path / "shared.jsonl")
     n, pad = 150, 600
     hows = ["handle", "handle", "line", "line"]
-    ws = [mp.Process(target=_writer, args=(p, k, n, pad, how)) for k, how in enumerate(hows)]
-    [w.start() for w in ws]
-    [w.join(120) for w in ws]
-    assert all(w.exitcode == 0 for w in ws)
+    done = _run_writers(p, hows, n, pad)
+    assert [rc for rc, _ in done] == [0] * len(hows), [err[-400:] for _, err in done]
     rows, bad = [], 0
     for line in pathlib.Path(p).read_bytes().splitlines():
         try:
