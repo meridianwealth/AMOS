@@ -121243,3 +121243,41 @@ OPEN with Hussain, each with the trigger that brings it back:
 - RP-COORD-1's re-baseline, re-score or retirement: open.
 - The depth report's 35 new rulings: open, none through the four steps; their research is Hussain's call to start.
 - The account-number exposure check: skipped, no trigger.
+
+## Addendum 1655 — F11 / CL-1370, CL-04: ONE regime predictor built (estimator + decay monitor + forecaster behind one call), cross_asset_loop re-pointed byte-identical; R-CL04's four steps re-run on Hussain's word and READY — fragility-keyed sizing INCONCLUSIVE, A stands PROVISIONALLY (session A1, 2026-12-10)
+
+**Context.** Handed by amos-assistant from Hussain's word of 2026-12-10 (addendum 1654 item 15). Verbatim: *"but then we're checking something wrong as ive created a regime decay monitor along with the estimator"*, and *"yes and can we make sure by the end of it we have on module where those two components are folded in as thats what makes it the regime predictor"*. Rows CL-04 and CL-1370, cluster F11-REGIME-MODULES-UNREACHED, worktree wt-A1. The paper book since 2026-11-16 is HELD by his ruling of the same day and was not read. Every figure below comes from the regime stores or from vendor-history replays.
+
+**THE GAP (R3).** CL-1370: the estimator (`regime_estimator.filtered_labels`), the decay monitor (`regime_exit`) and the forecasters (`regime_forecast`) were composed by hand in one script only, `scripts/cross_asset_loop.py` `fragility_fields`. No consumer could ask one module for the regime, its fragility and what comes next. CL-04: the decay monitor reaches no decision consumer.
+
+**BUILT (e2784939).** `adaptive_apex/runtime/regime_forecast.py` gains `RegimePredictor`, appended at the seam `RegimeForecaster` already was. `predict()` returns:
+- the causal state, from `FilteredLabelDetector` (single-asset, causal), `CrossAssetDetector`, or a state the caller holds;
+- the fragility, as the R-EST-16-haircut value toward the state's own fitted base rate, with the raw value beside it and the one that acted named;
+- the forward distribution, from any of the module's forecasters;
+- every component's model version, and every missing component named with its reason. A missing monitor is never read as "no exit".
+
+It sizes nothing and states no threshold (`ExitAssessment.is_fragile` still refuses). `scripts/cross_asset_loop.py` now reaches the monitor and the candidate forecaster through it. Replayed over all 1,348 recorded PANEL-I2 / CROSS-2 calls on the live store, the loop's fields before and after the re-point are **byte-identical, 1,348 of 1,348**. The decay monitor now has a consumer, the predictor; the predictor has no sizing consumer, by ruling.
+
+**THE FOUR STEPS** (`research/R-CL04-regime-sizing-multipliers.md` sections 15-23; `tools/ask_readiness.py` reads **READY**: prereg b5197761, results c9e853f8):
+- **Step 1 (a7b09d81).** The monitor's recorded forecasts scored forward since 2026-10-07: AUC 0.679 on 25 calls (95 % interval 0.39-0.95); the candidate forecaster's Brier skill is +2.5 % against climatology. The monitor answered at BASE_RATE on all three dislocation days. In the cross-asset world every option loses to its matched constant and improves when its signal is made later, and every scheme sized 2026-11-20, 11-23 and 11-25 at 1.0. In the single-asset world the tiers pass section 6's clauses on a SEEN window. Found on the way: the committed CL-04 gate, re-run on today's store, reads CL-973's back-label rows (hindsight); see LEFTOVERS.
+- **Step 2 (bc39f5a9).** Read in full and graded: Cederburg et al. 2020 JFE (A, against), Moreira & Muir 2017 JF (A), DeMiguel et al. 2024 JF (A), and four E sources. No source tests sizing on a regime-exit probability.
+- **Step 3 (bb32bd7f).** Recommendation: A stands provisionally; build the predictor now; no threshold.
+- **Step 4.** Pre-registration a1de7a71, gate c2aa889c committed alone, ONE scored run f983b438 (record `artifacts/mc_cl1370_predictor_sizing/run_20261210.json`). **INCONCLUSIVE** by the pre-registered rule: the GREEN plant failed, because hindsight tiers beat only 72 % of placebos in the untouched universe.
+  - D-S (tiers released by the monitor's within-state fragility rank) is the ONLY scheme to pass all four clauses in both deciding worlds under both seeds.
+  - The monitor-adds-value clause fails: D-S trails the tiers alone by 0.219 Calmar on the held book.
+  - Since 2023-07-31, no scheme beats its matched constant.
+  - The RED plant held.
+- Two replications (c6379cd5 → 24286adb → cef35cc5, then b5197761 → e46f3eea → c9e853f8) reproduce the record with **0 differing fields**. They were run only to repair F2. The cause was my own: twice I put a bold label beginning "Deciding inputs" on a prose line. The third pre-registration's parse was checked with `prereg_feasibility.declared_inputs` before it was committed. The step skipped, both times: reading the pre-registration's parse before committing it; I read it only after the results.
+
+**PROOF.**
+- `tests/test_cl1370_regime_predictor.py`: 9 tests, all 9 RED on 346439ae (exported with `git archive`, never checked out) and 9 of 9 passing with the build.
+- Focused set (the 13 test files importing `regime_forecast` or `cross_asset_loop`): 200 collected, 200 passed. Before the build, the 12 existing files: 191 collected; after: 191 passed.
+- `fix_loop.py diagnose` and `contract` were REFUSED: *"CL-1370 is not a live row in the queue (state absent); only the checker opens rows"*. Progress is recorded on H-F11 instead. The drill note `research/R-CL1370-regime-predictor.md` reads no gaps on `fix_judgement.drill_note_gaps`.
+
+LEFTOVERS:
+- `scripts/mc_cl04_regime_sizing.py` `regime_labels` reads CL-973 back-label rows and retired panel definitions as calls. Re-run today it inverts section 10's fragility reading. To be logged through the door as a fault.
+- The predictor's D-S and B-S are not yet in `adaptive_apex/testing/regime_sizing_shadow.py`'s shadow record. That is the forward test this result asks for, and it is not built here.
+
+FILES. `adaptive_apex/runtime/regime_forecast.py`, `scripts/cross_asset_loop.py`, `tests/test_cl1370_regime_predictor.py`, `research/R-CL1370-regime-predictor.md`, `research/R-CL04-regime-sizing-multipliers.md` (sections 15-23), `research/R-CL04-step1-break.py`, `scripts/mc_cl1370_predictor_sizing.py`, `scripts/mc_cl1370_replication.py`, `scripts/mc_cl1370_replication2.py`, and the records under `artifacts/mc_cl1370_predictor_sizing/`, `artifacts/mc_cl1370_replication/` and `artifacts/mc_cl1370_replication2/`, all dated 2026-12-10.
+
+RULINGS: none given in this build. PROVISIONAL R-CL04-1 (re-ask, its trigger fired 2026-12-02), self-resolved and sent to Hussain via amos-assistant with its break-test (section 23): A stands, at constant size 1.0 / 1.0 / 1.0; the regime predictor's D-S and B-S go to the shadow record; nothing is wired to sizing until he rules.
