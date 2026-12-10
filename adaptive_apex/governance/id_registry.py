@@ -3511,6 +3511,10 @@ CL_DISPOSITION: dict = {
     # listing status from the cached venue listings and records departures (departures.write_snapshot, wired in
     # run_prospecting). Build d69aa54f
     "1367": FOLDED_DONE,
+    # F313 / CL-1366 (session A7, 2026-12-10, ledger addendum 1682; vault 96a880f0): the point-in-time companion
+    # runs a station's own averaged position, reads window bounds by date, and records an intraday cell unmeasured,
+    # PROVISIONAL R-CL1366-1 (READY four-step note). Build f13feac8
+    "1366": FOLDED_DONE,
 }
 
 

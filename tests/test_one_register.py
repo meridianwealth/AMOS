@@ -3045,6 +3045,7 @@ FOLDED_CL_IDS = frozenset({
     "1184",  # FOLDED_DONE - pre-control creation passes closed at p = 1 and held at T1, PROVISIONAL R-CL1184-1 (F176, 47cefec8, addendum 1673)
     "1270",  # FOLDED_STRUCK - WITHDRAWN by the R10 judge, no build owed (F176, addendum 1673)
     "1367",  # FOLDED_DONE - the universe writer derives listing status and records departures (F314, d69aa54f, addendum 1680)
+    "1366",  # FOLDED_DONE - the PIT companion runs a station's averaged position, dates compared by date, intraday unmeasured, PROVISIONAL R-CL1366-1 (F313, f13feac8, addendum 1682)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
