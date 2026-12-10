@@ -269,7 +269,7 @@ to I4, the plants and the verdicts stand.
 this correction is committed ALONE, the corrected gate is committed ALONE after it, and run 2 is a new run of
 that gate. The build was not touched between run 1 and run 2.
 
-## 5. Step 4 — results of record, run 2, against the pre-registration of section 4 as corrected in 4.1 (gate 3e940e57)
+## 5. Step 4 — results of record, run 2, against the pre-registration of section 4 (c2e31677) as corrected in 4.1 (df1bd08e), gate 3e940e57
 
 **Simulation leg:** scripts/mc_cl1183_book_es.py
 
