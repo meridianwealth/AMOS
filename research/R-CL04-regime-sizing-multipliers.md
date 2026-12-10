@@ -995,3 +995,26 @@ times before any return is read, with a minimum of 250 (R-EST-5's floor).
 Deciding inputs: U_window_bars, S_window_bars
 
 **Decision rule.** Section 18's, unchanged, and the run must reproduce section 19's record exactly.
+
+## 23. Step 4 — results of the second replication, against the pre-registration at b5197761 (session A1, 2026-12-10)
+
+ONE run of `scripts/mc_cl1370_replication2.py`, committed alone in e46f3eea after the pre-registration
+b5197761. It ran the gate under test, `scripts/mc_cl1370_predictor_sizing.py` at blob 42d14341,
+unchanged. Record: `artifacts/mc_cl1370_replication2/run_20261210.json`. The feasibility block was read
+before scoring: U_window_bars 1,744, S_window_bars 1,914, each against a minimum of 250.
+
+**Reproduced exactly: 0 differing fields** against section 19's record. **Outcome: INCONCLUSIVE**: the
+GREEN plant failed (hindsight tiers beat 72 % of placebos in U). Section 19's figures and reading stand.
+**The recommendation, PROVISIONAL, goes to Hussain via amos-assistant:** A stands (constant size); the
+regime predictor carries D-S and B-S into the shadow record; nothing is wired to sizing until he rules
+on R-CL04-1's re-ask.
+
+**Break-test of the recommendation:**
+- Reused holdout: U was untouched before this run; the held book's window was seen in section 15, and
+  that is said.
+- Hindsight labels: causal labels only; the hindsight labels appear only as the GREEN plant.
+- Small N: two crash windows in seven years. That is why the run is INCONCLUSIVE rather than a pass.
+- Uncounted trials: all are counted in section 19.
+- Cost: registry side cost on every exposure change; turnover is reported.
+- A settled ruling re-opened: none, since A stands.
+- A module duplicated: none; the predictor sits at the existing seam.
