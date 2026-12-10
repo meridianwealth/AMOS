@@ -7,7 +7,7 @@ names. By that file's own rule, ruled in ledger addendum 1000 (*"changing a
 criterion after a record exists is a phase re-ruling, Hussain's"*), this is
 his; it is self-resolved PROVISIONALLY here and sent to amos-assistant.
 
-**Four-step: step 1 of 4**
+**Four-step: step 3 of 4**
 
 ## 0. The claim, routed (R4)
 
@@ -118,3 +118,37 @@ specification is silent and that new values come through a declared
 extension; the pre-registration's dated section is that extension. S3 moves
 the failure from run time to build time, which is M1. Decided on S1, shaped
 by S3; S2 and S4 recorded and not leaned on for a counted field.
+
+## Step 3 — refined options and the recommendation
+
+**Recommendation: option (C), EXCLUDED, for all five unnamed cell kinds,
+written as the pre-registration's FIFTH dated section; mechanism M1 + M3;
+M2 rejected.**
+
+- **Why C.** Each of the five is written where the screen did not look
+  (F198's no-round-trip and the trips-a-year cap before the toll gate; the
+  screen's two refusals before a look), or, for `frozen: judge skipped`, where
+  the freeze board stopped the judge and the cell is asked again once the
+  freeze clears. Exclusion is the pre-registration's own stated rule for a
+  non-look (*"Excluding them from the denominator is conservative: they can
+  never manufacture presence"*), it is addendum 1000's reading of the holdout
+  refusals, and on today's store it loses no record and lowers no count
+  (Step 1). A and B each put an answer the screen never gave into 61 records.
+- **Refinement from Step 1.** `frozen: judge skipped` is the one kind written
+  AFTER the screen said yes, so C can lose a hit there while a freeze lasts.
+  It is kept in C rather than A because a hit counted at the freeze would be
+  counted again when the cell is judged after it; the gate (Step 4) bounds
+  the loss by the freeze rate. 0 such rows on the store today.
+- **Why M1 + M3, not M2.** S1 (RFC 9413 §4.2) and addendum 1000 both reject
+  silent tolerance of an unnamed value; S3 moves the failure to the build
+  that adds the kind. M1 makes the next new kind fail its own build's tests;
+  M3 makes any kind M1 cannot read (an outcome built at run time) RED on the
+  nightly the same day instead of a field nobody reads. Neither changes a
+  criterion.
+- **The record's contradiction, carried to the ruling.** Addendum 1302
+  (CL-839) added `cost abstain (R6 NOT SURE)` with *"RULINGS: none asked"*;
+  addendum 1000 makes a vocabulary change a phase re-ruling. This ask treats
+  the change as the re-ruling it is and asks Hussain to rule the fifth
+  section, which also covers CL-839's kind after the fact.
+- **What waits.** The live act: the code reaches the fabric only when a
+  release carrying it is adopted. Until then the map stays frozen.
