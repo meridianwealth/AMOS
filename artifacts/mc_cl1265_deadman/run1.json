@@ -1,0 +1,159 @@
+{
+ "cadence_sha256": "846a957739ba8d36",
+ "cycles": 23701,
+ "gate": "mc_cl1265_deadman",
+ "per_seed": {
+  "1265": {
+   "P-MACHINE": {
+    "pages": [
+     "2026-11-05T13:56:01Z"
+    ],
+    "ra_sends_during_spell": 0,
+    "red": true,
+    "spell": [
+     "2026-11-05T13:21:01Z",
+     "2026-11-05T14:11:01Z"
+    ]
+   },
+   "P-NOTIFIER": {
+    "pages": [
+     "2026-09-21T16:11:01Z"
+    ],
+    "red": false,
+    "start": "2026-09-21T15:11:01Z"
+   },
+   "P-TORN": {
+    "pages": [
+     "2026-11-11T23:36:01Z"
+    ],
+    "red": true,
+    "start": "2026-11-11T23:06:01Z"
+   },
+   "P-WATCHER": {
+    "pages": [
+     "2026-11-21T19:46:02Z"
+    ],
+    "ra_sends_during_outage": 0,
+    "red": true,
+    "start": "2026-11-21T19:16:01Z"
+   },
+   "T-HEALTHY": {
+    "from": "2026-09-24T19:56:01Z",
+    "green": true,
+    "pages": []
+   },
+   "T-SHORT": {
+    "green": true,
+    "pages": [],
+    "start": "2026-11-27T23:46:02Z"
+   }
+  },
+  "20261210": {
+   "P-MACHINE": {
+    "pages": [
+     "2026-11-05T13:56:01Z"
+    ],
+    "ra_sends_during_spell": 0,
+    "red": true,
+    "spell": [
+     "2026-11-05T13:21:01Z",
+     "2026-11-05T14:11:01Z"
+    ]
+   },
+   "P-NOTIFIER": {
+    "pages": [
+     "2026-12-02T10:31:02Z"
+    ],
+    "red": false,
+    "start": "2026-12-02T09:31:02Z"
+   },
+   "P-TORN": {
+    "pages": [
+     "2026-11-25T16:21:03Z"
+    ],
+    "red": true,
+    "start": "2026-11-25T15:51:01Z"
+   },
+   "P-WATCHER": {
+    "pages": [
+     "2026-10-23T07:36:01Z"
+    ],
+    "ra_sends_during_outage": 0,
+    "red": true,
+    "start": "2026-10-23T07:06:01Z"
+   },
+   "T-HEALTHY": {
+    "from": "2026-10-06T05:06:01Z",
+    "green": true,
+    "pages": []
+   },
+   "T-SHORT": {
+    "green": true,
+    "pages": [],
+    "start": "2026-11-16T19:16:02Z"
+   }
+  },
+  "48611": {
+   "P-MACHINE": {
+    "pages": [
+     "2026-11-05T13:56:01Z"
+    ],
+    "ra_sends_during_spell": 0,
+    "red": true,
+    "spell": [
+     "2026-11-05T13:21:01Z",
+     "2026-11-05T14:11:01Z"
+    ]
+   },
+   "P-NOTIFIER": {
+    "pages": [
+     "2026-11-19T01:56:01Z"
+    ],
+    "red": false,
+    "start": "2026-11-19T00:56:01Z"
+   },
+   "P-TORN": {
+    "pages": [
+     "2026-10-13T18:41:01Z"
+    ],
+    "red": true,
+    "start": "2026-10-13T18:11:01Z"
+   },
+   "P-WATCHER": {
+    "pages": [
+     "2026-11-27T08:36:02Z"
+    ],
+    "ra_sends_during_outage": 0,
+    "red": true,
+    "start": "2026-11-27T08:06:01Z"
+   },
+   "T-HEALTHY": {
+    "from": "2026-11-07T08:16:01Z",
+    "green": true,
+    "pages": []
+   },
+   "T-SHORT": {
+    "green": true,
+    "pages": [],
+    "start": "2026-11-21T20:01:01Z"
+   }
+  }
+ },
+ "prereg": "80d02f5b",
+ "seeds": [
+  1265,
+  20261210,
+  48611
+ ],
+ "verdict": "DO NOT ADOPT",
+ "whole_record_pages": {
+  "15": [
+   "2026-11-04T14:36:02Z",
+   "2026-11-05T13:41:01Z"
+  ],
+  "30": [
+   "2026-11-05T13:56:01Z"
+  ],
+  "60": []
+ }
+}

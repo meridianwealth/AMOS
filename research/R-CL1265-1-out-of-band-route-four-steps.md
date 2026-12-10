@@ -269,3 +269,43 @@ The receiver is modelled, not tested: its own availability, delivery latency and
 measured, and nothing here grades any vendor. The notifier is assumed fresh outside the plants, because its
 heartbeat history is not stored; a real notifier death on the record would have shown as a
 `WATCH.alerts_notifier` RED, and there is one, inside a machine-dark spell.
+
+## 5. Step 4 results, against the pre-registration at 80d02f5b (gate committed alone at 241affb8)
+
+Run 2026-12-10 ~22:40Z by `py -3.14 scripts/mc_cl1265_deadman.py --seed 48611 --out
+artifacts/mc_cl1265_deadman/run1.json` (fresh seed 48611, distinct from 1265 and 20261210). Cadence sha256
+846a957739ba8d36, 23,701 cycles, 2026-09-19T10:46Z to 2026-12-10T21:46Z.
+
+| Arm | seed 1265 | seed 20261210 | seed 48611 |
+|---|---|---|---|
+| P-MACHINE | RED | RED | RED |
+| P-NOTIFIER | MISSED | MISSED | MISSED |
+| P-WATCHER | RED | RED | RED |
+| P-TORN | RED | RED | RED |
+| T-HEALTHY | GREEN | GREEN | GREEN |
+| T-SHORT | GREEN | GREEN | GREEN |
+
+Reported, deciding nothing: R-a (a sender on the host) sent 0 messages during P-MACHINE's spell and 0 during
+P-WATCHER's outage, as section 1.2 predicted. Whole record: grace 15, 2 pages (2026-11-04T14:36Z,
+2026-11-05T13:41Z); grace 30, 1 page (2026-11-05T13:56Z); grace 60, 0.
+
+**VERDICT by the rule fixed at 80d02f5b: DO NOT ADOPT.** R-b stays unadopted on this reading.
+
+### 5.1 Why, and what it does to R-CL1265-1
+
+- **P-NOTIFIER is missed by the design, not by chance.** The notifier's heartbeat stops advancing at the
+  plant's start, but `should_ping` keeps it fresh for `ALERTS_HEARTBEAT_STALE_S` (30 minutes); only then do
+  the pings stop, and the receiver waits its own period plus grace (35 minutes) before paging. A dead
+  notifier therefore pages about 65 minutes after it stopped, and the plant lasted 60. The pre-registered
+  bound (`period + grace + period` from the plant's start) was the bound for a machine or watcher death,
+  wrongly applied to a notifier death. That is my error in section 4.3, recorded here, not corrected there.
+  P-TORN pages within the bound because an unreadable heartbeat is not fresh at once.
+- **Section 3.1's page count was wrong.** It read "over 30 minutes, 2" from the cadence's gaps, but the
+  receiver pages only after period plus grace (35 minutes): the 2026-11-04 spell (0.49 h, 29.4 minutes) does
+  not reach it. One page in 83 days at grace 30, on the unclean reboot. Struck by this note, not edited above.
+- **What stands.** A same-host route sent nothing in either host or watcher outage (R-a: 0 and 0), the
+  structural break of section 1.2, now measured on the replay. R-b paged on the machine, the watcher and a
+  torn heartbeat on all seeds, and never on a healthy week or a blip.
+- **What follows.** A second run with its own pre-registration (section 6): the same mechanism, its
+  notifier-death latency stated as what the design does (stale bound, then period plus grace), and plants
+  long enough to test that latency rather than a bound it never claimed.
