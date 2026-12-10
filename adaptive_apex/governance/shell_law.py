@@ -86,6 +86,13 @@ RULES = {
                           "F150 / CL-620: opening for write TRUNCATES before the read, so the file is "
                           "destroyed every time; it emptied id_registry.py and the vault register "
                           "three times in five days (addenda 1097, 1111, 1112)"),
+    "credential_read": ("never read a credential into the session: no `.env`, `.credentials.json` or `secrets/` "
+                        "file, no credential variable by name, no whole-environment dump; read a credential in "
+                        "code through `adaptive_apex/secret_env.py` (`get`), and check one by name and length "
+                        "only (`secret_env.present`)",
+                        "CLAUDE.md Standing rules, S11: \"Never log credentials\" - a value read into a session "
+                        "is in its transcript and has gone to the model provider (F121 / CL-1204, "
+                        "adaptive_apex/governance/credential_law.py)"),
 }
 
 #: F150 / CL-620. The write-before-read rule is judged by
@@ -113,11 +120,35 @@ def trap_judgement(tool: str, tool_input: dict, *, on: str, read_file=None) -> "
 
 
 def mode_for(j: "Judgement", on: str) -> str:
-    """REFUSE when any match is the trap rule (it refuses from landing), else
-    the ruled week's mode for the day."""
+    """REFUSE when any match is the trap rule (it refuses from landing), or
+    a credential match on or after its own enforcement date (F121 / CL-1204,
+    `credential_law.mode_on`: REPORT until Hussain sets it), or any other
+    rule's match once the ruled week is over. A call whose ONLY matches are
+    credential matches takes the credential mode alone."""
     if any(m.rule == TRAP_RULE for m in j.matches) and on >= TRAP_LANDED_ON:
         return REFUSE
+    cred = [m for m in j.matches if m.rule == CREDENTIAL_RULE]
+    if cred:
+        from adaptive_apex.governance import credential_law
+        if credential_law.mode_on(on) == REFUSE:
+            return REFUSE
+        if len(cred) == len(j.matches):
+            return REPORT
     return mode_on(on)
+
+#: F121 / CL-1204. The credential rule's name; its judgement is `credential_law.judge_call`.
+CREDENTIAL_RULE = "credential_read"
+
+
+def assignment_free(toks: List[str]) -> List[str]:
+    """A PowerShell assignment's command: `$p = Stop-Process -Name python` runs Stop-Process. `_segments` drops
+    the `$`, so the tokens read `p = Stop-Process ...` and the program was read as `p`, hiding every rule
+    (F121 / CL-1204, found on the transcript replay). Only the spaced `name =` and `name +=` forms; bash has no
+    spaced assignment, so a program followed by a lone `=` is not otherwise a command form here."""
+    if len(toks) > 2 and toks[1] in ("=", "+=") and re.match(r"^[A-Za-z_][A-Za-z0-9_:]*$", toks[0]):
+        return toks[2:]
+    return toks
+
 
 _SEP = re.compile(r"(\|\||&&|;|\||\n|\r|\(|\)|\{|\}|`)")
 _ENV_ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
@@ -631,7 +662,7 @@ def judge(command: str, cwd: str, *, live: Optional[str], depth: int = 0) -> Jud
         if toks is None:
             out.unread.append(seg[:SEGMENT_CHARS])
             toks = seg.split()
-        u = unwrap(toks)
+        u = unwrap(assignment_free(toks))
         prog, args = u.prog, u.args
         if prog is None:
             continue
@@ -863,7 +894,7 @@ def write_forms(command: str, cwd: str, *, live: Optional[str], vault: Optional[
         toks = _tokens(seg)
         if toks is None:
             toks = seg.split()
-        u = unwrap(toks)                     # CL-768: the same unwrapping as `judge`
+        u = unwrap(assignment_free(toks))    # CL-768: the same unwrapping as `judge` (CL-1204: and assignment)
         prog, args = u.prog, u.args
         if prog is None:
             continue
@@ -951,6 +982,9 @@ def refusal_text(j: Judgement, mode: str) -> str:
         lines.append(f"REFUSED by {CLAUSE}, rule {m.rule}: {rule}. Why: {why}.")
     if mode == REPORT:
         lines.append(f"(report-only until {ENFORCE_FROM}: recorded, not refused)")
+    elif any(m.rule == CREDENTIAL_RULE for m in j.matches):
+        lines.append("A credential read is refused because a value read into a session reaches its transcript. "
+                     "A script that opens the file itself is not seen by this rule and is not thereby permitted.")
     return "\n".join(lines)
 
 

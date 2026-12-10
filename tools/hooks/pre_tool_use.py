@@ -37,6 +37,10 @@ ROOT = Path(__file__).resolve().parents[2]
 #: Hussain's word at the building terminal (addendum 980 precedent).
 SHELL_TOOLS = ("Bash", "PowerShell")
 FILE_TOOLS = ("Write", "Edit", "MultiEdit")
+#: F121 / CL-1204: the tools that read a file, judged by the credential rule only
+#: (`adaptive_apex/governance/credential_law.py`). They reach this script only once the
+#: settings' matcher names them, which is Hussain's write (R-CL1204-2).
+READ_TOOLS = ("Read", "Grep")
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -146,7 +150,7 @@ def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_d
     env = os.environ if env is None else env
     sessions_dir = SL.SESSIONS_DIR if sessions_dir is None else sessions_dir
     tool = event.get("tool_name")
-    if tool not in SHELL_TOOLS + FILE_TOOLS:
+    if tool not in SHELL_TOOLS + FILE_TOOLS + READ_TOOLS:
         return 0, "", []
     tool_input = event.get("tool_input") or {}
     live = str(live_root.live_root(str(ROOT))) if estate is None else str(estate)
@@ -157,14 +161,21 @@ def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_d
         return 0, "", []                    # only a Python file can run the trap (CL-620)
     at = now.astimezone(_dt.timezone.utc).isoformat(timespec="seconds")
     cwd = str(event.get("cwd") or project)
+    from adaptive_apex.governance import credential_law
     if tool in SHELL_TOOLS:
         command = str(tool_input.get("command") or "")
         j = SL.judge(command, cwd, live=live)
+    elif tool in READ_TOOLS:                # the path is hashed, never kept
+        command = str(tool_input.get("file_path") or tool_input.get("path") or "")
+        j = SL.Judgement()
     else:                                   # the written source is hashed, never kept
         command = str(tool_input.get("content") or tool_input.get("new_string") or "")
         j = SL.Judgement()
-    j.matches.extend(SL.trap_judgement(tool, tool_input, on=at[:10],
-                                       read_file=lambda p: _read_source(p, cwd)).matches)
+    if tool in SHELL_TOOLS + READ_TOOLS:    # F121 / CL-1204: S11, the store or variable NAME only
+        j.matches.extend(credential_law.judge_call(tool, tool_input))
+    if tool not in READ_TOOLS:
+        j.matches.extend(SL.trap_judgement(tool, tool_input, on=at[:10],
+                                           read_file=lambda p: _read_source(p, cwd)).matches)
     lane = role_lane(event, command=command, cwd=cwd, live=live,
                      vault=_vault_root() if vault is None else vault, env=env, sessions_dir=sessions_dir,
                      at=at, tool=tool) if tool in SHELL_TOOLS else []
