@@ -256,3 +256,30 @@ the reading pipelines H1 and H2 at a third of their cost, and H4 first on escape
 rule. The recommendation is therefore NARROWED: no design is recommended under this pre-registration; H3 (and a cheaper
 H4 without the wave, or with reading on a share of builds) is the candidate for a next pre-registration.
 
+## 6. Step 4 (replication) — pre-registration, curing G1 and F2 of 70bbe8bf
+
+**Why a replication.** Read 2026-12-10 by `ask_readiness` on a dry commit of section 5 (throwaway clone, nothing
+landed): the pre-registration 70bbe8bf (i) names no gate script (G1), and (ii) opens its input list with the words
+"Deciding inputs", which the feasibility reader parses as two inputs, "(each with its basis" and "R1):" (F2). Both are
+read AT that commit, so no edit cures them. Section 5's results stand as recorded; this section re-registers the SAME
+question, model, inputs, decision rule, materiality and plants, unchanged, and fixes only what the reader needs. A
+replication that disagrees with section 5 is recorded as disagreeing; neither run is re-scored.
+
+**Gate under test:** `scripts/mc_verify_design.py` at blob c28fd61a (as committed in fa93046c, run by section 5),
+unchanged.
+
+**Gate of this test:** `scripts/mc_verify_design_rep.py`, committed alone after this section and before any scored
+run. It imports the gate under test, runs it on this section's seeds, and writes the record
+`artifacts/mc_verify_design/rep_<run-on>.json`, whose `feasibility` block is computed by
+`prereg_feasibility.require_inputs` BEFORE any world is scored.
+
+**Deciding inputs:** worlds
+
+The rule decides on the share of WORLDS in which a comparison holds (section 4's 90%); the count is the world grid's
+size, read from the grid with no outcome scored (144, floor 1, `times_entry`). Builds per world, seeds and every
+parameter of section 4 are unchanged and are not deciding inputs.
+
+**Seeds:** fixed 11 and 20261211; fresh, the run day's ordinal (S8). None was used by section 5 (7, 20261210, 739960).
+
+**Decision rule, materiality, metrics, plants:** section 4's, verbatim by reference, unchanged. H4 STANDS, H2's
+calibration WORKS, and H5's gain is reported, exactly as section 4 defines them.
