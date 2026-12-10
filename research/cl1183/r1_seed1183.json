@@ -1,0 +1,67 @@
+{
+  "es_zero": 462,
+  "examples": [
+    {
+      "bad": [
+        "i1"
+      ],
+      "basis": "quarter-Kelly x evidence shrink 0.944 (t^2=16.96 on 219 informative of 219 steps) x Grossman-Zhou = 0.053 of GBP10,000 -> GBP529 point estimate; range = +-50% (a priori, grade E) clipped to [cost floor GBP288, min(capital, 1% ADV) GBP10,000",
+      "bound": 528.54,
+      "es": 1.0,
+      "floor": 288.27,
+      "n": 219,
+      "point": 528.54,
+      "rec": [
+        288.27,
+        528.54
+      ]
+    },
+    {
+      "bad": [
+        "i1"
+      ],
+      "basis": "quarter-Kelly x evidence shrink 0.345 (t^2=0.53 on 238 informative of 238 steps) x Grossman-Zhou = 0.038 of GBP10,000 -> GBP385 point estimate; range = +-50% (a priori, grade E) clipped to [cost floor GBP69, min(capital, 1% ADV) GBP10,000] ",
+      "bound": 384.97,
+      "es": 1.0,
+      "floor": 68.59,
+      "n": 238,
+      "point": 384.97,
+      "rec": [
+        192.48,
+        384.97
+      ]
+    },
+    {
+      "bad": [
+        "i1"
+      ],
+      "basis": "quarter-Kelly x evidence shrink 0.154 (t^2=0.18 on 273 informative of 273 steps) x Grossman-Zhou = 0.037 of GBP10,000 -> GBP374 point estimate; range = +-50% (a priori, grade E) clipped to [cost floor GBP348, min(capital, 1% ADV) GBP10,000]",
+      "bound": 571.35,
+      "es": 1.0,
+      "floor": 348.19,
+      "n": 273,
+      "point": 373.52,
+      "rec": [
+        348.19,
+        560.29
+      ]
+    }
+  ],
+  "i1_bad": 260,
+  "i1_holds": false,
+  "i2_bad": 0,
+  "i2_holds": true,
+  "i3_bad": 0,
+  "i3_holds": true,
+  "i4_bad": 0,
+  "i4_holds": true,
+  "i4_void": false,
+  "i4_worlds": 381,
+  "not_fundable": 600,
+  "plant": null,
+  "prereg": "research/R-CL1183-book-es-budget.md section 4 (c2e31677)",
+  "ranged": 499,
+  "seed": 1183,
+  "verdict": "FAIL",
+  "worlds": 2000
+}

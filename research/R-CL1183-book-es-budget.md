@@ -241,3 +241,30 @@ re-draw is recorded).
 
 The invariants are exact properties of the rule: one violation is a defect, so there is no tolerance. I4's 50
 is chosen a priori, so that the healthy twin cannot pass on a handful of worlds.
+
+### 4.1 Dated correction to the pre-registration, after run 1 and before run 2 (2026-12-10)
+
+**Run 1 (gate dfcd7270, build uncommitted in wt-A4) FAILED by the letter of section 4.** I2, I3 and I4 held on both
+fixed seeds (I4: 381 and 366 qualifying worlds). I1 failed in 260 worlds of seed 1183 and 270 of seed 20261210.
+Outputs are committed as `research/cl1183/r1_seed1183.json` and `r1_seed20261210.json`.
+
+**Measured, derived from data** (`research/cl1183/i1_excess.py` over the same 2,000 worlds of seed 1183, output
+`research/cl1183/i1_excess_seed1183.json`): 260 violations, and the largest excesses are:
+- hi over 1.5 x the point: GBP 0.0100;
+- hi over the framework bound: GBP 0.0050;
+- the floor over lo: GBP 0.0049.
+
+**Why it is the check, not the build.** The record rounds every figure it writes to pennies (`round(x, 2)` on
+`recommended_gbp`, `floor_gbp` and `point_gbp`). The gate compared those rounded figures against UNROUNDED
+bounds, and against 1.5 x a ROUNDED point, at a tolerance of 1e-6, which is a millionth of a penny. A
+half-penny rounding of hi and of the point gives at most 0.005 + 1.5 x 0.005 = GBP 0.0125. Every measured
+excess is inside that limit.
+
+**The correction:** the I1 comparisons are made at the record's own resolution, a tolerance of GBP 0.0125 (the
+rounding limit derived above). I2's tolerance is unchanged; it compares the point, rounded to pennies, against
+es_fraction x capital, and its 1e-6 already held on both seeds. Nothing else changes: the worlds, the seeds, I2
+to I4, the plants and the verdicts stand.
+
+**The route** (amos-assistant, 2026-12-10, under R3: the check is never changed in the build that fails it):
+this correction is committed ALONE, the corrected gate is committed ALONE after it, and run 2 is a new run of
+that gate. The build was not touched between run 1 and run 2.
