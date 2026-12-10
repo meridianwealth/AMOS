@@ -1,0 +1,471 @@
+{
+ "M1": {
+  "agree": 37,
+  "attempts": 34,
+  "disagree": [
+   {
+    "day": "2026-10-29",
+    "newest_act": "promotion_fail",
+    "would": null
+   }
+  ],
+  "nights": [
+   {
+    "day": "2026-10-29",
+    "findings": null,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": null
+   },
+   {
+    "day": "2026-10-30",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-10-31",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-01",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-02",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-03",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-04",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-05",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-06",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-07",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-08",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-09",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-10",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-11",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-12",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-17",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-18",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-19",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-20",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-21",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-22",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-23",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-24",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-25",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-26",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-27",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-28",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-29",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-11-30",
+    "findings": 1,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-02",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-03",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-04",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-05",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-06",
+    "findings": 6,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-07",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-08",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-09",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   },
+   {
+    "day": "2026-12-10",
+    "findings": 10,
+    "newest_act_before": "promotion_fail",
+    "outcome": "SKIPPED",
+    "would": "RED"
+   }
+  ],
+  "promotion_kinds": {
+   "promotion_fail": 32,
+   "promotion_lost": 2
+  }
+ },
+ "M2": {
+  "release_acts": [
+   {
+    "act": "release_genesis",
+    "interim": false,
+    "release": null,
+    "t": "2026-10-26",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-10-27",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-10-28",
+    "unpromoted": false
+   },
+   {
+    "act": "release_adopt",
+    "interim": true,
+    "release": null,
+    "t": "2026-10-29",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-10-28",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-10-29",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-11-11",
+    "unpromoted": false
+   },
+   {
+    "act": "release_adopt",
+    "interim": true,
+    "release": null,
+    "t": "2026-11-11",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-11-18",
+    "unpromoted": false
+   },
+   {
+    "act": "release_adopt",
+    "interim": true,
+    "release": null,
+    "t": "2026-11-19",
+    "unpromoted": false
+   },
+   {
+    "act": "release_rollback",
+    "interim": false,
+    "release": null,
+    "t": "2026-11-19",
+    "unpromoted": false
+   },
+   {
+    "act": "release_adopt",
+    "interim": true,
+    "release": null,
+    "t": "2026-11-19",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-11-19",
+    "unpromoted": false
+   },
+   {
+    "act": "release_build",
+    "interim": false,
+    "release": null,
+    "t": "2026-12-07",
+    "unpromoted": false
+   },
+   {
+    "act": "release_adopt",
+    "interim": true,
+    "release": null,
+    "t": "2026-12-08",
+    "unpromoted": false
+   }
+  ]
+ },
+ "M3": {
+  "work_order_ids_if_adopted": [
+   "F-MECH-CAPABILITY-HC.release.promotion"
+  ]
+ },
+ "M4": {
+  "component": 50,
+  "freeze_scope": "CROSS-CUTTING"
+ },
+ "M5": {
+  "other_questions_raising_it_tonight": [
+   {
+    "detail": "orphan: adaptive_apex/health/promotion_judge_check.py exists with no requirement tracing to it",
+    "outcome": "AMBER",
+    "question": "CAP.G8.adaptive_apex/health/promotion_judge_che"
+   },
+   {
+    "detail": "102 station(s) failing cycle after cycle: data/governance/promotion_acts.jsonl: `event.record.mc.runs.scripts/mc_barclose.py.rc` is non-zero on each of the newe",
+    "outcome": "AMBER",
+    "question": "HC.repeat_failure"
+   }
+  ]
+ },
+ "M6": {
+  "adopted_as_is": false,
+  "adopted_if_caught": true,
+  "adopted_if_false": false,
+  "failing_checks_as_is": [
+   "prospective_pass"
+  ],
+  "false_so_far": 0,
+  "raised_key": "HC.release.promotion since 2026-10-30",
+  "raised_on": "2026-10-30"
+ },
+ "M7": {
+  "first_attempt": "2026-10-29",
+  "first_would_alarm": "2026-10-30",
+  "registered_on": "2026-10-28"
+ },
+ "M8": {
+  "adopted_capability_families_reading_bad_today": {
+   "HC.field_reach": {
+    "finding_ids": [],
+    "in_findings": false,
+    "in_work_orders": false
+   },
+   "HC.fixloop.untaken": {
+    "finding_ids": [],
+    "in_findings": false,
+    "in_work_orders": false
+   }
+  },
+  "authority_gate_reads_capability": false,
+  "freeze_scope_of_component": null,
+  "hc_capability_families_today": 32,
+  "inlet_keeps_an_adopted_red": false,
+  "red_question_ids_per_day": {
+   "2026-11-26": 8,
+   "2026-11-27": 8,
+   "2026-11-28": 8,
+   "2026-11-29": 8,
+   "2026-11-30": 8,
+   "2026-12-01": 1,
+   "2026-12-02": 8,
+   "2026-12-03": 8,
+   "2026-12-04": 8,
+   "2026-12-05": 8,
+   "2026-12-06": 8,
+   "2026-12-07": 8,
+   "2026-12-08": 8,
+   "2026-12-09": 7,
+   "2026-12-10": 6
+  }
+ },
+ "answers_store_rows": 0,
+ "reading_day": "2026-12-10",
+ "receipts": 38
+}
