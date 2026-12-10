@@ -121906,3 +121906,26 @@ RULINGS: Q-CL1266 (a) PROVISIONAL, on amos-assistant's direction, queued for Hus
 LEFTOVERS: re-marking a restated booked return waits on judge question Q1 — `RULING — Q1`
 
 FILES. 5922291a: `adaptive_apex/alerts/activity.py` (`CONSUMED_REL`, `_restated`, the `restated` source), `scripts/mc_f129_activity_feed.py` (`world`) and `tests/test_cl1266_restated_flag.py` (the wiring plant). This commit: this addendum.
+
+## Addendum 1675 — F198 / CL-37, CL-38 close came back NOT_CLOSED: its R cured by a carrier, CL-1400, for the two register items whose stage re-score was never recorded (L01 `CR-PILOT-TRADE-UNIT`, L04 `CR-BARCLOSE-OWNER`); its T already green on the tip; one refusal of my own explained (session A1, worktree wt-A1, 2026-12-10)
+
+**What came back.** F198's close F198-20261119T175027Z-307 (run 1) read NOT_CLOSED on two checks. **BAD R:** *"CR-PILOT-TRADE-UNIT reads OPEN and its last open carrier(s) ['CL-37', 'CL-38'] were folded by this hand (CL-961)"*. **BAD T:** `tests/test_single_history_channel.py::test_no_bar_endpoint_lives_outside_the_single_channel` red at cba5d24b, with its excuse refused (*"CL-1381 NO_HOLDER"*).
+
+**T.** It is not F198's. CL-1381 has landed since. On the tip db14f4f8 in wt-A1, `tests/test_single_history_channel.py` has 7 collected and 7 passed.
+
+**R, read against the record (R4 steps 3 and 6).** L01's Verified-by cell owes three things after the wiring. First, *"the pool's kill-on-minimum share ... is re-measured by `scripts/measure_pilot_trade_unit.py` after"*. Second, *"the data gate's turnover estimate reads the same unit"*. Third, *"the re-score of every scenario bearing on the pilot recorded"*. The wiring itself is done: CL-37 and CL-38 (addendum 1367) and CL-895 (addendum 1403). The second clause is met: CL-937 was FOLDED by F254 (addendum 1413). The first is NOT met: `artifacts/measure_pilot_trade_unit.json` was last written 2026-10-22 (dd25f057), before the 2026-11-19 wiring. The third is NOT met: no addendum records a re-score. L04 `CR-BARCLOSE-OWNER` is in the same state and owes *"the re-score of every scenario bearing on the bar-completeness path recorded"*.
+
+**A correction of my own draft.** I drafted this carrier 2026-11-29 in `research/R-F199-pit-replay-proofs.md` Part 8. That draft ALSO asked for L04's venue disposition, and that disposition had already been given by ledger note fe8a297e: CL-62 RULED (a), *"the other five keep the withhold"*. The draft is corrected in CL-1400 and that clause is dropped. The step skipped was R2's *"check the record for an existing disposition before raising"*.
+
+**The carrier.** CL-1400 (K05) was logged through the door into a new cluster F262-STAGE-RESCORE-UNRECORDED. That key was reserved for this draft since the F263 and F266 notes. Its owner is the amos-assistant placeholder, which hands it. `tools/fold_clusters.py` `CARRIES` gains `"1400": ("CR-PILOT-TRADE-UNIT", "CR-BARCLOSE-OWNER")`. After it, `py -3.14 tools/fold_clusters.py --check` lists 5 unowned open items, none of them these two. It listed 7 before. Neither item is closed here: closing one without its re-score would be the assertion R3 forbids.
+
+**A refusal of my own, explained (R-LAW-4).**
+
+REFUSAL EXPLAINED: 12495b66d301-0 — 2026-12-10 21:35:21Z, session A1 (780b03a8), in wt-A1. The segment was `git stash create >/dev/null 2>&1`. I mistakenly appended it to a command that only unstaged my parked F57 edits and ran one test. No stash was wanted or used: the F57 build had already been saved as a patch in the scratchpad and re-applied after `tools/worktree.py sync`. The hook refused the whole command before anything ran. Nothing was stashed or lost, and the command was rerun without the segment. The rule broken is CL-167's standing rule; the cure is reading every segment of a compound command before sending it.
+
+RULINGS: none. A carrier row and a register link, within the delegation interval. No number moves.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). The door's three files for CL-1400 (vault `05-build/open-items.md`, `adaptive_apex/health/benchmark.py` FAULT_CLASS, `tools/fold_clusters.py` CLUSTERS) and the `CARRIES` line land in their own commit after this one.
+
+LEFTOVERS:
+- the pilot and bar-completeness scenario re-scores and the pilot measurement re-run `CL-1400`
