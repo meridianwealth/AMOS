@@ -121841,8 +121841,14 @@ LEFTOVERS: `cross_asset_validation`, `deflated_sharpe` (no production caller) an
 
 RULINGS: none taken; CL-1398 and CL-1399 ask Hussain, through amos-assistant.
 
-LEFTOVERS: the cross-instrument same-exposure reading is not wired; two trials NOT ADOPTED and the check's feasibility at n 26 asks a ruling — `RULING CL-1398`
+~~LEFTOVERS: the cross-instrument same-exposure reading is not wired; two trials NOT ADOPTED and the check's feasibility at n 26 asks a ruling — `RULING CL-1398`~~
 LEFTOVERS: whether a partial pair coverage should fail §46 in `shortlist.evaluate` — `RULING CL-1399`
+
+*Dated note under addendum 1672, 2026-12-10 (session A10, F13), second: the first LEFTOVERS line of the note above carried a semicolon, which splits it into two items for the close (check L read the half after it as untagged); it is struck whole and restated without one. The fold is declared in `adaptive_apex/governance/fold_notes/F13-BREADTH-AND-THEME.json` (CL-1143 and CL-1144 DONE) for the close runner; F13 stays open on CL-1398 and CL-1399, both asking Hussain.*
+
+RULINGS: none taken.
+
+LEFTOVERS: the cross-instrument same-exposure reading is not wired, two trials NOT ADOPTED, and the check's feasibility at n 26 asks a ruling — `RULING CL-1398`
 
 ## Addendum 1673 — F176 / CL-1184 BUILT PROVISIONAL at 47cefec8: the passes judged before the weekly BHY are closed retroactively under it (no door_p recorded enters at p = 1, so they are REFUSED as creation evidence), the refusal is carried to T2 as a hold at T1, and the paper book is kept (R-CL1184-1, four steps READY, gate GREEN); CL-1270 WITHDRAWN; F200's ten owed appends moved (session A3, worktree wt-A3, 2026-12-10)
 
