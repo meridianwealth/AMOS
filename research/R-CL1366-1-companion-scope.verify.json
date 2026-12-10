@@ -7,9 +7,9 @@
    "claim": "A station spec with no members is REFUSED by name (FAILED with its reason), never a point standing in.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Refusal behaviour is design text; no code found",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/R-CL1366-1-companion-scope.md",
+   "why": "design proposal; no refusal code in pit_companion",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "328dd026b8a2864d",
@@ -17,8 +17,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Verdict block shows C1-C4 PASS, 4 of 4",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "why": "C1-C4 verdicts all PASS",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "43dc5400ef0c088b",
@@ -26,17 +26,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Verdict GREEN; build-provisional part not independently checked",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "why": "verdict GREEN as PREDICT stated",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "4a4bf15b1c1c1b2f",
    "claim": "I-b (daily cache, bar params unchanged): another rule's figure, the 250-DAY average for a 250-HOUR one (step 1); figures at two frequencies are not comparable without a conversion that needs the series itself (Lo 2002, A).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Step-1 figure and Lo 2002 argument only in note",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/R-CL1366-1-companion-scope.md",
+   "why": "literature claim only in research note",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "55d334afa53b68fc",
@@ -44,35 +44,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "5b38e965eafe4083 before/after, cache_moved false",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "why": "5b38e965eafe4083 before and after, unmoved",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "5e66fd6eabd23d39",
    "claim": "The window is still compared BY DATE (fix 2), so a daily window ending on a stamp is served, and a future intraday population needs one branch removed.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Date-comparison design text; no code found",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/R-CL1366-1-companion-scope.md",
+   "why": "design proposal; no unmeasured branch in code",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "7314e9647516b289",
    "claim": "Its cost is stated: S-a′ takes 6 s to 98 s per key on our cache against 2 s to 36 s for one point (step 1).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Station seconds 5.8-99.3 seen; 2-36 s point cost and rest are note-only",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/measure_cl1366_companion_scope.out.json",
+   "why": "timings only in research output",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "8c9fb9da09dfc856",
    "claim": "S-c (cited point): a figure for a rule the judge did not judge, off by +0.015 and +0.017 (step 1), with a sign the reader cannot see.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Offsets +0.015/+0.017 only in research note",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/measure_cl1366_companion_scope.out.json",
+   "why": "+0.0145,+0.0171 computed from research output only",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "9562b21ba16c2617",
@@ -80,17 +80,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Record exists with GATE_BLOB and prereg fields",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "why": "record exists, committed 989bb97a",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "970976d91455db5c",
    "claim": "For a station only S-a′ is the same rule (step 1, I1 at 2.9e-14; step 2, A).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Parity worst ~1e-14 shown; I1 2.9e-14 and note step 1/2 unseen",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/measure_cl1366_companion_scope.out.json",
+   "why": "2.9e-14 only in research measurement",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "9e88839b611670e8",
@@ -98,8 +98,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Figures match run1.json; seconds 5.8-99.3; budget 600",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "why": "times 5.8-99.3 s; figures match section 5 rounded",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+  },
+  {
+   "key": "a240c0d853dac4ff",
+   "claim": "and through it, unchanged, the gate under test scripts/mc_r_cl1366_1_companion_scope.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
+   "why": "gate blob 492e5d64 matches pin and hash-object",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "b09a43e2d6ce30e2",
@@ -107,44 +116,53 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Cache hash identical before and after run",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "why": "run completed with gate_blob equal to pin",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "bd430939b9fab88b",
    "claim": "S-a′ and I-a′. The companion exists so that a replay pass on a survivor-only universe can be read against the point-in-time population of THE SAME RULE (addendum 1316).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Purpose statement in note; addendum 1316 not checked",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:27151a7e",
+   "why": "companion built as same rule over point-in-time roster",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "c014ae17ee8b4d95",
    "claim": "I-c (N rescaled): still another rule, and its figure moves 0.021 on a divisor chosen a priori (step 1): a new number in the figure.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "0.021 divisor shift only in note",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/measure_cl1366_companion_scope.out.json",
+   "why": "0.0847 vs 0.1057 in research output only",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "c59a73397e71dabf",
    "claim": "A RULING remains Hussain's: whether an intraday population should be BUILT (an intraday point-in-time cache with departed members) is a data spend this note does not open.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Ruling reservation stated only in note",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/R-CL1366-1-companion-scope.md",
+   "why": "ruling-pending statement only in research note",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+  },
+  {
+   "key": "ccfeae412e8c9b4d",
+   "claim": "What ran (added 2026-12-10 after the results, naming what the record already says): the wrapper scripts/mc_r_cl1366_1_rep3.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1366_1_rep3.py",
+   "why": "wrapper exists and is named in record",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "d2daad5a4c467669",
    "claim": "S-b (members): several figures and no rule for which one the replay is read against; their spread (0.102 and 0.053 Sharpe, step 1) is the size of the effect guarded; averaging them is not the averaged object (step 1: −0.008, +0.007; step 2:",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Step-1 spreads only in research note; not in gate record",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/measure_cl1366_companion_scope.out.json",
+   "why": "figures consistent but only in research/ measurement",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "d7d5b272dfbf82ff",
@@ -152,26 +170,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "Feasibility families 4, intraday 2, read_before_scoring true",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "why": "families 4, intraday_cases 2, read_before_scoring",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "e6533dc36c9b8003",
    "claim": "The dissent in step 2 (arXiv:2504.10914) speaks to which object performs better, never to one standing in for the other.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Literature dissent characterisation lives only in note",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/R-CL1366-1-companion-scope.md",
+   "why": "paper interpretation only in research note",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   },
   {
    "key": "f6233a27121015de",
    "claim": "S-a′: the station's averaged position averaged_position.position_path (the shipped station arithmetic, so the companion replays exactly the object the replay replays) on each member series, traded on a fractional engine with the replay's on",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1366-1-stale-close-authority.md",
-   "why": "Companion design described in note; no companion code found",
-   "run": "b32c051a-d4af-4173-8e78-632944d1f16c"
+   "file": "research/R-CL1366-1-companion-scope.md",
+   "why": "design proposal; shipped pit_companion lacks it",
+   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
   }
  ],
  "runs": [
@@ -209,6 +227,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 19,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "735ab0f2-9015-4137-8e53-fb1aba6e9456",
+   "cost_usd": 0.39416169999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
    "as_of": "2026-12-10"
   }
  ]
