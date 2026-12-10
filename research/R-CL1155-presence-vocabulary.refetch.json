@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1155-presence-vocabulary.md",
+ "rows": [
+  {
+   "key": "2dc34eaaa58a58ca",
+   "url": "https://www.rfc-editor.org/rfc/rfc761.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "761 sentence paraphrased only; 1122 line seen via summary.",
+   "run": "4d9dae0f-c1a7-4a3b-b897-a88fb749ade4"
+  },
+  {
+   "key": "484c37d58e8869b5",
+   "url": "https://martinfowler.com/articles/consumerDrivenContracts.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only the sentence's first half was returned; the rest was paraphrased.",
+   "run": "4d9dae0f-c1a7-4a3b-b897-a88fb749ade4"
+  },
+  {
+   "key": "8670928793b7a42b",
+   "url": "https://www.rfc-editor.org/rfc/rfc9413.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes returned only via WebFetch's model summary, never verbatim.",
+   "run": "4d9dae0f-c1a7-4a3b-b897-a88fb749ade4"
+  },
+  {
+   "key": "f2a48f7407c09c07",
+   "url": "https://martinfowler.com/bliki/TolerantReader.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote appeared only in a tool summary, not verbatim text.",
+   "run": "4d9dae0f-c1a7-4a3b-b897-a88fb749ade4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "4d9dae0f-c1a7-4a3b-b897-a88fb749ade4",
+   "cost_usd": 0.11107120000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

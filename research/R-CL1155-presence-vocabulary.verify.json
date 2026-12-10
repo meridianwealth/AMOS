@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "note": "research/R-CL1155-presence-vocabulary.md",
+ "claims": [
+  {
+   "key": "0aab2a8f8d3e0e7b",
+   "claim": "This ask treats the change as the re-ruling it is and asks Hussain to rule the fifth section, which also covers CL-839's kind after the fact.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "describes the ask; only the note states it",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "14e364678a6f6db6",
+   "claim": "A and B move 61), the sources (S1 against run-time tolerance, S3 for a build-time contract) and the gate (C equals truth;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "61 and gate summary only in research note",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "173293f55a52e04e",
+   "claim": "I3 stayed GREEN under --plant-no-exante because B also counts frozen rows as misses;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1155_presence_vocab.py",
+   "why": "B scores frozen rows as misses, lowering rate",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "2b123d81036ec5ec",
+   "claim": "run: fixed 20261211; I1 records off: 0; I2 made present (A): 123; I3 hit rate truth / B: 0.2956 / 0.2313; I4 loss (C): 0.0625; verdict: all GREEN",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "figures in note table; could not rerun script",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "2da679c3fcad93df",
+   "claim": "run: fresh 777001; I1 records off: 0; I2 made present (A): 139; I3 hit rate truth / B: 0.2798 / 0.2267; I4 loss (C): 0.0653; verdict: all GREEN",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "figures in note table; could not rerun script",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "44767e81c63951d9",
+   "claim": "The record's contradiction, carried to the ruling. Addendum 1302 (CL-839) added cost abstain (R6 NOT SURE) with \"RULINGS: none asked\"; addendum 1000 makes a vocabulary change a phase re-ruling.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "1302 added cost abstain, RULINGS none asked; 1000 re-ruling",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "567cf862951eab36",
+   "claim": "Why C. Each of the five is written where the screen did not look (F198's no-round-trip and the trips-a-year cap before the toll gate; the screen's two refusals before a look), or, for frozen: judge skipped, where the freeze board stopped th",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/loop_background.py",
+   "why": "mark() sites sit before toll gate; frozen continues",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "6f9e1a47cf14969e",
+   "claim": "0 such rows on the store today.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_progress.jsonl",
+   "why": "zero frozen: judge skipped rows in store",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "8285fed193d6fadd",
+   "claim": "C's cost is the post-screen kind alone, and it tracks the freeze rate (0.049-0.065 against q_frozen 0.05), inside the pre-registered 0.075.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "range matches note table; no primary rerun",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "872c2ffb95031148",
+   "claim": "run: --plant-exante-as-hit; I1 records off: 270 / 230; I2 made present (A): —; I3 hit rate truth / B: —; I4 loss (C): —; verdict: I1 RED only",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "figures in note table; could not rerun script",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "8bd6d3390849bb1f",
+   "claim": "Gate scripts/mc_cl1155_presence_vocab.py as committed alone at c77ed791, run 2026-12-10, unedited since.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:8169c803",
+   "why": "commit names gate c77ed791; script exists, unmodified",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "9869bcecdc071042",
+   "claim": "A and B each put an answer the screen never gave into 61 records.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "61 records figure only in research note",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "a4a995ebe1d428bb",
+   "claim": "run: --plant-frozen-heavy; I1 records off: 0; I2 made present (A): —; I3 hit rate truth / B: —; I4 loss (C): 0.3063 / 0.278; verdict: I4 RED only",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "figures in note table; could not rerun script",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "b45c279643702504",
+   "claim": "A manufactures presence on 123-180 of 400 records;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "range matches note table; no primary rerun",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "b930648d4ce0dac4",
+   "claim": "Simulation leg: scripts/mc_cl1155_presence_vocab.py Simulation leg (planted run): tests/test_cl1155_presence_vocabulary.py",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1155_presence_vocab.py",
+   "why": "named test file tests/test_cl1155_presence_vocabulary.py absent",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "bce312d554c2b5ea",
+   "claim": "M3 makes any kind M1 cannot read (an outcome built at run time) RED on the nightly the same day instead of a field nobody reads.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "M3 design claim only in research note",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "c5faa45863f03463",
+   "claim": "Why M1 + M3, not M2. S1 (RFC 9413 §4.2) and addendum 1000 both reject silent tolerance of an unnamed value;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "RFC quote and reasoning only in research note",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "c683a24752e096f3",
+   "claim": "run: --plant-no-exante; I1 records off: 0; I2 made present (A): 0 / 0; I3 hit rate truth / B: —; I4 loss (C): —; verdict: I2 RED only",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "figures in note table; could not rerun script",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "d235c3709d92f42b",
+   "claim": "B pulls the hit rate down by 0.05-0.07.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "range matches note table; no primary rerun",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "eb367cfc2a4bf89c",
+   "claim": "run: fixed 20261210; I1 records off: 0; I2 made present (A): 180; I3 hit rate truth / B: 0.2287 / 0.1792; I4 loss (C): 0.0487; verdict: all GREEN",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "figures in note table; could not rerun script",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  },
+  {
+   "key": "f43b3a5b9ab7bc61",
+   "claim": "Exclusion is the pre-registration's own stated rule for a non-look (\"Excluding them from the denominator is conservative: they can never manufacture presence\"), it is addendum 1000's reading of the holdout refusals, and on today's store it ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1155-presence-vocabulary.md",
+   "why": "quote and addendum 1000 confirmed; no-loss count only in note",
+   "run": "755961e6-2bab-48c5-8424-697b1f36bc65"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "755961e6-2bab-48c5-8424-697b1f36bc65",
+   "cost_usd": 0.4291913,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-10"
+  }
+ ]
+}
