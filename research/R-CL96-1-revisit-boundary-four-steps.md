@@ -9,6 +9,8 @@ ask goes to Hussain only after these four steps.
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## 1. Step 1 — each option, broken alone on our stores
 
 ### The question
@@ -103,3 +105,41 @@ supports).
 per key, because many families read one (instrument, interval) holdout. That is key-level reuse
 whichever boundary rule holds. Whether the trial counting (KC4 / SPA) prices it is a separate question.
 It is not measured here, and it is not a defect claim.
+
+## 2. Step 2 — every source in full text, graded
+
+Read by a research-leg agent on 2026-12-10, fetched again in this run. The depth is stated on each row.
+Grades follow addendum 411's scale. Earlier gradings of the same sources in this estate:
+`research/R-CL285-presample-seam.md` §6 (Hansen & Timmermann, Inoue & Kilian), `research/R-CL774-gate/sources.md`
+(Arnott et al., Bailey et al.) and `research/R-CL1065-2-readback-audit-four-steps.md` (Roelofs, ABSTRACT then;
+full text now).
+
+### Sources used
+
+| Grade | Source | What it says (verbatim) | Scope | Bearing on fixed (O3) vs rolling (O1) |
+|---|---|---|---|---|
+| A | Hansen & Timmermann 2012, "Choice of Sample Split in Out-of-Sample Forecast Evaluation", CREATES RP 2012-43, https://repec.econ.au.dk/repec/creates/rp/12/rp12_43.pdf (full text) | "When the sample split is viewed as a choice variable, rather than being fixed ex ante, we show that very large size distortions can occur for conventional tests of predictive accuracy. Spurious rejections are most likely to occur with a short evaluation sample, while conversely the power of forecast evaluation tests is strongest with long out-of-sample periods." §2.1.1: tests "are only valid provided that ρ is predetermined and not selected after observing the data". Table 2: 5% tests "conducted at all split points between 10% and 90% of the sample, reject 15% of the time" | nested linear regressions, MSE, stationary; the model is held fixed and only the split is mined; no growing evaluation sample | for O3: the split is fixed ex ante, and a longer holdout has more power. Against reading too much into it: a mechanical 75% rule is predetermined too, and our O1 does not pick the split after looking |
+| A | Arnott, Harvey & Markowitz 2019, "A Backtesting Protocol in the Era of Machine Learning", J. Financial Data Science 1(1):64-74, https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf (full text; Arnott chairs Research Affiliates and Harvey is a partner there, and the firm sells investment management) | #3: "The training sample needs to be justified in advance. The sample should never change after the research begins." #5: "It may be tempting to tweak the model, especially as a means to improve its fit in recent, now in-sample, data. ... they will generally lead to further overfitting of the model". #4: "Researchers have lived through the hold-out sample ... no true out-of-sample data exist" | prescriptions, no measurement | against O1 on its letter: bars that were holdout become "now in-sample" and the candidate refits to them. Against O3 as well: a holdout already read has been "lived through" |
+| A | Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting", J. Computational Finance 20(4), 2017, https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf (full text, the authors' Feb 2015 revision) | "If the OOS is taken from the end of a time series, we are losing the most recent observations, which often are the most representative going forward." "The hold-out method does not take into account the number of trials attempted before selecting a particular strategy configuration" | the remedy (CSCV) scores a selection process and is no revisit rule | against O3: a fixed end-holdout keeps the newest bars out of development. Against both: neither counts trials |
+| A | Dwork, Feldman, Hardt, Pitassi, Reingold & Roth 2015, "Generalization in Adaptive Data Analysis and Holdout Reuse", arXiv 1506.02629, https://arxiv.org/abs/1506.02629 (the NIPS companion to Science 349; partial: the first 100,000 of 158,826 characters) | "Reusing a holdout set adaptively multiple times can easily lead to overfitting to the holdout set itself." "If the set of all tested hypotheses is known and independent of the holdout set, then it is easy to account for such multiple testing." "However such static approaches do not apply if the estimates or hypotheses tested on the holdout are chosen adaptively" | i.i.d. samples, a holdout of fixed size, nothing on bars that migrate into training | **separates the two failures.** O3 keeps development unchanged, so the candidate is the same and is chosen independently of the holdout: the "static" case, which multiple-testing accounting covers. Under O1 a later candidate is fitted on bars an earlier look read: "chosen adaptively" if the earlier verdict fed the refit. Our loop refits mechanically (the dev-Sharpe winner), but the estate's family and convention changes between visits are adaptive |
+| A, ARGUES THE OTHER WAY | Roelofs, Fridovich-Keil, Miller, Shankar, Hardt, Recht & Schmidt 2019, "A Meta-Analysis of Overfitting in Machine Learning", NeurIPS 32, https://proceedings.neurips.cc/paper_files/paper/2019/file/ee39e503b6bedf0c98c388b7e8589aca-Paper.pdf (full text) | "Our study shows, somewhat surprisingly, little evidence of substantial overfitting." "our findings call into question whether common practices such as limiting test set re-use increase the reliability of machine learning." §1: outliers "usually have pathologies such as non-i.i.d. data splits or (effectively) small test sets." | Kaggle classification, i.i.d. splits, large test sets; excludes time series | against treating O3's re-reads as the larger danger. Its own exception is a non-i.i.d. split, which a time-ordered holdout is |
+| A, ARGUES THE OTHER WAY | Recht, Roelofs, Schmidt & Shankar 2019, "Do ImageNet Classifiers Generalize to ImageNet?", ICML 2019, https://arxiv.org/abs/1902.10811 (partial: the first 100,000 of 206,098 characters) | "Our results suggest that the accuracy drops are not caused by adaptivity"; §5.1 caveat: the experiments "do not exclude all variants" | image classification, two benchmarks | the same direction as Roelofs |
+| A (abstract only) | Inoue & Kilian 2005, "In-Sample or Out-of-Sample Tests of Predictability: Which One Should We Use?", Econometric Reviews 23(4):371-402, https://ideas.repec.org/a/taf/emetrv/v23y2005i4p371-402.html | "results of in-sample tests of predictability will typically be more credible than results of out-of-sample tests" | predictive regressions; body not read in this run | argues that holding out costs power. It bears on the worth of a holdout, not on where its boundary sits |
+
+**Arithmetic (derived, not from a source):** under O1 the new holdout starts at 0.75·N₂, which is before the old
+series end N₁ whenever N₂ < N₁ / 0.75, that is, for growth under about 33%. So O1's holdout ALSO contains
+bars an earlier look read. Measured: a median 3.1% of it is fresh (step 1). **Both O1 and O3 re-read. Only
+O1 also trains on read bars, and only O1 changes the candidate.**
+
+**No source compares the two failures head-on.** A search for one ("holdout reuse time series growing data
+fresh holdout re-split") returned only vendor and tutorial pages (grade C at best). None was used. The
+comparison is therefore the simulation's (grade E).
+
+### NOT USED (not read in full text, or known second-hand only)
+
+- Tashman 2000, IJF 16(4):437-450: ScienceDirect 403; no abstract on IDEAS or Semantic Scholar. A snippet
+  says it favours rolling-origin evaluation, but that was not verified, and "rolling origin" there may mean
+  only advancing the forecast origin. Nothing rests on it.
+- Dwork et al. 2015, Science 349 itself (the arXiv companion above was read instead); Bailey et al. 2014,
+  Notices AMS (403); Rossi & Inoue 2011 and Weiss & Kulikowski 1990 (citations only); Harvey & Liu 2015,
+  Cerqueira et al. 2019, Mania et al. 2019, Blum & Hardt 2015: not fetched.
