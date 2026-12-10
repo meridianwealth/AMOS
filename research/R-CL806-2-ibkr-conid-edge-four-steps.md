@@ -3,7 +3,8 @@
 F207-TRADED-UNIVERSE-ONE-SOURCE, row CL-806. Session A12, worktree wt-A12,
 2026-12-10. Four steps, one commit each. Researched at 51b16f0a.
 
-**Four-step: step 1 of 4**
+~~**Four-step: step 1 of 4**~~ *(struck 2026-12-10: step 2 landed)*
+**Four-step: step 2 of 4**
 
 **Why this note exists.** R-CL806-2 is the second PROVISIONAL self-resolved at
 the F207 build (1b943972, addendum 1352). On 2026-11-20 Hussain sent back every
@@ -139,3 +140,71 @@ rules; the act a ruling would own is named in step 3.
 2. Is "no caller does it today" an accepted basis for leaving a control unbuilt?
 3. Is a list of permitted contracts the established bound, or a contract-level
    check (V)?
+
+## 2. Step 2 — graded sources, full text, at each break
+
+A research leg (research-leg agent, 2026-12-10) fetched and read each row
+below. Where it read a mirror or only part of a text, the row says so. The
+build's own table (`research/R-CL806-traded-universe-one-source.md` section 6)
+graded the same 15c3-5, RTS 6, FCA and NIST rows on 2026-11-19 from the same
+pages; this step re-reads them at the breaks of step 1 and adds the CFTC rule
+and NIST CM-7/AC-6.
+
+| Grade | Source | Finding | Scope |
+|---|---|---|---|
+| A | SEC Rule 15c3-5(c)(2), 17 CFR 240.15c3-5. https://www.law.cornell.edu/cfr/text/17/240.15c3-5 (PRIMARY, full text; the eCFR page redirected to a bot gate, so this is the LII copy) | (c)(2)(ii): "Prevent the entry of orders for securities for a broker or dealer, customer, or other person" "if such person is restricted from trading those securities;" | US broker-dealers with market access, securities only; binding rule. It does not reach crypto spot or a non-broker trader. |
+| A | SEC Division of Trading and Markets, staff FAQ on Rule 15c3-5. https://www.sec.gov/files/faq-15c-5-risk-management-controls-bd.htm (PRIMARY, full text) | Q6: "automated pre-trade controls must be used at the point that the orders are systematized." Q16: "must be applied on an automated, pre-trade basis" "before orders are routed to the exchange or ATS". | Staff guidance, not rule text; same US scope. **Partly the other way:** Q5 allows tools another party provides "so long as the broker-dealer has direct and exclusive control over those tools or technology." |
+| A | Commission Delegated Regulation (EU) 2017/589 (RTS 6), Article 15. https://www.legislation.gov.uk/eur/2017/589/article/15 (PRIMARY, full text, UK retained copy; the EUR-Lex text is UNFETCHABLE, two URLs returned an empty page) | 15(5): "An investment firm shall automatically block or cancel orders from a trader if it becomes aware" "that that trader does not have permission to trade a particular financial instrument." 15(1): pre-trade controls "on order entry for all financial instruments". | Algorithmic investment firms in MiFID instruments, EU/UK. The page flags "revoked by 2023 c. 29" as an outstanding change. Silent on where in the stack the block sits. |
+| A | FCA, multi-firm review, "Algorithmic trading controls: high-level observations" (August 2025). https://www.fca.org.uk/publications/multi-firm-reviews/algorithmic-trading-controls-high-level-observations (PRIMARY, full text) | "Many firms carry out pre-trade controls at an internal server level." "This meant that orders could not leave the firm's internal gateway if a pre-trade control was breached." | Observations of 10 UK principal trading firms; no new rule; silent on restricted-instrument lists. |
+| A (argues the other way) | CFTC, Electronic Trading Risk Principles, final rule, 86 FR 2048. https://www.cftc.gov/LawRegulation/FederalRegister/finalrules/2020-27622.html (PRIMARY, PARTIAL: the first 100k of 265k characters read) | "the Commission will not specify particular required controls"; "DCMs are best positioned to determine what risk controls and rules are appropriate." | US futures exchanges (DCMs) only. Principles over prescribed controls, the control left to another layer. Silent on instrument allowlists. |
+| A, NOT USED as primary (secondary mirror) | NIST SP 800-53 Rev. 5, AC-6 Least Privilege. https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-6/ (the NIST PDF https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf was fetched but its text could not be extracted) | "Employ the principle of least privilege, allowing only authorized accesses for users (or processes acting on behalf of users) that are necessary to accomplish assigned organizational tasks." | US federal information security, not trading; the analogy (a process may send only the contracts it is authorised for) is ours, not NIST's. Read second-hand. |
+| A | NIST CSRC glossary, "defense-in-depth" (NISTIR 8183, from ISA/IEC 62443). https://csrc.nist.gov/glossary/term/defense_in_depth (PRIMARY, full text) | "layering heterogeneous security technologies in the common attack vectors to ensure that attacks missed by one technology are caught by another." | A definition, not a requirement; security, not trading. |
+| NOT USED (unfetchable) | FIA, "Best Practices for Automated Trading Risk Controls and System Safeguards" (July 2024). https://fia.org/sites/default/files/2024-07/FIA_WP_AUTOMATED%20TRADING%20RISK%20CONTROLS_FINAL_0.pdf | The PDF came back as compressed binary and could not be read. | — |
+
+### At the break of K: is "no caller does it today" a basis?
+
+No A source accepts caller behaviour as the control. Each describes a control
+that exists and fires at order entry: "prevent the entry of orders" (15c3-5),
+"at the point that the orders are systematized" (FAQ Q6), "automatically block"
+(RTS 6 15(5)), "could not leave the firm's internal gateway" (FCA). K's safety
+is M1 and M2, two facts about callers; neither is a control, and M2 is ruled to
+end (CL-1117). **The sources break K as a resting state.** None of them binds
+this estate (crypto spot and a private account are outside 15c3-5's and RTS 6's
+scope); they are the established form, not a duty.
+
+### At the breaks of B and V: a permitted list, or a contract check?
+
+RTS 6 15(5) is phrased per instrument: "permission to trade a particular
+financial instrument". 15c3-5(c)(2)(ii) is per security a person is
+"restricted from trading". **Both are a list of permitted instruments**, which
+is C's map (or B's), not V's contract-definition check. V answers our own
+CL-352 (a resolved conid that is the wrong contract), which no source here
+covers; it is grade E, our own record.
+
+### At the break of P: a suite-time pin instead of a send-time block?
+
+The FAQ's "automated, pre-trade basis" and the FCA's "internal gateway" both
+place the control in the order's own path at run time. A test that fails at
+suite time is not in the path. Defence in depth (NIST) supports P as a SECOND
+layer, never as the only one.
+
+### The other way
+
+The CFTC rule leaves controls to the exchange layer, and FAQ Q5 allows a
+control another party provides. The venue-side analogue here is IBKR's own
+account trading permissions (not measured in this note). **Read against step 1, that is a second layer, not the
+firm's own:** the venue knows what the account may trade, not what this estate
+declared to G1 (the R-CL806 gap). And Q5's condition is "direct and exclusive
+control", which the estate does not have over IBKR's permissions. AC-6 points
+the same way as C (a process sends only what it is authorised for), by analogy
+only.
+
+### By option
+
+| | Sources |
+|---|---|
+| K | broken: no source treats caller behaviour as a control |
+| B | supported in form (a permitted list at entry), but per conid, not per instrument; step 1's cross-symbol case stands |
+| C | supported in form: per instrument, at entry, the list the firm holds (RTS 6 15(5), 15c3-5(c)(2)(ii), FAQ Q6, FCA) |
+| P | a second layer only (NIST defence in depth) |
+| V | uncovered by the sources; answers our own CL-352 (grade E) |
