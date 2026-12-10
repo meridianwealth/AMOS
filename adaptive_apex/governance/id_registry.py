@@ -3485,6 +3485,9 @@ CL_DISPOSITION: dict = {
     # blasts one landed commit alone; CL-1101 tracked_at names files from the revision (git ls-tree). Build 34d67a69
     "1088": FOLDED_DONE,
     "1101": FOLDED_DONE,
+    # F142 / CL-1345 (session A3, 2026-12-10, ledger addendum 1660; vault bff87c33): the theme map reads a family
+    # parked when it has only parked since it last progressed (theme_coverage.history_parked). Build 0f5a6104
+    "1345": FOLDED_DONE,
 }
 
 
