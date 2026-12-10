@@ -3786,6 +3786,54 @@ FAULT_CLASS: Dict[str, str] = {
     # Q13 maturation legs ruled; no store carries either, router stubs both
     # with matured_on
     "CL-1401": "K09",
+    # C-O8 long-leg share ruled (Q10), no producer; 1.0 neutral prior on every
+    # index value
+    "CL-1402": "K09",
+    # table rank_basis and index_value say attention index; the cut orders
+    # unfocused patches by daily vol
+    "CL-1403": "K05",
+    # cold-start class key 'fx' matches no patch class ('forex'); forex seed
+    # weight 0.0
+    "CL-1404": "K14",
+    # lapsed Sharia PASS (valid_until 2026-09-30) still synced to creation;
+    # never re-screened
+    "CL-1405": "K04",
+    # cost_vector 0.0 on every LOOK though declared UNMETERED; proposal cost
+    # null on every row
+    "CL-1406": "K02",
+    # level_move and light_scan built and tested, no tick calls them; only L0
+    # looks recorded
+    "CL-1407": "K03",
+    # forgetting, change detector, effective patch count, tier grid,
+    # ready-rate and screening-yield terms built or recorded, never on the
+    # tick's index path
+    "CL-1408": "K03",
+    # taxonomy, PIN/PARK writer and pre-screener built; no importer, no
+    # writer, an always-empty queue
+    "CL-1409": "K03",
+    # P-R34 hysteresis built and tested, never called; only 1d labelled
+    "CL-1410": "K03",
+    # shadow slice and rotation seed in code differ from
+    # shadow_preregistration.md
+    "CL-1411": "K05",
+    # P-R40 slice arms and P-R39 simplicity verdicts have no writer; both
+    # boundary steps can never fire
+    "CL-1412": "K03",
+    # quota rows pending on 363 of 363 Q4 plans, spent on 0 of 181 sweeps,
+    # escalated by nothing
+    "CL-1413": "K12",
+    # presence records dated at recut, not at attempt; one trial id per cell,
+    # not per attempt
+    "CL-1414": "K11",
+    # hand_off occurred_at is the pool row's bar date, not the spawn date;
+    # latency reads negative
+    "CL-1415": "K11",
+    # design: table is creation's sole instrument source; code: a reordering,
+    # never a filter
+    "CL-1416": "K05",
+    # C-O2 ruled fields 5-7 (code, data, ledger pointer) absent from every
+    # table row
+    "CL-1417": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
