@@ -121996,3 +121996,42 @@ Addendum 245's words cover the derived computation layer and the S35 R-TB foldba
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1680 — F314 / CL-1367 FIXED at d69aa54f: the universe writer derives each node's listing status and records departures; the 18 nodes that vanished on 2026-11-20 are on the record (session A3, worktree wt-A3, 2026-12-10)
+
+Handed by amos-assistant from batch B-2026-12-10 (Hussain "yes", 2026-12-10). The judge's reading (R10 group 4, `audit/handbacks/depth_judge/R10 judge scope 4 of 6 (part 1 of 2).txt` line 30): *"CL-1367 | STANDS AS LOGGED. Departures are never derived; the apply_listing/diff/reconcile path has no production caller; all nodes read "listed"."* Build J (part 2 of 2, line 34): *"a planted delisting in a scratch build records DEPARTED; the 18 names that vanished on 11-20 are recorded per the ruling."* No ruling on the 18 exists on the record, so they are recorded the way F04 ruled `diff` to record a node that vanishes: a departure by disappearance, status unknown, with its reason.
+
+**The gap (R3).** `scripts/run_prospecting.py` wrote `save_universe(snapshot, ...)` straight after `build_universe_v1`, which never sets a status, so 100 dated snapshots (2026-09-01..2026-12-09) read `listed` only and a node that left the build vanished unrecorded. R4 (a): CL-481 (*"never fired because no universe member has delisted"*) and CL-1156's dated note (*"cannot fire, because the catalogues it reads are not refreshed"*) are both refuted by the code: it could not fire at all.
+
+**The build (d69aa54f).** `departures.write_snapshot`, called by `run_prospecting`, derives each node's status from the venue listing the estate already caches (Kraken AssetPairs, the EODHD US list, the EODHD FOREX list):
+- an absent, unreadable or undated listing departs nothing;
+- a listing testifies that a name is absent only for a name present in the newest snapshot taken on or before its fetch date;
+- an unread route carries the previous derived status;
+- delisted nodes are retained (P-R19);
+- the snapshot carries cumulative `departures`, backfilled from the history on the first wired write, plus `listing_basis` per route and `relisted`;
+- a delisting on a route's first reading is marked `first_reading` with "date unknown".
+
+`universe_graph.save` takes `extra` keys, which may not replace a core key. The hunt's readings keep the BUILT snapshot, and the hunt reads `universe_files.load_universe`, so nothing the loop looks at moves.
+
+**What it does that the check does not require.** The witness-date guard, the carry on an unread route, retention after the build drops a name, the whole-history backfill and the first-reading caveat. The check asks only for a planted DEPARTED and the 18.
+
+**Measured (derived from data, a scratch copy of the live stores: the 100 snapshots before 2026-12-10, the three cached listings, the live 2026-12-10 snapshot as the build).** The first wired write records 1,187 nodes, 1,166 listed and 21 delisted. Departures: 39.
+- The 18 of 2026-11-20 (AUD.US, BRL.US, CAD.US, CHF.US, CNY.US, DFKUY.US, EUR.US, EUREUR.FOREX, GBPGBP.FOREX, HKD.US, JPY.US, KVUE.US, MYR.US, SAR.US, SEK.US, THB.US, TWD.US, USDUSD.FOREX), exactly CL-1367's list. These were withdrawn by discovery (CL-527 / CL-528), not delisted by a venue.
+- 21 crypto nodes absent from Kraken's 2026-12-10 listing in every quote (ACX, AI3, CKB, CLV, EOS, ESX, HOUSE, IOTA, KEY, KIN, KOBAN, KP3R, NTRN, OMNI, SIDEKICK, SLAY, THETA, U2U, VELODROME, XION, YALA), each dated 2026-12-10 as a first reading.
+- US (list of 2026-11-06): 0 of 431 absent. FOREX (list of 2026-09-09): 0 of 80 absent.
+
+**The retired pin.** `tests/test_universe_departures.py::test_the_live_ledger_has_never_recorded_a_departure` asserted the defect against the live store and said of itself *"If this ever fails, the departure path has executed"*. It is replaced by function identity with `test_the_live_ledger_holds_only_the_status_vocabulary`, and its `tests/live_state_tests.json` entry is renamed to match. That file collected 12 tests before and 12 after.
+
+**Proof.**
+- `tests/test_cl1367_departures_wired.py`: 12 tests, all RED on 0e3112a0, now green. Plants: `test_plant_a_delisting_in_a_scratch_build_records_departed` and `test_plant_a_crypto_name_kraken_stopped_listing_is_delisted`. Twin: `test_twin_a_listed_name_stays_listed_and_departs_nothing`. Backfill: `test_names_that_vanished_before_the_wiring_are_recorded_on_their_day`.
+- Focused (`tools/suite_time.py focused --run`): 194 collected, 194 passed. Live lane: 1 collected, 1 passed.
+- `scripts/fix_loop.py diagnose CL-1367` REFUSED: *"not a live row in the queue"*. The note `research/R-CL1367-departures-wired.md` carries Route, Differential, Gap, Classification, Pre-mortem, graded research, Reconciliation, the measurement and Agreement.
+
+RULINGS: none yet. One question for Hussain, through amos-assistant, not built: should a name its venue stopped listing (today the 21 crypto nodes) leave the hunt? That is a universe act. This build records the status and changes no membership.
+
+FILES. `adaptive_apex/prospecting/departures.py`, `adaptive_apex/prospecting/universe_graph.py`, `scripts/run_prospecting.py`, `tests/test_cl1367_departures_wired.py` (new), `tests/test_universe_departures.py`, `tests/live_state_tests.json`, `research/R-CL1367-departures-wired.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- The universe writer never derived a status and departures went unrecorded: built in d69aa54f. `FIXED CL-1367`
+- Whether a venue-delisted name leaves the hunt is a universe act, asked of Hussain via amos-assistant. `LIMIT — asked of Hussain via amos-assistant, not built`
+- The US and FOREX listings are dated 2026-11-06 and 2026-09-09; a name arriving after its listing's date cannot be read absent until the listing is refreshed. `LIMIT — stated in the module; refresh is its feed's act`
