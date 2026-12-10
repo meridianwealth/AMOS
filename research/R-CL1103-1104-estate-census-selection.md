@@ -7,7 +7,7 @@ CL-1091, research/R-CL1091-focused-store-census.md section 10). Base 200345c1 (w
 
 ~~**Four-step: step 2 of 4**~~ *(struck 2026-12-10: step 3 landed, section 7)*
 
-**Four-step: step 3 of 4**
+~~**Four-step: step 3 of 4**~~ *(struck 2026-12-10: step 4 results landed RED, section 9)*
 
 **Why this note has four steps.** Both rows are engineering. CL-1103 adds tests to the builder's focused set,
 whose shape Hussain RULED (FIX_DRILL.md dated addition 2026-11-16, ledger 24e394f9), and whose first widening,
@@ -327,3 +327,40 @@ sources (step 2) and this gate.
 **CL-1104 needs no simulation:** it moves no threshold. Its census population is read from the code, and its
 proof is the plant-and-twin pair in the build (a planted `open(p, "w")` in a script a `.cmd` runs is a finding;
 the same write through `durable_replace` is not).
+
+## 9. Step 4: results (against the pre-registration 7824fd53)
+
+**Simulation leg:** scripts/mc_r_cl1103_1_read_index.py (gate c385efad, committed alone after 7824fd53), run once,
+2026-12-10, on the step-1 recording at 200345c1 and the close record as it stood. Exit 1. **Verdict: RED.**
+
+| Criterion | Result |
+|---|---|
+| C1 choice of B (design: 53 events, 127 code commits) | **FAILED.** No candidate met both bars. B=10: cover 0.491, median 137.7 s. B=15: 0.623, 219.2 s. B=30: 0.698, 597.6 s. B=60: 0.792, 997.1 s. Coverage reaches 0.70 only where the cost is about twice the 300 s bar. |
+| C2 holdout coverage (27 events) | not scored: C1 chose no B |
+| C3 holdout cost (539 commits) | not scored: C1 chose no B |
+| C4 the four culprits | held: GREEN reached 4 of 4 (all NAMED, because no B was chosen; the selector ran at B=0), RED 0 of 4 |
+| C5 twin (794 `research/*.md`) | **FAILED.** GREEN added 4,734 test selections. The twin was mis-specified: tests read and list `research/` (the citation and verify-record checks), so a research note is not a path no test reads. |
+
+**Disclosed.** The commit split is lopsided (127 design, 539 holdout) because `git log -n 2000` reached back only
+to the design window's tail; the design events come from runs back to 2026-11-06. One run, no smoke run before it.
+
+**What the RED says (R3: where a build does not move the verdict, that is the finding).** A recorded read index
+FINDS the right tests (C4, and the 66 events of step 1), but at the pre-registered bar no per-test budget makes it
+cheap enough: the reds that matter are spread across tests of every duration, and the tests that read the estate
+are among the suite's slowest (`test_f98_store_writes` 708 s, `test_addendum_citations_are_quote_verified`
+579 s). The gap is real and larger than CL-1103 says; this mechanism, at this bar, does not close it. **Nothing
+is built for CL-1103 on this note.** Lowering C1's bar, or redefining the twin, would change the check in the act
+of the build, which R3 forbids; each is a question for its own ruling, routed to amos-assistant.
+
+**Options for the sitting, carried (not built):**
+- R-CL1103-1a: adopt O4 at B=15 against a lower bar (0.62 design coverage for about 220 s per build). This is a
+  change to the pre-registered bar, so it is Hussain's call, with its own pre-registration and a fresh holdout.
+- R-CL1103-1b: make the expensive censuses cheaper instead (a census that checks only the changed files, against
+  a recorded verdict for the rest), so the budget stops excluding them. That is a build per census.
+- R-CL1103-1c: leave the focused set as ruled and move the catch to the close: a red file-reading test on a close
+  is attributed by the recording to the commit whose paths it read (CL-1380 and CL-1381 were "cause UNKNOWN").
+
+**Agreement:** the stores and the sources agree that file-reading tests are missed by code edges (66 events;
+Zhu, Shi). The gate DISAGREES with the step-3 recommendation: the recording selects correctly but not cheaply
+enough at the pre-registered bar. The recommendation is withdrawn for CL-1103, and the three options above go to
+the sitting. CL-1104 (O3) needs no simulation and stands as recommended.
