@@ -466,6 +466,53 @@ def record_consumed(path, index: Dict[str, set], key: str, series: Sequence, *,
 
 # ---------------------------------------------------------------- the live driver
 
+def restated_returns(consumed_rows: Sequence[Mapping],
+                     series_by_key: Mapping[str, Sequence]) -> List[dict]:
+    """EVERY consumed return the vendor has since restated, one row each,
+    joinable on (series, date): F43 / CL-1266.
+
+    `compare_consumed` already decides what "restated" means (returns, never
+    levels, beyond the four prints' own rounding), but its verdict reached
+    only `holder_restatements.jsonl`, capped at five per holder, and nothing
+    that USES T1's booked returns reads that store (route in
+    `research/R-CL1266-restated-consumed-return-flag.md`). This is the
+    reading a consumer joins on: every consumed series T1 stepped, not only
+    registered holder legs, and every differing return, not the worst five.
+
+    `series_by_key` maps `series_key(symbol, interval)` to today's series;
+    a key it lacks is UNREAD and is reported as such, never as clean.
+    It RECORDS. Whether a consumer excludes or discounts a restated return
+    is judge question Q1, and re-marking a booked return waits on it.
+    """
+    by_series: Dict[str, List[Mapping]] = {}
+    for r in consumed_rows:
+        by_series.setdefault(str(r.get("series")), []).append(r)
+    out: List[dict] = []
+    for key in sorted(by_series):
+        series = series_by_key.get(key)
+        if series is None:
+            out.append({"series": key, "date": None, "cause": "UNREAD"})
+            continue
+        cmp = compare_consumed(by_series[key], series)
+        for d in cmp["differs"]:
+            out.append({"series": key, **d})
+    return out
+
+
+def restated_line(rows: Sequence[Mapping], consumed: int, run_on: str) -> str:
+    """One line for a consumer's own report. Counts, never a series list."""
+    unread = sum(1 for r in rows if r.get("cause") == "UNREAD")
+    hits = [r for r in rows if r.get("cause") not in (None, "UNREAD")]
+    by: Dict[str, int] = {}
+    for r in hits:
+        by[r["cause"]] = by.get(r["cause"], 0) + 1
+    causes = ", ".join(f"{k} {v}" for k, v in sorted(by.items())) or "none"
+    return (f"RESTATED CONSUMED RETURNS (CL-1266) {run_on}: {len(hits)} of "
+            f"{consumed} consumed return(s) differ from the vendor's series "
+            f"today ({causes}); {unread} series unread. Booked returns are "
+            "UNCHANGED (re-marking waits on Q1).")
+
+
 def measure(repo, run_on: str, *, write: bool = True) -> dict:
     """Every registered holder leg's reading on today's cache. Called by the
     tester cycle (`scripts/loop_tester.py`), guarded there; reads the stores
