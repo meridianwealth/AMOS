@@ -5,11 +5,11 @@
   {
    "key": "0703eba75213a21d",
    "claim": "Covers none of the 16 machine-down events.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "16 machine-down events only in note",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "16 machine-down events not found in primary source",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "10a6208bbac32ac6",
@@ -18,16 +18,25 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
    "why": "T-SHORT green on all three seeds",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "2047e48882bcbb47",
    "claim": "This also answers the half of CL-1353 that the nightly cannot: \"nothing else pages on a dead watcher\".",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "CL-1353 quote only in note; ledger has no entry",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1353 row text not found; ledger 1353 differs",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
+  },
+  {
+   "key": "2442e561d6622b4c",
+   "claim": "For Hussain: whether to adopt R-b, which receiver, and its grace ~~(this note's data: 30 minutes would have paged twice in 83 days, 15 minutes four times)~~ (struck 2026-12-10: the replay reads 1 page at grace 30 and 2 at grace 15, section ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "replay gives 1 page at 30, 2 at 15",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "2481678cbf219796",
@@ -35,8 +44,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "machine, watcher and torn plants all paged; notifier plant paged at 60",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "replay pages on machine, watcher, notifier, torn plants",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "2d7ff8ab44b45003",
@@ -44,26 +53,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "outage plants paged all seeds; twins green; -90 only run2",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "why": "all plants paged both runs; no twin paged",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
-   "key": "38ffa60b14c96cc2",
-   "claim": "R-b. Built PROVISIONAL, short of the live act: a pinger in adaptive_apex/alerts/ that reads its URL from .env, pings only when the watcher cycle completed and the notifier heartbeat is fresh, records each attempt's outcome (never the URL), ",
+   "key": "3061dd6d5088f23a",
+   "claim": "(Corrected 2026-12-10: this line first gave dark-spell counts that included the cadence's 1970 seed row and read them as pages; replaced by the replay's figures, the original is in this note's history at a2391e99.) Derived from data; the pe",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/watcher.py",
-   "why": "no pinger module found in alerts/ anywhere",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "history at a2391e99 not checked; no git access",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
+  },
+  {
+   "key": "36fe7fc92469f16e",
+   "claim": "Small N per cell: 1 dark spell over 30 minutes and 1 notifier RED, the same event.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "one page at grace 30 shown; notifier RED unchecked",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "3cdbc37d26c86950",
    "claim": "The ping is one HTTPS request every 5 minutes.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "design statement; no pinger code found",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1265_deadman.py",
+   "why": "PERIOD_S = 300 seconds",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
+  },
+  {
+   "key": "46cef203e12c14c2",
+   "claim": "R-b, to be built PROVISIONAL short of the live act if its gate adopts it: a pinger that reads its URL from .env, pings only when the watcher cycle completed and the notifier heartbeat is fresh, records each attempt's outcome (never the URL)",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "proposal text; gate model matches, build absent",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "49061b0bcdfc2c53",
@@ -71,35 +98,44 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "process account appears only in the note",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "why": "process claim about drill step 23, research note only",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
+  },
+  {
+   "key": "4b927c8801757035",
+   "claim": "(Corrected 2026-12-10: first written as \"Built PROVISIONAL\"; the gate did not adopt R-b in either run, section 7.1, and nothing for it was built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "verdict DO NOT ADOPT in run 2",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "4c176f25ffda53b9",
    "claim": "Addendum 1134 (asks go to his phone): the receiver's page goes where he chooses, his act.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "addendum 1134 not checked against ledger",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
-  },
-  {
-   "key": "4c97c5859d72c58a",
-   "claim": "Small N per cell: 2 dark spells over 30 minutes and 1 notifier RED.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "N counts only in note; the 2 is contradicted",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1134 sends asks to amos-assistant",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "5348a53fb1e9704d",
    "claim": "Content rule 3 (R-CL514-1): the ping carries no content.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "R-CL514-1 rule cited only in note",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL514-1 keeps content rule 3 unchanged",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
+  },
+  {
+   "key": "5b012020a0f640ed",
+   "claim": "The original is at a2391e99.) R-a is NOT built (S6, S7: a duplicate page for no measured case).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "commit a2391e99 and R-a status not checked",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "5ba9480eabfd9c5f",
@@ -108,7 +144,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run1.json",
    "why": "ra_sends zero in spell and watcher outage",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "6136c4a64b1d8c7b",
@@ -116,8 +152,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "replay half verified; source grades only in note",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "why": "source grades S1,S2,S4 only in research note",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
+  },
+  {
+   "key": "64ab271a09bef357",
+   "claim": "The receiver model replayed over watcher_cadence.jsonl (83 days, section 5) reads 1 page at grace 30 (2026-11-05, the unclean reboot) and 2 at grace 15.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "whole_record_pages: 1 at grace 30, 2 at 15",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "6d3acd72a9fae612",
@@ -125,26 +170,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "P-NOTIFIER-90 red latency 60 on all three seeds",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "P-NOTIFIER-90 red 60 on all seeds; bound 70",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "6ef6c5d9ec6f002d",
    "claim": "A 60-minute notifier death ends exactly at the page time, and cycle jitter of under a second decides it.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "jitter explanation not checkable from records",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "60-min plant paged on two seeds, silent on one",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "724c240031b3eaa3",
    "claim": "So there is no ADOPTED recommendation to build on. Nothing is built for R-b.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:70ace5ca",
-   "why": "commit says nothing built for R-b, no third run",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
+   "why": "build state only in research note; no ledger found",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
+  },
+  {
+   "key": "7480f0773c73034b",
+   "claim": "(Corrected 2026-12-10 from \"2 dark spells\", which counted the 1970 seed row.) No rate is claimed from them; the claim is structural (a same-host sender is down when the host is) and holds at N = 1.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "correction history and structural claim not checkable",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "8134a2e9ba2d2a76",
@@ -152,17 +206,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "2/1/0 pages, identical to run1.json",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "why": "2,1,0 pages; run1 also empty at 60",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "8255920d68615752",
    "claim": "Until then the seam reads UNCONFIGURED on the nightly, never GREEN.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/watcher.py",
-   "why": "no pinger or deadman receipt code found",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "nightly seam state not found; nothing built",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "8c46d747cda58cd9",
@@ -170,17 +224,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "P-NOTIFIER-60 silent/paged/paged on the three seeds",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
-  },
-  {
-   "key": "90497b8becd41313",
-   "claim": "No rate is claimed from them; the claim is structural (a same-host sender is down when the host is) and holds at N = 1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "reasoning statement only in note",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "P-NOTIFIER-60 silent 1265, paged other two seeds",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "94b285a487101691",
@@ -189,25 +234,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
    "why": "T-HEALTHY green on all three seeds",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
-  },
-  {
-   "key": "987e1223cc663167",
-   "claim": "2026-11-05, 0.83 h, the unclean reboot); over 60 minutes, 1.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "grace-60 page list empty; 0.83h is under 60 min",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
-  },
-  {
-   "key": "98bbb30c8539446f",
-   "claim": "For Hussain: whether to adopt R-b, which receiver, and its grace (this note's data: 30 minutes would have paged twice in 83 days, 15 minutes four times).",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "quoted page counts 2 and 4 contradicted: 1 and 2",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "a0e498593f720ce0",
@@ -215,8 +242,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "P-WATCHER red latency 30 on all three seeds",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "P-WATCHER red 30 on all seeds; bound 40",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "a8409bd6e9f84c06",
@@ -224,8 +251,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "P-TORN red latency 30 on all three seeds",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "P-TORN red 30 on all seeds; bound 40",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "b16f9b20368fd3f1",
@@ -233,53 +260,53 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "P-MACHINE red latency 35 on all three seeds",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "P-MACHINE red 35 on all seeds; bound 40",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "b6083a2a3732deea",
    "claim": "The 83 days that motivated R-b also give its page count; the gate (step 4) replays the same days, so its page count is a description of them, not a forecast.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "design statement only in note",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "gate replays the same cadence, ~83 days",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
+  },
+  {
+   "key": "becc7c994440ed70",
+   "claim": "Simulation leg: scripts/mc_cl1265_deadman_run2.py (run 2, record artifacts/mc_cl1265_deadman/run2.json; it imports run 1's gate of section 4 unchanged, whose record is artifacts/mc_cl1265_deadman/run1.json); both runs NOT ADOPTED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1265_deadman_run2.py",
+   "why": "imports run1 gate; both records DO NOT ADOPT",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "bfc1584db6fca9c3",
    "claim": "A settled ruling it re-opens: CL-89 component 7 ruled a dead-man on the notifier;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "CL-89 ruling not found in ledger by grep",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-89 component 7 dead-man text not found",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "c0619f4e69f3f4a0",
    "claim": "Run 2026-12-10 ~22:55Z by py -3.14 scripts/mc_cl1265_deadman_run2.py --seed 73907 --out artifacts/mc_cl1265_deadman/run2.json (fresh seed 73907, distinct from 1265, 20261210 and 48611).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "seeds include 73907; gate mc_cl1265_deadman_run2 recorded",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
-  },
-  {
-   "key": "c10e45baaf6eaccd",
-   "claim": "R-a is NOT built (S6, S7: a duplicate page for no measured case).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "no R-a code exists, but only the note says so",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "file": "scripts/mc_cl1265_deadman_run2.py",
+   "why": "seed 73907 distinct from 1265, 20261210, 48611",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "cc78ca8e8c123813",
    "claim": "The fatigue cost can be read from our own record. A receiver expecting a ping every 5 minutes with a grace G pages on every dark spell longer than about G + 5 minutes.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "structural claim, only the note states it",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1265_deadman.py",
+   "why": "receiver due = last + period + grace",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "d5cc7c59d7cb6a6a",
@@ -287,17 +314,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "latencies 30-35 min, healthy twins green",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
-  },
-  {
-   "key": "db88dd3d5c93910d",
-   "claim": "Simulation leg: scripts/mc_cl1265_deadman.py (run 1, record artifacts/mc_cl1265_deadman/run1.json) and scripts/mc_cl1265_deadman_run2.py (run 2, record artifacts/mc_cl1265_deadman/run2.json); both NOT ADOPTED.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "both scripts and records exist, both DO NOT ADOPT",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "why": "latencies 30-35 min for machine, watcher, torn",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "e3d806ab51c66844",
@@ -305,17 +323,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "sha 8d6bab271878f933 and 23702 cycles match",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "sha 8d6bab271878f933, 23702 cycles",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "e68d9035fe88143d",
    "claim": "Hindsight labels: the 11-05 outage is labelled machine-wide by the System log's own Kernel-Power 41, written at the time, not by us.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "Kernel-Power 41 log not readable here",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1265_deadman/run2.json",
+   "why": "System log Kernel-Power 41 not readable here",
+   "run": "c188d1ce-0151-4005-81c1-aaff4b9759f9"
   },
   {
    "key": "e6d7a53fd8006c19",
@@ -323,8 +341,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "verdict DO NOT ADOPT, prereg 91d105c5, no third run",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "why": "verdict DO NOT ADOPT, prereg 91d105c5; no-third-run unchecked",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "ea8aceb0cfc899ae",
@@ -332,35 +350,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "60 min notifier; pages 1 at grace 30, 2 at 15",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
-  },
-  {
-   "key": "ef38e322c60813c1",
-   "claim": "So a 30-minute grace would have paged twice in 83 days, both on real outages with the notifier down or about to be; a 15-minute grace four times.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "1 page at grace 30, 2 at grace 15",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "notifier 60; 1 page at grace 30, 2 at 15",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "f06b9de52df454d0",
    "claim": "The mechanism did what it is for, every time; the twin I set was on the boundary. With pings only at 5-minute cycles, the last fresh ping after a notifier stops is at 25 minutes (the 30-minute cycle reads 30 minutes plus the notifier's last",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "60-min latency verified; cycle mechanism only in note",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
-  },
-  {
-   "key": "f80998ca1305fa19",
-   "claim": "From watcher_cadence.jsonl (83 days): dark spells over 15 minutes, 4; over 30 minutes, 2 (2026-11-04, 0.49 h;",
-   "verdict": "WRONG",
-   "said": "WRONG",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_cl1265_deadman/run2.json",
-   "why": "only 1 page at grace 30; 0.49h is under 30 min",
-   "run": "16e26c57-a3ae-41fc-a103-3e131a245d30"
+   "why": "notifier latency 60 in record; 65 from script constants",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   },
   {
    "key": "fd9945dcb38288b1",
@@ -368,8 +368,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1265-1-out-of-band-route-four-steps.md",
-   "why": "S6 grade A argument only in note; 1-in-83 verified",
-   "run": "99d5392a-c50d-4266-bf09-0f2c57b72dea"
+   "why": "S6 argument only in research note; 1-in-83 matches",
+   "run": "465bf980-a703-4263-80d9-c850b95f2041"
   }
  ],
  "runs": [
@@ -385,6 +385,96 @@
   {
    "session_id": "99d5392a-c50d-4266-bf09-0f2c57b72dea",
    "cost_usd": 0.2771004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "de86e82a-1374-4847-8108-dd76e4b6fe54",
+   "cost_usd": 0.3162739,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "b1ec3f16-675a-4c05-b9ee-d3b8754b17c4",
+   "cost_usd": 0.3130963,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "a93f97dc-ec94-4af0-bb70-0ea8d448958e",
+   "cost_usd": 0.3242049,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "cc8c50e5-f0fe-408d-b904-57a075e31895",
+   "cost_usd": 0.1515381,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "afda8616-4b91-4d96-8eed-4437a2983d73",
+   "cost_usd": 0.3293491,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "92786699-114d-432c-8afc-6d8a223b1d3d",
+   "cost_usd": 0.1482936,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "2882e2e3-acf6-4d99-8c0f-2c72ac678c36",
+   "cost_usd": 0.30899119999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "762f84ab-fb15-42c6-af43-0f471e3177a0",
+   "cost_usd": 0.26993259999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "c188d1ce-0151-4005-81c1-aaff4b9759f9",
+   "cost_usd": 0.3811095,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "465bf980-a703-4263-80d9-c850b95f2041",
+   "cost_usd": 0.3040367,
    "model_ids": [
     "claude-sonnet-5-5"
    ],

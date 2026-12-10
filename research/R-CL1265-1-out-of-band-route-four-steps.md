@@ -83,7 +83,9 @@ Measured by `research/R-CL1265-gate/step1_measure.py` (read-only, live tree's st
   written by the watcher's first cycle AFTER the reboot. A second unclean reboot followed at 14:49.
 - **Machine-down events since 2026-09-19 (83 days): 16.** 12 clean shutdowns (event 6006; 14 initiated,
   event 1074) and 4 unclean (event 41: 2026-11-04 16:47, 11-05 14:09, 11-05 14:49, 11-18 15:47). The watcher's
-  cadence has 4 gaps over 15 minutes, 2 over 30 and 1 over 60 (the 11-05 one): most reboots are short.
+  cadence has 3 gaps over 15 minutes, 1 over 30 (the 11-05 one) and 0 over 60: most reboots are short.
+  *(Corrected 2026-12-10: first written as 4, 2 and 1, which counted the cadence's 1970 seed row; the
+  original is at 043ebc4c.)*
 - **No outage confined to the notifier process is on record.** The manager's `ensure` restarts a dead loop
   (the watcher's own text: *"the manager's ensure should have restarted it"*), and none has lasted 30
   minutes with the machine up.
@@ -159,10 +161,10 @@ reliability; that would be grade E, and our 83 days are its input.
   notifier stops. The receiver needs to know nothing about the estate. This also answers the half of
   CL-1353 that the nightly cannot: *"nothing else pages on a dead watcher"*.
 - **The fatigue cost can be read from our own record.** A receiver expecting a ping every 5 minutes with a
-  grace G pages on every dark spell longer than about G + 5 minutes. From `watcher_cadence.jsonl` (83 days):
-  dark spells over 15 minutes, 4; over 30 minutes, 2 (2026-11-04, 0.49 h; 2026-11-05, 0.83 h, the unclean
-  reboot); over 60 minutes, 1. So a 30-minute grace would have paged twice in 83 days, both on real outages
-  with the notifier down or about to be; a 15-minute grace four times. Derived from data; the period and the
+  grace G pages on every dark spell longer than about G + 5 minutes. The receiver model replayed over `watcher_cadence.jsonl` (83 days, section 5) reads
+  1 page at grace 30 (2026-11-05, the unclean reboot) and 2 at grace 15. *(Corrected 2026-12-10: this
+  line first gave dark-spell counts that included the cadence's 1970 seed row and read them as pages;
+  replaced by the replay's figures, the original is in this note's history at a2391e99.)* Derived from data; the period and the
   grace are set on the receiver, by its account holder, and are not a number in any decision path here.
 - **The ping must carry nothing.** A bare request to a URL. The URL is a secret (whoever holds it can silence
   or fake the switch), so it lives in `.env` beside the bot token, is read through `secret_env`, and is
@@ -188,7 +190,7 @@ reliability; that would be grade E, and our 83 days are its input.
   (step 4) replays the same days, so its page count is a description of them, not a forecast. Stated.
 - **Hindsight labels:** the 11-05 outage is labelled machine-wide by the System log's own Kernel-Power 41,
   written at the time, not by us.
-- **Small N per cell:** 2 dark spells over 30 minutes and 1 notifier RED. No rate is claimed from them;
+- **Small N per cell:** 1 dark spell over 30 minutes and 1 notifier RED, the same event. *(Corrected 2026-12-10 from "2 dark spells", which counted the 1970 seed row.)* No rate is claimed from them;
   the claim is structural (a same-host sender is down when the host is) and holds at N = 1.
 - **Uncounted trials:** six routes considered (O0 to O5); all are in this note.
 - **Cost differences:** S5's free tier costs nothing; SMS or phone delivery is paid. The ping is one HTTPS
@@ -203,13 +205,14 @@ reliability; that would be grade E, and our 83 days are its input.
 
 ### 3.4 The recommendation
 
-**R-b.** Built PROVISIONAL, short of the live act: a pinger in `adaptive_apex/alerts/` that reads its URL
+**R-b**, to be built PROVISIONAL short of the live act if its gate adopts it: a pinger that reads its URL
 from `.env`, pings only when the watcher cycle completed and the notifier heartbeat is fresh, records each
-attempt's outcome (never the URL), and reads UNCONFIGURED while no URL is set; the watcher calls it at the
-end of its cycle; the nightly writes a `WATCH.deadman` receipt (UNCONFIGURED reads SKIPPED with that word,
-a configured pinger whose last success is older than the watcher's bound reads RED). R-a is NOT built (S6,
+attempt's outcome (never the URL), and reads UNCONFIGURED while no URL is set; and a nightly receipt that
+never reads GREEN while it is unconfigured. *(Corrected 2026-12-10: first written as "Built
+PROVISIONAL"; the gate did not adopt R-b in either run, section 7.1, and nothing for it was built. The
+original is at a2391e99.)* R-a is NOT built (S6,
 S7: a duplicate page for no measured case). **For Hussain:** whether to adopt R-b, which receiver, and its
-grace (this note's data: 30 minutes would have paged twice in 83 days, 15 minutes four times). Until he
+grace ~~(this note's data: 30 minutes would have paged twice in 83 days, 15 minutes four times)~~ *(struck 2026-12-10: the replay reads 1 page at grace 30 and 2 at grace 15, section 5)*. Until he
 does, the estate is exactly as covered as today, and says so every night.
 
 ## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1265_deadman.py` exists)
@@ -400,8 +403,9 @@ mechanism, and CL-1265 stays open on this reading.
 | B | kube-prometheus Watchdog runbook | for an external receiver of the pipeline's dead-man |
 | B | SRE Workbook, Monitoring | loose coupling of the monitoring's parts |
 
-**Simulation leg:** scripts/mc_cl1265_deadman.py (run 1, record artifacts/mc_cl1265_deadman/run1.json) and
-scripts/mc_cl1265_deadman_run2.py (run 2, record artifacts/mc_cl1265_deadman/run2.json); both NOT ADOPTED.
+**Simulation leg:** scripts/mc_cl1265_deadman_run2.py (run 2, record artifacts/mc_cl1265_deadman/run2.json;
+it imports run 1's gate of section 4 unchanged, whose record is artifacts/mc_cl1265_deadman/run1.json); both
+runs NOT ADOPTED.
 
 **Agreement:** the three legs agree that a same-host route cannot report the outage on record: the
 measurement (a whole-machine unclean reboot), the replay (R-a sent 0 in both outages) and the sources (S1,
