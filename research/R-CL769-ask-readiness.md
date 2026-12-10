@@ -374,3 +374,50 @@ relaxation has a number to beat.
   stop;
 - each strict option holds the plant, and passes the healthy twin;
 - the census, re-run at a pinned commit, reproduces step 1's counts.
+
+## R-CL769-1, Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be `scripts/mc_cl769_1_readings.py`, committed alone
+after this section, compiled and never run before that commit. It imports the shipped reader
+(`adaptive_apex/governance/ask_readiness.py`, unchanged) and `research/measure_cl769_1.py`'s relaxations
+(`RELAX`) and population rule, as committed in 8cf56a20. It prints to stdout only, and its output is kept whole in
+`research/data/R-CL769-1/gate_run.txt`. Its R24 literal carries seed 769, fixed, declared and unused: nothing is
+sampled. The pre-registration declares no deciding input, and the gate writes no record under `artifacts/`.
+
+**Simulation leg:** scripts/mc_cl769_1_readings.py
+
+**Leg P, the plants.** Synthetic note histories go through the shipped `judge`, with dates of 2026-11-01 so that
+no dated obligation (R1, V1, F2) is in play. The HEALTHY twin H has six commits:
+- Step 1;
+- Step 2, with a verbatim quote;
+- Step 3, stating a recommendation;
+- a Step 4 pre-registration naming `scripts/mc_plant.py`;
+- the gate, alone;
+- Step 4 results citing the pre-registration's commit.
+
+The RED plants are each one change to H:
+- **PA**, stepless: the note's headings are Route, Gap and Contract, and nothing opens a step (the four asks of
+  step 1);
+- **PB**: the results cite the gate's commit, not the pre-registration's;
+- **PC**: the gate's commit also carries `adaptive_apex/research/plant_module.py`, the module under test;
+- **PC2**: the gate's commit also carries the note, with the pre-registration's body amended.
+
+**Leg C, the census.** Step 1's measurement re-run at the pinned commit **a9841c39** (the tree step 1 measured),
+reading the ledger and the notes at that commit through git, never the disk.
+
+**Criteria, fixed now.** GREEN iff all of these hold:
+- **P0.** H reads READY under the strict reader.
+- **P1.** PA reads NOT READY strictly, and READY with `a_len`'s findings dropped (the A2 break).
+- **P2.** PB reads NOT READY strictly, and READY with `b_len`'s dropped (the B2 break).
+- **P3.** PC reads NOT READY strictly, and READY with `c_len`'s dropped (the C3 break).
+- **P4.** PC2 reads NOT READY strictly, and READY with `c_len`'s dropped (the C2 break: a relaxation that lets
+  the note through admits a silent amendment).
+- **C1.** The asks population is 10 notes, 6 READY. The `a_len` flips are exactly `R-F46-register-shape.md`,
+  `R-F58-live-stores-build.md`, `R-F200-multi-writer-append.md` and `R-CL769-ask-readiness.md`. There are no
+  `b_len` or `c_len` flips.
+- **C2.** The wide population is 290 notes, 107 READY, with hits 72 / 50 / 21. The flips are 0 for `a_len`,
+  exactly `R-F53-CL825-CL828-rule-a-reader-and-gate.md` for `b_len`, and 0 for `c_len`.
+- **C3.** Of the 21 `c_len` hits, exactly 7 carry a path under `adaptive_apex/` or `tests/`, or the ledger.
+
+One run, no re-runs, no amendments. On any miss the recommendation is NOT adopted as evidenced. R-CL769-1 is then
+reported RED to amos-assistant, with the miss named.
