@@ -226,3 +226,28 @@ Hussain's ruling on R-CL1082-1. The finder is the gate's `ruled_ids` and `find`,
 are not. Run 2 DISAGREES with run 1 on P3 only, and by design. The difference is CL-413's anaphor guard, now
 carried across `;`. ADD-760 shows the finder's known limit, a reported false match. It is why C' reports and
 never retires.
+
+## 9. Step 4 — pre-registration of the replication that repairs F2 (session A2, 2026-12-10, before its wrapper exists)
+
+**Simulation leg:** scripts/mc_r_cl1082_1_run2_rep.py
+
+**Why.** Section 8 reads NOT READY on F2. In section 7 I declared the gate's inputs as a bulleted list under a
+label the feasibility reader matches, so it read the list's first bullet as a declared input that no o4e block
+carries. That was my error, and the estate's memory had already named that trap. This gate fits nothing to data
+and samples nothing, so it has no input whose extent can be counted, and this section declares none, as section 5
+did. The parse was checked before this commit: `prereg_feasibility.declared_inputs` on this section returns an
+empty list. Sections 7 and 8 are not edited.
+
+**Nothing about the test changes.** Section 7's finder, plants, live conditions and criteria apply, by reference.
+The gate under test is pinned by its git blob:
+
+- `scripts/mc_r_cl1082_1_run2.py` at blob 649e57451459533df3888f04a66cf584863ec369
+
+This test's own gate, committed alone after this section: `scripts/mc_r_cl1082_1_run2_rep.py`. It runs the
+pinned gate unchanged, captures its output, and compares it line by line with section 8's record,
+`research/f35_runs/mc_r_cl1082_1_run2.txt`.
+
+**Decision rule.** GREEN iff the pinned gate's blob matches, the gate's own verdict is GREEN, and its output
+reproduces section 8's record exactly. The live ledger may have grown since section 8, so where only the live
+report lines differ, each difference is printed, and the run is GREEN only if every section-7 criterion still
+holds. Fixed seed 1082, declared and unused. One run, no re-runs, no amendments.
