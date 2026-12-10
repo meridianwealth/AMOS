@@ -235,3 +235,50 @@ must differ from both and from trial 1's 2026121021.
 **Known limit, stated before the run:** paper returns carry many exact zeros (days out of the market); two
 strategies flat on the same days share tie blocks that raise r_s. The worlds carry no zero days. Reported with
 the live reading, not a criterion.
+
+## 15. Simulation results, trial 2, against the pre-registration at 02f9ee9e
+
+Gate `scripts/mc_cl1143_same_exposure_rank.py` at 02f9ee9e, seeds 1143, 20261210 and fresh 2026121022, D 4,000.
+Output `artifacts/gate/mc_cl1143_same_exposure_rank_run1_02f9ee9e.json` (copy
+`research/R-CL1143-CL1144-gate/run_rank_02f9ee9e.json`).
+
+**Verdict by the pre-registered rule: NOT ADOPTED**, on one clause. Not void: P-COPY 0.997 / 0.9955 / 0.99575;
+T-SECTOR 0.005 / 0.005 / 0.003. The low side holds in EVERY world on every seed (no `low_fail`): the highest
+false rate is SHOCK n 26 rho 0.7, 0.075 (seed 1143), against trial 1's 0.869 there. The high side fails in the
+same two cells on all three seeds: **T3, rho 0.95, n 26 and 29: 0.79 and 0.82** (n 60: 0.98). Trial 1 failed
+the same two cells (0.93, 0.95).
+
+**What it means.** At 26-29 shared days with t3 tails, no rule with an honest false rate catches 95% of
+rho-0.95 copies: both trials miss there, and a rule that waits for more days would miss them entirely at n 26.
+The criterion is likely infeasible at that n, which is a question about the CHECK, and R3 forbids changing the
+check in the act of a build: it goes to §46.3's route as its own act, if at all. **So no behavioural reading is
+wired.** Exact copies (rho 0.99) are caught by both rules at >= 99.5% on every window.
+
+**Live reading of the trial-2 rule (reported, not wired):** 6 pairs
+(`research/R-CL1143-CL1144-gate/live_rank_reading.log`): HOLD-DPLM.LSE-1d / S-BG-12567 (r_s 0.995, lower
+0.989), HOLD-RSG.US / HOLD-WM.US (0.944, 0.876), BH-ISUS-001 / HOLD-ASML.AS (0.914, 0.811), HOLD-ADI.US /
+HOLD-CAT.US (0.883, 0.752), BH-ISUS-001 / HOLD-DPLM.LSE (0.881, 0.744), HOLD-AZO.US / HOLD-ORLY.US (0.857, 0.701).
+
+Counted trials: 2. No third is run in this build.
+
+## 16. What is built, and what stays open
+
+- **CL-1144, built (no figure moves):** `shortlist.pair_coverage` / `coverage_phrase`; `universe_state.assess`
+  reports breadth only on complete pair coverage, else None with the coverage and the members short of it, and
+  carries `pairs_measured` / `pairs_total`; `shortlist.evaluate`'s measured text carries the pair count, its
+  VERDICT unchanged. On today's paper book: None, "15 of 1,176 pairs", 49 members named short.
+- **CL-1143, built in part:** the dead (family, instrument) check is replaced by an INSTRUMENT overlap at intake,
+  any family (no figure): AMD.US, DPLM.LSE and MXNZAR.FOREX's pairs are of this kind. **Open:** a behavioural
+  reading across instruments (a hold and its proxy, ISUS / ASML at r_s 0.91). Two trials NOT ADOPTED; the seam
+  is `adaptive_apex/testing/exposure_overlap.py` with both rules and their verdicts.
+- **To the sitting (not decided here):** (i) whether a partial pair coverage should FAIL §46's
+  effective-instrument requirement in `shortlist.evaluate` (a compliance verdict); (ii) whether CL-1143's
+  check (>= 95% of rho-0.95 copies at n 26 under t3) should be repaired by §46.3's route, given both trials
+  show it is likely infeasible at that n.
+
+**Agreement (restated with the results):** CL-1144: research (Shi 2020, Peterson & Grier 2006), our measurement
+(15 of 1,176 pairs, the 6 oldest of 49) and the planted run agree, and the build follows them. CL-1143: the legs
+DISAGREE and the disagreement decided it: the store reading surfaces the DPLM copy plainly under either rule,
+but the simulation shows Pearson cries wolf under a common shock (Forbes & Rigobon, confirmed) and the rank rule,
+honest on the low side (Bishara & Hittner, confirmed), lacks power for a 0.95 copy at our window lengths. The
+simulation outranks the single store reading, so no behavioural rule is adopted.
