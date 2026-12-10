@@ -360,3 +360,20 @@ development span, which section 5 read as a cost of up to 1.6 points. Taken toge
 is inside ±2 points either way. ~~C4 is unchanged: revisiting lifts null FP about 2.6 to 2.9 times under either boundary.~~ *(struck 2026-12-10, session A7: the claim checker read it WRONG (verify run a9caf0b1). Recomputed from the three records: O3' FP / O2 FP is 2.70, 2.52 and 2.49, and O1 FP / O2 FP is 2.96, 2.83 and 2.80. Corrected:)* C4 is unchanged: revisiting lifts null FP 2.5 to 3.0 times under either boundary (2.5 to 2.7 under O3', 2.8 to 3.0 under O1).
 
 **Agreement:** as section 5. **Step 4 reads PASS on six seeds: O3' is adopted PROVISIONAL.**
+
+## 8. Pre-registration 3 — the replication again, the gate PINNED by blob (fixed before it runs)
+
+Why: section 7's results stand on gate c5048ada, which was committed BEFORE pre-registration 2, and the
+readiness reader (G1) accepts an earlier gate only when the pre-registration pins it by blob (F249 /
+CL-1060). Sections 5 and 7 are not changed. This is a third run on new seeds.
+
+The gate under test: `scripts/mc_r_cl96_1_revisit_boundary.py` at blob `3b16328502734aee7867e137eac4dbb445ab34d8`
+
+Section 4's worlds, policies, criteria and plants are kept unchanged.
+
+**Deciding inputs:** null_cells, edge_cells
+
+Both are counted from the world grid before any visit is scored.
+
+**Seeds:** 9611, 9612 and 9613, fixed here before any of them is run. The plants run on 9611. GREEN = C1, C2
+and C3 on all three seeds. The records go to `artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/`.
