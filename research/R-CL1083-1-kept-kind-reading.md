@@ -229,3 +229,20 @@ Criteria, fixed now:
 - **K4** each plant REDs on every seed; the twin is GREEN on every seed.
 - **K5** reported, not judged: O8's mean and worst cluster misses at e = 0.05, 0.10, 0.20, beside TODAY's 0.
 A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
+
+## 10. Step 4: pre-registration, replication (committed alone, before the wrapper gate)
+
+The first run of the section-9 gate, b5cb528b, was GREEN, but its R24 literal does not carry R-24 (c)'s
+declared form (no `red`, `green`, `same_path` or fresh-seed entry), so that run cannot stand as the
+simulation leg. Section 9's gate is NOT edited. It is the gate under test, pinned by its git blob
+**66f9c850db7184311dc53734b50239e0d3ec59d0**. Its first run's record is not cited as results.
+Gate `scripts/mc_r_cl1083_1_rep.py`, committed ALONE after this section, with a conforming R24 literal:
+- RED plants: section 9's P-STRUCT, P-SELF and P-EDIT, read from the pinned gate's own output.
+- GREEN twin: O8 at e = 0.
+- Shared path: every plant and the twin come from one `run_seed` call of the pinned gate on the same frozen
+  `row_flags.json` (08590809), and differ only by the guard each plant removes.
+The wrapper checks the blob, loads the pinned gate unchanged, and runs it on seeds 1083 and 20261210 and a
+fresh OS seed.
+**Prediction, fixed now:** section 9 reproduces exactly on the fixed seeds. K1-K4 hold. O8 at e = 0 keeps 7
+false clusters against TODAY's 29 (25 freed, F35 among them). Every plant is RED, with 0 guarded misses.
+Exit 0 only if the pin holds and K1-K4 hold on every seed.
