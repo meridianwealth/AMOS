@@ -130,7 +130,7 @@ CLUSTERS = (
     Cluster(
         key="F90-METAL-CLASS-BY-SUFFIX",
         mechanism="`testing/asset_access.py` `class_from_suffix` — the vendor spelling `.FOREX` is read as the asset class, so the universe's spot metals are priced and screened as currencies wherever no schedule overrides the parse",
-        rows=("301", "352"),
+        rows=("301", "352", "1364"),
         founded_on=("301",),
         files=("adaptive_apex/testing/asset_access.py", "config/instrument_universe.yaml"),
         tier=3,
@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206", "1255"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206", "1255", "1349"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
@@ -427,7 +427,7 @@ CLUSTERS = (
         mechanism="estate-wide statistical policy with no owner — MinTRL is "
                   "the binding gate and it is a bar-length problem, and no "
                   "outlier or winsorization policy exists anywhere",
-        rows=("15", "97", "1112", "1128"),
+        rows=("15", "97", "1112", "1128", "1346"),
         founded_on=("15", "97"),
         files=("adaptive_apex/research/deflated_sharpe.py",),
         tier=3,
@@ -469,7 +469,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101", "1141", "1175", "1213", "1214", "1247", "1265", "1273"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101", "1141", "1175", "1213", "1214", "1247", "1265", "1273", "1328", "1339", "1352", "1353"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
@@ -519,7 +519,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546", "644", "659", "661", "698", "699", "700", "830", "848", "849", "1010", "1037", "1040", "1050", "1297"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546", "644", "659", "661", "698", "699", "700", "830", "848", "849", "1010", "1037", "1040", "1050", "1297", "1336"),
         founded_on=("85", "86", "102", "112"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
@@ -784,7 +784,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066", "1082", "1147", "1150", "1151", "1152", "1216"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066", "1082", "1147", "1150", "1151", "1152", "1216", "1340", "1342"),
         founded_on=("132",),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
@@ -892,7 +892,7 @@ CLUSTERS = (
     Cluster(
         key="F47-HELD-BOOK-SERIES-KEY",
         mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
-        rows=("147", "186", "279", "1293"),
+        rows=("147", "186", "279", "1293", "1361"),
         founded_on=("147",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
@@ -919,7 +919,7 @@ CLUSTERS = (
     Cluster(
         key="F50-PASS-CANNOT-BE-REVOKED",
         mechanism="the forward stage that addendum 643 hands a passed cell's later life to has no standing judge: `promotion_judge` is built and tested, its only first-party caller is a script absent from `daemon_manager.LOOPS`, and the decay monitor the tester loop does run files lessons that no consumer turns into a state change",
-        rows=("150", "162", "169", "199", "395", "1239", "1240", "1241", "1242", "1279", "1313"),
+        rows=("150", "162", "169", "199", "395", "1239", "1240", "1241", "1242", "1279", "1313", "1362", "1363"),
         founded_on=("150",),
         files=("adaptive_apex/testing/promotion_judge.py", "scripts/t2_live_run.py", "adaptive_apex/research/decay_monitor.py"),
         tier=2,
@@ -946,7 +946,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174", "1182", "1193", "1219", "1220", "1221", "1227", "1253", "1275", "1276", "1277"),
+        rows=("154", "740", "745", "746", "747", "825", "828", "1122", "1123", "1124", "1125", "1126", "1127", "1157", "1159", "1160", "1172", "1173", "1174", "1182", "1193", "1219", "1220", "1221", "1227", "1253", "1275", "1276", "1277", "1337", "1347"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
@@ -982,7 +982,7 @@ CLUSTERS = (
     Cluster(
         key="F57-ISUS-RESEARCH-PROXY",
         mechanism="t0_parity.SERIES_SPEC substitutes SPY.US (USD, S&P 500) for ISUS (GBX, MSCI USA Islamic) with no stated basis or measured fit, and every tester stage scores the holding on the substitute",
-        rows=("164", "187", "188", "813", "1250"),
+        rows=("164", "187", "188", "813", "1250", "1343"),
         founded_on=("164",),
         files=("adaptive_apex/testing/t0_parity.py",),
         tier=2,
@@ -1171,7 +1171,7 @@ CLUSTERS = (
     Cluster(
         key="F79-VENUE-FILL-FIELDS",
         mechanism="a live venue adapter returns a fill without a field the forward stage's realised-cost reading needs, so that venue's fills are counted and never costed (IBKR: the commission)",
-        rows=("277", "278", "713", "1145"),
+        rows=("277", "278", "713", "1145", "1350", "1351"),
         founded_on=("277",),
         files=("adaptive_apex/execution/live_ibkr_adapter.py",),
         tier=3,
@@ -1434,7 +1434,7 @@ CLUSTERS = (
     Cluster(
         key="F107-CODE-IDENTITY",
         mechanism="records cannot name the code that wrote them: harness receipts carry no identity and a strict reader refuses a new key, the nightly grades from uncommitted bytes, and two code versions write one ledger",
-        rows=("372", "376", "377", "1238", "1281"),
+        rows=("372", "376", "377", "1238", "1281", "1354"),
         founded_on=("372", "376", "377"),
         files=("adaptive_apex/health/ledger.py", "scripts/run_health_checker.py"),
         tier=2,
@@ -1444,7 +1444,7 @@ CLUSTERS = (
     Cluster(
         key="F108-ENVIRONMENT-PINS",
         mechanism="the interpreter and packages are unpinned and a release stamp records no environment, so an upgrade changes live behaviour with no commit and no release",
-        rows=("379", "1243"),
+        rows=("379", "1243", "1355"),
         founded_on=("379",),
         files=("requirements.txt", "requirements-dev.txt", "adaptive_apex/governance/release.py"),
         tier=3,
@@ -1716,7 +1716,7 @@ CLUSTERS = (
     Cluster(
         key="F139-SUITE-TIME-ONE-RUNNER",
         mechanism="the estate's proving work is repeated and serialised where its answer is already on record: every build owes a full suite twice by hand while the nightly promotion runs it daily and attributes it; the close's test step is serial and its base-side gates re-run verdicts of commits that cannot change; the only import-closure selector picks gates, never tests; no per-test duration is recorded",
-        rows=("554", "560", "574", "623", "625", "1251", "1252"),
+        rows=("554", "560", "574", "623", "625", "1251", "1252", "1329"),
         founded_on=("554",),
         files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "scripts/run_module_selftest.py", "FIX_DRILL.md", "conftest.py"),
         tier=2,
@@ -1743,7 +1743,7 @@ CLUSTERS = (
     Cluster(
         key="F142-RULE-BREADTH",
         mechanism="`research/family_scope.py` and the admission files admit rules one by one on a person's word; no programme adds several researched rules per family and horizon",
-        rows=("577", "576", "622", "662", "840", "996"),
+        rows=("577", "576", "622", "662", "840", "996", "1345"),
         founded_on=("577",),
         files=("adaptive_apex/research/family_scope.py", "scripts/run_specifications.py", "config/family_admissions.yaml", "config/theme_variants.yaml"),
         tier=2,
@@ -1797,7 +1797,7 @@ CLUSTERS = (
     Cluster(
         key="F149-AGENT-ROLE-REGISTRY",
         mechanism="roles exist only as briefs; one vendor-neutral role registry (authority, route, tools, HALT classes, required records, model tier, qualifying replay) with generated adapters for Claude, Codex and a local model",
-        rows=("616", "618", "619", "630", "690", "763", "1062", "1077", "1153", "1212", "1215", "1274"),
+        rows=("616", "618", "619", "630", "690", "763", "1062", "1077", "1153", "1212", "1215", "1274", "1327", "1341"),
         founded_on=("616",),
         files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py"),
         tier=2,
@@ -2364,7 +2364,7 @@ CLUSTERS = (
     Cluster(
         key="F233-CLOSE-LOCALISATION-COST",
         mechanism="a close spends most of its hours localising each red test by bisection over hundreds of commits, every probe a pytest in a fresh worktree, and records no per-phase time, so the close queue cannot keep pace with submissions",
-        rows=("878", "987", "1015"),
+        rows=("878", "987", "1015", "1348"),
         founded_on=("878",),
         files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/close_queue.py"),
         tier=1,
@@ -2481,7 +2481,7 @@ CLUSTERS = (
     Cluster(
         key="F246-RULED-BEHAVIOUR-UNPLANTED",
         mechanism="a binding ruling's enforcement is graded by CITATION (its id in a test file), never by a plant on the ruled behaviour: nothing shows the citing test fails when the behaviour is broken",
-        rows=("920", "925", "934", "1054", "1055"),
+        rows=("920", "925", "934", "1054", "1055", "1326"),
         founded_on=("920",),
         files=("adaptive_apex/health/checkers/architecture.py", "adaptive_apex/health/aimed_plants.py"),
         tier=3,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,
@@ -2742,7 +2742,7 @@ CLUSTERS = (
     Cluster(
         key="F285-ALERT-INCIDENT-LIFECYCLE",
         mechanism="the notifier's incident state is not the condition's state: a standing P1 goes silent after one repeat, an acknowledged key is never resolved so its recurrence is never sent, an unreadable or stale source resolves an open incident, and the notifier's own death is recorded where only the notifier could deliver it",
-        rows=("1224", "1225", "1226", "1280"),
+        rows=("1224", "1225", "1226", "1280", "1356"),
         founded_on=("1224",),
         files=("adaptive_apex/alerts/queue.py", "adaptive_apex/alerts/outbox.py", "adaptive_apex/alerts/rules.py", "scripts/loop_alerts.py", "adaptive_apex/health/watcher.py"),
         tier=2,
@@ -2751,7 +2751,7 @@ CLUSTERS = (
     Cluster(
         key="F286-NONFINITE-GATE-INPUTS",
         mechanism="gates whose refusals are written as `<`/`>` comparisons admit NaN, because every comparison with NaN is False; no finite-domain check at the gate's inputs or parameters",
-        rows=("1229", "1230", "1231", "1278", "1282", "1283", "1291", "1292"),
+        rows=("1229", "1230", "1231", "1278", "1282", "1283", "1291", "1292", "1357"),
         founded_on=("1229",),
         files=("adaptive_apex/runtime/economics.py", "adaptive_apex/runtime/data_integrity.py"),
         tier=3,
@@ -2954,6 +2954,78 @@ CLUSTERS = (
         files=("scripts/run_specifications.py", "adaptive_apex/testing/t1_paper.py", "scripts/replay_decisions.py", "conftest.py"),
         tier=3,
         note="Context: the engine's step and judge path and the suite that exercises it. Opened 2026-12-10 by live-review from the verified code-testing inventory; tier 3 by the stated definition, provisional. DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: F100-VAULT-READERS-UNPINNED's mechanism is a different defect; this row is an absent code-testing method of the new cluster; F105-MONEY-PATH-ROOT-ANCHOR: F105-MONEY-PATH-ROOT-ANCHOR's mechanism is a different defect; this row is an absent code-testing method of the new cluster; F106-SEALED-SUITE: F106-SEALED-SUITE's mechanism is a different defect; this row is an absent code-testing method of the new cluster; F307-TEST-TOOLCHAIN: F307 is the test toolchain around the estate (commit-time runs, coverage, static analysis, generated and fault-injection harnesses); this row is an oracle on the backtest and paper engines' own outputs (run_specifications, t1_paper, replay_decisions), a different mechanism and context window (live-review's split, 2026-12-10).",
+    ),
+    Cluster(
+        key="F309-T1-COMMON-MODE-INPUTS",
+        mechanism="the T1 paper runner reads label and learning inputs owned by other loops with no isolation, so one torn non-protective file stops every leg's step",
+        rows=("1358",),
+        founded_on=("1358",),
+        files=("scripts/t1_paper_run.py",),
+        tier=2,
+        note="Audit R06 depth pass 2026-12-10 (A4), W11.06 ablation. Protective inputs (screening register, T0 pins) are out of scope: they halt by design. DECLINED PROPOSALS at intake — F03-DATA-GATE-GATES-NOTHING: F03 is about the data gate not gating; this is about non-gating inputs halting the step; F131-INTRADAY-HORIZON: F131 is the intraday horizon wait; unrelated mechanism; F132-LOOP-SCHEDULER: F132 is the tester's single clock and cadence; this is input isolation inside one station; F97-SCORECARD-TRUNCATED: F97 is the tester writing a torn scorecard in place; this row is the runner READING inputs it does not own with no isolation.",
+    ),
+    Cluster(
+        key="F310-COST-SCAN-BLIND",
+        mechanism="the section 39 T1 static scan that keeps R-002 closed cannot see a cost rate named with the plain word cost, nor any literal outside adaptive_apex, so a second cost source can be added green",
+        rows=("1359",),
+        founded_on=("1359",),
+        files=("tests/test_cost_registry_conformance.py",),
+        tier=3,
+        note="Audit R06 depth pass 2026-12-10 (A4), W11.01 section 39 conformance plants. DECLINED PROPOSALS at intake — F17-CREATION-FEEDBACK-CIRCUIT: F17 is the failed-family to next-spawn circuit; family_convention.py is named here only as the one real rate the scan misses; F176-MULTI-INSTRUMENT-LANE: F176 holds CL-829, a rate the scan DID catch in a lane build; this row is the scan's own blind spot for names it cannot match; F199-PIT-REPLAY-PROOFS: F199 is point-in-time replay proofs; this row is the cost-literal detector, not replay.",
+    ),
+    Cluster(
+        key="F311-S39-T10-BOUNDARY",
+        mechanism="section 39 T10's registry-boundary rejection of a nominal count without its effective counterpart has no enforcement and no test",
+        rows=("1360",),
+        founded_on=("1360",),
+        files=("adaptive_apex/scenarios/gate_artifact.py",),
+        tier=3,
+        note="Audit R06 depth pass 2026-12-10 (A4), W11.01 not-activated requirement. DECLINED PROPOSALS at intake — F310-COST-SCAN-BLIND: F310 is section 39 criterion T1's cost-literal scan missing names and files; this row is criterion T10 (a nominal n without an effective sample is not rejected), a different criterion, mechanism and fix; F53-MILESTONE-UNSCORED: F53 is about milestone criteria left unscored; this is a missing boundary check on the gate record's sample fields.",
+    ),
+    Cluster(
+        key="F312-INTAKE-IDENTITY-WITNESS",
+        mechanism="tester intake admits a strategy's identity from the feed row without comparing it to an independent witness: the feed is the ledger row itself, missing fields are skipped, interval and instruments are never compared, and the pool spawn row is hashed but not compared",
+        rows=("1365",),
+        founded_on=("1365",),
+        files=("adaptive_apex/testing/intake.py", "scripts/loop_tester.py"),
+        tier=3,
+        note="latent: 0 of 48 current registry rows disagree with their spawn witness (2026-12-10). Dossier case A02 (p.59). I47 (DONE) built the present-field compare only. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: the judge's validation set for cells, upstream of the pass; this is what the tester admits after a pass is written; F09-LOOP-RECORD-UNTIMED: loop records missing their time stamps; the shared file is only the pass store, and the defect here is an identity compare at admission; F115-BASKET-PAPER-ROUTE: a multi-instrument basket has no paper route at all; this is single-instrument rows admitted with an unverified identity; F116-RECEIPT-CHAIN-WATCH: the receipt chain's watch; shares loop_tester.py only by file, not mechanism; F50-PASS-CANNOT-BE-REVOKED: F50 is a forward pass that can never be revoked once admitted; this row is intake admitting a strategy whose family, instrument or interval is never compared with its spawn witness: an identity check at admission, not revocation; F97-SCORECARD-TRUNCATED: a torn scorecard workbook from an in-place save; nothing about what identity intake admits.",
+    ),
+    Cluster(
+        key="F313-PIT-COMPANION-INPUT-SHAPE",
+        mechanism="the point-in-time companion computes with a point rule over daily dates and is handed the live judge's objects as they are: the averaged station's params and intraday window stamps, so it fails or defers on every such row",
+        rows=("1366",),
+        founded_on=("1366",),
+        files=("adaptive_apex/research/pit_companion.py", "adaptive_apex/research/pit_replay.py"),
+        tier=2,
+        note="contradicts CL-858's FIXED condition ('produces figures once a release carrying a20cfd60 is adopted and one sweep has run'): both hold since 2026-12-08/09, 0 figures. Dossier T17 / master D09. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: the judge's validation set for a cell; this is a record-only companion beside the replay that never computes, not what the judge validates on; F14-VENDOR-FETCH-AND-TIME: holds CL-858's cache staleness, now cured by the producer; the cache is current and the companion still fails on the shape of the params it is given; F184-FORWARD-EXPECTATION-BASIS: the forward expectation's basis; shares pit_replay.py by file only, the defect here is the companion's input shape.",
+    ),
+    Cluster(
+        key="F314-UNIVERSE-DEPARTURE-UNWIRED",
+        mechanism="the universe writer never derives a node's listing status, so the built departure path (departures.apply_listing / diff over listing_reconciliation) has no production caller and the point-in-time universe cannot record a departure",
+        rows=("1367",),
+        founded_on=("1367",),
+        files=("scripts/run_prospecting.py", "adaptive_apex/prospecting/departures.py", "adaptive_apex/prospecting/emission.py"),
+        tier=2,
+        note="F04 (CP-SURV-1) DONE 2026-09-26 claims status is derived; no caller since 7cad5741. Corrects the cause stated in CL-481 and in CL-1156's 2026-12-09 dated note. Needs a venue listing source per class (VendorListing); an unread listing must not depart anything (the module already refuses). DECLINED PROPOSALS at intake — F103-CACHE-PAIR-JOINT-READ: torn reads of a series cache pair; emission.py is shared by file only, the defect here is a status never derived; F15-PREMIUM-AND-BUCKET-ROUTE: holds CL-481's hold-route survivorship remedy (a selection-basis label); this is the universe writer that cannot record any departure for any route; F156-DISCOVERED-BASIS-MISATTRIBUTED: the screening basis named on an approval; shares run_prospecting.py by file only.",
+    ),
+    Cluster(
+        key="F315-FILL-RECEIPT-UNRECONCILED",
+        mechanism="fill receipts on the MX-07 chain are matched by fill_id alone and never compared with the held fills store they attest, so consumers of the store (venue book, emitter) read values no receipt vouches for",
+        rows=("1368",),
+        founded_on=("1368",),
+        files=("scripts/receipt_events.py", "adaptive_apex/reporting/receipts.py", "adaptive_apex/reporting/l_emitter.py", "adaptive_apex/testing/venue_book.py", "tests/test_receipts_chain.py"),
+        tier=3,
+        note="found by the R12 depth pass on W02.01 (item 5.6, session A11, 2026-12-10). Latent: 0 of 14 held fills drift today. The fix is reader-side (cross the chain against the store each cycle and refuse or flag a mismatch, keyed by venue and fill_id) plus R-G03's invariant 6 as a test; it does not need the signature layer (phase B). DECLINED PROPOSALS at intake — F108-ENVIRONMENT-PINS: F108 pins the interpreter and packages a release runs on; it shares l_emitter.py only, and nothing here concerns environment identity; F110-LEARNED-GATE-CR007: F110 is the learned ledger's publication gate testing CR-007's five conditions for CHANGE receipts; this is fill receipts never being compared with the held fills they attest, a cross-store check on a different event kind and different consumers (venue book, fills panel); F113-RECEIPT-CHAIN-LOCK: F113 serialises the chain's writers so seq and prev_hash cannot fork; this is the payload of an already-written receipt never being reconciled with its source row, which the lock neither causes nor prevents.",
+    ),
+    Cluster(
+        key="F316-COST-GUARD-PREMISE-STALE",
+        mechanism="the config cost scalar and the registry disagree on every current USD-quoted Kraken round trip (160 vs 180), and the guard built to detect that is registered inactive on a premise that stopped holding when the conversion leg was added",
+        rows=("1369",),
+        founded_on=("1369",),
+        files=("adaptive_apex/runtime/config_resolution.py", "config/system.yaml", "tests/test_cost_registry_pipeline_integration.py"),
+        tier=2,
+        note="drafted 2026-12-10 by A12 as audit role R05 (depth pass); placeholder owner amos-assistant DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation loop's cost input; the loop reads the registry, and this is the config scalar's guard and its pinned tests; F132-LOOP-SCHEDULER: F132 is loop scheduling; shares config/system.yaml by file only; F25-GOV-CITED-RULINGS: F25 is two decision-path numbers attributed to rulings with no text; this is a conflict guard left off after its premise changed; F288-CONFIG-KEYS-UNCONSUMED: F288 is config keys that nothing consumes; this row is a consumed guard (cost_scalar_vs_registry) registered INACTIVE on a premise false since 2026-10-26: a stale premise on a live comparison, not an unconsumed key.",
     ),
 )
 

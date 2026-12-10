@@ -3554,6 +3554,147 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1324": "K00:design",
     # no schema validation of loaded configuration
     "CL-1325": "K00:design",
+    # shadow exit lines shown at 7 session starts, 0 answers, no age or
+    # escalation; HC.release.authority's alarm on the '<reason>' rollback
+    # muted 20 days
+    "CL-1326": "K12",
+    # V1/R1 read only the verdict field: a hand-written or edited verify
+    # record (said WRONG, verdict VERIFIED, no run) reads READY
+    "CL-1327": "K01",
+    # CL-NNNN: plants NULL band flags only at >= 4/24; a 2x false-admission
+    # Judge is seen ~22% of weeks; seeds never pooled
+    "CL-1328": "K01",
+    # CL-NNNN: close T tests the declared claim, not the fold's changed paths;
+    # 28/39 closes left reachable tests unrun
+    "CL-1329": "K01",
+    # T2 sizes from event keys the Kraken adapter does not emit and passes a
+    # vendor-suffixed symbol the adapter refuses (t2_live_run
+    # _live_order_held)
+    "CL-1330": "K05",
+    # T2 freezes a working partial fill as the order's whole fill; the
+    # remainder is never recorded (t2_live_run _fill_block/_unsettled)
+    "CL-1331": "K15",
+    # the IBKR connector substitutes last for a missing bid/ask and 0.0 for a
+    # missing spread, while the quote recorder and the spread monitor treat
+    # missing as missing
+    "CL-1332": "K05",
+    # the IBKR connector rejects a prefixed or 'N/A' last price by exception
+    # and drops the two-sided bid/ask with it, while the quote recorder reads
+    # the same rows as two-sided
+    "CL-1333": "K05",
+    # per-order senders hold the runner lock up to 30 s but wait only 5 s for
+    # it; contention refuses valid sends as a second runner (audit depth R11)
+    "CL-1334": "K06",
+    # bar loop records a PERMANENT venue refusal as SUBMIT_UNKNOWN; T2
+    # classifies it (audit depth R11)
+    "CL-1335": "K06",
+    # daemon_manager._watched falls back to 5 files on any resolver exception;
+    # fingerprint flips and then misses edits (FP03)
+    "CL-1336": "K13",
+    # S1-1 book drops a leg-date with no comparator close and records nothing
+    # (FP47)
+    "CL-1337": "K15",
+    # pilot-slot floor and slot contest live only in scheduler.allocate,
+    # uncalled by any sender
+    "CL-1338": "K03",
+    # runtime reach armed in 3 of 15 loops; static_reach_misses has no caller
+    "CL-1339": "K00:design",
+    # a declared WAITING-HUSSAIN ask id joins no queue item; R-CL1086-2 open
+    # on no surface (alerts/rulings.py)
+    "CL-1340": "K14",
+    # coordinator qualification scorer reads transcripts the client deletes at
+    # 30 days; baseline no longer reproduces (governance/coord_speed.py)
+    "CL-1341": "K06",
+    # L.json tasks omit the rulings queue: 2 shown vs 244 queued
+    # (reporting/owner_tasks.py)
+    "CL-1342": "K05",
+    # T2 keys ISUS's cache on the registry name: no ISUS_daily.csv, so
+    # deployment risk UNMEASURED (HOLDING_AT_T1) and the intent has no
+    # decision bar
+    "CL-1343": "K05",
+    # broker bar reader admits NaN/inf, high<low, duplicate starts and a
+    # wrong-pair series as closed bars (FP27); bar loop 0 holders, latent
+    "CL-1344": "K00:design",
+    # CL-NNNN: theme map reads LIVE for a family whose every cell parks
+    # MORE_HISTORY (parked_families reads AUX_FEED only)
+    "CL-1345": "K00:design",
+    # door_p (1-PSR) over-rejects in the tail on heavy-tailed judged series;
+    # BHY input miscalibrated
+    "CL-1346": "K00:measured",
+    # read_prl_trail admits an undated g3 resolution under a reading dated
+    # from the predictions store
+    "CL-1347": "K11",
+    # red_cause reads a node absent at the window start as a probe that could
+    # not run (UNKNOWN) instead of a turn at or after the test's own creation
+    "CL-1348": "K00:design",
+    # CL: variant cap counts gate-passed cells as tried; same-day spent
+    # disagrees with the store's trial count
+    "CL-1349": "K05",
+    # venue book reads an IBKR LSE fill's pence price as pounds on the Flex
+    # path (audit R05 depth)
+    "CL-1350": "K00:design",
+    # no store records a fill's maker/taker role; the probe hard-codes maker
+    # None (audit R05 depth)
+    "CL-1351": "K00:design",
+    # an absent or unreadable notifier heartbeat is graded as never-run,
+    # silencing the notifier and digest dead-man checks
+    "CL-1352": "K05",
+    # the nightly's watcher-heartbeat age is taken against the run's start
+    # clock, so it reads negative and misses a watcher that stopped during the
+    # run
+    "CL-1353": "K05",
+    # a loop process the manager no longer records is invisible to the ghost
+    # sweep, status and the adoption smoke
+    "CL-1354": "K13",
+    # release verify skips __pycache__ while CPython executes header-matching
+    # .pyc
+    "CL-1355": "K00:design",
+    # a phone ruling raise reads resolved when any newer addendum lands
+    # (alerts/rules.py ruling_raised newest-only)
+    "CL-1356": "K12",
+    # NaN price -> NaN quantity passes both senders and the Kraken adapter's
+    # checks to the wire (audit depth R11)
+    "CL-1357": "K01",
+    # T1 runner: torn label/learning inputs owned by other loops halt every
+    # leg; consumed-record wire beside them is fail-open
+    "CL-1358": "K00:design",
+    # section 39 T1 cost-literal scan: name stem omits plain 'cost'; scope
+    # adaptive_apex only
+    "CL-1359": "K00:design",
+    # section 39 T10 nominal-without-effective boundary: no enforcement and no
+    # test
+    "CL-1360": "K00:design",
+    # capital_framework._cache_path keys the cache on the registry name: ISUS
+    # -> ISUS_daily.csv (absent), so BH-ISUS-001 is UNMEASURED and out of the
+    # IBKR book
+    "CL-1361": "K14",
+    # hold route discards R-CL-16's decision-time limit and writes no f28: 34
+    # hold passes have no frozen stop-out; plant: dead hold at 78% drawdown
+    # holds
+    "CL-1362": "K09",
+    # CL-NNNN: member_trends fell flag fires on ~45% of non-decaying synthetic
+    # strategies (fixed 0.10 drop, se ignored)
+    "CL-1363": "K05",
+    # CL: IBKR resolver accepts first symbol match, never the suffix's
+    # exchange/currency
+    "CL-1364": "K05",
+    # CL-NNNN: intake reads the pool spawn row (family, instrument_bar_size)
+    # into spec_hash and never compares it with the admitted
+    # family/instrument/interval
+    "CL-1365": "K05",
+    # CL-NNNN: the PIT companion's population figure is never filled on a live
+    # row (station params into a point rule; intraday end stamp compared as
+    # text)
+    "CL-1366": "K16",
+    # CL-NNNN: departures.apply_listing (CP-SURV-1) is built and tested and no
+    # universe writer calls it; status is the dataclass default
+    "CL-1367": "K03",
+    # a fill receipt and the held fill it attests can disagree and nothing
+    # compares them (receipt_events / venue_book)
+    "CL-1368": "K05",
+    # cost scalar-vs-registry guard inactive on a premise false since
+    # 2026-10-26 (audit R05 depth)
+    "CL-1369": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
