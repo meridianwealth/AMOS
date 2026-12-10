@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-CL1262-external-intake-four-steps.md",
+ "rows": [
+  {
+   "key": "506859c53e9eac7b",
+   "url": "https://sail.cs.queensu.ca/data/pdfs/TSE2017_RevisitingThePerformanceEvaluationOfAutomatedApproachesForTheRetrievalOfDuplicateIssueReports.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "301 redirect followed; PDF still compressed binary",
+   "run": "341c7d97-4060-438f-a545-47e478a33a9c"
+  },
+  {
+   "key": "7458426e2b4fb26e",
+   "url": "https://mmantyla.github.io/2014_Borg_ESEM_pre_print_A%20replicated%20study%20on%20duplicate%20detection.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary; replication claim only inferred from headings",
+   "run": "341c7d97-4060-438f-a545-47e478a33a9c"
+  },
+  {
+   "key": "748b12668355217e",
+   "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; CA-5 unreadable",
+   "run": "341c7d97-4060-438f-a545-47e478a33a9c"
+  },
+  {
+   "key": "8d7415b98182b5fd",
+   "url": "https://people.csail.mit.edu/hunkim/images/b/b2/Papers_Bettenburg2008icsm.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary; only figure metadata readable",
+   "run": "341c7d97-4060-438f-a545-47e478a33a9c"
+  },
+  {
+   "key": "90f882b8d60b2c75",
+   "url": "https://www.theiia.org/globalassets/site/standards/globalinternalauditstandards_2024january9_printable.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "341c7d97-4060-438f-a545-47e478a33a9c"
+  },
+  {
+   "key": "c88e392f1537e212",
+   "url": "https://www.nist.gov/system/files/documents/2018/11/28/693136.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; paragraphs unreadable",
+   "run": "341c7d97-4060-438f-a545-47e478a33a9c"
+  },
+  {
+   "key": "c8cbdffbed404032",
+   "url": "https://www.cs.ubc.ca/sites/default/files/tr/2005/TR-2005-20_0.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary; only file metadata readable",
+   "run": "341c7d97-4060-438f-a545-47e478a33a9c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "341c7d97-4060-438f-a545-47e478a33a9c",
+   "cost_usd": 0.1722699,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
