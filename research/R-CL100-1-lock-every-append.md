@@ -1,6 +1,6 @@
 # R-CL100-1 — CL-100's "name the multi-writer stores": lock every append and name the exceptions, or name the stores? (F200, session A15, 2026-12-10)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session A15, worktree wt-A15, built on af91a9f2. Cluster
 F200-MULTI-WRITER-APPEND-CENSUS, row CL-100.
@@ -82,3 +82,29 @@ it breaks:
   sites that are NOT locked. That only answers the row if no single-writer claim is ever needed.
 - **Crash atomicity** is out of scope (R-F200 §6, Pillai et al.): the lock serialises writers and does not
   fsync.
+
+## 3. Step 2: sources, fetched and quoted from full text
+
+Fetched 2026-12-10 by a research leg in this session, full text. Grades by addendum 411's scale.
+
+| # | Grade | Source (for B: what the publisher sells) | Verbatim | Bears on |
+|---|---|---|---|---|
+| S1 | A | POSIX.1-2024 `write()`, The Open Group, https://pubs.opengroup.org/onlinepubs/9799919799/functions/write.html (normative standard) | "the file offset shall be set to the end of the file prior to each write" and "no intervening file modification operation shall occur between changing the file offset and the write operation"; "This volume of POSIX.1-2024 does not specify the behavior of concurrent writes to a regular file from multiple threads," ... "except that each write is atomic"; "Writes of greater than {PIPE_BUF} bytes may have data interleaved, on arbitrary boundaries," | O4: the promise is per `write()` call on a POSIX system. It does not reach Windows, and not a record that a buffered text handle sends as several writes |
+| S2 | B | Microsoft C runtime `_open`, https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/open-wopen (Microsoft sells Windows and Visual Studio) | "`_O_APPEND` \| Moves the file pointer to the end of the file before every write operation." | O4: no atomicity or cross-process promise on our platform |
+| S3 | B | Win32 `WriteFile`, https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile (same seller) | "Although a single-sector write is atomic, a multi-sector write is not guaranteed to be atomic unless you are using a transaction" | O4: sector atomicity is about the disk, not where an append lands |
+| S4 | B | Win32 `LockFileEx`, https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-lockfileex (same seller) | "If a process terminates with a portion of a file locked or closes a file that has outstanding locks, the locks are unlocked by the operating system. However, the time it takes for the operating system to unlock these locks depends upon available system resources." | O1: a killed holder leaves no stale lock, but the release can lag, which the 30 s timeout absorbs |
+| S5 | B | Python `msvcrt`, https://docs.python.org/3/library/msvcrt.html (the PSF sells nothing; project documentation, not measurement) | LK_LOCK: "If the bytes cannot be locked, the program immediately tries again after 1 second. If, after 10 attempts, the bytes cannot be locked, OSError is raised." | O1: a lock wait has a bound and raises, never loses silently |
+| S6 | B | Python `io`, https://docs.python.org/3/library/io.html (same) | BufferedWriter flushes "when the buffer gets too small for all pending data;" ... "when the `BufferedWriter` object is closed or destroyed." | O1's design: the lock is held until the handle closes, not only around one write call |
+| S7 | B | Python Logging Cookbook, https://docs.python.org/3/howto/logging-cookbook.html (same) | "logging to a single file from _multiple processes_ is _not_ supported, because there is no standard way to serialize access to a single file across multiple processes in Python." and "one way of doing this is to have all the processes log to a `SocketHandler`, and have a separate process which implements a socket server which reads from the socket and logs to file." | O5 is the standard library's own recommendation for one log; it gives no loss figures and no comparison with a file lock |
+| S8 | C | **Argues the other way.** Chris Wellons, "Appending to a File from Multiple Processes", 2016-08-03, https://nullprogram.com/blog/2016/08/03/ (personal blog, sells nothing; no test matrix) | "opening a file with the `O_APPEND` flag will guarantee that writes always safely append"; "On Win32, writes on local files up to the underlying drive's sector size (typically 512 bytes to 4kB) are atomic." | Argues O4 is safe. **Refuted on this machine for Python text appends**: step 1's bare arms lose 206-490 of 1,200. Its own limit: "not all filesystems are POSIX-compatible". Never leaned on (grade C) |
+
+No source was read from an abstract only; none is marked NOT USED. The research leg could not confirm S8's
+quotes character for character against the raw page (its fetch tool extracted them), and S1's two O_APPEND
+phrases came back as fragments, not one sentence. Both are stated here as limits.
+
+**What the sources decide.** On A: a POSIX append is atomic per `write()` call and promises nothing about a
+record sent as several writes, nor anything on Windows. On B: our platform's append is a move to the end before
+each write, with no cross-process promise; an OS lock is released when its holder dies; and the standard
+library's answer for many processes and one file is either a lock it says Python lacks, or one writer process.
+**No source measures the lock against the single writer**, so that choice rests on our own step 1 (O5's
+reach: 168 files) and not on literature.
