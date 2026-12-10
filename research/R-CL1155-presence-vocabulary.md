@@ -152,3 +152,32 @@ M2 rejected.**
   section, which also covers CL-839's kind after the fact.
 - **What waits.** The live act: the code reaches the fabric only when a
   release carrying it is adopted. Until then the map stays frozen.
+
+## Pre-registration (step 4), committed before the gate exists
+
+**Gate:** `scripts/mc_cl1155_presence_vocab.py` (written after this commit and
+committed alone). **What it tests:** the READING (options A, B, C for the
+unnamed kinds), not the build; it imports no module of the build.
+
+**World (chosen a priori):** 400 (family, instrument) records, 30% truly
+present, 6 rows each; a row is an ex-ante unnamed refusal with q_ex 0.15;
+otherwise the screen looks with hit 0.80 if present and false hit 0.05 if not;
+a "yes" is written as `frozen: judge skipped` with q_frozen 0.05, else as a
+`judged:` or `pilot:` row. TRUTH is the pre-registration's own count over the
+looks taken: attempt = a look, hit = the screen said yes.
+
+**Invariants and pass criteria, fixed now:**
+- I1: under C, every record with no frozen row equals truth exactly.
+- I2: under A, at least one record absent in truth reads present.
+- I3: under B, the mean per-record hit rate is below truth's.
+- I4: under C, hits lost over truth's hits <= 0.075 (the freeze rate 0.05
+  times 1.5, a priori sampling margin).
+
+**Plants, each must turn its invariant RED:** `--plant-exante-as-hit` (I1),
+`--plant-no-exante` (I2), `--plant-frozen-heavy` (I4, q_frozen 0.30).
+**Seeds:** fixed 20261210 and 20261211; fresh 777001 (chosen now).
+**Decision rule:** C is SUPPORTED if I1-I4 are GREEN on the fixed and the
+fresh seed and each plant turns its own invariant RED; otherwise the
+recommendation is restated or withdrawn in the results.
+**Materiality:** a record differing from truth is a wrong count on the
+fabric's map; I4's bound states the most hits C may cost.
