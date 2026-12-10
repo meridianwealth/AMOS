@@ -1,0 +1,439 @@
+{
+ "classes": {
+  "crypto": {
+   "bars": 270,
+   "fixed": {
+    "L_h": null,
+    "fit": {
+     "revisions": 0,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 135,
+    "score_bars": 135,
+    "score": {
+     "R0": {
+      "consumed": 135,
+      "revised": 95,
+      "revised_share": 0.7037,
+      "size_bp_median": 180.7,
+      "size_bp_max": 2682.5,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 135,
+      "revised": 95,
+      "revised_share": 0.7037,
+      "size_bp_median": 180.7,
+      "size_bp_max": 2682.5,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R4": {
+      "consumed": 103,
+      "revised": 30,
+      "revised_share": 0.2913,
+      "size_bp_median": 180.4,
+      "size_bp_max": 2682.5,
+      "defer_h_median": 21.77,
+      "not_yet_consumable": 32
+     }
+    }
+   },
+   "fresh": {
+    "L_h": 30.0,
+    "fit": {
+     "revisions": 53,
+     "bulk": 50,
+     "tail": 3,
+     "gap_h": 13.17,
+     "bulk_lo_max_h": 12.03,
+     "state": "MEASURED"
+    },
+    "fit_bars": 135,
+    "score_bars": 135,
+    "score": {
+     "R0": {
+      "consumed": 135,
+      "revised": 42,
+      "revised_share": 0.3111,
+      "size_bp_median": 101.9,
+      "size_bp_max": 1580.2,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 135,
+      "revised": 0,
+      "revised_share": 0.0,
+      "size_bp_median": null,
+      "size_bp_max": null,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R4": {
+      "consumed": 126,
+      "revised": 11,
+      "revised_share": 0.0873,
+      "size_bp_median": 54.6,
+      "size_bp_max": 508.0,
+      "defer_h_median": 17.57,
+      "not_yet_consumable": 9
+     }
+    }
+   }
+  },
+  "fx": {
+   "bars": 401,
+   "fixed": {
+    "L_h": null,
+    "fit": {
+     "revisions": 2,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 171,
+    "score_bars": 230,
+    "score": {
+     "R0": {
+      "consumed": 229,
+      "revised": 30,
+      "revised_share": 0.131,
+      "size_bp_median": 3.5,
+      "size_bp_max": 181.7,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 1
+     },
+     "R5": {
+      "consumed": 229,
+      "revised": 30,
+      "revised_share": 0.131,
+      "size_bp_median": 3.5,
+      "size_bp_max": 181.7,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 1
+     },
+     "R4": {
+      "consumed": 202,
+      "revised": 1,
+      "revised_share": 0.005,
+      "size_bp_median": 7.1,
+      "size_bp_max": 7.1,
+      "defer_h_median": 11.85,
+      "not_yet_consumable": 28
+     }
+    }
+   },
+   "fresh": {
+    "L_h": null,
+    "fit": {
+     "revisions": 2,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 178,
+    "score_bars": 223,
+    "score": {
+     "R0": {
+      "consumed": 222,
+      "revised": 30,
+      "revised_share": 0.1351,
+      "size_bp_median": 3.3,
+      "size_bp_max": 181.7,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 1
+     },
+     "R5": {
+      "consumed": 222,
+      "revised": 30,
+      "revised_share": 0.1351,
+      "size_bp_median": 3.3,
+      "size_bp_max": 181.7,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 1
+     },
+     "R4": {
+      "consumed": 212,
+      "revised": 2,
+      "revised_share": 0.0094,
+      "size_bp_median": 17.6,
+      "size_bp_max": 31.9,
+      "defer_h_median": 17.07,
+      "not_yet_consumable": 11
+     }
+    }
+   }
+  },
+  "lse": {
+   "bars": 47,
+   "fixed": {
+    "L_h": null,
+    "fit": {
+     "revisions": 0,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 23,
+    "score_bars": 24,
+    "score": {
+     "R0": {
+      "consumed": 24,
+      "revised": 5,
+      "revised_share": 0.2083,
+      "size_bp_median": 49.7,
+      "size_bp_max": 49.8,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 24,
+      "revised": 5,
+      "revised_share": 0.2083,
+      "size_bp_median": 49.7,
+      "size_bp_max": 49.8,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R4": {
+      "consumed": 24,
+      "revised": 5,
+      "revised_share": 0.2083,
+      "size_bp_median": 49.7,
+      "size_bp_max": 49.8,
+      "defer_h_median": 8.53,
+      "not_yet_consumable": 0
+     }
+    }
+   },
+   "fresh": {
+    "L_h": null,
+    "fit": {
+     "revisions": 0,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 23,
+    "score_bars": 24,
+    "score": {
+     "R0": {
+      "consumed": 24,
+      "revised": 15,
+      "revised_share": 0.625,
+      "size_bp_median": 49.7,
+      "size_bp_max": 49.8,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 24,
+      "revised": 15,
+      "revised_share": 0.625,
+      "size_bp_median": 49.7,
+      "size_bp_max": 49.8,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R4": {
+      "consumed": 24,
+      "revised": 15,
+      "revised_share": 0.625,
+      "size_bp_median": 49.7,
+      "size_bp_max": 49.8,
+      "defer_h_median": 8.53,
+      "not_yet_consumable": 0
+     }
+    }
+   }
+  },
+  "other-equity": {
+   "bars": 31,
+   "fixed": {
+    "L_h": null,
+    "fit": {
+     "revisions": 1,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 15,
+    "score_bars": 16,
+    "score": {
+     "R0": {
+      "consumed": 16,
+      "revised": 0,
+      "revised_share": 0.0,
+      "size_bp_median": null,
+      "size_bp_max": null,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 16,
+      "revised": 0,
+      "revised_share": 0.0,
+      "size_bp_median": null,
+      "size_bp_max": null,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R4": {
+      "consumed": 16,
+      "revised": 0,
+      "revised_share": 0.0,
+      "size_bp_median": null,
+      "size_bp_max": null,
+      "defer_h_median": 9.75,
+      "not_yet_consumable": 0
+     }
+    }
+   },
+   "fresh": {
+    "L_h": null,
+    "fit": {
+     "revisions": 0,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 16,
+    "score_bars": 15,
+    "score": {
+     "R0": {
+      "consumed": 15,
+      "revised": 0,
+      "revised_share": 0.0,
+      "size_bp_median": null,
+      "size_bp_max": null,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 15,
+      "revised": 0,
+      "revised_share": 0.0,
+      "size_bp_median": null,
+      "size_bp_max": null,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R4": {
+      "consumed": 15,
+      "revised": 0,
+      "revised_share": 0.0,
+      "size_bp_median": null,
+      "size_bp_max": null,
+      "defer_h_median": 7.69,
+      "not_yet_consumable": 0
+     }
+    }
+   }
+  },
+  "us": {
+   "bars": 888,
+   "fixed": {
+    "L_h": null,
+    "fit": {
+     "revisions": 0,
+     "state": "UNMEASURED"
+    },
+    "fit_bars": 444,
+    "score_bars": 444,
+    "score": {
+     "R0": {
+      "consumed": 444,
+      "revised": 138,
+      "revised_share": 0.3108,
+      "size_bp_median": 37.7,
+      "size_bp_max": 302.4,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 444,
+      "revised": 138,
+      "revised_share": 0.3108,
+      "size_bp_median": 37.7,
+      "size_bp_max": 302.4,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R4": {
+      "consumed": 435,
+      "revised": 121,
+      "revised_share": 0.2782,
+      "size_bp_median": 30.9,
+      "size_bp_max": 302.4,
+      "defer_h_median": 9.42,
+      "not_yet_consumable": 9
+     }
+    }
+   },
+   "fresh": {
+    "L_h": 55.0,
+    "fit": {
+     "revisions": 41,
+     "bulk": 40,
+     "tail": 1,
+     "gap_h": 70.26,
+     "bulk_lo_max_h": 47.31,
+     "state": "MEASURED"
+    },
+    "fit_bars": 443,
+    "score_bars": 445,
+    "score": {
+     "R0": {
+      "consumed": 445,
+      "revised": 223,
+      "revised_share": 0.5011,
+      "size_bp_median": 51.7,
+      "size_bp_max": 302.4,
+      "defer_h_median": 0.0,
+      "not_yet_consumable": 0
+     },
+     "R5": {
+      "consumed": 367,
+      "revised": 181,
+      "revised_share": 0.4932,
+      "size_bp_median": 55.9,
+      "size_bp_max": 100.4,
+      "defer_h_median": 48.11,
+      "not_yet_consumable": 78
+     },
+     "R4": {
+      "consumed": 436,
+      "revised": 211,
+      "revised_share": 0.4839,
+      "size_bp_median": 51.7,
+      "size_bp_max": 302.4,
+      "defer_h_median": 10.62,
+      "not_yet_consumable": 9
+     }
+    }
+   }
+  }
+ },
+ "plants": {
+  "P1": {
+   "L_h": 15.0,
+   "fit": {
+    "revisions": 180,
+    "bulk": 45,
+    "tail": 135,
+    "gap_h": 11.34,
+    "bulk_lo_max_h": 14.23,
+    "state": "MEASURED"
+   }
+  },
+  "P2": {
+   "L_h": null,
+   "fit": {
+    "revisions": 0,
+    "state": "UNMEASURED"
+   }
+  }
+ },
+ "verdict": "BLIND",
+ "C1": false,
+ "C2": true,
+ "C3": true,
+ "notes": [
+  "crypto: UNMEASURED on a split; no lag is built for it",
+  "fx: UNMEASURED on a split; no lag is built for it",
+  "lse: UNMEASURED on a split; no lag is built for it",
+  "other-equity: UNMEASURED on a split; no lag is built for it",
+  "us: UNMEASURED on a split; no lag is built for it"
+ ],
+ "preregistration": "d9a79991"
+}

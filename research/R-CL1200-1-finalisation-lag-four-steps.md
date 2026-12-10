@@ -323,3 +323,79 @@ and its measured cost. A class that is UNMEASURED on either split is reported as
 built for it.
 
 **Deciding inputs:** settle_lag_fit_half
+
+## 5. Step 4 — results, against the pre-registration d9a79991, gate 03a26699 (2026-12-10)
+
+Run of record: `py -3.14 scripts/mc_cl1200_settle_lag.py <live data/cache> --out artifacts/mc_cl1200_settle_lag.json`,
+2026-12-10 ~23:00Z, read-only on the live store, exit code 1. The record is `artifacts/mc_cl1200_settle_lag.json`.
+
+**Verdict: BLIND.** C1 FAILS. C2 and C3 hold vacuously or partly (below). **By the pre-registration, O5 is
+NOT built.**
+
+**C1, the procedure sees: FAILS.** Plant P1 (every crypto bar rewritten until close + 40 h) gives crypto
+**L = 15 h**, not > 40 h. The fit read 180 revisions and split them at a 11.3 h gap into a bulk of 45
+(lo max 14.2 h) and a tail of 135. P2 (no rewrites) gives UNMEASURED, as required. **Why it is blind:**
+a planted last-rewrite at 40 h is SEEN at whatever fetch comes last before 40 h, so the lags spread
+continuously between the close and 40 h with the fetch schedule. The largest gap in a continuous spread
+is an accident of that schedule, not a boundary. The procedure splits it anywhere. The step-1 break of
+O5 ("the gap rule is itself chosen a priori") is the one that broke it.
+
+**The record is too short for the fixed split.** Kept blocks begin 2026-12-03, so the first half of
+each class's window holds almost no recoverable revisions. On the fixed split every class is
+UNMEASURED (crypto 0 revisions, US 0, fx 2). Only the odd/even split measured anything (crypto
+L = 30 h on 53 revisions; US L = 55 h on 41). C3 could therefore not be scored on any class, and C2
+was vacuous on the fixed split.
+
+**The readings (reported, not criteria):** the held-out revised share of consumed returns, by rule.
+
+| Class | Split | R0 today | R5 (O5) | R4 two-fetch | R4 median deferral h | R4 not yet consumable |
+|---|---|---|---|---|---|---|
+| crypto | fixed | 0.704 (135) | 0.704 (UNMEASURED) | 0.291 | 21.8 | 32 |
+| crypto | fresh | 0.311 (135) | 0.000 (L 30 h) | 0.087 | 17.6 | 9 |
+| fx | fixed | 0.131 (229) | 0.131 (UNMEASURED) | 0.005 | 11.9 | 28 |
+| fx | fresh | 0.135 (222) | 0.135 (UNMEASURED) | 0.009 | 17.1 | 11 |
+| US equity | fixed | 0.311 (444) | 0.311 (UNMEASURED) | 0.278 | 9.4 | 9 |
+| US equity | fresh | 0.501 (445) | 0.493 (L 55 h; deferral 48.1 h) | 0.484 | 10.6 | 9 |
+| LSE | both | 0.208 / 0.625 (24) | UNMEASURED | same as R0 | 8.5 | 0 |
+| other equity | both | 0.000 (16 / 15) | UNMEASURED | 0.000 | 9.8 / 7.7 | 0 |
+
+### What the results say
+
+1. **The defect is larger on held-out bars than section 1.4 suggested.** Under today's rule, 31-70% of
+   crypto returns and 31-50% of US returns consumed on newborn bars were later rewritten by more than 1
+   bp. A finalisation rule is owed. That part of the claim survives the gate.
+2. **O5 as specified cannot be adopted.** It is BLIND (C1), and on a one-week record it cannot even fit
+   a lag on the fixed split. It is dropped, as addendum 411 requires (*"drop the fix if it can't be
+   made honest"*).
+3. **O4 (two-fetch stability) is the strongest rule the readings show, and it was NOT pre-registered as
+   the candidate.** It cuts fx from 13% to about 1% and crypto from 70% / 31% to 29% / 9%, at a median
+   deferral of 10-22 h. It does little for US equity (31% to 28%, 50% to 48%). That means the US rewrites
+   arrive AFTER two agreeing fetches, so stability is not finality there. Adopting O4 on these readings
+   would select a rule on the data that scored it. **It needs its own pre-registration and a longer
+   record**, which is the next loop's.
+4. **US equity has no rule here that works.** Neither O4 nor a 55 h lag brings its rate down materially.
+   This is the same finding as section 1.4 and step 2's finding 3 (no source explains the
+   close+12-24 h rewrites). It is carried as measured, with no cause asserted.
+
+### Scenarios the research covered, checked against the gate
+
+- **S3 (CoinGecko, "up to 2 days")** is consistent with the fresh split's crypto L of 30 h and R4's
+  21.8 h deferral. The gate covers it.
+- **S6 (the first print is efficient)** is the R0 arm. The gate shows the first print is wrong more
+  often than not for crypto, which answers it on our data.
+- **The cost of delay** is reported in hours and in bars not yet consumable. It is not priced against
+  strategy returns, as section 3.1 said in advance.
+
+### The ask as it now stands (for amos-assistant)
+
+**R-CL1200-1 (gate BLIND; nothing built):** what should T1 and the sweep do about provisional daily
+closes?
+(a) build O4 (two agreeing post-close fetches) PROVISIONAL now, on these readings. This is not
+recommended, because it is a rule chosen on the data that scored it;
+(b) pre-register O4 against R0 on a record of at least 4 weeks of kept blocks (kept since
+2026-12-03, so from about 2026-12-31), with C1 plants that O4 must see. Meanwhile build only CL-1266's
+FLAG, which marks a consumed return the vendor later rewrote, so nothing provisional is silently
+kept;
+(c) stop T1 consuming crypto daily bars until (b) reads.
+**Recommendation: (b).** Break-test: this gate's BLIND verdict and the readings table above. The flag
+in (b) is the mechanism the judge's "Fixed means (ii)" already asks for.
