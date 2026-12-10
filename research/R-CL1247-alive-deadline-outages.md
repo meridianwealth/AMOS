@@ -166,3 +166,22 @@ the sources disagree among themselves (Wheeler against removal, Montgomery and P
 the simulation sides with removal on this world. The gate did not adopt it because two of its bars were
 infeasible for the healthy rule, so the disagreement between the evidence and the verdict is recorded, not
 resolved.
+
+## Pre-registration, run 2 (committed BEFORE its gate `scripts/mc_cl1247_alive_deadline_run2.py` exists)
+
+Run 1's results are read; this is a NEW trial, counted (two runs of this question in all). The world, the
+arms and the mechanisms are run 1's, imported from `scripts/mc_cl1247_alive_deadline.py` at cdbfabd9,
+unchanged. Two things change, each because run 1 showed its bar measured something other than the change:
+
+- **Detection is held to the same arm's outage-free level**, not to a fixed 0.90: for hourly and daily
+  stores, an arm's P-OUTAGE detection by look 3 at k = 1 and k = 2 must be at least 0.90 times the SAME arm's
+  detection at k = 0 on the same seed (the exclusion's job is to restore what outages took; the XmR rule's own
+  reach at k = 0 is not what CL-1247 is about). 0.90 is run 1's figure, kept.
+- **The change window is long enough to re-admit**: C-SLOWER runs 150 days with the change at day 60, and
+  ambers are counted in days 120 to 150 (at least three spacings of the slowest changed cadence, 14 days,
+  after day 60 fall before day 120). Bar unchanged: <= 5%.
+- T-HEALTHY unchanged: <= 1% false-amber looks, every cadence.
+
+Seeds: fixed 1247 and 20261210; a fresh seed distinct from both and from run 1's 58123. 200 timelines per cell.
+Decision rule: ADOPT A1 if it meets all three on all three seeds; else A2 if it does; else neither, and
+CL-1247 stays open with no third run on this question. Reported, deciding nothing: A0 on the same bars.
