@@ -309,3 +309,40 @@ P-WATCHER's outage, as section 1.2 predicted. Whole record: grace 15, 2 pages (2
 - **What follows.** A second run with its own pre-registration (section 6): the same mechanism, its
   notifier-death latency stated as what the design does (stale bound, then period plus grace), and plants
   long enough to test that latency rather than a bound it never claimed.
+
+## 6. Step 4 pre-registration, run 2 (committed BEFORE its gate `scripts/mc_cl1265_deadman_run2.py` exists)
+
+Run 1's results (section 5) are read; this run is a NEW trial and is counted as one (two runs of this gate in
+all). The world (4.1), the mechanism `should_ping` and the receiver model (4.2) are unchanged and imported
+from `scripts/mc_cl1265_deadman.py` at 241affb8; nothing in them is edited.
+
+### 6.1 What changes, and why
+
+- **The latency each plant is held to is the one the design states**, not one bound for all: a host or
+  watcher death, and a torn heartbeat, stop the pings at once, so they must page within `period + grace +
+  period` of the plant's start (35 + 5 = 40 minutes at grace 30, as run 1). A notifier whose heartbeat stops
+  advancing keeps the pings going for `ALERTS_HEARTBEAT_STALE_S`, so it must page within `STALE_S + period +
+  grace + period` of its start (30 + 40 = 70 minutes at grace 30).
+- **The notifier plant lasts 90 minutes** (P-NOTIFIER-90), longer than its stated latency; P-MACHINE,
+  P-WATCHER and P-TORN keep run 1's form. A new plant, P-NOTIFIER-60, repeats run 1's 60-minute notifier death
+  and must NOT page (it is shorter than the stated latency): it pins the limit run 1 found as a stated
+  property, so a later change to the latency is seen.
+- Twins unchanged (T-HEALTHY, T-SHORT).
+
+### 6.2 Seeds
+
+Fixed 1265 and 20261210; one fresh seed passed as `--seed`, distinct from both and from run 1's 48611,
+chosen when the gate is run and printed with the results.
+
+### 6.3 The decision rule (fixed now)
+
+**R-b ADOPT** if, on all three seeds, P-MACHINE, P-NOTIFIER-90, P-WATCHER and P-TORN page within their
+stated latency, P-NOTIFIER-60 does not page, and neither twin pages. Otherwise DO NOT ADOPT, and CL-1265 stays
+open on this reading with no third run on the same mechanism. Reported, deciding nothing: each plant's
+latency in minutes, and the whole-record page counts at grace 15, 30, 60 (must equal run 1's).
+
+### 6.4 What is NOT claimed
+
+As 4.6. And: a notifier-only death shorter than about 65 minutes at grace 30 pages nobody off the host. That
+is a stated limit of R-b, which Hussain can shorten by choosing a shorter grace on the receiver (at grace 15:
+about 50 minutes, and 2 pages in 83 days instead of 1, run 1's whole-record counts).
