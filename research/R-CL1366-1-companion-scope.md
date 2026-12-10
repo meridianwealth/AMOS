@@ -192,3 +192,46 @@ the build's, so the gate is fixed before any build code lands.
 
 **Records.** `artifacts/mc_r_cl1366_1/run1.json`, written through `gate_report.write_record`,
 committed with the results.
+
+## 5. Step 4 — results against the pre-registration (4c660210; gate 41cb70be)
+
+Run 2026-12-10, record `artifacts/mc_r_cl1366_1/run1.json`. The cache's pass record was the same
+before and after the run (`refreshes.csv` sha256 5b38e965eafe4083 both times, through 2026-12-09).
+The shipped `pit_companion` was loaded from 4c660210 (source sha256 3aa3ccf2b94d44b5).
+
+**One departure from the pre-registration, stated:** section 4 says the cache is "copied first". The
+gate reads it IN PLACE instead, read-only, hashing its pass record before and after. The commit route
+refused a copy (`gate_report.record_writers` reads `shutil.copytree` in a gate that names `artifacts`
+as a write site), and declaring it would have put a second file in the gate's own commit (G1). Both
+routes pin the same thing, the bytes read; the hash did not move.
+
+| Family | Members | S-a (station) | S-c (cited point) | S-a − S-c | S-a time | Parity worst (names) |
+|---|---|---|---|---|---|---|
+| breakout | 11 | 0.1173 | 0.1715 (N=20, M=10) | −0.0542 | 59.0 s | 1.1e-14 (5,543) |
+| ma_cross | 5 | 0.1638 | 0.1953 (N=200) | −0.0316 | 84.9 s | 1.8e-14 (2,519) |
+| ma_crossover | 8 | 0.2218 | 0.2018 (50/200 sma) | +0.0200 | 74.2 s | 1.2e-14 (4,035) |
+| ts_momentum | 4 | 0.1930 | 0.2127 (N=252) | −0.0197 | 5.8 s | 1.1e-14 (2,013) |
+
+| Intraday case (W3) | I-b daily, bar params | I-c rescaled /7 | I-b − I-c |
+|---|---|---|---|
+| breakout | 0.0779 | −0.1148 | +0.1927 |
+| ts_momentum | 0.1206 | 0.1085 | +0.0121 |
+
+- **C1 parity: PASS.** Worst 1.8e-14 against the 1e-12 bar, on all four families.
+- **C2 cost: PASS** on all four. Worst 84.9 s against 600 s.
+- **C3 object materiality: PASS, 4 of 4** (need 2). The cited point misstates the station's
+  population figure by 0.020 to 0.054 Sharpe. Its sign differs by family: three read high, one low.
+- **C4 intraday divisor: PASS** in both cases. For breakout the a-priori divisor turns the daily
+  figure from +0.078 to −0.115, a swing larger than the NOW−PIT inflation itself.
+
+**Verdict: the recommendation stands, S-a′ and I-a′, unchanged.** It is built PROVISIONAL (F313 /
+CL-1366) and routed to amos-assistant with this break-test. Limits: the S-a cost is per key on this
+machine under load, and an intraday population stays UNBUILT. Building one is a data spend for
+Hussain, and this note does not open it.
+
+**Agreement:** the three legs agree. The measurement (step 1, and these results on new windows), the
+simulation (this gate's parity and materiality) and the sources (Lo 2002, A; Aiolfi et al. 2010, A)
+all say a station's companion must run the station, and that a daily figure cannot stand for an
+intraday rule. They disagree in one place. The dissents (QuantRocket, B; arXiv:2504.10914, E) are
+right that the bias exists at every bar, and that a combination need not beat a point. Neither
+supplies the same rule's figure, so I-a′ records the absence and gives no figure.

@@ -1,0 +1,148 @@
+{
+ "cache_last_date": "2026-12-09",
+ "cache_moved_during_run": false,
+ "companion_source_sha256": "3aa3ccf2b94d44b5",
+ "families": {
+  "breakout": {
+   "S_a": 0.11732230692880269,
+   "S_a_minus_S_c": -0.05421339463451727,
+   "S_a_seconds": 59.0,
+   "S_c": 0.17153570156331996,
+   "S_c_params": {
+    "M": 10,
+    "N": 20
+   },
+   "members": 11,
+   "names": 505,
+   "parity_names": 5543,
+   "parity_worst": 1.0942635686461699e-14
+  },
+  "ma_cross": {
+   "S_a": 0.1637637214151946,
+   "S_a_minus_S_c": -0.0315833936446879,
+   "S_a_seconds": 84.9,
+   "S_c": 0.1953471150598825,
+   "S_c_params": {
+    "N": 200
+   },
+   "members": 5,
+   "names": 505,
+   "parity_names": 2519,
+   "parity_worst": 1.7985612998927536e-14
+  },
+  "ma_crossover": {
+   "S_a": 0.22183482824299586,
+   "S_a_minus_S_c": 0.020008521455689765,
+   "S_a_seconds": 74.2,
+   "S_c": 0.2018263067873061,
+   "S_c_params": {
+    "fast": 50,
+    "mode": "sma",
+    "slow": 200
+   },
+   "members": 8,
+   "names": 505,
+   "parity_names": 4035,
+   "parity_worst": 1.2351231148954867e-14
+  },
+  "ts_momentum": {
+   "S_a": 0.19297557929242812,
+   "S_a_minus_S_c": -0.01974934763534164,
+   "S_a_seconds": 5.8,
+   "S_c": 0.21272492692776976,
+   "S_c_params": {
+    "N": 252
+   },
+   "members": 4,
+   "names": 504,
+   "parity_names": 2013,
+   "parity_worst": 1.1213252548714081e-14
+  }
+ },
+ "intraday": {
+  "breakout": {
+   "I_b": 0.07790725143576083,
+   "I_b_minus_I_c": 0.19265827489563464,
+   "I_c": -0.11475102345987381,
+   "I_c_grid": [
+    {
+     "M": 1,
+     "N": 3
+    },
+    {
+     "M": 3,
+     "N": 3
+    },
+    {
+     "M": 1,
+     "N": 6
+    },
+    {
+     "M": 3,
+     "N": 6
+    },
+    {
+     "M": 6,
+     "N": 6
+    },
+    {
+     "M": 1,
+     "N": 8
+    },
+    {
+     "M": 3,
+     "N": 8
+    },
+    {
+     "M": 6,
+     "N": 8
+    },
+    {
+     "M": 1,
+     "N": 14
+    },
+    {
+     "M": 3,
+     "N": 14
+    },
+    {
+     "M": 6,
+     "N": 14
+    }
+   ]
+  },
+  "ts_momentum": {
+   "I_b": 0.1206176543632981,
+   "I_b_minus_I_c": 0.012125932597524064,
+   "I_c": 0.10849172176577404,
+   "I_c_grid": [
+    {
+     "N": 9
+    },
+    {
+     "N": 18
+    },
+    {
+     "N": 27
+    },
+    {
+     "N": 36
+    }
+   ]
+  }
+ },
+ "prereg": "4c6602104e0bcd58ccf9b3520998696d29035a67",
+ "refreshes_sha256": "5b38e965eafe4083",
+ "refreshes_sha256_after": "5b38e965eafe4083",
+ "verdict": {
+  "C1_parity": "PASS",
+  "C2_cost": {
+   "breakout": "PASS",
+   "ma_cross": "PASS",
+   "ma_crossover": "PASS",
+   "ts_momentum": "PASS"
+  },
+  "C3_object_material": "PASS (4 of 4)",
+  "C4_intraday_divisor": "PASS"
+ }
+}
