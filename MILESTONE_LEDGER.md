@@ -121569,3 +121569,37 @@ LEFTOVERS:
 * LIMIT — the PowerShell assignment fix reads the spaced form only: $p=Stop-Process with no spaces is still read as an env assignment
 * OPEN — CL-1387 is logged and not built: child environments still carry session credentials into pytest tracebacks
 * OPEN — the door lines for CL-1386 and CL-1387 wait on A4's FAULT_CLASS claim
+
+## Addendum 1663 — F130 / CL-1194 FIXED: health check c19 reads the labeller that made each regime record, and a FILTERED-2 accuracy record is written; CL-1385 logged (the lag dial's door is retired and it has no writer) (session A4, worktree wt-A4, 2026-12-10)
+
+**Context.** amos-assistant handed CL-1194 in creation batch B-2026-12-10 (Hussain, "yes"), judged STANDS NARROWED, BUILD, in `audit/handbacks/depth_judge/R10 judge scope 3 of 6.txt`, cluster B9: *"c19 reads not GREEN on a record older than LABELLER_VERSION or without a version, for both inputs; a FILTERED-2 record is written."* The clause *"self-agreement is not accuracy"* waits on ruling Q8 and was not built. Note: `research/R-CL1194-c19-labeller-version.md`.
+
+**THE GAP (R3).** `adaptive_apex/health/monitors.py` `c19` returned GREEN on `regime_lag_dial_bars`, `trial_id` and `per_instrument` alone. It read neither the labeller nor the date that made either record, and `scripts/regime_estimator_accuracy.py` stamped neither. Both live records predate FILTERED-2 (2026-10-09): the lag dial was measured 2026-08-28, and the accuracy record was written 2026-09-12 with no date in it. `runtime/regime_estimator.py` already requires that a record *"must say which one, or a forecast made under one is scored under the other."* The cause is unbuilt intent.
+
+**MEASURED** on the live cache, derived from data: the live accuracy record IS FILTERED-1's (re-scored within about 0.003, n grown by about 62 bars). FILTERED-2 agrees less on 7 of 8 instruments, by up to 13.1 points (JNJ_US 0.899 to 0.768, edge over baseline +0.189 to +0.058), and every edge stays positive. The lag dial's worst median is 0.0 under both labellers, while unresolved transitions roughly double on IEF (48 to 92) and SPY (49 to 101). c19 on the live stores read GREEN before this build.
+
+**BUILT (853f8023).**
+- c19 reads `labeller_version` on each present input. No version, or one other than `LABELLER_VERSION`, reads AMBER and names the record, its `measured_on` and the shipped labeller. AMBER is the estate's existing verdict for a stale artifact; Polyzotis et al. (MLSys 2019, A) argue that validation alerts. A labeller `regime_estimator` cannot reproduce reads RED. The existing RED readings keep priority. Nothing is restated: the version and the map are imported from `regime_estimator`.
+- The accuracy writer scores at the stamped labeller's own depth (`filtered_labels(window, depth=labeller_depth(LABELLER_VERSION))`), so the stamp and the computation cannot part. It writes `labeller_version`, `labeller_depth` and `measured_on` through `durable_replace`, with `--root` and `--measured-on`. Its one write site is declared in `gate_report.NON_RECORD_SITES` (a live snapshot, not a record of a run).
+- **The FILTERED-2 record was written** to the live store on 2026-12-10 with the landed script (`--root` the live tree; the earlier record is kept in the session scratchpad). Agreement is 0.768 to 0.903 and edge +0.058 to +0.204. c19 on the live stores now reads `AMBER | lag dial names no labeller version (made before FILTERED-2 or by an unstamped writer; measured_on 2026-08-28)`.
+
+**What the mechanism does that the check does not require:** the writer computes at the stamped labeller's depth, an unreproducible labeller reads RED, the record carries its own measured date and destination root, and the write is kill-safe.
+
+**PROOF.** `tests/test_cl1194_c19_labeller_version.py`: 6 RED plants failed on HEAD f77d5b11, and 4 GREEN twins passed. After the build, 10 of 10 pass. Focused: 345 collected, 345 passed. Live lane: 13 collected, 13 passed. Write-site census and plants: 105 collected, 105 passed. Register tests: 26 collected, 26 passed. Contract (note section 10): the false GREEN goes quiet; c19's RED readings, its SKIPPED reading, the lag dial's number and `loop_background` do not move. It is read on the first nightly on a release carrying 853f8023. CL-1194 is not a fix-loop queue row (`fix_loop.py take` refused it), so the contract is recorded here.
+
+**CL-1385 LOGGED** (a359f845, vault f6b8a050; cluster F130, owner A4). The lag dial's regime-lag door was retired by CL-719 (`loop_background.class_dial`: *"Nothing in the loop calls it."*), and nothing writes the dial. c19 therefore reads AMBER on it indefinitely. Neither way out is an engineering fix:
+- re-measuring registers an `ESTIMATOR_CONFIG` trial, and `trial_registry.TrialType` says *"the deflation hurdle is computed from this list"*, so it would move a decision path;
+- dropping the dial changes Q19, which `amos_health_checker_v10.yaml` names *"regime lag"* (G3).
+
+Note section 14 carries this.
+
+**Correction of my own (drill step 23).** The note's section 12 first read the lag dial as feeding a live door. I read `loop_background` line 2222 and not the retirement in `class_dial`'s docstring a few lines above. The step skipped was R4 step 4, *who consumes the value*, read only as far as the first reader. It was corrected in note section 14 before this addendum.
+
+LEFTOVERS:
+- c19 reads the retired lag dial as a live input, with no writer, so it reads AMBER indefinitely. `CL-1385`
+- Is agreement with the hindsight smoother acceptable as c19's "accuracy" under §35, or must an independent oracle come by §51 (the clause narrowed out of CL-1194)? `LIMIT — ruling Q8 of the depth judge's scope 3, asked of Hussain by the judge's report; not this build's`
+- c19's G-lens `SNAPSHOT_G[19]` asks the lag dial for `trial_id` and `measured_on`, not `labeller_version`. `LIMIT — the same record CL-1385 covers; it moves with that row's choice`
+
+FILES. `adaptive_apex/health/monitors.py` (`c19`), `scripts/regime_estimator_accuracy.py`, `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `tests/test_cl1194_c19_labeller_version.py` (new), `research/R-CL1194-c19-labeller-version.md` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1385 door lines), `adaptive_apex/governance/fold_notes/F130-F59-GATE-REGISTRATION.json` (CL-1194 DONE), vault `05-build/open-items.md` (the CL-1194 cell; the CL-1385 row), live store `data/loop_state/regime_estimator_accuracy.json` (rewritten under FILTERED-2), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none given in this build, and none self-resolved. Q8 stays with Hussain. CL-1385's choice, either a counted re-measure or a change to Q19's reading, goes to amos-assistant for routing.

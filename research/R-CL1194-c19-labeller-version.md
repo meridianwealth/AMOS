@@ -208,3 +208,23 @@ passes after the build.
 They DISAGREE on the lag dial. The measurement says its number does not move (0.0 under both), while the rule says the
 record is stale. The build follows the rule (AMBER), and the leftover says the re-measure would leave the door's
 number where it is.
+
+## 14. Dated addition, 2026-12-10, after the build (853f8023): the lag dial's door is retired, logged as CL-1385
+
+Section 12's first leftover is narrower than written there. `scripts/loop_background.py` `class_dial` says of itself
+*"RETIRED 2026-11-16 (CL-719, ruled option (A); CL-715 resolved by retirement) ... Nothing in the loop calls it."*, and
+`adaptive_apex/health/store_liveness.py` records the class-dial store as retired by CL-719. So no code path reads the lag
+dial's number any more, and nothing writes it. After this build, and after the FILTERED-2 accuracy record was written
+(2026-12-10, `--root` the live tree), c19 on the live stores reads `AMBER | lag dial names no labeller version (made
+before FILTERED-2 or by an unstamped writer; measured_on 2026-08-28)`, and no act the estate performs clears it.
+
+Each of the two ways out is beyond an engineering fix, so it is **logged, not built** (CL-1385, through the door,
+cluster F130, owner A4):
+- **Re-measure the dial under FILTERED-2.** That registers an `ESTIMATOR_CONFIG` trial, and `trial_registry.TrialType`
+  says *"the deflation hurdle is computed from this list"*. A trial added in a health build would move every score's
+  hurdle, which is a decision-path effect (drill step 6: STOP).
+- **Stop c19 reading the dial.** `amos_health_checker_v10.yaml` names Q19 *"regime lag"* (the troubleshooting entry
+  for "Pass rate collapsed") and asks for a *"measured lag distribution published"*, so this changes what the governing
+  check asks (G3).
+
+The contract in section 10 stands as built: c19 is AMBER on the lag dial alone, and the false GREEN is gone.
