@@ -7,7 +7,7 @@ the recommendation; any live act (a new bot, an e-mail account, a credential) st
 CL-1352 (the same watcher check is silenced by an absent heartbeat file) is an engineering row in the same
 cluster, and the same section of `adaptive_apex/health/watcher.py`; it is built beside this, not decided here.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -148,3 +148,66 @@ show that one rare heartbeat page causes fatigue; it does show that frequent or 
 which bears on two things this note must settle: the grace period (16 machine-down events in 83 days, most of
 them short reboots), and whether O4 runs BESIDE O5 (two pages for one event). No source measures any route's
 reliability; that would be grade E, and our 83 days are its input.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What step 1 missed, found while refining
+
+- **One mechanism can cover four failures.** If the on-machine side pings the receiver only when the
+  WATCHER's cycle completed AND the NOTIFIER's heartbeat is fresh (the watcher's existing 30-minute bound,
+  `ALERTS_HEARTBEAT_STALE_S`), then the pings stop when the machine, its network, the watcher or the
+  notifier stops. The receiver needs to know nothing about the estate. This also answers the half of
+  CL-1353 that the nightly cannot: *"nothing else pages on a dead watcher"*.
+- **The fatigue cost can be read from our own record.** A receiver expecting a ping every 5 minutes with a
+  grace G pages on every dark spell longer than about G + 5 minutes. From `watcher_cadence.jsonl` (83 days):
+  dark spells over 15 minutes, 4; over 30 minutes, 2 (2026-11-04, 0.49 h; 2026-11-05, 0.83 h, the unclean
+  reboot); over 60 minutes, 1. So a 30-minute grace would have paged twice in 83 days, both on real outages
+  with the notifier down or about to be; a 15-minute grace four times. Derived from data; the period and the
+  grace are set on the receiver, by its account holder, and are not a number in any decision path here.
+- **The ping must carry nothing.** A bare request to a URL. The URL is a secret (whoever holds it can silence
+  or fake the switch), so it lives in `.env` beside the bot token, is read through `secret_env`, and is
+  scrubbed from every log line as `telegram.scrub` does (S11).
+
+### 3.2 The refined options
+
+- **R-a, status quo plus a same-host page (O4: the watcher sends through the existing bot).** Covers a
+  notifier dead with the machine up: no case on record. Covers none of the 16 machine-down events. Adds a
+  second sender to the one chat.
+- **R-b, an off-machine dead-man, pinged by the watcher while the notifier is fresh.** Covers the machine,
+  the network, the watcher and the notifier. The live act is Hussain's: an account with a receiver (S5's
+  free tier is one; the choice of receiver is his), its period and grace, and the URL in `.env`. Until then
+  the seam reads UNCONFIGURED on the nightly, never GREEN.
+- **R-c, R-b and R-a together.** Two pages for a notifier death with the machine up; S6 and S7 argue against
+  duplicates, and R-a adds coverage of no measured case.
+- **R-d, a second bot, e-mail or an OS notification (the row's three named routes).** Each shares the host
+  (1.2: O1, O2, O3); each needs a live act; none covers a measured case.
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout:** nothing is fitted. The 83 days that motivated R-b also give its page count; the gate
+  (step 4) replays the same days, so its page count is a description of them, not a forecast. Stated.
+- **Hindsight labels:** the 11-05 outage is labelled machine-wide by the System log's own Kernel-Power 41,
+  written at the time, not by us.
+- **Small N per cell:** 2 dark spells over 30 minutes and 1 notifier RED. No rate is claimed from them;
+  the claim is structural (a same-host sender is down when the host is) and holds at N = 1.
+- **Uncounted trials:** six routes considered (O0 to O5); all are in this note.
+- **Cost differences:** S5's free tier costs nothing; SMS or phone delivery is paid. The ping is one HTTPS
+  request every 5 minutes.
+- **A settled ruling it re-opens:** CL-89 component 7 ruled a dead-man on the notifier; R-b extends it off
+  the host and does not change it. Content rule 3 (R-CL514-1): the ping carries no content. Addendum 1134
+  (asks go to his phone): the receiver's page goes where he chooses, his act. None is re-opened.
+- **An existing module it duplicates:** the watcher's notifier check (section 1b) is reused for the
+  freshness condition, not copied; `alerts/telegram.py` is not touched. `governance/backup.py` pushes off
+  the machine but pages nobody. Nothing pings an external receiver today
+  (`tools/capability_inventory.py --check "dead man"` names only `runtime/venue_guard.py`, the venue's).
+
+### 3.4 The recommendation
+
+**R-b.** Built PROVISIONAL, short of the live act: a pinger in `adaptive_apex/alerts/` that reads its URL
+from `.env`, pings only when the watcher cycle completed and the notifier heartbeat is fresh, records each
+attempt's outcome (never the URL), and reads UNCONFIGURED while no URL is set; the watcher calls it at the
+end of its cycle; the nightly writes a `WATCH.deadman` receipt (UNCONFIGURED reads SKIPPED with that word,
+a configured pinger whose last success is older than the watcher's bound reads RED). R-a is NOT built (S6,
+S7: a duplicate page for no measured case). **For Hussain:** whether to adopt R-b, which receiver, and its
+grace (this note's data: 30 minutes would have paged twice in 83 days, 15 minutes four times). Until he
+does, the estate is exactly as covered as today, and says so every night.
