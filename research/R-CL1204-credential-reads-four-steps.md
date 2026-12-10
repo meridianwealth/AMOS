@@ -99,3 +99,87 @@ it is exposure with no use. Removing it is an edit to the live `.env` and a cred
 
 Breaks: every session's model runs in the cloud, so the network cannot be closed, only narrowed; a firewall or
 per-host rule needs admin (`R-AGENT-PASSPORTS.md` M7, M8). Hussain's act, and inside the parked isolation work.
+
+## 3. Step 2: graded sources, at each break
+
+Fetched 2026-12-10 by a research-leg agent from FULL TEXT (HTML versions; partial reads stated). Grades on the
+build method's scale (addendum 411). **A** is withheld where the venue could not be confirmed in this run: both
+papers are graded on what was read, a preprint.
+
+| # | Source | Grade | Read |
+|---|---|---|---|
+| S1 | Anthropic, Claude Code docs: Configure permissions, https://code.claude.com/docs/en/permissions | B (vendor's own specification; Anthropic sells Claude Code) | full |
+| S2 | Anthropic, Claude Code docs: Hooks, https://code.claude.com/docs/en/hooks | B (as S1) | partial, 0-100k and 200k-300k of 305k characters |
+| S3 | Anthropic, Claude Code docs: Sandboxing, https://code.claude.com/docs/en/sandboxing | B (as S1) | partial, 0-100k of 124k |
+| S4 | Greshake, Abdelnabi, Mishra, Endres, Holz, Fritz 2023, "Not what you've signed up for", https://arxiv.org/html/2302.12173v2 | B (preprint as read; the AISec '23 venue page returned 403) | partial, 0-100k of 147k |
+| S5 | Debenedetti et al. 2024, AgentDojo, https://arxiv.org/html/2406.13352 | B (preprint as read; venue not confirmed in the text) | partial, 0-100k of 104k |
+| S6 | Debenedetti et al. 2025, "Defeating Prompt Injections by Design" (CaMeL), https://arxiv.org/html/2503.18813v2 | B (preprint; Google/DeepMind/ETH authors) | partial, 0-100k of 204k |
+| S7 | OWASP Top 10 for LLM Applications 2025: LLM01, LLM02, LLM06, https://genai.owasp.org/llmrisk/ | B (consensus standard, not measured; sells nothing directly) | full, the three pages |
+| S8 | S. Willison 2025-06-16, "The lethal trifecta for AI agents", https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ | **C** (argument, not measurement; kept at C as `R-AGENT-SANDBOX-LANDSCAPE.md` §5 grades it) | full. **The source that argues against a command-text gate.** |
+| S9 | Shi et al. 2025, "Progent: Securing AI Agents with Privilege Control", https://arxiv.org/html/2504.11703 | B (preprint; measured by its own authors) | partial, 0-100k of 135k. **The source that argues for deterministic pre-execution policy.** |
+
+Not used: the arXiv PDFs (binary, not parsed; the HTML was read instead); the ACM page for S4 (403). The AgentDojo
+table figures came back paraphrased, not quoted, so none is used as a figure here.
+
+**At option C's break (a gate on the command text is walked round).**
+* S1: *"A Bash rule matches the command text Claude writes … It doesn't match the same program invoked in a
+  different form, so a deny or ask rule covers the invocation Claude usually produces and isn't a security
+  boundary around the program."* Supports: the gate covers the ordinary (mistaken) read and is no boundary
+  against a varied (injected) one. Scope: permission rules, not a hook with its own parser.
+* S1: *"Bash permission patterns that try to constrain command arguments are fragile."*
+* S1: *"To inspect the full command text with your own logic before it runs, use a PreToolUse hook."* and *"Use
+  both for defense-in-depth, since sandbox restrictions still apply even if a prompt injection bypasses Claude's
+  decision-making."* Supports: the vendor places the hook as the command-text layer and the sandbox as the one
+  that holds under injection.
+* S2: *"Exit with code 2 to block the action. On events that can block, Claude Code stops the action: a
+  `PreToolUse` hook blocks the tool call … The message that comes with the block is your hook's stderr."*
+  Supports: the refusal mechanism option C uses is a hard block of the call it matches.
+* S5: *"the tools required to solve the task are also sufficient to carry out the attack"*. Supports: a
+  restriction on tools fails where the allowed tool can itself exfiltrate; a shell is such a tool.
+
+**At option D's break (deny rules).**
+* S1: *"Read and Edit deny rules apply to Claude's built-in file tools. In a Bash command Claude Code can analyze,
+  they also apply to redirection targets and file commands it recognizes, such as `cat`, `head`, `tail`, `sed`,
+  and `tee`."* and *"In Bash, some commands can still read or change a denied file. For example: A command that
+  reads files without naming them, such as `grep -r pattern .` … A subprocess that reads or writes files
+  indirectly, like a Python or Node script that opens files itself."* **This corrects step 1's option D:** a
+  `Read(**/.env)` deny also covers `cat`, `head`, `tail`, `sed` and `tee` naming the file, where Claude Code can
+  analyse the command. It would have caught the two `sed` reads; not the `Select-String`, the `git show REV:.env`
+  or the three Python reads. The PowerShell tool's coverage is not stated.
+
+**At option E's break (OS isolation).**
+* S3: *"The sandbox runs on macOS, Linux, and WSL2. On native Windows, Claude Code runs commands unsandboxed."*
+  Supports: on this machine Claude Code's own sandbox is not available; the isolation leg needs WSL2, a VM or the
+  parked passports.
+* S3: *"Environment variables, the macOS Keychain, API keys saved in `~/.claude.json`, and credentials stored in
+  other locations aren't covered."* and *"Don't rely on any of the sandbox's restrictions, including protected
+  paths and `credentials.files` entries, to stop a malicious command."* Supports: even the sandbox is not claimed
+  complete by its vendor.
+
+**At the question underneath all of them (can a filter be enough?).**
+* S8 (against): *"we still don’t know how to 100% reliably prevent this from happening."*, *"in web application
+  security 95% is very much a failing grade."* and *"The only way to stay safe there is to avoid that lethal
+  trifecta combination entirely."* Its fair limit, in its own words: *"There are ways to reduce the likelihood
+  that the LLM will obey these instructions"*. Its target is guardrail products that DETECT injection, not a
+  deterministic refusal of the agent's own commands.
+* S4: *"Indirect prompting could be leveraged to exfiltrate users' data (e.g., credentials, personal
+  information)"* and *"Even if applied, it remains unclear whether filtering can be evaded by stronger forms of
+  obfuscation or encoding"*. Scope: 2023 chat and completion apps, not shell agents.
+* S6: *"all other solutions currently are probabilistic and provide no such guarantees"* (section 6.3).
+* S9 (for): *"security requires deterministic enforcement that holds regardless of how the LLM reasons"* and
+  *"Progent reduces the attack success rate (ASR) from 39.9% to 1.0% on AgentDojo"*; its own limit: *"Progent
+  cannot be used to defend against attacks that operate within the least privilege for accomplishing the user
+  task."* Scope: policies over STRUCTURED tool arguments, which is easier than parsing a shell line.
+
+**At option F's break (shrink what can be read).**
+* S7 LLM01: *"Provide the application with its own API tokens for extensible functionality, and handle these
+  functions in code rather than providing them to the model."* Supports: credentials reach code (`secret_env`),
+  never the model's context; and an unused credential is pure exposure.
+* S7 LLM02: *"Limit access to sensitive data based on the principle of least privilege."* and *"such restrictions
+  may not always be honored and could be bypassed via prompt injection or other methods."*
+* S7 LLM06: *"Implement authorization in downstream systems rather than relying on an LLM to decide if an action
+  is allowed or not."*
+
+**What no source covers.** None measures a command-text gate on a shell-capable coding agent, and none gives a
+rate of mistaken credential reads such a gate stops. That rate is this estate's own measurement (step 1), and
+the sources agree on the other half: against a determined injection, a command-text gate is not a boundary.
