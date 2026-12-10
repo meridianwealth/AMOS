@@ -457,3 +457,5 @@ Recommended: (a).
   measurement (C1 and C3, 9 of 9) agree that the reservation should fix every stage of a revisit.
 - They DISAGREE on its cost. Bailey et al. (A) predicts lost power, and the simulation finds it near zero
   on average but past the a-priori 2-point bound on one seed of nine. That disagreement is the ruling.
+
+**Simulation leg:** scripts/mc_r_cl96_1_revisit_boundary.py

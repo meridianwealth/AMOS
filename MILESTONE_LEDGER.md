@@ -121629,3 +121629,35 @@ LEFTOVERS: R01's H02, L01 and I04 stay PENDING: their text is not transcribed in
 LEFTOVERS: the dossier (167 cases) and the 2026-12-04 Trading Edge master have no list yet; seeding them is the receiving session's act under the ruling — `OWED — dossier and master intake lists`
 LEFTOVERS: no alarm reads a PENDING finding's age (a new number; the ruling decides) — `LIMIT — no pending-age alarm`
 LEFTOVERS: a duplicate citing no shared span, quote or id passes the screen (CL-1338 / CL-1168) — `LIMIT — mechanism without shared text`
+
+## Addendum 1666 — F62 / CL-1269: the creation pilot's moved holdout boundary measured and routed, and R-CL96-1's four steps READY. The fixed boundary cuts false passes and stops training on read bars, but its power cost failed one seed of nine, so nothing is built and the trade goes to Hussain (session A7, worktree wt-A7, 2026-12-10)
+
+Dispatched from creation batch B-2026-12-10 (Hussain "yes", relayed by amos-assistant). CL-1269 joined F62 by mechanism under Hussain's standing rule ("join by mechanism and message amos-assistant about it so it can have those clusters removed from the close queue", 2026-12-09; "i want that as a standing rule", 2026-12-10). amos-assistant cancelled the queued close F62-20261119T172049Z-304.
+
+**Measured on the live stores** (`research/measure_cl1269_boundary.py`, output beside it, d6cefc86; evidence@7cd82d5bf0bf). These are the first resolutions since 2026-12-08 of every `pilot adjustment` in `data/trials/kc4_pool.jsonl`, replayed against `holdout_reservations.jsonl`: 107 pilots, 20 VERIFIED, 51 MISMATCH and 36 UNVERIFIED.
+
+- **The 36 UNVERIFIED are the old release, not a live gap.** All 36 had a reservation on record before they ran. All 36, and none of the 71 others, count trades "from return runs", which is code without F198 / CL-38 and CL-96. The CL-96 wiring b774e03f is not in r20261118-9af1181. None ran after 2026-12-08 07:30, when r20261207-0ba5bb7 (ADD-1651) took over.
+- **The live gap is the MISMATCH: 51 of the 71 wired pilots (72%)** ran past the reserved boundary, 5 to 769 bars, median 34. In 8 of the 51 a judge had already read that key's holdout, so the pilot fitted on bars that had been read (`read-then-trained`).
+
+**The four steps** (`research/R-CL96-1-revisit-boundary-four-steps.md`, READY on `tools/ask_readiness.py` at 0b5f87d4):
+
+- **Step 1** (d6cefc86): O1 rolling-recorded (in force), O2 refuse (refuses 72%), O3 fixed (development shrinks at most 1.3%, holdout 25.05-25.98%), O4 fresh-only (a median 3.1% of the holdout), O5 re-reserve (re-opens R-L02-1).
+- **Step 2** (35a1b030): Hansen & Timmermann 2012, Arnott-Harvey-Markowitz 2019, Bailey et al. 2017 and Dwork et al. 2015 (A); Roelofs et al. 2019 and Recht et al. 2019 (A, arguing the other way). Dwork's static/adaptive split separates the options.
+- **Step 3** (551d2564): O3', fixed at the reservation, LOCATED by index and CONFIRMED by its boundary and end dates, one boundary for screen, pilot, judge and station, falling back to O1 as UNLOCATED. Recommended.
+- **Step 4**: gate `scripts/mc_r_cl96_1_revisit_boundary.py` (c5048ada), pre-registered at f636c918.
+  - Sections 5 and 7: GREEN on six seeds.
+  - Section 9 (pre-registration cb22f386, gate pinned at blob 3b163285): RED. C2 fails on seed 9612: O3' power is 2.12 points below O1's against an a-priori 2.00 bar.
+  - Section 11 (wrapper 1018c100, pre-registration a11f3155) reproduces section 9 byte for byte.
+  - Over nine seeds: C1 (fewer cumulative null false passes, by 1.2 to 2.2 points) holds 9/9; C3 (no fixed visit trains on a read bar; O1 trains on every revisit) holds 9/9; C2 holds 8/9, with the power difference about -0.3 points on average (range -2.1 to +1.5). Plants P1 (judge rolling), P2 (no confirmation) and P3 (re-reserve) are RED every time.
+- **O3' is NOT adopted by its own criteria, and nothing is built.** This is as with R-CL1099-1's O3' (07d0c65d).
+
+**C4, reported, not routed:** under EITHER boundary, revisiting lifts a null cell's cumulative false pass 2.5 to 3.0 times over a single look. The store holds about 5.4 judge reads per (instrument, interval) key. Whether the KC4 count prices these re-reads is NOT measured; it goes to amos-assistant as a question.
+
+**What went wrong on the way, and the drill step it names (step 23).** The first two results landed their gate records under `research/`. The readiness reader takes records only under `artifacts/`, at the results commit (F2), and it accepts an earlier gate only when pinned and run through a wrapper committed alone (G1). Two replications and a reproduction were spent on that. Step 13: write gate records under `artifacts/` from the first run. Two ratio claims were also wrong (2.6-2.9; recomputed 2.5-3.0). The claim checker caught one, and both are struck in place.
+
+RULINGS: R-CL96-1 is NOT self-resolved: the recommendation failed one of its own pre-registered criteria. It goes to Hussain through amos-assistant, recommending (a) O3' with its cost stated, against (b) O1 rolling-recorded (the addendum-718 PROVISIONAL in force). CL-1269's other questions: R-L02-1's record-only stays for every reservation that cannot be confirmed, under either answer; re-opening the 8 read-then-trained trials is NOT recommended and is his.
+
+FILES. `research/R-CL96-1-revisit-boundary-four-steps.md` and its `.refetch.json` and `.verify.json`; `research/measure_cl1269_boundary.py` and `.out.jsonl`; `scripts/mc_r_cl96_1_revisit_boundary.py`; `scripts/mc_r_cl96_1_rep_wrapper.py`; `research/cl96_1/` and `artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/`, `_rep_`, `_rep2_` and `_rep3_2026-12-10/` (gate records); `MILESTONE_LEDGER.md` (this addendum). No code under `adaptive_apex/` or the loops changed.
+
+LEFTOVERS: R-CL96-1, fixed or rolling revisit boundary, waits on Hussain — `RULING CL-1269`
+LEFTOVERS: whether KC4's trial count prices revisit re-reads (C4) is not measured — `LIMIT — revisit re-read inflation unpriced`
