@@ -3752,6 +3752,9 @@ FAULT_CLASS: Dict[str, str] = {
     # ask_readiness reads 're-registration' as no pre-registration (C1 false
     # NOT READY)
     "CL-1388": "K05",
+    # shadow exit reads a same-day answer only from the next run day, against
+    # its docstring (CL-1298 gate arm X)
+    "CL-1389": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
