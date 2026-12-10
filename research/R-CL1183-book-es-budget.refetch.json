@@ -5,64 +5,73 @@
   {
    "key": "673f4516912248f9",
    "url": "https://ideas.repec.org/a/bla/mathfi/v3y1993i3p241-276.html",
-   "verdict": "VERIFIED",
-   "why": "both abstract quotes present and consistent with claim",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both phrases reported in abstract; summary only",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
   },
   {
    "key": "69ddb8926f483eb8",
    "url": "https://www.bis.org/basel_framework/chapter/MAR/33.htm?inforce=20230101&published=20200327",
    "verdict": "SUMMARY-ONLY",
-   "why": "tool confirmed phrases, gave no verbatim text; tail unread",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
-  },
-  {
-   "key": "6a8ea78915a4eadf",
-   "url": "https://econpapers.repec.org/RePEc:spr:finsto:v:2:y:1998:i:2:p:85-114",
-   "verdict": "PARTIAL",
-   "why": "no small-cost mention; finitely-often is a constraint, not an optimal result",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
+   "why": "All five phrases reported present; summary only",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
   },
   {
    "key": "7145ec7680ae407b",
    "url": "https://www.econbiz.de/Record/optimal-consumption-and-investment-with-transaction-costs-and-multiple-risky-assets-liu-hong/10005302642",
    "verdict": "UNFETCHABLE",
-   "why": "Anubis access-denied wall; no content",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
-  },
-  {
-   "key": "71601c86b8405ee2",
-   "url": "https://arxiv.org/abs/1306.2802",
-   "verdict": "PARTIAL",
-   "why": "flat-fee quote present; 'trading rarer as fee grows' not in abstract",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
+   "why": "Anubis access-denied page; no record content",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
   },
   {
    "key": "73350ca3a03227da",
    "url": "https://arxiv.org/html/2304.07672",
-   "verdict": "VERIFIED",
-   "why": "both quotes found in sections 4 and 2.6",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported found in first 100k; summary only",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
   },
   {
    "key": "88f93159e41a2a28",
    "url": "https://ideas.repec.org/a/bla/mathfi/v5y1995i4p337-356.html",
-   "verdict": "VERIFIED",
-   "why": "quote and cost-per-wealth claim match; source OCR typo only",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported quotes; 'Traction' OCR typo for fraction",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
+  },
+  {
+   "key": "ab4faa072f51b80c",
+   "url": "https://arxiv.org/abs/1306.2802",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported quote and 'small fixed cost'; no verbatim",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
+  },
+  {
+   "key": "e4ac362b7dbc7c63",
+   "url": "https://econpapers.repec.org/RePEc:spr:finsto:v:2:y:1998:i:2:p:85-114",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract only paraphrased; 'finitely often' not reported",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
   },
   {
    "key": "fe816b890daedbcf",
    "url": "https://www.dnb.nl/en/publications/research-publications/working-paper-2016/494-why-risk-is-so-hard-to-measure",
    "verdict": "SUMMARY-ONLY",
-   "why": "tool confirmed phrases without verbatim quotes",
-   "run": "33a084b3-5695-45dc-a0d3-373239dca1be"
+   "why": "Both abstract phrases reported; no verbatim text seen",
+   "run": "df07a28e-439e-4649-bcb9-31200d686559"
   }
  ],
  "runs": [
   {
    "session_id": "33a084b3-5695-45dc-a0d3-373239dca1be",
    "cost_usd": 0.1468068,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "df07a28e-439e-4649-bcb9-31200d686559",
+   "cost_usd": 0.14071619999999999,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
