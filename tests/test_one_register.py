@@ -3042,6 +3042,8 @@ FOLDED_CL_IDS = frozenset({
     "1262",  # FOLDED_DONE - external findings intake lists read against the register, PROVISIONAL R-CL1262-1 (F27, 28f06a15, addendum 1665)
     "1380",  # FOLDED_DONE - the scenario declines re-read against runtime/cash_ledger.py, harvest NIL (F74, e2ac9265, addendum 1667)
     "1083",  # FOLDED_DONE - word-only kept-kind keeps lifted only by another session's recorded clear, PROVISIONAL R-CL1083-1 (F272, 3c1f1da1, addendum 1670)
+    "1184",  # FOLDED_DONE - pre-control creation passes closed at p = 1 and held at T1, PROVISIONAL R-CL1184-1 (F176, 47cefec8, addendum 1673)
+    "1270",  # FOLDED_STRUCK - WITHDRAWN by the R10 judge, no build owed (F176, addendum 1673)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

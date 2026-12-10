@@ -3500,6 +3500,13 @@ CL_DISPOSITION: dict = {
     # wide words, a structural keep is never cleared, and a word-only keep is lifted only by ANOTHER session's recorded
     # reading bound to the row's cells hash, PROVISIONAL R-CL1083-1 (READY four-step note). Build 3c1f1da1
     "1083": FOLDED_DONE,
+    # F176 / CL-1184 (session A3, 2026-12-10, ledger addendum 1673; vault 68babcbb): a creation pass no weekly batch
+    # control judged is closed retroactively at p = 1 and held at T1 by T2 (batch_control.hold_reason,
+    # t2_live_run.batch_control_hold), PROVISIONAL R-CL1184-1 (READY four-step note). Build 47cefec8
+    "1184": FOLDED_DONE,
+    # F176 / CL-1270 (session A3, 2026-12-10, ledger addendum 1673; vault 68babcbb): WITHDRAWN by the R10 judge
+    # (group 4): code_of attributes 261/261 rows to b88fad4. No build is owed
+    "1270": FOLDED_STRUCK,
 }
 
 
