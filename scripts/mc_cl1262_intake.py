@@ -281,7 +281,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         path = str(vault_root() / "05-build" / "open-items.md")
     raw = open(path, "rb").read()
     rows = parse_rows(raw.decode("utf-8"))
-    from adaptive_apex.governance.fault_intake import WITHDRAWN_FAULT_IDS
+    from adaptive_apex.governance.fault_ids import WITHDRAWN_FAULT_IDS  # not the door (HC-39d)
     withdrawn = {int(k) for k in WITHDRAWN_FAULT_IDS}
     arms = {s: run_seed(rows, s, withdrawn) for s in (*FIXED_SEEDS, a.seed)}
     rate_l, fired_l = leave_one_out(rows, quotes=False)
