@@ -8,8 +8,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "step-1 refinement rationale in note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "refinement rationale in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "0aeba85b0b95e731",
@@ -17,17 +17,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "1.3% figure only in note",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
-  },
-  {
-   "key": "1294ebc19eb24a2e",
-   "claim": "Corrected:) C4 is unchanged: revisiting lifts null FP 2.5 to 3.0 times under either boundary (2.5 to 2.7 under O3', 2.8 to 3.0 under O1).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9603.json",
-   "why": "ranges 2.49-2.69 and 2.80-2.96 fit stated bounds",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "why": "cost figure only in note",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "1aab1cb397c7c9eb",
@@ -35,17 +26,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "arithmetic and policy proposal in note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
-  },
-  {
-   "key": "1bdedffc73ea62ae",
-   "claim": "C1 O3' ≤ O1 + 0.01; 9601: pass; 9602: pass; 9603: pass",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9603.json",
-   "why": "C1 holds true in all three seeds",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "proposed escalation rule in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "20df5e6ac5eeeaef",
@@ -53,17 +35,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "25.05-25.98% figure only in note",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "holdout share range not in readable store",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
-   "key": "2e5127ccf09a7c3e",
-   "claim": "O3' FP is below O1 by 1.3 to 1.6 points, and power is equal or higher by up to 1.5 points.",
+   "key": "290860eac82ab4f1",
+   "claim": "Run 2026-12-10.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9602.json",
-   "why": "FP gaps 1.3-1.6 points; power diffs up to +1.5",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "run_on 2026-12-10 recorded",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "334041264adea440",
@@ -71,8 +53,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Dwork-based prediction, note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "literature prediction cited in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
+  },
+  {
+   "key": "38f77b6b9728929e",
+   "claim": "Pre-registration 4 reads RED, as expected: section 9 is reproduced, and the gate is deterministic.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "RED confirmed; determinism claim rests on rep2 match",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
+  },
+  {
+   "key": "3a4a8a6a194e03b0",
+   "claim": "Section 9's conclusion stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "rep3 gates match rep2; 9611 and 9613 GREEN, 9612 RED on C2",
+   "run": "e4a4f4d8-20d8-403b-b7a7-792ec5db799f"
   },
   {
    "key": "40f867850c01215d",
@@ -81,34 +81,35 @@
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
    "why": "answer framing in note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
+  },
+  {
+   "key": "4e33cbdd88284703",
+   "claim": "R-CL96-1 goes to Hussain as (a) O3', with its cost stated (C1 and C3 on 9 of 9 seeds;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:23fdae05",
+   "why": "commit names (a) O3' or (b) O1; C1 and C3 hold on nine seeds",
+   "run": "e4a4f4d8-20d8-403b-b7a7-792ec5db799f"
   },
   {
    "key": "50d94cd0a12f2077",
    "claim": "The 8 read-then-trained pilots are named in research/measure_cl1269_boundary.out.jsonl, and re-opening them is a governance act on recorded trials, Hussain's.",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/measure_cl1269_boundary.out.jsonl",
-   "why": "file names 8 read-then-trained; research file",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "8 read-then-trained rows present in file",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "605528171addd2ec",
-   "claim": "Run 2026-12-10, 20 worlds a seed.",
+   "key": "5fac1e599f6105d4",
+   "claim": "O3' is NOT adopted by these four steps and nothing is built.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_r_cl96_1_revisit_boundary.py",
-   "why": "WORLDS = 20; records run_on 2026-12-10",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
-  },
-  {
-   "key": "6267456e7aff66a9",
-   "claim": "FP: O1 / O3' / O2; 9601: 0.1411 / 0.1283 / 0.0476; 9602: 0.1424 / 0.1268 / 0.0503; 9603: 0.1392 / 0.1239 / 0.0497",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9602.json",
-   "why": "FP figures match in all three seeds",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "file": "git:23fdae05",
+   "why": "commit says O3' not adopted and nothing is built",
+   "run": "e4a4f4d8-20d8-403b-b7a7-792ec5db799f"
   },
   {
    "key": "6ca914917f8b4346",
@@ -116,26 +117,27 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "R-L02-1 quote not found in ledger",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "basis argument in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "6fa3f36de1277e2b",
    "claim": "O2 (refuse on MISMATCH): refuses 51 of 71 wired pilots (step 1), rising toward every revisit.",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/measure_cl1269_boundary.out.jsonl",
-   "why": "51 MISMATCH + 20 VERIFIED=71, research output only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "51 MISMATCH of 71 rows (51+20)",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "788f759928665af6",
-   "claim": "O3' UNLOCATED; 9601: 3,980; 9602: 3,980; 9603: 4,005",
+   "key": "7379ad64045dc5d5",
+   "claim": "Seeds 9611 GREEN, 9612 RED (C2), 9613 GREEN; plants P1, P2 and P3 RED.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9603.json",
-   "why": "unloc 3980, 3980, 4005 match",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "9612 C2 false; 9611/9613 hold; plants fail C3",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "7b95a42f248e88b7",
@@ -143,44 +145,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "proposed rule; fields exist in holdout_reservation.py",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "proposed rule in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
-   "key": "7e4c697a6d56b757",
-   "claim": "POW: O1 / O3' / O2; 9601: 0.5813 / 0.5938 / 0.3200; 9602: 0.6038 / 0.6188 / 0.3350; 9603: 0.5988 / 0.6000 / 0.3063",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json",
-   "why": "POW values match across all three seed gate records",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
-  },
-  {
-   "key": "7e6bf512844426b5",
-   "claim": "C2 O3' ≥ O1 − 0.02; 9601: pass; 9602: pass; 9603: pass",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9602.json",
-   "why": "C2 holds true in all three records",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
-  },
-  {
-   "key": "8060244513bcc107",
-   "claim": "Step 4 reads PASS on six seeds: O3' is adopted PROVISIONAL.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/gate_seed96.json",
-   "why": "six seeds all GREEN across both artifact folders",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
-  },
-  {
-   "key": "844221e446a2cede",
-   "claim": "C3 trained on a read bar: O3' fixed / O1; 9601: 0 / 40,000; 9602: 0 / 40,000; 9603: 0 / 40,000",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json",
-   "why": "O3 trainread 0, O1 40000 in all seeds",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "key": "83a4e838d0a6f352",
+   "claim": "Every record is byte-identical to section 9's (line endings aside): artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9611.json, artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json, artifacts/mc_r_cl96_1_",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep2_2026-12-10/gate_seed9612.json",
+   "why": "no hashing possible; pass/fail pattern matches only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "910d610ece2cb912",
@@ -188,26 +163,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "design judgment in research note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
-  },
-  {
-   "key": "95985dcf4238be81",
-   "claim": "Recomputed from the three records: O3' FP / O2 FP is 2.70, 2.52 and 2.49, and O1 FP / O2 FP is 2.96, 2.83 and 2.80.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9602.json",
-   "why": "recomputed ratios 2.69/2.52/2.49 and 2.96/2.83/2.80",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
-  },
-  {
-   "key": "984ab2e3ec0cd759",
-   "claim": "Plants, seed 9601: P1 RED (C3 40,000), P2 RED (C3 3,980, the trimmed visits), P3 RED (C3 40,000).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/plant_P2.json",
-   "why": "P1/P3 RED 40000, P2 RED 3980 trainread",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "why": "design reasoning in research note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "9a19a2d221e8371b",
@@ -216,7 +173,25 @@
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
    "why": "answer framing in note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
+  },
+  {
+   "key": "ac8ab30a6b21e53c",
+   "claim": "C2 on 8 of 9, failing by 0.12 points; power difference about −0.3 points on average, worst −2.1), or (b) O1 (in force).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "C2 8/9, 9612 short 0.125 points; power mean -0.29, worst -2.1",
+   "run": "e4a4f4d8-20d8-403b-b7a7-792ec5db799f"
+  },
+  {
+   "key": "ae0515c0e752be0d",
+   "claim": "(A) predicts lost power, and the simulation finds it near zero on average but past the a-priori 2-point bound on one seed of nine.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "near-zero mean and one seed past 2 points confirmed; (A) prediction unsourced",
+   "run": "e4a4f4d8-20d8-403b-b7a7-792ec5db799f"
   },
   {
    "key": "b1ef733f22f380ab",
@@ -224,17 +199,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "O3' design, no ledger addendum found",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "proposed option described in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
-   "key": "be5c84045dc4ca4c",
-   "claim": "C4 (reported) O3' FP − O2 FP; 9601: 0.0807; 9602: 0.0765; 9603: 0.0742",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json",
-   "why": "O3_minus_O2_FP 0.0807, 0.0765, 0.0742 match",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "key": "c38e1d7db02c0989",
+   "claim": "Dwork's static case, A) and the measurement (C1 and C3, 9 of 9) agree that the reservation should fix every stage of a revisit.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "measurement checks out; Dwork and (A) agreement is research-note only",
+   "run": "e4a4f4d8-20d8-403b-b7a7-792ec5db799f"
   },
   {
    "key": "c514a829e41a045b",
@@ -242,17 +217,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "policy statement in note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
-  },
-  {
-   "key": "ca30581059f21c02",
-   "claim": "Each carries the o4e feasibility block, read before scoring: null_cells 7,200 and edge_cells 800 a seed.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json",
-   "why": "null 7200, edge 800, read_before_scoring true everywhere",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "conditional policy statement in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "cfb20979db1bf3a0",
@@ -260,17 +226,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "description of current behaviour, note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "design rationale only in note",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
-   "key": "d6b96f777d25a9a2",
-   "claim": "On these seeds O3''s longer holdout outweighs the smaller development span, which section 5 read as a cost of up to 1.6 points.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "Section 5 reading only in research note; data consistent",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "key": "dcd4a41b7aa21aa3",
+   "claim": "The wrapper exited 1.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep3_2026-12-10/gate_seed9612.json",
+   "why": "exit code not recorded in readable source",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "dfc6aed5ab39b7e8",
@@ -278,8 +244,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "trial-registry claim not confirmed in primary source",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "trials registration claim in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "e09b8b2b9819cb65",
@@ -287,8 +253,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "3.1% appears only in the research note",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "fresh-share median not in the jsonl; note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "e2f2b37e3064218a",
@@ -296,8 +262,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "1.3% shrink figure only in note",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "1.3% shrink figure not in jsonl; note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "e32a2108e3dc5a56",
@@ -305,17 +271,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "MILESTONE_LEDGER.md",
-   "why": "record-only provisional per 1363 correction; O1 label note only",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
-  },
-  {
-   "key": "e8b0daff59c24dd7",
-   "claim": "Records: artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json, artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9602.json, artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9603.json, artifacts",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json",
-   "why": "all six listed record files exist",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
+   "why": "record-only provisional in ledger; O1 label from note",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   },
   {
    "key": "ec426185873f798c",
@@ -323,26 +280,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL96-1-revisit-boundary-four-steps.md",
-   "why": "recommendation in note, no ledger ruling",
-   "run": "bf297f5a-9c60-476d-b9e4-54f84b44cb05"
-  },
-  {
-   "key": "ee1ab858351a8e18",
-   "claim": "Taken together, the power difference is inside ±2 points either way. ~~C4 is unchanged: revisiting lifts null FP about 2.6 to 2.9 times under either boundary.~~ (struck 2026-12-10, session A7: the claim checker read it WRONG (verify run a9c",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json",
-   "why": "power diffs +1.25,+1.5,+0.12 points, inside ±2",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
-  },
-  {
-   "key": "fad68d08e4a71c33",
-   "claim": "Verdict; 9601: GREEN; 9602: GREEN; 9603: GREEN",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9602.json",
-   "why": "verdict GREEN in all three gate records",
-   "run": "a2ee2472-b766-4eab-aaf6-a6d3eaff61e1"
+   "why": "recommendation stated in note only",
+   "run": "ad335cb0-9d01-47a1-aee4-e37287ca08b5"
   }
  ],
  "runs": [
@@ -452,6 +391,60 @@
     "claude-sonnet-5-5"
    ],
    "claims": 13,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "bbd7c342-add8-4620-abd0-0ae07fa37a7b",
+   "cost_usd": 0.34004339999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "e50ce95f-9696-46b5-9231-fa9bbbb275e5",
+   "cost_usd": 0.34071419999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "6050c4f3-47c1-482c-be5f-44002a1e9b8c",
+   "cost_usd": 0.3162402999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "e9b3e607-997b-4318-b87b-0d2e296d660e",
+   "cost_usd": 0.3512243,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "ad335cb0-9d01-47a1-aee4-e37287ca08b5",
+   "cost_usd": 0.3308103,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "e4a4f4d8-20d8-403b-b7a7-792ec5db799f",
+   "cost_usd": 0.3322056,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
    "as_of": "2026-12-10"
   }
  ]
