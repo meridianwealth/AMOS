@@ -669,3 +669,21 @@ under this section once the rows land:
 
 RULINGS: none self-resolved in this step. The questions for Hussain are listed in the
 W6 report: one question per line, each with its basis in this section.
+
+*Dated note, 2026-12-11 (session A6), the row ids of 5.3:* all seventeen defects are
+logged through the fault door. CL-1401 was logged by this session (vault 3bbb83ab,
+door lines d469fb39). The other sixteen were logged by amos-assistant from this
+session's drafts (vault 8f8e827b, door lines 45dc36b0) and released to the pool. By
+the numbering of 5.3:
+1 → CL-1402 (F321-INDEX-EXTRACTABILITY-UNMEASURED) · 2 → CL-1403 (F322-TABLE-CUT-BY-VOLATILITY) ·
+3 → CL-1417 (F323-TABLE-ROW-PROVENANCE) · 4 → CL-1404 (F324-COLD-START-CLASS-KEY) ·
+5 → CL-1405 (F325-EXPIRED-APPROVAL-TO-CREATION) · 6 → CL-1406 (F326-UNMETERED-COST-AS-ZERO) ·
+7, 8, 9 and 15 → CL-1407, CL-1408, CL-1409 and CL-1410, one cluster, F327-ATTENTION-LADDER-UNWIRED
+(the mechanism is built but never called by the tick; the departures part of 9 was already
+CL-1367, F314) · 10 → CL-1411 (F330-SHADOW-SLICE-OFF-PREREG) ·
+11 → CL-1412 (F331-VINDICATION-INPUTS-UNWRITTEN) · 12 → CL-1413 (F332-FAMILY-QUOTA-UNSPENT) ·
+13 → CL-1414 (F333-PRESENCE-ATTEMPT-IDENTITY) · 14 → CL-1401 (F283-ROUTER-MATURATION-UNREACHABLE) ·
+16 → CL-1415 (F335-HANDOFF-SPAWN-DATE) · 17 → CL-1416 (F336-CREATION-OFF-TABLE-SOURCE, needs Hussain's
+ruling). The five questions for Hussain (5.5 and section 5's W6 report) are queued with
+amos-assistant. Per amos-assistant, no step 4 is owed for this document task: this
+four-step note ends at step 3 by design.
