@@ -122035,3 +122035,37 @@ LEFTOVERS:
 - The universe writer never derived a status and departures went unrecorded: built in d69aa54f. `FIXED CL-1367`
 - Whether a venue-delisted name leaves the hunt is a universe act, asked of Hussain via amos-assistant. `LIMIT — asked of Hussain via amos-assistant, not built`
 - The US and FOREX listings are dated 2026-11-06 and 2026-09-09; a name arriving after its listing's date cannot be read absent until the listing is refreshed. `LIMIT — stated in the module; refresh is its feed's act`
+
+## Addendum 1681 — F200 / CL-1396 BUILT at 610df7e0: the census's cross-process writers no longer die on a sys.path another test left behind (session A15, worktree wt-A15, 2026-12-10)
+
+**Hand.** F200-MULTI-WRITER-APPEND-CENSUS, row CL-1396 (logged by amos-assistant from A4's draft; vault 8276507e, door lines 7948bd4e). The F200 close was cancelled to take it.
+
+**The gap (R3).** Two parts.
+- `scripts/run_module_selftest.py` `tests_reaching` inserted its `root` at sys.path[0] and never removed it.
+- The two census tests (`tests/test_f200_append_census.py`, `tests/test_locked_append.py`) started `multiprocessing` children that inherit the parent's sys.path and re-import the test module.
+
+Under xdist, a worker that had run `tests/test_cl554_suite_time.py::test_the_self_test_reads_the_same_selector` or a `tests/test_component_check_scripts.py` selftest node resolved `adaptive_apex` from that test's planted tmp tree, which has no `governance`. Every census writer then died on `ModuleNotFoundError` before reaching the lock, so the census measured the harness.
+
+**Measured** (the row's one unmeasured clause), on this tree. A sys.path spy over the suite under `-n 8` logged the three polluting nodes on gw5 and gw6. CPython's spawn start method (its spawn module, lines 173 and 229 of the 3.14 install) copies the parent's sys.path into the child. A second contributor was found while building the plant: importing `tests/test_locked_append.py` re-inserts REPO first, so whether the leak bit depended on import order. That is why the fault moved with load.
+
+**The build (610df7e0).**
+- `tests_reaching` puts sys.path back exactly as found.
+- Both census tests launch each writer as its own `-I` interpreter, handed the repo as argv. N and rows are unchanged: 4 × 150, two writers by handle and two by line.
+- The note is `research/R-CL1396-spawn-path-leak.md` (route, differential, gap, classification, pre-mortem, graded sources, reconciliation, own measurement, planted-run simulation leg, Agreement).
+
+**What it does that the check does not require.** The leak is gone for every later import and child in that worker, not only the census. The writers are immune to any future leak and to a foreign PYTHONPATH.
+
+**Tests.**
+- `tests/test_cl1396_spawn_path_leak.py`, 4 collected, 4 passed. P1, P1-twin and P2 were RED on 70ace5ca; P2-twin was green.
+- `tests/test_f200_append_census.py`: 11 collected before and after.
+- `tests/test_locked_append.py`: 4 collected before and after. Both were edited by function identity.
+- Focused (test-select-4, 7 files): 108 collected, 108 passed.
+
+**Correction of my own (drill step 23).** My first P2 plant passed on HEAD because it imported `tests/test_locked_append.py` after putting the foreign tree first, and that import re-inserted REPO. The step skipped was drill step 12: the plant was not first seen to fail for the row's own reason. It was caught before the build and fixed by importing at collection, as the suite does.
+
+RULINGS: none given in this build, none needed; no reading self-resolved.
+
+LEFTOVERS:
+- A suite-wide sys.path leak guard (an autouse check failing the test that leaves a non-repo entry first) is not built. It would live in the shared conftest and red every function-level repo or scripts insert. `LIMIT — named for the register, not built`
+
+FILES. `scripts/run_module_selftest.py`, `tests/test_f200_append_census.py`, `tests/test_locked_append.py`, `tests/test_cl1396_spawn_path_leak.py` (new), `research/R-CL1396-spawn-path-leak.md` (new), `MILESTONE_LEDGER.md` (this addendum).
