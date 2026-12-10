@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1268"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1268", "1290"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -892,7 +892,7 @@ CLUSTERS = (
     Cluster(
         key="F47-HELD-BOOK-SERIES-KEY",
         mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
-        rows=("147", "186", "279"),
+        rows=("147", "186", "279", "1293"),
         founded_on=("147",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
@@ -2751,7 +2751,7 @@ CLUSTERS = (
     Cluster(
         key="F286-NONFINITE-GATE-INPUTS",
         mechanism="gates whose refusals are written as `<`/`>` comparisons admit NaN, because every comparison with NaN is False; no finite-domain check at the gate's inputs or parameters",
-        rows=("1229", "1230", "1231", "1278", "1282", "1283"),
+        rows=("1229", "1230", "1231", "1278", "1282", "1283", "1291", "1292"),
         founded_on=("1229",),
         files=("adaptive_apex/runtime/economics.py", "adaptive_apex/runtime/data_integrity.py"),
         tier=3,

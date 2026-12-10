@@ -3477,6 +3477,17 @@ FAULT_CLASS: Dict[str, str] = {
     # the returned bar and the window's own newest_close disagree on which bar
     # is latest
     "CL-1289": "K05",
+    # one daily cache file still has two writers with different field and
+    # window after CL-984 (FX)
+    "CL-1290": "K05",
+    # net_book_check admits NaN cash, NaN quantity and a negative price
+    "CL-1291": "K01",
+    # series_clock _pearson passes NaN and truncates unequal lengths;
+    # read_period keeps a NaN r as measured
+    "CL-1292": "K01",
+    # two money-path readers disagree on a kept _ohlcv stem with no file moved
+    # (CL-631 recurrence)
+    "CL-1293": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
