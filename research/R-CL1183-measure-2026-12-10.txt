@@ -1,0 +1,8 @@
+t2_status as_of 2026-12-10; 49 strategies
+E-B venue ibkr: state UNMEASURED, n_fills 0, drawdown None; equity points <= n_fills + 1 = 1 against the floor 30 -> es_budget_fraction 0.0 (below the floor) wherever n_fills + 1 < 30
+E-B venue kraken: state MEASURED, n_fills 3, drawdown 6e-06; equity points <= n_fills + 1 = 4 against the floor 30 -> es_budget_fraction 0.0 (below the floor) wherever n_fills + 1 < 30
+F S-BG-0238: point GBP4, framework bound GBP76, floor GBP714, today (F-A) [714, 714] = 178.5x the point; F-B: NOT FUNDABLE AT FRAMEWORK SIZE (no range)
+F S-BG-14325: point GBP193, framework bound GBP193, floor GBP363, today (F-A) [363, 363] = 1.9x the point; F-B: NOT FUNDABLE AT FRAMEWORK SIZE (no range)
+budget records: {'viable': 43, 'not viable': 3}; claiming the ES clamp (E-A's sentence): 2; with a recommended range: 2; of those with the floor above 1.5x the point: 2
+E-C largest single-strategy steps on the windowed paths: [(0.23, '2026-11-05'), (0.1737, '2026-11-24'), (0.1726, '2026-11-05')]
+E-C paper book: 46 strategy paths (0 UNMEASURED at the judge day), 90 book days (2026-09-02 to 2026-12-10), 87 non-zero; mean 0.000505; es_budget_fraction = 0.0; path_risk refused: MonteCarloMisuse: 90 periods is too few for a drawdown distribution; the tail would be an artefact of the sample length.
