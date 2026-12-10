@@ -1,0 +1,40 @@
+== seed 1184 (fixed), 2000 worlds per pi1
+  pi1 0.001  C          FDR 0.9902  POWER 2.608  ANYFALSE 1.000
+  pi1 0.001  A-hold     FDR 0.0000  POWER 0.000  ANYFALSE 0.000
+  pi1 0.001  A'-exact   FDR 0.0558  POWER 0.018  ANYFALSE 0.056
+  pi1 0.001  A'-replay  FDR 0.0703  POWER 0.021  ANYFALSE 0.070
+  pi1 0.001  P3 price of p = 1: A-hold gives up 0.018 true edges per world against A'-exact
+  pi1 0.01   C          FDR 0.9087  POWER 26.226  ANYFALSE 1.000
+  pi1 0.01   A-hold     FDR 0.0000  POWER 0.000  ANYFALSE 0.000
+  pi1 0.01   A'-exact   FDR 0.0438  POWER 0.185  ANYFALSE 0.049
+  pi1 0.01   A'-replay  FDR 0.0512  POWER 0.210  ANYFALSE 0.059
+  pi1 0.01   P3 price of p = 1: A-hold gives up 0.185 true edges per world against A'-exact
+  pi1 0.05   C          FDR 0.6550  POWER 131.538  ANYFALSE 1.000
+  pi1 0.05   A-hold     FDR 0.0000  POWER 0.000  ANYFALSE 0.000
+  pi1 0.05   A'-exact   FDR 0.0299  POWER 1.010  ANYFALSE 0.050
+  pi1 0.05   A'-replay  FDR 0.0399  POWER 1.167  ANYFALSE 0.071
+  pi1 0.05   P3 price of p = 1: A-hold gives up 1.010 true edges per world against A'-exact
+  P0 HOLD (C FDR at pi1 0.01 = 0.9087 >= 0.50)
+  P1 HOLD (A'-exact FDR <= 0.06 at every pi1)
+  P2 HOLD (A-hold exactly 0)
+== seed 20261210 (fresh), 2000 worlds per pi1
+  pi1 0.001  C          FDR 0.9900  POWER 2.663  ANYFALSE 1.000
+  pi1 0.001  A-hold     FDR 0.0000  POWER 0.000  ANYFALSE 0.000
+  pi1 0.001  A'-exact   FDR 0.0425  POWER 0.020  ANYFALSE 0.043
+  pi1 0.001  A'-replay  FDR 0.0530  POWER 0.022  ANYFALSE 0.053
+  pi1 0.001  P3 price of p = 1: A-hold gives up 0.020 true edges per world against A'-exact
+  pi1 0.01   C          FDR 0.9085  POWER 26.282  ANYFALSE 1.000
+  pi1 0.01   A-hold     FDR 0.0000  POWER 0.000  ANYFALSE 0.000
+  pi1 0.01   A'-exact   FDR 0.0489  POWER 0.181  ANYFALSE 0.053
+  pi1 0.01   A'-replay  FDR 0.0575  POWER 0.197  ANYFALSE 0.064
+  pi1 0.01   P3 price of p = 1: A-hold gives up 0.181 true edges per world against A'-exact
+  pi1 0.05   C          FDR 0.6542  POWER 132.028  ANYFALSE 1.000
+  pi1 0.05   A-hold     FDR 0.0000  POWER 0.000  ANYFALSE 0.000
+  pi1 0.05   A'-exact   FDR 0.0308  POWER 1.060  ANYFALSE 0.047
+  pi1 0.05   A'-replay  FDR 0.0364  POWER 1.194  ANYFALSE 0.062
+  pi1 0.05   P3 price of p = 1: A-hold gives up 1.060 true edges per world against A'-exact
+  P0 HOLD (C FDR at pi1 0.01 = 0.9085 >= 0.50)
+  P1 HOLD (A'-exact FDR <= 0.06 at every pi1)
+  P2 HOLD (A-hold exactly 0)
+VERDICT GREEN: P0, P1, P2 hold on both seeds; A-hold built PROVISIONAL
+rc 0

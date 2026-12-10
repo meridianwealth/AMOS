@@ -4,7 +4,6 @@ F176-MULTI-INSTRUMENT-LANE / CL-1184, session A3, worktree wt-A3, 2026-12-10. Ha
 (batch B-2026-12-10, Hussain "yes", 2026-12-10). Ruling ask R-CL1184-1, four steps, then a PROVISIONAL build
 with its break-test (addendum 718; the claim route 0766b79b).
 
-**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -338,3 +337,41 @@ batch-control state) is built, with no hold. RED iff P1 or P2 fails: the harness
 
 **The draws.** Seed 1184, fixed; fresh seed 20261210, declared. One run per seed, no re-runs, no amendments. The
 output is kept verbatim in `research/cl1184_runs/mc_r_cl1184_1_run.txt`.
+
+## 11. Results of the pre-registered gate (pre-registration 59713b7c, gate 4ba5d69f)
+
+**Simulation leg:** scripts/mc_r_cl1184_1_retro.py
+
+Run once per seed, output kept verbatim in `research/cl1184_runs/mc_r_cl1184_1_run.txt`: **GREEN** (rc 0), P0, P1 and
+P2 hold on both seeds.
+
+| pi1 | disposition | FDR, seed 1184 / 20261210 | true edges onward per world |
+|---|---|---|---|
+| 0.001 | C | 0.990 / 0.990 | 2.61 / 2.66 |
+| 0.001 | A'-exact | 0.056 / 0.043 | 0.018 / 0.020 |
+| 0.001 | A'-replay | 0.070 / 0.053 | 0.021 / 0.022 |
+| 0.01 | C | **0.909 / 0.909** (P0) | 26.2 / 26.3 |
+| 0.01 | A'-exact | 0.044 / 0.049 | 0.185 / 0.181 |
+| 0.01 | A'-replay | 0.051 / 0.058 | 0.210 / 0.197 |
+| 0.05 | C | 0.655 / 0.654 | 131.5 / 132.0 |
+| 0.05 | A'-exact | 0.030 / 0.031 | 1.01 / 1.06 |
+| 0.05 | A'-replay | 0.040 / 0.036 | 1.17 / 1.19 |
+| every | A-hold | 0 / 0 | 0 / 0 |
+
+**Read.** At these six weeks' m, a per-door selection is 65-99% false (P0, inside and above the control's own
+55-87%). The on-time BHY holds q (P1, worst 0.056 at pi1 0.001 on seed 1184, inside the pre-registered 0.06). A
+replay with up to 4x error in the selected p's runs above q at the sparse end (0.070 at pi1 0.001): a replayed
+reading would be a less reliable decider than the on-time control, which supports A'-record as context only.
+**The price of p = 1 (P3):** against an on-time control, A-hold gives up about 0.02, 0.18 and 1.0 true edges per
+six weeks at pi1 0.001, 0.01 and 0.05. That is the cost of the recommendation, stated: at a plausible pi1 of 1% or
+less it is under one true edge in five such six-week periods, and those would be found again by a controlled
+re-pass of the cell in a later week.
+
+**Agreement:** step 1 (every reading of our stores refuses the 12 non-void passes), step 2 (a late BHY is valid on
+the judgement's p's, but a forward-only test is a forward discovery, not a replication, and has no power on our
+record) and the gate (the uncontrolled selection is 91% false at pi1 0.01; the on-time control holds q; a replay
+drifts above q) agree that the fourteen are not controlled evidence and that the replay cannot stand in for the
+judgement's own p. **They disagree** on one point, kept: the vault's nearest precedent (389323d5) re-judges the cell
+afresh, which our stores show would reuse the holdout for these rows (section 9, Reconciliation). Limits: the
+worlds are independent within a week; the true-edge effect is chosen a priori; the gate does not model the
+forward record.
