@@ -300,7 +300,7 @@ RED, C3 40,000. **P2** (index with no confirmation) RED, C3 4,130, exactly the t
   With it, those visits fall back to O1 and say so as UNLOCATED.
 
 **C4, the finding that is not this row's to fix.** Under EITHER boundary, revisiting a cell lifts its
-cumulative null false pass from the single-look 0.050 (O2) to 0.13 to 0.15: about 2.6 to 3 times. Most of
+cumulative null false pass from the single-look 0.050 (O2) to 0.13 to 0.15: ~~about 2.6 to 3 times.~~ *(struck 2026-12-10, session A7, from the records: O3' / O2 is 2.53, 2.61 and 2.64, and O1 / O2 is 2.89, 2.96 and 2.88; corrected:)* about 2.5 to 3.0 times. Most of
 that comes from the redrawn grids (q = 0.3, chosen a priori) judged on a largely re-read holdout. Step 1
 measured about 5.4 judge reads per (instrument, interval) key on the store. **Whether the KC4 pool's trial
 count already prices these re-reads is not measured here.** It is raised to amos-assistant as a question,
@@ -357,7 +357,6 @@ the o4e feasibility block, read before scoring: null_cells 7,200 and edge_cells 
 The replication agrees with section 5 on every criterion. O3' FP is below O1 by 1.3 to 1.6 points, and
 power is equal or higher by up to 1.5 points. On these seeds O3''s longer holdout outweighs the smaller
 development span, which section 5 read as a cost of up to 1.6 points. Taken together, the power difference
-is inside ±2 points either way. C4 is unchanged: revisiting lifts null FP about 2.6 to 2.9 times under
-either boundary.
+is inside ±2 points either way. ~~C4 is unchanged: revisiting lifts null FP about 2.6 to 2.9 times under either boundary.~~ *(struck 2026-12-10, session A7: the claim checker read it WRONG (verify run a9caf0b1). Recomputed from the three records: O3' FP / O2 FP is 2.70, 2.52 and 2.49, and O1 FP / O2 FP is 2.96, 2.83 and 2.80. Corrected:)* C4 is unchanged: revisiting lifts null FP 2.5 to 3.0 times under either boundary (2.5 to 2.7 under O3', 2.8 to 3.0 under O1).
 
 **Agreement:** as section 5. **Step 4 reads PASS on six seeds: O3' is adopted PROVISIONAL.**
