@@ -303,8 +303,9 @@ rejoined. It is marked so, and it is the one quote not re-checked.*
 
 **At B2's break (results need not cite the pre-registration's commit).**
 - Nosek et al.: *"The registry preserves the preregistration and makes it discoverable."* In this estate the
-  registry is git, and the citation is what makes the pre-registration a results section tests discoverable from
-  that section.
+  registry is git, and the results' citation of the pre-registration's commit is what makes the plan they
+  test discoverable from the results. *(Wording repaired in the step 3 commit, 2026-12-10; the sentence as
+  first committed in 1e364c11 was garbled. The meaning is unchanged.)*
 - Rubin: *"preregistration involves the time-stamped documentation of a study's planned hypotheses, methods, and
   analyses."* The commit is the time stamp, and an uncited time stamp is not a link.
 
@@ -336,3 +337,40 @@ for a blocking check is zero effective false positives. Step 1 measured that bar
 decided by an unread heading alone), but not met in form: the vocabulary miss is a real false NOT READY. On C2,
 Nosek's "document the changes" supports allowing a documented change, not an undocumented one in the gate's
 commit.
+
+## R-CL769-1, Step 3 — the options refined, and the recommendation
+
+**Refinements tried, each against its step-1 break.**
+- **A1 refined.** Keep the fail-closed reading, and keep its cure, a rename in place in a commit of headings only
+  (CL-922). This answers Sadowski's objection by making the false NOT READY cheap and always curable, not by
+  passing what was not read.
+  - Step 1's one real false NOT READY is the classifier's vocabulary: "re-registration" is not read as a
+    pre-registration. That is a fault in the WORDS the reader knows, not in (a). It goes through the door as its
+    own row, and it is not built under this reading.
+- **B1, unrefined.** No measured cost. B2's only flip was that same vocabulary miss.
+- **C1 against C2'.** C2' would be "the note may share the gate's commit if its pre-registration section is
+  byte-identical before and after". That would admit 12 of step 1's 21 cases. But none of the 12 is decided by
+  (c) alone, and C2' would add a byte comparison of sections to the reader to save one commit per note. Nosek's
+  "document the changes" is already met by a re-registration in its own commit. **C2' is not taken: it buys
+  nothing measured and adds a reader branch.**
+
+**Recommendation: keep all three strict (A1, B1, C1)**, as R-CL769-1 stated on 2026-11-19, now on the evidence
+of steps 1 and 2:
+- **A1:** A2 passes four stepless asks on the record (step 1). Saltzer & Schroeder's fail-safe default holds, and
+  Sadowski's bar is met in effect: no verdict is decided by an unread heading alone, and the cure costs one commit.
+- **B1:** B2 cuts the results' link to the plan they test, and costs nothing measured.
+- **C1:** C3 admits seven gate commits that changed the code under test. C2 admits a silent amendment, and C1's
+  cost is one commit.
+
+Also recommended (a door row, not this ruling): the reader learns "re-registration" as a pre-registration word,
+with a plant from R-F53's section 7.
+
+**What the recommendation does that the check does not require.** The close's check A asks only that this note
+read READY. The recommendation also states what each strict reading costs, measured on 290 notes, so a later
+relaxation has a number to beat.
+
+**Break-test, to pre-register in step 4:**
+- each relaxed option, applied to a planted history through the shipped `judge`, passes the fault it exists to
+  stop;
+- each strict option holds the plant, and passes the healthy twin;
+- the census, re-run at a pinned commit, reproduces step 1's counts.
