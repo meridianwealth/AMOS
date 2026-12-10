@@ -175,3 +175,41 @@ back-adjusted against 75 own-bar revisions; LSE: 28 against 0). They are CL-1266
 finalisation lag measured on own-bar revisions covers them. A rule that waits for the bar to settle
 does not wait for the ex-date restatement of the bar BEFORE it. CL-1266 needs its own mechanism, and
 this note does not claim that CL-1200's lag closes it.
+
+## 2. Step 2 — the sources, fetched and graded (2026-12-10)
+
+Fetched by a research-leg agent in this session (the WebFetch tool returns verbatim quotes of about
+125 characters at most, so the quotes are short). Where a page was not fetched, this says so, and
+nothing is filled in from memory.
+
+| # | Source | Depth | Grade | Finding (quote) | Scope: what it does NOT cover |
+|---|---|---|---|---|---|
+| S1 | EODHD, "Data Update Times", https://eodhd.com/llms-full.txt | primary, vendor text | **B: EODHD sells this data and its subscriptions** | "US EOD (NYSE/NASDAQ) \| 16:15 EST \| 15 min after close"; "Crypto EOD \| Every 4 hours from 00:00 GMT"; "Forex EOD \| Every 4 hours from 00:00 GMT"; "International EOD \| 2-3 hours after close" | No statement on corrections, revisions or finality anywhere in the file. These are first-availability times, not settle times. |
+| S2 | EODHD EOD API page, https://eodhd.com/financial-apis/api-for-historical-data-and-volumes | primary | **B (same interest)** | "We update each stock exchange 2-3 hours after the market closes."; crypto and fx "trade around the clock, so their last bar is the current UTC day" | No corrections policy, and no crypto cut beyond "current UTC day". |
+| S3 | CoinGecko API docs, coins/{id}/market_chart and /ohlc, https://docs.coingecko.com/reference/coins-id-ohlc.md | primary | **B: CoinGecko sells API plans** | "The last completed UTC day (00:00) is available after 00:35 UTC the next day."; **"Values may be revised for up to 2 days after the date as later data settles."** | Not EODHD. Its own compliance page calls the close "a snapshot at 00:00:00 UTC" with no settling caveat, so the vendor's two pages disagree. |
+| S4 | Kaiko REST docs, market open and close, https://docs.kaiko.com/rest-api/general/getting-started/api-output/market-open-and-close | primary | **B: Kaiko sells institutional crypto data** | "The closing price is calculated as the last trade prior to 00:00:00 UTC." | Silent on late trades and revisions. |
+| S5 | Stark & Croushore 2002, J. Macroeconomics 24(4) 507-31 (abstract) | abstract | A on venue (replication not checked) | accuracy "can be deceptively lower when using latest-available data rather than real-time data" | Quarterly macro aggregates revised over months, not bars revised over hours. Only the abstract was read. |
+| S6 | **Argues the other way:** Mankiw & Shapiro 1986, "News or Noise?", NBER WP 1939 (abstract, RePEc) | abstract | not A as fetched (a working paper) | "the revisions in GNP data are not forecastable": the first print is an efficient estimate, so deciding on it is rational. | It does NOT say the error is small. GNP, not market bars. |
+| S7 | Cboe Titanium US Equities, Official Closing Price spec | primary | **B: Cboe sells market data** | the official close is "disseminated to the consolidated tape during the post market trading session", with updates through 20:00 ET | Cboe-listed only. Covers up to close + 4 h, so it does NOT explain the close+12-24 h rewrites measured in 1.4. |
+| S8 | Croushore & Stark 2001; Croushore 2011 (JEL) | citation and abstract only | not graded on content | (the full texts came back undecodable; nothing quoted) | A gap, stated. |
+| E | Our own question: does a decision on the first-seen bar differ from one on the settled bar, per class and lag? | — | **E** | no external source measures EODHD's settle time | Only a replay on our vintage ledgers answers it. That is step 4's gate. |
+
+**What step 2 hands to step 3.**
+
+1. **No source states when an EODHD bar is final.** The vendor states availability (S1, S2), and its
+   4-hourly crypto and fx refresh from 00:00 GMT is consistent with rewrites running through the
+   following UTC day, which is section 1.4's crypto bulk (lag lower bound max 25.5 h, upper bound
+   median 26.5 h). The vendor does not state it. **The lag must come from our own ledgers (a D
+   figure), as the judge's "measured, not chosen" requires.** No outside number exists to choose
+   instead.
+2. **The one aggregator that states a settle window, CoinGecko, says "up to 2 days" (S3).** That is
+   the same order as our crypto upper bound of 37.5 h. It is B evidence that a day-scale crypto
+   settle is a market-wide property, not an EODHD defect.
+3. **The US rewrites at close+12-24 h have no source** (S7 reaches close+4 h). By R4 clause (b),
+   silence does not explain them, so they are measured and carried as measured, with no cause
+   asserted.
+4. **The other way (S6) is a real argument with a narrow reach:** the first print may be the best
+   estimate at the time, and still be wrong by 141 bp (crypto median). Whether waiting pays is a COST
+   question, deciding on a worse-but-sooner value against a better-but-later one. S5 says only that
+   a backtest scored on revised data flatters itself, which is the T0/T1 parity concern. **Step 3's
+   gate must therefore price the delay, not only the error.**
