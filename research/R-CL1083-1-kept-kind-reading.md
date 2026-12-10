@@ -1,6 +1,6 @@
 # R-CL1083-1 — CL-1083: how should the claim route tell a row ABOUT a kept kind from a row that only NAMES one? (F272, session A15, 2026-12-10)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Self-resolved reading R-CL1083-1, PROVISIONAL, built under Hussain's direction
 of 2026-11-20 (ledger note 0766b79b) and sent to amos-assistant with its break-test. The kept kinds
@@ -141,3 +141,61 @@ analogue; the improvement came from a reading of the text, not a narrower list. 
 (O2, O3, O6 each miss kept clusters) and points at O8's shape: keep the wide list, add structure, and let a
 READING, not a rule, clear a word-only hit. No source measures a keyword gate on governance change requests
 (the leg searched for it and found none): that is E, and step 4's gate is that experiment on our register.
+
+## 8. Step 3: options refined, and the recommendation
+
+Refinements tried on step 1's options and dropped:
+- **O6 with consequence words added back** (homonyms read in the why cell too): that is O7, which removes no
+  false keep (57 false rows). Dropped.
+- **Struck text ignored** (S6: struck text is retracted): measured, it moves nothing on today's register
+  (138 rows kept, 56 clusters, `o5.py` "O1-struck"). Right in principle, no effect; not built, to keep the
+  change to what the gap needs.
+- **A homonym qualifier list** ("Sharia screening" but not "edge screening"): S1 is the published case of a
+  keyword-mention filter costing recall, and step 1's O6 shows the homonyms carry real keeps in consequence
+  cells (CL-1112, CL-1264, CL-1350). Dropped.
+
+**RECOMMENDATION: O8.** Keep the wide word reading exactly as it is (it is the only reading that missed no
+kept cluster), close the recall hole beside it, and add a route by which a WORD-ONLY keep is cleared by a
+recorded reading, never by a rule:
+1. **Structure keeps, and cannot be cleared.** The F203 key (unchanged); a tag ANY of whose `/`-separated
+   components is a kept tag (`SIZING`, `SIZER`, `CAPITAL`, `ALLOCATION`, `EXECUTION`, `MONEY PATH`, `RISK
+   LIMIT`, `UNIVERSE`, `LIVE-PATH`, `LIVE PATH CHECKS` added to today's six); a Where cell naming code in the
+   kept paths (`compliance/`, `execution/live_*`, `execution/order_session`, `runtime/` sizing, kill, live,
+   capital-state, money-path and order modules, `run_live_*`, `testing/` evidence-sizing, capital-framework
+   and T2 live gate, any `*_sizing.py`). Basis: chosen a priori from 0766b79b's own nouns (venue execution,
+   sizing, kill switches; Sharia screening) and read against the tree's file names (step 1, the locus
+   regex in `options.py`); every pattern is pinned to match a file that exists, so a move is a red test,
+   not a silent miss (pre-mortem iii).
+2. **Words keep as today** (both word lists, every cell).
+3. **A word-only keep may be CLEARED** by a clear record: row, the SHA-256 of the row's cells as read,
+   the clearing session, the date (a parameter, S8), and the reason quoted. It counts only when (a) the
+   row has no structural keep; (b) the row's cells hash the same now as when it was cleared, so an edit
+   re-keeps it (pre-mortem ii); (c) the clearing session is not the claiming session (pre-mortem i). The
+   store is append-only and written through `locked_append.append_line` (CL-100). The admission record
+   carries every clear it stood on (`cleared`: row, by, on), so his review lists them from the claims
+   ledger (pre-mortem iv).
+
+What the mechanism does that the check does not require (R3): it re-keeps a row on ANY edit after its
+clear, it refuses self-clearing, it puts every clear in front of his review, and it closes a recall hole
+(compound tags, code locus) the row never asked about.
+
+**Break-test of the recommendation (addendum 411's seven items):**
+- *Reused holdout.* The blind labels chose O8 and also count what it frees. O8 has no tuned parameter,
+  and the step 1 finding (no narrower rule without a miss) holds for any labels that keep F18, F50, F79 and
+  F316's consequence rows. The gate does not score O8 on these labels alone: it sweeps the clearer's error.
+- *Hindsight labels.* The labeller read today's rows, which is what a clearer reads. No outcome leaks.
+- *Small N per cell.* 27 must-keep clusters, 8 of them word-only. Every result is reported as counts.
+- *Uncounted trials.* Eight options and three refinements, all reported above.
+- *Cost differences.* A clear costs one other session a reading of one row, against Hussain's word per
+  cluster today. A wrong clear costs a provisional build of a kept kind, which his review still sees.
+- *A settled ruling it re-opens.* 0766b79b's three kinds are unchanged. What changes is F247's stated
+  reading, "fails toward him": a word-only keep no longer waits for HIM, it waits for a second reading.
+  That narrows his boundary's implementation, so it is built PROVISIONAL and sent to amos-assistant with
+  this break-test; he can strike the clear route and keep the rest (structure only widens).
+- *An existing module it duplicates.* `fix_loop.py read` is a second-session reading of a ROW's gap, not of
+  its kind, and its store carries no row hash; `earned_authority.HALT_KEYWORDS` is a wider word list, not a
+  clear. Nothing else records a classification of a row. The store write reuses `locked_append`.
+
+**Stated limits.** A clearer can be asked by the builder to clear (two sessions can collude); the record
+names both and his review sees it. The locus list is a list, and a new kept module outside it is caught only
+by its words or tag, as today.
