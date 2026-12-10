@@ -6,7 +6,7 @@ ruling-blocked by CL-1262"), so this note carries R-CL1262-1's four steps and th
 CL-1228 needs no ruling; it is researched here because both rows change the same door and the same measurement
 answers both.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -186,3 +186,68 @@ finding is recorded, so O4's PENDING-by-default list (record all, dispose each, 
 is consistent with both; O3's severity cut is what the contrary sources allow for verification effort, not
 for recording. Q2: refusal (D1) has no support and detection is weak (S5, S8), so the door should show
 candidates and record the link (D3), as S6 argues.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What step 1 missed, found while refining
+
+Step 1's exact (file, line) reading flagged CL-1180 with CL-1228 at `loop_bars.py:207`, but NOT CL-1180 with
+CL-1188, the very pair CL-1228 names: CL-1188 cites the same code as *"`scripts/loop_bars.py` (`order_step`,
+lines 205-211 ...)"*, a RANGE after a parenthetical. Measured 2026-12-10 on the vault working copy: the
+register carries 125 range citations after a `.py` path (median span 9 lines; 105 of them span 30 lines or
+fewer), 360 `x.py:N` citations and 268 "line N" citations after a path. So an exact-line screen misses the
+register's own second-commonest form; the refined screen reads all three forms and matches overlapping spans.
+That is the mechanism doing more than the check: the check (CL-1228's pair) needs only one range; the screen
+reads every form the register uses.
+
+### 3.2 The refined options
+
+- **R-a (recommended for CL-1262): O4, the intake list.** One tracked list per commissioned report under
+  `governance/external_intake/<REPORT>.json`: the report id, its date received, who carries it, and every
+  finding with a disposition, PENDING by default, else `ROW CL-n`, `COVERED CL-n`, `REJECTED: <reason>` or
+  `DEFERRED <YYYY-MM-DD>: <reason>`. Ids are QUALIFIED (`<REPORT>:<ID>`), because 7 of 25 bare ids collide with
+  register row ids (1.1). A reader reads every list against the register: WRONG for a disposition naming a row
+  the register does not hold or a withdrawn id, a REJECTED without a reason or a DEFERRED without a date; DUE
+  for a DEFERRED whose date has come (the date is a parameter, never the clock); PENDING; CITED when a row
+  carries the qualified id. The door accepts `sources` (qualified ids) in a draft, refuses an id no list
+  holds, writes the ids into the row's Evidence cell and flips a PENDING entry to `ROW CL-n` inside its lock.
+  **Who carries it (the ruling's second half), recommended:** the session that RECEIVES a commissioned report
+  seeds its list on receipt, all PENDING; today that is amos-assistant, which receives every handback and
+  relays every ask. Any session disposes an entry (through the door for ROW; through the tool, with a reason,
+  for the rest). Effort follows S1's "significance" rule: the list records every finding; how hard each is
+  followed up stays the disposer's judgement, as the contrary sources allow.
+- **R-b: O4 without the door link** (list and reader only). Cheaper; but a row logged from a finding would not
+  name it, and the list would have to be updated by hand, which is the drift O1 measured.
+- **R-c (recommended for CL-1228): D3 refined.** The door reads the draft's loci (span-aware lines, code quotes
+  of 25+ characters, qualified source ids), finds every OPEN row citing one, and refuses until the draft gives
+  each a relation of 20+ characters (`related: {"CL-n": "..."}`); the relations are appended to the new row's
+  Today cell, naming the row and what is shared, so the cross-reference lands in a cell every reader parses.
+  Whether the quote leg ships is decided by the pre-registered fire-rate rule (section 4).
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- Reused holdout, hindsight labels: the gate's HEAD arm is the CL-1228 pair, named BEFORE the screen was
+  refined; the refinement (ranges) was found on the register's citation forms in general (3.1), and the
+  pre-registration fixes the arm before the gate exists. The known-pair list is reported, deciding nothing.
+- Small N per cell: 303 OPEN rows, six known pairs; the pairs are descriptive only.
+- Uncounted trials: two screen variants were run on a synthetic register (exact lines; span-aware), both
+  recorded here; no variant was run on the real register before the pre-registration.
+- Cost differences: none (no trading figure moves).
+- A settled ruling it re-opens: none. HC-39d's posture (*"The register is governance and no tool edits it"*)
+  is kept: the door still writes only what its invoker supplies; the relation and the source ids are the
+  invoker's words. The 2026-10-08 clustering correction is kept (membership by mechanism; the screen decides
+  nothing).
+- An existing module it duplicates: `fault_intake.propose_clusters` proposes CLUSTERS by module overlap; this
+  screen relates ROWS by shared site, a different object. `capability_inventory --check` for "external audit",
+  "intake list", "finding disposition": no module (run 2026-12-10).
+- What breaks and is fixed: the bare-id collision (fixed by qualified ids); the exact-line miss (fixed by
+  spans); boilerplate relations (not fixable by a length rule; stated as a limit, the relation is at least
+  visible).
+
+### 3.4 The recommendation
+
+**Recommend R-a for R-CL1262-1** (every commissioned external report gets an intake list on receipt, every
+finding PENDING until disposed; the receiving session, today amos-assistant, seeds it), **and R-c for
+CL-1228**, each subject to the gate in section 4. Built PROVISIONAL: Hussain may rule a narrower intake (for
+example, significant findings only), and the list's shape carries that as a REJECTED or DEFERRED reason without
+code change.
