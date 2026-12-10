@@ -1,8 +1,11 @@
 {
- "addendum": 1562,
+ "addendum": 1684,
  "cluster": "F57-ISUS-RESEARCH-PROXY",
  "dispositions": {
-  "813": "DONE"
+  "813": "DONE",
+  "1250": "DONE",
+  "1343": "DONE",
+  "1361": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A1"
