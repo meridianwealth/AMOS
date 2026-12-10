@@ -3783,6 +3783,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a built mechanism's owed stage re-score and re-measurement never
     # recorded, so its register item cannot close
     "CL-1400": "K05",
+    # Q13 maturation legs ruled; no store carries either, router stubs both
+    # with matured_on
+    "CL-1401": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

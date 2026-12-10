@@ -2715,7 +2715,7 @@ CLUSTERS = (
     Cluster(
         key="F283-ROUTER-MATURATION-UNREACHABLE",
         mechanism="the FABRIC return router credits only matured legs, and its maturation rule (63 paper periods AND >= 30 fills) is unreachable for one-fill hold legs and years away for the rest, so scope receives no outcome feedback",
-        rows=("1134", "1137"),
+        rows=("1134", "1137", "1401"),
         founded_on=("1134",),
         files=("adaptive_apex/prospecting/boundary_learning.py",),
         tier=3,
