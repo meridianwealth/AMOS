@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "note": "research/R-CL1366-1-companion-scope.md",
+ "rows": [
+  {
+   "key": "257c69b688e0c110",
+   "url": "https://quantrocket.com/blog/survivorship-bias",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and heading seen only via tool summary",
+   "run": "ab87a73d-fd9f-41b5-88ad-3e4f39cc37c8"
+  },
+  {
+   "key": "4372d8db6fcfa2a0",
+   "url": "https://repec.econ.au.dk/repec/creates/rp/10/rp10_21.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary; no verbatim text",
+   "run": "ab87a73d-fd9f-41b5-88ad-3e4f39cc37c8"
+  },
+  {
+   "key": "44748d3f7efdb934",
+   "url": "https://arxiv.org/abs/1807.09864",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Seen only via summary; it said 2.2, row says 2.3",
+   "run": "ab87a73d-fd9f-41b5-88ad-3e4f39cc37c8"
+  },
+  {
+   "key": "525b24fac1831c5d",
+   "url": "https://arxiv.org/abs/2504.10914v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote in 4.1 seen only via tool summary",
+   "run": "ab87a73d-fd9f-41b5-88ad-3e4f39cc37c8"
+  },
+  {
+   "key": "ffccb947d072f0f9",
+   "url": "https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary; no verbatim text",
+   "run": "ab87a73d-fd9f-41b5-88ad-3e4f39cc37c8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8af6746f-45dd-405a-b3e3-eeb6b47cd6b2",
+   "cost_usd": 0.17947099999999996,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  },
+  {
+   "session_id": "a45e86e9-d3d3-48e8-bdab-2a460af552ab",
+   "cost_usd": 0.1288891,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  },
+  {
+   "session_id": "ab87a73d-fd9f-41b5-88ad-3e4f39cc37c8",
+   "cost_usd": 0.12911089999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}
