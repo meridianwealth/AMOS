@@ -3510,6 +3510,50 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1302": "K00:design",
     # no rollback drill
     "CL-1303": "K00:design",
+    # purged k-fold / CPCV never designed into selection
+    "CL-1304": "K00:design",
+    # the step-down stages of stepwise multiple testing never built
+    "CL-1305": "K00:design",
+    # no Bayesian evaluation of strategy performance designed
+    "CL-1306": "K00:design",
+    # no interval estimate on selected-strategy performance
+    "CL-1307": "K00:design",
+    # no trade-level resampling designed
+    "CL-1308": "K00:design",
+    # no cross-seed variance reading of stochastic gates designed
+    "CL-1309": "K00:design",
+    # no rebalance-offset test designed
+    "CL-1310": "K00:design",
+    # no named crisis-window replay designed
+    "CL-1311": "K00:design",
+    # no notional-versus-impact capacity sweep designed
+    "CL-1312": "K00:design",
+    # no sequential test of a forward record designed
+    "CL-1313": "K00:design",
+    # no live A/B comparison designed
+    "CL-1314": "K00:design",
+    # parameter count computed and read by no selection
+    "CL-1315": "K00:design",
+    # no commit-time test run was designed
+    "CL-1316": "K00:design",
+    # no measurement of what the suite executes
+    "CL-1317": "K00:design",
+    # no static name, signature or type checking
+    "CL-1318": "K00:design",
+    # no generated-input or fuzzing tooling
+    "CL-1319": "K00:design",
+    # fault-injection harnesses built and reached by no schedule
+    "CL-1320": "K03",
+    # no load test of the estate's own processes
+    "CL-1321": "K00:design",
+    # no pinned engine outputs that fail on change
+    "CL-1322": "K00:design",
+    # no end-to-end test of a standing loop
+    "CL-1323": "K00:design",
+    # no metamorphic relation applied to the engine
+    "CL-1324": "K00:design",
+    # no schema validation of loaded configuration
+    "CL-1325": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
