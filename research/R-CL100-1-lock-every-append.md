@@ -1,6 +1,6 @@
 # R-CL100-1 — CL-100's "name the multi-writer stores": lock every append and name the exceptions, or name the stores? (F200, session A15, 2026-12-10)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session A15, worktree wt-A15, built on af91a9f2. Cluster
 F200-MULTI-WRITER-APPEND-CENSUS, row CL-100.
@@ -108,3 +108,42 @@ each write, with no cross-process promise; an OS lock is released when its holde
 library's answer for many processes and one file is either a lock it says Python lacks, or one writer process.
 **No source measures the lock against the single writer**, so that choice rests on our own step 1 (O5's
 reach: 168 files) and not on literature.
+
+## 4. Step 3: options refined, and the recommendation
+
+**Refinements tried, each against step 1 and step 2.**
+- **O2', exempt only the 37 sites whose store the code CAN read.** It saves about 1.7 ms on each append at those
+  sites. It still needs a single-writer claim for each of those stores, and a readable path does not make one:
+  the same script runs as a daemon and under a session's hand, and `governance/close_queue.jsonl`, written
+  from fixed paths, carries 26 sessions and 50+ pids in its own rows (step 1). A wrong exemption is a silent
+  loss, and the saving is not worth it. Dropped.
+- **O3', the store-side census kept as a cross-check, not a gate.** It cannot name the 157 stores that record
+  no writer, and it names a store only after the second writer has run. As a WARNING beside O1 it adds
+  little, because under O1 a multi-writer store is already safe. Not built. Named as a leftover.
+- **O5', one writer process only for the hottest store.** No store's append rate is shown to need it (the cost
+  measured in step 1 is per append, at today's rates), and S7's pattern is aimed at one log, not 186 stores.
+  Not pursued.
+- **O1 with its two named breaks.** (a) The 13 OWED bare sites: they stay named in `DECLARED_SITES` with their
+  holder, and they leave when A3's F176 and A14's F201 claims land. That is a hand-off, not a change to the
+  reading. (b) The cost, 2.8x per append (943.8 against 2,623.5 us): paid at every append, measured, and
+  bounded per record (pre-mortem 1 in R-F200 §9).
+
+**Recommendation: O1, keep it as built (afb6ac14).** The reason, in one line: **the row asks to name the
+stores with more than one appending process, and neither the code (store unreadable at 199 of 236 sites) nor
+the stores (no writer recorded in 157 of 186) can name them. So the only honest name is "every store", and
+the census lists the exceptions by site.** A single-writer claim is never needed, so a wrong one can never
+lose a row. On S1, S2 and S7: no platform promise covers a record written in several writes, the standard
+library gives a lock or one writer as the only routes, and the lock reaches all 168 files without a new
+service. S8, which argues no lock is needed, is refuted by step 1's loss on this machine.
+
+**What would change it.** A store whose append rate makes 2.6 ms per append matter, which would argue for O5'
+on that store alone; or a writer field carried by every store, which would make O3 a full census.
+
+**Break-test of the recommendation** (addendum 411's seven items):
+- **Reused holdout / hindsight labels / small N per cell:** no statistical claim. The loss arm is 1,200 rows
+  per seed, and its RED is large (206-490 lost).
+- **Uncounted trials:** five options, each reported; three refinements, each reported.
+- **Cost differences:** measured (step 1).
+- **A settled ruling it re-opens:** none. I53 / addendum 582 ruled the lock; O1 extends its reach.
+- **An existing module it duplicates:** none. `open_append` sits beside `append_line` and shares its
+  `<path>.lock`; the census reuses F98's `store_write_census.write_sites`.
