@@ -563,3 +563,117 @@ recommending A:
 - a settled ruling re-opened: the re-ask is the ruling's own clause, not a re-opening.
 The case against A is inverse vol's forward drawdown, −11.18 % against −13.81 %. Its test, the
 forward exposure-matched constant, is named in LEFTOVERS and not built here.
+
+## 15. Step 1 — each sizing option broken alone on our stores (CL-04 / CL-1370, session A1, 2026-12-10)
+
+*Handed by amos-assistant on Hussain's word of 2026-12-10: "but then we're checking something wrong as
+ive created a regime decay monitor along with the estimator", and "yes and can we make sure by the end
+of it we have on module where those two components are folded in as thats what makes it the regime
+predictor". The paper book since 2026-11-16 (`data/tester/t1_state.jsonl`) is HELD by his ruling of
+the same day: no figure below is computed from it. Everything is the held book replayed from each
+strategy's registered rule on vendor history (`scripts/mc_cl04_regime_sizing.py`'s own loaders), or the
+regime stores.*
+
+**Why this note and not a new one.** `tools/ask_readiness.py` reads this note NOT READY (C1, O1, G1).
+The history shows why, and that a heading rename cannot cure it: section 1 landed in the same commit as
+the pre-registration (97b1499c), and sections 7, 8 and 11 landed AFTER it, with the results (3c759173);
+the gate 3c01eeab carried its record. A rename would date a step 1 into the pre-registration's commit
+(O3) and could not move the research before it (O1). The honest repair is a new four-step sequence
+here, each step its own commit, whose results cite their own pre-registration. Sections 0 to 14 stand
+as written.
+
+**Script:** `research/R-CL04-step1-break.py` (a measurement, not a gate; it prints its result and writes nothing; committed with this section).
+Run: `py -3.14 research/R-CL04-step1-break.py --placebo 200`, 2026-12-10, live root read-only. Held
+book: 13 strategies, none skipped, newest bar 2026-12-09.
+
+### 15.1 The decay monitor's own recorded forecasts, scored forward (read-only)
+
+`scripts/cross_asset_loop.py`'s `score_recorded_calls`, run on the live log
+`data/loop_state/cross_asset_regime_calls.jsonl` (9,101 rows; PANEL-I2 / CROSS-2 pair: 1,348 bars,
+1,306 historical-sweep and 42 live), derived from data:
+
+| scope | monitor AUC | n (MODEL calls) | candidate Brier skill vs climatology | n scored |
+|---|---|---|---|---|
+| every recorded held-out call | 0.800 | 274 (RISK_OFF only) | +13.2 % | 835 |
+| bars on or after 2026-10-07 (out of sample since the re-measure) | 0.679 | 25 | +2.5 % | 40 |
+
+- Of the 25 forward MODEL calls, 21 regimes ended within five bars and 4 survived. AUC bootstrap 95 %
+  interval (2,000 resamples, seed 7): **0.39 to 0.95**. The forward record cannot yet say whether the
+  monitor discriminates out of sample. Mean predicted p 0.76 against 0.84 realised: under-, not
+  over-confident, on this window.
+- Every forward RISK_ON_TREND call (12) and every DISLOCATION call (3: 2026-11-20, 11-23, 11-25) was
+  answered at BASE_RATE: no model. RISK_ON's base rate is 0.342 on all of them; DISLOCATION's is 1.0.
+  **The monitor was silent, by construction, on exactly the dislocation episodes.**
+- The labels flicker: RISK_ON and RISK_OFF alternate on single bars through October and November, so
+  "ends within five bars" is near-certain in RISK_OFF (p 0.55 to 0.95 on every forward call).
+
+### 15.2 The options, each alone
+
+Two worlds, because the hand names two estimators. **World X** is the composition that runs: the
+cross-asset loop's own CAUSAL calls (PANEL-I2 / CROSS-2, historical-sweep and live rows; CL-973
+back-label rows excluded) and the fragility the loop RECORDED on each call. Window 2023-07-31 (the
+first recorded fragility) to 2026-12-09, which holds the 2026-11-20..23 and 11-25 dislocations.
+**World S** is the single-asset estimator, `regime_estimator.filtered_labels`, on each strategy's own
+instrument, with `regime_exit` fitted on every book instrument's bars through 2019-12-31 on
+`mc_f11_regime_modules`' price-derived proxies. Window 2020-01-01 to 2026-12-09, so 2020 and 2022 are
+scored, not fitted.
+
+- **A** constant, m = 1 (in force, addendum 1224).
+- **B** regime tiers: m_s = min(1, σ_calm / σ_s), σ the pooled median daily vol of book instruments on
+  bars labelled s BEFORE the window (section 6's c1 rule).
+- **C** fragility-keyed: **C-cut** m = 0.5 when p ≥ q80, else 1 (section 6's (d)); **C-rank**
+  m = 1 − 0.5 F(p), F the empirical CDF of p before the window (uses the monitor's RANKING, not its
+  level). A BASE_RATE answer never moves size.
+
+Equal-weight book, net of the registry side cost on every exposure change; controls as section 6
+(matched constant at the scheme's own mean exposure; 200 placebo rotations ≥ 60 bars, seed 20261210;
+the signal shifted L bars later):
+
+| world | scheme | CAGR % | max DD % | Calmar | mean m | matched Calmar / DD | placebo beaten | Calmar at L = 0 / 1 / 3 / 5 / 10 |
+|---|---|---|---|---|---|---|---|---|
+| X | A | 20.51 | −12.33 | 1.663 | 1.000 | — | — | — |
+| X | B (1 / 0.68 / none) | 15.36 | −11.81 | 1.301 | 0.897 | 1.644 / −11.12 | 8 % | 1.30 / 1.44 / 1.96 / 1.37 / 1.63 |
+| X | C-cut (q80 0.539) | 16.62 | −11.86 | 1.402 | 0.919 | 1.648 / −11.38 | 27 % | 1.40 / 1.54 / 1.77 / 1.41 / 1.77 |
+| X | C-rank | 14.26 | −11.65 | 1.225 | 0.881 | 1.641 / −10.93 | 7 % | 1.23 / 1.44 / 1.74 / 1.27 / 1.70 |
+| S | A | 18.17 | −17.42 | 1.043 | 1.000 | — | — | — |
+| S | B (LOW 1 / ADV 0.551 / DD 0.468) | 15.07 | −10.18 | 1.480 | 0.860 | 1.024 / −15.16 | 100 % | 1.48 / 1.53 / 1.40 / 1.38 / 1.34 |
+| S | C-cut (q80 0.413) | 17.27 | −15.12 | 1.142 | 0.909 | 1.030 / −15.96 | 90 % | 1.14 / 1.25 / 1.23 / 1.23 / 1.26 |
+| S | C-rank | 13.08 | −11.49 | 1.139 | 0.746 | 1.008 / −13.27 | 98 % | 1.14 / 1.16 / 1.15 / 1.19 / 1.16 |
+
+### 15.3 The breaks
+
+1. **World X breaks every option.** B and both C variants are worse than their matched constant and
+   beat 7 % to 27 % of placebos; every one IMPROVES when its signal is made later. Section 10's
+   finding holds through the November dislocations.
+2. **World X is blind in a crisis, twice over.** On 2026-11-20, 11-23 and 11-25 the tiers had NO
+   DISLOCATION multiplier (fewer than 20 DISLOCATION bars before the window, so the state defaults to
+   1.0), and the monitor answered at base rate, so neither C variant moved. Every X scheme sized the
+   dislocation days at 1.0 and the RISK_OFF days around them at 0.5 to 0.68: a cut on either side of
+   the crisis and none in it.
+3. **The fragility signal in X is the flicker.** RISK_OFF's p sits at 0.55 to 0.95 because the label
+   alternates with RISK_ON bar to bar; C-cut is at 0.5 on 18 of the 19 RISK_OFF bars from 2026-11-13.
+   That is the labeller's switch rate (R02 depth item 3.8: 10 switches per 100 bars on a world with
+   none) read as fragility.
+4. **World S's tiers pass every section-6 clause on this window.** Max DD −17.42 → −10.18 % (−42 %),
+   Calmar above its matched constant (1.48 against 1.02), 100 % of placebos beaten, and at L = 3, 82 %
+   of the Calmar gain remains, decaying with lag as real timing should.
+5. **World S's fragility does not.** C-cut beats 90 % of placebos (under section 6's 95 %), cuts DD
+   by 13 %, and improves with lag. C-rank beats 98 % of placebos and its matched constant (1.14
+   against 1.01), with DD −11.49 % against the matched −13.27 %, flat under lag; at a mean exposure of
+   0.746 it holds less for most of its effect.
+6. **Hindsight labels in the committed gate.** Re-run unchanged on today's store,
+   `scripts/mc_cl04_regime_sizing.py`'s `regime_labels` reads every row with a `declared_regime`:
+   the CL-973 back-label rows (SMOOTHED, written after the fact) and the retired panel definitions
+   included. Its labels now start 2012-03-19, not 2019-11-18, and its fragility cut reads Calmar 2.038
+   against a matched 1.746, which is the opposite of section 10. That reading is contaminated and is
+   not used. Any step-4 gate filters to causal calls of one (definition, version).
+7. **What S cannot say.** World S's tiers are close to a vol-state switch on the strategy's own
+   instrument. E4 found continuous inverse vol losing to its matched constant on 2023-26; the
+   difference may be the crash years in this window, the discrete state, or both. The step-4 run must
+   carry inverse vol beside it, and a window that starts at the fit end, not one chosen after seeing
+   these figures. The window and the fit end here were chosen a priori (before 2020) but are now SEEN:
+   reused-holdout risk for step 4, stated.
+
+**Provenance.** Every figure: derived from data, the script and stores named above, except σ-rule,
+q80, the 0.5 cut and the 60-bar placebo floor (section 6, chosen a priori) and FIT_END 2019-12-31
+(chosen a priori in the script before its first run, so that 2020 and 2022 are scored).
