@@ -825,7 +825,8 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
         from adaptive_apex.research import pit_companion as _pc
         block["companion"] = _pc.companion(
             family, instrument, dict(params), result.window_start, result.window_end,
-            ledger=_pc.ledger_beside(ledger_path), provider=companion_provider, on=run_on)
+            ledger=_pc.ledger_beside(ledger_path), provider=companion_provider, on=run_on,
+            bar_size=bar_size)                      # F313 / CL-1366: an intraday cell, named
         block["timing"] = timing_report(sid, result, series, dev_n)
         block["first_print"] = first_print_leg(
             first_print_source, sid=sid, family=family, instrument=instrument,

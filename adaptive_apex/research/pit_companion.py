@@ -41,6 +41,7 @@ CACHE_REL = "artifacts/breadth_pit_cache"
 PROXY = "S&P 500 point-in-time roster (Wikipedia change log), standing in for the certified index"
 DEFAULT_LEDGER_BASENAME = "pit_companions.jsonl"
 SERVED, DEFERRED, NOT_APPLICABLE, FAILED = "computed", "deferred", "not_applicable", "failed"
+UNMEASURED = "unmeasured"   # F313 / CL-1366: in scope, but no population figure exists at this bar
 
 
 def applies(family: str, instrument: str) -> bool:
@@ -109,6 +110,60 @@ class CacheProvider:
         return max((v[-1][0] for v in s.values()), default=None)
 
 
+def _day(stamp) -> str:
+    """F313 / CL-1366 fix (2): the cache is DAILY, so a window bound is read by its date. An
+    intraday stamp ('2026-12-09 21:00') compared as text with a date ('2026-12-09') read as
+    beyond a cache that covers its day."""
+    return str(stamp)[:10]
+
+
+def is_intraday(bar_size: Optional[str]) -> bool:
+    """A bar shorter than a day, as the estate spells one ('1h', '5h', '15m', '1m', '5min');
+    None, '1d', '1w' and longer are not."""
+    import re
+    return bool(re.fullmatch(r"\d+\s*(h|m|min|s)", str(bar_size or "1d").strip().lower()))
+
+
+def averaged_engine(series, targets: Mapping, start_bar, end_bar, *, delta, departed):
+    """(Sharpe, net, n returns) of a FRACTIONAL target path over [start_bar, end_bar), the station's
+    p-bar (F313 / CL-1366 fix (1), R-CL1366-1 option S-a). The target decided at bar t's close is
+    traded at bar t+1's close (`t1_paper.step_paper_averaged`'s one-bar delay, the engine the replay
+    trades a station on), each order through `averaged_position.rebalance` at COST_SIDE; a departed
+    member's last point loses `delta` on the HELD value only. On a 0/1 path it is `engine` (I1,
+    pinned in tests/test_f199_pit_companion.py; 505 names to 3e-14 on the live cache, step 1)."""
+    from adaptive_apex.testing.averaged_position import rebalance
+    equity, holding, booked, pending, pts = 1.0, 0.0, 0.0, None, []
+    for t in range(start_bar, end_bar):
+        px, prev = series[t][1], series[t - 1][1]
+        if holding > 0:
+            cash = equity - holding
+            holding *= px / prev
+            equity = cash + holding
+        if pending is not None:
+            equity, holding, _s, _v, _q = rebalance(equity, holding, pending, COST_SIDE)
+            booked = pending
+        pending = None
+        tgt = targets.get(series[t][0])
+        if tgt is not None and tgt != booked:
+            pending = float(tgt)
+        pts.append(equity)
+    if departed and holding > 0 and pts:
+        pts[-1] = pts[-1] + holding * delta
+    return _figures(pts)
+
+
+def _figures(pts):
+    if not pts:
+        return None, None, 0
+    net = pts[-1] - 1.0
+    rets = [pts[i] / pts[i - 1] - 1 for i in range(1, len(pts))]
+    if len(rets) < MIN_BARS:
+        return None, net, len(rets)
+    mu = sum(rets) / len(rets)
+    v = sum((x - mu) ** 2 for x in rets) / (len(rets) - 1)
+    return (mu / math.sqrt(v) * math.sqrt(252) if v > 0 else None), net, len(rets)
+
+
 def engine(series, pos, start_bar, end_bar, *, warm, delta, departed):
     """(Sharpe, net, n returns) of the paper path over [start_bar, end_bar): enter or exit on the
     bar after the signal at cost COST_SIDE; a departed member held at its last bar takes `delta`."""
@@ -133,58 +188,71 @@ def engine(series, pos, start_bar, end_bar, *, warm, delta, departed):
         pts.append(eq)
     if departed and held and pts:
         pts[-1] = pts[-1] * (1.0 + delta)
-    if not pts:
-        return None, None, 0
-    net = pts[-1] - 1.0
-    rets = [pts[i] / pts[i - 1] - 1 for i in range(1, len(pts))]
-    if len(rets) < MIN_BARS:
-        return None, net, len(rets)
-    mu = sum(rets) / len(rets)
-    v = sum((x - mu) ** 2 for x in rets) / (len(rets) - 1)
-    return (mu / math.sqrt(v) * math.sqrt(252) if v > 0 else None), net, len(rets)
+    return _figures(pts)
 
 
 def compute(family: str, params: Mapping, window_start: str, window_end: str, provider, *,
             fn: Optional[Callable] = None, warm: Optional[int] = None) -> dict:
-    """The population figure for one key. Never raises."""
+    """The population figure for one key. Never raises.
+
+    F313 / CL-1366: `params` is the judged object as the replay hands it. A STATION
+    (`{'station': {...}}`, the loop's default object since 2026-10-20) runs its averaged position
+    p-bar on every member series (`averaged_position.position_path`, the shipped station arithmetic)
+    through `averaged_engine`, never the point rule on the station dict (which raised KeyError
+    'N'). A station spec without members is refused by name. Window bounds are read by DATE."""
     import scripts.run_specifications as rs
     from adaptive_apex.data_vendors import delisted_join as dj
-    fn = fn or rs.SINGLE[family]
+    from adaptive_apex.testing.averaged_position import STATION_KEY, is_station, position_path
+    station = is_station(params)
+    fn = fn or (None if station else rs.SINGLE[family])
     warm = rs.WARMUP if warm is None else warm
     base = {"key": key(family, params, window_start, window_end), "family": family,
             "params": dict(params), "window_start": window_start, "window_end": window_end,
+            "object": "station" if station else "point",
             "proxy": PROXY, "delta": DELTA, "decides": False, "forward_evidence": False}
+    ws, we = _day(window_start), _day(window_end)
     try:
+        if station:
+            st = params[STATION_KEY]
+            if not (isinstance(st, Mapping) and st.get("member_params") and st.get("members")):
+                return dict(base, state=FAILED,
+                            reason="the station spec names no members (members / member_params): "
+                                   "there is no averaged position to replay, and no point stands in")
         last = provider.last_date()
-        if last is None or last < window_end:
+        if last is None or _day(last) < we:
             return dict(base, state=DEFERRED,
                         reason=f"the point-in-time price cache ends {last}, before the window's end "
-                               f"{window_end}: no figure over a narrowed window, and this never fetches")
-        roster = provider.roster(window_start)
-        departed = provider.departures(window_start, window_end)
+                               f"{we}: no figure over a narrowed window, and this never fetches")
+        roster = provider.roster(ws)
+        departed = provider.departures(ws, we)
         allser = provider.all_series()
 
         def fetch(sym):
             s = allser.get(sym)
             return None if not s else {"bars": len(s), "last": s[-1][0]}
-        joined = dj.join(roster, window_start, fetch)
+        joined = dj.join(roster, ws, fetch)
         served = [j.symbol for j in joined if j.outcome == dj.SERVED]
         gaps = sorted(j.symbol for j in joined if j.outcome in (dj.VENDOR_GAP, dj.NOT_FETCHED))
         sharpes, short, held_departed = [], 0, 0
         for sym in served:
             ser = allser[sym]
             dates = [d for d, _ in ser]
-            sb = max(bisect.bisect_left(dates, window_start), warm + 1)
-            eb = bisect.bisect_right(dates, window_end)
+            sb = max(bisect.bisect_left(dates, ws), warm + 1)
+            eb = bisect.bisect_right(dates, we)
             if eb - sb < MIN_BARS + 2:
                 short += 1
                 continue
             cut = ser[:eb]
-            pos, p = [], 0
-            for i in range(warm, len(cut)):
-                p = fn(_StepView(cut, i), i, dict(params), p)
-                pos.append(p)
-            sh, _, _ = engine(cut, pos, sb, eb, warm=warm, delta=DELTA, departed=sym in departed)
+            if station:
+                sh, _, _ = averaged_engine(cut, position_path(family, params, cut), sb, eb,
+                                           delta=DELTA, departed=sym in departed)
+            else:
+                pos, p = [], 0
+                for i in range(warm, len(cut)):
+                    p = fn(_StepView(cut, i), i, dict(params), p)
+                    pos.append(p)
+                sh, _, _ = engine(cut, pos, sb, eb, warm=warm, delta=DELTA,
+                                  departed=sym in departed)
             if sh is not None:
                 sharpes.append(sh)
                 held_departed += int(sym in departed)
@@ -233,14 +301,28 @@ def lookup(ledger, k: str) -> Optional[dict]:
 
 
 def companion(family: str, instrument: str, params: Mapping, window_start: str, window_end: str, *,
-              ledger, provider=None, on: Optional[str] = None) -> dict:
+              ledger, provider=None, on: Optional[str] = None,
+              bar_size: Optional[str] = None) -> dict:
     """The replay block's companion: not applicable, or the ledger's row for the key, or a new
     computation appended once. A DEFERRED or FAILED state is not appended, so a later act with
-    data retries it."""
+    data retries it.
+
+    `bar_size` (F313 / CL-1366, PROVISIONAL R-CL1366-1, research/R-CL1366-1-companion-scope.md): an
+    INTRADAY cell reads UNMEASURED with its reason, never a figure. The cache holds daily closes
+    only, so the same rule cannot be run over the point-in-time population at the cell's own bar,
+    and a daily figure for the bar-count params is another rule's (step 1). UNMEASURED says no
+    measurement exists; it places no bound on the cell's survivorship inflation (R4 clause (c))."""
     if not applies(family, instrument):
         return {"state": NOT_APPLICABLE,
                 "reason": "the companion runs for the four trend families on US equities (the ruling)"}
     k = key(family, params, window_start, window_end)
+    if is_intraday(bar_size):
+        return {"state": UNMEASURED, "key": k, "bar_size": bar_size, "decides": False,
+                "provisional": "R-CL1366-1",
+                "reason": (f"a {bar_size} cell: the point-in-time cache holds DAILY closes only, so the "
+                           "same rule has no population figure at this bar, and a daily figure for "
+                           "these bar-count params would be another rule's. UNMEASURED: no bound on "
+                           "this cell's survivorship inflation, never a reading of none")}
     try:
         hit = lookup(ledger, k)
         if hit is not None:

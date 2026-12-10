@@ -120,3 +120,80 @@ def test_plant_judged_trend_replay_on_us_equity_carries_the_companion(tmp_path):
     # the planted cache ends 2020-02-08 (1,500 days from 2016-01-01), before this 2020-2022 window ends: deferred, never narrowed
     assert c["state"] == pc.DEFERRED and c["key"].startswith(FAMILY + "|")
     assert "price cache ends 2020-02-08" in c["reason"]
+
+
+# ---- F313 / CL-1366: the companion on the live judge's own objects ------------------------------
+# PLANTS (RED on 7eb69135): a STATION's params raised KeyError 'N' (the point rule run on the station
+# dict) and read FAILED; an intraday window end on a day the cache covers read DEFERRED (a timestamp
+# compared as text with a date). GREEN TWINS: the averaged engine IS the point engine on a 0/1 path
+# (I1); a station without members is refused by name, never a point standing in.
+
+STATION = {"station": {"members": ["N=126", "N=189", "N=252", "N=63"],
+                       "member_params": [{"N": 126}, {"N": 189}, {"N": 252}, {"N": 63}],
+                       "bets": [["N=126"], ["N=189"], ["N=252"], ["N=63"]],
+                       "weighting": "members"}}
+
+
+def test_plant_station_params_compute_the_averaged_position_never_keyerror(tmp_path):
+    r = pc.compute(FAMILY, STATION, WS, WE, Planted())
+    assert r["state"] == pc.SERVED, r
+    assert r["object"] == "station" and r["averaged"] == 3 and r["departed_in_window"] == 1
+    assert r["population_mean_sharpe"] is not None
+    # not a member's figure and not the cited point's: the averaged object's own
+    pts = {n: pc.compute(FAMILY, {"N": n}, WS, WE, Planted())["population_mean_sharpe"]
+           for n in (63, 126, 189, 252)}
+    assert all(abs(r["population_mean_sharpe"] - v) > 1e-9 for v in pts.values())
+    # fix (3): a served station figure is appended to the ledger and read back by the next look
+    led = tmp_path / "pit_companions.jsonl"
+    a = pc.companion(FAMILY, "CHD.US", STATION, WS, WE, ledger=led, provider=Planted(), on="2026-12-10")
+    b = pc.companion(FAMILY, "XYZ.US", STATION, WS, WE, ledger=led, provider=None)
+    assert a["state"] == pc.SERVED and led.exists() and b.get("looked_up") is True
+    assert b["population_mean_sharpe"] == a["population_mean_sharpe"]
+
+
+def test_plant_window_end_stamp_on_a_covered_day_is_read_by_date():
+    prov = Planted(end_cut="2020-01-31")              # the cache reaches the window end's own day
+    r = pc.compute(FAMILY, P, WS, "2020-01-31 21:00", prov)
+    assert r["state"] == pc.SERVED, r
+    assert r["population_mean_sharpe"] == pc.compute(FAMILY, P, WS, WE, prov)["population_mean_sharpe"]
+    # the day after the cache still defers, by date
+    assert pc.compute(FAMILY, P, WS, "2020-02-01 14:30", prov)["state"] == pc.DEFERRED
+
+
+def test_twin_averaged_engine_is_the_point_engine_on_a_01_path():
+    worst = 0.0
+    for seed in range(5):
+        s = _walk(1100, 200 + seed)
+        pos, p = [], 0
+        for i in range(rs.WARMUP, len(s)):
+            p = rs.SINGLE[FAMILY](s, i, dict(P), p)
+            pos.append(p)
+        tg = {s[rs.WARMUP + k][0]: float(x) for k, x in enumerate(pos)}
+        for dep in (False, True):
+            a, na, _ = pc.engine(s, pos, 800, len(s), warm=rs.WARMUP, delta=pc.DELTA, departed=dep)
+            b, nb, _ = pc.averaged_engine(s, tg, 800, len(s), delta=pc.DELTA, departed=dep)
+            worst = max(worst, abs(a - b), abs(na - nb))
+    assert worst < 1e-12
+
+
+def test_twin_station_without_members_is_refused_by_name():
+    r = pc.compute(FAMILY, {"station": {"members": [], "member_params": []}}, WS, WE, Planted())
+    assert r["state"] == pc.FAILED and "names no members" in r["reason"]
+    assert "KeyError" not in r["reason"]
+
+
+def test_plant_intraday_cell_reads_unmeasured_never_another_rules_figure(tmp_path):
+    """PROVISIONAL R-CL1366-1 (I-a'): an intraday cell is in the ruling's scope but the cache is daily,
+    so it reads UNMEASURED with its reason, is never appended, and is never `not_applicable`."""
+    led = tmp_path / "pit_companions.jsonl"
+    r = pc.companion(FAMILY, "GLD.US", STATION, "2019-01-01 17:30", "2020-01-31 21:00", ledger=led,
+                     provider=Planted(), bar_size="1h")
+    assert r["state"] == pc.UNMEASURED and "never a reading of none" in r["reason"]
+    assert not led.exists()
+    for b in ("1h", "5h", "15m", "1m", "5min"):
+        assert pc.is_intraday(b), b
+    for b in (None, "1d", "1w"):
+        assert not pc.is_intraday(b), b
+    # a daily cell is served as before
+    assert pc.companion(FAMILY, "GLD.US", P, WS, WE, ledger=led, provider=Planted(),
+                        bar_size="1d")["state"] == pc.SERVED
