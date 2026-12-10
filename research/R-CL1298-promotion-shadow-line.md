@@ -101,3 +101,48 @@ carried by CL-1382, which owns the inlet. Broken on: a settled ruling it re-open
 asks for this check before the answer, and D answers only after the ruling. An existing module it duplicates?
 No code. The break that stands: D makes CL-1298's close depend on another cluster's row (F246, A15), so
 CL-1298 cannot close in F119's next close unless CL-1382 lands first.
+
+## 2. Step 2: the sources, graded and quoted
+
+**Four-step: step 2 of 4**
+
+Gathered by a research-leg agent on 2026-12-10, external sources only. **Stated limit on every quote below:**
+each came back through WebFetch, which passes the page through a summarising model. The words in quotation
+marks are what that tool returned as verbatim; they were not compared byte for byte with the raw page.
+Grades: A peer-reviewed; B practitioner, self-published (what they sell named); C marketing or anecdote;
+E worth pre-registering.
+
+| Grade | Source | Verbatim quote (full text) | Bears on |
+|---|---|---|---|
+| B (Google SRE authors; Google sells Google Cloud operations tooling) | Beyer et al. 2016, *Site Reliability Engineering*, "Monitoring Distributed Systems", https://sre.google/sre-book/monitoring-distributed-systems/ | "Does this rule detect an otherwise undetected condition that is urgent, actionable, and actively or imminently user-visible?" and "Every page should be actionable." | the promotion criterion: undetected, actionable |
+| B (same) | same chapter | "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts" | standing reds, fatigue |
+| B (same) | Google 2016, *SRE Book*, "Practical Alerting", https://sre.google/sre-book/practical-alerting/ | "All other alerts should be retained as informational data for status dashboards." | argues the other way from Ewaschuk: a true, non-paging condition still has value |
+| B (same) | Google 2018, *SRE Workbook*, "Alerting on SLOs", https://sre.google/workbook/alerting-on-slos/ | Precision: "The proportion of events detected that were significant." Recall: "The proportion of significant events detected." Reset time: "How long alerts fire after an issue is resolved." | what 37 nights can and cannot measure |
+| B (same) | Google 2018, *SRE Workbook*, "Monitoring", https://sre.google/workbook/monitoring/ | "you need to have confidence that when the metric passes a certain threshold, the correct engineers will be alerted." | an alert with no responder fails what a rule is tested for |
+| B (Rob Ewaschuk, Google SRE, self-published Google Doc; sells nothing directly, employer Google) | Ewaschuk, "My Philosophy on Alerting", https://docs.google.com/document/d/199PqyG3UsyXlwieHaqbGiWVa8eMWi8zzAn0YfcApr8Q | "Every page should be actionable; simply noting "this paged again" is not an action." and "Remove or tune cause-based rules that are noisy or persistent or otherwise low-value." | **argues against promotion**: a persistent alert is to be removed or tuned |
+| A (peer-reviewed, PLOS ONE; single site) | Drew et al. 2014, "Insights into the Problem of Alarm Fatigue with Physiologic Monitor Devices", https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110274 | "Alarm fatigue occurs when clinicians are desensitized by numerous alarms, many of which are false or clinically irrelevant." | standing reds; out of scope for TRUE alarms in software |
+| A (peer-reviewed systematic review) | Chromik et al. 2022, Frontiers in Digital Health, https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full | alarms "clinically irrelevant, i.e. technically true but not actionable." and "Solely reducing the number of alarms might not resolve the problem of alarm fatigue" | a true condition with no action is a fatigue cause, not a credit |
+| A (peer-reviewed; replication of this effect not checked) | Ancker et al. 2017, BMC Med Inform Decis Mak, PMC5387195, https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5387195/fullTextXML | "With each 5% increment in proportion of BPAs that represented within-patient repeats, the likelihood of BPA acceptance dropped by 10% (IRR = 0.90; p < .001" | **argues against**: repeated alerts on one subject lose response |
+| B (Elastic sells Elastic Security) | Elastic docs, "Validate and test rules", https://www.elastic.co/docs/solutions/security/detect-and-alert/validate-and-test-rules | "Use the rule preview feature to test your rule's query against a historical time range before enabling it." and "For example, a range of 7 to 14 days captures both weekday and weekend patterns." | how long a shadow run: a cycle, chosen, not derived |
+| C (vendor blog about its own feature) | Panther 2025-12-18, https://panther.com/blog/introducing-a-safer-smarter-way-to-launch-detections | new detections "run silently for a minimum period" | a shadow ladder exists in practice; no figure |
+| B (open community specification; nobody selling) | SigmaHQ, Sigma Rules Specification, "Status", https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md | `stable`: "the rule is considered as stable and may be used in production systems or dashboards." | a maturity ladder with no stated graduation criterion |
+| C (press interview; the monograph not read) | Vaughan, Times Higher Education 1996-03-22, https://www.timeshighereducation.com/node/7434 | "Behaviour that outsiders see as objectively deviant can become normal and acceptable to people inside the organisation." | standing reds normalised; the analogy to a red board is ours |
+| ABSTRACT ONLY, **NOT USED** | Hanley & Lippman-Hand 1983, JAMA 249:1743 (the rule of three) | not quoted | would bound a false rate only for independent trials; 37 nights of one standing condition are not |
+| NOT USED (not open access, not read) | Cvach 2012; Sendelbach & Funk 2013 | not quoted | n/a |
+| E | none found | no source measures the marginal effect of one more red on a board already showing 6 to 8 standing reds | worth pre-registering, not here |
+
+**What the sources settle for this line.**
+1. **They agree an alert's value is the action and the responder** (SRE "Every page should be actionable",
+   the Workbook's "the correct engineers will be alerted", Chromik's "technically true but not actionable").
+   That is CL-1382's finding in their words: adopting this question gives it no responder (step 1 M8).
+2. **They disagree on a true signal with no action**: SRE "Practical Alerting" keeps it as dashboard data;
+   Ewaschuk says remove or tune a persistent one; Ancker measures that repeats wear response down. On our
+   store the adopted receipt files ONE condition keyed on the question (step 1 M3), so it is a standing
+   record, not a nightly repeat page; the repeat risk Ancker measured lands only if CL-1382's fix routes it
+   as a page each night.
+3. **None gives a statistical count for promotion.** 37 nights of one standing condition measure PRECISION
+   (37 of 37 true), not recall, detection time or reset time (the Workbook's attributes): the condition has
+   never started fresh or cleared live. Those are covered only by the detector's own planted worlds
+   (`scripts/mc_git_promotion.py` arm R), which step 4 re-runs.
+4. **Vaughan's normalisation reading applies to option C**: a known-true red held silent while every
+   release is adopted "interim" is the pattern she names.
