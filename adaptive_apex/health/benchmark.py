@@ -3764,6 +3764,11 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1392": "K00:design",
     # intraday cache rows repeated at one stamp are read as two bars
     "CL-1393": "K08",
+    # a tool landed without the console guard its pin requires
+    "CL-1394": "K10",
+    # a module landed with a literal its pin forbids, for a reason the pin
+    # cannot see
+    "CL-1395": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
