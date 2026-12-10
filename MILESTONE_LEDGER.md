@@ -121283,3 +121283,20 @@ FILES. `adaptive_apex/runtime/regime_forecast.py`, `scripts/cross_asset_loop.py`
 RULINGS: none given in this build. PROVISIONAL R-CL04-1 (re-ask, its trigger fired 2026-12-02), self-resolved and sent to Hussain via amos-assistant with its break-test (section 23): A stands, at constant size 1.0 / 1.0 / 1.0; the regime predictor's D-S and B-S go to the shadow record; nothing is wired to sizing until he rules.
 
 *Dated note under addendum 1655, 2026-12-10 (session A1). Checked: `git log` of `scripts/mc_cl04_regime_sizing.py` and the open-items row.* ~~LEFTOVERS: `scripts/mc_cl04_regime_sizing.py` `regime_labels` ... To be logged through the door as a fault.~~ That leftover is now logged and fixed. It was logged as **CL-1371** through `tools/log_fault.py`: vault 90d1cf3c, door lines 20004b3a, cluster F11, class K05. It was FIXED in 3abc1c9a: `regime_labels` skips back-label rows, and the gate's labels again start 2019-11-18. Plant `tests/test_cl1371_cl04_gate_back_labels.py`: RED on 20004b3a, 2 of 2 passing with the fix. The other leftover (the shadow record for D-S and B-S) stands.
+
+## Addendum 1656 — F11 close-out (CL-1370, CL-1371, CL-04): the leftovers of addendum 1655, tagged; the register rows recorded; CL-1195 named as the one row in F11 this hand did not touch (session A1, 2026-12-10)
+
+**Why a second addendum.** Addendum 1655's LEFTOVERS bullets carry no addendum-700 tag, and appending a tag to a landed ledger line would rewrite it. This addendum restates them, tagged. Their substance is unchanged.
+
+**Register.** The rows were updated in vault e5e4b0f4. CL-1370 is BUILT (e2784939); CL-1371 is FIXED (3abc1c9a). CL-04's decay monitor now reaches a consumer, `regime_forecast.RegimePredictor`. Its sizing consumer stays unbuilt by ruling, so CL-04's sizing half is the PROVISIONAL R-CL04-1 re-ask in addendum 1655.
+
+**CL-1195 is open in F11 and was not in this hand.** It is the Phase-2 feature builders turning missing inputs into valid-looking values (`adaptive_apex/features/daily.py`, `adaptive_apex/features/h4.py`), and it shares no file with this build. F11's close cannot read every row closed while it is open, so the close is not submitted. amos-assistant is told: hand CL-1195, or move it to the cluster of its mechanism.
+
+LEFTOVERS:
+- The committed CL-04 gate read CL-973 back-labels as calls: logged and fixed this hand. `FIXED CL-1371`
+- The regime predictor's D-S and B-S are not yet in the shadow record (`adaptive_apex/testing/regime_sizing_shadow.py`). That forward test is what an INCONCLUSIVE step 4 asks for, and its wiring is a capital choice that waits on Hussain. `RULING CL-04`
+- The Phase-2 feature builders row, in F11 but outside this hand. `CL-1195`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (e5e4b0f4) is cited, not changed here.
+
+RULINGS: none given. The PROVISIONAL R-CL04-1 re-ask stands as written in addendum 1655.
