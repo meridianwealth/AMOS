@@ -1,0 +1,317 @@
+# R-FABRIC-CONTRACT-2026-12-10 — the Edge Prospecting Fabric's contract, derived from its design
+
+**Four-step: step 1 of 4**
+
+Session A6, 2026-12-10. A document task handed by amos-assistant from Hussain's
+2026-12-10 words: *"let's use the design as a benchmark for the contract first, then
+lets refine the contract, once done then we can start investigating the fabric
+properly"*.
+
+**Scope of this note.** This note is the first of those three acts only: the contract
+DERIVED from the design. It does not say whether the fabric meets any clause; that
+is the investigation, after Hussain has refined the contract. Where a clause names
+a store, it names WHERE the observable would be read. Store keys were read on
+2026-12-10 only to name the field, not to grade it. "Not among the store keys read"
+is a statement about `data/prospecting/` on that date (the live tree,
+`Adaptive_Apex_OneClick_Prod/data/prospecting/`). It is not an absence claim about
+the estate: the creation-side, trial-registry and telemetry stores were not searched,
+and searching them belongs to step 3.
+
+**The benchmark.** `amos_edge_prospecting_v4.yaml` (repo root, 426 lines), with its
+`amendment_2026_09_03_v5` block, which merges `amos_edge_prospecting_v5_overlay.yaml`
+(42 lines). Both files were read in full. Quotes are from the v4 file unless they are
+marked "overlay". The targeting table stamps `spec_version: amos_edge_prospecting_v4`
+(`targeting_table.json`, generated_on 2026-12-10). The running loop is
+`scripts/loop_fabric.py` and its runner is `scripts/run_prospecting.py`.
+
+**S3 inventory, run before writing** (`tools/capability_inventory.py --check`):
+fabric 84 modules, prospecting 69, targeting 25, contract 84. None of them is a fabric
+contract. The test-shaped neighbours are `health/spec_requirements.py` (SELF-DECLARED
+PLACEHOLDER, "Requirements DERIVED from the three loop specs — by node, station and…")
+and `health/component_implementation.py`. The step-3 investigation should read both
+before it builds any contract test: the first is the seam this contract would fill
+(S5).
+
+**Provenance key (R1).** Every pass condition carries one of these:
+- **[D]** a figure or rule stated in the design, quoted or cited by node or ruling;
+- **[DD]** derived from data, with the data named;
+- **[AP]** chosen a priori here, with the reason;
+- **[OPEN]** the design states the rule but gives no figure. The clause is a question
+  for step 2 and is listed in section 3.
+
+---
+
+## 0. Purpose and objective, quoted from the design
+
+**Purpose** (`meta.purpose`): *"Decide WHERE the next unit of attention goes — which
+market, which segment inside it, which instrument — so the loops spend their bounded
+budgets where the probability of extracting net profitable edge is highest. Attention
+allocation is itself a first-class edge: measured, scored, and improved like
+everything else."*
+
+**Objective, P-R1** (`meta.objective_function`): *"Net extraction efficiency: matured,
+shortfall-adjusted live P&L contribution per unit of total budget spent, attributed
+back to the prospecting decisions that led to it."*
+
+**Proxy ladder** (same node): *"Because P&L arrives late, a proxy ladder carries the
+early signal — edge concentration found -> strategies passed -> live vindicated
+contribution — with DYNAMIC weights that shift toward realized P&L as verdicts
+mature. Weights re-ruled at phase boundaries only, shrunk toward priors (the
+R-CL-17/18 pattern); within a phase the weights are frozen. Raw information volume
+carries no weight at all."* The P-R1 ruling restates it: *"matured shortfall-adjusted
+live contribution per unit budget, proxy ladder early, weights dynamic but
+phase-frozen and shrunk"*.
+
+**Cadence split** (`placement_ruling.cadence_by_lane`): *"measurement lane (daily
+tick): index recompute, screen verdicts, level moves, shadow promotions, spend within
+ceilings · research lane (boundaries): objective weights, envelope slices, burst
+multiple"*.
+
+**Its own decisions are scored** (`meta.first_class_edge`): *"every focus decision
+carries its expected value at decision time and is vindicated or not against what the
+passed-over patches did in shadow."*
+
+**Status, as the design states it** (v4 header line 5): *"Status: PLAN."* The first
+deliverable (`placement_ruling.build_slot`) is *"L0 sentinel + screening gate +
+targeting table over current vendor scope; the return router's inputs are empty until
+the tester produces telemetry"*. Question Q3 asks which of the two the contract is
+held against.
+
+---
+
+## 1. Step 1 — the clause set derived from the design
+
+Each clause gives what the fabric must DO or PRODUCE, the observable and where it
+lives, the pass condition with its provenance, and its tier. The tier vocabulary is
+the hand's: OUTPUT, DISCIPLINE, LEARNING, GOVERNANCE. Clauses on how the attention
+index is built are tagged OUTPUT, because the index orders the table that creation
+receives. Q19 asks whether they want a tier of their own.
+
+### 1.1 OUTPUT — what the fabric delivers to creation
+
+| ID | Source in design | The fabric must… | Observable (store · field) | Pass condition [provenance] |
+|---|---|---|---|---|
+| C-O1 | `placement_ruling.output_contract` | hand the data gate its instruments, and the data gate takes them from nowhere else ("the TARGETING TABLE is the data gate's SOLE instrument source") | `targeting_table.json` · `rows[].instrument`, `generated_on`; the data gate's record of where its input came from is not among the fabric store keys read (creation side, step 3) | every instrument the data gate receives is a row of the table current at that time, and no data-gate input has any other source [D] |
+| C-O2 | `placement_ruling.output_canonical` | make every row provenance-carrying | `targeting_table.json` · `rows[]`: `patch_id`, `index_value`, `rank_basis`, `screen_ref`, `screen_status`, `bucket_id`, `bucket_weight`, `pinned`, `pin_reason`, `stamps`, `recorded_on` | 100% of rows carry non-blank provenance [D, "provenance-carrying"]; the required field LIST is not in the design, so the list above is [AP], taken from the fields the store writes today (Q1) |
+| C-O3 | overlay `condition_stamps` (P-R38) | stamp every row with `vol_regime_label` (filtered, never revised backward), `liquidity_tier` (Amihud + volume, vetted venues only), `movement` (ATR/range as share of price), `spread_tier` and `timeframe_labels` | `rows[].stamps.*`, `stamps.stamped_on` | all 5 fields on 100% of rows, each with a value or a declared "unmeasured"; `stamped_on` is at most 1 day old [D, "refresh: daily"] |
+| C-O4 | v5 `P-R34_timeframe_labels_SELF_RESOLVED` | label each (instrument, bar) SUITABLE when the median true-range share ≥ 1.0× the class round-trip cost, UNSUITABLE below it, UNMEASURED where OHLC or vetted volume is absent ("never guessed"); a label flips only after 5 consecutive days on the other side | `stamps.timeframe_labels.<bar>.label`, `.basis`; label history per day is not among the store keys read | the label agrees with the ≥ 1.0× rule on its own recorded basis; zero flips with fewer than 5 consecutive contrary days [D: 1.0× is `min_capture_toll_multiple`; 5 days is the design's figure] |
+| C-O5 | `meta.placement`, P-R9 | emit a costed data-acquisition proposal where availability, not value, is the blocker ("instead of silently skipping") | `fabric_ledger.jsonl` · `event=ACQUISITION_PROPOSAL`, `cost_vector`, `patch_id` | every short-by-N or not-ready verdict on a high-value patch has a proposal with a cost [D]; "high value" has no threshold [OPEN, Q9] |
+| C-O6 | P-R8 | allocate attention at every level of the hierarchy (class, market, segment, instrument), so a concentration inside a market is a patch of its own | `rows[].patch_id` (form `class/market/segment`), `FOCUS_DECISION.patch_id` | patches exist at every resolution the universe graph carries [D]; no coverage figure is given [OPEN, Q5] |
+| C-O7 | `focus_allocator.index_policy` | rank patches by an attention index (expected objective gain per unit cost of the NEXT level) whose inputs are edge concentration, regime weight, crowding penalty, anomaly rate, extractability priors from the cost registry, screening yield and bounded semantic/demand priors | `fabric_ledger.jsonl` · `event=INDEX_VALUE`, `expected_value`, `ev_basis`; `rows[].index_value` | each index value records its inputs; the table order follows the index [D]; the input list is the design's |
+| C-O8 | `extractability_term`, P-R22 | score only the long-extractable share of any effect; short-leg-dominated anomalies score near zero | index basis (`ev_basis`) | the long-leg factor is present in every index value [D]; P-R22 is a Sharia-anchored constraint that "cannot be relaxed by any loop, ruling or optimisation" [D]. "Near zero" has no figure [OPEN, Q10] |
+| C-O9 | `extractability_term`, P-R23 | multiply the index by the fraction of edge life left after the measured pipeline latency for the family | `gate_feedback.json` · `pipeline_latency`, `latency_basis` | the life-remaining factor is present and its latency is measured from the latency ledger, not assumed [D] |
+| C-O10 | `extractability_term`, P-R26 | multiply by 1 minus downside correlation to the live/passed book (the slot score's D) | index basis | the factor is present and uses the same object as the slot score's D [D] |
+| C-O11 | `extractability_term`, P-R27 | multiply by a capacity ceiling from volume and impact against the envelope | index basis | the factor is present [D] |
+| C-O12 | `depletion_curve`, P-R24 | give each patch a curve of diminishing returns per trial already spent in its cluster | `index_boundary_fits.jsonl` (the depletion scale is recorded there) | the curve enters the index [D]; its form is not fixed by the design [OPEN] |
+| C-O13 | `crowding_term`, P-R13 | carry a crowding penalty (comomentum-style abnormal correlation, short interest, flow proxies) and tilt the prior toward low-crowding patches | `crowding_gate.json`; index basis | the penalty is present in the index [D]; its weight comes from the router (see C-L5) |
+| C-O14 | `focus_allocator.index_policy` | give active attention to the top-k patches by index within the budget vector; every other patch stays passive with sentinel coverage | `table_k.json` · `k`; `FOCUS_DECISION` | active patches number at most k and all others keep L0 coverage [D]; the design gives no k [OPEN, Q5] |
+
+### 1.2 DISCIPLINE — cadence, anti-churn, hysteresis, shadow, leaving
+
+| ID | Source in design | The fabric must… | Observable | Pass condition [provenance] |
+|---|---|---|---|---|
+| C-D1 | `cadence_by_lane` | run the measurement lane once per daily tick: index recompute, screen verdicts, level moves, shadow promotions, spend within ceilings | `loop_progress.jsonl` · `cycle_on`, `full_tick`; `targeting_table.json` · `generated_on` | one full tick per calendar day [D, "daily tick"]; how many missed days are tolerated is [OPEN, Q5] |
+| C-D2 | `cadence_by_lane`, P-R1 | change objective weights, envelope slices and the burst multiple only at research-lane boundaries; hold the weights frozen within a phase and shrink them toward priors | no store of P-R1 weights is among the store keys read | zero weight changes inside a phase [D]; the phase length is [OPEN, Q5] |
+| C-D3 | `attention_ladder.rule`, P-R24 | move a patch at most one level per tick, only when its index justifies the cost step, with hysteresis | `fabric_ledger.jsonl` · `LOOK.stage` per `patch_id` per day | no patch moves more than 1 level per tick [D]; the hysteresis band has no figure [OPEN] |
+| C-D4 | `attention_ladder.rule`, P-R31 | measure the cost ratio between ladder levels per instrument class from the ledger; ~10× stands until it is measured | `LOOK.cost_vector` by `stage` and class | a measured ratio per class is reported [D]; ~10× is the design's own a-priori placeholder [D, which says "chosen a priori, marked provisional"] |
+| C-D5 | `attention_ladder.availability_probe` | before any patch climbs to L2, call the data gate's machinery in read-only estimate mode and write the answer into the index as its extractability term, with "no fourth copy" | `gate_feedback.json` · `ready_rate_by_patch`; `INDEX_VALUE.ev_basis` | 100% of first L2 looks are preceded by a probe on that patch, and the probe is the data gate's own module [D] |
+| C-D6 | `leaving_rule`, P-R3 | leave a patch when its marginal edge-discovery rate per unit budget falls to the fabric-wide average, whatever the sunk cost | `FOCUS_DECISION` · `reason`, `expected_value` | every exit cites the rate against the average; no patch stays below the average past the next tick [D]; the window and units of the "average" are [OPEN, Q6] |
+| C-D7 | `shadow_challenge`, P-R5 | spend a fixed envelope slice of sentinel/light-scan budget outside the focus, on fresh-seed rotation; promote a shadow patch that beats the weakest focused patch by the pre-registered margin; at most one promotion per tick, with the displaced patch named | `exploration_slice.json` · `slice_fraction`; `SHADOW_CHALLENGE`, `SHADOW_PROMOTION` · `displaced_patch_id`; `shadow_preregistration.md` | ≤ 1 `SHADOW_PROMOTION` per tick and 100% name `displaced_patch_id` [D]; the slice and the margin are not in the design (an envelope input and a pre-registration) [OPEN, Q7] |
+| C-D8 | `edge_search_frontier`, starvation guard | keep every patch or anomaly seen but not followed on the frontier with its last index, last-look date and EV note ("nothing promising is ever silently dropped"); refresh any entry unvisited for a full phase once at sentinel level | `frontier.json` · `entries[].last_index`, `last_look_on`, `ev_note` | no entry with `last_look_on` older than one phase [D]; the phase length is [OPEN, Q5] |
+| C-D9 | `evidence_density_floor` | let the active bucket grid expand only while trailing looks per active patch ≥ the floor; the governor refuses expansions below the floor, queues them on the frontier, and fails closed | `LOOK` counts per active patch; frontier entries | expansion only at ≥ 30 looks per active patch per evaluation window [D: "provisional 30… grade E, from the bucket Monte Carlo's scale… seed 99"]; the window is [OPEN, Q5] |
+| C-D10 | overlay `family_coverage_matrix`, P-R37 | spawn at least once per untried family per phase, inside the UU/KU share of the tier budget and inside the density floor; rank by presence odds where measured and documented-effect priors where not | (family × bucket) tried/passed/never-tried matrix from the trial registry; `bucket_odds_v1.json`; the matrix itself is not among the store keys read | ≥ 1 spawn per untried family per phase [D]; "a floor that shrinks as coverage fills" has no schedule [OPEN] |
+| C-D11 | `grid_with_tier_budget` | report allocation as the grid (tier KK/KU/UU × where) each phase; the tier split stays 50/35/15 under R-CL-14 | not among the store keys read | one grid report per phase [D]; the split is R-CL-14's figure [D, cited] |
+| C-D12 | `sentinel_premises`, P-R30 | send every anomaly flag through the data-quality probe before it enters any index | not among the store keys read (no event kind for a DQ probe among the ledger's 8 kinds counted 2026-12-10) | 0 anomaly flags in any index without a prior probe [D] |
+| C-D13 | `cold_start`, P-R28 | seed the first phase from the known-knowns inventory plus broad L0/L1 coverage | first-phase rows of `fabric_ledger.jsonl` | one-time; it is met or not at the first phase [D]. Whether a closed one-time clause stays in the contract is Q18 |
+| C-D14 | `forgetting_rate`, P-R14 | run the change detector on patch yield as AMBER only | alert record; not among the fabric store keys | the detector never gates or halts [D] |
+
+### 1.3 LEARNING — router, vindication, forgetting, shrinkage, buckets
+
+| ID | Source in design | The fabric must… | Observable | Pass condition [provenance] |
+|---|---|---|---|---|
+| C-L1 | `return_router.what` | credit a live strategy's matured contribution to the patch, level decisions and screens that surfaced it, and debit a barren deep dive; maturation = max(triple-penance horizon, family MinTRL forward count); credits shrunk, phase-boundary, anti-chasing | `router_credits.jsonl` · `credits`, `maturity`, `boundary_on` | **DEFERRED for its inputs** (section 2, X1); once there are inputs: every matured strategy is routed at a boundary, maturity on the design's max(…) [D] |
+| C-L2 | `return_router.decayed_member_flag` (R-CL-26) | carry the testing loop's decayed-member flag: family × bucket odds fall for that member; spawning, pooling and fits stop citing it until fresh evidence clears it; its membership weight is 0 (`standing_clauses`) | `decay_flags.json` · `flags`; `bucket_odds_v1.json` · `decay_zeroed` | a flagged member has weight 0 and no citation [D] |
+| C-L3 | `forgetting_rate`, P-R14 | DERIVE the recency weight from the rotation frequency measured in the fabric ledger: γ = 1 − √(breakpoints/T)/4; τ = 2√(T ln T / breakpoints); re-ruled at boundaries | γ and τ are not among the store keys read | the recorded γ and τ equal the formulas on the recorded breakpoint count and T [D] |
+| C-L4 | `crowding_term`, P-R13 | learn the crowding weight in the router, never hand-set it | `crowding_gate.json` | the weight has a router provenance, not a constant [D] |
+| C-L5 | `shrinkage_and_exploration`, P-R15 | shrink patch estimates by hierarchical empirical Bayes across patches; keep an explicit, bounded exploration bonus; compute the effective patch count by reusing the creation loop's clustering ("no fourth copy") | `index_boundary_fits.jsonl` · `basis`, `beta` | shrinkage present; the bonus is bounded; clustering is imported, not copied [D]; the bound is [OPEN, Q10] |
+| C-L6 | P-R16 | split contribution and attribution by membership weight for an instrument in several patches | `rows[].bucket_weight`; router credits | the weights sum to 1 per instrument and credits split the same way [AP: "prevents double credit and double count" implies the sum] |
+| C-L7 | P-R17 | implement the index as discounted Thompson sampling / SW-UCB with cost normalisation and MVT leaving, graded E until measured | `rank_basis` text; `INDEX_VALUE.ev_basis` | the implementation is one of the two named and carries grade E until the router measures it [D] |
+| C-L8 | `family_conditional_presence_screen` | per (family F, instrument i): a pre-registered predictability statistic on in-sample data only, a pre-registered threshold, BINARY presence per attempt; recorded as n_hits of n_attempts with dates, data snapshot hash and one KC4 trial id per attempt; posterior Beta(a,b) per family × bucket, grade E | `presence_records.json`; `presence_preregistration.md`; `bucket_odds_v1.json` · `odds` | 100% of attempts carry date, hash and trial id; zero held-out data touched [D] |
+| C-L9 | `seeding_order` | seed presence in order: tier 1 re-cuts the 136 measured strategies at zero new trials; tier 2 the published-effect map; tier 3 fresh screens only for buckets tiers 1–2 leave empty | `presence_records.json` | no tier-3 screen in a bucket that tiers 1–2 filled [D] |
+| C-L10 | `edge_family_buckets`, P-R33 | admit to a bucket by normalised Hamming over decisive shared families (P ≥ 0.8 or ≤ 0.2, undecided excluded and never rounded); threshold 0; minimum overlap 2, else UNCOMPARABLE; weight k/(k+2); recomputed at boundaries | `bucket_cut_v1.json`; `rows[].bucket_id`, `bucket_weight` | every membership satisfies 0.8/0.2, 0, ≥ 2 and k/(k+2) [D, ratified 2026-09-02]; recompute only at boundaries [D] |
+| C-L11 | overlay `bucket_learning_loop`, P-R39 | compute bucket vindication as simplicity-gate passes (R-CL-28) over multi attempts per bucket, matured per M-R1 and EB-shrunk, reading outcomes only after the producing batch closed; re-rule P-R33 parameters at boundaries only | not among the store keys read | the metric is computed per bucket per boundary; zero reads of current held-out results [D] |
+| C-L12 | overlay `passing_learning_loop`, P-R40 | compute targeting-table vindication (passes + matured shortfall-adjusted live contribution per row handed down) against the shadow-slice counterfactual, per stamp class and per level; move index and stamp weights one step per phase, shrunk toward initial; drop a row class one level after two phases below the shadow slice | `stamp_weights.json` · `weights`, `stepped_on`, `report.stepped`/`deferred` | ≤ 1 step per phase; the demotion fires after 2 phases below shadow [D]; the step size is [OPEN] |
+| C-L13 | `universe_layer.data_gate_feedback` | take every data-gate verdict on a handed-over candidate back into the index: ready confirms extractability; short-by-N penalises the index AND emits the P-R9 proposal | `gate_feedback.json` · `ready_rate_by_patch`; `ACQUISITION_PROPOSAL` | 100% of verdicts are reflected in the patch's ready rate [D] |
+| C-L14 | P-R21 | let LLM/semantic and market-demand signals in only as bounded priors, have the router track their calibration, and confine token spend to top-index patches | not among the store keys read | the prior bound and "top-index" set are [OPEN, Q10] |
+| C-L15 | `sentinel_premises`, P-R25 | use the pre-registered limits-to-arbitrage feature set at L0/L1 (IVOL, illiquidity, institutional ownership, analyst coverage, price), net of costs, grade E | `rank_basis`; `universe_u-*.json` | all five features are pre-registered and present where data exists, and a missing one is declared [D] |
+
+### 1.4 GOVERNANCE — compliance, budget, manual lane, documentation, authority
+
+| ID | Source in design | The fabric must… | Observable | Pass condition [provenance] |
+|---|---|---|---|---|
+| C-G1 | `screening_gate.order_of_lookup`, P-R6 | look up the FAIL bucket first (permanent, or ratio not rectified → do not proceed), then PASS inside its validity window, then screen NOW (activity, then ratio, AAOIFI basis) and write the verdict to the correct shelf | `screen_buckets.json` · `verdicts[].bucket`, `basis`, `screened_on`, `valid_until` | zero attention spent on an instrument in a FAIL bucket [D] |
+| C-G2 | `screening_gate.principle`, `compliance_baskets.pending_screen` | exclude nothing for being unscreened: screen at first touch and remember the verdict | `screen_buckets.json`; `rows[].screen_status` | every touched instrument has a verdict with date and basis [D]; whether a `pending_screen` row may be handed to creation is [OPEN, Q8] |
+| C-G3 | `compliance_baskets`, `bucket_maintenance`, `anti_refetch_rule` | never re-fetch or re-screen `rejected_permanent`; re-screen `rejected_ratio` quarterly and on corporate events; give PASS a validity window and re-screen it on corporate events; never re-fetch a rejected instrument inside its cache window | `verdicts[].valid_until`, `screened_on` | no ratio verdict older than one quarter; no permanent verdict re-screened [D, "quarterly"]; the corporate-event source is not named in the design [OPEN, Q16] |
+| C-G4 | `screening_gate.loop_property` | treat a FAIL as a routing event: attention goes to the next-best candidate in the same patch, and screening yield feeds the index | `loop_progress.jsonl` continues; `INDEX_VALUE.ev_basis` carries screening yield | a FAIL never ends a tick [D] |
+| C-G5 | `background_pre_screener`, P-R36 | run a standing pre-screener as the lowest-priority budget consumer, spending only budget banked below the reserve price, in patch-index order (catalogue order inside a patch); global equities enter it only once the fundamentals feed (B1) supplies ratios, and until then stay screen-on-touch fail-closed | none of the 8 ledger event kinds counted 2026-12-10 marks pre-screener spend | zero pre-screener spend above the reserve; equities absent from its queue until B1 [D] |
+| C-G6 | P-R32 | re-bucket a PASS that turns to FAIL on a corporate event; liquidating or purifying a live position stays the testing loop's obligation | `screen_buckets.json` history | re-bucketed on the next tick after the event [D for the duty]; the latency is [OPEN] |
+| C-G7 | `resource_governor.outer_envelope`, P-R4 | never raise the outer envelope; any breach halts new looks (fail-closed) and reports | `envelope_phase1.json` · `budgets`; Σ `cost_vector` per type per phase | Σ spend ≤ the envelope on all 7 budget types; zero looks after a breach [D] |
+| C-G8 | `inner_ceilings`, P-R18 | re-allocate inner ceilings continuously, average-cost constrained, with smoothed, rate-limited dual-price steps | `BUDGET_REALLOCATION` events | rate-limited [D]; the step size is research-lane with no figure [OPEN] |
+| C-G9 | `reserve_price`, P-R11 | make a look only when expected gain per unit cost exceeds the current dual price for that budget type | `LOOK.expected_value`, `cost_vector`; the dual price at decision time is not among the ledger fields read | 100% of looks above the dual price [D]; "never a fixed number" [D] |
+| C-G10 | `cost_accounting` | write the cost vector of every look at every level next to its findings | `LOOK.cost_vector`, `findings` | 100% of looks [D] |
+| C-G11 | P-R7 | charge zero trials at L0/L1; enter every L2+ episode in the trial registry as edge_screen episodes are | `LOOK.stage`; trial registry (creation side) | every L2+ look has a registry trial; zero for L0/L1 [D] |
+| C-G12 | `manual_lane`, P-R29 | let Hussain PIN or PARK a patch at any time, logged with a one-line reason and shown on the table | `rows[].pinned`, `pin_reason`; no PARK field among the row keys read | every pin and park has a non-empty reason and shows on the table [D] |
+| C-G13 | P-R10 | write every look, index value, focus decision, shadow challenge, promotion and budget re-allocation to the fabric ledger at decision time | `fabric_ledger.jsonl` · `event` ∈ {LOOK, INDEX_VALUE, FOCUS_DECISION, SHADOW_CHALLENGE, SHADOW_PROMOTION, BUDGET_REALLOCATION}; `recorded_on` against `occurred_at` | 100% of decisions recorded on the day they are made [D, "at decision time"] |
+| C-G14 | `meta.first_class_edge`, `fabric_scoring` | record the decision-time expected value beside every focus decision and keep the shadow-scan record as the counterfactual | `FOCUS_DECISION.expected_value`, `ev_basis`; `SHADOW_CHALLENGE` | 100% of focus decisions carry an EV [D]; the SCORING of them is deferred (X2) |
+| C-G15 | `placement_ruling.write_authority` | own exactly two fact types, the targeting table and its own ledger, and never write the scorecard | `governance/store_write_census.py` reading of the fabric's writers | zero writes to the scorecard [D]; the "exactly two" part contradicts other nodes (Q2) |
+| C-G16 | `performance_ranking_prohibition`, P-R35 | rank no instrument or patch by realised or simulated performance in any screening, bucketing or targeting decision; use structural and presence features only | `rows[].rank_basis`; `INDEX_VALUE.ev_basis`; `presence_records.json` | zero performance quantities in any ranking input, and "a P&L number appearing anywhere in a presence record is a defect" [D]; where this line sits against P-R40 and P-R1 is Q4 |
+| C-G17 | `presence_screen.data_boundary` | never touch a held-out window, current or future; in-sample only; respect the embargo | `presence_records.json` dates and snapshot hashes against the held-out calendar | zero held-out reads [D] |
+| C-G18 | `survivorship_guard`, P-R19 | version universe snapshots, keep delisted and dead instruments in sentinel history, and route coverage gaps to P-R9 | `universe_u-YYYY-MM-DD.json` (daily files present 2026-09-01 → 2026-11-10 in the listing read) | an instrument once in a snapshot is never dropped from sentinel history [D] |
+| C-G19 | `taxonomy`, P-R20 | keep a dual, versioned taxonomy (semantic labels and return-based clusters) and record a semantic-label drift as a version change | not among the store keys read | each drift is a recorded version [D] |
+| C-G20 | `universe_layer.catalogue_metadata`, `scope` | price availability into the index from vendor catalogue metadata (fields, depth, bar sizes, fetch cost, licence) without fetching data; keep the scope to everything the vendor grants, globally, with the near-term working set per the envelope ("initially ~10 FX pairs and ~10 commodities; equities and crypto unrestricted globally") | `instrument_universe_synced.yaml`, `instrument_universe_discovered.yaml`; `universe_u-*.json` | catalogue fields are present per instrument [D]; whether ~10/~10 is a cap or a floor is [OPEN, Q20] |
+| C-G21 | P-R12 | log design Monte Carlos with seeds and parameters, use them as directions only until Phase-1 numbers exist, at zero KC4 | the design's own comment: *"harmony3.py not on this machine; figures carried from the ratified overlay"* | each cited simulation is reproducible from a logged seed and parameter set [D]; the harmony record cannot be reproduced on this machine (Q17) |
+| C-G22 | `condition_stamps.use` (P-R38) | use stamps as priors and routing hints only, NEVER as gates, and give the judge no access ("a stamp used as a filter anywhere is a defect") | code reading: the judge's import closure and every reader of `stamps` (`governance/import_closure.py`) | zero gate or filter reads; zero judge reads [D] |
+
+### 1.5 The count
+
+| Tier | Clauses | Of which deferred (section 2) |
+|---|---|---|
+| OUTPUT | 14 (C-O1…C-O14) | 0 |
+| DISCIPLINE | 14 (C-D1…C-D14) | 0 |
+| LEARNING | 15 (C-L1…C-L15) | 1 in part (C-L1's inputs); C-L7 and C-L15 carry grade E by design |
+| GOVERNANCE | 22 (C-G1…C-G22) | 1 in part (C-G14's scoring) |
+| **Total** | **65** | plus 5 deferred clauses X1–X5 below |
+
+**P-R coverage check.** P-R1 → §0 and C-D2. P-R2 → X3. P-R3 → C-D6. P-R4 → C-G7. P-R5 → C-D7.
+P-R6 → C-G1 to C-G3. P-R7 → C-G11. P-R8 → C-O6. P-R9 → C-O5. P-R10 → C-G13. P-R11 → C-G9.
+P-R12 → C-G21. P-R13 → C-O13 and C-L4. P-R14 → C-L3 and C-D14. P-R15 → C-L5. P-R16 → C-L6.
+P-R17 → C-L7. P-R18 → C-G8. P-R19 → C-G18. P-R20 → C-G19. P-R21 → C-L14. P-R22 → C-O8.
+P-R23 → C-O9. P-R24 → C-O12 and C-D3. P-R25 → C-L15. P-R26 → C-O10. P-R27 → C-O11.
+P-R28 → C-D13. P-R29 → C-G12. P-R30 → C-D12. P-R31 → C-D4. P-R32 → C-G6. P-R33 → C-L10.
+P-R34 → C-O4. P-R35 → C-G16. P-R36 → C-G5. P-R37 → C-D10. P-R38 → C-O3 and C-G22.
+P-R39 → C-L11. P-R40 → C-L12. **P-R41 is WITHDRAWN** (overlay `credit_timing_note`) and has no
+clause. Its absence is itself checkable: no credit-timing switch may exist.
+
+**Canonical-node coverage check** (`placement_ruling.modules_canonical` + `output_canonical` + the v5 canonicals):
+- universe graph with compliance baskets → C-G1 to C-G6, C-G18 to C-G20;
+- attention ladder → C-D3 to C-D5, C-G11;
+- restless-bandit index → C-O7 to C-O14, C-L5 and C-L7, X3;
+- budget governor → C-G7 to C-G10, C-D9;
+- frontier ledger → C-D8;
+- decision ledger → C-G13 and C-G14;
+- attribution router → C-L1 and C-L2, X1;
+- targeting table → C-O1 to C-O4;
+- bucket construction screens → C-L8 to C-L10, C-G16 and C-G17, C-D9;
+- the v5 canonicals: family_coverage → C-D10; condition_stamps → C-O3 and C-G22; bucket_vindication → C-L11; passing_vindication → C-L12.
+
+### 1.6 What tells whether the fabric is DOING ITS JOB (as distinct from following its rules)
+
+| Output | Its observable | Does the design fix the target? |
+|---|---|---|
+| **K1 Net extraction efficiency (P-R1)**, the objective itself | matured shortfall-adjusted live contribution ÷ Σ budget spent, attributed to fabric decisions | **Open.** The design defines the quantity and fixes no level, no comparator and no horizon. Until verdicts mature it is unmeasurable by design (X1) |
+| **K2 Proxy ladder rung 1: edge concentration found** per unit budget | L2/L3 `LOOK.findings` per unit `cost_vector` | **Open.** It names the rung, with no target and no prior weight |
+| **K3 Proxy ladder rung 2: handed-down rows that PASS in creation and testing**, against the shadow slice (P-R40) | per row class and level: passes per row handed down, vindicated against `SHADOW_*` | **Partly fixed.** The comparator is fixed: beat the shadow slice. A class below it for 2 phases drops one level (fixed). The margin above shadow that counts as "doing its job" is not fixed |
+| **K4 Screening coverage of the eligible universe** | screened ÷ eligible instruments (`screen_buckets.json` against the universe snapshot), split by asset class and by the B1 gate | **Open.** P-R36 says "both buckets grow continuously". There is no coverage target and no date |
+| **K5 Targeting-table freshness** | age of `generated_on` and `stamps.stamped_on` | **Fixed:** daily (`refresh: daily`; measurement lane "daily tick") |
+| **K6 Targeting-table churn** | rows entering and leaving per tick; shadow promotions per tick | **Partly fixed.** The cap is ≤ 1 shadow promotion per tick, and a level move is ≤ 1 per tick. Total row churn has no band, and too LITTLE churn (a frozen table) has no floor |
+| **K7 Family coverage** (P-R37) | (family × bucket) never-tried share | **Partly fixed:** ≥ 1 spawn per untried family per phase. The design's own simulation figure, "coverage quota 91% vs 39% family coverage", is a simulation result and not a target |
+| **K8 Allocation efficiency** (`fabric_scoring`) | decision-time EV against realised outcome | **Deferred by design** (X2) |
+| **K9 Data-readiness yield** | ready ÷ handed-down per patch (`gate_feedback.json`) | **Open:** "the fabric learns which markets are data-rich" sets no target |
+
+Of the nine, the design fixes a target only for freshness (K5) and fixes comparators
+and caps for K3, K6 and K7. The objective (K1) and coverage (K4) are fully open. This
+is the concrete form of Hussain's earlier concern that the fabric has no measurable
+output standard.
+
+---
+
+## 2. Deferred clauses: what the design itself marks PLAN, deferred or grade E
+
+These are NOT failures. Each is held as "deferred" until its named trigger arrives.
+
+| ID | What | The design's words | Trigger that ends the deferral |
+|---|---|---|---|
+| X1 | Return router's INPUTS | `build_slot`: *"the return router's inputs are empty until the tester produces telemetry"*; header: tester-calibration input *"removed for now (2026-09-01) — re-attachable when that loop is built"* | the testing loop produces matured telemetry |
+| X2 | `fabric_scoring` | *"the scoring channel itself is deferred with the tester-calibration loop"*; the EV recording (C-G14) is NOT deferred | the tester-calibration loop is built |
+| X3 | Whittle index (P-R2) | P-R17: *"a Whittle index requires indexability and a dynamics model… claiming it unmeasured would be a grade inflation"*; `index_policy`: *"graded E until the return router measures it"* | the router measures the index (after X1) |
+| X4 | Grade-E priors and parameters: the sentinel feature set (P-R25), the 0.8/0.2 cut (P-R33), the density floor of 30, the presence Beta priors, the semantic priors (P-R21) | each is marked "grade E" and "re-rulable at a boundary" | the first boundary with router or vindication evidence |
+| X5 | P-R34's signature-plot noise-floor term | *"DEFERRED as a declared gap until intraday history suffices to estimate it"* | enough intraday history |
+| — | "neutral priors" (named in the hand) | **Not found.** The word "neutral" does not occur in either design file. The priors the design does name: "shrunk toward priors" (P-R1), "documented-effect priors" (P-R37), "bounded semantic/market-demand priors" (P-R21), "extractability priors" (index). See Q11 | — |
+
+---
+
+## 3. FOR HUSSAIN — where the design is silent, ambiguous or contradicts itself
+
+These are the questions for step 2. None is answered here.
+
+**Contradictions**
+
+- **Q2 — write authority against the canonical modules.** `write_authority`: *"the
+  fabric owns exactly two fact types — the targeting table and its own ledger"*. But
+  the same `placement_ruling` names a "Prospecting frontier ledger", screen buckets
+  that are "cached… forever after", and acquisition proposals as outputs (`meta.placement`).
+  Are the frontier, the screen buckets, the bucket odds and the stamp weights part of
+  "its own ledger", or are they a breach of "exactly two"?
+- **Q4 — the line between P-R35 and P-R40.** P-R35 forbids ranking "by realised or
+  simulated performance metrics". P-R40 moves index weights by *"passes + matured
+  shortfall-adjusted live contribution per row"*, and P-R1's objective is P&L. Is a
+  pass rate a "performance quantity" under P-R35? Is learning a weight from realised
+  contribution a "ranking" by it? Where exactly does the prohibition stop?
+- **Q12 — P-R34's status.** The overlay header says *"P-R34 PENDING Hussain"*. The v4
+  amendment says *"IN FORCE, self-resolved 2026-09-03… flagged for Hussain's review at
+  the next boundary"*. A grep of `MILESTONE_LEDGER.md` for "P-R34" finds the flag
+  (around line 26040) and no later review of it. Is P-R34 held as in force for the
+  contract?
+
+**Scope**
+
+- **Q3 — PLAN or first deliverable?** The design says *"Status: PLAN"*, and its first
+  deliverable is only *"L0 sentinel + screening gate + targeting table"*. Is the fabric
+  held to all 65 clauses, or only to the first-deliverable clauses now, with the rest
+  as the build's road map?
+- **Q17 — what may stand on a simulation not on this machine.** The v5 figures rest on
+  harmony3.py, which the design says is *"not on this machine"*. Can a contract clause
+  stand on them, or do they stay context only?
+- **Q18 — one-time clauses.** Does a clause that is met or failed only once (C-D13 cold
+  start) stay in a standing contract?
+- **Q19 — tiers.** Should the index-composition clauses (C-O7 to C-O14) be OUTPUT, as
+  drafted here, or a fifth tier (INDEX)?
+- **Q1 — the provenance field list.** The design says "provenance-carrying" and lists
+  no fields. Which fields must a row carry?
+- **Q8 — pending rows.** May a `pending_screen` instrument be handed to creation, or is
+  handing it down the "touch" that must screen it first?
+- **Q20 — the working set.** Is "~10 FX pairs and ~10 commodities" a cap, a floor or a
+  starting point?
+
+**Silent figures** (the design states the rule and gives no number)
+
+- **Q5 — the clocks.** The design gives no phase length, no L0 "slow cadence", no
+  evaluation window for the density floor, no number of missed daily ticks tolerated,
+  no k for top-k, and no coverage of hierarchy levels.
+- **Q6 — the leaving rule's average.** "Fabric-wide average" has no window, units or
+  weighting.
+- **Q7 — the shadow slice.** The design fixes neither the slice size nor the promotion
+  margin; they are an envelope input and a pre-registration. Is the existing
+  `shadow_preregistration.md` the governing figure?
+- **Q9 — "high value".** P-R9's "where value is high" has no threshold.
+- **Q10 — the unbounded bounds.** The exploration bonus is "bounded" (P-R15), semantic
+  priors are "bounded" (P-R21), short-leg effects score "near zero" (P-R22), and token
+  spend is confined to "top-index patches". None of these has a bound.
+- **Q13 — the router's maturation.** The router's maturation is *"max(triple-penance
+  horizon, family MinTRL forward count)"*. Is that the contract's figure, and what does
+  the contract hold while neither horizon is stored?
+- **Q14 — step sizes.** The dual-price step (P-R18), the P-R40 weight step and the
+  hysteresis band on level moves (P-R24) are all "research-lane" with no figure.
+- **Q15 — output targets.** Of the outputs in section 1.6, only freshness has a target.
+  What targets does Hussain set for K1 (the objective), K4 (coverage), K6 (total churn
+  band and a no-churn floor) and K9?
+- **Q16 — corporate events.** What is the source of the "corporate events" that trigger
+  re-screens (C-G3) and re-bucketing (P-R32), and what latency is allowed?
+- **Q11 — "neutral priors".** The phrase does not occur in either design file. Which
+  priors are meant?
+
+---
+
+**Stops here.** Steps 2 to 4 of the refinement are not started: Hussain refines this
+clause set (step 2), and then the investigation runs (step 3). No code, store or
+fault-log row was written for this note.
