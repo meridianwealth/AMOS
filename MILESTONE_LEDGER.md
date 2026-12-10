@@ -121736,3 +121736,22 @@ LEFTOVERS: the 483 repeated intraday rows reach every consumer until the drafted
 LEFTOVERS: CL-1200, CL-1266 and CL-1115 remain open in F43 — `OWED — CL-1200 four steps at step 2 (7eb69135)`
 
 FILES. Build e64b240f: `adaptive_apex/data_vendors/bar_completeness.py` (`_chronology` new, `completeness`, `_declare` new, the import of `replace`), `tests/test_cl1267_prefix_chronology.py` (new), `research/R-CL1267-prefix-chronology.md` (new), and `research/R-CL1267-gate/measure_chronology.py`, `research/R-CL1267-gate/measure_run.log`, `research/R-CL1267-gate/measure_repeats.py` and `research/R-CL1267-gate/measure_repeats_run.log` (new). This commit: this addendum and `research/R-CL1267-gate/fault_draft_repeated_stamps.json` (new).
+
+## Addendum 1669 — F101 / CL-1384 FIXED at 122eadae: the CL-1039 gate runs its forward leg inside `t0_parity.hermetic_aux`, so the CL-699 census is green again; the gate never read aux, and its recorded verdict stands (session A4, worktree wt-A4, 2026-12-10)
+
+**Context.** amos-assistant handed CL-1384 first, because it failed every close whose check T selected the census. A9 logged it from wt-A9 at d6cefc86. Note: `research/R-CL1384-gate-aux-pin.md`.
+
+**THE GAP (R3).** `scripts/mc_cl1039_flat_replay.py` (15173e80, this session's F101 / CL-1039 gate) calls the real `t1_paper.step_paper` and says *"Nothing in the estate is read or written"*. Its hermetic claim rested on its one family, breakout, alone: nothing pinned `t0_parity.AUX_ROOT`. `tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only` was red at base 0b5f87d4 (1 failed, 7 passed), naming only this gate. The drill step skipped at the CL-1039 build was step 3: the census is what exists for a new forward-reaching gate.
+
+**BUILT (122eadae).** `run_seed` now wraps the unchanged body (`_run_seed`) in `t0_parity.hermetic_aux()`. **What the mechanism does that the check does not require:** a `PRICE_ONLY` line would have turned the census green by declaration, holding only while the family stays breakout. The pin makes every forward call read an empty aux root whatever the gate draws. The plant checks the root at each `step_paper` call, which the census, a text scan, cannot.
+
+**MEASURED** in wt-A4 over base 0b5f87d4, derived from data: the pinned 1000-world runs on seeds 1039 and 20261204 are IDENTICAL as JSON to the recorded unpinned `research/cl1039/r2_seed1039.json` and `r2_seed20261204.json` (verdict PASS). The three plants on seed 1039 still read RED. `t0_parity.with_inputs` registers nothing for breakout. **The row's unmeasured question, whether the gate read live aux, is answered NO: CL-1039's recorded verdict (addendum 1613) stands.**
+
+**PROOF.** `tests/test_cl1384_gate_pins_aux.py`: the plant (every `step_paper` call under an `aux_hermetic_` root) FAILED at base and passes after; the twin (the verdict beside a planted estate panel equals the empty root's) passed at base and after. The census and the new tests together: 10 collected, 10 passed. Focused: 846 collected, 845 passed; live lane: 4 collected, 4 passed (`research/cl1039/cl1384_focused.txt`). **The one red is not this build's:** `tests/test_f200_append_census.py::test_open_append_and_append_line_serialise_across_processes` failed in both parallel runs and passed twice run alone. It touches neither changed path (`locked_append` across four processes) and is load-sensitive. Its failing assertion was not captured, so it is reported to amos-assistant and not logged.
+
+LEFTOVERS:
+- the F200 cross-process append test reds under parallel load and passes alone; failing assertion not captured. `LIMIT — not this build's; reported to amos-assistant for routing`
+
+FILES. `scripts/mc_cl1039_flat_replay.py` (`run_seed`, `_run_seed`), `tests/test_cl1384_gate_pins_aux.py` (new), `research/R-CL1384-gate-aux-pin.md` (new), `research/cl1039/cl1384_*` (runs and focused record), `adaptive_apex/governance/fold_notes/F101-SIZER-OMITS-DEPLOYED-FLAT.json` (CL-1384 DONE), vault `05-build/open-items.md` (the CL-1384 cell), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none given and none self-resolved in this build.
