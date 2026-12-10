@@ -1,0 +1,28 @@
+WATCH.alerts_notifier: receipts=1 days=1 first=2026-11-05 last=2026-11-05 RED days=1
+   RED days: ['2026-11-05']
+    2026-11-05 alerts loop heartbeat 51 min old — nothing is being sent; the manager's ensure should have
+WATCH.alerts_digest: receipts=0 days=0 first=None last=None RED days=0
+   RED days: []
+WATCH.heartbeat: receipts=94 days=89 first=2026-09-07 last=2026-12-10 RED days=0
+   RED days: []
+outbox kinds: {'baseline': 9, 'unconfigured': 5, 'queued': 860, 'sent': 583, 'digest': 69, 'ack': 22, 'resolved': 535, 'deferred': 89, 'repeat': 95, 'escalated': 40, 'failed': 3, 'activity': 30, 'self_healed': 58}
+digest days sent: 69 first ['2026-10-03'] last ['2026-12-10']
+digest days MISSING between first and last: []
+alerts heartbeat keys: ['ask_rung', 'ask_spent_today_usd', 'asks_today', 'candidates', 'configured', 'day', 'diagnostics', 'failed', 'last_cycle_epoch', 'last_ok_send_at', 'sent'] configured= True
+watcher cycles: 23707 from 1970-01-01T00:00:01+00:00 to 2026-12-10T21:36:01.575402+00:00
+  gaps > 15 min: 4
+  gaps > 30 min: 2
+  gaps > 60 min: 1
+  gaps > 240 min: 1
+  dark 497170.77 h  1970-01-01 00:00Z -> 2026-09-19 10:46Z
+  dark   0.83 h  2026-11-05 13:21Z -> 2026-11-05 14:11Z
+  dark   0.49 h  2026-11-04 14:16Z -> 2026-11-04 14:45Z
+  dark   0.25 h  2026-12-09 23:26Z -> 2026-12-09 23:41Z
+  dark   0.22 h  2026-11-10 23:26Z -> 2026-11-10 23:39Z
+  dark   0.17 h  2026-11-11 13:16Z -> 2026-11-11 13:26Z
+  dark   0.17 h  2026-11-03 12:06Z -> 2026-11-03 12:16Z
+  dark   0.17 h  2026-11-04 17:16Z -> 2026-11-04 17:26Z
+  dark   0.17 h  2026-11-03 13:06Z -> 2026-11-03 13:16Z
+  dark   0.17 h  2026-10-16 15:31Z -> 2026-10-16 15:41Z
+  dark   0.17 h  2026-11-06 15:21Z -> 2026-11-06 15:31Z
+  dark   0.17 h  2026-10-26 11:41Z -> 2026-10-26 11:51Z
