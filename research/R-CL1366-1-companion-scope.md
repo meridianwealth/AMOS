@@ -289,3 +289,13 @@ while `refreshes.csv` reads 5b38e965eafe4083. If a nightly pass has moved the ca
 read on the figures as they stand.
 
 **Deciding inputs:** families, intraday_cases
+
+## 9. Step 4 — results against pre-registration 3 (be89bb24; wrapper db14f4f8, gate under test at blob 492e5d64)
+
+Record `artifacts/mc_r_cl1366_1/rep3_run1.json`, run 2026-12-10. The pin held. The feasibility block
+(families 4, intraday_cases 2) was recorded before scoring. The cache was unmoved (5b38e965eafe4083
+before and after). **Every figure equals section 5 exactly (largest difference 0.0).** The station
+run times were 5.8 s to 99.3 s on a contended machine, inside C2's 600 s.
+
+**C1 PASS, C2 PASS (4 of 4), C3 PASS (4 of 4), C4 PASS. GREEN, as predicted.** The recommendation
+stands: S-a′ and I-a′, built PROVISIONAL.
