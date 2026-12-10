@@ -193,3 +193,40 @@ added on cells already counted. Measured before the recut was run (grade D,
 - With the exclusion, the recut over the whole file equals the frozen map plus
   those later rows' `screen:`, `judged:` and `pilot:` outcomes: 7,535 records,
   exactly.
+
+## Tier-1 recut — PHASE RE-RULING, PROVISIONAL 2026-12-10, FIFTH dated section (five unnamed creation kinds EXCLUDED)
+
+**PROVISIONAL, not ruled.** Self-resolved by session A13 (F10 / CL-1155) as
+R-CL1155-1 and sent to amos-assistant for Hussain, because by the fourth
+section's rule (addendum 1000) a new outcome kind is a phase re-ruling and is
+his. The four-step note is `research/R-CL1155-presence-vocabulary.md`. It
+reaches the live map only when a release carrying it is adopted. If the
+ruling differs, this section is struck and the ruled one appended.
+
+**Why now.** F198 (CL-37/38) began writing `no completed round trip in the
+development span: ...` on 2026-12-08 16:53Z, and F08 (CL-22/76) began writing
+`screen refused before the look: ...` at 22:25Z. The vocabulary names neither,
+so the recut has refused on every fabric cycle since. The map has been frozen
+since 2026-12-08 16:45 (82 such rows on 61 records, measured 2026-12-10).
+
+- **Excluded** (no presence question asked), added:
+  `no completed round trip in the development span*`, `hunt-config:*`,
+  `screen refused*` (with or without "before the look"), and
+  `frozen: judge skipped*`. The first four are written before the screen
+  looks. The last is written after the screen said yes; the cell is judged
+  once the freeze clears, and counted then.
+- **Also covered:** `cost abstain (R6 NOT SURE)`, added to the exclusions on
+  2026-11-18 (addendum 1302, CL-839) with no phase re-ruling. This section
+  puts it under the same ruling.
+- **Attempt, Hit, Miss, the other Excluded kinds, Aggregation, Snapshot**:
+  unchanged. **A kind this file still does not name is still refused.**
+  From this section on, the build that adds such a kind fails its own test
+  (`tests/test_cl1155_presence_vocabulary.py`, the writer contract) instead
+  of the fabric's next pass.
+
+**Break test, measured before the recut was run.** Labels only, grade D,
+`research/measure_cl1155_options.py`. Under this rule the recut over the
+whole store gives 8,709 records against the frozen map's 8,705: 0 lost and 0
+lowered. Under attempt-and-hit or attempt-and-miss, 61 records move. The gate
+`scripts/mc_cl1155_presence_vocab.py` (pre-registered at 27a9e74b) finds the
+exclusion equal to truth on every record without a post-screen row.

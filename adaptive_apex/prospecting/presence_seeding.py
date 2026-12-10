@@ -52,6 +52,30 @@ _HIT_PREFIXES = ("judged:", "pilot:")
 _EXCLUDED_PREFIXES = ("toll gate:", "infeasible window", "no data",
                       "gate:", "seeded:", "holdout discipline:",
                       "cost abstain (R6 NOT SURE)")
+#: F10 / CL-1155 (2026-12-10, session A13; PROVISIONAL R-CL1155-1, the FIFTH
+#: dated section of the pre-registration, research/R-CL1155-presence-
+#: vocabulary.md): every CELL outcome the creation loop's one writer
+#: (`mark()` in scripts/loop_background.py) can write that the four sections
+#: before did not name. Each is written where the presence question was never
+#: asked, and EXCLUSION is the side that can never manufacture presence:
+#:   * F198's ex-ante refusal (CL-37/38, 84ef5d7c): no completed round trip in
+#:     the development span. Before F198 such a cell stopped at the toll gate
+#:     or the infeasible window (F198's own measurement), both excluded; this
+#:     is the third occurrence of CL-459 / CL-839 and stopped the presence
+#:     refresh from 2026-12-08 16:45 (measured, the research note section 1).
+#:   * "hunt-config:" (the trips-a-year cap, before the toll gate),
+#:     "screen refused" (the screen's own refusal, with or without "before the
+#:     look": no look was taken), "frozen: judge skipped" (the health freeze
+#:     board skipped the judge; the cell is judged once the freeze clears, and
+#:     counted then). Latent: written by the code, 0 such rows on the store.
+_EXCLUDED_UNASKED = ("no completed round trip in the development span",
+                     "hunt-config:", "screen refused",
+                     "frozen: judge skipped")
+#: The cell keys `mark()` is called with. A row whose key carries no "|" is an
+#: instrument-level mark (`refusal_key`'s "sym@iv@vendor") and is skipped
+#: below, so only `cell` rows must classify (`writer_outcome_prefixes`).
+CELL_KEY_NAMES = ("cell",)
+INSTRUMENT_KEY_NAMES = ("iv_key",)
 #: F183 / CL-718 (ruled d, ledger note 13089836): of the hits, the JUDGED
 #: PASSES the shadow challenge's comparator d counts. The same outcome rows,
 #: the same scan; attempts and hits are unchanged. A gate outcome, never a
@@ -61,6 +85,58 @@ _PASS_PREFIX = "judged: PASSED"
 
 class SeedingMisuse(Exception):
     pass
+
+
+def classify(outcome: str):
+    """"miss", "hit", "excluded", or None for a kind no dated section of the
+    pre-registration names. The recut refuses None; the contract test
+    (`tests/test_cl1155_presence_vocabulary.py`) refuses a writer whose cell
+    outcome classifies None, so a new kind fails the build that adds it
+    instead of the fabric's next pass (CL-1155: the third such outage)."""
+    if outcome in _MISS:
+        return "miss"
+    if outcome.startswith(_HIT_PREFIXES):
+        return "hit"
+    if outcome.startswith(_EXCLUDED_PREFIXES + _EXCLUDED_UNASKED):
+        return "excluded"
+    return None
+
+
+def _literal_prefix(node):
+    """The literal text an outcome expression starts with, or None when it
+    starts with a value only the run knows. Reads a str constant, an
+    f-string's leading constants, a slice of either (`f"..."[:300]`) and the
+    left side of a `+`."""
+    import ast
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.JoinedStr):
+        out = ""
+        for part in node.values:
+            if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                out += part.value
+            else:
+                break
+        return out or None
+    if isinstance(node, ast.Subscript):
+        return _literal_prefix(node.value)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        return _literal_prefix(node.left)
+    return None
+
+
+def writer_outcome_prefixes(source_text: str):
+    """Every `mark(key, outcome, ...)` call in the writer's source, as
+    (line, key expression, literal prefix or None). Static: no import of the
+    loop, no store read."""
+    import ast
+    out = []
+    for n in ast.walk(ast.parse(source_text)):
+        if (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+                and n.func.id == "mark" and len(n.args) >= 2):
+            out.append((n.lineno, ast.unparse(n.args[0]),
+                        _literal_prefix(n.args[1])))
+    return sorted(out)
 
 
 def recut_from_bg_progress(path, *, recut_on: str) -> Tuple[PresenceRecord, ...]:
@@ -83,11 +159,12 @@ def recut_from_bg_progress(path, *, recut_on: str) -> Tuple[PresenceRecord, ...]
         from adaptive_apex.research.cost_relook import is_relook_row
         if is_relook_row(row):
             continue  # F10 / CL-802 (pin 8): a relook re-asks the SAME window
-        if outcome in _MISS:
+        kind = classify(outcome)
+        if kind == "miss":
             hit = False
-        elif outcome.startswith(_HIT_PREFIXES):
+        elif kind == "hit":
             hit = True
-        elif outcome.startswith(_EXCLUDED_PREFIXES):
+        elif kind == "excluded":
             continue  # the presence question was never asked
         else:
             raise SeedingMisuse(

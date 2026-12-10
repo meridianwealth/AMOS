@@ -463,6 +463,66 @@ def shadow_eras(rows) -> Dict[str, object]:
             "since": since}
 
 
+#: The fabric's own progress store: one row a cycle, carrying either
+#: `presence_records` (the refresh wrote the map) or `presence_refresh_error`.
+FABRIC_PROGRESS = "data/prospecting/loop_progress.jsonl"
+
+
+def presence_refresh_receipt(run_on: str, root: str = ".") -> CheckReceipt:
+    """H32.fabric.presence_fresh (F10 / CL-1155, 2026-12-10): did the fabric's
+    LAST presence refresh write the map? `scripts/loop_fabric.py` catches the
+    refresh's exception and writes it on the cycle's row as
+    `presence_refresh_error`, which no monitor read (audit R16, W08.02: 874
+    of 2,425 rows carried it), so three outages ran for days to weeks with
+    the presence map frozen (CL-459, CL-839, CL-1155). RED when the newest
+    cycle that tried a refresh failed, naming how many cycles in a row and
+    since which day; GREEN when it wrote; SKIPPED when no cycle tried."""
+    import json as _json
+    import os as _os
+    path = _os.path.join(root, FABRIC_PROGRESS)
+    tried = []
+    if _os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            for line in _jsonl_rows.lines(fh):
+                try:
+                    row = _json.loads(line)
+                except _json.JSONDecodeError:
+                    continue
+                if not isinstance(row, dict):
+                    continue
+                if "presence_refresh_error" in row:
+                    tried.append((False, row))
+                elif "presence_records" in row:
+                    tried.append((True, row))
+
+    def rc(outcome, detail, note):
+        return CheckReceipt(
+            run_on=run_on, checker="DOUBLE_LOOP", component_no=8,
+            component_label="Attention index",
+            question_id="H32.fabric.presence_fresh", outcome=outcome,
+            seed=None, inputs_note=note, detail=detail)
+
+    if not tried:
+        return rc("SKIPPED", "UNMEASURED — waiting on: a fabric cycle that "
+                  "tried a presence refresh", FABRIC_PROGRESS)
+    run = 0
+    for ok, _ in reversed(tried):
+        if ok:
+            break
+        run += 1
+    if run == 0:
+        return rc("GREEN", f"the last presence refresh wrote the map "
+                  f"(cycle of {tried[-1][1].get('cycle_on')})",
+                  f"{FABRIC_PROGRESS} cycles={len(tried)}")
+    first = tried[-run][1]
+    return rc("RED", f"the presence refresh FAILED on the last {run} "
+              f"cycle(s), since the cycle of {first.get('cycle_on')}: the "
+              "presence map is frozen and the fabric's odds and targeting "
+              "stop learning from creation's outcomes; newest error: "
+              f"{tried[-1][1].get('presence_refresh_error')}"[:600],
+              f"{FABRIC_PROGRESS} cycles={len(tried)}")
+
+
 def analyze_fabric_learning(run_on: str, root: str = ".",
                             ) -> Tuple[List[CheckReceipt], Dict[str, object]]:
     """H32 for the fabric's learners (attention index & router credits;
@@ -491,6 +551,7 @@ def analyze_fabric_learning(run_on: str, root: str = ".",
 
     receipts: List[CheckReceipt] = []
     stats: Dict[str, object] = {}
+    receipts.append(presence_refresh_receipt(run_on, root))
     path = _os.path.join(root, "data/prospecting/fabric_ledger.jsonl")
     if not _os.path.exists(path):
         return receipts, stats
