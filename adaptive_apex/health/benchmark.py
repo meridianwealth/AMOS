@@ -3490,6 +3490,16 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1293": "K05",
     # six testing components built and tested, reached by no standing loop
     "CL-1294": "K03",
+    # no behaviour-versus-mechanism check designed
+    "CL-1295": "K00:design",
+    # four binding rulings with no test proved to fail when their code is
+    # gutted
+    "CL-1296": "K01",
+    # the detector's disk fingerprint and the release-run loops' fingerprints
+    # come from different roots
+    "CL-1297": "K05",
+    # the promotion detector would read RED every night and is never raised
+    "CL-1298": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

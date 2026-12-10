@@ -519,7 +519,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546", "644", "659", "661", "698", "699", "700", "830", "848", "849", "1010", "1037", "1040", "1050"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546", "644", "659", "661", "698", "699", "700", "830", "848", "849", "1010", "1037", "1040", "1050", "1297"),
         founded_on=("85", "86", "102", "112"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
@@ -1063,7 +1063,7 @@ CLUSTERS = (
     Cluster(
         key="F67-LIBRARY-RULE-FIDELITY",
         mechanism="a library rule whose coded behaviour is not the strategy its name and hypothesis state, or whose grid crosses a parameter the rule never reads",
-        rows=("206", "297", "1131", "1132", "1133"),
+        rows=("206", "297", "1131", "1132", "1133", "1295"),
         founded_on=("206",),
         files=("scripts/run_specifications.py", "scripts/loop_background.py"),
         tier=3,
@@ -1545,7 +1545,7 @@ CLUSTERS = (
     Cluster(
         key="F119-S28-RELEASE-FLOW",
         mechanism="ARCH-06 section 28 v1.7 integration and release flow: the live-ready line and its promotion gate, the session-to-tree binding and the route refusals naming 28.F, the one worktree tool, and the nightly readers that detect what one account cannot prevent",
-        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649", "737", "767", "836", "883", "953", "960", "1027", "1031"),
+        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649", "737", "767", "836", "883", "953", "960", "1027", "1031", "1298"),
         founded_on=("426", "427", "428", "429"),
         files=("adaptive_apex/governance/promotion.py", "tools/promote.py", "tools/release.py", "adaptive_apex/governance/session_binding.py", "tools/assignments.py", "tools/safe_commit.py", "tools/fold_claim.py", "adaptive_apex/governance/live_root.py", "adaptive_apex/governance/worktrees.py", "tools/worktree.py", "adaptive_apex/health/release_promotion.py"),
         tier=1,
@@ -2571,7 +2571,7 @@ CLUSTERS = (
     Cluster(
         key="F256-RULED-BEHAVIOUR-RESIDUE",
         mechanism="the residue of CL-920's build: binding rulings that a recorded plant leaves with no assertion proof (UNREACHED or CRASHED), each a candidate for a reader, and a ruled-behaviour driver nothing re-runs, so a recorded proof can only go stale",
-        rows=("943", "944", "959"),
+        rows=("943", "944", "959", "1296"),
         founded_on=("943",),
         files=("adaptive_apex/governance/declared_plants.py", "scripts/run_ruled_behaviour.py"),
         tier=3,
