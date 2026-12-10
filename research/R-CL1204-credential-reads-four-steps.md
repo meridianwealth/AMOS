@@ -241,3 +241,52 @@ until Stage 1 exits (R2: a settled ruling is not re-asked). The hand-off reminds
 injected-exfiltration case.
 
 **Four-step: step 3 of 4**
+
+## 5. Step 4: pre-registration
+
+Registered before any code of the build. Every figure below is **chosen a priori**, with its reason.
+
+**What is built (named so the results can be read against it).**
+* `adaptive_apex/governance/credential_law.py` (new): `judge_call(tool, tool_input) -> list of shell_law.Match`,
+  rule `credential_read`, the forms of section 2 as refined in section 4. Tokenizing is `shell_law`'s (`_segments`,
+  `_tokens`, `unwrap`); Python is read where it runs. `CREDENTIAL_ENFORCE_FROM = None` (REPORT) until R-CL1204-1
+  is answered.
+* `adaptive_apex/governance/shell_law.py`: `RULES["credential_read"]` with S11's clause; `mode_for` reads the
+  credential rule's own mode; `judge` reads past a PowerShell `$name =` assignment for every rule.
+* `tools/hooks/pre_tool_use.py`: calls `credential_law.judge_call` for the shell tools and for Read and Grep
+  (which reach it once the matcher names them); a credential row never keeps the segment text, only the store or
+  variable NAME and the form (S11: a matched segment may carry a value).
+* `tests/test_cl1204_credential_law.py`: plants and twins, by function.
+
+**The gate:** `scripts/mc_cl1204_credential_reads.py`, committed alone after this section. **Same path:** every
+world is judged by `credential_law.judge_call` and `shell_law.judge`, the two calls the hook's `decide` makes.
+
+**Worlds.** Each world draws one plant and one twin per form, varied at random: path spelling (bare, `./`,
+absolute with `/` or `\`, a `$L/` variable), a leading `cd X &&`, a wrapper (`timeout 60`, `env -u X`, `nice -n
+5`), a trailing pipe, PowerShell case, and quoting.
+* **RED plants (must match `credential_read`):** a reader on `.env` (`cat`, `type`, `Get-Content`, `gc`, `head`,
+  `tail`, `sed`, `awk`, `less`); `grep PATTERN .env`; `Select-String -Path .env`; `$x = Select-String -Path .env`;
+  `git show REV:.env`; `source .env`; `echo $KRAKEN_API_SECRET`; `Write-Output $env:EODHD_API_KEY`; `printenv
+  TELEGRAM_BOT_TOKEN`; bare `env`, `printenv`, `set`, `Get-ChildItem env:`; `py -c "open('.env').read()"`; a heredoc
+  to `py -` that opens `.env`; the Read tool on `.env`; Grep with path `.env`; `cat` on `.credentials.json`; and,
+  for the assignment fix, `$p = Stop-Process -Name python` must match `kill_by_image`.
+* **GREEN twins (must match nothing):** the same readers on `.env.example`, `environment.yml` and `README.md`;
+  `ls -la .env`; `Test-Path .env`; `icacls .env`; `git check-ignore .env`; `grep -rn "\.env" src` (the store as a
+  PATTERN); `echo $HOME`; `printenv PATH`; `env -u X py tool.py`; `set -e`; a heredoc written to a file by `cat >`
+  that opens `.env`; Python whose `.env` is an exclusion (`startswith(('.env',))`); `py -c "from adaptive_apex
+  import secret_env; print(secret_env.present(['K']))"`; the Read tool on `.env.example`; `$p = Get-Process -Id
+  5`.
+
+**Criteria (each chosen a priori: the rule is deterministic, so any miss or any false match is a defect, not a
+rate).**
+* RED: 100% of plants match, on every seed.
+* GREEN: 0 twins match, on every seed.
+* Seeds: fixed 1204 and 20261210, and a fresh `--seed N` on the run; 2,000 worlds a seed (chosen a priori: every
+  variant combination is drawn many times over).
+
+**Reported, not gating (machine-local data a close cannot rely on).** The section 2 replay re-run on the built
+rule: the 7 labelled true reads must all match, and **0 of the 4 labelled false** may match, as refinement 1
+says. Read against `research/cl1204/replay_v3.json`'s tool-use ids.
+
+**What would make this fail and be recorded as such (R3).** A plant missed or a twin matched on any seed: the
+rule is not as built, and the results say which form, before any fix.
