@@ -1,6 +1,6 @@
 # R-VERIFY-DESIGN-2026-12-10 — verifying every build without the builder checking its own code
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session live-review, 2026-12-10, at repo 075fd234. Asked by Hussain (verbatim, abridged): "how can we do it so that
 after every build it gets tested, so that no gaps are left ... not the builder who's coded is checking his own code.
@@ -51,3 +51,41 @@ separate process on the builder's tests; the blind read at close is a separate s
 and its disagreement is dropped (CL-1215); the reviewer role `reviewer_at_submit` is defined and unqualified; the
 adversarial judge is unreached; break tests are prescribed and performed by the builder (25 of 25). **No step in the
 build route is independent in 775's sense.**
+
+## 2. Step 2 — research at each break (full text; graded A peer-reviewed / B practitioner, seller named / C / E)
+
+Read 2026-12-10 by a research leg; PDFs read through a text extractor, so quotes are verbatim fragments with section
+numbers where pages were not recoverable. Sources read only as abstracts are listed NOT USED at the end.
+
+| Break | Source (depth, grade) | What the full text says |
+|---|---|---|
+| same-model reviewers share blind spots (O1, O3, O4) | Knight & Leveson 1986, IEEE TSE 12(1) (PRIMARY, A) | 27 versions from one specification, 1M tests: coincident failures "substantially more than expected" (z = 100.55) |
+| same, for coding agents | N-Version Programming with Coding Agents, arXiv 2606.20158 (PRIMARY, E: preprint replicating Knight & Leveson) | 48 agent-written versions: coincident failures 429 against an expected 115.36 (z = 29.20); "Crossing an agent boundary therefore does not eliminate highly correlated failure profiles" (IV-C); yet 3-version voting cut mean failures 387.44 to 130.99 (IV-E); the shared root cause was a misreading of the specification |
+| same, across models | Kim et al., arXiv 2506.07962 (PRIMARY, E) | "models agree 60% of the time when both models err" against about 33% by chance; same provider and architecture raise it |
+| a reviewer favours its own model's work | Panickssery et al., NeurIPS 2024 (PRIMARY, A) | GPT-4 recognised its own output 73.5% of the time; "Self-preference strength is linearly correlated with self-recognition" |
+| self-checking without an oracle (O1-O4 as readings) | Huang et al., ICLR 2024 (PRIMARY, A) | intrinsic self-correction LOWERED accuracy (GPT-4 GSM8K 95.5 to 89.0); "the improvements vanish when oracle labels are not available"; debate no better than self-consistency |
+| locating the error is the weak step (O2) | Tyen et al., arXiv 2311.08516 (PRIMARY, E) | best mistake-location accuracy 52.87 (GPT-4); given the location, correction gains +18 to +44 points |
+| review finds few defects (O3) | Bacchelli & Bird, ICSE 2013 (PRIMARY, A); Czerwonka et al., ICSE 2015 (PRIMARY, A-weak) | defect comments 14% of 570; "Only about 15% of comments provided by reviewers indicate a possible defect"; usefulness falls with review size; median sign-off about 24 hours |
+| perspective-based reading for teams (O3 variant) | UMD report T136, PBR replications (PRIMARY, unreviewed) | the original team gain did not replicate (p = 0.33 and 0.14) |
+| verifier agents skim (O1, O3) | Cemri et al., arXiv 2503.13657 (PRIMARY, E) | 1,642 traces: "many existing verifiers perform only superficial checks, despite being prompted to perform thorough verification" |
+| coverage, statement vs branch (O2, A6) | Inozemtseva & Holmes, ICSE 2014 (PRIMARY, A) | with suite size controlled, "low to moderate correlation" between coverage and effectiveness; statement, decision and MC/DC correlate at tau 0.91-0.92; coverage "should not be used as a quality target" |
+| changed-line coverage in practice (A6) | Ivankovic et al., FSE 2019 (PRIMARY, A) | Google shows delta coverage of "only the lines that were modified or added" in review and enforces no threshold |
+| mutants vs real faults (A2) | Just et al., FSE 2014 (PRIMARY, A) | "73% of real faults are coupled to the mutants"; mutation score predicts real-fault detection better than coverage |
+| mutation on changed lines at scale (A2) | Petrovic et al., ICSE 2021 (PRIMARY, A) | 14.7M mutants over 662,584 changes, mutants only on changed covered lines; fault-coupled mutants in the bug-introducing change for 1,043 of 1,502 high-priority bugs (70%). Our stores grade this source both E (R-CL616-4:127) and A (R-CL616-6:390); this note uses A on the full text |
+| tests by an author blind to the code (A1) | AgentCoder, arXiv 2312.13010 (PRIMARY, E) | the test designer works "without seeing the whole code snippet"; test accuracy 51.8 to 89.9 (MBPP) and pass@1 79.4 to 89.9 against one agent |
+| separate certification team (A1, O4) | Linger 1993, Cleanroom (PRIMARY, B: the method's promoter, IBM/SEI) | certification by a separate team with "no private debugging permitted"; 3.3 errors/KLOC against a stated 30-50; no control group |
+| executable feedback in agent teams | MetaGPT, ICLR 2024 (PRIMARY, A); ChatDev (PRIMARY, A) | executable feedback +4.2/+5.4 pass@1; adding testing raised executability 0.81 to 0.88 |
+| seeded bugs measure critics (A5) | CriticGPT, arXiv 2407.00215 (PRIMARY, B: OpenAI sells models) | LLM critics "catch substantially more inserted bugs than human contractors"; nitpick rate "still quite high" |
+| a deployment needs a second check (O4) | SEC Knight order, Rel. 34-70694 (PRIMARY, A: binding order) | "a written procedure requiring a simple double-check of the deployment ... could have ... averted the events" (p12) |
+
+**What the research adds to step 1's breaks.** (i) Every same-model reading (O1-O4, A5's verifier) shares a measured
+share of the author's blind spots; the literature puts the agreement on shared errors near 60% against 33% by chance.
+(ii) What catches the author's misses without an independent mind is an EXECUTABLE oracle the author did not write:
+blind tests (A1), mutation on the changed lines (A2), execution (A3's reach is one). (iii) The residue no same-model
+check reaches is a shared misreading of the specification; a different model reduces it by about two-thirds in voting
+(2606.20158) and a ruled or analytical oracle reaches it. (iv) O2 as written has no measured yield and rests on the
+step LLMs do worst; its mechanical form is A6, information rather than a gate.
+
+NOT USED (abstract or snippet only): Basili et al. 1996; Eick et al. 1992; Briand, El Emam et al. 2000 (snippet:
+capture-recapture "underestimation may be substantial" with few inspectors); El Emam & Laitenberger 2001; Fagan 1976;
+Porter, Votta & Basili; Gopinath et al. 2014; Eckhardt & Lee; NASA IV&V; ATDD; Mills error seeding.
