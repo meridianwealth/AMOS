@@ -235,3 +235,26 @@ all say a station's companion must run the station, and that a daily figure cann
 intraday rule. They disagree in one place. The dissents (QuantRocket, B; arXiv:2504.10914, E) are
 right that the bias exists at every bar, and that a combination need not beat a point. Neither
 supplies the same rule's figure, so I-a′ records the absence and gives no figure.
+
+## 6. Pre-registration 2 — section 5 replicated through a wrapper that records feasibility before scoring (fixed before the wrapper is written)
+
+**Why.** `tools/ask_readiness.py` read section 5 NOT READY on F2: section 4 declares deciding inputs
+and the gate's record carries no o4e block read before scoring (`prereg_feasibility.require_inputs`,
+R-CL951-1 o4e, addendum 1542). A record cannot gain that block afterwards, so the cure is this
+replication.
+
+**The gate under test** is `scripts/mc_r_cl1366_1_companion_scope.py`, UNCHANGED and pinned at git
+blob 492e5d64f5e004a1c8dda37c8a335b6d4276dfea. **The wrapper** is `scripts/mc_r_cl1366_1_rep.py`,
+committed alone after this section. Before the gate scores anything, the wrapper counts each deciding
+input from its decision times, with no figure read: families = trend families whose convention grid
+resolves to at least one member; intraday cases = the gate's INTRADAY tuple. It hands those counts to
+`prereg_feasibility.require_inputs` with the floor of 1. Then it runs the pinned gate's `main` once and
+writes the record with the block to `artifacts/mc_r_cl1366_1/rep_run1.json`. A broken pin exits 1 and
+writes nothing.
+
+**Criteria.** C1 to C4 exactly as section 4, unchanged, read from the pinned gate's own verdict.
+**Prediction:** every criterion PASSES again. If the cache's pass record has not moved since section 5
+(`refreshes.csv` 5b38e965eafe4083), every figure reproduces section 5 to 1e-9. If a nightly pass has
+moved it, the figures may move, and the criteria are read on the new figures as they stand.
+
+**Deciding inputs:** families, intraday_cases
