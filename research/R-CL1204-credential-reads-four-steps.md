@@ -290,3 +290,69 @@ says. Read against `research/cl1204/replay_v3.json`'s tool-use ids.
 
 **What would make this fail and be recorded as such (R3).** A plant missed or a twin matched on any seed: the
 rule is not as built, and the results say which form, before any fix.
+
+## 6. Step 4: results (registered at 25ef8208; gate f2dc1730)
+
+**The built bytes the runs read** (sha256, first 16; the build commit carries these exact files):
+`adaptive_apex/governance/credential_law.py` 807e21a104d53a22, `adaptive_apex/governance/shell_law.py`
+214346f3960eb813, `tools/hooks/pre_tool_use.py` 5b31525cc4e723d0, `tests/test_cl1204_credential_law.py`
+4ce8bede4b8a34b9. The gate `scripts/mc_cl1204_credential_reads.py` is d3beba28226b5fee, unchanged since f2dc1730.
+
+**The gate: GREEN on every seed** (`research/cl1204/gate_fixed.out`, `research/cl1204/gate_fresh.out`).
+
+| Seed | Plants | Missed | Twins | Matched |
+|---|---|---|---|---|
+| 1204 (fixed) | 40,000 | 0 | 32,000 | 0 |
+| 20261210 (fixed) | 40,000 | 0 | 32,000 | 0 |
+| 73917 (fresh) | 40,000 | 0 | 32,000 | 0 |
+
+On HEAD before the build (f2dc1730) the same gate was RED: 60 of 60 plants missed, `credential_law` ABSENT, and
+`$p = Stop-Process -Name python` matched no rule. Tests: `tests/test_cl1204_credential_law.py`, 76 collected, 76
+passed; on the tree before the build the file cannot import `credential_law`, so every plant is RED.
+
+**The reported leg: the built rule on the real transcripts** (`research/cl1204/replay_built.py`, output
+`research/cl1204/replay_built.out`; 92,773 Bash, PowerShell, Read and Grep calls at the run, the transcripts
+having grown during the session).
+
+| Registered | Result |
+|---|---|
+| all 7 labelled true reads match | **6 of 7: FAILS as registered.** The miss is the 2026-11-06 vendor call: a heredoc written to a file and run through a shell VARIABLE (`$PY "$S/x.py"`), so no `py` or `python` word runs it. A stated limit of reading text, recorded, not cured. |
+| 0 of the 4 labelled false match | **1 of 4: FAILS as registered.** The match is this note's own 2026-12-10 value scan. Step 1 labelled it false as "written to a file"; the same call then RAN it, and it does read `.env` (through `secret_env`, printing names only). By the rule's definition it is a true read: the label was wrong, and the criterion is left as registered (R3). |
+
+Both failures are named rather than cured by moving the criterion. Refinements made AFTER the first replay, before
+this result and each with a test: a heredoc written and then run with Python in the same call is judged (it
+recovered the 2026-11-20 leak check); `env | grep PATTERN` without a credential word, `env | cut -d= -f1` and
+`env | wc -l` are not dumps (17 such calls on the replay, all GIT_, AMOS or SANDBOX names); a `set` or `env` cut
+from Python text at a `(` is not a dump (the 2026-12-09 false `set` was `sorted(set(...))`).
+
+Matches beyond step 1's labels, on the final run: 2. One is a bare `env` in an A3 call on 2026-12-10 (a real
+dump). The other is this session's own patch script, whose Python text quoted test code containing
+`open(".env")`: code as data, a false match of a class seen once in 35 days.
+
+**Two findings the results leg surfaced, each logged through the door as its own row:**
+1. **A credential VALUE did reach two transcripts.** Step 1 scanned the `.env` values only. A scan of the session
+   environment's values (names-only output) found the `ALPHAVANTAGE_API_KEY` value (`ALPHA_VANTAGE_API_KEY` holds the
+   same value) in 2 transcript lines: wt-A1 on 2026-12-04T14:47Z and wt-A3 on 2026-12-10T13:59Z. Both are
+   `tool_result`s of failing pytest runs whose traceback printed a `subprocess` call's `env=` dict (`kwargs = {...
+   'env': {...}}`), a full copy of the session environment. No command-text rule can see this route. The key has
+   gone to the model provider twice; rotating it is Hussain's act.
+2. **The PowerShell assignment blind spot**, found in step 1 and fixed in this build for every rule.
+
+**Correction to step 1, dated 2026-12-10 (this session).** Step 1's "116,868 Bash, 1,269 PowerShell, 3,637 Grep and
+Read calls" and "121,774 tool calls" are WRONG: they were written from the first, crude pass, not read from the
+de-duplicated replay. `research/cl1204/replay_v3.json` records 80,834 Bash, 6,276 Read, 3,653 Grep and 1,269
+PowerShell calls: 92,032 in all. No count of reads in step 1 changes, since those were read from the hits.
+
+**Simulation leg:** scripts/mc_cl1204_credential_reads.py
+
+**Agreement:** the three legs agree that the rule catches the forms a model writes when it reads a credential on
+purpose or by mistake (gate: every planted spelling; replay: 6 of 7 real reads; sources S1 and S2: *"covers the
+invocation Claude usually produces"*). They DISAGREE on what S11 needed most. The only real value leak in 35 days
+came through a pytest traceback, a route none of the sources discussed and no command-text rule sees. And the
+sources (S1, S5, S8) agree that against a deliberate injection this is no boundary. So the rule enforces S11
+against the read a session writes, the traceback route needs its own fix, and the boundary stays with the parked
+isolation work.
+
+**Recommendation, unchanged by the results:** R-CL1204-1 (a), refuse from Hussain's word; R-CL1204-2, wire Read and
+Grep; R-CL1204-3, remove the unused IBKR login and the two broad allow rules. **Added by the results:** rotate the
+Alpha Vantage key (his act), and build the traceback fix under its own row.

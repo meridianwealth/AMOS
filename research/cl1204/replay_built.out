@@ -1,0 +1,28 @@
+{
+ "calls": 92773,
+ "matched": 9,
+ "labelled_true_caught": "6 of 7",
+ "labelled_false_matched": "1 of 4",
+ "true_missed_forms": [
+  null
+ ],
+ "false_matched": [
+  "py_store:.env"
+ ],
+ "new_matches": [
+  {
+   "at": "2026-12-10T14:00",
+   "project": "-wt-A3",
+   "tool": "Bash",
+   "match": "env_dump:environment",
+   "masked": "S=\"C:/Use***\"; for n in 279; do awk -v n=$n 'NR>=n-40 && NR<"
+  },
+  {
+   "at": "2026-12-10T19:33",
+   "project": "-wt-A5",
+   "tool": "Bash",
+   "match": "py_store:.env",
+   "masked": "py -3.14 - <<'EOF' from pathlib import Path from adaptive_apex.runtime import durable_replace as D p = Path(\"adap***.py\"); s = p"
+  }
+ ]
+}
