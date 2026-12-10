@@ -57,10 +57,12 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from adaptive_apex.compliance.shortlist import (
+    MIN_OVERLAP,
     ShortlistMisuse,
     cluster_count,
     effective_count,
     mean_pairwise_correlation,
+    pair_coverage,
     volatility_ratio,
 )
 
@@ -171,6 +173,11 @@ class UniverseAssessment:
     vol_ratio: Optional[float] = None
     unmeasurable_reason: Optional[str] = None
     events: tuple = field(default_factory=tuple)
+    #: F13 / CL-1144 (2026-12-10): the pairs rho-bar was measured on, of every
+    #: pair of the measurable members. None where fewer than two members have
+    #: a series. Breadth is reported only when the two are equal.
+    pairs_measured: Optional[int] = None
+    pairs_total: Optional[int] = None
     affected_instruments: tuple = field(default_factory=tuple)
 
     @property
@@ -202,14 +209,37 @@ def assess(*, members, returns: dict, exposure_fraction: Optional[float] = None,
 
     rho = eff = blocs = vol = None
     reason = None
+    pairs_measured = pairs_total = None
     measurable = {m: returns[m] for m in members if m in returns}
     if len(measurable) < 2:
         reason = (f"rho-bar needs two members with return series; "
                   f"{len(measurable)} of {len(members)} have one")
     else:
+        # **F13 / CL-1144 (2026-12-10): a PARTIAL pair set is not the set's
+        # rho-bar.** Until then one measurable pair of a thousand was averaged
+        # and multiplied into an effective count over EVERY member (paper book,
+        # 2026-12-10: 15 of 1,176 pairs, all among the 6 oldest of 49, read as
+        # breadth 4.00 of 49). The pairs left out are the young members', so
+        # the measured ones are a selected sample, not an estimate of the
+        # whole (research/R-CL1143-CL1144-exposure-and-coverage.md). Breadth
+        # is reported only when every pair is measured; otherwise it is None
+        # and the reason names the coverage and the members short of it.
         try:
-            rho = mean_pairwise_correlation(measurable)
-            eff = effective_count(len(measurable), rho)
+            cov = pair_coverage(measurable)
+            pairs_measured, pairs_total = cov.measured, cov.total
+            if cov.measured and not cov.complete:
+                shown = ", ".join(cov.incomplete_members[:8])
+                more = len(cov.incomplete_members) - 8
+                reason = (f"rho-bar measured on {cov.measured} of {cov.total} "
+                          f"pairs only (MIN_OVERLAP {MIN_OVERLAP} shared dated "
+                          f"returns); {len(cov.incomplete_members)} member(s) lack "
+                          f"a measured pair with every other: {shown}"
+                          + (f" and {more} more" if more > 0 else "")
+                          + ". A mean over a subset of pairs is not the set's "
+                          "rho-bar, and its effective count is not measured.")
+            else:
+                rho = mean_pairwise_correlation(measurable)
+                eff = effective_count(len(measurable), rho)
         except ShortlistMisuse as exc:
             rho = eff = None
             reason = str(exc)
@@ -283,6 +313,7 @@ def assess(*, members, returns: dict, exposure_fraction: Optional[float] = None,
         clusters=blocs, vol_ratio=vol,
         exposure_fraction=exposure_fraction,
         unmeasurable_reason=reason,
+        pairs_measured=pairs_measured, pairs_total=pairs_total,
         events=tuple(events),
         affected_instruments=tuple(sorted(set(affected))),
     )

@@ -18,7 +18,11 @@ WHAT ONE CYCLE DOES
    backlog, never a silent skip) then `intake.admit` (idempotent by id).
    Near-duplicates (same family+instrument already admitted) are ADMITTED
    but SURFACED in the progress log — slot allocation is T-R15..T-R18's
-   ruled ground, not this runner's to pre-empt.
+   ruled ground, not this runner's to pre-empt. *(Dated note 2026-12-10,
+   F13 / CL-1143: that key is the one `intake.verify` parks on, so it never
+   fired. A shared instrument, any family, is surfaced at intake instead;
+   a behavioural reading across instruments is not wired, its gate having
+   adopted no rule.)*
 2. **T0 parity** then **T1 paper** for the data day, via the existing
    runners unchanged (their own docstrings rule the order and promise
    idempotence; re-runs on a bar already recorded are harmless).
@@ -149,11 +153,6 @@ def _registry_ids() -> set:
     return {r["strategy_id"] for r in _jr.rows(REGISTRY)}
 
 
-def _registry_keys() -> set:
-    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
-    return {(r.get("family"), r.get("instrument")) for r in _jr.rows(REGISTRY)}
-
-
 def _settled_park_ids() -> set:
     from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
     return {r["strategy_id"] for r in _jr.rows(SETTLED_PARKS)}
@@ -175,7 +174,6 @@ def intake_sweep(on: str) -> dict:
     admitted, halted, duplicates, parked_new = [], [], [], []
     waiting: list = []
     known = _registry_ids()
-    keys = _registry_keys()
     settled = _settled_park_ids()
     from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
     if PASSES.exists():
@@ -236,15 +234,26 @@ def intake_sweep(on: str) -> dict:
             if not _ok:
                 waiting.append(f"{sid}: {_why}")
                 continue
-            key = (strategy.family, strategy.instrument)
-            if key in keys:
+            # F13 / CL-1143 (2026-12-10): the (family, instrument) key this
+            # read until then is the key `intake.verify` already PARKS on
+            # (addendum 141), so it never fired (2,502 empty rows). A shared
+            # INSTRUMENT is surfaced whatever the family. A copy on ANOTHER
+            # instrument needs a behavioural reading; two pre-registered rules
+            # for it were NOT ADOPTED by their gate (research/R-CL1143-CL1144-
+            # exposure-and-coverage.md sections 13 and 15), so none is wired.
+            from adaptive_apex.testing.exposure_overlap import instrument_overlaps
+            for _oid, _inst, _fam in instrument_overlaps(
+                    candidate_instruments=list(strategy.instruments) or [strategy.instrument],
+                    admitted_rows=list(_jr.rows(REGISTRY)) if REGISTRY.exists() else []):
+                if _oid == sid:
+                    continue
                 duplicates.append(
-                    f"{sid} duplicates admitted {key} — admitted anyway; "
-                    "slot allocation is T-R15..T-R18's call, surfaced here")
+                    f"{sid} ({strategy.family}) shares {_inst} with admitted "
+                    f"{_oid} ({_fam}) — admitted anyway; slot allocation is "
+                    "T-R15..T-R18's call, surfaced here")
             if admit(REGISTRY, strategy):
                 admitted.append(sid)
                 known.add(sid)
-                keys.add(key)
     # F153 / CL-520 (RULED, note under ledger addendum 1155): a T1 re-entrant
     # enters through its OWN admission record, verified against the ledgers,
     # never through the passes ledger; its verdict of record stays FAILED.

@@ -30,8 +30,20 @@ WHAT THIS DOES THAT THE ROW'S CHECK DOES NOT REQUIRE
   strategy on the same instrument whatever its family: a label match, stated
   as one.
 
-Nothing here decides: the result rides on the tester's progress row.
-Deterministic: no clock, no randomness.
+Nothing here decides. Deterministic: no clock, no randomness.
+
+**WHAT IS WIRED, AND WHAT IS NOT (dated 2026-12-10, the gate's verdict).**
+Only `instrument_overlaps` is wired (the tester's intake sweep). The
+behavioural readings are NOT wired: both pre-registered rules were NOT
+ADOPTED by their gates. Trial 1, the Pearson bound above
+(`same_exposure_pairs`, `scripts/mc_cl1143_same_exposure.py`, record
+`artifacts/gate/mc_cl1143_same_exposure_run1_bfbbbc3c.json`), surfaced
+true-rho 0.6 pairs 19-48% of the time under a 2-day common shock. Trial 2,
+the rank bound (`spearman`, `rank_lower`,
+`scripts/mc_cl1143_same_exposure_rank.py`), held its false rate at or under
+7.5% everywhere but caught a rho-0.95 copy under t3 tails at n 26-29 only
+79-82% of the time, below the pre-registered 95%. They stay here as the
+seam the next trial starts from, with their verdicts, not as a reading.
 
 R1 — BASES: `CLUSTER_LINKAGE` is `compliance/shortlist.py`'s (chosen a
 priori there: r^2 = 0.49, the second name repeats more than it adds).

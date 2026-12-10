@@ -211,6 +211,58 @@ def mean_pairwise_correlation(series: dict) -> float:
     return sum(vals) / len(vals)
 
 
+@dataclass(frozen=True)
+class PairCoverage:
+    """How many of a set's pairs `mean_pairwise_correlation` actually measured.
+
+    **THE GAP, NAMED BEFORE THE BUILD (R3; F13 / CL-1144, session A10,
+    2026-12-10).** rho-bar is the mean of whichever pairs clear MIN_OVERLAP,
+    and the figure said nothing of how many did. Measured on the paper book on
+    2026-12-10: 15 of 1,176 pairs, all among the 6 oldest of 49 strategies,
+    and `universe_state.assess` multiplied that mean into an effective breadth
+    over all 49 with no unmeasurable reason. The refusal above fires for ZERO
+    pairs only; one pair of a thousand read as the set's rho-bar.
+
+    What this does that no check requires: it names WHICH members lack a
+    measured pair with every other member, so a reader can see that a
+    partial figure is the oldest names' correlation and not the book's. The
+    pairs left out are not missing at random (they are the YOUNG members),
+    so a pairwise-available mean is a selected sample, not an estimate of
+    the set's mean (research/R-CL1143-CL1144-exposure-and-coverage.md).
+    """
+    measured: int
+    total: int
+    incomplete_members: tuple
+
+    @property
+    def complete(self) -> bool:
+        return self.measured == self.total
+
+
+def pair_coverage(series: dict) -> PairCoverage:
+    """The pairs `_aligned_pairs` measures, against every pair of the set."""
+    keys = sorted(series)
+    total = len(keys) * (len(keys) - 1) // 2
+    partners = {k: set() for k in keys}
+    measured = 0
+    for a, b, _rho in _aligned_pairs(series):
+        measured += 1
+        partners[a].add(b)
+        partners[b].add(a)
+    incomplete = tuple(k for k in keys if len(partners[k]) < len(keys) - 1)
+    return PairCoverage(measured=measured, total=total,
+                        incomplete_members=incomplete)
+
+
+def coverage_phrase(cov: PairCoverage) -> str:
+    """The words every reported rho-bar carries beside it (CL-1144)."""
+    if cov.complete:
+        return f"from {cov.measured} of {cov.total} pairs"
+    return (f"from {cov.measured} of {cov.total} pairs (PARTIAL: "
+            f"{len(cov.incomplete_members)} member(s) lack a measured pair "
+            "with every other)")
+
+
 #: How correlated two names must be before they are treated as ONE bloc.
 #:
 #: R1 — BASIS: **chosen a priori.** No section specifies a linkage threshold.
@@ -460,11 +512,16 @@ def evaluate(*, candidates: Sequence[str], prices: dict, returns: dict,
         measured = f"{len(shortlist)} instrument(s) — rho-bar undefined"
     else:
         try:
-            rho = mean_pairwise_correlation({s: returns[s] for s in shortlist})
+            _set = {s: returns[s] for s in shortlist}
+            rho = mean_pairwise_correlation(_set)
             eff = effective_count(len(shortlist), rho)
             met = eff >= MIN_EFFECTIVE_INSTRUMENTS
-            measured = (f"rho-bar {rho:.3f} → effective {eff:.2f} "
-                        f"from {len(shortlist)} nominal")
+            # F13 / CL-1144: the figure carries the pairs it rests on. The
+            # VERDICT is unchanged by that build: whether a partial coverage
+            # should fail this §46 requirement is a compliance decision,
+            # surfaced to the sitting, not taken here.
+            measured = (f"rho-bar {rho:.3f} {coverage_phrase(pair_coverage(_set))}"
+                        f" → effective {eff:.2f} from {len(shortlist)} nominal")
         except ShortlistMisuse as exc:
             met = False
             measured = f"NOT MEASURABLE across {len(shortlist)} nominal — {exc}"
