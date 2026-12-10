@@ -185,3 +185,59 @@ Plants:
 - E-A, the claim with no clamp: I2 or I3 must fail.
 
 Seeds: fixed 1183 and 20261210, plus one fresh seed. The materiality and the world counts are fixed in step 4.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4 — pre-registration of the R-CL1183-1 gate (committed alone, before the gate script and before any build)
+
+**The gate:** `scripts/mc_cl1183_book_es.py`, committed alone after this section. It runs through the REAL
+`budget_estimator.estimate_budget` (with the build's new inputs, `book_es_fraction` and `book_es_basis`) and
+the REAL `dynamic_envelope.es_budget_fraction`. It reads nothing in the estate.
+
+### Worlds (every constant chosen a priori)
+
+- 2,000 worlds per seed. In each world:
+  - a paper book of N daily returns, N uniform on 50..300 (spanning the resampler's floor of 100). Each
+    return is the mean of K strategies (K uniform 3..40), each Gaussian with mu uniform on [-0.0005, 0.002]
+    and sigma uniform on [0.003, 0.03]. The live paper book's mean is 0.000505 (step 1), inside this span.
+  - one candidate strategy with the same N steps (its own Gaussian draw).
+  - capital GBP 10,000, ceiling GBP 10,000, Kelly cap 0.213: the live framework's values (t2_status,
+    2026-12-10).
+  - the floor log-uniform on GBP 10 to 5,000 and the framework bound log-uniform on GBP 20 to 2,000, spanning
+    the live 363 to 714 floors and the 76 to 193 bounds.
+- The book's ES fraction is `es_budget_fraction(book)`, passed to `estimate_budget` with its basis.
+
+### Invariants (per world, per seed)
+
+- **I1:** where a range is recommended, hi <= 1.5 x the bounded point, hi <= the framework bound, and
+  lo >= the floor. Where floor > hi, no range is recommended and the basis says "NOT FUNDABLE AT FRAMEWORK
+  SIZE".
+- **I2:** where a range is recommended, point <= es_fraction x capital + 1e-6.
+- **I3:** where es_fraction == 0.0, no range is recommended; the basis says "UNMEASURED" or "non-positive",
+  and never "clamps at allocation".
+- **I4, the healthy twin:** every world with N >= 100, es_fraction > 0 and floor <= 0.5 x the bounded point
+  has a range. At least 50 such worlds per seed are needed, or the seed is VOID.
+
+### Plants (same worlds, same seeds)
+
+- `--plant floor` (F-A: the range collapses onto the floor, as HEAD does): I1 must fail.
+- `--plant claim` (E-A: the fraction is ignored and the basis keeps the clamp sentence): I2 or I3 must fail.
+
+### Seeds
+
+Fixed 1183 and 20261210, and one fresh seed drawn at run time and recorded.
+
+### Verdicts, fixed now
+
+**PASS:**
+- I1, I2 and I3 have zero violations on all three seeds;
+- I4 holds on every seed with at least 50 qualifying worlds;
+- both plants read RED on both fixed seeds.
+
+**FAIL:** any violation. **VOID:** a seed with fewer than 50 I4 worlds (that seed is re-drawn once, and the
+re-draw is recorded).
+
+### Materiality
+
+The invariants are exact properties of the rule: one violation is a defect, so there is no tolerance. I4's 50
+is chosen a priori, so that the healthy twin cannot pass on a handful of worlds.
