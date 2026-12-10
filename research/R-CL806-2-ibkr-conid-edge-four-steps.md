@@ -5,7 +5,7 @@ F207-TRADED-UNIVERSE-ONE-SOURCE, row CL-806. Session A12, worktree wt-A12,
 
 ~~**Four-step: step 1 of 4**~~ *(struck 2026-12-10: step 2 landed)*
 ~~**Four-step: step 2 of 4**~~ *(struck 2026-12-10: step 3 landed)*
-**Four-step: step 3 of 4**
+~~**Four-step: step 3 of 4**~~ *(struck 2026-12-10: step 4 results landed, section 5)*
 
 **Why this note exists.** R-CL806-2 is the second PROVISIONAL self-resolved at
 the F207 build (1b943972, addendum 1352). On 2026-11-20 Hussain sent back every
@@ -374,3 +374,58 @@ an identical payload. M3: RED sends every HAZARDOUS request that carries a
 conid (share 1.0), because the shipped path takes the caller's conid first.
 M4: equal sets, the 3 mapped symbols sent and the 33 unmapped refused by both.
 
+
+## 5. Step 4 — results, against the pre-registration 0c1cacf3
+
+**Simulation leg:** scripts/mc_r_cl806_2_conid_edge.py
+
+The gate (847eb23b, committed alone after 0c1cacf3) run ONCE, unchanged, on
+this tree on 2026-12-10, against the live tree's `t2_status.json`: map
+[CHFZAR, ISUS, SGLN], 33 unmapped T2 instruments. Fresh seed 3310095, drawn
+from `os.urandom` at the run. **GATE GREEN: M1 to M4 held on every seed.**
+
+| Seed | M1 GREEN sends of HAZARDOUS | M2 SAFE requests / failures | M3 RED share of HAZARDOUS with a conid (n) |
+|---|---|---|---|
+| 806 | 0 | 464 / 0 | 1.0 (1,308) |
+| 20261210 | 0 | 446 / 0 | 1.0 (1,329) |
+| 3310095 (fresh) | 0 | 441 / 0 | 1.0 (1,350) |
+
+**M4, the replay:** 36 production-shape requests (no conid); RED and GREEN
+both send exactly CHFZAR, ISUS and SGLN, with equal payloads, and both refuse
+the 33 unmapped. **C′ changes no send the estate's callers make today.**
+
+**The prediction** (section 4) held in every figure.
+
+**Disclosed:**
+* **The replay count.** Section 4 said "37 at step 1"; the gate replayed 36.
+  37 was an arithmetic slip: the 3 mapped symbols plus the 34 non-crypto T2
+  instruments counts ISUS twice. The pre-registered rule ("one request per
+  symbol in MAPPED ∪ UNMAPPED") is what ran; no criterion depends on the count.
+* **M3 at 1.0 is structural**, not sampled: the shipped line takes the caller's
+  conid first, so every HAZARDOUS request carrying one is sent. The draw
+  measures that the gate sees it, not a rate.
+* **The worlds are grade E** (drawn requests). What the estate will actually
+  send after CL-1117 is M4's replay plus whatever its fix adds.
+
+### The recommendation after the results
+
+**C′ (the map is the IBKR edge), PROVISIONAL, NOT BUILT; K stays in force as
+built until Hussain rules.** The act a "yes" owns is listed in section 3
+(submit_order rules 1 to 3; the EDGE_UNBOUNDED entry leaves `KNOWN`; 6 test
+calls amended by function identity; CL-1117's fix told the map is the edge),
+and it should land before or with CL-1117's fix.
+
+**Agreement:** the three legs agree that K should not be the resting state and
+that the bound belongs in the send path as a list of permitted instruments:
+the stores (step 1: no caller passes a conid and nothing can send today, but
+CL-1117 is ruled to end the second fact, and 33 of 34 T2 instruments are
+unmapped; CL-352 shows a wrong conid on our own record); the sources (step 2:
+15c3-5, its FAQ, RTS 6 15(5) and the FCA review all place a per-instrument
+block at order entry, and none treats caller behaviour as a control); and the
+gate (C′ sends no hazardous request, every safe one unchanged, and changes no
+send made today). **They disagree on one point, carried:** the CFTC rule and
+FAQ Q5 accept a control held by another layer, which would let IBKR's own
+account permissions stand in; the estate does not hold "direct and exclusive
+control" of those, and they do not know what G1 declared, so the reading here
+does not lean on them. The binding sources do not reach this estate's crypto
+spot or private-account scope; they are the established form, not a duty.
