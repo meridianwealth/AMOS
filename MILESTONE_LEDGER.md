@@ -121833,9 +121833,16 @@ RULINGS: none taken. Two questions surfaced to Hussain through amos-assistant, n
 
 FILES. `adaptive_apex/compliance/shortlist.py`, `adaptive_apex/runtime/universe_state.py`, `adaptive_apex/testing/exposure_overlap.py`, `scripts/loop_tester.py`, `tests/test_cl1143_cl1144_exposure_and_coverage.py`, `scripts/mc_cl1143_same_exposure.py`, `scripts/mc_cl1143_same_exposure_rank.py`, `artifacts/gate/mc_cl1143_same_exposure_run1_bfbbbc3c.json`, `artifacts/gate/mc_cl1143_same_exposure_rank_run1_02f9ee9e.json`, `research/R-CL1143-CL1144-exposure-and-coverage.md`, `research/R-CL1143-CL1144-gate/`; `MILESTONE_LEDGER.md` (this addendum).
 
-LEFTOVERS: CL-1143's behavioural reading across instruments (a hold and its proxy, ISUS / ASML at r_s 0.91) is not wired; two trials NOT ADOPTED — `CL-1143`
-LEFTOVERS: whether partial pair coverage should fail §46 in `shortlist.evaluate` — `RULING CL-1144`
+~~LEFTOVERS: CL-1143's behavioural reading across instruments (a hold and its proxy, ISUS / ASML at r_s 0.91) is not wired; two trials NOT ADOPTED — `CL-1143`~~
+~~LEFTOVERS: whether partial pair coverage should fail §46 in `shortlist.evaluate` — `RULING CL-1144`~~
 LEFTOVERS: `cross_asset_validation`, `deflated_sharpe` (no production caller) and `phase1_measurements` still average a partial pair set without its coverage — `LIMIT — other rho-bar callers carry no coverage`
+
+*Dated note under addendum 1672, 2026-12-10 (session A10, F13): the two LEFTOVERS struck above named rows that ask no ruling, which `tools/handoff_check.py` check L refuses (FIX_DRILL 2026-10-13 rule 2). Each question now has its own row, logged through the door (vault 559524fb, door lines 90ddaaa6), both in F13 and owned by A10: CL-1398, the cross-instrument same-exposure reading CL-1143's build could not wire; CL-1399, the §46 verdict in `shortlist.evaluate` on a partial pair set. CL-1143 is FIXED for every case it names (same instrument, any family or spelling) and CL-1144 is FIXED; their open halves are those two rows.*
+
+RULINGS: none taken; CL-1398 and CL-1399 ask Hussain, through amos-assistant.
+
+LEFTOVERS: the cross-instrument same-exposure reading is not wired; two trials NOT ADOPTED and the check's feasibility at n 26 asks a ruling — `RULING CL-1398`
+LEFTOVERS: whether a partial pair coverage should fail §46 in `shortlist.evaluate` — `RULING CL-1399`
 
 ## Addendum 1673 — F176 / CL-1184 BUILT PROVISIONAL at 47cefec8: the passes judged before the weekly BHY are closed retroactively under it (no door_p recorded enters at p = 1, so they are REFUSED as creation evidence), the refusal is carried to T2 as a hold at T1, and the paper book is kept (R-CL1184-1, four steps READY, gate GREEN); CL-1270 WITHDRAWN; F200's ten owed appends moved (session A3, worktree wt-A3, 2026-12-10)
 
