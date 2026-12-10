@@ -4,7 +4,7 @@ F176-MULTI-INSTRUMENT-LANE / CL-1184, session A3, worktree wt-A3, 2026-12-10. Ha
 (batch B-2026-12-10, Hussain "yes", 2026-12-10). Ruling ask R-CL1184-1, four steps, then a PROVISIONAL build
 with its break-test (addendum 718; the claim route 0766b79b).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -164,3 +164,58 @@ Two readings of "fresh":
 No option is unbroken. The one robust fact: **on every reading (A, A', A' at its most favourable variant) none
 of the 12 non-void passes survives**, and for 9 of them that holds whatever the unknown failure p's were. A
 fresh cohort exists only in the forward record, and it has no power yet.
+
+## 8. Step 2 — graded sources, full text, at each break
+
+A research leg for session A3 read these on 2026-12-10. PDF text could not be extracted in that run (PNAS, Wiley
+and SSRN returned 403; PMC asked for a captcha), so only the two replicability papers were read in full, through
+arXiv HTML, each to its first 100,000 characters (174,862 and 121,931 in all). Everything else is NOT USED.
+
+| Grade | Source | URL | Depth | Bears on |
+|---|---|---|---|---|
+| A | Bogomolov and Heller (2013), *JASA* 108(504), "Discovering findings that replicate from a primary study of high dimension to a follow-up study" | https://arxiv.org/html/1207.0187v3 | full text, first 100k of 174,862 characters | B-forward (validity of a follow-up test after selection); A (per-study control) |
+| A | Heller, Bogomolov and Benjamini (2014), *PNAS* 111(46):16262, "Deciding whether follow-up studies have replicated findings in a preliminary large-scale omics study" | https://arxiv.org/html/1310.0606 | full text, first 100k of 121,931 characters | B-forward: argues the other way (a follow-up discovery is not a replication) |
+| C | Benhamou, arXiv:1808.04233v3, section 3.3 eq. (18), restating Lo (2002); a preprint with no venue | https://arxiv.org/html/1808.04233v3 | primary, the formula only | B2: power of a short forward record |
+
+Read at abstract or secondary depth only, NOT USED: Harvey, Liu and Zhu (2016), *RFS* 29(1):5-68,
+https://ideas.repec.org/a/oup/rfinst/v29y2016i1p5-68..html (abstract); McLean and Pontiff (2016), *JF* 71(1):5-32,
+https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary
+(a secondary digest); Inoue and Kilian, *Econometric Reviews* 23(4),
+https://ideas.repec.org/a/taf/emetrv/v23y2005i4p371-402.html (abstract). Not read at all: Benjamini and Yekutieli
+(2005) FCR (a scan with no text layer), Harvey and Liu (2015) "Backtesting", Bailey, Borwein, Lopez de Prado and Zhu
+(2014). No source found in full text speaks to applying an FDR control retroactively to selections already made.
+
+**At B-forward's break (is a forward test after an uncontrolled selection valid?).** Bogomolov and Heller, section
+2: *"Since the studies are independent, the p-values are independent across studies."* Their validity rests on
+that, as the proof of Theorem 3.1 says: it *"follows from the fact that V_f is independent of the data from the
+primary study"*. A selection by a fixed threshold is a valid rule (Definition 3.1, "all p-values below a fixed
+threshold"), which is how the fourteen were selected (each door at its own 5%). So a forward-only test, controlled
+across the selected set, is valid inference on our selection rule, IF the forward returns are independent of the
+selection window. Scope: their independence is between two separate studies; ours is the same series continued, so
+autocorrelation and regime persistence are not covered (untested here; grade E below).
+
+**Arguing the other way.** Heller, Bogomolov and Benjamini, Introduction: *"replicability cannot be assessed in the
+following common practice: features are screened in a primary study,"* ... *"and the discoveries are only based on
+the results from the follow-up study."* ... *"These are follow-up study discoveries, not discoveries that replicated
+from the primary study to the follow-up study."* So B-forward, even when it passes, says nothing about whether the
+pass was right: it is a new, forward discovery, and the fourteen creation passes stay uncontrolled evidence
+whatever the forward record later shows. Their Theorem 2.1: *"Stable selection rules include selecting the
+hypotheses with p-values below a certain cut-off."*
+
+**At A's break (control applied one study at a time).** Bogomolov and Heller, Remark 3.1: running BH in each study
+separately *"on the family of no replicability null hypotheses"* gives an FDR that *"may be higher than the nominal
+level"*. It bears on A only by analogy: the weekly BHY of f5c169cc is a control within ONE study (the week's
+batch), which is exactly the family the fourteen were never controlled in; nothing here says a within-week control
+applied late differs in validity from one applied on time, given the same p's. The retroactive question is then
+only whether the p's are the ones the judgement made (A' breaks A'1-A'3), not whether a late BHY is valid.
+
+**At B2 (power of the forward record), derived from a C source.** Benhamou eq. (18): for iid normal returns
+sqrt(n)(SR_hat - SR) -> N(0, 1 + SR^2/2). An annual Sharpe of 1 is a daily 1/sqrt(252) = 0.063; over n = 60
+days the standard error is sqrt(1.002/60) = 0.129, z = 0.49, and a one-sided 5% test has power
+Phi(0.49 - 1.645) = 0.12; 80% power needs (1.645 + 0.84)^2 / 0.063^2 = about 1,560 days, 6.2 years. Our record is
+worse than this arithmetic: it counts FILLS, 0 to 11 per strategy (step 1), not daily observations. Scope: iid
+normal; fat tails widen the error further.
+
+**Grade E, worth pre-registering:** whether a forward record that continues the selecting series is independent
+enough of the selection window for B-forward's validity. Not measured here; not needed for the recommendation
+unless B-forward is chosen.
