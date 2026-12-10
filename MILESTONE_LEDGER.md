@@ -121359,3 +121359,27 @@ LEFTOVERS:
 FILES. `scripts/regime_loop.py`, `adaptive_apex/runtime/regime_forecast.py`, `adaptive_apex/runtime/regime_exit.py`, `adaptive_apex/testing/regime_sizing_shadow.py`, `scripts/mc_cl1370_regime_loop_repoint.py` (new), `scripts/freeze_cl04_ds_bs.py` (new), `artifacts/mc_cl1370_regime_loop_repoint/result.json` (new), `artifacts/cl04_ds_bs_frozen/frozen_20261210.json` (new), `tests/test_cl04_shadow_ds_bs.py` (new), `tests/test_cl1370_regime_loop_repoint.py` (new), `research/R-CL1370-regime-predictor.md`, `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none given in this build; the three items were RULED 2026-12-10 (relayed by amos-assistant). One question for Hussain: the HMM path (above). The census deletions are none, so nothing is provisional on his seeing the table.
+
+## Addendum 1659 — F200 / CL-100: R-CL100-1, the self-resolved reading addendum 1359 rests on, run through the four steps and READY; the close's check A repaired (session A15, worktree wt-A15, 2026-12-10)
+
+**Why.** The close F200-20261119T174121Z-306 came back NOT_CLOSED. Its check A, OWN: *"addendum 1359 rests on self-resolved readings whose four steps are not shown READY now (F272 / CL-1043): R-CL100-1: self-resolved, and no note the build cites carries it, so its four steps are not shown"*. Its check T named four reds, none this cluster's by the close's own causes (two ENV, two UNKNOWN across 352 and 498 commits by every session); they are not touched here.
+
+**The reading.** R-CL100-1 (addendum 1359): CL-100's *"name the multi-writer stores"* is answered by locking EVERY store append and naming only the exceptions, because the writer count of a store is not computable from the code.
+
+**The four-step note.** `research/R-CL100-1-lock-every-append.md`, READY on `tools/ask_readiness.py` (step 1 c195710b, step 2 823b94b5, step 3 f77d5b11, pre-registration a90770c0, gate ba1ac358, results 1b0d3d40, checkers' records 91a6249a).
+- Step 1, five options each broken alone on this tree and the live stores (measured 2026-12-10): O4 (I53's four stores only) loses 206-490 of 1,200 rows at seed 20261210; O2 (name the stores from the code) reads the store at 37 of 236 append sites; O3 (name them from the rows) finds no writer field in 157 of 186 live stores, though 22 stores show two or more writers by their own rows; O5 (one writer process) reaches 168 files; O1 (lock all, name the exceptions) holds 0 findings and 0 stale, with 13 OWED bare sites and a 2.8x cost per append (943.8 against 2,623.5 us).
+- Step 2, eight sources quoted from full text: POSIX `write()` (A), Microsoft CRT `_open`, `WriteFile`, `LockFileEx` (B, Microsoft sells Windows and Visual Studio), Python `msvcrt`, `io` and the logging cookbook (B), and Wellons 2016 (C, arguing appends are atomic; refuted on this machine). The re-fetch read S02-S04 verbatim and S01, S05-S08 only through a summariser, disclosed.
+- Step 3: RECOMMENDATION O1, keep the build of afb6ac14.
+- Step 4: the gate, against the pre-registration a90770c0, read GREEN on P1-P5 at seeds 100, 20261119 and fresh 1906997142: the planted bare append is a FINDING 40 of 40, its open_append twin LOCKED 40 of 40, bare arms lose 236-548 of 1,200 and locked arms 0, and the census reads 0 findings, 0 stale. A 199-against-201 classifier difference between step 1 and the gate is disclosed in the note; no criterion moves.
+
+**Correction of my own (drill step 23).** Addendum 1359 cited `research/R-F200-multi-writer-append.md` §7 and §10 as R-CL100-1's break-test. That note was a build note, not a four-step note, so the reading reached the close self-resolved with no steps shown. The step skipped was the four-step method itself for a self-resolved reading (F272 / CL-1043), which was live when 1359 was written.
+
+RULINGS: none given in this build. PROVISIONAL R-CL100-1 (self-resolved under addendum 718, routed to amos-assistant), now READY: four-step note `research/R-CL100-1-lock-every-append.md`. Recommendation: keep O1. Break-test: that note's section 4 and the gate record `artifacts/mc_r_cl100_1/run_2026-12-10.json`.
+
+LEFTOVERS:
+- The 13 OWED bare append sites in scripts/loop_background.py, adaptive_apex/health/false_alarms.py and adaptive_apex/health/freeze_board.py. `LIMIT — held by A3's F176 and A14's F201 claims, named in DECLARED_SITES`
+- A store-side writer census as a warning beside the lock. `LIMIT — not built, 157 of 186 stores record no writer`
+
+FILES. `research/R-CL100-1-lock-every-append.md` (new), `research/R-CL100-1-lock-every-append.refetch.json` (new), `research/R-CL100-1-lock-every-append.verify.json` (new), `research/measure_r_cl100_1_options.py` (new), `scripts/mc_r_cl100_1_lock_every_append.py` (new), `artifacts/mc_r_cl100_1/run_2026-12-10.json` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+Tests: none run for this addendum (research only; no code under test changed).
