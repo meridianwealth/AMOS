@@ -115,7 +115,7 @@ E worth pre-registering.
 | Grade | Source | Verbatim quote (full text) | Bears on |
 |---|---|---|---|
 | B (Google SRE authors; Google sells Google Cloud operations tooling) | Beyer et al. 2016, *Site Reliability Engineering*, "Monitoring Distributed Systems", https://sre.google/sre-book/monitoring-distributed-systems/ | "Does this rule detect an otherwise undetected condition that is urgent, actionable, and actively or imminently user-visible?" and "Every page should be actionable." | the promotion criterion: undetected, actionable |
-| B (same) | same chapter | "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts" | standing reds, fatigue |
+| B (same) | Beyer et al. 2016, *SRE Book*, "Monitoring Distributed Systems", https://sre.google/sre-book/monitoring-distributed-systems/ | "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts" | standing reds, fatigue |
 | B (same) | Google 2016, *SRE Book*, "Practical Alerting", https://sre.google/sre-book/practical-alerting/ | "All other alerts should be retained as informational data for status dashboards." | argues the other way from Ewaschuk: a true, non-paging condition still has value |
 | B (same) | Google 2018, *SRE Workbook*, "Alerting on SLOs", https://sre.google/workbook/alerting-on-slos/ | Precision: "The proportion of events detected that were significant." Recall: "The proportion of significant events detected." Reset time: "How long alerts fire after an issue is resolved." | what 37 nights can and cannot measure |
 | B (same) | Google 2018, *SRE Workbook*, "Monitoring", https://sre.google/workbook/monitoring/ | "you need to have confidence that when the metric passes a certain threshold, the correct engineers will be alerted." | an alert with no responder fails what a rule is tested for |
@@ -129,7 +129,7 @@ E worth pre-registering.
 | C (press interview; the monograph not read) | Vaughan, Times Higher Education 1996-03-22, https://www.timeshighereducation.com/node/7434 | "Behaviour that outsiders see as objectively deviant can become normal and acceptable to people inside the organisation." | standing reds normalised; the analogy to a red board is ours |
 | ABSTRACT ONLY, **NOT USED** | Hanley & Lippman-Hand 1983, JAMA 249:1743 (the rule of three) | not quoted | would bound a false rate only for independent trials; 37 nights of one standing condition are not |
 | NOT USED (not open access, not read) | Cvach 2012; Sendelbach & Funk 2013 | not quoted | n/a |
-| E | none found | no source measures the marginal effect of one more red on a board already showing 6 to 8 standing reds | worth pre-registering, not here |
+| E, NOT USED (no source found) | none found | no source measures the marginal effect of one more red on a board already showing 6 to 8 standing reds | worth pre-registering, not here |
 
 **What the sources settle for this line.**
 1. **They agree an alert's value is the action and the responder** (SRE "Every page should be actionable",
