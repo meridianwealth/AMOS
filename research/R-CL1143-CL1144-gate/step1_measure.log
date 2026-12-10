@@ -1,0 +1,66 @@
+registry rows 49, ids 49, with >=2 returns 49
+longest [75, 74, 69, 64, 64], shortest [27, 27, 27, 26, 26]
+CL-1144 pairs total 1176, measured (>= MIN_OVERLAP 60) 15
+   BH-ISUS-001 / S-BG-0238 0.4511
+   BH-ISUS-001 / S-BG-0239 0.6789
+   BH-ISUS-001 / S-BG-7669 -0.0699
+   BH-ISUS-001 / S-BG-7685 0.0752
+   BH-ISUS-001 / S-BG-8878 0.2119
+   S-BG-0238 / S-BG-0239 0.5723
+   S-BG-0238 / S-BG-7669 0.0857
+   S-BG-0238 / S-BG-7685 0.0640
+   S-BG-0238 / S-BG-8878 0.2448
+   S-BG-0239 / S-BG-7669 0.0461
+   S-BG-0239 / S-BG-7685 0.0203
+   S-BG-0239 / S-BG-8878 0.1734
+   S-BG-7669 / S-BG-7685 0.4860
+   S-BG-7669 / S-BG-8878 0.1964
+   S-BG-7685 / S-BG-8878 0.2762
+   rho_bar 0.2342; assess: rho 0.23415318922038164, eff 4.003479568683034, nominal 49, reason None
+   members appearing in a measured pair: 6 ['BH-ISUS-001', 'S-BG-0238', 'S-BG-0239', 'S-BG-7669', 'S-BG-7685', 'S-BG-8878']
+CL-1143 instruments carrying >1 admitted strategy:
+   AMD.US: S-BG-0238 (breakout) / S-BG-0239 (ma_cross) shared 64 r 0.5723 2026-09-10..2026-12-09
+   DPLM.LSE: HOLD-DPLM.LSE-1d (buy_and_hold) / S-BG-12567 (ma_crossover) shared 29 r 0.9946 2026-11-02..2026-12-10
+   MXNZAR.FOREX: S-BG-7900 (stretch_reversion) / S-BG-7903 (stoch_rsi) shared 26 r 0.0467 2026-09-13..2026-10-12
+CL-1143 all pairs with >=20 shared returns and |r| >= 0.70:
+   BH-ISUS-001 (buy_and_hold, ISUS) / HOLD-ADI.US-1d (buy_and_hold, ADI.US) n 25 r 0.7032 fisher-lo95 0.4266
+   BH-ISUS-001 (buy_and_hold, ISUS) / HOLD-ASML.AS-1d (buy_and_hold, ASML.AS) n 26 r 0.9178 fisher-lo95 0.8231
+   BH-ISUS-001 (buy_and_hold, ISUS) / HOLD-AVGO.US-1d (buy_and_hold, AVGO.US) n 25 r 0.7357 fisher-lo95 0.4802
+   BH-ISUS-001 (buy_and_hold, ISUS) / HOLD-DPLM.LSE-1d (buy_and_hold, DPLM.LSE) n 26 r 0.8363 fisher-lo95 0.6640
+   BH-ISUS-001 (buy_and_hold, ISUS) / HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) n 25 r 0.8342 fisher-lo95 0.6550
+   BH-ISUS-001 (buy_and_hold, ISUS) / HOLD-TT.US-1d (buy_and_hold, TT.US) n 25 r 0.7705 fisher-lo95 0.5397
+   HOLD-AAPL.US-1d (buy_and_hold, AAPL.US) / HOLD-DOL.TO-1d (buy_and_hold, DOL.TO) n 27 r 0.7097 fisher-lo95 0.4514
+   HOLD-ADI.US-1d (buy_and_hold, ADI.US) / HOLD-AVGO.US-1d (buy_and_hold, AVGO.US) n 27 r 0.7422 fisher-lo95 0.5044
+   HOLD-ADI.US-1d (buy_and_hold, ADI.US) / HOLD-CAT.US-1d (buy_and_hold, CAT.US) n 27 r 0.7503 fisher-lo95 0.5180
+   HOLD-ADI.US-1d (buy_and_hold, ADI.US) / HOLD-DE.US-1d (buy_and_hold, DE.US) n 27 r 0.7274 fisher-lo95 0.4800
+   HOLD-ADI.US-1d (buy_and_hold, ADI.US) / HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) n 27 r 0.7934 fisher-lo95 0.5918
+   HOLD-ADI.US-1d (buy_and_hold, ADI.US) / HOLD-SCCO.US-1d (buy_and_hold, SCCO.US) n 27 r 0.7364 fisher-lo95 0.4948
+   HOLD-ASML.AS-1d (buy_and_hold, ASML.AS) / HOLD-DPLM.LSE-1d (buy_and_hold, DPLM.LSE) n 28 r 0.8295 fisher-lo95 0.6609
+   HOLD-ASML.AS-1d (buy_and_hold, ASML.AS) / HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) n 27 r 0.8479 fisher-lo95 0.6904
+   HOLD-ASML.AS-1d (buy_and_hold, ASML.AS) / HOLD-TT.US-1d (buy_and_hold, TT.US) n 27 r 0.7414 fisher-lo95 0.5032
+   HOLD-ASML.AS-1d (buy_and_hold, ASML.AS) / S-BG-12567 (ma_crossover, DPLM.LSE) n 28 r 0.8275 fisher-lo95 0.6574
+   HOLD-AVGO.US-1d (buy_and_hold, AVGO.US) / HOLD-CAT.US-1d (buy_and_hold, CAT.US) n 27 r 0.7413 fisher-lo95 0.5030
+   HOLD-AVGO.US-1d (buy_and_hold, AVGO.US) / HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) n 27 r 0.8031 fisher-lo95 0.6089
+   HOLD-AVGO.US-1d (buy_and_hold, AVGO.US) / HOLD-TT.US-1d (buy_and_hold, TT.US) n 27 r 0.7585 fisher-lo95 0.5317
+   HOLD-AVGO.US-1d (buy_and_hold, AVGO.US) / S-BG-0239 (ma_cross, AMD.US) n 27 r 0.7501 fisher-lo95 0.5176
+   HOLD-AZO.US-1d (buy_and_hold, AZO.US) / HOLD-ORLY.US-1d (buy_and_hold, ORLY.US) n 27 r 0.8334 fisher-lo95 0.6635
+   HOLD-CAH.US-1d (buy_and_hold, CAH.US) / HOLD-RSG.US-1d (buy_and_hold, RSG.US) n 27 r 0.7026 fisher-lo95 0.4402
+   HOLD-CAT.US-1d (buy_and_hold, CAT.US) / HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) n 27 r 0.8621 fisher-lo95 0.7169
+   HOLD-CAT.US-1d (buy_and_hold, CAT.US) / HOLD-SCCO.US-1d (buy_and_hold, SCCO.US) n 27 r 0.7910 fisher-lo95 0.5876
+   HOLD-CAT.US-1d (buy_and_hold, CAT.US) / HOLD-TIH.TO-1d (buy_and_hold, TIH.TO) n 27 r 0.7261 fisher-lo95 0.4779
+   HOLD-CAT.US-1d (buy_and_hold, CAT.US) / HOLD-TT.US-1d (buy_and_hold, TT.US) n 27 r 0.8685 fisher-lo95 0.7291
+   HOLD-DE.US-1d (buy_and_hold, DE.US) / HOLD-SCCO.US-1d (buy_and_hold, SCCO.US) n 27 r 0.8166 fisher-lo95 0.6330
+   HOLD-DOL.TO-1d (buy_and_hold, DOL.TO) / HOLD-ORLY.US-1d (buy_and_hold, ORLY.US) n 27 r 0.7203 fisher-lo95 0.4685
+   HOLD-DPLM.LSE-1d (buy_and_hold, DPLM.LSE) / HOLD-TT.US-1d (buy_and_hold, TT.US) n 27 r 0.7004 fisher-lo95 0.4366
+   HOLD-DPLM.LSE-1d (buy_and_hold, DPLM.LSE) / S-BG-12567 (ma_crossover, DPLM.LSE) n 29 r 0.9946 fisher-lo95 0.9883
+   HOLD-FAST.US-1d (buy_and_hold, FAST.US) / HOLD-GWW.US-1d (buy_and_hold, GWW.US) n 27 r 0.7252 fisher-lo95 0.4764
+   HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) / HOLD-SCCO.US-1d (buy_and_hold, SCCO.US) n 27 r 0.7091 fisher-lo95 0.4504
+   HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) / HOLD-TT.US-1d (buy_and_hold, TT.US) n 27 r 0.8623 fisher-lo95 0.7174
+   HOLD-LRCX.US-1d (buy_and_hold, LRCX.US) / S-BG-0239 (ma_cross, AMD.US) n 27 r 0.7716 fisher-lo95 0.5541
+   HOLD-ORLY.US-1d (buy_and_hold, ORLY.US) / HOLD-WM.US-1d (buy_and_hold, WM.US) n 27 r 0.7094 fisher-lo95 0.4509
+   HOLD-RSG.US-1d (buy_and_hold, RSG.US) / HOLD-WM.US-1d (buy_and_hold, WM.US) n 27 r 0.9125 fisher-lo95 0.8152
+   HOLD-SCCO.US-1d (buy_and_hold, SCCO.US) / HOLD-TT.US-1d (buy_and_hold, TT.US) n 27 r 0.7064 fisher-lo95 0.4461
+   HOLD-STN.TO-1d (buy_and_hold, STN.TO) / S-BG-7685 (stretch_reversion, CHFZAR.FOREX) n 28 r 0.8322 fisher-lo95 0.6659
+   HOLD-TT.US-1d (buy_and_hold, TT.US) / S-BG-0239 (ma_cross, AMD.US) n 27 r 0.7170 fisher-lo95 0.4633
+   hits 39
+loop_progress rows with duplicates_surfaced 2502, entries 0

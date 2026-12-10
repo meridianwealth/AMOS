@@ -1,0 +1,48 @@
+{
+"strategies": 49,
+"pairs": [
+{
+"a": "BH-ISUS-001",
+"b": "HOLD-ASML.AS-1d",
+"shared_days": 26,
+"r": 0.9178,
+"lower95": 0.8231
+},
+{
+"a": "HOLD-CAT.US-1d",
+"b": "HOLD-LRCX.US-1d",
+"shared_days": 27,
+"r": 0.8621,
+"lower95": 0.7169
+},
+{
+"a": "HOLD-CAT.US-1d",
+"b": "HOLD-TT.US-1d",
+"shared_days": 27,
+"r": 0.8685,
+"lower95": 0.7291
+},
+{
+"a": "HOLD-DPLM.LSE-1d",
+"b": "S-BG-12567",
+"shared_days": 29,
+"r": 0.9946,
+"lower95": 0.9883
+},
+{
+"a": "HOLD-LRCX.US-1d",
+"b": "HOLD-TT.US-1d",
+"shared_days": 27,
+"r": 0.8623,
+"lower95": 0.7174
+},
+{
+"a": "HOLD-RSG.US-1d",
+"b": "HOLD-WM.US-1d",
+"shared_days": 27,
+"r": 0.9125,
+"lower95": 0.8152
+}
+],
+"basis": "lower 95% Fisher-z bound of paper return r > CLUSTER_LINKAGE 0.7; surfaced only, decides nothing (CL-1143)"
+}
