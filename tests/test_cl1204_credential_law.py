@@ -44,6 +44,13 @@ def test_plant_store_read_powershell(cmd):
     assert _forms("PowerShell", cmd) == ["store_read"]
 
 
+def test_the_retired_venue_pair_is_still_a_credential_by_its_name_shape():
+    """F121 / CL-1395: the pair left NAMED_VARS (a venue literal in package code), and is read by _SECRET_NAME."""
+    for name in ("COINBASE_KEY", "COINBASE_SECRET"):
+        assert name not in CL.NAMED_VARS and CL.secret_var(name)
+        assert _forms("Bash", f"echo ${name}") == ["var_reveal"]
+
+
 def test_plant_git_store_and_load():
     assert _forms("Bash", "git show 8e81ea73:.env 2>/dev/null") == ["git_store"]
     assert _forms("Bash", "git -C /c/x cat-file -p HEAD:.env") == ["git_store"]

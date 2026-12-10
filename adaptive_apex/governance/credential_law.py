@@ -49,9 +49,12 @@ CREDENTIAL_ENFORCE_FROM: Optional[str] = None
 
 #: `.env.<suffix>` files that hold no credential by convention (templates committed for others to copy).
 SAFE_SUFFIXES = ("example", "sample", "template", "dist", "defaults")
-#: the estate's credential names, read from `.env`'s NAMES (audit R06, 2026-12-09) and the session environment
-NAMED_VARS = frozenset({"IBKR_USER", "IBKR_PASS", "KRAKEN_API_KEY", "KRAKEN_API_SECRET", "COINBASE_KEY",
-                        "COINBASE_SECRET", "EODHD_API_KEY", "TELEGRAM_BOT_TOKEN", "ANTHROPIC_API_KEY",
+#: the estate's credential names, read from `.env`'s NAMES (audit R06, 2026-12-09) and the session environment.
+#: The retired venue's pair (its `_KEY` and `_SECRET`) is NOT spelled here: `_SECRET_NAME` below already reads
+#: both, and a literal of that venue's name in package code reds tests/test_single_venue_discipline.py
+#: (F121 / CL-1395).
+NAMED_VARS = frozenset({"IBKR_USER", "IBKR_PASS", "KRAKEN_API_KEY", "KRAKEN_API_SECRET",
+                        "EODHD_API_KEY", "TELEGRAM_BOT_TOKEN", "ANTHROPIC_API_KEY",
                         "ALPHAVANTAGE_API_KEY", "ALPHA_VANTAGE_API_KEY", "CLAUDE_CODE_MESSAGING_TOKEN"})
 #: any other variable whose NAME ends in a credential word after a prefix (`GITHUB_TOKEN`); a bare `KEY` or
 #: `TOKEN`, often a loop variable, is not read as one
