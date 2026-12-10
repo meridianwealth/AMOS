@@ -2499,7 +2499,7 @@ CLUSTERS = (
     Cluster(
         key="F249-ASK-READINESS-UNREADABLE-NO-CURE",
         mechanism="the ask-readiness check dates a step heading by the commit that introduced it and says a rename cures an unreadable one, so a note whose steps are in order in git but whose headings it cannot read has no route to READY once its results have landed",
-        rows=("922", "923", "938", "1042", "1060", "1079"),
+        rows=("922", "923", "938", "1042", "1060", "1079", "1388"),
         founded_on=("922",),
         files=("adaptive_apex/governance/ask_readiness.py",),
         tier=2,

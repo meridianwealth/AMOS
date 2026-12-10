@@ -3749,6 +3749,9 @@ FAULT_CLASS: Dict[str, str] = {
     # pytest tracebacks print subprocess env dicts carrying session
     # credentials
     "CL-1387": "K00:design",
+    # ask_readiness reads 're-registration' as no pre-registration (C1 false
+    # NOT READY)
+    "CL-1388": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
