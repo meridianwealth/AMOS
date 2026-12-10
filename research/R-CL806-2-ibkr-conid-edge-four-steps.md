@@ -4,7 +4,8 @@ F207-TRADED-UNIVERSE-ONE-SOURCE, row CL-806. Session A12, worktree wt-A12,
 2026-12-10. Four steps, one commit each. Researched at 51b16f0a.
 
 ~~**Four-step: step 1 of 4**~~ *(struck 2026-12-10: step 2 landed)*
-**Four-step: step 2 of 4**
+~~**Four-step: step 2 of 4**~~ *(struck 2026-12-10: step 3 landed)*
+**Four-step: step 3 of 4**
 
 **Why this note exists.** R-CL806-2 is the second PROVISIONAL self-resolved at
 the F207 build (1b943972, addendum 1352). On 2026-11-20 Hussain sent back every
@@ -208,3 +209,99 @@ only.
 | C | supported in form: per instrument, at entry, the list the firm holds (RTS 6 15(5), 15c3-5(c)(2)(ii), FAQ Q6, FCA) |
 | P | a second layer only (NIST defence in depth) |
 | V | uncovered by the sources; answers our own CL-352 (grade E) |
+
+## 3. Step 3 — refine, and the recommendation
+
+### Dropped, with the step that dropped them
+
+* **K** as a resting state: step 1 (safe only while nothing sends, and CL-1117
+  is ruled to end that) and step 2 (no source treats caller behaviour as a
+  control). It stays IN FORCE, provisional, until Hussain rules (addendum 718).
+* **B**: step 1's cross-symbol case (an ISUS order carrying SGLN's conid passes
+  and sends SGLN). C does B's job and closes the case.
+* **V**: step 1 (half of C, at a gateway round trip per order and a new refusal
+  mode); step 2 (no source puts the bound at a contract-definition check).
+  CL-352's check keeps its place, where a conid is first REGISTERED in the map.
+* **P** as a bound: step 1 (sees 5 of 10 callers) and step 2 (a second layer
+  only). Not taken as a supplement either: once C holds, a caller's conid is
+  refused at the send, so a pin would guard a path that no longer sends.
+
+### Refining C
+
+C as listed left one choice open: a caller's conid **ignored** or **refused**.
+Ignoring sends the mapped contract while the caller believed it sent another,
+and nothing records the disagreement. **Refusing** makes the caller's mistake a
+named error at the send, the RTS 6 15(5) shape ("block or cancel"). So:
+
+**C′ — the map is the IBKR edge.** In `LiveIBKRAdapter.submit_order`:
+1. the symbol must be in `symbol_to_conid`; otherwise refused (as today when no
+   conid is given);
+2. a caller's `conid`, if present, must equal `symbol_to_conid[symbol]`;
+   otherwise refused, naming both;
+3. the conid sent is always `symbol_to_conid[symbol]`.
+
+**What C′ does that the check does not require.** `traded_universe_check` only
+needs EDGE_UNBOUNDED to stop being true; dropping the passthrough alone would
+do that. C′ also refuses the cross-symbol order (step 1, M7's shape), and it
+puts every IBKR-routable instrument into the check's own reconciliation: a
+mapped, undeclared symbol reads ROUTABLE_UNDECLARED, the G1 question R-CL806
+exists to ask. When CL-1117's fix lets T2 reach the edge, the 33 unmapped
+instruments of M4 are refused by name until each is mapped by a read (M3's
+rule, CL-352's verify), and each mapping then meets the check.
+
+### The recommendation
+
+**C′, PROVISIONAL and NOT BUILT here.** It changes a live order path (step 1,
+classification: a venue order), so the build is Hussain's act. **K stays in
+force as built until he rules.**
+
+The act a "yes" would own (one build, F207 or the live-path owner's choice):
+* `adaptive_apex/execution/live_ibkr_adapter.py` `submit_order`: rules 1 to 3;
+* `adaptive_apex/compliance/traded_universe_check.py`: the EDGE_UNBOUNDED
+  "ibkr" entry leaves `KNOWN` and the IBKR edge reads bounded (the check
+  REFUSES a carried entry that is no longer true, so this is forced, not
+  optional);
+* the 6 test calls of M5 amended by function identity (S2) to send a mapped
+  symbol;
+* F268's CL-1117 fix told that the map is the edge: a sender with a symbol
+  outside it is refused, and the remedy is a mapping by an authenticated read,
+  never a conid on the order.
+
+**Ordering.** C′ should land BEFORE or WITH CL-1117's fix. After it, a
+sender's remedy for "requires conid" is a map entry; before it, the same error
+invites a conid on the order (step 1's break of K).
+
+### Break-test before adopting (addendum 411's seven), on C′
+
+1. *Reused holdout:* nothing is fitted; the gate's worlds are drawn, and the
+   only replayed set (M1's callers, M4's T2 instruments) is the one that found
+   the case and is labelled as such.
+2. *Hindsight labels:* "sent" and "refused" are read from the shipped
+   `submit_order` against a fake gateway that records what it was asked to
+   place, not from reading code.
+3. *Small N per cell:* the gate draws 2,000 requests per seed over every
+   (symbol class × conid mode) cell; no rate is claimed from M1's 10 callers.
+4. *Uncounted trials:* K, B, C, P, V and the C ignore/refuse choice are
+   counted here; one design goes to step 4.
+5. *Cost differences:* none; no cost figure is read or moved. The cost is in
+   orders refused: 33 of 34 T2 instruments until mapped (M4), which is the
+   bound working, not a loss of a send that exists today (M2: none can).
+6. *A settled ruling it re-opens:* addendum 19's probe separation stands (the
+   probes send by SYMBOL through the same map: `execution_probe.py:341`,
+   addendum 291's *"the probe submits by SYMBOL, as every caller of this adapter
+   does"*). CL-1117's ruling stands; C′ changes what its fix meets, not the
+   ruling. R-CL806-1 is not touched.
+7. *An existing module it duplicates:* `capability_inventory --check conid`
+   and `--check "order edge"` are run at step 4. CL-352's
+   `_verify_registered_conid` checks a conid where it is registered; C′ bounds
+   where it is sent. Kraken's `_ALLOWED_SYMBOLS` is the same shape on the other
+   venue; C′ makes IBKR's edge match it.
+
+### The criteria's form, fixed now, before any prediction
+
+The gate (step 4) compares K (the shipped `submit_order`) with C′ on the SAME
+path: the shipped method, against a fake gateway, C′ applied in front of it as
+a candidate guard. Its criteria will be: C′ sends no off-map and no
+cross-symbol request; C′ sends every mapped request that K sends, with the
+same payload; K sends the off-map and cross-symbol requests (materiality); and
+on the replayed production shapes (M1, M4) C′ and K send exactly the same set.
