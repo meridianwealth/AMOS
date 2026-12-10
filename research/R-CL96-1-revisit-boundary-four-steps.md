@@ -126,7 +126,7 @@ full text now).
 | A | Dwork, Feldman, Hardt, Pitassi, Reingold & Roth 2015, "Generalization in Adaptive Data Analysis and Holdout Reuse", arXiv 1506.02629, https://arxiv.org/abs/1506.02629 (the NIPS companion to Science 349; partial: the first 100,000 of 158,826 characters) | "Reusing a holdout set adaptively multiple times can easily lead to overfitting to the holdout set itself." "If the set of all tested hypotheses is known and independent of the holdout set, then it is easy to account for such multiple testing." "However such static approaches do not apply if the estimates or hypotheses tested on the holdout are chosen adaptively" | i.i.d. samples, a holdout of fixed size, nothing on bars that migrate into training | **separates the two failures.** O3 keeps development unchanged, so the candidate is the same and is chosen independently of the holdout: the "static" case, which multiple-testing accounting covers. Under O1 a later candidate is fitted on bars an earlier look read: "chosen adaptively" if the earlier verdict fed the refit. Our loop refits mechanically (the dev-Sharpe winner), but the estate's family and convention changes between visits are adaptive |
 | A, ARGUES THE OTHER WAY | Roelofs, Fridovich-Keil, Miller, Shankar, Hardt, Recht & Schmidt 2019, "A Meta-Analysis of Overfitting in Machine Learning", NeurIPS 32, https://proceedings.neurips.cc/paper_files/paper/2019/file/ee39e503b6bedf0c98c388b7e8589aca-Paper.pdf (full text) | "Our study shows, somewhat surprisingly, little evidence of substantial overfitting." "our findings call into question whether common practices such as limiting test set re-use increase the reliability of machine learning." §1: outliers "usually have pathologies such as non-i.i.d. data splits or (effectively) small test sets." | Kaggle classification, i.i.d. splits, large test sets; excludes time series | against treating O3's re-reads as the larger danger. Its own exception is a non-i.i.d. split, which a time-ordered holdout is |
 | A, ARGUES THE OTHER WAY | Recht, Roelofs, Schmidt & Shankar 2019, "Do ImageNet Classifiers Generalize to ImageNet?", ICML 2019, https://arxiv.org/abs/1902.10811 (partial: the first 100,000 of 206,098 characters) | "Our results suggest that the accuracy drops are not caused by adaptivity"; §5.1 caveat: the experiments "do not exclude all variants" | image classification, two benchmarks | the same direction as Roelofs |
-| ~~A (abstract only)~~ | ~~Inoue & Kilian 2005, "In-Sample or Out-of-Sample Tests of Predictability: Which One Should We Use?", Econometric Reviews 23(4):371-402, https://ideas.repec.org/a/taf/emetrv/v23y2005i4p371-402.html~~ *(struck 2026-12-10: read at abstract depth only, so moved to NOT USED below; nothing above rests on it)* | ~~"results of in-sample tests of predictability will typically be more credible than results of out-of-sample tests"~~ | ~~predictive regressions; body not read in this run~~ | ~~argues that holding out costs power. It bears on the worth of a holdout, not on where its boundary sits~~ |
+| ~~A (abstract only)~~ | ~~Inoue & Kilian 2005, "In-Sample or Out-of-Sample Tests of Predictability: Which One Should We Use?", Econometric Reviews 23(4):371-402, https://ideas.repec.org/a/taf/emetrv/v23y2005i4p371-402.html~~ *(struck 2026-12-10: read at abstract depth only, so moved to NOT USED below; NOT USED, nothing above rests on it)* | ~~"results of in-sample tests of predictability will typically be more credible than results of out-of-sample tests"~~ | ~~predictive regressions; body not read in this run~~ | ~~argues that holding out costs power. It bears on the worth of a holdout, not on where its boundary sits~~ |
 
 **Arithmetic (derived, not from a source):** under O1 the new holdout starts at 0.75·N₂, which is before the old
 series end N₁ whenever N₂ < N₁ / 0.75, that is, for growth under about 33%. So O1's holdout ALSO contains
@@ -139,7 +139,7 @@ comparison is therefore the simulation's (grade E).
 
 ### NOT USED (not read in full text, or known second-hand only)
 
-- Inoue & Kilian 2005, Econometric Reviews 23(4):371-402, https://ideas.repec.org/a/taf/emetrv/v23y2005i4p371-402.html: abstract only in this run (dated 2026-12-10; moved here from the table). It bears on the worth of a holdout, not on its boundary.
+- NOT USED: Inoue & Kilian 2005, Econometric Reviews 23(4):371-402, https://ideas.repec.org/a/taf/emetrv/v23y2005i4p371-402.html: abstract only in this run (dated 2026-12-10; moved here from the table). It bears on the worth of a holdout, not on its boundary.
 - Tashman 2000, IJF 16(4):437-450: ScienceDirect 403; no abstract on IDEAS or Semantic Scholar. A snippet
   says it favours rolling-origin evaluation, but that was not verified, and "rolling origin" there may mean
   only advancing the forecast origin. Nothing rests on it.
@@ -318,3 +318,19 @@ not logged as a defect (R4 clause (b): no routing has been run on it).
 **Step 4 reads PASS: O3' is adopted PROVISIONAL**, as section 3 recommended.
 
 *Dated line, 2026-12-10 (session A7):* the records above are also kept as gate records under `artifacts/`, where the readiness reader and the claim checker read them. They were re-run by the same gate at c5048ada with the same seeds, and are byte-identical to `research/cl96_1/` (line endings aside): `artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/gate_seed96.json`, `artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/gate_seed20261210.json`, `artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/gate_fresh.json`, `artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/plant_P1.json`, `artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/plant_P2.json`, `artifacts/mc_r_cl96_1_revisit_boundary_2026-12-10/plant_P3.json`. No figure changes.
+
+## 6. Pre-registration 2 — a replication on new seeds, its records under `artifacts/` (fixed before it runs)
+
+Why: section 5's records landed under `research/cl96_1/`, and the readiness reader (F2, R-CL951-1 o4e) reads
+gate records under `artifacts/` at the results commit only. A later copy cannot cure that (2a5b7701 is the
+results commit). The cure on record is a replication (A8's R-CL22-1, 6ee91395). Nothing else changes:
+section 4's worlds, policies, criteria, plants and gate are kept, and so is the gate
+`scripts/mc_r_cl96_1_revisit_boundary.py` at c5048ada.
+
+**Deciding inputs:** null_cells, edge_cells
+
+Both are counted from the world grid before any visit is scored, as in section 4.
+
+**Seeds:** 9601, 9602 and 9603, fixed here before any of them is run. The plants run on 9601. GREEN = C1, C2
+and C3 on all three seeds. The records go to `artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/`.
+If the replication reads RED where section 5 read GREEN, both stand and the disagreement is the finding.
