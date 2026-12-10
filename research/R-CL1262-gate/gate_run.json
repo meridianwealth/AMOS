@@ -1,0 +1,156 @@
+{
+ "R24": {
+  "green": [
+   "T-RELATED: the same drafts with a relation of >= 20 characters per shared row must pass, and each relation must read back from the composed row",
+   "T-FRESH: a draft whose loci no OPEN row cites must pass silent",
+   "T-QUAL: a disposition naming an existing row that cites the qualified id must read OK and CITED",
+   "HEAD: the CL-1228 pair (CL-1180, CL-1188 at loop_bars.py:207) must be flagged by leave-one-out"
+  ],
+  "plants": [
+   "P-DUP-LINE",
+   "P-DUP-QUOTE",
+   "P-DUP-SOURCE",
+   "P-ROW-ABSENT",
+   "P-ROW-WITHDRAWN",
+   "P-BARE-ONLY",
+   "P-SOURCE-UNKNOWN"
+  ],
+  "red": [
+   "P-DUP-LINE: a draft citing a (file, line) an OPEN row cites, with no relation, must be asked for one naming that row",
+   "P-DUP-QUOTE: a draft citing a 25+ character code quote an OPEN row cites, with no relation, must be asked naming that row",
+   "P-DUP-SOURCE: a draft citing a qualified external finding id an OPEN row cites, with no relation, must be asked naming that row",
+   "P-ROW-ABSENT: an intake disposition naming a row the register does not hold must read WRONG",
+   "P-ROW-WITHDRAWN: an intake disposition naming a withdrawn id must read WRONG",
+   "P-BARE-ONLY: a finding whose bare id alone appears in the register must read PENDING, never CITED",
+   "P-SOURCE-UNKNOWN: a draft citing a qualified id no intake list holds must be refused naming it"
+  ],
+  "same_path": "every arm goes through the same shared() and intake_status() over the same in-memory register, differing only in the planted draft or list",
+  "seeds": {
+   "fixed": [
+    1262,
+    20261210
+   ],
+   "fresh": "passed as --seed, distinct from 1262 and 20261210 (pre-registered at 3b6a7ed5)"
+  },
+  "twin": "T-RELATED"
+ },
+ "arms": {
+  "1262": {
+   "P-BARE-ONLY": true,
+   "P-DUP-LINE": true,
+   "P-DUP-QUOTE": true,
+   "P-DUP-SOURCE": true,
+   "P-ROW-ABSENT": true,
+   "P-ROW-WITHDRAWN": true,
+   "P-SOURCE-UNKNOWN": true,
+   "T-FRESH": true,
+   "T-QUAL": true,
+   "T-RELATED/P-DUP-LINE": true,
+   "T-RELATED/P-DUP-QUOTE": true,
+   "T-RELATED/P-DUP-SOURCE": true,
+   "picks": {
+    "absent": "CL-4030",
+    "existing": "CL-1270",
+    "line": "CL-1152 accepted_reds.py:490-490",
+    "quote": "CL-1162",
+    "source": "CL-1274",
+    "withdrawn": "CL-125"
+   }
+  },
+  "20261210": {
+   "P-BARE-ONLY": true,
+   "P-DUP-LINE": true,
+   "P-DUP-QUOTE": true,
+   "P-DUP-SOURCE": true,
+   "P-ROW-ABSENT": true,
+   "P-ROW-WITHDRAWN": true,
+   "P-SOURCE-UNKNOWN": true,
+   "T-FRESH": true,
+   "T-QUAL": true,
+   "T-RELATED/P-DUP-LINE": true,
+   "T-RELATED/P-DUP-QUOTE": true,
+   "T-RELATED/P-DUP-SOURCE": true,
+   "picks": {
+    "absent": "CL-5793",
+    "existing": "CL-1151",
+    "line": "CL-1358 loop_tester.py:295-324",
+    "quote": "CL-1187",
+    "source": "CL-1324",
+    "withdrawn": "CL-126"
+   }
+  },
+  "31337": {
+   "P-BARE-ONLY": true,
+   "P-DUP-LINE": true,
+   "P-DUP-QUOTE": true,
+   "P-DUP-SOURCE": true,
+   "P-ROW-ABSENT": true,
+   "P-ROW-WITHDRAWN": true,
+   "P-SOURCE-UNKNOWN": true,
+   "T-FRESH": true,
+   "T-QUAL": true,
+   "T-RELATED/P-DUP-LINE": true,
+   "T-RELATED/P-DUP-QUOTE": true,
+   "T-RELATED/P-DUP-SOURCE": true,
+   "picks": {
+    "absent": "CL-4959",
+    "existing": "CL-1168",
+    "line": "CL-1311 cross_asset_panel.py:31-31",
+    "quote": "CL-1187",
+    "source": "CL-1103",
+    "withdrawn": "CL-124"
+   }
+  }
+ },
+ "gate": "mc_cl1262_intake",
+ "head_cl1228_pair_flagged": true,
+ "known_pairs": [
+  {
+   "both_open": true,
+   "flagged": true,
+   "pair": "CL-1180/CL-1188"
+  },
+  {
+   "both_open": true,
+   "flagged": true,
+   "pair": "CL-1118/CL-1260"
+  },
+  {
+   "both_open": true,
+   "flagged": true,
+   "pair": "CL-1343/CL-1361"
+  },
+  {
+   "both_open": false,
+   "flagged": false,
+   "pair": "CL-1338/CL-716"
+  },
+  {
+   "both_open": true,
+   "flagged": false,
+   "pair": "CL-1338/CL-1168"
+  },
+  {
+   "both_open": true,
+   "flagged": true,
+   "pair": "CL-1356/CL-1226"
+  }
+ ],
+ "leave_one_out": {
+  "fired_lines": 71,
+  "fired_quotes": 94,
+  "lines_and_sources": 0.2336,
+  "with_quotes": 0.3092
+ },
+ "register": {
+  "open": 304,
+  "path": "C:\\Users\\info\\Documents\\AMOS-vault\\05-build\\open-items.md",
+  "rows": 1377,
+  "sha256": "1af3b883945788fd"
+ },
+ "verdict": {
+  "D3_locus_screen": "ADOPT",
+  "O4_intake": "ADOPT",
+  "quote_leg": "ADOPT"
+ }
+}

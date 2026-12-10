@@ -6,7 +6,7 @@ ruling-blocked by CL-1262"), so this note carries R-CL1262-1's four steps and th
 CL-1228 needs no ruling; it is researched here because both rows change the same door and the same measurement
 answers both.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -314,3 +314,45 @@ The screen sees shared text, not shared mechanisms: two rows on one defect that 
 common quote pass unflagged (pre-mortem (4)), and a flagged pair may be distinct defects at one site (1.1). The
 door asks for the relation and records it; the judgement stays the session's. The intake reader reads
 dispositions against the register; whether a COVERED row truly covers its finding is the disposer's claim.
+
+## 5. Step 4 results, against the pre-registration at 3b6a7ed5 (gate committed alone at 305746d2)
+
+Run 2026-12-10 by `py -3.14 scripts/mc_cl1262_intake.py --seed 31337` (fresh seed 31337, distinct from 1262
+and 20261210), on the vault working copy's register (sha256 prefix 1af3b883945788fd, 1,377 rows, 304 OPEN);
+output `research/R-CL1262-gate/gate_run.json`, exit 0.
+
+- **Plants and twins.** On all three seeds every plant read as stated (P-DUP-LINE, P-DUP-QUOTE, P-DUP-SOURCE
+  asked for a relation naming the seeded row; P-ROW-ABSENT and P-ROW-WITHDRAWN read WRONG; P-BARE-ONLY read
+  PENDING and not CITED; P-SOURCE-UNKNOWN named the id) and every twin read GREEN (T-RELATED, T-FRESH,
+  T-QUAL). The seeded line loci included a range (`loop_tester.py:295-324`) and single lines.
+- **HEAD.** Leave-one-out flags CL-1180 with CL-1188: GREEN.
+- **The quote leg.** Leave-one-out fire rate over the 304 OPEN rows: 0.2336 with lines and sources only (71
+  rows), 0.3092 with quotes (94 rows), at or under the pre-registered 0.5: the quote leg ADOPTS.
+- **Known pairs (reported, deciding nothing).** Of the five pairs with both rows OPEN, four are flagged
+  (CL-1180/1188, CL-1118/1260, CL-1343/1361, CL-1356/1226); CL-1338/1168 is not (they share no cited span or
+  quote: the mechanism-without-shared-text case section 4.6 names). CL-716 is closed.
+- **Verdict by the pre-registered rule: D3 ADOPT, quote leg ADOPT, O4 ADOPT.**
+
+### 5.1 What this does to R-CL1262-1 and CL-1228
+
+The recommendation stands as stated in 3.4: R-a for R-CL1262-1 (built PROVISIONAL, Hussain's call on whether
+every finding must be disposed and who carries the intake), R-c for CL-1228 with all three legs. About one
+draft in three is expected to be asked for at least one relation (0.31 of today's OPEN rows share a site with
+another), which is the price of the cross-reference; one known duplicate in five is still missed, so the
+relation is a narrowing, as S5 and S8 found of every detector.
+
+**Graded sources, by grade (the table of section 2, keyed for the conformance reader):**
+
+| Grade | Source | Used for |
+|---|---|---|
+| A | Borg et al. ESEM 2014 (replication) | detection is partial; candidates go to a person |
+| B | NIST SP 800-53r5 CA-5; IIA GIAS 2024 15.2; GAO-18-568G | independent reviews feed a tracked plan; reasons for rejection stated |
+
+**Simulation leg:** scripts/mc_cl1262_intake.py
+
+**Agreement:** the three legs agree that the door should link rather than refuse (the stores: most shared-site
+pairs are distinct defects; the research: no source supports refusal, S6 argues merge; the simulation: the
+relation route catches every plant and four of five live pairs) and that every external finding be recorded
+(the stores: 18 of 25 had no row of their own; S3 and S1 track independent-review findings). They DISAGREE on
+effort: the contrary sources (S1 "selectively", S4 cost versus benefit) bound follow-up by significance, which
+the list carries as the disposer's judgement and which Hussain may narrow in his ruling.
