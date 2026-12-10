@@ -930,3 +930,31 @@ shares in brackets):**
 **Provisional recommendation (to Hussain via amos-assistant, with its break-test):** A stands. Add D-S
 and B-S, computed by the regime predictor, to the shadow record beside paper P&L, and re-ask on the
 existing R-CL04-1 trigger. No sizing consumer is wired.
+
+## 20. Step 4 — pre-registration of the replication that repairs F2 (session A1, 2026-12-10, before the wrapper exists)
+
+**Why.** `tools/ask_readiness.py` read section 19 NOT READY on one finding, F2. Section 18's bold label
+"Deciding inputs, each with its basis (R1):" stands on a line that begins with the words the
+feasibility reader looks for, so it read that label as the declared list. The gate's block names
+U_window_bars and S_window_bars. Section 18 is not edited after its results. The repair is a
+replication of the same run under a pre-registration that declares its inputs on a bare line.
+
+**Nothing about the test changes.** Universe, worlds, schemes, fit end, window, seeds, plants,
+materiality and the four-clause rule are section 18's, verbatim by reference. The gate under test is the
+one committed in c2aa889c, pinned here by its git blob:
+
+- `scripts/mc_cl1370_predictor_sizing.py` at blob 42d1434199b6e86c28e2f9490f28a3c3f90d363b
+
+This test's own gate, committed alone after this section, runs it unchanged and writes its record
+under its own folder:
+
+- `scripts/mc_cl1370_replication.py`
+
+**Deciding inputs, provenance as section 18** (decision bars of each world in the window, counted
+from its decision times before any return is read; minimum 250, R-EST-5's floor).
+
+Deciding inputs: U_window_bars, S_window_bars
+
+**Decision rule.** Section 18's, unchanged. In addition, the replication must reproduce section 19's
+figures exactly; the run is deterministic, with no clock and fixed seeds. Any difference is reported
+as a finding about the gate, not averaged.
