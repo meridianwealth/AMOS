@@ -79,6 +79,15 @@ def _additive(PR, ES, state, trades, flat, fill_days):
 
 
 def run_seed(seed, n_worlds, plant):
+    """F101 / CL-1384: every world's forward leg runs inside `t0_parity.hermetic_aux`, so the gate reads no
+    aux input from the tree it sits beside (CL-699's census). Its one family, breakout, reads none today; the
+    seam makes that hold by mechanism, and the verdict was re-run unchanged (research/R-CL1384-gate-aux-pin.md)."""
+    from adaptive_apex.testing.t0_parity import hermetic_aux
+    with hermetic_aux():
+        return _run_seed(seed, n_worlds, plant)
+
+
+def _run_seed(seed, n_worlds, plant):
     from adaptive_apex.testing import paper_rate as PR
     from adaptive_apex.testing import evidence_sizing as ES
     from adaptive_apex.testing.forward_exposure import bar_path

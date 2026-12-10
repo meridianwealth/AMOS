@@ -1,0 +1,7 @@
+F101 / CL-1384 focused set, 2026-12-10, wt-A4 over base 0b5f87d4 (tools/suite_time.py focused --paths scripts/mc_cl1039_flat_replay.py tests/test_cl1384_gate_pins_aux.py --scanners --run)
+focused: 846 collected, 845 passed (52 test files); live lane: 4 collected, 4 passed (sealed, snapshot 3a944812b16b)
+the one red, named by a rerun of the same 52 files with -rf -n 8 (again 1 failed, 845 passed):
+  tests/test_f200_append_census.py::test_open_append_and_append_line_serialise_across_processes
+  run alone twice: 1 passed, 1 passed. It touches neither changed path (locked_append across 4 processes);
+  load-sensitive, NOT this build's. Its failing assertion was not captured; reported to amos-assistant, not logged.
+census tests/test_cl699_hermetic_aux.py: 1 failed 7 passed at base -> 8/8; tests/test_cl1384_gate_pins_aux.py 2/2 (plant RED at base).
