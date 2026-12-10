@@ -268,3 +268,58 @@ It replays the vintage ledgers, deterministically, with no clock:
   and must give the same bulk/tail split per class.
 
 The deciding inputs, the criteria and their materiality are fixed in the pre-registration, not here.
+
+## 4. Step 4 — pre-registration
+
+*Committed before the gate is written. The gate, `scripts/mc_cl1200_settle_lag.py`, is committed ALONE
+after this section and before any scored run. The build follows the results.*
+
+**What the gate runs.** It is a deterministic replay with no randomness and no clock, so "fixed" and
+"fresh" are two SPLITS of the record, not two seeds. It reads the live vintage ledgers and kept blocks
+read-only, with the walk of `research/R-CL1200-gate/measure_finalisation_lag.py` (run 4's rules:
+`history_differs`'s three kinds, adjustments at 1 bp, newborn bars only).
+
+**Splits.** For each class, its vintage rows are ordered by `observed_at`, and the median `observed_at`
+over the class's files is the CUT.
+* **Fixed split:** fit on bars whose close is before the cut, score on bars whose close is at or after it.
+* **Fresh split:** fit on bars whose close falls on an odd UTC day-of-month, score on even.
+
+**The procedure under test (section 3, unchanged):** the post-close own-bar lags (lo > 0) of the fit
+half; the largest gap; L_c = the bulk's largest hi, rounded up to the hour; fewer than 10 such
+revisions gives UNMEASURED.
+
+**Rules scored on the score half,** for every bar first seen within 4 days of its close:
+* R0, today's rule: consumable at the first vintage at or after the close;
+* R5, O5: consumable at the first vintage at or after close + L_c (R0 where UNMEASURED);
+* R4, O4: consumable at the first vintage after the close whose value equals the previous vintage's,
+  both after the close.
+A bar's CONSUMED value is its value in that vintage. It is REVISED if it differs from the live value by
+more than 1 bp.
+
+**Deciding inputs:** settle_lag_fit_half
+
+**Readings (reported, not criteria):** per class and rule, the revised share, the median and max size
+in bp, the median hours of deferral against R0, and the bars not yet consumable at the record's end.
+
+**Plants** (built inside the gate on copies of the crypto ledgers' values; nothing is written to the
+store):
+* P1: every crypto bar's last rewrite moved to close + 40 h (its value before then perturbed by 50 bp);
+* P2: every crypto bar made final at its first post-close vintage (no rewrites);
+* the healthy twin is the record unchanged.
+
+**Criteria** (materiality chosen a priori, the reason given):
+* **C1, the procedure sees.** P1 gives crypto L_c > 40 h. P2 gives crypto UNMEASURED, never 0. Anything
+  else means the procedure cannot read the record, which is BLIND.
+* **C2, it pays on held-out data.** For every class the fit half MEASURES, on BOTH splits, R5's revised
+  share is at most HALF of R0's. Half is chosen a priori: a rule that waits up to a day and a half
+  must remove most of the provisional consumption, or flagging alone (O3) is the cheaper answer.
+* **C3, it is stable.** For every measured class, L_c on the two splits differs by at most 4 h. 4 h is
+  EODHD's stated crypto and fx refresh interval (S1): two fits closer than one refresh cannot be told
+  apart by the record.
+
+**Verdict.** GREEN if C1, C2 and C3 all hold. RED otherwise. BLIND if C1 fails. **On RED, O5 is not
+built.** The results then report R4 against R0 on the same readings, and the ask goes back with O4 or O3
+and its measured cost. A class that is UNMEASURED on either split is reported as such, and no lag is
+built for it.
+
+**Deciding inputs:** settle_lag_fit_half
