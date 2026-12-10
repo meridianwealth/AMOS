@@ -3698,6 +3698,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-NNNN: regime estimator, decay monitor and forecaster have no single
     # composed predictor module
     "CL-1370": "K00:design",
+    # two readers of one call log disagree on what a call is: the loop's
+    # scorer skips back-labels, the CL-04 gate does not
+    "CL-1371": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
