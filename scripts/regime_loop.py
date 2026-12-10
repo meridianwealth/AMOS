@@ -55,6 +55,31 @@ FEED seam is never silent and `bar_source` carries it; the GAP was silent.
 Every row now carries `seed_last_bar` and `seed_gap_days` (`seed_gap_days()`,
 whose date is threaded in), recorded, never a decision input.
 
+THE CALL COMES FROM THE REGIME PREDICTOR (F11 / CL-1370, 2026-12-10)
+=====================================================================
+Hussain ruled "yes" to re-pointing this loop at
+`regime_forecast.RegimePredictor`, the ONE regime call
+(`cross_asset_loop` was re-pointed the same day). `label_call` asks the
+predictor, whose detector is `FilteredLabelDetector`, the same causal
+`filtered_labels`: the state, the information set and the bar are its
+answer, and every field this loop recorded before reads byte-identical
+(`scripts/mc_cl1370_regime_loop_repoint.py`, the replay over the live log;
+`research/R-CL1370-regime-predictor.md`). Three fields are new and
+recorded only: `predictor` (its version), `regime_age_bars` (the run
+length the detector counts) and `predictor_missing` (which components did
+not answer, and why). The predictor here carries NO decay monitor and NO
+forecaster: none is fitted on a single-asset series, so fragility is
+ABSENT and the row says so rather than carrying a number nobody fitted.
+**Nothing reads this record into sizing.** The section above, "WHY THE
+DETECTION HALF ONLY", still holds: a single-asset forecast waits on a
+fitted single-asset monitor.
+
+One behaviour is stated rather than inherited. Before, the call was the
+label of the NEWEST LABELLED bar, which could sit before the window's
+last bar when that bar carried no causal label. The predictor answers for
+the window's LAST bar only and returns no state otherwise, so such a poll
+writes no row. The replay counts how often that happened on the record.
+
 DETERMINISM
 ===========
 The clock is read here, at the edge, and threaded into the record — never
@@ -74,6 +99,25 @@ sys.path.insert(0, str(REPO))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
 
 from adaptive_apex.runtime import regime_estimator as re_  # noqa: E402
+from adaptive_apex.runtime import regime_forecast as RF  # noqa: E402
+
+#: F11 / CL-1370: the one regime call. Detector only: no single-asset decay
+#: monitor or forecaster is fitted, and the predictor names both as missing.
+PREDICTOR = RF.RegimePredictor(detector=RF.FilteredLabelDetector())
+
+
+def label_call(window, *, predictor=None):
+    """The regime call for `window`'s last bar, from the regime predictor.
+
+    Returns the `RegimePrediction`, or None where the predictor has no state
+    (too little history, or a last bar with no causal label). The call is
+    made AT the last bar (`computed_at` is its date, threaded from the data,
+    never a clock)."""
+    if not window:
+        return None
+    p = (PREDICTOR if predictor is None else predictor).predict(
+        window=window, computed_at=str(window[-1]["ts"]))
+    return p if p.state is not None else None
 
 #: **THE FULL §8 GROUP A SPOT-ROUTE UNIVERSE.** All ten assess CONDITIONAL
 #: via `crypto_screening`. Group B (DOGE, ICP, RENDER, SUI) is RESEARCH-ONLY
@@ -337,11 +381,12 @@ def main() -> int:
             ticks.append(px)
             pending[sym] = (day, ticks)
 
-            labels = re_.filtered_labels(hist[sym])
-            if not labels:
+            # F11 / CL-1370: the call is the regime predictor's.
+            call = label_call(hist[sym])
+            if call is None:
                 continue
-            last_ts = max(labels)
-            state, info_set = labels[last_ts]
+            last_ts = call.computed_at
+            state, info_set = call.state, call.detection.information_set
             changed = last_state.get(sym) != state
             last_state[sym] = state
 
@@ -374,6 +419,10 @@ def main() -> int:
                 "write_reason": ("first-poll" if polls == 1 else
                                  "bar-roll" if rolled else "label-change"),
                 "release": _release_id_here(),  # CL-244, addendum 717 ruling 1: every record row carries the release id
+                # F11 / CL-1370: recorded only; nothing reads these into sizing.
+                "predictor": call.version,
+                "regime_age_bars": call.detection.age,
+                "predictor_missing": dict(call.missing),
             }
             from adaptive_apex.governance.locked_append import open_append
             with open_append(LOG, "a", encoding="utf-8") as fh:

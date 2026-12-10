@@ -661,6 +661,11 @@ class Detection:
     age: Optional[int] = None
     model_version: str = ""
     note: str = ""
+    #: The §35 information set the state was declared under, where the
+    #: detector says (`FilteredLabelDetector`: "FILTERED"). Added F11 /
+    #: CL-1370 2026-12-10 so `scripts/regime_loop.py` records it from the
+    #: predictor's answer rather than restating it. None where not said.
+    information_set: Optional[str] = None
 
 
 class FilteredLabelDetector:
@@ -700,7 +705,8 @@ class FilteredLabelDetector:
                 break
             age += 1
         return Detection(state=state, age=age, model_version=self.model_version,
-                         note="filtered (causal) label of the last bar")
+                         note="filtered (causal) label of the last bar",
+                         information_set=labels[labelled[-1]][1])
 
 
 class CrossAssetDetector:

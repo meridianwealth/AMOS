@@ -1,0 +1,112 @@
+{
+ "R24": "F11 / CL-1370 regime_loop re-point: HEAD fields byte-identical through the predictor",
+ "head": null,
+ "legs": {
+  "A_eod_first_poll": {
+   "windows": 1290,
+   "identical": 1290,
+   "series_absent": 0,
+   "diffs": [],
+   "vs_record": 1290,
+   "vs_record_same": 1290
+  },
+  "B_live_bar_roll": {
+   "windows": 1160,
+   "identical": 1160,
+   "series_absent": 0,
+   "diffs": [],
+   "vs_record": 1160,
+   "vs_record_same": 701
+  },
+  "C_every_prefix": {
+   "windows": 8000,
+   "identical": 8000,
+   "series_absent": 0,
+   "diffs": [],
+   "vs_record": 0,
+   "vs_record_same": 0
+  }
+ },
+ "series": {
+  "ADA-USD": [
+   3356,
+   "2026-12-09"
+  ],
+  "ADA-USD/USD-DEFLATED": [
+   3356,
+   "2026-12-09"
+  ],
+  "ATOM-USD": [
+   2825,
+   "2026-12-07"
+  ],
+  "ATOM-USD/USD-DEFLATED": [
+   2825,
+   "2026-12-07"
+  ],
+  "AVAX-USD": [
+   2314,
+   "2026-12-07"
+  ],
+  "AVAX-USD/USD-DEFLATED": [
+   2314,
+   "2026-12-07"
+  ],
+  "BTC-USD": [
+   5995,
+   "2026-12-10"
+  ],
+  "BTC-USD/USD-DEFLATED": [
+   5995,
+   "2026-12-10"
+  ],
+  "DOT-USD": [
+   2302,
+   "2026-12-09"
+  ],
+  "DOT-USD/USD-DEFLATED": [
+   2302,
+   "2026-12-09"
+  ],
+  "ETH-USD": [
+   4144,
+   "2026-12-10"
+  ],
+  "ETH-USD/USD-DEFLATED": [
+   4144,
+   "2026-12-10"
+  ],
+  "LINK-USD": [
+   3368,
+   "2026-12-09"
+  ],
+  "LINK-USD/USD-DEFLATED": [
+   3368,
+   "2026-12-09"
+  ],
+  "SOL-USD": [
+   2434,
+   "2026-12-09"
+  ],
+  "SOL-USD/USD-DEFLATED": [
+   2434,
+   "2026-12-09"
+  ],
+  "XLM-USD": [
+   4509,
+   "2026-12-09"
+  ],
+  "XLM-USD/USD-DEFLATED": [
+   4509,
+   "2026-12-09"
+  ],
+  "XRP-USD": [
+   4875,
+   "2026-12-09"
+  ],
+  "XRP-USD/USD-DEFLATED": [
+   4875,
+   "2026-12-09"
+  ]
+ }
+}

@@ -493,3 +493,48 @@ def auc(scores: Sequence[float], labels: Sequence[bool]) -> Optional[float]:
             elif p == n:
                 ties += 1
     return (wins + 0.5 * ties) / (len(pos) * len(neg))
+
+
+def single_asset_covariates(closes_by: Mapping[str, Sequence[tuple]]) -> dict:
+    """The decay monitor's covariates for SINGLE-ASSET series, per (unit, ts).
+
+    F11 / CL-04 (2026-12-10, session A1): the library home of
+    `scripts/mc_f11_regime_modules._single_covariates`, which fitted the world-S
+    monitor that D-S reads (`research/R-CL04-step1-break.py` `world_s`). That gate
+    script is pinned by its pre-registrations and keeps its copy; the shadow record
+    (`testing/regime_sizing_shadow.py`) reads this one, and
+    `tests/test_cl04_shadow_ds_bs.py` pins the two byte-equal. Each is a proxy:
+
+    vix           21-bar annualised realised vol (trailing, not implied)
+    term_ratio    21-bar over 63-bar realised vol
+    participation share of up days in the last 21 bars (the unit's own)
+    rho_proxy     minus the cross-sectional stdev of same-day returns across the
+                  units trading that day (one value per date, shared), so it depends
+                  on WHICH units are passed together
+    """
+    rets = {}
+    for u, cl in closes_by.items():
+        rets[u] = {cl[i][0]: math.log(cl[i][1] / cl[i - 1][1])
+                   for i in range(1, len(cl))}
+    disp = {}
+    for d in sorted(set().union(*[set(r) for r in rets.values()])):
+        xs = [r[d] for r in rets.values() if d in r]
+        if len(xs) >= 3:
+            m = sum(xs) / len(xs)
+            disp[d] = -(sum((x - m) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5
+    out = {}
+    for u, cl in closes_by.items():
+        dates = [d for d, _ in cl][1:]
+        r = [rets[u][d] for d in dates]
+        for i in range(63, len(r)):
+            def vol(n):
+                w = r[i - n + 1:i + 1]
+                m = sum(w) / n
+                return (sum((x - m) ** 2 for x in w) / (n - 1)) ** 0.5
+            v21, v63 = vol(21), vol(63)
+            out[(u, dates[i])] = {
+                "vix": v21 * 252 ** 0.5,
+                "term_ratio": v21 / v63 if v63 > 0 else 1.0,
+                "participation": sum(1 for x in r[i - 20:i + 1] if x > 0) / 21,
+                "rho_proxy": disp.get(dates[i], 0.0)}
+    return out

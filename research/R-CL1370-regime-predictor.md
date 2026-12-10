@@ -117,3 +117,86 @@ changes nothing recorded (1,348 of 1,348); the simulation says the fold is the o
 clears the clauses yet cannot be read as timing evidence (INCONCLUSIVE). They DISAGREE on one point:
 the step-4 run puts D-S ahead of tiers on the untouched universe and behind them on the held book. That
 disagreement is why sizing stays at A and the fold goes to the forward shadow, not to a consumer.
+
+## The three ruled follow-ons, built (session A1, 2026-12-10, after the clear)
+
+Handed by amos-assistant at Hussain's three rulings of 2026-12-10 (ledger addendum 1657 lists them).
+
+### 1. `scripts/regime_loop.py` re-pointed to the predictor (RULED "yes")
+
+**Gap.** The per-asset live loop still read `regime_estimator.filtered_labels` by hand, so the estate
+had two regime calls: the predictor (cross-asset loop) and a hand-read labeller (per-asset loop).
+**Build.** `label_call` asks `RegimePredictor(detector=FilteredLabelDetector())` at the window's last
+bar. `Detection` gains `information_set` (the detector's own, "FILTERED"), so the row's field comes from
+the predictor's answer rather than being restated. Three new recorded-only fields: `predictor`,
+`regime_age_bars`, `predictor_missing`. No single-asset monitor or forecaster is fitted, so fragility is
+ABSENT and the row names both as missing. Nothing reads the record into sizing. **What it does that the
+check does not require:** one call path for both live loops, and every row now says which components
+did not answer and why.
+
+**Measured on this tree (derived from data, live log `data/loop_state/regime_loop_calls.jsonl`, 174,315
+rows, and a snapshot of the live cache's daily files; `scripts/mc_cl1370_regime_loop_repoint.py`,
+record `artifacts/mc_cl1370_regime_loop_repoint/result.json`):**
+- A. Every FILTERED-2 first-poll row (window = seed through `seed_last_bar`): **1,290 of 1,290
+  identical** HEAD vs predictor, and 1,290 of 1,290 equal to what the row recorded.
+- B. Every FILTERED-2 kraken-live bar-roll row, on the vendor series through `as_of_bar`: **1,160 of
+  1,160 identical**; 701 of 1,160 equal the record, informational only, because the live Kraken bar
+  closes are not recorded and the vendor's close stands in for them.
+- C. Every prefix of all 20 series over their last 400 bars: **8,000 of 8,000 identical**.
+- The stated behaviour change (a last bar with no causal label writes no row) did not occur on any of
+  the 10,450 windows.
+
+### 2. The regime census (RULED: "retire any older regime forecasting files")
+
+Run: `tools/capability_inventory.py --check` regime (165 modules), forecast (36), exit (280),
+detector (62); Glob of `adaptive_apex/`, `scripts/`, `tests/` by name; every importer traced.
+Canonical: `runtime/regime_estimator.py` (causal labeller), `runtime/regime_exit.py` (decay monitor),
+`runtime/regime_forecast.py` (forecasters, detectors, `RegimePredictor`), `runtime/cross_asset_regime.py`
+(the estimator `CrossAssetDetector` wraps).
+
+| file | class | why / replacement and callers |
+|---|---|---|
+| runtime/regime_assess.py | DISTINCT | the §35 emitter seam (SVC-024); `PlaceholderEstimator` is a self-declared SEAM (S5), not a duplicate to route around. Callers: call_store, regime_events, regime_recorder, apex_harness_m11, family_regime_builders |
+| runtime/regime_filter.py, runtime/regime_recorder.py (`FittedEstimator`), runtime/regime_parameters.py, research/regime_features.py, research/regime_fit.py, tests/synthetic_regime_harness.py | DISTINCT, PARALLEL MODEL — HELD for Hussain | the Gaussian-HMM path (R-EST-6/7/8, R-WIRE-1 stage one, "wired to RECORD, not to be consumed"). Same ROLE as `filtered_labels`, different model. Its only non-test consumer is the RG scenario family (`scenarios/family_regime_builders.py`, `apex_harness_m11.py`). Moving those onto the predictor changes what the RG scenarios score, which R3 forbids in a build. NOT deleted; the question is his (below) |
+| runtime/regime_events.py | DISTINCT | EVT-013 change events; `_supporting` counts a run length as the detector's age does, a 4-line overlap, not a module |
+| runtime/liquidity_regime.py | DISTINCT | spread state, not the market regime |
+| runtime/cross_asset_panel.py, contracts/regime.py | DISTINCT | inputs and vocabulary the canonical modules read |
+| research/regime_lag.py, regime_performance.py, regime_proposals.py, regime_weight_test.py, cross_asset_validation.py | DISTINCT | consumers and measurements of the labeller, not labellers |
+| research/plot_regime.py | DISTINCT (dead) | plots the v1 strategy's `trend_up` gate; no caller, no test. Not an estimator component; retirement offered, not taken |
+| alpha/ema_regime_v3.py, alpha/trend_breakout_v1.py | DISTINCT | strategy-local filters |
+| alpha/empirical_bucket_forecast.py, run_regime_backtest.py | DISTINCT | not regime estimation |
+| health/shadow_exit.py, tools/shadow_exit.py | DISTINCT | name match only (health shadow exit) |
+| scenarios/family_regime.py, family_regime_builders.py | DISTINCT | the RG scenario set and its builders |
+| testing/regime_sizing_shadow.py | DISTINCT | the CL-04 shadow record (item 3 below) |
+| scripts/regime_estimator_accuracy.py, run_regime_proposals.py, build_cross_asset_panel.py | DISTINCT | runners of canonical code |
+| scripts/mc_f11_regime_modules.py `_single_covariates` | FOLDED | library home now `regime_exit.single_asset_covariates`; the pinned gate keeps its copy, `tests/test_cl04_shadow_ds_bs.py` pins them equal |
+| scripts/measure_cl719_stale_share.py `centred_labels` | DISTINCT | reproduces a recorded CL-719 measurement (centred hindsight truth) |
+| scripts/loop_background.py `_forward_regime` | CALLER, not a module | reads `filtered_labels` by hand in the creation loop; recommended for the same re-point as item 1, with its own replay. Not taken here: a standing-loop change the ruling did not name |
+
+**Finding (R3, where a build does not move the verdict).** No module is SUPERSEDED by the predictor:
+the predictor's components had no older copies left once `cross_asset_loop` and `regime_loop` were
+re-pointed. **Nothing was deleted, and no test was folded or retired: collected and passed are
+unchanged by the census.** The one real duplication is the HMM path's parallel labeller, which has a
+live consumer (the RG scenarios) that cannot be moved without changing what those scenarios score.
+Question for Hussain: retire the HMM path (and re-point the RG scenarios, re-scored under §46.3), or
+keep it as the ruled R-EST-6 model beside the causal labeller.
+
+### 3. D-S and B-S in the shadow record (R-CL04-1 re-ask, RULED "yes")
+
+**Gap.** The step-4 result asked for a forward test of D-S and B-S and nothing recorded one.
+**Build.** `scripts/freeze_cl04_ds_bs.py` re-runs the gate's own world S on the held book and freezes,
+into `artifacts/cl04_ds_bs_frozen/frozen_20261210.json`: B-S tiers (refused unless equal to the run
+record's `worlds.S.tiers` to 3 dp: LOW_VOLATILITY_RANGE 1.0, VOLATILE_ADVANCE 0.551, VOLATILE_DRAWDOWN
+0.468), D-S's per-state fit-window CDFs (11,664 and 11,219 points), and the decay monitor's parameter
+set fitted through 2019-12-31, captured as `world_s` registers it. `regime_sizing_shadow.measure_ds_bs`
+reads each live strategy's own series through `RegimePredictor(FilteredLabelDetector, frozen
+ExitMonitor, haircut 1.0)`, decides on the previous bar, and writes `data/tester/
+regime_sizing_shadow_ds_bs.jsonl`. It runs inside `measure`, so the tester cycle carries it with no
+loop edit; a failure is recorded on the summary, never raised. **Nothing is wired to sizing.** Stated
+difference from the gate: `rho_proxy` is cross-sectional and is computed over the record's live
+strategies, not the gate's book. **What it does that the check does not require:** the record carries
+the predictor's state, raw fragility and basis per row, so the re-ask can see WHY D-S released size,
+not only that it did.
+
+**Plants.** `tests/test_cl04_shadow_ds_bs.py` (11) and `tests/test_cl1370_regime_loop_repoint.py` (3):
+14 of 14 RED on HEAD 615f153e, 14 of 14 GREEN with the build.

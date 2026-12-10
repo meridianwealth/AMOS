@@ -183,7 +183,8 @@ def shadow_rows(sid: str, paper: Sequence[Tuple[str, float, bool]], lab, keys, v
     return out
 
 
-def measure(root: str, on: str, *, series_for=None, cost_for=None, write: bool = True) -> dict:
+def measure(root: str, on: str, *, series_for=None, cost_for=None, write: bool = True,
+            ds_bs: bool = True, frozen: Optional[Mapping] = None) -> dict:
     """One pass. Returns a summary for the tester cycle's row."""
     from adaptive_apex.governance.locked_append import append_line
     calls = _rows(os.path.join(root, CALLS_REL))
@@ -227,7 +228,208 @@ def measure(root: str, on: str, *, series_for=None, cost_for=None, write: bool =
     summary["reask_since"] = since
     summary["reask_episodes"] = [list(e) for e in due]
     summary["reask_due"] = len(due) >= REASK_EPISODES
+    if ds_bs:
+        # F11 / CL-04 (R-CL04-1 re-ask, RULED 2026-12-10): D-S and B-S, by the regime
+        # predictor, into their own store. A failure is recorded, never raised: it must
+        # not cost the C1 / inverse-vol rows above.
+        try:
+            summary["ds_bs"] = measure_ds_bs(root, on, t1=t1, view=view, series_for=series_for,
+                                             cost_for=cost_for, frozen=frozen, write=write)
+        except Exception as exc:  # noqa: BLE001
+            summary["ds_bs"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     return summary
+
+
+# ------------------------------------------- D-S and B-S, by the regime predictor ----
+#
+# RULED (R-CL04-1 re-ask, Hussain "yes", 2026-12-10, relayed by amos-assistant; the
+# recommendation is research/R-CL04-regime-sizing-multipliers.md section 19): sizing stays
+# CONSTANT 1.0 / 1.0 / 1.0, and the two schemes step 4 could not decide go to the shadow
+# record as the forward test. NOTHING HERE SIZES ANYTHING.
+#
+# - **B-S** (the estimator alone): m = t_s, the world-S tier of the single-asset causal
+#   state s (`research/R-CL04-step1-break.py` `tiers_from`, world "S").
+# - **D-S** (the predictor's composition): in a stressed state m = t_s + (1 - t_s) F_s(p),
+#   F_s the empirical CDF of the monitor's MODEL fragility within s on the fit window; in
+#   calm, and on any answer that is not MODEL, m = t_s (calm's tier is 1). The monitor's
+#   RANK moves size, never its level.
+#
+# Every number is the gate's, frozen by `scripts/freeze_cl04_ds_bs.py` into
+# `DS_BS_FROZEN` (tiers, CDFs and the decay monitor's parameter set fitted through
+# 2019-12-31): DERIVED FROM DATA, the held book's 13 strategies in world S, record
+# `artifacts/mc_cl1370_predictor_sizing/run_20261210.json`. The call itself is
+# `regime_forecast.RegimePredictor` (FilteredLabelDetector + the frozen ExitMonitor,
+# haircut 1.0: the raw rank is what D-S was scored on).
+#
+# STATED DIFFERENCE FROM THE GATE. `rho_proxy` is a cross-sectional covariate, so it is
+# computed over the strategies this record holds (the registry's live ones), not over the
+# gate's held book; the row says so in `basis`.
+
+DS_BS_STORE_REL = "data/tester/regime_sizing_shadow_ds_bs.jsonl"
+DS_BS_FROZEN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "artifacts", "cl04_ds_bs_frozen", "frozen_20261210.json")
+DS_BS_RULING = "R-CL04-1 re-ask, RULED 2026-12-10"
+DS_BS_BASIS = ("m decided on the previous bar's predictor call on the strategy's own series; "
+               "shadow = m x the T1 paper's net daily return - |dm| x class side cost on a bar "
+               "held into; rho_proxy over this record's live strategies, not the gate's book")
+
+
+def load_frozen(path: Optional[str] = None) -> dict:
+    with open(path or DS_BS_FROZEN, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def frozen_predictor(frozen: Mapping):
+    """The regime predictor D-S and B-S are read from: the causal single-asset detector and the
+    world-S decay monitor as frozen. No forecaster: neither scheme reads a distribution."""
+    from adaptive_apex.runtime import regime_exit as RX
+    from adaptive_apex.runtime import regime_forecast as RF
+    from adaptive_apex.runtime.parameter_store import ParameterSet, ParameterStore
+    ps = dict(frozen["monitor_set"])
+    ps["stated_gaps"] = tuple(ps.get("stated_gaps") or ())
+    store = ParameterStore()
+    store.register(ParameterSet(**ps))
+    return RF.RegimePredictor(detector=RF.FilteredLabelDetector(),
+                              monitor=RX.ExitMonitor(store), haircut=1.0)
+
+
+def bs_multiplier(state: Optional[str], frozen: Mapping) -> float:
+    return float(frozen["tiers"].get(state, 1.0)) if state else 1.0
+
+
+def ds_multiplier(state: Optional[str], p: Optional[float], basis: str, frozen: Mapping) -> float:
+    import bisect
+    t = bs_multiplier(state, frozen)
+    if not state or state == frozen["calm"] or t >= 1.0:
+        return 1.0
+    cdf = frozen["cdf"].get(state)
+    if basis != "MODEL" or p is None or not cdf:
+        return t
+    return t + (1.0 - t) * bisect.bisect_right(cdf, p) / len(cdf)
+
+
+def predictor_signals(series_by_unit: Mapping[str, Sequence[Tuple[str, float]]],
+                      wanted: Mapping[str, Iterable[str]], predictor) -> Dict[str, Dict[str, tuple]]:
+    """{unit: {day: (state, fragility_raw, basis)}} for each wanted day, each the predictor's
+    call on the unit's own series THROUGH that day (the window ends there: causal)."""
+    from adaptive_apex.runtime import regime_estimator as RE
+    from adaptive_apex.runtime import regime_exit as RX
+    cov = RX.single_asset_covariates({u: list(s) for u, s in series_by_unit.items() if s})
+    out: Dict[str, Dict[str, tuple]] = {}
+    for u, series in series_by_unit.items():
+        want = set(wanted.get(u) or ())
+        window = [{"ts": d, "close": px} for d, px in series]
+        lab = RE.filtered_labels(window) if want else {}
+        seq = [d for d, _ in series if d in lab]
+        at = {d: i for i, d in enumerate(seq)}
+        got = {}
+        for k, (d, _) in enumerate(series):
+            if d not in want:
+                continue
+            i = at.get(d)
+            prior = (cov.get((u, seq[i - RX.HORIZON_BARS]))
+                     if i is not None and i >= RX.HORIZON_BARS else None)
+            p = predictor.predict(computed_at=d, window=window[:k + 1], row=cov.get((u, d)),
+                                  prior=prior)
+            got[d] = (p.state, p.fragility_raw, p.fragility_basis)
+        out[u] = got
+    return out
+
+
+def ds_bs_rows(sid: str, paper: Sequence[Tuple[str, float, bool]], sig: Mapping[str, tuple],
+               frozen: Mapping, cost_side: float, done: set, version: str) -> List[dict]:
+    out, prev_bs, prev_ds, prev_day = [], None, None, None
+    keys = sorted(sig)
+    for day, ret, held in paper:
+        if prev_day is None:
+            prev_day = day
+            continue
+        import bisect
+        i = bisect.bisect_right(keys, prev_day) - 1
+        sbar = keys[i] if i >= 0 else None
+        state, p, basis = sig[sbar] if sbar else (None, None, "ABSENT")
+        m_bs, m_ds = bs_multiplier(state, frozen), ds_multiplier(state, p, basis, frozen)
+        c_bs = abs(m_bs - prev_bs) * cost_side if (held and prev_bs is not None) else 0.0
+        c_ds = abs(m_ds - prev_ds) * cost_side if (held and prev_ds is not None) else 0.0
+        if (sid, day) not in done:
+            out.append({"strategy_id": sid, "bar": day, "paper_ret": ret, "held_into": held,
+                        "s_label_bar": sbar, "s_label": state, "s_fragility": p,
+                        "s_basis": basis, "m_bs": m_bs, "shadow_ret_bs": m_bs * ret - c_bs,
+                        "m_ds": m_ds, "shadow_ret_ds": m_ds * ret - c_ds,
+                        "predictor": version, "ruling": DS_BS_RULING, "basis": DS_BS_BASIS})
+        prev_bs, prev_ds, prev_day = m_bs, m_ds, day
+    return out
+
+
+def measure_ds_bs(root: str, on: str, *, t1=None, view=None, series_for=None, cost_for=None,
+                  frozen: Optional[Mapping] = None, write: bool = True) -> dict:
+    """One D-S / B-S pass over the live strategies' T1 paper, into `DS_BS_STORE_REL`."""
+    from adaptive_apex.governance.locked_append import append_line
+    from adaptive_apex.runtime.regime_forecast import PREDICTOR_VERSION
+    frozen = load_frozen() if frozen is None else frozen
+    if t1 is None:
+        t1 = _rows(os.path.join(root, T1_REL))
+    if view is None:
+        from adaptive_apex.testing.forward_registry import read as read_registry
+        view = read_registry(root, path=os.path.join(root, REG_REL))
+    store = os.path.join(root, DS_BS_STORE_REL)
+    done = {(r.get("strategy_id"), r.get("bar")) for r in _rows(store)}
+    summary: dict = {"on": on, "written": 0, "strategies": 0, "no_series": [],
+                     "frozen": os.path.basename(DS_BS_FROZEN), "ruling": DS_BS_RULING}
+    papers, series_by, costs = {}, {}, {}
+    for s in view.live:
+        sid = s["strategy_id"]
+        paper = [p for p in paper_returns(t1, sid) if p[0] <= on]
+        if len(paper) < 2:
+            continue
+        try:
+            series = [(d, px) for d, px in (series_for or _series_for)(root, s["instrument"])
+                      if d <= on]
+        except Exception as exc:  # noqa: BLE001 — recorded as unmeasured, by name
+            summary["no_series"].append(f"{sid}: {type(exc).__name__}")
+            continue
+        papers[sid], series_by[sid] = paper, series
+        costs[sid] = (cost_for or _cost_for)(s["instrument"])
+    # Only the calls a PENDING row reads: its own previous bar's, and the one before that
+    # (the |dm| cost compares against the previous multiplier). A paper day reads the newest
+    # series bar at or before it.
+    import bisect
+    wanted: Dict[str, set] = {}
+    for sid, paper in papers.items():
+        days = [d for d, _ in series_by[sid]]
+        need = set()
+        for j in range(1, len(paper)):
+            if (sid, paper[j][0]) in done:
+                continue
+            for k in (j - 1, j - 2):
+                if k >= 0:
+                    i = bisect.bisect_right(days, paper[k][0]) - 1
+                    if i >= 0:
+                        need.add(days[i])
+        wanted[sid] = need
+    sigs = predictor_signals(series_by, wanted, frozen_predictor(frozen))
+    for sid, paper in papers.items():
+        summary["strategies"] += 1
+        rows = ds_bs_rows(sid, paper, sigs.get(sid, {}), frozen, costs[sid], done,
+                          PREDICTOR_VERSION)
+        for r in rows:
+            if write:
+                append_line(store, json.dumps(r, sort_keys=True))
+            summary["written"] += 1
+    summary["book"] = ds_bs_summary(_rows(store))
+    return summary
+
+
+def ds_bs_summary(rows: Sequence[Mapping]) -> dict:
+    """Cumulative return and max drawdown of the equal-weight book: paper, B-S and D-S."""
+    days: Dict[str, Dict[str, List[float]]] = {}
+    for r in rows:
+        d = days.setdefault(r["bar"], {"paper": [], "bs": [], "ds": []})
+        d["paper"].append(r["paper_ret"])
+        d["bs"].append(r["shadow_ret_bs"])
+        d["ds"].append(r["shadow_ret_ds"])
+    order = sorted(days)
+    return {k: _path([statistics.mean(days[d][k]) for d in order]) for k in ("paper", "bs", "ds")}
 
 
 #: F11 / CL-04 (2026-12-02, session A1). The ruling whose re-ask this record counts toward, and
