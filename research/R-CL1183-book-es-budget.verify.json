@@ -1,0 +1,413 @@
+{
+ "version": 1,
+ "note": "research/R-CL1183-book-es-budget.md",
+ "claims": [
+  {
+   "key": "0e7a17c1771ee4ab",
+   "claim": "E-B is the real book, but it observes equity at fills only, so it reaches 30 points after about 600 days at kraken's pace.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "kraken fill pace and 600 days only in note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "12e9ebec476884ab",
+   "claim": "A proxy book that does not fit the real book (MAR33's 75%) is NOT tested.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "only research note says proxy fit untested",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1"
+  },
+  {
+   "key": "13beaa2a24e75487",
+   "claim": "MAR33 does not wait for the book's own history.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "MAR33 reading is the note's external-source claim",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "1b23a4c159c78c5a",
+   "claim": "Run: --plant claim, seed 20261210; Verdict: RED (caught); I1: 0; I2: 129; I3: 308; I4 (bad / qualifying): —",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_plant_claim_20261210.json",
+   "why": "claim plant RED, i2 129, i3 308",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1c6b0df01df3bf5b",
+   "claim": "On seed 1183, 600 of the 2,000 worlds read NOT FUNDABLE AT FRAMEWORK SIZE where HEAD would have recommended the floor, and 462 worlds had a zero book budget.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_seed1183.json",
+   "why": "not_fundable 600, es_zero 462, worlds 2000",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "22ef0b8237ed9b7b",
+   "claim": "Seeds: fixed 1183 and 20261210, plus one fresh seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1183_book_es.py",
+   "why": "R24 seeds 1183, 20261210, fresh SystemRandom seed",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "step marker exists only in the research note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "409c2e16c3169157",
+   "claim": "Live effect on 2026-12-10: both live ranges ([714, 714] and [363, 363]) become UNMEASURED (the paper book has 90 of 100 days), and nothing places an order (pilot GBP 25, CL-1165).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "projected live effect; store now shows 711 not 714",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "5a25f7c0de73f6bb",
+   "claim": "Simulation leg: scripts/mc_cl1183_book_es.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1183_book_es.py",
+   "why": "script exists at the named path",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "66433c5a341d4586",
+   "claim": "I1: no recommended range lies above the bounded point x 1.5 or above the framework bound.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1183_book_es.py",
+   "why": "I1 checks hi against 1.5x point and bound",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "69a6bea9fea7611b",
+   "claim": "Run: --plant floor, seed 20261210; Verdict: RED (caught); I1: 621; I2: 0; I3: 0; I4 (bad / qualifying): —",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_plant_floor_20261210.json",
+   "why": "floor plant RED, i1_bad 621",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7659678ed683d2a7",
+   "claim": "Both are addendum 153's hard zeros, read as written.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/dynamic_envelope.py",
+   "why": "hard zeros: under 30 obs, non-positive mean, machine refusal",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "7ec90097db5f81e7",
+   "claim": "F-A has no source and breaks ~~addendum 665's~~ R-F02-5's (addendum 685) MIN direction at the range: 2 of 2 live ranges sit above the point.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "F-A critique in note; live ranges 711 and 363 now",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "82b274116d5a4b78",
+   "claim": "book_tier is fed from the same budget. es_used_fraction = (sum of the recommended points) / (es_fraction x capital) per venue, so the ladder's ES arm (risk_switches line 116) stops reading a constant 0.0 (the R09 note on this row).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/risk_switches.py",
+   "why": "line 116 ES arm exists; t2_live_run omits es_used_fraction",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "85e8ff4f73fd2f7a",
+   "claim": "The materiality and the world counts are fixed in step 4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1183_book_es.py",
+   "why": "2000 worlds default, I4_MIN 50, tolerances cite section 4",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "935746265bed84a6",
+   "claim": "E-C's zero reads UNMEASURED, never \"no bound\". When es_budget_fraction returns 0.0 because the book is below a floor or a machine refuses, the record says the ES budget is UNMEASURED and gives the book's day count against the floor.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "refinement 2 is a planned design, not built code",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "97c764a197890b05",
+   "claim": "~~Addendum 665~~ Addendum 685 / R-F02-5 (bounds combined by MIN): F-B is the reading that keeps the direction at the range.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-F02-5 combines by MIN; 665 is MXNZAR, rightly struck",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "991f32c11f004ea0",
+   "claim": "Run 1's FAIL stands on record: section 4.1 gives its cause and the correction route.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "run1 FAIL records exist; section 4.1 only in note",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1"
+  },
+  {
+   "key": "99507ef2565b1322",
+   "claim": "Run: --plant claim, seed 1183; Verdict: RED (caught); I1: 0; I2: 131; I3: 297; I4 (bad / qualifying): —",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_plant_claim_1183.json",
+   "why": "claim plant RED, i2 131, i3 297",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9a646b4624e932ab",
+   "claim": "Addendum 153 (layer 1's form and its hard zeros): reused unchanged; only its caller is new.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/dynamic_envelope.py",
+   "why": "es_budget_fraction cites addendum 153, form and zeros intact",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "9cea68c1ea94b049",
+   "claim": "Run: seed 1183; Verdict: PASS; I1: 0; I2: 0; I3: 0; I4 (bad / qualifying): 0 / 381",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_seed1183.json",
+   "why": "PASS, i1-i3 0, i4_bad 0, 381 worlds",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b7ed4ab7fc02970a",
+   "claim": "E-C is a proxy the sizer already reads, measured today at 90 of the resampler's 100 days.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "90 of 100 days figure only in note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "bb2de03b7d0dc847",
+   "claim": "A fee that is large relative to the POSITION is outside every method step 2 read; the gate draws floors up to 250x the smallest bound, so the build's behaviour there is measured, not sourced.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "only the note states 250x; no primary source",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1"
+  },
+  {
+   "key": "be2c42c57cc2341e",
+   "claim": "Step 2 adds the condition MAR33 puts on a proxy: a stated fit.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "step-2 condition stated only in the note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "c157163e1ddd4110",
+   "claim": "Addendum 1008 (R-CL466-1, the shrink and its 30 floor): untouched.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1008 header: 30-trade floor stands, R-CL466-1",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "c22c9b416bf336b6",
+   "claim": "Run: seed 20261210; Verdict: PASS; I1: 0; I2: 0; I3: 0; I4 (bad / qualifying): 0 / 366",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_seed20261210.json",
+   "why": "PASS, all zero, i4_worlds 366",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c569829a9dcfc5dc",
+   "claim": "F-B fits the step-2 direction and the ruled MIN.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "F-B fit asserted only in the note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "c6cd649995fa0fd1",
+   "claim": "I4, the healthy twin: a calm book with at least 100 days and a floor below the point yields a range (the clamp does not zero everything).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1183_book_es.py",
+   "why": "I4 requires n>=100, es>0, floor<=0.5x point yields range",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "c8bbd878a24dbd7c",
+   "claim": "No real book exists to fit against, and the record says the budget stands on the paper book.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "only research note; no ledger entry found",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1"
+  },
+  {
+   "key": "dc49c4fae102e1cb",
+   "claim": "F-B + E-C, with refinements 1 to 4. The book-level ES budget is computed on the paper book: the equal-weight mean of the budgeted strategies' paths, each the sizer's own restated path.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "recommendation text appears only in the note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "dcea3bdc21d80b0c",
+   "claim": "Kept only as a component: whatever is built, the basis must never claim a clamp that did not run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "design stance appears only in the research note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "e0374e523984de79",
+   "claim": "What moves in about 10 book days: E-C starts producing a fraction, and the clamp binds from then on.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "forward projection stated only in the note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "e18147bcc70fd51c",
+   "claim": "Run: --plant floor, seed 1183; Verdict: RED (caught); I1: 600; I2: 0; I3: 0; I4 (bad / qualifying): —",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_plant_floor_1183.json",
+   "why": "floor plant RED, i1_bad 600",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e34dc97de7517404",
+   "claim": "I4 holds on 351 to 381 qualifying worlds a seed, against the 50 required; and both plants read RED on both fixed seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1183_book_es.py",
+   "why": "I4_MIN 50; worlds 351-381; both plants RED",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1"
+  },
+  {
+   "key": "f0586300fd776d38",
+   "claim": "Run: fresh seed 2639139285; Verdict: PASS; I1: 0; I2: 0; I3: 0; I4 (bad / qualifying): 0 / 351",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_fresh.json",
+   "why": "seed 2639139285 PASS, i4_worlds 351",
+   "run": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f0b7b66d55991c1f",
+   "claim": "Run 2 used 2,000 worlds a seed, the build uncommitted in wt-A4 (identical to run 1's), and outputs under research/cl1183/r2_.json:",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1183/r2_seed1183.json",
+   "why": "r2 outputs show 2000 worlds; uncommitted-build part unchecked",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f75e626ad304bffb",
+   "claim": "The gate is scripts/mc_cl1183_book_es.py: synthetic worlds of strategy paths and venue floors, through the REAL estimate_budget and the REAL es_budget_fraction.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1183_book_es.py",
+   "why": "gate uses real estimate_budget and es_budget_fraction",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  },
+  {
+   "key": "f87f0fdd22446a1d",
+   "claim": "This edits t2_live_run.main, held by A3 (F176): it is built when that claim releases, and is not waived.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1183-book-es-budget.md",
+   "why": "A3 claim on t2_live_run.main only in note",
+   "run": "7ffc84cf-9529-4a50-b350-0592dd599e73"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "42f14a14-e615-4a80-8a60-6863beba996d",
+   "cost_usd": 0.5044841,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "8676d12b-fa8c-48c9-80df-f65d538ba11e",
+   "cost_usd": 0.29407549999999993,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "7b39088f-e1ba-4f06-97b7-967e5c91c506",
+   "cost_usd": 0.47683359999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "6a976160-94ac-4e9a-af0d-6e9b0b1b6f3e",
+   "cost_usd": 0.33478209999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "7ffc84cf-9529-4a50-b350-0592dd599e73",
+   "cost_usd": 0.42521499999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "507d4786-48cd-44ae-8968-0ca4af8731a1",
+   "cost_usd": 0.3142151,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

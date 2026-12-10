@@ -67,7 +67,7 @@ that a ruling never parks a build; only a live act waits. Base: 0b5f87d4.*
   reached, so F-A/F-B/F-C differ live only once the ES layer funds something. Under E-A, the floor options
   decide the live record now.
 - **A settled ruling it touches.** Addendum 153 (layer 1, twice repaired) rules the ES budget's form and its
-  hard zeros; none of these options changes that function. Addendum 665 (capital framework) rules that the
+  hard zeros; none of these options changes that function. ~~Addendum 665 (capital framework) rules~~ R-F02-5 (addendum 685) rules that the
   framework's deployed size bounds the point (R-F02-5, "combined by MIN, the conservative direction"); F-A
   breaks that direction at the range; F-B and F-C are the two ways to keep it.
 
@@ -82,21 +82,21 @@ shapes and does not decide.
 
 | Grade | Source | Depth | What it says (quoted where read) | Scope |
 |---|---|---|---|---|
-| A | Morton & Pliska (1995), *Optimal portfolio management with fixed transaction costs*, Mathematical Finance 5(4) 337-356 | abstract (ideas.repec.org) | the cost is "a fixed [f]raction of his portfolio value each time he trades"; "the optimal policy entails very infrequent trading" | a cost proportional to WEALTH, not a flat per-order fee; log utility under GBM |
-| A | Altarovici, Muhle-Karbe & Soner, *Asymptotics for fixed transaction costs*, Finance and Stochastics (arXiv 1306.2802) | abstract | a truly flat fee, "levied on each trade regardless of its size"; trading is rarer as the fee grows | small fees only (an asymptotic expansion) |
-| A | Korn (1998), *Portfolio optimisation with strictly positive transaction costs and impulse control*, Finance and Stochastics 2(2) 85-114 | abstract, via a search summary | fixed plus proportional costs make it optimal to trade only finitely often (impulse control) | small-cost asymptotics; exponential utility |
-| A (venue; NOT verified) | Liu (2004), Journal of Finance 59(1) 289-338 (the brief's Management Science citation was wrong) | secondary only | the dollar holding stays inside two constant bands, with jumps to targets at the thresholds | CARA utility, so the bands are in dollars |
-| E | Miao & Zhang, *Optimal investment and consumption strategies with general cost structure under CRRA utility*, arXiv 2304.07672v2 (preprint, not refereed; sells nothing) | primary, partial (the first 100k of 228k characters) | "the no-trade region becomes wider" as the fixed cost over wealth (k1/w) rises; at a ratio of order one "the trade is unlikely to be beneficial to the investor" | small normalised cost; the large-fee regime is outside its method |
+| A | Morton & Pliska (1995), *Optimal portfolio management with fixed transaction costs*, Mathematical Finance 5(4) 337-356, https://ideas.repec.org/a/bla/mathfi/v5y1995i4p337-356.html | abstract | the cost is "a fixed [f]raction of his portfolio value each time he trades"; "the optimal policy entails very infrequent trading" | a cost proportional to WEALTH, not a flat per-order fee; log utility under GBM |
+| A | Altarovici, Muhle-Karbe & Soner, *Asymptotics for fixed transaction costs*, Finance and Stochastics, https://arxiv.org/abs/1306.2802 | abstract | a truly flat fee, "levied on each trade regardless of its size"; trading is rarer as the fee grows | small fees only (an asymptotic expansion) |
+| A | Korn (1998), *Portfolio optimisation with strictly positive transaction costs and impulse control*, Finance and Stochastics 2(2) 85-114, https://econpapers.repec.org/RePEc:spr:finsto:v:2:y:1998:i:2:p:85-114 | abstract, via a search summary | fixed plus proportional costs make it optimal to trade only finitely often (impulse control) | small-cost asymptotics; exponential utility |
+| A (venue; NOT verified) | Liu (2004), Journal of Finance 59(1) 289-338 (the brief's Management Science citation was wrong), https://www.econbiz.de/Record/optimal-consumption-and-investment-with-transaction-costs-and-multiple-risky-assets-liu-hong/10005302642 | secondary only | the dollar holding stays inside two constant bands, with jumps to targets at the thresholds | CARA utility, so the bands are in dollars |
+| E | Miao & Zhang, *Optimal investment and consumption strategies with general cost structure under CRRA utility*, https://arxiv.org/html/2304.07672 (preprint, not refereed; sells nothing) | primary, partial (the first 100k of 228k characters) | "the no-trade region becomes wider" as the fixed cost over wealth (k1/w) rises; at a ratio of order one "the trade is unlikely to be beneficial to the investor" | small normalised cost; the large-fee regime is outside its method |
 | — | **the other way** (trade at the minimum lot, or below the fee-efficient size, because growth stays positive below 2x Kelly) | searched, not found | no source read supports it; Thorp's Kelly chapter was not reachable | — |
 
 ### Q2 — a book-level tail budget (ES or drawdown) on a short history
 
 | Grade | Source | Depth | What it says | Scope |
 |---|---|---|---|---|
-| A (regulation, not evidence) | Basel Committee, MAR33, FRTB internal models (in force 2023) | primary HTML | **the other way: do not wait for the book's own history.** "a bank must use a 97.5th percentile, one-tailed confidence level"; "The ES measure must be calibrated to a period of stress", spanning "back to and include 2007"; a reduced factor set must "explain a minimum of 75%" of the full one; the scaling ratio "is floored at 1" | a bank trading book with long risk-factor histories: calibrated on factor (proxy) history, not the book's own P&L |
-| A | Grossman & Zhou (1993), *Optimal investment strategies for controlling drawdowns*, Mathematical Finance 3(3) 241-276 | abstract | the investor "wants to lose no more than a fixed percentage of the maximum value his wealth has achieved"; the risky holding is "in proportion to the" surplus over that floor | the constraint is on the REALISED running peak, so it needs no tail estimate; a discrete-time challenge exists (Klass & Nowicki 2005, not read) |
-| B | Danielsson & Zhou (2016), *Why risk is so hard to measure*, DNB Working Paper 494 (not refereed in this form; the authors sell nothing) | abstract | risk forecasts are "extremely uncertain at low sample sizes"; "value-at-risk is superior to expected shortfall" on estimation uncertainty | gives no minimum sample size in the abstract |
-| A (NOT read) | Yamai & Yoshiba (2005), Journal of Banking & Finance | secondary only (the PDFs were 404 or unreadable) | ES "requires a larger sample size than VaR" for the same accuracy | — |
+| A (regulation, not evidence) | Basel Committee, MAR33, FRTB internal models (in force 2023), https://www.bis.org/basel_framework/chapter/MAR/33.htm?inforce=20230101&published=20200327 | primary HTML | **the other way: do not wait for the book's own history.** "a bank must use a 97.5th percentile, one-tailed confidence level"; "The ES measure must be calibrated to a period of stress", spanning "back to and include 2007"; a reduced factor set must "explain a minimum of 75%" of the full one; the scaling ratio "is floored at 1" | a bank trading book with long risk-factor histories: calibrated on factor (proxy) history, not the book's own P&L |
+| A | Grossman & Zhou (1993), *Optimal investment strategies for controlling drawdowns*, Mathematical Finance 3(3) 241-276, https://ideas.repec.org/a/bla/mathfi/v3y1993i3p241-276.html | abstract | the investor "wants to lose no more than a fixed percentage of the maximum value his wealth has achieved"; the risky holding is "in proportion to the" surplus over that floor | the constraint is on the REALISED running peak, so it needs no tail estimate; a discrete-time challenge exists (Klass & Nowicki 2005, not read) |
+| B | Danielsson & Zhou (2016), *Why risk is so hard to measure*, DNB Working Paper 494, https://www.dnb.nl/en/publications/research-publications/working-paper-2016/494-why-risk-is-so-hard-to-measure (not refereed in this form; the authors sell nothing) | abstract | risk forecasts are "extremely uncertain at low sample sizes"; "value-at-risk is superior to expected shortfall" on estimation uncertainty | gives no minimum sample size in the abstract |
+| A (NOT read) | Yamai & Yoshiba (2005), Journal of Banking & Finance; NOT USED for any decision (no text reached) | secondary only (the PDFs were 404 or unreadable) | ES "requires a larger sample size than VaR" for the same accuracy | — |
 
 **Not reached:** Acerbi & Tasche (2002); any source on bootstrapped short-sample ES. **Unsourced:** a minimum
 number of observations before ES or drawdown is usable. The estate's own floors (30 for the ES budget, 100 for
@@ -134,7 +134,7 @@ the resampler) are its own rulings (addendum 153; `research/monte_carlo.py`), no
 - **E-C** is a proxy the sizer already reads, measured today at 90 of the resampler's 100 days. Step 2 adds
   the condition MAR33 puts on a proxy: a stated fit. We have none, so the gap is stated in the record, not
   hidden.
-- **F-A** has no source and breaks addendum 665's MIN direction at the range: 2 of 2 live ranges sit above the
+- **F-A** has no source and breaks ~~addendum 665's~~ R-F02-5's (addendum 685) MIN direction at the range: 2 of 2 live ranges sit above the
   point. **F-C** leaves an actionable number above the bound. **F-B** fits the step-2 direction and the
   ruled MIN.
 
@@ -166,7 +166,7 @@ fraction, and the clamp binds from then on.
 ### Settled rulings it touches (checklist item 6)
 
 - Addendum 153 (layer 1's form and its hard zeros): reused unchanged; only its caller is new.
-- Addendum 665 / R-F02-5 (bounds combined by MIN): F-B is the reading that keeps the direction at the range.
+- ~~Addendum 665~~ Addendum 685 / R-F02-5 (bounds combined by MIN): F-B is the reading that keeps the direction at the range.
 - Addendum 1008 (R-CL466-1, the shrink and its 30 floor): untouched.
 - No settled ruling is re-opened. The depth report's item 20 is answered here, PROVISIONALLY.
 
@@ -356,3 +356,33 @@ record.
 - Cost differences: the floor is the registry's, unchanged.
 - A settled ruling it re-opens: none (section 3).
 - An existing module it duplicates: none; it reuses `es_budget_fraction`.
+
+### 2.1 Dated correction to step 2, after the re-fetch record (2026-12-10)
+
+`tools/refetch_check.py run` (record `research/R-CL1183-book-es-budget.refetch.json`) re-fetched step 2's
+sources by a checker's own run:
+- VERIFIED: Morton & Pliska (S01), Miao & Zhang (S05), Grossman & Zhou (S07).
+- SUMMARY-ONLY: MAR33 (S06) and Danielsson & Zhou (S08); the phrases were confirmed, without verbatim text.
+- UNFETCHABLE: Liu (S04), behind an access wall. It stays at the secondary depth already stated.
+- PARTIAL, two of my readings corrected:
+  - **Altarovici, Muhle-Karbe & Soner (S02):** the flat-fee quote stands; "trading is rarer as the fee grows"
+    is NOT in the abstract. Strike it as a reading of that source.
+  - **Korn (S03):** "trade only finitely often" is a property of the impulse-control setting, not a result
+    that it is optimal. Strike "make it optimal to trade only finitely often" as a reading of that source.
+
+**What this changes in step 3:** the direction that weighs for F-B ("the no-trade region widens as the fee
+grows") now rests on Miao & Zhang (E, verified) and Morton & Pliska (A, verified: "very infrequent trading"
+under a fixed cost), not on S02 or S03. **F-B stands on fewer sources, and its basis there stays a direction,
+not a proof,** as step 2 already said. The recommendation does not change: F-A still has no source at all.
+
+### 3.1 Dated correction to steps 1 and 3, after the verify record (2026-12-10)
+
+`tools/verify_claims.py run` (record `research/R-CL1183-book-es-budget.verify.json`) read two of my citations
+WRONG and one figure STALE:
+- **R-F02-5, the bounds combined by MIN, is ruled in addendum 685, not addendum 665.** Addendum 665 is the
+  capital framework's CL-65 decision, which `budget_estimator`'s own comment cites. Read "addendum 685
+  (R-F02-5)" wherever steps 1 and 3 say "addendum 665's MIN direction" or "Addendum 665 / R-F02-5". The
+  argument is unchanged: F-A breaks R-F02-5's MIN direction at the range.
+- **S-BG-0238's floor reads GBP 711 in the live record now,** not the GBP 714 step 1 measured on 2026-12-10.
+  The registry floor is recomputed every T2 cycle. Step 1's figures are dated readings of the store, and the
+  finding (floor far above the GBP 4 point and the GBP 76 bound) is unchanged.
