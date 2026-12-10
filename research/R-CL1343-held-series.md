@@ -1,6 +1,6 @@
 # R-CL1343 — the series the account HOLDS, read by T2 and kept current for T1 (F57 / CL-1343, CL-1250, CL-1361; session A1, 2026-12-10)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Cluster F57-ISUS-RESEARCH-PROXY, re-opened 2026-12-10 when amos-assistant cancelled close
 F57-20261203T015138Z-437 for the new rows CL-1250 and CL-1343 (close queue record, "new open row
@@ -165,3 +165,34 @@ is leaned on. Not reached this run: Epps (1979), Dimson (1979), Scholes & Willia
 **A source arguing that the bias is small or ignorable for risk sizing:** searched for and NOT FOUND
 (the leg's searches are recorded in its report). Schotman & Zalewska is the dissent on step 1's method,
 and is carried as such.
+
+## Step 3 — refine, and the recommendation (R-CL1343-1; session A1, 2026-12-10)
+
+**Refinement.** O2 was meant to cure O1's low correlation by reading the US-close research object.
+Step 1 shows it overcorrects against US legs (+0.155) and undercorrects against European ones (-0.113),
+and step 2's D row says why: SPY.US in USD carries none of the GBP leg the account holds. A US-close
+reading of the HELD fund does not exist in our stores, since ISUS.LSE trades only on the London
+clock. O2 cannot be made honest from what we hold. max(route, SPY.US) does not beat O1 overall (MAE
+0.128 vs 0.117).
+
+**Recommendation, PROVISIONAL (R-CL1343-1): O1, the trade route, for all four of T2's readers and
+for the capital framework's per-instrument risk and correlation**, resolved through one accessor
+(`t0_parity.held_series`), with the venue unit converted where a reader needs the account's unit (the
+share price and the ADV, pence to pounds) and kept where the venue journals in it (the decision price,
+pence, the unit of every ISUS fill). The cost dial keeps the registry key `ISUS`.
+
+**Why:** every reader prices, sizes or times what the account HOLDS, and only the route is that
+instrument. Among the daily readings, the route's has the smallest error against the weekly reference
+(step 1: MAE 0.117 vs 0.144). That is the stated default the row names. It also makes ISUS read the
+way every other leg already reads: each leg on its own close.
+
+**What O1 leaves, stated and not hidden:** the route's daily correlation with US legs reads about
+0.13 low (step 1, step 2's A rows), so the book treats ISUS as more diversifying than it is. That
+bias is not ISUS's. The capital framework reads every one of the 13 non-US legs against every US leg
+the same way today. It is a separate gap in `capital_framework`'s correlation reader (a close-time
+asynchrony correction: weekly, lead-lag summed, or synchronised, the step 2 rows). It is logged as
+its own fault through the door, not built here. A build here would make ISUS the only corrected leg.
+
+**What would overturn it:** step 4 (pre-registered) repeats the error comparison on a window step 1
+did not read. If the research object's daily reading is the closer one there, the recommendation is
+re-opened before any landing.
