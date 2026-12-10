@@ -1,0 +1,371 @@
+{
+ "R24": {
+  "green": [
+   "synchronous world: route daily bias vs weekly within +/- 0.05"
+  ],
+  "red": [
+   "async world: 40% of day t's common shock reaches the route on t+1; route daily bias vs weekly must be < -0.08"
+  ],
+  "same_path": "daily_corr / weekly_corr below, the functions the held-out verdict uses",
+  "seeds": {
+   "fixed": [
+    1343
+   ],
+   "fresh": [
+    20261210
+   ]
+  }
+ },
+ "feasibility": {
+  "deciding": {
+   "heldout_pairs": 41
+  },
+  "infeasible": [],
+  "inputs": {
+   "heldout_pairs": {
+    "count": 41,
+    "count_from": "decision_times",
+    "minimum": 10
+   }
+  },
+  "minimum": {
+   "heldout_pairs": 10
+  },
+  "read_before_scoring": true,
+  "verdict": "FEASIBLE"
+ },
+ "gate": "mc_cl1343_held_series",
+ "legs_considered": 41,
+ "outcome": "O1 STANDS",
+ "pairs": [
+  {
+   "group": "non-US",
+   "leg": "005930.KO",
+   "ref": 0.3175,
+   "route": 0.3039,
+   "spy": 0.1543
+  },
+  {
+   "group": "non-US",
+   "leg": "009150.KO",
+   "ref": 0.2032,
+   "route": 0.1829,
+   "spy": 0.1526
+  },
+  {
+   "group": "non-US",
+   "leg": "1308.HK",
+   "ref": 0.3464,
+   "route": 0.2619,
+   "spy": 0.1209
+  },
+  {
+   "group": "US",
+   "leg": "AAPL.US",
+   "ref": 0.2793,
+   "route": 0.2901,
+   "spy": 0.6156
+  },
+  {
+   "group": "non-US",
+   "leg": "ABBN.SW",
+   "ref": 0.4959,
+   "route": 0.5486,
+   "spy": 0.5463
+  },
+  {
+   "group": "US",
+   "leg": "ADI.US",
+   "ref": 0.3963,
+   "route": 0.3898,
+   "spy": 0.6862
+  },
+  {
+   "group": "non-US",
+   "leg": "AI.PA",
+   "ref": 0.3996,
+   "route": 0.4601,
+   "spy": 0.5081
+  },
+  {
+   "group": "US",
+   "leg": "AIQUY.US",
+   "ref": 0.2909,
+   "route": 0.2946,
+   "spy": 0.6681
+  },
+  {
+   "group": "US",
+   "leg": "AMD.US",
+   "ref": 0.3154,
+   "route": 0.2839,
+   "spy": 0.4864
+  },
+  {
+   "group": "non-US",
+   "leg": "ASML.AS",
+   "ref": 0.3915,
+   "route": 0.4792,
+   "spy": 0.4072
+  },
+  {
+   "group": "US",
+   "leg": "ATEYY.US",
+   "ref": 0.3424,
+   "route": 0.3258,
+   "spy": 0.5378
+  },
+  {
+   "group": "US",
+   "leg": "AVGO.US",
+   "ref": 0.3632,
+   "route": 0.3482,
+   "spy": 0.5547
+  },
+  {
+   "group": "US",
+   "leg": "AZO.US",
+   "ref": 0.2176,
+   "route": 0.1924,
+   "spy": 0.5644
+  },
+  {
+   "group": "non-US",
+   "leg": "BHP.AU",
+   "ref": 0.3496,
+   "route": 0.3256,
+   "spy": 0.1402
+  },
+  {
+   "group": "US",
+   "leg": "CAH.US",
+   "ref": 0.3658,
+   "route": 0.3543,
+   "spy": 0.6411
+  },
+  {
+   "group": "US",
+   "leg": "CAT.US",
+   "ref": 0.4035,
+   "route": 0.4517,
+   "spy": 0.7615
+  },
+  {
+   "group": "US",
+   "leg": "CHRW.US",
+   "ref": 0.3309,
+   "route": 0.342,
+   "spy": 0.6474
+  },
+  {
+   "group": "US",
+   "leg": "COR.US",
+   "ref": 0.3334,
+   "route": 0.3378,
+   "spy": 0.5563
+  },
+  {
+   "group": "US",
+   "leg": "COST.US",
+   "ref": 0.325,
+   "route": 0.331,
+   "spy": 0.6427
+  },
+  {
+   "group": "US",
+   "leg": "CTAS.US",
+   "ref": 0.3692,
+   "route": 0.4208,
+   "spy": 0.7348
+  },
+  {
+   "group": "US",
+   "leg": "DE.US",
+   "ref": 0.3578,
+   "route": 0.3982,
+   "spy": 0.7155
+  },
+  {
+   "group": "non-US",
+   "leg": "DOL.TO",
+   "ref": 0.192,
+   "route": 0.1976,
+   "spy": 0.2568
+  },
+  {
+   "group": "non-US",
+   "leg": "DPLM.LSE",
+   "ref": 0.3148,
+   "route": 0.3073,
+   "spy": 0.1776
+  },
+  {
+   "group": "US",
+   "leg": "EXPD.US",
+   "ref": 0.3776,
+   "route": 0.4128,
+   "spy": 0.7005
+  },
+  {
+   "group": "US",
+   "leg": "FAST.US",
+   "ref": 0.3987,
+   "route": 0.4314,
+   "spy": 0.7012
+  },
+  {
+   "group": "US",
+   "leg": "GWW.US",
+   "ref": 0.4261,
+   "route": 0.3995,
+   "spy": 0.7058
+  },
+  {
+   "group": "non-US",
+   "leg": "IMO.TO",
+   "ref": 0.3415,
+   "route": 0.2919,
+   "spy": 0.6009
+  },
+  {
+   "group": "US",
+   "leg": "LIN.US",
+   "ref": 0.3168,
+   "route": 0.3709,
+   "spy": 0.7906
+  },
+  {
+   "group": "US",
+   "leg": "LRCX.US",
+   "ref": 0.4003,
+   "route": 0.378,
+   "spy": 0.662
+  },
+  {
+   "group": "US",
+   "leg": "MCK.US",
+   "ref": 0.3057,
+   "route": 0.3257,
+   "spy": 0.5761
+  },
+  {
+   "group": "US",
+   "leg": "MSFT.US",
+   "ref": 0.4223,
+   "route": 0.3728,
+   "spy": 0.7014
+  },
+  {
+   "group": "US",
+   "leg": "ORLY.US",
+   "ref": 0.1814,
+   "route": 0.1715,
+   "spy": 0.5629
+  },
+  {
+   "group": "non-US",
+   "leg": "PME.AU",
+   "ref": 0.1708,
+   "route": 0.1078,
+   "spy": 0.0193
+  },
+  {
+   "group": "US",
+   "leg": "PSO.US",
+   "ref": 0.2705,
+   "route": 0.2379,
+   "spy": 0.6398
+  },
+  {
+   "group": "US",
+   "leg": "RSG.US",
+   "ref": 0.3374,
+   "route": 0.3897,
+   "spy": 0.6536
+  },
+  {
+   "group": "US",
+   "leg": "SCCO.US",
+   "ref": 0.2852,
+   "route": 0.3272,
+   "spy": 0.7222
+  },
+  {
+   "group": "non-US",
+   "leg": "STN.TO",
+   "ref": 0.2666,
+   "route": 0.2872,
+   "spy": 0.4457
+  },
+  {
+   "group": "non-US",
+   "leg": "TIH.TO",
+   "ref": 0.3273,
+   "route": 0.355,
+   "spy": 0.4225
+  },
+  {
+   "group": "US",
+   "leg": "TJX.US",
+   "ref": 0.2887,
+   "route": 0.3012,
+   "spy": 0.6375
+  },
+  {
+   "group": "US",
+   "leg": "TT.US",
+   "ref": 0.4672,
+   "route": 0.4696,
+   "spy": 0.757
+  },
+  {
+   "group": "US",
+   "leg": "WM.US",
+   "ref": 0.4682,
+   "route": 0.4331,
+   "spy": 0.7093
+  }
+ ],
+ "plants": {
+  "1343": {
+   "green_bias": 0.0278,
+   "green_ok": true,
+   "red_bias": -0.094,
+   "red_ok": true
+  },
+  "20261210": {
+   "green_bias": -0.0389,
+   "green_ok": true,
+   "red_bias": -0.1747,
+   "red_ok": true
+  }
+ },
+ "prereg": "0db3738a",
+ "summary": {
+  "US": {
+   "n": 28,
+   "route_mae": 0.0253,
+   "route_median_bias": 0.004,
+   "spy_mae": 0.3106,
+   "spy_median_bias": 0.3163
+  },
+  "all": {
+   "n": 41,
+   "route_mae": 0.0299,
+   "route_median_bias": 0.0037,
+   "spy_mae": 0.2538,
+   "spy_median_bias": 0.2753
+  },
+  "non-US": {
+   "n": 13,
+   "route_mae": 0.0398,
+   "route_median_bias": -0.0075,
+   "spy_mae": 0.1316,
+   "spy_median_bias": 0.0157
+  }
+ },
+ "window": [
+  "2008-01-22",
+  "2016-12-10"
+ ]
+}

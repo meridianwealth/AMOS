@@ -1,6 +1,8 @@
 # R-CL1343 — the series the account HOLDS, read by T2 and kept current for T1 (F57 / CL-1343, CL-1250, CL-1361; session A1, 2026-12-10)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
+
+**Simulation leg:** scripts/mc_cl1343_held_series_rep.py (the step 4 gate, over scripts/mc_cl1343_held_series.py at blob 423aac61; plants in tests/test_cl1343_held_series.py)
 
 Cluster F57-ISUS-RESEARCH-PROXY, re-opened 2026-12-10 when amos-assistant cancelled close
 F57-20261203T015138Z-437 for the new rows CL-1250 and CL-1343 (close queue record, "new open row
@@ -272,3 +274,43 @@ Deciding inputs: heldout_pairs
 
 **Decision rule.** The pre-registration at 0db3738a's rule, unchanged. The run must also reproduce the
 first record exactly (every field), or the outcome is INCONCLUSIVE.
+
+## Step 4 — results of the replication, against the pre-registration at c8df46ce (R-CL1343-1; session A1, 2026-12-10)
+
+Two runs. The gate under test, `scripts/mc_cl1343_held_series.py`, committed alone in b96bf23b after the
+pre-registration 0db3738a, ran once to `artifacts/mc_cl1343_held_series/run_20261210.json`; then the wrapper `scripts/mc_cl1343_held_series_rep.py`, committed alone in ac55ba3c after the pre-registration c8df46ce, ran it unchanged (blob 423aac61) to `artifacts/mc_cl1343_held_series/rep_20261210.json`. **Reproduced exactly: 0 differing fields** (`rep_20261210_verdict.json`). The feasibility block was read
+before any correlation: heldout_pairs 41 against a minimum of 10, FEASIBLE.
+
+**Plants:** GREEN bias +0.028 (seed 1343) and -0.039 (seed 20261210), both inside +/- 0.05; RED
+bias -0.094 and -0.175, both below -0.08. The plants behaved, so the verdict is read.
+
+**Outcome: O1 STANDS.** Over the window 2008-01-22 to 2016-12-10, against the weekly reference:
+
+| pairs | route daily: MAE, median bias | SPY.US daily: MAE, median bias |
+|---|---|---|
+| all 41 | 0.030, +0.004 | 0.254, +0.275 |
+| 28 US | 0.025, +0.004 | 0.311, +0.316 |
+| 13 non-US | 0.040, -0.008 | 0.132, +0.016 |
+
+**Reading, including where it disagrees with step 1.** The research object misreads the held fund's
+co-movement in both windows, by more in the held-out one (+0.316 against US legs). The route's daily
+reading is close to its weekly one in the held-out window: there, its median bias against US legs is
++0.004, against step 1's -0.138. So the asynchrony bias that step 1 measured and step 2's sources
+predict did NOT replicate in 2008-2016. One likely reason, not tested here: a thinly traded line, whose
+weekly closes are as stale as its daily ones. The separate correlation-reader gap named in step 3 is
+therefore logged with BOTH measurements, and its size is window-dependent. It does not change this
+verdict: on both windows the route is the closer reading.
+
+**The recommendation, PROVISIONAL, goes to Hussain via amos-assistant:** O1 as stated in step 3.
+
+**Break-test of the recommendation:**
+- Reused holdout: the held-out window was not read before the gate ran; step 1's window was, and that
+  is said.
+- Hindsight labels: none; no label enters.
+- Small N per cell: 41 pairs in the held-out run, 13 in the smallest group, which decides nothing.
+- Uncounted trials: one gate run; step 1's two scratch measurements are reported in full.
+- Cost differences: the cost dial keeps the registry key `ISUS` and its schedule (verified: the ISUS
+  schedule needs no share price, `needs_share_price` false, dial 30.57 bps at any of three prices).
+- A settled ruling re-opened: none. R-F57-1 (H) is untouched; T1 still scores on the route and the held
+  book still reads the research object.
+- An existing module duplicated: none. `held_series` sits beside `trade_route` and reads it.

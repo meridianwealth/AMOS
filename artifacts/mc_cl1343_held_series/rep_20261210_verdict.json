@@ -1,0 +1,23 @@
+{
+ "differing_fields": [],
+ "feasibility": {
+  "deciding": {
+   "heldout_pairs": 41
+  },
+  "infeasible": [],
+  "inputs": {
+   "heldout_pairs": {
+    "count": 41,
+    "count_from": "decision_times",
+    "minimum": 10
+   }
+  },
+  "minimum": {
+   "heldout_pairs": 10
+  },
+  "read_before_scoring": true,
+  "verdict": "FEASIBLE"
+ },
+ "outcome": "O1 STANDS",
+ "reproduced": true
+}
