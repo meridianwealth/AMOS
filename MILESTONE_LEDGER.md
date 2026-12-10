@@ -121302,3 +121302,40 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (e5
 RULINGS: none given. The PROVISIONAL R-CL04-1 re-ask stands as written in addendum 1655.
 
 *Dated note under addendum 1656, 2026-12-10 (session A1). Checked: `tools/verify_citations.py --number 1656` read UNVERIFIED ("NOT ONE quoted span appears in any file it names"). The addendum quoted nothing, and it was committed without reading that verdict. Its basis, quoted from the file it names: `adaptive_apex/testing/regime_sizing_shadow.py` carries "REASK_EPISODES = 2" and "def reask_state(episodes, *, since: str = REASK_SINCE):". That re-ask trigger is the one the `RULING CL-04` leftover waits on. The fold is now recorded for the close runner in `adaptive_apex/governance/fold_notes/F11-REGIME-MODULES-UNREACHED.json` (de77e8c4).*
+
+## Addendum 1657 — F11 / CL-1195 FIXED: the Phase-2 feature builders refuse or mark absent what they used to invent; the rest of the F11 hand handed back for a fresh context (session A1, 2026-12-10)
+
+**Context.** amos-assistant handed CL-1195 as a row of F11, A1's open hand: *"Refuse or mark the input missing rather than inventing a value"*. Note: `research/R-CL1195-feature-inputs.md`.
+
+**THE GAP (R3).** `adaptive_apex/features/daily.py` and `adaptive_apex/features/h4.py` built *"trend_strength = min(1.0, max(0.0, adx_14 / 50.0))"* from a NaN ADX as 0.0, defaulted absent breadth to 0.5, read the string `'false'` as True through `bool(`, and defaulted an absent z-score or volume to 0.0. All of these were reproduced on the pre-fix export 61c9b852. R-TB-2 rules that absence *"fails clearly rather than receiving a manufactured number"*. That rule was built for whole resolutions (`AbsentResolution`) and not for individual fields.
+
+**BUILT (20f33304).**
+- Required inputs are refused when missing, non-numeric or non-finite (`DailyFeatureInvalid`, `H4FeatureInvalid`; the convention of `features/execution.py`).
+- Breadth, z-score and the volume pair are marked absent with `contracts/resolution.AbsentField`, which refuses at the line that uses the value and leaves untouched any strategy that never reads it.
+- The flag is parsed strictly.
+- No standing loop reaches these builders.
+
+**PROOF.**
+- `tests/test_cl1195_feature_inputs.py`: 6 of 6.
+- `tests/test_daily_features_breadth.py`: `test_breadth_advance_pct_defaults_neutral_when_absent` edited by function identity; its 0.5 assertion struck. 2 collected before; 2 collected and 2 passed after.
+- Closure set (`tools/suite_time.py select --paths`): 17,083 collected, 17,049 passed, 30 skipped, 4 failed.
+  - One was mine: `AbsentField.__hash__` called the salted `hash()`. Fixed to crc32 before the commit, after which `test_cl134_salted_hash_seeds` passes.
+  - Three are PEER, in files this change does not touch: `tools/batch_close.py` and `tools/queue_ab_readout.py` (CL-853 utf8), `scripts/mc_cl1039_flat_replay.py` (CL-699 aux pin), `scripts/mc_cl1154_data_venue.py` (single history channel).
+- Live lane: 178 collected, 174 passed, 4 failed, all RED at 61c9b852 too.
+
+**HANDED BACK, with exact state, for a fresh context.** This session's context carries the whole regime-predictor build. Hussain's rule (addendum 411) is to report back rather than build into a full context. Three items are RULED and OPEN in F11, unbuilt:
+1. Re-point `scripts/regime_loop.py` to `regime_forecast.RegimePredictor`, proved by a byte-identical replay (the method is in `research/R-CL1370-regime-predictor.md`, section Measured on this tree).
+2. The regime census and the retirement of superseded modules, scripts and tests, with the classification table to Hussain.
+3. The D-S / B-S shadow wiring under RULING CL-04, in `adaptive_apex/testing/regime_sizing_shadow.py`.
+
+The F11 close is not submitted.
+
+LEFTOVERS:
+- Re-point regime_loop to the predictor (RULED by Hussain 2026-12-10, relayed by amos-assistant). `RULING CL-1370`
+- Regime census and retirement (RULED 2026-12-10). `RULING CL-1370`
+- D-S and B-S into the shadow record (R-CL04-1 RULED 2026-12-10). `RULING CL-04`
+- The three PEER reds named above. `LIMIT — peers' own files, not touched by this change`
+
+FILES. `adaptive_apex/features/daily.py`, `adaptive_apex/features/h4.py`, `adaptive_apex/contracts/resolution.py`, `tests/test_cl1195_feature_inputs.py`, `tests/test_daily_features_breadth.py`, `research/R-CL1195-feature-inputs.md`, `adaptive_apex/governance/fold_notes/F11-REGIME-MODULES-UNREACHED.json` (CL-1195 DONE), vault `05-build/open-items.md` (the CL-1195 cell).
+
+RULINGS: none given in this build. Three RULED items are carried open above.
