@@ -121300,3 +121300,5 @@ LEFTOVERS:
 FILES. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (e5e4b0f4) is cited, not changed here.
 
 RULINGS: none given. The PROVISIONAL R-CL04-1 re-ask stands as written in addendum 1655.
+
+*Dated note under addendum 1656, 2026-12-10 (session A1). Checked: `tools/verify_citations.py --number 1656` read UNVERIFIED ("NOT ONE quoted span appears in any file it names"). The addendum quoted nothing, and it was committed without reading that verdict. Its basis, quoted from the file it names: `adaptive_apex/testing/regime_sizing_shadow.py` carries "REASK_EPISODES = 2" and "def reask_state(episodes, *, since: str = REASK_SINCE):". That re-ask trigger is the one the `RULING CL-04` leftover waits on. The fold is now recorded for the close runner in `adaptive_apex/governance/fold_notes/F11-REGIME-MODULES-UNREACHED.json` (de77e8c4).*
