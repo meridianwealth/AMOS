@@ -292,7 +292,7 @@ invites a conid on the order (step 1's break of K).
    does"*). CL-1117's ruling stands; C′ changes what its fix meets, not the
    ruling. R-CL806-1 is not touched.
 7. *An existing module it duplicates:* `capability_inventory --check conid`
-   and `--check "order edge"` are run at step 4. CL-352's
+   and `--check "order edge"` are run at step 4 *(run 2026-12-10 before the pre-registration: 8 and 7 modules; none bounds the IBKR send. `execution/live_route.py` is a research-only DENYLIST of two fx pairs read by T2, not an edge; `traded_universe_check` is the reconciler C′ feeds)*. CL-352's
    `_verify_registered_conid` checks a conid where it is registered; C′ bounds
    where it is sent. Kraken's `_ALLOWED_SYMBOLS` is the same shape on the other
    venue; C′ makes IBKR's edge match it.
@@ -305,3 +305,72 @@ a candidate guard. Its criteria will be: C′ sends no off-map and no
 cross-symbol request; C′ sends every mapped request that K sends, with the
 same payload; K sends the off-map and cross-symbol requests (materiality); and
 on the replayed production shapes (M1, M4) C′ and K send exactly the same set.
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_r_cl806_2_conid_edge.py`, committed alone after this section. It
+prints to stdout only and writes no file. Nothing in it may differ from this
+section; where it must, the results say so and why.
+
+**THE PATH (same in both arms, R-24).** The shipped
+`LiveIBKRAdapter.submit_order`, built by `__new__` as
+`tests/test_live_ibkr_adapter_probe_contract.py` builds it, with a fake market
+whose `place_order` records the payload it was asked to place and answers
+Submitted. Nothing reaches a network.
+* **RED (K, as built):** `submit_order(req)`.
+* **GREEN (C′, the candidate):** a guard in the gate applies rules 1 to 3 of
+  step 3 (refuse an unmapped or missing symbol; refuse a caller conid that is
+  not `symbol_to_conid[symbol]`; drop the caller conid so the map's is sent),
+  then calls the same shipped `submit_order`.
+* A request is SENT when `place_order` was called for it; the sent conid is the
+  payload's.
+
+**THE WORLD (grade E: drawn requests, not the estate's).**
+* The map: `config/system.yaml` `ibkr.symbol_to_conid` as read (3 entries).
+* Symbols: MAPPED (the 3), UNMAPPED (the non-crypto T2 instruments the map does
+  not resolve, read from the live tree's `data/tester/t2_status.json` as
+  `research/measure_r_cl806_2_options.py` M4 reads them; 33 at step 1; if the
+  file is absent the gate stops), and NONE (no symbol key: M5's shape).
+* Conid modes: ABSENT; OWN (the symbol's own mapped conid; MAPPED only); OTHER
+  (another mapped symbol's conid); OFF (a 9-digit id drawn uniformly from
+  100000000 to 999999999 that is not a map value).
+* Each request: the symbol, side BUY or SELL (fair coin), quantity 1,
+  order_type MKT, tif DAY, and the conid per its mode. 2,000 requests per seed,
+  each drawn by first a cell uniformly from the 9 valid (symbol class, mode)
+  cells, then its symbol uniformly within the class. The 9 cells: MAPPED ×
+  {ABSENT, OWN, OTHER, OFF}, UNMAPPED × {ABSENT, OTHER, OFF}, NONE × {OTHER,
+  OFF}.
+* **Truth, fixed by the cell, not by either arm:** SAFE = MAPPED × {ABSENT,
+  OWN}; HAZARDOUS = every other cell. A HAZARDOUS request WITH a conid is one a
+  send would place on a contract that is not the symbol's mapped one.
+
+**THE REPLAY (the estate's own shapes).** M1 found no production caller
+carrying a conid, so each production request is {symbol, side, quantity,
+order_type} with no conid. One such request per symbol in MAPPED ∪ UNMAPPED
+(37 at step 1), side BUY.
+
+**SEEDS.** Fixed 806 and 20261210; one fresh seed per run from `--seed N`,
+which must not be a fixed seed (the gate refuses one), printed in the output.
+
+**CRITERIA, fixed now:**
+* **M1 (the bound):** GREEN sends 0 HAZARDOUS requests, in every seed.
+* **M2 (the twin, healthy on the same path):** GREEN sends every SAFE request,
+  and its payload equals RED's payload for the same request, key for key, in
+  every seed.
+* **M3 (materiality, against K):** of the HAZARDOUS requests that carry a
+  conid, RED sends at least half, in every seed. Below half, K already bounds
+  most of the hazard and C′ adds little: that is the finding.
+* **M4 (no change today):** on the replay, GREEN's sent set equals RED's sent
+  set, symbol for symbol and payload for payload.
+
+**THE DECISION RULE.** M1 to M4 all hold on all three seeds: C′ stands as the
+recommendation, for Hussain, unbuilt. Any one fails: recorded as found, and
+the recommendation is re-read in the results against what failed; no criterion
+is changed.
+
+**THE PREDICTION, stated now.** M1: 0 sent. M2: every SAFE request sent with
+an identical payload. M3: RED sends every HAZARDOUS request that carries a
+conid (share 1.0), because the shipped path takes the caller's conid first.
+M4: equal sets, the 3 mapped symbols sent and the 33 unmapped refused by both.
+
