@@ -1,7 +1,5 @@
 # R-CL1083-1 — CL-1083: how should the claim route tell a row ABOUT a kept kind from a row that only NAMES one? (F272, session A15, 2026-12-10)
 
-**Four-step: step 3 of 4**
-
 Self-resolved reading R-CL1083-1, PROVISIONAL, built under Hussain's direction
 of 2026-11-20 (ledger note 0766b79b) and sent to amos-assistant with its break-test. The kept kinds
 themselves are his and are not re-opened here: this is the READING of them only.
@@ -246,3 +244,38 @@ fresh OS seed.
 **Prediction, fixed now:** section 9 reproduces exactly on the fixed seeds. K1-K4 hold. O8 at e = 0 keeps 7
 false clusters against TODAY's 29 (25 freed, F35 among them). Every plant is RED, with 0 guarded misses.
 Exit 0 only if the pin holds and K1-K4 hold on every seed.
+
+## 11. Step 4: results (against the pre-registration 65f42a51)
+
+Gate `scripts/mc_r_cl1083_1_rep.py` (2f6e7415, committed alone, unedited since) ran the section-9 gate
+unchanged (blob 66f9c850 checked at run time) on the frozen `row_flags.json` (08590809), 2026-12-10.
+Record `artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json`. **GREEN**: the pin held, the prediction reproduced
+on every seed, and K1-K4 held on seeds 1083, 20261210 and fresh 105019509.
+
+| Seed | K1 | K2 | K3 | K4 | TODAY false clusters | O8 false (e=0) | freed | F35 freed | O8 cluster misses, mean / worst, at e = .05, .10, .20 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1083 | pass | pass | pass | pass | 29 | 7 | 25 | yes | 0.34 / 3, 0.69 / 4, 1.43 / 5 |
+| 20261210 | pass | pass | pass | pass | 29 | 7 | 25 | yes | 0.35 / 3, 0.73 / 4, 1.46 / 6 |
+| 105019509 | pass | pass | pass | pass | 29 | 7 | 25 | yes | 0.31 / 2, 0.77 / 5, 1.43 / 6 |
+
+Plants P-STRUCT, P-SELF and P-EDIT were RED on every seed, and guarded they missed 0. The twin (O8 at
+e = 0) missed 0 clusters and 0 rows.
+
+Freed on every seed (25): F108, F109, F115, F118, F130, F149, F168, F20, F217, F238, F257, F272, F276, F289,
+F292, F301, F303, F304, F309, F315, F35, F53, F58, F85, F95. O8 still keeps 7 clusters falsely. Structure
+keeps all 7 (a tag component or a locus), and no clear can lift a structural keep, by design. A false keep
+by structure costs his word, as it does today.
+
+**K5, the price.** Every wrong clear is a miss TODAY never makes. At the a-priori e = 0.10, O8 misses a mean
+of about 0.7 kept clusters per full pass of the register (worst 5). By K3, none of them is a cluster
+structure keeps. This is the trade his review is asked to see.
+
+**Simulation leg:** scripts/mc_r_cl1083_1_rep.py (R24 literal: RED plants P-STRUCT, P-SELF and P-EDIT; GREEN twin O8 at e=0; shared path; fixed seeds 1083 and 20261210 and a fresh seed; runs the pinned section-9 gate scripts/mc_r_cl1083_1_kept_kind_clear.py). It covers the scenarios the research raised. The recall cost of mention-pruning (S1) is measured as K5's misses, and the operating point (S5) is K3's ceiling on structural misses.
+
+**Agreement:** the three legs agree that no keyword or cell rule separates ABOUT from MENTION without a miss.
+On the stores (step 1), O2, O3, O4 and O6 each miss 4-8 kept clusters. Source S1 reports that FARSEC's
+keyword pruning went with recalls of 15-38%. In this gate, K1 holds only because a READING clears, not a
+rule. The legs also agree that structure is a safe keep (K3; S7 and S8 say the same at abstract depth,
+not relied on). They DISAGREE on the clear's price. The stores say a reader is unsure on 14 of 146 rows,
+the sources give no rate for governance text, and the gate can only sweep it: 0.31 to 1.46 mean misses for
+e from 0.05 to 0.20. That price is the provisional. It is stated for his review, not decided here.

@@ -1,0 +1,279 @@
+{
+ "R24": {
+  "GATE_BLOB": "66f9c850db7184311dc53734b50239e0d3ec59d0",
+  "GATE_UNDER_TEST": "scripts/mc_r_cl1083_1_kept_kind_clear.py",
+  "PREDICT": {
+   "freed": 25,
+   "freed_cluster": "F35-SITTING-RULING-ROUTE",
+   "o8_false": 7,
+   "today_false": 29
+  },
+  "PREREG": "65f42a51",
+  "green": [
+   "O8 at clearer error 0: 0 cluster misses and 0 row misses; every guarded plant 0 misses"
+  ],
+  "red": [
+   "P-STRUCT: structure clearable, clearer error 0.10: misses a cluster structure keeps",
+   "P-SELF: the claimant's own clears count: misses a must-keep cluster",
+   "P-EDIT: the cells hash ignored after 10% of cleared rows are edited to a kept subject: misses"
+  ],
+  "same_path": "one run_seed call of the pinned gate per seed on the same frozen row_flags.json (08590809); each plant is O8 with one guard removed, the twin is O8 with every guard",
+  "seeds": {
+   "fixed": [
+    1083,
+    20261210
+   ],
+   "fresh": "a 32-bit integer drawn from the OS at run time"
+  }
+ },
+ "checks": [
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "guarded_zero": true,
+   "plants_red": true,
+   "reproduced": true,
+   "seed": 1083,
+   "twin_green": true
+  },
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "guarded_zero": true,
+   "plants_red": true,
+   "reproduced": true,
+   "seed": 20261210,
+   "twin_green": true
+  },
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "guarded_zero": true,
+   "plants_red": true,
+   "reproduced": true,
+   "seed": 105019509,
+   "twin_green": true
+  }
+ ],
+ "fresh_seed": 105019509,
+ "gate_blob": "66f9c850db7184311dc53734b50239e0d3ec59d0",
+ "runs": [
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "by_e": {
+    "0.0": {
+     "mean_miss": 0.0,
+     "worst_miss": 0
+    },
+    "0.05": {
+     "mean_miss": 0.3425,
+     "worst_miss": 3
+    },
+    "0.1": {
+     "mean_miss": 0.6925,
+     "worst_miss": 4
+    },
+    "0.2": {
+     "mean_miss": 1.425,
+     "worst_miss": 5
+    }
+   },
+   "freed": [
+    "F108-ENVIRONMENT-PINS",
+    "F109-ADOPT-AUTHORITY",
+    "F115-BASKET-PAPER-ROUTE",
+    "F118-RELEASE-GATE-CLEARING",
+    "F130-F59-GATE-REGISTRATION",
+    "F149-AGENT-ROLE-REGISTRY",
+    "F168-TRADING-FIRST",
+    "F20-HEALTH-ESTATE",
+    "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+    "F238-WC-HEAD-DISAGREE",
+    "F257-CLOSE-QUEUE-BACKLOG",
+    "F272-FOUR-STEP-ENFORCEMENT-GAP",
+    "F276-SWING-HELDOUT-LESSONS",
+    "F289-SHORTFALL-SIDE-BLIND",
+    "F292-EVIDENCE-EXPIRY-TEXT-TIME",
+    "F301-MULTIPLE-TESTING-DEPTH",
+    "F303-STRESS-SCENARIOS",
+    "F304-CAPACITY-IMPACT",
+    "F309-T1-COMMON-MODE-INPUTS",
+    "F315-FILL-RECEIPT-UNRECONCILED",
+    "F35-SITTING-RULING-ROUTE",
+    "F53-MILESTONE-UNSCORED",
+    "F58-TRACKED-LIVE-STORES",
+    "F85-US-REALTIME-ENTITLEMENT",
+    "F95-PAPER-FX-NOTIONAL-FREE"
+   ],
+   "freed_cluster": true,
+   "o8_e0_false": 7,
+   "o8_e0_miss": [],
+   "o8_e0_row_miss": [],
+   "plants": {
+    "P-EDIT": "RED",
+    "P-EDIT edited rows": 3,
+    "P-EDIT guarded misses": 0,
+    "P-SELF": "RED",
+    "P-SELF guarded misses": 0,
+    "P-STRUCT": "RED"
+   },
+   "seed": 1083,
+   "today_false": 29,
+   "today_miss": []
+  },
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "by_e": {
+    "0.0": {
+     "mean_miss": 0.0,
+     "worst_miss": 0
+    },
+    "0.05": {
+     "mean_miss": 0.3475,
+     "worst_miss": 3
+    },
+    "0.1": {
+     "mean_miss": 0.7325,
+     "worst_miss": 4
+    },
+    "0.2": {
+     "mean_miss": 1.455,
+     "worst_miss": 6
+    }
+   },
+   "freed": [
+    "F108-ENVIRONMENT-PINS",
+    "F109-ADOPT-AUTHORITY",
+    "F115-BASKET-PAPER-ROUTE",
+    "F118-RELEASE-GATE-CLEARING",
+    "F130-F59-GATE-REGISTRATION",
+    "F149-AGENT-ROLE-REGISTRY",
+    "F168-TRADING-FIRST",
+    "F20-HEALTH-ESTATE",
+    "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+    "F238-WC-HEAD-DISAGREE",
+    "F257-CLOSE-QUEUE-BACKLOG",
+    "F272-FOUR-STEP-ENFORCEMENT-GAP",
+    "F276-SWING-HELDOUT-LESSONS",
+    "F289-SHORTFALL-SIDE-BLIND",
+    "F292-EVIDENCE-EXPIRY-TEXT-TIME",
+    "F301-MULTIPLE-TESTING-DEPTH",
+    "F303-STRESS-SCENARIOS",
+    "F304-CAPACITY-IMPACT",
+    "F309-T1-COMMON-MODE-INPUTS",
+    "F315-FILL-RECEIPT-UNRECONCILED",
+    "F35-SITTING-RULING-ROUTE",
+    "F53-MILESTONE-UNSCORED",
+    "F58-TRACKED-LIVE-STORES",
+    "F85-US-REALTIME-ENTITLEMENT",
+    "F95-PAPER-FX-NOTIONAL-FREE"
+   ],
+   "freed_cluster": true,
+   "o8_e0_false": 7,
+   "o8_e0_miss": [],
+   "o8_e0_row_miss": [],
+   "plants": {
+    "P-EDIT": "RED",
+    "P-EDIT edited rows": 6,
+    "P-EDIT guarded misses": 0,
+    "P-SELF": "RED",
+    "P-SELF guarded misses": 0,
+    "P-STRUCT": "RED"
+   },
+   "seed": 20261210,
+   "today_false": 29,
+   "today_miss": []
+  },
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "by_e": {
+    "0.0": {
+     "mean_miss": 0.0,
+     "worst_miss": 0
+    },
+    "0.05": {
+     "mean_miss": 0.31,
+     "worst_miss": 2
+    },
+    "0.1": {
+     "mean_miss": 0.7675,
+     "worst_miss": 5
+    },
+    "0.2": {
+     "mean_miss": 1.4325,
+     "worst_miss": 6
+    }
+   },
+   "freed": [
+    "F108-ENVIRONMENT-PINS",
+    "F109-ADOPT-AUTHORITY",
+    "F115-BASKET-PAPER-ROUTE",
+    "F118-RELEASE-GATE-CLEARING",
+    "F130-F59-GATE-REGISTRATION",
+    "F149-AGENT-ROLE-REGISTRY",
+    "F168-TRADING-FIRST",
+    "F20-HEALTH-ESTATE",
+    "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+    "F238-WC-HEAD-DISAGREE",
+    "F257-CLOSE-QUEUE-BACKLOG",
+    "F272-FOUR-STEP-ENFORCEMENT-GAP",
+    "F276-SWING-HELDOUT-LESSONS",
+    "F289-SHORTFALL-SIDE-BLIND",
+    "F292-EVIDENCE-EXPIRY-TEXT-TIME",
+    "F301-MULTIPLE-TESTING-DEPTH",
+    "F303-STRESS-SCENARIOS",
+    "F304-CAPACITY-IMPACT",
+    "F309-T1-COMMON-MODE-INPUTS",
+    "F315-FILL-RECEIPT-UNRECONCILED",
+    "F35-SITTING-RULING-ROUTE",
+    "F53-MILESTONE-UNSCORED",
+    "F58-TRACKED-LIVE-STORES",
+    "F85-US-REALTIME-ENTITLEMENT",
+    "F95-PAPER-FX-NOTIONAL-FREE"
+   ],
+   "freed_cluster": true,
+   "o8_e0_false": 7,
+   "o8_e0_miss": [],
+   "o8_e0_row_miss": [],
+   "plants": {
+    "P-EDIT": "RED",
+    "P-EDIT edited rows": 4,
+    "P-EDIT guarded misses": 0,
+    "P-SELF": "RED",
+    "P-SELF guarded misses": 0,
+    "P-STRUCT": "RED"
+   },
+   "seed": 105019509,
+   "today_false": 29,
+   "today_miss": []
+  }
+ ],
+ "verdict": "GREEN"
+}
