@@ -299,3 +299,39 @@ is recorded above, not repaired.
 
 RULINGS: none taken here. The answer on the line is Hussain's to rule under addendum 1609 item 15, and is
 presented by amos-assistant.
+
+## 6. Step 4a: pre-registration of the replication (the G1 and F2 repair)
+
+**Four-step: step 4 of 4 (pre-registration of a replication, committed before its gate)**
+
+**Why.** `tools/ask_readiness.py` read section 5 NOT READY on G1, because section 4 named
+`scripts/mc_git_promotion.py` and its blob on two different lines, so the pin was not read. It also failed F2,
+because the gate's feasibility block used `require`, not the o4e form `prereg_feasibility.require_inputs`.
+Neither can be cured by editing a gate after its results. Only a replication can: the section-5 gate re-run
+unchanged under this pre-registration, by a wrapper that reads its inputs in the o4e form first.
+
+**The gates under test, each pinned on its own line:**
+
+`scripts/mc_cl1298_promotion_line.py` at blob `186bfd5266778e31d65fc57a89bff6e05cb24384`
+
+`scripts/mc_git_promotion.py` at blob `d0644dfa0e74ebd3c3463a60e4461209615beaa4`
+
+**This replication's own gate** is `scripts/mc_cl1298_promotion_line_rep.py`, committed ALONE after this
+section and before its results. It confirms both blobs at HEAD and builds an o4e entry per input
+(`prereg_feasibility.times_entry`, counted from each arm's own decisions, floor 1). It calls
+`require_inputs` before scoring, then runs the pinned gate's arms D, X (seeds 11, 23, 47, 1298, 50 worlds
+each), L and I exactly as section 4 defined them. It writes its record through `gate_report.write_record`
+to `artifacts/cl1298_promotion_line/rep_run1.json`.
+
+**Deciding inputs:** X_worlds, L_live_receipts, D_runs, I_probes
+
+**Prediction (all-or-nothing): the replication REPRODUCES section 5.**
+- P1 holds.
+- P2 fails with exactly 10 kind-C key misses and 10 kind-A "false" misses on each of the four seeds, and no
+  other miss.
+- P3 holds with the one open key `HC.release.promotion since 2026-10-30` and 0 disagreements.
+- P4 holds.
+
+**Material:** any other outcome means section 5 does not reproduce. The recommendation is then re-made from
+the replication, not from section 5. The live arm L may legitimately differ if a nightly receipt lands
+between the runs; such a difference is recorded, not excused.
