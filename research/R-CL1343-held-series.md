@@ -250,3 +250,25 @@ If either plant fails on either seed, the outcome is INCONCLUSIVE and the held-o
 sizing and timing reader must read it; they DISAGREE on whether its daily correlation is fit for sizing,
 and that disagreement is the separate asynchrony gap, not this build. The gate's verdict is recorded
 under the results.
+
+## Step 4 — pre-registration of the replication that repairs the gate's R24 (R-CL1343-1; session A1, 2026-12-10, before the wrapper exists)
+
+**Why.** The gate committed in b96bf23b builds its `R24` with f-strings, so it is not a literal, and
+R-24 (c) admits only a gate with an R24 literal. It ran once, to
+`artifacts/mc_cl1343_held_series/run_20261210.json` (not yet committed). Editing it now would break G1,
+so it is not edited. My error: the literal form was not checked before the gate commit.
+
+**Nothing about the test changes.** The pre-registration at 0db3738a applies, by reference: its window,
+pairs, measures, deciding input, decision rule and plants. The gate under test is pinned by its git blob:
+
+- `scripts/mc_cl1343_held_series.py` at blob 423aac61e2d18119a4d02931e37bc70e035409fc
+
+This test's own gate, committed alone after this section, carries a literal R24, runs the gate under
+test unchanged, and compares its record with the first run's field by field:
+
+- `scripts/mc_cl1343_held_series_rep.py`
+
+Deciding inputs: heldout_pairs
+
+**Decision rule.** The pre-registration at 0db3738a's rule, unchanged. The run must also reproduce the
+first record exactly (every field), or the outcome is INCONCLUSIVE.
