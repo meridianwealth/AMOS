@@ -10,6 +10,8 @@ that a ruling never parks a build; only a live act waits. Base: 0b5f87d4.*
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## 1. Step 1 — each option, broken alone on our stores
 
 ### Measured (derived from data, 2026-12-10; `research/measure_cl1183_options.py` over the live tree, output committed as `research/R-CL1183-measure-2026-12-10.txt`)
@@ -68,3 +70,51 @@ that a ruling never parks a build; only a live act waits. Base: 0b5f87d4.*
   hard zeros; none of these options changes that function. Addendum 665 (capital framework) rules that the
   framework's deployed size bounds the point (R-F02-5, "combined by MIN, the conservative direction"); F-A
   breaks that direction at the range; F-B and F-C are the two ways to keep it.
+
+## 2. Step 2 — every source, graded, with the depth it was read at
+
+Searched and read 2026-12-10 by a research leg of this session (WebSearch and WebFetch). **Full text was
+reachable for HTML pages only:** every fetched PDF came back as unreadable bytes. The depth is stated per
+source, and nothing below is quoted beyond what was read. Where a source was read only at abstract depth, it
+shapes and does not decide.
+
+### Q1 — a flat-fee floor above the sized point: trade at the floor, or do not trade?
+
+| Grade | Source | Depth | What it says (quoted where read) | Scope |
+|---|---|---|---|---|
+| A | Morton & Pliska (1995), *Optimal portfolio management with fixed transaction costs*, Mathematical Finance 5(4) 337-356 | abstract (ideas.repec.org) | the cost is "a fixed [f]raction of his portfolio value each time he trades"; "the optimal policy entails very infrequent trading" | a cost proportional to WEALTH, not a flat per-order fee; log utility under GBM |
+| A | Altarovici, Muhle-Karbe & Soner, *Asymptotics for fixed transaction costs*, Finance and Stochastics (arXiv 1306.2802) | abstract | a truly flat fee, "levied on each trade regardless of its size"; trading is rarer as the fee grows | small fees only (an asymptotic expansion) |
+| A | Korn (1998), *Portfolio optimisation with strictly positive transaction costs and impulse control*, Finance and Stochastics 2(2) 85-114 | abstract, via a search summary | fixed plus proportional costs make it optimal to trade only finitely often (impulse control) | small-cost asymptotics; exponential utility |
+| A (venue; NOT verified) | Liu (2004), Journal of Finance 59(1) 289-338 (the brief's Management Science citation was wrong) | secondary only | the dollar holding stays inside two constant bands, with jumps to targets at the thresholds | CARA utility, so the bands are in dollars |
+| E | Miao & Zhang, *Optimal investment and consumption strategies with general cost structure under CRRA utility*, arXiv 2304.07672v2 (preprint, not refereed; sells nothing) | primary, partial (the first 100k of 228k characters) | "the no-trade region becomes wider" as the fixed cost over wealth (k1/w) rises; at a ratio of order one "the trade is unlikely to be beneficial to the investor" | small normalised cost; the large-fee regime is outside its method |
+| — | **the other way** (trade at the minimum lot, or below the fee-efficient size, because growth stays positive below 2x Kelly) | searched, not found | no source read supports it; Thorp's Kelly chapter was not reachable | — |
+
+### Q2 — a book-level tail budget (ES or drawdown) on a short history
+
+| Grade | Source | Depth | What it says | Scope |
+|---|---|---|---|---|
+| A (regulation, not evidence) | Basel Committee, MAR33, FRTB internal models (in force 2023) | primary HTML | **the other way: do not wait for the book's own history.** "a bank must use a 97.5th percentile, one-tailed confidence level"; "The ES measure must be calibrated to a period of stress", spanning "back to and include 2007"; a reduced factor set must "explain a minimum of 75%" of the full one; the scaling ratio "is floored at 1" | a bank trading book with long risk-factor histories: calibrated on factor (proxy) history, not the book's own P&L |
+| A | Grossman & Zhou (1993), *Optimal investment strategies for controlling drawdowns*, Mathematical Finance 3(3) 241-276 | abstract | the investor "wants to lose no more than a fixed percentage of the maximum value his wealth has achieved"; the risky holding is "in proportion to the" surplus over that floor | the constraint is on the REALISED running peak, so it needs no tail estimate; a discrete-time challenge exists (Klass & Nowicki 2005, not read) |
+| B | Danielsson & Zhou (2016), *Why risk is so hard to measure*, DNB Working Paper 494 (not refereed in this form; the authors sell nothing) | abstract | risk forecasts are "extremely uncertain at low sample sizes"; "value-at-risk is superior to expected shortfall" on estimation uncertainty | gives no minimum sample size in the abstract |
+| A (NOT read) | Yamai & Yoshiba (2005), Journal of Banking & Finance | secondary only (the PDFs were 404 or unreadable) | ES "requires a larger sample size than VaR" for the same accuracy | — |
+
+**Not reached:** Acerbi & Tasche (2002); any source on bootstrapped short-sample ES. **Unsourced:** a minimum
+number of observations before ES or drawdown is usable. The estate's own floors (30 for the ES budget, 100 for
+the resampler) are its own rulings (addendum 153; `research/monte_carlo.py`), not read here as literature.
+
+### What step 2 changes in step 1
+
+- **F-A loses its only basis.** Nothing read supports trading at a floor above the sized point. Everything
+  read points the other way, with its scope stated: the no-trade region widens as the fee grows relative to
+  the position, and at a fee of order the position "the trade is unlikely to be beneficial". The large-fee
+  regime itself is outside every method read, so this is a direction, not a proof. That weighs for **F-B**
+  (no range), carrying the floor and the point as numbers so the distance stays visible.
+- **E-B's wait is not what the literature does.** MAR33 calibrates ES on a longer proxy history rather than
+  wait for the book's own P&L. That supports a PROXY book (**E-C**), with the scope difference named: a
+  bank's factor history is decades long, while our paper book is 90 days. It does not support
+  E-C's proxy as a bound on the real book without a stated fit, which MAR33 itself requires ("explain a minimum
+  of 75%").
+- **Grossman-Zhou is already wired, and it needs no estimate.** The drawdown melt (`drawdown_multiplier`, and
+  `book_tier`'s melt on the realised venue drawdown) runs today. CL-1183's gap is only the ES leg, the
+  estimate-dependent one, and Danielsson & Zhou say that leg is the least reliable on a short sample. Under
+  the hard zeros addendum 153 ruled, a missing tail estimate must read as UNMEASURED, never as no bound.
