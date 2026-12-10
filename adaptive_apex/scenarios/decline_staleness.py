@@ -1295,7 +1295,25 @@ def surface() -> tuple:
 #: a market segment the record is not in; D4-3 needs `sizing.py` to read exit latency; D4-1 and D1-4 are
 #: order-gated (#54). None is discharged by a planner no path calls. No decline changes.
 #: ~~VERIFIED_ON = "2026-11-20"~~ (struck 2026-12-04 by the note above)
-VERIFIED_ON = "2026-12-04"
+#: **ARRIVAL, 2026-12-04 (F268 / CL-809 leg (b), CL-176, session A11, build 20bcb62f; the re-read was owed by
+#: that build and not done, named by amos-assistant from this test's red as CL-1380, F74; re-read by session A6,
+#: 2026-12-10): `runtime/cash_ledger.py` enters the surface. HARVEST NIL, re-read:** the module is the LOCAL
+#: side of the reconciler's cash leg: a one-quote-currency figure moved by every fill the live bot books, seeded
+#: from the venue only at a quiet agreed reconcile, UNPRICED (None) when a fee's currency is unknown. It is pure,
+#: gates nothing, places, sizes and sends nothing; it is imported only by runtime/live_bot.py,
+#: runtime/reconciler.py, runtime/account_sync.py and health/benchmark.py, and by no scenario module. Every
+#: DeclineEvidence of both harnesses (40 read by walking the imported modules' dict, list and tuple values; the
+#: 2026-12-04 note's AST walk counted 20 and the 2026-11-20 note 28, different readings, not reconciled here) was
+#: searched by word, struck text excluded, for cash, balance, reconcil, ledger, fee, transfer, deposit, withdraw,
+#: mismatch, account, quote currency, unpriced, seed and fill. Every hit was read in context. H3-2's "registered
+#: cash" is the scenario's cash budget against `spent`, which accumulates only where `decision == BUY and
+#: order_size_gbp > 0` (#54); H3-1's "balance" is rebalance; E1-4's "fee" needs producers for `fee_tier` and
+#: `cumulative_volume_gbp`, which this module does not supply, and an order path (#54); the "ledger" hits
+#: (F7-1, A1-3, A5-3, B3-1, G2-4, J1-1, K1-1, G4-3) are the ledger addendum R-CL794-1 cites or other ledgers,
+#: and the "fill" hits (J1-1, D1-4) are order-gated (#54). None is discharged by a reconciler-side cash mirror
+#: no scenario calls. No decline changes.
+#: ~~VERIFIED_ON = "2026-12-04"~~ (struck 2026-12-10 by the note above)
+VERIFIED_ON = "2026-12-10"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1476,6 +1494,7 @@ VERIFIED_SURFACE = (
     "runtime/call_store.py",
     "runtime/candidate_values.py",
     "runtime/capital_state.py",
+    "runtime/cash_ledger.py",  # arrived 2026-12-04 (F268 / CL-809 (b)), re-read 2026-12-10 (CL-1380), harvest NIL
     "runtime/command_executor.py",       # arrived 2026-09-19, harvest NIL
     "runtime/component_health.py",
     "runtime/config_resolution.py",
