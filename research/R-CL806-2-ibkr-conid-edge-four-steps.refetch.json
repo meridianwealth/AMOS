@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+ "rows": [
+  {
+   "key": "091bfc68ccdf2c2f",
+   "url": "https://www.legislation.gov.uk/eur/2017/589/article/15",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Art 15(5) and revoked flag seen only via summary",
+   "run": "6547440c-4c4a-4d62-af3e-fd86e83c043a"
+  },
+  {
+   "key": "3579c2d952ad051c",
+   "url": "https://www.law.cornell.edu/cfr/text/17/240.15c3-5",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via WebFetch summary, not verbatim",
+   "run": "6547440c-4c4a-4d62-af3e-fd86e83c043a"
+  },
+  {
+   "key": "46fbe20363ec542e",
+   "url": "https://www.sec.gov/files/faq-15c-5-risk-management-controls-bd.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Q5, Q6 and Q16 quotes seen only via summary",
+   "run": "6547440c-4c4a-4d62-af3e-fd86e83c043a"
+  },
+  {
+   "key": "7c6911eaf113c762",
+   "url": "https://www.cftc.gov/LawRegulation/FederalRegister/finalrules/2020-27622.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes via summary; 165k characters unread, silence unverified",
+   "run": "6547440c-4c4a-4d62-af3e-fd86e83c043a"
+  },
+  {
+   "key": "8103559090edfd32",
+   "url": "https://csrc.nist.gov/glossary/term/defense_in_depth",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Definition and NISTIR 8183 source seen via summary only",
+   "run": "6547440c-4c4a-4d62-af3e-fd86e83c043a"
+  },
+  {
+   "key": "da842f0efa5d4583",
+   "url": "https://www.fca.org.uk/publications/multi-firm-reviews/algorithmic-trading-controls-high-level-observations",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes and 10-firm count via summary only",
+   "run": "6547440c-4c4a-4d62-af3e-fd86e83c043a"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6547440c-4c4a-4d62-af3e-fd86e83c043a",
+   "cost_usd": 0.12124390000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}

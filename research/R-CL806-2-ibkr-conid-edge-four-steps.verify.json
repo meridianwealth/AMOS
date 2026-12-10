@@ -1,0 +1,422 @@
+{
+ "version": 1,
+ "note": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+ "claims": [
+  {
+   "key": "02bcb8d1c09fd669",
+   "claim": "K stays in force as built until Hussain rules. The act a \"yes\" owns is listed in section 3 (submit_order rules 1 to 3; the EDGE_UNBOUNDED entry leaves KNOWN;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Section 3 act list only in the note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "041bf19981373def",
+   "claim": "CL-1117's ruling stands;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1653 rules CL-1117 fix held; ruling stands",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "12231d54a84ab876",
+   "claim": "K stays in force as built until he rules.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/execution/live_ibkr_adapter.py",
+   "why": "Shipped code is unchanged K; no ruling recorded",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "18b8713dd1e69a6c",
+   "claim": "R-CL806-1 is not touched.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Untouched-ness is a note assertion; no primary evidence",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "1ba017bc3cca3351",
+   "claim": "The cost is in orders refused: 33 of 34 T2 instruments until mapped (M4), which is the bound working, not a loss of a send that exists today (M2: none can).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "33 of 34 and M2 figures only in note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "300cfba362d7f059",
+   "claim": "They disagree on one point, carried: the CFTC rule and FAQ Q5 accept a control held by another layer, which would let IBKR's own account permissions stand in; the estate does not hold \"direct and exclusive control\" of those, and they do not",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Disagreement point only in the note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "3d9d68f0c8002c27",
+   "claim": "CL-1117's fix told the map is the edge), and it should land before or with CL-1117's fix.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Sequencing advice only in the note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "3e3b16f4938b3ed8",
+   "claim": "C′ also refuses the cross-symbol order (step 1, M7's shape), and it puts every IBKR-routable instrument into the check's own reconciliation: a mapped, undeclared symbol reads ROUTABLE_UNDECLARED, the G1 question R-CL806 exists to ask.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/compliance/traded_universe_check.py",
+   "why": "ROUTABLE_UNDECLARED exists; C-prime behaviour unbuilt, note-only",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "540083490337a48c",
+   "claim": "A settled ruling it re-opens: addendum 19's probe separation stands (the probes send by SYMBOL through the same map: execution_probe.py:341, addendum 291's \"the probe submits by SYMBOL, as every caller of this adapter does\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/execution_probe.py",
+   "why": "Line 341 submits by symbol; adapter cites addendum 291",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "55a4ffc9214f6356",
+   "claim": "C as listed left one choice open: a caller's conid ignored or refused.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Option-list claim exists only in research note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "56749abb0dc24a75",
+   "claim": "C′ (the map is the IBKR edge), PROVISIONAL, NOT BUILT;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Recommendation only in note; ledger records default kept",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "69674fc38d69d3d8",
+   "claim": "P as a bound: step 1 (sees 5 of 10 callers) and step 2 (a second layer only).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Caller-count step findings only in research note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "6a30317c51c715f6",
+   "claim": "CL-352's check keeps its place, where a conid is first REGISTERED in the map.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/ibkr_cost_preview.py",
+   "why": "Check exists; keeps-its-place is a proposal in the note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "70478e450955f131",
+   "claim": "It stays IN FORCE, provisional, until Hussain rules (addendum 718).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger keeps default as provisional; addendum 718 says provisional stands",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "71e11186cf083158",
+   "claim": "C′, PROVISIONAL and NOT BUILT here. It changes a live order path (step 1, classification: a venue order), so the build is Hussain's act.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/execution/live_ibkr_adapter.py",
+   "why": "Submit_order still conid-first; C-prime not built",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "7a6731c22ed07711",
+   "claim": "GATE GREEN: M1 to M4 held on every seed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Gate result recorded only in note; script not re-run",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "7efe17e1588c26e1",
+   "claim": "M4, the replay: 36 production-shape requests (no conid);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Replay count appears only in note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "7f23d3adcdbc3745",
+   "claim": "Small N per cell: the gate draws 2,000 requests per seed over every (symbol class × conid mode) cell; no rate is claimed from M1's 10 callers.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl806_2_conid_edge.py",
+   "why": "N_REQUESTS=2000 over nine symbol-class/conid-mode cells",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "9a42adeff16e5d88",
+   "claim": "K as a resting state: step 1 (safe only while nothing sends, and CL-1117 is ruled to end that) and step 2 (no source treats caller behaviour as a control).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Step 1/2 findings appear only in research note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "9b57f04af0aeae0c",
+   "claim": "Fresh seed 3310095, drawn from os.urandom at the run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Fresh seed value recorded only in note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "9bfec52ed9dc8155",
+   "claim": "Refusing makes the caller's mistake a named error at the send, the RTS 6 15(5) shape (\"block or cancel\").",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "RTS 6 citation and rationale only in note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "9c521d6c9bd2a4ff",
+   "claim": "CL-352's _verify_registered_conid checks a conid where it is registered;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/ibkr_cost_preview.py",
+   "why": "_verify_registered_conid checks registered conid per CL-352",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "9cbde92634f1a240",
+   "claim": "The act a \"yes\" would own (one build, F207 or the live-path owner's choice):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Act description exists only in research note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "a44ac1782a281130",
+   "claim": "What the estate will actually send after CL-1117 is M4's replay plus whatever its fix adds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Forecast stated only in the note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "a5abb3d91fed8889",
+   "claim": "6 test calls amended by function identity;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Test-call count only in note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "a7f2d23598b9cec1",
+   "claim": "Seed: 806; M1 GREEN sends of HAZARDOUS: 0; M2 SAFE requests / failures: 464 / 0; M3 RED share of HAZARDOUS with a conid (n): 1.0 (1,308)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Figures only in research note; no committed gate output",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "b5b7a4e54f2c548f",
+   "claim": "The gate (847eb23b, committed alone after 0c1cacf3) run ONCE, unchanged, on this tree on 2026-12-10, against the live tree's t2_status.json: map [CHFZAR, ISUS, SGLN], 33 unmapped T2 instruments.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Map confirmed; commits and run result only in note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "c3a85d385e78f809",
+   "claim": "37 was an arithmetic slip: the 3 mapped symbols plus the 34 non-crypto T2 instruments counts ISUS twice.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Arithmetic explanation only in the note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "c698af87fe6d8c1f",
+   "claim": "Ordering. C′ should land BEFORE or WITH CL-1117's fix.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Ordering recommendation exists only in note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "ca55fb3fc1650834",
+   "claim": "RED and GREEN both send exactly CHFZAR, ISUS and SGLN, with equal payloads, and both refuse the 33 unmapped.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Replay outcome only in note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "cc527de073efa900",
+   "claim": "F268's CL-1117 fix told that the map is the edge: a sender with a symbol outside it is refused, and the remedy is a mapping by an authenticated read, never a conid on the order.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Proposed instruction to CL-1117 fix, note only",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "ccf825a446ef99c5",
+   "claim": "An existing module it duplicates: capability_inventory --check conid and --check \"order edge\" are run at step 4 (run 2026-12-10 before the pre-registration: 8 and 7 modules; none bounds the IBKR send. execution/live_route.py is a research-o",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/execution/live_route.py",
+   "why": "Research-only denylist of two fx pairs; reconciler exists",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "ce5c2f6ef64b2c1d",
+   "claim": "the 6 test calls of M5 amended by function identity (S2) to send a mapped symbol;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Six test calls count only in note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "cf4c1efda3821fc6",
+   "claim": "M3 at 1.0 is structural, not sampled: the shipped line takes the caller's conid first, so every HAZARDOUS request carrying one is sent.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger 108379: submit_order takes conid before symbol map",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "cfe4493a530ae729",
+   "claim": "Seed: 3310095 (fresh); M1 GREEN sends of HAZARDOUS: 0; M2 SAFE requests / failures: 441 / 0; M3 RED share of HAZARDOUS with a conid (n): 1.0 (1,350)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Fresh-seed figures only in research note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "d4c3016829509924",
+   "claim": "CL-352 shows a wrong conid on our own record); the sources (step 2: 15c3-5, its FAQ, RTS 6 15(5) and the FCA review all place a per-instrument block at order entry, and none treats caller behaviour as a control); and the gate (C′ sends no h",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Source and gate synthesis only in the note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "d4d6651ff7eac8e0",
+   "claim": "Agreement: the three legs agree that K should not be the resting state and that the bound belongs in the send path as a list of permitted instruments: the stores (step 1: no caller passes a conid and nothing can send today, but CL-1117 is r",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Agreement summary only in note; ledger partly supports",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "de92dde7bf03b6c7",
+   "claim": "Seed: 20261210; M1 GREEN sends of HAZARDOUS: 0; M2 SAFE requests / failures: 446 / 0; M3 RED share of HAZARDOUS with a conid (n): 1.0 (1,329)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Figures only in research note; no committed gate output",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "e6b582de9abe6d1f",
+   "claim": "When CL-1117's fix lets T2 reach the edge, the 33 unmapped instruments of M4 are refused by name until each is mapped by a read (M3's rule, CL-352's verify), and each mapping then meets the check.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Projection of 33 unmapped refusals only in note",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "f5153ad1edda003f",
+   "claim": "Simulation leg: scripts/mc_r_cl806_2_conid_edge.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl806_2_conid_edge.py",
+   "why": "Script exists with the described gate",
+   "run": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5"
+  },
+  {
+   "key": "fba1534705d2e7ea",
+   "claim": "The replay count. Section 4 said \"37 at step 1\"; the gate replayed 36.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Disclosure exists only in the note",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  },
+  {
+   "key": "fef2566a024ee041",
+   "claim": "The prediction (section 4) held in every figure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL806-2-ibkr-conid-edge-four-steps.md",
+   "why": "Self-report in note; no gate record",
+   "run": "d293474c-b35f-401a-bc6d-04f2dbec8f74"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0e12e168-369f-450e-9584-b36cfb37c3f8",
+   "cost_usd": 0.3027593,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "1e026f1f-da38-47fd-b0ad-c9fe97855ea3",
+   "cost_usd": 0.41108900000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "dfdcbfb0-df03-4da1-a5f1-24e90ec87bd5",
+   "cost_usd": 0.43253100000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "d293474c-b35f-401a-bc6d-04f2dbec8f74",
+   "cost_usd": 0.3263964,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-10"
+  }
+ ]
+}
