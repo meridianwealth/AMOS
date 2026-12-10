@@ -3741,6 +3741,9 @@ FAULT_CLASS: Dict[str, str] = {
     # mc_cl1039 gate reaches step_paper without hermetic_aux or a PRICE_ONLY
     # declaration
     "CL-1384": "K15",
+    # c19 reads a retired door's lag dial as a live input; no writer, AMBER
+    # forever
+    "CL-1385": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1644,7 +1644,7 @@ CLUSTERS = (
     Cluster(
         key="F130-F59-GATE-REGISTRATION",
         mechanism="`scripts/mc_f59_regime_proposals.py`'s worlds, size floor and power record were registered on the unbounded labeller; the live code runs the bounded one, so the gate's proof and the code disagree and its RED is accepted by ruling rather than measured",
-        rows=("516", "1194"),
+        rows=("516", "1194", "1385"),
         founded_on=("516",),
         files=("scripts/mc_f59_regime_proposals.py",),
         tier=3,
