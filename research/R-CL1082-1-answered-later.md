@@ -197,3 +197,32 @@ not a criterion: it is run 1's known false match, and whichever way it reads is 
 **Criteria, fixed now.** GREEN iff P1, P6 and P7 are reported, P2 to P5 are not, and every live condition holds.
 Fixed seed 1082, declared and unused: nothing is sampled. One run, no re-runs, no amendments. On any miss, C' is
 not built.
+
+## 8. Step 4 — results, run 2
+
+The gate is `scripts/mc_r_cl1082_1_run2.py` (a9841c39), committed alone after the run-2 pre-registration
+(51b16f0a). It was compiled, never run, before commit. Run once, with the output kept verbatim in
+`research/f35_runs/mc_r_cl1082_1_run2.txt`: **GREEN**.
+
+| criterion | result |
+|---|---|
+| P1 | reported, as wanted |
+| P2 to P5 | not reported, as wanted; P3, run 1's miss, now holds |
+| P6 | reported: a note-head ruling is read |
+| P7 | reported: `None self-resolved.` qualifies nothing |
+| live must | ADD-1529 (R-CL994-1 at 1542) and ADD-1634 (R-CL1073-1 and -2 at 1642) are reported |
+| live must not | none of ADD-789, ADD-790, ADD-1541 or ADD-1624 is reported |
+| membership | unchanged by the finder |
+
+On the live ledger 22 raises are reported, against 19 in run 1. ADD-760 is still reported. It is the known false
+match, recorded and not a criterion; a reading refuses it. Every one of the 22 is a REPORT for a reading session.
+None is retired by the finder.
+
+Nothing was re-run or amended. **C' is adopted as the build, PROVISIONAL** under the standing rule, pending
+Hussain's ruling on R-CL1082-1. The finder is the gate's `ruled_ids` and `find`, moved into
+`adaptive_apex/alerts/rulings.py` unchanged in reading. Overturn = revert the build commit.
+
+**Agreement:** step 1, run 1 and run 2 agree on the live leg: 1529 and 1634 are reported and the multi-id breaks
+are not. Run 2 DISAGREES with run 1 on P3 only, and by design. The difference is CL-413's anaphor guard, now
+carried across `;`. ADD-760 shows the finder's known limit, a reported false match. It is why C' reports and
+never retires.
