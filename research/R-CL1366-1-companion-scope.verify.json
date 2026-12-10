@@ -6,10 +6,11 @@
    "key": "15b4b38d0026a66a",
    "claim": "A station spec with no members is REFUSED by name (FAILED with its reason), never a point standing in.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1366-1-companion-scope.md",
-   "why": "design proposal; no refusal code in pit_companion",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/pit_companion.py",
+   "why": "no-members station returns FAILED with named reason",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "328dd026b8a2864d",
@@ -17,8 +18,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "C1-C4 verdicts all PASS",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "C1-C4 all PASS, 4 of 4",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "43dc5400ef0c088b",
@@ -26,8 +27,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "verdict GREEN as PREDICT stated",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "verdict GREEN as predicted",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "4a4bf15b1c1c1b2f",
@@ -35,8 +36,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1366-1-companion-scope.md",
-   "why": "literature claim only in research note",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "Lo 2002 conversion claim is literature, in note only",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "55d334afa53b68fc",
@@ -44,35 +45,47 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "5b38e965eafe4083 before and after, unmoved",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "refreshes hash 5b38e965eafe4083 before and after",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "5e66fd6eabd23d39",
    "claim": "The window is still compared BY DATE (fix 2), so a daily window ending on a stamp is served, and a future intraday population needs one branch removed.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1366-1-companion-scope.md",
-   "why": "design proposal; no unmeasured branch in code",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/pit_companion.py",
+   "why": "_day compares by date; intraday branch is separate",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "60fa6c588abae37a",
+   "claim": "(Dated line, 2026-12-10: R-24 (c) reads the gate scripts/mc_r_cl1366_1_companion_scope.py as carrying no conforming R24 literal, and the gate cannot change under its blob pin; the planted run is declared instead, and the gate's records stan",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1366_1_companion_scope.py",
+   "why": "R24 is plain string, nonconforming; ledger leftovers agree",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "7314e9647516b289",
    "claim": "Its cost is stated: S-a′ takes 6 s to 98 s per key on our cache against 2 s to 36 s for one point (step 1).",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/measure_cl1366_companion_scope.out.json",
-   "why": "timings only in research output",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "6.3-98.3 s averaged versus 1.7-35.5 s points",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "8c9fb9da09dfc856",
    "claim": "S-c (cited point): a figure for a rule the judge did not judge, off by +0.015 and +0.017 (step 1), with a sign the reader cannot see.",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/measure_cl1366_companion_scope.out.json",
-   "why": "+0.0145,+0.0171 computed from research output only",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "cited point differs by +0.0145 and +0.0172",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "9562b21ba16c2617",
@@ -80,17 +93,18 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "record exists, committed 989bb97a",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "record exists, cited in addendum 1682",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "970976d91455db5c",
    "claim": "For a station only S-a′ is the same rule (step 1, I1 at 2.9e-14; step 2, A).",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/measure_cl1366_companion_scope.out.json",
-   "why": "2.9e-14 only in research measurement",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "worst i1 deviation 2.93e-14",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "9e88839b611670e8",
@@ -98,17 +112,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "times 5.8-99.3 s; figures match section 5 rounded",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "figures identical to run1; seconds 5.8-99.3",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "a240c0d853dac4ff",
    "claim": "and through it, unchanged, the gate under test scripts/mc_r_cl1366_1_companion_scope.py",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "gate blob 492e5d64 matches pin and hash-object",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "file": "scripts/mc_r_cl1366_1_companion_scope.py",
+   "why": "gate exists; pinned blob 492e5d64 recorded in run",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
+  },
+  {
+   "key": "a78612b0b53371ba",
+   "claim": "Simulation leg (planted run): tests/test_f199_pit_companion.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_f199_pit_companion.py",
+   "why": "plant tests for station and intraday exist",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "b09a43e2d6ce30e2",
@@ -116,35 +139,36 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "run completed with gate_blob equal to pin",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "gate_blob equals R24 pinned blob 492e5d64",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "bd430939b9fab88b",
    "claim": "S-a′ and I-a′. The companion exists so that a replay pass on a survivor-only universe can be read against the point-in-time population of THE SAME RULE (addendum 1316).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:27151a7e",
-   "why": "companion built as same rule over point-in-time roster",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1316 exists, CL-58 pit replay; companion code consistent",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "c014ae17ee8b4d95",
    "claim": "I-c (N rescaled): still another rule, and its figure moves 0.021 on a divisor chosen a priori (step 1): a new number in the figure.",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/measure_cl1366_companion_scope.out.json",
-   "why": "0.0847 vs 0.1057 in research output only",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "rescaled N 0.0847 vs 0.1057, moves 0.021",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "c59a73397e71dabf",
    "claim": "A RULING remains Hussain's: whether an intraday population should be BUILT (an intraday point-in-time cache with departed members) is a data spend this note does not open.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1366-1-companion-scope.md",
-   "why": "ruling-pending statement only in research note",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1682 names intraday population build unopened, Hussain's",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "ccfeae412e8c9b4d",
@@ -152,17 +176,18 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_r_cl1366_1_rep3.py",
-   "why": "wrapper exists and is named in record",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "wrapper exists and runs gate unchanged",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "d2daad5a4c467669",
    "claim": "S-b (members): several figures and no rule for which one the replay is read against; their spread (0.102 and 0.053 Sharpe, step 1) is the size of the effect guarded; averaging them is not the averaged object (step 1: −0.008, +0.007; step 2:",
    "verdict": "LEAD",
-   "said": "LEAD",
+   "said": "VERIFIED",
    "file": "research/measure_cl1366_companion_scope.out.json",
-   "why": "figures consistent but only in research/ measurement",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "member Sharpe spreads 0.102 and 0.053 reproduce",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "d7d5b272dfbf82ff",
@@ -170,8 +195,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1366_1/rep3_run1.json",
-   "why": "families 4, intraday_cases 2, read_before_scoring",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "feasibility families 4, intraday 2, read before scoring",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "e6533dc36c9b8003",
@@ -179,17 +204,18 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1366-1-companion-scope.md",
-   "why": "paper interpretation only in research note",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "why": "arXiv dissent only cited in research note",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25"
   },
   {
    "key": "f6233a27121015de",
    "claim": "S-a′: the station's averaged position averaged_position.position_path (the shipped station arithmetic, so the companion replays exactly the object the replay replays) on each member series, traded on a fractional engine with the replay's on",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1366-1-companion-scope.md",
-   "why": "design proposal; shipped pit_companion lacks it",
-   "run": "735ab0f2-9015-4137-8e53-fb1aba6e9456"
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/pit_companion.py",
+   "why": "averaged_engine matches described delay, costs, held-value haircut",
+   "run": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "override": "the checker read VERIFIED on a note-only source"
   }
  ],
  "runs": [
@@ -236,6 +262,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 21,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "82248c8a-b08b-40b7-96b8-75ba3b334e25",
+   "cost_usd": 0.4029885999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
    "as_of": "2026-12-10"
   }
  ]
