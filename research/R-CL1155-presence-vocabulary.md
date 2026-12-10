@@ -1,0 +1,96 @@
+# R-CL1155 — the presence recut's outcome vocabulary, and the fourth outage it should not have
+
+Session A13, worktree wt-A13, F10-LOOP-COST-INPUT / CL-1155, 2026-12-10.
+Ruling reading: **R-CL1155-1** — how the presence map counts the creation
+outcome kinds no dated section of `data/prospecting/presence_preregistration.md`
+names. By that file's own rule, ruled in ledger addendum 1000 (*"changing a
+criterion after a record exists is a phase re-ruling, Hussain's"*), this is
+his; it is self-resolved PROVISIONALLY here and sent to amos-assistant.
+
+**Four-step: step 1 of 4**
+
+## 0. The claim, routed (R4)
+
+**Claim.** `adaptive_apex/prospecting/presence_seeding.py`, `recut_from_bg_progress`:
+*"raise SeedingMisuse(f"unrecognised outcome {outcome!r} — the pre-registration
+enumerates the vocabulary; a new outcome kind is a re-registration, never a
+silent guess")"*. `scripts/loop_fabric.py` `_presence` catches it: *"except
+Exception as exc:  # refresh failure is loud, never fatal"* and writes
+`presence_refresh_error` on the cycle's row.
+
+- Step 1 (our data) answered it: the live `data/prospecting/loop_progress.jsonl`
+  newest rows (2026-12-10) read *"presence_refresh_error": "SeedingMisuse:
+  unrecognised outcome 'no completed round trip in the development span: no
+  pilot window can count one (F198)'"*; `presence_records.json` last modified
+  2026-12-08 16:45.
+- Step 2 (the failing thing's docstring) says the refusal is DESIGNED: the
+  module refuses rather than guesses. So the defect is not the refusal.
+- Step 6 (the ledger): addendum 1000 LEFTOVERS: *"a later new outcome kind will
+  refuse again by design — `LIMIT — the refusal is the pre-registration's rule
+  and stays, and the fabric's error row is the signal`"*. **Clause (a), a
+  contradiction between two owners, is the finding:** the ledger names the
+  error row as the signal, and the audit (R16, W08.02, on this row) measured
+  that *"presence_refresh_error's only reference outside tests is its writer"*
+  — the signal has no reader. And addendum 1302 (CL-839) added
+  `cost abstain (R6 NOT SURE)` to the exclusions with *"RULINGS: none asked"*,
+  while addendum 1000 says a vocabulary change is a phase re-ruling.
+
+## Step 1 — every option broken ALONE on our stores
+
+Measured 2026-12-10 on the live tree's `data/loop_state/bg_progress.jsonl`
+(537,282 rows) against the frozen `data/prospecting/presence_records.json`
+(2026-12-08 16:45), by `research/measure_cl1155_options.py`, outcome LABELS
+only (P-R35). Derived from data.
+
+**Two unnamed kinds are on the store, not one.** The register row names F198's;
+the recut stops at the first unnamed row, so the second was hidden behind it:
+
+| kind | rows | records | first row |
+|---|---|---|---|
+| `screen refused before the look: ...` (F08 / CL-22, CL-76) | 57 | 49 | 533,804, 2026-12-08T22:25Z, FANG.US\|short_term_reversal\|@15m |
+| `no completed round trip in the development span ...` (F198) | 25 | 12 | 533,328, 2026-12-08T16:53Z, MU.US\|dead_cat\|@15m |
+
+The writer (`mark()` in `scripts/loop_background.py`, the store's one writer)
+can write three more cell kinds no section names, with 0 rows today:
+`screen refused: ...` (the screen's own development-span refusal),
+`hunt-config: N trips/yr over the cap`, `frozen: judge skipped (health freeze board)`.
+
+Per kind, four options:
+
+- **(A) attempt and hit.** 61 records move; 6 records exist only because of an
+  unnamed row; 9 records flip absent to PRESENT. Breaks: every one of these rows
+  is written BEFORE the screen looks (the F198 refusal before the toll gate,
+  the screen-refused-before-the-look refusal before a trial is opened), so a
+  hit is presence nobody observed — the laundering P-R35 bans.
+- **(B) attempt and miss.** 61 records move; 6 exist only because of an unnamed
+  row; 0 flips. Breaks: a miss is the screen ANSWERING "absent"; these rows are
+  the screen not asked. It pushes the fabric away from 49 + 12 records on
+  answers that do not exist.
+- **(C) excluded.** 8,709 records against the frozen 8,705: 0 lost, 0 whose
+  attempts or hits went down; the difference is the real `screen:`, `judged:`
+  and `pilot:` rows written since 2026-12-08. Breaks: nothing on today's rows.
+  Its risk is a FUTURE kind that is written after the screen said yes
+  (`frozen: judge skipped` is one: the screen and pilot passed before the
+  freeze board stopped the judge), where exclusion loses a hit. Exclusion can
+  never manufacture presence, the pre-registration's own stated reason for its
+  first exclusions.
+- **(D) refuse (today).** The recut raises on every fabric cycle; the map has
+  been frozen since 2026-12-08 16:45 (50 failed cycles by 2026-12-10, measured
+  on `data/prospecting/loop_progress.jsonl`). Breaks: the fabric's odds and
+  targeting learn nothing from creation; the third outage of this mechanism
+  (CL-459: weeks 41-45; CL-839 pre-empted; CL-1155).
+
+And for the MECHANISM, three options, each broken alone:
+
+- **(M1) a contract at the writer**: a test that every cell outcome `mark()`
+  can write classifies. Breaks: an outcome whose text is built at run time
+  cannot be read statically; measured, all 13 `mark(cell, ...)` calls start
+  with a literal prefix today (6 instrument-level `mark(iv_key, ...)` calls
+  carry no "|" and the recut skips them).
+- **(M2) quarantine at run time**: the recut counts an unknown kind as excluded
+  and reports it. Breaks: it re-opens addendum 1000's ruled *"refusing rather
+  than guessing"*, and on `frozen: judge skipped` it would silently drop hits.
+- **(M3) a reader for the signal**: a health receipt that reads the fabric's
+  `presence_refresh_error`. Breaks alone: it shortens an outage, it does not
+  prevent one; on the live tree today it reads RED, "FAILED on the last 50
+  cycle(s), since the cycle of 2026-12-08".
