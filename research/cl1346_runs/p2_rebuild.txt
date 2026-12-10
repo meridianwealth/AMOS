@@ -1,0 +1,5 @@
+rows 274 rebuilt ok 274 elapsed_s 889.9
+digest match 234 of 274
+dev_n match 274 of 274
+n match 274 of 274
+wrote rebuilt.json sha256 0f089d248b8b9947f1ac8d8e44b4af0a7f52cb7ce09b9eac2122cb7710a04d57

@@ -1,0 +1,15 @@
+1d all                                        rows 138 corr 0.8505 |d| median 0.0060 q90 0.0363 exact(<1e-9) 0
+1d digest match                               rows 112 corr 0.8659 |d| median 0.0063 q90 0.0351 exact(<1e-9) 0
+1d judged_under=next_close                    rows  53 corr 0.7531 |d| median 0.0137 q90 0.0443 exact(<1e-9) 0
+1d judged_under=next_open                     rows  85 corr 0.8899 |d| median 0.0044 q90 0.0210 exact(<1e-9) 0
+1d charge=proportional                        rows 129 corr 0.8331 |d| median 0.0069 q90 0.0385 exact(<1e-9) 0
+1d charge=registry                            rows   9 corr 0.9793 |d| median 0.0026 q90 0.0065 exact(<1e-9) 0
+1d digest match & next_close & proportional   rows  45 corr 0.7941 |d| median 0.0137 q90 0.0399 exact(<1e-9) 0
+1d holdout-only rows 12: kurt stored vs rebuilt corr(log) 0.930, median ratio 0.992
+intraday all                                  rows 116 corr 0.9751 |d| median 0.0039 q90 0.0116 exact(<1e-9) 0
+intraday digest match                         rows 102 corr 0.9684 |d| median 0.0043 q90 0.0121 exact(<1e-9) 0
+intraday judged_under=close_plus_bound        rows  49 corr 0.9807 |d| median 0.0038 q90 0.0116 exact(<1e-9) 0
+intraday judged_under=venue_executable        rows  66 corr 0.9710 |d| median 0.0041 q90 0.0114 exact(<1e-9) 0
+intraday charge=proportional                  rows 110 corr 0.9755 |d| median 0.0039 q90 0.0116 exact(<1e-9) 0
+intraday charge=registry                      rows   6 corr 0.9790 |d| median 0.0045 q90 0.0121 exact(<1e-9) 0
+intraday holdout-only rows 27: kurt stored vs rebuilt corr(log) 0.956, median ratio 0.995
