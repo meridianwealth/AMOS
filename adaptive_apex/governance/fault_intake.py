@@ -84,6 +84,7 @@ VAULT_LOG_REL = os.path.join("05-build", "open-items.md")
 #: `adaptive_apex/governance/fault_ids.py`, with its whole history, so the external-findings reader can read it
 #: without importing the door (HC-39d); re-exported here unchanged. A withdrawal is now entered THERE.
 from adaptive_apex.governance.fault_ids import WITHDRAWN_FAULT_IDS  # noqa: E402  CL-1262
+from adaptive_apex.governance import row_relations as _RR  # noqa: E402  CL-1228
 
 #: The leading Owner tokens the log carries. DERIVED FROM DATA: the leading
 #: word of the Owner cell over the 122 readable rows on 2026-10-07 (eng 81,
@@ -163,6 +164,15 @@ class FaultDraft:
     #: assignment the row INHERITS that session and this must be absent
     #: (`tools/log_fault.py` reads the assignments ledger; no orphan rows).
     assign_to: Optional[dict] = None
+    #: F27 / CL-1228 (2026-12-10): one relation per OPEN row that cites a site this draft cites ({"CL-n": "how
+    #: this row relates to it"}, >= `row_relations.MIN_RELATION` chars). The door ASKS, never refuses a shared
+    #: site, and writes each relation into the new row's Today cell (`row_relations.relation_text`).
+    related: Optional[dict] = None
+    #: F27 / CL-1262 (2026-12-10, PROVISIONAL R-CL1262-1): the QUALIFIED external finding ids
+    #: (`<REPORT>:<ID>`) this row is logged from; each must be held by a list under
+    #: `governance/external_intake/`. The door writes them into the Evidence cell and marks a PENDING entry
+    #: `ROW CL-n` inside its lock.
+    sources: Optional[list] = None
 
     @classmethod
     def from_dict(cls, d: dict) -> "FaultDraft":
@@ -242,9 +252,24 @@ def encode_cell(text: str) -> str:
     return re.sub(r"(?<!\\)\|", r"\\|", s)
 
 
-def compose_row(number: int, d: FaultDraft) -> str:
+def sources_text(d: FaultDraft) -> str:
+    """CL-1262: the sentence the door appends to the Evidence cell naming the external findings."""
+    srcs = [str(s).strip() for s in (d.sources or []) if str(s).strip()]
+    return (" External finding(s) this row is logged from: "
+            + ", ".join(f"`{s}`" for s in srcs) + ".") if srcs else ""
+
+
+def draft_text(d: FaultDraft) -> str:
+    """The text whose sites the shared-locus screen reads: Fault, Where, Today, Evidence (+ sources)."""
+    return " ".join([d.fault or "", d.where or "", d.today or "", (d.evidence or "") + sources_text(d)])
+
+
+def compose_row(number: int, d: FaultDraft, hits: Optional[dict] = None) -> str:
+    """The row as it lands. `hits` (CL-1228): the OPEN rows sharing a site, as `row_relations.shared` names
+    them; their relations are appended to the Today cell, and the sources to the Evidence cell (CL-1262)."""
+    today = d.today + (_RR.relation_text(hits, d.related or {}) if hits else "")
     cells = [f"**CL-{number}**", encode_cell(d.fault), encode_cell(d.where),
-             encode_cell(d.today), encode_cell(d.evidence), encode_cell(d.why),
+             encode_cell(today), encode_cell(d.evidence + sources_text(d)), encode_cell(d.why),
              encode_cell(d.owner), encode_cell(d.needs_ruling), "—", "OPEN"]
     return "| " + " | ".join(cells) + " |"
 
@@ -276,7 +301,8 @@ NOT_JOINED_MIN_CHARS = 20
 def validate(d: FaultDraft, *, repo: Path = REPO,
              cluster_keys: Optional[Sequence[str]] = None,
              proposals: Optional[Sequence[tuple]] = None,
-             taken_numbers: Iterable[int] = (), cl_id: Optional[str] = None) -> List[Problem]:
+             taken_numbers: Iterable[int] = (), cl_id: Optional[str] = None,
+             rows: Optional[dict] = None, lists: Optional[Sequence[dict]] = None) -> List[Problem]:
     """Every reason the row would land unreadable by one of its consumers.
 
     `cl_id` (CL-834): the row's id, for the K17 check - the door's preview id, or an existing row's own id
@@ -284,6 +310,10 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
 
     `proposals` is the door's cluster proposals for this Where cell; when not
     given they are computed with `propose_clusters` (tests inject them).
+
+    `rows` (CL-1228): the register parsed by `row_relations.parse_rows`; when given, every OPEN row sharing a
+    site with the draft needs a relation in `related`. `lists` (CL-1262): the external intake lists; read from
+    `governance/external_intake/` when the draft names `sources` and none are given.
     """
     from adaptive_apex.health import benchmark as bm
     out: List[Problem] = []
@@ -299,7 +329,7 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
         out.append(Problem("SHAPE", f"composes to {len(got)} cells, the header "
                                     f"declares {len(FAULT_LOG_HEADER)}"))
     else:
-        want = [d.fault, d.where, d.today, d.evidence, d.why, d.owner,
+        want = [d.fault, d.where, d.today, d.evidence + sources_text(d), d.why, d.owner,
                 d.needs_ruling]
         for k, w in enumerate(want, start=1):
             if got[k] != re.sub(r"\s*\n\s*", " ", str(w)).strip():
@@ -443,6 +473,39 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
                 "MECHANISM differs — a cluster that has already folded other "
                 "rows is NOT a reason (CL-166: a late sibling joins its "
                 "mechanism's cluster as an open row)"))
+
+    # CL-1228: an OPEN row already on this site — say how this row relates to it; the door writes it in
+    if rows is not None:
+        hits = _RR.shared(draft_text(d), rows)
+        missing = _RR.relation_problems(hits, d.related or {})
+        if missing:
+            out.append(Problem(
+                "SHARED_LOCUS_UNREASONED",
+                "OPEN row(s) already cite a site this draft cites: "
+                + "; ".join(f"{cl} ({', '.join(hits[cl])})" for cl in missing)
+                + f". Read each; if it IS this defect, add your evidence to it instead of logging; otherwise "
+                f"give `related` a relation (>= {_RR.MIN_RELATION} chars) per row, naming how the defects "
+                "differ. The door writes each relation into the new row (CL-1228)."))
+        stray = sorted(set(d.related or {}) - set(hits))
+        if stray:
+            out.append(Problem("RELATED_NOT_SHARED",
+                               f"`related` names {', '.join(stray)}, which share no site with this draft; "
+                               "those relations are not written", fatal=False))
+
+    # CL-1262: an external finding id must be one an intake list holds, qualified by its report
+    if d.sources:
+        from adaptive_apex.governance import external_intake as _EI
+        try:
+            have = lists if lists is not None else _EI.load_lists(repo)
+        except (_EI.IntakeListInvalid, ValueError, OSError) as exc:
+            out.append(Problem("SOURCE_LISTS_UNREADABLE", str(exc)))
+        else:
+            unk = _EI.unknown_sources(list(d.sources), have)
+            if unk:
+                out.append(Problem(
+                    "SOURCE_UNKNOWN",
+                    f"no intake list under {_EI.LISTS_REL.as_posix()}/ holds {', '.join(map(str, unk))}: a source is "
+                    "a QUALIFIED id <REPORT>:<ID> of a list seeded on the report's receipt (tools/external_intake.py)"))
     return out
 
 

@@ -54,6 +54,20 @@ and a new cluster's number is checked, inside that lock, against every
 number the board records (withdrawn and renumbered ones included) and the
 live tree's `tools/fold_clusters.py`, not only the running tree's copy.
 
+A SITE ANOTHER OPEN ROW CITES (F27 / CL-1228). When an OPEN row already cites a
+(file, line span), a 25+ character code quote or an external finding id the
+draft cites, the door asks for `"related": {"CL-n": "how this row relates"}`
+per such row (>= 20 chars), refuses without it, and writes each relation into
+the new row's Today cell. It never refuses a shared site as such: read the row,
+and if it IS your defect, add your evidence to it instead of logging.
+(`adaptive_apex/governance/row_relations.py`.)
+
+EXTERNAL FINDINGS (F27 / CL-1262, PROVISIONAL R-CL1262-1). `"sources":
+["R01-EXT-2026-11-30:K10"]` names the qualified external finding ids the row is
+logged from; each must be held by a list under `governance/external_intake/`
+(`tools/external_intake.py`). The door writes them into the Evidence cell and,
+inside its lock, marks each PENDING entry `ROW CL-n` (a fourth file to stage).
+
 The library, its rules and their provenance: `adaptive_apex/governance/fault_intake.py`.
 """
 
@@ -131,7 +145,7 @@ def _hand_line(clusters: Path):
 def run(draft_path: Path, write: bool, *, vault: Path = None,
         benchmark: Path = BENCHMARK, clusters: Path = CLUSTERS,
         lock: Path = LOCK, quiet: bool = False, on: str = None,
-        assign_root=None, session: str = None) -> int:
+        assign_root=None, session: str = None, lists_root: Path = None) -> int:
     # R-F91-7's closure: the LOGGER is stamped beside the owner - the declared
     # session (--session, else AMOS_SESSION) and the harness's own session id
     logged_by = (session or os.environ.get("AMOS_SESSION") or "").strip()
@@ -149,8 +163,18 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
     # CL-657: a PREVIEW of the numbers other trees issued; re-read inside the lock
     # CL-834: the preview id for the K17 check; the issued id is checked again inside the lock
     preview_id = f"CL-{FI.next_id(vault.read_text(encoding='utf-8'))}"
+    from adaptive_apex.governance import external_intake as EI
+    from adaptive_apex.governance import row_relations as RR
+    lists = None
+    if d.sources:
+        try:
+            lists = EI.load_lists(lists_root or REPO)
+        except (EI.IntakeListInvalid, ValueError, OSError) as exc:
+            say(f"REFUSED: an intake list is unreadable: {exc}")
+            return 1
     probs = FI.validate(d, cluster_keys=list(keys), proposals=props,
-                        taken_numbers=_taken(clusters, assign_root), cl_id=preview_id)
+                        taken_numbers=_taken(clusters, assign_root), cl_id=preview_id,
+                        rows=RR.parse_rows(vault.read_text(encoding="utf-8")), lists=lists)
     probs += owner_problems(d, assign_root=assign_root)
     # CL-642: the tree the door's hand will record, resolved BEFORE any write
     hand_tree, tree_why = "", ""
@@ -167,7 +191,8 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
     fatal = [p for p in probs if p.fatal]
     if not quiet:
         _print_proposals(d.where, props)
-    preview = FI.compose_row(FI.next_id(vault.read_text(encoding="utf-8")), d)
+    vtext = vault.read_text(encoding="utf-8")
+    preview = FI.compose_row(FI.next_id(vtext), d, hits=RR.shared(FI.draft_text(d), RR.parse_rows(vtext)))
     say(f"ROW (id is provisional until --write takes the lock):\n  {preview}")
     if fatal:
         say(f"REFUSED: {len(fatal)} problem(s); nothing written.")
@@ -176,14 +201,23 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
         say("DRY RUN: conforms. Re-run with --write to log it.")
         return 0
 
+    # CL-1262: the intake lists this row's sources mark, written in the same act
+    list_files = sorted({EI.lists_dir(lists_root or REPO) / f"{str(s).split(':', 1)[0]}.json"
+                         for s in (d.sources or [])})
     with FI.door_lock(lock):
-        originals = {p: p.read_bytes() for p in (vault, benchmark, clusters)}
+        originals = {p: p.read_bytes() for p in (vault, benchmark, clusters, *list_files)}
         mtimes = {p: p.stat().st_mtime_ns for p in originals}
         text = originals[vault].decode("utf-8")
         n = FI.next_id(text)
         local, cl_id = str(n), f"CL-{n}"
         FI.check_k17_issued(d.fault_class, cl_id)        # CL-834: on the ISSUED id, inside the lock
-        row = FI.compose_row(n, d)
+        # CL-1228: the sites re-read INSIDE the lock; a row that arrived since the preview needs its relation too
+        hits = RR.shared(FI.draft_text(d), RR.parse_rows(text))
+        late = RR.relation_problems(hits, d.related or {})
+        if late:
+            raise FI.IntakeRefused(f"OPEN row(s) {', '.join(late)} cite a site this draft cites and landed "
+                                   f"since the preview; give `related` a relation for each; nothing written")
+        row = FI.compose_row(n, d, hits=hits)
         new_vault, at = FI.insert_row(text, row)
         FI.prove_only_inserted(text, new_vault, at)
         new_bench = FI.add_fault_class(originals[benchmark].decode("utf-8"),
@@ -204,8 +238,16 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
         on = on or _today()
         written = []
         try:
+            new_lists = []
+            for lf in list_files:
+                ltext = originals[lf].decode("utf-8")
+                for s in d.sources or []:
+                    rep_key, fid = str(s).split(":", 1)
+                    if lf.stem == rep_key:
+                        ltext = EI.mark_row(ltext, fid, cl_id)
+                new_lists.append((lf, ltext))
             for p, body in ((benchmark, new_bench), (clusters, new_clusters),
-                            (vault, new_vault)):
+                            (vault, new_vault), *new_lists):
                 p.write_bytes(body.encode("utf-8"))
                 written.append(p)
             # F91: the owner, LAST — a refusal here restores all three files
@@ -228,7 +270,7 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
         say(f"HAND (28.F(i), CL-642): tree {hand_tree or '-'} ({tree_why})")
     say(f"LOGGED {cl_id} at {vault.name}:{at + 1}; FAULT_CLASS {d.fault_class}; "
         f"cluster {key}, owned by {owner}. OPEN, no disposition. "
-        f"Stage the three files by explicit path after `git diff` on each.")
+        f"Stage the {3 + len(list_files)} files by explicit path after `git diff` on each.")
     return 0
 
 

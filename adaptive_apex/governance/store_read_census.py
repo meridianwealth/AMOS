@@ -57,6 +57,10 @@ CATCHES = frozenset({"ValueError", "JSONDecodeError", "Exception", "BaseExceptio
 #: (file, function, the call's own source text) -> reason. The items parsed are
 #: not lines of a store, so a hard stop cannot leave NUL bytes in them.
 DECLARED_SITES: Dict[Tuple[str, str, str], str] = {
+    ('adaptive_apex/governance/external_intake.py', 'load_lists', 'json.loads(p.read_text(encoding="utf-8"))'):
+        'one whole JSON document per file of the external-findings intake lists (governance/external_intake/, '
+        'git-tracked, written whole by tools/external_intake.py and the fault door), in a loop over files, not a '
+        'line of a row store; a bad file raises IntakeListInvalid, which the door reports (F27 / CL-1262)',
     ('adaptive_apex/research/pit_companion.py', 'all_series', 'json.loads(p.read_text(encoding="utf-8"))'):
         'one whole JSON document per file of the point-in-time breadth price cache, in a loop over files '
         '(written whole by rebuild_breadth_pit.py), not a line of a row store; a bad file is skipped (F199 / CL-58)',

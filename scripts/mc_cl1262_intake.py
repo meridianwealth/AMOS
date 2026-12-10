@@ -33,7 +33,6 @@ from typing import Dict, List, Mapping, Optional, Sequence, Set, Tuple
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
-from adaptive_apex.governance.id_registry import _cells  # noqa: E402
 
 R24 = {"plants": ["P-DUP-LINE", "P-DUP-QUOTE", "P-DUP-SOURCE", "P-ROW-ABSENT", "P-ROW-WITHDRAWN",
                   "P-BARE-ONLY", "P-SOURCE-UNKNOWN"],
@@ -59,139 +58,18 @@ MIN_RELATION = 20
 QUOTE_LEG_MAX_FIRE = 0.5
 
 # ------------------------------------------------------------------ mechanism
-#: a (file, line) citation in the forms the register uses: `x.py:207`, `x.py:205-211`, and `x.py` followed
-#: within 40 characters (no second .py, no cell break) by "line 207" or "lines 205-211" (CL-1188's form)
-_LINE = re.compile(r"([\w./\\-]+\.py)(?::(\d+)(?:\s*[-–]\s*(\d+))?"
-                   r"|`?(?:(?!\.py)[^|]){0,40}?\blines?\s+(\d+)(?:\s*[-–]\s*(\d+))?)")
-#: chosen a priori, a function-sized span: a wider range names a region, not a site (measured 2026-12-10:
-#: 105 of the register's 125 range citations span 30 lines or fewer, median 9)
-MAX_SPAN = 30
-_TICK = re.compile(r"`([^`]+)`")
-_EXT = re.compile(r"\.(?:py|md|json|jsonl|yaml|csv)\b")
-QUAL_ID = re.compile(r"\b([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+:[A-Z]{1,3}\d{2}(?:\.\d{2})?)\b")
-QUOTE_MIN = 25
+# 2026-12-10, after the results at 7739a5df: the build moved the mechanism unchanged into the library
+# (adaptive_apex/governance/row_relations.py, adaptive_apex/governance/external_intake.py), and it is imported
+# here; the plants are unchanged. The gate no longer imports the door (HC-39d): the withdrawn ids now live in
+# adaptive_apex/governance/fault_ids.py.
+from adaptive_apex.governance.row_relations import (  # noqa: E402
+    MAX_SPAN, MIN_RELATION, QUAL_ID, QUOTE_MIN, _span, is_open, leave_one_out, loci, parse_rows,
+    relation_problems, relation_text, row_text, shared)
+from adaptive_apex.governance import external_intake as _EI  # noqa: E402
 
 
-def loci(text: str, *, quotes: bool = True) -> Set[Tuple[str, str]]:
-    """The keys a row or draft cites: ("line", "<basename>:<lo>-<hi>"), ("quote", <code>), ("source", <qualified id>)."""
-    out: Set[Tuple[str, str]] = set()
-    for m in _LINE.finditer(text or ""):
-        lo = m.group(2) or m.group(4)
-        if lo is None:
-            continue
-        hi = int(m.group(3) or m.group(5) or lo)
-        lo = int(lo)
-        if 0 <= hi - lo <= MAX_SPAN:
-            base = m.group(1).replace(chr(92), "/").rsplit("/", 1)[-1]
-            out.add(("line", f"{base}:{lo}-{hi}"))
-    if quotes:
-        for m in _TICK.finditer(text or ""):
-            s = re.sub(r"\s+", " ", m.group(1)).strip()
-            if len(s) >= QUOTE_MIN and not _EXT.search(s) and not QUAL_ID.fullmatch(s):
-                out.add(("quote", s))
-    for m in QUAL_ID.finditer(text or ""):
-        out.add(("source", m.group(1)))
-    return out
-
-
-def parse_rows(text: str) -> Dict[int, List[str]]:
-    rows: Dict[int, List[str]] = {}
-    for line in text.splitlines():
-        if line.startswith("| **CL-"):
-            c = _cells(line)
-            m = re.match(r"\*\*CL-(\d+)\*\*", c[0])
-            if m:
-                rows[int(m.group(1))] = c
-    return rows
-
-
-def is_open(cells: Sequence[str]) -> bool:
-    return len(cells) > 9 and re.match(r"\s*OPEN\b", cells[9]) is not None
-
-
-def row_text(cells: Sequence[str]) -> str:
-    """Fault, Where, Today, Evidence: the cells a locus is cited in."""
-    return " ".join(cells[1:5])
-
-
-def _span(v: str) -> Tuple[str, int, int]:
-    base, rng = v.rsplit(":", 1)
-    lo, hi = rng.split("-")
-    return base, int(lo), int(hi)
-
-
-def _overlap(mine: Set[Tuple[str, str]], theirs: Set[Tuple[str, str]]) -> Set[Tuple[str, str]]:
-    """Line keys of `mine` whose span overlaps a span `theirs` cites in the same file."""
-    out = set()
-    tl = [_span(v) for k, v in theirs if k == "line"]
-    for k, v in mine:
-        if k == "line":
-            b, lo, hi = _span(v)
-            if any(b == b2 and lo <= hi2 and lo2 <= hi for b2, lo2, hi2 in tl):
-                out.add((k, v))
-    return out
-
-
-def shared(draft_text: str, rows: Mapping[int, Sequence[str]], *, quotes: bool = True,
-           exclude: Optional[int] = None) -> Dict[str, List[str]]:
-    """{CL-n: [keys]} for every OPEN row citing a key the draft cites."""
-    mine = loci(draft_text, quotes=quotes)
-    hits: Dict[str, List[str]] = {}
-    for n, c in rows.items():
-        if n == exclude or not is_open(c):
-            continue
-        theirs = loci(row_text(c), quotes=quotes)
-        both = {k for k in mine & theirs if k[0] != "line"} | _overlap(mine, theirs)
-        if both:
-            hits[f"CL-{n}"] = sorted(f"{k}:{v}" for k, v in both)
-    return hits
-
-
-def relation_problems(hits: Mapping[str, List[str]], related: Mapping[str, str]) -> List[str]:
-    return [cl for cl in sorted(hits) if len(str(related.get(cl, "")).strip()) < MIN_RELATION]
-
-
-def relation_text(hits: Mapping[str, List[str]], related: Mapping[str, str]) -> str:
-    """The sentence the door appends to the Today cell, so the cross-reference lands in the row."""
-    if not hits:
-        return ""
-    parts = [f"{cl} (shares {', '.join(hits[cl])}): {related[cl].strip()}" for cl in sorted(hits)]
-    return " Related OPEN rows at the door: " + "; ".join(parts) + "."
-
-
-def intake_status(lists: Sequence[dict], rows: Mapping[int, Sequence[str]],
-                  withdrawn: Set[int], on: str) -> List[dict]:
-    """One reading per finding: OK / WRONG / PENDING / DUE, with CITED and the citing rows."""
-    out = []
-    for lst in lists:
-        for f in lst["findings"]:
-            qid = f"{lst['report']}:{f['id']}"
-            citing = sorted(n for n, c in rows.items() if qid in " ".join(c[1:6]))
-            disp = str(f.get("disposition") or "PENDING").strip()
-            m = re.match(r"(ROW|COVERED)\s+CL-(\d+)\b", disp)
-            state, why = "OK", ""
-            if disp.startswith("PENDING"):
-                state = "PENDING"
-            elif m:
-                n = int(m.group(2))
-                if n in withdrawn:
-                    state, why = "WRONG", f"CL-{n} is withdrawn"
-                elif n not in rows:
-                    state, why = "WRONG", f"the register holds no CL-{n}"
-            elif disp.startswith("DEFERRED"):
-                d = re.search(r"\b(20\d\d-\d\d-\d\d)\b", disp)
-                if not d:
-                    state, why = "WRONG", "DEFERRED names no date"
-                elif d.group(1) <= on:
-                    state, why = "DUE", f"deferred to {d.group(1)}"
-            elif disp.startswith("REJECTED"):
-                if len(disp.split(":", 1)[-1].strip()) < MIN_RELATION:
-                    state, why = "WRONG", "REJECTED without a reason"
-            else:
-                state, why = "WRONG", f"unknown disposition {disp[:30]!r}"
-            out.append({"id": qid, "state": state, "why": why, "cited": bool(citing),
-                        "citing": [f"CL-{n}" for n in citing]})
-    return out
+def intake_status(lists, rows, withdrawn, on):
+    return _EI.intake_status(lists, rows, on=on, withdrawn=withdrawn)
 
 
 # ------------------------------------------------------------------ arms
@@ -252,16 +130,6 @@ def run_seed(rows: Mapping[int, Sequence[str]], seed: int, withdrawn: Set[int]) 
     res["picks"] = {"line": f"CL-{n_l} {key_l}", "quote": f"CL-{n_q}", "source": f"CL-{n_s}",
                     "existing": f"CL-{existing}", "absent": f"CL-{absent}", "withdrawn": f"CL-{wd}"}
     return res
-
-
-def leave_one_out(rows: Mapping[int, Sequence[str]], *, quotes: bool) -> Tuple[float, Dict[str, List[str]]]:
-    open_rows = [n for n, c in rows.items() if is_open(c)]
-    fired = {}
-    for n in open_rows:
-        h = shared(row_text(rows[n]), rows, quotes=quotes, exclude=n)
-        if h:
-            fired[f"CL-{n}"] = sorted(h)
-    return len(fired) / max(1, len(open_rows)), fired
 
 
 KNOWN_PAIRS = [(1180, 1188), (1118, 1260), (1343, 1361), (1338, 716), (1338, 1168), (1356, 1226)]

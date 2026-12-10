@@ -1,0 +1,44 @@
+{
+ "report": "R01-EXT-2026-11-30",
+ "title": "R01 external-connections report (residual findings K10, L02, B02, I09, H02, L01, I04)",
+ "received": "2026-11-30",
+ "carried_by": "amos-assistant",
+ "source": "the R01 external-connections report of 2026-11-30, on the review remote; its residual findings are listed in audit/R09_Independent_Challenger/05_Reference_Book_C_Economic_Assurance.pdf pp. 34-37; seeded 2026-12-10 by session A10 from CL-1262's own transcription (provisional R-CL1262-1)",
+ "findings": [
+  {
+   "id": "K10",
+   "text": "Kraken read works; order/cancel rights used; withdrawal permission unknown (as quoted in CL-1262)",
+   "disposition": "COVERED CL-1246"
+  },
+  {
+   "id": "L02",
+   "text": "Credentials readable; network egress open; OS isolation awaits owner (as quoted in CL-1262)",
+   "disposition": "COVERED CL-1204"
+  },
+  {
+   "id": "B02",
+   "text": "no off-machine live-store copy (as quoted in CL-1262, elided there)",
+   "disposition": "COVERED CL-1198"
+  },
+  {
+   "id": "I09",
+   "text": "Gateway-down notification silent after two pages (as quoted in CL-1262)",
+   "disposition": "COVERED CL-1224"
+  },
+  {
+   "id": "H02",
+   "text": "text not transcribed: Book C pp. 34-37 lists it among the R01 residual findings (CL-1262)",
+   "disposition": "PENDING"
+  },
+  {
+   "id": "L01",
+   "text": "text not transcribed: Book C pp. 34-37 lists it among the R01 residual findings (CL-1262)",
+   "disposition": "PENDING"
+  },
+  {
+   "id": "I04",
+   "text": "text not transcribed: Book C pp. 34-37 lists it among the R01 residual findings (CL-1262)",
+   "disposition": "PENDING"
+  }
+ ]
+}
