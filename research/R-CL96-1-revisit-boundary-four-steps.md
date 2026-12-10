@@ -204,3 +204,64 @@ R-L02-1's record-only stays for every reservation that cannot be confirmed. Its 
 trials already run past the reservation are re-opened, is NOT recommended. The 8 read-then-trained pilots
 are named in `research/measure_cl1269_boundary.out.jsonl`, and re-opening them is a governance act on
 recorded trials, Hussain's.
+
+## 4. Pre-registration (fixed before the gate is written; the gate is `scripts/mc_r_cl96_1_revisit_boundary.py`)
+
+**Worlds.** One world is 400 cells, each visited V = 6 times as its series grows. Per seed: 20 worlds.
+
+Input provenance (R1):
+- 10% of cells are edge cells, 90% null: chosen a priori; an edge share large enough to read power at
+  20 × 40 = 800 edge cells a seed.
+- Start length N₀ ∈ {800, 1600, 3200} bars, uniform: chosen a priori, a 3 to 13 year daily span.
+- Growth per revisit: uniform 0.5% to 3% of the current length. Derived from data: step 1's fresh bars
+  were 6 to 1,025 against reserved totals of about 1,800 to 144,000 (0.1% to 2%), widened to 3% so the
+  moved boundary is visible.
+- Grid: M = 8 candidates. Bar returns are r = μ + √0.5·z + √0.5·e, with z common to the grid and e per
+  candidate, σ = 1 (a priori: correlated variants, as a sweep grid is).
+- Edge cells: one grid member has μ = 0.06 per bar (a priori: mid-range power at these holdout lengths,
+  t ≈ 1.2 to 1.7).
+- Grid replacement: at each revisit, with q = 0.3 the grid is redrawn (new e, same z). Chosen a priori;
+  it models the estate's convention changes between visits, the adaptive element.
+- Head trim: 10% of cells lose 1% to 5% of their head bars at a revisit (a priori). The reservation's
+  index then no longer names the same bar.
+
+**One visit.** The pilot and the judge take the boundary b by the policy. The candidate is the grid
+member with the highest Sharpe on [0, b). The judge PASSES if that candidate's holdout t-statistic on
+[b, N) is at least 1.645 (one-sided 5%, a stand-in for the judge).
+
+**Policies.**
+- O1, rolling: b = int(0.75·N).
+- O3', fixed: b = the reservation's index when confirmed (the reserved boundary bar and the reserved end
+  bar are unmoved), else O1's b (UNLOCATED).
+- O2: visit 1 only, every revisit refused.
+
+**Measured per policy:**
+- FP: the share of null cells passing at least once over the 6 visits.
+- POW: the same share for edge cells.
+- TRAINREAD: visits whose development [0, b) contains a bar an earlier visit's judge read. For O3' it is
+  counted on its confirmed (fixed) visits.
+- UNLOCATED: O3' visits that fell back.
+
+**Criteria** (every deciding one on every fixed and fresh seed):
+- **C1 (deciding):** O3' FP ≤ O1 FP + 0.01. The fixed boundary does not inflate cumulative false passes
+  beyond the rolling one; 0.01 is a priori, about 3 standard errors at 7,200 null cells.
+- **C2 (deciding):** O3' POW ≥ O1 POW − 0.02. Power lost to the fixed development span is at most 2
+  points (a priori).
+- **C3 (deciding):** O3' TRAINREAD on its fixed visits is 0, and O1 TRAINREAD is above 0 (the hazard is
+  reproduced, not assumed).
+- **C4 (reported, not deciding):** O3' FP − O2 FP, the inflation from re-reading one holdout over
+  revisits. This is key-level reuse, which no boundary rule removes (step 1, "Not routed here").
+
+**Plants** (each must turn the gate RED):
+- **P1:** the pilot fixed but the judge's own selection rolling (today's code, if only `run_pilot` were
+  changed). It must break C3.
+- **P2:** O3' with the confirmation removed (index only) under head trim. It must break C3.
+- **P3:** "fixed" by re-reserving each visit (O5). It must break C3.
+
+**Deciding inputs:** null_cells, edge_cells
+
+Both are counted from the world grid before any visit is scored, and handed to
+`prereg_feasibility.require_inputs` with the floor of 1.
+
+**Seeds:** fixed 96 and 20261210; fresh, the ordinal of `--run-on`. GREEN = C1, C2 and C3 on every seed
+(exit 0). Any deciding criterion failing is RED (exit 1).
