@@ -247,7 +247,10 @@ def read_listing(route: str, cache_dir) -> Tuple[VendorListing, str]:
     if not path.exists():
         return VendorListing.unavailable(route, f"no {path.name} in the cache"), ""
     try:
-        payload = _json.loads(path.read_text(encoding="utf-8"))
+        # CL-351: a cache file its feed republishes is read through the
+        # delete-sharing reader, never a plain open (cache_reader_census).
+        from adaptive_apex.runtime.durable_replace import read_shared_text
+        payload = _json.loads(read_shared_text(path, encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return VendorListing.unavailable(route, f"{path.name} unreadable: {exc}"), ""
     if route == ROUTE_KRAKEN:

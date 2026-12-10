@@ -206,3 +206,13 @@ def test_a_delisting_on_a_routes_first_reading_says_its_date_is_unknown(tmp_path
     p2 = _write(out2, cache2, _built("2026-12-03", "AAPL.US", "AMD.US"))
     (row2,) = _payload(p2)["departures"]
     assert "first_reading" not in row2 and row2["on"] == "2026-12-03"
+
+
+def test_the_listing_read_goes_through_the_shared_cache_reader():
+    """CL-351 / cache_reader_census: `read_listing` reads a data/cache file a
+    feed republishes, so it may not open it plainly (found by A4 on the live
+    tip after d69aa54f)."""
+    from adaptive_apex.governance import cache_reader_census as C
+    r = C.census()
+    assert not [s for s in r["findings"]
+                if s["file"] == "adaptive_apex/prospecting/departures.py"]
