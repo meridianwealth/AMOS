@@ -868,3 +868,65 @@ dislocations included, with each scheme's multiplier on 2026-11-20, 11-23 and 11
 
 **Counted trials.** Section 15: 3 schemes × 2 worlds, plus the contaminated re-run. This run: 5
 schemes in U and S-book, 2 in X-book, 2 plants. All are reported.
+
+## 19. Step 4 — results against the pre-registration at a1de7a71 (session A1, 2026-12-10)
+
+ONE scored run of `scripts/mc_cl1370_predictor_sizing.py` as committed alone in c2aa889c, after the
+pre-registration a1de7a71. Record: `artifacts/mc_cl1370_predictor_sizing/run_20261210.json`. The
+feasibility block was read before any return was scored: U_window_bars 1,744 and S_window_bars 1,914
+decision bars, each against its minimum of 250. Universe U, by the mechanical rule: AEP, AES, AFL,
+AIG, AIZ, AJG, AKAM, ALB, ALGN, ALL, AMAT, AME (US), held long. The held book: 13 strategies, none
+skipped. Window 2020-01-01 to 2026-12-09/10. The paper book was not read.
+
+**Outcome, by the pre-registered rule: INCONCLUSIVE.** The GREEN plant failed. B-S on hindsight
+(`smoothed_labels`) tiers beats only **72 %** of its placebos in U, against the 95 % the placebo
+clause needs. So in U the placebo cannot tell genuine timing from a rotation, and section 18 says such
+a run reads INCONCLUSIVE, not PASS or FAIL. The RED plant held: D-S with fragility shuffled within state
+reads Calmar 0.380 in U and 1.053 in S, under B-S in both, so the "monitor adds value" clause can tell
+the monitor from noise.
+
+**What the run read, equal-weight book, seed 20261210 (seed 20261211 identical except the placebo
+shares in brackets):**
+
+| world | scheme | CAGR % | max DD % | Calmar | mean m | matched Calmar | placebo beaten | Calmar at L = 3 | turnover/yr | passes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| U | A | 15.06 | −40.66 | 0.370 | 1.000 | — | — | — | 0.0 | — |
+| U | inverse vol | 11.17 | −24.45 | 0.457 | 0.844 | 0.368 | 93.5 % (93.5) | 0.376 | 3.5 | no (placebo, lateness) |
+| U | B-S tiers | 8.90 | −20.68 | 0.431 | 0.796 | 0.367 | 86.5 % (81.0) | 0.396 | 6.8 | no (placebo, lateness) |
+| U | C-S rank | 9.52 | −27.72 | 0.343 | 0.712 | 0.365 | 40.5 % (39.5) | 0.346 | 7.1 | no (three clauses) |
+| U | **D-S release** | 13.19 | −25.70 | **0.513** | 0.903 | 0.369 | 100 % (100) | 0.442 | 7.2 | **all four** |
+| S | A | 18.17 | −17.42 | 1.043 | 1.000 | — | — | — | 9.7 | — |
+| S | inverse vol | 14.66 | −12.74 | 1.150 | 0.902 | 1.029 | 88.5 % (85.0) | 1.075 | 10.1 | no (placebo, lateness) |
+| S | **B-S tiers** | 15.07 | −10.18 | **1.480** | 0.860 | 1.024 | 99.5 % (100) | 1.401 | 10.3 | **all four** |
+| S | C-S rank | 13.08 | −11.49 | 1.139 | 0.746 | 1.008 | 97.5 % (95.0) | 1.146 | 10.4 | all four |
+| S | **D-S release** | 15.82 | −12.55 | 1.261 | 0.928 | 1.033 | 100 % (99.5) | 1.171 | 11.5 | **all four** |
+
+- **Recommended by clauses 1-4 in U AND S:** D-S only. **Monitor adds value:** NO. D-S beats B-S by
+  0.082 Calmar in U but trails it by 0.219 in S, and the clause needs ≥ 0.05 in both.
+- **Over 2023-07-31 onward** (reported), D-S is BELOW its matched constant in both worlds: U 0.511
+  against 0.680, S 1.627 against 1.649. Its gain on 2020-26 comes from 2020 and 2022.
+- **The November dislocations** (mean book multiplier on 2026-11-20 / 11-23 / 11-25). U: B-S 0.68,
+  D-S 0.89 / 0.86 / 0.85. S: B-S 0.69 / 0.69 / 0.61, D-S 0.79 / 0.78 / 0.75. Unlike world X (section
+  15.3, break 2), the single-asset estimator did cut on those days.
+- **World X, reported** (2023-07-31 to 2026-12-09, through the dislocations), is as in section 15: B-X
+  Calmar 1.301 against matched 1.644 (beats 8 % of placebos), C-cut-X 1.402 against 1.648 (27 %).
+- **Trials counted:** 5 schemes × 2 deciding worlds × 2 seeds, 2 X schemes, 2 plants, plus section
+  15's 6 and its contaminated re-run.
+
+**What this means, read strictly.**
+1. **A stands.** An INCONCLUSIVE run recommends nothing for ruling. R-CL04-1 option A (constant size)
+   remains in force.
+2. **Hussain's question, "is the decay monitor what we should be checking?"**, has a measured answer.
+   Folded with the estimator as D-S, the monitor turns a tier scheme that FAILS on the untouched
+   universe (B-S) into one that clears every clause there. The red plant shows that is not noise. But
+   on the held book the estimator alone does better, and since mid-2023 neither beats holding less at
+   a constant. The fold is worth carrying forward; it is not yet evidence for sizing.
+3. **Why the green plant failed is itself a finding.** On 12 long-only single stocks, 2020 to 2026,
+   even hindsight-labelled tiers beat only 72 % of rotations. Most of the timing value there sits in
+   two crash windows, and a rotation that lands a cut on 2020 or 2022 captures it too. A placebo of 200
+   rotations over one seven-year window cannot resolve two episodes. That is small N, recorded rather
+   than tuned away. The test that can resolve it is FORWARD: the shadow record.
+
+**Provisional recommendation (to Hussain via amos-assistant, with its break-test):** A stands. Add D-S
+and B-S, computed by the regime predictor, to the shadow record beside paper P&L, and re-ask on the
+existing R-CL04-1 trigger. No sizing consumer is wired.
