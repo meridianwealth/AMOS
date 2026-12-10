@@ -1,0 +1,127 @@
+# R-CL1262-1: must every finding of a commissioned external report get a register disposition, and who carries the intake? The four steps, with CL-1228 (the door's duplicate screen)
+
+Cluster F27-FAULT-INTAKE, rows CL-1262 (ruling-held) and CL-1228 (eng). Session A10, worktree wt-A10,
+2026-12-10. The claim is refused while CL-1262's ruling is open (`tools/fold_claim.py`: "F27-FAULT-INTAKE is
+ruling-blocked by CL-1262"), so this note carries R-CL1262-1's four steps and the build goes PROVISIONAL on it.
+CL-1228 needs no ruling; it is researched here because both rows change the same door and the same measurement
+answers both.
+
+**Four-step: step 1 of 4**
+
+## Route (R4, with file and quote)
+
+The two defect claims, each with its file and quote:
+
+- CL-1262, vault `05-build/open-items.md`: *"Findings in externally commissioned audit reports have no route to
+  the fault door"*; the door, `adaptive_apex/governance/fault_intake.py`, takes *"a session's draft only; no
+  reader of an external report or dossier case list"*.
+- CL-1228, same file: *"The fault door admits a second OPEN row for a mechanism an OPEN row already carries"*;
+  the door's own docstring says it *"Proposes clusters — never picks one. Three candidates by module overlap"*,
+  and its only duplicate word is the withdrawal note for 1048 (*"a duplicate of CL-1047"*).
+
+Step 2 of the routing (the door's own docstring) answers both: the door's checks are cell shape, Where paths,
+Owner, ruling cell, a dated Evidence cell, a class and a cluster. Nothing in it reads another row's locus, and
+nothing reads an external report. Clause (b): silence is not an explanation, so the claims survive. Step 5 (the
+store) is measured below.
+
+## Differential
+
+- **G1, no intake record:** findings are read and some are logged, but nothing records which were taken in,
+  covered by an existing row, rejected or deferred. Predicts: items with no row and no disposition, days after
+  receipt.
+- **G2, intake exists but its ids cannot be matched:** the findings are in the register under their bare ids,
+  and the ids collide with register-row ids, so coverage cannot be read. Predicts: bare-id hits that are false.
+- **G3, duplicates at the door:** the door logs a second row for a finding a row already carries, so coverage
+  reads double. Predicts: OPEN row pairs citing one locus with no cross-reference.
+
+The measurement (section 1) finds all three, and they are one gap seen from three sides: the door has no record
+of WHERE a finding came from or WHICH open row already sits on its locus.
+
+## Gap
+
+What is missing: (1) a per-report record of every finding and its disposition, readable against the register;
+(2) a door check that sees an OPEN row already citing the draft's locus, or the draft's external finding id.
+What the system does today in their absence: a finding enters only if a session happens to draft it; a
+second row on the same line is admitted silently, and neither row names the other.
+
+## Classification
+
+Governance tooling. No money, venue order, universe, compliance, §51 or §46.3 amendment, append-only rewrite or
+external send. No new number in a decision path: the door's minimum reason length reuses
+`NOT_JOINED_MIN_CHARS` (20, chosen a priori in 2026-10-08's clustering correction), and no alarm threshold on a
+pending finding's age is introduced (that would be a new number; it is left as a leftover for the ruling).
+The ruling part, WHETHER every external finding must receive a disposition and WHO carries it, is Hussain's
+(the row's own cell: *"is Hussain's call"*): built PROVISIONAL on this note's recommendation.
+
+## Pre-mortem
+
+Assume in a month this failed. Likeliest reasons: (1) the intake list is seeded once and never read, so PENDING
+items rot as before (answered by a reader that reports every PENDING item and every disposition the register
+contradicts); (2) the locus screen cries wolf, sessions paste boilerplate reasons, and the cross-reference
+becomes noise (answered by measuring its precision on today's 303 OPEN rows, section 1.2); (3) bare ids keep
+colliding with register ids, so a "covered" reading is false (answered by qualified ids, section 1.1);
+(4) the door's screen misses a duplicate that shares no line and no quote (stated as a limit; mechanism
+sameness is the session's judgement, the door only shows what it can see).
+
+## 1. Step 1: break each option alone, on our stores
+
+Measured by `research/R-CL1262-gate/step1_measure.py` (read-only), run 2026-12-10 ~19:30Z on the vault working
+copy's `05-build/open-items.md` (1,376 rows parsed, ids to CL-1381; 303 OPEN); output
+`research/R-CL1262-gate/step1_run.log`. Derived from data.
+
+### 1.1 What the stores show
+
+- **External items with an independent citing row.** Of the 25 items CL-1262 names (seven R01 2026-11-30
+  findings, A2's 14 group-1 dossier cases, four group-3 cases), every one is now cited, but for 18 of them the
+  only citing row is CL-1262 itself. Seven have another row: FP09 (CL-1260), FP11 (CL-1278, CL-1291, CL-1357),
+  FP25 (CL-1258), FP47 (CL-1337), E08 (CL-1332), E06 (CL-1328), and E04 (CL-1381, which is register row E04,
+  not dossier case E04).
+- **Namespace collision.** 7 of the 25 bare ids (L02, B02, I09, L01, I04, E04, D03) are ALSO register row ids
+  (268 register-style ids in the vault table). L02 has nine "citing" rows (CL-57 onward), all of them register
+  row L02. So a bare-id grep cannot tell coverage from collision for 28% of these items.
+- **Sources named by word.** 73 rows say "dossier", 16 "Book C", 61 cite an "audit V-" id, 95 a "CASE"; one row
+  (CL-1262) names the R01 external-connections report; no row names `amos-review-evidence`. Rows reach the
+  register from the audit waves (12-09, 12-10), each drafted by a session; nothing lists what a report held.
+- **Shared loci among OPEN rows.** 7 (file, line) loci are cited by more than one OPEN row, and 16 backticked
+  code quotes of 25+ characters appear in more than one. Read by hand: CL-1118 / CL-1260 (both "no FX or pence
+  conversion" on the live sizing, one in T2 and one in the bar loop) and CL-1180 / CL-1188 (the CL-1228 pair,
+  `loop_bars.py:207`) overlap; CL-1109 / CL-1246 (nonce collisions vs. one key's undisclosed rights) and the
+  four S1-6 rows on one line (CL-1122, CL-1160, CL-1174, CL-1182) are distinct defects at one site. Not one of
+  the pairs names the other.
+- **Duplicates the door already let in, found later by readers.** The 2026-12-10 depth challenge's compiled
+  report (`audit/handbacks/depth_challenge/_REPORT_COMPILED.md`, lines 162, 194, 197) records CL-1343 as part
+  duplicating CL-1361, CL-1338 as part duplicating CL-716 / CL-1168, and CL-1356 as sharing CL-1226's root:
+  three more, each found by a person after landing.
+
+### 1.2 The options for R-CL1262-1, each broken alone
+
+- **O1, status quo (no intake record; sessions log what they find).** Broken: 18 of 25 items have no row of
+  their own 10 days after the 2026-11-30 report, and the row that names them is a row ABOUT the gap. A finding
+  can be rejected, covered or forgotten and the stores cannot say which.
+- **O2, auto-log every finding as a register row on receipt.** Broken: the register is for confirmed defects,
+  and the 2026-12-10 depth challenge re-read 52 items and found 8 of 23 claimed blocks NOT REAL and 24 of 45
+  drafts NARROWER (compiled report, `audit/handbacks/depth_challenge/_REPORT_COMPILED.md`, as relayed in the
+  assistant's wave record). Auto-rows would log the unconfirmed and re-log the covered (FP11 already has three
+  rows), which is CL-1228's defect at scale.
+- **O3, disposition only the report's high-severity findings.** Broken: what is below the cut is exactly the
+  "forgotten" the row describes, and the reports' residual list carries `native_binding UNKNOWN` (CL-1262's
+  Today cell), so a cut on the report's own severity leaves the rest unaccounted for.
+- **O4, a per-report intake list, every finding listed on receipt, each with a disposition (ROW / COVERED /
+  REJECTED / DEFERRED / PENDING), read against the register; the door takes a QUALIFIED finding id
+  (`<report>:<id>`) into the row it writes.** Breaks found: (a) a list nobody reads rots (pre-mortem 1), so a
+  reader is part of it; (b) bare ids collide (1.1), so the id must be qualified; (c) a DISPOSITION naming a row
+  must be checked against the register (a row that does not exist, or is WITHDRAWN, is a false disposition);
+  (d) the burden: the dossier alone has 167 cases (CL-1262), so seeding must be one act, PENDING by default.
+  Each break has a fix inside the option; none is fatal.
+
+### 1.3 CL-1228's options, each broken alone
+
+- **D1, refuse a draft that shares a locus with an OPEN row.** Broken: precision is low (of the shared loci read
+  in 1.1, two pairs overlap and the rest are distinct defects at one site), so a refusal would block real
+  faults.
+- **D2, warn only.** Broken: the CL-1228 pair would have been warned and logged anyway, with neither row naming
+  the other; a warning leaves no trace in the register.
+- **D3, require a stated relation per shared-locus OPEN row (>= 20 characters, the `not_joined` rule's length),
+  and WRITE it into the new row**, so the cross-reference lands in a cell every reader parses. Break found: a
+  boilerplate reason passes; the length rule cannot judge substance. Not fatal: the relation is then visible
+  to the reader who decides, which it is not today.

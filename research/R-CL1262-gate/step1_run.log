@@ -1,0 +1,71 @@
+rows parsed 1376 max 1381
+
+(1) external items: rows citing each (word match, any cell)
+  K10     2 [717, 1262]
+  L02     9 [57, 58, 59, 96, 117, 184, 476, 721]
+  B02     1 [1262]
+  I09     2 [170, 1262]
+  H02     1 [1262]
+  L01     6 [37, 38, 96, 184, 902, 1262]
+  I04     1 [1262]
+  FP09    2 [1260, 1262]
+  FP11    4 [1262, 1278, 1291, 1357]
+  FP25    2 [1258, 1262]
+  FP42    1 [1262]
+  FP43    1 [1262]
+  FP47    2 [1262, 1337]
+  E08     2 [1262, 1332]
+  E16     1 [1262]
+  E18     1 [1262]
+  FP40    1 [1262]
+  E04     2 [1262, 1381]
+  E05     1 [1262]
+  E06     2 [1262, 1328]
+  FP05    1 [1262]
+  T15     1 [1262]
+  D03     1 [1262]
+  D13     1 [1262]
+  D15     1 [1262]
+  items with >=1 citing row: 25 of 25
+  rows citing any FP/E/T/D/Wnn.nn case id: 160; first 30
+  'amos-review-evidence' cited by: [1262]
+
+(2) OPEN rows sharing a cited (path, line) locus
+  open rows 303
+  loci cited by >1 open row: 7
+    ('bar_orders.py', 114) [1180, 1181, 1299]
+    ('capture_venue_telemetry.py', 65) [1109, 1246]
+    ('venue_fee_measure.py', 81) [1109, 1246]
+    ('t2_live_run.py', 571) [1118, 1260]
+    ('loop_bars.py', 207) [1180, 1228]
+    ('t2_live_run.py', 1422) [1183, 1207]
+    ('daemon_manager.py', 178) [1188, 1260]
+  backticked code quotes (>=25 chars) in >1 open row: 16
+    [778, 789, 797] ), whose Status reads OPEN. 
+    [1107, 1254] _resolve_order_confirmations
+    [1108, 1359, 1369] round_trip_cost_bps: 160.0
+    [1109, 1246] api_key_env_var: KRAKEN_API_KEY
+    [1118, 1202, 1357, 1372] qty = notional_gbp / price
+    [1122, 1160, 1174, 1182] low = window.lower * per_month * equity_gbp
+    [1140, 1141] analyze_creation_learning
+    [1180, 1228] held[...] = 1 if it.kind == bo.ENTRY else 0
+    [1180, 1260] bo.order_request(it, float(notional) / float(px), sess)
+    [1185, 1272] dial_at_deployed.all_in_round_trip_bps
+    [1188, 1228] held[it.strategy_id] = 1 if it.kind == bo.ENTRY else 0
+    [1197, 1294] t2_live_gate.shortfall_vs_twin
+    [1199, 1259] budget_estimator.estimate_budget
+    [1202, 1330, 1372, 1375] price = float(event.get("last") or event.get("close") or 0)
+    [1283, 1292]  from the first sequence and 
+
+(3) namespace: bare external-style ids that are ALSO register row ids
+  register-style row ids (A00 form) in the vault table(s): 268
+  of the 25 items, ids that are also register row ids: 7 ['L02', 'B02', 'I09', 'L01', 'I04', 'E04', 'D03']
+
+(4) rows naming an external source by word
+  'dossier'          73 rows, first CL-827
+  'Book C'           16 rows, first CL-362
+  'Trading Edge'      2 rows, first CL-473
+  'master'           12 rows, first CL-28
+  'R01 external'      1 rows, first CL-1262
+  'audit V-'         61 rows, first CL-142
+  'CASE '            95 rows, first CL-62
