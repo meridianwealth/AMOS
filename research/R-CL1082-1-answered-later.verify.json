@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "note": "research/R-CL1082-1-answered-later.md",
+ "claims": [
+  {
+   "key": "029c4ef509686be6",
+   "claim": "For each live ledger raise it returns the raise's question ids that a LATER addendum rules in a SENTENCE with an affirmed ruled-by-Hussain verb and no partial or deferral word.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1082_1_run2.py",
+   "why": "find() reports ids ruled whole by a later addendum",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c"
+  },
+  {
+   "key": "0fc033aff4c271ac",
+   "claim": "It is built PROVISIONAL under the standing rule; overturn = revert.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1082-1-answered-later.md",
+   "why": "Provisional adoption stated only in note; no build in code",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c"
+  },
+  {
+   "key": "1e35a6a741bf0c23",
+   "claim": "C' finds every such raise (19), tells the reader WHY each is suspected, and leaves the decision with a reading session, so a wrong match costs a line of text, never a hidden owed question.",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2.txt",
+   "why": "Finder reports 22 raises live, not 19",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "2961725c94c6162a",
+   "claim": "What C' does that the check does not require. CL-1082 asks only that ADD-1529 stop being re-asked.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "LEFTOVERS: CL-1082 is re-asking ADD-1529 only",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c"
+  },
+  {
+   "key": "3e74cf577d2eadd5",
+   "claim": "a raise with ONE id, ruled cleanly later, is reported;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2.txt",
+   "why": "P1 one-id clean ruling reported True",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5e3de1fed3cfa97c",
+   "claim": "The gate is scripts/mc_r_cl1082_1_run2_rep.py (849ea0f9), committed alone after section 9 (8bc03fe1).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1082_1_run2_rep.py",
+   "why": "git denied; script exists, header cites 8bc03fe1, commit unconfirmed",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c"
+  },
+  {
+   "key": "5f117c1712eb3888",
+   "claim": "Section 8's result and C''s PROVISIONAL adoption stand.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1082-1-answered-later.md",
+   "why": "Result reproduced; PROVISIONAL adoption stands only per note",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c"
+  },
+  {
+   "key": "74221a9c64eafd5c",
+   "claim": "The pinned blob matched, the gate under test read GREEN, and its output reproduced section 8's record exactly (0 differing lines).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2_rep.txt",
+   "why": "Blob match True, 0 differing lines, GREEN",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7fb9fbb1dfe05913",
+   "claim": "The report: each such sitting item's waits_on is prefixed ANSWERED LATER? <ids> at <addendum>: read both records and write the disposition, or say why it stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1082-1-answered-later.md",
+   "why": "prefix text appears only in note, not built in code",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c"
+  },
+  {
+   "key": "80b38a871f230009",
+   "claim": "Agreement: the replication and run 2 agree line for line.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2_rep.txt",
+   "why": "0 differing lines, exact reproduction of run 2",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "84efbf92a547916a",
+   "claim": "Run once, with the output kept verbatim in research/f35_runs/mc_r_cl1082_1_run2_rep.txt: GREEN.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2_rep.txt",
+   "why": "Kept output ends GREEN, rc 0",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "de2c47ae4fc11ee2",
+   "claim": "The reading step is required, not optional. It is the measured answer to Parasuraman & Manzey's automation bias: ADD-760 is a false match, which the report would surface and a reading must refuse.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1082-1-answered-later.md",
+   "why": "ADD-760 false match recorded; automation-bias framing only in note",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c"
+  },
+  {
+   "key": "e2b0b3c7ead139a2",
+   "claim": "It reports only when EVERY question id the raise names is so ruled (step 1's ALL-ids rule, 19 today).",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2.txt",
+   "why": "ALL-ids rule holds but live count is 22, not 19",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "e3e1b73ef7f18bf3",
+   "claim": "one with two ids, only one ruled later, is not;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2.txt",
+   "why": "P2 two ids, one ruled, reported False",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e6c07e07e38182ac",
+   "claim": "ADD-760, the measured false match, is REPORTED (the finder is imperfect by design) and is not retired.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2.txt",
+   "why": "ADD-760 reported True; finder only reports",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e79f24bd7d00a878",
+   "claim": "a later sentence that is partial, deferred, negated or HELD is not a ruling;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1082_1_run2.txt",
+   "why": "P3,P4,P5 partial, negated, held all False",
+   "run": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "override": "the checker read VERIFIED on a note-only source"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fb83a7f3-3c1e-4ad3-b79e-d611b8c9210c",
+   "cost_usd": 0.3756836,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

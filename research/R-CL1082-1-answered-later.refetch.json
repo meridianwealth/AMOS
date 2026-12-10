@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "research/R-CL1082-1-answered-later.md",
+ "rows": [
+  {
+   "key": "863fabd1b16a86fd",
+   "url": "https://www.slideshare.net/slideshow/psw-67316430/67316430",
+   "verdict": "UNFETCHABLE",
+   "why": "Only tool summaries returned; no verbatim text; second read cut off",
+   "run": "c51df402-3ac7-4369-bdd0-027d8b06b1e7"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c51df402-3ac7-4369-bdd0-027d8b06b1e7",
+   "cost_usd": 0.13659330000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
+  }
+ ]
+}
