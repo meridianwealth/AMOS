@@ -3760,6 +3760,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1390": "K03",
     # design: the ruled-by pattern admits no option between verb and 'by'
     "CL-1391": "K00:design",
+    # CL-NNNN: fabric clocks and sizes unratified; may shift asset-class scope
+    "CL-1392": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

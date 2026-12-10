@@ -3036,6 +3036,15 @@ CLUSTERS = (
         tier=3,
         note="order-path half already logged (CL-1118, CL-1260, F268). Increments from audit/venue_reads/ibkr_contract_details_2026-12-10.json. DECLINED PROPOSALS at intake — F246-RULED-BEHAVIOUR-UNPLANTED: ruled behaviours without plants; this is a missing feasibility check against the venue size increment, not an unplanted ruling; F47-HELD-BOOK-SERIES-KEY: keys a cache file on the registry name so a leg has no risk series; here the leg IS measured and sized, at a quantity the venue cannot trade; F57-ISUS-RESEARCH-PROXY: which series stands for ISUS (research proxy vs trade route); nothing about converting a deployed GBP amount into a venue quantity; F68-FORWARD-COST-BASIS: the forward stage's cost basis (which cost figure judges a leg); this is whether the framework sizes a leg that has no route or is below one venue unit, before any cost is read.",
     ),
+    Cluster(
+        key="F318-FABRIC-CLOCKS-UNRATIFIED",
+        mechanism="the fabric's clocks and sizes (phase, cadences, windows, tolerances, k, level coverage) are code-chosen figures with no ratified basis, and the table's scope moves with them",
+        rows=("1392",),
+        founded_on=("1392",),
+        files=("adaptive_apex/prospecting/exploration_slice.py", "scripts/run_prospecting.py", "adaptive_apex/prospecting/focus_allocator.py"),
+        tier=3,
+        note="from the fabric contract refinement, Q5 (Hussain 2026-12-10); step 3 investigation measures the scope link DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: that cluster is a discovered instrument's basis misattributed; this row is the fabric's unratified clocks and sizes; F170-SHADOW-PROMOTION-NOT-APPLIED: that cluster is the shadow table's promotion not being applied; this row is the figures the table is sized and clocked by, which no ruling set; F183-SHADOW-COMPARATOR-DEPLETION: that cluster is the shadow comparator depleting; this row is the unratified clock and size figures the table runs on; F245-AUTHORITY-LADDER-NEVER-STEPS: that cluster is the budget governor's authority ladder never stepping; this row is unratified clock and size figures, not authority steps.",
+    ),
 )
 
 
