@@ -121704,3 +121704,35 @@ RULINGS: none. A check repair by re-reading, within the delegation interval; no 
 FILES. Fix commit e2ac9265: `adaptive_apex/scenarios/decline_staleness.py`. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (the CL-1380 cell, e1382996). `adaptive_apex/governance/id_registry.py` (CL-1380 FOLDED_DONE) and `tests/test_one_register.py` (`FOLDED_CL_IDS` gains 1380; 19 collected before and after, 18 passed then 19).
 LEFTOVERS:
 - The builder's focused set reaches the decline tripwire only under `--scanners`, so the next arrival repeats this row. `CL-1390`
+
+## Addendum 1668 — F43 / CL-1267 BUILT at e64b240f: R-TB-4's completeness rule now checks the prefix's chronology; an unordered series declares 0 trusted bars, visibly, and a repeated stamp is named, not refused (session A8, worktree wt-A8, 2026-12-10)
+
+**The hand.** F43-TRUSTED-PREFIX-UNENFORCED, rows CL-1267, CL-1200 and CL-1266 from judge cluster B3 (`audit/handbacks/depth_judge/R10 judge scope 3 of 6.txt`), handed by amos-assistant in batch B-2026-12-10 (Hussain "yes", 2026-12-10). CL-957 and CL-1115 stay in the cluster. This addendum covers CL-1267 only.
+
+**The fault, routed (R4, answered at step 4).** `adaptive_apex/data_vendors/bar_completeness.py` `completeness`, at HEAD 200345c1: `last_close, basis = close_of(n - 1)` and then `if last_close <= moment: return Completeness(n, n, ...)`. The rule trusts all n bars when the LAST row has closed. That inference is sound only when the last row is also the newest. The reader's own owner of the shape, `series/provenance.py` `verify_spacing`, already refuses it (*"Spacing cannot be measured on a series that is unordered or has duplicates."*). The writer and the reader disagree, and by clause (a) the contradiction is the finding.
+
+**The gap (R3).** The writer of R-TB-4's declaration never checked that the series it declares over advances. An unordered series whose last row is an older, closed bar was declared trusted whole, admitting an interior bar still open at the observation (dossier case FP37).
+
+**The build (e64b240f).** `_chronology` finds the first BACKWARD step in the parsed stamps, or in the vendor's stated close times where supplied. On one, `completeness` declares **0 trusted bars**, basis UNDETERMINED, with the index and both stamps in the reason. This is R-TB-4's UNDETERMINED posture (*"declining to consume a bar whose completeness cannot be established"*) applied to every bar. The body that counts from the newest close moved unchanged into `_declare`. **What it does that the check does not require:** it checks the vendor's close times as well as the stamps, it names the index, and it declares rather than raises. The first draft RAISED. The write site turns a raise into an UNDECLARED sidecar, which `trusted_series` reads as a no-op that excludes nothing, so the draft would have left FP37's open bar consumed. A plant pins the write site's 0.
+
+**Measured on the live store (derived from data, `research/R-CL1267-gate/`).** Of 3,690 cache series, **0 step backward** and 0 have a last row that is not the newest, so FP37 is latent today, as the dossier says. **66 intraday series carry 483 repeated stamps**: all interior, 470 identical repeats and 13 with differing values. A repeat that never steps backward cannot hide an open bar, because a close rises with its stamp. So the count by last index stands, and the reason names the repeats. Refusing them would either loosen R-TB-4 on all 66 (UNDECLARED) or stop all 66 cells over rows from 2021-2022.
+
+**Proof.** `tests/test_cl1267_prefix_chronology.py`, 5 nodes, run against HEAD 200345c1's module loaded from `git show`: 4 FAIL (the unordered plant, the vendor-close plant, the write-site plant, and the repeat naming) and 1 PASS (the ordered twin). On the build: 5 passed. With `test_bar_completeness.py`, `test_f43_krx_calendar.py`, `test_f14_origin_time_and_calendars.py` and `test_f43_trusted_prefix.py`: 66 passed, 2 deselected by marker. `scripts/mc_barclose.py` reads verdict GREEN. The note is `research/R-CL1267-prefix-chronology.md`.
+
+**A question raised, not self-resolved (nothing is built on it).** The judge's "Fixed means (iii)" reads *"an unordered or duplicate prefix is refused"*. The row's own text names only the unordered case. The duplicate half is not built, for the measured reason above. Options:
+(a) as built: name the repeats and keep the count, and log the 483 repeat rows as their own data fault;
+(b) declare 0, which stops 66 intraday cells;
+(c) raise, giving UNDECLARED, which loosens R-TB-4 on those 66.
+Recommendation (a). It goes to amos-assistant.
+
+**A fault found, drafted, not yet written.** The repeated rows are a live data defect for every consumer: the sweep fits a zero-time return at each identical repeat. The door refused A8 as its owner (one hand per session, CL-692). The draft is `research/R-CL1267-gate/fault_draft_repeated_stamps.json` (new cluster F319-REPEATED-BAR-STAMPS, class K08). amos-assistant is asked to name an owner and write it.
+
+**Learn (step 23).** The first draft followed the module's own idiom (raise on a question that cannot be asked) without asking what the CONSUMER does with the write site's catch. That is step 4 of R4's routing (who consumes the value) taken for the claim but not for the fix.
+
+RULINGS: none yet. CL-1267 is eng and needs no ruling. One question (the judge's duplicate clause) is raised to amos-assistant with options (a) to (c) and recommendation (a). It is not self-resolved and nothing is built on it.
+
+LEFTOVERS: the 483 repeated intraday rows reach every consumer until the drafted fault is written and built — `OWED — the door refused A8 as owner; amos-assistant to log it`
+
+LEFTOVERS: CL-1200, CL-1266 and CL-1115 remain open in F43 — `OWED — CL-1200 four steps at step 2 (7eb69135)`
+
+FILES. Build e64b240f: `adaptive_apex/data_vendors/bar_completeness.py` (`_chronology` new, `completeness`, `_declare` new, the import of `replace`), `tests/test_cl1267_prefix_chronology.py` (new), `research/R-CL1267-prefix-chronology.md` (new), and `research/R-CL1267-gate/measure_chronology.py`, `research/R-CL1267-gate/measure_run.log`, `research/R-CL1267-gate/measure_repeats.py` and `research/R-CL1267-gate/measure_repeats_run.log` (new). This commit: this addendum and `research/R-CL1267-gate/fault_draft_repeated_stamps.json` (new).

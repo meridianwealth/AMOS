@@ -1,0 +1,32 @@
+{
+ "fault": "**[DATA]** 66 cached intraday series carry 483 REPEATED bar stamps (two rows with one timestamp; 470 identical repeats, 13 with differing values), and every consumer reads both rows: the sweep fits a zero-time return at each identical repeat and an arbitrary jump at each differing one, and nothing on the write or read path de-duplicates, refuses or names them",
+ "where": "`adaptive_apex/data_vendors/market_data.py` (the intraday write sites, which publish the vendor rows as served) `adaptive_apex/series/trusted_series.py` (`trusted_reading`, which slices the series in hand and never checks its spacing) `adaptive_apex/series/provenance.py` (`verify_spacing` refuses the shape but is not on the sweep's path)",
+ "today": "The 1h and 15m caches of 66 series (34 1h, 32 15m; for example CADEUR_FOREX_1h 2021-06-14 00:00 twice at 0.6789, CANE_US_1h 2021-07-30 13:30 twice) hold repeated rows, all interior, none at the tail. Since CL-1267 (e64b240f) bar_completeness names the repeats in the sidecar's completeness_reason and keeps the count, because a repeat cannot hide an open bar; nothing else sees them.",
+ "evidence": "measured 2026-12-10 on the live data/cache, read-only, session A8: research/R-CL1267-gate/measure_chronology.py (3,690 series, 66 with a repeated stamp, 0 stepping backward; measure_run.log) and research/R-CL1267-gate/measure_repeats.py (483 repeats, 483 interior, 470 identical values, 13 differing; measure_repeats_run.log); found while building CL-1267 (F43)",
+ "why": "A repeated row is two bars claiming one slot: a fit over it counts one interval twice (a zero return) or invents a jump where the values differ, and the 13 differing repeats are a vendor disagreement nobody records. The reader-side owner of the shape (provenance.verify_spacing) already refuses it, so the sweep's path and that owner disagree.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K08",
+ "class_comment": "intraday cache rows repeated at one stamp are read as two bars",
+ "owner_module": "adaptive_apex/data_vendors/market_data.py",
+ "new_cluster": {
+  "key": "F319-REPEATED-BAR-STAMPS",
+  "mechanism": "the intraday cache publishes and serves rows that repeat one bar stamp, and no owner on the sweep's write or read path de-duplicates, refuses or records them",
+  "files": [
+   "adaptive_apex/data_vendors/market_data.py",
+   "adaptive_apex/series/trusted_series.py"
+  ],
+  "tier": 3,
+  "note": "Found 2026-12-10 by A8 building CL-1267 (F43). Decide between de-duplicating identical repeats at the write (recording the 13 differing ones as vendor disagreements) and refusing at the read; measure what the sweep's fits on the 66 series move before either."
+ },
+ "not_joined": {
+  "F43-TRUSTED-PREFIX-UNENFORCED": "F43 is which TAIL bars may be consumed (R-TB-4's trusted prefix); repeated interior rows are not a tail question and CL-1267 measured that they cannot hide an open bar",
+  "F103-CACHE-PAIR-JOINT-READ": "F103 is a CSV and its sidecar read as one pair under one lock; the repeated rows are inside one consistent CSV",
+  "F04-SHAPE-MAP-COVERAGE": "F04 is which shapes the hunt maps; this is duplicate rows in the cached data every consumer reads",
+  "F281-PROVENANCE-VENUE-LABEL": "F281 is which venue a provenance record names; repeated rows are a defect in the bars themselves, whatever venue labels them"
+ },
+ "assign_to": {
+  "session": "A8",
+  "handed_by": "A8, found building F43 / CL-1267, 2026-12-10; amos-assistant to dispatch"
+ }
+}
