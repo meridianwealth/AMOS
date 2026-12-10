@@ -6,7 +6,7 @@ ruling-blocked by CL-1262"), so this note carries R-CL1262-1's four steps and th
 CL-1228 needs no ruling; it is researched here because both rows change the same door and the same measurement
 answers both.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -125,3 +125,64 @@ copy's `05-build/open-items.md` (1,376 rows parsed, ids to CL-1381; 303 OPEN); o
   and WRITE it into the new row**, so the cross-reference lands in a cell every reader parses. Break found: a
   boilerplate reason passes; the length rule cannot judge substance. Not fatal: the relation is then visible
   to the reader who decides, which it is not today.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Fetched 2026-12-10 by a research-leg sub-agent of this session (full text where marked; PDFs read through a
+text extractor, so some quotes are sentence fragments, each verbatim). Grades on addendum 411's scale.
+
+| # | Source | Grade | Interest (B) | Read |
+|---|---|---|---|---|
+| S1 | IIA, Global Internal Audit Standards (2024), Standards 11.5, 14.4, 15.2 | B | the IIA sells certification and quality assessments | full text |
+| S2 | GAO, Government Auditing Standards 2018 (GAO-18-568G), paras 8.30, 9.50-9.53 | B | US standards body, sells nothing | full text |
+| S3 | NIST SP 800-53 Rev. 5, control CA-5 (Plan of Action and Milestones), p. 89 | B | US standards body, sells nothing | full text |
+| S4 | ISO 19011 clause 6.7, as quoted in J.P. Russell's column (2015) | C, second-hand | consultant | full text of the column; the standard itself NOT USED (not fetched, 403) |
+| S5 | Borg, Runeson, Johansson, Mantyla, ESEM 2014, replication of Runeson et al. ICSE 2007 | A (replication) | | full text |
+| S6 | Bettenburg, Premraj, Zimmermann, Kim, ICSM 2008 | A- (peer-reviewed, no replication found) | | full text |
+| S7 | Anvik, Hiew, Murphy 2005 (UBC TR-2005-20) | B (workshop paper; no seller) | | full text |
+| S8 | Rakha, Bezemer, Hassan, TSE 2018 (argues the other way on recall) | A- | | full text |
+| S9 | Runeson, Alexandersson, Nyholm, ICSE 2007 | abstract-only, NOT USED (S5 restates its measured figure) | | abstract-only |
+
+**Q1, must every external finding be tracked to a disposition?**
+
+- S3 names external reviews as an input to the tracked plan: *"Update existing plan of action and milestones
+  [...] based on the findings from control assessments, independent audits or reviews, and continuous
+  monitoring activities."* and *"Plans of action and milestones are useful for any type of organization to
+  track planned remedial actions."*
+- S1, Standard 15.2: *"Internal auditors must confirm that management has implemented internal auditors'
+  recommendations"*, by a methodology including *"Updating the status of management's actions in a tracking
+  system."* Risk acceptance is a recognised outcome (11.5): *"When the chief audit executive concludes that
+  management has accepted a level of risk that exceeds the organization's risk appetite or risk tolerance,"*
+  *"the matter must be discussed with senior management."*
+- S2, para 9.52: where the auditee disagrees, auditors *"should explain in the report their reasons for
+  disagreement"*: a rejection carries its reason.
+- **Arguing the other way:** S1 itself scales effort, *"The extent of these procedures must consider the
+  significance of the finding."* and *"Follow-up assessments may be performed for completed action plans
+  selectively, depending on the risk's significance."*; S4: *"Audit organizations must consider the cost versus
+  the benefit of a formal follow-up audit."*; S2 para 8.30 limits follow-up to findings *"that are significant
+  within the context of the audit objectives."*
+- What none says: no fetched source prescribes a per-finding disposition taxonomy (ROW / COVERED / REJECTED /
+  DEFERRED); that is a design choice here.
+
+**Q2, refuse a duplicate at intake, or link it?**
+
+- S6: *"In this paper, we therefore propose to merge bug duplicates, rather than treating them separately."*
+  and *"instead of discarding duplicate reports,"* *"they should rather be merged with the master report."*;
+  measured on Eclipse, *"duplicates add on average 0.113 patches and 0.062 additionally patched files per
+  master report"*.
+- S7: *"Of these four categories, duplicates account for the largest percentage in both the Eclipse and Firefox
+  projects."* (20% and 30% in its Figure 1). S5: duplicates are *"roughly 5%"* on Android.
+- S5 on detection: the tool found *"about 40% of the true duplicates in a large project at the company"*, and on
+  Android *"detecting 2,215 out of 16,050 cases where duplicates are listed among the top ten candidates"*; the
+  candidates go to a person (*"a reasonable number of duplicate candidates for a developer to assess"*).
+- **Arguing the other way (on how good detection is):** S8, *"the reported performance of approaches for
+  retrieving duplicate issue reports is significantly overestimated in literature"*.
+- What none says: no fetched source argues for automatic refusal at intake; every tool read presents candidates
+  to a person.
+
+**What the sources do to the options.** Q1: tracking every finding from an independent review is supported
+(S3, S1); the argued-the-other-way sources bound the EFFORT of follow-up by significance, not whether a
+finding is recorded, so O4's PENDING-by-default list (record all, dispose each, effort scaled by the disposer)
+is consistent with both; O3's severity cut is what the contrary sources allow for verification effort, not
+for recording. Q2: refusal (D1) has no support and detection is weak (S5, S8), so the door should show
+candidates and record the link (D3), as S6 argues.
