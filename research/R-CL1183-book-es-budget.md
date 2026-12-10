@@ -118,3 +118,70 @@ the resampler) are its own rulings (addendum 153; `research/monte_carlo.py`), no
   `book_tier`'s melt on the realised venue drawdown) runs today. CL-1183's gap is only the ES leg, the
   estimate-dependent one, and Danielsson & Zhou say that leg is the least reliable on a short sample. Under
   the hard zeros addendum 153 ruled, a missing tail estimate must read as UNMEASURED, never as no bound.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### Where each option stands after steps 1 and 2
+
+- **E-A** is honest and closes nothing. The record stops lying, but the ramp still has no book-level tail
+  bound, and that bound is the judge's "risks capital when live". Kept only as a component: whatever is built,
+  the basis must never claim a clamp that did not run.
+- **E-B** is the real book, but it observes equity at fills only, so it reaches 30 points after about 600
+  days at kraken's pace. MAR33 does not wait for the book's own history. Dropped as the SOURCE; kept as the
+  book that `book_tier` already reads for the drawdown melt.
+- **E-C** is a proxy the sizer already reads, measured today at 90 of the resampler's 100 days. Step 2 adds
+  the condition MAR33 puts on a proxy: a stated fit. We have none, so the gap is stated in the record, not
+  hidden.
+- **F-A** has no source and breaks addendum 665's MIN direction at the range: 2 of 2 live ranges sit above the
+  point. **F-C** leaves an actionable number above the bound. **F-B** fits the step-2 direction and the
+  ruled MIN.
+
+### Refinements (each repairs a break step 1 found)
+
+1. **F-B carries its numbers.** "NOT FUNDABLE AT FRAMEWORK SIZE" is a state with the floor, the bounded point
+   and their ratio beside it, so the distance between cost and evidence stays readable (F-B's own break).
+2. **E-C's zero reads UNMEASURED, never "no bound".** When `es_budget_fraction` returns 0.0 because the book is
+   below a floor or a machine refuses, the record says the ES budget is UNMEASURED and gives the book's day
+   count against the floor. Pilot only. When the book's mean is non-positive (a measured 0.0), the record
+   says that instead. Both are addendum 153's hard zeros, read as written.
+3. **The clamp caps the point, before the floor test.** point <= es_fraction x capital, then the framework
+   bound (as today), then the F-B test against the floor. That order keeps every bound in the MIN direction.
+4. **`book_tier` is fed from the same budget.** es_used_fraction = (sum of the recommended points) /
+   (es_fraction x capital) per venue, so the ladder's ES arm (`risk_switches` line 116) stops reading a
+   constant 0.0 (the R09 note on this row). This edits `t2_live_run.main`, held by A3 (F176): it is built
+   when that claim releases, and is not waived.
+
+### The recommendation: R-CL1183-1, PROVISIONAL (self-resolved; Hussain's confirm or overturn)
+
+**F-B + E-C, with refinements 1 to 4.** The book-level ES budget is computed on the paper book: the
+equal-weight mean of the budgeted strategies' paths, each the sizer's own restated path. It caps every point
+and feeds the book ladder. Below its floors, it reads UNMEASURED and no range is recommended. A floor above
+the bounded point reads NOT FUNDABLE AT FRAMEWORK SIZE, with the numbers. **Live effect on 2026-12-10:** both
+live ranges ([714, 714] and [363, 363]) become UNMEASURED (the paper book has 90 of 100 days), and nothing
+places an order (pilot GBP 25, CL-1165). **What moves in about 10 book days:** E-C starts producing a
+fraction, and the clamp binds from then on.
+
+### Settled rulings it touches (checklist item 6)
+
+- Addendum 153 (layer 1's form and its hard zeros): reused unchanged; only its caller is new.
+- Addendum 665 / R-F02-5 (bounds combined by MIN): F-B is the reading that keeps the direction at the range.
+- Addendum 1008 (R-CL466-1, the shrink and its 30 floor): untouched.
+- No settled ruling is re-opened. The depth report's item 20 is answered here, PROVISIONALLY.
+
+### The pre-registration's form, fixed here before step 4 runs anything
+
+The gate is `scripts/mc_cl1183_book_es.py`: synthetic worlds of strategy paths and venue floors, through the
+REAL `estimate_budget` and the REAL `es_budget_fraction`. Its invariants:
+- **I1:** no recommended range lies above the bounded point x 1.5 or above the framework bound.
+- **I2:** where a range exists, point <= es_fraction x capital.
+- **I3:** below the floors, no range exists, and the basis says UNMEASURED and never "clamps".
+- **I4, the healthy twin:** a calm book with at least 100 days and a floor below the point yields a range
+  (the clamp does not zero everything).
+
+Plants:
+- F-A, the floor recommended: I1 must fail.
+- E-A, the claim with no clamp: I2 or I3 must fail.
+
+Seeds: fixed 1183 and 20261210, plus one fresh seed. The materiality and the world counts are fixed in step 4.
