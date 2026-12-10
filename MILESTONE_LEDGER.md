@@ -121929,3 +121929,21 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). The door's three files for CL-1400
 
 LEFTOVERS:
 - the pilot and bar-completeness scenario re-scores and the pilot measurement re-run `CL-1400`
+
+## Addendum 1676 — CL-1222 DISPOSED FROM THE EXISTING RECORD: the committed §3 governs and the four amendments are already ratified; nothing new is asked of Hussain (2026-12-10)
+
+*Session amos-assistant, live tree. Written so that A13's F238 claim can read a disposition for CL-1222. The disposition is the record's own, not a new ruling.*
+
+**The row.** CL-1222 (F238-WC-HEAD-DISAGREE) found that the vault's working copy and its git record disagree about the governing architecture in two ways. (1) The working copy of ARCH-06 §3 line 18 reads "self-amendment without accountability", while the only commit of that file (195d53c, 2026-08-05) reads "self-amendment,", and no ledger record or §51 amendment stands behind the change. (2) Four ARCH-06 amendments that the ledger records as RATIFIED have never been committed to the vault: the S10 placement-map anchor, the S12-S28 graduation-ceiling note, the S35 R-TB foldback and the derived computation layer.
+
+**Why no ruling is asked (R2: "Check the record for an existing disposition before raising a ruling; if one exists, do not re-ask").** Both questions the row raises are already answered on the record.
+- **§3.** CLAUDE.md G1 says "A version bump is a deliberate governance act", and ARCH-06 changes only by §51's amendment route. An uncommitted edit with no amendment behind it has no standing. The committed text, "self-amendment,", is what governs. The working-copy edit is a defect to be named and reconciled, not a rival reading.
+- **The four amendments.** Their ratification is already on the record: addendum 245 ("GOVERNANCE REGISTER AND BOTH §51 AMENDMENTS RATIFIED", 2026-09-10) and addendum 256 ("BOTH VAULT ANCHORS RATIFIED", 2026-09-11). Committing ratified text to the vault is engineering, not governance.
+
+So CL-1222 is an engineering build: make the two copies agree on the ratified text, and name any disagreement that remains. It is assigned to A13, who holds F238.
+
+RULINGS: CL-1222 — disposed from the existing record (R2), no new ruling: the committed ARCH-06 §3 governs (G1; §51), and the four amendments were RULED by Hussain in addenda 245 and 256 (ratified). Build it as engineering; assigned to A13.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
