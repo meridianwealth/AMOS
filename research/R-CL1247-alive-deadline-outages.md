@@ -4,7 +4,7 @@ Cluster F20-HEALTH-ESTATE, engineering row (no ruling). Session A10, worktree wt
 moves (which spacings set a deadline), so drill step 13's simulation is owed, pre-registered here before the
 gate `scripts/mc_cl1247_alive_deadline.py` exists.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 (An engineering row, not a ruling ask: the marker admits this note before its gate's results; it moves to
 step 4 with the results, the simulation leg and the Agreement line.)
@@ -105,3 +105,64 @@ is 1.4 of their spacings).
 
 **What is NOT claimed.** The world is synthetic; the live replay (Own measurement) says how far each store's
 deadline moves, not how often it will amber. No store's real write times are replayed.
+
+## Results, against the pre-registration at 02c8380d (gate committed alone at cdbfabd9)
+
+Run 2026-12-10 ~23:10Z by `py -3.14 scripts/mc_cl1247_alive_deadline.py --seed 58123 --out
+artifacts/mc_cl1247_alive_deadline/run1.json` (fresh seed 58123; 200 timelines per cell per seed). Before the
+run, one smoke call of one timeline checked the gate did not crash; no arm was scored by it.
+
+Seed 58123 (the fixed seeds read the same within a few points; all three are in the record):
+
+| Cell | P-OUTAGE detected by look 3 (A0 / A1 / A2) | T-HEALTHY false ambers | C-SLOWER ambers, days 90-120 (A0 / A1 / A2) |
+|---|---|---|---|
+| hourly, k=0 | 1.000 / 1.000 / 1.000 | 0 / 0 / 0 | 0 / 0 / 0 |
+| hourly, k=1 | 0.185 / 0.985 / 1.000 | 0 / 0 / 0 | 0 / 0 / 0 |
+| hourly, k=2 | 0.020 / 0.985 / 0.950 | 0 / 0 / 0 | 0 / 0 / 0 |
+| daily, k=0 | 0.585 / 0.615 / 0.555 | 0 / 0 / 0 | 0 / 0 / 0.009 |
+| daily, k=1 | 0.005 / 0.560 / 0.230 | 0 / 0 / 0 | 0 / 0.002 / 0.002 |
+| daily, k=2 | 0.000 / 0.555 / 0.110 | 0 / 0 / 0 | 0 / 0.003 / 0.002 |
+| weekly, k=0 | 0.320 / 0.320 / 0.190 | 0 / 0 / 0 | 0.284 / 0.386 / 0.240 |
+| weekly, k=1 | 0.005 / 0.005 / 0.045 | 0 / 0 / 0 | 0.010 / 0.027 / 0.197 |
+| weekly, k=2 | 0.000 / 0.000 / 0.000 | 0 / 0 / 0 | 0.001 / 0.002 / 0.087 |
+
+**VERDICT by the rule fixed at 02c8380d: ADOPT NEITHER.** A1 fails (i) on daily stores (0.50 to 0.60 against
+0.90, all seeds) and (iii) on weekly k=0 (0.39 against 0.05). A2 fails both and more. A0, as built, fails (i)
+everywhere outages preceded and (iii) on weekly k=0. CL-1247 stays open on this reading; nothing is built.
+
+### What the run shows, deciding nothing
+
+- **A1 removes what the outages did, completely.** With prior outages, A0's detection collapses (hourly
+  0.185 and 0.020, daily 0.005 and 0.000); A1's equals the outage-free level of the same cadence (hourly 0.985
+  against 1.000, daily 0.56 against 0.615), with no false amber in any cell. That is the gap CL-1247 names,
+  closed in the simulation.
+- **The daily bar was infeasible for every arm, including with no outage at all.** At k=0, where there is
+  nothing to exclude, every arm detects a daily store's stop by look 3 about 60% of the time: the XmR limit
+  over daily spacings sits near 2.3 days and the ages at look 3 straddle it. Bar (i) measured the XmR rule
+  itself, not the exclusion. That is my error in setting the bar, recorded here; the bar is not moved.
+- **The weekly change bar fails as built too** (A0 0.28): over 30 days a weekly store halving its cadence
+  closes about two long spacings, fewer than the three a re-admission needs, and A0 has no re-admission at
+  all. The cell measures a window too short for its cadence.
+- **The step that was skipped (drill step 23):** feasibility. Each bar should have been checked against the
+  as-built arm with no fault planted (k=0) before it was fixed; a bar the healthy rule cannot meet decides
+  nothing about the change.
+
+### What follows
+
+A second pre-registration, written now that these figures are seen, would be a new trial and is counted as
+one: bars set relative to the same arm's k=0 detection (the exclusion's job is to restore it), and a change
+window long enough for three spacings of the slowest cadence. It is not run in this act. CL-1247 stays OPEN.
+
+## Sources, summary for the conformance check
+
+| A | Atalay et al. 2020, Quality Engineering: Phase I removal moves Phase II false alarms | measured here: no false amber in any cell |
+|---|---|---|
+
+**Simulation leg:** scripts/mc_cl1247_alive_deadline.py (record artifacts/mc_cl1247_alive_deadline/run1.json; NOT ADOPTED)
+
+**Agreement:** the live replay (130 of 156 stages tighten, presence 4.00 d to 1.13 d) and the simulation
+agree that outage spacings inflate the deadline and that the exclusion replay undoes it without false ambers;
+the sources disagree among themselves (Wheeler against removal, Montgomery and Phase I practice for it), and
+the simulation sides with removal on this world. The gate did not adopt it because two of its bars were
+infeasible for the healthy rule, so the disagreement between the evidence and the verdict is recorded, not
+resolved.
