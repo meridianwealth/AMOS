@@ -121972,3 +121972,27 @@ FILES. `adaptive_apex/governance/credential_law.py`, `tests/test_cl1204_credenti
 
 LEFTOVERS:
 * LIMIT — env piped to grep for a venue name alone is read as filtered, not as a dump
+
+## Addendum 1677 — R-CL1343-1 RULED: T2 and the capital framework read ISUS on its trade route, ISUS.LSE (O1) (2026-12-10)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal, 2026-12-10, one question at a time.*
+
+RULINGS: CL-1343 — R-CL1343-1 RULED by Hussain, 2026-12-10: *"yes for A1s recommendation"* (O1, the trade route ISUS.LSE, through t0_parity.held_series); assigned to A1.
+
+**What was asked and what it means.** The ask was whether the live stage should read ISUS from its London line, as A1 recommends. The recommendation is O1, as written in step 3 of A1's note `research/R-CL1343-held-series.md` (in wt-A1; READY on ask_readiness, replication results 060866d4). All four of T2's readers (the decision bar, the share price, the ADV and the deployment risk) and the capital framework's per-instrument risk and correlation read the route through one accessor. Units are converted where a reader needs the account's unit, and the cost dial keeps the registry key ISUS. Stated with the ruling, as the note states it: the route's daily correlation with US legs read about 0.13 low in step 1's window but did not replicate in 2008-2016. That close-time asynchrony gap belongs to the capital framework's correlation reader, which A1 logs as its own fault. A1's parked F57 build lands on this ruling.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
+
+## Addendum 1678 — CL-1222's disposition bound to its ratifying words (addenda 245 and 256); no new ruling (2026-12-10)
+
+*Session amos-assistant, live tree. Addendum 1676 disposed CL-1222 from the existing record (R2) but quoted no words, so the ruling recorder could not bind it. This addendum quotes the ratifying words already on the record. Nothing new is asked or given.*
+
+RULINGS: CL-1222 — RULED by Hussain in addendum 245, *"ratifying the register and the draft amendments."*; addendum 256 also ratified (its two anchors); the committed ARCH-06 §3 governs (G1, §51); an engineering build, assigned to A13.
+
+Addendum 245's words cover the derived computation layer and the S35 R-TB foldback. Addendum 256's cover the S10 placement-map anchor and the S12-S28 graduation-ceiling note.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
