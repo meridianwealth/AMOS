@@ -1,6 +1,6 @@
 # R-VERIFY-DESIGN-2026-12-10 — verifying every build without the builder checking its own code
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session live-review, 2026-12-10, at repo 075fd234. Asked by Hussain (verbatim, abridged): "how can we do it so that
 after every build it gets tested, so that no gaps are left ... not the builder who's coded is checking his own code.
@@ -89,3 +89,47 @@ step LLMs do worst; its mechanical form is A6, information rather than a gate.
 NOT USED (abstract or snippet only): Basili et al. 1996; Eick et al. 1992; Briand, El Emam et al. 2000 (snippet:
 capture-recapture "underestimation may be substantial" with few inspectors); El Emam & Laitenberger 2001; Fagan 1976;
 Porter, Votta & Basili; Gopinath et al. 2014; Eckhardt & Lee; NASA IV&V; ATDD; Mills error seeding.
+
+## 3. Step 3 — refine, and the recommendation
+
+Refined designs are COMPOSITIONS of the options step 1 broke; none adds an unbroken component, so each inherits its
+parts' breaks. Hussain's ideas are kept and doubled down on: each is given the executable or structural support step 2
+says it lacks.
+
+| Design | Parts | Inherits |
+|---|---|---|
+| **H1 Hussain's pipeline** | per build: O1 breadth then depth by a session other than the builder (O3), reading in execution order (O2) | O1 b-d, O2 a-c, O3 a-d |
+| **H2 Hussain's pipeline, doubled down** | H1, with the reading ORDERED by the changed-line trace (A6: un-run changed lines first), depth weighted by risk (A7), and the verifier's recall calibrated by faults planted in its scope (A5): a "clean" verdict counts only when the verifier found its plants | H1's, plus A5 a-b, A6 a-b, A7 a |
+| **H3 executable ratchet** | before the build, blind spec-tests by a session that will not build it (A1); at close, the reach gate (A3) and mutation on the changed lines (A2, reported first, gated later) | A1 a-c, A2 a-c, A3 a-b |
+| **H4 two-way ratchet (recommended)** | H3 + H2, with a periodic wave (O4) sized by capture-recapture between two verifiers | all of the above |
+| **H5 H4 with a different-model verifier** | H4, the H2 verifier from another model family (A4) | A4 a-b: **Hussain's grant (HALT class 6)** |
+
+**THE RECOMMENDATION, H4, and why (from steps 1 and 2).**
+1. *The builder never grades its own work, twice over.* Before the build, a session that will not build the row writes
+   tests from the row's named gap without seeing the code (A1; AgentCoder 51.8 to 89.9). After the build, a different
+   session verifies (O3). These are the two directions of the ratchet Hussain asked for.
+2. *Executable checks carry the weight; readings carry the scope.* Step 2: a reading without an oracle can lower
+   accuracy (Huang), and same-model readers share about 60% of errors. So the hard gates are executable (A1's tests, A3
+   reach). Mutation on the changed lines (A2) starts as information, because 66% of today's plants survive and a hard
+   gate would refuse most closes; it becomes a gate when the survival rate on new code falls (that threshold is a
+   governance figure, raised for Hussain, not chosen here).
+3. *Hussain's breadth-then-depth and line-by-line ideas are kept as the verifier's method*, made mechanical: breadth
+   over the cluster's scope first, then depth in execution order, starting from the changed lines no test ran (A6) and
+   weighted to money-path and gate code (A7). The verifier's recall is measured on planted faults (A5) so a verifier
+   that skims is caught (Cemri: verifiers "perform only superficial checks").
+4. *The team works as a team without double hands.* The verifier and spec-test roles are short jobs (step 1: about 25
+   active minutes against a 70-minute build) taken from a pool by any builder between hands, so one cluster no longer
+   holds a session's whole context window; the board's one-hand rule (CL-692) must allow a short verification job
+   beside a hand, which is a change to that rule and is raised, not assumed.
+5. *The residue: a shared misreading of the gap.* No same-model design reaches it (2606.20158). H5 (a different model
+   family as verifier) reduces it and is Hussain's grant under 775; a ruled oracle reaches it per row.
+6. *Precondition.* The close route delivered 2 verdicts in 52 since 2026-11-25. H4 must not wait on it: the spec-tests
+   and the verification run at SUBMIT and record their own verdicts; the close reads them. Fixing the close route is
+   its own work (CL-1223, CL-1329) and is named, not built here.
+7. *The backstop.* A wave (O4) still runs, sized by capture-recapture between two verifiers (step 1: one reviewer finds
+   about a fifth; N ~ 106-132 against 52 reported), so the size of what remains is estimated, not assumed.
+
+**What the simulation must show for H4 to stand** (pre-registered in step 4): fewer escaped faults per build than every
+single option and than H1, at a verifier cost per build at or below one build's median, and with H2's planted-fault
+calibration catching a skimming verifier. If H4 does not beat H2 or H3 alone, the extra layer is not worth its cost,
+and the simulation says so.
