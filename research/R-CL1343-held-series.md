@@ -196,3 +196,57 @@ its own fault through the door, not built here. A build here would make ISUS the
 **What would overturn it:** step 4 (pre-registered) repeats the error comparison on a window step 1
 did not read. If the research object's daily reading is the closer one there, the recommendation is
 re-opened before any landing.
+
+## Step 4 — pre-registration of the held-out replication (R-CL1343-1; session A1, 2026-12-10, before any gate code)
+
+**Question.** On data step 1 did not read, is the trade route's daily correlation still closer to the
+weekly reference than the research object's?
+
+**Gate.** `scripts/mc_cl1343_held_series.py`, committed alone after this section. It reads the live
+`data/cache` read-only, through `capital_framework.series_from_path` (the framework's own cleaning).
+
+**Window.** From the first ISUS.LSE daily bar (2008-01-22) up to, not including, 2016-12-10, which is
+the first day of step 1's risk window (2026-12-10 less `RISK_WINDOW_DAYS` 3,653). No date in it was
+read in step 1.
+
+**Pairs.** ISUS against each equity or ETF leg of `data/tester/registry.jsonl` (as step 1), eligible
+where the leg has at least 60 daily returns and 60 weekly returns in common with the route in the window
+(60 is `capital_framework.MIN_CORR_RETURNS`, the framework's own floor, reused).
+
+**Measures, per pair, exactly as step 1:** the reference is the Pearson correlation of ISO-week last
+closes, the route against the leg; the readings are the Pearson correlations of daily returns, the route
+against the leg and SPY.US against the leg, on common dates. Error = |reading - reference|.
+
+Deciding inputs: heldout_pairs
+
+`heldout_pairs` is counted from the eligibility rule above before any correlation is computed. Its
+minimum is 10, chosen a priori: step 1 had 41 pairs, and below 10 one or two pairs would set the mean.
+
+**Decision rule.** O1 STANDS if the route's mean error over all eligible pairs is no larger than the
+research object's; otherwise O1 is OVERTURNED and the recommendation is re-opened before any landing.
+The US and non-US splits and the median biases are reported and decide nothing.
+
+**Plants (R24), on synthetic worlds with known truth, two seeds (fixed 1343, fresh 20261210), 1,500
+days each, true correlation 0.5:**
+- GREEN: both series close at the same instant; the route's daily bias against the weekly reference
+  must lie within +/- 0.05.
+- RED: the route closes before part of each day's common shock arrives. 40% of day t's common shock
+  reaches it on day t+1. Its daily bias must be below -0.08.
+If either plant fails on either seed, the outcome is INCONCLUSIVE and the held-out verdict is not read.
+
+## Reconciliation (code, vault, research)
+
+- **Code** (what runs): every T2 reader and the capital framework key the registry name; T1 scores the
+  route (`scoring_spec`); the refresh and the watcher key the research symbol. Three owners, three series.
+- **Vault** (what was ruled): R-F57-1 (H), "split by purpose", RULED "accepted" (ledger addendum 1595),
+  moved only T1 and left T2 unruled; the CL-1343 row states the default, the trade route.
+- **Research** (what is known): daily close-to-close correlation across non-overlapping closes reads low
+  (step 2's A rows), and a USD proxy carries a different FX term (step 2's D row).
+- **Why they disagree:** an unbuilt intent. CL-813 moved T1 onto the route and named the refresh as not
+  wired; no row carried T2's readers, the refresh or the watcher across. The research and the vault
+  disagree only on the correlation, which O1 carries as a named, separate, book-wide gap.
+
+**Agreement:** code, vault and research agree that the account holds ISUS.LSE and every pricing,
+sizing and timing reader must read it; they DISAGREE on whether its daily correlation is fit for sizing,
+and that disagreement is the separate asynchrony gap, not this build. The gate's verdict is recorded
+under the results.
