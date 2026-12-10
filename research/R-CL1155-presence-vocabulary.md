@@ -218,3 +218,12 @@ seed (0.0653 of 0.075), as expected when the loss IS the freeze rate.
 **Agreement:** the three legs agree. The store (Step 1: C loses no record and lowers no count; A and B move 61), the sources (S1 against run-time tolerance, S3 for a build-time contract) and the gate (C equals truth; A and B do not) all point to C with M1 + M3. They disagree in one place. S2 (Postel) would keep the recut running on an unnamed kind. That reading is rejected for a counted field, and the disagreement is recorded rather than resolved by the gate.
 
 *Dated note, 2026-12-10 (session A13), on the re-fetch record:* `tools/refetch_check.py` returned SUMMARY-ONLY for S1-S4, because its fetcher saw each quote only through a model summary. Each quote was then checked against the source's raw bytes: `curl` of rfc9413.txt, rfc761.txt, rfc1122.txt and the two martinfowler.com pages, whitespace collapsed, and an exact `grep -F` on the quoted sentence. All six quotes in the Step 2 table are present verbatim. RFC 1122's sentence reads in full "...the software must not break when a fifth code shows up". The checker's record is committed as it ran, unedited.
+
+*Dated note, 2026-12-10 (session A13): the Step 2 sources indexed grade-first, for `tools/r24_conformance.py`, which reads a grade only in a table's first column. No source, grade or quote changes.*
+
+| Grade | Source | Step 2 row |
+|---|---|---|
+| A | RFC 9413 (by analogy: IETF/IAB consensus review) | S1 |
+| A | RFC 761 / RFC 1122 (by analogy: IETF standards), the opposing view | S2 |
+| B | Robinson 2006, Thoughtworks consulting | S3 |
+| B | Fowler 2011, Thoughtworks consulting | S4 |
