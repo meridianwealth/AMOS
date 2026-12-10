@@ -355,6 +355,48 @@ def _t1(root: str) -> Tuple[str, Optional[str]]:
             f"{trades} paper trades in the {FUNNEL_WINDOW_DAYS} days to {day}"), day
 
 
+CONSUMED_REL = "data/tester/consumed_bars.jsonl"
+
+
+def _restated(root: str) -> Tuple[str, Optional[str]]:
+    """F43 / CL-1266, PROVISIONAL Q-CL1266 (a), amos-assistant 2026-12-10: the
+    consumed T1 returns the vendor has since restated, counted by
+    `holder_restatement.restated_returns` against each series' daily cache
+    file. Booked returns are UNCHANGED (re-marking waits on judge question
+    Q1). A series whose cache file cannot be read is counted UNREAD, never
+    clean."""
+    rows = _jsonl(root, CONSUMED_REL)
+    if rows is None:
+        raise _Absent(CONSUMED_REL)
+    from adaptive_apex.runtime.durable_replace import read_shared_text
+    from adaptive_apex.testing import holder_restatement as hr
+    series = {}
+    for key in {str(r.get("series")) for r in rows}:
+        sym, _, iv = key.partition("|")
+        if iv != "1d":
+            continue
+        path = os.path.join(root, "data", "cache", sym.replace(".", "_") + "_daily.csv")
+        try:
+            text = read_shared_text(path)
+        except OSError:
+            continue
+        pts = []
+        for line in text.splitlines()[1:]:
+            d, _, v = line.partition(",")
+            try:
+                pts.append((d, float(v.split(",")[0])))
+            except ValueError:
+                continue
+        series[key] = pts
+    got = hr.restated_returns(rows, series)
+    unread = sum(1 for g in got if g.get("cause") == "UNREAD")
+    hits = len(got) - unread
+    day = _newest(r.get("consumed_on") for r in rows)
+    return (f"{hits} of {len(rows)} consumed returns restated by the vendor since T1 "
+            f"booked them, {unread} series unread; booked returns unchanged "
+            "(re-marking waits on Q1)"), day
+
+
 def _t2(root: str) -> Tuple[str, Optional[str]]:
     d = _read_json(root, T2_REL)
     if d is None:
@@ -433,6 +475,7 @@ SOURCES: Tuple[Tuple[str, str, Callable[[str], Tuple[str, Optional[str]]], Tuple
     ("admitted", "paper book", _admitted, (REGISTRY_REL,)),
     ("t0", "forward T0", _t0, (T0_REL,)),
     ("t1", "forward T1", _t1, (T1_REL,)),
+    ("restated", "T1 returns restated", _restated, (CONSUMED_REL,)),
     ("t2", "forward T2", _t2, (T2_REL,)),
     ("exposure", "forward periods", _exposure, (TELEMETRY_REL,)),
     ("learning", "learning from failures", _learning, (ALLOCATION_REL,)),

@@ -130,7 +130,16 @@ def world(root, seed=FIXED_SEEDS[0]):
                             bar_returns=[float(canary)]))
     _w(root, A.TELEMETRY_REL, _jl(tel))
     _w(root, "data/tester/strategy_metrics.json", json.dumps({"S-0": m}))
-    return canary, {"created": f"{n_pass} new strategies passed, {n_fail} failed",
+    # F43 / CL-1266: the "restated" line's record (consumed returns) and the one
+    # daily cache file it compares against: the vendor restated DAY's close
+    # after T1 booked it (95.0 then, 97.0 now), so exactly one return reads
+    # restated. The cache file is not a SOURCES record and is never held out.
+    _w(root, A.CONSUMED_REL, _jl([{"series": "AAA.US|1d", "date": DAY, "prev_date": "2026-03-13",
+                                   "prev_value": 100.0, "value": 95.0, "trusted": True,
+                                   "consumed_on": DAY}]))
+    _w(root, "data/cache/AAA_US_daily.csv", "date,value\n2026-03-13,100.0\n" + DAY + ",97.0\n")
+    return canary, {"restated": "1 of 1 consumed returns restated",
+                    "created": f"{n_pass} new strategies passed, {n_fail} failed",
                     "funnel": f"{n_pass} passes (hold-premium {n_pass})",
                     "record": "0 judgements registered",
                     "hunt": "focus equity@1d", "cells": f"newest {n_cells} cells",

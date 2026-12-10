@@ -59,3 +59,23 @@ def test_the_line_counts_and_says_booked_returns_are_unchanged():
     line = hr.restated_line(hr.restated_returns(CONSUMED, NOW), 1, "2026-12-10")
     assert "1 of 1 consumed return(s)" in line and "RESTATED 1" in line
     assert "UNCHANGED" in line
+
+
+def test_the_activity_section_shows_the_restated_line(tmp_path):
+    """PROVISIONAL Q-CL1266 (a): the consumer that SHOWS the reading is the
+    activity message's own section. RED on HEAD (no such line). A missing
+    consumed record reads ABSENT, never a zero."""
+    import json
+    from adaptive_apex.alerts import activity as A
+    (tmp_path / "data" / "tester").mkdir(parents=True)
+    (tmp_path / "data" / "cache").mkdir(parents=True)
+    names = [s[0] for s in A.SOURCES]
+    assert "restated" in names
+    lines = {ln.name: ln for ln in A.section(str(tmp_path), day="2026-12-04")[0]}
+    assert lines["restated"].state == A.ABSENT
+    (tmp_path / A.CONSUMED_REL).write_text(json.dumps(dict(CONSUMED[0], consumed_on="2026-12-04")) + "\n",
+                                          encoding="utf-8")
+    (tmp_path / "data" / "cache" / "1308_HK_daily.csv").write_text(
+        "date,value\n2026-12-03,43.58\n2026-12-04,42.14\n", encoding="utf-8")
+    lines = {ln.name: ln for ln in A.section(str(tmp_path), day="2026-12-04")[0]}
+    assert "1 of 1 consumed returns restated" in lines["restated"].text
