@@ -161,9 +161,10 @@ def test_main_records_refusals_one_row_per_open_and_judges_none():
     i = m.index("basket_lane")
     block = m[i:i + 2500]
     assert "refusals_due" in block and "REFUSALS_BASENAME" in block
-    assert 'open("a"' in block
+    # F176 / CL-1184 (A3, 2026-12-10): the append goes through the lock (F200 / CL-100's owed move)
+    assert 'open_append(_bl_store, "a"' in block
     # one record per open (F98): the write sits inside the per-row loop
-    assert block.index("for _br in") < block.index('open("a"')
+    assert block.index("for _br in") < block.index('open_append(_bl_store, "a"')
     # never judged: the basket lane hands nothing to the judge
     assert "judge_survivor" not in block and "run_cell_pipeline" not in block
     # the refusals run before the queue loop judges any cell

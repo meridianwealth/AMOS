@@ -53,6 +53,7 @@ from typing import (Any, Dict, List, NamedTuple, Optional,    # noqa: E402
 import yaml                                                   # noqa: E402
 
 import scripts.run_specifications as rs                       # noqa: E402
+from adaptive_apex.governance.locked_append import open_append  # noqa: E402  F200 / CL-100: every append through the lock
 from adaptive_apex.data_vendors.market_data import (          # noqa: E402
     IntradayUnavailable, get_bars, get_daily)
 # `F43 CR-TRUSTED-PREFIX` (fault `CL-142`). Imported HERE, beside `get_bars`,
@@ -3861,7 +3862,7 @@ def main() -> None:
             # mid-close leaves whole rows; the unresolved rest re-close)
             for _store, _r in ([(PASSES, _r) for _r in _wc.promoted]
                                + [(FAILURES, _r) for _r in _wc.refused]):
-                with _store.open("a", encoding="utf-8") as fh:
+                with open_append(_store, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps(_r, ensure_ascii=False) + "\n")
             for _r in _wc.promoted:
                 # F10 / CL-06's registration need, on the PROMOTED pass
@@ -3873,10 +3874,10 @@ def main() -> None:
                     source=_r.get("batch_cost_source"),
                     basis=_r.get("batch_cost_basis"))
                 if _need is not None:
-                    with (STATE / _ccm.REGISTRATION_NEEDS_BASENAME).open(
+                    with open_append(STATE / _ccm.REGISTRATION_NEEDS_BASENAME,
                             "a", encoding="utf-8") as fh:
                         fh.write(json.dumps(_need, ensure_ascii=False) + "\n")
-            with BATCH_CONTROL.open("a", encoding="utf-8") as fh:
+            with open_append(BATCH_CONTROL, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(_wc.record(closed_on=run_on),
                                     ensure_ascii=False) + "\n")
             log(f"batch control {_wc.week}: {_wc.control.summary()}; "
@@ -3887,13 +3888,13 @@ def main() -> None:
         # and its cell goes on the re-judge list for one fresh on-time look.
         for _r in _due.quarantined:
             STATE.mkdir(parents=True, exist_ok=True)
-            with FAILURES.open("a", encoding="utf-8") as fh:
+            with open_append(FAILURES, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(_r, ensure_ascii=False) + "\n")
         for _r in _due.rejudge:
-            with (STATE / _bc.REJUDGE_BASENAME).open("a", encoding="utf-8") as fh:
+            with open_append((STATE / _bc.REJUDGE_BASENAME), "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(_r, ensure_ascii=False) + "\n")
         if _due.quarantine_record is not None:
-            with BATCH_CONTROL.open("a", encoding="utf-8") as fh:
+            with open_append(BATCH_CONTROL, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(_due.quarantine_record, ensure_ascii=False)
                          + "\n")
             log(f"batch control: {len(_due.quarantine_record['quarantined'])} "
@@ -3934,7 +3935,7 @@ def main() -> None:
         for _br in _bl_due:
             STATE.mkdir(parents=True, exist_ok=True)
             # one record per open and per write (F98 / CL-336)
-            with _bl_store.open("a", encoding="utf-8") as fh:
+            with open_append(_bl_store, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(_br, ensure_ascii=False) + "\n")
             log(f"basket lane: {_br['lane']} {_br['members']} "
                 f"{_br['state']} ({_br['trial_key']}); never judged")
@@ -4700,7 +4701,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         entry once the row is written (None = no longer open)."""
         _open = _relooks()
         STATE.mkdir(parents=True, exist_ok=True)
-        with (STATE / _crl.RELOOK_BASENAME).open("a", encoding="utf-8") as fh:
+        with open_append((STATE / _crl.RELOOK_BASENAME), "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
         if entry_after is None:
             _open.pop(key, None)
@@ -4834,7 +4835,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         if _rj is not None:
             # the entry is consumed when the cell RUNS, never when deferred
             STATE.mkdir(parents=True, exist_ok=True)
-            with (STATE / _bcm.REJUDGE_BASENAME).open("a", encoding="utf-8") as fh:
+            with open_append((STATE / _bcm.REJUDGE_BASENAME), "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(_bcm.admitted_row(
                     late_batch_id=_rj, cell=cell, run_on=run_on),
                     ensure_ascii=False) + "\n")
@@ -5491,7 +5492,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
              tier=tier, family=family, judged=row)
         if not final:
             STATE.mkdir(parents=True, exist_ok=True)
-            with FAILURES.open("a", encoding="utf-8") as fh:
+            with open_append(FAILURES, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False)
                          + "\n")
         if final:
@@ -5504,7 +5505,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # the pending row so the need is written at PROMOTION
             row["batch_cost_source"] = cost_source
             row["batch_cost_basis"] = cost_basis
-            with PENDING.open("a", encoding="utf-8") as fh:
+            with open_append(PENDING, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False)
                          + "\n")
             # ~~F10 / CL-06: the registration need written here, at

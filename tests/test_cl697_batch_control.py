@@ -47,7 +47,7 @@ def test_plant_the_pipeline_writes_a_pass_pending_and_main_closes_weeks():
     pipe = src[j:src.index("\ndef ", j + 10)]
     live = "\n".join(ln for ln in pipe.splitlines()
                      if not ln.strip().startswith("#"))
-    assert "PENDING.open(\"a\"" in live
+    assert "open_append(PENDING, \"a\"" in live      # F176 / CL-1184: through the lock (F200 owed move)
     assert "PASSES.open(" not in live
     assert "_ccm.registration_need(" not in live
     m = src.index("def main()")

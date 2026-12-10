@@ -270,6 +270,52 @@ def close_due(*, run_on: str, pending: Sequence[Mapping],
                tuple(rejudge))
 
 
+# ------------------------------------------- passes judged before the control
+#: F176 / CL-1184, session A3, 2026-12-10. R-CL1184-1, PROVISIONAL (self-resolved under
+#: addendum 718, for Hussain's confirm via amos-assistant; overturn = revert). Research and
+#: gate: `research/R-CL1184-pre-control-passes.md` (pre-registration 59713b7c, gate
+#: `scripts/mc_r_cl1184_1_retro.py`, GREEN on seeds 1184 and 20261210).
+#:
+#: THE GAP (R3): every pass written to the passes store before this module existed (all 57
+#: rows on 2026-12-10, 14 of them in the paper registry) was never in any week `close_due`
+#: closes, and nothing on the promotion path re-reads a pass after admission, so those passes
+#: read as controlled everywhere. THE RULING APPLIED: f5c169cc's weekly BHY, closed
+#: retroactively on the record as it stands; a pass that never recorded `door_p` enters at
+#: p = 1 (the rule this module already applies to such failures), so it is REFUSED as
+#: creation evidence. A recorded or replayed p is CARRIED (`p`) and never decides. The
+#: refusal reaches T2 through `hold_reason` (`scripts/t2_live_run.py` `batch_control_hold`):
+#: a hold at T1, the paper book kept. Leaving the paper book is a `config/void_evidence.yaml`
+#: entry, Hussain's act, and is not made here.
+#:
+#: The key is the pass row's own block: only a `PROMOTED` decision (written by `close_week`)
+#: is a controlled pass. Fail-closed: any other block, or none, is PRE_CONTROL.
+PRE_CONTROL_RULING = "R-CL1184-1"
+CONTROLLED = "CONTROLLED"
+PRE_CONTROL = "PRE_CONTROL"
+
+
+def pass_control_state(row: Mapping) -> dict:
+    """The batch-control state of one creation pass row."""
+    bc = row.get("batch_control") or {}
+    if bc.get("decision") == "PROMOTED":
+        return {"state": CONTROLLED, "week": bc.get("week"), "p": bc.get("p"),
+                "ruling": bc.get("ruling")}
+    return {"state": PRE_CONTROL, "decision": "REFUSED", "p": row.get("door_p"),
+            "p_entered": 1.0, "week": judged_week(row) if row.get("run_on") else None,
+            "procedure": PROCEDURE, "ruling": PRE_CONTROL_RULING}
+
+
+def hold_reason(row: Mapping) -> Optional[str]:
+    """Why a strategy standing on this pass is held at T1, or None when it is controlled."""
+    st = pass_control_state(row)
+    if st["state"] == CONTROLLED:
+        return None
+    return (f"holding at T1: its creation pass ({row.get('batch_id')}, judged week "
+            f"{st['week']}) was never put through the weekly batch control (BHY q {Q}, "
+            f"f5c169cc); closed retroactively with no door_p recorded, it enters at p = 1 and "
+            f"is REFUSED as creation evidence (CL-1184, {PRE_CONTROL_RULING} PROVISIONAL)")
+
+
 # ---------------------------------------------------------- the re-judge list
 #: F176 / CL-697 part 2: the kind of the row that consumes a re-judge entry.
 #: A listed row has no `kind`; an admission row says ADMITTED and names the

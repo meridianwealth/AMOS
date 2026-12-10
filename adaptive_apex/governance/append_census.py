@@ -77,8 +77,9 @@ LOCK, DECLARED, FINDING = "LOCK", "DECLARED", "FINDING"
 
 _LOCKNAME = re.compile(r"lock", re.I)
 
-_OWED_A3 = ("OWED", "A3's F176 claim holds scripts/loop_background.py::main and ::run_cell_pipeline "
-            "(2026-11-19); the move is one call, open_append(<path>, \"a\", encoding=\"utf-8\")")
+# _OWED_A3 retired 2026-12-10 (A3, F176 / CL-1184's claim): scripts/loop_background.py's ten
+# appends in main, run_cell_pipeline and _relook_write moved to open_append, so their OWED
+# declarations are gone with it.
 _OWED_A14 = ("OWED", "A14's F201 claim holds this file (2026-11-19); the move is one call, open_append")
 # _OWED_A2 retired 2026-11-19 (A2, F03): scripts/t2_live_run.py's three LIVE_ORDERS
 # appends moved to open_append, so their OWED declarations are gone with it.
@@ -141,16 +142,6 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
      'with open(os.path.join(health_root, HISTORY_BASENAME), "a", encoding="utf-8") as fh:'): _OWED_A14,
     ("adaptive_apex/health/freeze_board.py", "record_refusal",
      'with open(os.path.join(health_root, REFUSALS_BASENAME), "a", encoding="utf-8") as fh:'): _OWED_A14,
-    (_LB, "main", 'with _store.open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "main", "with (STATE / _ccm.REGISTRATION_NEEDS_BASENAME).open("): _OWED_A3,
-    (_LB, "main", 'with BATCH_CONTROL.open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "main", 'with FAILURES.open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "main", 'with (STATE / _bc.REJUDGE_BASENAME).open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "main", 'with _bl_store.open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "_relook_write", 'with (STATE / _crl.RELOOK_BASENAME).open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "run_cell_pipeline", 'with (STATE / _bcm.REJUDGE_BASENAME).open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "run_cell_pipeline", 'with FAILURES.open("a", encoding="utf-8") as fh:'): _OWED_A3,
-    (_LB, "run_cell_pipeline", 'with PENDING.open("a", encoding="utf-8") as fh:'): _OWED_A3,
 }
 
 

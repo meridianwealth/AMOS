@@ -937,6 +937,28 @@ def _f28_breakeven_bps(sid: str) -> float | None:
 READING_DAY = None
 
 
+def batch_control_hold(sid: str, passes_path=None):
+    """F176 / CL-1184 (R-CL1184-1, PROVISIONAL): the hold reason for a strategy whose creation
+    pass no weekly batch control judged (`batch_control.hold_reason`), or None: a controlled
+    pass, or no pass row at all (a hand-admitted strategy is not a creation pass). A T1
+    re-entrant's re-run row is not read here: the hold keys on the admitting pass."""
+    from adaptive_apex.research import batch_control as _bcx
+    p = pathlib.Path(passes_path) if passes_path is not None else PASSES
+    if not p.exists():
+        return None
+    row = None
+    for line in _jsonl_lines_mod.lines(p.read_text(encoding="utf-8").splitlines()):
+        if f'"{sid}"' not in line:
+            continue
+        try:
+            got = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if got.get("strategy_id") == sid:
+            row = got
+    return None if row is None else _bcx.hold_reason(row)
+
+
 def _pass_row_and_delay_record(sid: str):
     """The strategy's creation pass row (or its T1 re-entrant's, F153 / CL-520)
     and the venue execution-delay record, each None where absent: what
@@ -1618,6 +1640,15 @@ def main() -> int:
                            "n_fills": len(fills), "budget": budget,
                            "pool": pool_report, "cost": cost_report,
                            "sesoi": sesoi}
+            continue
+        # F176 / CL-1184 (R-CL1184-1, PROVISIONAL): a creation pass no weekly batch control
+        # judged is REFUSED as creation evidence; it holds at T1 and stays in the paper book.
+        _bc_hold = batch_control_hold(sid)
+        if _bc_hold:
+            status[sid] = {"state": "HOLDING_AT_T1", "why": _bc_hold,
+                           "n_fills": len(fills), "budget": budget,
+                           "pool": pool_report, "cost": cost_report,
+                           "sesoi": sesoi, "batch_control": "PRE_CONTROL"}
             continue
         try:
             require_authority(SIGNOFF_CLASS.get(cls, cls))
