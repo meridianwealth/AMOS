@@ -3036,6 +3036,8 @@ FOLDED_CL_IDS = frozenset({
     "1088",  # FOLDED_DONE - fix_blast --after REV / --commit SHA blasts one landed commit alone (F20, 34d67a69, addendum 1644)
     "1101",  # FOLDED_DONE - fix_blast tracked_at names files from the revision, git ls-tree (F20, 34d67a69, addendum 1644)
     "1345",  # FOLDED_DONE - theme map reads a family parked when it has only parked since it last progressed (F142, 0f5a6104, addendum 1660)
+    "1228",  # FOLDED_DONE - the fault door's shared-locus screen asks and records a relation per OPEN row (F27, 28f06a15, addendum 1665)
+    "1262",  # FOLDED_DONE - external findings intake lists read against the register, PROVISIONAL R-CL1262-1 (F27, 28f06a15, addendum 1665)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

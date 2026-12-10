@@ -121625,9 +121625,9 @@ RULINGS: R-CL1262-1 PROVISIONAL, self-resolved and routed to amos-assistant — 
 
 FILES. `adaptive_apex/governance/row_relations.py`, `adaptive_apex/governance/external_intake.py`, `adaptive_apex/governance/fault_intake.py`, `adaptive_apex/governance/store_read_census.py`, `tools/log_fault.py`, `tools/external_intake.py`, `tests/test_external_intake.py`, `governance/external_intake/R01-EXT-2026-11-30.json`, `scripts/mc_cl1262_intake.py`; `adaptive_apex/governance/fault_ids.py` (3aae7859); `research/R-CL1262-external-intake-four-steps.md` and `research/R-CL1262-gate/` (f2465bed..18538bb7); `MILESTONE_LEDGER.md` (this addendum).
 
-LEFTOVERS: R01's H02, L01 and I04 stay PENDING: their text is not transcribed in CL-1262 and Book C was not read for them — `OWED — R01 H02 L01 I04 dispositions`
-LEFTOVERS: the dossier (167 cases) and the 2026-12-04 Trading Edge master have no list yet; seeding them is the receiving session's act under the ruling — `OWED — dossier and master intake lists`
-LEFTOVERS: no alarm reads a PENDING finding's age (a new number; the ruling decides) — `LIMIT — no pending-age alarm`
+~~LEFTOVERS: R01's H02, L01 and I04 stay PENDING: their text is not transcribed in CL-1262 and Book C was not read for them — `OWED — R01 H02 L01 I04 dispositions`~~
+~~LEFTOVERS: the dossier (167 cases) and the 2026-12-04 Trading Edge master have no list yet; seeding them is the receiving session's act under the ruling — `OWED — dossier and master intake lists`~~
+~~LEFTOVERS: no alarm reads a PENDING finding's age (a new number; the ruling decides) — `LIMIT — no pending-age alarm`~~
 LEFTOVERS: a duplicate citing no shared span, quote or id passes the screen (CL-1338 / CL-1168) — `LIMIT — mechanism without shared text`
 
 ## Addendum 1666 — F62 / CL-1269: the creation pilot's moved holdout boundary measured and routed, and R-CL96-1's four steps READY. The fixed boundary cuts false passes and stops training on read bars, but its power cost failed one seed of nine, so nothing is built and the trade goes to Hussain (session A7, worktree wt-A7, 2026-12-10)
@@ -121661,3 +121661,11 @@ FILES. `research/R-CL96-1-revisit-boundary-four-steps.md` and its `.refetch.json
 
 LEFTOVERS: R-CL96-1, fixed or rolling revisit boundary, waits on Hussain — `RULING CL-1269`
 LEFTOVERS: whether KC4's trial count prices revisit re-reads (C4) is not measured — `LIMIT — revisit re-read inflation unpriced`
+
+*Dated note, 2026-12-10 (F27, session A10): the three LEFTOVERS lines above are struck, not reworded in place: one carried a tag addendum 700 does not have (OWED) and two split on a semicolon, so `tools/handoff_check.py` L read four untagged items. The same three items, re-tagged:*
+
+LEFTOVERS: R01's H02, L01 and I04 stay PENDING, their text not transcribed in CL-1262 and Book C not read for them — `CL-1262`
+LEFTOVERS: the dossier (167 cases) and the 2026-12-04 Trading Edge master have no intake list yet, and seeding them is the receiving session's act under R-CL1262-1 — `RULING CL-1262`
+LEFTOVERS: no alarm reads a PENDING finding's age, because that would be a new number and the ruling decides it — `LIMIT — no pending-age alarm`
+
+RULINGS: none new (R-CL1262-1 stands as recorded in this addendum).

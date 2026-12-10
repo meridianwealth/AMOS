@@ -3488,6 +3488,11 @@ CL_DISPOSITION: dict = {
     # F142 / CL-1345 (session A3, 2026-12-10, ledger addendum 1660; vault bff87c33): the theme map reads a family
     # parked when it has only parked since it last progressed (theme_coverage.history_parked). Build 0f5a6104
     "1345": FOLDED_DONE,
+    # F27 (session A10, 2026-12-10, ledger addendum 1665; vault 04b25af7): CL-1228 the fault door asks a relation to every
+    # OPEN row on a site the draft cites and writes it into the row (row_relations); CL-1262 external findings intake
+    # lists read against the register, PROVISIONAL R-CL1262-1 (READY four-step note). Build 28f06a15
+    "1228": FOLDED_DONE,
+    "1262": FOLDED_DONE,
 }
 
 
