@@ -74,3 +74,40 @@ served figure here is the daily rule's.
 on a divisor chosen a priori; rounding makes N=29 and N=36 from 200 and 250. **Broken**: still not
 the hourly rule (an hourly MA over 7 sessions is not a 7-day MA: intraday path and overnight gap), and
 it puts a new number (BARS_PER_DAY) in the figure.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — every source in full text, graded
+
+Sources were searched by a research leg on 2026-12-10, and the two PDFs were read here in full text
+(`pypdf` 6.16.1 extraction, 17 and 35 pages). Grades are addendum 411's: A peer-reviewed and
+replicated, B practitioner self-published (seller named), C anecdote, E worth pre-registering.
+
+### Sources used
+
+| Grade | Source | Seller | Quote (verbatim, full text) | Location | Scope against ours |
+|---|---|---|---|---|---|
+| A | Lo, A. W. 2002, "The Statistics of Sharpe Ratios", *Financial Analysts Journal* 58(4) | none | "a Sharpe ratio estimated from monthly data cannot be directly compared with one estimated from annual data; hence, one statistic must be converted to the same frequency as the other to yield a fair comparison." / "I show that this rule of thumb is correct only under the assumption of IID returns." | p.39-40, "Time Aggregation" (PDF traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf) | One return series at two frequencies. Ours is worse: an hourly rule and a daily rule with the same bar counts are two RULES, not one series sampled twice. So even the conversion Lo derives does not reach I-b or I-c; it bears on intraday by showing that a daily figure cannot be read against an hourly one without a conversion that itself needs the series' serial correlation. |
+| A | Aiolfi, Capistrán & Timmermann 2010, "Forecast Combinations", CREATES Research Paper 2010-21 (chapter of the *Oxford Handbook of Economic Forecasting*) | none | "Analytical and simulation results uncover break scenarios where forecast combinations outperform the best individual forecasting model." / "Elaborate combination schemes that require estimating multiple parameters have often been found to underperform the equal-weighted combination scheme (Clemen (1989), Stock and Watson (2001))." | abstract p.1; section 2, p.6 (PDF econ.au.dk CREATES rp10_21) | Forecast loss, not trading Sharpe. It is the standing evidence that a combination is a different object from its members, with its own performance, which is S-b's and S-c's break. |
+| B | QuantRocket LLC, "Survivorship bias" (blog) | QuantRocket sells a trading platform and a survivorship-free data library | "In North America, by the time you go back 10 years, a dataset with survivorship bias will be missing 75% of the stocks." | section "How much data is missing due to survivorship bias?" (quantrocket.com/blog/survivorship-bias) | **Argues the other way on intraday:** the bias belongs to the UNIVERSE, whatever the bar. A count of missing stocks, not a measured Sharpe effect; nothing on intraday data. |
+| E | Benhamou & Guez, "Incremental Sharpe and other performance ratios", arXiv:1807.09864 (preprint, unrefereed) | none identified | "The coefficient 1/ρi,p measures the diversification effect." (Proposition 2: the portfolio Sharpe is a combination of the members' Sharpes weighted by their inverse correlation with the portfolio) | section 2.2 (ar5iv HTML) | The identity behind S-b's break: the Sharpe of an averaged position is not the mean of the members' Sharpes. Gross of cost only; the averaged position also nets members' turnover. |
+| E | "Breaking the Trend: How to Avoid Cherry-Picked Signals", arXiv:2504.10914v1 (preprint) | not identified | "MACD could not be justified as additional time scales does not bring significant improvement." | section 4.1 (arXiv HTML) | **Argues the other way on the station:** a three-lookback trend combination did no better than one point, so a cited point might stand in. Daily ARP portfolio, gross Sharpe; one point against the combination, never the members' mean. |
+
+### NOT USED (abstract-only, or known second-hand)
+
+- Brown, Goetzmann, Ibbotson & Ross 1992, *RFS* 5(4), "Survivorship Bias in Performance Studies": abstract only in this search (quoted in full text in `research/R-F199-pit-replay-proofs.md`, the ruling's own source). NOT USED here; it would argue the other way on intraday.
+- Timmermann 2006, *Handbook of Economic Forecasting* ch.4: abstract only (CEPR DP5361). NOT USED.
+- Bates & Granger 1969, *JORS*: paywalled, second-hand through Wang et al. 2022. NOT USED.
+- Marshall, Cahan & Cahan 2008, *J. Empirical Finance* 15(2), intraday technical rules: abstract only. NOT USED.
+- "The Time Aggregation of Sharpe Ratio" (ISCTE thesis), reported to defend the square-root rule: PDF unreadable, search summary only. NOT USED.
+
+### What the sources say, read against step 1
+
+1. The station question: the combination literature (A) and the Sharpe identity (E) agree with step 1's
+   measurement: the averaged object has its own figure, neither a member's nor the members' mean.
+   The dissent (E, arXiv:2504.10914) says a combination may not BEAT a point; it does not say the
+   point's figure IS the combination's, which is what S-c would need.
+2. The intraday question: Lo (A) says figures at two frequencies need a conversion that depends on
+   the series' serial correlation, and ours are two rules besides. The dissent (B) is right that the
+   bias belongs to the universe at every bar; it does not supply an intraday point-in-time population,
+   and we hold none.
