@@ -214,6 +214,18 @@ nothing is filled in from memory.
    a backtest scored on revised data flatters itself, which is the T0/T1 parity concern. **Step 3's
    gate must therefore price the delay, not only the error.**
 
+#### 2.1 Dated correction, 2026-12-10 ~23:40Z: locators for S5, S6 and S8, and S8 marked NOT USED
+
+The rows above stand as committed and are corrected here, not rewritten (S6). `tools/ask_readiness.py`
+read three rows with no locator a checker can fetch, and S8 at abstract depth with no NOT USED mark.
+The rows' content is unchanged. Only the locator and the mark are added:
+
+| # | Source | Locator |
+|---|---|---|
+| S5 | Stark & Croushore 2002, J. Macroeconomics 24(4) 507-31 (abstract) | https://scholarship.richmond.edu/economics-faculty-publications/2 |
+| S6 | Mankiw & Shapiro 1986, "News or Noise?", NBER WP 1939 (abstract) | https://ideas.repec.org/p/nbr/nberwo/1939.html |
+| S8 | Croushore & Stark 2001; Croushore 2011 (JEL). **NOT USED**: nothing in this note rests on it | https://econpapers.repec.org/RePEc:eee:econom:v:105:y:2001:i:1:p:111-130 |
+
 ## 3. Step 3 — the recommendation, stated before any pre-registration (2026-12-10)
 
 **Recommendation: O5, stated as a rule and not as a number.** For each class c (crypto, fx, US

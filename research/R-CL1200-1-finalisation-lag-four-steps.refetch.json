@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1200-1-finalisation-lag-four-steps.md",
+ "rows": [
+  {
+   "key": "37182c45eb889a59",
+   "url": "https://docs.kaiko.com/rest-api/general/getting-started/api-output/market-open-and-close",
+   "verdict": "VERIFIED",
+   "why": "Closing-price sentence matches exactly",
+   "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
+  },
+  {
+   "key": "8c9ddc02ea04b01d",
+   "url": "https://eodhd.com/financial-apis/api-for-historical-data-and-volumes",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only tool-summarized fragments; 'trade around the clock' not seen",
+   "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
+  },
+  {
+   "key": "901d9cc23a70bc91",
+   "url": "https://scholarship.richmond.edu/economics-faculty-publications/2",
+   "verdict": "VERIFIED",
+   "why": "Authors, journal, volume, pages match citation",
+   "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
+  },
+  {
+   "key": "bd8054526e9e9506",
+   "url": "https://eodhd.com/llms-full.txt",
+   "verdict": "VERIFIED",
+   "why": "Full table read at offset; rows exact, no corrections mention",
+   "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
+  },
+  {
+   "key": "c2d57f4f9c07932b",
+   "url": "https://docs.coingecko.com/reference/coins-id-ohlc.md",
+   "verdict": "VERIFIED",
+   "why": "Both quoted sentences returned; compliance-page note unchecked",
+   "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
+  },
+  {
+   "key": "ffc01fd2d26614b0",
+   "url": "https://ideas.repec.org/p/nbr/nberwo/1939.html",
+   "verdict": "VERIFIED",
+   "why": "NBER WP 1939 News or Noise? matches citation",
+   "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d451f75b-e5c4-4a8f-9982-134e01d0f3da",
+   "cost_usd": 0.13096900000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
