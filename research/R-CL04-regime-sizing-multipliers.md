@@ -958,3 +958,16 @@ Deciding inputs: U_window_bars, S_window_bars
 **Decision rule.** Section 18's, unchanged. In addition, the replication must reproduce section 19's
 figures exactly; the run is deterministic, with no clock and fixed seeds. Any difference is reported
 as a finding about the gate, not averaged.
+
+## 21. Step 4 — results of the replication, against the pre-registration at c6379cd5 (session A1, 2026-12-10)
+
+ONE run of `scripts/mc_cl1370_replication.py`, committed alone in 24286adb after the pre-registration
+c6379cd5. It ran the gate under test, `scripts/mc_cl1370_predictor_sizing.py` at blob 42d14341,
+unchanged. Record: `artifacts/mc_cl1370_replication/run_20261210.json`. The feasibility block was read
+before scoring: U_window_bars 1,744, S_window_bars 1,914, each against a minimum of 250.
+
+**Reproduced exactly: 0 differing fields** against section 19's record (the R24 literal aside, which is
+the wrapper's own). **Outcome: INCONCLUSIVE**, for section 19's reason: the GREEN plant failed (72 %).
+Every figure and reading in section 19 stands as this run's, and its recommendation stands as this
+note's: **A stands (constant size); D-S and B-S go to the shadow record through the regime predictor;
+nothing is wired to sizing** until Hussain rules on R-CL04-1's re-ask.
