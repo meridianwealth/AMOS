@@ -243,3 +243,59 @@ of each arm's fail is stated with it.
 
 **Verdict rule.** GREEN when P1-P4 all hold as predicted. Any miss is recorded in the results as it fell and is
 not repaired in the same act (R3).
+
+## 5. Step 4b: results of the pre-registered ratchet
+
+**Four-step: step 4 of 4 (results, against the pre-registration 0d463ca7)**
+
+Gate `scripts/mc_cl1298_promotion_line.py`, committed alone at cedf9632, run once with `--record` on
+2026-12-10 against the live root, read-only. The record is `artifacts/cl1298_promotion_line/gate_run1.json`.
+Feasibility was read before scoring: FEASIBLE (X_worlds 200, L_live_receipts 38, D_runs 2, I_probes 2).
+
+**Verdict: NOT GREEN.** P1 held, P2 failed, P3 held, P4 held. The misses are recorded as they fell and not
+repaired (R3).
+
+**Disclosure.** Before the gate was committed, a development smoke run called arms X (seed 11 only), L and I
+directly, without arm D, to check for crashes. It showed both P2 misses below. The gate was then committed
+unchanged and the pre-registration was not amended, so the misses stand as the pre-registered predictions
+scored.
+
+- **P1, arm D: HELD.** The pinned `scripts/mc_git_promotion.py` (blob d0644dfa, confirmed at the run) read
+  "GREEN (6 of 6 invariants)" on its fixed seeds and again with `--seed 1298`, both rc 0. The detector's own
+  plants read RED or AMBER and its twins GREEN.
+- **P2, arm X: FAILED, on two of the five kinds, in every world of those kinds.** Seeds 11, 23, 47 and 1298,
+  50 worlds each, 10 per kind.
+  - **Held, 40 of 40 each:** U (an unseen episode raises exactly one key), S (an episode from the registration
+    day raises none), H (the healthy twin raises none), and in A both "caught adopts on the answer day" and
+    "an unraised key is refused".
+  - **C, 40 of 40 missed.** The prediction was that the open key names the restart day. The exit keeps BOTH
+    keys open, the cleared episode's and the restart's. That is the module's stated design
+    (`shadow_exit.lines`: *"naming its OLDEST such key and how many more wait: one "caught" adopts the whole
+    question"*). The prediction was wrong about the module, not a fault in it.
+  - **A "false", 40 of 40 missed.** The prediction was that a "false" leaves no key open. With the answer
+    given on a day that already has a receipt, the false is counted (false = 1) and the gate stays refused, as
+    predicted, but the key is still open that day. A probe outside the gate shows it clears from the next run
+    day, while a "caught" adopts the same day. This contradicts the module's own docstring (*"with today's
+    empty receipt appended so an answer given today is read"*): the empty receipt is appended only when today
+    has no receipt. The cost is that the line repeats for the rest of the answer day. Routed to amos-assistant
+    as a candidate fault, not logged here.
+- **P3, arm L: HELD.** On the live root, 38 receipts, reading day 2026-12-10: one open key, `HC.release.promotion
+  since 2026-10-30`, 0 false. All 37 would-RED nights have a failed or lost attempt as the chain's newest on or
+  before them, 0 disagreements.
+- **P4, arm I: HELD as the break.** An adopted CAPABILITY RED of the question is NOT kept by the work-order
+  inlet (CL-1382 open, as predicted). The CORRECT twin is kept and files exactly one finding.
+
+**What the results do to the recommendation.** D' stands. The two misses are about what the exit shows AFTER
+an answer or a restart. Neither touches the four things D' rests on: the detector reads its plants and twins
+right (P1); the exit raises an unseen episode and not a standing one, and adopts on "caught" (P2's held kinds);
+the live line is the one step 1 measured and is true every night (P3); and the adopted RED reaches no inlet
+until CL-1382 is built (P4), which is why CL-1298 stays open under D'.
+
+**Agreement:** code (the detector's plants and the exit's held kinds), store (37 of 37 nights against the
+promotion chain) and research (step 2: an alert's value is its responder) agree on "caught" as the truthful
+answer, and agree that adoption alone does not reach a person. They DISAGREE in one place: my pre-registered
+reading of the exit's post-answer behaviour, which the code contradicts (P2 C and A-false). That disagreement
+is recorded above, not repaired.
+
+RULINGS: none taken here. The answer on the line is Hussain's to rule under addendum 1609 item 15, and is
+presented by amos-assistant.

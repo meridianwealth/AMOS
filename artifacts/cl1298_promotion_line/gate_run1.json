@@ -1,0 +1,1083 @@
+{
+ "D": {
+  "blob": "d0644dfa0e74ebd3c3463a60e4461209615beaa4",
+  "blob_pinned": true,
+  "holds": true,
+  "runs": [
+   {
+    "args": [],
+    "rc": 0,
+    "tail": "  \"never_promoted\": 2\n   }\n  },\n  \"426\": {\n   \"worlds\": 30,\n   \"per_scenario\": {\n    \"fail_test\": 2,\n    \"fail_gate\": 2,\n    \"absent_lane\": 2,\n    \"no_replay\": 2,\n    \"rewind\": 2,\n    \"side_branch\": 2,\n    \"other_bytes\": 2,\n    \"carried_grew\": 2,\n    \"tag_taken\": 2,\n    \"hand_moved\": 2,\n    \"tag_deleted\": 2,\n    \"tag_repointed\": 2,\n    \"never_promoted\": 2,\n    \"legit\": 2,\n    \"legit_carried\": 2\n   },\n   \"misses\": {},\n   \"d0_export_plants_through\": {\n    \"hand_moved\": 2,\n    \"tag_deleted\": 2,\n    \"tag_repointed\": 2,\n    \"never_promoted\": 2\n   }\n  }\n },\n \"verdict\": \"GREEN (6 of 6 invariants)\"\n}\n"
+   },
+   {
+    "args": [
+     "--seed",
+     "1298"
+    ],
+    "rc": 0,
+    "tail": " \"never_promoted\": 2\n   }\n  },\n  \"1298\": {\n   \"worlds\": 30,\n   \"per_scenario\": {\n    \"fail_test\": 2,\n    \"fail_gate\": 2,\n    \"absent_lane\": 2,\n    \"no_replay\": 2,\n    \"rewind\": 2,\n    \"side_branch\": 2,\n    \"other_bytes\": 2,\n    \"carried_grew\": 2,\n    \"tag_taken\": 2,\n    \"hand_moved\": 2,\n    \"tag_deleted\": 2,\n    \"tag_repointed\": 2,\n    \"never_promoted\": 2,\n    \"legit\": 2,\n    \"legit_carried\": 2\n   },\n   \"misses\": {},\n   \"d0_export_plants_through\": {\n    \"hand_moved\": 2,\n    \"tag_deleted\": 2,\n    \"tag_repointed\": 2,\n    \"never_promoted\": 2\n   }\n  }\n },\n \"verdict\": \"GREEN (6 of 6 invariants)\"\n}\n"
+   }
+  ]
+ },
+ "I": {
+  "capability_kept": false,
+  "holds": true,
+  "twin_findings": 1,
+  "twin_kept": true
+ },
+ "L": {
+  "disagree": [],
+  "false": 0,
+  "holds": true,
+  "open_keys": [
+   "HC.release.promotion since 2026-10-30"
+  ],
+  "reading_day": "2026-12-10",
+  "receipts": 38,
+  "would_red_nights": 37
+ },
+ "X": [
+  {
+   "fails": [
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-20",
+      "HC.release.promotion since 2026-02-25"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-25"
+     ],
+     "world": 3
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-02-10",
+       "2026-02-10"
+      ]
+     ],
+     "what": "false",
+     "world": 4
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-23",
+      "HC.release.promotion since 2026-02-26"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-26"
+     ],
+     "world": 8
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-07-25",
+       "2026-07-25"
+      ]
+     ],
+     "what": "false",
+     "world": 9
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-03-20",
+      "HC.release.promotion since 2026-03-29"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-03-29"
+     ],
+     "world": 13
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-01-27",
+       "2026-01-27"
+      ]
+     ],
+     "what": "false",
+     "world": 14
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-06-27",
+      "HC.release.promotion since 2026-07-01"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-07-01"
+     ],
+     "world": 18
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-01-20",
+       "2026-01-20"
+      ]
+     ],
+     "what": "false",
+     "world": 19
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-01-09",
+      "HC.release.promotion since 2026-01-13"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-01-13"
+     ],
+     "world": 23
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-07",
+       "2026-03-07"
+      ]
+     ],
+     "what": "false",
+     "world": 24
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-04-12",
+      "HC.release.promotion since 2026-04-18"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-04-18"
+     ],
+     "world": 28
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-02-27",
+       "2026-02-27"
+      ]
+     ],
+     "what": "false",
+     "world": 29
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-03-02",
+      "HC.release.promotion since 2026-03-05"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-03-05"
+     ],
+     "world": 33
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-07-22",
+       "2026-07-22"
+      ]
+     ],
+     "what": "false",
+     "world": 34
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-09",
+      "HC.release.promotion since 2026-02-13"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-13"
+     ],
+     "world": 38
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-04-14",
+       "2026-04-14"
+      ]
+     ],
+     "what": "false",
+     "world": 39
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-05-07",
+      "HC.release.promotion since 2026-05-10"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-05-10"
+     ],
+     "world": 43
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-01-29",
+       "2026-01-29"
+      ]
+     ],
+     "what": "false",
+     "world": 44
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-16",
+      "HC.release.promotion since 2026-02-20"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-20"
+     ],
+     "world": 48
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-05-06",
+       "2026-05-06"
+      ]
+     ],
+     "what": "false",
+     "world": 49
+    }
+   ],
+   "holds": false,
+   "kinds": {
+    "A": 10,
+    "C": 10,
+    "H": 10,
+    "S": 10,
+    "U": 10
+   },
+   "seed": 11,
+   "worlds": 50
+  },
+  {
+   "fails": [
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-24",
+      "HC.release.promotion since 2026-02-27"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-27"
+     ],
+     "world": 3
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-03",
+       "2026-03-03"
+      ]
+     ],
+     "what": "false",
+     "world": 4
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-04-10",
+      "HC.release.promotion since 2026-04-14"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-04-14"
+     ],
+     "world": 8
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-07-14",
+       "2026-07-14"
+      ]
+     ],
+     "what": "false",
+     "world": 9
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-04-28",
+      "HC.release.promotion since 2026-05-07"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-05-07"
+     ],
+     "world": 13
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-02-21",
+       "2026-02-21"
+      ]
+     ],
+     "what": "false",
+     "world": 14
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-06-05",
+      "HC.release.promotion since 2026-06-10"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-06-10"
+     ],
+     "world": 18
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-20",
+       "2026-03-20"
+      ]
+     ],
+     "what": "false",
+     "world": 19
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-09",
+      "HC.release.promotion since 2026-02-13"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-13"
+     ],
+     "world": 23
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-04-28",
+       "2026-04-28"
+      ]
+     ],
+     "what": "false",
+     "world": 24
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-07-14",
+      "HC.release.promotion since 2026-07-17"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-07-17"
+     ],
+     "world": 28
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-04-12",
+       "2026-04-12"
+      ]
+     ],
+     "what": "false",
+     "world": 29
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-06-21",
+      "HC.release.promotion since 2026-06-28"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-06-28"
+     ],
+     "world": 33
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-05-27",
+       "2026-05-27"
+      ]
+     ],
+     "what": "false",
+     "world": 34
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-06-18",
+      "HC.release.promotion since 2026-06-23"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-06-23"
+     ],
+     "world": 38
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-04-25",
+       "2026-04-25"
+      ]
+     ],
+     "what": "false",
+     "world": 39
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-06-22",
+      "HC.release.promotion since 2026-06-29"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-06-29"
+     ],
+     "world": 43
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-06-28",
+       "2026-06-28"
+      ]
+     ],
+     "what": "false",
+     "world": 44
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-06-26",
+      "HC.release.promotion since 2026-07-04"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-07-04"
+     ],
+     "world": 48
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-05-01",
+       "2026-05-01"
+      ]
+     ],
+     "what": "false",
+     "world": 49
+    }
+   ],
+   "holds": false,
+   "kinds": {
+    "A": 10,
+    "C": 10,
+    "H": 10,
+    "S": 10,
+    "U": 10
+   },
+   "seed": 23,
+   "worlds": 50
+  },
+  {
+   "fails": [
+    {
+     "got": [
+      "HC.release.promotion since 2026-04-20",
+      "HC.release.promotion since 2026-04-23"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-04-23"
+     ],
+     "world": 3
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-16",
+       "2026-03-16"
+      ]
+     ],
+     "what": "false",
+     "world": 4
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-05-30",
+      "HC.release.promotion since 2026-06-07"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-06-07"
+     ],
+     "world": 8
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-04-07",
+       "2026-04-07"
+      ]
+     ],
+     "what": "false",
+     "world": 9
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-05-15",
+      "HC.release.promotion since 2026-05-23"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-05-23"
+     ],
+     "world": 13
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-04",
+       "2026-03-04"
+      ]
+     ],
+     "what": "false",
+     "world": 14
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-05-28",
+      "HC.release.promotion since 2026-06-02"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-06-02"
+     ],
+     "world": 18
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-05-31",
+       "2026-05-31"
+      ]
+     ],
+     "what": "false",
+     "world": 19
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-15",
+      "HC.release.promotion since 2026-02-20"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-20"
+     ],
+     "world": 23
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-05-17",
+       "2026-05-17"
+      ]
+     ],
+     "what": "false",
+     "world": 24
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-03-01",
+      "HC.release.promotion since 2026-03-10"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-03-10"
+     ],
+     "world": 28
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-06-30",
+       "2026-06-30"
+      ]
+     ],
+     "what": "false",
+     "world": 29
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-06-20",
+      "HC.release.promotion since 2026-06-23"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-06-23"
+     ],
+     "world": 33
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-04-08",
+       "2026-04-08"
+      ]
+     ],
+     "what": "false",
+     "world": 34
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-19",
+      "HC.release.promotion since 2026-02-24"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-24"
+     ],
+     "world": 38
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-06-16",
+       "2026-06-16"
+      ]
+     ],
+     "what": "false",
+     "world": 39
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-07-12",
+      "HC.release.promotion since 2026-07-19"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-07-19"
+     ],
+     "world": 43
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-07-21",
+       "2026-07-21"
+      ]
+     ],
+     "what": "false",
+     "world": 44
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-07-21",
+      "HC.release.promotion since 2026-07-25"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-07-25"
+     ],
+     "world": 48
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-01-20",
+       "2026-01-20"
+      ]
+     ],
+     "what": "false",
+     "world": 49
+    }
+   ],
+   "holds": false,
+   "kinds": {
+    "A": 10,
+    "C": 10,
+    "H": 10,
+    "S": 10,
+    "U": 10
+   },
+   "seed": 47,
+   "worlds": 50
+  },
+  {
+   "fails": [
+    {
+     "got": [
+      "HC.release.promotion since 2026-03-31",
+      "HC.release.promotion since 2026-04-06"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-04-06"
+     ],
+     "world": 3
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-06-01",
+       "2026-06-01"
+      ]
+     ],
+     "what": "false",
+     "world": 4
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-01-27",
+      "HC.release.promotion since 2026-02-02"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-02"
+     ],
+     "world": 8
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-06-28",
+       "2026-06-28"
+      ]
+     ],
+     "what": "false",
+     "world": 9
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-25",
+      "HC.release.promotion since 2026-03-04"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-03-04"
+     ],
+     "world": 13
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-01-15",
+       "2026-01-15"
+      ]
+     ],
+     "what": "false",
+     "world": 14
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-05-02",
+      "HC.release.promotion since 2026-05-08"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-05-08"
+     ],
+     "world": 18
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-14",
+       "2026-03-14"
+      ]
+     ],
+     "what": "false",
+     "world": 19
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-04-10",
+      "HC.release.promotion since 2026-04-17"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-04-17"
+     ],
+     "world": 23
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-09",
+       "2026-03-09"
+      ]
+     ],
+     "what": "false",
+     "world": 24
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-07-24",
+      "HC.release.promotion since 2026-08-01"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-08-01"
+     ],
+     "world": 28
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-15",
+       "2026-03-15"
+      ]
+     ],
+     "what": "false",
+     "world": 29
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-05-19",
+      "HC.release.promotion since 2026-05-25"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-05-25"
+     ],
+     "world": 33
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-06-04",
+       "2026-06-04"
+      ]
+     ],
+     "what": "false",
+     "world": 34
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-04-15",
+      "HC.release.promotion since 2026-04-20"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-04-20"
+     ],
+     "world": 38
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-07-11",
+       "2026-07-11"
+      ]
+     ],
+     "what": "false",
+     "world": 39
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-02-22",
+      "HC.release.promotion since 2026-02-26"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-02-26"
+     ],
+     "world": 43
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-07-25",
+       "2026-07-25"
+      ]
+     ],
+     "what": "false",
+     "world": 44
+    },
+    {
+     "got": [
+      "HC.release.promotion since 2026-03-11",
+      "HC.release.promotion since 2026-03-20"
+     ],
+     "kind": "C",
+     "want": [
+      "HC.release.promotion since 2026-03-20"
+     ],
+     "world": 48
+    },
+    {
+     "adopted": false,
+     "false": 1,
+     "kind": "A",
+     "open": [
+      [
+       "HC.release.promotion since 2026-03-17",
+       "2026-03-17"
+      ]
+     ],
+     "what": "false",
+     "world": 49
+    }
+   ],
+   "holds": false,
+   "kinds": {
+    "A": 10,
+    "C": 10,
+    "H": 10,
+    "S": 10,
+    "U": 10
+   },
+   "seed": 1298,
+   "worlds": 50
+  }
+ ],
+ "feasibility": {
+  "deciding": {
+   "D_runs": 2,
+   "I_probes": 2,
+   "L_live_receipts": 38,
+   "X_worlds": 200
+  },
+  "infeasible": [],
+  "minimum": {
+   "D_runs": 1,
+   "I_probes": 1,
+   "L_live_receipts": 1,
+   "X_worlds": 1
+  },
+  "read_before_scoring": true,
+  "verdict": "FEASIBLE"
+ },
+ "gate": "scripts/mc_cl1298_promotion_line.py",
+ "green": false,
+ "prereg": "0d463ca7",
+ "verdict": {
+  "P1_D": true,
+  "P2_X": false,
+  "P3_L": true,
+  "P4_I": true
+ }
+}
