@@ -4,7 +4,7 @@ F176-MULTI-INSTRUMENT-LANE / CL-1184, session A3, worktree wt-A3, 2026-12-10. Ha
 (batch B-2026-12-10, Hussain "yes", 2026-12-10). Ruling ask R-CL1184-1, four steps, then a PROVISIONAL build
 with its break-test (addendum 718; the claim route 0766b79b).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -219,3 +219,81 @@ normal; fat tails widen the error further.
 **Grade E, worth pre-registering:** whether a forward record that continues the selecting series is independent
 enough of the selection window for B-forward's validity. Not measured here; not needed for the recommendation
 unless B-forward is chosen.
+
+## 9. Step 3 — refine, and the recommendation
+
+**What steps 1 and 2 leave standing.** A late BHY is as valid as an on-time one given the judgement's own p's
+(section 8, at A's break), so the retroactive question is only which p's. The p's the judgement made were never
+recorded; a replay cannot reproduce them (A'1) and the failures' p's are not on any store (A'2). The forward record
+is the only untouched cohort, and it has about 12% power at Sharpe 1 even on 60 daily observations (B2, derived),
+while ours counts 0 to 11 fills; a forward discovery would not replicate the pass anyway (Heller, Bogomolov and
+Benjamini). An exemption (C) keeps on the T2 route passes the ruled control's own measurement says are mostly false.
+
+**CL-1346 settles A'3 for now.** A2's gate for R-CL1346-1 ran AMBER, *"E3 adopted on both seeds"*
+(`research/R-CL1346-1-door-p-tail.md` section 5): door_p is kept, with its measured over-rejection recorded beside
+q. Over-rejection makes a heavy-tailed door_p too SMALL, so it can only flatter a replayed pass, never sink one.
+The recommendation below rests on no door_p value at all, so neither E3 nor a later change to the door can move it.
+
+**Refinements tried.**
+- **A-hold (refines A):** close retroactively on the record as it stands, a pass with no recorded door_p entering
+  at p = 1 (the code's rule, `batch_control.py` docstring, extended from failures to passes by this ruling), and
+  give the verdict a CARRIER: the T2 path holds at T1 any strategy whose admitting pass carries no batch-control
+  PROMOTED block. The paper book keeps trading it (no money moves at T1; its forward record keeps accruing for the
+  retirement check and for a future forward discovery). Breaks carried: A1 (zero power) is accepted, not cured:
+  the burden of evidence is on the pass, and a cell the creation loop passes again under the control is a NEW
+  pass, admitted the ordinary way; A2 is cured by the carrier; A3 is the ruling itself, stated.
+- **A'-record (refines A'):** the replayed door_p (A7) and its closer reading are written BESIDE the verdict as
+  hypothesis-grade context, never as the deciding p. It cannot decide (A'1, A'2) but it answers "would any of
+  them have survived?" for a reader: 0 of 12 non-void.
+- **Void (A taken to the forward book):** every refused strategy leaves the paper book by a
+  `config/void_evidence.yaml` entry. Broken on our stores: it throws away the only untouched data (the forward
+  record, step 1) for no saving, since T1 moves no money. Not recommended; and an entry there is Hussain's act.
+- **B-forward as a release, not as a gate:** not taken. Releasing a held strategy on a forward-returns test
+  re-opens T-R11 (B3) and has no power for years (B2).
+
+**Scope.** The carrier keys on the pass row, not on the fourteen by name: all 57 rows in `bg_passes.jsonl` are
+pre-control (step 1), 14 of them in the paper registry; a pass written after the control always carries a
+PROMOTED block (`close_week`), so a controlled pass is never held. A paper strategy with no creation pass row at
+all (the hand-admitted BH-ISUS-001, A7 item (c)) is not a creation pass and is not held by this rule.
+
+**Recommendation: A-hold with A'-record.** Answer to the ruling: the pre-control passes are **closed retroactively
+under the weekly BHY**; a row that never recorded `door_p` **enters at p = 1**, so all are REFUSED as creation
+evidence; the replayed reading is kept beside it as context (0 of 12 non-void would survive). The refusal is
+CARRIED to T2 as a hold at T1; they stay in the paper book. Built PROVISIONAL; overturn = revert. The void (leaving
+the paper book) stays his act and is not recommended.
+
+**Reason, from steps 1 and 2:** it is the only option whose verdict does not rest on a number no store holds (the
+judgement's p's, the failures' p's) or on a test with no power (the forward record), and it is the only one that
+reaches the consumer that acts (route step 4). Every reading of the record agrees with its verdict for the 12
+non-void passes.
+
+**What the mechanism does that the check does not require.** The row asks whether fourteen passes are closed. The
+build gives every paper strategy a recorded batch-control state (controlled, or pre-control with the reason), reads
+it where promotion is decided, and so covers any pass that ever reaches the book without the control, by any route,
+not only these fourteen.
+
+### Reconciliation (code · vault · research)
+
+- **Code** (what runs): `close_due` never sees a pass written before the control; T2 never re-reads a pass.
+- **Vault / ledger** (what was ruled): f5c169cc rules the weekly BHY for creation passes and is silent on passes
+  before it; 389323d5 (QUARANTINE) rules that a judgement the control could not judge on time *"is never
+  evidence"*, the nearest settled precedent, and A-hold follows its first half. Its second half (re-judge the cell
+  afresh) is not followed here, for B1's reason: for a late row the holdout was not the selecting read.
+- **Research**: a late BHY is valid on the judgement's own p's; a forward test is a forward discovery, not a
+  replication. **Disagreement and why:** the vault's precedent says re-judge; the research and our stores say a
+  re-judge today reads a reused holdout. The cause is an assumption of 389323d5 (a late row's holdout is unread)
+  that does not hold for these rows, not a stale document.
+
+### Break-test before adopting (the seven items)
+
+- **Reused holdout:** none read; the hold uses no returns. (It is the reason B-rejudge was not taken.)
+- **Hindsight labels:** none; the verdict reads only fields written at judgement time.
+- **Small N per cell:** 14 passes in 6 weeks; the verdict is not a statistic over them.
+- **Uncounted trials:** the options are named and counted here (A, A', B-rejudge, B-forward, C, void, A-hold,
+  A'-record).
+- **Cost differences:** none; nothing is priced.
+- **A settled ruling it re-opens:** f5c169cc is extended backwards, which is the ruling asked for; T-R11 is not
+  touched (the hold reads no returns); 389323d5 is followed in its first half and departed from in its second,
+  stated above.
+- **An existing module it duplicates:** none; it reuses `batch_control` and the T2 hold path
+  (`t2_live_run.py`, HOLDING_AT_T1); `config/void_evidence.yaml` is left as his.
