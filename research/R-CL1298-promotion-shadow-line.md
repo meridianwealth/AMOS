@@ -335,3 +335,45 @@ to `artifacts/cl1298_promotion_line/rep_run1.json`.
 **Material:** any other outcome means section 5 does not reproduce. The recommendation is then re-made from
 the replication, not from section 5. The live arm L may legitimately differ if a nightly receipt lands
 between the runs; such a difference is recorded, not excused.
+
+## 7. Step 4b: results of the replication
+
+**Four-step: step 4 of 4 (results, against the pre-registration 8e635b55)**
+
+Gate `scripts/mc_cl1298_promotion_line_rep.py`, committed alone at 1d7362d2, run once with `--record` on
+2026-12-10, read-only against the live root. The record is `artifacts/cl1298_promotion_line/rep_run1.json`.
+Both pins held at the run (186bfd52, d0644dfa). The o4e block was read before scoring: FEASIBLE, with entries
+X_worlds 200, L_live_receipts 38, D_runs 2 and I_probes 2, each `count_from` decision_times.
+
+**Verdict: DOES NOT REPRODUCE, on P1 alone.**
+- **P2: reproduced exactly.** On each of seeds 11, 23, 47 and 1298: 10 kind-C key misses, 10 kind-A "false"
+  misses, no other miss. (The "false" miss is now logged by amos-assistant as CL-1389, F246.)
+- **P3: reproduced.** 38 receipts, the one key `HC.release.promotion since 2026-10-30`, 0 disagreements.
+- **P4: reproduced.** The CAPABILITY probe was not kept; the CORRECT twin was kept with one finding (CL-1382).
+- **P1: NOT reproduced.** The pinned `scripts/mc_git_promotion.py` read "GREEN (6 of 6 invariants)", rc 0, on
+  its fixed seeds. With `--seed 1298` it exited **rc 1 with nothing on stdout**: it ended before printing its
+  verdict, so no invariant was scored as missed. The wrapper recorded stdout only. That is a limit of this
+  gate: the run's stderr is lost, and the cause cannot be read from the record.
+
+**What the P1 miss is, and is not.** It is not a plant misread. A misread prints the gate's JSON with its
+misses and then exits 1, while this run printed nothing. It is consistent with **CL-1096** (logged 2026-12-05,
+OPEN). That row names `scripts/mc_git_promotion.py` among five git-heavy gates that *"fail on their own scratch
+repository's git under promotion load: exit 128 on `git add`/`git commit` ... so a harness failure reads RED"*.
+This run was made in the evening, beside other sessions' closes and gates. Consistent is not proven: with no
+stderr the attribution is **UNATTRIBUTED, CL-1096 named as the likely carrier**. A diagnostic rerun of the same
+command with stderr captured, outside any gate (scratchpad, not a record), read GREEN 6 of 6, rc 0. Counting
+section 5's run, the fresh seed has read GREEN 2 times in 3, and the third run produced no verdict.
+
+**The recommendation, re-made from the replication as the pre-registration requires: D' unchanged.**
+- The detector's reading of its plants and twins is GREEN on every run that produced a verdict, fixed seeds
+  and fresh: 3 fixed and 2 fresh, 0 misses.
+- The exit's ratchet (P2's held kinds), the live line (P3) and the inlet break (P4) reproduce exactly.
+
+The stated limit carried with D': the detector's own gate has an intermittent harness failure (CL-1096), so
+"the detector ratchet holds" rests on the runs that completed.
+
+**Agreement:** section 5 and this replication agree on P2, P3 and P4 byte for byte in their tallies. They
+DISAGREE on P1, as a run that produced no verdict, not one that produced a different verdict.
+
+RULINGS: none taken here. The line's answer is Hussain's to rule under addendum 1609 item 15; amos-assistant
+presents it.
