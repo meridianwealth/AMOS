@@ -1,0 +1,447 @@
+{
+ "version": 1,
+ "note": "research/R-CL1346-1-door-p-tail.md",
+ "claims": [
+  {
+   "key": "1750e2f7001f24c3",
+   "claim": "By the pre-registration, E3 is adopted: door_p is kept, and each week's batch block records the measured over-rejection at that week's own rank-1 bar.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "Run output says ADOPT E3 on both seeds",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "19a2a41969a28a3f",
+   "claim": "The p's method is the judge's ruling 1, which this note answers.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "Judge ruling 1 link only in note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "1c6fb71b2aa0f12c",
+   "claim": "Plant and twin hold. On t(2.5), door_p reads 6.24 and 5.86 at 1e-4, so the plant is RED as it should be.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "A reads 6.24 and 5.86 at 1e-4; plant and twin True",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2569da89d091cda3",
+   "claim": "Selection rule, fixed now. E2 is adopted if it is valid.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "Code adopts E2, else E1, else E3",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "341a9efb574b3b60",
+   "claim": "It is built PROVISIONAL.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "PROVISIONAL status only in note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "46d12874773eab16",
+   "claim": "E1's daily validity agrees with step 1's D at 1.83 once the cap removes the kurtosis-600 cells.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "Step 1's D 1.83 figure appears only in research note",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c"
+  },
+  {
+   "key": "50a65b5ca428336e",
+   "claim": "E1, batch means capped. D with k = 8, plus p = 1 when the door series' raw kurtosis exceeds 100: a series whose mean one bar carries is not evidence.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "K_BM=8, K_CAP=100 sets p=1 above raw kurtosis",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "5a7274a06dd5f811",
+   "claim": "The gate is scripts/mc_r_cl1346_1_door_tail.py (200345c1), committed alone after the pre-registration (eebb71a0).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "git denied; docstring names eebb71a0 only",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "61294a1dc99062f3",
+   "claim": "Among valid candidates power decides the order above, and E2 comes first because it keeps 64 observations where E1 keeps 8.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "Adoption order E2 before E1; 64 versus 8 blocks",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "653ef57a1b86ea4a",
+   "claim": "E2 fails, and fails worse than door_p on daily cells. It also misses its own controls: on IID normal it reads 1.55 and 1.73 at 2e-5 (64 observations is too few for PSR's normal tail), and on t(2.5) it reads 6.26 and 5.87 at 1e-4.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "E2 1.55/1.73 normal at 2e-5; 6.26/5.87 on t2.5; daily 11.19 vs 8.79",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6888064c9b0c39c2",
+   "claim": "This is chosen a priori from the cumulant additivity of independent sums, a textbook identity, not a cited source. ~~So the moment that breaks door_p is tamed,~~ (Dated correction, 2026-12-10, session A2, after the verify record read it WRO",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "E2 reads 32.8/33.3 at 2e-5 daily; proposal refuted",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6c0a8cbed05d17ed",
+   "claim": "E2, the aggregated door, recommended if valid. door_p is computed as today, by the same PSR function, but over non-overlapping sums of g consecutive bars, with g = floor(n / 64), so about 64 aggregated observations.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "AGG=64, g=n//AGG, PSR on aggregated sums",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "6cb5635b1df66970",
+   "claim": "at 2e-5, store null (seed 1346 / 20261210): E1 batch means k 8, capped at kurtosis 100; daily: 1.18 / 1.06 (cb97.5 1.45 / 1.30); intraday: 1.55 / 1.69 (cb97.5 1.93 / 2.15); valid: no: intraday exceeds 1.5",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "E1 figures and intraday invalidity match run",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7ba54ab255674306",
+   "claim": "On IID normal, every candidate reads 0.95 to 1.08 at 1e-3.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "Normal control 1e-3 ratios span 0.95 to 1.08",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7d889d84b38aadc7",
+   "claim": "But its daily power at 2e-5 is 0.044, against door_p's 0.443: it would end discovery on daily cells, where step 1 shows every discovery is made.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "Power 0.044 vs 0.443; 'every discovery' part not shown in run",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7e8e32aa15a3b909",
+   "claim": "A settled ruling it re-opens: f5c169cc rules BHY at q 0.05 and never names the p.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "f5c169cc rules BHY q 0.05, no p method named",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "7f61b554da2c25ea",
+   "claim": "On t(2.5) (0.71 and 0.62) and AR(1) (0.90 and 0.88) it is calibrated.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "E1 t2.5 0.71/0.62 and AR(1) 0.90/0.88 at 1e-4",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "8461e09d963fab64",
+   "claim": "Run once, both seeds, with the output kept verbatim in research/cl1346_runs/mc_r_cl1346_1_run.txt: AMBER, E3 adopted on both seeds (rc 2).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "AMBER, ADOPT E3 both seeds, rc 2",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "847e1ca96d465821",
+   "claim": "Power, daily, SR 1.0: A 0.443, E1 0.044, E2 0.409 at 2e-5.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "Power at 2e-5: A 0.443, E1 0.044, E2 0.409",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "85d261f52891ff87",
+   "claim": "at 2e-5, store null (seed 1346 / 20261210): A door_p; daily: 27.73 / 27.65 (cb97.5 68); intraday: 5.51 / 5.61; valid: no",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "A daily 27.73/27.65 cb 68; intraday 5.51/5.61",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "88dc9da789eb896d",
+   "claim": "an AR(1) phi 0.3 null reads E2 at or below 1.5;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "e2_ctrl requires AR1 E2 <=1.5 at 1e-4",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "8a28598f53cdd5fa",
+   "claim": "Under independence, the excess kurtosis of a sum of g bars falls about as 1/g.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "Textbook identity; only the research note asserts it",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "8bebfb098490962a",
+   "claim": "The threshold 1.5 is chosen a priori: at a factor of 1.5, BY's bound becomes at most 0.075 at q 0.05, by the a-priori scaling in section 3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "0.075 BY bound rationale only in note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "9513f5a99da776d2",
+   "claim": "a heavy-tailed null, a planted Student-t(2.5) with n 2,000, makes door_p read RED (ratio > 1.5 at 1e-4) and must read E2 at or below 1.5;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "plant checks A t2.5 >1.5 at 1e-4; E2 must be <=1.5",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "9b0d9fae6f2e2e4a",
+   "claim": "Agreement: step 1, step 2 and the gate agree that door_p's tail error is real and driven by heavy tails, not dependence (the AR(1) control separates them: A 31 times, E1 0.9).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "AR(1) at 1e-4: A 31.11, E1 0.90; t2.5 A 6.24",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a82638cecaea93c9",
+   "claim": "A bar of kurtosis 600 stays the dominant one of the 64 sums.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "Only the research note states kurtosis-600 dominance",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c"
+  },
+  {
+   "key": "ab9160e9b69471e9",
+   "claim": "E2 keeps the same statistic and the same meaning for every reader of door_p (the MinTRL equivalence at 0.05 is restated over aggregated bars). ~~It also removes the dependence effect step 1's AR(1) control showed: block sums absorb short me",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "Same-meaning/MinTRL claim only in note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "ac0790c10fb584bc",
+   "claim": "Recommendation: E2, on the rule above, built PROVISIONAL in batch_control.door_p (an aggregation argument) and at the loop's stamp.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "Recommendation text only in note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "ad5531569bda36dd",
+   "claim": "E1 is valid on daily cells and nearly valid intraday, where it reads 1.55 and 1.69 against the 1.5 bound.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "Daily valid True; intraday 1.55 and 1.69 at 2e-5, valid False",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "af2b1afbe01740d8",
+   "claim": "The real choice it leaves him is between E3 (power kept, a recorded tail error of 5 to 28 times at the bar) and E1 (valid on daily cells, about a tenth of the power).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "A ratios about 6 to 28; E1 power is a tenth of A's",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b4af35d796e86f66",
+   "claim": "at 2e-5, store null (seed 1346 / 20261210): E2 aggregated door; daily: 32.79 / 33.32; intraday: 20.48 / 20.33; valid: no",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "E2 32.79/33.32 daily, 20.48/20.33 intraday",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bc8094ef4ebbe78d",
+   "claim": "D was the closest measured, at 2.75 times at 2e-5, and step 1 puts the worst cells at kurtosis 600 and above.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "2.75 and kurtosis 600 only in research note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "ca5302fa30154d24",
+   "claim": "power at annualised SR 1.0 on the daily store series is reported for each candidate, and E2 must keep at least half of door_p's power at 2e-5 (0.44 measured), or it is not adopted even if valid.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "e2_pow: E2 power >= 0.5*A at 2e-5; A 0.443",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "ce53625e0ec6f68e",
+   "claim": "Section 6 measured E2 on AR(1) at 1.47 to 1.55 at 1e-4 and 1.82 to 2.20 at 2e-5: the dependence effect is reduced, not removed.)",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "AR1 E2 1.47-1.55 at 1e-4, 1.82-2.20 at 2e-5",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d3a5ce4f85a523a8",
+   "claim": "\"Valid\" means that on the step-1 store series (null, CBB L 20), on daily and intraday separately, the rejection ratio's point estimate is at most 1.5 at 1e-4 and at 2e-5, and its cell-resampled upper bound is at most 3.0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1346_1_door_tail.py",
+   "why": "ok requires r<=1.5 and up<=3.0 at 1e-4 and 2e-5",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "e45f7efb71b6fb64",
+   "claim": "Small N per cell: 64 aggregated observations is the stated design minimum, and a series with n < 128 (g < 2) keeps today's door_p (the 315-bar minimum gives g = 4).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "g<2 fallback in code; 315-bar minimum only in note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "e540fe682eb02861",
+   "claim": "Section 4's a-priori 1/g argument assumed many comparable bars and is refuted on these series.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "Only the research note says section 4's argument is refuted",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c"
+  },
+  {
+   "key": "ef6b56150f2eaa9b",
+   "claim": "E3, the honest fallback. Keep door_p, and record in each week's batch block the measured over-rejection at that week's rank-1 bar, so that the effective FDR is read beside q.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "E3 description only in note",
+   "run": "66b84a6e-9c5c-4655-82ce-19d901df2dbd"
+  },
+  {
+   "key": "efaf33159815a8ef",
+   "claim": "It is built PROVISIONAL.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1346-1-door-p-tail.md",
+   "why": "PROVISIONAL status stated only in research note",
+   "run": "24b5b790-2ff6-45db-aad3-4fcb13ba952c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "4284b3d2-328b-4ea7-9360-6bb505e54f6f",
+   "cost_usd": 0.4092245,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "f7b58fa6-9373-4658-b4a6-e1aea9a68b82",
+   "cost_usd": 0.2794991,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "e674dff9-3873-4291-afd8-79ce254881ac",
+   "cost_usd": 0.33647780000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "ff9ef217-be95-405f-b208-720bf28265e5",
+   "cost_usd": 0.27076300000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "004be188-37ee-4f0b-9e8e-40efba120b6e",
+   "cost_usd": 0.32962479999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "a124e70d-8de7-48df-aeb7-6d3b24986cfb",
+   "cost_usd": 0.2986717,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "66b84a6e-9c5c-4655-82ce-19d901df2dbd",
+   "cost_usd": 0.332162,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "24b5b790-2ff6-45db-aad3-4fcb13ba952c",
+   "cost_usd": 0.26915680000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

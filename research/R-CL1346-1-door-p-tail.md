@@ -150,8 +150,10 @@ refinements:
 - **E2, the aggregated door, recommended if valid.** door_p is computed as today, by the same PSR function, but over
   non-overlapping sums of g consecutive bars, with g = floor(n / 64), so about 64 aggregated observations. Under
   independence, the excess kurtosis of a sum of g bars falls about as 1/g. This is chosen a priori from the
-  cumulant additivity of independent sums, a textbook identity, not a cited source. So the moment that breaks
-  door_p is tamed, while the statistic, its threshold and the BHY input keep their meaning (a one-sided p for
+  cumulant additivity of independent sums, a textbook identity, not a cited source. ~~So the moment that breaks
+  door_p is tamed,~~ *(Dated correction, 2026-12-10, session A2, after the verify record read it WRONG: this was a
+  proposal; section 6 refutes it, E2 reading 33 times at 2e-5 daily.)* The hope was that the moment would be tamed
+  while the statistic, its threshold and the BHY input keep their meaning (a one-sided p for
   Sharpe > 0). It costs nothing to compute and is deterministic.
 - **E1, batch means capped.** D with k = 8, plus p = 1 when the door series' raw kurtosis exceeds 100: a series
   whose mean one bar carries is not evidence. D was the closest measured, at 2.75 times at 2e-5, and step 1 puts
@@ -168,8 +170,10 @@ decides the order above, and E2 comes first because it keeps 64 observations whe
 
 **What E2 does that the check does not require.** The row asks only that door_p stop over-rejecting. E2 keeps the
 same statistic and the same meaning for every reader of `door_p` (the MinTRL equivalence at 0.05 is restated over
-aggregated bars). It also removes the dependence effect step 1's AR(1) control showed: block sums absorb short
-memory.
+aggregated bars). ~~It also removes the dependence effect step 1's AR(1) control showed: block sums absorb short
+memory.~~ *(Dated correction, 2026-12-10, session A2, after the verify record read it WRONG: this was a proposal.
+Section 6 measured E2 on AR(1) at 1.47 to 1.55 at 1e-4 and 1.82 to 2.20 at 2e-5: the dependence effect is
+reduced, not removed.)*
 
 **Break-test, to pre-register:**
 - a heavy-tailed null, a planted Student-t(2.5) with n 2,000, makes door_p read RED (ratio > 1.5 at 1e-4) and must

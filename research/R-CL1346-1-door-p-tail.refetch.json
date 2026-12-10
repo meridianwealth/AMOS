@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "note": "research/R-CL1346-1-door-p-tail.md",
+ "rows": [
+  {
+   "key": "73031148d1cd17d4",
+   "url": "https://academic.oup.com/bioinformatics/article/25/12/i161/188104",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Floor and GPD seen only via tool summary",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  },
+  {
+   "key": "774bab350fae6184",
+   "url": "https://arxiv.org/html/2507.21465v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "PRDS/BHY content only via summary; later text unread",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  },
+  {
+   "key": "a3f34187b1119684",
+   "url": "https://arxiv.org/html/2602.22975v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary suggests refines GPD, not against; not verbatim",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  },
+  {
+   "key": "ae27e18ec5244046",
+   "url": "https://ar5iv.labs.arxiv.org/html/1603.05766",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Exact p and anti-conservatism via summary only",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  },
+  {
+   "key": "b35985c6c1f20156",
+   "url": "https://ar5iv.labs.arxiv.org/html/1906.00573",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract summarized; 'argues other way' unverifiable verbatim",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  },
+  {
+   "key": "c3d2fc6a155761af",
+   "url": "https://ar5iv.labs.arxiv.org/html/1405.1218",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tail-accuracy claim via summary; no verbatim text",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  },
+  {
+   "key": "e318de4a7ee2c882",
+   "url": "https://arxiv.org/html/2209.13686v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "BY arbitrary-dependence claim via summary only",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  },
+  {
+   "key": "f6f68e4f98a3f90f",
+   "url": "https://arxiv.org/html/2302.08829v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract paraphrased by tool, not verbatim",
+   "run": "68312712-76e6-4059-8846-5131b7763408"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7232a7f4-9b01-45dd-9886-f2da167ffbb7",
+   "cost_usd": 0.1650298,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "4293d4b1-468a-465a-b8ac-e81ce7a645ca",
+   "cost_usd": 0.1136905,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "68312712-76e6-4059-8846-5131b7763408",
+   "cost_usd": 0.1084957,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
