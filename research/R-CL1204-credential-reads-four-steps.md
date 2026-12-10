@@ -183,3 +183,61 @@ table figures came back paraphrased, not quoted, so none is used as a figure her
 **What no source covers.** None measures a command-text gate on a shell-capable coding agent, and none gives a
 rate of mistaken credential reads such a gate stops. That rate is this estate's own measurement (step 1), and
 the sources agree on the other half: against a determined injection, a command-text gate is not a boundary.
+
+## 4. Step 3: refine, and the recommendation
+
+**One more measurement, made for this step (2026-12-10, this session's Bash, NAMES only):** the session shell's
+own environment carries `ALPHAVANTAGE_API_KEY`, `ALPHA_VANTAGE_API_KEY` and `CLAUDE_CODE_MESSAGING_TOKEN` (70
+variables in all). So a bare `env`, `printenv`, `set` or `gci env:` prints live secrets without touching `.env`:
+the whole-environment dump is a credential read in its own right, and the rule must carry it.
+
+**Refinements, each from a break in steps 1 and 2.**
+1. *From C's false positives (4 of 11).* Python is judged only where it RUNS (a heredoc or `-c` handed to `py` or
+   `python`, not a body written to a file by `cat >`), and only where the store's literal sits inside the reader's
+   own call (`open(".env"`, `dotenv_values(".env")`, `git show REV:.env` in a subprocess list), not anywhere in the
+   script. On the replay that removes the patch script and the exclusion list. The segmenter's quoted-pattern cut
+   (`set`) is fixed by reading a bare `set` only as a whole segment of its own.
+2. *From C's walk-round (S1, S5, S8).* The rule is recorded, in its own docstring and in the refusal, as a guard
+   against the MISTAKEN and the NAIVE read, never as a boundary. The boundary is the parked OS isolation (section
+   1's ruling), and the note says so to Hussain rather than letting the rule read as closing S11.
+3. *From C's cost (7 legitimate reads).* The refusal names the route that prints no value:
+   `adaptive_apex/secret_env.py` `present()` (names and lengths) and `get()` (a value to code). That route
+   already exists; nothing new is built for it (an existing module it would otherwise duplicate).
+4. *From D's correction (S1).* A Read deny would also cover `cat`/`sed` naming the file, but it is a settings
+   write and still misses PowerShell and Python. So the rule judges the Read and Grep tools as well, in code; it
+   reaches them only when the settings' matcher names them, which is Hussain's write (as the Write and Edit
+   matchers were, addendum 980 precedent).
+5. *From the finding in step 1.* A PowerShell assignment (`$p = Stop-Process -Name python`) hid every rule. The
+   judge reads past `$name =` for all rules, not only this one: the same hook, the same blind spot (logged through
+   the door as its own row in F121).
+
+**What the mechanism does that the check does not require (R3).** The row's check is "S11 has an enforcement".
+The mechanism (a) records every credential read by any session, with the clause, so an audit read and an injected
+one can be told apart afterwards; (b) covers the environment dump, which the row did not name and which step 3
+measured live; (c) points each refused read at the route that prints no value; (d) closes the assignment blind
+spot for the eight existing rules too.
+
+### Recommendation: **build the `credential_read` rule now; Hussain decides when it refuses**
+
+**R-CL1204-1, the rule's mode (his: which credentials sessions may read).**
+* **(a) REFUSE from his word (recommended).** The act it stops cannot be undone: a value in a transcript has gone
+  to the model provider. The replay says the cost is about one legitimate read a week, with a route for most, and
+  the write-before-read trap set the precedent of refusing from landing for an irreversible act (R-CL620-1).
+* (b) a report-only week first, then refuse if the week's precision holds (the R-LAW-2 precedent).
+* (c) report only.
+Built PROVISIONALLY as REPORT, with no refusal date set, so no session is refused until he answers. The refusal
+switch is one constant, `CREDENTIAL_ENFORCE_FROM`.
+
+**R-CL1204-2, wire Read and Grep into the hook (his: a `.claude/settings.json` write).** Recommended yes. Until
+then the code judges them but never sees them.
+
+**R-CL1204-3, shrink what a read reaches (his: a live `.env` edit and a `.claude/settings.local.json` write).**
+Recommended: remove `IBKR_USER` and `IBKR_PASS` from the live `.env` (no reader in the release; keep the broker
+login off this machine's agent-readable files), and drop the allow rules `PowerShell(Get-Content *)` and
+`PowerShell(Remove-Item *)` from `settings.local.json`.
+
+**Not asked, and why.** Egress allow-listing and OS isolation stay where the 2026-11-12 ruling put them, parked
+until Stage 1 exits (R2: a settled ruling is not re-asked). The hand-off reminds him that only those close the
+injected-exfiltration case.
+
+**Four-step: step 3 of 4**
