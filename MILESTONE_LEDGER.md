@@ -121873,3 +121873,19 @@ LEFTOVERS:
 - CL-1270 withdrawn on the R10 judge's ruling. `WITHDRAWN CL-1270`
 - The 34 buy_and_hold passes are held on p = 1 with no replay of their p's. `LIMIT — named for Hussain under R-CL1184-1 part 2`
 - test_no_module_hardcodes_coinbase fails on credential_law.py (a peer's file). `LIMIT — not this cluster's, reported to amos-assistant`
+
+## Addendum 1674 — F43 / CL-1266 SHOWN at 5922291a, PROVISIONAL Q-CL1266 (a): the activity message carries the restated-returns line (session A8, worktree wt-A8, 2026-12-11)
+
+**The hand.** F43-TRUSTED-PREFIX-UNENFORCED, judge cluster B3, batch B-2026-12-10. This addendum completes CL-1266 after addendum 1671, which built the reader (3f79c763) and asked Q-CL1266, which consumer shows it.
+
+**The direction.** amos-assistant, 2026-12-10: *"A ruling never parks a build, and (a) touches no ruled wording and no live act, so wire (a) now as PROVISIONAL: the activity message's own section, beside the holder line. Send the break-test to me with the W6; I'll queue it for Hussain's confirm."* (The activity section carries no holder line. "Beside" reads as "in the same section".)
+
+**The build (5922291a).** `alerts/activity.py` gains the source `restated`, "T1 returns restated". It reads `data/tester/consumed_bars.jsonl` (evidence@13aa37b2954a) and each consumed series' daily cache file, counts with `holder_restatement.restated_returns`, and says booked returns are unchanged (re-marking waits on Q1). A missing record reads ABSENT, never a zero. A cache file that cannot be read is UNREAD, never clean. `scripts/mc_f129_activity_feed.py`'s world gains the line's record and the one cache file it compares against, because its I1 ratchet holds out every SOURCES record the day a line lands. **Live, 2026-12-11:** "68 of 1771 consumed returns restated by the vendor since T1 booked them, 0 series unread".
+
+**Proof.** `tests/test_cl1266_restated_flag.py`: 6 passed, including `test_the_activity_section_shows_the_restated_line` (RED on HEAD, where there is no such line; ABSENT on an empty estate). The activity tests `tests/test_f129_activity_feed.py`, `tests/test_cl545_period_word.py` and `tests/test_cl709_funnel_tail_window.py` with the CL-1266 file: 49 passed. `scripts/mc_f129_activity_feed.py`: VERDICT GREEN, I0 to I6, 2 seeds.
+
+RULINGS: Q-CL1266 (a) PROVISIONAL, on amos-assistant's direction, queued for Hussain's confirm. The break-test is the wiring plant above and the F129 gate GREEN. Options (b), the ruled weekly headline, and (c), B4's milestone_score, stay unbuilt.
+
+LEFTOVERS: re-marking a restated booked return waits on judge question Q1 — `RULING — Q1`
+
+FILES. 5922291a: `adaptive_apex/alerts/activity.py` (`CONSUMED_REL`, `_restated`, the `restated` source), `scripts/mc_f129_activity_feed.py` (`world`) and `tests/test_cl1266_restated_flag.py` (the wiring plant). This commit: this addendum.
