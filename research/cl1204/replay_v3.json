@@ -1,0 +1,103 @@
+{
+ "calls": {
+  "Bash": 80834,
+  "Read": 6276,
+  "Grep": 3653,
+  "PowerShell": 1269
+ },
+ "errors": 0,
+ "hits": {
+  "Bash|py_store": 6,
+  "Bash|store_read": 2,
+  "PowerShell|store_read": 1,
+  "Bash|git_store": 1,
+  "Bash|env_dump": 1
+ },
+ "items": {
+  "py_store": [
+   {
+    "id": "toolu_018wjTWXVsWJ6juJvnFN3jwL",
+    "at": "2026-11-20T18:01:56",
+    "project": "-Adaptive-Apex-OneClick-Prod",
+    "tool": "Bash",
+    "segment": "import os, sys, pathlib vals = {} for line in open(\".env\", encoding=\"utf-8\", errors=\"replace\"): line = line.strip() if \"=\" in line and not line.startswith(\"#\"):"
+   },
+   {
+    "id": "toolu_01A7xkWwJpEDZXUGNhZdYXPY",
+    "at": "2026-11-06T14:25:41",
+    "project": "-Adaptive-Apex-OneClick-Prod",
+    "tool": "Bash",
+    "segment": "\"\"\"One read: how old is EODHD's newest FX print on each door, right now, beside the broker's own quote? Never prints the key.\"\"\" import os, sys, json, time, url"
+   },
+   {
+    "id": "toolu_01FSr2UiwZ4nufukeJ76LUd9",
+    "at": "2026-12-09T19:38:10",
+    "project": "-Adaptive-Apex-OneClick-Prod",
+    "tool": "Bash",
+    "segment": "import subprocess,hashlib,re h=subprocess.run(['git','show','8e81ea73:.env'],capture_output=True,text=True).stdout old={k:v.strip() for k,v in re.findall(r'^([A"
+   },
+   {
+    "id": "toolu_01VS3acrS7s74JtPAwLrRWPw",
+    "at": "2026-11-12T17:26:30",
+    "project": "-Adaptive-Apex-OneClick-Prod",
+    "tool": "Bash",
+    "segment": "p=\"scri***.py\" s=open(p,encoding=\"utf-8\").read() def rep(a,b): global s assert s.count(a)==1, a[:60]; s=s.replace(a,b) rep('''for p in sys.argv"
+   },
+   {
+    "id": "toolu_01KtCZ2LnKwSRzagYxScL5yW",
+    "at": "2026-12-10T19:16:09",
+    "project": "-wt-A5",
+    "tool": "Bash",
+    "segment": "\"\"\"CL-1204 step 1: has any credential VALUE reached a session transcript? Reads the live tree's .env through adaptive_apex.secret_env (the estate's one reader; "
+   },
+   {
+    "id": "toolu_01DWrWiDomhjKNu5FUznJBqF",
+    "at": "2026-12-04T14:32:10",
+    "project": "-wt-A8",
+    "tool": "Bash",
+    "segment": "from pathlib import Path from adaptive_apex.runtime import durable_replace as D p=Path(\"scripts/fix_blast.py\") t=p.read_text(encoding=\"utf-8\") reps=[ (''' roots"
+   }
+  ],
+  "store_read": [
+   {
+    "id": "toolu_01CdrLqDCCQWsJf9R8f6xKtu",
+    "at": "2026-12-02T11:25:26",
+    "project": "-Adaptive-Apex-OneClick-Prod",
+    "tool": "PowerShell",
+    "segment": "l = Select-String -Path .env -Pattern \"^TELEGRAM_CHAT_ID=\""
+   },
+   {
+    "id": "toolu_013bk49RjtK16f8st3kt8HAz",
+    "at": "2026-12-09T16:12:30",
+    "project": "-Adaptive-Apex-OneClick-Prod",
+    "tool": "Bash",
+    "segment": "sed -E 's/=.*/=<redacted>/' .env"
+   },
+   {
+    "id": "toolu_018D8Wyinc2YtuG9wkB3bkcd",
+    "at": "2026-12-09T20:02:34",
+    "project": "-wt-A3",
+    "tool": "Bash",
+    "segment": "sed -E 's/=.*$/=/' $L/.env"
+   }
+  ],
+  "git_store": [
+   {
+    "id": "toolu_01Q2a5Wf7L6bWm3MUy6JiVwg",
+    "at": "2026-12-09T19:37:57",
+    "project": "-Adaptive-Apex-OneClick-Prod",
+    "tool": "Bash",
+    "segment": "git show 8e81ea73:.env 2>/dev/null"
+   }
+  ],
+  "env_dump": [
+   {
+    "id": "toolu_01PfxkgWBxXu7HJbAnp2Q8rk",
+    "at": "2026-12-09T20:03:04",
+    "project": "-wt-A3",
+    "tool": "Bash",
+    "segment": "set"
+   }
+  ]
+ }
+}
