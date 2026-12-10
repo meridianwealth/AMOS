@@ -1,0 +1,878 @@
+[
+ {
+  "id": "CL-221",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "\"Sharia gate PROHIBITED_INSTRUMENT_TYPES\" vs R-CL-21 futures eligibility; fix decides which owner governs futures"
+ },
+ {
+  "id": "CL-286",
+  "label": "NOT",
+  "kind": null,
+  "why": "US realtime market-data \"entitlement\" for spread sampling; cost measurement, not orders"
+ },
+ {
+  "id": "CL-401",
+  "label": "NOT",
+  "kind": null,
+  "why": "basket hold \"has no paper route\"; paper tester wiring"
+ },
+ {
+  "id": "CL-695",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"a change to how the book is sized\"; size_book core-plus-overlay form"
+ },
+ {
+  "id": "CL-778",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "operator act \"parking fiat\" and Kraken tier route; moving money on the venue account"
+ },
+ {
+  "id": "CL-789",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "\"No external Sharia authority is appointed\"; every asset's screen stands on interim self-appointment"
+ },
+ {
+  "id": "CL-796",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"kill switch's VENUE, INSTRUMENT and STRATEGY scopes\" consulted by no production component"
+ },
+ {
+  "id": "CL-801",
+  "label": "NOT",
+  "kind": null,
+  "why": "\"Paper still charges a size-blind class fraction\"; paper cost model"
+ },
+ {
+  "id": "CL-809",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"live order path\" has no cash ledger leg, no venue-held stop"
+ },
+ {
+  "id": "CL-810",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "OVERFILLED owner in partial_position and R-F28-1 live path residue; live position handling"
+ },
+ {
+  "id": "CL-876",
+  "label": "NOT",
+  "kind": null,
+  "why": "record_ruling cannot record a later ruling; governance tooling"
+ },
+ {
+  "id": "CL-885",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2's daily live order edge sends without reading the kill switch\""
+ },
+ {
+  "id": "CL-886",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "bar loop \"reads the kill switch from the process's working directory\""
+ },
+ {
+  "id": "CL-887",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"IBKR execution probe places a real order with no kill-switch reading\""
+ },
+ {
+  "id": "CL-889",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "run_live_bot \"takes its kill switch from a config boolean\""
+ },
+ {
+  "id": "CL-934",
+  "label": "NOT",
+  "kind": null,
+  "why": "\"No test fails when R-ECON-1's binding conjunct is removed\"; adds a test, sizing unchanged"
+ },
+ {
+  "id": "CL-979",
+  "label": "NOT",
+  "kind": null,
+  "why": "recorded FX decision price timestamp; \"The signal is unaffected\""
+ },
+ {
+  "id": "CL-992",
+  "label": "NOT",
+  "kind": null,
+  "why": "live fill quote \"kept in memory only\"; recording to execution record, orders unchanged"
+ },
+ {
+  "id": "CL-1017",
+  "label": "NOT",
+  "kind": null,
+  "why": "register item Z02 carrier; \"waiting on data\", governance bookkeeping"
+ },
+ {
+  "id": "CL-1034",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "Kraken dust floor \"every short entry adopts as OPEN\"; live lifecycle exit/DUST handling"
+ },
+ {
+  "id": "CL-1039",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"sizer's net returns\" fixed-fee netting in evidence_sizing; feeds position sizing"
+ },
+ {
+  "id": "CL-1043",
+  "label": "NOT",
+  "kind": null,
+  "why": "provisional-build gate readiness check; governance"
+ },
+ {
+  "id": "CL-1065",
+  "label": "NOT",
+  "kind": null,
+  "why": "held-out period reuse in creation judge; research"
+ },
+ {
+  "id": "CL-1071",
+  "label": "NOT",
+  "kind": null,
+  "why": "ledger evidence-snapshot citation of absent store; governance"
+ },
+ {
+  "id": "CL-1075",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "cash mismatch would \"hold the gate (exits included) and quarantine\"; live account_sync"
+ },
+ {
+  "id": "CL-1076",
+  "label": "NOT",
+  "kind": null,
+  "why": "swing strategies \"show no held-out edge\"; research replay record"
+ },
+ {
+  "id": "CL-1083",
+  "label": "NOT",
+  "kind": null,
+  "why": "kept_kinds classifier refuses by bare word; governance tooling"
+ },
+ {
+  "id": "CL-1085",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"LiveBot still submits no exit and no venue-held stop\"; wiring exit into live bot"
+ },
+ {
+  "id": "CL-1106",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "IBKR gateway supervision and \"permanent route for IBKR authentication\"; account act, effect on orders indirect"
+ },
+ {
+  "id": "CL-1107",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"Every IBKR order-confirmation question is answered confirmed=True\"; live order submission"
+ },
+ {
+  "id": "CL-1108",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "\"whether the IBKR crypto custody route ... is acceptable under Sharia screening\"; also venue routing"
+ },
+ {
+  "id": "CL-1109",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "Kraken nonce generators across \"the live adapter\" signing one API key; live order signing"
+ },
+ {
+  "id": "CL-1112",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"paper (T1) and live read paths have no bad-print guard\"; bar_orders/T2 live decisions"
+ },
+ {
+  "id": "CL-1117",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"Every real-order sender builds its venue adapter with an empty config\""
+ },
+ {
+  "id": "CL-1118",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2 sizes the pilot as GBP / quote price\"; live order quantity"
+ },
+ {
+  "id": "CL-1119",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "Kraken \"MAX_QUANTITY_BTC = 0.001\" defensive cap on live orders"
+ },
+ {
+  "id": "CL-1120",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"IBKR live adapter has no quantity or notional cap\""
+ },
+ {
+  "id": "CL-1121",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"No live reconciliation of a strategy order has ever run\"; settlement of live fills"
+ },
+ {
+  "id": "CL-1122",
+  "label": "NOT",
+  "kind": null,
+  "why": "health S1-6 continuation economics; report reading"
+ },
+ {
+  "id": "CL-1123",
+  "label": "NOT",
+  "kind": null,
+  "why": "health exit measure 4 GROUND_TRUTH_INSTRUMENT; scoring"
+ },
+ {
+  "id": "CL-1135",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"sizing edge and the G6-2 scale gate are measured against zero\"; which benchmark sizing uses"
+ },
+ {
+  "id": "CL-1140",
+  "label": "NOT",
+  "kind": null,
+  "why": "H32.creation.improving GREEN by construction; health check"
+ },
+ {
+  "id": "CL-1141",
+  "label": "NOT",
+  "kind": null,
+  "why": "no health check scores learners' predictions; health"
+ },
+ {
+  "id": "CL-1143",
+  "label": "NOT",
+  "kind": null,
+  "why": "tester near-duplicate check \"admitted to paper\"; paper admission"
+ },
+ {
+  "id": "CL-1144",
+  "label": "NOT",
+  "kind": null,
+  "why": "rho-bar breadth figure \"reported\" from 3 pairs; reporting of effective breadth, no sizing named"
+ },
+ {
+  "id": "CL-1145",
+  "label": "NOT",
+  "kind": null,
+  "why": "held fill written without client order ref; telemetry"
+ },
+ {
+  "id": "CL-1162",
+  "label": "NOT",
+  "kind": null,
+  "why": "fee-change look-ahead only in scenario harness; re-pricing/re-judging, not orders"
+ },
+ {
+  "id": "CL-1164",
+  "label": "NOT",
+  "kind": null,
+  "why": "T2 \"never writes the execution record E2-4 reads\"; scenario evidence recording"
+ },
+ {
+  "id": "CL-1165",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"No order path ever asks for more than the GBP 25 pilot\"; ramp to deployed size"
+ },
+ {
+  "id": "CL-1166",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "T2 sends vendor-cache name to venue adapter; \"48 of the 49 strategies ... would be refused\""
+ },
+ {
+  "id": "CL-1167",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "senders \"ask only the CLASS sign-off\"; per-instrument eligibility owners not asked before real order"
+ },
+ {
+  "id": "CL-1168",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"No aggregate exposure cap is enforced on the order path\""
+ },
+ {
+  "id": "CL-1169",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "\"require_authority, accepts a malformed sign-off record\"; Sharia authority sign-off opens live gate"
+ },
+ {
+  "id": "CL-1170",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "\"g1_ready() reads G1's registry evidence as complete on an EXPIRED record\"; G1 screening"
+ },
+ {
+  "id": "CL-1173",
+  "label": "NOT",
+  "kind": null,
+  "why": "S1-6 prices improvement at wrong-date equity; health report"
+ },
+ {
+  "id": "CL-1180",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"bar loop's live EXIT is sized by the decision, not by the position\""
+ },
+ {
+  "id": "CL-1181",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "strategy's EXIT held by T2_READY gate; \"can never send its exit\""
+ },
+ {
+  "id": "CL-1182",
+  "label": "NOT",
+  "kind": null,
+  "why": "S1-6 paper-to-live rate in health exit measure; report figure"
+ },
+ {
+  "id": "CL-1183",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "budget record claims ES clamp \"nothing in production runs\"; fix may correct text or wire a sizing clamp"
+ },
+ {
+  "id": "CL-1185",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "deployed-size cost dial GBP as USD; feeds \"sizer's fixed-fee netting and R-ECON-1's economic book\""
+ },
+ {
+  "id": "CL-1186",
+  "label": "NOT",
+  "kind": null,
+  "why": "release gate suite comparison; release tooling"
+ },
+ {
+  "id": "CL-1187",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2 --live sends a fresh BUY pilot ... on EVERY run\""
+ },
+ {
+  "id": "CL-1188",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "bar loop \"records the strategy as HOLDING whatever happened\"; next SELL of unbought position"
+ },
+ {
+  "id": "CL-1189",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "bar-loop submit with no venue order id \"booked SENT\"; live order lifecycle"
+ },
+ {
+  "id": "CL-1190",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "bar loop \"declares a lost IBKR order ABSENT within seconds\"; live order resolution"
+ },
+ {
+  "id": "CL-1191",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "bar loop advances last_bar on MISSING firing; missed bar never retried for orders"
+ },
+ {
+  "id": "CL-1192",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2's capacity ceiling\" ADV feeds estimate_budget vs GBP capital; sizing"
+ },
+ {
+  "id": "CL-1194",
+  "label": "NOT",
+  "kind": null,
+  "why": "health check c19 regime accuracy record; health"
+ },
+ {
+  "id": "CL-1195",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "feature builders' NaN handling; callers are live_bot paths but \"No standing loop reaches these builders\""
+ },
+ {
+  "id": "CL-1196",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "venue book base \"feeds the book de-risk multiplier\"; bankroll vs reconciled balance"
+ },
+ {
+  "id": "CL-1197",
+  "label": "NOT",
+  "kind": null,
+  "why": "shortfall_vs_twin TCA decomposition; \"no production caller\", measurement"
+ },
+ {
+  "id": "CL-1199",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "evidence sizer's \"30-observation floor ... count HELD BARS\"; sizing"
+ },
+ {
+  "id": "CL-1202",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2 sizes a live order ... from a quote it never grades\""
+ },
+ {
+  "id": "CL-1205",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "\"section 29's validity for a cached Sharia eligibility answer, 120 days, is enforced nowhere\""
+ },
+ {
+  "id": "CL-1206",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "\"ethical and sanctions status\" per instrument before T2/live; compliance gate but not Sharia screen itself"
+ },
+ {
+  "id": "CL-1207",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"ratified graduated kill switches ... act on no order\""
+ },
+ {
+  "id": "CL-1208",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "weekly probe \"re-sends a market SELL\"; live order sender"
+ },
+ {
+  "id": "CL-1209",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "probe's \"four safety checks (kill switch ...)\" are bare asserts"
+ },
+ {
+  "id": "CL-1219",
+  "label": "NOT",
+  "kind": null,
+  "why": "agent sessions running cost metering; S1-6 report"
+ },
+ {
+  "id": "CL-1220",
+  "label": "NOT",
+  "kind": null,
+  "why": "Stage-1 exit verdict ignores integrity; health scoring"
+ },
+ {
+  "id": "CL-1222",
+  "label": "NOT",
+  "kind": null,
+  "why": "vault working copy vs git record of ARCH-06; governance"
+ },
+ {
+  "id": "CL-1223",
+  "label": "NOT",
+  "kind": null,
+  "why": "close route throughput; governance"
+ },
+ {
+  "id": "CL-1229",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "EconomicsEngine \"admits a NaN forecast\"; pass_trade gate on trades"
+ },
+ {
+  "id": "CL-1231",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"canonical sizing stage accepts a NaN venue minimum\""
+ },
+ {
+  "id": "CL-1233",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "economics gate config keys \"nothing acts on them\"; wiring could change trade gate, removal would not"
+ },
+ {
+  "id": "CL-1234",
+  "label": "NOT",
+  "kind": null,
+  "why": "research implementation_shortfall sign; measurement"
+ },
+ {
+  "id": "CL-1239",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "T-R14 UNDECIDED holds indefinitely; \"would keep live capital in it\", retirement fallback"
+ },
+ {
+  "id": "CL-1243",
+  "label": "NOT",
+  "kind": null,
+  "why": "release does not pin charter checker; release tooling"
+ },
+ {
+  "id": "CL-1244",
+  "label": "NOT",
+  "kind": null,
+  "why": "run room executor authentication; commands are screens/backtests, not orders"
+ },
+ {
+  "id": "CL-1245",
+  "label": "NOT",
+  "kind": null,
+  "why": "EvidenceLedger.expire text ordering; only scenario harness consumes it"
+ },
+ {
+  "id": "CL-1246",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "one Kraken key for order path and read loops; key permissions are account acts, read-loop scope"
+ },
+ {
+  "id": "CL-1249",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "bar loop --live restart \"re-sends the same intent\""
+ },
+ {
+  "id": "CL-1253",
+  "label": "NOT",
+  "kind": null,
+  "why": "section 46.3 effective N reading; scenario gate governance"
+ },
+ {
+  "id": "CL-1254",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "IBKR adapter \"books a place-order answer that carries no order id as a working order\""
+ },
+ {
+  "id": "CL-1255",
+  "label": "KEPT",
+  "kind": "sharia",
+  "why": "\"ONE active Sharia eligibility source, but two are live\""
+ },
+ {
+  "id": "CL-1256",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "bar loop \"never treats a venue's 'no such order' answer as terminal\""
+ },
+ {
+  "id": "CL-1257",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "bar loop journals no RESOLVED rows; record only, but journal read by later order guards"
+ },
+ {
+  "id": "CL-1258",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "ApprovalLedger requires_approval vs \"model refuses all capital\"; only scenario harnesses construct it"
+ },
+ {
+  "id": "CL-1259",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2's per-strategy layer-2 drawdown melt is sized against a literal\""
+ },
+ {
+  "id": "CL-1260",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"bar loop sizes every live order\" without FX or pence conversion"
+ },
+ {
+  "id": "CL-1264",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "after reboot loops \"return at their prior authority, not in RECOVERY at A0\"; incl weekly probe"
+ },
+ {
+  "id": "CL-1271",
+  "label": "NOT",
+  "kind": null,
+  "why": "creation g3/g4 unruled; research admission to paper"
+ },
+ {
+  "id": "CL-1272",
+  "label": "NOT",
+  "kind": null,
+  "why": "T-R14 \"records the wrong cause\"; record text"
+ },
+ {
+  "id": "CL-1278",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T-R4's pilot sizer ... admits a NaN\"; position sizing, uncalled"
+ },
+ {
+  "id": "CL-1283",
+  "label": "NOT",
+  "kind": null,
+  "why": "stats pearson unequal lengths; generic statistics"
+ },
+ {
+  "id": "CL-1288",
+  "label": "NOT",
+  "kind": null,
+  "why": "host clock offset never recorded; measurement store"
+ },
+ {
+  "id": "CL-1291",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T-R9's book gate net_book_check admits a NaN cash\"; order exposure gate"
+ },
+ {
+  "id": "CL-1293",
+  "label": "NOT",
+  "kind": null,
+  "why": "money-path cache test J8 fails on two stems; series reader for g4/held book, research"
+ },
+ {
+  "id": "CL-1294",
+  "label": "NOT",
+  "kind": null,
+  "why": "six testing components unwired; \"wiring a component to run and record needs none\""
+ },
+ {
+  "id": "CL-1299",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "live bar path \"pre-trade check has no erroneous-order control\""
+ },
+ {
+  "id": "CL-1300",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "no venue conformance test of real order path; \"a ruling only if arming the live leg spends real money\""
+ },
+ {
+  "id": "CL-1301",
+  "label": "NOT",
+  "kind": null,
+  "why": "quarterly kill-switch drill scheduling; drill runs in SHADOW, switch behaviour unchanged"
+ },
+ {
+  "id": "CL-1306",
+  "label": "NOT",
+  "kind": null,
+  "why": "no Bayesian evaluation; research statistics"
+ },
+ {
+  "id": "CL-1311",
+  "label": "NOT",
+  "kind": null,
+  "why": "no crisis replay; testing report"
+ },
+ {
+  "id": "CL-1312",
+  "label": "NOT",
+  "kind": null,
+  "why": "no capacity test; \"building it to run and record needs none\""
+ },
+ {
+  "id": "CL-1314",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "champion-challenger \"on split capital\"; allocates live capital between strategies"
+ },
+ {
+  "id": "CL-1320",
+  "label": "NOT",
+  "kind": null,
+  "why": "fault-injection harness scheduling; testing"
+ },
+ {
+  "id": "CL-1327",
+  "label": "NOT",
+  "kind": null,
+  "why": "ask claim gate reads only verdict; governance"
+ },
+ {
+  "id": "CL-1330",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2 cannot send a Kraken pilot at all\""
+ },
+ {
+  "id": "CL-1331",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "T2 \"books a still-OPEN partial as outcome FILLED\"; live fill settlement"
+ },
+ {
+  "id": "CL-1332",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "IBKR connector fills missing bid/ask with last; feeds probe guard and T2 reference, data quality"
+ },
+ {
+  "id": "CL-1333",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "IBKR connector \"throws away a valid two-sided quote\"; T2/probe refuse; data parsing"
+ },
+ {
+  "id": "CL-1334",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "order senders' account lock 5 s timeout REFUSES second sender"
+ },
+ {
+  "id": "CL-1335",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "bar loop \"journals a definite venue refusal as a lost answer\"; journal classification and poll"
+ },
+ {
+  "id": "CL-1338",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"pilot-slot floor ... which no sender calls\"; strategies refused by allocator are sent orders"
+ },
+ {
+  "id": "CL-1339",
+  "label": "NOT",
+  "kind": null,
+  "why": "runtime reach watcher; health"
+ },
+ {
+  "id": "CL-1342",
+  "label": "NOT",
+  "kind": null,
+  "why": "owner task lists disagree; reporting"
+ },
+ {
+  "id": "CL-1343",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"T2's sizing, deployment-risk and decision-price readers\" read missing ISUS series"
+ },
+ {
+  "id": "CL-1344",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"broker bar reader the bar loop decides and orders on admits bars no data check would\""
+ },
+ {
+  "id": "CL-1349",
+  "label": "NOT",
+  "kind": null,
+  "why": "MinBTL variant cap count; creation loop"
+ },
+ {
+  "id": "CL-1350",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "venue book prices LSE fill in pence as pounds; book equity feeds de-risk sizing"
+ },
+ {
+  "id": "CL-1351",
+  "label": "NOT",
+  "kind": null,
+  "why": "no store records liquidity role; telemetry"
+ },
+ {
+  "id": "CL-1353",
+  "label": "NOT",
+  "kind": null,
+  "why": "nightly watcher heartbeat age; health"
+ },
+ {
+  "id": "CL-1357",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"NaN live price becomes a NaN order quantity\" sent to venue"
+ },
+ {
+  "id": "CL-1358",
+  "label": "NOT",
+  "kind": null,
+  "why": "torn input stops T1 paper book; paper isolation"
+ },
+ {
+  "id": "CL-1361",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "capital framework risk reader leaves ISUS \"out of the IBKR book\"; allocation"
+ },
+ {
+  "id": "CL-1368",
+  "label": "NOT",
+  "kind": null,
+  "why": "fill receipt not compared with held fill; receipts/UI"
+ },
+ {
+  "id": "CL-1369",
+  "label": "UNCLEAR",
+  "kind": null,
+  "why": "\"which Kraken route a crypto decision is priced on\" and cost guard; venue route vs cost model"
+ },
+ {
+  "id": "CL-1370",
+  "label": "NOT",
+  "kind": null,
+  "why": "no single regime predictor; research composition"
+ },
+ {
+  "id": "CL-1371",
+  "label": "NOT",
+  "kind": null,
+  "why": "mc_cl04 research gate reads hindsight labels; research"
+ },
+ {
+  "id": "CL-1372",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "T2 \"sizes a MARKET order ... no collar\""
+ },
+ {
+  "id": "CL-1375",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "T2 \"refuses an IBKR order whose venue quote is two-sided but carries no last\""
+ },
+ {
+  "id": "CL-1376",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "\"canonical sizing stage\" venue minimum 0.0"
+ },
+ {
+  "id": "CL-1377",
+  "label": "NOT",
+  "kind": null,
+  "why": "R-CL683-1 pipeline classifier stage paths; governance"
+ },
+ {
+  "id": "CL-1379",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "capital framework \"sizes, records as SIZED and charges\" legs the venue cannot hold"
+ },
+ {
+  "id": "CL-1383",
+  "label": "KEPT",
+  "kind": "money",
+  "why": "capital framework pair correlation \"sizes it up\"; allocation"
+ }
+]

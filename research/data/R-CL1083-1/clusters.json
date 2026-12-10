@@ -1,0 +1,1366 @@
+{
+ "F01-JUDGE-VALIDATION-SET": {
+  "open": [
+   "CL-1294"
+  ],
+  "kept": [
+   "CL-1294: live orders or money (capital)"
+  ]
+ },
+ "F90-METAL-CLASS-BY-SUFFIX": {
+  "open": [
+   "CL-1364"
+  ],
+  "kept": []
+ },
+ "F02-GATES-THAT-CANNOT-FAIL": {
+  "open": [
+   "CL-1140",
+   "CL-1163",
+   "CL-1169",
+   "CL-1170",
+   "CL-1258",
+   "CL-1271"
+  ],
+  "kept": [
+   "CL-1140: live orders or money (allocation)",
+   "CL-1169: tagged [COMPLIANCE]",
+   "CL-1169: Sharia screening or its claims (compliance, sharia)",
+   "CL-1170: tagged [COMPLIANCE]",
+   "CL-1170: Sharia screening or its claims (compliance, screened, screening)",
+   "CL-1258: live orders or money (capital)",
+   "CL-1271: live orders or money (sizing)"
+  ]
+ },
+ "F03-DATA-GATE-GATES-NOTHING": {
+  "open": [
+   "CL-1171",
+   "CL-1205",
+   "CL-1206",
+   "CL-1255",
+   "CL-1349"
+  ],
+  "kept": [
+   "CL-1205: tagged [COMPLIANCE]",
+   "CL-1205: Sharia screening or its claims (compliance, screening, sharia)",
+   "CL-1206: tagged [COMPLIANCE]",
+   "CL-1206: Sharia screening or its claims (compliance, screened, sharia)",
+   "CL-1255: tagged [COMPLIANCE]",
+   "CL-1255: Sharia screening or its claims (compliance, screening, sharia)",
+   "CL-1349: live orders or money (capital)"
+  ]
+ },
+ "F04-SHAPE-MAP-COVERAGE": {
+  "open": [
+   "CL-1176",
+   "CL-1177",
+   "CL-1178"
+  ],
+  "kept": []
+ },
+ "F05-SPAWN-ROUTE-AND-EDGE-MAP": {
+  "open": [
+   "CL-1090"
+  ],
+  "kept": []
+ },
+ "F08-HUNT-BY-SHAPE": {
+  "open": [
+   "CL-77",
+   "CL-975",
+   "CL-1064"
+  ],
+  "kept": []
+ },
+ "F10-LOOP-COST-INPUT": {
+  "open": [
+   "CL-1006",
+   "CL-1061",
+   "CL-1080",
+   "CL-1155"
+  ],
+  "kept": []
+ },
+ "F11-REGIME-MODULES-UNREACHED": {
+  "open": [
+   "CL-782",
+   "CL-1195",
+   "CL-1370",
+   "CL-1371"
+  ],
+  "kept": [
+   "CL-1370: live orders or money (sizing)",
+   "CL-1371: live orders or money (sizing)"
+  ]
+ },
+ "F13-BREADTH-AND-THEME": {
+  "open": [
+   "CL-1143",
+   "CL-1144"
+  ],
+  "kept": [
+   "CL-1143: live orders or money (allocation)",
+   "CL-1144: Sharia screening or its claims (compliance)"
+  ]
+ },
+ "F14-VENDOR-FETCH-AND-TIME": {
+  "open": [
+   "CL-856",
+   "CL-979",
+   "CL-984",
+   "CL-1111",
+   "CL-1113",
+   "CL-1156",
+   "CL-1201",
+   "CL-1217",
+   "CL-1268",
+   "CL-1290",
+   "CL-1374",
+   "CL-1383"
+  ],
+  "kept": [
+   "CL-1383: live orders or money (allocation, capital, live order)",
+   "CL-979: tagged [LIVE PATH]"
+  ]
+ },
+ "F16-PAPER-AND-FORWARD-EVIDENCE": {
+  "open": [
+   "CL-1116",
+   "CL-1199"
+  ],
+  "kept": [
+   "CL-1199: live orders or money (capital, kelly, order path)"
+  ]
+ },
+ "F17-CREATION-FEEDBACK-CIRCUIT": {
+  "open": [
+   "CL-1138",
+   "CL-1146",
+   "CL-1211"
+  ],
+  "kept": []
+ },
+ "F18-STATISTICAL-POLICY": {
+  "open": [
+   "CL-1112",
+   "CL-1128",
+   "CL-1346"
+  ],
+  "kept": [
+   "CL-1112: live orders or money (capital)"
+  ]
+ },
+ "F19-LOOP-MAIN-REFACTOR": {
+  "open": [
+   "CL-19"
+  ],
+  "kept": []
+ },
+ "F20-HEALTH-ESTATE": {
+  "open": [
+   "CL-1141",
+   "CL-1175",
+   "CL-1213",
+   "CL-1214",
+   "CL-1247",
+   "CL-1265",
+   "CL-1273",
+   "CL-1328",
+   "CL-1339",
+   "CL-1352",
+   "CL-1353",
+   "CL-1378"
+  ],
+  "kept": [
+   "CL-1141: live orders or money (allocation)",
+   "CL-1339: live orders or money (order path)",
+   "CL-1353: live orders or money (kill switch)"
+  ]
+ },
+ "F22-HARNESS-HYGIENE": {
+  "open": [
+   "CL-1297",
+   "CL-1336"
+  ],
+  "kept": []
+ },
+ "F23-TESTING-ENGINE-LOG": {
+  "open": [
+   "CL-785"
+  ],
+  "kept": []
+ },
+ "F26-ORDER-RACE-CLASSIFIER": {
+  "open": [
+   "CL-810",
+   "CL-1034"
+  ],
+  "kept": [
+   "CL-1034: tagged [LIVE PATH]",
+   "CL-810: tagged [LIVE]"
+  ]
+ },
+ "F27-FAULT-INTAKE": {
+  "open": [
+   "CL-834",
+   "CL-939",
+   "CL-942",
+   "CL-986",
+   "CL-1228",
+   "CL-1262"
+  ],
+  "kept": []
+ },
+ "F28-LIVE-PATH-RESIDUE": {
+  "open": [
+   "CL-1085",
+   "CL-1109"
+  ],
+  "kept": [
+   "CL-1085: tagged [LIVE PATH]",
+   "CL-1109: tagged [LIVE]",
+   "CL-1109: live orders or money (live orders)"
+  ]
+ },
+ "F35-SITTING-RULING-ROUTE": {
+  "open": [
+   "CL-876",
+   "CL-945",
+   "CL-968",
+   "CL-971",
+   "CL-995",
+   "CL-999",
+   "CL-1007",
+   "CL-1066",
+   "CL-1082",
+   "CL-1147",
+   "CL-1150",
+   "CL-1151",
+   "CL-1152",
+   "CL-1216",
+   "CL-1340",
+   "CL-1342"
+  ],
+  "kept": [
+   "CL-1342: Sharia screening or its claims (screening)",
+   "CL-876: Sharia screening or its claims (compliance)"
+  ]
+ },
+ "F43-TRUSTED-PREFIX-UNENFORCED": {
+  "open": [
+   "CL-957",
+   "CL-1115",
+   "CL-1200",
+   "CL-1266",
+   "CL-1267"
+  ],
+  "kept": []
+ },
+ "F46-REGISTER-SHAPE-UNWATCHED": {
+  "open": [
+   "CL-788",
+   "CL-1009",
+   "CL-1014"
+  ],
+  "kept": []
+ },
+ "F47-HELD-BOOK-SERIES-KEY": {
+  "open": [
+   "CL-1293"
+  ],
+  "kept": []
+ },
+ "F50-PASS-CANNOT-BE-REVOKED": {
+  "open": [
+   "CL-1239",
+   "CL-1240",
+   "CL-1241",
+   "CL-1242",
+   "CL-1279",
+   "CL-1313",
+   "CL-1362",
+   "CL-1363"
+  ],
+  "kept": [
+   "CL-1239: live orders or money (capital)"
+  ]
+ },
+ "F53-MILESTONE-UNSCORED": {
+  "open": [
+   "CL-825",
+   "CL-1122",
+   "CL-1123",
+   "CL-1124",
+   "CL-1125",
+   "CL-1126",
+   "CL-1127",
+   "CL-1157",
+   "CL-1159",
+   "CL-1160",
+   "CL-1172",
+   "CL-1173",
+   "CL-1174",
+   "CL-1182",
+   "CL-1193",
+   "CL-1219",
+   "CL-1220",
+   "CL-1221",
+   "CL-1227",
+   "CL-1253",
+   "CL-1275",
+   "CL-1276",
+   "CL-1277",
+   "CL-1337",
+   "CL-1347"
+  ],
+  "kept": [
+   "CL-1122: live orders or money (capital, kelly)",
+   "CL-1123: live orders or money (sizing)",
+   "CL-1173: live orders or money (capital)",
+   "CL-1182: live orders or money (capital)",
+   "CL-1219: live orders or money (notional)",
+   "CL-1220: live orders or money (capital)",
+   "CL-1253: live orders or money (sizing)"
+  ]
+ },
+ "F57-ISUS-RESEARCH-PROXY": {
+  "open": [
+   "CL-1250",
+   "CL-1343",
+   "CL-1361"
+  ],
+  "kept": [
+   "CL-1343: live orders or money (capital, live order, sizing)",
+   "CL-1361: Sharia screening or its claims (screened, sharia)",
+   "CL-1361: live orders or money (allocation, capital)"
+  ]
+ },
+ "F58-TRACKED-LIVE-STORES": {
+  "open": [
+   "CL-1071",
+   "CL-1072",
+   "CL-1074",
+   "CL-1203"
+  ],
+  "kept": [
+   "CL-1071: live orders or money (live order)"
+  ]
+ },
+ "F62-BOUNDARY-OWNER-CALLERS": {
+  "open": [
+   "CL-1269"
+  ],
+  "kept": []
+ },
+ "F66-ARTIFACT-RECORDS-UNGUARDED": {
+  "open": [
+   "CL-1237"
+  ],
+  "kept": []
+ },
+ "F67-LIBRARY-RULE-FIDELITY": {
+  "open": [
+   "CL-1131",
+   "CL-1132",
+   "CL-1133",
+   "CL-1295"
+  ],
+  "kept": []
+ },
+ "F68-FORWARD-COST-BASIS": {
+  "open": [
+   "CL-1102",
+   "CL-1185",
+   "CL-1192",
+   "CL-1197",
+   "CL-1272"
+  ],
+  "kept": [
+   "CL-1185: live orders or money (notional)",
+   "CL-1192: live orders or money (capital, sizing)",
+   "CL-1197: live orders or money (live order, notional)",
+   "CL-1272: live orders or money (capital)"
+  ]
+ },
+ "F70-DATA-GAP-OPEN-ITEMS": {
+  "open": [
+   "CL-1114"
+  ],
+  "kept": []
+ },
+ "F71-PERMISSION-OWNERS-DISAGREE": {
+  "open": [
+   "CL-221",
+   "CL-789"
+  ],
+  "kept": [
+   "CL-221: tagged [COMPLIANCE]",
+   "CL-221: Sharia screening or its claims (aaoifi, compliance, compliant, shari'ah)",
+   "CL-221: live orders or money (real money)",
+   "CL-789: tagged [COMPLIANCE]",
+   "CL-789: Sharia screening or its claims (compliance, sharia)"
+  ]
+ },
+ "F72-FILL-CAPTURE-UNSCHEDULED": {
+  "open": [
+   "CL-992",
+   "CL-1017",
+   "CL-1036",
+   "CL-1106"
+  ],
+  "kept": [
+   "CL-1106: tagged [LIVE]",
+   "CL-992: live orders or money (live order)"
+  ]
+ },
+ "F74-STANDING-REDS-UNOWNED": {
+  "open": [
+   "CL-1136",
+   "CL-1161",
+   "CL-1162",
+   "CL-1380"
+  ],
+  "kept": []
+ },
+ "F79-VENUE-FILL-FIELDS": {
+  "open": [
+   "CL-1145",
+   "CL-1350",
+   "CL-1351"
+  ],
+  "kept": [
+   "CL-1145: live orders or money (notional)",
+   "CL-1350: live orders or money (notional)",
+   "CL-1351: live orders or money (notional)"
+  ]
+ },
+ "F85-US-REALTIME-ENTITLEMENT": {
+  "open": [
+   "CL-286",
+   "CL-741",
+   "CL-797",
+   "CL-1044"
+  ],
+  "kept": [
+   "CL-286: live orders or money (entitlement)"
+  ]
+ },
+ "F91-SESSION-ACCOUNTABILITY": {
+  "open": [
+   "CL-908",
+   "CL-982",
+   "CL-983",
+   "CL-985",
+   "CL-1000",
+   "CL-1002"
+  ],
+  "kept": []
+ },
+ "F94-ROLL-READS-PRINT-BOUNCE": {
+  "open": [
+   "CL-331"
+  ],
+  "kept": []
+ },
+ "F95-PAPER-FX-NOTIONAL-FREE": {
+  "open": [
+   "CL-801"
+  ],
+  "kept": [
+   "CL-801: live orders or money (notional)"
+  ]
+ },
+ "F101-SIZER-OMITS-DEPLOYED-FLAT": {
+  "open": [
+   "CL-1039",
+   "CL-1183",
+   "CL-1384"
+  ],
+  "kept": [
+   "CL-1183: live orders or money (allocation, sizing)"
+  ]
+ },
+ "F103-CACHE-PAIR-JOINT-READ": {
+  "open": [
+   "CL-807"
+  ],
+  "kept": []
+ },
+ "F104-NO-BACKUP": {
+  "open": [
+   "CL-974",
+   "CL-1038",
+   "CL-1073",
+   "CL-1105",
+   "CL-1198"
+  ],
+  "kept": []
+ },
+ "F107-CODE-IDENTITY": {
+  "open": [
+   "CL-1238",
+   "CL-1281",
+   "CL-1354"
+  ],
+  "kept": []
+ },
+ "F108-ENVIRONMENT-PINS": {
+  "open": [
+   "CL-1243",
+   "CL-1355"
+  ],
+  "kept": [
+   "CL-1243: live orders or money (capital)"
+  ]
+ },
+ "F109-ADOPT-AUTHORITY": {
+  "open": [
+   "CL-1244"
+  ],
+  "kept": [
+   "CL-1244: live orders or money (capital, order sender)"
+  ]
+ },
+ "F115-BASKET-PAPER-ROUTE": {
+  "open": [
+   "CL-401"
+  ],
+  "kept": [
+   "CL-401: Sharia screening or its claims (screening)"
+  ]
+ },
+ "F118-RELEASE-GATE-CLEARING": {
+  "open": [
+   "CL-932",
+   "CL-956",
+   "CL-990",
+   "CL-1021",
+   "CL-1022",
+   "CL-1023",
+   "CL-1024",
+   "CL-1059",
+   "CL-1078",
+   "CL-1084",
+   "CL-1092",
+   "CL-1093",
+   "CL-1094",
+   "CL-1095",
+   "CL-1096",
+   "CL-1097",
+   "CL-1098",
+   "CL-1099",
+   "CL-1100",
+   "CL-1148",
+   "CL-1149",
+   "CL-1186",
+   "CL-1218",
+   "CL-1261"
+  ],
+  "kept": [
+   "CL-1186: live orders or money (order path)"
+  ]
+ },
+ "F119-S28-RELEASE-FLOW": {
+  "open": [
+   "CL-953",
+   "CL-960",
+   "CL-1027",
+   "CL-1031",
+   "CL-1298",
+   "CL-1302",
+   "CL-1303"
+  ],
+  "kept": []
+ },
+ "F120-NIGHTLY-OVER-ITS-LIMIT": {
+  "open": [
+   "CL-1029",
+   "CL-1263"
+  ],
+  "kept": []
+ },
+ "F121-AGENT-LAW-HOOKS": {
+  "open": [
+   "CL-1204",
+   "CL-1386",
+   "CL-1387"
+  ],
+  "kept": []
+ },
+ "F128-UNPRICED-T2-REGISTRATIONS": {
+  "open": [
+   "CL-1020"
+  ],
+  "kept": []
+ },
+ "F130-F59-GATE-REGISTRATION": {
+  "open": [
+   "CL-1194",
+   "CL-1385"
+  ],
+  "kept": [
+   "CL-1194: live orders or money (sizing)"
+  ]
+ },
+ "F131-INTRADAY-HORIZON": {
+  "open": [
+   "CL-1130",
+   "CL-1179"
+  ],
+  "kept": []
+ },
+ "F139-SUITE-TIME-ONE-RUNNER": {
+  "open": [
+   "CL-1251",
+   "CL-1252",
+   "CL-1329"
+  ],
+  "kept": []
+ },
+ "F140-CLOSE-COST": {
+  "open": [
+   "CL-676",
+   "CL-689",
+   "CL-706",
+   "CL-720",
+   "CL-731",
+   "CL-857",
+   "CL-861",
+   "CL-862",
+   "CL-1091",
+   "CL-1103",
+   "CL-1104"
+  ],
+  "kept": []
+ },
+ "F149-AGENT-ROLE-REGISTRY": {
+  "open": [
+   "CL-616",
+   "CL-690",
+   "CL-763",
+   "CL-1062",
+   "CL-1077",
+   "CL-1153",
+   "CL-1212",
+   "CL-1215",
+   "CL-1274",
+   "CL-1327",
+   "CL-1341",
+   "CL-1373"
+  ],
+  "kept": [
+   "CL-1327: live orders or money (capital)"
+  ]
+ },
+ "F168-TRADING-FIRST": {
+  "open": [
+   "CL-1158",
+   "CL-1377"
+  ],
+  "kept": [
+   "CL-1377: live orders or money (live orders, order sender)"
+  ]
+ },
+ "F171-SESSION-ROUTING-REMAINDER": {
+  "open": [
+   "CL-691"
+  ],
+  "kept": []
+ },
+ "F174-SWING-OVERLAY-SIZING": {
+  "open": [
+   "CL-695"
+  ],
+  "kept": [
+   "CL-695: live orders or money (notional, sizing)"
+  ]
+ },
+ "F176-MULTI-INSTRUMENT-LANE": {
+  "open": [
+   "CL-1184",
+   "CL-1270"
+  ],
+  "kept": []
+ },
+ "F177-PAPER-TEST-LOG-RESIDUE": {
+  "open": [
+   "CL-702"
+  ],
+  "kept": []
+ },
+ "F193-GATE-MEASUREMENT-UNCALLED": {
+  "open": [
+   "CL-1139",
+   "CL-1210"
+  ],
+  "kept": []
+ },
+ "F199-PIT-REPLAY-PROOFS": {
+  "open": [
+   "CL-1070"
+  ],
+  "kept": []
+ },
+ "F203-ARCH-RATIFICATIONS-UNRULED": {
+  "open": [
+   "CL-1089",
+   "CL-1264"
+  ],
+  "kept": [
+   "F203-ARCH-RATIFICATIONS-UNRULED is F203, the ARCH-06 ratifications he kept",
+   "CL-1264: live orders or money (order path)"
+  ]
+ },
+ "F204-KILL-SCOPE-UNCONSULTED": {
+  "open": [
+   "CL-796",
+   "CL-885",
+   "CL-886",
+   "CL-887",
+   "CL-889"
+  ],
+  "kept": [
+   "CL-796: tagged [LIVE]",
+   "CL-796: live orders or money (kill switch)",
+   "CL-885: tagged [LIVE]",
+   "CL-885: live orders or money (kill switch, kill-switch, live order)",
+   "CL-886: tagged [LIVE]",
+   "CL-886: live orders or money (kill switch)",
+   "CL-887: tagged [LIVE]",
+   "CL-887: live orders or money (kill-switch, notional, order sender)",
+   "CL-889: tagged [LIVE]",
+   "CL-889: live orders or money (kill switch)"
+  ]
+ },
+ "F208-ATTENTION-INDEX-SURROGATE": {
+  "open": [
+   "CL-729"
+  ],
+  "kept": []
+ },
+ "F211-REGIME-STALL-UNGRADED": {
+  "open": [
+   "CL-1248"
+  ],
+  "kept": []
+ },
+ "F212-KRAKEN-TIER-ROUTE": {
+  "open": [
+   "CL-778",
+   "CL-1108",
+   "CL-1110"
+  ],
+  "kept": [
+   "CL-1108: Sharia screening or its claims (compliance, screening, sharia)",
+   "CL-778: live orders or money (deposit, fiat)"
+  ]
+ },
+ "F213-PRICEABLE-SPAN": {
+  "open": [
+   "CL-779"
+  ],
+  "kept": []
+ },
+ "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT": {
+  "open": [
+   "CL-774",
+   "CL-1030",
+   "CL-1063",
+   "CL-1065"
+  ],
+  "kept": [
+   "CL-1065: Sharia screening or its claims (screening)"
+  ]
+ },
+ "F230-REJECTED-CELL-OUTCOMES": {
+  "open": [
+   "CL-880",
+   "CL-1003",
+   "CL-1016"
+  ],
+  "kept": []
+ },
+ "F231-BREAKTEST-LENS-UNWRITTEN": {
+  "open": [
+   "CL-881",
+   "CL-1033"
+  ],
+  "kept": []
+ },
+ "F232-COMMIT-STARVATION": {
+  "open": [
+   "CL-991"
+  ],
+  "kept": []
+ },
+ "F233-CLOSE-LOCALISATION-COST": {
+  "open": [
+   "CL-878",
+   "CL-1348"
+  ],
+  "kept": []
+ },
+ "F234-LIVE-LANE-UNCHECKED": {
+  "open": [
+   "CL-837"
+  ],
+  "kept": []
+ },
+ "F235-EXECUTION-DELAY-REFRESH": {
+  "open": [
+   "CL-869"
+  ],
+  "kept": []
+ },
+ "F238-WC-HEAD-DISAGREE": {
+  "open": [
+   "CL-890",
+   "CL-1222"
+  ],
+  "kept": [
+   "CL-1222: Sharia screening or its claims (sharia)",
+   "CL-1222: live orders or money (capital)"
+  ]
+ },
+ "F241-CLOSE-READS-ITS-ENVIRONMENT": {
+  "open": [
+   "CL-899",
+   "CL-900"
+  ],
+  "kept": []
+ },
+ "F244-PYTEST-SHARED-BASETEMP": {
+  "open": [
+   "CL-915"
+  ],
+  "kept": []
+ },
+ "F245-AUTHORITY-LADDER-NEVER-STEPS": {
+  "open": [
+   "CL-1142"
+  ],
+  "kept": []
+ },
+ "F246-RULED-BEHAVIOUR-UNPLANTED": {
+  "open": [
+   "CL-920",
+   "CL-925",
+   "CL-934",
+   "CL-1054",
+   "CL-1055",
+   "CL-1326",
+   "CL-1382",
+   "CL-1389"
+  ],
+  "kept": [
+   "CL-934: live orders or money (capital)"
+  ]
+ },
+ "F249-ASK-READINESS-UNREADABLE-NO-CURE": {
+  "open": [
+   "CL-1079",
+   "CL-1388"
+  ],
+  "kept": []
+ },
+ "F251-COPY-ARTIFACTS-UNCOPIED": {
+  "open": [
+   "CL-931",
+   "CL-950"
+  ],
+  "kept": []
+ },
+ "F253-MOVED-REFUSAL-OUTSIDE-TURN": {
+  "open": [
+   "CL-872"
+  ],
+  "kept": []
+ },
+ "F256-RULED-BEHAVIOUR-RESIDUE": {
+  "open": [
+   "CL-1296"
+  ],
+  "kept": []
+ },
+ "F257-CLOSE-QUEUE-BACKLOG": {
+  "open": [
+   "CL-946",
+   "CL-1081",
+   "CL-1087",
+   "CL-1223"
+  ],
+  "kept": [
+   "CL-1223: live orders or money (order path)"
+  ]
+ },
+ "F258-DATA-GATE-CAN-TEST-CONSTANT": {
+  "open": [
+   "CL-949"
+  ],
+  "kept": []
+ },
+ "F259-PREREG-CRITERION-INFEASIBLE": {
+  "open": [
+   "CL-951"
+  ],
+  "kept": []
+ },
+ "F263-FIGURE-CHECK-WEEK-EXIT": {
+  "open": [
+   "CL-989"
+  ],
+  "kept": []
+ },
+ "F268-LIVE-ORDER-PATH-RESIDUE": {
+  "open": [
+   "CL-809",
+   "CL-1075",
+   "CL-1107",
+   "CL-1117",
+   "CL-1118",
+   "CL-1119",
+   "CL-1120",
+   "CL-1121",
+   "CL-1164",
+   "CL-1165",
+   "CL-1166",
+   "CL-1167",
+   "CL-1168",
+   "CL-1180",
+   "CL-1181",
+   "CL-1187",
+   "CL-1188",
+   "CL-1189",
+   "CL-1190",
+   "CL-1191",
+   "CL-1196",
+   "CL-1202",
+   "CL-1207",
+   "CL-1208",
+   "CL-1209",
+   "CL-1249",
+   "CL-1254",
+   "CL-1256",
+   "CL-1257",
+   "CL-1259",
+   "CL-1260",
+   "CL-1299",
+   "CL-1300",
+   "CL-1301",
+   "CL-1330",
+   "CL-1331",
+   "CL-1332",
+   "CL-1333",
+   "CL-1334",
+   "CL-1335",
+   "CL-1338",
+   "CL-1344",
+   "CL-1372",
+   "CL-1375"
+  ],
+  "kept": [
+   "CL-1075: tagged [LIVE PATH]",
+   "CL-1107: tagged [LIVE]",
+   "CL-1107: live orders or money (capital)",
+   "CL-1117: tagged [LIVE]",
+   "CL-1117: live orders or money (capital, order sender)",
+   "CL-1118: tagged [LIVE]",
+   "CL-1118: live orders or money (capital)",
+   "CL-1119: tagged [LIVE]",
+   "CL-1119: live orders or money (notional)",
+   "CL-1120: tagged [LIVE]",
+   "CL-1120: live orders or money (notional, sizing)",
+   "CL-1121: tagged [LIVE]",
+   "CL-1121: live orders or money (capital)",
+   "CL-1165: tagged [LIVE]",
+   "CL-1165: live orders or money (notional, order path)",
+   "CL-1166: tagged [LIVE]",
+   "CL-1166: Sharia screening or its claims (compliance)",
+   "CL-1166: live orders or money (capital)",
+   "CL-1167: tagged [COMPLIANCE]",
+   "CL-1167: Sharia screening or its claims (compliance, screening, sharia)",
+   "CL-1167: live orders or money (capital, kill switch, notional, order path)",
+   "CL-1168: tagged [LIVE]",
+   "CL-1168: live orders or money (capital, live order, notional, order path)",
+   "CL-1180: tagged [LIVE]",
+   "CL-1180: live orders or money (kill-switch, notional, real money)",
+   "CL-1181: tagged [LIVE]",
+   "CL-1181: live orders or money (kill switch, kill-switch)",
+   "CL-1187: tagged [LIVE]",
+   "CL-1188: tagged [LIVE]",
+   "CL-1189: tagged [LIVE]",
+   "CL-1189: live orders or money (order path, venue order)",
+   "CL-1190: tagged [LIVE]",
+   "CL-1191: tagged [LIVE]",
+   "CL-1196: live orders or money (capital, live order)",
+   "CL-1202: tagged [LIVE]",
+   "CL-1202: live orders or money (capital, entitlement, live order)",
+   "CL-1207: tagged [LIVE]",
+   "CL-1207: live orders or money (kill switch, kill switches, notional)",
+   "CL-1208: tagged [LIVE]",
+   "CL-1209: tagged [LIVE]",
+   "CL-1209: live orders or money (kill switch, notional, order path, order sender)",
+   "CL-1249: tagged [LIVE]",
+   "CL-1249: live orders or money (order path)",
+   "CL-1254: tagged [LIVE]",
+   "CL-1256: tagged [LIVE]",
+   "CL-1257: tagged [LIVE]",
+   "CL-1257: live orders or money (venue order)",
+   "CL-1259: live orders or money (sizing)",
+   "CL-1260: tagged [LIVE]",
+   "CL-1260: live orders or money (capital, live order, notional)",
+   "CL-1299: tagged [LIVE]",
+   "CL-1299: live orders or money (kill switch, notional)",
+   "CL-1300: tagged [LIVE]",
+   "CL-1300: live orders or money (order path, real money)",
+   "CL-1301: tagged [LIVE]",
+   "CL-1301: live orders or money (kill-switch)",
+   "CL-1330: tagged [LIVE]",
+   "CL-1330: live orders or money (sizing)",
+   "CL-1331: tagged [LIVE]",
+   "CL-1332: live orders or money (order path)",
+   "CL-1334: tagged [LIVE]",
+   "CL-1334: live orders or money (kill switch)",
+   "CL-1335: tagged [LIVE]",
+   "CL-1335: live orders or money (kill switch)",
+   "CL-1338: tagged [LIVE]",
+   "CL-1344: live orders or money (order path)",
+   "CL-1372: tagged [LIVE]",
+   "CL-1372: live orders or money (capital, live order, notional)",
+   "CL-1375: tagged [LIVE]",
+   "CL-1375: live orders or money (capital, sizing)",
+   "CL-809: tagged [LIVE]",
+   "CL-809: live orders or money (live order)"
+  ]
+ },
+ "F267-PRIVILEGED-TEMP-ENTRY": {
+  "open": [
+   "CL-1041"
+  ],
+  "kept": []
+ },
+ "F272-FOUR-STEP-ENFORCEMENT-GAP": {
+  "open": [
+   "CL-1043",
+   "CL-1051",
+   "CL-1083"
+  ],
+  "kept": [
+   "CL-1043: live orders or money (entitlement)",
+   "CL-1083: Sharia screening or its claims (compliance, screening, sharia)",
+   "CL-1083: live orders or money (live money)"
+  ]
+ },
+ "F273-RULED-NOT-APPLIED": {
+  "open": [
+   "CL-1045"
+  ],
+  "kept": []
+ },
+ "F274-NIGHTLY-SCRATCH-UNREMOVABLE": {
+  "open": [
+   "CL-1049"
+  ],
+  "kept": []
+ },
+ "F276-SWING-HELDOUT-LESSONS": {
+  "open": [
+   "CL-1076"
+  ],
+  "kept": [
+   "CL-1076: live orders or money (notional, sizing)"
+  ]
+ },
+ "F277-D-GATE-CALIBRATION": {
+  "open": [
+   "CL-1086"
+  ],
+  "kept": []
+ },
+ "F280-ACCOUNT-ID-IN-PUBLIC-TREE": {
+  "open": [
+   "CL-1129"
+  ],
+  "kept": []
+ },
+ "F283-ROUTER-MATURATION-UNREACHABLE": {
+  "open": [
+   "CL-1134",
+   "CL-1137"
+  ],
+  "kept": []
+ },
+ "F284-EDGE-AGAINST-ZERO": {
+  "open": [
+   "CL-1135"
+  ],
+  "kept": [
+   "CL-1135: live orders or money (capital, sizing)"
+  ]
+ },
+ "F281-PROVENANCE-VENUE-LABEL": {
+  "open": [
+   "CL-1154",
+   "CL-1381"
+  ],
+  "kept": []
+ },
+ "F285-ALERT-INCIDENT-LIFECYCLE": {
+  "open": [
+   "CL-1224",
+   "CL-1225",
+   "CL-1226",
+   "CL-1280",
+   "CL-1356"
+  ],
+  "kept": []
+ },
+ "F286-NONFINITE-GATE-INPUTS": {
+  "open": [
+   "CL-1229",
+   "CL-1230",
+   "CL-1231",
+   "CL-1278",
+   "CL-1282",
+   "CL-1283",
+   "CL-1291",
+   "CL-1292",
+   "CL-1357",
+   "CL-1376"
+  ],
+  "kept": [
+   "CL-1229: live orders or money (sizing)",
+   "CL-1231: live orders or money (live order, order path, sizing)",
+   "CL-1278: live orders or money (sizing)",
+   "CL-1283: Sharia screening or its claims (compliance)",
+   "CL-1291: live orders or money (order path, sizing)",
+   "CL-1357: live orders or money (kill switch, notional, sizing)",
+   "CL-1376: live orders or money (sizing)"
+  ]
+ },
+ "F287-SENSITIVITY-LEG-UNRESOLVABLE": {
+  "open": [
+   "CL-1232"
+  ],
+  "kept": []
+ },
+ "F288-CONFIG-KEYS-UNCONSUMED": {
+  "open": [
+   "CL-1233",
+   "CL-1325"
+  ],
+  "kept": [
+   "CL-1233: Sharia screening or its claims (compliance)",
+   "CL-1233: live orders or money (kill switch)"
+  ]
+ },
+ "F289-SHORTFALL-SIDE-BLIND": {
+  "open": [
+   "CL-1234"
+  ],
+  "kept": [
+   "CL-1234: live orders or money (notional)"
+  ]
+ },
+ "F290-DRAWDOWN-NONPOSITIVE-EQUITY": {
+  "open": [
+   "CL-1235"
+  ],
+  "kept": []
+ },
+ "F291-BUCKET-COST-IGNORED": {
+  "open": [
+   "CL-1236"
+  ],
+  "kept": []
+ },
+ "F292-EVIDENCE-EXPIRY-TEXT-TIME": {
+  "open": [
+   "CL-1245"
+  ],
+  "kept": [
+   "CL-1245: live orders or money (order path)"
+  ]
+ },
+ "F293-CREDENTIAL-SCOPE": {
+  "open": [
+   "CL-1246"
+  ],
+  "kept": [
+   "CL-1246: live orders or money (deposit, order path)"
+  ]
+ },
+ "F294-CLOSURE-REPROBE-UNEXECUTED": {
+  "open": [
+   "CL-1284"
+  ],
+  "kept": []
+ },
+ "F295-FIXED-NOT-ADOPTED": {
+  "open": [
+   "CL-1285"
+  ],
+  "kept": []
+ },
+ "F296-READ-COMMAND-STARTS-RUNNER": {
+  "open": [
+   "CL-1286"
+  ],
+  "kept": []
+ },
+ "F297-VENDOR-DATA-RIGHTS": {
+  "open": [
+   "CL-1287"
+  ],
+  "kept": []
+ },
+ "F298-HOST-CLOCK-UNRECORDED": {
+  "open": [
+   "CL-1288"
+  ],
+  "kept": [
+   "CL-1288: live orders or money (live order)"
+  ]
+ },
+ "F299-HELPER-ASSUMES-INPUT-SHAPE": {
+  "open": [
+   "CL-1289"
+  ],
+  "kept": []
+ },
+ "F300-CROSS-VALIDATION-PATHS": {
+  "open": [
+   "CL-1304"
+  ],
+  "kept": []
+ },
+ "F301-MULTIPLE-TESTING-DEPTH": {
+  "open": [
+   "CL-1305",
+   "CL-1306"
+  ],
+  "kept": [
+   "CL-1306: live orders or money (kelly)"
+  ]
+ },
+ "F302-PERFORMANCE-RESAMPLING": {
+  "open": [
+   "CL-1307",
+   "CL-1308",
+   "CL-1309"
+  ],
+  "kept": []
+ },
+ "F303-STRESS-SCENARIOS": {
+  "open": [
+   "CL-1310",
+   "CL-1311"
+  ],
+  "kept": [
+   "CL-1311: live orders or money (capital)"
+  ]
+ },
+ "F304-CAPACITY-IMPACT": {
+  "open": [
+   "CL-1312"
+  ],
+  "kept": [
+   "CL-1312: live orders or money (notional)"
+  ]
+ },
+ "F305-LIVE-CHAMPION-CHALLENGER": {
+  "open": [
+   "CL-1314"
+  ],
+  "kept": [
+   "CL-1314: live orders or money (capital)"
+  ]
+ },
+ "F306-COMPLEXITY-PENALTY": {
+  "open": [
+   "CL-1315"
+  ],
+  "kept": []
+ },
+ "F307-TEST-TOOLCHAIN": {
+  "open": [
+   "CL-1316",
+   "CL-1317",
+   "CL-1318",
+   "CL-1319",
+   "CL-1320",
+   "CL-1321"
+  ],
+  "kept": []
+ },
+ "F308-ENGINE-ORACLES": {
+  "open": [
+   "CL-1322",
+   "CL-1323",
+   "CL-1324"
+  ],
+  "kept": []
+ },
+ "F309-T1-COMMON-MODE-INPUTS": {
+  "open": [
+   "CL-1358"
+  ],
+  "kept": [
+   "CL-1358: Sharia screening or its claims (compliance, screening)"
+  ]
+ },
+ "F310-COST-SCAN-BLIND": {
+  "open": [
+   "CL-1359"
+  ],
+  "kept": []
+ },
+ "F311-S39-T10-BOUNDARY": {
+  "open": [
+   "CL-1360"
+  ],
+  "kept": []
+ },
+ "F312-INTAKE-IDENTITY-WITNESS": {
+  "open": [
+   "CL-1365"
+  ],
+  "kept": []
+ },
+ "F313-PIT-COMPANION-INPUT-SHAPE": {
+  "open": [
+   "CL-1366"
+  ],
+  "kept": []
+ },
+ "F314-UNIVERSE-DEPARTURE-UNWIRED": {
+  "open": [
+   "CL-1367"
+  ],
+  "kept": []
+ },
+ "F315-FILL-RECEIPT-UNRECONCILED": {
+  "open": [
+   "CL-1368"
+  ],
+  "kept": [
+   "CL-1368: live orders or money (notional)"
+  ]
+ },
+ "F316-COST-GUARD-PREMISE-STALE": {
+  "open": [
+   "CL-1369"
+  ],
+  "kept": [
+   "CL-1369: live orders or money (notional)"
+  ]
+ },
+ "F317-FRAMEWORK-UNIT-FEASIBILITY": {
+  "open": [
+   "CL-1379"
+  ],
+  "kept": [
+   "CL-1379: live orders or money (allocation, capital, notional, order path)"
+  ]
+ }
+}

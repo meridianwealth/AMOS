@@ -1,0 +1,4 @@
+rows struct 88 of which must 73 | word-only 58 must 15 NOT 43
+struct rows labelled NOT: ['CL-934', 'CL-979', 'CL-992', 'CL-1017', 'CL-1144', 'CL-1162', 'CL-1164', 'CL-1197', 'CL-1283', 'CL-1288', 'CL-1293', 'CL-1294', 'CL-1301', 'CL-1320', 'CL-1371']
+clusters kept by structure 26 | kept by words only 33 of which must 8
+must clusters resting on words only: ['F18-STATISTICAL-POLICY', 'F212-KRAKEN-TIER-ROUTE', 'F288-CONFIG-KEYS-UNCONSUMED', 'F293-CREDENTIAL-SCOPE', 'F305-LIVE-CHAMPION-CHALLENGER', 'F316-COST-GUARD-PREMISE-STALE', 'F50-PASS-CANNOT-BE-REVOKED', 'F79-VENUE-FILL-FIELDS']

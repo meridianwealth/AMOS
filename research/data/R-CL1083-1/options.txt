@@ -1,0 +1,61 @@
+O1 clusters kept 56 of 136
+O2 clusters kept 36 of 136
+O3 clusters kept 38 of 136
+O4 clusters kept 26 of 136
+O1 rows kept 138 of 441
+O2 rows kept 101 of 441
+O3 rows kept 108 of 441
+O4 rows kept 88 of 441
+
+ROWS kept by O1 not O3:
+CL-1043 | GOVERNANCE | **[GOVERNANCE]** A build resting on a self-resolved ruling can land without a READY four-step note: the provisional-build gate checks readiness only for rows whose Needs-a-ruling cell asks Hussain, and only once, at clai
+CL-1065 | JUDGE | **[JUDGE]** Every candidate the creation loop judges on an instrument is tested on that instrument's SAME held-out period (the last 25% of its bars, one contiguous cut), and nothing measures how worn that period has beco
+CL-1071 | GOVERNANCE | **[GOVERNANCE]** The ledger's evidence-snapshot citation check cannot be met for a live store that does NOT EXIST: a snapshot cannot hold an absent file, so an addendum whose evidence IS the absence ("the store is absent
+CL-1112 | DATA | **[DATA]** The paper (T1) and live read paths have no bad-print guard; only the creation loop repairs prints (CL-97). One vendor print moved S-BG-7900's paper equity x1,000 and only a VOID by ruling stopped it (audit V-1
+CL-1140 | HEALTH | **[HEALTH]** `H32.creation.improving` is GREEN by construction and can never read AMBER: the shadow arms it compares against are exactly the arms MVT put at or below the pool yield on the same cumulative fold, so focus b
+CL-1141 | HEALTH | **[HEALTH]** No health check measures whether the learners' predictions come true: nothing scores the hunt arms' index, the fabric attention index or the pass_yield fit's expected passes against the finds and judged pass
+CL-1143 | TESTING | **[TESTING]** The tester loop's near-duplicate check keys only (family, instrument), so a cross-family near-copy is admitted to paper unseen: HOLD-DPLM.LSE-1d (buy_and_hold) and S-BG-12567 (ma_crossover) on DPLM.LSE run 
+CL-1145 | TELEMETRY | **[TELEMETRY]** A held venue fill is written without the client order ref the venue echoed, under a status that says order tagging has not arrived, though CL-538 built tagging and journal attribution on 2026-11-13; a fil
+CL-1182 | HEALTH | **[HEALTH]** S1-6 turns the T1 PAPER book's excess into live pounds at one-for-one, while the ruled T-R8 exchange rate holds paper provisionally at 0.5 of live until the first pilot measures the ratio: two ruled owners d
+CL-1183 | TESTING | **[TESTING]** The T2 budget record states that 'the book-level ES budget still clamps at allocation (dynamic_envelope layer 1)', and nothing in production runs that clamp: `dynamic_envelope.compute_envelope` and `es_budg
+CL-1186 | RELEASE | **[RELEASE]** The release gate's suite comparison accepts a BASE side that died after collecting a handful of tests as a comparable base: a base run that collected 10 items against a candidate's 18,505 reads UNGATED insi
+CL-1194 | REGIME / HEALTH | **[REGIME / HEALTH]** Health check c19 (regime detection) reads GREEN on an accuracy record of a RETIRED labeller: `data/loop_state/regime_estimator_accuracy.json` was scored on 2026-09-12 under FILTERED-1, F60 retired F
+CL-1196 | ACCOUNTING | **[ACCOUNTING]** The venue book is never reconciled with the venue's own account: no standing loop reads either venue's balances, positions or non-trade ledger, so the only equity figure (`read_book`: the ruled GBP 10,00
+CL-1219 | HEALTH / RESOURCE COST | **[HEALTH / RESOURCE COST]** Nothing in the estate meters the agent sessions that build, assure and run it, so S1-6's 'full running cost' (GBP 100 a month, EODHD only) cannot be reconciled with what the estate measurably
+CL-1220 | HEALTH | **[HEALTH]** The Stage-1 exit verdict reads COMPLETE while the scorer's own integrity findings say it is out of step with the ratified contract: `MilestoneScore.exit_evidence_complete` reads only the readings (every meas
+CL-1222 | GOVERNANCE | **[GOVERNANCE]** The governing architecture reads differently in the vault working copy and in the vault's git record, and nothing names it: the working copy of ARCH-06 §3 changes a negative clause, 'Out of scope at base
+CL-1223 | GOVERNANCE | **[GOVERNANCE]** The close route almost never closes, and the row that carried its throughput gap reads FIXED: since 2026-11-25 2 of 46 finished closes came back CLOSED, 35 of the 37 NOT_CLOSED carry no OWN red (ENV, UNK
+CL-1229 | GATES | **[GATES]** `EconomicsEngine` admits a NaN forecast: `gross_edge_bps` = NaN returns `pass_trade` True with reason OK, and a NaN `confidence` passes the confidence check, because every refusal is a `<` comparison that is 
+CL-1233 | CONFIG | **[CONFIG]** Two economics-gate parameters are declared, versioned into the configuration identity and read by `get_economics_config`, and nothing acts on them: `gates.economics.enabled` and `gates.economics.require_long
+CL-1234 | RESEARCH | **[RESEARCH]** The estate's Perold implementation-shortfall arithmetic has no side term: `research/implementation_shortfall.measure` computes delay, implicit and opportunity as `(price - decision_price)` for every order,
+CL-1239 | FORWARD | **[FORWARD]** T-R14's fresh-data edge check cannot decide for any live forward strategy within the Stage 1 horizon: its 10-block variance floor needs 10 blocks of 3x the rule's median hold, and it has read UNDECIDED on a
+CL-1243 | RELEASE / INTERFACE | **[RELEASE / INTERFACE]** The released loops run code that no release pins: `l_emitter._identity_gate` loads and executes the charter's `scripts/check_invariants.py` from the sibling tree `apex_wiring_charter_v41/charter
+CL-1244 | RUN ROOM / AUTHORITY | **[RUN ROOM / AUTHORITY]** The ops executor runs a command from any record on the charter's inputs ledger, and anything that can reach 127.0.0.1:8787 can write one: the bridge's `POST /input` checks only the schema (whic
+CL-1245 | EVIDENCE | **[EVIDENCE]** `EvidenceLedger.expire` orders instants as TEXT, so an expiry written with a UTC offset retires evidence early or late, and an unparseable `as_of` expires every item (audit R12 W02.01; dossier case FP26)
+CL-1253 | GOVERNANCE / GATES | **[GOVERNANCE / GATES]** ARCH-06 section 46.3 and the section 46 gate disagree on which count the effective N is computed from, and the two readings give opposite verdicts on S1-4 today: 46.3 says *"The register is sized
+CL-1264 | AUTHORITY / RUNTIME | **[AUTHORITY / RUNTIME]** After a reboot the standing loops return at their prior authority, not in RECOVERY at A0: the Loop Manager's boot and logon triggers run `ensure`, which starts every registered loop, including t
+CL-1272 | FORWARD | **[FORWARD]** T-R14's edge check records the wrong cause when it cannot price a break-even: `edge_state` writes 'no break-even: the registry cannot price this instrument' whenever `breakeven` is None, but `edge_check_fro
+CL-1306 | TESTING | **[TESTING]** No Bayesian or empirical-Bayes evaluation of strategy performance exists: every selection statistic is frequentist and per-candidate, so nothing weighs the missed-discovery (Type II) cost of the corrections
+CL-1311 | TESTING | **[TESTING]** No historical crisis replay exists: nothing re-runs a candidate on named stress windows (e.g. 2008, 2020) to report its behaviour there before it is promoted
+CL-1327 | GOVERNANCE | **[GOVERNANCE]** The ask's claim gate reads only the `verdict` field of the verify and re-fetch records it trusts: obligation V1 (`verify_record.owed`) never re-applies the source rule its own module defines, never compa
+CL-1339 | HEALTH / REACH | **[HEALTH / REACH]** The runtime reach watcher built when Hussain overturned R-9 records only the three loops that existed then and its comparison is never run: `arm` is called in the tester, creation and fabric loops on
+CL-1349 | CREATION | **[CREATION]** The MinBTL variant cap counts a cell as a variant TRIED the moment it passes the gate, before any look: a cell the loop then defers (arm cap, tier share) or marks non-trial (infeasible window, no completed
+CL-1350 | BOOK | **[BOOK]** The venue book prices an IBKR LSE fill in pence as if pounds: an IBKR Flex statement fill (the only act that can close the IBKR capture hole) is held with `price` 7681.0, `quote_ccy` GBP and no price unit, and
+CL-1351 | TELEMETRY | **[TELEMETRY]** No store records a fill's liquidity role: the Kraken capture normaliser keeps no `maker` field, and the live post-only probe, whose design said its touch act 'reads the maker flag of a fill', hard-codes `
+CL-1353 | HEALTH | **[HEALTH]** The nightly's check on the health watcher measures the watcher heartbeat against the nightly's own START clock but reads the file more than an hour later, so 61 of its 94 receipts carry a NEGATIVE age, and a
+CL-1358 | TESTER / ISOLATION | **[TESTER / ISOLATION]** One torn reporting or learning input stops the whole T1 paper book: `t1_paper_run.main` reads `data/prospecting/bucket_cut_v1.json` (a telemetry label) with a bare `json.loads` and `data/loop_sta
+CL-1368 | RECEIPTS | **[RECEIPTS]** A fill receipt is never compared with the held fill it attests, so an edited or deleted held fill flows into the venue book and onto the UI under a receipt that does not attest it: the backfill finds an ex
+CL-1369 | COST | **[COST]** The config-versus-registry cost guard is registered INACTIVE on a premise false since 2026-10-26: `cost_scalar_vs_registry` says the 160 bps scalar 'matches the CURRENT Kraken schedule', but since the F93 conv
+
+ROWS kept by O3 not O1:
+CL-1017 | ['locus'] | **[SCENARIO]** register item Z02 (`M14-E24`) reads OPEN with no open carrier once CL-992 folds: E2-4 scores only when a consistent effective-vs-quoted divergenc
+CL-1039 | ['tag', 'locus'] | **[SIZER]** F101's fixed-fee netting subtracts each fill's flat from that step's return ADDITIVELY, so the sizer's net returns miss the exact paper path by the 
+CL-1162 | ['locus'] | **[COST]** The fee-change look-ahead and the reduction reconsideration run only inside the scenario harness: no production `RuntimePipeline` is built with a `fe
+CL-1164 | ['locus'] | **[SCENARIO]** The only sender that can place a strategy order, T2's `_live_order`, never writes the execution record E2-4 reads: it keeps the submission quote 
+CL-1195 | ['locus'] | **[FEATURES]** The Phase-2 feature builders turn missing or malformed inputs into valid-looking values: `DailyFeatureBuilder` maps a NaN ADX to trend_strength 0
+CL-1293 | ['tag'] | **[DATA / MONEY PATH]** The money-path live-cache check fails again: `tests/test_cl279_money_path_source.py::test_the_live_cache_reads_one_series_per_instrument
+CL-1320 | ['locus'] | **[TESTING]** The fault-injection and order-race harnesses run only by hand: `mc_order_races`, `mc_exception_handling` and the order-race harness are reached by
+CL-1333 | ['tag', 'locus'] | **[EXECUTION]** The IBKR connector throws away a valid two-sided quote when the last-price field carries IBKR's prefix or placeholder: `_to_float` calls float()
+
+CLUSTERS O1 not O3: ['F108-ENVIRONMENT-PINS', 'F109-ADOPT-AUTHORITY', 'F118-RELEASE-GATE-CLEARING', 'F130-F59-GATE-REGISTRATION', 'F149-AGENT-ROLE-REGISTRY', 'F18-STATISTICAL-POLICY', 'F20-HEALTH-ESTATE', 'F217-TIMING-LEAK-AND-ROLLING-HOLDOUT', 'F238-WC-HEAD-DISAGREE', 'F257-CLOSE-QUEUE-BACKLOG', 'F288-CONFIG-KEYS-UNCONSUMED', 'F289-SHORTFALL-SIDE-BLIND', 'F292-EVIDENCE-EXPIRY-TEXT-TIME', 'F301-MULTIPLE-TESTING-DEPTH', 'F303-STRESS-SCENARIOS', 'F309-T1-COMMON-MODE-INPUTS', 'F315-FILL-RECEIPT-UNRECONCILED', 'F316-COST-GUARD-PREMISE-STALE', 'F50-PASS-CANNOT-BE-REVOKED', 'F58-TRACKED-LIVE-STORES', 'F79-VENUE-FILL-FIELDS']
+CLUSTERS O3 not O1: ['F307-TEST-TOOLCHAIN', 'F47-HELD-BOOK-SERIES-KEY', 'F74-STANDING-REDS-UNOWNED']

@@ -1,0 +1,115 @@
+# R-CL1083-1 — CL-1083: how should the claim route tell a row ABOUT a kept kind from a row that only NAMES one? (F272, session A15, 2026-12-10)
+
+**Four-step: step 1 of 4**
+
+Self-resolved reading R-CL1083-1, PROVISIONAL, built under Hussain's direction
+of 2026-11-20 (ledger note 0766b79b) and sent to amos-assistant with its break-test. The kept kinds
+themselves are his and are not re-opened here: this is the READING of them only.
+
+Row: CL-1083 (vault `05-build/open-items.md`): *"`provisional_build.kept_kinds` classes a cluster as one of
+Hussain's kept kinds (Sharia screening, live money) by a bare WORD anywhere in an open row's cells, so a row
+that only MENTIONS a word refuses the cluster's provisional build"*. Measured data and scripts:
+`research/data/R-CL1083-1/` (every figure below is re-computable from them; tree 200345c1, vault working copy
+read 2026-12-10 ~20:30Z).
+
+## 1. Route (R4)
+
+The claim, with its file and quote: `adaptive_apex/governance/provisional_build.py`, `kept_kinds`:
+*"text = " ".join(cells)"* and every `SHARIA_WORDS` / `MONEY_WORDS` hit anywhere in that text keeps the
+cluster. Routing:
+1. our own data: answered here, step 1 below (the live register, 136 clusters with open rows).
+2. the docstring: *"The reading is deliberately WIDE and fails toward him: a false hit costs a wait for his
+   word, a miss costs a provisional build of a kind he kept"*. The width is DECLARED, so the defect claim is
+   not "it is wide" but "its false hits are many and cannot be cleared by anyone but him": the docstring
+   names the cost of a false hit and no route to repay it.
+3. provenance and scope: grade D, "A keyword is not a reading". Its own measurement (R-F247, 2026-11-20)
+   counted clusters kept, never which were kept FALSELY. Clause (c): the declared width explains why false
+   hits exist, never how many.
+4. consumers: `tools/fold_claim.py` (`claim --provisional`, both `admit` and `admit_self_resolved`) and
+   `dispatcher.read_world` through `dispatch_reader`. A false keep refuses a claim and holds a hand.
+5. what happened: A2 / F35 refused 2026-12-04 (the row's evidence); addendum 1508 (CL-918); amos-assistant
+   2026-12-10: F35 is still refused today. Measured below: F35 is kept today by CL-1342 ("screening" names
+   the health closure chain's screening rows) and CL-876 (FIXED in its Status cell, read open because its
+   fold is not yet recorded in `CL_DISPOSITION`: `fold_clusters.open_rows`, by design, CL-770).
+6. ledger: 0766b79b names the three kinds; no ruling fixes the word list.
+The step that answered: 1 (our stores), with the claim surviving 2-6.
+
+## 2. Differential
+
+- **G-A, the cells read are too many** (evidence, why and status cells quote other rows and consequences).
+- **G-B, the words are homonyms** ("screening", "capital", "allocation", "notional", "entitlement", "order
+  path" each carry an unrelated sense in this estate).
+- **G-C, mention versus use**: a row that names the kinds as concepts (CL-876 lists step 6's park reasons;
+  CL-1083 names the kinds it is about) is not about them, and no word reading can see that.
+- **G-D, recall holes the width hides**: the tag test is an exact match, so compound tags (`SIZING`,
+  `SIZER`, `CAPITAL / ALLOCATION`, `EXECUTION`, `DATA / MONEY PATH`) are not read as tags at all.
+Separating evidence: if G-A or G-B were the whole gap, a narrower cell or word reading would cut false
+keeps without misses. Step 1 measures it: it does not (O2, O3, O4, O6 each miss 4-8 kept clusters). G-C is
+what remains, and G-D is real (three must-keep rows O1 misses).
+
+## 3. Gap (R3)
+
+**What is missing:** a route by which a word-only keep can be CLEARED by a reading, held to who read it and
+to the row's text at the time, while a structural keep (tag, code locus, the F203 key) cannot be cleared at
+all. **What the system does today in its absence:** every word-only keep waits for Hussain, true or false;
+measured, 33 clusters with open rows are kept by words alone and 25 of them are false by an independent
+reading (step 1); and three rows a reader judges kept are kept by no structure (their compound tags are not
+read).
+
+## 4. Classification (drill step 6)
+
+Not money, a venue order, the universe or compliance: the change is to the claim tool's reading, and the
+three kinds are unchanged. It does narrow what waits for him, which is HIS boundary's implementation, so
+it is built PROVISIONAL (0766b79b's route) and surfaced to amos-assistant with its break-test, not decided
+here. No new number in a decision path is introduced without its basis stated.
+
+## 5. Pre-mortem
+
+Assume in a month this failed. Why? (i) A clear was given by a session that wanted the build, so a kept kind
+was built provisionally; (ii) a row was edited after its clear to add a kept subject, and the old clear
+still held; (iii) the locus list drifted as modules moved, and a structural keep silently stopped firing;
+(iv) clears piled up unreviewed and nobody could list them; (v) the widened tags kept so much more that
+sessions stopped claiming provisionally at all. Each is a break-test item in step 3 and a plant in step 4.
+
+## 6. Step 1: each option broken alone on our stores
+
+**Store:** the live register (vault working copy, `alerts.rulings._fault_rows`), the open rows of every
+cluster in `tools/fold_clusters.py` (`open_in`): **136 clusters with open rows, 441 open rows.**
+**Truth:** an independent blind reading of every row ANY option keeps (146 rows), by a separate agent given
+only 0766b79b's words and the rows (`truth_labels.json`): **74 KEPT (66 money, 8 Sharia), 58 NOT, 14
+UNCLEAR.** UNCLEAR is scored as must-keep (fails toward him), so **88 rows and 27 clusters must keep**.
+The truth is grade D (one reader); its limits are break-tested in step 3.
+
+| Option | What it reads | rows kept | rows missed | false rows | clusters kept | clusters MISSED | clusters false |
+|---|---|---|---|---|---|---|---|
+| O1 today | every cell, both word lists, exact tag | 138 | 3 | 53 | 56 | **0** | 29 |
+| O2 | fault, where, needs cells only | 101 | 8 | 21 | 36 | **4** | 13 |
+| O3 | O2 with quoted/struck spans removed, plus tag components and code locus | 108 | 9 | 29 | 38 | **5** | 16 |
+| O4 | tag components and code locus only, no words | 88 | 15 | 15 | 26 | **8** | 7 |
+| O5 | every cell with quoted/struck spans removed, plus tag components and locus | 144 | 0 | 56 | 57 | **0** | 30 |
+| O6 | unambiguous words anywhere, homonyms in subject cells only, plus structure | 119 | 5 | 36 | 45 | **4** | 22 |
+| O7 | O6 with homonyms anywhere (mention-stripped) | 145 | 0 | 57 | 58 | **0** | 31 |
+| O8 | O1 plus tag components and locus; a word-only keep may be CLEARED by a recorded second-party reading | (structure 88; word-only 58) | 0 by structure | — | structure 26, words-only 33 | 0 if every clear is right | 25 clearable |
+
+Each option broken alone:
+- **O1** misses CL-1039 (`[SIZER]`), CL-1195 (feature builders feeding sizing) and CL-1333 (`[EXECUTION]`
+  IBKR quote parse) as rows, though no cluster, because other rows carry the words; and keeps 29 clusters
+  falsely, among them F35 (today's refusal), F272 itself (CL-1083 names the kinds it is about; CL-1043's
+  evidence quotes a note titled "entitlement"), F246, F53, F85 (a market-data ENTITLEMENT, not money).
+- **O2** cuts false keeps to 13 and MISSES F18 (CL-1112, "paper and live read paths have no bad-print
+  guard": the keep is in its consequence cells), F50, F79, F316. Consequences live in the why and evidence
+  cells; dropping those cells drops the reason a row is a kept kind.
+- **O3** adds structure and still misses 5 clusters: the same consequence-cell keeps.
+- **O4** is the most precise (7 false) and misses 8 clusters: F212 (Kraken tier, fiat deposits), F288,
+  F293, F305 have no tag or locus that says money.
+- **O5 / O7** remove no false keep (stripping mention spans takes out few words) and add the structural
+  keeps: they fix G-D and nothing else.
+- **O6** splits homonyms from unambiguous words and still misses 4 clusters (CL-1112, CL-1239, CL-1264,
+  CL-1350, CL-1369 carry only homonyms, in consequence cells).
+- **O8**: structure keeps 26 clusters and cannot be cleared; 33 clusters are kept by words alone, **25 false
+  and 8 true** (F18, F212, F288, F293, F305, F316, F50, F79). Its whole risk is the clear: a wrong clear on
+  any of the 8 is a miss O1 never makes. Its whole gain is the 25.
+
+**Finding of step 1:** no word or cell reading tried separates ABOUT from MENTION on this register without
+missing a kept cluster (G-A and G-B are real but not the gap); the gap is G-C, and only a reading can close
+it. G-D (compound tags, locus) is a recall hole every option can close at no miss cost.
