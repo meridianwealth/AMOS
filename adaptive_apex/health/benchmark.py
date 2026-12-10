@@ -3695,6 +3695,9 @@ FAULT_CLASS: Dict[str, str] = {
     # cost scalar-vs-registry guard inactive on a premise false since
     # 2026-10-26 (audit R05 depth)
     "CL-1369": "K00:design",
+    # CL-NNNN: regime estimator, decay monitor and forecaster have no single
+    # composed predictor module
+    "CL-1370": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
