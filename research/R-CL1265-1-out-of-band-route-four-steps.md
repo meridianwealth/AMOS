@@ -211,3 +211,61 @@ a configured pinger whose last success is older than the watcher's bound reads R
 S7: a duplicate page for no measured case). **For Hussain:** whether to adopt R-b, which receiver, and its
 grace (this note's data: 30 minutes would have paged twice in 83 days, 15 minutes four times). Until he
 does, the estate is exactly as covered as today, and says so every night.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1265_deadman.py` exists)
+
+### 4.1 The world
+
+The watcher's own cadence, `data/health/watcher_cadence.jsonl` on the live tree (path as argv; its sha256 and
+row count printed by the gate), from its first real cycle (epoch after 2026-01-01; the 1970 seed row is
+dropped). Each row is a completed watcher cycle on the host. The notifier is taken as fresh at every cycle
+except where a plant says otherwise (no notifier heartbeat history is stored; the one RED on record falls
+inside a watcher dark spell, section 1.1). Read in memory; nothing is written; no clock (every time is a
+cadence epoch).
+
+### 4.2 The mechanisms under test (carried in the gate, moved unchanged into the library by the build)
+
+- `should_ping(cycle_completed, notifier_heartbeat, at)`: True only when the watcher cycle completed AND the
+  notifier heartbeat is a JSON object whose `last_cycle_epoch` is a number no older than
+  `ALERTS_HEARTBEAT_STALE_S` (30 minutes, the watcher's existing bound) at `at`. Absent, torn, non-object or
+  non-numeric reads False.
+- A receiver model, standing in for the third party (not built; the gate's only): it expects a ping every
+  `period` seconds and pages once when no ping has arrived for `period + grace`; it pages again only after a
+  ping has arrived (one page per dark spell). `period` = 300 s (the watcher's cycle). `grace` is the
+  receiver's setting, Hussain's: the gate reads 15, 30 and 60 minutes and decides at 30 (the watcher's own
+  notifier bound, chosen a priori so the off-host page and the on-host RED agree on what "dead" means).
+- R-a's model for comparison: a sender ON the host, which can send only at a completed watcher cycle, sends
+  when the notifier has been stale for 30 minutes.
+
+### 4.3 The arms
+
+Plants (each must PAGE, read RED, at grace 30, within `period + grace + period` of its start):
+P-MACHINE, the measured 2026-11-05 13:21Z dark spell, replayed from the cadence itself; P-NOTIFIER, the
+notifier stale for 60 minutes from a seeded cycle, the host and watcher up; P-WATCHER, the watcher's cycles
+removed for 60 minutes from a seeded point; P-TORN, the notifier heartbeat unreadable for 60 minutes from a
+seeded cycle. Twins (must NOT page, GREEN): T-HEALTHY, a seeded 7-day stretch with no cadence gap over 15
+minutes, unplanted; T-SHORT, the notifier stale for 10 minutes from a seeded cycle (under the grace).
+Comparison (deciding nothing): R-a under P-MACHINE and P-WATCHER (predicted: no page, the section 1.2 break);
+R-b's page count over the whole record at grace 15, 30 and 60.
+
+### 4.4 Seeds
+
+Fixed 1265 and 20261210 (where a plant or twin starts); one fresh seed passed as `--seed`, distinct from
+both, chosen when the gate is run and printed with the results.
+
+### 4.5 The decision rule (fixed now)
+
+**R-b ADOPT** if, on all three seeds, every plant pages within its bound and neither twin pages. Otherwise
+DO NOT ADOPT, and CL-1265 stays open on this reading. Reported, deciding nothing: R-a's pages under
+P-MACHINE and P-WATCHER, and the whole-record page counts at grace 15, 30 and 60 (section 3.1 read 4, 2 and 1
+dark spells; the gate's counts must agree with the cadence or the discrepancy is reported).
+
+No decision count is drawn from a time series that a feasibility block would bound: the cadence is replayed
+whole, and the plants are placed, not sampled for a rate.
+
+### 4.6 What is NOT claimed
+
+The receiver is modelled, not tested: its own availability, delivery latency and phone delivery are not
+measured, and nothing here grades any vendor. The notifier is assumed fresh outside the plants, because its
+heartbeat history is not stored; a real notifier death on the record would have shown as a
+`WATCH.alerts_notifier` RED, and there is one, inside a machine-dark spell.
