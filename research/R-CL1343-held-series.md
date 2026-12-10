@@ -1,0 +1,144 @@
+# R-CL1343 — the series the account HOLDS, read by T2 and kept current for T1 (F57 / CL-1343, CL-1250, CL-1361; session A1, 2026-12-10)
+
+**Four-step: step 1 of 4**
+
+Cluster F57-ISUS-RESEARCH-PROXY, re-opened 2026-12-10 when amos-assistant cancelled close
+F57-20261203T015138Z-437 for the new rows CL-1250 and CL-1343 (close queue record, "new open row
+CL-1343"). CL-1361 (F47, parked by amos-assistant the same day) is the same defect in
+`capital_framework._cache_path` and is named here because this build closes it too.
+
+Earlier research on record, read before this note: `research/R-F57-isus-research-proxy.md`,
+`research/R-CL813-isus-proxy-experiments.md` (R-F57-1 option (H), RULED "accepted", ledger addendum
+1595).
+
+## Route (R4)
+
+Claim A (CL-1343): `scripts/t2_live_run.py` `_decision_bar` builds the cache path from the registry
+name, quote: `safe = instrument.replace("/", "-").replace(".", "_")` then
+`path = REPO / "data" / "cache" / f"{safe}_daily.csv"`, so `ISUS` -> `ISUS_daily.csv`, a file that
+does not exist. The same line is in `_price_of`, the ADV read builds `f"{safe}_ohlcv.csv"`, and
+`adaptive_apex/testing/capital_framework.py` `_cache_path` reads
+`stem = {"BTC-USD": "BTC-USD_CC", "XRP-USD": "XRP-USD_CC"}.get(instrument, instrument.replace("/", "-").replace(".", "_"))`.
+
+Claim B (CL-1250): `adaptive_apex/testing/bar_refresh.py` `targets` reads
+`spec = series_spec(inst) if interval == "1d" else None`, so it refreshes SPY.US for the ISUS leg,
+while `scripts/t1_paper_run.py` steps the leg on `scoring_spec(inst)` (ISUS.LSE); and
+`adaptive_apex/health/watcher.py` `data_freshness` reads `symbol, declared = research_symbol(inst)`.
+
+The step that answered: step 2, the failing things' OWN docstrings. `bar_refresh.targets`: *"Every
+(symbol, interval) the forward stage reads for `rows` ... read with the spec T1 reads it with"*;
+`watcher._cache_last_bar`: *"Newest bar date in the daily cache the tester actually steps on"*;
+`_decision_bar`: *"the bar the promotion decision read, the Perold decision price"*. Each promises the
+series the leg is stepped or held on, and each keys a different one. Step 4 (who consumes):
+`t1_paper_run` is `scoring_spec`'s only caller (grep over adaptive_apex, scripts, tools). Step 5 (the
+store): `data/cache/ISUS_LSE_daily.csv` last bar 2026-12-07 at 2026-12-10 (read today, live tree);
+`data/tester/t2_status.json` holds BH-ISUS-001 at T1 with "no cached daily series for 'ISUS'" (the
+row's own measurement, 2026-12-10). Clause (a): two owners disagree (the declaration names the route;
+the readers key the registry name), and that is the finding.
+
+## Differential
+
+1. **A keying defect in each reader** (the readers build a stem from the registry name and never ask
+   the declaration). Evidence for: 45 of 46 registry instruments are their own cache stem; ISUS is the
+   one with a declaration (row CL-1343's census), and every reader that fails is one that skips it.
+2. **A missing file** (the cache should hold `ISUS_daily.csv`, and a writer stopped). Evidence against:
+   no writer in adaptive_apex, scripts or tools has ever written `ISUS_daily.csv`
+   (`grep -rln ISUS_daily` over adaptive_apex, scripts, tools and tests finds two files, neither a
+   writer: `adaptive_apex/health/benchmark.py`, the CL-1361 class comment, and
+   `tests/test_f47_held_book_series.py`), and the CL-813 build moved T1 to
+   the route on purpose.
+3. **The wrong series declared** (T2 should read SPY.US, the research symbol). Separated by step 1
+   below: SPY.US is priced in USD, the account holds and is filled in pence; it is not the account's
+   risk.
+
+Evidence separating 1 from 2: the registry name never had a file; the route's file exists and is the
+one T1 scores. Hypothesis 1 stands.
+
+## Gap
+
+**Missing:** one resolution of a registry instrument to the series the account HOLDS, shared by every
+reader that prices, sizes or times what the account holds; and a refresh and freshness watch keyed on
+the series T1 actually steps.
+
+**What the system does today in its absence:** T2 holds BH-ISUS-001 at T1 every day on a missing file
+(deployment UNMEASURED); a hand send would journal no decision bar, no Perold decision price, and an
+order tag stamped with the send time; the ADV read finds nothing (and, keyed by hand to the route,
+would read pence as dollars, 100x); T1's leg has stepped no bar after 2026-12-07 and the freshness
+watch reads SPY.US fresh, so the stall reads as health.
+
+## Classification
+
+Not money, not a venue order, not the universe, not compliance, not a section 51/46.3 amendment, not
+an append-only rewrite, not an external send. It touches T2's sizing inputs and the order intent's
+journal fields, which is why CL-1343 carries a ruling (which series T2's readers take). No NEW NUMBER
+enters a decision path: the pence-to-pound factor is the venue's unit (1/100, already
+`execution/account_conversion._SAME`), and T2's own `GBP_USD_A_PRIORI` is reused, not set. The ruling
+is built PROVISIONAL under Hussain's direction of 2026-11-20 (ledger 0766b79b) with this note's four
+steps.
+
+## Pre-mortem
+
+Assume this fix failed in a month. Why?
+- The route file is refreshed but in the wrong field or unit (close vs adjusted_close, pence vs
+  pounds), so the leg steps on a series T1 never scored: guarded by reading through `scoring_spec`'s
+  own spec, never a hand-built one.
+- A consumer of the order tag or the decision price expected USD: the fills are journalled in the
+  venue's unit (pence; `runtime/execution_quality.py` "bought 7681, sold 7668, 13 GBX apart"), so the
+  decision price in pence is the same unit; stated, not assumed, and tested.
+- The ADV in pence inflates capacity 100x: converted at the venue unit, tested with a plant.
+- The correlation on the route understates co-movement with US legs (step 1: by about 0.13), so ISUS
+  is sized as more diversifying than it is: carried as a stated limit and logged as its own fault
+  (it applies to every non-US leg, not ISUS alone).
+- The cost dial is re-keyed by accident (`instrument_of` must stay `ISUS`, the cost registry's key):
+  guarded by changing only the series readers, never `instrument_of`.
+
+## Step 1 — each option broken alone on our stores (R-CL1343-1; session A1, 2026-12-10)
+
+The ask: which series T2's four readers (deployment risk, decision bar and price, share price, ADV)
+take for a declared instrument. Options, each broken ALONE on the live caches, read-only, in process
+(`capital_framework.instrument_risk` with `CACHE` pointed at the live `data/cache`, as of 2026-12-10;
+scratch scripts `f57/step1.py`, `f57/step1b.py` in the session scratchpad, recorded here because the
+scratchpad does not survive a clear):
+
+- **O0, today** (registry name): `instrument_risk` lists ISUS absent; vol, worst day and every pair
+  are missing. Broken: the leg is out of the book on a missing file.
+- **O1, the trade route everywhere** (ISUS.LSE, `ISUS_LSE_daily.csv`): vol_annual 0.160854, worst
+  day 0.062748, 41 pairs; correlation median 0.214, AMD.US 0.342; highest with ABBN.SW 0.570,
+  ASML.AS 0.555, AI.PA 0.494 (European closes).
+- **O3, the research symbol everywhere** (SPY.US): vol_annual 0.181632, worst day 0.109424;
+  correlation median 0.431, AMD.US 0.636; highest with ADI.US 0.704, AAPL.US 0.699, LRCX.US 0.686.
+  Its last close is 724.75 USD (2026-12-09) against the route's 7369.0 pence: a decision price on
+  SPY.US is in a different instrument and unit from every fill the venue journals for ISUS (pence).
+- **O2, split** (per-member stats, price, decision bar and ADV on the route; correlation on SPY.US):
+  O1's vol and worst day with O3's correlations.
+
+**The break that decides between O1, O2 and O3 is the correlation**, since price, decision bar and ADV
+can only be the held instrument's (O3 prices a different instrument). Against a weekly (ISO-week last
+close) correlation of the ROUTE with each leg, which removes most of a 5.5-hour close gap, over the
+risk window (3,653 days to 2026-12-10):
+
+| pairs | route daily: median bias, MAE | SPY.US daily: median bias, MAE | max(route, SPY.US): MAE |
+|---|---|---|---|
+| 28 US legs | -0.138, 0.137 | +0.155, 0.154 | 0.154 |
+| 13 non-US legs | -0.066, 0.075 | -0.113, 0.123 | 0.071 |
+| all 41 | -0.128, 0.117 | +0.123, 0.144 | 0.128 |
+
+AMD.US: weekly reference 0.456, route daily 0.320, SPY.US daily 0.575.
+
+- O1 BREAKS on sign: the route's daily correlation reads LOW against US legs (median -0.138), the
+  Epps direction, so ISUS would be sized as more diversifying than it is. The same bias applies today
+  to every non-US leg against every US leg; it is not ISUS's.
+- O3 and O2 BREAK on instrument: SPY.US reads HIGH against US legs (+0.155) and LOW against European
+  ones (-0.113). It is a USD instrument with no GBP leg, so it co-moves with US stocks more than the
+  GBP-held fund does. It is a different risk, not a better reading of this one. O2 would make ISUS the
+  only leg whose correlation is read on another instrument.
+- max(route, SPY.US) is no better overall (MAE 0.128 against 0.117).
+
+N is 41 pairs over one window, measured, not sampled; the weekly reference has about 520 returns per
+pair. This is a measurement on one window, and step 4 repeats it on data this step did not read.
+
+**Reading of R-CL813 E4, which this does not overturn:** E4 measured the held BOOK's co-movement
+(the g4 tail measure, against the research object the book was judged on), where a US-close series is
+right. T2 sizes the account's holding, whose risk is the route in GBP. R-F57-1 (H)'s own words,
+"split by purpose", fit both: research questions on the research object, money questions on the
+held instrument.
