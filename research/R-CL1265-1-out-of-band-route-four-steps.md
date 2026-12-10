@@ -7,7 +7,7 @@ the recommendation; any live act (a new bot, an e-mail account, a credential) st
 CL-1352 (the same watcher check is silenced by an absent heartbeat file) is an engineering row in the same
 cluster, and the same section of `adaptive_apex/health/watcher.py`; it is built beside this, not decided here.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -120,3 +120,31 @@ Measured by `research/R-CL1265-gate/step1_measure.py` (read-only, live tree's st
 - G3: O1.1's exercise is unpassable while the watcher writes no GREEN. Engineering, in this cluster.
 - CL-1352: an absent or unreadable notifier heartbeat silences both notifier checks. Engineering, in this
   cluster.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Fetched 2026-12-10 by a research-leg agent (session A10). Its caveat is carried: the quotes came through the
+fetch tool's reader, so `tools/refetch_check.py` re-fetches each before this note is called READY.
+
+| # | Source | Grade (and what is sold) | Quote | Bears on |
+|---|---|---|---|---|
+| S1 | Prometheus docs, Alerting practices, "Metamonitoring" and "Black-box", https://prometheus.io/docs/practices/alerting/ | B: the project's own guidance for its open-source tool; nothing sold | "It is important to have confidence that monitoring is working." External black-box monitoring "also serves as a fallback in case internal systems completely fail." | For O5: a check that survives total internal failure |
+| S2 | kube-prometheus runbook, Watchdog, https://runbooks.prometheus-operator.dev/runbooks/general/watchdog/ | B: nothing sold | "an alert meant to ensure that the entire alerting pipeline is functional"; if it stops it "should alert external systems that this alerting system is no longer working." | For O5: the receiver of the dead-man is outside the pipeline |
+| S3 | Beyer et al., Site Reliability Engineering (2016), ch. 10 Practical Alerting, https://sre.google/sre-book/practical-alerting/ | B: practitioners; the book is free | "relying solely upon white-box monitoring means that you aren't aware of what the users see" | Weak for O5: names black-box, does not require an independent path |
+| S4 | SRE Workbook, Monitoring, https://sre.google/workbook/monitoring/ | B | "Your monitoring system is as important as any other service you run." "We recommend keeping the components of your monitoring system loosely coupled." | Against O1 to O4: same host is tight coupling |
+| S5 | healthchecks.io docs, https://healthchecks.io/docs/ | B: SELLS hosted heartbeat monitoring ($0 to $80 a month) | it "works as a dead man's switch for processes that need to run continuously" and "raises an alert as soon as a ping does not arrive on time." | O5 exists as a product, with a free tier; a description, not a measurement |
+| S6 | Chromik et al. (2022), Frontiers in Digital Health, systematic review of 69 studies, https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full | A (peer-reviewed review) | "Alarm fatigue occurs as a result of an overwhelming amount of alarms." "ICU staff experiencing alarm fatigue might delay or dismiss alarms" | AGAINST adding channels: duplicate or frequent pages get dismissed (pre-mortem 2) |
+| S7 | Prometheus docs (S1's page), https://prometheus.io/docs/practices/alerting/ | B | "Aim to have as few alerts as possible." | AGAINST duplicate routes |
+| S8 | InfoQ on Nanit (2022), https://www.infoq.com/news/2022/05/monitoring-monitoring/ | C: journalism | the old monitor-of-monitors "also contained a single point of failure in the design"; the fix: "the system being monitored sends a heartbeat to another monitoring system." | Both ways: a meta-monitor has its own single point; the cure is a heartbeat to an outside system |
+
+Not obtained (named so nobody cites them from this note): IEC 61508's common-cause method and LOPA's
+independence requirement (the primary texts returned 403 or unreadable PDFs). The common-mode argument here
+rests on our own measurement (1.1), not on those standards.
+
+What the sources settle and what they do not. The only route the A and B sources support is O5, and they
+support it for the reason 1.1 measured: the alarm about a failed pipeline must not share the pipeline's
+failure. No source supports O1 to O4 on the same host. The contrary source (S6, grade A, clinical) does not
+show that one rare heartbeat page causes fatigue; it does show that frequent or duplicate pages get dismissed,
+which bears on two things this note must settle: the grace period (16 machine-down events in 83 days, most of
+them short reboots), and whether O4 runs BESIDE O5 (two pages for one event). No source measures any route's
+reliability; that would be grade E, and our 83 days are its input.
