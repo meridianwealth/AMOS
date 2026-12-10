@@ -1,6 +1,6 @@
 # R-VERIFY-DESIGN-2026-12-10 — verifying every build without the builder checking its own code
 
-**Four-step: step 3 of 4** (step 4 pre-registration below; results follow after the gate lands)
+**Four-step: step 4 of 4** (complete: pre-registration 70bbe8bf, gate fa93046c, results below)
 
 Session live-review, 2026-12-10, at repo 075fd234. Asked by Hussain (verbatim, abridged): "how can we do it so that
 after every build it gets tested, so that no gaps are left ... not the builder who's coded is checking his own code.
@@ -182,3 +182,77 @@ way it goes; a failed rule means the recommendation is withdrawn or narrowed in 
 **Plants (the gate's own RED and GREEN):** RED, a placebo layer with detection 0 added to H1 must NOT reduce escapes
 beyond the materiality margin, and a same-model reading with RHO = 1 must catch NO SPEC fault; GREEN twins, H1 itself
 and a reading with RHO = 0, through the same simulation path.
+
+## 5. Results (scored run, gate fa93046c, `--run-on 2026-12-10`, BUILDS 2,000, seeds 7, 20261210 and fresh 739960)
+
+**Simulation leg:** scripts/mc_verify_design.py
+
+Run from the landed bytes (the working-tree blob equals `fa93046c:scripts/mc_verify_design.py`). Output kept at the
+session scratchpad, `verif_sim/scored_run_2026-12-10.txt`. Verdict line, verbatim: "GREEN: plants behave; H4 DOES NOT
+STAND under the pre-registered rule; H2 calibration DOES NOT WORK".
+
+**Plants (gate validity):** on every seed, placebo_red 0, blind_red 0, blind_twin_catches 144 of 144. The gate is valid.
+
+**Medians over the 144 worlds (seed 7; seeds 20261210 and 739960 agree in every ordering):**
+
+| Design | escapes / 100 builds | never caught / 100 | builds a caught fault lived | verifier minutes / build |
+|---|---|---|---|---|
+| O1 | 127.0 | 127.0 | 0.00 | 54.0 |
+| O2 | 150.4 | 150.4 | 0.00 | 58.0 |
+| O3 | 168.6 | 168.6 | 0.00 | 23.5 |
+| O4 | 199.8 | 113.5 | 10.48 | 270.0 |
+| A1 | 132.4 | 132.4 | 0.00 | 25.0 |
+| A2 | 171.4 | 171.4 | 0.00 | 0.0 |
+| A3 | 188.8 | 188.8 | 0.00 | 0.0 |
+| H1 | 126.2 | 126.2 | 0.00 | 83.0 |
+| H2 | 116.9 | 116.9 | 0.00 | 110.7 |
+| H3 | 112.6 | 112.6 | 0.00 | 25.0 |
+| H4 | 73.7 | 48.8 | 1.52 | 405.5 |
+| H5 | 60.6 | 41.3 | 1.26 | 405.9 |
+
+**The pre-registered rule, scored as written:**
+- (i) H4's escapes below each of O1-O4, A1-A3 and H1 by the material margin: **144 of 144 worlds on every seed** (each
+  single comparison also 144 of 144). MET.
+- (ii) H4's verifier minutes per build at or below 70: **0 of 144 worlds on every seed** (405.5 minutes, of which 270 is
+  the amortised wave). NOT MET.
+- **H4 DOES NOT STAND.** The recommendation of step 3 is WITHDRAWN as stated: it catches materially more than every
+  alternative, and costs about six times the median build in verifier time.
+- H2's planted-fault calibration beat H1 by the material margin in **43, 46 and 46 of 72** skim worlds (60-64%), below
+  the 90% rule. **The calibration DOES NOT WORK** to the pre-registered standard.
+- H5 over H4 (reported, not decided): median gain 11.2, 12.3 and 10.1 escapes per 100 builds by seed.
+
+**What the run shows that the rule did not decide (exploratory; each needs its own pre-registration before it is
+recommended).**
+- H3, the executable ratchet alone (blind spec-tests + reach + mutation reported), escapes 112.6 per 100 builds at 25
+  verifier minutes: fewer escapes than H1 (126.2 at 83 minutes) and H2 (116.9 at 110.7 minutes) at under a third of
+  their cost. Hussain's reading-based pipeline is dominated on both axes by the executable layers in this model.
+- Most of H4's cost is the wave (270 of 405.5 minutes); its build-time layers cost about 135 minutes. The registered
+  metric counts a wave catch as an escape, so the wave buys latency (a caught fault lives 1.5 builds, not forever),
+  not fewer escapes.
+- The different-model verifier (H5) is the largest single gain left (about 11 escapes per 100), which the model
+  attributes to the shared-misreading residue no same-model layer reaches.
+
+**Limits of this run.** The spec-test and plant costs, LAMBDA, SHARE_SPEC, RHO, TRACE, P_A1, the mutation action rate,
+P_REACH and SKIM are a priori (section 4); P_READ and P_DEPTH are derived from one audit wave whose reviewers were not
+independent of each other (the capture-recapture estimate is a floor). The cost threshold of 70 minutes is the median
+build; a design that costs more per build but runs only on a share of builds was not in the registered set.
+
+**Graded sources the results stand on (R-24 (c)), restated from step 2's full-text reading, grade first; no new
+source is read here:**
+
+| Grade | Source | What it carries into the results |
+|---|---|---|
+| A | Knight & Leveson 1986, IEEE TSE 12(1) | same-specification versions fail together far above independence: the shared-blindness term RHO |
+| A | Huang et al., ICLR 2024 | self-correction without an oracle does not improve, and can lower, accuracy: readings rank below executable layers |
+| A | Just et al., FSE 2014 | 73% of real faults coupled to mutants: P_MUT |
+| A | Inozemtseva & Holmes, ICSE 2014 | coverage correlates only low to moderately with effectiveness: TRACE kept near 1 |
+| A | Petrovic et al., ICSE 2021 | mutants on changed lines coupled to 70% of high-priority bugs: A2 on changed lines |
+| A | Bacchelli & Bird, ICSE 2013 | about 15% of review comments indicate a possible defect: peer review (O3) finds few defects |
+
+**Agreement:** the three legs agree on the direction and disagree on the recommendation's cost. Our stores (step 1)
+showed same-model readings find about a fifth each and the close route cannot carry more load; the literature (step 2)
+said executable oracles the author did not write beat readings; the simulation ranks the executable ratchet H3 above
+the reading pipelines H1 and H2 at a third of their cost, and H4 first on escapes but unaffordable under the 70-minute
+rule. The recommendation is therefore NARROWED: no design is recommended under this pre-registration; H3 (and a cheaper
+H4 without the wave, or with reading on a share of builds) is the candidate for a next pre-registration.
+
