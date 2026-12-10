@@ -1,0 +1,166 @@
+# R-CL1184 — the fourteen creation passes judged before the weekly batch control
+
+F176-MULTI-INSTRUMENT-LANE / CL-1184, session A3, worktree wt-A3, 2026-12-10. Handed by amos-assistant
+(batch B-2026-12-10, Hussain "yes", 2026-12-10). Ruling ask R-CL1184-1, four steps, then a PROVISIONAL build
+with its break-test (addendum 718; the claim route 0766b79b).
+
+**Four-step: step 1 of 4**
+
+## 1. The question
+
+The register row (vault `05-build/open-items.md`, CL-1184, ruling cell): *"YES — whether passes judged before
+the weekly BHY control (2026-11-16) are closed retroactively under it, re-judged on a fresh untouched cohort, or
+kept with a recorded exemption; and, if closed, which p a row that never recorded `door_p` enters with"*.
+
+The judge (R10 group 4, `audit/handbacks/depth_judge/R10 judge scope 4 of 6 (part 1 of 2).txt` line 22):
+*"CL-1184 | STANDS NARROWED. The 14 pre-2026-11-16 timing passes never went through the ruled weekly BHY. On
+replayed door_p (hypothesis-grade) none of the 12 non-void passes survives; the sole survivor, S-BG-7900, is
+VOID. 11 are HOLDING_AT_T1."*
+
+## 2. Route (R4)
+
+The defect claim, with its file and quote: `adaptive_apex/research/batch_control.py` `close_due` builds its
+open set from `unresolved_pending(pending, resolved)` only (*"Every week before `run_on`'s that holds an
+unresolved pending row, closed"*), and its docstring says a final pass goes PENDING only *"since this build"*.
+So a pass written to `bg_passes.jsonl` before 2026-11-16 is never in any week the closer closes.
+
+1. Our own cached data: the live `data/loop_state/bg_passes.jsonl` (57 rows, last written 2026-10-29) holds
+   **0** rows with `batch_control`, **0** with `door_p`, **0** with `judged_on`; `run_on` 2026-08-28 to
+   2026-10-29. `bg_pending.jsonl` and `bg_batch_control.jsonl` are absent. Every pass on record predates the
+   control. The step answers: the claim stands.
+2. The docstring (`batch_control.py`): *"A row without `door_p` (a failure written before this build, or a door
+   that could not be computed) enters m at p = 1 and is never a discovery."* It names failures, never PASSES
+   written before the build: the module is silent on them (clause (b): silence is a surviving claim).
+3. Provenance and its scope: ruling f5c169cc (addendum 1231) rules *"each weekly judged batch is controlled
+   with BHY at q 0.05"*; it is dated 2026-11-16 and says nothing about batches judged before it.
+4. Consumers: the T1 to T2 path never reads the creation pass again after admission. `testing/intake.py:243`
+   and `:294-295` read `final_pass` once, at admission; `testing/promotion_judge.py:279-281`: *"Four
+   conditions, every one measured-cost or parity — T-R11 forbids any returns-based criterion"*. The only things
+   that stop a strategy reaching T2 are `config/void_evidence.yaml` (hand-written, each entry carrying its
+   ruling) and the stage record's demote or retire (`forward_judge`). So refusing a pass in `bg_passes` alone
+   would stop nothing.
+5. The store of what happened: `data/tester/t2_status.json` (as_of 2026-12-10): of the 14, 11 HOLDING_AT_T1,
+   S-BG-7900 and S-BG-7903 VOID (addendum 665), S-BG-10385 DEMOTED.
+6. The ledger: no disposition of R-CL1184 exists (grep of `MILESTONE_LEDGER.md` for CL-1184 / R-CL1184 empty
+   on 2026-12-10; the depth-judge compile lists it as "already asked: B13", never answered).
+
+Answered at step 1 (the store), confirmed by 4 (consumers).
+
+## 3. Differential
+
+- **G1, the closer's reach:** the control only reads PENDING rows, so pre-control passes are out of its reach
+  (locus `batch_control.close_due`).
+- **G2, the record's silence:** nothing marks a pass as *uncontrolled*, so every reader (intake, T2, reports)
+  reads it as a controlled pass (locus the pass row and `t2_status.json`).
+- **G3, the consumer's blindness:** even a refusal recorded on the pass would not reach T2, because T2 reads
+  only the void list and the stage record (locus `scripts/t2_live_run.py` `refuse_before_pooling`).
+
+Evidence that separates them: G1 alone is not the gap — extending `close_due` to pass rows would write a
+REFUSED block that, by step 4 of the route, no consumer acts on. G2 and G3 are both true and are one gap seen
+from two ends: the decision has no carrier from the creation record to the promotion path.
+
+## 4. Gap (R3)
+
+**Missing:** a record of which paper-book strategies stand on a creation pass that no batch control ever
+judged, the reading that control would have given, and a refusal on the promotion path that acts on it.
+**Today, in its absence:** the 14 read as ordinary passes everywhere; 11 sit HOLDING_AT_T1 on cost and parity
+conditions only, from where `t2_promotion_gate` (no returns criterion, T-R11) can carry them to
+READY_AWAITING_LIVE_FLAG once their cost conditions fill.
+
+## 5. Classification
+
+Delegation interval: **a NEW decision in a decision path** (which strategies may be promoted) and **the
+retroactive application of a ruling** — Hussain's ruling, so the row is ruling-held and built PROVISIONAL
+under 0766b79b. The live act of removing a strategy from the forward book is a `config/void_evidence.yaml`
+entry carrying his ruling, and stays his. No venue order, money, sizing, universe or Sharia surface is touched:
+T2 already sends no order without the operator's `--live` (`t2_live_run.py:1662-1668`). A hold on T2 makes the
+route narrower, never wider.
+
+## 6. Pre-mortem — "this failed in a month: why?"
+
+- The hold was keyed on a field (`batch_control` absent) that a later pass also lacks for an innocent reason
+  (a door that could not be computed), so a controlled-era pass is held wrongly.
+- The retroactive reading was computed on today's data vintage and a door_p that CL-1346 then changes, so the
+  recorded verdict silently disagrees with the method in force.
+- A strategy re-admitted under a fresh judgement keeps the old id and stays held for ever (no release path).
+- The hold reached `t2_status` but not the reports a human reads, so the decision was invisible.
+
+## 7. Step 1 — each option broken alone, on our stores
+
+Every figure below is **derived from data**: the live stores named, read-only, 2026-12-10 (live tree
+`C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, `data/` shared with release r20261207-0ba5bb7), plus A7's
+replay (`audit/handbacks/door_drafts/depth/A7_R03/note_CL-1184.md`, session A7, R03 depth 4.1), carried by
+section and re-read here, not re-derived.
+
+**The fourteen** (`bg_passes.jsonl`; `t2_status.json`): S-BG-0238 breakout AMD.US 2026-08-30 SPA p 0.0061;
+0239 ma_cross AMD.US 08-30 0.0091; 7669 stretch_reversion CHFSGD 09-09 0.0467; 7685 stretch_reversion CHFZAR
+09-09 0.0009; 7900 stretch_reversion MXNZAR 09-09 0.0 (VOID); 7903 stoch_rsi MXNZAR 09-09 0.0003 (VOID); 8878
+ma_cross ABBN.SW 09-01 0.0322; 10385 breakout 009150.KO 09-18 0.0459 (DEMOTED); 10696 divergence AIQUY 09-17
+0.0002; 10924 macd ATEYY 09-17 0.0474; 11265 rsi_reversion CHRW 09-18 0.0009; 12567 ma_crossover DPLM.LSE 09-18
+0.001; 14325 stoch_rsi MCK 09-22 0.0412; 15164 stretch_reversion PSO 09-24 0.0337.
+
+**Their forward record since selection** (`t2_status.json` `why`, as_of 2026-12-10): the 11 held have 0 to 11
+fills each (0238 n 4, 0239 8, 7669 5, 7685 4, 8878 2, 10696 0, 10924 5, 11265 2, 12567 1, 14325 5, 15164 2
+fills in the per-fill dial), every one *"below the 30 floor (T-R3)"*. Two carry a forward edge estimate:
+0238 *"measured 0.000973 (lower 95% bound -0.014522)"* on 31 informative of 64 steps; 14325 *"measured 0.005872
+(lower 95% bound -0.000459)"* on 32 of 53.
+
+### Option A — close retroactively, a row without door_p entering at p = 1 (the code's own rule)
+
+- Measured (A7 item 3A, `close_due` on scratch copies, weeks W35-W40, m 16 / 1,663 / 780 / 1,106 / 1,147 /
+  546): **0 promoted, all 14 REFUSED**, BHY threshold 0.0 in every week.
+- **Break A1, zero power:** with every p = 1 the procedure cannot discover anything; a true edge at p 1e-12
+  is refused like a null. It is not a test, it is a blanket refusal dressed as one.
+- **Break A2, no carrier:** written to the pass store it moves nothing (route step 4): T2 never re-reads the
+  pass. Alone, option A changes no strategy's state.
+- **Break A3, the rule's scope:** the p = 1 rule is written for *failures* (route step 2); applying it to
+  passes extends it.
+
+### Option A' — close retroactively on a replayed door_p
+
+- Measured (A7 items 2-4): replayed door_p at cost 2 x side for the 14: 0238 .0034, 0239 .037, 7669 .055, 7685
+  .035, 7900 8.2e-12, 7903 6.3e-4, 8878 .023, 10385 .0050, 10696 .032, 10924 .061, 11265 .025, 12567 .040, 14325
+  .0024, 15164 .040. Through the real closer: **1 of 14 promoted (S-BG-7900, already VOID)**, 13 REFUSED; the
+  most favourable of six cost/label variants gives the same.
+- **Break A'1, replay fidelity:** 7669 and 10924 replay above 0.05 although their door PASSED, so the replay is
+  not the judgement's series or cost (today's vintage). Hypothesis-grade.
+- **Break A'2, the failures' p are unknown:** no failure row in W35-W40 carries door_p. 9 of the 14 need a rank
+  above m and are refused whatever those p were; 4 (0238, 7903, 10385, 14325) could survive only if 4 / 58 / 723
+  / 239 failure rows in their weeks had p below their bar (A7 item 4). That is a quantity no store holds.
+- **Break A'3, the p's method is moving:** CL-1346 (A2, F18) measured door_p over-rejecting on heavy tails and
+  recommends E2, an aggregated door (`research/R-CL1346-1-door-p-tail.md` section 4). A verdict resting on
+  door_p values would need recomputing when E2 lands.
+- **Break A'4, the survivor is not evidence:** 7900 stands on MXNZAR daily with 91% zero returns and kurtosis
+  220 (A7 item 5), VOID by addendum 665.
+
+### Option B — re-judge on a fresh untouched cohort
+
+Two readings of "fresh":
+- **B-rejudge, through the existing re-judge list** (`batch_control.open_rejudges`, the QUARANTINE ruling
+  389323d5's route: *"the cell is judged once afresh as an ordinary on-time row in the next live week"*).
+  **Break B1, reused holdout:** the creation judge's holdout is a fraction of the whole series
+  (`holdout.boundary_for_dated`, `int(total * (1 - fraction))`). The cells' series span years (MXNZAR's holdout
+  began 2017-12-05, A7 item 5), and about 2.5-3.5 months have passed since each pass, so a re-judgement today
+  reads a holdout that is mostly the one the pass already read. It is not untouched. (389323d5 accepted the
+  re-judge for a late *week key*, a different defect: there the holdout had not been the selecting read.)
+- **B-forward, on post-selection data only:** the forward paper record is the only data no selection touched.
+  **Break B2, no power for years:** 0 to 11 fills per strategy in about three months, every one below the
+  30-fill floor; the two forward edge bounds on record both include zero. **Break B3, a settled ruling:**
+  T-R11 forbids a returns-based criterion at T2 (`promotion_judge.py:279-281`); a forward-returns confirmation
+  as a T2 condition re-opens it. The forward returns test that exists decides retirement only
+  (`forward_edge_check.py:101`, `ALPHA = 0.05`, anytime-valid).
+
+### Option C — keep, with a recorded exemption
+
+- **Break C1, the ruled control's own measurement:** an uncontrolled batch of 613 cells had 55-87% of its passes
+  false on planted worlds (`batch_control.py` docstring; `research/R-CL697-sample-size-and-basket.md` section 9).
+  On both readings above, 13 of 14 (A') or 14 of 14 (A) would be refused. An exemption keeps on the T2 route
+  eleven strategies the ruled control would most likely have refused.
+- **Break C2, nothing is hidden but nothing is controlled:** a recorded exemption is honest about the gap and
+  closes none of it; the paper book stays the Stage 1 evidence base on passes with no multiplicity control.
+
+### What step 1 finds across the options
+
+No option is unbroken. The one robust fact: **on every reading (A, A', A' at its most favourable variant) none
+of the 12 non-void passes survives**, and for 9 of them that holds whatever the unknown failure p's were. A
+fresh cohort exists only in the forward record, and it has no power yet.
