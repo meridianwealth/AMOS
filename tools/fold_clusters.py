@@ -1126,7 +1126,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136", "1161", "1162"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136", "1161", "1162", "1380"),
         founded_on=("239",),
         files=("tools/known_failures.py",),
         tier=3,
@@ -2733,7 +2733,7 @@ CLUSTERS = (
     Cluster(
         key="F281-PROVENANCE-VENUE-LABEL",
         mechanism="a series' provenance has one venue field, the venue it is priced and calendared at, and no field for the exchange its bars came from, so a cross-exchange series (Binance bars priced at Kraken) is a silent choice where the replay adapter says it must be a stated one",
-        rows=("1154",),
+        rows=("1154", "1381"),
         founded_on=("1154",),
         files=("adaptive_apex/series/provenance.py", "adaptive_apex/replay/csv_replay_adapter.py"),
         tier=3,

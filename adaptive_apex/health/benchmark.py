@@ -3726,6 +3726,12 @@ FAULT_CLASS: Dict[str, str] = {
     # below one venue unit (1308.HK lot 1000, ASML whole share); 21.4% of the
     # IBKR book
     "CL-1379": "K05",
+    # decline_staleness red again: runtime/cash_ledger.py arrived after
+    # VERIFIED_ON; fails every close's T
+    "CL-1380": "K12",
+    # R-CL1154 gate script carries a Binance klines endpoint outside the
+    # single history channel; fails every close's T
+    "CL-1381": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
