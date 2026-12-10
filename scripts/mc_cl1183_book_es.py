@@ -24,10 +24,11 @@ R24 = {
     "same_path": "the same drawn worlds under every plant, plant or not",
     "seeds": {"fixed": [1183, 20261210], "fresh": "--seed, drawn at run time and recorded"},
 }
-PREREG = "research/R-CL1183-book-es-budget.md section 4 (c2e31677)"
+PREREG = "research/R-CL1183-book-es-budget.md section 4 (c2e31677), corrected 4.1 (df1bd08e) after run 1"
 CAPITAL = 10_000.0          # derived from data: the live framework's capital (t2_status, 2026-12-10)
 KELLY_CAP = 0.213           # derived from data: the live framework's c(L) (t2_status, 2026-12-10)
-TOL = 1e-6
+TOL = 1e-6                  # I2 (point vs es_fraction x capital), unchanged
+TOL_I1 = 0.0125              # derived: the record rounds to pennies; 0.005 + 1.5 x 0.005 (correction 4.1)
 I4_MIN = 50                 # chosen a priori (pre-registration section 4)
 
 
@@ -84,7 +85,7 @@ def run_seed(seed, n_worlds, plant):
             res["ranged"] += 1
             lo, hi = rec
             p = point if point is not None else (est.sizing_fraction or 0.0) * CAPITAL
-            if hi > 1.5 * p + TOL or hi > bound + TOL or lo < floor - TOL:
+            if hi > 1.5 * p + TOL_I1 or hi > bound + TOL_I1 or lo < floor - TOL_I1:
                 bad.append("i1")
             if p > es_frac * CAPITAL + TOL:
                 bad.append("i2")
