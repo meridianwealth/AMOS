@@ -5,7 +5,9 @@ CL-1091, research/R-CL1091-focused-store-census.md section 10). Base 200345c1 (w
 
 ~~**Four-step: step 1 of 4**~~ *(struck 2026-12-10: step 2 landed, section 6)*
 
-**Four-step: step 2 of 4**
+~~**Four-step: step 2 of 4**~~ *(struck 2026-12-10: step 3 landed, section 7)*
+
+**Four-step: step 3 of 4**
 
 **Why this note has four steps.** Both rows are engineering. CL-1103 adds tests to the builder's focused set,
 whose shape Hussain RULED (FIX_DRILL.md dated addition 2026-11-16, ledger 24e394f9), and whose first widening,
@@ -174,3 +176,112 @@ Legunsen's opposing result is about code, not files, so it does not reach this g
 process crashes alone expose in-place update bugs. The Python and Microsoft rows (B) together give the mechanism:
 the truncate happens at open, and a kill ends the process unconditionally, so a kill between them leaves the file
 empty or partial. SQLite's opposing row limits this to bytes the process has not yet handed to the kernel.
+
+## 7. Step 3: options refined, and the recommendation
+
+**O4 refined (CL-1103, CL-1390): a recorded read index, a per-test budget, and the rest named.**
+1. **The recording.** `tools/suite_time.py reads --record` runs the suite under the audit hook of step 1 and
+   writes `tools/test_reads_index.json`: per test file, the repo paths it opened and the directories it listed,
+   recorded at a named commit. A directory all of whose tracked `.py` files a test read is stored as the
+   directory (`dir/`), which also makes a NEW file there select the test, as the listing leg does. That keeps
+   the file small enough to commit, so every worktree selects from the same recording.
+2. **The selection.** `focused` adds every test whose recording reads a changed path, or lists or covers its
+   directory, and whose recorded duration (the durations store) is at most **B** seconds. Every reader over B
+   is PRINTED with its seconds ("reads your change, not run"), so the builder sees the risk and can run it.
+3. **Staleness, stated where it is used.** The verb prints the recording's commit and how many commits it is
+   behind. Changed tests are in the set anyway. A test written after the recording is unindexed until the next
+   `--record`.
+4. **`STORE_CENSUS` stays.** The append census's own walk is exact and current; the recording is a sample in time.
+   The three walkers the row names come in through the recording (`test_git_env_census` at 19.0 s is over B=15 and
+   would be NAMED, not run).
+
+**What it does that the check does not require:** the row asks for three registrations. This selects every
+file-reading test from what it was SEEN to read, so a census written next month is selected at the next recording
+with no one registering it, and a new file in a directory a census lists selects that census.
+
+**B is chosen by the gate, not here.** The step-1 curve was measured on all 66 events, so choosing B from it
+reuses the holdout. The pre-registration fixes a rule for choosing B on the earlier part of the record and scores
+it on the later part.
+
+**Refinements considered and broken.**
+- *Run every reader, no budget (O3).* Broken on cost in step 1: median 7,634 s serial.
+- *Budget by the share of the estate a test reads.* Broken: `test_decline_staleness` reads 0 estate files and
+  lists three directories, and it carries 5 of the 66 events.
+- *Rank by past reds.* Broken: hindsight labels (break-test item 2), and it selects nothing new.
+
+**RECOMMENDATION (CL-1103, CL-1390): O4 as refined, PROVISIONAL as R-CL1103-1**, with B as the gate chooses it.
+If Hussain says no, the revert is to delete `tools/test_reads_index.json`: `focused` then adds nothing from it.
+
+**Reconciliation.** The code (what runs) selects by import edge, loop reach and one registered census. The vault
+(what was ruled) chose a census trigger over folder scanners (24e394f9) and kept scanners off. The research (what
+is known) says code edges miss file-reading tests and that recordings go stale. The disagreement is an **unbuilt
+intent**: CL-1091 built the safe rule for one census and named the rest as leftovers. The ruled scanners-off
+stands; O4 selects by what a test READ, not by folder.
+
+**Break-test before adopting (addendum 411's seven), on O4.**
+1. *Reused holdout*: B is chosen on runs before 2026-11-25 and scored on runs from that date (the gate).
+2. *Hindsight labels*: "red on a close" is read from the close record as written, not by reading the tests.
+3. *Small N per cell*: 66 events over 23 tests; the held-out part is smaller still. No rate is claimed beyond
+   the counts.
+4. *Uncounted trials*: O0 to O5 and three refinements are counted here; B's candidates are fixed in the
+   pre-registration.
+5. *Cost differences*: the added cost is in serial seconds, an upper bound on the wall time.
+6. *A settled ruling it re-opens*: scanners stay off (24e394f9). It widens the ruled set, hence PROVISIONAL.
+7. *An existing module it duplicates*: `capability_inventory --check "test reads"` names append_census, pytest_launch, register_schema, suite_lanes and two gates, none of which records reads; `--check "audithook"` finds no module, and a grep for `addaudithook` finds `governance/path_inventory.py` (what one standing LOOP opens, in a child interpreter: a per-loop inventory, not a per-test one), the suite guards `suite_store_guard.py` and `suite_net_guard.py` (refuse writes and network; record nothing per test) and research fences. Also
+   `governance/test_scanners.py` (by folder, the ruled-off route), `test_select.direct` (import edges),
+   `STORE_CENSUS` (one walker). None records what a test reads.
+
+**CL-1104, measured for step 3 (derived from data, 200345c1 synced to b923bd93; `store_write_census.census`
+run with each scheduled script as its only "loop"):**
+
+| Scheduled task | Script | Files reached | Launches | Undeclared IN_PLACE / MULTI_APPEND |
+|---|---|---|---|---|
+| AMOS Health Watcher (every 5 min) | `scripts/run_health_watcher.py` | 547 | 25 | 5 |
+| AMOS Nightly Backup | `scripts/run_backup.py` | 172 | 0 | 3 |
+| AMOS Health Checker Nightly | `scripts/run_health_checker.py` | 691 | 55 | 85 |
+
+Among them are live-store writes on the commonest cadence: `adaptive_apex/health/watcher.py:112` `persist`
+(`with open(self.path, "w", encoding="utf-8") as fh:`) and `scripts/run_health_watcher.py:44` `main` (the
+heartbeat, `open(..., "w")`), every five minutes; and nightly `health/harmony_nightly.py:170` `save_joints`,
+`health/crew_page.py:120`, `health/backfill.py:124/130`, `health/checkers/grounded.py:129/136`. Most of the
+nightly's 85 are scratch worlds inside the `scripts/mc_*.py` gates its launch rule reaches (for example
+`scripts/mc_f21_commit_route.py` `plants`), which are PRIVATE by the census's own classes, not stores. Not
+measured: which of the 93 are torn-store exposures and which are private, one by one.
+
+**CL-1104 options, broken.**
+- *O0, keep the census on the loops.* Broken: the watcher rewrites its state in place every five minutes, and
+  the nightly is killed at its task limit by record (`health/nightly_task.py`: "the scheduler recorded every
+  night as terminated").
+- *O1, the row's reading: add the nightly to `loop_scripts`.* Broken three ways: it misses the watcher and the
+  backup; `loop_scripts` also feeds `cache_reader_census`, `store_read_census`, `suite_time.loop_reach_files` and
+  `test_cl731_loop_reach`, so a "loop" that is not a daemon would change five consumers at once; and
+  `test_f98_store_writes` would go red on 85 findings in the same act.
+- *O2, declare all 93 in `DECLARED_SITES`.* Broken: a blanket declaration with no check of each site is the
+  "blanket pass" the census docstring forbids.
+- *O3, a SCHEDULED population beside the loops, read from the code, with a recorded backlog that may only
+  shrink.* `scheduled_scripts(repo)` reads each tracked `scripts/*.cmd` for the one Python script it runs (the
+  three task actions measured above name exactly these three files). A new test runs the census over that
+  population: a finding NOT in the recorded backlog fails (a new torn-write route into a scheduled process cannot
+  land), a backlog entry whose site is gone fails as stale (the record shrinks, never rots), and `loop_scripts`
+  and its five consumers are untouched. The backlog is logged through the door as its own row, so fixing the
+  watcher's and the nightly's store writes is a build of its own. This is `adaptive_apex/health/reach.py`'s
+  record-and-raise-joiners pattern, applied to a census.
+
+**What O3 does that the check does not require:** the row asks for the nightly. O3 reads every scheduled Python
+process the code itself carries (three today), from its `.cmd` action, so a fourth scheduled task joins the census
+by its `.cmd` file with no one listing it, and the watcher's five-minute writes, which the row did not know of,
+are named.
+
+**RECOMMENDATION (CL-1104): O3, PROVISIONAL as R-CL1104-1.** It widens a census, which is a change to a check,
+and the backlog it records is a recorded act rather than a fix. If Hussain says no, the revert is to delete the
+new test and `scheduled_scripts`.
+
+**Leftovers named now.** (1) The backlog: the watcher's two five-minute writes and the nightly's store writes are
+a door row to fix. (2) Whether a `.cmd` file a task runs is ACTUALLY scheduled is a live-state fact (the task
+scheduler, not the code); a live-lane check against `Get-ScheduledTask` is a row of its own. (3) `health/reach.py`
+counts the nightly as "what runs" and not the watcher or the backup: the same two-owner disagreement, logged, not
+built here.
+
+**Agreement so far (steps 1 to 3):** the stores, the sources and the options agree that the gap is wider than
+both rows say and that a hand list repeats the defect. Where they disagree: no source shows a recorded LISTING
+catching a new file (Rattle re-runs listings rather than trace them), so that leg rests on our own 2-of-2.
