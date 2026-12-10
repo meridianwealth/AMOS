@@ -3500,6 +3500,16 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1297": "K05",
     # the promotion detector would read RED every night and is never raised
     "CL-1298": "K12",
+    # no erroneous-order price or size control at the live send
+    "CL-1299": "K00:venue",
+    # no conformance test of a real venue order path
+    "CL-1300": "K00:venue",
+    # the kill drill's quarterly hook is reached by no schedule
+    "CL-1301": "K03",
+    # no staged or canary adoption of a release
+    "CL-1302": "K00:design",
+    # no rollback drill
+    "CL-1303": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
