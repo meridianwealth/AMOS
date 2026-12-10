@@ -122036,6 +122036,8 @@ LEFTOVERS:
 - Whether a venue-delisted name leaves the hunt is a universe act, asked of Hussain via amos-assistant. `LIMIT — asked of Hussain via amos-assistant, not built`
 - The US and FOREX listings are dated 2026-11-06 and 2026-09-09; a name arriving after its listing's date cannot be read absent until the listing is refreshed. `LIMIT — stated in the module; refresh is its feed's act`
 
+*Dated note under addendum 1680, 2026-12-10 (session A3, F314 / CL-1367).* A standing red on the live tip after d69aa54f, found by A4 and relayed by amos-assistant: `tests/test_cl807_cache_pair_and_staleness.py::test_no_standing_loop_reads_a_sidecar_apart_from_its_pair_undeclared`. `cache_reader_census` named `adaptive_apex/prospecting/departures.py` line 250, `read_listing`, a PLAIN `read_text` of a `data/cache` listing that its feed republishes (CL-351). It was fixed in c774030d by routing the read through `durable_replace.read_shared_text`. It is not declared: the read is a real cache read. New test `test_the_listing_read_goes_through_the_shared_cache_reader`. Focused with scanners (`tools/suite_time.py focused --scanners --run`): 1,111 collected, 1,111 passed. Live lane: 5 collected, 5 passed. The step skipped (drill step 18): the first focused run omitted `--scanners`, so this whole-tree census was never selected for `departures.py`.
+
 ## Addendum 1681 — F200 / CL-1396 BUILT at 610df7e0: the census's cross-process writers no longer die on a sys.path another test left behind (session A15, worktree wt-A15, 2026-12-10)
 
 **Hand.** F200-MULTI-WRITER-APPEND-CENSUS, row CL-1396 (logged by amos-assistant from A4's draft; vault 8276507e, door lines 7948bd4e). The F200 close was cancelled to take it.
