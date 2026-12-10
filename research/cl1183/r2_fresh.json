@@ -1,0 +1,21 @@
+{
+  "es_zero": 476,
+  "examples": [],
+  "i1_bad": 0,
+  "i1_holds": true,
+  "i2_bad": 0,
+  "i2_holds": true,
+  "i3_bad": 0,
+  "i3_holds": true,
+  "i4_bad": 0,
+  "i4_holds": true,
+  "i4_void": false,
+  "i4_worlds": 351,
+  "not_fundable": 607,
+  "plant": null,
+  "prereg": "research/R-CL1183-book-es-budget.md section 4 (c2e31677), corrected 4.1 (df1bd08e) after run 1",
+  "ranged": 468,
+  "seed": 2639139285,
+  "verdict": "PASS",
+  "worlds": 2000
+}

@@ -1,0 +1,62 @@
+{
+  "es_zero": 462,
+  "examples": [
+    {
+      "bad": [
+        "i3"
+      ],
+      "basis": "NOT FUNDABLE AT FRAMEWORK SIZE: the cost floor GBP33 is 1.1x the top of the bounded range GBP30 (point GBP30); no range is recommended at the floor (CL-1183); NO book-level ES budget was supplied: no tail clamp applies to this range (dynami",
+      "bound": 30.45,
+      "es": 0.0,
+      "floor": 33.17,
+      "n": 145,
+      "point": 30.45,
+      "rec": null
+    },
+    {
+      "bad": [
+        "i2",
+        "i3"
+      ],
+      "basis": "quarter-Kelly x evidence shrink 0.736 (t^2=2.78 on 68 informative of 68 steps) x Grossman-Zhou = 0.044 of GBP10,000 -> GBP442 point estimate; range = +-50% (a priori, grade E) clipped to [cost floor GBP23, min(capital, 1% ADV) GBP10,000] an",
+      "bound": 441.73,
+      "es": 0.0,
+      "floor": 23.1,
+      "n": 68,
+      "point": 441.73,
+      "rec": [
+        220.87,
+        441.73
+      ]
+    },
+    {
+      "bad": [
+        "i3"
+      ],
+      "basis": "NOT FUNDABLE AT FRAMEWORK SIZE: the cost floor GBP4,371 is 10.8x the top of the bounded range GBP404 (point GBP404); no range is recommended at the floor (CL-1183); NO book-level ES budget was supplied: no tail clamp applies to this range (",
+      "bound": 404.1,
+      "es": 0.0,
+      "floor": 4370.7,
+      "n": 83,
+      "point": 404.1,
+      "rec": null
+    }
+  ],
+  "i1_bad": 0,
+  "i1_holds": true,
+  "i2_bad": 131,
+  "i2_holds": false,
+  "i3_bad": 297,
+  "i3_holds": false,
+  "i4_bad": 0,
+  "i4_holds": true,
+  "i4_void": false,
+  "i4_worlds": 0,
+  "not_fundable": 766,
+  "plant": "claim",
+  "prereg": "research/R-CL1183-book-es-budget.md section 4 (c2e31677), corrected 4.1 (df1bd08e) after run 1",
+  "ranged": 630,
+  "seed": 1183,
+  "verdict": "RED (plant caught)",
+  "worlds": 2000
+}

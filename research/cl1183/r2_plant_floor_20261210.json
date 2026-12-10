@@ -1,0 +1,67 @@
+{
+  "es_zero": 464,
+  "examples": [
+    {
+      "bad": [
+        "i1"
+      ],
+      "basis": "NOT FUNDABLE AT FRAMEWORK SIZE: the cost floor GBP150 is 1.4x the top of the bounded range GBP107 (point GBP107); no range is recommended at the floor (CL-1183); book-level ES budget 1.0000 of capital = GBP10,000 (book ES budget on a drawn ",
+      "bound": 107.28,
+      "es": 1.0,
+      "floor": 149.97,
+      "n": 239,
+      "point": 107.28,
+      "rec": [
+        149.96663582783222,
+        160.92000000000002
+      ]
+    },
+    {
+      "bad": [
+        "i1"
+      ],
+      "basis": "NOT FUNDABLE AT FRAMEWORK SIZE: the cost floor GBP102 is 1.3x the top of the bounded range GBP80 (point GBP80); no range is recommended at the floor (CL-1183); book-level ES budget 1.0000 of capital = GBP10,000 (book ES budget on a drawn pa",
+      "bound": 80.25,
+      "es": 1.0,
+      "floor": 102.33,
+      "n": 210,
+      "point": 80.25,
+      "rec": [
+        102.32917877552025,
+        120.375
+      ]
+    },
+    {
+      "bad": [
+        "i1"
+      ],
+      "basis": "NOT FUNDABLE AT FRAMEWORK SIZE: the cost floor GBP4,087 is 14.8x the top of the bounded range GBP277 (point GBP277); no range is recommended at the floor (CL-1183); book-level ES budget 1.0000 of capital = GBP10,000 (book ES budget on a dra",
+      "bound": 276.79,
+      "es": 1.0,
+      "floor": 4087.5,
+      "n": 164,
+      "point": 276.79,
+      "rec": [
+        4087.4991988928746,
+        4087.4991988928746
+      ]
+    }
+  ],
+  "i1_bad": 621,
+  "i1_holds": false,
+  "i2_bad": 0,
+  "i2_holds": true,
+  "i3_bad": 0,
+  "i3_holds": true,
+  "i4_bad": 0,
+  "i4_holds": true,
+  "i4_void": false,
+  "i4_worlds": 0,
+  "not_fundable": 0,
+  "plant": "floor",
+  "prereg": "research/R-CL1183-book-es-budget.md section 4 (c2e31677), corrected 4.1 (df1bd08e) after run 1",
+  "ranged": 1100,
+  "seed": 20261210,
+  "verdict": "RED (plant caught)",
+  "worlds": 2000
+}

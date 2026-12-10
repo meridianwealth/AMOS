@@ -268,3 +268,91 @@ to I4, the plants and the verdicts stand.
 **The route** (amos-assistant, 2026-12-10, under R3: the check is never changed in the build that fails it):
 this correction is committed ALONE, the corrected gate is committed ALONE after it, and run 2 is a new run of
 that gate. The build was not touched between run 1 and run 2.
+
+## 5. Step 4 — results of record, run 2, against the pre-registration of section 4 as corrected in 4.1 (gate 3e940e57)
+
+**Simulation leg:** scripts/mc_cl1183_book_es.py
+
+Run 2 used 2,000 worlds a seed, the build uncommitted in wt-A4 (identical to run 1's), and outputs under
+`research/cl1183/r2_*.json`:
+
+| Run | Verdict | I1 | I2 | I3 | I4 (bad / qualifying) |
+|---|---|---|---|---|---|
+| seed 1183 | **PASS** | 0 | 0 | 0 | 0 / 381 |
+| seed 20261210 | **PASS** | 0 | 0 | 0 | 0 / 366 |
+| fresh seed 2639139285 | **PASS** | 0 | 0 | 0 | 0 / 351 |
+| `--plant floor`, seed 1183 | RED (caught) | 600 | 0 | 0 | — |
+| `--plant floor`, seed 20261210 | RED (caught) | 621 | 0 | 0 | — |
+| `--plant claim`, seed 1183 | RED (caught) | 0 | 131 | 297 | — |
+| `--plant claim`, seed 20261210 | RED (caught) | 0 | 129 | 308 | — |
+
+**The verdict, by the pre-registered rule as corrected: PASS.** I1, I2 and I3 hold on all three seeds; I4
+holds on 351 to 381 qualifying worlds a seed, against the 50 required; and both plants read RED on both fixed
+seeds. On seed 1183, 600 of the 2,000 worlds read NOT FUNDABLE AT FRAMEWORK SIZE where HEAD would have
+recommended the floor, and 462 worlds had a zero book budget. Run 1's FAIL stands on record: section 4.1 gives
+its cause and the correction route.
+
+**Scenarios the research covered that the build might miss.**
+- A fee that is large relative to the POSITION is outside every method step 2 read; the gate draws floors up to
+  250x the smallest bound, so the build's behaviour there is measured, not sourced.
+- A proxy book that does not fit the real book (MAR33's 75%) is NOT tested. No real book exists to fit against,
+  and the record says the budget stands on the paper book.
+
+## 6. The drill's sections for the build (FIX_DRILL steps 2 to 15)
+
+**Route** (R4). Step 1 of this note carries the claim with its file and quote: `budget_estimator.estimate_budget`,
+*"the book-level ES budget still clamps at allocation (dynamic_envelope layer 1)"*. Step 4 (who consumes the
+value) is `_budget_for`, writing to `t2_status.json`, and through it the ramp once CL-1165 opens. Step 5 (the
+store) answered: 2 of 2 live ranges carry the claim, and both are degenerate at the floor.
+
+**Differential.**
+- G1, the clamp was never wired: predicts no caller, and 2 of 2 records claiming it. Measured: grep finds no
+  production caller.
+- G2, the clamp is wired elsewhere (the scheduler, an allocator) and only the words are stale: predicts a
+  consumer of `EnvelopeOutput` in production. Measured: `compute_envelope` and `scheduler_envelope` have no
+  production caller. G1 stands.
+- G3, the floor case is a separate defect from the ES claim: predicts floor ranges even with a budget wired.
+  The gate's `--plant floor` worlds show it is independent (600 worlds). Both are built.
+
+**Gap** (R3). Missing: a book-level tail bound on the recommended size, and an honest record of its absence.
+Also missing: a refusal to recommend a size the bounds do not reach. Today: the record claims a clamp it does
+not have, recommends the cost floor at up to 178.5x the evidence point, and lets its top reach 1.5x the
+framework's own bound. **What the mechanism does that the check does not require:** the ES budget caps the
+point by the MIN rule, a zero budget reads UNMEASURED with the book's own basis, the range's top is held to
+the framework bound, and NOT FUNDABLE carries its numbers. No check required those parts.
+
+**Classification.** A decision-path figure moves (the recommended range). It is record-only today: no order
+sits above the GBP 25 pilot (CL-1165). It is self-resolved PROVISIONALLY as R-CL1183-1 under the standing
+instruction; the live act (CL-1165's ramp) waits on Hussain regardless.
+
+**Pre-mortem.**
+- (a) A caller passes `book_es_fraction` from the wrong book (the venue's 4 points, or a book carrying
+  S-BG-7900's x1000 step, logged by amos-assistant). Mitigation: the basis names the book, and the wiring
+  reads the budgeted set only.
+- (b) The paper book crosses 100 days and the budget suddenly binds hard. Intended, and visible in the basis.
+- (c) A reader treats NOT FUNDABLE as NOT VIABLE. They are different states: `viable` stays True, and the
+  numbers are kept.
+
+**Reconciliation.**
+- The code (no caller) and the vault (CL-1183's row, the judge's UPHELD) agree.
+- The research (MAR33: calibrate on a proxy, with a stated fit) and the ruled layer 1 (addendum 153: hard
+  zeros) agree once the proxy's zero reads as UNMEASURED.
+- One disagreement remains, and it is stated rather than resolved: the paper book is not the real book, and
+  no fit exists to measure.
+
+**Agreement:** the three legs agree.
+- Measured on the live stores: 2 of 2 ranges claim the clamp and sit at the floor.
+- The simulation: PASS on three seeds, with both plants caught.
+- The graded sources: no source supports a range at a floor above the point; ES is calibrated on a proxy
+  rather than waited for.
+They disagree in one place, the proxy's fit to a real book, which is unmeasurable today and stated in the
+record.
+
+**Break-test before adopting** (drill step 14):
+- Reused holdout: none, no fit.
+- Hindsight labels: none.
+- Small N per cell: the live book has 90 days, which is why it reads UNMEASURED.
+- Uncounted trials: none; no strategy is selected.
+- Cost differences: the floor is the registry's, unchanged.
+- A settled ruling it re-opens: none (section 3).
+- An existing module it duplicates: none; it reuses `es_budget_fraction`.
