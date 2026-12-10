@@ -1,0 +1,332 @@
+{
+ "version": 1,
+ "note": "research/R-CL1083-1-kept-kind-reading.md",
+ "claims": [
+  {
+   "key": "0a3d842081daecbb",
+   "claim": "The twin (O8 at e = 0) missed 0 clusters and 0 rows.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "o8_e0_miss and row_miss empty on every seed",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "0d14681593da43b8",
+   "claim": "That price is the provisional.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "Provisional designation only in research note",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "0d877cd516713c41",
+   "claim": "Struck text ignored (S6: struck text is retracted): measured, it moves nothing on today's register (138 rows kept, 56 clusters, o5.py \"O1-struck\").",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/data/R-CL1083-1/options.txt",
+   "why": "O1 138/56 matches; no o5.py or struck variant found",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "0ddbbb9b1e510228",
+   "claim": "GREEN twin O8 at e=0; shared path; fixed seeds 1083 and 20261210 and a fresh seed; runs the pinned section-9 gate scripts/mc_r_cl1083_1_kept_kind_clear.py).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "Green twin, shared path, seeds, gate blob recorded",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "0e35c68938fd9c11",
+   "claim": "Seed: 1083; K1: pass; K2: pass; K3: pass; K4: pass; TODAY false clusters: 29; O8 false (e=0): 7; freed: 25; F35 freed: yes; O8 cluster misses, mean / worst, at e = .05, .10, .20: 0.34 / 3, 0.69 / 4, 1.43 / 5",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "seed 1083 figures match after rounding",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "14db6ad9acfada8d",
+   "claim": "Record artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "record file exists at stated path",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "3140df8af5ad632c",
+   "claim": "Small N per cell. 27 must-keep clusters, 8 of them word-only.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1083-1/score.txt",
+   "why": "27 must-keep confirmed; 8 word-only not confirmed",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "387ad73213360505",
+   "claim": "Simulation leg: scripts/mc_r_cl1083_1_rep.py (R24 literal: RED plants P-STRUCT, P-SELF and P-EDIT;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "R24 block lists plants, twin, seeds, pinned gate",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "44abd6016badf00b",
+   "claim": "Plants P-STRUCT, P-SELF and P-EDIT were RED on every seed, and guarded they missed 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "plants RED, guarded misses 0 on all seeds",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "469235a970df961c",
+   "claim": "Structure keeps all 7 (a tag component or a locus), and no clear can lift a structural keep, by design.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "Structural nature of the 7 stated only in research note",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "48506064df9e0eaf",
+   "claim": "What changes is F247's stated reading, \"fails toward him\": a word-only keep no longer waits for HIM, it waits for a second reading.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "F247 reading and proposal unverified in primary source",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "552047380472ca50",
+   "claim": "A settled ruling it re-opens. 0766b79b's three kinds are unchanged.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0766b79b kinds not confirmed in ledger text read",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "56783561acc25291",
+   "claim": "Sharia screening) and read against the tree's file names (step 1, the locus regex in options.py); every pattern is pinned to match a file that exists, so a move is a red test, not a silent miss (pre-mortem iii).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "locus regex and pinning tests not found",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "56b607e047ac9f73",
+   "claim": "Right in principle, no effect; not built, to keep the change to what the gap needs.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "design decision statement; no primary source",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "68f91f7b239caabd",
+   "claim": "That narrows his boundary's implementation, so it is built PROVISIONAL and sent to amos-assistant with this break-test; he can strike the clear route and keep the rest (structure only widens).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "proposal about future provisional build",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "749b5f551ffb5390",
+   "claim": "O8 still keeps 7 clusters falsely.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "o8_e0_false is 7 in all three seeds",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "79cac325db4aa61b",
+   "claim": "The stores say a reader is unsure on 14 of 146 rows, the sources give no rate for governance text, and the gate can only sweep it: 0.31 to 1.46 mean misses for e from 0.05 to 0.20.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "Sweep range verified; 14 of 146 only in note",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "80a7a4ab288873a4",
+   "claim": "A wrong clear costs a provisional build of a kept kind, which his review still sees.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "consequence prediction; no primary source",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "895cba89d2e3af7e",
+   "claim": "The store is append-only and written through locked_append.append_line (CL-100).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1083_1_kept_kind_clear.py",
+   "why": "no locked_append clear store found in code",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "8edd92c99d14d5f1",
+   "claim": "O8 has no tuned parameter, and the step 1 finding (no narrower rule without a miss) holds for any labels that keep F18, F50, F79 and F316's consequence rows.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "design assertion; only research note supports it",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "a95667a2d5b31ff3",
+   "claim": "Seed: 105019509; K1: pass; K2: pass; K3: pass; K4: pass; TODAY false clusters: 29; O8 false (e=0): 7; freed: 25; F35 freed: yes; O8 cluster misses, mean / worst, at e = .05, .10, .20: 0.31 / 2, 0.77 / 5, 1.43 / 6",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "seed 105019509 figures match after rounding",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "b6addc61474ad2b1",
+   "claim": "A word-only keep may be CLEARED by a clear record: row, the SHA-256 of the row's cells as read, the clearing session, the date (a parameter, S8), and the reason quoted.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1083_1_kept_kind_clear.py",
+   "why": "clear record is a proposal; no built record found",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "b836fc4ebc0b08d9",
+   "claim": "Basis: chosen a priori from 0766b79b's own nouns (venue execution, sizing, kill switches;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0766b79b found only as no-cap ruling; nouns unconfirmed",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "ba9f4a81be2cf519",
+   "claim": "On the stores (step 1), O2, O3, O4 and O6 each miss 4-8 kept clusters.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "Step-1 miss counts appear only in research note",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "c93cc4213a689b47",
+   "claim": "Structure keeps, and cannot be cleared. The F203 key (unchanged); a tag ANY of whose /-separated components is a kept tag (SIZING, SIZER, CAPITAL, ALLOCATION, EXECUTION, MONEY PATH, RISK LIMIT, UNIVERSE, LIVE-PATH, LIVE PATH CHECKS added to",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1083_1_kept_kind_clear.py",
+   "why": "proposed rule list; not found built in code",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "cd635c084939098b",
+   "claim": "Gate scripts/mc_r_cl1083_1_rep.py (2f6e7415, committed alone, unedited since) ran the section-9 gate unchanged (blob 66f9c850 checked at run time) on the frozen row_flags.json (08590809), 2026-12-10.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "GATE_BLOB 66f9c850 recorded; git history unchecked, Bash denied",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "ce8ca5d8f5b77df8",
+   "claim": "GREEN: the pin held, the prediction reproduced on every seed, and K1-K4 held on seeds 1083, 20261210 and fresh 105019509.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "verdict GREEN; all seeds reproduced, K1-K4 true",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "d36f1028021814f5",
+   "claim": "Break-test of the recommendation (addendum 411's seven items):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "heading only; no primary source",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "e2e8355c5723cee1",
+   "claim": "A homonym qualifier list (\"Sharia screening\" but not \"edge screening\"): S1 is the published case of a keyword-mention filter costing recall, and step 1's O6 shows the homonyms carry real keeps in consequence cells (CL-1112, CL-1264, CL-1350",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1083-1/score.txt",
+   "why": "O6 misses CL-1112,1264,1350 shown; S1 external",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "e889f5e67793708b",
+   "claim": "At the a-priori e = 0.10, O8 misses a mean of about 0.7 kept clusters per full pass of the register (worst 5).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "e=0.1 means 0.69-0.77, worst 4,4,5",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  },
+  {
+   "key": "ea789421d9002a09",
+   "claim": "Freed on every seed (25): F108, F109, F115, F118, F130, F149, F168, F20, F217, F238, F257, F272, F276, F289, F292, F301, F303, F304, F309, F315, F35, F53, F58, F85, F95.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "25 freed names identical across all three seeds",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "ecbf73494b5c9237",
+   "claim": "Seed: 20261210; K1: pass; K2: pass; K3: pass; K4: pass; TODAY false clusters: 29; O8 false (e=0): 7; freed: 25; F35 freed: yes; O8 cluster misses, mean / worst, at e = .05, .10, .20: 0.35 / 3, 0.73 / 4, 1.46 / 6",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1083_1/rep_run_2026-12-10.json",
+   "why": "seed 20261210 figures match after rounding",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "f7d6e728d3948322",
+   "claim": "O6 with consequence words added back (homonyms read in the why cell too): that is O7, which removes no false keep (57 false rows).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1083-1/score.txt",
+   "why": "O7 falsehit 57 vs O1 53; only research data file",
+   "run": "863c8fee-7274-49f7-b84b-b071560ddb2d"
+  },
+  {
+   "key": "ff38200a6990d1b1",
+   "claim": "Source S1 reports that FARSEC's keyword pruning went with recalls of 15-38%.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1083-1-kept-kind-reading.md",
+   "why": "FARSEC recall claim appears only in research note",
+   "run": "9124911d-19e2-435d-aea8-cff97883b6c2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "863c8fee-7274-49f7-b84b-b071560ddb2d",
+   "cost_usd": 0.4580632,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "9124911d-19e2-435d-aea8-cff97883b6c2",
+   "cost_usd": 0.3460099000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 9,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

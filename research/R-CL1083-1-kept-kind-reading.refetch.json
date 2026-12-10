@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "research/R-CL1083-1-kept-kind-reading.md",
+ "rows": [
+  {
+   "key": "b65ba2dba053432c",
+   "url": "https://ar5iv.labs.arxiv.org/html/1905.06872",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via extractor output, never verbatim page text",
+   "run": "ae56f4b2-3615-4cb1-a3b7-4fff96c42166"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ae56f4b2-3615-4cb1-a3b7-4fff96c42166",
+   "cost_usd": 0.09391530000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
+  }
+ ]
+}
