@@ -315,3 +315,183 @@ These are the questions for step 2. None is answered here.
 **Stops here.** Steps 2 to 4 of the refinement are not started: Hussain refines this
 clause set (step 2), and then the investigation runs (step 3). No code, store or
 fault-log row was written for this note.
+
+---
+
+## 4. Step 2 — the contract refined by Hussain's twenty answers (2026-12-10)
+
+**Four-step: step 2 of 4**
+
+*Numbered 4 rather than 2 because sections 2 and 3 of this note already exist as
+committed (862bca28). Step 1 above stands as committed; nothing in it is edited. Where
+an answer changes a step-1 clause, the change is stated here and the step-1 row is read
+together with it.*
+
+Hussain answered all twenty questions on 2026-12-10, one by one, relayed by
+amos-assistant. His words are quoted verbatim, misspellings included, from the relay
+file amos-assistant handed to this session. Where he confirmed a reading
+amos-assistant put to him, the reading is given as **agreed reading** and his
+confirmation is quoted.
+
+### 4.1 Each question, his words, and what it changes
+
+| Q | His words, verbatim | Agreed reading (where one was confirmed) | What it changes in the clause set |
+|---|---|---|---|
+| Q1 | "yes to q1" | — (the recommendation was taken as put) | **C-O2** pass condition is now RULED: every targeting-table row carries (1) instrument and venue, (2) why it is listed and at what rank, (3) its Sharia screen and that screen's date, (4) the date the row was made, (5) which code wrote it, (6) which data it stood on, (7) a pointer to its `fabric_ledger.jsonl` decision record; every figure carries its basis. The [AP] field list of step 1 is replaced by these seven. |
+| Q2 | "yes" | — | **C-G15** changes from "exactly two fact types" to a NAMED WRITE SET (4.2.2): every store the fabric writes counts as its own record, the contract names each one, and a write outside the list is a breach. `write_authority`'s "exactly two" stays in the design file as written; the ruling is recorded against it as a contract change. |
+| Q3 | "agreed" | — | Every clause is marked **ACTIVE** or **PLAN** (4.2.1). The fabric is held to the whole design; PLAN clauses are the build's road map and are not graded in step 3. |
+| Q4 | "they're two different things. Rule A is based on insample data looking. rule B talks about the results that get passed over to the fabric by learning loop." | Confirmed "yes": Rule A (P-R35) governs the fabric's own in-sample looking. It never computes, or ranks by, performance figures from in-sample data to choose targets. Rule B (P-R40, P-R1): result-based learning uses only what the learning loop hands back, after the judge has ruled. There is no contradiction. | **C-G16** is read with that line: zero performance quantities that the fabric computed itself in any ranking input; a pass or contribution figure handed back by the learning loop after the judge ruled may move weights (C-L12) and is not a breach. Step 3 checks that no performance figure in a fabric record is self-computed. |
+| Q4, new clause | "if looking can also require a sentiment data pipeline for the fabric to look for edge in assets relevant to the current market as well. strictly modular" | Confirmed "yes": a sentiment pipeline under P-R21 (absent in code today). (1) Separate module with its own store and one interface; switching it off changes nothing else. (2) It steers attention only: it never gates, never screens and never reaches the judge. (3) Rule A applies: it carries no back-tested profit. (4) The learning loop tracks sentiment-led picks against the rest, and the weight shrinks at a boundary if they are no better. | New clause **C-L16** (4.2.3), marked **PLAN**. The vendor and its cost are Hussain's call at build time. |
+| Q5 | "we can have this open as a fault in the fault log as these numbers are perhaps what make the scope shift towards other assets" | — | Logged as **CL-1392** (K00:design), cluster F318-FABRIC-CLOCKS-UNRATIFIED, parked on R-CL1392-1 (vault b36098ea, door lines aa507fe5). Phase length, L0 slow cadence, density-floor window, missed ticks tolerated, k and level coverage stay **OPEN** in C-O6, C-O14, C-D1, C-D2, C-D8 and C-D9, owned by CL-1392 (4.3). |
+| Q6 | "ys forq6" | — | The leaving rule's average (C-D6): window, measure and weighting go to **CL-1392** / F318, OPEN (4.3). |
+| Q7 | "yes for q7" | — | **C-D7** pass condition is now RULED from `data/prospecting/shadow_preregistration.md` with its 2026-11-17 ruled section (ledger note 13089836): the slice is 10% of L0/L1 looks per tick, comparator d at PROB 0.80, ≤ 1 promotion per tick. It changes only by re-ruling, counted under KC4. |
+| Q8 | "yes it can get passed on to creation" (the recommendation, NOT to hand a `pending_screen` row down, was not taken) | Confirmed "yes": an unscreened (`pending_screen`) instrument MAY be handed to creation and researched at once. The screen must still run, and nothing on that instrument moves past creation (testing, paper, live) until it passes. On a fail the work is set aside with the reason recorded and goes no further. The screen guards what is traded, not what is researched. | **C-G2** pass condition: a `pending_screen` row may be handed down; every instrument that reaches testing, paper or live has a PASS dated before that move; every FAIL after hand-down has the work set aside with its reason. |
+| Q9 | "yes" | — | **C-O5**: "high value" means the patch would rank inside the daily table cut (top-k, 120 on 2026-12-10) but for missing data. No new number. Each proposal is costed; the spend is Hussain's call. Below the cut the shortfall is recorded, not proposed. |
+| Q10 | "yes for q10" | — | **C-O8**: an effect that rests on the short leg alone scores EXACTLY ZERO; a mixed effect credits only the long leg. This is a hard Sharia rule with no number. The exploration-bonus cap (C-L5, P-R15), the semantic-prior bound and the token-spend top-index count (C-L14, P-R21) go to **CL-1392** / F318, OPEN (4.3). |
+| Q11 | "ys" | — | The "neutral priors" row of section 2 is **struck** by the dated note in 4.4. The phrase was amos-assistant's error in this session's step-1 brief, not the design's. Nothing else changes. |
+| Q12 | "okay" (taken as keep it on) | — | **C-O4**: P-R34's timeframe-suitability labels are held IN FORCE, as a priority hint only; creation hunts all five timeframes anyway. |
+| Q13 | "yes" | — | **C-L1**: maturation stays max(triple-penance horizon, family MinTRL forward count). While either leg is unrecorded the strategy gives NO credit and the row says why, never a zero (R4 clause c). Step 3 checks whether the testing loop records both legs; if it does not, that is a fault. |
+| Q14 | "yes" | — | The P-R18 dual-price step (C-G8), the P-R40 weight step (C-L12) and the P-R24 hysteresis band (C-D3) go to **CL-1392** / F318, OPEN (4.3). |
+| Q15 | "yes" | — | K1, K4, K6 and K9 get no target yet: step 3 measures each one's level from the fabric's own records since 2026-09-01, and Hussain sets each target with its current level in front of him (4.5). |
+| Q16 | "retire the shria scren on corpoat event." (the recommendation to log a fault was not taken) | Confirmed "ys": the contract drops the corporate-event trigger for the Sharia re-screen (C-G3) and for pass-to-fail re-bucketing (P-R32). The quarterly re-screen is the only scheduled re-check. No fault is logged. The design file stays as written, with his ruling recorded against it as a contract change. | **C-G3**: corporate-event re-screen RETIRED; quarterly is the only re-check. **Stated limit, carried in the clause:** a stock that turns non-compliant mid-quarter can stay approved for up to about three months. **C-G6** (P-R32 event re-bucketing) is **RETIRED** by his ruling. The testing loop's duty to liquidate or purify a live position is not touched by this ruling. |
+| Q17 | "rcommendation taken for q17" | — | **C-G21**: the harmony3.py figures are context only, never a pass mark. Their directions are kept. Any number in a clause comes from the fabric's own measured data, or from a simulation re-run on this machine with logged seeds and settings. |
+| Q18 | "yes" | — | **C-D13** stays, as one-time: checked once against the 2026-09-01 record and the result kept, re-armed when the fabric starts from scratch or a whole new asset class or venue enters. |
+| Q19 | "yes" | — | A fifth tier, **SCORING**, holds C-O7 to C-O14, so delivery (OUTPUT) and index composition (SCORING) are graded separately. The clause IDs are kept, so step-1 references stay valid. |
+| Q20 | "yes" | — | **C-G20**: "~10 FX pairs and ~10 commodities" is a FLOOR on what the fabric WATCHES (screened and scored daily), not on what it hands to creation. It may watch more as budget allows; entry to the list stays on merit. Noted for step 3: universe u-2026-12-10 holds 1,187 nodes (crypto 556, equity 534, forex 76, commodity 21), and the 2026-12-10 targeting table of 120 rows is crypto 73, equity 47, with no FX and no commodity. |
+
+### 4.2 The changes that follow
+
+#### 4.2.1 ACTIVE or PLAN (Q3)
+
+**The rule, chosen a priori here [AP], with its reason:** a clause is PLAN only where
+the design itself defers it (section 2, X1 to X5, until its trigger arrives) or where
+Hussain made it PLAN (C-L16). Every other clause is ACTIVE. That includes clauses whose
+mechanism may not be built: an unbuilt mechanism under an ACTIVE clause grades
+**unmet** in step 3, not PLAN. **Reason:** Q3 holds the fabric to the whole design. Using
+PLAN for "not built yet" would let the absence of a mechanism remove its own grade,
+which is the reading R4 clause (c) forbids.
+
+| Status | Clauses |
+|---|---|
+| **PLAN** | C-L1's crediting (its inputs are X1; its maturation rule, Q13, is ACTIVE as a recording duty: no credit while a leg is unrecorded, with the reason on the row); C-L16 (sentiment); the scoring half of C-G14 (X2); the Whittle index named in C-L7 (X3) |
+| **RETIRED** | C-G6 (P-R32 event re-bucketing), and the corporate-event half of C-G3 (Q16) |
+| **ACTIVE, one-time** | C-D13 (Q18) |
+| **ACTIVE** | every other clause: C-O1 to C-O14; C-D1 to C-D12, C-D14; C-L2 to C-L15 (C-L7 is graded on its named implementations, with grade E as the design requires); C-G1 to C-G5, C-G7 to C-G22 (C-G3 on its quarterly half, C-G14 on its EV recording) |
+
+#### 4.2.2 The named write set (Q2) — C-G15 as refined
+
+The fabric may write these stores and no others. The list is every non-snapshot file in
+the live `data/prospecting/` on 2026-12-10 (listing read, live tree), sorted by role.
+**Step 3 checks the list against the code's own writers** (the
+`governance/store_write_census.py` reach of `scripts/loop_fabric.py`). A writer
+outside the list, or a listed store the fabric does not write, is a step-3 finding, not
+an edit to this list.
+
+- **Its records (written by the fabric):** `targeting_table.json`, `fabric_ledger.jsonl`,
+  `frontier.json`, `screen_buckets.json`, `bucket_odds_v1.json`, `bucket_cut_v1.json`,
+  `presence_records.json`, `gate_feedback.json`, `index_boundary_fits.jsonl`,
+  `router_credits.jsonl`, `stamp_weights.json`, `table_k.json`, `crowding_gate.json`,
+  `decay_flags.json`, `exploration_slice.json`, `envelope_phase1.json`,
+  `loop_progress.jsonl`, `fabric_run.log`, and the daily `universe_u-YYYY-MM-DD.json`
+  snapshots (101 files on 2026-12-10).
+- **Catalogue inputs it may refresh:** `instrument_universe_synced.yaml`,
+  `instrument_universe_discovered.yaml`. Whether the fabric or catalogue discovery
+  (`prospecting/catalogue_discovery.py`) is their writer is a step-3 question.
+- **Ruled documents it READS and never writes:** `presence_preregistration.md`,
+  `shadow_preregistration.md`, `cutover_preregistration.md`. Each changes only by
+  ruling.
+- **Never written by the fabric:** the scorecard (C-G15's original prohibition stands),
+  and every store outside `data/prospecting/`.
+
+`.lock` files are lock sidecars, not stores.
+
+#### 4.2.3 The new clause C-L16 — sentiment pipeline (Q4), PLAN
+
+| ID | Source | The fabric must… | Observable | Pass condition [provenance] |
+|---|---|---|---|---|
+| C-L16 | Hussain 2026-12-10 (Q4, confirmed "yes"), under P-R21 | when built: take sentiment as a strictly modular attention input, i.e. its own module and store behind one interface, so that switching it off changes nothing else; let it steer attention only (never gate, never screen, never reach the judge); let it carry no back-tested profit (Rule A); have the learning loop track sentiment-led picks against the rest and shrink its weight at a boundary when they are no better | its own store (not yet named); the judge's import closure (`governance/import_closure.py`); `FOCUS_DECISION.ev_basis` | **PLAN** (absent in code today). Once built: zero judge reads; zero gate or screen reads; switch-off leaves every other output byte-identical on a replay; the weight changes only at a boundary [D, Hussain's ruling] |
+
+#### 4.2.4 The other refined clauses, in one place
+
+- **C-O2** (Q1): the seven fields of 4.1, RULED.
+- **C-O4** (Q12): P-R34 held in force, as a priority hint only.
+- **C-O5** (Q9): "high value" = inside the daily cut but for missing data.
+- **C-O8** (Q10): short-leg-only = exactly 0; mixed = long leg only.
+- **C-D7** (Q7): `shadow_preregistration.md` (13089836) governs: 10% slice, d at 0.80, ≤ 1 promotion per tick.
+- **C-D13** (Q18): one-time, re-armed on a fresh start, a new asset class or a new venue.
+- **C-G2** (Q8): hand-down before the screen is allowed; nothing moves past creation without a PASS.
+- **C-G3** (Q16): quarterly only; up to about three months' exposure, stated.
+- **C-G6**: RETIRED (Q16).
+- **C-G15** (Q2): the named write set of 4.2.2.
+- **C-G16** (Q4): Rule A / Rule B line as agreed.
+- **C-G20** (Q20): a WATCH floor of about 10 FX and about 10 commodities.
+- **C-G21** (Q17): harmony3 figures are context only.
+- **C-L1** (Q13): no credit while a maturation leg is unrecorded, with the reason on the row.
+
+### 4.3 Figures owed — each OPEN, with its owner
+
+| Figure | Clause | Owner |
+|---|---|---|
+| Phase length | C-D2, C-D8, C-D10 | CL-1392 / F318, R-CL1392-1 (Q5) |
+| L0 slow cadence | C-D1, C-O14 | CL-1392 / F318 (Q5) |
+| Density-floor evaluation window | C-D9 | CL-1392 / F318 (Q5) |
+| Missed daily ticks tolerated | C-D1 | CL-1392 / F318 (Q5) |
+| k for top-k | C-O14 (and C-O5 reads the cut it sets; 120 today, from `table_k.json`) | CL-1392 / F318 (Q5) |
+| Coverage of hierarchy levels | C-O6 | CL-1392 / F318 (Q5) |
+| Leaving-rule average: window, measure, weighting | C-D6 | CL-1392 / F318 (Q6) |
+| Exploration-bonus cap | C-L5 | CL-1392 / F318 (Q10) |
+| Semantic-prior bound | C-L14 | CL-1392 / F318 (Q10) |
+| Token-spend top-index count | C-L14 | CL-1392 / F318 (Q10) |
+| Dual-price step | C-G8 | CL-1392 / F318 (Q14) |
+| P-R40 weight step | C-L12 | CL-1392 / F318 (Q14) |
+| Hysteresis band on level moves | C-D3 | CL-1392 / F318 (Q14) |
+| Output targets K1, K4, K6 (band and no-churn floor), K9 | section 1.6 | Hussain, after step 3 measures today's level (Q15) |
+
+Not owed, because the design gives a form but no figure and no answer moved it: the
+depletion curve's form (C-O12) and the P-R37 floor schedule (C-D10). Both stay [OPEN]
+as in step 1 and are carried to the step-3 report.
+
+### 4.4 Dated note — the "neutral priors" row struck (Q11)
+
+*Dated note, 2026-12-10 (session A6, Hussain "ys" to Q11):* the row of section 2 that
+begins *"— | "neutral priors" (named in the hand)"* is **struck from the contract**.
+The phrase was amos-assistant's error in this session's step-1 brief. Step 1 recorded
+that it does not occur in the design, and that check stands. Under the hand's
+instruction the row is left where it was committed and is struck by this note, not by
+an edit to step 1.
+
+### 4.5 The count after step 2, and the outputs
+
+| Tier | Clauses | ACTIVE | PLAN | RETIRED |
+|---|---|---|---|---|
+| OUTPUT | 6 (C-O1 to C-O6) | 6 | 0 | 0 |
+| SCORING | 8 (C-O7 to C-O14) | 8 | 0 (the Whittle index is X3) | 0 |
+| DISCIPLINE | 14 (C-D1 to C-D14) | 14 (C-D13 one-time) | 0 | 0 |
+| LEARNING | 16 (C-L1 to C-L16) | 15 (C-L1 as its recording duty only) | 1 (C-L16), plus C-L1's crediting (X1) | 0 |
+| GOVERNANCE | 22 (C-G1 to C-G22) | 21 (C-G3 quarterly half; C-G14 EV half) | C-G14's scoring half (X2) | 1 (C-G6), plus C-G3's corporate-event half |
+| **Total** | **66** | **64** | **1 whole clause** (C-L16) and 3 part-clauses | **1 whole clause** (C-G6) and 1 part-clause |
+
+The 64 ACTIVE clauses are what step 3 grades: met, unmet or unmeasured.
+
+| Output | Target status after step 2 |
+|---|---|
+| K1 net extraction efficiency | target OPEN for Hussain after step 3 measures today's level; unmeasurable until verdicts mature (X1) |
+| K2 edge concentration per unit budget | no target asked; measured in step 3 as context |
+| K3 passes per handed-down row against the shadow slice | comparator FIXED (beat the shadow slice; drop a class one level after 2 phases below it) |
+| K4 screening coverage | target OPEN for Hussain after step 3 measures today's level |
+| K5 targeting-table freshness | FIXED: daily |
+| K6 churn band and no-churn floor | caps FIXED (≤ 1 promotion and ≤ 1 level move per tick); band and floor OPEN for Hussain after step 3 |
+| K7 family coverage | FIXED: ≥ 1 spawn per untried family per phase (the phase length owed by CL-1392) |
+| K8 allocation efficiency | DEFERRED (X2) |
+| K9 data-readiness yield | target OPEN for Hussain after step 3 measures today's level |
+
+**What step 2 leaves for step 3** (from the answers): grade the 64 ACTIVE clauses with
+file and quote; measure K1, K4, K6 and K9; explain why the 2026-12-10 table holds no FX
+or commodity row; check the 12-09 five-patch swap with no shadow promotion against
+`shadow_preregistration.md`; check whether the testing loop records both maturation
+legs; check the 2026-09-01 cold start against C-D13; check the named write set against
+the code's writers; check that no performance figure in a fabric record is self-computed.
+
+RULINGS: Q1 to Q20 answered by Hussain on 2026-12-10, carried verbatim above; no
+ruling is self-resolved in this step. The ACTIVE/PLAN rule (4.2.1) is chosen a priori
+here and is stated so it can be checked.
