@@ -297,3 +297,44 @@ not only these fourteen.
   stated above.
 - **An existing module it duplicates:** none; it reuses `batch_control` and the T2 hold path
   (`t2_live_run.py`, HOLDING_AT_T1); `config/void_evidence.yaml` is left as his.
+
+## 10. Step 4 — pre-registration
+
+Committed before its gate exists. **Simulation leg:** scripts/mc_r_cl1184_1_retro.py
+
+**The question the gate answers.** On planted worlds shaped like the six weeks the fourteen came from, what does
+each disposition let onward: the share false (FDP) and the true edges kept. It checks the premise of the
+recommendation (an uncontrolled per-door selection at these m's is mostly false) and prices its cost (the true
+edges A-hold gives up against an on-time control).
+
+**Worlds** (chosen a priori, stated): six weeks with m = 16, 1,663, 780, 1,106, 1,147, 546 (derived from data:
+A7's and A2's closer runs, step 1). A share pi1 of each week's tests is a true edge, pi1 in {0.001, 0.01, 0.05}.
+A null's p is U(0, 1); a true edge's p is 1 - Phi(z), z ~ N(1.645, 1), so a true edge passes its own 5% door half
+the time (chosen a priori: a middling effect). 2,000 worlds per pi1 per seed. Tests are independent within a
+week (the BHY of f5c169cc does not assume it; independence is the easier case and is stated as a limit).
+
+**Dispositions**, each applied to the same world:
+- **C** — every test with p < 0.05 goes onward (what happened);
+- **A-hold** — none of the pre-control passes goes onward (the recommendation's carrier);
+- **A'-exact** — `look_ledger.phase_end_control` (BHY, q 0.05) per week on all m with the true p's (the on-time
+  control: the healthy twin);
+- **A'-replay** — the same BHY with each selected pass's p multiplied by a replay error exp(N(0, (ln 4 / 1.96)^2))
+  (A7: every variant moved p by less than 4x) and every non-selected row at p = 1 (no failure p on the stores).
+
+**Metrics:** FDR = mean over worlds of FDP onward (0 where nothing goes onward); POWER = mean true edges onward
+per world; ANYFALSE = share of worlds with at least one false onward.
+
+**Criteria**, on each seed:
+- **P0 (the RED plant):** C's FDR at pi1 = 0.01 is at least 0.50 (the premise: the control's own measurement,
+  55-87% false).
+- **P1 (the healthy twin):** A'-exact's FDR is at most 0.06 at every pi1 (q 0.05 plus Monte Carlo error).
+- **P2 (the carrier):** A-hold's FDR and POWER are exactly 0 at every pi1.
+- **P3 (reported, not deciding):** A'-replay's FDR and POWER at every pi1, and the POWER A-hold gives up against
+  A'-exact: the price of p = 1.
+
+**Decision.** GREEN iff P0, P1 and P2 hold on both seeds: A-hold is built PROVISIONAL as section 9 says. AMBER iff
+P1 and P2 hold and P0 fails on either seed: the premise is not shown, and only the record (A'-record and the
+batch-control state) is built, with no hold. RED iff P1 or P2 fails: the harness is wrong and nothing is built.
+
+**The draws.** Seed 1184, fixed; fresh seed 20261210, declared. One run per seed, no re-runs, no amendments. The
+output is kept verbatim in `research/cl1184_runs/mc_r_cl1184_1_run.txt`.
