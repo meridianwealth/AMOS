@@ -1139,6 +1139,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F130 / CL-1194 (2026-12-10, A4): the regime accuracy writer's one snapshot, replaced whole each run through
+    # durable_replace; read by health check c19 as the CURRENT score and named by its labeller_version, never a
+    # dated record of a run, never under artifacts/
+    'scripts/regime_estimator_accuracy.py': {
+        '_dr.write_text(dest, json.dumps(out, indent=1), encoding="utf-8")':
+            "data/loop_state/regime_estimator_accuracy.json, the live snapshot c19 reads, replaced whole (durable_replace); never under artifacts/",
+    },
     # F192 / CL-1069 (2026-12-04, A5): the commit route's ledger rebase. One temp file inside the landing's own
     # tempfile.TemporaryDirectory, read once by `git hash-object`; and the linked tree's ledger copy replaced by the
     # landed bytes only when it is byte for byte the caller's own change. Neither is a record of a run

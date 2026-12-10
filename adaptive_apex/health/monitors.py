@@ -1254,11 +1254,42 @@ def c19(ctx):  # regime detection: lag MEASURED and accuracy scored
                             "rule ran on data without a registry row")
     if acc is not None and not acc.get("per_instrument"):
         problems.append("accuracy record has no per-instrument scores")
-    return _c(GREEN if not problems else RED,
-              "; ".join(problems) or
+    # F130 / CL-1194: WHICH LABELLER MADE EACH RECORD. Both live records were
+    # made before FILTERED-2 shipped (2026-10-09) and carry no version, and
+    # this read GREEN on them: a score of a labeller the estimator no longer
+    # runs, reported as the shipped one's (FILTERED-2 agrees up to 13 points
+    # less, research/R-CL1194-c19-labeller-version.md section 9). A record
+    # made by another or by no named labeller is a STALE measurement, AMBER
+    # (it alerts, as a stale artifact does, and blocks nothing); a labeller
+    # the estimator cannot reproduce is RED, as `labeller_depth` refuses it.
+    from adaptive_apex.runtime.regime_estimator import (
+        LABELLER_DEPTHS, LABELLER_VERSION)
+    stale, unknown = [], []
+    for name, rec in (("lag dial", lag), ("accuracy record", acc)):
+        if rec is None:
+            continue
+        v = rec.get("labeller_version")
+        if not v:
+            stale.append(f"{name} names no labeller version (made before "
+                         f"{LABELLER_VERSION} or by an unstamped writer; "
+                         f"measured_on {rec.get('measured_on') or 'unstated'})")
+        elif v not in LABELLER_DEPTHS:
+            unknown.append(f"{name} names labeller {v!r}, which "
+                           "regime_estimator cannot reproduce")
+        elif v != LABELLER_VERSION:
+            stale.append(f"{name} was made by {v}; the shipped labeller is "
+                         f"{LABELLER_VERSION}: re-measure it")
+    problems += unknown
+    if problems:
+        return _c(RED, "; ".join(problems),
+                  f"lag_trial={lag.get('trial_id') if lag else None}")
+    if stale:
+        return _c(AMBER, "; ".join(stale),
+                  f"lag_trial={lag.get('trial_id') if lag else None}")
+    return _c(GREEN,
               f"lag dial {lag.get('regime_lag_dial_bars') if lag else '?'} "
               "bars (worst-median, KC4-cited); causal-vs-hindsight "
-              "accuracy scored per instrument",
+              f"accuracy scored per instrument; both by {LABELLER_VERSION}",
               f"lag_trial={lag.get('trial_id') if lag else None}")
 
 
