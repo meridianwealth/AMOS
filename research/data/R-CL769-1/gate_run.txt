@@ -1,0 +1,12 @@
+R24 {'red': ['PA: a stepless note reads READY once UNREADABLE is dropped (A2)', "PB: results citing the gate's commit read READY once C1 is dropped (B2)", "PC: a gate committed with the module under test reads READY once 'also carries' is dropped (C3)", "PC2: a gate committed with an amended pre-registration reads READY once 'also carries' is dropped (C2)"], 'green': ['P0: the healthy twin H reads READY under the strict reader', "C1-C3: step 1's census reproduces at a9841c39"], 'same_path': 'ask_readiness.judge', 'seeds': {'fixed': [769], 'fresh': 'none: nothing is sampled (declared, unused)'}}
+P0 True  findings: []
+P1 True  findings: ["UNREADABLE: no heading opens any step (a heading BEGINS 'Step k', after any section number or row id, at levels 1 to 4); a heading may be re"]
+P2 True  findings: ['C1: the results (66666666) cite no pre-registration commit; pre-registrations on record: 44444444']
+P3 True  findings: ["G1: the gate scripts/mc_plant.py's commit 55555555 also carries adaptive_apex/research/plant_module.py; the gate is committed alone"]
+P4 True  findings: ["G1: the gate scripts/mc_plant.py's commit 55555555 also carries research/R-PLANT-cl769.md; the gate is committed alone"]
+asks {'n': 10, 'ready': 6, 'a_len_hit': 4, 'a_len_flips': ['R-CL769-ask-readiness.md', 'R-F200-multi-writer-append.md', 'R-F46-register-shape.md', 'R-F58-live-stores-build.md'], 'b_len_hit': 0, 'b_len_flips': [], 'c_len_hit': 0, 'c_len_flips': []}
+wide {'n': 290, 'ready': 107, 'a_len_hit': 72, 'a_len_flips': [], 'b_len_hit': 50, 'b_len_flips': ['R-F53-CL825-CL828-rule-a-reader-and-gate.md'], 'c_len_hit': 21, 'c_len_flips': []}
+c_len hits carrying code, tests or the ledger: 7
+P0 True  P1 True  P2 True  P3 True  P4 True  C1 True  C2 True  C3 True
+GREEN: each relaxation passes its plant, the strict reader holds them, and the census reproduces
+exit 0

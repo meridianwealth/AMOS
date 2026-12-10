@@ -421,3 +421,37 @@ reading the ledger and the notes at that commit through git, never the disk.
 
 One run, no re-runs, no amendments. On any miss the recommendation is NOT adopted as evidenced. R-CL769-1 is then
 reported RED to amos-assistant, with the miss named.
+
+## R-CL769-1, Step 4 — results, against the pre-registration at b018709c
+
+The gate is `scripts/mc_cl769_1_readings.py` (b3e2eec7). It was committed alone after the pre-registration
+(b018709c), compiled and never run before that commit. It was then run once, and its output is kept verbatim in
+`research/data/R-CL769-1/gate_run.txt`. **GREEN.**
+
+| criterion | result |
+|---|---|
+| P0 | True: the healthy twin H reads READY under the strict reader, with no finding |
+| P1 | True: the stepless plant PA reads NOT READY (UNREADABLE), and READY once UNREADABLE is dropped |
+| P2 | True: PB, whose results cite the gate's commit, reads NOT READY (C1), and READY once C1 is dropped |
+| P3 | True: PC, whose gate commit carries the module under test, reads NOT READY (G1), and READY once "also carries" is dropped |
+| P4 | True: PC2, whose gate commit carries the note with an amended pre-registration, reads NOT READY (G1), and READY once "also carries" is dropped |
+| C1 | True: asks 10, READY 6; the `a_len` flips are exactly the four stepless asks; no `b_len` or `c_len` flip |
+| C2 | True: wide 290, READY 107, hits 72 / 50 / 21; the flips are 0, R-F53-CL825-CL828 alone, and 0 |
+| C3 | True: 7 of the 21 `c_len` hits carry code, tests or the ledger |
+
+Nothing was re-run or amended. **The recommendation of step 3 stands, evidenced: keep (a), (b) and (c) strict.**
+R-CL769-1 stays PROVISIONAL until Hussain confirms it through amos-assistant. Overturn means relaxing a reading,
+and each relaxation is one filter of a finding class in `ask_readiness.judge`.
+
+The vocabulary miss ("re-registration") is drafted through the door, as a dry run that conforms. The draft is at
+`C:/dev/AdaptiveApex/_drafts/A6_fault_reregistration_unread.json`, cluster F249, K05. It is handed to
+amos-assistant to log; it is not built here.
+
+**Agreement:** step 1's census, the sources and the gate agree.
+- Each relaxation passes exactly the fault it exists to stop.
+- No strict reading decides a verdict alone on the record, except the one vocabulary miss.
+- The sources' objection (Sadowski: effective false positives) is met by a cheap cure, not by passing what was
+  not read.
+
+They DISAGREE on one point only: the vocabulary miss is a real false NOT READY. It is named as a fault, not
+explained away.
