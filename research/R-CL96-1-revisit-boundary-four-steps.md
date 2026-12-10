@@ -265,3 +265,53 @@ Both are counted from the world grid before any visit is scored, and handed to
 
 **Seeds:** fixed 96 and 20261210; fresh, the ordinal of `--run-on`. GREEN = C1, C2 and C3 on every seed
 (exit 0). Any deciding criterion failing is RED (exit 1).
+
+## 5. Step 4 — results against the pre-registration (f636c918; gate c5048ada)
+
+Run 2026-12-10, 20 worlds a seed (8,000 cells: 7,200 null and 800 edge). Seeds were 96, 20261210 and fresh
+739960 (the ordinal of 2026-12-10). Records: `research/cl96_1/gate_seed96.json`, `gate_seed20261210.json`,
+`gate_fresh.json`, and `plant_P1.json`, `plant_P2.json`, `plant_P3.json`. Feasibility (o4e) read
+FEASIBLE before any visit was scored: null_cells 7,200, edge_cells 800. Disclosed in c5048ada's message:
+one smoke run (seed 1, one world, not a seed of record) was seen before the gate was committed. Nothing
+was changed after it.
+
+| | 96 | 20261210 | 739960 (fresh) |
+|---|---|---|---|
+| FP, null cells passing at least once: O1 / O3' / O2 | 0.1446 / 0.1265 / 0.0500 | 0.1517 / 0.1335 / 0.0512 | 0.1435 / 0.1317 / 0.0499 |
+| **C1** O3' ≤ O1 + 0.01 | pass | pass | pass |
+| POW, edge cells passing at least once: O1 / O3' / O2 | 0.5887 / 0.5787 / 0.3025 | 0.6450 / 0.6288 / 0.3713 | 0.5863 / 0.5863 / 0.3187 |
+| **C2** O3' ≥ O1 − 0.02 | pass (−1.0 pt) | pass (−1.6 pt) | pass (0.0) |
+| **C3** visits trained on a read bar: O3' fixed / O1 | 0 / 40,000 | 0 / 40,000 | 0 / 40,000 |
+| O3' visits fixed / UNLOCATED (head trimmed) | 43,870 / 4,130 | 44,075 / 3,925 | 44,030 / 3,970 |
+| C4 (reported) O3' FP − O2 FP | 0.0765 | 0.0822 | 0.0818 |
+| **Verdict** | GREEN | GREEN | GREEN |
+
+**Plants, seed 96** (each must turn the gate RED): **P1** (pilot fixed, the judge's selection rolling)
+RED, C3 40,000. **P2** (index with no confirmation) RED, C3 4,130, exactly the trimmed visits. **P3**
+(re-reserve each visit) RED, C3 40,000. Each breaks C3 as pre-registered.
+
+**What it shows.**
+- **Dwork's split holds here.** The fixed boundary inflates cumulative null false passes LESS than the
+  rolling one, by 1.2 to 1.8 points on every seed.
+- **Bailey's power cost is within the pre-registered 2 points** (0 to 1.6).
+- **O1 trains on read bars at every revisit.** O3' does so on no visit it calls fixed.
+- **The confirmation is load-bearing.** Without it (P2), every head-trimmed visit trains on read bars.
+  With it, those visits fall back to O1 and say so as UNLOCATED.
+
+**C4, the finding that is not this row's to fix.** Under EITHER boundary, revisiting a cell lifts its
+cumulative null false pass from the single-look 0.050 (O2) to 0.13 to 0.15: about 2.6 to 3 times. Most of
+that comes from the redrawn grids (q = 0.3, chosen a priori) judged on a largely re-read holdout. Step 1
+measured about 5.4 judge reads per (instrument, interval) key on the store. **Whether the KC4 pool's trial
+count already prices these re-reads is not measured here.** It is raised to amos-assistant as a question,
+not logged as a defect (R4 clause (b): no routing has been run on it).
+
+**Agreement:**
+- All three legs agree that the reservation should fix the revisit's boundary for every stage:
+  - the code's record (R-L02-1, written once);
+  - the research (Arnott et al. "should never change", A; Dwork's static case, A);
+  - the measurement (C1 to C3 on three seeds; step 1's cost of at most 1.3% of development).
+- **They disagree on how much it buys.** Roelofs and Recht (A, i.i.d. only) predict little reuse harm.
+  The simulation finds the fixed boundary's gain small (1 to 2 points), and finds the larger harm (C4) to
+  be revisiting itself, which no boundary rule removes.
+
+**Step 4 reads PASS: O3' is adopted PROVISIONAL**, as section 3 recommended.
