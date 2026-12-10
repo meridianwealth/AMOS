@@ -121423,6 +121423,12 @@ RULINGS: none needed and none taken (eng; no threshold, a read-side view whose o
 
 FILES. `adaptive_apex/research/theme_coverage.py`, `tools/breadth.py`, `tests/test_cl1345_history_parked_family.py` (new), `research/R-CL1345-history-parked-family.md` (new), `research/cl1345/` (new), all 0f5a6104. Also in 0f5a6104: `research/cl616/fix_blast_2026-12-04_A3_tracker_base0573af7f.json`, A3's F149 tracker blast record, moved out of `artifacts/fix_blast/2026-12-04.json` (A7's CL-932 record holds that path). `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1660, 2026-12-10 (session A3). Checked: `tools/handoff_check.py F142-RULE-BREADTH --no-tests` read L BAD, because the addendum carried no LEFTOVERS block. The block follows.*
+
+LEFTOVERS:
+- The theme map read low_risk LIVE on a family that has only parked since 2026-11-10: built in 0f5a6104. `FIXED CL-1345`
+- Inside a pass, a family whose park rows land before its progress rows reads parked, one day behind, until they land. Measured on 2026-12-10: abnormal_drop, abnormal_fall_fx and lead_lag. It errs toward PARKED, and the printed day tells the cases apart. `LIMIT — measured, stated in history_parked's docstring`
+
 ## Addendum 1661 — F281 / CL-1381 FIXED: the R-CL1154 gate's sidecar source label no longer carries a Binance bar endpoint, so `tests/test_single_history_channel.py` is green and stops failing every close's check T (session A9, 2026-12-10)
 
 Asked by amos-assistant under batch B-2026-12-10 (Hussain, "yes"). Built in worktree wt-A9 under claim A9/F281-PROVENANCE-VENUE-LABEL, which names `scripts/mc_cl1154_data_venue.py` only.
