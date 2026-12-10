@@ -971,3 +971,27 @@ the wrapper's own). **Outcome: INCONCLUSIVE**, for section 19's reason: the GREE
 Every figure and reading in section 19 stands as this run's, and its recommendation stands as this
 note's: **A stands (constant size); D-S and B-S go to the shadow record through the regime predictor;
 nothing is wired to sizing** until Hussain rules on R-CL04-1's re-ask.
+
+## 22. Step 4 — pre-registration of the second replication, which repairs F2 again (session A1, 2026-12-10, before its wrapper exists)
+
+**Why.** Section 21 reads NOT READY, again only on F2. In section 20 I wrote the input label in bold,
+beginning with the same two words the feasibility reader matches, and it read that label as the list.
+This was my error, made a second time, and it was avoidable: the parse was not checked before the
+commit. It was checked for this section: `prereg_feasibility.declared_inputs` on this section's text
+returns exactly the two names below. Sections 18 and 20 are not edited.
+
+**Nothing about the test changes.** Section 18's design and rule apply, by reference. The gate under
+test is pinned by its git blob:
+
+- `scripts/mc_cl1370_predictor_sizing.py` at blob 42d1434199b6e86c28e2f9490f28a3c3f90d363b
+
+This test's own gate, committed alone after this section:
+
+- `scripts/mc_cl1370_replication2.py`
+
+Input provenance is section 18's: decision bars of each world in the window, counted from decision
+times before any return is read, with a minimum of 250 (R-EST-5's floor).
+
+Deciding inputs: U_window_bars, S_window_bars
+
+**Decision rule.** Section 18's, unchanged, and the run must reproduce section 19's record exactly.
