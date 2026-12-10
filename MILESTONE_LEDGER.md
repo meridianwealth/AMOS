@@ -121947,3 +121947,28 @@ RULINGS: CL-1222 — disposed from the existing record (R2), no new ruling: the 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1679 — F121 / CL-1395 FIXED: the credential rule's own name list redded the single-venue test since 5846626d; the retired venue's pair leaves NAMED_VARS with no coverage lost (session A5, worktree wt-A5, 2026-12-10)
+
+**The defect, with its file and quote.** `tests/test_single_venue_discipline.py` `test_no_module_hardcodes_coinbase`
+fails on any package string literal containing the retired venue's name. My CL-1204 build (5846626d, addendum
+1664) put the venue's key pair in `adaptive_apex/governance/credential_law.py` `NAMED_VARS`, so the test was
+red in every builder's focused set (A3 and A15 hit it; logged by A15 as CL-1395, joined to F121). **This broke
+a passing test (S1), and the step that missed it was drill step 18's closure set:** I ran the 20 files that
+import the shell law, and the package-wide literal scan was not among them.
+
+**The fix (368cf96b).** The pair is removed from `NAMED_VARS`; `_SECRET_NAME` already reads both names (`_KEY`,
+`_SECRET`), pinned by `test_the_retired_venue_pair_is_still_a_credential_by_its_name_shape`. The single-venue
+test is unchanged (R3). The one narrowing: `env | grep <venue>` with no credential word in the pattern is now
+read as filtered, as any other venue name already was.
+
+**Evidence.** `test_single_venue_discipline.py` 6 collected, 5 passed before; after, 22 files (the shell-law set
+plus that file) 800 collected, 800 passed. Gate `scripts/mc_cl1204_credential_reads.py` GREEN on the fixed
+seeds and fresh 51302.
+
+RULINGS: none. R-CL1204-1, -2, -3 of addendum 1664 stand unruled.
+
+FILES. `adaptive_apex/governance/credential_law.py`, `tests/test_cl1204_credential_law.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — env piped to grep for a venue name alone is read as filtered, not as a dump
