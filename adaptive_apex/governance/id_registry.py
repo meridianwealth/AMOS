@@ -3496,6 +3496,10 @@ CL_DISPOSITION: dict = {
     # F74 (session A6, 2026-12-10, ledger addendum 1667; vault e1382996): the scenario declines re-read against
     # runtime/cash_ledger.py, harvest NIL, VERIFIED_ON 2026-12-10 (CL-1380). Build e2ac9265
     "1380": FOLDED_DONE,
+    # F272 / CL-1083 (session A15, 2026-12-10, ledger addendum 1670; vault 1a7058aa): the kept-kind reading keeps its
+    # wide words, a structural keep is never cleared, and a word-only keep is lifted only by ANOTHER session's recorded
+    # reading bound to the row's cells hash, PROVISIONAL R-CL1083-1 (READY four-step note). Build 3c1f1da1
+    "1083": FOLDED_DONE,
 }
 
 

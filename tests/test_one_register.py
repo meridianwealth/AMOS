@@ -1572,7 +1572,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d3980c9720c1d1c7eeb36042b1b6c584f4c7dd45"~~   # its pin, struck 2026-12-04 by the F03 / F25 / F57 fold below
 #: ~~UNFOLDED_CL_BASELINE = 123~~   # struck 2026-12-04 by the F192 / CL-1069 fold below; was: 2026-12-04 by the F03 / F25 / F57 fold of CL-1026, CL-918, CL-1032, CL-813 (A1; left since the pin d3980c9: CL-813, CL-918, CL-1026, CL-1032; arrived: CL-1069, CL-1071) MEASURED with tools/ratchet_pin.py at vault 27f50e8
 #: ~~UNFOLDED_CL_VAULT = "27f50e8ab7708305f76dbb72592c335285a2caf4"~~   # its pin, struck 2026-12-04 by the F192 fold below
-UNFOLDED_CL_BASELINE = 137   # 2026-12-04 by the F192 / CL-1069 fold (A5, ledger addendum 1638; left since the pin 27f50e8: CL-1069; arrived: CL-1064, CL-1070, CL-1072 to CL-1084) MEASURED with tools/ratchet_pin.py at vault 906d964
+#: ~~UNFOLDED_CL_BASELINE = 137~~   # struck 2026-12-10 by the F272 / CL-1083 fold below; was: 2026-12-04 by the F192 / CL-1069 fold
+UNFOLDED_CL_BASELINE = 136   # 2026-12-10 by the F272 / CL-1083 fold (A15, ledger addendum 1670; left since the pin 906d964: CL-1083; arrived: none) MEASURED with tools/ratchet_pin.py at vault 906d964
+#: (the struck line's tail, kept whole:)  2026-12-04 by the F192 / CL-1069 fold (A5, ledger addendum 1638; left since the pin 27f50e8: CL-1069; arrived: CL-1064, CL-1070, CL-1072 to CL-1084) MEASURED with tools/ratchet_pin.py at vault 906d964
 UNFOLDED_CL_VAULT = "906d964dcb8da770550e83822288cbb11733dd5e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -3039,6 +3041,7 @@ FOLDED_CL_IDS = frozenset({
     "1228",  # FOLDED_DONE - the fault door's shared-locus screen asks and records a relation per OPEN row (F27, 28f06a15, addendum 1665)
     "1262",  # FOLDED_DONE - external findings intake lists read against the register, PROVISIONAL R-CL1262-1 (F27, 28f06a15, addendum 1665)
     "1380",  # FOLDED_DONE - the scenario declines re-read against runtime/cash_ledger.py, harvest NIL (F74, e2ac9265, addendum 1667)
+    "1083",  # FOLDED_DONE - word-only kept-kind keeps lifted only by another session's recorded clear, PROVISIONAL R-CL1083-1 (F272, 3c1f1da1, addendum 1670)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
