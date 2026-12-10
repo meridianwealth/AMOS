@@ -187,9 +187,10 @@ def data_freshness(root: str, day: str) -> List[Dict[str, object]]:
     except Exception:
         asset_class_of = lambda inst: None            # noqa: E731
     try:
-        from adaptive_apex.testing.t0_parity import research_symbol
+        from adaptive_apex.testing.t0_parity import research_symbol, scoring_spec
     except Exception:
         research_symbol = lambda inst: (inst, False)  # noqa: E731
+        scoring_spec = lambda inst: (None, None)      # noqa: E731
     out: List[Dict[str, object]] = []
     seen = set()
     for row in reg:
@@ -200,6 +201,13 @@ def data_freshness(root: str, day: str) -> List[Dict[str, object]]:
             seen.add(inst)
             # F47 / CL-186: the declaration through its accessor
             symbol, declared = research_symbol(inst)
+            # F57 / CL-1250: the series the tester STEPS on, which for a leg
+            # T1 scores on its trade route (CL-813) is the route, not the
+            # research symbol: watching SPY.US read the frozen ISUS.LSE leg
+            # as fresh.
+            scored, tag = scoring_spec(inst)
+            if tag and scored:
+                symbol = scored["symbol"]
             cls = asset_class_of(inst) or ("equity" if declared else None)
             limit = FRESHNESS_MAX_AGE_DAYS.get(
                 cls, FRESHNESS_DEFAULT_MAX_AGE)

@@ -116,14 +116,22 @@ def test_a_missing_cache_is_staler_than_stale(tmp_path):
 
 
 def test_series_proxy_is_resolved_not_read_literally(tmp_path):
-    """ISUS steps on SPY.US's series (t0_parity.SERIES_SPEC); freshness
+    """ISUS steps on a declared series (t0_parity.SERIES_SPEC); freshness
     must judge the cache the tester actually reads, not a cache named
-    after the instrument."""
+    after the instrument.
+
+    F57 / CL-1250 (2026-12-10, session A1): this test read the literal
+    "SPY.US", true until CL-813 moved T1 to score the leg on its trade
+    route; since then the tester steps ISUS.LSE, so the series is read
+    from `scoring_spec`, the declaration T1 itself reads. The intent in
+    the first sentence is unchanged."""
+    from adaptive_apex.testing.t0_parity import scoring_spec
+    stepped = scoring_spec("ISUS")[1]
     _base_estate(tmp_path)
     _registry(tmp_path, ["ISUS"])
-    _cache(tmp_path, "SPY.US", ["2026-09-10"])
+    _cache(tmp_path, stepped, ["2026-09-10"])
     rows = data_freshness(str(tmp_path), "2026-09-11")
-    assert rows[0]["series_symbol"] == "SPY.US"
+    assert rows[0]["series_symbol"] == stepped
     assert rows[0]["breach"] is False
 
 

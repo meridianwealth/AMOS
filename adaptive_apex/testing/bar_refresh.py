@@ -147,10 +147,23 @@ def targets(rows: Iterable[Mapping]) -> List[Target]:
     a daily leg with a series declaration through `series_spec`, the source
     eodhd added (`t1_paper_run`'s daily branch); every other leg as
     `asset_access.resolve_access` asks for it. The file is keyed by symbol
-    and interval only, so one ask serves every strategy on the leg."""
+    and interval only, so one ask serves every strategy on the leg.
+
+    F57 / CL-1250: a daily leg T1 SCORES on another series
+    (`t0_parity.scoring_spec`: ISUS -> ISUS.LSE since CL-813) is read on that
+    series too, with the spec T1 hands `get_daily`. Before this the refresh
+    kept only the research series current, and T1's own file, fetched once
+    when absent and cache-first ever after, froze at its first fetch."""
     from adaptive_apex.testing.asset_access import legs_of
-    from adaptive_apex.testing.t0_parity import series_spec
+    from adaptive_apex.testing.t0_parity import scoring_spec, series_spec
     out: Dict[Tuple[str, str], Target] = {}
+
+    def _add(s: dict, inst: str, interval: str) -> None:
+        key = (str(s.get("symbol") or inst), interval)
+        if key not in out:
+            out[key] = Target(key[0], interval,
+                              tuple(sorted((k, str(v)) for k, v in s.items())))
+
     for row in rows:
         interval = row.get("interval") or "1d"
         try:
@@ -163,10 +176,11 @@ def targets(rows: Iterable[Mapping]) -> List[Target]:
                 s = dict(spec, source="eodhd")
             else:
                 s = {"symbol": inst, "source": "eodhd"}
-            key = (str(s.get("symbol") or inst), interval)
-            if key not in out:
-                out[key] = Target(key[0], interval,
-                                  tuple(sorted((k, str(v)) for k, v in s.items())))
+            _add(s, inst, interval)
+            if interval == "1d":
+                scored, tag = scoring_spec(inst)
+                if tag and scored:
+                    _add(dict(scored, source="eodhd"), inst, interval)
     return [out[k] for k in sorted(out)]
 
 

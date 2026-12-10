@@ -190,7 +190,15 @@ def _decision_bar(instrument: str, on, at_epoch=None) -> tuple:
     the decision's bar; its close comes from `series_clock.anchor_close_utc`,
     the series' ruled close. (None, None, None) where no closed bar is cached:
     the intent then records no bar, and the delay reader counts the order as
-    decision-to-fill only."""
+    decision-to-fill only.
+
+    F57 / CL-1343 (R-CL1343-1, PROVISIONAL): the bar is the HELD series'
+    (`t0_parity.held_series`: ISUS -> ISUS.LSE), on that series' own clock, and
+    its price stays in the venue's unit (pence on an LSE line), the unit the
+    venue journals the fill in, so the Perold shortfall compares like with
+    like."""
+    from adaptive_apex.testing.t0_parity import held_series
+    instrument = held_series(instrument)[0]
     safe = instrument.replace("/", "-").replace(".", "_")
     path = REPO / "data" / "cache" / f"{safe}_daily.csv"
     if not path.exists():
@@ -1104,8 +1112,14 @@ def _price_of(instrument: str, on) -> "float | None":
     last cached daily close on or before the cycle day (data/cache/
     <sym>_daily.csv, the same cache the loops read). None when there is
     no cache row, so the dial reads ABSENT with the reason rather than
-    pricing at a guess."""
-    safe = instrument.replace("/", "-").replace(".", "_")
+    pricing at a guess.
+
+    F57 / CL-1343 (R-CL1343-1, PROVISIONAL): read on the HELD series
+    (`t0_parity.held_series`) and returned in the ACCOUNT's unit (pence ->
+    pounds), the unit the cost dial's notional is in."""
+    from adaptive_apex.testing.t0_parity import held_series
+    symbol, to_account = held_series(instrument)
+    safe = symbol.replace("/", "-").replace(".", "_")
     path = REPO / "data" / "cache" / f"{safe}_daily.csv"
     if not path.exists():
         return None
@@ -1119,7 +1133,28 @@ def _price_of(instrument: str, on) -> "float | None":
                 last = float(v)
             except ValueError:
                 continue
-    return last if last and last > 0 else None
+    return last * to_account if last and last > 0 else None
+
+
+def _median_dollar_volume(instrument: str) -> "float | None":
+    """The median daily close x volume from the stage-8 OHLCV cache, in the
+    ACCOUNT's unit; None where the instrument has no OHLCV cache.
+
+    F57 / CL-1343 (R-CL1343-1, PROVISIONAL): lifted out of `main` unchanged
+    but for the series (the HELD one, `t0_parity.held_series`) and the unit
+    (an LSE close is in pence, so x 1/100: read in pence it would floor the
+    capacity ceiling a hundred times too high)."""
+    from adaptive_apex.testing.t0_parity import held_series
+    symbol, to_account = held_series(instrument)
+    safe = symbol.replace("/", "-").replace(".", "_")
+    ohlcv = REPO / "data" / "cache" / f"{safe}_ohlcv.csv"
+    if not ohlcv.exists():
+        return None
+    import csv as _csv
+    from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+    dvs = sorted(float(r["close"]) * float(r["volume"]) * to_account for r in
+                 _csv.DictReader(read_shared_text(ohlcv, encoding="utf-8").splitlines()))
+    return dvs[len(dvs) // 2] if dvs else None
 
 
 def _budget_for(s: dict, cls: str, dial_bps: float,
@@ -1210,17 +1245,9 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     if TELEMETRY.exists():
         tel_rows = _jsonl_rows(TELEMETRY)
     exposure_now = latest_exposure(tel_rows, sid)
-    # ADV from the stage-8 OHLCV cache, if this instrument has one
-    adv = None
-    safe = inst.replace("/", "-").replace(".", "_")
-    ohlcv = REPO / "data" / "cache" / f"{safe}_ohlcv.csv"
-    if ohlcv.exists():
-        import csv as _csv
-        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
-        dvs = sorted(float(r["close"]) * float(r["volume"]) for r in
-                     _csv.DictReader(read_shared_text(ohlcv, encoding="utf-8").splitlines()))
-        if dvs:
-            adv = dvs[len(dvs) // 2]
+    # ADV from the stage-8 OHLCV cache, if this instrument has one (F57 /
+    # CL-1343: on the HELD series, in the account's unit)
+    adv = _median_dollar_volume(inst)
     # F68 / CL-209 (2026-10-13): the floor from the REGISTRY at each size, as
     # of the cycle day (`budget_estimator.registry_cost_floor_gbp`), never the
     # undated flat-fee table, which floored AMD at GBP 33,626 that morning.

@@ -194,6 +194,38 @@ def trade_route(instrument: str) -> Optional[dict]:
     return out
 
 
+#: A price quoted in pence is one hundredth of the same price in pounds: a
+#: unit, not a figure (the venue's own convention, as
+#: `execution/account_conversion._SAME` and `execution/auction_capacity.TO_GBP`
+#: already read it). Keyed by the trade route's `currency`.
+_TO_ACCOUNT_UNIT = {"GBX": 0.01}
+
+
+def held_series(instrument: str) -> tuple:
+    """(symbol, to_account_unit) — the series of the instrument the account
+    HOLDS, and the factor that turns one of its prices into the account's
+    unit (pence -> pounds); (instrument, 1.0) where the instrument is its own
+    series.
+
+    F57 / CL-1343 (and CL-1361), R-CL1343-1 built PROVISIONAL 2026-12-10
+    (session A1, research/R-CL1343-held-series.md). The one resolution for a
+    reader that PRICES, SIZES or TIMES what the account holds: T2's decision
+    bar and price, its share price and ADV, and the capital framework's
+    per-instrument risk. Before it, each built a cache stem from the registry
+    name, so ISUS read `ISUS_daily.csv`, a file no writer has ever made, and
+    T2 held the leg at T1 on a missing file. The registry name is still the
+    cost registry's key: a caller resolves the SERIES here and keeps the
+    instrument for the cost dial.
+
+    Not `scoring_spec`: that is which series T1 SCORES on, a research
+    question ruled under R-F57-1 (H); this is which instrument the account
+    holds, true whatever T1 scores on."""
+    route = trade_route(instrument)
+    if route:
+        return route["symbol"], _TO_ACCOUNT_UNIT.get(route.get("currency"), 1.0)
+    return instrument, 1.0
+
+
 def scoring_spec(instrument: str) -> tuple:
     """(spec, tag) — the series T1's paper twin SCORES a daily leg on.
 

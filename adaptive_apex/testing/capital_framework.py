@@ -492,6 +492,11 @@ def is_crypto(instrument: str) -> bool:
 
 
 def _cache_path(instrument: str) -> pathlib.Path:
+    # F57 / CL-1343, CL-1361 (R-CL1343-1, PROVISIONAL): the series the account
+    # HOLDS, resolved by the declaration's one reader, so ISUS reads its trade
+    # route (ISUS_LSE_daily.csv), never a file named after the registry key.
+    from adaptive_apex.testing.t0_parity import held_series
+    instrument = held_series(instrument)[0]
     stem = {"BTC-USD": "BTC-USD_CC", "XRP-USD": "XRP-USD_CC"}.get(
         instrument, instrument.replace("/", "-").replace(".", "_"))
     return CACHE / f"{stem}_daily.csv"
