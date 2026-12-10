@@ -1,7 +1,9 @@
 {
- "addendum": 1494,
+ "addendum": 1656,
  "cluster": "F11-REGIME-MODULES-UNREACHED",
  "dispositions": {
+  "1370": "DONE",
+  "1371": "DONE",
   "782": "DONE"
  },
  "schema": "fold-note-1",
