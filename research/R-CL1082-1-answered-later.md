@@ -149,3 +149,51 @@ id-less partial sentence.
 
 **Agreement:** the live leg and four plants agree with step 3. P3 refutes the finder's reading of partial words. It
 is the same lesson CL-413 learned, and the build must reuse that reader instead of its own sentence filter.
+
+## 7. Step 4 — pre-registration, run 2
+
+**Simulation leg:** scripts/mc_r_cl1082_1_run2.py
+
+Written and committed BEFORE its gate, `scripts/mc_r_cl1082_1_run2.py`, which is committed alone after this
+section. Run 1's gate and record are kept exactly as they are; nothing in them is amended. Run 2 changes only how
+the finder decides that a later addendum RULES a question id. The ALL-ids rule, the report and the
+retire-nothing contract of step 3 are unchanged.
+
+**The finder, run 2.** A question id counts as ruled at a later addendum N only when one of these holds:
+1. **A RULINGS segment of N.** The line's body is split at top-level `;` (`ruling_record.split_top` over
+   `rulings_body`, the shipped readers). For a segment that `is_ruled_segment`, the id must be in the text that
+   `ruling_record.whole_reading(seg, block)` returns, with its `quote` set. That brings CL-413's partial scope and
+   its in-segment anaphor guard.
+2. **The anaphor guard, carried across `;`.** This is run 1's P3 miss. The ruled segment is refused when a later
+   segment on the same line, before the next ruled segment, is id-less and carries a partial word, unless it is
+   the closing formula `None self-resolved.` that CL-413 already exempts (`_NOTHING_PARTIAL`).
+3. **A dated note of N.** The note must be one that `ruling_record.note_rulings(block, N)` returns, with `partial`
+   False and no sitting-item subject. The id must be in its head's ruled clauses (`_ruled_clauses` of
+   `_note_subject`). `note_rulings` reads only CL ids as rows, so the finder reads question ids from that same
+   head text.
+
+**Plant shapes, checked before writing this** against the shipped readers, not the finder (scratch check, today's
+HEAD af91a9f2 after sync):
+- P3's line splits into a ruled segment and the id-less partial segment ` part 2 still open.`;
+- P7's line splits the same way, with ` None self-resolved.`, which `_NOTHING_PARTIAL` matches;
+- P6's note is returned by `note_rulings` with `partial` False, no item, and ruled clauses `R-PLT-1 RULED by Hussain.`.
+
+**Plants**, each a fixture ledger of two addenda: a raise at 9001, and a later ruling at 9006:
+- **P1 to P5** are run 1's, unchanged (section 5). P1 MUST be reported, and P2 to P5 MUST NOT.
+- **P6:** RULINGS `none.`, plus a dated note `*Dated note, 2026-12-10: X1 RULED by Hussain.* His answer, verbatim:
+  "yes, take it".`. MUST be reported.
+- **P7, P3's green twin:** `X1 RULED by Hussain, *"yes"*; None self-resolved.`. MUST be reported, so that the
+  guard does not refuse the one partial-word sentence that qualifies nothing.
+
+**Live, on the ledger as read at the run.** The finder reports ADD-1529 and ADD-1634. It does not report ADD-789,
+ADD-790, ADD-1541 or ADD-1624. The sitting's item membership is identical with and without the finder. ADD-760 is
+not a criterion: it is run 1's known false match, and whichever way it reads is printed and recorded.
+
+**Deciding inputs:**
+- `MILESTONE_LEDGER.md`
+- `adaptive_apex/governance/ruling_record.py`
+- `adaptive_apex/alerts/rulings.py`
+
+**Criteria, fixed now.** GREEN iff P1, P6 and P7 are reported, P2 to P5 are not, and every live condition holds.
+Fixed seed 1082, declared and unused: nothing is sampled. One run, no re-runs, no amendments. On any miss, C' is
+not built.
