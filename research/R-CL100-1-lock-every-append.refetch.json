@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL100-1-lock-every-append.md",
+ "rows": [
+  {
+   "key": "03e8a6bf5953fc1f",
+   "url": "https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/open-wopen",
+   "verdict": "VERIFIED",
+   "why": "_O_APPEND row verbatim in raw page text",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  },
+  {
+   "key": "372461ec9d9dd857",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile",
+   "verdict": "VERIFIED",
+   "why": "Single-sector atomic sentence verbatim in raw page",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  },
+  {
+   "key": "4f4ee178f4266b8f",
+   "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/write.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via summarizer; first given as fragment",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  },
+  {
+   "key": "54790fbc3e509035",
+   "url": "https://docs.python.org/3/library/io.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "BufferedWriter bullets seen only through tool summary",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  },
+  {
+   "key": "7715e1bc8d895216",
+   "url": "https://docs.python.org/3/library/msvcrt.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "LK_LOCK text seen only through tool summary",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  },
+  {
+   "key": "e3a71597dd592c2a",
+   "url": "https://docs.python.org/3/howto/logging-cookbook.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via summarizer, page truncated",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  },
+  {
+   "key": "e5b7c0994ac71e0c",
+   "url": "https://nullprogram.com/blog/2016/08/03/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes confirmed only by summarizer paraphrase, not verbatim",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  },
+  {
+   "key": "eff90d4aeb80a374",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-lockfileex",
+   "verdict": "VERIFIED",
+   "why": "Lock-release lag paragraph verbatim in raw page",
+   "run": "59194c8f-864e-4878-b1c8-0e13652db2c7"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "59194c8f-864e-4878-b1c8-0e13652db2c7",
+   "cost_usd": 0.1804289,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}

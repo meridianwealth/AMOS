@@ -1,0 +1,359 @@
+{
+ "version": 1,
+ "note": "research/R-CL100-1-lock-every-append.md",
+ "claims": [
+  {
+   "key": "031f36540939ba51",
+   "claim": "Seed: 100 (fixed); P1 RED caught: 40/40; P2 twin quiet: 40/40; P3 plant unreadable to O2: 40/40; bare_single torn/lost: 121 / 245; bare_split torn/lost: 416 / 548; locked_split: 0 / 0; locked_mixed: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "seed 100 figures match exactly",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "15d4914d1e74a36c",
+   "claim": "Seed: 20261119 (fixed); P1 RED caught: 40/40; P2 twin quiet: 40/40; P3 plant unreadable to O2: 40/40; bare_single torn/lost: 103 / 236; bare_split torn/lost: 317 / 422; locked_split: 0 / 0; locked_mixed: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "seed 20261119 figures match exactly",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "17f9e4854bf70b90",
+   "claim": "The loss arm is 1,200 rows per seed, and its RED is large ~~(206-490 lost)~~ (corrected 2026-12-10 after verify_claims read it WRONG against the gate record: 206-490 lost is step 1's run at seed 20261210; the gate's three seeds lost 236-548",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "bare-arm lost spans 236-548 across three seeds",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "231694a3c90da76f",
+   "claim": "It still needs a single-writer claim for each of those stores, and a readable path does not make one: the same script runs as a daemon and under a session's hand, and governance/close_queue.jsonl, written from fixed paths, carries 26 sessio",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "26 sessions/50 pids figure only in research note",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "258927bba394520d",
+   "claim": "Simulation leg: scripts/mc_r_cl100_1_lock_every_append.py (R24 literal; the existing gate scripts/mc_f200_append_lock.py run under it at blob 914a9b35).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "gate script, blob 914a9b35 match recorded, GREEN verdict",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "3052430fe1ffda2d",
+   "claim": "O1 with its two named breaks. (a) The 13 OWED bare sites: they stay named in DECLARED_SITES with their holder, and they leave when A3's F176 and A14's F201 claims land.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/append_census.py",
+   "why": "13 OWED sites declared; A3 F176 and A14 F201 holders",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "36d45160aa57a25f",
+   "claim": "The code reads the store at only 35-37 of 236 sites, and the stores record a writer in only 29 of 186.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "35 sites artifact-backed; 29 of 186 only in note",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "4c0e4f44b742ba76",
+   "claim": "The live stores' 0 torn lines (R-F200 §4) against the gate's hundreds lost is the other disagreement.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "0 torn live lines only in research notes",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "6292824c0649d92a",
+   "claim": "Fresh seed 1906997142 (OS-drawn).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "fresh_seed 1906997142",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "69efb29ff6e27942",
+   "claim": "The gate under test, scripts/mc_f200_append_lock.py, matched its pinned blob 914a9b35.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "GATE_BLOB 914a9b35, gate_blob_matches true",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "6d1068ea9581e3bc",
+   "claim": "O2', exempt only the 37 sites whose store the code CAN read. It saves about 1.7 ms on each append at those sites.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "37 sites and 1.7 ms only in research note",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "71a49f1375692a34",
+   "claim": "What would change it. A store whose append rate makes 2.6 ms per append matter, which would argue for O5' on that store alone; or a writer field carried by every store, which would make O3 a full census.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "conditions for changing recommendation only in research",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "841666fdaef1c353",
+   "claim": "Recommendation: O1, keep it as built (afb6ac14). The reason, in one line: the row asks to name the stores with more than one appending process, and neither the code (store unreadable at 199 of 236 sites) nor the stores (no writer recorded i",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "recommendation and 199/157 counts only in research",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "8c72965f21b64e64",
+   "claim": "I53 / addendum 582 ruled the lock;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "582 is a break-test; 583 built I53; no ruling seen",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "8c83c642bb4accde",
+   "claim": "Our own two legs override the row's assumption, and the recommendation (O1, lock every append and name the exceptions) stands on that disagreement.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "judgement on recommendation; only note states it",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "8e17ec65a94559cd",
+   "claim": "On S1, S2 and S7: no platform promise covers a record written in several writes, the standard library gives a lock or one writer as the only routes, and the lock reaches all 168 files without a new service.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "168 files and platform argument only in research",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "947ae1796f54864f",
+   "claim": "Seed: 1906997142 (fresh); P1 RED caught: 40/40; P2 twin quiet: 40/40; P3 plant unreadable to O2: 40/40; bare_single torn/lost: 132 / 276; bare_split torn/lost: 383 / 504; locked_split: 0 / 0; locked_mixed: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "seed 1906997142 figures match exactly",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "9a8bba968f671637",
+   "claim": "RED reproduced on every seed (a bare append with a caller-chosen path is a FINDING, and bare arms lose 236-548 of 1,200), GREEN held on every seed (the twin is LOCKED, and locked arms lose 0).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "bare lost 236-548 on all seeds; locked 0",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "a44a2a12036edbc5",
+   "claim": "VERDICT GREEN on P1-P5.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "verdict GREEN, P1-P5 all true",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "a76283aa627dda87",
+   "claim": "O3', a store-side writer census as a warning, is not built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/append_census.py",
+   "why": "no writer-census-as-warning code found anywhere",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "ab0b0dc6eac06740",
+   "claim": "Record: artifacts/mc_r_cl100_1/run_2026-12-10.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "record file exists at that path",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "aca1b0d1f8b5197b",
+   "claim": "P5: the whole-tree census reads 0 FINDINGS and 0 stale declarations.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "whole_tree findings 0, stale 0",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "adbec5789b57194f",
+   "claim": "O5', one writer process only for the hottest store. No store's append rate is shown to need it (the cost measured in step 1 is per append, at today's rates), and S7's pattern is aimed at one log, not 186 stores.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "option reasoning only in research note",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "b3f90987955c113e",
+   "claim": "Gate scripts/mc_r_cl100_1_lock_every_append.py (ba1ac358), run once, 2026-12-10, on this tree at ba1ac358.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "gate path and day match; commit ba1ac358 unchecked",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "bdc78b55c83577e6",
+   "claim": "Disclosed: step 1 read 199 of 236 by running the measure directly.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "step-1 figure 199 only in research note",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "bef554bca2bb063b",
+   "claim": "P3 materiality: 201 of 236 sites (0.852) have a store the code cannot read, against the 0.5 bar.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl100_1/run_2026-12-10.json",
+   "why": "201 of 236, share 0.852",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "bf4df469ae4a2790",
+   "claim": "Agreement: the three legs agree that the loss is real on this machine and that a lock held per record closes it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "legs agreement is note synthesis; gate part artifact-backed",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "c6c5ee8d1a5910d3",
+   "claim": "Crash atomicity is out of scope and stated (R-F200 §6).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F200-multi-writer-append.md",
+   "why": "only research note states crash atomicity out of scope",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "cd93425c729ffed2",
+   "claim": "O3', the store-side census kept as a cross-check, not a gate. It cannot name the 157 stores that record no writer, and it names a store only after the second writer has run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "option description and 157 count only in research",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "d36f1028021814f5",
+   "claim": "Break-test of the recommendation (addendum 411's seven items):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "a heading; addendum 411 items not checkable here",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "e953d4dbfa464ff7",
+   "claim": "Not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "option status stated only in research note",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "ea9e46f54d160d74",
+   "claim": "Leftovers, named and not built. The 13 OWED bare sites leave when A3's F176 and A14's F201 claims land.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/append_census.py",
+   "why": "13 OWED declarations: 3 A14, 10 A3 loop_background",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "f87c0954d12ec55b",
+   "claim": "(b) The cost, 2.8x per append (943.8 against 2,623.5 us): paid at every append, measured, and bounded per record (pre-mortem 1 in R-F200 §9).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "943.8 vs 2,623.5 us only in research note",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  },
+  {
+   "key": "faeef8ed1e283872",
+   "claim": "The stores show 22 multi-writer stores by their own rows, the sources give no append promise on our platform for a record sent in several writes, and the gate's locked arms lose 0 where bare arms lose hundreds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL100-1-lock-every-append.md",
+   "why": "22 multi-writer stores only in note; lost-0 verified",
+   "run": "e8683f5a-289c-40a9-bdbd-12860bae5671"
+  },
+  {
+   "key": "feecd74641da8acb",
+   "claim": "An existing module it duplicates: none. open_append sits beside append_line and shares its <path>.lock; the census reuses F98's store_write_census.write_sites.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "open_append shares append_line lock; census uses F98 walker",
+   "run": "a6d20bce-7c1d-464c-b514-79d44fc69356"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "624e5484-6f7e-410d-a1b5-c480d1709cf6",
+   "cost_usd": 0.2696617,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "0b575a36-8a26-434b-926d-8fbf29ec15ec",
+   "cost_usd": 0.2412176,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "a6d20bce-7c1d-464c-b514-79d44fc69356",
+   "cost_usd": 0.34773390000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "e8683f5a-289c-40a9-bdbd-12860bae5671",
+   "cost_usd": 0.3203268,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

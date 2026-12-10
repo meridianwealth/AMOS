@@ -139,7 +139,7 @@ on that store alone; or a writer field carried by every store, which would make 
 
 **Break-test of the recommendation** (addendum 411's seven items):
 - **Reused holdout / hindsight labels / small N per cell:** no statistical claim. The loss arm is 1,200 rows
-  per seed, and its RED is large (206-490 lost).
+  per seed, and its RED is large ~~(206-490 lost)~~ *(corrected 2026-12-10 after verify_claims read it WRONG against the gate record: 206-490 lost is step 1's run at seed 20261210; the gate's three seeds lost 236-548, section 6)*.
 - **Uncounted trials:** five options, each reported; three refinements, each reported.
 - **Cost differences:** measured (step 1).
 - **A settled ruling it re-opens:** none. I53 / addendum 582 ruled the lock; O1 extends its reach.
