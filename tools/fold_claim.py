@@ -233,9 +233,11 @@ def _print_reverify(repo: str, units, since: str) -> None:
             print(f"      UNCOMMITTED in the tree: {mark(ch['uncommitted'])}")
 
 
-def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None, clear: dict = None) -> int:
+def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None, clear: dict = None,
+         clears_path: str = None) -> int:
     """`clear` (F172 / CL-692): {context, role, red, ledger_text} for the one-build-per-context rule. Read live
-    when the claim goes to the live ledger; a caller passing its own ledger passes this too, or the rule is off."""
+    when the claim goes to the live ledger; a caller passing its own ledger passes this too, or the rule is off.
+    `clears_path` (F272 / CL-1083): the kept-kind clears store; the LIVE root's when None."""
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
     try:
@@ -261,6 +263,12 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             s.add_argument("--alone", action="store_true",
                            help="(set automatically for a cluster marked alone)")
     sub.add_parser("status")
+    # F272 / CL-1083 (R-CL1083-1, PROVISIONAL): another session's recorded reading that a row whose kept-kind
+    # reading rests on WORDS ONLY is not a kept kind; bound to the row's cells as read now
+    ck = sub.add_parser("clear-kind")
+    ck.add_argument("row")
+    ck.add_argument("--session", default=os.environ.get("AMOS_SESSION"))
+    ck.add_argument("--why", required=True, help="why the row is not about Sharia screening or live orders or money")
     a = ap.parse_args(argv)
     repo = str(repo or REPO)
     # F119 / CL-428 (ARCH-06 §28.F): the claims ledger is the LIVE tree's —
@@ -270,6 +278,8 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     live_ledger = ledger is None
     ledger = ledger or os.path.join(str(_LR.live_root(repo)), FCL.LEDGER_REL)
     today = _dt.date.today().isoformat()          # THE ONE CLOCK READ
+    from adaptive_apex.governance import provisional_build as _PB
+    clears_path = clears_path or os.path.join(str(_LR.live_root(repo)), _PB.CLEARS_REL)
 
     if a.cmd == "status":
         st = FCL.fold(FCL.load(ledger))
@@ -294,6 +304,29 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     if not a.session:
         print("REFUSED: --session (or AMOS_SESSION) is required")
         return 1
+
+    if a.cmd == "clear-kind":
+        rid = a.row if a.row.upper().startswith("CL-") else f"CL-{a.row}"
+        cells = _row_cells([rid]).get(rid)
+        if cells is None:
+            print(f"REFUSED: {rid} is not a register row that can be read; nothing is cleared")
+            return 1
+        held = [k for (s, k) in FCL.fold(FCL.load(ledger)).active if s == a.session]
+        mine = [k for k in held if _cluster(k) is not None and rid.replace("CL-", "") in _cluster(k).rows]
+        if mine:
+            print(f"REFUSED: {a.session} holds {', '.join(mine)}, whose row {rid} this is: a session never clears "
+                  "its own cluster's keep (R-CL1083-1)")
+            return 1
+        try:
+            rec = _PB.record_clear(clears_path, rid, cells, by=a.session, on=today, why=a.why)
+        except ValueError as exc:
+            print(f"REFUSED: {exc}")
+            return 1
+        print(f"CLEARED {rid} by {a.session} on {today} (cells {rec['sha'][:12]}): its words "
+              f"({'; '.join(rec['words'])}) no longer keep its cluster for a claim by ANOTHER session, until the "
+              "row is edited. Listed on every admission that stands on it, for Hussain's review (R-CL1083-1, "
+              "PROVISIONAL)")
+        return 0
 
     if a.cmd == "claim":
         # ARCH-06 §28.F(ii) (F119 / CL-428): a claim is made from the declared
@@ -419,7 +452,8 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
                     except OSError:
                         return None
                 adm = PB.admit(c.key, blocking, rows, a.provisional, text_of=_text,
-                               ready=PB.readiness_of(repo))
+                               ready=PB.readiness_of(repo), clears=PB.load_clears(clears_path),
+                               claimant=a.session)
                 if not adm.admitted:
                     print(f"REFUSED: {c.key} is ruling-blocked by {', '.join(blocking)} and its PROVISIONAL "
                           "build is not admitted (ledger 0766b79b):")
@@ -461,7 +495,8 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
         except Exception as exc:                       # noqa: BLE001 - said; an unread row keeps the cluster
             print(f"  (the cluster's register rows are unreadable: {exc})")
             srows = {"(unread)": None}
-        adm = PB.admit_self_resolved(c.key, srows, a.provisional, text_of=_ntext, ready=PB.readiness_of(repo))
+        adm = PB.admit_self_resolved(c.key, srows, a.provisional, text_of=_ntext, ready=PB.readiness_of(repo),
+                                     clears=PB.load_clears(clears_path), claimant=a.session)
         if not adm.admitted:
             print(f"REFUSED: {c.key} is claimed PROVISIONAL on a self-resolved reading and is not admitted "
                   "(F272 / CL-1043; Hussain: no ruling-based build without the four steps):")

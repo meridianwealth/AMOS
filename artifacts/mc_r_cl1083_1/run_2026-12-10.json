@@ -1,0 +1,239 @@
+{
+ "R24": {
+  "data": "research/data/R-CL1083-1/row_flags.json",
+  "edit_share": 0.1,
+  "errors": [
+   0.0,
+   0.05,
+   0.1,
+   0.2
+  ],
+  "freed_cluster": "F35-SITTING-RULING-ROUTE",
+  "gate": "R-CL1083-1",
+  "plant_error": 0.1,
+  "plants": {
+   "P-EDIT": "RED",
+   "P-SELF": "RED",
+   "P-STRUCT": "RED"
+  },
+  "prereg": "2bb78bf6",
+  "seeds": {
+   "fixed": [
+    1083,
+    20261210
+   ]
+  },
+  "twin": {
+   "O8 at e=0": "GREEN"
+  },
+  "worlds": 400
+ },
+ "fresh_seed": 3963183153,
+ "runs": [
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "by_e": {
+    "0.0": {
+     "mean_miss": 0.0,
+     "worst_miss": 0
+    },
+    "0.05": {
+     "mean_miss": 0.3425,
+     "worst_miss": 3
+    },
+    "0.1": {
+     "mean_miss": 0.6925,
+     "worst_miss": 4
+    },
+    "0.2": {
+     "mean_miss": 1.425,
+     "worst_miss": 5
+    }
+   },
+   "freed": [
+    "F108-ENVIRONMENT-PINS",
+    "F109-ADOPT-AUTHORITY",
+    "F115-BASKET-PAPER-ROUTE",
+    "F118-RELEASE-GATE-CLEARING",
+    "F130-F59-GATE-REGISTRATION",
+    "F149-AGENT-ROLE-REGISTRY",
+    "F168-TRADING-FIRST",
+    "F20-HEALTH-ESTATE",
+    "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+    "F238-WC-HEAD-DISAGREE",
+    "F257-CLOSE-QUEUE-BACKLOG",
+    "F272-FOUR-STEP-ENFORCEMENT-GAP",
+    "F276-SWING-HELDOUT-LESSONS",
+    "F289-SHORTFALL-SIDE-BLIND",
+    "F292-EVIDENCE-EXPIRY-TEXT-TIME",
+    "F301-MULTIPLE-TESTING-DEPTH",
+    "F303-STRESS-SCENARIOS",
+    "F304-CAPACITY-IMPACT",
+    "F309-T1-COMMON-MODE-INPUTS",
+    "F315-FILL-RECEIPT-UNRECONCILED",
+    "F35-SITTING-RULING-ROUTE",
+    "F53-MILESTONE-UNSCORED",
+    "F58-TRACKED-LIVE-STORES",
+    "F85-US-REALTIME-ENTITLEMENT",
+    "F95-PAPER-FX-NOTIONAL-FREE"
+   ],
+   "freed_cluster": true,
+   "o8_e0_false": 7,
+   "o8_e0_miss": [],
+   "o8_e0_row_miss": [],
+   "plants": {
+    "P-EDIT": "RED",
+    "P-EDIT edited rows": 3,
+    "P-EDIT guarded misses": 0,
+    "P-SELF": "RED",
+    "P-SELF guarded misses": 0,
+    "P-STRUCT": "RED"
+   },
+   "seed": 1083,
+   "today_false": 29,
+   "today_miss": []
+  },
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "by_e": {
+    "0.0": {
+     "mean_miss": 0.0,
+     "worst_miss": 0
+    },
+    "0.05": {
+     "mean_miss": 0.3475,
+     "worst_miss": 3
+    },
+    "0.1": {
+     "mean_miss": 0.7325,
+     "worst_miss": 4
+    },
+    "0.2": {
+     "mean_miss": 1.455,
+     "worst_miss": 6
+    }
+   },
+   "freed": [
+    "F108-ENVIRONMENT-PINS",
+    "F109-ADOPT-AUTHORITY",
+    "F115-BASKET-PAPER-ROUTE",
+    "F118-RELEASE-GATE-CLEARING",
+    "F130-F59-GATE-REGISTRATION",
+    "F149-AGENT-ROLE-REGISTRY",
+    "F168-TRADING-FIRST",
+    "F20-HEALTH-ESTATE",
+    "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+    "F238-WC-HEAD-DISAGREE",
+    "F257-CLOSE-QUEUE-BACKLOG",
+    "F272-FOUR-STEP-ENFORCEMENT-GAP",
+    "F276-SWING-HELDOUT-LESSONS",
+    "F289-SHORTFALL-SIDE-BLIND",
+    "F292-EVIDENCE-EXPIRY-TEXT-TIME",
+    "F301-MULTIPLE-TESTING-DEPTH",
+    "F303-STRESS-SCENARIOS",
+    "F304-CAPACITY-IMPACT",
+    "F309-T1-COMMON-MODE-INPUTS",
+    "F315-FILL-RECEIPT-UNRECONCILED",
+    "F35-SITTING-RULING-ROUTE",
+    "F53-MILESTONE-UNSCORED",
+    "F58-TRACKED-LIVE-STORES",
+    "F85-US-REALTIME-ENTITLEMENT",
+    "F95-PAPER-FX-NOTIONAL-FREE"
+   ],
+   "freed_cluster": true,
+   "o8_e0_false": 7,
+   "o8_e0_miss": [],
+   "o8_e0_row_miss": [],
+   "plants": {
+    "P-EDIT": "RED",
+    "P-EDIT edited rows": 6,
+    "P-EDIT guarded misses": 0,
+    "P-SELF": "RED",
+    "P-SELF guarded misses": 0,
+    "P-STRUCT": "RED"
+   },
+   "seed": 20261210,
+   "today_false": 29,
+   "today_miss": []
+  },
+  {
+   "K": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true
+   },
+   "by_e": {
+    "0.0": {
+     "mean_miss": 0.0,
+     "worst_miss": 0
+    },
+    "0.05": {
+     "mean_miss": 0.3925,
+     "worst_miss": 4
+    },
+    "0.1": {
+     "mean_miss": 0.675,
+     "worst_miss": 4
+    },
+    "0.2": {
+     "mean_miss": 1.485,
+     "worst_miss": 5
+    }
+   },
+   "freed": [
+    "F108-ENVIRONMENT-PINS",
+    "F109-ADOPT-AUTHORITY",
+    "F115-BASKET-PAPER-ROUTE",
+    "F118-RELEASE-GATE-CLEARING",
+    "F130-F59-GATE-REGISTRATION",
+    "F149-AGENT-ROLE-REGISTRY",
+    "F168-TRADING-FIRST",
+    "F20-HEALTH-ESTATE",
+    "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+    "F238-WC-HEAD-DISAGREE",
+    "F257-CLOSE-QUEUE-BACKLOG",
+    "F272-FOUR-STEP-ENFORCEMENT-GAP",
+    "F276-SWING-HELDOUT-LESSONS",
+    "F289-SHORTFALL-SIDE-BLIND",
+    "F292-EVIDENCE-EXPIRY-TEXT-TIME",
+    "F301-MULTIPLE-TESTING-DEPTH",
+    "F303-STRESS-SCENARIOS",
+    "F304-CAPACITY-IMPACT",
+    "F309-T1-COMMON-MODE-INPUTS",
+    "F315-FILL-RECEIPT-UNRECONCILED",
+    "F35-SITTING-RULING-ROUTE",
+    "F53-MILESTONE-UNSCORED",
+    "F58-TRACKED-LIVE-STORES",
+    "F85-US-REALTIME-ENTITLEMENT",
+    "F95-PAPER-FX-NOTIONAL-FREE"
+   ],
+   "freed_cluster": true,
+   "o8_e0_false": 7,
+   "o8_e0_miss": [],
+   "o8_e0_row_miss": [],
+   "plants": {
+    "P-EDIT": "RED",
+    "P-EDIT edited rows": 5,
+    "P-EDIT guarded misses": 0,
+    "P-SELF": "RED",
+    "P-SELF guarded misses": 0,
+    "P-STRUCT": "RED"
+   },
+   "seed": 3963183153,
+   "today_false": 29,
+   "today_miss": []
+  }
+ ],
+ "verdict": "GREEN"
+}

@@ -279,3 +279,23 @@ rule. The legs also agree that structure is a safe keep (K3; S7 and S8 say the s
 not relied on). They DISAGREE on the clear's price. The stores say a reader is unsure on 14 of 146 rows,
 the sources give no rate for governance text, and the gate can only sweep it: 0.31 to 1.46 mean misses for
 e from 0.05 to 0.20. That price is the provisional. It is stated for his review, not decided here.
+
+## 12. Reconciliation (code, vault, research)
+
+- **Code (what runs):** before this build `kept_kinds` read words in every cell and tags by exact match
+  (`provisional_build.py` at 200345c1); measured, 29 of 136 clusters with open rows kept falsely, and the
+  compound tags `[SIZER]`, `[EXECUTION]`, `[CAPITAL / ALLOCATION]`, `[DATA / MONEY PATH]` read as no tag.
+- **Vault (what was ruled):** 0766b79b keeps three kinds, by subject ("anything touching Sharia screening or
+  its claims ... anything changing live orders or money"), and says nothing of words. The word list is an
+  engineering reading of his direction (F247, grade D), not his rule; CL-1083's row and addendum 1508 record
+  that the reading fires on rows outside the kinds.
+- **Research:** S1 (read in full) finds keyword-mention pruning costs recall; the abstract-only rows (NOT
+  USED) point the same way and say a reading, not surface cues, settles about-versus-mention.
+- **Where they disagreed, and why:** the code and the vault disagreed because the code stood for an UNBUILT
+  intent: the direction keeps a SUBJECT, and nothing in the code could read a subject. The fix does not
+  replace the words. It adds structure, which is subject read from the row's own tag and code locus, and a
+  second session's reading, which is subject read by a reader. The research agrees with leaving the words
+  wide.
+
+Own measurement: derived from data, the live register (vault working copy, 2026-12-10) and the clusters
+map at 200345c1, in `research/data/R-CL1083-1/` (step 1); measured on this tree.
