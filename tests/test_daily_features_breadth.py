@@ -20,9 +20,20 @@ def _base_event(**overrides) -> dict:
 
 def test_breadth_advance_pct_defaults_neutral_when_absent():
     """Existing strategies/fixtures never set breadth_advance_pct_d -- they
-    must be unaffected by this field's addition."""
+    must be unaffected by this field's addition.
+
+    *Dated note, 2026-12-10 (F11 / CL-1195, session A1):* ~~assert
+    features.breadth_advance_pct == 0.5~~ struck. The 0.5 was a manufactured
+    number that S023 appended to its thrust history as if measured (R-TB-2).
+    The intent above still holds and is what is asserted now: the build does
+    not fail for an event without breadth, and the field is ABSENT, refusing
+    only where it is read."""
+    from adaptive_apex.contracts.resolution import AbsentField, FieldAbsent
+    import pytest
     features = DailyFeatureBuilder().build(_base_event())
-    assert features.breadth_advance_pct == 0.5
+    assert isinstance(features.breadth_advance_pct, AbsentField)
+    with pytest.raises(FieldAbsent):
+        float(features.breadth_advance_pct)
 
 
 def test_breadth_advance_pct_reads_precomputed_value_when_supplied():

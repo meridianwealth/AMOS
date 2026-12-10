@@ -142,3 +142,75 @@ class AbsentResolution:
     def __repr__(self) -> str:
         return (f"AbsentResolution({self.resolution!r}, "
                 f"available={list(self.available)})")
+
+
+# ---------------------------------------------------------------------------
+# F11 / CL-1195 (session A1, 2026-12-10): R-TB-2 applied to ONE FIELD.
+#
+# `AbsentResolution` stands where a whole resolution's features would be. A
+# resolution can be present while one OPTIONAL input on its event is not —
+# cross-sectional breadth, a precomputed z-score, a volume pair. The feature
+# builders used to manufacture those as 0.5, 0.0 and 0.0, indistinguishable
+# from a measurement, which R-TB-2 forbids: *"Anything downstream requiring an
+# unloaded resolution fails clearly rather than receiving a manufactured
+# number."* `AbsentField` is the same answer one level down: a consumer that
+# never reads the field is untouched; one that reads it fails at that line,
+# naming the field and why.
+# ---------------------------------------------------------------------------
+
+
+class FieldAbsent(ValueError):
+    """A feature field was read whose input was not on the event."""
+
+    def __init__(self, field: str, source: str, why: str = ""):
+        self.field, self.source = field, source
+        super().__init__(
+            f"feature field {field!r} has no value: its input {source!r} was "
+            f"not on the event{(' (' + why + ')') if why else ''}. It is not "
+            "defaulted, because a manufactured number is indistinguishable "
+            "from a measurement (R-TB-2). Supply the input, or check the field "
+            "with `if features.<resolution>.<field>:` before using it.")
+
+
+class AbsentField:
+    """Stands where one feature field's value would be, and REFUSES on use.
+
+    Falsey, like `AbsentResolution`, so a consumer that wants to CHECK writes
+    ``if f.zscore:``. Every numeric use — ``float()``, a comparison, arithmetic,
+    formatting — raises `FieldAbsent`. Equality with another `AbsentField` of
+    the same source is True, so a frozen dataclass holding one still compares
+    and hashes sensibly."""
+
+    __slots__ = ("field", "source", "why")
+
+    def __init__(self, field: str, source: str, why: str = ""):
+        self.field, self.source, self.why = field, source, why
+
+    def _refuse(self, *_a, **_k):
+        raise FieldAbsent(self.field, self.source, self.why)
+
+    def __bool__(self) -> bool:
+        return False
+
+    def __eq__(self, other) -> bool:
+        return isinstance(other, AbsentField) and other.source == self.source
+
+    def __hash__(self) -> int:
+        # crc32, not hash(): str hashing is salted per process (S8, CL-134)
+        import zlib
+        return zlib.crc32(("AbsentField:" + self.source).encode("utf-8"))
+
+    def __repr__(self) -> str:
+        return f"AbsentField({self.field!r}, {self.source!r})"
+
+    __float__ = __int__ = __index__ = _refuse
+    __lt__ = __le__ = __gt__ = __ge__ = _refuse
+    __add__ = __radd__ = __sub__ = __rsub__ = __mul__ = __rmul__ = _refuse
+    __truediv__ = __rtruediv__ = __neg__ = __abs__ = __round__ = _refuse
+
+    def __format__(self, spec: str) -> str:
+        """A plain ``f"{x}"`` (a log line) shows the absence; a NUMERIC format
+        (``f"{x:.2f}"``) is a use of the value and refuses."""
+        if spec:
+            self._refuse()
+        return repr(self)
