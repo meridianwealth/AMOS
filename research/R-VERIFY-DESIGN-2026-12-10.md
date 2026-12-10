@@ -1,6 +1,6 @@
 # R-VERIFY-DESIGN-2026-12-10 — verifying every build without the builder checking its own code
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 pre-registration below; results follow after the gate lands)
 
 Session live-review, 2026-12-10, at repo 075fd234. Asked by Hussain (verbatim, abridged): "how can we do it so that
 after every build it gets tested, so that no gaps are left ... not the builder who's coded is checking his own code.
@@ -133,3 +133,52 @@ says it lacks.
 single option and than H1, at a verifier cost per build at or below one build's median, and with H2's planted-fault
 calibration catching a skimming verifier. If H4 does not beat H2 or H3 alone, the extra layer is not worth its cost,
 and the simulation says so.
+
+## 4. Step 4 — pre-registration (committed before the gate script is written or run)
+
+**Question.** Of the designs in steps 1 and 3, which lets the fewest faults escape after a build, at what verifier cost,
+and does the recommendation H4 beat every single option and Hussain's pipeline H1?
+
+**Model (one build at a time; the builder's own checks have already run).** Each build leaves `n ~ Poisson(LAMBDA)`
+residual faults. Each fault has a kind: WIRING (built, not reached), SPEC (a misreading of the row's gap) or SLIP (any
+other logic, data or units fault). Each design is a set of layers; a layer catches a fault of a kind with that layer's
+probability, independently across faults; a SPEC fault is invisible to every same-model layer with probability RHO
+(shared blindness) before that probability applies. A fault no build-time layer catches escapes until the next wave
+(O4, when the design has one) or for good. A verifier skims with probability SKIM; under a planted-fault calibration
+(A5) a skim is caught and the verification re-run once.
+
+**Deciding inputs** (each with its basis, R1):
+- LAMBDA in {1, 2, 4} residual faults per build: chosen a priori; only relative results are read
+- SHARE_WIRING = 0.06: derived from data, 11 of 177 audit rows are K03 (D1 section G)
+- SHARE_SPEC in {0.15, 0.30, 0.45}: chosen a priori; spec misreading is the residue 2606.20158 names, unmeasured here
+- RHO in {0.5, 0.8}: chosen a priori around Kim et al.'s 60% agreement on shared errors
+- P_READ = 0.22 per same-model reading pass: derived from data, the capture-recapture detection 0.17 and 0.27 (D1 section B)
+- P_DEPTH = 0.35 for a depth pass after breadth: derived from data, depth found new faults in 12 of 21 breadth-clear contracts (D1 section C), discounted for direction
+- P_O2 = P_DEPTH: chosen a priori, no measured yield exists for line-by-line reading
+- TRACE in {1.0, 1.3}, a multiplier on reading detection of SLIP faults when the reading is ordered by the changed-line trace (A6): chosen a priori; Inozemtseva finds coverage a weak predictor
+- P_A1 in {0.4, 0.6} for blind spec-tests on SLIP and WIRING faults: chosen a priori below AgentCoder's 0.9 test accuracy
+- P_MUT = 0.73 x 0.7 as a gate and 0.73 x 0.3 as information, on SLIP faults: Just et al. 73% coupling; 0.3 action rate chosen a priori from the 70% of survivors developers did not act on
+- P_REACH = 0.95 on WIRING faults: chosen a priori; HC.reach exists and reads reach mechanically
+- RHO_A4 = RHO / 3 for a different-model verifier: derived from 2606.20158's 3-version voting cutting failures by two-thirds
+- SKIM in {0, 0.2}: chosen a priori around Cemri et al.'s 8.2% + 9.1% verification failures
+- WAVE_EVERY = 20 builds, wave detection 1 - (1 - P_READ)^3 (three reading roles): chosen a priori from the 12-09/10 wave shape
+- COST in active session minutes: breadth 25, depth 29, a reading pass 23.5, line-by-line 58 (depth x 2 by output tokens per row, D1 section F), blind spec-tests 25, calibration plants 10, mutation and reach 0 (machine), a wave 5,400 minutes amortised over WAVE_EVERY builds: derived from data (D1 section F) except blind spec-tests and plants, chosen a priori
+- BUILDS = 2,000 per world; worlds = the full grid of LAMBDA, SHARE_SPEC, RHO, TRACE, P_A1, SKIM (144 worlds)
+- SEEDS: fixed 20261210 and 7; fresh, the run day's ordinal
+
+**Designs simulated:** O1, O2, O3, O4, A1, A2 (information), A3, H1, H2, H3, H4, H5.
+
+**Metrics:** escaped faults per 100 builds (never caught, or caught only by a wave); mean builds a fault lives before
+it is caught; verifier minutes per build.
+
+**Decision rule, fixed now.** H4 STANDS if, in at least 90% of worlds: (i) its escapes are below each of O1, O2, O3, O4,
+A1, A2, A3 and H1 by a material margin; and (ii) its verifier minutes per build are at or below 70, the median build
+(D1 section F). H2's calibration is shown to WORK if, in the SKIM = 0.2 worlds, H2's escapes are below H1's by the
+material margin in at least 90% of them. H5's gain over H4 is reported, not decided (it is Hussain's grant).
+**Materiality:** a difference counts only if it is at least 10% relative AND at least 0.5 escaped faults per 100 builds;
+chosen a priori, below this a design change is not worth its operational cost. Every outcome is recorded whichever
+way it goes; a failed rule means the recommendation is withdrawn or narrowed in the results section, never re-scored.
+
+**Plants (the gate's own RED and GREEN):** RED, a placebo layer with detection 0 added to H1 must NOT reduce escapes
+beyond the materiality margin, and a same-model reading with RHO = 1 must catch NO SPEC fault; GREEN twins, H1 itself
+and a reading with RHO = 0, through the same simulation path.
