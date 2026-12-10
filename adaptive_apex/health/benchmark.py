@@ -3732,6 +3732,9 @@ FAULT_CLASS: Dict[str, str] = {
     # R-CL1154 gate script carries a Binance klines endpoint outside the
     # single history channel; fails every close's T
     "CL-1381": "K05",
+    # adopted CAPABILITY-checker HC receipts reach no inlet: no finding, no
+    # work order, no fix-loop row (CL-1298 step 1)
+    "CL-1382": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
