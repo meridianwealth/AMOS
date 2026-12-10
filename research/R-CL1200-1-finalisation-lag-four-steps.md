@@ -399,3 +399,15 @@ kept;
 (c) stop T1 consuming crypto daily bars until (b) reads.
 **Recommendation: (b).** Break-test: this gate's BLIND verdict and the readings table above. The flag
 in (b) is the mechanism the judge's "Fixed means (ii)" already asks for.
+
+### 5.1 Source S8 marked, and the readiness this ask has (2026-12-10)
+
+**S8 (Croushore & Stark 2001; Croushore 2011): NOT USED.** Only the citation and abstract were read. No
+finding, criterion or reading in this note rests on it. S5, at abstract depth, carries the one
+real-time-data point used, and is marked as abstract-only in its row.
+
+**F2 is not met, and only a replication repairs it.** The gate wrote no `o4e` record of its deciding
+input (`settle_lag_fit_half`) read before scoring. The recommended route (b) is a NEW pre-registration,
+of O4, and it will carry that block from its first run. This ask therefore goes to amos-assistant
+marked NOT READY on F2, with the BLIND verdict, which stands either way, because a BLIND gate builds
+nothing.
