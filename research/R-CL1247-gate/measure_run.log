@@ -1,0 +1,5 @@
+stages with a deadline: 156
+deadline tighter under exclusion: 130 | unchanged: 26 | none after exclusion: 0
+as-built / exclusion deadline ratio: median 1.30, max 3.53
+  c11.presence_records.json: n=58 excluded=4 median=1.00 deadline as built=4.00 exclusion=1.13
+  c13.presence_records.json: n=58 excluded=4 median=1.00 deadline as built=4.00 exclusion=1.13

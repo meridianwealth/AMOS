@@ -1,0 +1,107 @@
+# CL-1247: the liveness deadline learns from the outages it exists to catch
+
+Cluster F20-HEALTH-ESTATE, engineering row (no ruling). Session A10, worktree wt-A10, 2026-12-10. A policy
+moves (which spacings set a deadline), so drill step 13's simulation is owed, pre-registered here before the
+gate `scripts/mc_cl1247_alive_deadline.py` exists.
+
+**Four-step: step 3 of 4**
+
+(An engineering row, not a ruling ask: the marker admits this note before its gate's results; it moves to
+step 4 with the results, the simulation leg and the Agreement line.)
+
+## Route (R4, with file and quote)
+
+The claim, vault `05-build/open-items.md`, CL-1247: *"`AliveBaselines.observe` records every spacing between
+two seen writes, including the long gap that ends an outage, and `deadline` is an XmR limit over all of them,
+so each stall a store survives widens its next deadline."* Step 2, the docstring,
+`adaptive_apex/health/checkers/alive.py` `observe`: *"If a write has happened since the last look, the spacing
+between the two last-writes is recorded, in days, and returned. The open gap itself is never recorded."* The
+docstring guards the OPEN gap and is silent on the CLOSED one: the outage's spacing enters at the first look
+after it ends. Clause (b): silence is not an explanation.
+
+## Differential
+
+- **K1, outage spacings inflate the deadline** (the row). Predicts: stores with one or more spacings far
+  above their median carry deadlines far above their typical spacing. Measured: 136 of 156 measured stages
+  carry a spacing over 3x their median; `c11/c13.presence_records.json` median 1.00 d, one spacing 21.09 d,
+  deadline 4.00 d.
+- **K2, the deadline is right and the stores are irregular.** Predicts: the large spacings are the stores'
+  normal cadence (weekly jobs, skipped nightlies). Partly true: some long spacings are skipped nightlies
+  (2026-11-14..16 the nightly exited 0x1 three nights running), which every store shares. The simulation
+  carries skipped nights for this reason.
+
+## Gap
+
+What is missing: a rule that keeps an outage, the event the limit exists to catch, out of the limit, while
+still admitting a real change of cadence. What the system does today: every closed outage widens the store's
+next deadline; the presence store's 21-day outage left it a 4-day deadline, so the CL-1155 outage (frozen
+from 2026-12-08 16:45Z) read GREEN on the 12-09 nightly and would until about 12-12.
+
+## Classification
+
+Health checker. No money, venue order, universe, compliance, s51 or s46.3 amendment, append-only rewrite or
+external send. A policy moves in a health check's decision (which samples set the limit); the "three in a
+row" admission reuses the estate's existing three-count (`freeze_policy`'s three ambers to RED, the watcher's
+`STALL_DAYS` = 3), not a new number. The 2.66 XmR constant is unchanged. Health-checker upgrades proceed
+without a ruling (F20 note).
+
+## Pre-mortem
+
+Assume this failed in a month. (1) Limits came out too tight and daily stores ambered on healthy nights
+(the cost Jones-Farmer et al. name): the gate counts false ambers per look on healthy timelines. (2) A store
+whose cadence genuinely slowed ambered forever (the JMP warning runs the other way: limits that never
+re-admit hide nothing, but alarm forever): three-in-a-row admission, and the gate plants a permanent change.
+(3) The first six spacings held an outage, so the replay starts from a bad limit: stated as a limit (the
+provisional floor is unchanged). (4) Stores written many times a day: their spacing is the nightly look's,
+not the write's; the gate uses the real `observe`, which records what the nightly sees.
+
+## Own measurement (derived from data, live tree, 2026-12-10)
+
+`research/R-CL1247-gate/measure.py` over `data/health/alive_baselines.json` (log `measure_run.log`): 156
+stages have a deadline; under the exclusion replay 130 tighten and 26 are unchanged; the as-built / exclusion
+ratio has median 1.30, max 3.53; the presence stores go from 4.00 d to 1.13 d (4 of 58 spacings excluded).
+
+## Sources (graded)
+
+Fetched 2026-12-10 by a research-leg agent; V = verbatim through the fetch tool, S = search summary only.
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| A | Atalay, Testik, Duran and Weiss (2020), Quality Engineering 32(2):223-243, doi 10.1080/08982112.2019.1641208 | V (abstract): Phase I "is formed by iteratively eliminating/retaining potentially out-of-control samples"; doing so "may have effects on the online process monitoring (Phase II) performance of a control chart" | Both ways: removal is standard Phase I practice, and it moves the false-alarm rate, so it must be measured |
+| A | Jones-Farmer, Woodall, Steiner and Champ (2014), JQT 46(3):265-280 | S: Phase II limits "sometimes must be widened, often substantially, in order to control the overall false-alarm rate" | AGAINST tight limits from small baselines: the false-alarm leg of the gate |
+| B | Wheeler, "Don't We Need to Remove the Outliers?", Quality Digest 2014-10-06 (Wheeler sells books and SPC training, SPC Press) | V: "For this reason students are often taught to polish up the data by removing the outliers." S: "The computations work even in the presence of outliers and signals of exceptional variation." | AGAINST removal: the source that argues the other way |
+| B | Wheeler, SPC Toolkit, Quality Digest 1997 (same seller) | S: the median moving range times 3.145 gives X limits; "There is no practical difference between these two correctly computed sets of limits." | The robust alternative, carried as arm A2 |
+| B | Montgomery, Introduction to Statistical Quality Control (textbook; not fetched) | S: "discard points from calculations and revise the trial control limits" | FOR removal (Phase I practice) |
+| C | Dudley and Michelson, JMP blog 2026-09-08 (JMP sells SPC software) | V: "If you let them keep recalculating, the chart absorbs real shifts into its 'new normal' and never raises the alarm." | Against automatic re-admission; why A1's three-count is tested on a permanent change |
+
+## Pre-registration (committed BEFORE the gate `scripts/mc_cl1247_alive_deadline.py` exists)
+
+**The world.** Synthetic stores, each a timeline of writes, looked at by a nightly at 03:00 every day, with
+each nightly skipped independently with probability 0.03 (chosen a priori to carry the 2026-11-14..16 kind of
+gap; reported, not tuned). Write cadences: hourly, daily (at a uniform hour), weekly. Each look calls the
+SHIPPED `AliveBaselines.observe` (read-only root in a temp dir) and reads the deadline under each arm.
+History: 60 days, with k long outages (k = 0, 1, 2; length uniform 5 to 21 days) at seeded positions.
+
+**The arms.** A0: as built (XmR over every spacing). A1: the exclusion replay (a spacing above the A1
+deadline in force when it closed is left out; three such in a row are admitted with the run). A2: Wheeler's
+robust limit, mean + 3.145 x median moving range, over every spacing.
+
+**Plants (RED):** P-OUTAGE, after the 60-day history, the store stops writing for 10 days; the arm must
+AMBER (age > deadline) by the 3rd look after the stop. **Twins (GREEN):** T-HEALTHY, the same timeline
+with no final outage, 30 more days of looks: false-AMBER looks counted. **Change:** C-SLOWER, from day 60
+the cadence permanently halves (daily to every 2 days, hourly to every 2 hours, weekly to every 2 weeks);
+AMBER looks in days 90 to 120 counted.
+
+**Seeds.** Fixed 1247 and 20261210; one fresh seed passed as `--seed`, distinct from both, chosen when run;
+200 seeded timelines per (cadence, k) per seed.
+
+**Decision rule (fixed now).** An arm is ADOPTABLE if, on all three seeds: (i) P-OUTAGE detected by the 3rd
+look in >= 90% of timelines with k >= 1, for hourly and daily stores; (ii) T-HEALTHY false-AMBER looks
+<= 1% of looks, every cadence (chosen a priori: about four times the 0.27% a 3-sigma limit gives on a normal
+process, allowing for skewed spacings); (iii) C-SLOWER AMBER looks in days 90 to 120 <= 5%. ADOPT A1 if
+adoptable; else A2 if adoptable; else neither, and CL-1247 stays open on this reading. A0 is reported for
+comparison and is expected to fail (i). Weekly stores' detection is reported, not decided (a 10-day outage
+is 1.4 of their spacings).
+
+**What is NOT claimed.** The world is synthetic; the live replay (Own measurement) says how far each store's
+deadline moves, not how often it will amber. No store's real write times are replayed.
