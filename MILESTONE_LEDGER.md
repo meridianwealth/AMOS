@@ -121446,3 +121446,63 @@ Asked by amos-assistant under batch B-2026-12-10 (Hussain, "yes"). Built in work
 RULINGS: none needed and none taken (eng; a fixture string, no threshold, no decision path).
 
 FILES. `scripts/mc_cl1154_data_venue.py` (e38c7619). `audit/handbacks/door_drafts/A9_cl1381/d1_cl1039_gate_hermetic_aux.json` (new, a held draft). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1662 — F10 / CL-1155 BUILT PROVISIONAL (R-CL1155-1): the fabric's presence map, frozen since 2026-12-08 16:45 by two creation outcome kinds the pre-registration does not name, and the two mechanisms that stop a fourth outage of the same kind (session A13, worktree wt-A13, 2026-12-10)
+
+**The fault.** CL-1155 (logged in F10 for A13). `adaptive_apex/prospecting/presence_seeding.py`, `recut_from_bg_progress`: *"raise SeedingMisuse(f"unrecognised outcome {outcome!r} ..."*. `scripts/loop_fabric.py` catches it and writes `presence_refresh_error` on the cycle's row. On the live tree's `data/prospecting/loop_progress.jsonl` that field reads failed on every cycle since 2026-12-08: 50 cycles by 2026-12-10. `presence_records.json` was last written 2026-12-08 16:45. This is the third outage of the CL-459 / CL-839 mechanism.
+
+**Measured, and wider than the row.** Measured on the live `data/loop_state/bg_progress.jsonl` (537,282 rows, labels only, `research/measure_cl1155_options.py`; both stores held at evidence@933e7d82ceb0). **Two** unnamed kinds are on the store:
+- F198's `no completed round trip in the development span ...`: 25 rows on 12 records;
+- F08's `screen refused before the look: ...`: 57 rows on 49 records, first at 2026-12-08T22:25Z.
+
+The second was hidden behind the first, because the recut stops at the first unnamed row. The one writer, `mark()` in `scripts/loop_background.py`, can write three more cell kinds no section names, with 0 rows today: `screen refused:`, `hunt-config:` and `frozen: judge skipped`.
+
+**Built** (1973bd47):
+- **The writer contract.** `writer_outcome_prefixes` reads every `mark()` call statically. `tests/test_cl1155_presence_vocabulary.py` fails when a cell outcome classifies to no section, so the build that adds a kind fails its own test, not the fabric's next pass.
+- **The signal gets a reader.** `adaptive_apex/health/learning_health.py` `presence_refresh_receipt`, `H32.fabric.presence_fresh`, is RED when the fabric's newest refresh failed. On the live tree today it reads RED, "FAILED on the last 50 cycle(s), since the cycle of 2026-12-08". Addendum 1000's LEFTOVERS named the error row as the signal; the audit (R16, W08.02) found it had no reader.
+- **The five kinds EXCLUDED, PROVISIONAL.** `_EXCLUDED_UNASKED` is written as the pre-registration's FIFTH dated section, which also covers addendum 1302's unruled `cost abstain (R6 NOT SURE)`.
+- **What still holds.** An unnamed kind is still refused, never guessed.
+
+The plant (the F198 row) raised `SeedingMisuse` on HEAD. Its twin is a named ex-ante kind on the same path.
+
+**On the live store,** with the build: 8,709 records against the frozen map's 8,705. None lost and none lowered; the difference is the real `screen:` / `judged:` / `pilot:` rows written since 2026-12-08.
+
+**The four steps of R-CL1155-1.** Note `research/R-CL1155-presence-vocabulary.md`:
+
+| step | commit |
+|---|---|
+| step 1 | acffdfea |
+| step 2 | be194fe8 |
+| step 3 | 1d6a494a |
+| pre-registration | 27a9e74b |
+| gate `scripts/mc_cl1155_presence_vocab.py`, alone | c77ed791 |
+| results | 8169c803 |
+| records | 041c7f8b |
+
+Step 1: options A (attempt and hit) and B (attempt and miss) each move 61 records; C (excluded) moves none.
+
+Sources:
+- RFC 9413 §4.2 (A by analogy), against run-time tolerance;
+- RFC 761/1122, the opposing view, out of scope for a counted field;
+- Robinson's consumer-driven contracts (B, Thoughtworks consulting), for a build-time contract.
+
+Lakens 2024 and Nosek 2018 could not be read and are NOT USED. The re-fetch checker saw S1-S4 only as summaries; each quote was then checked verbatim against the raw source bytes (dated note in the note).
+
+The gate, on seeds 20261210 and 20261211 and fresh 777001:
+- C equals truth on every record without a post-screen row;
+- A manufactures presence on 123-180 of 400 records;
+- B lowers the hit rate by 0.05-0.07;
+- C's loss on `frozen:` rows is 0.049-0.065, within the pre-registered 0.075.
+
+Each plant turns its own invariant RED. **Option C SUPPORTED.**
+
+**A contradiction in the record, carried to the ruling (R4 clause (a)).** Addendum 1000 makes a vocabulary change a phase re-ruling, Hussain's. Addendum 1302 (CL-839) added an exclusion with *"RULINGS: none asked"*.
+
+SUITE. Focused (`tools/suite_time.py focused`, test-select-4, loop and store-write censuses added): 192 collected, 192 passed.
+
+RULINGS: none yet. **R-CL1155-1** is self-resolved PROVISIONALLY and sent to amos-assistant for Hussain. The question: how the presence map counts the five creation outcome kinds no dated section names, plus CL-839's kind. Recommendation: (C) excluded, as the fifth dated section; mechanisms M1 + M3; M2 (run-time quarantine) rejected because it re-opens addendum 1000. Break-test: the gate above and the live-store count. Whether the re-ruling is counted as a KC4 trial, as addendum 1000's was, is part of the ask. Only the live act waits, and it is the adoption of a release carrying 1973bd47.
+
+FILES. `adaptive_apex/prospecting/presence_seeding.py` (`classify`, `_literal_prefix`, `writer_outcome_prefixes`, `recut_from_bg_progress`, `_EXCLUDED_UNASKED`, `CELL_KEY_NAMES`, `INSTRUMENT_KEY_NAMES`); `adaptive_apex/health/learning_health.py` (`presence_refresh_receipt`, `FABRIC_PROGRESS`, `analyze_fabric_learning`); `data/prospecting/presence_preregistration.md` (fifth dated section); `tests/test_cl1155_presence_vocabulary.py` (new); `research/R-CL1155-presence-vocabulary.md` (+ `.refetch.json`, `.verify.json`); `research/measure_cl1155_options.py`; `scripts/mc_cl1155_presence_vocab.py`; `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- The RED receipt reaches the nightly report, not an alert to Hussain's phone — `LIMIT — adaptive_apex/alerts/rules.py has no rule for an H32 RED; a rule is its own row`
