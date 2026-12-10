@@ -1,0 +1,15 @@
+cache C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/cache
+series read (>=2 parsed stamps): 3690; too short or unparsed: 0
+with a backward step: 0
+with a duplicate stamp: 66
+last row not the newest stamp: 0
+  example ('CADCHF_FOREX_15m.csv', 0, 1)
+  example ('CADEUR_FOREX_1h.csv', 0, 1)
+  example ('CADMXN_FOREX_15m.csv', 0, 1)
+  example ('CADNZD_FOREX_1h.csv', 0, 2)
+  example ('CANE_US_15m.csv', 0, 19)
+  example ('CANE_US_1h.csv', 0, 7)
+  example ('CFRUY_US_1h.csv', 0, 7)
+  example ('CHFCAD_FOREX_15m.csv', 0, 3)
+  example ('CHFCAD_FOREX_1h.csv', 0, 2)
+  example ('CHFEUR_FOREX_1h.csv', 0, 2)

@@ -90,7 +90,7 @@ re-judging of history and not a declaration gap's to take (R3).
 from __future__ import annotations
 
 import datetime as _dt
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Optional, Sequence
 from zoneinfo import ZoneInfo
 
@@ -263,6 +263,53 @@ def session_close_utc(venue: str, day: _dt.date, calendar=None
     return vc.bar_close_utc(day)
 
 
+def _chronology(bars, getter, vendor_close_times):
+    """Where a series' stamps stop advancing (F43 / CL-1267).
+
+    Returns `(backward, duplicates)`: `backward` is a sentence naming the
+    first BACKWARD step (a stamp, or a vendor close time, earlier than the
+    one before it), or None; `duplicates` counts stamps EQUAL to the one
+    before them.
+
+    WHY THE TWO ARE TREATED APART, measured on the live cache 2026-12-10
+    (`research/R-CL1267-prefix-chronology.md` section 8): 0 of 3,690 series
+    step backward, and 66 intraday series carry 483 interior duplicate rows
+    (470 identical repeats, 13 differing, none at the tail). `completeness`
+    reads the LAST bar's close and trusts every bar before it. That is
+    sound whenever the stamps never go BACKWARD, because a bar's close rises
+    with its stamp, so a repeated stamp cannot hide an open bar behind a
+    closed one. A backward step can (dossier case FP37). An unparsed stamp
+    is skipped: `close_of` already reads it UNDETERMINED.
+    """
+    backward = None
+    duplicates = 0
+    previous = None
+    for i in range(len(bars)):
+        stamp = _stamp_to_utc(getter(bars[i]))
+        if stamp is None:
+            continue
+        if previous is not None:
+            if stamp < previous[1] and backward is None:
+                backward = (f"bar stamps do not advance at index {i} "
+                            f"({previous[1].isoformat()} at {previous[0]}, "
+                            f"then {stamp.isoformat()})")
+            elif stamp == previous[1]:
+                duplicates += 1
+        previous = (i, stamp)
+    if vendor_close_times is not None and backward is None:
+        prior = None
+        for i, raw in enumerate(vendor_close_times):
+            if raw is None:
+                continue
+            value = float(raw)
+            if prior is not None and value < prior[1]:
+                backward = (f"vendor close times do not advance at index {i} "
+                            f"({prior[1]} at {prior[0]}, then {value})")
+                break
+            prior = (i, value)
+    return backward, duplicates
+
+
 def completeness(bars: Sequence,
                  *,
                  observed_at,
@@ -301,6 +348,20 @@ def completeness(bars: Sequence,
                             "nothing is withheld")
 
     getter = timestamp_of or (lambda b: b[0])
+    backward, duplicates = _chronology(bars, getter, vendor_close_times)
+    if backward is not None:
+        # F43 / CL-1267: no bar's completeness can be established from the
+        # last index of an unordered series, so NONE is trusted. This is
+        # the UNDETERMINED posture quoted below, applied to every bar, and
+        # the exclusion is VISIBLE. Raising would have left the sidecar
+        # UNDECLARED, which every reader treats as excluding nothing, so the
+        # open interior bar would still be consumed.
+        return Completeness(
+            n, 0, "UNDETERMINED", moment.isoformat(), None,
+            timestamp_convention, seconds,
+            f"{backward}: a trusted count from the start cannot be "
+            "declared over an unordered series, so no bar is trusted "
+            "(R-TB-4; F43 / CL-1267)")
 
     def close_of(index: int):
         """When bar `index` became complete, by the SOURCE's clock, AND the
@@ -338,7 +399,22 @@ def completeness(bars: Sequence,
         return (stamp + _dt.timedelta(days=1), "UTC_GRID")
 
     last_close, basis = close_of(n - 1)
+    result = _declare(n, last_close, basis, close_of, moment, symbol,
+                      timestamp_convention, seconds)
+    if duplicates:
+        # F43 / CL-1267: named, not refused (see `_chronology`). The rows
+        # themselves are a data defect for their consumer, not a tail one.
+        result = replace(result, reason=(
+            f"{result.reason}; {duplicates} repeated stamp(s), none behind "
+            "a closed bar, so the count by last index stands (CL-1267)"))
+    return result
 
+
+def _declare(n, last_close, basis, close_of, moment, symbol,
+             timestamp_convention, seconds) -> Completeness:
+    """The count from the newest bar's close: `completeness`'s body,
+    moved here unchanged so the chronology note can be added to any of its
+    three answers (F43 / CL-1267)."""
     if last_close is None:
         # Nothing can speak for the final bar. THE CONSERVATIVE READING, and
         # it is quoted rather than re-decided: declining to consume a bar
