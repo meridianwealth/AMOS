@@ -285,3 +285,45 @@ built here.
 **Agreement so far (steps 1 to 3):** the stores, the sources and the options agree that the gap is wider than
 both rows say and that a hand list repeats the defect. Where they disagree: no source shows a recorded LISTING
 catching a new file (Rattle re-runs listings rather than trace them), so that leg rests on our own 2-of-2.
+
+## 8. Step 4: pre-registration (committed alone, before the gate)
+
+**Gate:** `scripts/mc_r_cl1103_1_read_index.py`, committed ALONE after this pre-registration and before any
+scored run. Its inputs: a read recording made by `research/measure_r_cl1103.py run` (the step-1 recording, at
+200345c1), the durations store (`governance/test_durations.py`), the close record
+(`data/governance/close_runs/*-run*.txt`) and `git log` of this repository. It imports nothing from the build.
+
+**The selector under test, written in the gate (the build ports it unchanged):** for changed paths P, add each
+test T whose recording OPENED a path in P, or LISTED the directory of a path in P, or read every tracked `.py` of
+that directory; run T if its recorded duration is at most B seconds, else NAME it.
+
+**Arms on the same path (R-24).** RED is the same selector with an empty recording (the shipped verb adds
+nothing from reads). GREEN is the recording. The TWIN is GREEN on paths no test reads (`research/*.md`).
+
+**The split, fixed now (reused holdout, item 1).** DESIGN: close-run files whose mtime is before 2026-11-25
+00:00Z, and code commits (a changed `.py` under adaptive_apex, scripts or tools) committed before that instant,
+up to 200345c1. HOLDOUT: close-run files from that instant on, and code commits from it up to 200345c1. An event is
+one "BAD T ... [red at HEAD" line naming a test file the recording shows reading a repo path.
+
+**Criteria, fixed now:**
+- **C1 (choice of B, design only).** B is the smallest of {10, 15, 30, 60} s whose DESIGN coverage (events of
+  tests with duration <= B over all design events) is at least 0.70 AND whose median added serial seconds over
+  design commits is at most 300. If none qualifies, that is the finding, and the build does not land.
+- **C2 (holdout coverage).** At the chosen B, HOLDOUT coverage is at least 0.60.
+- **C3 (holdout cost).** At the chosen B, the bootstrap 90% upper bound of the median added serial seconds over
+  holdout commits is at most 400, on each seed.
+- **C4 (plants: the four known culprits, through the selector).** For ecb017c3, 20bcb62f, 867cf91e and 245af6d6,
+  GREEN selects or NAMES the red test on its real changed paths in 4 of 4; RED does so in 0 of 4 (materiality).
+  How many are RUN at the chosen B, rather than named, is reported.
+- **C5 (twin).** GREEN adds 0 tests for every `research/*.md` path.
+
+**Seeds.** C3's bootstrap (1,000 resamples) runs on seeds 1103 and 20261210, and the fresh seed 20261211. Nothing
+else is random.
+
+A failed C1, C2, C4 or C5 is recorded as found and the CL-1103 build does not land on it. A failed C3 is recorded,
+and B is then not adopted beyond the provisional build. **Agreement** is read across the stores (step 1), the
+sources (step 2) and this gate.
+
+**CL-1104 needs no simulation:** it moves no threshold. Its census population is read from the code, and its
+proof is the plant-and-twin pair in the build (a planted `open(p, "w")` in a script a `.cmd` runs is a finding;
+the same write through `durable_replace` is not).
