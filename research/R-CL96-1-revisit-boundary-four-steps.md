@@ -334,3 +334,30 @@ Both are counted from the world grid before any visit is scored, as in section 4
 **Seeds:** 9601, 9602 and 9603, fixed here before any of them is run. The plants run on 9601. GREEN = C1, C2
 and C3 on all three seeds. The records go to `artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/`.
 If the replication reads RED where section 5 read GREEN, both stand and the disagreement is the finding.
+
+## 7. Step 4 — results against pre-registration 2 (58f11b2f; gate c5048ada)
+
+Run 2026-12-10, 20 worlds a seed. Records: `artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9601.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9602.json`,
+`artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/gate_seed9603.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/plant_P1.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/plant_P2.json`, `artifacts/mc_r_cl96_1_revisit_boundary_rep_2026-12-10/plant_P3.json`. Each carries
+the o4e feasibility block, read before scoring: null_cells 7,200 and edge_cells 800 a seed.
+
+| | 9601 | 9602 | 9603 |
+|---|---|---|---|
+| FP: O1 / O3' / O2 | 0.1411 / 0.1283 / 0.0476 | 0.1424 / 0.1268 / 0.0503 | 0.1392 / 0.1239 / 0.0497 |
+| **C1** O3' ≤ O1 + 0.01 | pass | pass | pass |
+| POW: O1 / O3' / O2 | 0.5813 / 0.5938 / 0.3200 | 0.6038 / 0.6188 / 0.3350 | 0.5988 / 0.6000 / 0.3063 |
+| **C2** O3' ≥ O1 − 0.02 | pass | pass | pass |
+| **C3** trained on a read bar: O3' fixed / O1 | 0 / 40,000 | 0 / 40,000 | 0 / 40,000 |
+| O3' UNLOCATED | 3,980 | 3,980 | 4,005 |
+| C4 (reported) O3' FP − O2 FP | 0.0807 | 0.0765 | 0.0742 |
+| **Verdict** | GREEN | GREEN | GREEN |
+
+**Plants, seed 9601:** P1 RED (C3 40,000), P2 RED (C3 3,980, the trimmed visits), P3 RED (C3 40,000).
+
+The replication agrees with section 5 on every criterion. O3' FP is below O1 by 1.3 to 1.6 points, and
+power is equal or higher by up to 1.5 points. On these seeds O3''s longer holdout outweighs the smaller
+development span, which section 5 read as a cost of up to 1.6 points. Taken together, the power difference
+is inside ±2 points either way. C4 is unchanged: revisiting lifts null FP about 2.6 to 2.9 times under
+either boundary.
+
+**Agreement:** as section 5. **Step 4 reads PASS on six seeds: O3' is adopted PROVISIONAL.**

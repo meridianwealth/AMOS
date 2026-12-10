@@ -1,0 +1,85 @@
+{
+ "C1": {
+  "O1_plus_tol": 0.1511111111111111,
+  "O3": 0.1411111111111111,
+  "holds": true
+ },
+ "C2": {
+  "O1_minus_tol": 0.56125,
+  "O3": 0.58125,
+  "holds": true
+ },
+ "C3": {
+  "O1_trainread": 40000,
+  "O3_trainread": 40000,
+  "holds": false
+ },
+ "C4_reported": {
+  "O3_minus_O2_FP": 0.0934722222222222
+ },
+ "FP": {
+  "O1": 0.1411111111111111,
+  "O2": 0.04763888888888889,
+  "P3": 0.1411111111111111
+ },
+ "POW": {
+  "O1": 0.58125,
+  "O2": 0.32,
+  "P3": 0.58125
+ },
+ "edge_cells": 800,
+ "feasibility": {
+  "deciding": {
+   "edge_cells": 800,
+   "null_cells": 7200
+  },
+  "infeasible": [],
+  "inputs": {
+   "edge_cells": {
+    "count": 800,
+    "count_from": "decision_times",
+    "minimum": 1
+   },
+   "null_cells": {
+    "count": 7200,
+    "count_from": "decision_times",
+    "minimum": 1
+   }
+  },
+  "minimum": {
+   "edge_cells": 1,
+   "null_cells": 1
+  },
+  "read_before_scoring": true,
+  "verdict": "FEASIBLE"
+ },
+ "null_cells": 7200,
+ "plant": "P3",
+ "run_on": "2026-12-10",
+ "seed": 9601,
+ "totals": {
+  "O1": {
+   "edge_pass": 465,
+   "fixed": 0,
+   "null_pass": 1016,
+   "trainread": 40000,
+   "unloc": 0
+  },
+  "O2": {
+   "edge_pass": 256,
+   "fixed": 0,
+   "null_pass": 343,
+   "trainread": 0,
+   "unloc": 0
+  },
+  "P3": {
+   "edge_pass": 465,
+   "fixed": 48000,
+   "null_pass": 1016,
+   "trainread": 40000,
+   "unloc": 0
+  }
+ },
+ "verdict": "RED",
+ "worlds": 20
+}
