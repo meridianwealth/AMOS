@@ -3,7 +3,9 @@
 Rows: CL-1103 and CL-1104 (vault `05-build/open-items.md`, logged by A12 on 2026-12-07 as the LIMIT leftovers of
 CL-1091, research/R-CL1091-focused-store-census.md section 10). Base 200345c1 (wt-A12 synced 2026-12-10 ~20:25Z).
 
-**Four-step: step 1 of 4**
+~~**Four-step: step 1 of 4**~~ *(struck 2026-12-10: step 2 landed, section 6)*
+
+**Four-step: step 2 of 4**
 
 **Why this note has four steps.** Both rows are engineering. CL-1103 adds tests to the builder's focused set,
 whose shape Hussain RULED (FIX_DRILL.md dated addition 2026-11-16, ledger 24e394f9), and whose first widening,
@@ -140,3 +142,35 @@ R-CL1103-1 PROVISIONAL.
 - The audit hook missed a read shape (a read in a child process, or an `os.walk` through a path the hook did not
   resolve), so a census was indexed as reading nothing.
 
+## 6. Step 2: sources, fetched and quoted from full text
+
+A research leg (research-leg agent, 2026-12-10) read each PRIMARY row below in full text. Some PDFs came through
+a text extractor, and the fetch tool cuts a quote at about 125 characters, so each quote is an exact excerpt.
+Figures marked "summarised" were not quoted and are second-hand. The CL-1091 note's three A rows (Gligoric et al.
+2015, Celik et al. 2017, Elbaum et al. 2014) stand and are not repeated.
+
+**Q1: selecting tests that read files, not code.**
+
+| Grade | Source | Finding (verbatim excerpt) | Scope |
+|---|---|---|---|
+| A | Zhu, Legunsen, Shi, Gligoric, "A Framework for Checking Regression Test Selection Tools", ICSE 2019, doi 10.1109/ICSE.2019.00056. https://cs.cornell.edu/~legunsen/pubs/ZhuETAL19RTSCheck.pdf (PRIMARY, full text) | "Several tests were accessing .txt files on disk, which is not captured by any RTS tool used in our study." Bug Clover-1: "Moving a class does not update dependency cache." | Java tools only. No rule for directory listings or new files. No cost comparison. |
+| A | Shi, Zhao, Marinov, "Understanding and Improving Regression Test Selection in Continuous Integration", ISSRE 2019, doi 10.1109/ISSRE.2019.00031. https://par.nsf.gov/servlets/purl/10175678 (PRIMARY, full text) | "Thus, Ekstazi has a relatively high risk to miss selecting a test affected by non-source-code changes." On stale state: "Timeouts can occur more often on CI machines in the cloud, out of the developers' control," | Java, Maven, Travis, 22 projects. Part of the non-code miss is configuration (a regex that ignored .txt). |
+| A (argues the other way) | Legunsen, Hariri, Shi, Lu, Zhang, Marinov, "An Extensive Study of Static Regression Test Selection in Modern Software Evolution", FSE 2016, doi 10.1145/2950290.2950361. https://mir.cs.illinois.edu/~marinov/publications/LegunsenETAL16StaticRTS.pdf (PRIMARY, full text) | "Only 2 projects had safety violations, averaging 0.2% across all revisions of all projects evaluated." | On CODE, static selection is about as safe as dynamic. Silent on files read at run time, which is this gap. |
+| A | Spall, Mitchell, Tobin-Hochstadt, "Build Scripts with Perfect Dependencies" (Rattle), OOPSLA 2020, doi 10.1145/3428237. https://arxiv.org/abs/2007.12737 (PRIMARY, full text) | "We model queries for information about a file (e.g. existence or modification time) as a read for tracing purposes," and "21% of the slowdown is from Fsatrace (due to hooking Windows kernel API)," | A build system, not test selection. It does NOT trace a directory listing; that code re-runs every time. So no source shows a NEW file caught through a recorded listing: O3/O4's listing leg is our own measurement (2 of 2 new-file culprits), not a cited result. |
+| B | pytest-testmon documentation, https://testmon.org/local/ and its README (PRIMARY, the vendor's text; open-source plugin whose author sells a hosted service, testmon.net, $19 to $69 a month) | it does not track "static files (txt, xml, other project assets)" | Coverage-based; publishes no measurement. Shows the Python tool closest to O3 does not cover this gap. |
+
+**Q2 (CL-1104): in-place rewrites under a kill.**
+
+| Grade | Source | Finding (verbatim excerpt) | Scope |
+|---|---|---|---|
+| A | Pillai et al., "All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications", OSDI 2014. https://research.cs.wisc.edu/adsl/Publications/alice-osdi14.pdf (PRIMARY, full text) | "they are exposed independent of the file system (i.e, via process crashes), and are easier to reproduce." | Linux file systems; not NTFS. |
+| B | Python documentation, `open()`, https://docs.python.org/3/library/functions.html (PRIMARY; the language's own specification, non-commercial) | mode 'w': "open for writing, truncating the file first"; "On most systems, the buffer will typically be 128 kilobytes long." | Says nothing of Windows rename atomicity. |
+| B | Microsoft, TerminateProcess, https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess (PRIMARY; the vendor documenting its own OS) | "The TerminateProcess function is used to unconditionally cause a process to exit." | Does not say how Task Scheduler stops a task at its limit (unsourced). |
+| B (argues the other way) | SQLite, "How To Corrupt An SQLite Database File", https://www.sqlite.org/howtocorrupt.html (PRIMARY; a project documenting its own tool) | "Setting PRAGMA synchronous=OFF can cause the database to go corrupt if there is an operating-system crash or power failure, though this setting is safe from damage due to application crashes." | Data already handed to the kernel survives a process kill. It does not cover data still in the process's own buffer, which is where an `open(p, "w")` writer holds it. |
+
+**Decided on A:** a selector that follows code edges misses tests that read files (Zhu, Shi; Gligoric and
+Celik before them), and the recording that a dynamic selector keeps goes stale (Shi, Zhu's Clover-1).
+Legunsen's opposing result is about code, not files, so it does not reach this gap. For CL-1104, Pillai shows
+process crashes alone expose in-place update bugs. The Python and Microsoft rows (B) together give the mechanism:
+the truncate happens at open, and a kill ends the process unconditionally, so a kill between them leaves the file
+empty or partial. SQLite's opposing row limits this to bytes the process has not yet handed to the kernel.
