@@ -146,3 +146,44 @@ E worth pre-registering.
    (`scripts/mc_git_promotion.py` arm R), which step 4 re-runs.
 4. **Vaughan's normalisation reading applies to option C**: a known-true red held silent while every
    release is adopted "interim" is the pattern she names.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Refined after steps 1 and 2.**
+- **A ("caught", CL-1298 closed on it)** is dropped. Step 1 M8 shows the adopted RED reaches no inlet, and
+  step 2's sources agree that an alert's value is its responder ("the correct engineers will be alerted"). A
+  close on A would mark the consequence ended when it is not.
+- **B ("false")** is dropped. Step 1 M1 has 37 of 37 nights true against an independent store, and no
+  source treats a true condition as a false alarm. Chromik's term for it is "technically true but not
+  actionable", a property of the routing, not of the detector.
+- **C (hold until a promotion passes)** is dropped on step 1 (no pass in 34 attempts, CL-1092 open) and on
+  Vaughan's reading in step 2: the known-true red held silent while each release is adopted "interim".
+- **D is refined to D'.** The reader answers "caught" on the raised key, after Hussain's ruling and only then.
+  CL-1298 stays OPEN, carried by CL-1382 (the inlet, F246, A15), and CL-1298 closes when an adopted CAPABILITY
+  RED of this question files a work order on the live store. The repeat-alert risk that Ewaschuk and Ancker
+  name is checked where it would arise, in CL-1382's build: one condition keyed on the question (M3), never a
+  nightly page.
+
+**RECOMMENDATION: D'.** Answer "caught" on `HC.release.promotion since 2026-10-30` once ruled, and keep CL-1298
+open until CL-1382 routes the adopted RED.
+**Reason:** the episode is unseen (M7) and true every night against the promotion chain (M1), so "caught" is
+the truthful answer the exit's rule asks for. The answer harms nothing: it can freeze or gate nothing (M4,
+M8(b)). CL-1298 is about the alarm reaching someone, and only CL-1382 can deliver that.
+
+**Break-test of D' (the seven items).**
+1. **Reused holdout:** none. The lens was registered 2026-10-28, before any attempt existed (M7), so the 37
+   nights could not have shaped it.
+2. **Hindsight labels:** the "true" label for each night is the promotion chain's own row, written by the
+   attempt at the time (`promotion_acts.jsonl`). It is not a label assigned now.
+3. **Small N per cell:** STANDS, stated. The 37 nights are ONE episode of one standing condition, so they
+   measure precision only (step 2, point 3). Recall, detection time and reset time are unmeasured live. The
+   exit's ruled rule (R-CL920-1 E-B) asks for one caught unseen instance, which is what this is. The
+   start-and-clear behaviour rests on the detector's planted worlds, re-run in step 4.
+4. **Uncounted trials:** one line of six is judged here. The other five stay held under 1609 item 15 and are
+   not counted or answered by this note.
+5. **Cost differences:** none. No money, order or venue path is touched.
+6. **A settled ruling it re-opens:** none. The hold (1609 item 15) is honoured: this note answers nothing.
+   E-B's "a reader's caught adopts" is applied as ruled.
+7. **An existing module it duplicates:** none. No code is proposed; the inlet gap is CL-1382's, not built here.
