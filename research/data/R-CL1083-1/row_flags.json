@@ -1,0 +1,3806 @@
+{
+ "clusters": {
+  "F01-JUDGE-VALIDATION-SET": [
+   "CL-1294"
+  ],
+  "F02-GATES-THAT-CANNOT-FAIL": [
+   "CL-1140",
+   "CL-1163",
+   "CL-1169",
+   "CL-1170",
+   "CL-1258",
+   "CL-1271"
+  ],
+  "F03-DATA-GATE-GATES-NOTHING": [
+   "CL-1171",
+   "CL-1205",
+   "CL-1206",
+   "CL-1255",
+   "CL-1349"
+  ],
+  "F04-SHAPE-MAP-COVERAGE": [
+   "CL-1176",
+   "CL-1177",
+   "CL-1178"
+  ],
+  "F05-SPAWN-ROUTE-AND-EDGE-MAP": [
+   "CL-1090"
+  ],
+  "F08-HUNT-BY-SHAPE": [
+   "CL-77",
+   "CL-975",
+   "CL-1064"
+  ],
+  "F10-LOOP-COST-INPUT": [
+   "CL-1006",
+   "CL-1061",
+   "CL-1080",
+   "CL-1155"
+  ],
+  "F101-SIZER-OMITS-DEPLOYED-FLAT": [
+   "CL-1039",
+   "CL-1183",
+   "CL-1384"
+  ],
+  "F103-CACHE-PAIR-JOINT-READ": [
+   "CL-807"
+  ],
+  "F104-NO-BACKUP": [
+   "CL-974",
+   "CL-1038",
+   "CL-1073",
+   "CL-1105",
+   "CL-1198"
+  ],
+  "F107-CODE-IDENTITY": [
+   "CL-1238",
+   "CL-1281",
+   "CL-1354"
+  ],
+  "F108-ENVIRONMENT-PINS": [
+   "CL-1243",
+   "CL-1355"
+  ],
+  "F109-ADOPT-AUTHORITY": [
+   "CL-1244"
+  ],
+  "F11-REGIME-MODULES-UNREACHED": [
+   "CL-782",
+   "CL-1195",
+   "CL-1370",
+   "CL-1371"
+  ],
+  "F115-BASKET-PAPER-ROUTE": [
+   "CL-401"
+  ],
+  "F118-RELEASE-GATE-CLEARING": [
+   "CL-932",
+   "CL-956",
+   "CL-990",
+   "CL-1021",
+   "CL-1022",
+   "CL-1023",
+   "CL-1024",
+   "CL-1059",
+   "CL-1078",
+   "CL-1084",
+   "CL-1092",
+   "CL-1093",
+   "CL-1094",
+   "CL-1095",
+   "CL-1096",
+   "CL-1097",
+   "CL-1098",
+   "CL-1099",
+   "CL-1100",
+   "CL-1148",
+   "CL-1149",
+   "CL-1186",
+   "CL-1218",
+   "CL-1261"
+  ],
+  "F119-S28-RELEASE-FLOW": [
+   "CL-953",
+   "CL-960",
+   "CL-1027",
+   "CL-1031",
+   "CL-1298",
+   "CL-1302",
+   "CL-1303"
+  ],
+  "F120-NIGHTLY-OVER-ITS-LIMIT": [
+   "CL-1029",
+   "CL-1263"
+  ],
+  "F121-AGENT-LAW-HOOKS": [
+   "CL-1204",
+   "CL-1386",
+   "CL-1387"
+  ],
+  "F128-UNPRICED-T2-REGISTRATIONS": [
+   "CL-1020"
+  ],
+  "F13-BREADTH-AND-THEME": [
+   "CL-1143",
+   "CL-1144"
+  ],
+  "F130-F59-GATE-REGISTRATION": [
+   "CL-1194",
+   "CL-1385"
+  ],
+  "F131-INTRADAY-HORIZON": [
+   "CL-1130",
+   "CL-1179"
+  ],
+  "F139-SUITE-TIME-ONE-RUNNER": [
+   "CL-1251",
+   "CL-1252",
+   "CL-1329"
+  ],
+  "F14-VENDOR-FETCH-AND-TIME": [
+   "CL-856",
+   "CL-979",
+   "CL-984",
+   "CL-1111",
+   "CL-1113",
+   "CL-1156",
+   "CL-1201",
+   "CL-1217",
+   "CL-1268",
+   "CL-1290",
+   "CL-1374",
+   "CL-1383"
+  ],
+  "F140-CLOSE-COST": [
+   "CL-676",
+   "CL-689",
+   "CL-706",
+   "CL-720",
+   "CL-731",
+   "CL-857",
+   "CL-861",
+   "CL-862",
+   "CL-1091",
+   "CL-1103",
+   "CL-1104"
+  ],
+  "F149-AGENT-ROLE-REGISTRY": [
+   "CL-616",
+   "CL-690",
+   "CL-763",
+   "CL-1062",
+   "CL-1077",
+   "CL-1153",
+   "CL-1212",
+   "CL-1215",
+   "CL-1274",
+   "CL-1327",
+   "CL-1341",
+   "CL-1373"
+  ],
+  "F16-PAPER-AND-FORWARD-EVIDENCE": [
+   "CL-1116",
+   "CL-1199"
+  ],
+  "F168-TRADING-FIRST": [
+   "CL-1158",
+   "CL-1377"
+  ],
+  "F17-CREATION-FEEDBACK-CIRCUIT": [
+   "CL-1138",
+   "CL-1146",
+   "CL-1211"
+  ],
+  "F171-SESSION-ROUTING-REMAINDER": [
+   "CL-691"
+  ],
+  "F174-SWING-OVERLAY-SIZING": [
+   "CL-695"
+  ],
+  "F176-MULTI-INSTRUMENT-LANE": [
+   "CL-1184",
+   "CL-1270"
+  ],
+  "F177-PAPER-TEST-LOG-RESIDUE": [
+   "CL-702"
+  ],
+  "F18-STATISTICAL-POLICY": [
+   "CL-1112",
+   "CL-1128",
+   "CL-1346"
+  ],
+  "F19-LOOP-MAIN-REFACTOR": [
+   "CL-19"
+  ],
+  "F193-GATE-MEASUREMENT-UNCALLED": [
+   "CL-1139",
+   "CL-1210"
+  ],
+  "F199-PIT-REPLAY-PROOFS": [
+   "CL-1070"
+  ],
+  "F20-HEALTH-ESTATE": [
+   "CL-1141",
+   "CL-1175",
+   "CL-1213",
+   "CL-1214",
+   "CL-1247",
+   "CL-1265",
+   "CL-1273",
+   "CL-1328",
+   "CL-1339",
+   "CL-1352",
+   "CL-1353",
+   "CL-1378"
+  ],
+  "F203-ARCH-RATIFICATIONS-UNRULED": [
+   "CL-1089",
+   "CL-1264"
+  ],
+  "F204-KILL-SCOPE-UNCONSULTED": [
+   "CL-796",
+   "CL-885",
+   "CL-886",
+   "CL-887",
+   "CL-889"
+  ],
+  "F208-ATTENTION-INDEX-SURROGATE": [
+   "CL-729"
+  ],
+  "F211-REGIME-STALL-UNGRADED": [
+   "CL-1248"
+  ],
+  "F212-KRAKEN-TIER-ROUTE": [
+   "CL-778",
+   "CL-1108",
+   "CL-1110"
+  ],
+  "F213-PRICEABLE-SPAN": [
+   "CL-779"
+  ],
+  "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT": [
+   "CL-774",
+   "CL-1030",
+   "CL-1063",
+   "CL-1065"
+  ],
+  "F22-HARNESS-HYGIENE": [
+   "CL-1297",
+   "CL-1336"
+  ],
+  "F23-TESTING-ENGINE-LOG": [
+   "CL-785"
+  ],
+  "F230-REJECTED-CELL-OUTCOMES": [
+   "CL-880",
+   "CL-1003",
+   "CL-1016"
+  ],
+  "F231-BREAKTEST-LENS-UNWRITTEN": [
+   "CL-881",
+   "CL-1033"
+  ],
+  "F232-COMMIT-STARVATION": [
+   "CL-991"
+  ],
+  "F233-CLOSE-LOCALISATION-COST": [
+   "CL-878",
+   "CL-1348"
+  ],
+  "F234-LIVE-LANE-UNCHECKED": [
+   "CL-837"
+  ],
+  "F235-EXECUTION-DELAY-REFRESH": [
+   "CL-869"
+  ],
+  "F238-WC-HEAD-DISAGREE": [
+   "CL-890",
+   "CL-1222"
+  ],
+  "F241-CLOSE-READS-ITS-ENVIRONMENT": [
+   "CL-899",
+   "CL-900"
+  ],
+  "F244-PYTEST-SHARED-BASETEMP": [
+   "CL-915"
+  ],
+  "F245-AUTHORITY-LADDER-NEVER-STEPS": [
+   "CL-1142"
+  ],
+  "F246-RULED-BEHAVIOUR-UNPLANTED": [
+   "CL-920",
+   "CL-925",
+   "CL-934",
+   "CL-1054",
+   "CL-1055",
+   "CL-1326",
+   "CL-1382",
+   "CL-1389"
+  ],
+  "F249-ASK-READINESS-UNREADABLE-NO-CURE": [
+   "CL-1079",
+   "CL-1388"
+  ],
+  "F251-COPY-ARTIFACTS-UNCOPIED": [
+   "CL-931",
+   "CL-950"
+  ],
+  "F253-MOVED-REFUSAL-OUTSIDE-TURN": [
+   "CL-872"
+  ],
+  "F256-RULED-BEHAVIOUR-RESIDUE": [
+   "CL-1296"
+  ],
+  "F257-CLOSE-QUEUE-BACKLOG": [
+   "CL-946",
+   "CL-1081",
+   "CL-1087",
+   "CL-1223"
+  ],
+  "F258-DATA-GATE-CAN-TEST-CONSTANT": [
+   "CL-949"
+  ],
+  "F259-PREREG-CRITERION-INFEASIBLE": [
+   "CL-951"
+  ],
+  "F26-ORDER-RACE-CLASSIFIER": [
+   "CL-810",
+   "CL-1034"
+  ],
+  "F263-FIGURE-CHECK-WEEK-EXIT": [
+   "CL-989"
+  ],
+  "F267-PRIVILEGED-TEMP-ENTRY": [
+   "CL-1041"
+  ],
+  "F268-LIVE-ORDER-PATH-RESIDUE": [
+   "CL-809",
+   "CL-1075",
+   "CL-1107",
+   "CL-1117",
+   "CL-1118",
+   "CL-1119",
+   "CL-1120",
+   "CL-1121",
+   "CL-1164",
+   "CL-1165",
+   "CL-1166",
+   "CL-1167",
+   "CL-1168",
+   "CL-1180",
+   "CL-1181",
+   "CL-1187",
+   "CL-1188",
+   "CL-1189",
+   "CL-1190",
+   "CL-1191",
+   "CL-1196",
+   "CL-1202",
+   "CL-1207",
+   "CL-1208",
+   "CL-1209",
+   "CL-1249",
+   "CL-1254",
+   "CL-1256",
+   "CL-1257",
+   "CL-1259",
+   "CL-1260",
+   "CL-1299",
+   "CL-1300",
+   "CL-1301",
+   "CL-1330",
+   "CL-1331",
+   "CL-1332",
+   "CL-1333",
+   "CL-1334",
+   "CL-1335",
+   "CL-1338",
+   "CL-1344",
+   "CL-1372",
+   "CL-1375"
+  ],
+  "F27-FAULT-INTAKE": [
+   "CL-834",
+   "CL-939",
+   "CL-942",
+   "CL-986",
+   "CL-1228",
+   "CL-1262"
+  ],
+  "F272-FOUR-STEP-ENFORCEMENT-GAP": [
+   "CL-1043",
+   "CL-1051",
+   "CL-1083"
+  ],
+  "F273-RULED-NOT-APPLIED": [
+   "CL-1045"
+  ],
+  "F274-NIGHTLY-SCRATCH-UNREMOVABLE": [
+   "CL-1049"
+  ],
+  "F276-SWING-HELDOUT-LESSONS": [
+   "CL-1076"
+  ],
+  "F277-D-GATE-CALIBRATION": [
+   "CL-1086"
+  ],
+  "F28-LIVE-PATH-RESIDUE": [
+   "CL-1085",
+   "CL-1109"
+  ],
+  "F280-ACCOUNT-ID-IN-PUBLIC-TREE": [
+   "CL-1129"
+  ],
+  "F281-PROVENANCE-VENUE-LABEL": [
+   "CL-1154",
+   "CL-1381"
+  ],
+  "F283-ROUTER-MATURATION-UNREACHABLE": [
+   "CL-1134",
+   "CL-1137"
+  ],
+  "F284-EDGE-AGAINST-ZERO": [
+   "CL-1135"
+  ],
+  "F285-ALERT-INCIDENT-LIFECYCLE": [
+   "CL-1224",
+   "CL-1225",
+   "CL-1226",
+   "CL-1280",
+   "CL-1356"
+  ],
+  "F286-NONFINITE-GATE-INPUTS": [
+   "CL-1229",
+   "CL-1230",
+   "CL-1231",
+   "CL-1278",
+   "CL-1282",
+   "CL-1283",
+   "CL-1291",
+   "CL-1292",
+   "CL-1357",
+   "CL-1376"
+  ],
+  "F287-SENSITIVITY-LEG-UNRESOLVABLE": [
+   "CL-1232"
+  ],
+  "F288-CONFIG-KEYS-UNCONSUMED": [
+   "CL-1233",
+   "CL-1325"
+  ],
+  "F289-SHORTFALL-SIDE-BLIND": [
+   "CL-1234"
+  ],
+  "F290-DRAWDOWN-NONPOSITIVE-EQUITY": [
+   "CL-1235"
+  ],
+  "F291-BUCKET-COST-IGNORED": [
+   "CL-1236"
+  ],
+  "F292-EVIDENCE-EXPIRY-TEXT-TIME": [
+   "CL-1245"
+  ],
+  "F293-CREDENTIAL-SCOPE": [
+   "CL-1246"
+  ],
+  "F294-CLOSURE-REPROBE-UNEXECUTED": [
+   "CL-1284"
+  ],
+  "F295-FIXED-NOT-ADOPTED": [
+   "CL-1285"
+  ],
+  "F296-READ-COMMAND-STARTS-RUNNER": [
+   "CL-1286"
+  ],
+  "F297-VENDOR-DATA-RIGHTS": [
+   "CL-1287"
+  ],
+  "F298-HOST-CLOCK-UNRECORDED": [
+   "CL-1288"
+  ],
+  "F299-HELPER-ASSUMES-INPUT-SHAPE": [
+   "CL-1289"
+  ],
+  "F300-CROSS-VALIDATION-PATHS": [
+   "CL-1304"
+  ],
+  "F301-MULTIPLE-TESTING-DEPTH": [
+   "CL-1305",
+   "CL-1306"
+  ],
+  "F302-PERFORMANCE-RESAMPLING": [
+   "CL-1307",
+   "CL-1308",
+   "CL-1309"
+  ],
+  "F303-STRESS-SCENARIOS": [
+   "CL-1310",
+   "CL-1311"
+  ],
+  "F304-CAPACITY-IMPACT": [
+   "CL-1312"
+  ],
+  "F305-LIVE-CHAMPION-CHALLENGER": [
+   "CL-1314"
+  ],
+  "F306-COMPLEXITY-PENALTY": [
+   "CL-1315"
+  ],
+  "F307-TEST-TOOLCHAIN": [
+   "CL-1316",
+   "CL-1317",
+   "CL-1318",
+   "CL-1319",
+   "CL-1320",
+   "CL-1321"
+  ],
+  "F308-ENGINE-ORACLES": [
+   "CL-1322",
+   "CL-1323",
+   "CL-1324"
+  ],
+  "F309-T1-COMMON-MODE-INPUTS": [
+   "CL-1358"
+  ],
+  "F310-COST-SCAN-BLIND": [
+   "CL-1359"
+  ],
+  "F311-S39-T10-BOUNDARY": [
+   "CL-1360"
+  ],
+  "F312-INTAKE-IDENTITY-WITNESS": [
+   "CL-1365"
+  ],
+  "F313-PIT-COMPANION-INPUT-SHAPE": [
+   "CL-1366"
+  ],
+  "F314-UNIVERSE-DEPARTURE-UNWIRED": [
+   "CL-1367"
+  ],
+  "F315-FILL-RECEIPT-UNRECONCILED": [
+   "CL-1368"
+  ],
+  "F316-COST-GUARD-PREMISE-STALE": [
+   "CL-1369"
+  ],
+  "F317-FRAMEWORK-UNIT-FEASIBILITY": [
+   "CL-1379"
+  ],
+  "F35-SITTING-RULING-ROUTE": [
+   "CL-876",
+   "CL-945",
+   "CL-968",
+   "CL-971",
+   "CL-995",
+   "CL-999",
+   "CL-1007",
+   "CL-1066",
+   "CL-1082",
+   "CL-1147",
+   "CL-1150",
+   "CL-1151",
+   "CL-1152",
+   "CL-1216",
+   "CL-1340",
+   "CL-1342"
+  ],
+  "F43-TRUSTED-PREFIX-UNENFORCED": [
+   "CL-957",
+   "CL-1115",
+   "CL-1200",
+   "CL-1266",
+   "CL-1267"
+  ],
+  "F46-REGISTER-SHAPE-UNWATCHED": [
+   "CL-788",
+   "CL-1009",
+   "CL-1014"
+  ],
+  "F47-HELD-BOOK-SERIES-KEY": [
+   "CL-1293"
+  ],
+  "F50-PASS-CANNOT-BE-REVOKED": [
+   "CL-1239",
+   "CL-1240",
+   "CL-1241",
+   "CL-1242",
+   "CL-1279",
+   "CL-1313",
+   "CL-1362",
+   "CL-1363"
+  ],
+  "F53-MILESTONE-UNSCORED": [
+   "CL-825",
+   "CL-1122",
+   "CL-1123",
+   "CL-1124",
+   "CL-1125",
+   "CL-1126",
+   "CL-1127",
+   "CL-1157",
+   "CL-1159",
+   "CL-1160",
+   "CL-1172",
+   "CL-1173",
+   "CL-1174",
+   "CL-1182",
+   "CL-1193",
+   "CL-1219",
+   "CL-1220",
+   "CL-1221",
+   "CL-1227",
+   "CL-1253",
+   "CL-1275",
+   "CL-1276",
+   "CL-1277",
+   "CL-1337",
+   "CL-1347"
+  ],
+  "F57-ISUS-RESEARCH-PROXY": [
+   "CL-1250",
+   "CL-1343",
+   "CL-1361"
+  ],
+  "F58-TRACKED-LIVE-STORES": [
+   "CL-1071",
+   "CL-1072",
+   "CL-1074",
+   "CL-1203"
+  ],
+  "F62-BOUNDARY-OWNER-CALLERS": [
+   "CL-1269"
+  ],
+  "F66-ARTIFACT-RECORDS-UNGUARDED": [
+   "CL-1237"
+  ],
+  "F67-LIBRARY-RULE-FIDELITY": [
+   "CL-1131",
+   "CL-1132",
+   "CL-1133",
+   "CL-1295"
+  ],
+  "F68-FORWARD-COST-BASIS": [
+   "CL-1102",
+   "CL-1185",
+   "CL-1192",
+   "CL-1197",
+   "CL-1272"
+  ],
+  "F70-DATA-GAP-OPEN-ITEMS": [
+   "CL-1114"
+  ],
+  "F71-PERMISSION-OWNERS-DISAGREE": [
+   "CL-221",
+   "CL-789"
+  ],
+  "F72-FILL-CAPTURE-UNSCHEDULED": [
+   "CL-992",
+   "CL-1017",
+   "CL-1036",
+   "CL-1106"
+  ],
+  "F74-STANDING-REDS-UNOWNED": [
+   "CL-1136",
+   "CL-1161",
+   "CL-1162",
+   "CL-1380"
+  ],
+  "F79-VENUE-FILL-FIELDS": [
+   "CL-1145",
+   "CL-1350",
+   "CL-1351"
+  ],
+  "F85-US-REALTIME-ENTITLEMENT": [
+   "CL-286",
+   "CL-741",
+   "CL-797",
+   "CL-1044"
+  ],
+  "F90-METAL-CLASS-BY-SUFFIX": [
+   "CL-1364"
+  ],
+  "F91-SESSION-ACCOUNTABILITY": [
+   "CL-908",
+   "CL-982",
+   "CL-983",
+   "CL-985",
+   "CL-1000",
+   "CL-1002"
+  ],
+  "F94-ROLL-READS-PRINT-BOUNCE": [
+   "CL-331"
+  ],
+  "F95-PAPER-FX-NOTIONAL-FREE": [
+   "CL-801"
+  ]
+ },
+ "rows": {
+  "CL-1000": {
+   "sha": "8206b6b2bc9239a84d76afbbc791e03991f2837e51eec81a804d26277db64144",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1002": {
+   "sha": "51db1f7f6f5ec5690d8e92fe8830d56f06ba184c2feffd9fba19c25923c8c3a1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1003": {
+   "sha": "d4c40a3ed1e1f31050b8d25e6717dd60e7197340adfa090addc6523925c6608c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1006": {
+   "sha": "11fc2799325ceebacf22ff5501a25c9a9b4b02540ace79408e0cb4c31c49ae86",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1007": {
+   "sha": "73b170845ebcd25320717b1affa91bf05f8ed5cd97bcd97e6c113f42a569f6f9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1009": {
+   "sha": "683f4cf0812b55fdc3a3ce52f10a5a865fff3c125cccc4e92fc4ef5338a4f8b1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1014": {
+   "sha": "72275033dc8457580f68f0f97790a7121500b8db61ee8e35694e915a7a7cf199",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1016": {
+   "sha": "347d79d6656a8ee41334f6cbcdfb9709cc128e158b049c6209e1fc0995c90d68",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1017": {
+   "sha": "9c44d99095e9b9b0be5f8c24771f59705676bcc67f2ab28d8751f88a2acabc39",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1020": {
+   "sha": "f7c648cfe7c5ef20b620af8ad3f00a73628c97f4d5beccb4012b25872abd56c9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1021": {
+   "sha": "a4d96b722b32ecb7254772821e9b4366b45b798571a4164de69ebadaf95a69f1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1022": {
+   "sha": "8a1b63dd64971bb6a903cfc00c67630cae0465909df1e829e8742676c167c0ac",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1023": {
+   "sha": "ab101dd4208f5c58e5cd0210ee8af5bf9cb479db929fa4e35470e29a80c9ea45",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1024": {
+   "sha": "8449383483fc0c998de57eca1570708fb1c782755999db513cdad0127634138a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1027": {
+   "sha": "9fa153b32cf37294d3badc2105b85d88cfac0a6cfd3a9ad053cbe9735e3aa3e0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1029": {
+   "sha": "4b53b542600831d4401b22b1eab6ea92b77fcbf9337bd7d5451164192bc4e463",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1030": {
+   "sha": "b9cbd76c2f9bd3060682bbb8ff2a8c0ef89a1ffe9f7f060610dc00ea7090b4f9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1031": {
+   "sha": "ac5ab7176786bd3252edf3a7ebf6b0a11d0ea4e855a133215ba75bde6734b87d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1033": {
+   "sha": "dc4b82fa8afc636e7df3d869b8d8304f7f9ad2f9fcf57f82b64c593a21d30b9a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1034": {
+   "sha": "9d50c9174d2e2aa8c6ea16bc2091baeb576233d0809037f1694b6f333ae748f7",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1036": {
+   "sha": "1bed5fb5d777966ad17530bac41721c34eeff624241e8b5e1c379545ba080fda",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1038": {
+   "sha": "e83995d3dcd18ae4233be6a6b9aabb49c659fb9815f8b7910ba3f46bc3d40ae9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1039": {
+   "sha": "e86290c9b09e91603ca0e055ea0f83bb6c8981b3520e9b17d8ed204281eb622a",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1041": {
+   "sha": "42d13e27ec2165aa0a01e40080abafa5eefabc38952a64635ffc1367f33f6a6d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1043": {
+   "sha": "655c00e6b0f692c465845d6d7712a8f57dbf9d42a8d76e5d72aa553c8ad0250a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1044": {
+   "sha": "8dc7496b7ccaf0f02221befd77c3a90a1aae2853b5bb2e07c267d17ad0a2d68d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1045": {
+   "sha": "29180844ad9f00c74f26ca934bbfab0d02b2e3c420fce1a9cd4fcd941b42ba4e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1049": {
+   "sha": "47f4e32738abedeadb7f25b3e1a3e8e658ee8471e769c12d782b2afa23130ef8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1051": {
+   "sha": "f5a62926c15285efc6d84ca12c764c09a1f21f4611b2ab35b95b3093a2708e87",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1054": {
+   "sha": "b9df57ec2c6667dde9b342783beb7c87d14ae1c6311745e7b7d7f07316e2783d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1055": {
+   "sha": "e3af3e5f295ff1aa4aa62635dc99cb7a21cfa38eec5c434131d345ae1d15d213",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1059": {
+   "sha": "82f783001e6d86749d4a971ccdd55aa92c6eed126e4facea7a3e7119ff82a008",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1061": {
+   "sha": "53e22c685238c12f722a145e83a59408cc99ab43af4bd0cb81b1c93aa6fd166d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1062": {
+   "sha": "f9d597afc6bf300521fb447112dc1984e2f57ffd99d1dbcb6d0fc84cd5484996",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1063": {
+   "sha": "29402eaad4a2975b4e592c2e0c71dfdf5e8678b2e2d80fc0c383e542d3f367dc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1064": {
+   "sha": "45571387eef6304b0983b5b8b6d9855cad9567f585586439b2b3b6cfbd4a86fb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1065": {
+   "sha": "297cdc4f515c94a88560e58673f3ba107b60b9f864ce9aac0c645a0fac72609e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1066": {
+   "sha": "9f4f6014206d82a415633be39ed6a05cf365b5495809460cef17027e709fb5ea",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1070": {
+   "sha": "a7de701c8d5a1e28479ca75d5bf9ec00deeec3041e3179d9a129a45c39c4c6ab",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1071": {
+   "sha": "828581cde1cff09735accb0091d58150b60fbf9e3a77b6b736e43393699684f4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1072": {
+   "sha": "011bb98de7a417302c652fc1b9453be93c8e20c3216dec993739d81ae23a7bde",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1073": {
+   "sha": "99a1ae1d63fc9492b20025a3376432b6a389614a1b85fb4f19b1d09d0dd39b64",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1074": {
+   "sha": "03a46ae55639111ba00cd8834f9466521a3746905259a32b973f94dc0c3bdb89",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1075": {
+   "sha": "09821356e97c19f01096c8c882b679df46bf0ebf643eb5ae4ee489f29efe337b",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1076": {
+   "sha": "035942d7029bf5b2bb92c748a8d97adc228df78ad4bb900c34c05919871e7dc6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1077": {
+   "sha": "df8273ff8bf8d2155e6c08664a57f8d309788e5e1432df8c23e448719ded69bc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1078": {
+   "sha": "82c9f9f7be0edd21e1a1e052005c0ce700fcb8d620ff02125fbd9d42e60c12b6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1079": {
+   "sha": "13429d39ddbdfd2e6a24593eeef5f7e925791a9efb0d6b3f077237ca1fd631ca",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1080": {
+   "sha": "fdd54956a213bec09989feca3bf7a120f9e3db38af57c1040b2d6d62c464245e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1081": {
+   "sha": "850b80a055331350491d302583b1ddb02a40984dfdb4221eb844555d3fc92c41",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1082": {
+   "sha": "5285a262201bd9f5e854d10660d87019e5d862873f83d3a6518236e52a20c6d8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1083": {
+   "sha": "fb5fa30d2a19a62e01a8850803fc677e0b183332da954f4fbe07e3dd4b0ba882",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1084": {
+   "sha": "6c90eb27e35add505de93c2fc4fba27df4fd92bd41255248e77ef62d466385db",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1085": {
+   "sha": "01b3114d25cd034c61c8a6116e8cd21e6ea53b51f36deb044669ecc96f0ba1d7",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1086": {
+   "sha": "5cd9168235af82257e6f4eab54983e43815ee1bf5b95dac2dcb872b816a0ba6f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1087": {
+   "sha": "f4690dcaab97246861903468ea0082e65a25224d04d7d0029d2ebe4007900584",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1089": {
+   "sha": "ddeea0fc098f2a3180a0e2ea27fd66430cee340cecdb21265aa463234ef67ebd",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1090": {
+   "sha": "d786e8f3060fc8a0dcac72d897f1ca512f7aa84b0ce026fdf96c04e966db14d8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1091": {
+   "sha": "a6126c370f79db2f5131d3641f1e37f7e68b82d8da69681e78ee8622c5010246",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1092": {
+   "sha": "d4d6f08775b45c3b8e4463135082b30e2da0d82ef6cef49fcf2089b998775d08",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1093": {
+   "sha": "4a6e1d283aed5e4141af760cb425d3702e02f7bc356436be6e094eef476e5af6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1094": {
+   "sha": "e6cea6cbe2904da5aacd179a5e54e2a11f5625aee541f397f29d196aa6dd7d8b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1095": {
+   "sha": "27807dfb6599c7ad45171fb016c11b7be70d67ce28d93f0f6b5a4cdbeb797bc8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1096": {
+   "sha": "12f9fb635020f067d516fcfbd3e980ae616da4ac4ad62b8fc6a075fdb2a9440e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1097": {
+   "sha": "e7da4f2460a995f742bf706a6dacbb71eec07f70cc4c981f53d7b060d4efa759",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1098": {
+   "sha": "1eda33e960db654cac0914856cb992b35ff8a794ce6757522d21a1795c58a63a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1099": {
+   "sha": "0a204a3ffc27657d114dd0dc0e9b78566392e2ef7fc8540444d9ab98a4ffbecd",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1100": {
+   "sha": "0f08ad46cbd77f2098dd733e4e6a91794b706a7f85de6898050e69a9579c5ebb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1102": {
+   "sha": "13ff9c7d11bde53d9b10fcfe33d10a6fb5415f6cf452cc69530092a541ffd222",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1103": {
+   "sha": "fcf264473bdffb9a7232345d06c70b73d71be6cd9308b227ab93960b12c0e552",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1104": {
+   "sha": "566e46a5ae0a2b4b62ee8323db9e78880f9b01e60a7b677902b62835cbdb8022",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1105": {
+   "sha": "fe28e3c4cfcfcb192ab30c760fe5e4c48fd4c4dcdd26f6eb70bb6deccb8ba23f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1106": {
+   "sha": "37ae07c7daadc442c344c01130a26c85afdbb867b049438d00d9f94553113614",
+   "struct": true,
+   "tag_old": true,
+   "truth": "UNCLEAR",
+   "word": false
+  },
+  "CL-1107": {
+   "sha": "3208329d34f76a129f9dac6606c725e66310e5cfa6071e2109bd089151def254",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1108": {
+   "sha": "bef2a126672926989958096941b79d1170184750b8ab64fcdbb33706010f5412",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1109": {
+   "sha": "f2523ccec349ad15abeb91d90f99da8fe426f6589ef74a2573d4d241b2962dee",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1110": {
+   "sha": "cb32cd475d1495ee9aa8b7d9640a3a957ce6b3b44504dbb1defde8c1f935e3ef",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1111": {
+   "sha": "472340595a443b9a5718da32d894c3b78e7f5b23d06e5de1368dcf27f50d7a17",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1112": {
+   "sha": "311befa8c4099a28fbc1f163a9a81ac56d87e40ef1c8aa0c28a0c2bdca192668",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1113": {
+   "sha": "e541f564af987a13278f8cc485dd1474547797dde641e4c0eaccaf8aaae2931a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1114": {
+   "sha": "f1a268402bc9ce0b4fcfb5d685364bb2abcf6350310a431ff02f2188c4376fde",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1115": {
+   "sha": "72a4427d941c5aa3cbb4b0433c959c30072d0f3b226d1025c925ff519f6adc70",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1116": {
+   "sha": "d78f5838112ae53b58febe781d787eb42a7b289a1e30d1cd33337a3d4c58addc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1117": {
+   "sha": "c1e07d9e4dd804d3429fc7033b779b80804e3a14bfd5268c613e4c900b624bdc",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1118": {
+   "sha": "68bb8406c0cff65b8da95b4665d5278fb59844c4a08d27c20d2d0b616d330260",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1119": {
+   "sha": "80480b48d8126a87ed81ff6018c16e9c9f003aee1ccfb26af3015025d9962f00",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1120": {
+   "sha": "026c02962c6689f5b725389669a73f00cc7d36c86bd0881d4762f79e4049380d",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1121": {
+   "sha": "abe6b5e21fb4f0808ed27b590bdab37ed94b7a084e13dab411d8da2692554bd5",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1122": {
+   "sha": "e3706cf0fd51c1f4a9f9faf3e73c82c7bc6cd6c867c8d6937e73cc30e5213d3c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1123": {
+   "sha": "bcfb0f9ebaa7146c7fc3f3bffe0866846ba3374255425960e51ab45a251ce04d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1124": {
+   "sha": "3a20707ab84d4415785db9e8b317d2b124e2ae9ccdb315db134789c51c265869",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1125": {
+   "sha": "d96feae6aa5fa4d068d018b35c6baba06fb4fc975c6df71e3ad7e039da5195e6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1126": {
+   "sha": "affd8c6bcd7bc84f34cc00e9c16dfdf2aea8fe64ee7c0361cd9edb3f95262bb5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1127": {
+   "sha": "e8d3872ffc2372dc30b2ec439818c10c3b67c2bbc1c8f13361ac966e560d58ef",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1128": {
+   "sha": "fbd246863e376447ed646ef94e54ee3b248baaf3844e4f40ab90fd73b96db6ac",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1129": {
+   "sha": "f78562ad452bbf1f1c2d3443c66edf82d566ba8521b2471bc466ce54e7e0f65d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1130": {
+   "sha": "5edc8218559c77a2127b7cd259c04d8c3996f3789c1596181f0ad3a0aecca5a4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1131": {
+   "sha": "6f35f4ef864b444788188907059ce417ba310934dbb8093b1840e21a9642a542",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1132": {
+   "sha": "47af1859192e0dab302caadba412ec740686bfaa87ff261fae12dba452bac7f5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1133": {
+   "sha": "72e58ddea20a3802d1c74b648c036b4844d6069d7eeef28e56b69a2f38960fc4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1134": {
+   "sha": "4cf1db3cc09935c2b2018e0fc96f6188f88b5b829512be4a64f4bf13a4229ebb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1135": {
+   "sha": "0f52e3a1c8422d8ff01e93a8cfc37031cd631476869ab6c08ebacd0f386cc5e2",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1136": {
+   "sha": "9316d8e5cbceb8d6c15c513910fa5ec1b310e6bb65fee62c13c0db76a37a517d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1137": {
+   "sha": "364f80f63d85096949e52c63c096de444ae9d37721b3ea76b3c412880ed89d82",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1138": {
+   "sha": "f6feb513c86a7c4f29ad7ec6aac408a7feaff8583d1cff90f43221d2dd55c2f6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1139": {
+   "sha": "0dc98f6febadae383aa249e124e0862c3a1a3e63d51f682e6aada1629bb2a423",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1140": {
+   "sha": "373ffa8eeb5eac37c7dbc7b73ea83471848c70f3275cc46b507d882c613404b0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1141": {
+   "sha": "e128622876281d3fa7eac4aa41dc0041c4ddb87508c848664d8b1c3f001cd77c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1142": {
+   "sha": "f7f71112867290778065ca9ac8be613db71b1848294753da2bd22b287ead31de",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1143": {
+   "sha": "ac96ea7ae0390dedca7603c5864e4a0a6656df1a61a447d4b793104173920884",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1144": {
+   "sha": "ac976d9b0c11f938c17d6b9fe06a1fc4c1ec764dcfbd379349c80b6462f3a533",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1145": {
+   "sha": "fa79e584942b477e70759e026e46c2fe0e7f995483ddadf151d422aff87192f4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1146": {
+   "sha": "b01223ee79e0b109384ea1eb0236baa4e585d77b745d75d04faa0fd160d51c00",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1147": {
+   "sha": "2b17616745a4729f2a2be2944208112bcf72351bbd8b58c7264f8216dde68070",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1148": {
+   "sha": "da4f83be9fcd92a61c742c8e374573635c780f3872f7706ab4e0bfab55d123e9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1149": {
+   "sha": "668c8bb7585a9414eed68f098e58d8157b08a21350105912dbbbc175956942ce",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1150": {
+   "sha": "032e2d7ac914d87aad2afd77f234f5bbed869603fa622cdd1cfb47416c1e08a2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1151": {
+   "sha": "c2991563c6c06b172b5b5dbf3015b27ad110679074caf99877e4a2ab2ce9c68d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1152": {
+   "sha": "604f405742289c1566943e52c816a562ea1c8ea5110d507dda98686ae7cddf67",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1153": {
+   "sha": "b5d602a4244bec39ebf905d6c09066625bd0103c7b4a740b137449f0403c7da5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1154": {
+   "sha": "3109370194ac592fb75e167f515de498fc45e8aa972dc626e5cad3b10fda6364",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1155": {
+   "sha": "9ae2fdff8ea4f550ec2c7b02fca1b21a7b60e816550238ea247d79d00e794920",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1156": {
+   "sha": "70ff5112059eaee379027459f39b3291dcc0a19dd0211d2d4002bbd8e3a28cae",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1157": {
+   "sha": "eb9d3b48c07604b10a2543d9f305e63a6141ba9735792b06e15a1391ca0a7738",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1158": {
+   "sha": "66c466061312a6aa2e8c3a341460e46faa254e3efdd6a9ea2caea644a26d72e1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1159": {
+   "sha": "24bb295324023ed6216fa5a50a55a0f42b368882b50da02981b721e45b69597e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1160": {
+   "sha": "671f352ee04437632a723c0b159685b50c0c6ef396519317d84b00c0cfe56ad5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1161": {
+   "sha": "b9e7f260fdd4bacbc82faa90d3a2da3db6a23f6f53542b53429d66ba178e19a9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1162": {
+   "sha": "7c5a5f4faccc6294a78ef9666bd8bd72b7c8bf80165b57c6074d9ec3c9386e1e",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1163": {
+   "sha": "4df166843fc976c783b41a4cbd461221839c1dabae5e2bb7e8d3cd5f411da7e1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1164": {
+   "sha": "7d260924e4de8c8da642af0670452e7117eb926a34ce528646d97dba32c11460",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1165": {
+   "sha": "2d26352289dccc05dc4e723fd81567ec1a64be9de0e4ab4768afe2d623e59943",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1166": {
+   "sha": "5542cbb6d497c578fff2030cab16721bdfae353f0f3f9929d3339e82fb3851ff",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1167": {
+   "sha": "5c59039b49f45650cc220f5f59f241d966456454d0f3d64e13cca69b0b497a26",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1168": {
+   "sha": "58af1bf1cdef6bb91493699d2ba81b3922958eaa9ab047a89d9f212fe7b06221",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1169": {
+   "sha": "02483335ab41290e13a523b705de2f7a06bff2c543a6644d46dc1a04ddccf5f1",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1170": {
+   "sha": "bca631730c76a9fb6f53e8d2f4a963520db12d8a1f43fb2326eb49c88b2ecd2c",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1171": {
+   "sha": "3d01298a24e69f4f965bea679f33881faaf008fa316a4f98dec011ce8441aacb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1172": {
+   "sha": "85d2a287c0fa33e644384b1dfe7d568062b3c977ab495d2c13a6ed876426ee39",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1173": {
+   "sha": "3233d9482e4c24eb1e4bbf29fcd39d822d687f45f969e48778eef5f0a17d1925",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1174": {
+   "sha": "5f3998223b800e9839ad89c88a048d9f180191ef13feaa9afb245218805f6231",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1175": {
+   "sha": "eb53cb3b0103c6c3d2d78371d8fe017fc59e3f779ff3e72aec8c68fbdce2fe8d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1176": {
+   "sha": "78fe68c202d2bed207bca1000ade65034deab85da8daa56fe58b8edbfca21b21",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1177": {
+   "sha": "244551f6eb7082f676c427f88714929204972dd71b2d0fb642c83eb9af2cd0b9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1178": {
+   "sha": "2044428d5d9cd7a7afa7af5cfbe9072f0e6fc3ddbb1e9eda390a5b8202acc086",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1179": {
+   "sha": "43d57896e344e7ebb99f2acc262aefd1b5d4264be85d809c9fc6b9f2d29066e9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1180": {
+   "sha": "46f6e7aa04085eea28bd356d64566c662e6fa0edbedf51ed5c78775cb6f9a783",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1181": {
+   "sha": "faf658590ee0c50bf483877bca12440e6e947934723efdcd791ec84f279576a6",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1182": {
+   "sha": "a92506eb0d5fda1bee79e8662deff52da6a89ff68a512ba8bb7ccaf7bb0213e3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1183": {
+   "sha": "b82700f905471ab9d9eeb9dbd0a5bb53f9094e35a2827e46999a86c735d1326c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1184": {
+   "sha": "41f0daa203aaeda2f97f39e10ea00396b0f970724d33b791fc991ed89217efb6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1185": {
+   "sha": "50b184e5240d957e93edffae8bf5ebfdcbea8d5f4508982f093562fc9db85736",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1186": {
+   "sha": "dc0d7509a02f1258a62c521c971bbb521c6c767b77d890fc83c9700ee083fecc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1187": {
+   "sha": "00c55a535444e8b5e898b35c33f33ee6efddeaf1a721c91a52f6a4e5d29aeb73",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1188": {
+   "sha": "17b30729bda6c7da2c97fb4ede5fe073d7bc27aa1432c89afd1aaa27285c81ed",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1189": {
+   "sha": "4444f5cdadb3949f90b65e9628dd04366b7c4243a897a9b8770fd713c83c0055",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1190": {
+   "sha": "a93c3a31aedba7bba996d626173e7d5cf7632837885bb51e65009b72e228cdd0",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1191": {
+   "sha": "eb807972245665f0efd38b9fc18f81abc5397da743583694824591fd26c7a94b",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1192": {
+   "sha": "e43de4b5820b4810408c91aa85813edea40616db32e1ee979c09db88441b7f73",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1193": {
+   "sha": "d8f51007c4c0cdb209ba01364d1d6854291cc0ada811171c96a35a8292c954f9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1194": {
+   "sha": "6fea121f0e012ff9a6e18194715b20d20c718dfe0566385365df04dceec6cb34",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1195": {
+   "sha": "35fdfe87a4bedb9dd3edd6e96ab8367ea2e8175813db3c644a434c3ae9f96f2b",
+   "struct": true,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": false
+  },
+  "CL-1196": {
+   "sha": "373aa8565c8f9d0ce39cbb6f7ce0702d5d59c8994b3b7ad5b09178d54bd46906",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1197": {
+   "sha": "b6b1a5cf0781f770d4313d8dfe1df8e270a62c23367d90b9c0699672a18fbe50",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1198": {
+   "sha": "fd4cda9e00e96aa618f29f36d5f1bf54e43c8e0fa8442fd8e0b906662f9709e0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1199": {
+   "sha": "72ca975bd2584252069c8a64c464bd6571bd374be1a79285d63be3b2da8c086b",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1200": {
+   "sha": "69f440f6ffd5be06118d52561b0f650e7a19f3885a851e3561468bf3aa3b53df",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1201": {
+   "sha": "25f45b2d106bf87c277561ae1428d8d761a911c8be4b349125773094e08d7735",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1202": {
+   "sha": "5c0f3a9d5300a24e4b51dc8f2f19beb065443a223b0bf18388c0c8ece2df4bb7",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1203": {
+   "sha": "c0d297f49222e214fbae137378bfbcd2bb96b7c8fac58634545ef8e8e0fcb0f3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1204": {
+   "sha": "cbd21b343631736ea0da7e93227986a414ebed4fc9951222ecb56e74273e3c2d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1205": {
+   "sha": "a8e6fb4d928d493630cc5d87f6dd7f90495a5832bc81b1a5e742b3c4f0c061d6",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1206": {
+   "sha": "553aade0b56b32b665b297041b9dfe0d1abb029be2e760a35a60e7aac3bf70f6",
+   "struct": true,
+   "tag_old": true,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1207": {
+   "sha": "a1e1551058f65cf8d2855c20a97bcd7870bbaa057fd942cb5a0ce493dad9439b",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1208": {
+   "sha": "b654283ef9ebd70f769cfbd8bb607421b1e299232f6d58b90e0bbfcb2366c782",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1209": {
+   "sha": "a54e035a7c71db236753f618871d3cbbf8c05818ddd6a8cc853649ea08a41ad0",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1210": {
+   "sha": "e32ad9d98fbaf0dfb86b41350bcd4b5709eb5129739c4699bfca2d5b4811c766",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1211": {
+   "sha": "8fa1246ba6a2a1c0b64fd32a862a8678b326dcaadad1f80572d5693927adebd4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1212": {
+   "sha": "8c0ca15812c2f741550dd0a85bba424549135c7e034bb186428eca8c416418bc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1213": {
+   "sha": "adf4bbeb0b7b9fe4a1af1198ce8d804ba9be3127fb419e5603852f8cfb088a30",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1214": {
+   "sha": "38440b956b671d10c33c80b10130d1772bd102ca508323fb4bef6414d52b8913",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1215": {
+   "sha": "893688ef4c380f73eaa119cf0d3b508ab7e19689456cbb895221c35f13c05aa4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1216": {
+   "sha": "c0564ad38157de3bb0e0cb74a401a1b75cf300e39fdcd33506346079d7f0733d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1217": {
+   "sha": "cc8866c89813730d820a5c17da1ef18224e70347ed1ae4be385f87b1a1fd4f61",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1218": {
+   "sha": "7dd666bd04ba33bf4c7483eac6060c6818d2a06f11e8b8c5bae8311539248272",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1219": {
+   "sha": "c96023aa5e680c0e395b0272e7be3dca70a0695e2ae1122b6ed28b49f8a2d15a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1220": {
+   "sha": "8cb6a6f22bf38ee0516e0f8552f7b00c43f3bc93193ca6fd02c022645fc56ffc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1221": {
+   "sha": "efa69a2220d88fad31723d39d1f8e717b3a8e545940dd80f4808d6e0e748f8ea",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1222": {
+   "sha": "d7a133ab15de092d088d9fb1ea13198070bdb004c2b372460089bbd5064cc5e4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1223": {
+   "sha": "b7736e9640359b23e75f89399cf3aee9a3b324932e3fc3d965bdc2266c17dcef",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1224": {
+   "sha": "7540c95cb96689b1604524db87d2fcbaf08ce65ef7507c2489ab33894b3339c0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1225": {
+   "sha": "eef1eba8f566acdf98e7b1069d17e444391214957a5e4b5f73d2a5993070d27a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1226": {
+   "sha": "7b8e50be2241bb3479be67b792a5d6bf95c378718059a4d595438e3d850b60e2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1227": {
+   "sha": "90fb7bc9c4020d40ee6bd1d6243454159c98edacd1465394c7225fd7170b1957",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1228": {
+   "sha": "0abfee304745a090b9b488c9599cfef7a92138fa087bdfa5551688af394d1436",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1229": {
+   "sha": "34b898dbe3b3ab96cac0806cb4d9a6582aabd7b9b130d8f1ce03f6d17d4b6559",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1230": {
+   "sha": "72bc1b2769b956c3a4cab228af14af72517f6fdb57b7ecc529d3ed91454fba85",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1231": {
+   "sha": "5a01f541263af39927bec04f34a1a924e1409c2738e70712cfa5936bd84d6b58",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1232": {
+   "sha": "d53df6679d922732615f65035c1a3885f8ca143bcfd733f16f1968b714850a32",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1233": {
+   "sha": "11d1a5cae7eba36c23f154d4edf5e85c14d68334209467dc501a2e55aa982665",
+   "struct": false,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1234": {
+   "sha": "0a1a1a265e3b40bb414ec4b49d17feaa8e01c0f6ecb0ab8c44f36bc1a684af9a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1235": {
+   "sha": "09c58900273310fccdf9ef14b2ddb8519e38e1a8a2055c1cf51c42d0302dbb2d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1236": {
+   "sha": "de924b52e4226cb401defac26488db130896700b7955b205f9311870ff84cb1d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1237": {
+   "sha": "954d576148a87ee1cb0004a7d68f50503eba0565073bfb6bf0819ed019ca6f93",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1238": {
+   "sha": "788d76a843c40d14952ba944275c2344e540febecd3d81147351dcccfb390502",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1239": {
+   "sha": "5a13a9d531b90bc70568f56ef1cf58e24e44aa6896ee38a6c1ff8644101b2aba",
+   "struct": false,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1240": {
+   "sha": "23cdab3e1fbb0e6ce6499c20289b5fe80c6a80ce938f19ed5beba870bd9a4e8b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1241": {
+   "sha": "3a18d3848da79f700556d351c75aefb557263d918ff0b22576cdd94ca516cfd8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1242": {
+   "sha": "88b9b3af7cdb4171fa56ed0de35cb1357ea205be90a28d8dc391d44636709e2e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1243": {
+   "sha": "7c844b9126a9622eb78fa2284c3659d37c67d8c0d821c0ab5a0e2684264b72d5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1244": {
+   "sha": "d5742e089a85229704a5883cc751c2fce442c742ac51c954fece06df4b8cca4c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1245": {
+   "sha": "666bbb53b4763e28624b9a9b23d3761d864f7f4b338efe118b342020ac83151d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1246": {
+   "sha": "2719f480cf261b9ac7a4d27c2244594eec0422e61fbaf29ea95276ff3c7fc077",
+   "struct": false,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1247": {
+   "sha": "ef5f3ea9681478892d9ffe505d645ac881b7352a00e23fe6937ce778d0f391e6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1248": {
+   "sha": "d73c4028fc0c520aa3ebfd8daf150b5c934dc16b2e8c510c7d02d481689577be",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1249": {
+   "sha": "ac695849080c50745abd8514448eaa701d203ef9b04e8edabe1b347543a05978",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1250": {
+   "sha": "6e658fbdc416ba3960a0a20b4e4d78159abb4761d0104a6ab94eee61eb4f1916",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1251": {
+   "sha": "d32930f8474c28c155f4b5a179c2ca7eff1780db244b8586cbf06fdfa80bc100",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1252": {
+   "sha": "3d8489c81a53a1b28829884d20f8fd91a6882fadb1220cdf03454b43ec645f57",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1253": {
+   "sha": "9475acaaeb01fe7bfcb6a7ebf3bbe6d1b0a8703b1b3bfc8567f59e8700d2cfd9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1254": {
+   "sha": "9d8baaaba9642cc1c39fea376e6d5acebbd92ce249e0453e319609b0ee326ac0",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1255": {
+   "sha": "3d6ac2a347ca6752404f549a6f2f1c3168197cf71c42053f197350cfb54fd42c",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1256": {
+   "sha": "47fad18191f8dacae601b14673ee10bce677f899e5922233509a11220cb4fa86",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1257": {
+   "sha": "31d7a2dcea56b1436deae81ac8bf74d1b9ef6fc598677d7336553f68fef0f0ba",
+   "struct": true,
+   "tag_old": true,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1258": {
+   "sha": "b6302fe01740ac98f6980bf1b5763505842e130c9450696bd7d982d236fe119c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1259": {
+   "sha": "f699526a7c8cea1bc0a27d34aea5a9a473b63badfe0686057a9d02d9bbf8def8",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1260": {
+   "sha": "ee72872070775684a140ccef67669b7fdf84df880805d3787352e5a4a4a5eebf",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1261": {
+   "sha": "e6d4f8e4974b7a21705d77fdb718c6196031e18c93f2e4b6bfb5c6f1e03d29e0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1262": {
+   "sha": "cd32148453b1daf5e715d16cf148a4eae776935169e273a3090d2876f087017f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1263": {
+   "sha": "3a1cd31f51b6cc00455b1e9a5b061aca68652d416191a92094395852ef763dfc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1264": {
+   "sha": "834f7cdd8b1bfc88aefc725eba496a662fb5c0b09fa971eee526a69f5f2801c8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1265": {
+   "sha": "647ca2c6d86e6d5579eb665dc027fc5dab6e658059bf063c9e762442eedeabce",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1266": {
+   "sha": "07d118ce28a316be41b0c172b86c2cb0fd1f0808a965a2469938d1a465eb465d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1267": {
+   "sha": "71a338875de0d7716c5463f9ad089286023bafd4b5437571c15e0492ba1633a9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1268": {
+   "sha": "258822c4cf5e061d2143f3a879caeac76e00d0ec68310c924b3a140cec153303",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1269": {
+   "sha": "02cd9ce36e48d8e89ff5b07d70a8baf79e6bec44fecc05dedc88002a64b2d4cc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1270": {
+   "sha": "4b337b9fc993106f09e8c55bfc68b29c1f5386a6980dcee5506d4c1a27363ab1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1271": {
+   "sha": "a933f1f45fb28feeaba5b139af8a51b865e2580fdc90950fe8a80fb6e4e31b3f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1272": {
+   "sha": "684664d0b69262be669bac1eaba4fae5f78ba0ecb9f1fdd6cd0c4bb07df7b906",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1273": {
+   "sha": "638c6b15e1d5589530b0d6f7f534e1d9698cb241be2932728dae368e5d2700cf",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1274": {
+   "sha": "e59c4dda28cbc264a6f21283ec4fb11f76701cf3b4cbb351397e9a0b930267c7",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1275": {
+   "sha": "5e45d1608515eb00fc11a9fe9b2df7cea0b47222da8ce7968cfa217264c18100",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1276": {
+   "sha": "79b5329a45b9f66021ab7153dc861ab58dd348c7ca5cb57b1cb31c979fe21ea0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1277": {
+   "sha": "56ccff6e794d776511c5a31fb4a8a25afdbf24bb303b95989dd4965ef1cd4cb0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1278": {
+   "sha": "165c17dac4bcff178fdce7bdd8c8bffad5f5810ef25e162a21da4b5dbb4e7cd2",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1279": {
+   "sha": "ececf60dbbc52dd3f650c9a8334317c67bce0798c8ffb24f6f62422356b2d83a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1280": {
+   "sha": "995ed8a577b2a189ca17ad2ab0651876af52c714ccec6d05dde3247b0ef38b0b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1281": {
+   "sha": "49861a9de417d084e1fe57cda75896eb28acb3c78c5e9aeabd11f41348e1117a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1282": {
+   "sha": "53136e49b1620a199c1ad5cb7165c8362c0dedcc6222c79f29872732ac5ac945",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1283": {
+   "sha": "c249b8df3b7cb89549d611264d75fb34a9da8c8aa6ee73e4fc640ce1f2e4e5d6",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1284": {
+   "sha": "69236a6265b1fec59450dfec926308271c31390a64725f0a48283c3b20337447",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1285": {
+   "sha": "394dc207e9c38d8666f8de36a33a4fc5fe71cead1f4fd77d232bd54bd5ea851b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1286": {
+   "sha": "b077ffe75d793d01f2e0d7a1e7d59a48cf65005a9eb7c5118c6812eb93c0d17e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1287": {
+   "sha": "1e75dc4a30823c5d52ea4db4ca4a50291d66890482f4547a3bf2d82880c527d5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1288": {
+   "sha": "addcfa0e65b573b74de258a9c5daecc980ad27c80867c8dc03c5a9e2ec178bcb",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1289": {
+   "sha": "d70dd714a5c900f4eb7ff397ab70dd4bc431d1193ec1346f700789b663c264d4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1290": {
+   "sha": "486a4a3a7fd00808d749d0d848ee762da753d402256be26f847a9db33a588c73",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1291": {
+   "sha": "67bc624fbd7c8cdd900590d77f4034fb9d3b7736ee16de03ccdf5bbb902302f3",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1292": {
+   "sha": "780594e1d5aee927faaa015c882065ceccbb321b5006b9d3a0d0c2a8b2259203",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1293": {
+   "sha": "b9ddd864c063cb6271422d279a3e2ddd2edad8a66f630250b05f11e77f13a854",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1294": {
+   "sha": "a30be62456e90de84ba340df79abf557de5154c9022bd91c77861abe317b3a1c",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1295": {
+   "sha": "1fcfd59ef78de6c6599f171d0f30d4c1b29f4d3c57c05fd03aafe24cf37a2331",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1296": {
+   "sha": "a312e1edd6b9895dcbea374b5877e345c5110ae62f446784cd229e423bb235cf",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1297": {
+   "sha": "81069ab009bcf0a593e378f10bc77f89cfbb69ffe64cd7431a51ec76b51a2dfa",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1298": {
+   "sha": "a2175789609e0ed9ce409f90ac4b53a206096d44bf2e5f0b7e68fe32b0be1123",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1299": {
+   "sha": "b8253cf7e48500cc0f69bfe3347c0f1741d039095d0e1f6bff58da396d5864a8",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1300": {
+   "sha": "797af5ebaa76934f3a291524b06a2fdbb184ffe56aabe959369a299258429df7",
+   "struct": true,
+   "tag_old": true,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1301": {
+   "sha": "3b0d635b2ce2b10cb5c713e1d4c624447750b10411da2c00cbd743b24f1c0db3",
+   "struct": true,
+   "tag_old": true,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1302": {
+   "sha": "bafd18356dfd231655dc3ee96b345c7971df92fc3684e9a608b2ab1643ee711e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1303": {
+   "sha": "974b32ef6580747fed19591bd92ee7abb53251f17cb11131d3c5febb53e8d636",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1304": {
+   "sha": "52def66768ccbd15ad1f75f71a6542dd7cae4ffaf7da531c2f44f22fccb3768c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1305": {
+   "sha": "cc81c36688af12b785b8249fb6bdc24359f3917d93d9c528bf166ea574f86957",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1306": {
+   "sha": "bcd34bafaffd0ac1a8603b8037e40899b357f7a2bdb62ccf22b84c1221097494",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1307": {
+   "sha": "279ae88b48f47e3771c97c3d3fbb4000ad869512725562376a5cb812ded811e9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1308": {
+   "sha": "2b90a3bab1d6e37e5cd9378ec3d8d00576d0d74852f53a853c4a6adf6aae8c88",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1309": {
+   "sha": "742d397e090fd9845ca3b4ff0e0099c3e562940a66aaf24660fee47fda8a7524",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1310": {
+   "sha": "b92d82be1165e8a974dddb5dc6f012365f707b91a15c245bb88be1b67bc7afc7",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1311": {
+   "sha": "e36bf3179cbd170fe2aca0102c60dc3637e6e29e21ae1bd554c115177e685230",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1312": {
+   "sha": "a72dfecfb7aeee461578c0d427820a3f7801d49e7b827539142a3a0f7fc6387e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1313": {
+   "sha": "8f748d8dc9b2e4cb8b83bb506058f93a388e1f6cff2ff06b8a2cd6b6125226d1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1314": {
+   "sha": "f09289ac057cbf5337639ae80c03944f409e2716aa223e89b235c3863ee46bfa",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1315": {
+   "sha": "b60a7f4e6e5060f1f2c3561bb567ca00547dd23c970812e1e140f14b96450393",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1316": {
+   "sha": "7bbd0d83ecc69588087884a51bbdb1287c67f0581618db68b0fc7b1463076b2e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1317": {
+   "sha": "a749658fa307f5d4267c6954b8947c8c7fe52805b47e84468d87a355fccd0973",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1318": {
+   "sha": "3edc542d8fd47b5e238f8b30a38ffd50356b94ab8bf5ca30ca7f3c3c0531bdf0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1319": {
+   "sha": "ab88c1823f37726a3cb904147036623ce2975244c472e30088dd6786a4fb9b1b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1320": {
+   "sha": "993a7d8608b2b52ff50e30d912e587390c863bf559459ce1cee99c95bb8f43bf",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1321": {
+   "sha": "7a130401219589220020859341c4fe4aa17c772806c6eed2c359682a42602666",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1322": {
+   "sha": "98359446dea543d3765103e20f8405e9e07dee8271cf2ea6f06e592534f17ec0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1323": {
+   "sha": "a9729e858a5c00a0de1ba372d141bc2faaee94a13f7062f37372e044f9fdc7d8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1324": {
+   "sha": "3ac66df90a2015baecd3e9bf4d17e4c4f352ee0eea13ae1c1da25722632a273c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1325": {
+   "sha": "e4b4fc23e060e45e4078e4401271093ff4587c691af4e82e71e82eb2fa5141f2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1326": {
+   "sha": "29a9db20e57e4b03ffdaef7c20dcc5a3ef5e122ab554b61865ff65ecc19c6277",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1327": {
+   "sha": "ea209d8225864eab72bbe5a129d7a34d4825a948e1d44f15d1aff8641d57d50a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1328": {
+   "sha": "5b80e90362bb65a42a3cd087c53896c25df0ce63af106d10eded6324330d3cb9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1329": {
+   "sha": "3c2e70498e54996428dbecc04e76e36c396a39b7df8414c888edaa0d8f5504d7",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1330": {
+   "sha": "51428976e6e2cf9f6783cec57823ef9674e628ea65ff12362ae0ba11aa3abbff",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1331": {
+   "sha": "8957460ef15b813e4b598992d7b83ab7ca2043d11a5a1846e6156b3ebf16ce8c",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1332": {
+   "sha": "4accff40db2f8542c18904b0c06c547ee65c3da9060dcb2485c5e11ed2137470",
+   "struct": true,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1333": {
+   "sha": "b35dd6f81c5a6e67cdb2d6172ff1ee3773d5e757694df83017300c7893877a69",
+   "struct": true,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": false
+  },
+  "CL-1334": {
+   "sha": "cbec26c15b496e3e36ddc822aee16c07bb759a5643ae8087d5d90ad1c39dd7a4",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1335": {
+   "sha": "f0508a5bfb88eed95f62ee07585b8c6c6dee78795899e851630b2ab92f7f8a13",
+   "struct": true,
+   "tag_old": true,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1336": {
+   "sha": "de1b8af2e752eee22fb1f7640029eaac7c49d88942718c09e10e29f6e2aed6f7",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1337": {
+   "sha": "3cb3b1040bec2fd82227d0b217f68c55a8f1ce618a1b1d8959878c0935eef6aa",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1338": {
+   "sha": "27a9d9e1927b76ca7ac4b87fe3ec0287332e33a8ffd80431a1fa5557f74f0b3a",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-1339": {
+   "sha": "96db4274fea5089bf22e5e97ff4ee431c7031c65a809a468ac66be86535ea08d",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1340": {
+   "sha": "6aa45de69e6f55c744818025e7afb6adfc117440690211a1710fe6674b310917",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1341": {
+   "sha": "02bd760999e7c1d4fb064ab4c5b41dbbfc70214be5242d8eda841b942f94dda0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1342": {
+   "sha": "652d3c9374674afcd4a7253c2b4771b984a3ccc8be6c4d7c3c32128aa17b0395",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1343": {
+   "sha": "9a8d202b530dcce0d5b58454c0bd675afdc9459e2004614a13d9f65eec69ace9",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1344": {
+   "sha": "75e28f0cb4186b1b8ad5b38ea99ffc22e17a63aeb58859de2974687910dc9553",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1346": {
+   "sha": "f87bae668325b88249f76284026da589ff812ad1713323aab5ef4c79b0706541",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1347": {
+   "sha": "e92c8627e4059bb591913b12c3c0da0a8421d9febb955439ebeafa6600a782f7",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1348": {
+   "sha": "5a08e0546522617f2912b542fde071608d232aebf9433f6356d563f4cfa9c826",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1349": {
+   "sha": "75f93fe2dc1f442b869706121180fa2985a8d103e144f5d62ec7ab2e9a05473f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1350": {
+   "sha": "807c16d1a2b3029d6c4c174fd9b562583eeb09d1a7579b36adbcb6eb48708c2b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1351": {
+   "sha": "144fe62cfb1e7db9b8ee76e20818613e668f07a9a8e16df48f6d614eaeb40ff8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1352": {
+   "sha": "3ab528ae0a036c56f6d330372a45ddcc2b15163c94e7fd8a5494da9b6162049a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1353": {
+   "sha": "76adbc72b1192ef541bbe58b3a6f2a272b17dd6feab5edf42c9c95b4667bd82f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1354": {
+   "sha": "2abf24cf2dc95e30417d0a37f31e20bea9a622cd9a754803b55e1385c2a1d6e6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1355": {
+   "sha": "25ee567fea0fa98a3f4cd140a845a079c46dcaf48b3770ccb8b930e474eb8f30",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1356": {
+   "sha": "03512d87228de5ce8f4d89c3c6a417b529ae8204bdc6ee69ef83113b57792d56",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1357": {
+   "sha": "8acd88fc6099dc50c3f2361ca2bd41a7975f9841c2216ec65204bf73d7dc2182",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1358": {
+   "sha": "d83562f76669f29c10c36fbbec56941aeca245fd29823407363a350bf5a89cb4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1359": {
+   "sha": "8c6efe9bd34654d9a741a0ca23a029a60922b3fc3bfda615b8d1aeb9c1e7208f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1360": {
+   "sha": "a355c3bc7c445d62eca278f51854db90a8aabd95cb9bfb5d9aae0f8b1f5836f5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1361": {
+   "sha": "792937beee49437c7d4054943c84f6688de6f19c4d68c476afdee62e642e76f7",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1362": {
+   "sha": "cf750d09ac47a2c7401f2d24c3389e7bd95f217aa7591d367d0f4dc4f9fdee85",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1363": {
+   "sha": "afcc77ad47a8e3c4f7855815b6c7b6534d4d48e69ff35f231043f58b0bed9caf",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1364": {
+   "sha": "a3e5c17176521698d90368010c584a9db55780433536d68516b0ac511e032ed2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1365": {
+   "sha": "43ea98ba690e5971a5b58456a1e26c2b90757229cd89df28c277bde9ae9357cb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1366": {
+   "sha": "f9176edd90839c4d76695e0e1b864c0195685357a27f6445726b1a61207a2941",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1367": {
+   "sha": "e1f2f618afc65cca883f3ccd89608a9b318050bfd81cf28ee18f1da151139be2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1368": {
+   "sha": "65a7973a052139510eac34d96e62820003933a138e551b8ca8a7b25beea3ef06",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1369": {
+   "sha": "7266f09b96b7df55f2201a3a1e2b6007622f3e9d1a3b5c7bc46e49ee006c5809",
+   "struct": false,
+   "tag_old": false,
+   "truth": "UNCLEAR",
+   "word": true
+  },
+  "CL-1370": {
+   "sha": "4b41457e7ba626283637cc8a9033ba81116c921490cc6809da9203fa1667fd70",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1371": {
+   "sha": "ee96c269d41963766312714bae99f78adf5ddad830ad919365953fb7b2e0743c",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1372": {
+   "sha": "44182f1ba91044979dcdd3ba0a7ceb50188910d2459a74a809372564adb1b345",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1373": {
+   "sha": "4c18ac31a81a365f5dcac9a2e4134523c6b3d37d8c953e178234b160021a6594",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1374": {
+   "sha": "ad257336a8108ee54f96f04c769bfb73553fa8334b8daeb790f26c5627358842",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1375": {
+   "sha": "0516b56be3752b877247add36c044f5bc322a06c236b7d8c5bcad1ca7eccc998",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1376": {
+   "sha": "78ef0181e5b540c36e60315006d285560fe8aa4258d7d1777be839bacad83612",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1377": {
+   "sha": "3294e5fb3716d499025156f1168f7fa0aa195e553a5d7d1b57045552c3d09b7c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-1378": {
+   "sha": "8027347e3b30e98c5bde5eda7ff8117b06be2d38610e43fe70e53e86b7153d02",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1379": {
+   "sha": "d93b6c3aea6f9f9b4991eaa2afa85d0b2dc7571dbd259c0c5bdb303865d8f7b1",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1380": {
+   "sha": "dd603502a966660cbe29b55e5f0cdd274e2ca8882075a4c725f93fe9956729c3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1381": {
+   "sha": "2c9e53abe3600ec10e269efd97fc56e54dc06308223835e25c8cab1b3b71ba8a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1382": {
+   "sha": "1d6b2ede58ea3c718786a1717ccca28343bb94c8c62f8b379fe980399988e4b3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1383": {
+   "sha": "bc94e2ca088cf58359f518eb23c307f75502f77b959998421025b2da75d51abc",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-1384": {
+   "sha": "40bcbf3b48d650ce13f8cedfe4be82a6df191968fa64b859b45e839eb0727ff2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1385": {
+   "sha": "b6f4b67095f87197860c4c678c1613c884187520bb703bf3ea185f8599ecd446",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1386": {
+   "sha": "762cb0bdb779952480a7e65369fae5d7dcaf8091c8d4c1753b1c7382c0f76498",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1387": {
+   "sha": "3cb078958ffb44f24867f6c57d86f540cc98c24450870f165d51e3f0eb19d92c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1388": {
+   "sha": "b122ef8a447bc1ab2fb45249751e103bb8d01bee4a6de5b6fc8bb7012dfc39c1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-1389": {
+   "sha": "c690dca92610eabd90e18afc2daeeb140ba2f1a1da82885c2ad45c8cbbedeec4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-19": {
+   "sha": "53eb0eb424deeaef1375e3cc6b20e0cf9e571b2de7c6d8401f946c82c978ff08",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-221": {
+   "sha": "29918430252b347de5b141ee4635f011a38d7ae4f3206ac9279718ef48b261d5",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-286": {
+   "sha": "9b916498edd62dd7ef30697cc8e5dbd6e62834347a007d83f272d8f1d07ca984",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-331": {
+   "sha": "f4e97df8c5250904b323fe49717672b821ce99f98746d437299d08f02d8a4e59",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-401": {
+   "sha": "1c36fd46634b98ac942e91f5b1bdaa4040102005ffbf5d7d72ae3ac8c1b35008",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-616": {
+   "sha": "3db7abe02bdab28838a8900cc02d51ec6b8d3d6fcb7218a423f31d5cf9a8b925",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-676": {
+   "sha": "c1bb1d10547a295f7827d304f7043e34edaf623adf29814346186d2bba1fb19a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-689": {
+   "sha": "60a63fd0aa196fd1a501054a524ca762c3c138fc872092781b0edc4cf87ae7dc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-690": {
+   "sha": "f344681e38e2844492242fea1be15b708e516ff61c1621f2bc44197ff9715ac5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-691": {
+   "sha": "25badbcf9fcec3abb4695af6ff502fd9c41b76f71cfd536ee04c1d1475b2ff78",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-695": {
+   "sha": "c5057430e5c47a553cab3137e1ab342b984572df118ce88fc88f9945ac9e51e1",
+   "struct": true,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-702": {
+   "sha": "c299b0b0a300a47ef9450ff7a66a5a758e6cba7f94279ae32bfe56e738c26904",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-706": {
+   "sha": "304ca39e77eb50817e05015ac23788e4262b8b515ef4b432098dbf16839539c1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-720": {
+   "sha": "ef7a168a6797271fb4f8963b5633f701ce298d1ba8eb6f5c015125221ea499ab",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-729": {
+   "sha": "606e09021517bec989f7fe501e684839eb8d2b4f354c7011a838ca2b1aa4470c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-731": {
+   "sha": "0f6328973c8c0f5461002c864ab5533632f305e9773a3a21e2ae25006da27e43",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-741": {
+   "sha": "b340b40be6c9323c462c17db0c64e61a45fc54eae2f08a78b98c05ab306b16bc",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-763": {
+   "sha": "5408aee0bce8e0d66e8010cfd16e16243314b593971c59aaf1d3ec78eea1d75f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-77": {
+   "sha": "a141505901d32b03a856aab344dc67d4173ec5aa7e8e24604a9637e1df1c9a70",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-774": {
+   "sha": "8e043a2d315f816aeabafb62d36de5167cd9e95d3569aa64cbde3df05500e6a3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-778": {
+   "sha": "151b99ab58a4284ddf265276bfb999a848ec50bd1d36e80641203c017c14f7e4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-779": {
+   "sha": "491c169855ab1877665133aca05089d1b535393b6140eaa63d6cc58af45e5c3b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-782": {
+   "sha": "11d2c4ca76d146516823b75bd8030070272890f08ee038f2bda13f23d3d5c7d4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-785": {
+   "sha": "1ffa54eff72ed88038de7f691fa6394dfa9d22eb5b7979535c194e9dfdf62b56",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-788": {
+   "sha": "f16d35d8b375c4ffd09a20f2e06c012fd5a570d020f52ef68fe57057b74fb98e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-789": {
+   "sha": "695485c7f6e568fcde805977c8babb4d014d0116541e6e1c3375f926395a544c",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-796": {
+   "sha": "70b41af315f0adb8f031140cef921b35dc50efd64b04cc81fbbe7de9258e6e14",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-797": {
+   "sha": "00c5417c2bf65520e57a5118e7a486876ab7594208ed09bc596502e6feb8bc7f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-801": {
+   "sha": "035db5f3e9754c489cc3bc372dfab351a8547f22c233037b87ba56e8a82283c5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-807": {
+   "sha": "3c1ab9ce227d617932d08ade3a3fc299227335e684f9dac9471473808e1d4524",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-809": {
+   "sha": "eebb49b9f0259e9262bdf1d1189273c0bf660cebec655ab804e96c04e62704af",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-810": {
+   "sha": "84f9d9b9927cd3590debb6e9fe70c96c6b0c42254b62ac8718f78075b1d20085",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": false
+  },
+  "CL-825": {
+   "sha": "f7524cb1a8fb52f41e90233f5d4c16bd1f245cc44a79199899ecb8c0eb091bf1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-834": {
+   "sha": "e51d3f36bef274c5f563469b1aa22f34c7ceedd57b8821c200a62df8ad1f18af",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-837": {
+   "sha": "c269d97239d177e1008b690eac3f3d8a627e1f6826e2127380714b65250baff5",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-856": {
+   "sha": "f226fca74f8c6ad6d0d5d21ebf33f756bfbe42e4b2ed44fc1e2b6209ec440dcf",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-857": {
+   "sha": "58b05bfca6169fe05c35e7f94284e709b51b559eca3173c35dba50b2d8d23d0b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-861": {
+   "sha": "7092a9c86fc3da1d9c87d1913b74d24b1e2b096d4b58946b65d4154c194ebab2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-862": {
+   "sha": "922a171a306963ae3b8bee5af14622003f83107d2a9c08d49a7cc3d365f50ef0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-869": {
+   "sha": "51d03359523d4702c2d8f8b65df4ec73bf656bea12bafff25a66ad68c37b0070",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-872": {
+   "sha": "f2d89418c683ab69ede533b8dca79e07896f2b27408e99be8eae19471615e2b4",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-876": {
+   "sha": "ab3c29e2c583d89e377f4712dec4cdd6b2b47f1261e54aa3c177e4a4bfe8e8b0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-878": {
+   "sha": "484b42d2b633aa7c7dadfd8f1e2e1929635f2d06bdd93f5c7c30958174abc8f3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-880": {
+   "sha": "ba9261249cca67d6896a36ab12b2a9e8b5ddce84ce5bf145e34ec56f0d680d55",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-881": {
+   "sha": "82f750736ba3a1faa955a412d435b1043c4969b56d0b66f978c898daceefd98b",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-885": {
+   "sha": "ce1822a3ac5fea687bd873864eed6e95ed89f0f346d89319ecae041f1d0788fc",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-886": {
+   "sha": "a6f9ef67ba467fe2f2a30e98e0a023f348cb5ec4d7babe464bc9db37abd3a246",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-887": {
+   "sha": "23f16f658e8e81cecfb60d1d4153eddbbbb6b5febec63951c3bfb958b2cadf0a",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-889": {
+   "sha": "254922990cc79042e30c3716785e9d1950cb283a511ae5586fafbf97d0ba31e5",
+   "struct": true,
+   "tag_old": true,
+   "truth": "KEPT",
+   "word": true
+  },
+  "CL-890": {
+   "sha": "ce658f1461494e79361b524953988d9df973f674b53590e1c19c29fccf9c77d2",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-899": {
+   "sha": "4db9997c1d19f087fb33e1849b4e74cdbae002e1ad039e67ced7753b565cf840",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-900": {
+   "sha": "aae625cdb40ed3b9053d9cc40f2af9d46fe43bcfeb8ed3ac451c0735b4e859ac",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-908": {
+   "sha": "47932c93bbfb089f35d031e10d4290ed387a9a9c850e4ae23138b1d2597ce64e",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-915": {
+   "sha": "6b978ca5747ced64a114232764cb4a2f810e538fb1e1c80fed93a30effaa89e3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-920": {
+   "sha": "1e05708dc0723169547785b63b052bcd61422a03621f5476f2bebf9a077b522f",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-925": {
+   "sha": "76403a8136fa4f06b5ade2a8088d7e2a422b1755e5198aa76ddd379b71b5d9e6",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-931": {
+   "sha": "64c0be3b081578a2b5dd9c63af3212f872601169a158ca78556a32911665efed",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-932": {
+   "sha": "72603b22be49972de0d781e7be565ea3904b7cb5492b23d867c0185e74ae8805",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-934": {
+   "sha": "9d38412135c5ddcbd1b7c9a1c335cdd88b23858844a0ad3da381aafdd8c8eaaf",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-939": {
+   "sha": "2386c4a1dd863cf54314176ef101a1eb15e2a611e85ace8840f90a07f9ee49e7",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-942": {
+   "sha": "e8d4f2dec36e1326435720176f1df18a2c83b6ffc791d7138e76b1e754d27ad9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-945": {
+   "sha": "91cc9d5c0208b687f9c4b00a53fabe0e9d115fc8d9d34d5511bad473ba6cfb04",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-946": {
+   "sha": "099b2c9b30f55cee2dd8340580735e7b3ae4d24f3aa35d418140942ac6ee5d9a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-949": {
+   "sha": "f96c2db8c847e9a1e6e876933669b80b9b87edc9b1bfef03f5872155b4cc242c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-950": {
+   "sha": "b6a310c1d81d21b35f7ed0bb7005b8a8fd0d95615cf480ac77a9c91d41d9e5a9",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-951": {
+   "sha": "0ec3422f8856c97fa2acc78f17a37326151087b07c3590c17a4d63168664e988",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-953": {
+   "sha": "fc291504605a4ef1f25044fddc1df666c51f563c5112d4facf7280c1d63d66f0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-956": {
+   "sha": "3f52582552bfa36c14ce211519c92d329e9706120f3a9d5dec778c8cd5a8e84a",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-957": {
+   "sha": "0552358910eec4d325e1e9427fee67d4d566b528d9b7479f5b49472c902ed046",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-960": {
+   "sha": "a210caee5e9286f373e7dd9620bee748ca273f01be9d3ae6c840837e866a56a8",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-968": {
+   "sha": "73e28a634caefb2a543ea270d90ed510987400ed438a1c640ee053364de280fb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-971": {
+   "sha": "f95d6720a2277a27f4284b3cdf19287909a513366f3aa8f433e49f36ba598058",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-974": {
+   "sha": "baff50af93c246873f71373039f42640b1c63803892e5fe52bd1a49f816615eb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-975": {
+   "sha": "7294e7aa09eceb93051e280d94b82079d1ecea3480eb17f71fc1d5fd91a45fc3",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-979": {
+   "sha": "a07bdab02b2d00fd10de97b926fc1c29cdc13b3fb2c10a59bb5ff9821fe8fa39",
+   "struct": true,
+   "tag_old": true,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-982": {
+   "sha": "ae318e3c3fb7e86baa0b6167f4725d6963c2a7853152c85d517ae8ef51dca514",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-983": {
+   "sha": "20fe8b92772fdbd167ba343904882aa4898ce2348cb4f0450a2c9b08e52287cb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-984": {
+   "sha": "003bea225b2d09e15a2c0b215d730b38751c4a809a503d50cbebaa1b55d06790",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-985": {
+   "sha": "351d0a538c613d2e3268b611a93350327e2dd850d24c471d2f824a619aedee31",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-986": {
+   "sha": "c11bdaaa13b0a9abf3325a1548c5e9926dad60096469de731c870d514e4ceee1",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-989": {
+   "sha": "92fd3cd0ba78e26c7a8c43c4abb3a04d63080400de228fe6b06644b3f701f93c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-990": {
+   "sha": "fd05754c68591a27734a1f64e9bc39ff55e8c6fbfd06914c126fc8069187224c",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-991": {
+   "sha": "f1e87a0fe6b49e8158c170c16ddd3397924604203535d2dde4ddc65c02c8e581",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-992": {
+   "sha": "c4b217b239af2c0bb13676e2ae7c7ade552814c98e7a8fe90f1cc17b305808ed",
+   "struct": true,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": true
+  },
+  "CL-995": {
+   "sha": "734b89ec40b042bc5cd1651715bc2918ee7b4a87d6f11d6ac7bc69d6555cd8e0",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  },
+  "CL-999": {
+   "sha": "004fd843d1d25bd11648a3fa814d9a9d39c5ca7a4bcf2ae5533df53e1eaebdcb",
+   "struct": false,
+   "tag_old": false,
+   "truth": "NOT",
+   "word": false
+  }
+ }
+}
