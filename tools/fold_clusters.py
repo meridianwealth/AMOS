@@ -3045,6 +3045,15 @@ CLUSTERS = (
         tier=3,
         note="from the fabric contract refinement, Q5 (Hussain 2026-12-10); step 3 investigation measures the scope link DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: that cluster is a discovered instrument's basis misattributed; this row is the fabric's unratified clocks and sizes; F170-SHADOW-PROMOTION-NOT-APPLIED: that cluster is the shadow table's promotion not being applied; this row is the figures the table is sized and clocked by, which no ruling set; F183-SHADOW-COMPARATOR-DEPLETION: that cluster is the shadow comparator depleting; this row is the unratified clock and size figures the table runs on; F245-AUTHORITY-LADDER-NEVER-STEPS: that cluster is the budget governor's authority ladder never stepping; this row is unratified clock and size figures, not authority steps.",
     ),
+    Cluster(
+        key="F319-REPEATED-BAR-STAMPS",
+        mechanism="the intraday cache publishes and serves rows that repeat one bar stamp, and no owner on the sweep's write or read path de-duplicates, refuses or records them",
+        rows=("1393",),
+        founded_on=("1393",),
+        files=("adaptive_apex/data_vendors/market_data.py", "adaptive_apex/series/trusted_series.py"),
+        tier=3,
+        note="Found 2026-12-10 by A8 building CL-1267 (F43). Decide between de-duplicating identical repeats at the write (recording the 13 differing ones as vendor disagreements) and refusing at the read; measure what the sweep's fits on the 66 series move before either. DECLINED PROPOSALS at intake — F04-SHAPE-MAP-COVERAGE: F04 is which shapes the hunt maps; this is duplicate rows in the cached data every consumer reads; F103-CACHE-PAIR-JOINT-READ: F103 is a CSV and its sidecar read as one pair under one lock; the repeated rows are inside one consistent CSV; F281-PROVENANCE-VENUE-LABEL: F281 is which venue a provenance record names; repeated rows are a defect in the bars themselves, whatever venue labels them; F43-TRUSTED-PREFIX-UNENFORCED: F43 is which TAIL bars may be consumed (R-TB-4's trusted prefix); repeated interior rows are not a tail question and CL-1267 measured that they cannot hide an open bar.",
+    ),
 )
 
 
