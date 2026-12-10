@@ -495,3 +495,177 @@ the code's writers; check that no performance figure in a fabric record is self-
 RULINGS: Q1 to Q20 answered by Hussain on 2026-12-10, carried verbatim above; no
 ruling is self-resolved in this step. The ACTIVE/PLAN rule (4.2.1) is chosen a priori
 here and is stated so it can be checked.
+
+---
+
+## 5. Step 3 — the fabric investigated against the refined contract (2026-12-10)
+
+**Four-step: step 3 of 4**
+
+**Method.** The investigation was read-only against the live stores
+(`Adaptive_Apex_OneClick_Prod/data/`) and the code at wt-A6 b9207645. The running
+release r20261207-0ba5bb7 has the same fabric files, except that `presence_seeding.py`
+does not yet carry A13's CL-1155 fix 1973bd47. Four read-only agents, one per tier
+group, graded the 64 ACTIVE clauses of section 4.2.1 under R4. They gave **met** only
+where the code implements the clause AND the store shows it happening; **unmet** with
+file and verbatim quote, or the figure and the command that produced it; and
+**unmeasured** with the search on record. Their results files are committed beside this
+note and carry every quote and command:
+`research/data/R-FABRIC-CONTRACT-2026-12-10/step3/OUTPUT_SCORING.md`, `DISCIPLINE.md`,
+`LEARNING.md` and `GOVERNANCE.md`, with the helper scripts that produced each figure
+(`os_*.py`, `disc_*.py`, `learning_k1.py`, `gov/*.py`). The shared brief is `BRIEF.md`.
+**This session re-read the load-bearing quotes itself before writing this section:**
+`emission.py:494-502` and `:529`, `attention_index.py:150`, `cold_start.py:59/64/68-76`,
+`boundary_learning.py:162-170`, `creation_universe_sync.py` (no `valid_until`), and
+`adaptive_apex/research/design_sims/harmony3.py` (present). All of them read as the
+agents quoted them.
+
+### 5.1 The grades
+
+| Tier | ACTIVE | met | unmet | unmeasured |
+|---|---|---|---|---|
+| OUTPUT (C-O1 to C-O6) | 6 | 1 (C-O3) | 5 | 0 |
+| SCORING (C-O7 to C-O14) | 8 | 3 (C-O11; C-O12, provisional on R-CL729-1; C-O14) | 5 | 0 |
+| DISCIPLINE | 14 | 4 (C-D1, C-D8, C-D9, C-D12) | 10 | 0 |
+| LEARNING | 15 | 1 (C-L10) | 12 | 2 (C-L2, C-L6) |
+| GOVERNANCE | 21 | 10 (C-G1, G5†, G7, G10‡, G11†, G13, G14, G16, G21, G22) | 10 | 1 (C-G17) |
+| **Total** | **64** | **19** | **42** | **3** |
+
+† met only because the mechanism has never acted (vacuous). ‡ met with a caveat:
+see defect 6 in 5.3.
+
+**Unmet, one line each** (the quote for each is in the tier file):
+- **OUTPUT:** C-O1 (creation takes instruments from outside the table; `loop_background.py` ~3697, *"a reordering, never a filter"*; 21 of 24 trials registered 2026-12-10 off today's table) · C-O2 (fields 5, 6 and 7 on 0 of 120 rows) · C-O4 (the 5-day hysteresis is never called; only 1d is labelled) · C-O5 (24,644 of 24,644 acquisition proposals have `cost_vector` null) · C-O6 (one hierarchy level only).
+- **SCORING:** C-O7 (`index_value=reading.daily_vol`, `emission.py:529`: the table orders by volatility, not by the index) · C-O8 (`long_leg_share=1.0 neutral prior`, so a short-leg-only effect scores in full, against the ruled exact zero) · C-O9 (life remaining is a neutral prior; hand-off spawn dates are bar dates) · C-O10 (diversification is a neutral prior) · C-O13 (crowding reads 0.0 on 4,724 of 4,731 index rows).
+- **DISCIPLINE:** C-D2 (a mid-phase fit, `fitted_on 2026-12-09, phase 2026-Q4`, on release r20261207, provisional R-CL729-1) · C-D3, C-D4 and C-D5 (`level_move` and `light_scan` have no callers; only the sentinel and hand_off stages are ever recorded) · C-D6 (no MVT leaving rule) · C-D7 (the slice is 1 patch per tick, not 10% of L0/L1 looks, median 1.8%; the rotation seed is a character sum; 10 of 25 always-passive patches were never challenged in 84 days) · C-D10 (quota never spent, 181 of 181 sweep ends `quota_spent []`) · C-D11 (the tier grid is computed and never stored) · C-D13 (see 5.2 e) · C-D14 (the change detector never runs).
+- **LEARNING:** C-L1 (see 5.2 c) · C-L3 (γ and τ never derived) · C-L4 (the crowding weight is a constant) · C-L5 (the effective patch count is never called) · C-L7 (the named implementation is absent) · C-L8 (records carry the recut date and one trial id per multi-attempt cell, 5,392 records) · C-L9 (tier 3 never runs and tier 1a is empty) · C-L11 (`simplicity_verdicts.jsonl` absent; its writer hard-codes `batch_closed: False`) · C-L12 (`exploration_slice.json` has no `arms` key and no writer) · C-L13 (the ready rate never reaches the index) · C-L14 (mechanism absent) · C-L15 (the features are not pre-registered or present).
+- **GOVERNANCE:** C-G2 (1 confirmed violation: ISUS has a FAIL dated 2026-08-28, moved to testing 2026-08-30, first PASS the 2026-11-19 ruling; 7 unmeasured because only the current verdict is kept) · C-G3 (74 FOREX approvals expired 2026-09-30, never re-screened and still synced to creation) · C-G4 (screening yield absent from all 4,731 index rows) · C-G8 and C-G9 (dual prices frozen at 0.0, already CL-1142) · C-G12 (nothing can write a PIN or a PARK; a PARK is dropped) · C-G15 (see 5.2 g) · C-G18 (`departures.py` has no importer; 18 nodes vanished 2026-11-20 still read "listed") · C-G19 (`taxonomy.py` has no importer and no store) · C-G20 (the floor is met at 73 FX and 21 commodities watched; catalogue metadata is unmet).
+
+### 5.2 The special checks
+
+**(a) Why the 2026-12-10 table holds no FX or commodity row.** There is no class filter.
+All 76 forex and 21 commodity nodes are screened and pass the sentinel. The drop is the
+cut, at `adaptive_apex/prospecting/emission.py:499-502`: *"patch_rank.get(r[0].patch_id,
+10 ** 6), -(r[2].daily_vol or 0.0)))"* then *"rows = rows[:top_n]"*. Only the 8 focused
+patches get a rank. Today all 8 are equity and fill ranks 1 to 47. Every other patch
+ties at 10**6 and is ordered by raw daily volatility, so the remaining 73 slots go to
+the most volatile crypto (the 120th row is RLC-USD at 0.073). The best commodity sits
+at position 488, and FX volatility is about 0.007. Yet forex's index (0.2192) and
+commodity spot metals' (0.1142) beat the crypto patches that fill 66 rows (0.0714 and
+0.0301), so the cut overrules the fabric's own index. A reconstruction from the ledger
+matches today's 120-instrument set exactly (`os_reconstruct_cut.py`). History: FX was on
+the table only on 2026-11-22, 12-01 and 12-03, when a shadow promotion put
+forex/global/majors into the focus. Commodity has never been focused or tabled. The
+fabric keeps no table history (`handoff.py:28`), so the history rests on the focus
+decisions and on 3,476 forex hand-off rows dated those three days. **The cold start
+compounds it:** `cold_start.py` maps effects to `"fx"` while patch ids say `"forex"`,
+so `seed_weight_for_class('forex') = 0.0`. Forex has never been seeded.
+
+**(b) The 2026-12-09 five-patch swap with no shadow promotion.** BR/materials,
+CN/tech, crypto/commodity-gold, EU/staples and UK/energy left the focus. HK, EU/semis,
+KR, US/semis and NL entered. It was not a promotion, a re-cut or a `table_k` change.
+Release r20261207-0ba5bb7 made F208's index the default, and on its first tick two
+terms changed for all 43 patches: the yield became the judged-pass yield, and the
+depletion scale moved from 24 to 300 (`index_boundary_fits.jsonl`, *"fitted_on
+2026-12-09, phase 2026-Q4"*). Neither change alone moves any entrant into the focus.
+Against `shadow_preregistration.md` it is outside the shadow mechanism altogether: the
+cap and comparator d were not involved. Against C-D2 it is a weight change inside a
+phase, carried by provisional R-CL729-1, which is unruled.
+
+**(c) Does the testing loop record the two maturation legs (Q13)?** **No.** The
+triple-penance horizon is computed (`drawdown_limit.py:261`, surfaced as
+`stopout_distance.py:143` `tuw_limit_bars`) but is held in no store: a grep of every
+json and jsonl file under `data/` finds it nowhere. Nothing computes a family MinTRL
+forward count; creation records only an in-sample MinTRL, as text in the pass row's
+reason. The router fills both legs with the maturation date,
+`boundary_learning.py:168-169`: *"triple_penance_horizon_end=matured_on,"* and
+*"min_trl_forward_end=matured_on,"*. So it would credit on 63 periods and 30 fills with
+both legs missing, and an immature row gives the proxy shortfall as its reason, never
+"leg unrecorded". **A fault under Q13**, distinct from CL-1134 (the maturation is
+unreachable) and CL-1137 (the credits have no reader).
+
+**(d) K levels for Hussain's targets (Q15).** See 5.4.
+
+**(e) The 2026-09-01 cold start against C-D13: unmet.** The tick of 09-01 looked at 100
+of 129 instruments, covering 22 of 35 patches. No L1 look has ever run. The seed module
+arrived on 09-03, after unseeded first ticks on 09-02, and nothing records the seed.
+Forex is never seeded (a). Per Q18 this result is kept, and the clause re-arms on a
+fresh start, a new asset class or a new venue.
+
+**(f) Rule A (C-G16, Q4): met.** `rank_basis` is built from daily volatility
+(`emission.py:523-526`). `ev_basis` is a shrunk find yield (`attention_index.py:210-219`),
+where a find is a 6σ tail flag or a presence hit handed back by creation. The 8,717
+presence records carry counts, dates and hashes and no P&L field. No performance
+figure in a fabric record is self-computed.
+
+**(g) The named write set (C-G15, Q2): unmet against the list of 4.2.2.** The fabric's
+reach writes 8 stores outside it:
+- `data/cache` daily CSVs from governed fetches, and `data/cache/kraken_asset_pairs.json`;
+- `data/compliance/kraken_listing_queue.jsonl` and `review_queue.jsonl`;
+- `data/health/lineage.jsonl`, `activity_stamps.jsonl`, `runtime_reach.jsonl`, and freeze refusals.
+
+Four listed stores are not written by fabric code:
+- `crowding_gate.json`, `exploration_slice.json` and `envelope_phase1.json`, which have no writer at all;
+- `fabric_run.log`, which is the daemon manager's stdout redirect.
+
+Both universe YAMLs are written only by the fabric, through `write_discovered` and
+`write_synced`, each called once from `scripts/run_prospecting.py` (lines 200 and 562).
+There are zero scorecard writes. **The list in 4.2.2 was drawn from a directory
+listing, and step 3 shows that was the wrong basis.** Correcting it is a question for
+Hussain (5.5), not an edit to the list.
+
+### 5.3 Defects confirmed in step 3, and their routing
+
+Already on the record, confirmed and not re-logged: CL-1134, CL-1137 (router), CL-1142
+(dual prices), CL-1155 (the presence refresh, failing since 2026-12-08 and, before
+that, from 2026-10-08 to 11-11 over 849 cycles), CL-76, CL-718 and CL-729 (provisional
+index terms).
+
+New defects. Each is drafted for the fault door with file and quote, under
+`C:/dev/AdaptiveApex/_drafts/A6_fabric_step3/`. The row ids are recorded by a dated note
+under this section once the rows land:
+1. the extractability terms are fixed at a 1.0 neutral prior, so short-leg-only effects score in full (against Q10's hard Sharia rule);
+2. the table cut orders unfocused patches by volatility and writes volatility as `index_value`, which keeps FX and commodity off the table;
+3. ruled provenance fields 5 to 7 are absent from every row;
+4. forex is never seeded at cold start (`"fx"` against `"forex"`);
+5. expired FOREX approvals are never re-screened and still reach creation;
+6. unmetered costs are written as 0.0, and acquisition proposals are never costed (R4 clause c);
+7. the attention ladder never runs;
+8. built fabric learners are never wired into the tick;
+9. built governance modules (departures, taxonomy, pin/park, pre-screener) are never wired;
+10. the shadow slice deviates from its pre-registration;
+11. the P-R39 and P-R40 vindication loops cannot compute;
+12. the family-coverage quota is never spent;
+13. presence records cannot show attempt dates or one trial per attempt;
+14. no store holds either maturation leg, and the router stubs both (F283, this session's own cluster);
+15. P-R34's hysteresis is never called, and only 1d is labelled;
+16. hand-off spawn dates are bar dates;
+17. creation takes instruments from outside the table, against the design's "SOLE instrument source" (a design-against-code question for Hussain).
+
+### 5.4 Today's levels for the targets Hussain sets (Q15)
+
+| Output | Level on 2026-12-10, with basis |
+|---|---|
+| **K1** net extraction efficiency | **Unmeasurable today, for a stated reason.** `router_credits.jsonl` has one row (2026-10-01: 0 matured, 1,890 immature, `credits {}`). Of 8,467 strategies handed down, 10 reached the tester, and the best has 72 periods and 5 fills, so nothing meets 63 periods and 30 fills, and nothing would route at the 2027-01-01 boundary. The budget side is unrecorded: sentinel cost is 0.0, "compute UNMETERED" (`learning_k1.py`). |
+| **K4** screening coverage | **99.1%** (1,176 of 1,187): commodity 21/21, forex 76/76, crypto 552/556, equity 527/534. It was 91.5% on 09-03, 95.2% on 09-09, 98.6% from 09-11 and 99.1% on 10-08 (git snapshots). The same 11 instruments have been pending since 09-03 (`os_k4_coverage.py`, `os_k4_git.py`). |
+| **K6** churn | **Not directly measurable: no per-day table history is kept** (`handoff.py:28`; git holds 7 snapshots up to 10-08). On the focus set as a proxy over 99 days: median 0 changes a day, max 8, 79 days with zero. 31 shadow promotions in all, ≤ 1 per tick and up to 5 a day, none since 12-02 (`disc_daychurn.py`, `disc_focus.py`). |
+| **K9** data-readiness yield | **0.8925** (7,513 ready of 8,418 measured hand-offs, plus 49 unmeasured). `gate_feedback.json` counts every daily acquisition proposal as not-ready, which drags its per-patch rates down (crypto board-admitted reads 0.039 there, 0.521 on hand-offs). The yield never reaches the index (`os_k9_yield.py`). |
+
+### 5.5 What step 3 found wrong in the contract itself
+
+- **C-L6 against C-L10.** Step 1's [AP] pass condition for C-L6 ("the weights sum to 1
+  per instrument") contradicts C-L10's ratified k/(k+2) weight on the same field
+  `bucket_weight`. Both cannot hold. C-L10 is ratified, so C-L6's [AP] reading is wrong;
+  the corrected reading would normalise only when credit is split.
+- **C-G15's list (4.2.2)** was drawn from a directory listing. The code's writers differ
+  (5.2 g).
+- **Q17's premise.** `harmony3.py` IS on this machine
+  (`adaptive_apex/research/design_sims/harmony3.py`). The ruling still stands (context
+  only, unless re-run here with logged seeds), but "cannot be reproduced on this
+  machine" in C-G21 was stale.
+- **C-D9's unit.** The floor is enforced per plan in creation
+  (`budget_governor.py:59`, `GRID_FLOOR_LOOKS_PER_PATCH = 30.0`), not per active patch
+  per window in the fabric. It is graded met, with the unit difference stated.
+
+RULINGS: none self-resolved in this step. The questions for Hussain are listed in the
+W6 report: one question per line, each with its basis in this section.
