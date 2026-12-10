@@ -4,7 +4,7 @@ F18-STATISTICAL-POLICY / CL-1346, session A2, worktree wt-A2. Handed by amos-ass
 batch B-2026-12-10, Hussain "yes"). The judge's verdict is STANDS NARROWED, RULING NEEDED (depth judge g4,
 ruling 1: `audit/handbacks/depth_judge/R10 judge scope 4 of 6 (part 2 of 2).txt`, section 4 item 1).
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## 1. The question
 
@@ -228,3 +228,38 @@ adopted; it is AMBER iff they hold and E1 or E3 is adopted; it is RED otherwise.
 adoption, or the run is RED.
 
 One run per seed, no re-runs, no amendments. On RED nothing is built.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_r_cl1346_1_door_tail.py` (200345c1), committed alone after the pre-registration (eebb71a0).
+It was compiled, never run, before commit. Run once, both seeds, with the output kept verbatim in
+`research/cl1346_runs/mc_r_cl1346_1_run.txt`: **AMBER, E3 adopted on both seeds** (rc 2). Input hashes matched.
+
+| at 2e-5, store null (seed 1346 / 20261210) | daily | intraday | valid |
+|---|---|---|---|
+| A door_p | 27.73 / 27.65 (cb97.5 68) | 5.51 / 5.61 | no |
+| E1 batch means k 8, capped at kurtosis 100 | 1.18 / 1.06 (cb97.5 1.45 / 1.30) | 1.55 / 1.69 (cb97.5 1.93 / 2.15) | no: intraday exceeds 1.5 |
+| E2 aggregated door | 32.79 / 33.32 | 20.48 / 20.33 | no |
+
+- **Plant and twin hold.** On t(2.5), door_p reads 6.24 and 5.86 at 1e-4, so the plant is RED as it should be. On IID
+  normal, every candidate reads 0.95 to 1.08 at 1e-3.
+- **E2 fails, and fails worse than door_p on daily cells.** It also misses its own controls: on IID normal it reads
+  1.55 and 1.73 at 2e-5 (64 observations is too few for PSR's normal tail), and on t(2.5) it reads 6.26 and 5.87
+  at 1e-4. Aggregation did not tame the cells that matter. A bar of kurtosis 600 stays the dominant one of the 64
+  sums. Section 4's a-priori 1/g argument assumed many comparable bars and is refuted on these series.
+- **E1 is valid on daily cells and nearly valid intraday,** where it reads 1.55 and 1.69 against the 1.5 bound. On
+  t(2.5) (0.71 and 0.62) and AR(1) (0.90 and 0.88) it is calibrated. But its daily power at 2e-5 is 0.044, against
+  door_p's 0.443: it would end discovery on daily cells, where step 1 shows every discovery is made.
+- **Power, daily, SR 1.0:** A 0.443, E1 0.044, E2 0.409 at 2e-5.
+
+**By the pre-registration, E3 is adopted:** door_p is kept, and each week's batch block records the measured
+over-rejection at that week's own rank-1 bar. Nothing was re-run or amended. It is built PROVISIONAL. The ruling
+goes to Hussain stating that no measured p is both valid and powerful. The real choice it leaves him is between
+E3 (power kept, a recorded tail error of 5 to 28 times at the bar) and E1 (valid on daily cells, about a tenth
+of the power).
+
+**Agreement:** step 1, step 2 and the gate agree that door_p's tail error is real and driven by heavy tails, not
+dependence (the AR(1) control separates them: A 31 times, E1 0.9). They DISAGREE on E2. Step 3's a-priori
+aggregation argument predicted it would help, and the store measurement refutes it, which is recorded rather
+than rebuilt (R3). E1's daily validity agrees with step 1's D at 1.83 once the cap removes the kurtosis-600
+cells.
