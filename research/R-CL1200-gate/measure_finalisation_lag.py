@@ -97,8 +97,11 @@ def utc(text):
 
 
 def history_differs(row) -> bool:
+    # `series.fingerprint.Located.history_differs`'s own three kinds. The first
+    # run (measure_run_1.log) read CORRECTED alone, so a BACK_ADJUSTED publish
+    # was walked as unchanged history: corrected in measure_run_2.log.
     ch = row.get("change") or {}
-    return ch.get("kind") == "CORRECTED"
+    return ch.get("kind") in ("BACK_ADJUSTED", "CORRECTED", "RESPANNED")
 
 
 def measure_file(cache: pathlib.Path, ledger: pathlib.Path):
@@ -159,7 +162,9 @@ def measure_file(cache: pathlib.Path, ledger: pathlib.Path):
         if close is None:
             continue
         # only bars first seen inside the window: their whole early life is visible
-        if seen[0] == first and utc(rows[first]["observed_at"]) > close + dt.timedelta(days=4):
+        # (run 3: applied to every bar, not only those held by the first
+        # recovered vintage; run 2 let old bars past it, lags to 58 days.)
+        if utc(rows[seen[0]]["observed_at"]) > close + dt.timedelta(days=4):
             continue
         fv = final[d]
         diff = [j for j in seen
@@ -190,7 +195,10 @@ def measure_file(cache: pathlib.Path, ledger: pathlib.Path):
                         r_d = values[nxt][d] / values[last][d]
                         r_p = b / a
                         rec["adjustment"] = (abs(r_p - 1) > BP
-                                             and abs(r_d - r_p) < 1e-6)
+                                             and abs(r_d - r_p) < BP)
+                        # run 4: < BP, not < 1e-6. The vendor prints 4
+                        # decimals, so one factor reads as ratios ~1e-6
+                        # apart (OXY.US, run 3: 23 bars at a uniform 51.7 bp).
         else:
             rec["revised"] = False
         out["bars"].append(rec)

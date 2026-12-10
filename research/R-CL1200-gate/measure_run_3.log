@@ -1,0 +1,76 @@
+cache C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache
+crypto: files 45, bars with >=2 vintages 270, own-bar revisions >1bp 127, back-adjustments 0 (excluded from the lags below)
+   revisions seen at or after close+6h: 53
+   revisions seen at or after close+12h: 19
+   revisions seen at or after close+24h: 14
+   revisions seen at or after close+30h: 0
+   revisions seen at or after close+36h: 0
+   revisions seen at or after close+48h: 0
+   revisions seen at or after close+72h: 0
+   revisions seen at or after close+96h: 0
+   revisions seen at or after close+120h: 0
+   revisions seen at or after close+132h: 0
+   lag lower bound h: median 5.3, p90 24.0, max 25.5
+   lag upper bound h: median 26.5, max 37.5 (n 127; the rest not yet re-seen)
+   size bp: median 140.5, max 2682.5
+   first seen after close h: median 18.2, min -22.4
+fx: files 77, bars with >=2 vintages 401, own-bar revisions >1bp 148, back-adjustments 0 (excluded from the lags below)
+   revisions seen at or after close+6h: 3
+   revisions seen at or after close+12h: 3
+   revisions seen at or after close+24h: 3
+   revisions seen at or after close+30h: 2
+   revisions seen at or after close+36h: 2
+   revisions seen at or after close+48h: 2
+   revisions seen at or after close+72h: 2
+   revisions seen at or after close+96h: 2
+   revisions seen at or after close+120h: 0
+   revisions seen at or after close+132h: 0
+   lag lower bound h: median -13.6, p90 3.7, max 114.1
+   lag upper bound h: median 5.1, max 131.9 (n 148; the rest not yet re-seen)
+   size bp: median 19.8, max 393.1
+   first seen after close h: median 3.9, min -23.3
+lse: files 2, bars with >=2 vintages 47, own-bar revisions >1bp 2, back-adjustments 26 (excluded from the lags below)
+   revisions seen at or after close+6h: 2
+   revisions seen at or after close+12h: 2
+   revisions seen at or after close+24h: 2
+   revisions seen at or after close+30h: 2
+   revisions seen at or after close+36h: 2
+   revisions seen at or after close+48h: 2
+   revisions seen at or after close+72h: 2
+   revisions seen at or after close+96h: 2
+   revisions seen at or after close+120h: 2
+   revisions seen at or after close+132h: 2
+   lag lower bound h: median 1330.3, p90 1318.3, max 1342.3
+   lag upper bound h: median 1333.4, max 1345.4 (n 2; the rest not yet re-seen)
+   size bp: median 49.7, max 49.8
+   first seen after close h: median 5.2, min 1.1
+other-equity: files 12, bars with >=2 vintages 31, own-bar revisions >1bp 1, back-adjustments 0 (excluded from the lags below)
+   revisions seen at or after close+6h: 1
+   revisions seen at or after close+12h: 1
+   revisions seen at or after close+24h: 1
+   revisions seen at or after close+30h: 1
+   revisions seen at or after close+36h: 1
+   revisions seen at or after close+48h: 1
+   revisions seen at or after close+72h: 1
+   revisions seen at or after close+96h: 1
+   revisions seen at or after close+120h: 1
+   revisions seen at or after close+132h: 0
+   lag lower bound h: median 120.8, p90 120.8, max 120.8
+   lag upper bound h: median 121.9, max 121.9 (n 1; the rest not yet re-seen)
+   size bp: median 29.1, max 29.1
+   first seen after close h: median 2.6, min 1.6
+us: files 78, bars with >=2 vintages 888, own-bar revisions >1bp 104, back-adjustments 347 (excluded from the lags below)
+   revisions seen at or after close+6h: 103
+   revisions seen at or after close+12h: 103
+   revisions seen at or after close+24h: 34
+   revisions seen at or after close+30h: 33
+   revisions seen at or after close+36h: 33
+   revisions seen at or after close+48h: 30
+   revisions seen at or after close+72h: 30
+   revisions seen at or after close+96h: 28
+   revisions seen at or after close+120h: 25
+   revisions seen at or after close+132h: 25
+   lag lower bound h: median 23.0, p90 834.1, max 1387.1
+   lag upper bound h: median 32.3, max 1411.1 (n 104; the rest not yet re-seen)
+   size bp: median 22.6, max 302.4
+   first seen after close h: median 17.9, min -1.0

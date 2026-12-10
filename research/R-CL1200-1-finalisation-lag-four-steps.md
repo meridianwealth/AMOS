@@ -145,3 +145,33 @@ Two shapes are visible, and the step-1 breaks below turn on them:
 
 The cost side (how much a one-day delay costs a T1 decision, against the provisional error it avoids)
 is step 3's gate, not step 1's.
+
+### 1.4 Dated correction, 2026-12-10 ~21:00Z: the measure re-run (runs 2-4); section 1.1's table is superseded where it differs
+
+Section 1.1 stands as committed and is corrected here, not rewritten (S6). **What was wrong:** run 1's
+walk treated only a `CORRECTED` publish as a history change. A `BACK_ADJUSTED` or `RESPANNED` publish
+was walked as unchanged history, so vintages before a back-adjustment were reconstructed with the
+ADJUSTED values. That understated revisions and counted 0 back-adjustments. **How it was checked:** the
+kinds were read from the ledgers (`SAME` 122,234; `EXTENDED` 47,287; `CORRECTED` 14,511 + 350 kept;
+`BACK_ADJUSTED` 2,845 + 77 kept; `RESPANNED` 330 + 1 kept). The kind set was then taken from
+`series/fingerprint.py` `history_differs`. Run 2 surfaced 23 OXY.US bars at a uniform 51.7 bp that the
+adjustment test missed: the vendor prints 4 decimals, so one factor reads as ratios about 1e-6 apart,
+and run 4 tests the ratio at 1 bp. Run 3 applied the "first seen within 4 days of close" filter to
+every bar, which moved nothing. Logs: `measure_run_2.log`, `measure_run_3.log`, `measure_run_4.log`.
+
+**Run 4, the figures of record:**
+
+| Class | Bars seen ≥2 times | Own-bar revisions | Back-adjustments (excluded) | Lag lower bound, h (median / p90 / max) | Upper bound, h (median / max) | Size, bp (median / max) | Revisions at ≥ close + 24 h / 48 h / 96 h |
+|---|---|---|---|---|---|---|---|
+| crypto | 270 | 126 | 0 | 5.3 / 24.0 / 25.5 | 26.5 / 37.5 | 141.0 / 2,682.5 | 14 / 0 / 0 |
+| fx | 401 | 148 | 0 | -13.6 / 3.7 / 114.1 | 5.1 / 131.9 | 19.8 / 393.1 | 3 / 2 / 2 |
+| US equity | 888 | 75 | 376 | 21.7 / 23.4 / 119.3 | 31.1 / 128.7 | 14.4 / 302.4 | 6 / 3 / 2 |
+| other equity | 31 | 1 | 0 | 120.8 (n = 1) | 121.9 | 29.1 | 1 / 1 / 1 |
+| LSE | 47 | 0 | 28 | — | — | — | 0 |
+
+**What changes for step 1:** nothing in the breaks. The bulk-and-tail shape and the per-class timing
+are the same. **What is new:** back-adjustments are the larger population in equities (US: 376
+back-adjusted against 75 own-bar revisions; LSE: 28 against 0). They are CL-1266's shape, and no
+finalisation lag measured on own-bar revisions covers them. A rule that waits for the bar to settle
+does not wait for the ex-date restatement of the bar BEFORE it. CL-1266 needs its own mechanism, and
+this note does not claim that CL-1200's lag closes it.
