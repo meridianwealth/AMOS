@@ -258,3 +258,15 @@ writes nothing.
 moved it, the figures may move, and the criteria are read on the new figures as they stand.
 
 **Deciding inputs:** families, intraday_cases
+
+## 7. Step 4 — results against pre-registration 2 (be95ff5c; wrapper a6b863a6, gate under test at blob 492e5d64)
+
+Record `artifacts/mc_r_cl1366_1/rep_run1.json`, run 2026-12-10. The pin held, and the feasibility block
+was recorded before scoring: families 4 and intraday_cases 2, both feasible against the floor of 1.
+The cache's pass record was unmoved, 5b38e965eafe4083 before and after, so the prediction's 1e-9
+clause applies. **Every figure reproduces section 5 exactly, with a largest difference of 0.0**, over
+S-a, S-c, parity, I-b and I-c in every family and case. The only figures that moved are the run times
+(C2), at 5.8 s to 70.3 s, and C2 PASSES again.
+
+**C1 PASS, C2 PASS (4 of 4), C3 PASS (4 of 4), C4 PASS. Replication GREEN, as predicted.** The
+recommendation stands, S-a′ and I-a′, built PROVISIONAL.
