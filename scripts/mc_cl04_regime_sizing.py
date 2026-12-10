@@ -67,12 +67,21 @@ R24 = {
 # ---------------------------------------------------------------- inputs ----
 
 def regime_labels():
-    """{as_of_bar: (state, margin)}: the newest recorded call per bar."""
+    """{as_of_bar: (state, margin)}: the newest recorded call per bar.
+
+    CL-1371 (F11, session A1, 2026-12-10): a CL-973 back-label row is a LABEL
+    written after the fact (information set SMOOTHED for most bars), not a
+    call, and is skipped, as `cross_asset_loop.score_recorded_calls` skips it.
+    Back-labels reached the log after this gate's run of 2026-11-16, so
+    skipping them restores the label set that run read; before the fix a
+    re-run started its labels at 2012-03-19 and scored on hindsight."""
     out = {}
     for line in open(CALLS, encoding="utf-8"):
         if not line.strip():
             continue
         r = json.loads(line)
+        if r.get("phase") == "back-label":
+            continue
         if r.get("as_of_bar") and r.get("declared_regime"):
             out[r["as_of_bar"]] = (r["declared_regime"], float(r.get("margin") or 0.0))
     return dict(sorted(out.items()))
