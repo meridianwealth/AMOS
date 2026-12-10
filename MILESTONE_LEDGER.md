@@ -121385,3 +121385,40 @@ LEFTOVERS:
 FILES. `research/R-CL100-1-lock-every-append.md` (new), `research/R-CL100-1-lock-every-append.refetch.json` (new), `research/R-CL100-1-lock-every-append.verify.json` (new), `research/measure_r_cl100_1_options.py` (new), `scripts/mc_r_cl100_1_lock_every_append.py` (new), `artifacts/mc_r_cl100_1/run_2026-12-10.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 Tests: none run for this addendum (research only; no code under test changed).
+
+## Addendum 1660 — F142 / CL-1345 BUILT: the theme map reads a family PARKED when it has done nothing but park since it last progressed, read per family, over every data-park kind, as of a passed-in day; low_risk reads LIVE_PARKED, not LIVE (2026-12-10)
+
+Session A3, worktree wt-A3. Hand: F142-RULE-BREADTH, row CL-1345, from creation batch B-2026-12-10 (Hussain, 2026-12-10, "yes", relayed by amos-assistant). Judged by the R10 depth judge, group 4: STANDS NARROWED, BUILD (`audit/handbacks/depth_judge/R10 judge scope 4 of 6 (part 1 of 2).txt`).
+
+**The gap (R3).** `theme_coverage.parked_families` kept AUX_FEED parks only, and only those on the store's single newest park date. So a family that had only parked MORE_HISTORY since it last progressed still read as running. `tools/breadth.py coverage` printed low_risk LIVE on low_vol_rank, which last progressed 2026-11-10 and has parked through 2026-12-09. The drafted kind filter alone is not enough, as the judge found. Measured: with every kind kept, the store's newest day (2026-12-10) is low_vol_rank-free.
+
+**The build (0f5a6104).** `theme_coverage.history_parked(root, as_of=...)` compares each family's OWN newest park row (any data kind) with its OWN newest progress row, reading nothing dated after `as_of`. A family is parked when the park is newer than the progress, or when it has never progressed. It is returned with the day it last progressed ("" for never). `coverage` carries those days in `families_parked_since`. `summary_lines` prints "(<family> last progressed <day|never>)". `tools/breadth.py coverage` reads the new reader on the day it is asked. `parked_families` is kept unchanged with a dated note, because its pinned test stands.
+
+**What it does that the check does not require:**
+- It reads every data-park kind.
+- It cures the opposite false park: aux_trend read PARKED on an 11-06 AUX_FEED park, though it progressed on 2026-11-21.
+- It names each parked family's last-progress day, so a pass in flight reads apart from a stale family.
+- It is point in time.
+
+**Measured on the live stores.** Script: `research/cl1345/measure_cl1345.py`; outputs `research/cl1345/measure_2026-12-09.out.json` and `measure_2026-12-10.out.json`.
+- As of 2026-12-09, exactly one theme moves: low_risk LIVE -> LIVE_PARKED.
+- The parked families are:
+  - abnormal_day_momentum (never progressed);
+  - abnormal_rise_fx (last progressed 12-08);
+  - intraday_momentum (never progressed);
+  - low_vol_rank (last progressed 11-10);
+  - opex_week (last progressed 11-20);
+  - vrp_timing (never progressed).
+- regime_fragility stays LIVE through aux_extreme.
+
+**LIMIT (measured).** Inside a pass, a family whose park rows for the day land before its progress rows reads parked until they land. On 2026-12-10, mid-pass, this added abnormal_drop, abnormal_fall_fx and lead_lag, each one day behind. It errs toward PARKED, and the printed day tells the cases apart.
+
+**Proof.**
+- `tests/test_cl1345_history_parked_family.py`, 9 tests. Plants: `test_plant_a_family_that_only_parks_reads_parked_with_its_last_progress` and `test_plant_low_risk_reads_live_parked_not_live`. Twin: `test_twin_a_family_that_parks_and_progresses_on_the_same_day_stays_live`.
+- 9 of 9 RED on HEAD 372be4a3's code; 9 passed on the fix.
+- Focused set (`tools/suite_time.py focused`): 101 collected, 101 passed.
+- `scripts/fix_loop.py diagnose` and `contract` REFUSED the row as "not a live row in the queue". The note carries the Differential and Contract sections instead.
+
+RULINGS: none needed and none taken (eng; no threshold, a read-side view whose one consumer prints).
+
+FILES. `adaptive_apex/research/theme_coverage.py`, `tools/breadth.py`, `tests/test_cl1345_history_parked_family.py` (new), `research/R-CL1345-history-parked-family.md` (new), `research/cl1345/` (new), all 0f5a6104. Also in 0f5a6104: `research/cl616/fix_blast_2026-12-04_A3_tracker_base0573af7f.json`, A3's F149 tracker blast record, moved out of `artifacts/fix_blast/2026-12-04.json` (A7's CL-932 record holds that path). `MILESTONE_LEDGER.md` (this addendum).
