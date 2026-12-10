@@ -1,0 +1,219 @@
+{
+ "bars_per_day": 7,
+ "cache_last_date": "2026-12-09",
+ "cases": {
+  "D": {
+   "S_a_averaged": {
+    "averaged": 505,
+    "i1_names": null,
+    "i1_worst_abs": null,
+    "members": 507,
+    "population_mean_sharpe": 0.13317742501603572,
+    "seconds": 6.3,
+    "served": 506
+   },
+   "S_b_mean_of_member_means": 0.12483165038537217,
+   "S_b_members": {
+    "N=126": {
+     "averaged": 505,
+     "i1_names": 505,
+     "i1_worst_abs": 1.0352829704629585e-14,
+     "members": 507,
+     "population_mean_sharpe": 0.12059371938830919,
+     "seconds": 1.8,
+     "served": 506
+    },
+    "N=189": {
+     "averaged": 505,
+     "i1_names": 505,
+     "i1_worst_abs": 2.930988785010413e-14,
+     "members": 507,
+     "population_mean_sharpe": 0.1666466241179707,
+     "seconds": 1.7,
+     "served": 506
+    },
+    "N=252": {
+     "averaged": 505,
+     "i1_names": 505,
+     "i1_worst_abs": 1.2434497875801753e-14,
+     "members": 507,
+     "population_mean_sharpe": 0.14771134656015306,
+     "seconds": 1.9,
+     "served": 506
+    },
+    "N=63": {
+     "averaged": 505,
+     "i1_names": 505,
+     "i1_worst_abs": 1.251776460264864e-14,
+     "members": 507,
+     "population_mean_sharpe": 0.0643749114750557,
+     "seconds": 2.1,
+     "served": 506
+    }
+   },
+   "S_c_cited_point": {
+    "averaged": 505,
+    "i1_names": 505,
+    "i1_worst_abs": 1.2434497875801753e-14,
+    "members": 507,
+    "params": {
+     "N": 252
+    },
+    "population_mean_sharpe": 0.14771134656015306,
+    "seconds": 1.8,
+    "served": 506
+   },
+   "bar": "1d",
+   "family": "ts_momentum",
+   "instrument": "CHD.US",
+   "shipped": {
+    "reason": "KeyError: 'N'",
+    "seconds": 1.6,
+    "state": "failed"
+   },
+   "sid": "S-BG-34718",
+   "station": [
+    {
+     "N": 126
+    },
+    {
+     "N": 189
+    },
+    {
+     "N": 252
+    },
+    {
+     "N": 63
+    }
+   ],
+   "we": "2026-12-08",
+   "ws": "2017-12-13"
+  },
+  "H": {
+   "I_c_rescaled": {
+    "averaged": 501,
+    "i1_names": null,
+    "i1_worst_abs": null,
+    "members": [
+     {
+      "N": 7
+     },
+     {
+      "N": 14
+     },
+     {
+      "N": 21
+     },
+     {
+      "N": 29
+     },
+     {
+      "N": 36
+     }
+    ],
+    "population_mean_sharpe": 0.0847240033367065,
+    "seconds": 26.8,
+    "served": 503
+   },
+   "S_a_averaged": {
+    "averaged": 501,
+    "i1_names": null,
+    "i1_worst_abs": null,
+    "members": 503,
+    "population_mean_sharpe": 0.10565880231653642,
+    "seconds": 98.3,
+    "served": 503
+   },
+   "S_b_mean_of_member_means": 0.11259505731506873,
+   "S_b_members": {
+    "N=100": {
+     "averaged": 501,
+     "i1_names": 501,
+     "i1_worst_abs": 2.3592239273284576e-14,
+     "members": 503,
+     "population_mean_sharpe": 0.08398208878081508,
+     "seconds": 14.5,
+     "served": 503
+    },
+    "N=150": {
+     "averaged": 501,
+     "i1_names": 501,
+     "i1_worst_abs": 2.042810365310288e-14,
+     "members": 503,
+     "population_mean_sharpe": 0.11862894592226822,
+     "seconds": 20.0,
+     "served": 503
+    },
+    "N=200": {
+     "averaged": 499,
+     "i1_names": 499,
+     "i1_worst_abs": 1.7319479184152442e-14,
+     "members": 503,
+     "population_mean_sharpe": 0.12281535012870215,
+     "seconds": 25.7,
+     "served": 503
+    },
+    "N=250": {
+     "averaged": 499,
+     "i1_names": 499,
+     "i1_worst_abs": 2.0872192862952943e-14,
+     "members": 503,
+     "population_mean_sharpe": 0.10064005461532619,
+     "seconds": 35.5,
+     "served": 503
+    },
+    "N=50": {
+     "averaged": 501,
+     "i1_names": 501,
+     "i1_worst_abs": 2.298161660974074e-14,
+     "members": 503,
+     "population_mean_sharpe": 0.13690884712823206,
+     "seconds": 9.4,
+     "served": 503
+    }
+   },
+   "S_c_cited_point": {
+    "averaged": 499,
+    "i1_names": 499,
+    "i1_worst_abs": 1.7319479184152442e-14,
+    "members": 503,
+    "params": {
+     "N": 200
+    },
+    "population_mean_sharpe": 0.12281535012870215,
+    "seconds": 26.8,
+    "served": 503
+   },
+   "bar": "1h",
+   "family": "ma_cross",
+   "instrument": "GLD.US",
+   "shipped": {
+    "reason": "the point-in-time price cache ends 2026-12-09, before the window's end 2026-12-09 21:00: no figure over a narrowed window, and this never fetches",
+    "seconds": 0.0,
+    "state": "deferred"
+   },
+   "sid": "S-BG-34769",
+   "station": [
+    {
+     "N": 100
+    },
+    {
+     "N": 150
+    },
+    {
+     "N": 200
+    },
+    {
+     "N": 250
+    },
+    {
+     "N": 50
+    }
+   ],
+   "we": "2026-12-09 21:00",
+   "ws": "2025-06-17 17:30"
+  }
+ },
+ "refreshes_sha256": "5b38e965eafe4083",
+ "source": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\aux\\breadth_pit"
+}
