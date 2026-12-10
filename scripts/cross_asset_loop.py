@@ -273,9 +273,20 @@ def fragility_models(calls, panel_by_ts, *, fit_through=None,
 
 
 def _monitors(models) -> None:
-    """(Re)build the two monitors from their parameter-set chains."""
+    """(Re)build the two monitors from their parameter-set chains, and the
+    regime predictor over them (F11 / CL-1370, 2026-12-10).
+
+    The predictor is `regime_forecast.RegimePredictor`: the ONE call that folds
+    the decay monitor and the forecaster, so this loop no longer composes them
+    by hand. `haircut=1.0` because this loop RECORDS the monitor's raw answer,
+    as it always has; the predictor carries both and says which acted. The
+    state is the cross-asset estimator's call, which this loop already holds,
+    so it is passed in rather than re-estimated."""
     models["monitor"] = RX.ExitMonitor(ParameterStore(models["monitor_sets"]))
     models["aligned"] = RX.ExitMonitor(ParameterStore(models["aligned_sets"]))
+    models["predictor"] = RF.RegimePredictor(
+        monitor=models["monitor"], forecaster=models["candidate"],
+        aligned_monitor=models["aligned"], haircut=1.0)
 
 
 def refit_route(models, calls, panel_by_ts, *, route_from=REFIT_ROUTE_FROM):
@@ -359,12 +370,14 @@ def fragility_fields(models, *, ts: str, state: str, margin: float, age: int,
     """The recorded fields for one call. Empty before the models exist."""
     if models is None or ts < models["effective_from"]:
         return {}
-    feats = RX.features_from(row, age=age, margin=margin, prior=prior)
-    ex = models["monitor"].assess(state=state, features=feats, computed_at=ts)
-    al = models["aligned"].assess(state=state, features=feats, computed_at=ts)
+    # F11 / CL-1370: one call to the regime predictor, which builds the
+    # covariates, asks the monitor and the aligned candidate, and names
+    # anything missing. The climatology is the BASELINE a forecast is scored
+    # against, not a component of the prediction, so it is still read here.
+    pr = models["predictor"].predict(computed_at=ts, state=state, row=row,
+                                     prior=prior, margin=margin, age=age)
+    ex, ca = pr.assessment, pr.forecast
     cl = models["climatology"].forecast(state=state, computed_at=ts)
-    ca = models["candidate"].forecast(state=state, computed_at=ts,
-                                      exit_assessment=al)
     return {
         "fragility": {"p_exit_within_5": ex.probability, "basis": ex.basis,
                       "model_version": models["monitor"].model_version},

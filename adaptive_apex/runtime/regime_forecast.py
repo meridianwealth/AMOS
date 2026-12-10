@@ -612,3 +612,271 @@ def score_probabilistic(forecasts: Mapping, actuals: Mapping, *,
             "reference_brier": rb, "reference_log_score": rl,
             "brier_skill": (1 - b / rb) if rb > 0 else None}
     return out
+
+
+# =========================================================================
+# ADDED 2026-12-10 (F11 / CL-1370, CL-04; session A1; Hussain, 2026-12-10:
+# "can we make sure by the end of it we have on module where those two
+# components are folded in as thats what makes it the regime predictor").
+# =========================================================================
+#
+# THE GAP, NAMED BEFORE THE BUILD (R3). Three components exist — the causal
+# estimator (`regime_estimator.filtered_labels`, or the cross-asset
+# `CrossAssetEstimator`), the decay monitor (`regime_exit.ExitMonitor`) and
+# the forecasters above — and a caller had to compose them by hand. Only
+# `scripts/cross_asset_loop.py` did, as a recorder, in its own
+# `fragility_fields`. No consumer could ask ONE object for the regime, its
+# fragility and what comes next, each with where it came from.
+#
+# WHAT THIS DOES THAT NO CHECK REQUIRES. It answers all three in one call and
+# DEGRADES OPENLY: a missing component is named on the answer with its
+# reason, never read as "no exit" or "no regime". It carries every
+# component's model version, so a reader of a stored answer can tell which
+# labeller, which monitor set and which forecaster produced it. It reports the
+# monitor's RAW probability beside the R-EST-16-haircut one and says which
+# acted, so the ruling's effect stays measurable.
+#
+# WHAT IT DELIBERATELY DOES NOT DO. It sizes nothing and states no fragility
+# threshold: a sizing response keyed on fragility is the 2026-08-19 sizing
+# ruling's unruled half (`ExitAssessment.is_fragile` refuses for that
+# reason), and R-CL04-1 stands at option A (constant size). Wiring this to a
+# sizing consumer waits on Hussain's ruling.
+#
+# DETERMINISM. No clock, no randomness: `computed_at` is threaded in.
+
+PREDICTOR_VERSION = "PREDICTOR-1"
+
+#: The three component slots, in the order a reader asks the questions.
+COMPONENTS = ("detector", "monitor", "forecaster")
+
+
+@dataclass(frozen=True)
+class Detection:
+    """What a detector says the regime is at the window's last bar."""
+
+    state: Optional[str]
+    margin: float = 0.0
+    #: Consecutive bars the state has held before this one, where the
+    #: detector can count it; None where it cannot (the caller then passes it).
+    age: Optional[int] = None
+    model_version: str = ""
+    note: str = ""
+
+
+class FilteredLabelDetector:
+    """The single-asset CAUSAL estimator, `regime_estimator.filtered_labels`.
+
+    A window is `[{"ts", "close"}, ...]`, oldest first. The state is the
+    filtered label of the window's last bar; the age is the run length of that
+    label inside the window. Measured limits, carried so nobody has to
+    re-find them (audit depth pass 2026-12-10, R02 item 3.8): median lag 11
+    bars, 13.8% of entries still unflagged at 60 bars, 10 switches per 100 bars
+    on a world with no regimes.
+    """
+
+    def __init__(self, **kwargs):
+        self._kwargs = kwargs
+
+    @property
+    def model_version(self) -> str:
+        from adaptive_apex.runtime import regime_estimator as RE
+        return f"{RE.MODEL_VERSION}/{RE.LABELLER_VERSION}"
+
+    def detect(self, window: Sequence[Mapping], *, computed_at: str) -> Detection:
+        from adaptive_apex.runtime import regime_estimator as RE
+        labels = RE.filtered_labels(window, **self._kwargs)
+        bars = [str(ev.get("ts", "")) for ev in window
+                if str(ev.get("ts", "")) <= computed_at]
+        labelled = [b for b in bars if b in labels]
+        if not labelled or labelled[-1] != (bars[-1] if bars else None):
+            return Detection(state=None, model_version=self.model_version,
+                             note=("the window's last bar carries no causal "
+                                   "label (too little history, or an "
+                                   "unreadable close)"))
+        state = labels[labelled[-1]][0]
+        age = 0
+        for b in reversed(labelled[:-1]):
+            if labels[b][0] != state:
+                break
+            age += 1
+        return Detection(state=state, age=age, model_version=self.model_version,
+                         note="filtered (causal) label of the last bar")
+
+
+class CrossAssetDetector:
+    """The cross-asset estimator (`cross_asset_regime.CrossAssetEstimator`).
+    The state is the argmax of its distribution; the margin is top minus
+    second, as `scripts/cross_asset_loop.py` records it. Age is not knowable
+    from one window's distribution and is left to the caller."""
+
+    def __init__(self, estimator):
+        self._est = estimator
+
+    def detect(self, window: Sequence[Mapping], *, computed_at: str) -> Detection:
+        dist, note = self._est.estimate(window, computed_at=computed_at)
+        ranked = sorted(dist.values())
+        top = max(dist, key=dist.get)
+        return Detection(state=top, margin=round(ranked[-1] - ranked[-2], 4)
+                         if len(ranked) > 1 else 0.0,
+                         model_version=self._est.model_version, note=note or "")
+
+
+@dataclass(frozen=True)
+class RegimePrediction:
+    """The regime predictor's one answer: the state, its fragility and the
+    forward distribution, each with its provenance, and what was missing."""
+
+    computed_at: str
+    state: Optional[str]
+    #: P(the regime ends within the monitor's horizon) AS IT ACTED: the
+    #: R-EST-16-haircut value where the monitor answered with a MODEL and
+    #: the haircut is applied, else the raw answer. None where absent.
+    fragility: Optional[float]
+    #: The monitor's own answer, unshrunk. None where absent.
+    fragility_raw: Optional[float]
+    #: MODEL, BASE_RATE or ABSENT.
+    fragility_basis: str
+    forecast: Optional[Forecast]
+    #: {component: model version} for every component that answered.
+    provenance: Mapping[str, str]
+    #: {component: why it did not answer}. Empty when all three answered.
+    missing: Mapping[str, str]
+    detection: Optional[Detection] = None
+    assessment: Optional[ExitAssessment] = None
+    version: str = PREDICTOR_VERSION
+
+    @property
+    def complete(self) -> bool:
+        return not self.missing
+
+
+class RegimePredictor:
+    """**THE ONE CALL.** Folds the estimator, the decay monitor and a
+    forecaster behind `predict`. Every component is optional; each absence is
+    named on the answer.
+
+    `forecaster` is any of this module's forecasters: `RegimeForecaster` (the
+    ruled FORECAST-2 composition, fed the haircut monitor), `AlignedForecaster`
+    (the candidate, fed `aligned_monitor`, an `ExitMonitor` fitted on
+    `regime_exit.aligned` labels) or `HorizonClimatology` (the baseline). The
+    choice of forecaster is the caller's; which one is RULED is R-EST-16's
+    question and is not decided here.
+
+    `haircut` is R-EST-16's 0.5, applied to the reported `fragility` toward
+    the state's own fitted base rate. `haircut=1.0` reports the raw answer as
+    the acting one; the raw answer is always carried beside it.
+    """
+
+    def __init__(self, *, detector=None, monitor=None, forecaster=None,
+                 aligned_monitor=None, haircut: float = HAIRCUT):
+        self.detector = detector
+        self.monitor = monitor
+        self.forecaster = forecaster
+        self.aligned_monitor = aligned_monitor
+        self.haircut = haircut
+
+    def _base_rate(self, state: str) -> Optional[float]:
+        # The set the monitor resolved for THIS call (`ExitMonitor.assess`
+        # resolves it first), so the base rate is the one that answered.
+        ps = getattr(self.monitor, "_resolved", None)
+        entry = (ps.parameters.get("per_state", {}).get(state)
+                 if ps is not None else None)
+        return None if entry is None else entry.get("base_rate")
+
+    def predict(self, *, computed_at: str, window: Optional[Sequence[Mapping]] = None,
+                state: Optional[str] = None, features: Optional[Mapping] = None,
+                row: Optional[Mapping] = None, prior: Optional[Mapping] = None,
+                margin: Optional[float] = None, age: Optional[int] = None
+                ) -> RegimePrediction:
+        """The state, its fragility and the forward distribution at `computed_at`.
+
+        The STATE comes from `state` where the caller already holds the
+        detector's answer (a loop that recorded it), else from the detector
+        over `window`. The monitor's covariates come from `features`, or are
+        built by `regime_exit.features_from(row, age, margin, prior)`.
+        """
+        from adaptive_apex.runtime import regime_exit as RX
+        provenance, missing = {}, {}
+        det = None
+        if state is None:
+            if self.detector is None:
+                missing["detector"] = "no detector and no state supplied"
+            elif window is None:
+                missing["detector"] = "a detector but no window to read"
+            else:
+                det = self.detector.detect(window, computed_at=computed_at)
+                state = det.state
+                if state is None:
+                    missing["detector"] = det.note or "the detector returned no state"
+                provenance["detector"] = det.model_version
+        else:
+            det = Detection(state=state, margin=margin or 0.0, age=age,
+                            model_version="supplied by caller",
+                            note="state supplied by the caller")
+            provenance["detector"] = (getattr(self.detector, "model_version", "")
+                                      or "supplied by caller")
+        if margin is None:
+            margin = det.margin if det is not None else 0.0
+        if age is None and det is not None:
+            age = det.age
+
+        if state is None:
+            for c in ("monitor", "forecaster"):
+                missing.setdefault(c, "no state to condition on")
+            return RegimePrediction(computed_at=computed_at, state=None,
+                                    fragility=None, fragility_raw=None,
+                                    fragility_basis="ABSENT", forecast=None,
+                                    provenance=provenance, missing=missing,
+                                    detection=det)
+
+        if features is None and row is not None:
+            if age is None:
+                missing["monitor"] = ("no age (run length) for the monitor's "
+                                      "covariates: the detector cannot count "
+                                      "it and the caller passed none")
+            else:
+                features = RX.features_from(row, age=age, margin=margin,
+                                            prior=prior)
+        ex = None
+        if self.monitor is None:
+            missing.setdefault("monitor", "no decay monitor supplied")
+        elif features is None:
+            missing.setdefault("monitor", "no covariates for the decay monitor")
+        else:
+            ex = self.monitor.assess(state=state, features=features,
+                                     computed_at=computed_at)
+            provenance["monitor"] = self.monitor.model_version
+            if ex.probability is None:
+                missing["monitor"] = ex.reason or "the monitor has no answer"
+        raw = None if ex is None else ex.probability
+        basis = "ABSENT" if raw is None else ex.basis
+        acting = raw
+        if raw is not None and basis == "MODEL" and self.haircut != 1.0:
+            base = self._base_rate(state)
+            base = DEFAULT_BASE_RATE if base is None else base
+            acting = max(0.0, min(1.0, base + self.haircut * (raw - base)))
+
+        fc = None
+        if self.forecaster is None:
+            missing["forecaster"] = "no forecaster supplied"
+        else:
+            if isinstance(self.forecaster, AlignedForecaster):
+                al = None
+                if self.aligned_monitor is not None and features is not None:
+                    al = self.aligned_monitor.assess(
+                        state=state, features=features, computed_at=computed_at)
+                    provenance["aligned_monitor"] = self.aligned_monitor.model_version
+                fc = self.forecaster.forecast(state=state, computed_at=computed_at,
+                                              exit_assessment=al)
+            elif isinstance(self.forecaster, RegimeForecaster):
+                fc = self.forecaster.forecast(
+                    state=state, computed_at=computed_at, exit_assessment=ex,
+                    base_rate=self._base_rate(state), haircut=self.haircut)
+            else:
+                fc = self.forecaster.forecast(state=state, computed_at=computed_at)
+            provenance["forecaster"] = getattr(self.forecaster, "model_version", "")
+        return RegimePrediction(computed_at=computed_at, state=state,
+                                fragility=acting, fragility_raw=raw,
+                                fragility_basis=basis, forecast=fc,
+                                provenance=provenance, missing=missing,
+                                detection=det, assessment=ex)
