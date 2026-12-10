@@ -3701,6 +3701,31 @@ FAULT_CLASS: Dict[str, str] = {
     # two readers of one call log disagree on what a call is: the loop's
     # scorer skips back-labels, the CL-04 gate does not
     "CL-1371": "K05",
+    # T2 live order edge sizes a MKT order from the venue quote with no collar
+    # against the decision price
+    "CL-1372": "K00:venue",
+    # verify source rule: any research/ path segment is a 'note' and
+    # WRONG/STALE become LEAD; 5 live checker defects passed V1
+    "CL-1373": "K01",
+    # T1 cache outage reads fresh: HC.freshness grades at fetch day, Q32.A1
+    # reads the same cache, refresher FAILED rows unread
+    "CL-1374": "K05",
+    # T2 sizes from last/close only and refuses an IBKR two-sided book with no
+    # last trade (audit depth challenge R09)
+    "CL-1375": "K05",
+    # sizing stage reads an undeclared venue minimum as 0.0 when a lot is
+    # declared (audit depth challenge R09)
+    "CL-1376": "K01",
+    # trading_constraint.STAGE_PATHS omits scripts/loop_bars.py and the
+    # standing cost runners, so they vote estate
+    "CL-1377": "K00:design",
+    # watcher heartbeat written non-atomically; nightly step 7 json.load
+    # unguarded in main(), so a truncated file stops the nightly
+    "CL-1378": "K05",
+    # framework_deployment SIZES legs with no live route (CHFSGD GBP 1,852) or
+    # below one venue unit (1308.HK lot 1000, ASML whole share); 21.4% of the
+    # IBKR book
+    "CL-1379": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

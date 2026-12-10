@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1268", "1290"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1268", "1290", "1374"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -469,7 +469,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101", "1141", "1175", "1213", "1214", "1247", "1265", "1273", "1328", "1339", "1352", "1353"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101", "1141", "1175", "1213", "1214", "1247", "1265", "1273", "1328", "1339", "1352", "1353", "1378"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
@@ -1797,7 +1797,7 @@ CLUSTERS = (
     Cluster(
         key="F149-AGENT-ROLE-REGISTRY",
         mechanism="roles exist only as briefs; one vendor-neutral role registry (authority, route, tools, HALT classes, required records, model tier, qualifying replay) with generated adapters for Claude, Codex and a local model",
-        rows=("616", "618", "619", "630", "690", "763", "1062", "1077", "1153", "1212", "1215", "1274", "1327", "1341"),
+        rows=("616", "618", "619", "630", "690", "763", "1062", "1077", "1153", "1212", "1215", "1274", "1327", "1341", "1373"),
         founded_on=("616",),
         files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py"),
         tier=2,
@@ -1941,7 +1941,7 @@ CLUSTERS = (
     Cluster(
         key="F168-TRADING-FIRST",
         mechanism="build capacity is allocated toward the trading pipeline on a measured basis, routine decisions are delegated by class, and one weekly headline reports edge and paper trades",
-        rows=("683", "684", "685", "817", "892", "1158"),
+        rows=("683", "684", "685", "817", "892", "1158", "1377"),
         founded_on=("683",),
         files=("adaptive_apex/governance/dispatcher.py", "tools/fold_clusters.py"),
         tier=2,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344", "1372", "1375"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,
@@ -2751,7 +2751,7 @@ CLUSTERS = (
     Cluster(
         key="F286-NONFINITE-GATE-INPUTS",
         mechanism="gates whose refusals are written as `<`/`>` comparisons admit NaN, because every comparison with NaN is False; no finite-domain check at the gate's inputs or parameters",
-        rows=("1229", "1230", "1231", "1278", "1282", "1283", "1291", "1292", "1357"),
+        rows=("1229", "1230", "1231", "1278", "1282", "1283", "1291", "1292", "1357", "1376"),
         founded_on=("1229",),
         files=("adaptive_apex/runtime/economics.py", "adaptive_apex/runtime/data_integrity.py"),
         tier=3,
@@ -3026,6 +3026,15 @@ CLUSTERS = (
         files=("adaptive_apex/runtime/config_resolution.py", "config/system.yaml", "tests/test_cost_registry_pipeline_integration.py"),
         tier=2,
         note="drafted 2026-12-10 by A12 as audit role R05 (depth pass); placeholder owner amos-assistant DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation loop's cost input; the loop reads the registry, and this is the config scalar's guard and its pinned tests; F132-LOOP-SCHEDULER: F132 is loop scheduling; shares config/system.yaml by file only; F25-GOV-CITED-RULINGS: F25 is two decision-path numbers attributed to rulings with no text; this is a conflict guard left off after its premise changed; F288-CONFIG-KEYS-UNCONSUMED: F288 is config keys that nothing consumes; this row is a consumed guard (cost_scalar_vs_registry) registered INACTIVE on a premise false since 2026-10-26: a stale premise on a live comparison, not an unconsumed key.",
+    ),
+    Cluster(
+        key="F317-FRAMEWORK-UNIT-FEASIBILITY",
+        mechanism="the capital framework solves and records deployed GBP sizes without asking whether the leg has a live route or whether the size is a venue quantity at the venue's increment, so an unholdable leg reads SIZED and takes book share",
+        rows=("1379",),
+        founded_on=("1379",),
+        files=("adaptive_apex/testing/framework_deployment.py", "adaptive_apex/testing/capital_framework.py"),
+        tier=3,
+        note="order-path half already logged (CL-1118, CL-1260, F268). Increments from audit/venue_reads/ibkr_contract_details_2026-12-10.json. DECLINED PROPOSALS at intake — F246-RULED-BEHAVIOUR-UNPLANTED: ruled behaviours without plants; this is a missing feasibility check against the venue size increment, not an unplanted ruling; F47-HELD-BOOK-SERIES-KEY: keys a cache file on the registry name so a leg has no risk series; here the leg IS measured and sized, at a quantity the venue cannot trade; F57-ISUS-RESEARCH-PROXY: which series stands for ISUS (research proxy vs trade route); nothing about converting a deployed GBP amount into a venue quantity; F68-FORWARD-COST-BASIS: the forward stage's cost basis (which cost figure judges a leg); this is whether the framework sizes a leg that has no route or is below one venue unit, before any cost is read.",
     ),
 )
 
