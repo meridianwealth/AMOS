@@ -1,0 +1,263 @@
+[
+ {
+  "sym": "068270.KO",
+  "iv": "1h",
+  "date": "2020-12-29",
+  "ratio": 1.02,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0198,
+  "served_shift": -0.0226
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "1h",
+  "date": "2021-12-29",
+  "ratio": 1.02,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0198,
+  "served_shift": -0.0234
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "1h",
+  "date": "2022-12-28",
+  "ratio": 1.04,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0392,
+  "served_shift": -0.0414
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "1h",
+  "date": "2024-12-27",
+  "ratio": 1.05,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0488,
+  "served_shift": -0.0527
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "1h",
+  "date": "2025-06-09",
+  "ratio": 1.04,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0392,
+  "served_shift": -0.0392
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "1h",
+  "date": "2026-06-04",
+  "ratio": 1.05,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0488,
+  "served_shift": -0.0488
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "15m",
+  "date": "2020-12-29",
+  "ratio": 1.02,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0198,
+  "served_shift": -0.0226
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "15m",
+  "date": "2021-12-29",
+  "ratio": 1.02,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0198,
+  "served_shift": -0.0234
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "15m",
+  "date": "2022-12-28",
+  "ratio": 1.04,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0392,
+  "served_shift": -0.0414
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "15m",
+  "date": "2024-12-27",
+  "ratio": 1.05,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0488,
+  "served_shift": -0.0527
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "15m",
+  "date": "2025-06-09",
+  "ratio": 1.04,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0392,
+  "served_shift": -0.0392
+ },
+ {
+  "sym": "068270.KO",
+  "iv": "15m",
+  "date": "2026-06-04",
+  "ratio": 1.05,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0488,
+  "served_shift": -0.0488
+ },
+ {
+  "sym": "1093.HK",
+  "iv": "1h",
+  "date": "2020-10-15",
+  "ratio": 1.6,
+  "verdict": "NOT_THE_RATIO",
+  "log_ratio": -0.47,
+  "served_shift": null
+ },
+ {
+  "sym": "1093.HK",
+  "iv": "15m",
+  "date": "2020-10-15",
+  "ratio": 1.6,
+  "verdict": "DISAGREES",
+  "log_ratio": -0.47,
+  "served_shift": null
+ },
+ {
+  "sym": "2359.HK",
+  "iv": "1h",
+  "date": "2021-05-28",
+  "ratio": 1.2,
+  "verdict": "NOT_THE_RATIO",
+  "log_ratio": -0.1823,
+  "served_shift": -0.1813
+ },
+ {
+  "sym": "AI.PA",
+  "iv": "1h",
+  "date": "2022-06-06",
+  "ratio": 1.1,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0953,
+  "served_shift": -0.0953
+ },
+ {
+  "sym": "AI.PA",
+  "iv": "1h",
+  "date": "2024-06-10",
+  "ratio": 1.1,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0953,
+  "served_shift": -0.0953
+ },
+ {
+  "sym": "AI.PA",
+  "iv": "1h",
+  "date": "2026-06-08",
+  "ratio": 1.1,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0953,
+  "served_shift": -0.0953
+ },
+ {
+  "sym": "AI.PA",
+  "iv": "15m",
+  "date": "2022-06-06",
+  "ratio": 1.1,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0953,
+  "served_shift": -0.0953
+ },
+ {
+  "sym": "AI.PA",
+  "iv": "15m",
+  "date": "2024-06-10",
+  "ratio": 1.1,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0953,
+  "served_shift": -0.0953
+ },
+ {
+  "sym": "AI.PA",
+  "iv": "15m",
+  "date": "2026-06-08",
+  "ratio": 1.1,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0953,
+  "served_shift": -0.0953
+ },
+ {
+  "sym": "CNQ.TO",
+  "iv": "1h",
+  "date": "2022-08-22",
+  "ratio": 1.021,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0208,
+  "served_shift": -0.0209
+ },
+ {
+  "sym": "CNQ.TO",
+  "iv": "15m",
+  "date": "2022-08-22",
+  "ratio": 1.021,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": -0.0208,
+  "served_shift": -0.0207
+ },
+ {
+  "sym": "CSU.TO",
+  "iv": "1h",
+  "date": "2020-12-14",
+  "ratio": 0.06666666666666667,
+  "verdict": "DISAGREES",
+  "log_ratio": 2.7081,
+  "served_shift": -0.0007
+ },
+ {
+  "sym": "CSU.TO",
+  "iv": "15m",
+  "date": "2020-12-14",
+  "ratio": 0.06666666666666667,
+  "verdict": "DISAGREES",
+  "log_ratio": 2.7081,
+  "served_shift": -0.0007
+ },
+ {
+  "sym": "TRI.TO",
+  "iv": "1h",
+  "date": "2023-06-23",
+  "ratio": 0.9630000000000001,
+  "verdict": "ALREADY_ADJUSTED",
+  "log_ratio": 0.0377,
+  "served_shift": -0.0378
+ },
+ {
+  "sym": "TRI.TO",
+  "iv": "15m",
+  "date": "2023-06-23",
+  "ratio": 0.9630000000000001,
+  "verdict": "ALREADY_ADJUSTED",
+  "log_ratio": 0.0377,
+  "served_shift": -0.0386
+ },
+ {
+  "sym": "ULVR.LSE",
+  "iv": "1h",
+  "date": "2025-12-09",
+  "ratio": 0.8888888888888888,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": 0.1178,
+  "served_shift": 0.0688
+ },
+ {
+  "sym": "ULVR.LSE",
+  "iv": "15m",
+  "date": "2025-12-09",
+  "ratio": 0.8888888888888888,
+  "verdict": "UNDISCRIMINATED",
+  "log_ratio": 0.1178,
+  "served_shift": 0.0664
+ }
+]

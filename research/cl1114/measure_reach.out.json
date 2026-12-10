@@ -1,0 +1,3812 @@
+{
+ "files": {
+  "000270.KO": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "000660.KO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "005930.KO": {
+   "records": 8,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "009150.KO": {
+   "records": 7,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "009540.KO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "012330.KO": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "028260.KO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "068270.KO": {
+   "records": 16,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "1093.HK": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "1177.HK": {
+   "records": 7,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "1308.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "1357.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "1530.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "1801.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "2015.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "2057.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "207940.KO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "2359.HK": {
+   "records": 3,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "2367.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "2423.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "267260.KO": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "3606.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "373220.KO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "3750.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "3993.HK": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "6181.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "6618.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "9633.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "9863.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "9866.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "9961.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "9992.HK": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ABBN.SW": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "AEM.TO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "AI.PA": {
+   "records": 14,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ALC.SW": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ANTO.LSE": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ASM.AS": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ASML.AS": {
+   "records": 5,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ATRL.TO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "AZN.LSE": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "BHP.AU": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "BSL.AU": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CAR.AU": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CCO.TO": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CFR.SW": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CLS.TO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CNQ.TO": {
+   "records": 5,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CNR.TO": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CP.TO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CSU.TO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "CVE.TO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "DOL.TO": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "DPLM.LSE": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "DSFIR.AS": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "DSG.TO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "FSV.TO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "GALD.SW": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "GMAB.CO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "GMG.AU": {
+   "records": 3,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "HSBA.LSE": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "close",
+   "default": "adjusted_close"
+  },
+  "IFX.XETRA": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "IMO.TO": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ISDE.LSE": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "close",
+   "default": "adjusted_close"
+  },
+  "ISDW.LSE": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ISUS.LSE": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "K.TO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "LISN.SW": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "LISP.SW": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "LOGN.SW": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "NESN.SW": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "NOVN.SW": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "NOVO-B.CO": {
+   "records": 3,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ORG.AU": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "PAAS.TO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "PME.AU": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "RIO.AU": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "RO.SW": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ROP.SW": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "SAP.XETRA": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "SCHP.SW": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "SGLN.LSE": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "close",
+   "default": "adjusted_close"
+  },
+  "SIG.AU": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "STN.TO": {
+   "records": 3,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "SU.PA": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "SU.TO": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "TFII.TO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "TIH.TO": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "TOU.TO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "TRI.TO": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "ULVR.LSE": {
+   "records": 4,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "WCN.TO": {
+   "records": 2,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "WPM.TO": {
+   "records": 1,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "WSP.TO": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "WTC.AU": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  },
+  "XRO.AU": {
+   "records": 0,
+   "daily": true,
+   "daily_field": "adjusted_close",
+   "default": "adjusted_close"
+  }
+ },
+ "tally": {
+  "15m:ALREADY_ADJUSTED:noise:w=True": 1,
+  "15m:APPLIED:witness:w=True": 5,
+  "15m:DISAGREES:noise:w=True": 2,
+  "15m:OUTSIDE_SPAN:noise:w=True": 138,
+  "15m:UNDISCRIMINATED:noise:w=True": 11,
+  "1d-close:APPLIED": 1,
+  "1d-close:OUTSIDE_SPAN": 3,
+  "1h:ALREADY_ADJUSTED:noise:w=True": 1,
+  "1h:APPLIED:witness:w=True": 4,
+  "1h:DISAGREES:noise:w=True": 1,
+  "1h:NOT_THE_RATIO:noise:w=True": 1,
+  "1h:NOT_THE_RATIO:witness:w=True": 1,
+  "1h:OUTSIDE_SPAN:noise:w=True": 142,
+  "1h:UNDISCRIMINATED:noise:w=True": 11,
+  "daily_field=adjusted_close": 93,
+  "daily_field=close": 3
+ },
+ "records": [
+  {
+   "sym": "000270.KO",
+   "iv": "1h",
+   "date": "1996-01-03",
+   "ratio": 1.015,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000270.KO",
+   "iv": "1h",
+   "date": "1999-03-05",
+   "ratio": 0.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000270.KO",
+   "iv": "1h",
+   "date": "1999-10-15",
+   "ratio": 1.033467202141901,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000270.KO",
+   "iv": "1h",
+   "date": "2001-04-12",
+   "ratio": 0.9588744588744589,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000270.KO",
+   "iv": "15m",
+   "date": "1996-01-03",
+   "ratio": 1.015,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000270.KO",
+   "iv": "15m",
+   "date": "1999-03-05",
+   "ratio": 0.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000270.KO",
+   "iv": "15m",
+   "date": "1999-10-15",
+   "ratio": 1.033467202141901,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000270.KO",
+   "iv": "15m",
+   "date": "2001-04-12",
+   "ratio": 0.9588744588744589,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000660.KO",
+   "iv": "1h",
+   "date": "2003-04-14",
+   "ratio": 0.047619047619047616,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "000660.KO",
+   "iv": "15m",
+   "date": "2003-04-14",
+   "ratio": 0.047619047619047616,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "1996-01-03",
+   "ratio": 1.03,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "1996-03-12",
+   "ratio": 1.31,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "1997-05-22",
+   "ratio": 1.0043891733723482,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "1998-04-25",
+   "ratio": 1.0343122102009275,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "1998-08-14",
+   "ratio": 1.0257171117705242,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "1999-01-04",
+   "ratio": 1.0193610842207164,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "1999-05-13",
+   "ratio": 1.0188323917137476,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "1h",
+   "date": "2018-05-04",
+   "ratio": 50.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "1996-01-03",
+   "ratio": 1.03,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "1996-03-12",
+   "ratio": 1.31,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "1997-05-22",
+   "ratio": 1.0043891733723482,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "1998-04-25",
+   "ratio": 1.0343122102009275,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "1998-08-14",
+   "ratio": 1.0257171117705242,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "1999-01-04",
+   "ratio": 1.0193610842207164,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "1999-05-13",
+   "ratio": 1.0188323917137476,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "005930.KO",
+   "iv": "15m",
+   "date": "2018-05-04",
+   "ratio": 50.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "1h",
+   "date": "1996-01-03",
+   "ratio": 1.02,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "1h",
+   "date": "1996-02-28",
+   "ratio": 1.0440917107583774,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "1h",
+   "date": "1996-03-27",
+   "ratio": 1.0979342004590666,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "1h",
+   "date": "1998-05-15",
+   "ratio": 1.240915208613728,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "1h",
+   "date": "1998-08-19",
+   "ratio": 1.059527559055118,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "1h",
+   "date": "1999-02-04",
+   "ratio": 1.0484536082474227,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "1h",
+   "date": "1999-05-14",
+   "ratio": 1.0403996524761077,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "15m",
+   "date": "1996-01-03",
+   "ratio": 1.02,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "15m",
+   "date": "1996-02-28",
+   "ratio": 1.0440917107583774,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "15m",
+   "date": "1996-03-27",
+   "ratio": 1.0979342004590666,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "15m",
+   "date": "1998-05-15",
+   "ratio": 1.240915208613728,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "15m",
+   "date": "1998-08-19",
+   "ratio": 1.059527559055118,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "15m",
+   "date": "1999-02-04",
+   "ratio": 1.0484536082474227,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009150.KO",
+   "iv": "15m",
+   "date": "1999-05-14",
+   "ratio": 1.0403996524761077,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009540.KO",
+   "iv": "1h",
+   "date": "2017-05-10",
+   "ratio": 0.745598,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "009540.KO",
+   "iv": "15m",
+   "date": "2017-05-10",
+   "ratio": 0.745598,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "1h",
+   "date": "1997-03-29",
+   "ratio": 1.0631720430107527,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "1h",
+   "date": "1999-02-09",
+   "ratio": 1.1720588235294118,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "1h",
+   "date": "1999-03-23",
+   "ratio": 1.1139268894370935,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "1h",
+   "date": "1999-10-28",
+   "ratio": 1.1790209790209791,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "15m",
+   "date": "1997-03-29",
+   "ratio": 1.0631720430107527,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "15m",
+   "date": "1999-02-09",
+   "ratio": 1.1720588235294118,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "15m",
+   "date": "1999-03-23",
+   "ratio": 1.1139268894370935,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "012330.KO",
+   "iv": "15m",
+   "date": "1999-10-28",
+   "ratio": 1.1790209790209791,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "028260.KO",
+   "iv": "1h",
+   "date": "2020-05-13",
+   "ratio": 0.9850000000000001,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "028260.KO",
+   "iv": "15m",
+   "date": "2020-05-13",
+   "ratio": 0.9850000000000001,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2012-05-24",
+   "ratio": 1.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2012-12-27",
+   "ratio": 1.15,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2013-03-04",
+   "ratio": 0.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2013-12-27",
+   "ratio": 1.03,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2014-12-29",
+   "ratio": 1.05,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2015-12-29",
+   "ratio": 1.03,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2016-12-28",
+   "ratio": 1.05,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2017-12-27",
+   "ratio": 1.02,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2018-12-27",
+   "ratio": 1.02,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2019-12-27",
+   "ratio": 1.05,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2020-12-29",
+   "ratio": 1.02,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2021-12-29",
+   "ratio": 1.02,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2022-12-28",
+   "ratio": 1.04,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2024-12-27",
+   "ratio": 1.05,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2025-06-09",
+   "ratio": 1.04,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "1h",
+   "date": "2026-06-04",
+   "ratio": 1.05,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2012-05-24",
+   "ratio": 1.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2012-12-27",
+   "ratio": 1.15,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2013-03-04",
+   "ratio": 0.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2013-12-27",
+   "ratio": 1.03,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2014-12-29",
+   "ratio": 1.05,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2015-12-29",
+   "ratio": 1.03,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2016-12-28",
+   "ratio": 1.05,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2017-12-27",
+   "ratio": 1.02,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2018-12-27",
+   "ratio": 1.02,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2019-12-27",
+   "ratio": 1.05,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2020-12-29",
+   "ratio": 1.02,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2021-12-29",
+   "ratio": 1.02,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2022-12-28",
+   "ratio": 1.04,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2024-12-27",
+   "ratio": 1.05,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2025-06-09",
+   "ratio": 1.04,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "068270.KO",
+   "iv": "15m",
+   "date": "2026-06-04",
+   "ratio": 1.05,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1093.HK",
+   "iv": "1h",
+   "date": "2020-06-18",
+   "ratio": 1.2,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1093.HK",
+   "iv": "1h",
+   "date": "2020-10-15",
+   "ratio": 1.6,
+   "verdict": "NOT_THE_RATIO",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1093.HK",
+   "iv": "15m",
+   "date": "2020-06-18",
+   "ratio": 1.2,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1093.HK",
+   "iv": "15m",
+   "date": "2020-10-15",
+   "ratio": 1.6,
+   "verdict": "DISAGREES",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "1h",
+   "date": "2004-04-28",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "1h",
+   "date": "2005-05-06",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "1h",
+   "date": "2009-06-03",
+   "ratio": 1.3333333333333333,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "1h",
+   "date": "2009-12-04",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "1h",
+   "date": "2015-11-13",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "1h",
+   "date": "2018-06-04",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "1h",
+   "date": "2020-07-20",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "15m",
+   "date": "2004-04-28",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "15m",
+   "date": "2005-05-06",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "15m",
+   "date": "2009-06-03",
+   "ratio": 1.3333333333333333,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "15m",
+   "date": "2009-12-04",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "15m",
+   "date": "2015-11-13",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "15m",
+   "date": "2018-06-04",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "1177.HK",
+   "iv": "15m",
+   "date": "2020-07-20",
+   "ratio": 1.5000015652538685,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "207940.KO",
+   "iv": "1h",
+   "date": "2025-10-30",
+   "ratio": 0.650391,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "207940.KO",
+   "iv": "15m",
+   "date": "2025-10-30",
+   "ratio": 0.650391,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "2359.HK",
+   "iv": "1h",
+   "date": "2019-06-17",
+   "ratio": 1.4,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "2359.HK",
+   "iv": "1h",
+   "date": "2020-05-26",
+   "ratio": 1.4,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "2359.HK",
+   "iv": "1h",
+   "date": "2021-05-28",
+   "ratio": 1.2,
+   "verdict": "NOT_THE_RATIO",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "2359.HK",
+   "iv": "15m",
+   "date": "2019-06-17",
+   "ratio": 1.4,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "2359.HK",
+   "iv": "15m",
+   "date": "2020-05-26",
+   "ratio": 1.4,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "2359.HK",
+   "iv": "15m",
+   "date": "2021-05-28",
+   "ratio": 1.2,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "267260.KO",
+   "iv": "1h",
+   "date": "2017-11-17",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "267260.KO",
+   "iv": "1h",
+   "date": "2018-11-23",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "267260.KO",
+   "iv": "15m",
+   "date": "2017-11-17",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "267260.KO",
+   "iv": "15m",
+   "date": "2018-11-23",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "3993.HK",
+   "iv": "1h",
+   "date": "2015-11-03",
+   "ratio": 3.0000031260061837,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "3993.HK",
+   "iv": "15m",
+   "date": "2015-11-03",
+   "ratio": 3.0000031260061837,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ABBN.SW",
+   "iv": "1h",
+   "date": "2001-05-07",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ABBN.SW",
+   "iv": "15m",
+   "date": "2001-05-07",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2000-06-15",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2002-06-17",
+   "ratio": 1.125,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2004-06-14",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2006-06-12",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2007-06-13",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2008-06-09",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2010-05-28",
+   "ratio": 1.06828,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2012-05-31",
+   "ratio": 1.10254,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2014-06-02",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2017-10-02",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2019-10-07",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2022-06-06",
+   "ratio": 1.1,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2024-06-10",
+   "ratio": 1.1,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "1h",
+   "date": "2026-06-08",
+   "ratio": 1.1,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2000-06-15",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2002-06-17",
+   "ratio": 1.125,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2004-06-14",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2006-06-12",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2007-06-13",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2008-06-09",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2010-05-28",
+   "ratio": 1.06828,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2012-05-31",
+   "ratio": 1.10254,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2014-06-02",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2017-10-02",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2019-10-07",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2022-06-06",
+   "ratio": 1.1,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2024-06-10",
+   "ratio": 1.1,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "AI.PA",
+   "iv": "15m",
+   "date": "2026-06-08",
+   "ratio": 1.1,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ANTO.LSE",
+   "iv": "1h",
+   "date": "1994-06-13",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ANTO.LSE",
+   "iv": "1h",
+   "date": "2006-06-19",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ANTO.LSE",
+   "iv": "15m",
+   "date": "1994-06-13",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ANTO.LSE",
+   "iv": "15m",
+   "date": "2006-06-19",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "1h",
+   "date": "1997-05-12",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "1h",
+   "date": "1998-05-08",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "1h",
+   "date": "2000-04-17",
+   "ratio": 3.0000031260061837,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "1h",
+   "date": "2007-10-01",
+   "ratio": 0.8888888888888888,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "1h",
+   "date": "2012-11-26",
+   "ratio": 0.77,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "15m",
+   "date": "1997-05-12",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "15m",
+   "date": "1998-05-08",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "15m",
+   "date": "2000-04-17",
+   "ratio": 3.0000031260061837,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "15m",
+   "date": "2007-10-01",
+   "ratio": 0.8888888888888888,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ASML.AS",
+   "iv": "15m",
+   "date": "2012-11-26",
+   "ratio": 0.77,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ATRL.TO",
+   "iv": "1h",
+   "date": "2006-03-08",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ATRL.TO",
+   "iv": "15m",
+   "date": "2006-03-08",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "1h",
+   "date": "1989-04-21",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "1h",
+   "date": "1995-05-11",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "1h",
+   "date": "2001-06-29",
+   "ratio": 2.0651,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "1h",
+   "date": "2002-07-02",
+   "ratio": 1.0697,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "15m",
+   "date": "1989-04-21",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "15m",
+   "date": "1995-05-11",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "15m",
+   "date": "2001-06-29",
+   "ratio": 2.0651,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BHP.AU",
+   "iv": "15m",
+   "date": "2002-07-02",
+   "ratio": 1.0697,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BSL.AU",
+   "iv": "1h",
+   "date": "2009-05-07",
+   "ratio": 1.25,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BSL.AU",
+   "iv": "1h",
+   "date": "2012-12-06",
+   "ratio": 0.16666666666666666,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BSL.AU",
+   "iv": "15m",
+   "date": "2009-05-07",
+   "ratio": 1.25,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "BSL.AU",
+   "iv": "15m",
+   "date": "2012-12-06",
+   "ratio": 0.16666666666666666,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CCO.TO",
+   "iv": "1h",
+   "date": "2004-12-29",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CCO.TO",
+   "iv": "1h",
+   "date": "2006-02-15",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CCO.TO",
+   "iv": "15m",
+   "date": "2004-12-29",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CCO.TO",
+   "iv": "15m",
+   "date": "2006-02-15",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CFR.SW",
+   "iv": "1h",
+   "date": "2001-11-12",
+   "ratio": 100.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CFR.SW",
+   "iv": "15m",
+   "date": "2001-11-12",
+   "ratio": 100.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CLS.TO",
+   "iv": "1h",
+   "date": "1999-12-15",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CLS.TO",
+   "iv": "15m",
+   "date": "1999-12-15",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "1h",
+   "date": "2004-05-19",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "1h",
+   "date": "2005-05-18",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "1h",
+   "date": "2010-05-19",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "1h",
+   "date": "2022-08-22",
+   "ratio": 1.021,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "1h",
+   "date": "2024-06-11",
+   "ratio": 2.0,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "15m",
+   "date": "2004-05-19",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "15m",
+   "date": "2005-05-18",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "15m",
+   "date": "2010-05-19",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "15m",
+   "date": "2022-08-22",
+   "ratio": 1.021,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNQ.TO",
+   "iv": "15m",
+   "date": "2024-06-11",
+   "ratio": 2.0,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "1h",
+   "date": "1999-09-21",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "1h",
+   "date": "2004-02-19",
+   "ratio": 1.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "1h",
+   "date": "2006-02-20",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "1h",
+   "date": "2013-12-02",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "15m",
+   "date": "1999-09-21",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "15m",
+   "date": "2004-02-19",
+   "ratio": 1.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "15m",
+   "date": "2006-02-20",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CNR.TO",
+   "iv": "15m",
+   "date": "2013-12-02",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CP.TO",
+   "iv": "1h",
+   "date": "2021-05-14",
+   "ratio": 5.0,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CP.TO",
+   "iv": "15m",
+   "date": "2021-05-14",
+   "ratio": 5.0,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CSU.TO",
+   "iv": "1h",
+   "date": "2020-12-14",
+   "ratio": 0.06666666666666667,
+   "verdict": "DISAGREES",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "CSU.TO",
+   "iv": "15m",
+   "date": "2020-12-14",
+   "ratio": 0.06666666666666667,
+   "verdict": "DISAGREES",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DOL.TO",
+   "iv": "1h",
+   "date": "2014-11-18",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DOL.TO",
+   "iv": "1h",
+   "date": "2018-06-20",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DOL.TO",
+   "iv": "15m",
+   "date": "2014-11-18",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DOL.TO",
+   "iv": "15m",
+   "date": "2018-06-20",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DPLM.LSE",
+   "iv": "1h",
+   "date": "2000-04-18",
+   "ratio": 0.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DPLM.LSE",
+   "iv": "1h",
+   "date": "2008-01-21",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DPLM.LSE",
+   "iv": "15m",
+   "date": "2000-04-18",
+   "ratio": 0.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "DPLM.LSE",
+   "iv": "15m",
+   "date": "2008-01-21",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "FSV.TO",
+   "iv": "1h",
+   "date": "2015-06-02",
+   "ratio": 1.7090000000000003,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "FSV.TO",
+   "iv": "15m",
+   "date": "2015-06-02",
+   "ratio": 1.7090000000000003,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "GMG.AU",
+   "iv": "1h",
+   "date": "2008-10-23",
+   "ratio": 1.0868761552680222,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "GMG.AU",
+   "iv": "1h",
+   "date": "2009-08-06",
+   "ratio": 1.101123595505618,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "GMG.AU",
+   "iv": "1h",
+   "date": "2012-04-04",
+   "ratio": 0.2,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "GMG.AU",
+   "iv": "15m",
+   "date": "2008-10-23",
+   "ratio": 1.0868761552680222,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "GMG.AU",
+   "iv": "15m",
+   "date": "2009-08-06",
+   "ratio": 1.101123595505618,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "GMG.AU",
+   "iv": "15m",
+   "date": "2012-04-04",
+   "ratio": 0.2,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1h",
+   "date": "1989-04-14",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "close"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1h",
+   "date": "1990-04-12",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "close"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1h",
+   "date": "1991-04-02",
+   "ratio": 0.25,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "close"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1h",
+   "date": "1999-07-05",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "close"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1d-close",
+   "date": "1989-04-14",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1d-close",
+   "date": "1990-04-12",
+   "ratio": 1.1,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1d-close",
+   "date": "1991-04-02",
+   "ratio": 0.25,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise"
+  },
+  {
+   "sym": "HSBA.LSE",
+   "iv": "1d-close",
+   "date": "1999-07-05",
+   "ratio": 3.0,
+   "verdict": "APPLIED",
+   "by": "noise"
+  },
+  {
+   "sym": "IFX.XETRA",
+   "iv": "1h",
+   "date": "2009-07-20",
+   "ratio": 1.1216216216216217,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "IFX.XETRA",
+   "iv": "15m",
+   "date": "2009-07-20",
+   "ratio": 1.1216216216216217,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "IMO.TO",
+   "iv": "1h",
+   "date": "1998-05-12",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "IMO.TO",
+   "iv": "1h",
+   "date": "2006-05-17",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "IMO.TO",
+   "iv": "15m",
+   "date": "1998-05-12",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "IMO.TO",
+   "iv": "15m",
+   "date": "2006-05-17",
+   "ratio": 3.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "K.TO",
+   "iv": "1h",
+   "date": "2003-02-03",
+   "ratio": 0.3333333333333333,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "K.TO",
+   "iv": "15m",
+   "date": "2003-02-03",
+   "ratio": 0.3333333333333333,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LISN.SW",
+   "iv": "1h",
+   "date": "2000-05-08",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LISN.SW",
+   "iv": "15m",
+   "date": "2000-05-08",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LISP.SW",
+   "iv": "1h",
+   "date": "2000-05-08",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LISP.SW",
+   "iv": "15m",
+   "date": "2000-05-08",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "1h",
+   "date": "2000-07-05",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "1h",
+   "date": "2001-08-02",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "1h",
+   "date": "2005-06-30",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "1h",
+   "date": "2006-07-14",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "15m",
+   "date": "2000-07-05",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "15m",
+   "date": "2001-08-02",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "15m",
+   "date": "2005-06-30",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "LOGN.SW",
+   "iv": "15m",
+   "date": "2006-07-14",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NESN.SW",
+   "iv": "1h",
+   "date": "2001-06-11",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NESN.SW",
+   "iv": "1h",
+   "date": "2008-06-30",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NESN.SW",
+   "iv": "15m",
+   "date": "2001-06-11",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NESN.SW",
+   "iv": "15m",
+   "date": "2008-06-30",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVN.SW",
+   "iv": "1h",
+   "date": "2001-05-07",
+   "ratio": 40.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVN.SW",
+   "iv": "15m",
+   "date": "2001-05-07",
+   "ratio": 40.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVO-B.CO",
+   "iv": "1h",
+   "date": "2007-12-03",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVO-B.CO",
+   "iv": "1h",
+   "date": "2014-01-02",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVO-B.CO",
+   "iv": "1h",
+   "date": "2023-09-13",
+   "ratio": 2.0,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVO-B.CO",
+   "iv": "15m",
+   "date": "2007-12-03",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVO-B.CO",
+   "iv": "15m",
+   "date": "2014-01-02",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "NOVO-B.CO",
+   "iv": "15m",
+   "date": "2023-09-13",
+   "ratio": 2.0,
+   "verdict": "APPLIED",
+   "by": "witness",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ORG.AU",
+   "iv": "1h",
+   "date": "2000-02-20",
+   "ratio": 1.6667,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ORG.AU",
+   "iv": "1h",
+   "date": "2005-02-23",
+   "ratio": 1.0299,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ORG.AU",
+   "iv": "15m",
+   "date": "2000-02-20",
+   "ratio": 1.6667,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ORG.AU",
+   "iv": "15m",
+   "date": "2005-02-23",
+   "ratio": 1.0299,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "RIO.AU",
+   "iv": "1h",
+   "date": "1995-12-28",
+   "ratio": 1.075,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "RIO.AU",
+   "iv": "15m",
+   "date": "1995-12-28",
+   "ratio": 1.075,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "RO.SW",
+   "iv": "1h",
+   "date": "2001-05-04",
+   "ratio": 100.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "RO.SW",
+   "iv": "15m",
+   "date": "2001-05-04",
+   "ratio": 100.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ROP.SW",
+   "iv": "1h",
+   "date": "2001-05-04",
+   "ratio": 100.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ROP.SW",
+   "iv": "15m",
+   "date": "2001-05-04",
+   "ratio": 100.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "1h",
+   "date": "1994-08-09",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "1h",
+   "date": "1995-08-01",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "1h",
+   "date": "2000-06-26",
+   "ratio": 3.0000031260061837,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "1h",
+   "date": "2006-12-21",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "15m",
+   "date": "1994-08-09",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "15m",
+   "date": "1995-08-01",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "15m",
+   "date": "2000-06-26",
+   "ratio": 3.0000031260061837,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SAP.XETRA",
+   "iv": "15m",
+   "date": "2006-12-21",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SCHP.SW",
+   "iv": "1h",
+   "date": "2002-06-14",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SCHP.SW",
+   "iv": "1h",
+   "date": "2006-03-27",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SCHP.SW",
+   "iv": "15m",
+   "date": "2002-06-14",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SCHP.SW",
+   "iv": "15m",
+   "date": "2006-03-27",
+   "ratio": 10.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SIG.AU",
+   "iv": "1h",
+   "date": "2005-04-27",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SIG.AU",
+   "iv": "15m",
+   "date": "2005-04-27",
+   "ratio": 5.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "STN.TO",
+   "iv": "1h",
+   "date": "2002-05-15",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "STN.TO",
+   "iv": "1h",
+   "date": "2006-05-17",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "STN.TO",
+   "iv": "1h",
+   "date": "2014-11-17",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "STN.TO",
+   "iv": "15m",
+   "date": "2002-05-15",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "STN.TO",
+   "iv": "15m",
+   "date": "2006-05-17",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "STN.TO",
+   "iv": "15m",
+   "date": "2014-11-17",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.PA",
+   "iv": "1h",
+   "date": "2011-09-02",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.PA",
+   "iv": "15m",
+   "date": "2011-09-02",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "1h",
+   "date": "1997-05-06",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "1h",
+   "date": "2000-05-08",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "1h",
+   "date": "2002-05-13",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "1h",
+   "date": "2008-05-12",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "15m",
+   "date": "1997-05-06",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "15m",
+   "date": "2000-05-08",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "15m",
+   "date": "2002-05-13",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "SU.TO",
+   "iv": "15m",
+   "date": "2008-05-12",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TIH.TO",
+   "iv": "1h",
+   "date": "1998-04-29",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TIH.TO",
+   "iv": "1h",
+   "date": "2004-04-01",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TIH.TO",
+   "iv": "15m",
+   "date": "1998-04-29",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TIH.TO",
+   "iv": "15m",
+   "date": "2004-04-01",
+   "ratio": 2.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TRI.TO",
+   "iv": "1h",
+   "date": "2018-11-27",
+   "ratio": 0.9079000000000002,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TRI.TO",
+   "iv": "1h",
+   "date": "2023-06-23",
+   "ratio": 0.9630000000000001,
+   "verdict": "ALREADY_ADJUSTED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TRI.TO",
+   "iv": "15m",
+   "date": "2018-11-27",
+   "ratio": 0.9079000000000002,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "TRI.TO",
+   "iv": "15m",
+   "date": "2023-06-23",
+   "ratio": 0.9630000000000001,
+   "verdict": "ALREADY_ADJUSTED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "1h",
+   "date": "1997-10-13",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "1h",
+   "date": "1999-05-10",
+   "ratio": 0.8928571428571429,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "1h",
+   "date": "2006-05-22",
+   "ratio": 0.44999999999999996,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "1h",
+   "date": "2025-12-09",
+   "ratio": 0.8888888888888888,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "15m",
+   "date": "1997-10-13",
+   "ratio": 4.0,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "15m",
+   "date": "1999-05-10",
+   "ratio": 0.8928571428571429,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "15m",
+   "date": "2006-05-22",
+   "ratio": 0.44999999999999996,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "ULVR.LSE",
+   "iv": "15m",
+   "date": "2025-12-09",
+   "ratio": 0.8888888888888888,
+   "verdict": "UNDISCRIMINATED",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "WCN.TO",
+   "iv": "1h",
+   "date": "2016-06-01",
+   "ratio": 0.48150000000000004,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "WCN.TO",
+   "iv": "1h",
+   "date": "2017-06-19",
+   "ratio": 1.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "WCN.TO",
+   "iv": "15m",
+   "date": "2016-06-01",
+   "ratio": 0.48150000000000004,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "WCN.TO",
+   "iv": "15m",
+   "date": "2017-06-19",
+   "ratio": 1.5,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "WPM.TO",
+   "iv": "1h",
+   "date": "2004-12-21",
+   "ratio": 0.2,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  },
+  {
+   "sym": "WPM.TO",
+   "iv": "15m",
+   "date": "2004-12-21",
+   "ratio": 0.2,
+   "verdict": "OUTSIDE_SPAN",
+   "by": "noise",
+   "witness": true,
+   "daily_field": "adjusted_close"
+  }
+ ]
+}

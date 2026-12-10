@@ -1,0 +1,156 @@
+[
+ {
+  "sym": "068270.KO",
+  "date": "2020-12-29",
+  "D": "2020-12-29",
+  "e": -0.0198,
+  "step": -0.0358,
+  "sd": 0.00805,
+  "e_over_sd": 2.5,
+  "max_other": 0.0155,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "068270.KO",
+  "date": "2021-12-29",
+  "D": "2021-12-29",
+  "e": -0.0198,
+  "step": -0.0234,
+  "sd": 0.0,
+  "e_over_sd": 602284657467.8,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "068270.KO",
+  "date": "2022-12-28",
+  "D": "2022-12-28",
+  "e": -0.0392,
+  "step": -0.0414,
+  "sd": 0.0,
+  "e_over_sd": 1129272637746.8,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "068270.KO",
+  "date": "2024-12-27",
+  "D": "2024-12-27",
+  "e": -0.0488,
+  "step": -0.0527,
+  "sd": 0.0,
+  "e_over_sd": 1138956967348.6,
+  "max_other": 0.0011,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "068270.KO",
+  "date": "2025-06-09",
+  "D": "2025-06-09",
+  "e": -0.0392,
+  "step": -0.0392,
+  "sd": 0.0,
+  "e_over_sd": 1382314874921.4,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "068270.KO",
+  "date": "2026-06-04",
+  "D": "2026-06-04",
+  "e": -0.0488,
+  "step": -0.0488,
+  "sd": 0.0,
+  "e_over_sd": null,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "AI.PA",
+  "date": "2022-06-06",
+  "D": "2022-06-06",
+  "e": -0.0953,
+  "step": -0.0953,
+  "sd": 0.0,
+  "e_over_sd": 259551.3,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "AI.PA",
+  "date": "2024-06-10",
+  "D": "2024-06-10",
+  "e": -0.0953,
+  "step": -0.0953,
+  "sd": 0.0,
+  "e_over_sd": 314484.1,
+  "max_other": 0.0012,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "AI.PA",
+  "date": "2026-06-08",
+  "D": "2026-06-08",
+  "e": -0.0953,
+  "step": -0.0953,
+  "sd": 0.0,
+  "e_over_sd": 1253693.8,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "CNQ.TO",
+  "date": "2022-08-22",
+  "D": "2022-08-22",
+  "e": -0.0208,
+  "step": -0.0209,
+  "sd": 0.0,
+  "e_over_sd": 14049.6,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "TRI.TO",
+  "date": "2023-06-23",
+  "D": "2023-06-23",
+  "e": 0.0377,
+  "step": -0.0378,
+  "sd": 0.0,
+  "e_over_sd": 121923.9,
+  "max_other": 0.0,
+  "head": [
+   "ALREADY_ADJUSTED",
+   "noise"
+  ]
+ }
+]

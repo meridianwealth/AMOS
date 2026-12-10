@@ -1,0 +1,114 @@
+[
+ {
+  "sym": "AIQUY.US",
+  "date": "2022-06-10",
+  "D": "2022-06-10",
+  "e": -0.0953,
+  "step": -0.0953,
+  "sd": 0.0,
+  "e_over_sd": 37883.3,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "AIQUY.US",
+  "date": "2026-06-09",
+  "D": "2026-06-09",
+  "e": -0.0953,
+  "step": -0.0956,
+  "sd": 0.00152,
+  "e_over_sd": 62.8,
+  "max_other": 0.0052,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "BDX.US",
+  "date": "2022-04-01",
+  "D": "2022-04-01",
+  "e": -0.0247,
+  "step": -0.0247,
+  "sd": 0.0,
+  "e_over_sd": 25074.9,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "HON.US",
+  "date": "2025-10-30",
+  "D": "2025-10-30",
+  "e": -0.0592,
+  "step": -0.0592,
+  "sd": 0.0,
+  "e_over_sd": 125218.7,
+  "max_other": 0.0009,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "HON.US",
+  "date": "2026-06-29",
+  "D": "2026-06-29",
+  "e": 0.0476,
+  "step": 0.0476,
+  "sd": 0.0,
+  "e_over_sd": 209765.9,
+  "max_other": 0.0,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "IBM.US",
+  "date": "2021-11-04",
+  "D": "2021-11-04",
+  "e": -0.045,
+  "step": -0.0452,
+  "sd": 0.00021,
+  "e_over_sd": 218.5,
+  "max_other": 0.0133,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "MRK.US",
+  "date": "2021-06-03",
+  "D": "2021-06-03",
+  "e": -0.0469,
+  "step": -0.047,
+  "sd": 0.0002,
+  "e_over_sd": 236.7,
+  "max_other": 0.0003,
+  "head": [
+   "UNDISCRIMINATED",
+   "noise"
+  ]
+ },
+ {
+  "sym": "RBGLY.US",
+  "date": "2026-02-02",
+  "D": "2026-03-09",
+  "e": 0.0419,
+  "step": 0.0215,
+  "sd": 0.00415,
+  "e_over_sd": 10.1,
+  "max_other": 0.0125,
+  "head": [
+   "ALREADY_ADJUSTED",
+   "noise"
+  ]
+ }
+]
