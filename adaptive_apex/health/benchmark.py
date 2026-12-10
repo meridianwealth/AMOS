@@ -3735,6 +3735,12 @@ FAULT_CLASS: Dict[str, str] = {
     # adopted CAPABILITY-checker HC receipts reach no inlet: no finding, no
     # work order, no fix-loop row (CL-1298 step 1)
     "CL-1382": "K04",
+    # capital_framework pair correlation on daily closes across
+    # non-overlapping venue closes, no asynchrony correction (Epps)
+    "CL-1383": "K05",
+    # mc_cl1039 gate reaches step_paper without hermetic_aux or a PRICE_ONLY
+    # declaration
+    "CL-1384": "K15",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

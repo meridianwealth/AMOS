@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1268", "1290", "1374"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1268", "1290", "1374", "1383"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -892,7 +892,7 @@ CLUSTERS = (
     Cluster(
         key="F47-HELD-BOOK-SERIES-KEY",
         mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
-        rows=("147", "186", "279", "1293", "1361"),
+        rows=("147", "186", "279", "1293"),
         founded_on=("147",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
@@ -982,7 +982,7 @@ CLUSTERS = (
     Cluster(
         key="F57-ISUS-RESEARCH-PROXY",
         mechanism="t0_parity.SERIES_SPEC substitutes SPY.US (USD, S&P 500) for ISUS (GBX, MSCI USA Islamic) with no stated basis or measured fit, and every tester stage scores the holding on the substitute",
-        rows=("164", "187", "188", "813", "1250", "1343"),
+        rows=("164", "187", "188", "813", "1250", "1343", "1361"),
         founded_on=("164",),
         files=("adaptive_apex/testing/t0_parity.py",),
         tier=2,
@@ -1378,7 +1378,7 @@ CLUSTERS = (
     Cluster(
         key="F101-SIZER-OMITS-DEPLOYED-FLAT",
         mechanism="the evidence sizer reads the paper path's returns, which carry the paper charge only, while T2 restates every fill with the deployed size's fixed fee; the two readers of one fill disagree on its cost",
-        rows=("346", "1039", "1183"),
+        rows=("346", "1039", "1183", "1384"),
         founded_on=("346",),
         files=("adaptive_apex/testing/evidence_sizing.py", "scripts/t2_live_run.py"),
         tier=3,
