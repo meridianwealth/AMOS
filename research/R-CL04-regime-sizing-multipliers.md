@@ -677,3 +677,68 @@ the signal shifted L bars later):
 **Provenance.** Every figure: derived from data, the script and stores named above, except σ-rule,
 q80, the 0.5 cut and the 60-bar placebo floor (section 6, chosen a priori) and FIT_END 2019-12-31
 (chosen a priori in the script before its first run, so that 2020 and 2022 are scored).
+
+## 16. Step 2 — research at each break, full text, graded (session A1, 2026-12-10)
+
+Read after section 15 was committed. Full text was extracted locally (pypdf 6.16.1) from the PDFs the
+research leg fetched, because its fetch tool could not read them; sections 7 and 8's sources (L1-L13)
+stand as graded there and are not re-read here. **A** peer-reviewed and replicated · **B**
+practitioner, self-published, seller named · **C** marketing or anecdote · **E** worth pre-registering.
+
+| Grade | Source | Read | Bears on break |
+|---|---|---|---|
+| A | Cederburg, O'Doherty, Wang & Yan (2020), "On the performance of volatility-managed portfolios", JFE 138(1):95-117, doi 10.1016/j.jfineco.2020.04.015 — ARGUES AGAINST timed sizing | full text (23 pp.) | 1, 4, 7 |
+| A | Moreira & Muir (2017), "Volatility-Managed Portfolios", JF 72(4):1611-1644 | full text (34 pp.) | 4, 7 |
+| A | DeMiguel, Martín-Utrera & Uppal (2024), "A Multifactor Perspective on Volatility-Managed Portfolios", JF | full text (34 pp.) | 4, 7 |
+| E | Shu, Yu & Mulvey (2024), "Dynamic Asset Allocation with Asset-Specific Regime Forecasts", arXiv:2406.09578v2 (preprint, one team) | full text (33 pp.) | 1, 3, 5 |
+| E | Shu, Yu & Mulvey (2024), "Downside Risk Reduction Using Regime-Switching Signals: A Statistical Jump Model Approach", arXiv:2402.05272v3 | full text, HTML, by the research leg | 1, 3, 5 |
+| E | Bianco & Bernardi, "Flexible variational approximations for stochastic volatility-managed portfolios", arXiv:2212.07288v2 | full text, HTML, by the research leg | 7 (cost) |
+| E | Walsh & Joshi, "Machine learning for sports betting: should model selection be based on accuracy or calibration?", arXiv:2303.06021v4 — an analogy, not markets | full text, HTML, by the research leg | 5 |
+| A | Kritzman, Page & Turkington (2012), FAJ 68(3) | abstract-only, NOT USED | — |
+| A | Nystrup, Madsen & Lindström (2018), Quant. Finance 18(1) | not fetched (403), NOT USED | — |
+| A | Guidolin & Timmermann (2005 WP; JEDC 2007) | full text, no passage bears on sizing by exit probability, NOT USED | — |
+
+**At breaks 1 to 3 (cross-asset timing loses to its matched constant, improves with lag, reads the
+flicker as fragility).** Shu, Yu & Mulvey on why a persistence penalty is needed and what it costs:
+"Conversely, a high λ value results in a smoother state sequence that is less sensitive to noise but
+experiences greater latency." and "Choosing a non-zero λ enhances the SNR of the identified labels,
+albeit at the cost of increased latency." Their companion paper (via the research leg): "the
+HMM-inferred regimes display numerous short-lived regimes that are unintuitive and difficult to trade".
+Grade E: one team, benchmark buy-and-hold, never an exposure-matched constant. It matches what section
+15 measured — a flickering label sized on is noise — and E2 (section 13.7) already tested its remedy on
+this book and failed. It does not rescue world X.
+
+**At break 4 (single-asset tiers pass every clause on 2020-2026).** For: Moreira & Muir, "Managed
+portfolios that take less risk when volatility is high produce large alphas, increase Sharpe ratios,
+and produce large utility gains for mean-variance investors." and "We show that the typical investor
+can benefit from volatility timing even if subject to realistic transaction costs and tight leverage
+constraints." **Against, and the one that decides:** Cederburg et al., "based on a substantially
+broader sample of 103 equity trading strategies, we find no statistical or economic evidence that
+volatility-managed portfolios systematically earn higher Sharpe ratios than their unmanaged
+counterparts do." and "This poor out-of-sample performance for volatility-managed portfolios stems
+primarily from structural instability in the underlying spanning regressions." DeMiguel et al.
+summarise the dispute: "(2020) show that the performance gains from volatility management are not
+achievable out-of-sample because of estimation error, and Barroso and Detzel (2021) show that
+transaction costs erode any such gains." and then claim a conditional version "outperforms its
+unconditional counterpart even out-of-sample and net of costs". **Reconciled reading:** the A sources
+agree vol-keyed de-risking can cut drawdown; they disagree on whether it beats the unmanaged portfolio
+out of sample, and the disagreement is estimation and structural instability. World S's tiers carry one
+estimated ratio per state, fitted once before the window, which is the low-estimation form Cederburg's
+finding is least about; but one window, one book and a seen holdout are exactly the conditions under
+which his instability shows up. **So break 4 is E: worth pre-registering, not adopting.**
+
+**At break 5 (fragility fails placebo and lateness; its level is not calibrated).** Shu, Yu & Mulvey
+(via the leg): "the discrete nature of the 0/1 weighting scheme we employ here shows no significant
+difference in strategy performance" — sizing on the probability rather than the label bought nothing
+there (E). Walsh & Joshi (E, an analogy): "This reiterates the danger of using a Kelly-based betting
+system, especially when the model is not well-calibrated." Our monitor's level is over-confident at the
+loud end (R-EST-16's own table: says 90-100 %, 52.7 % happen), and forward it reads p ≥ 0.55 on every
+RISK_OFF bar. **No source found tests sizing on a regime-EXIT probability at all** (the leg's search
+and this read): fragility-keyed sizing has no external evidence for or against; ours is the only test.
+
+**At break 7 (S tiers ≈ a vol-state switch; the cost question).** Bianco & Bernardi (E, via the leg):
+"SSV delivers positive Sharpe ratio improvements across 10 of 24 strategies" at a 50 bps cost
+assumption, and better forecasts "does not guarantee superior profitability". Turnover, not the
+forecast, is where vol-keyed sizing usually dies; section 13.7 found our equity side costs (5.51 bps)
+are not what fails E4, so the step-4 run must report turnover and the matched control beside inverse
+vol, at registry costs.
