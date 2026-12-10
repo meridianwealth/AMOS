@@ -184,3 +184,31 @@ measurement agree on CL-1144: a pairwise-available mean under age-driven missing
 DISAGREE in part: Fisher's bound is exact only under normality and Bishara & Hittner put its coverage as low as
 68% under fat tails, while the store reading surfaces 6 pairs, 4 of them sector neighbours. The simulation
 decides whether the rule's false rate is honest at our window lengths.
+
+## 13. Simulation results, run 1, against the pre-registration at bfbbbc3c
+
+Gate `scripts/mc_cl1143_same_exposure.py` at bfbbbc3c, seeds 1143, 20261210 and fresh 2026121021, D 4,000 per
+cell. Output: `artifacts/gate/mc_cl1143_same_exposure_run1_bfbbbc3c.json` (copy at
+`research/R-CL1143-CL1144-gate/run_bfbbbc3c.json`).
+
+**Verdict by the pre-registered rule: NOT ADOPTED.** Not void: P-COPY surfaced 0.9975 / 0.99925 / 0.99775;
+T-SECTOR 0.0498 / 0.0500 / 0.0540 (the fresh seed's twin is 0.054, above 0.05). Identical failing worlds on all
+three seeds:
+
+| World (seed 1143) | Pearson-bound rule | point r >= 0.70 |
+|---|---|---|
+| N, n 26/29/60, rho 0.7 | 0.026 / 0.032 / 0.024 | 0.53 / 0.52 / 0.51 |
+| T3, n 26/29/60, rho 0.7 | **0.114 / 0.118 / 0.148** | 0.50 / 0.49 / 0.48 |
+| T3, n 26/29, rho 0.95 | **0.934 / 0.948** | 0.99 / 0.99 |
+| SHOCK, n 26/29/60, rho 0.6 | **0.476 / 0.436 / 0.192** | 0.99 / 0.98 / 0.90 |
+| SHOCK, n 26/29/60, rho 0.7 | **0.869 / 0.860 / 0.754** | 1.00 / 1.00 / 1.00 |
+
+**What it means.** Under normal returns the rule is honest (2-3% at the boundary, as Fisher predicts). Bishara &
+Hittner's distortion is real at our n under t3 (11-15% at the boundary). And Forbes & Rigobon's point decides it:
+two days of one common move make Pearson read two 0.6 strategies as one exposure half the time. The paper book's
+Nov-Dec window carries exactly such moves, which is why 4 of the 6 live pairs are sector neighbours. **The
+Pearson rule is dropped** (method: drop the fix if it cannot be made honest). The point-estimate contrast is
+far worse (98-100% in SHOCK), so re-keying on a point r would have been worse than the label check.
+
+Counted trials: this is trial 1 of the surfacing rule. The successor (section 14) is trial 2, pre-registered
+before it runs, on the SAME worlds and the SAME decision criteria; nothing about the check is changed.
