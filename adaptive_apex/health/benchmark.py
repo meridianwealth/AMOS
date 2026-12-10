@@ -3780,6 +3780,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the s46 effective-instrument verdict stands on a partial pair set
     # (CL-1144's compliance half)
     "CL-1399": "K00:design",
+    # a built mechanism's owed stage re-score and re-measurement never
+    # recorded, so its register item cannot close
+    "CL-1400": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

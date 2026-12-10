@@ -3063,6 +3063,15 @@ CLUSTERS = (
         tier=3,
         note="Found 2026-12-10 by session A4 in F101 / CL-1183 step 1 (book-level paper path); one leg, S-BG-7900, in the whole T1 store. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is the judge validation set; this is the T1 engine writing equity on a new scale; F134-QUEUED-CARRY-UNGRADED: its mechanism is the queued carry grading; this is an unmarked equity rescale; F14-VENDOR-FETCH-AND-TIME: its mechanism is vendor fetch and time; the cached price shows no x1000 move, so the vendor series is not the cause on the evidence.",
     ),
+    Cluster(
+        key="F262-STAGE-RESCORE-UNRECORDED",
+        mechanism="R3's stage gate: every scenario bearing on a mechanism built during a stage is re-scored and recorded before the stage is declared finished; for L01 (pilot trade unit) and L04 (bar completeness) no re-score was recorded, and L01's named re-measurement predates its wiring",
+        rows=("1400",),
+        founded_on=("1400",),
+        files=("adaptive_apex/scenarios/gate_scorer.py", "scripts/measure_pilot_trade_unit.py"),
+        tier=3,
+        note="logged 2026-12-10 by A1 from F198's NOT_CLOSED close (check R, CL-961 orphan CR-PILOT-TRADE-UNIT), drafted 2026-11-29 (F199 note Part 8) under the key F262 that F263 and F266 skipped for it; placeholder owner amos-assistant, who hands it DECLINED PROPOSALS at intake — F06-TRIAL-REGISTRY-BLANK-SLOTS: its mechanism is blank trial-registry slots; this is an owed scenario re-score, sharing pilot_test.py only by the proposal's path; F153-BROKER-BAR-CUTOVER: its mechanism is the broker bar cut-over; this is the bar-completeness item's owed re-score; F198-PILOT-TRADE-UNIT-WIRING: its wiring rows are built and folded; the owed re-score spans two items (L01 and L04) and is a stage-gate act, not the wiring, and joining it would hold F198's close on work outside its mechanism; F43-TRUSTED-PREFIX-UNENFORCED: its mechanism is the trusted-prefix exclusion reaching the loop, which is built; this row is an owed scenario re-score across two items.",
+    ),
 )
 
 
@@ -3364,6 +3373,8 @@ CARRIES: dict = {
     "824": ("HC-GOV-INTERVAL",),          # I52: governance_interval receipt grades X24 as unratified (A5, 2026-11-17)
     "992": ("M14-E24",),                  # Z02: carried again after CL-798 FIXED, live fills never reach the execution record (A12, 2026-11-29, CL-961)
     "1017": ("M14-E24",),                 # Z02: carried after CL-992 FIXED, waits on live fills for E2-4's re-score; PROVISIONAL with Hussain (A12, 2026-12-01, CL-961)
+    "1400": ("CR-PILOT-TRADE-UNIT",       # L01: the pilot re-score and the measure_pilot_trade_unit re-run, owed after CL-37/38 FIXED (A1, 2026-12-10, CL-961)
+             "CR-BARCLOSE-OWNER"),        # L04: the bar-completeness re-score; its venue clause met by CL-62's ruling, ledger note fe8a297e
 }
 
 
