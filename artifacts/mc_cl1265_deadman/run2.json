@@ -1,0 +1,120 @@
+{
+ "cadence_sha256": "8d6bab271878f933",
+ "cycles": 23702,
+ "gate": "mc_cl1265_deadman_run2",
+ "per_seed": {
+  "1265": {
+   "P-MACHINE": {
+    "latency_min": 35.0,
+    "red": true
+   },
+   "P-NOTIFIER-60": {
+    "latency_min": null,
+    "paged": false,
+    "red": false,
+    "start": "2026-11-11T23:06:01Z"
+   },
+   "P-NOTIFIER-90": {
+    "latency_min": 60.0,
+    "paged": true,
+    "red": true,
+    "start": "2026-09-21T15:11:01Z"
+   },
+   "P-TORN": {
+    "latency_min": 30.0,
+    "red": true
+   },
+   "P-WATCHER": {
+    "latency_min": 30.0,
+    "red": true
+   },
+   "T-HEALTHY": {
+    "green": true
+   },
+   "T-SHORT": {
+    "green": true
+   }
+  },
+  "20261210": {
+   "P-MACHINE": {
+    "latency_min": 35.0,
+    "red": true
+   },
+   "P-NOTIFIER-60": {
+    "latency_min": 60.0,
+    "paged": true,
+    "red": true,
+    "start": "2026-11-25T15:51:01Z"
+   },
+   "P-NOTIFIER-90": {
+    "latency_min": 60.0,
+    "paged": true,
+    "red": true,
+    "start": "2026-12-02T09:31:02Z"
+   },
+   "P-TORN": {
+    "latency_min": 30.0,
+    "red": true
+   },
+   "P-WATCHER": {
+    "latency_min": 30.0,
+    "red": true
+   },
+   "T-HEALTHY": {
+    "green": true
+   },
+   "T-SHORT": {
+    "green": true
+   }
+  },
+  "73907": {
+   "P-MACHINE": {
+    "latency_min": 35.0,
+    "red": true
+   },
+   "P-NOTIFIER-60": {
+    "latency_min": 60.0,
+    "paged": true,
+    "red": true,
+    "start": "2026-11-16T15:11:01Z"
+   },
+   "P-NOTIFIER-90": {
+    "latency_min": 60.0,
+    "paged": true,
+    "red": true,
+    "start": "2026-12-07T23:06:01Z"
+   },
+   "P-TORN": {
+    "latency_min": 30.0,
+    "red": true
+   },
+   "P-WATCHER": {
+    "latency_min": 30.0,
+    "red": true
+   },
+   "T-HEALTHY": {
+    "green": true
+   },
+   "T-SHORT": {
+    "green": true
+   }
+  }
+ },
+ "prereg": "91d105c5",
+ "seeds": [
+  1265,
+  20261210,
+  73907
+ ],
+ "verdict": "DO NOT ADOPT",
+ "whole_record_pages": {
+  "15": [
+   "2026-11-04T14:36:02Z",
+   "2026-11-05T13:41:01Z"
+  ],
+  "30": [
+   "2026-11-05T13:56:01Z"
+  ],
+  "60": []
+ }
+}

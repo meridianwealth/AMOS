@@ -7,7 +7,7 @@ the recommendation; any live act (a new bot, an e-mail account, a credential) st
 CL-1352 (the same watcher check is silenced by an absent heartbeat file) is an engineering row in the same
 cluster, and the same section of `adaptive_apex/health/watcher.py`; it is built beside this, not decided here.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -346,3 +346,66 @@ latency in minutes, and the whole-record page counts at grace 15, 30, 60 (must e
 As 4.6. And: a notifier-only death shorter than about 65 minutes at grace 30 pages nobody off the host. That
 is a stated limit of R-b, which Hussain can shorten by choosing a shorter grace on the receiver (at grace 15:
 about 50 minutes, and 2 pages in 83 days instead of 1, run 1's whole-record counts).
+
+## 7. Step 4 results, run 2, against the pre-registration at 91d105c5 (gate committed alone at 8e25bbde)
+
+Run 2026-12-10 ~22:55Z by `py -3.14 scripts/mc_cl1265_deadman_run2.py --seed 73907 --out
+artifacts/mc_cl1265_deadman/run2.json` (fresh seed 73907, distinct from 1265, 20261210 and 48611). Cadence
+sha256 8d6bab271878f933 (the live store had grown by one cycle since run 1), 23,702 cycles.
+
+| Arm (latency in minutes) | seed 1265 | seed 20261210 | seed 73907 |
+|---|---|---|---|
+| P-MACHINE (<= 40) | RED (35) | RED (35) | RED (35) |
+| P-NOTIFIER-90 (<= 70) | RED (60) | RED (60) | RED (60) |
+| P-WATCHER (<= 40) | RED (30) | RED (30) | RED (30) |
+| P-TORN (<= 40) | RED (30) | RED (30) | RED (30) |
+| P-NOTIFIER-60 (must not page) | SILENT | PAGED | PAGED |
+| T-HEALTHY | GREEN | GREEN | GREEN |
+| T-SHORT | GREEN | GREEN | GREEN |
+
+Whole record: grace 15, 2 pages; grace 30, 1; grace 60, 0, equal to run 1's.
+
+**VERDICT by the rule fixed at 91d105c5: DO NOT ADOPT.** By that rule there is no third run on this
+mechanism, and CL-1265 stays open on this reading.
+
+### 7.1 Why, and what it does to R-CL1265-1
+
+- **The mechanism did what it is for, every time; the twin I set was on the boundary.** With pings only at
+  5-minute cycles, the last fresh ping after a notifier stops is at 25 minutes (the 30-minute cycle reads 30
+  minutes plus the notifier's last stamp, stale), and the receiver pages 35 minutes after that: 60 minutes,
+  not the 65 section 6 stated. A 60-minute notifier death ends exactly at the page time, and cycle jitter of
+  under a second decides it. Both runs failed on my statement of the notifier-death latency, not on a
+  missed outage: P-MACHINE, P-WATCHER, P-TORN and P-NOTIFIER-90 paged on all six seeds of the two runs, and
+  no twin paged on a healthy week or a blip.
+- **So there is no ADOPTED recommendation to build on.** Nothing is built for R-b. What Hussain is given is
+  the measured picture, each part of it from the record, none of it a recommendation this note may call
+  adopted:
+  - a route on the host (a second bot, e-mail, an OS notification, or the existing bot from the watcher)
+    sent nothing in the one outage on record, nor in a replayed watcher outage (run 1, R-a: 0 and 0);
+  - an off-machine dead-man, pinged by the watcher while the notifier is fresh, paged on every machine,
+    watcher, torn-heartbeat and long notifier plant in both runs (latency 30 to 35 minutes; 60 for a
+    notifier death), and never on a healthy week, at 1 page in 83 days at grace 30 (2 at grace 15);
+  - its live act is his either way: a receiver account, its grace, the URL in `.env`.
+- **Step that was skipped (drill step 23):** step 13's "check it misses no scenario" was run on the
+  mechanism, but the latency the plants were held to was derived by hand twice instead of being read off
+  the replay first. A third pre-registration would have to be written after looking at the latency, which is
+  exactly the reuse of results this rule forbids.
+
+### 7.2 Graded sources, summary (the full table is section 2)
+
+| Grade | Source | Bears on |
+|---|---|---|
+| A | Chromik et al. 2022, alarm-fatigue systematic review | against duplicate or frequent pages |
+| B | Prometheus alerting practices, metamonitoring | for an external check surviving total internal failure |
+| B | kube-prometheus Watchdog runbook | for an external receiver of the pipeline's dead-man |
+| B | SRE Workbook, Monitoring | loose coupling of the monitoring's parts |
+
+**Simulation leg:** scripts/mc_cl1265_deadman.py (run 1, record artifacts/mc_cl1265_deadman/run1.json) and
+scripts/mc_cl1265_deadman_run2.py (run 2, record artifacts/mc_cl1265_deadman/run2.json); both NOT ADOPTED.
+
+**Agreement:** the three legs agree that a same-host route cannot report the outage on record: the
+measurement (a whole-machine unclean reboot), the replay (R-a sent 0 in both outages) and the sources (S1,
+S2, S4: the alarm on a failed pipeline must sit outside it). They disagree on whether to add an off-host
+route: the sources and the replay support it, the alarm-fatigue source (S6, grade A) argues against
+frequent pages, and our record says the page would have been rare (1 in 83 days at grace 30). The gate did
+not adopt it, for the reason in 7.1, so the disagreement goes to Hussain unresolved, with the figures.
