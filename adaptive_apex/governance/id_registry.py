@@ -3507,6 +3507,10 @@ CL_DISPOSITION: dict = {
     # F176 / CL-1270 (session A3, 2026-12-10, ledger addendum 1673; vault 68babcbb): WITHDRAWN by the R10 judge
     # (group 4): code_of attributes 261/261 rows to b88fad4. No build is owed
     "1270": FOLDED_STRUCK,
+    # F314 / CL-1367 (session A3, 2026-12-10, ledger addendum 1680; vault 3518fc0): the universe writer derives
+    # listing status from the cached venue listings and records departures (departures.write_snapshot, wired in
+    # run_prospecting). Build d69aa54f
+    "1367": FOLDED_DONE,
 }
 
 
