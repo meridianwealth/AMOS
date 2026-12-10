@@ -121512,3 +121512,60 @@ FILES. `adaptive_apex/prospecting/presence_seeding.py` (`classify`, `_literal_pr
 
 LEFTOVERS:
 - The RED receipt reaches the nightly report, not an alert to Hussain's phone — `LIMIT — adaptive_apex/alerts/rules.py has no rule for an H32 RED; a rule is its own row`
+
+## Addendum 1664 — F121 / CL-1204 BUILT PROVISIONAL: the credential rule for standing rule S11 (REPORT until Hussain's word), the PowerShell assignment blind spot closed for every shell-law rule (CL-1386), and a real credential leak found through pytest tracebacks (CL-1387) (session A5, worktree wt-A5, 2026-12-10)
+
+**The gap (R3).** CL-1204: no law, hook or permission rule stopped a session reading a credential. Measured on
+92,032 de-duplicated Bash, PowerShell, Read and Grep calls in the estate's 1,666 transcripts (2026-11-06 to
+2026-12-10): 7 direct credential reads, all deliberate engineering or audit work, none recorded; the session
+shells carry `ALPHAVANTAGE_API_KEY`, `ALPHA_VANTAGE_API_KEY` and `CLAUDE_CODE_MESSAGING_TOKEN` in their own
+environment, so a bare `env` is a credential read too.
+
+**Built (5846626d).** `adaptive_apex/governance/credential_law.py`: `judge_call`, rule `credential_read`, forms
+store_read, git_store, store_load, var_reveal, env_dump, py_store (Python the call runs), tool_read; a match keeps
+the form and the NAME only, never the segment. `CREDENTIAL_ENFORCE_FROM = None`, so it records and refuses
+nothing. `adaptive_apex/governance/shell_law.py`: `RULES["credential_read"]` naming `secret_env` as the route
+that prints no value; `mode_for` keeps a credential-only call at REPORT; `assignment_free` in `judge` and
+`write_forms`. `tools/hooks/pre_tool_use.py`: `READ_TOOLS` judged by the credential rule once the matcher names
+them. What it does that the check does not require: it records every credential read with its clause, covers
+the environment dump the row did not name, points a refused read at `secret_env`, and closes the assignment
+blind spot for the eight older rules.
+
+**What it is not.** A command-text rule is no boundary against a deliberate injection (S1 *"isn't a security
+boundary around the program"*). The boundary, OS isolation, stays PARKED by Hussain's ruling under addendum 1179
+(2026-11-12), and is not re-asked.
+
+**Evidence.** Four-step note `research/R-CL1204-credential-reads-four-steps.md`, READY on `tools/ask_readiness.py`:
+step 1 87971bde, step 2 4119d9b5, step 3 26d73579, pre-registration 25ef8208, gate f2dc1730, results f196e602,
+re-fetch and verify records 44123060. Gate `scripts/mc_cl1204_credential_reads.py` GREEN on seeds 1204,
+20261210 and fresh 73917 (120,000 plants, 0 missed; 96,000 twins, 0 matched); RED on f2dc1730 (60 of 60 missed).
+The transcript leg FAILS as registered on both counts, named and not cured: 6 of 7 true reads (a script run
+through a shell variable), 1 of 4 labelled-false matched (a mislabelled true read). Tests:
+`tests/test_cl1204_credential_law.py` 76 collected, 76 passed; the 20 test files importing shell_law,
+pre_tool_use, credential_law, sanction_ladder or agent_law: 771 collected, 771 passed (after only; the before
+run was not taken, and the gate's RED on f2dc1730 stands for the plants).
+
+**Logged through the door.** CL-1386 (K02): a PowerShell `$x = <command>` assignment hid every shell-law rule;
+fixed in 5846626d. CL-1387 (K00:design): pytest's long traceback prints a `subprocess` call's `env=` dict, and
+the Alpha Vantage key's value is in 2 transcript lines (wt-A1 2026-12-04T14:47Z, wt-A3 2026-12-10T13:59Z); OPEN,
+not built. Vault rows 5329af55. The door lines (FAULT_CLASS, CLUSTERS) are NOT committed: A4 holds
+`benchmark.py::FAULT_CLASS` under F130; held as `audit/handbacks/door_drafts/A5_CL1204/door_lines_CL1386_CL1387.patch`
+for amos-assistant to land.
+
+RULINGS: three asked, none ruled. R-CL1204-1, the rule's mode (recommended (a) refuse from his word; (b) a
+report-only week; (c) report only). R-CL1204-2, wire Read and Grep into the hook matcher (a `.claude/settings.json`
+write; recommended yes). R-CL1204-3, remove `IBKR_USER` and `IBKR_PASS` from the live `.env` (no reader in the
+release) and drop `PowerShell(Get-Content *)` and `PowerShell(Remove-Item *)` from `settings.local.json`
+(recommended yes). Also his act, not a ruling: rotate the Alpha Vantage key (CL-1387).
+
+FILES. `adaptive_apex/governance/credential_law.py`, `adaptive_apex/governance/shell_law.py`,
+`tools/hooks/pre_tool_use.py`, `tests/test_cl1204_credential_law.py`, `scripts/mc_cl1204_credential_reads.py`,
+`research/R-CL1204-credential-reads-four-steps.md`, `research/cl1204/`, vault `05-build/open-items.md`
+(CL-1386, CL-1387), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — the rule reads command text: a script file that opens .env, a path built by concatenation, or Python run through a shell variable walks round it
+* LIMIT — Read and Grep are judged in code but reach the hook only once the settings matcher names them (R-CL1204-2)
+* LIMIT — the PowerShell assignment fix reads the spaced form only: $p=Stop-Process with no spaces is still read as an env assignment
+* OPEN — CL-1387 is logged and not built: child environments still carry session credentials into pytest tracebacks
+* OPEN — the door lines for CL-1386 and CL-1387 wait on A4's FAULT_CLASS claim
