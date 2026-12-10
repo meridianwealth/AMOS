@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-CL96-1-revisit-boundary-four-steps.md",
+ "rows": [
+  {
+   "key": "2e2604399646702a",
+   "url": "https://arxiv.org/abs/1506.02629",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported only through tool summaries, not verbatim",
+   "run": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1"
+  },
+  {
+   "key": "4a15500b23da248e",
+   "url": "https://repec.econ.au.dk/repec/creates/rp/12/rp12_43.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no readable text obtained",
+   "run": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1"
+  },
+  {
+   "key": "757cd63cf684a561",
+   "url": "https://arxiv.org/abs/1902.10811",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only through tool summaries, not verbatim",
+   "run": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1"
+  },
+  {
+   "key": "791640566e537228",
+   "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no readable text obtained",
+   "run": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1"
+  },
+  {
+   "key": "7ee51c7c5fae9a67",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/ee39e503b6bedf0c98c388b7e8589aca-Paper.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract sentence via summary; other quotes unread, PDF binary",
+   "run": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1"
+  },
+  {
+   "key": "da41811e2d28b4f4",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no readable text obtained",
+   "run": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1"
+  },
+  {
+   "key": "fcb6393eb1c1ed91",
+   "url": "https://ideas.repec.org/a/taf/emetrv/v23y2005i4p371-402.html",
+   "verdict": "UNFETCHABLE",
+   "why": "No quote in row; abstract-only source, nothing to check",
+   "run": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c18f0eff-9070-48e4-b6f7-1876aad9fcc1",
+   "cost_usd": 0.2523815,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
