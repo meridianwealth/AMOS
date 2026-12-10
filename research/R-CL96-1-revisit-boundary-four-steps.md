@@ -11,6 +11,8 @@ ask goes to Hussain only after these four steps.
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## 1. Step 1 — each option, broken alone on our stores
 
 ### The question
@@ -143,3 +145,62 @@ comparison is therefore the simulation's (grade E).
 - Dwork et al. 2015, Science 349 itself (the arXiv companion above was read instead); Bailey et al. 2014,
   Notices AMS (403); Rossi & Inoue 2011 and Weiss & Kulikowski 1990 (citations only); Harvey & Liu 2015,
   Cerqueira et al. 2019, Mania et al. 2019, Blum & Hardt 2015: not fetched.
+
+## 3. Step 3 — the options refined from steps 1 and 2, and the recommendation
+
+### Dropped, with the step that broke them
+
+- **O2 (refuse on MISMATCH)**: refuses 51 of 71 wired pilots (step 1), rising toward every revisit.
+  Kept only as the single-look baseline in the simulation.
+- **O4 (fresh bars only)**: a median 3.1% of the holdout is fresh (step 1). Under §46.9's 25% floor it is
+  O2 with a record.
+- **O5 (roll the reservation)**: it re-opens R-L02-1's *"never re-written"* and is the act `reserve`'s
+  refusal names. It is a settled ruling re-opened, item 6 of the pre-adoption checklist.
+
+### Refined
+
+**O3' — fixed at the reservation, LOCATED and CONFIRMED, one boundary for every stage of the visit.**
+- The visit's development count is the reservation's `boundary_index`. It is used only when today's
+  `dated` CONFIRMS it: the bar at that index carries the reservation's `boundary_date`, and the bar at
+  `total_bars - 1` carries its `series_end`. Together these prove the series only grew at its end.
+  The refinement comes from step 1: `boundary_date` is date-only, so for 15m to 8h series an index with
+  no confirmation could fall on a different bar if the head was trimmed or the label set changed.
+- Unconfirmed or absent: today's rolling boundary, with the state written on the verdict as UNLOCATED or
+  UNVERIFIED (O1's record). Nothing is refused, so the record-only rule (R-L02-1) holds wherever the
+  reservation cannot be trusted.
+- **One boundary for every stage**: the screen (`development_bars`), the pilot (`holdout_start_index`),
+  the judge's grid and station (`judge_survivor`, `station_doors.build`) and the screen calibration's
+  thin flag all read the visit's ONE boundary. Today each recomputes its own, so a fixed pilot with a
+  rolling judge would still train the judge's grid on read bars. Plant P1 below tests exactly that.
+- The holdout share is recorded on the verdict (step 1 measured 25.05% to 25.98%). No cap is set, because
+  a cap would be a new number in a decision path. A series that doubles would hold 62.5%; when the
+  recorded share passes 50% that is a question for Hussain, not a rule.
+- Trials: each revisit's judge read is already a registered `held-out batch` in the KC4 pool. Under O3' a
+  repeat read of the same candidate is Dwork's "static" case, counted as a trial like any other.
+
+**O1 — rolling, recorded (the PROVISIONAL in force).** Unchanged; the comparator.
+
+### What separates them, and why the simulation decides
+
+Step 2 gives no head-on comparison. Dwork's split predicts that O3' (a fixed candidate, static re-reads)
+inflates cumulative false passes LESS than O1 (a moving candidate fitted on read bars). Roelofs and Recht
+predict that neither inflates much. Bailey predicts that O3' costs power by keeping the newest bars out of
+development. Step 1 bounds that cost at a development shrink of 1.3% or less, and O3' gives a LONGER
+holdout. All three predictions can be checked in a simulation of null and edge cells revisited as their
+series grow. That is step 4.
+
+### Recommendation
+
+**O3', PROVISIONAL, if step 4's pre-registered criteria hold.** Its basis:
+- it honours the record R-L02-1 ruled ("written once, never re-written");
+- it is the static case in Dwork's terms;
+- Arnott, Harvey & Markowitz's "the sample should never change after the research begins" (A) says so on
+  the letter;
+- step 1's cost is a development shrink of 1.3% or less and no refusal.
+
+If a criterion fails, O3' is not adopted, the PROVISIONAL stays O1, and the failure is the finding (R3).
+This answers R-CL96-1 as **fixed, not refused**. It also answers CL-1269's second question:
+R-L02-1's record-only stays for every reservation that cannot be confirmed. Its third question, whether
+trials already run past the reservation are re-opened, is NOT recommended. The 8 read-then-trained pilots
+are named in `research/measure_cl1269_boundary.out.jsonl`, and re-opening them is a governance act on
+recorded trials, Hussain's.
