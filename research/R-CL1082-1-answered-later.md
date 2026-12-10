@@ -251,3 +251,14 @@ pinned gate unchanged, captures its output, and compares it line by line with se
 reproduces section 8's record exactly. The live ledger may have grown since section 8, so where only the live
 report lines differ, each difference is printed, and the run is GREEN only if every section-7 criterion still
 holds. Fixed seed 1082, declared and unused. One run, no re-runs, no amendments.
+
+## 10. Step 4 — results of the F2-repair replication
+
+The gate is `scripts/mc_r_cl1082_1_run2_rep.py` (849ea0f9), committed alone after section 9 (8bc03fe1). It was
+compiled, never run, before commit. Run once, with the output kept verbatim in
+`research/f35_runs/mc_r_cl1082_1_run2_rep.txt`: **GREEN**. The pinned blob matched, the gate under test read
+GREEN, and its output reproduced section 8's record exactly (0 differing lines). Nothing was re-run or amended.
+Section 8's result and C''s PROVISIONAL adoption stand.
+
+**Agreement:** the replication and run 2 agree line for line. Nothing was learned about the finder; the record
+now carries a pre-registration whose declared inputs parse.

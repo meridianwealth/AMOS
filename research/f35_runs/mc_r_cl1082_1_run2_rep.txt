@@ -1,0 +1,5 @@
+gate under test blob 649e57451459533df3888f04a66cf584863ec369 pinned 649e57451459533df3888f04a66cf584863ec369: match True
+gate rc 0; replication against section 8's record: 0 differing line(s)
+exact True; differences confined to live report lines n/a
+GREEN: replication reproduces run 2
+rc 0
