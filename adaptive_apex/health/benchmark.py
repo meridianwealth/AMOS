@@ -3772,6 +3772,8 @@ FAULT_CLASS: Dict[str, str] = {
     # spawned test children re-import the test module before their own
     # sys.path insert
     "CL-1396": "K00:measured",
+    # T1 equity step x1001 with no rebase marker and no price move (S-BG-7900)
+    "CL-1397": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

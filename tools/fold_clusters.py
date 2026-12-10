@@ -3054,6 +3054,15 @@ CLUSTERS = (
         tier=3,
         note="Found 2026-12-10 by A8 building CL-1267 (F43). Decide between de-duplicating identical repeats at the write (recording the 13 differing ones as vendor disagreements) and refusing at the read; measure what the sweep's fits on the 66 series move before either. DECLINED PROPOSALS at intake — F04-SHAPE-MAP-COVERAGE: F04 is which shapes the hunt maps; this is duplicate rows in the cached data every consumer reads; F103-CACHE-PAIR-JOINT-READ: F103 is a CSV and its sidecar read as one pair under one lock; the repeated rows are inside one consistent CSV; F281-PROVENANCE-VENUE-LABEL: F281 is which venue a provenance record names; repeated rows are a defect in the bars themselves, whatever venue labels them; F43-TRUSTED-PREFIX-UNENFORCED: F43 is which TAIL bars may be consumed (R-TB-4's trusted prefix); repeated interior rows are not a tail question and CL-1267 measured that they cannot hide an open bar.",
     ),
+    Cluster(
+        key="F320-T1-EQUITY-UNMARKED-STEP",
+        mechanism="the T1 paper engine writes a leg equity on a new scale (x1001) with no series_rebase marker and no price move, so every reader of the leg path reads the rescale as performance",
+        rows=("1397",),
+        founded_on=("1397",),
+        files=("adaptive_apex/testing/t1_paper.py",),
+        tier=3,
+        note="Found 2026-12-10 by session A4 in F101 / CL-1183 step 1 (book-level paper path); one leg, S-BG-7900, in the whole T1 store. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is the judge validation set; this is the T1 engine writing equity on a new scale; F134-QUEUED-CARRY-UNGRADED: its mechanism is the queued carry grading; this is an unmarked equity rescale; F14-VENDOR-FETCH-AND-TIME: its mechanism is vendor fetch and time; the cached price shows no x1000 move, so the vendor series is not the cause on the evidence.",
+    ),
 )
 
 
