@@ -158,7 +158,7 @@ window long enough for three spacings of the slowest cadence. It is not run in t
 | A | Atalay et al. 2020, Quality Engineering: Phase I removal moves Phase II false alarms | measured here: no false amber in any cell |
 |---|---|---|
 
-**Simulation leg:** scripts/mc_cl1247_alive_deadline.py (record artifacts/mc_cl1247_alive_deadline/run1.json; NOT ADOPTED)
+*(Run 1's simulation line, superseded by run 2's below on 2026-12-10.)*
 
 **Agreement:** the live replay (130 of 156 stages tighten, presence 4.00 d to 1.13 d) and the simulation
 agree that outage spacings inflate the deadline and that the exclusion replay undoes it without false ambers;
@@ -185,3 +185,36 @@ unchanged. Two things change, each because run 1 showed its bar measured somethi
 Seeds: fixed 1247 and 20261210; a fresh seed distinct from both and from run 1's 58123. 200 timelines per cell.
 Decision rule: ADOPT A1 if it meets all three on all three seeds; else A2 if it does; else neither, and
 CL-1247 stays open with no third run on this question. Reported, deciding nothing: A0 on the same bars.
+
+## Results, run 2, against the pre-registration at 0f03c661 (gate committed alone at 96d682c4)
+
+Run 2026-12-10 ~23:40Z by `py -3.14 scripts/mc_cl1247_alive_deadline_run2.py --seed 66407 --out
+artifacts/mc_cl1247_alive_deadline/run2.json` (fresh seed 66407, distinct from 1247, 20261210 and 58123).
+
+| Arm | seed 1247 | seed 20261210 | seed 66407 |
+|---|---|---|---|
+| A0 (as built) | NOT: hourly and daily detection after outages (0.000 to 0.195 against 0.9 x k=0); weekly change 0.222 | NOT: the same; weekly change 0.222 | NOT: the same; weekly change 0.227 |
+| A1 (exclusion replay) | NOT: daily k=2 0.530 < 0.9 x 0.590; weekly change 0.242 | NOT: daily k=2 0.490 < 0.9 x 0.600; weekly change 0.240 | NOT: weekly change 0.246 only |
+| A2 (median MR) | NOT: daily detection 0.130 to 0.245; weekly change 0.088 to 0.168 | NOT: the same, and daily change 0.053, 0.057 | NOT: the same |
+
+Seed 66407, A1: hourly detection 1.000 / 0.995 / 0.965 at k = 0 / 1 / 2 (A0: 1.000 / 0.200 / 0.025); daily
+0.610 / 0.610 / 0.590 (A0: 0.545 / 0.025 / 0.000); no false amber in any cell for any arm.
+
+**VERDICT by the rule fixed at 0f03c661: ADOPT NEITHER.** No third run on this question (the rule). CL-1247
+stays OPEN; nothing is built.
+
+### What it means, deciding nothing
+
+- A1 fails on one cell everywhere, the weekly store whose cadence halves (0.24), where the as-built rule fails
+  as badly (0.22): no XmR arm absorbs a halving of a weekly cadence within 60 days, because its spacings stay
+  above the old limit. That is a property of the limit, not of the exclusion, and it was not visible until
+  run 2's longer window.
+- A1's daily miss at k = 2 is marginal (0.530 against 0.531 and 0.490 against 0.540 on two seeds; it passed
+  on the third).
+- On the case the row is about (a frequently written store after past outages), A1 restores detection from
+  0.025 to 0.965 and A0 does not, with no false amber. That stands as evidence, not as an adoption.
+- For Hussain, through amos-assistant: whether to take A1 on this evidence despite its pre-registered rule
+  (a ruling, since the gate did not adopt it), or to leave CL-1247 open for a design that also absorbs a slower
+  weekly cadence.
+
+**Simulation leg:** scripts/mc_cl1247_alive_deadline_run2.py (record artifacts/mc_cl1247_alive_deadline/run2.json; run 1's record artifacts/mc_cl1247_alive_deadline/run1.json; both NOT ADOPTED)
