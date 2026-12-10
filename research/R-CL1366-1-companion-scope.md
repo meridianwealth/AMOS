@@ -155,3 +155,40 @@ UNMEASURED rather than not applicable. Its cost is stated: S-a′ takes 6 s to 9
 cache against 2 s to 36 s for one point (step 1). A RULING remains Hussain's: whether an intraday
 population should be BUILT (an intraday point-in-time cache with departed members) is a data spend
 this note does not open.
+
+## 4. Pre-registration (fixed before the gate is written; the gate is `scripts/mc_r_cl1366_1_companion_scope.py`)
+
+**What is tested.** Whether step 3's recommendation survives on cases step 1 did not use: all four
+trend families, each as its full convention-grid station (every grid member a bet of its own,
+weighting `members`, as `cell_convention` gives it at version 1 on 2026-12-10: breakout 11 members,
+ma_cross 5, ma_crossover 8, ts_momentum 4), on the live breadth cache copied first (its
+`refreshes.csv` sha256 recorded).
+
+**Windows.** Daily W2 = 2019-01-02..2026-12-08 (not step 1's 2017-12-13 start). Intraday W3 =
+'2025-06-17 17:30'..'2026-12-09 21:00' for the breakout and ts_momentum stations (not step 1's
+ma_cross). The gate carries its own copy of the fractional engine (step 1's `averaged_engine`), never
+the build's, so the gate is fixed before any build code lands.
+
+**Criteria (each chosen a priori, reason given):**
+
+- **C1 parity.** On W2, every member's 0/1 path run through the fractional engine equals the point
+  engine `pit_companion.engine` (shipped, unchanged) to ≤ 1e-12 Sharpe on every name, all four
+  families. 1e-12 a priori: step 1 measured ≤ 2.9e-14; any arithmetic of the engine's own would show
+  far above it. FAIL → S-a′ is not adopted.
+- **C2 cost.** S-a′ per key on W2 takes ≤ 600 s for each family. 600 s a priori: once per key on a
+  standing loop whose judged cell already spends minutes, ten times step 1's worst (98 s) to allow
+  for a contended machine. FAIL → S-a′ is adopted only for the families within it and the others are
+  reported with their time.
+- **C3 materiality of the object.** |S-a − S-c| ≥ 0.01 Sharpe for at least 2 of the 4 families on
+  W2 (S-c = the convention candidate as a point). 0.01 a priori: one tenth of the NOW−PIT inflation
+  (+0.13 to +0.15, bc727ede) the companion is there to show. FAIL → the object choice is immaterial
+  and the cheaper S-c is recommended instead.
+- **C4 intraday.** For both intraday cases on W3, |I-b − I-c| ≥ 0.01 Sharpe (I-c divides every
+  integer length parameter by BARS_PER_DAY = 7, rounded, at least 1). Same 0.01. FAIL in both → a
+  daily figure does not hinge on the divisor there, and I-c is re-opened as an option in a further
+  step; a PASS keeps I-a′.
+
+**Deciding inputs:** families, windows
+
+**Records.** `artifacts/mc_r_cl1366_1/run1.json`, written through `gate_report.write_record`,
+committed with the results.
