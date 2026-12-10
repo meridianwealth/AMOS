@@ -742,3 +742,63 @@ assumption, and better forecasts "does not guarantee superior profitability". Tu
 forecast, is where vol-keyed sizing usually dies; section 13.7 found our equity side costs (5.51 bps)
 are not what fails E4, so the step-4 run must report turnover and the matched control beside inverse
 vol, at registry costs.
+
+## 17. Step 3 — refine, and the recommendation (session A1, 2026-12-10)
+
+Read after sections 15 and 16 were committed.
+
+**What the three sources say together.** The code (section 15) shows the composition that RUNS — the
+cross-asset estimator with the decay monitor — loses to holding less at a constant, is blind on the
+dislocation days, and reads the label's flicker as fragility. The vault rules what was intended:
+R-RGM-1 (2026-08-19), constant risk, size inverse to regime volatility, "normal in calm", "NOT a
+blanket cut on any change", activation waiting on a scored detector; R-CL04-1 at option A since
+2026-11-16. The research (section 16) splits at A grade on whether vol-keyed de-risking survives out
+of sample (Moreira & Muir for; Cederburg et al. against, by estimation and structural instability),
+and has nothing at all on sizing by a regime-EXIT probability. **Why they disagree:** an unbuilt
+intent — the monitor was built to answer fragility for a sizing rule nobody wrote — and a labeller
+whose switch rate the monitor learns as hazard.
+
+**Refined, for step 4 (each a candidate, none adopted):**
+
+- **B-S** single-asset tiers, the estimator alone (section 15's B in world S).
+- **D-S, the regime predictor's composition** — tiers RELEASED by fragility: in a stressed state s,
+  m = t_s + (1 − t_s) F_s(p), where t_s is the state's tier and F_s the empirical CDF of the
+  monitor's p within state s on the fit window; in the calm state m = 1 always. The monitor is used
+  for what it is for: a stressed regime that is about to END gives size back before the label clears.
+  That answers E3 (the crisis cut pays for the rebound) with the monitor's RANKING, never its level,
+  so its over-confidence cannot move size. In calm it never cuts, so "normal in calm" holds.
+- **C-S rank** fragility alone (section 15), kept as the monitor's own control.
+- **(b) inverse vol**, cap 1, the continuous vol-keyed comparator break 7 demands.
+- **World X** (B-X and C-cut-X) reported over the same window, the November episodes included, as
+  the hand requires; it decides nothing, being broken already in section 15.
+
+**The test must not be the window step 1 has seen.** It decides on an UNTOUCHED universe: cached US
+equities never read by any F11 or CL-04 run (mechanical rule in step 4), each held long, the same
+fit end and the same window as world S. The held book in world S is scored beside it and must agree.
+
+**RECOMMENDATION.**
+
+1. **Sizing: A stands — constant size, 1.0 / 1.0 / 1.0 — provisionally, until step 4 reports.** No
+   option that runs today passes, and the one that passes (B-S) passed on a seen window against an A
+   source that predicts exactly this failure out of sample. If step 4's untouched test passes B-S or
+   D-S, the recommendation becomes that scheme, PROVISIONAL, to Hussain with its break-test — never
+   wired before his ruling (R-RGM-1's unruled multipliers; R-CL04-1's re-ask).
+2. **Build the regime predictor now, whatever the verdict** (Hussain, 2026-12-10): one call,
+   `regime_forecast.RegimePredictor`, at the seam `RegimeForecaster` already was, folding the causal
+   estimator (`FilteredLabelDetector`, or the cross-asset estimator), the decay monitor and a
+   forecaster; the R-EST-16 haircut on the acting fragility with the raw kept beside it; each missing
+   component named; `cross_asset_loop` re-pointed to it with its record byte-identical. Wired to no
+   sizing consumer.
+3. **The fragility threshold stays unbuilt.** `ExitAssessment.is_fragile` keeps refusing; D-S uses
+   a rank, not a cut, so step 4 introduces no threshold either.
+
+**Break-test of this recommendation (the seven items).** Reused holdout: the step-4 decision is on an
+untouched universe; the held book's window is seen and is reported as seen. Hindsight labels: causal
+labels only; the CL-973 back-labels are excluded (break 6). Small N per cell: DISLOCATION in world X has
+19 forward bars and no model, so X decides nothing; world S's states each hold 11,000+ fit
+observations. Uncounted trials: step 1 ran 3 schemes × 2 worlds plus the contaminated re-run; step 4
+adds 4 candidates; all are counted in the results. Cost differences: registry side costs on every
+exposure change, turnover reported. A settled ruling it re-opens: none — A stands; the re-ask is
+R-CL04-1's own clause, and R-EST-16 is applied as ruled. An existing module it duplicates: none — the
+predictor is built INTO `regime_forecast`, the existing seam, not beside it; `tools/capability_inventory.py
+--check predictor` finds no library module that composes them (only gate scripts).
