@@ -1,0 +1,430 @@
+{
+ "version": 1,
+ "note": "research/R-CL1184-pre-control-passes.md",
+ "claims": [
+  {
+   "key": "098be812ae49223e",
+   "claim": "A settled ruling it re-opens: f5c169cc is extended backwards, which is the ruling asked for;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Re-open assessment only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "0c1cca9b4124e166",
+   "claim": "The on-time BHY holds q (P1, worst 0.056 at pi1 0.001 on seed 1184, inside the pre-registered 0.06).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "worst A'-exact 0.0558 at pi1 0.001 seed 1184",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "0f7efae246c1c18c",
+   "claim": "389323d5 is followed in its first half and departed from in its second, stated above.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Only research note says so",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "162226c94b2b22ff",
+   "claim": "Read. At these six weeks' m, a per-door selection is 65-99% false (P0, inside and above the control's own 55-87%).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "65-99% confirmed; control's 55-87% only in note",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38"
+  },
+  {
+   "key": "17c868b65d9b4a4d",
+   "claim": "pi1: 0.05; disposition: C; FDR, seed 1184 / 20261210: 0.655 / 0.654; true edges onward per world: 131.5 / 132.0",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.6550/0.6542; 131.5/132.0 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1a491fb3a3b876f5",
+   "claim": "A paper strategy with no creation pass row at all (the hand-admitted BH-ISUS-001, A7 item (c)) is not a creation pass and is not held by this rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "BH-ISUS-001 scope statement only in note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "2cf7998e25728c5c",
+   "claim": "A-hold (refines A): close retroactively on the record as it stands, a pass with no recorded door_p entering at p = 1 (the code's rule, batch_control.py docstring, extended from failures to passes by this ruling), and give the verdict a CARR",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Refinement text only in note; carrier absent from t2_live_run",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "2e13c6c763a448cc",
+   "claim": "A replay with up to 4x error in the selected p's runs above q at the sparse end (0.070 at pi1 0.001): a replayed reading would be a less reliable decider than the on-time control, which supports A'-record as context only.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "replay 0.0703 above q at pi1 0.001",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2ef0e47291b30a0e",
+   "claim": "It cannot decide (A'1, A'2) but it answers \"would any of them have survived?\" for a reader: 0 of 12 non-void.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "0 of 12 figure only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "2f33771ec0a93b6b",
+   "claim": "Releasing a held strategy on a forward-returns test re-opens T-R11 (B3) and has no power for years (B2).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "T-R11 reasoning only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "357db0dbd00717df",
+   "claim": "CL-1346 settles A'3 for now. A2's gate for R-CL1346-1 ran AMBER, \"E3 adopted on both seeds\" (research/R-CL1346-1-door-p-tail.md section 5): door_p is kept, with its measured over-rejection recorded beside q.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1346_runs/mc_r_cl1346_1_run.txt",
+   "why": "Run record shows ADOPT E3; door_p kept",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "39e5b11a62b626cf",
+   "claim": "Agreement: step 1 (every reading of our stores refuses the 12 non-void passes), step 2 (a late BHY is valid on the judgement's p's, but a forward-only test is a forward discovery, not a replication, and has no power on our record) and the g",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "only the research note states this agreement",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38"
+  },
+  {
+   "key": "5853a4ebfad79058",
+   "claim": "The forward record is the only untouched cohort, and it has about 12% power at Sharpe 1 even on 60 daily observations (B2, derived), while ours counts 0 to 11 fills; a forward discovery would not replicate the pass anyway (Heller, Bogomolov",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Power figure and citation appear only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "64279f0f8b9a4a8e",
+   "claim": "Simulation leg: scripts/mc_r_cl1184_1_retro.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1184_1_retro.py",
+   "why": "Script exists with this gate's docstring",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "645976268afed617",
+   "claim": "A'-record (refines A'): the replayed door_p (A7) and its closer reading are written BESIDE the verdict as hypothesis-grade context, never as the deciding p.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "A'-record proposal exists only in note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "6d06b7754ee7649b",
+   "claim": "pi1: 0.001; disposition: C; FDR, seed 1184 / 20261210: 0.990 / 0.990; true edges onward per world: 2.61 / 2.66",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.9902/0.9900; power 2.608/2.663 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6deea8d860527f98",
+   "claim": "Built PROVISIONAL; overturn = revert.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/t2_live_run.py",
+   "why": "No carrier built; no ledger entry for the build",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "6f19209da34dc564",
+   "claim": "An exemption (C) keeps on the T2 route passes the ruled control's own measurement says are mostly false.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Option C critique stated only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "73890d2c8e375f62",
+   "claim": "pi1: 0.01; disposition: A'-replay; FDR, seed 1184 / 20261210: 0.051 / 0.058; true edges onward per world: 0.210 / 0.197",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.0512/0.0575; 0.210/0.197 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "77b3706e41361d1d",
+   "claim": "Recommendation: A-hold with A'-record. Answer to the ruling: the pre-control passes are closed retroactively under the weekly BHY; a row that never recorded door_p enters at p = 1, so all are REFUSED as creation evidence; the replayed readi",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Recommendation text exists only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "7849ca9f0d0fe7f2",
+   "claim": "A2 is cured by the carrier;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Carrier not built in code; claim only in note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "7f400ec5d25bfa82",
+   "claim": "Breaks carried: A1 (zero power) is accepted, not cured: the burden of evidence is on the pass, and a cell the creation loop passes again under the control is a NEW pass, admitted the ordinary way;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Break handling stated only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "81f6862cf16a225e",
+   "claim": "An existing module it duplicates: none; it reuses batch_control and the T2 hold path (t2_live_run.py, HOLDING_AT_T1); config/void_evidence.yaml is left as his.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/batch_control.py",
+   "why": "batch_control, HOLDING_AT_T1, void_evidence.yaml exist",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "84e21c6ddbcd3405",
+   "claim": "Run once per seed, output kept verbatim in research/cl1184_runs/mc_r_cl1184_1_run.txt: GREEN (rc 0), P0, P1 and P2 hold on both seeds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "VERDICT GREEN, rc 0, P0-P2 HOLD both seeds",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "84f5b847c2b63f7b",
+   "claim": "Every reading of the record agrees with its verdict for the 12 non-void passes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Agreement claim only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "87e87e70983ed064",
+   "claim": "The p's the judgement made were never recorded; a replay cannot reproduce them (A'1) and the failures' p's are not on any store (A'2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_passes.jsonl",
+   "why": "57 pass rows, none with door_p recorded",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "8b6cd46f67afdadb",
+   "claim": "pi1: 0.001; disposition: A'-exact; FDR, seed 1184 / 20261210: 0.056 / 0.043; true edges onward per world: 0.018 / 0.020",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.0558/0.0425; 0.018/0.020 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "92b8e8080616a4b5",
+   "claim": "What the mechanism does that the check does not require. The row asks whether fourteen passes are closed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Mechanism-scope statement only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "a5b7a96135b081b2",
+   "claim": "Small N per cell: 14 passes in 6 weeks; the verdict is not a statistic over them.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Limitation statement only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "b26f6226310fd866",
+   "claim": "pi1: 0.01; disposition: C; FDR, seed 1184 / 20261210: 0.909 / 0.909 (P0); true edges onward per world: 26.2 / 26.3",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.9087/0.9085; 26.226/26.282 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b89b3ce46da579cd",
+   "claim": "pi1: 0.05; disposition: A'-exact; FDR, seed 1184 / 20261210: 0.030 / 0.031; true edges onward per world: 1.01 / 1.06",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.0299/0.0308; 1.010/1.060 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c03975823120706d",
+   "claim": "pi1: 0.01; disposition: A'-exact; FDR, seed 1184 / 20261210: 0.044 / 0.049; true edges onward per world: 0.185 / 0.181",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.0438/0.0489; 0.185/0.181 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c6b2b59879a4b2e0",
+   "claim": "That is the cost of the recommendation, stated: at a plausible pi1 of 1% or less it is under one true edge in five such six-week periods, and those would be found again by a controlled re-pass of the cell in a later week.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.185 and 0.181 at pi1 0.01 are under 0.2",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c8f0586a38226c31",
+   "claim": "They disagree on one point, kept: the vault's nearest precedent (389323d5) re-judges the cell afresh, which our stores show would reuse the holdout for these rows (section 9, Reconciliation).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "389323d5 disagreement only in research note",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38"
+  },
+  {
+   "key": "ca4c7afe1e790527",
+   "claim": "pi1: 0.05; disposition: A'-replay; FDR, seed 1184 / 20261210: 0.040 / 0.036; true edges onward per world: 1.17 / 1.19",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.0399/0.0364; 1.167/1.194 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ce46b910b1e27809",
+   "claim": "The price of p = 1 (P3): against an on-time control, A-hold gives up about 0.02, 0.18 and 1.0 true edges per six weeks at pi1 0.001, 0.01 and 0.05.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "P3 gives up 0.018/0.185/1.010 edges",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d80881bc1ef1aaee",
+   "claim": "The cause is an assumption of 389323d5 (a late row's holdout is unread) that does not hold for these rows, not a stale document.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Causal attribution only in research note",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "e10cfaea343dbbe9",
+   "claim": "Vault / ledger (what was ruled): f5c169cc rules the weekly BHY for creation passes and is silent on passes before it;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "f5c169cc rules weekly BHY q 0.05 for batches",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "e4071dd8e96e2532",
+   "claim": "389323d5 (QUARANTINE) rules that a judgement the control could not judge on time \"is never evidence\", the nearest settled precedent, and A-hold follows its first half.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "389323d5 QUARANTINE: late judgement never evidence",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "e5b433b5f1aa3fdd",
+   "claim": "pi1: every; disposition: A-hold; FDR, seed 1184 / 20261210: 0 / 0; true edges onward per world: 0 / 0",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "A-hold zero FDR and power everywhere",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ec97bc35e550b3ab",
+   "claim": "A3 is the ruling itself, stated.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1184-pre-control-passes.md",
+   "why": "Only research note states it",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "f430ca747a90312c",
+   "claim": "Scope. The carrier keys on the pass row, not on the fourteen by name: all 57 rows in bg_passes.jsonl are pre-control (step 1), 14 of them in the paper registry; a pass written after the control always carries a PROMOTED block (close_week), ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_passes.jsonl",
+   "why": "57 rows lack batch_control; code PROMOTED block at close",
+   "run": "9c2e11a8-d77b-477f-a846-85fe29426f99"
+  },
+  {
+   "key": "fedba20b79c79ca8",
+   "claim": "pi1: 0.001; disposition: A'-replay; FDR, seed 1184 / 20261210: 0.070 / 0.053; true edges onward per world: 0.021 / 0.022",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1184_runs/mc_r_cl1184_1_run.txt",
+   "why": "0.0703/0.0530; 0.021/0.022 match",
+   "run": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "override": "the checker read VERIFIED on a note-only source"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9c2e11a8-d77b-477f-a846-85fe29426f99",
+   "cost_usd": 0.3398564,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "036e604d-f53d-4421-bca7-542ca539dd38",
+   "cost_usd": 0.24639200000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1184-pre-control-passes.md",
+ "rows": [
+  {
+   "key": "2589459a9e446bac",
+   "url": "https://arxiv.org/html/1207.0187v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary only; page title differs from row's title",
+   "run": "8a71d455-fe9b-4cba-a7bb-863a073cacb5"
+  },
+  {
+   "key": "a6c97b12b897629d",
+   "url": "https://arxiv.org/html/1310.0606",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary matched title and claim; no verbatim text seen",
+   "run": "8a71d455-fe9b-4cba-a7bb-863a073cacb5"
+  },
+  {
+   "key": "b2e9990a81a06def",
+   "url": "https://arxiv.org/html/1808.04233v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Eq.18 seen via summary; 'extends' Lo, not restates",
+   "run": "8a71d455-fe9b-4cba-a7bb-863a073cacb5"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8a71d455-fe9b-4cba-a7bb-863a073cacb5",
+   "cost_usd": 0.1124918,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
