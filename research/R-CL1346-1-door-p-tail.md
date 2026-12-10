@@ -192,3 +192,39 @@ memory.
 
 **Recommendation: E2, on the rule above,** built PROVISIONAL in `batch_control.door_p` (an aggregation argument) and
 at the loop's stamp. Overturn = revert.
+
+## 5. Step 4 — pre-registration
+
+**Simulation leg:** scripts/mc_r_cl1346_1_door_tail.py
+
+Written and committed BEFORE its gate, `scripts/mc_r_cl1346_1_door_tail.py`, which is committed alone after this
+section. The gate implements door_p (A), E1 and E2 exactly as section 4 states them, in numpy, and imports no
+estate module, so the build cannot change what it measures. It prints to stdout and writes nothing.
+
+**The input, committed with this section.** `research/cl1346_runs/rebuilt.json.gz` (sha256 c8aff9be831a6081 of the
+gzip; the JSON inside is the step-1 rebuild, sha256 0f089d248b8b9947), which holds 274 door series. The gate checks
+both hashes and refuses to score on a mismatch. Cells are as in step 1 (`p3_calibrate.py`): ok, n >= 30, and a
+non-constant series. The 46 artefact-flagged cells are kept and reported separately as well.
+
+**The draws.** Seed 1346, fixed; fresh seed 20261210, declared.
+- Store null: each series centred, then CBB L 20, 50,000 draws per cell.
+- Store power: each series centred, plus drift to annualised SR 1.0, then CBB L 20, 5,000 draws per cell, daily
+  only.
+- Controls: 2,000,000 fresh draws each, n 2,000. IID normal; Student-t with 2.5 df; AR(1) with phi 0.3 and normal
+  innovations.
+
+**Plants and controls.**
+- RED plant: Student-t(2.5). door_p's ratio at 1e-4 MUST exceed 1.5. If it does not, the plant is malformed and
+  the run is RED.
+- Healthy twin: IID normal. A, E1 and E2 MUST each read a ratio in [0.7, 1.3] at 1e-3.
+- E2 MUST read at most 1.5 at 1e-4 on the t(2.5) plant and on the AR(1) control.
+
+**Criteria, fixed now.** These are section 4's selection rule, verbatim in effect. A candidate is VALID iff, on the
+store null, on daily and intraday cells separately, its pooled ratio is at most 1.5 at 1e-4 and at 2e-5, and its
+cell-resampled 95% upper bound (1,000 resamples of cells, seed 1346) is at most 3.0. E2 is ADOPTED iff it is valid,
+E2's own control conditions hold, and its daily store power at 2e-5 is at least half of door_p's on the same draws.
+Else E1 is adopted iff it is valid. Else E3 is adopted. The run is GREEN iff the plant and the twin hold and E2 is
+adopted; it is AMBER iff they hold and E1 or E3 is adopted; it is RED otherwise. The fresh seed must reach the same
+adoption, or the run is RED.
+
+One run per seed, no re-runs, no amendments. On RED nothing is built.
