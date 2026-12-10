@@ -121422,3 +121422,27 @@ Session A3, worktree wt-A3. Hand: F142-RULE-BREADTH, row CL-1345, from creation 
 RULINGS: none needed and none taken (eng; no threshold, a read-side view whose one consumer prints).
 
 FILES. `adaptive_apex/research/theme_coverage.py`, `tools/breadth.py`, `tests/test_cl1345_history_parked_family.py` (new), `research/R-CL1345-history-parked-family.md` (new), `research/cl1345/` (new), all 0f5a6104. Also in 0f5a6104: `research/cl616/fix_blast_2026-12-04_A3_tracker_base0573af7f.json`, A3's F149 tracker blast record, moved out of `artifacts/fix_blast/2026-12-04.json` (A7's CL-932 record holds that path). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1661 — F281 / CL-1381 FIXED: the R-CL1154 gate's sidecar source label no longer carries a Binance bar endpoint, so `tests/test_single_history_channel.py` is green and stops failing every close's check T (session A9, 2026-12-10)
+
+Asked by amos-assistant under batch B-2026-12-10 (Hussain, "yes"). Built in worktree wt-A9 under claim A9/F281-PROVENANCE-VENUE-LABEL, which names `scripts/mc_cl1154_data_venue.py` only.
+
+**Route.** The claim is in `tests/test_single_history_channel.py`, at line 87: "a bar endpoint outside the single history channel: scripts/mc_cl1154_data_venue.py: Binance /api/v3/klines, test". The gate's own code (step 2) settled it. At line 87 `_world` sets `source = "Binance /api/v3/klines, test"`, a FIXTURE value written into a synthetic sidecar's `source` field. The gate fetches nothing. The test scans string constants by AST and cannot tell a URL from a label that quotes one. Both owners are right: the test's rule is sound, and the gate's string reads as an endpoint by construction.
+
+**Gap.** A fixture label that imitated an endpoint path, where the real store carries a vendor name. The fix: the label now reads `"binance-public-klines, test"`, the vendor label `market_data` itself writes into Binance sidecars (`adaptive_apex/data_vendors/market_data.py`, `source="binance-public-klines"`). What this does that the check does not require: the gate's worlds now carry the label the live writer actually stores, so plant P3 ("inferred from source") is tested against the production label shape.
+
+**What did not move.** The check is untouched (R3). The gate's random draws are unchanged, since the edit makes no rng call. P3 tests `"binance" in source.lower()`, so it sees the same worlds. The gate cannot run at HEAD before or after this edit: it needs the F281 `data_venue` build, which is uncommitted and parked. No gate run of record exists, and none moves.
+
+**Proof.**
+- `tests/test_single_history_channel.py`: 7 collected, 6 passed at HEAD d6cefc86; 7 collected, 7 passed after.
+- Focused set (`tools/suite_time.py focused --paths scripts/mc_cl1154_data_venue.py --scanners --run`): 674 collected, 673 passed; live lane 4 collected, 4 passed.
+- The one red was `tests/test_cl699_hermetic_aux.py`, which names `mc_cl1039_flat_replay` (A4, 15173e80). It is red at HEAD with this edit reverted (1 failed, 7 passed), so it is not this change. A fault draft that passes the door's dry run is held for amos-assistant: `audit/handbacks/door_drafts/A9_cl1381/d1_cl1039_gate_hermetic_aux.json`, cluster F101.
+- `scripts/fix_loop.py take CL-1381` REFUSED: "not a live row in the queue (state absent)". The route and gap are recorded here instead.
+
+**Not done.** CL-1154 remains parked on Hussain's word of 2026-12-09. F281's close is not submitted, because the cluster still holds that open row.
+
+**LEARN.** The gate was committed (ecb017c3) without running the channel scanner on it. A new `scripts/mc_*.py` should run `tests/test_single_history_channel.py` beside the two census files before its first commit.
+
+RULINGS: none needed and none taken (eng; a fixture string, no threshold, no decision path).
+
+FILES. `scripts/mc_cl1154_data_venue.py` (e38c7619). `audit/handbacks/door_drafts/A9_cl1381/d1_cl1039_gate_hermetic_aux.json` (new, a held draft). `MILESTONE_LEDGER.md` (this addendum).

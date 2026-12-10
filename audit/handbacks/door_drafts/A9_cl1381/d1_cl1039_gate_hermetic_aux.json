@@ -1,0 +1,9 @@
+{"fault": "**[TESTS]** `tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only` is red at HEAD: 'these gates reach the forward leg without t0_parity.hermetic_aux and are not declared price-only: [mc_cl1039_flat_replay]'. The F101 / CL-1039 gate `scripts/mc_cl1039_flat_replay.py` (15173e80, 2026-12-04, session A4) calls the real `t1_paper.step_paper` and neither pins the aux root nor sits in the test's PRICE_ONLY dict, so every close whose selection reaches the census reads it red",
+ "where": "`scripts/mc_cl1039_flat_replay.py` (step_paper call, line 54-56) `tests/test_cl699_hermetic_aux.py` (line 231, PRICE_ONLY)",
+ "today": "The census test is red at HEAD d6cefc86 and in any tree synced to it; a close's check T that selects it fails with a red that is not the closing cluster's own. Whether the gate's forward leg actually reads live aux files (and so whether its recorded runs are reproducible) is unmeasured.",
+ "evidence": "measured 2026-12-10 by session A9 in wt-A9 at HEAD d6cefc86: `py -3.14 -m pytest tests/test_cl699_hermetic_aux.py -q` = 1 failed, 7 passed with the HEAD bytes of every file (the A9 CL-1381 edit reverted for the run); failure names only mc_cl1039_flat_replay. `git log -1 -- scripts/mc_cl1039_flat_replay.py` = 15173e80 2026-12-04 (F101 / CL-1039, A4). Also red inside `tools/suite_time.py focused --paths scripts/mc_cl1154_data_venue.py --scanners --run`: 674 collected, 673 passed.",
+ "why": "The census exists because a forward-reaching gate that reads live aux files is not reproducible (CL-699); an undeclared gate is either that defect or a missing declaration, and the red blocks peers' closes either way.",
+ "owner": "eng", "needs_ruling": "no",
+ "fault_class": "K15", "class_comment": "mc_cl1039 gate reaches step_paper without hermetic_aux or a PRICE_ONLY declaration",
+ "owner_module": "scripts/mc_cl1039_flat_replay.py",
+ "cluster": "F101-SIZER-OMITS-DEPLOYED-FLAT"}
