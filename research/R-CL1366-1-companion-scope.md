@@ -270,3 +270,22 @@ S-a, S-c, parity, I-b and I-c in every family and case. The only figures that mo
 
 **C1 PASS, C2 PASS (4 of 4), C3 PASS (4 of 4), C4 PASS. Replication GREEN, as predicted.** The
 recommendation stands, S-a′ and I-a′, built PROVISIONAL.
+
+## 8. Pre-registration 3 — section 7 replicated with the pin on a line of its own (fixed before the wrapper is written)
+
+**Why.** `tools/ask_readiness.py` read section 6's pin as pinning the WRAPPER. A wrapped line named the
+blob and `scripts/mc_r_cl1366_1_rep.py` together, and the reader takes a pin from a line that names
+exactly one gate (`ask_readiness.pins`). So G1 held neither gate. The pre-registration's text cannot be
+cured after its results, so this replication repeats section 7 with the pin stated once, alone.
+
+The gate under test: `scripts/mc_r_cl1366_1_companion_scope.py` at blob `492e5d64f5e004a1c8dda37c8a335b6d4276dfea`
+
+The test's own gate (the wrapper, held to G1, committed alone after this section) is named on this line only: `scripts/mc_r_cl1366_1_rep3.py`
+
+The wrapper does exactly what section 6's did. It checks the pin and records the o4e block before
+scoring, then runs the pinned gate's `main` once and writes `artifacts/mc_r_cl1366_1/rep3_run1.json`.
+**Criteria:** C1 to C4 as section 4. **Prediction:** GREEN, and every figure equals section 5 to 1e-9
+while `refreshes.csv` reads 5b38e965eafe4083. If a nightly pass has moved the cache, the criteria are
+read on the figures as they stand.
+
+**Deciding inputs:** families, intraday_cases
