@@ -228,3 +228,58 @@ date, is measured here rather than argued.
   -0.014). The largest step left within +-3 sessions is another event's (KAOOY.US 0.087, ULVR.LSE
   0.049, both present before the apply). No second seam appeared. The after-hours-print world (§5
   (iii)) has no instance among the 37 and is planted in step 4.
+
+**Four-step: step 3 of 4**
+
+## 8. Step 3 — the options refined from steps 1 and 2, and the recommendation
+
+### Dropped, with the step that broke them
+
+- **O0 (status quo)** - §5: 40 record-series served with a false return of 2% to 18% on the record
+  date, repeating every one or two years on AI.PA, 068270.KO and AIQUY.US. It is the gap.
+- **O1 (lower `WITNESS_MIN_LOG`)** - §5: 29 of 40 still raw (bar placement refuses a split under 8
+  of the bar's deviations; the 5-day windows collect other events' steps), and it widens the one
+  reading `WITNESS_MIN_LOG`'s provenance says a dividend can fake. §6 item 1 says why the windowed
+  reading is the worse instrument.
+- **O3 (cut after the latest undecided record)** - §5: 60% of the bars of 22 series refused to avoid
+  one seam each, permanently.
+
+### Refined
+
+**O2′ - the located step, placed by date, consulted only where HEAD serves the raw jump, and never on
+a series HEAD reads as split-adjusted.** In `series/split_adjust.py`:
+
+1. `adjust` reads every record as HEAD does. Where at least one record reads UNDISCRIMINATED or
+   NOT_THE_RATIO, a witness is present, and NO record of the series reads ALREADY_ADJUSTED by the
+   witness (`by` in witness / witness_seam), each such record is re-read by `witness_step`.
+2. `witness_step(dates, px, witness, effective_date, e)`: q_d = log(last bar of day d / witness d);
+   D = the first witnessed session at or after the record; step = q_D - q_(D-1). **RAW** when
+   |step - e| <= `WITNESS_TOL` x |e| AND |step| >= `WITNESS_PLACE_K` x the robust sd of the up to
+   `SIGMA_BARS` steps before D (at least `MIN_RETURNS` of them) AND |step| exceeds every other step
+   within +-`MATCH_WIN` sessions. **ADJUSTED** when |step| <= `WITNESS_TOL` x |e|. Else undecided.
+   Every constant is HEAD's own; no new number is introduced, but each is applied to a new reading,
+   which is the decision-path change this ruling carries.
+3. RAW applies the record at **D's first bar** (verdict APPLIED, `by` = `witness_step`), and
+   `misplaced_prints` runs on it as on every applied record. ADJUSTED records ALREADY_ADJUSTED
+   (`by` = `witness_step`), serving what HEAD served. Undecided keeps HEAD's verdict.
+
+**L1** - `market_data._split_adjusted` and `split_adjustment` take the field actually read
+(`field=None` meaning the default); the "never touch a daily adjusted series" guard keys on it, so a
+daily series read on `close` (`get_daily`'s `foreign` path) is read like any unadjusted series.
+
+**L2** - `split_records.adjusted_daily_witness` refuses (None) a daily file whose sidecar names a
+field other than `adjusted_close`.
+
+### Recommendation
+
+**O2′ with L1 and L2.** O2′ is the only option that closes the gap on the stores (37 of 40 applied,
+the seam gone on all 37, §7), moves no record HEAD decides (it is consulted only after HEAD), and
+uses no new constant. The remaining three stay as HEAD serves them, which is no worse than today. Its
+cost is the indistinguishable world step 2 names: a series split-adjusted but not dividend-adjusted,
+with ONE record and a dividend of about |e| on D. Our stores hold no such series (§5, §7), and the
+vendor says its intraday is never adjusted (§6, B). The series guard covers it only where a second
+record exists. That cost is reported by the gate, not hidden. L1 and L2 remove two ways a witness or
+a guard can read the wrong field; both have zero reach today (§5) and move no number.
+
+**Pooling fixed here, before any prediction:** each simulated criterion is read PER CELL (per ratio
+x noise level), not pooled, and the live-cache criterion per record.
