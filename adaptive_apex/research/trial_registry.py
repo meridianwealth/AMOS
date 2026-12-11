@@ -205,6 +205,17 @@ RECORD_FIELDS_V2 = RECORD_FIELDS + ("route",)
 #: reads the raw row's KEYS.
 RECORD_FIELDS_V3 = RECORD_FIELDS_V2 + ("w_form",)
 
+#: F335 / CL-1415, 2026-12-11: the record's FOURTH version — version 3 plus
+#: `registered_on`, the day the act of registering happened (the writing
+#: run's own day). `date` is the day the trial is ABOUT, and in the creation
+#: loop's continuous mode that is the cell's latest BAR date (`cell_run_on`,
+#: "cells re-key by each instrument's latest bar date"), which on a stale
+#: series is years before the spawn: 54 fabric hand-offs were dated 2022-2025
+#: from it. A reader asking WHEN a strategy was born reads `registered_on`;
+#: a row written before this version carries no key and reads None, and a
+#: None means "not recorded", never "same as `date`" (`registered_day`).
+RECORD_FIELDS_V4 = RECORD_FIELDS_V3 + ("registered_on",)
+
 #: Shortest `basis` this module will accept.
 #:
 #: R1 — BASIS: **chosen a priori.** The ICMJE's own failure mode is not only a
@@ -491,6 +502,10 @@ class Trial:
     #: F12 / CL-783: for a spawn's EPISODE trial, the weight form it was
     #: frozen with (`spawn.W_FORMS`); None otherwise and for rows before V3.
     w_form: Optional[str] = None
+    #: F335 / CL-1415: the day the registration was WRITTEN (the run's day),
+    #: beside `date`, the day the trial is about; None where the writer did
+    #: not state it and for rows before V4.
+    registered_on: Optional[str] = None
 
     @property
     def is_resolved(self) -> bool:
@@ -513,6 +528,7 @@ class Trial:
             "retrospective": self.retrospective,
             "route": self.route,
             "w_form": self.w_form,
+            "registered_on": self.registered_on,
         }
 
 
@@ -667,8 +683,21 @@ def read(path) -> tuple:
             # version 1 rows carry no `route` key (see RECORD_FIELDS_V2)
             route=row.get("route"),
             # rows before version 3 carry no `w_form` key (RECORD_FIELDS_V3)
-            w_form=row.get("w_form"))
+            w_form=row.get("w_form"),
+            # rows before version 4 carry no `registered_on` (RECORD_FIELDS_V4)
+            registered_on=row.get("registered_on"))
     return tuple(folded.values())
+
+
+def registered_day(row: Mapping) -> Optional[str]:
+    """The day a raw pool row was REGISTERED, or None where it says nothing.
+
+    F335 / CL-1415: the one reader of "when was this registered". It never
+    falls back to `date`: in continuous mode `date` is a bar date, and a
+    fallback would hand that bar date back as a birth day, which is the
+    defect itself. A caller that wants a bound says so where it uses one."""
+    v = row.get("registered_on")
+    return str(v)[:10] if v else None
 
 
 def count(path, *, trial_type: Optional[TrialType] = None) -> int:

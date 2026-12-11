@@ -238,8 +238,17 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
           regime_label: Optional[str] = None,
           family: Optional[str] = None,
           regime_weight_values: Optional[Mapping] = None,
-          form: Optional[Mapping] = None) -> SpawnedStrategy:
+          form: Optional[Mapping] = None,
+          registered_on: Optional[str] = None) -> SpawnedStrategy:
     """Bind, stamp, freeze, and register the one trial. R-CL-24 enforced.
+
+    `registered_on` (F335 / CL-1415): the day this spawn is WRITTEN, the
+    calling run's own day, recorded on the trial row beside `spawned_on`
+    (`trial_registry.RECORD_FIELDS_V4`). A caller whose `spawned_on` is a
+    DATA date (the creation loop's continuous mode keys a cell by its latest
+    bar) must pass it, or every reader of the pool takes that bar date for
+    the birth day. Omitted, the row says None: not recorded. It is a fact of
+    the act, so a respawn never inherits it.
 
     `form` (F88 / CL-298, RULED, addendum 799): the §E form record
     the caller built and assessed in SHADOW (`research/creation_form.record`).
@@ -341,6 +350,8 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
         # with, read off the strategy (never a literal), so K02's
         # constant-field rule can see the trial row's form.
         w_form=strategy.w_form,
+        # F335 / CL-1415: the day of the act, beside the day it is about.
+        registered_on=registered_on,
         basis=(f"spawned from shape {binding.shape!r} via "
                f"{binding.map_version} (cutoff {binding.convention_cutoff}); "
                f"origin {origin}: {origin_reference}; tier {tier}"

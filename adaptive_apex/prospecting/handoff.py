@@ -30,6 +30,21 @@ history of past tables, so a strategy spawned on an instrument the table
 carried then and dropped since is not credited here. That is a gap in the
 table's own record, named, not papered over.
 
+THE SPAWN DAY (F335 / CL-1415, 2026-12-11). A hand_off row is dated by
+the day the strategy was BORN, read from the pool row's `registered_on`
+(`trial_registry.registered_day`). It was dated by the pool row's `date`,
+which in the creation loop's continuous mode is the cell's latest BAR date:
+measured on the live ledger, 54 of 9,707 hand_off rows were dated 2022-2025
+though recorded from 2026-09-18, and the latency fold showed a hand-off
+years before the first sentinel. A pool row written before the field
+existed says nothing about its birth day; its hand_off keeps the trial
+date, a LOWER bound (data cannot postdate the run that read it; measured
+within one day of the judge day for 294 of 297 judged strategies, and years
+early on a stale series), and says so in its finding between
+`SPAWN_DAY_MARK` and `SPAWN_DAY_END`. `ledger_folds.pipeline_latency`
+trusts `occurred_at` only on a `SPAWN_RECORDED` row and reads every other
+hand_off by the day the fabric recorded it, an upper bound.
+
 DETERMINISM: dates are threaded; no clock. Read-only on every store but
 the fabric ledger.
 """
@@ -46,6 +61,18 @@ from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: F326 / CL-1406: a hand_off look's compute is UNMETERED (None), never 0.0.
 _LOOK_COST = dict(LOOK_COST)
+
+#: F335 / CL-1415: how a hand_off row's `occurred_at` was found, written into
+#: its finding between these marks. `SPAWN_RECORDED`: the pool row's own
+#: `registered_on`. `SPAWN_TRIAL_DATE`: the pool row recorded no birth day and
+#: `occurred_at` is its trial date, a lower bound that is a BAR date in
+#: continuous mode. A row with no mark predates this rule and is read as the
+#: second kind (`ledger_folds.pipeline_latency`).
+SPAWN_DAY_MARK = "[spawn day: "
+SPAWN_DAY_END = "]"
+SPAWN_RECORDED = "recorded"
+SPAWN_TRIAL_DATE = ("unrecorded; occurred_at is the trial date, a lower "
+                    "bound that is a bar date in continuous mode")
 
 
 def spawned_strategies(pool_path) -> List[dict]:
@@ -69,10 +96,14 @@ def spawned_strategies(pool_path) -> List[dict]:
         inst = ib.split(" ")[0] if ib else ""
         if not inst:
             continue
+        from adaptive_apex.research.trial_registry import registered_day
         out.setdefault(r["strategy_id"], {
             "strategy_id": r["strategy_id"], "instrument": inst,
             "bar": (ib.split(" ")[1] if " " in ib else "1d"),
-            "date": str(r.get("date") or "")})
+            # the day the trial is ABOUT: a bar date in continuous mode
+            "date": str(r.get("date") or ""),
+            # F335 / CL-1415: the day it was BORN, None where unrecorded
+            "registered_on": registered_day(r)})
     return list(out.values())
 
 
@@ -158,13 +189,17 @@ def sync(*, ledger: FabricLedger, on: str, tick: str, pool_path,
         if states & {"ready", "not-ready"} or state in states:
             rep["already_recorded"] += 1
             continue
+        born = s.get("registered_on")
+        how = SPAWN_RECORDED if born else SPAWN_TRIAL_DATE
         ledger.append(FabricEntry(
             entry_id=f"{tick}-handoff-{sid}-{state}", event=FabricEvent.LOOK,
-            recorded_on=on, occurred_at=s["date"] or on, patch_id=patch,
+            recorded_on=on, occurred_at=born or s["date"] or on, patch_id=patch,
             stage="hand_off", cost_vector=dict(_LOOK_COST),
             strategy_id=sid,
-            findings=(f"{inst} {s['bar']}: spawned {s['date']} by the "
-                      f"creation loop from a table row; {finding}; "
+            findings=(f"{inst} {s['bar']}: spawned {born or 'on a day the pool did not record'} "
+                      f"by the creation loop from a table row (its trial date "
+                      f"{s['date'] or 'blank'} is the day the trial is about); "
+                      f"{SPAWN_DAY_MARK}{how}{SPAWN_DAY_END}; {finding}; "
                       f"{CLASS_MARK}{lookup(class_of, inst)}{CLASS_END}; "
                       "join on the CURRENT table (no table history kept)")))
         rep["written"] += 1

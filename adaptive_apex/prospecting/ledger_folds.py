@@ -36,17 +36,34 @@ def pipeline_latency(entries: Sequence[FabricEntry]
     """Per patch: first timestamp seen at each stage, plus the derivation
     status. P-R23's per-family latency is the difference between these
     marks joined to the creation ledger by the hand_off rows' strategy
-    ids; this fold supplies the fabric half of that join."""
+    ids; this fold supplies the fabric half of that join.
+
+    F335 / CL-1415: a hand_off row's mark is its `occurred_at` only where the
+    row says the pool RECORDED the birth day (`handoff.SPAWN_RECORDED`
+    between `SPAWN_DAY_MARK` and `SPAWN_DAY_END`). Any other hand_off row's
+    `occurred_at` is the pool's trial date, a BAR date in continuous mode
+    (2022-02-16 on a patch first looked at 2026-09-08, measured); its mark is
+    the day the fabric RECORDED it, the one date on the row known to be no
+    earlier than the spawn, and the status counts those rows. Every other stage's mark is its `occurred_at`, as
+    before."""
+    from adaptive_apex.prospecting.handoff import (
+        SPAWN_DAY_END, SPAWN_DAY_MARK, SPAWN_RECORDED)
+    recorded = SPAWN_DAY_MARK + SPAWN_RECORDED + SPAWN_DAY_END
     marks: dict = {}
     handoffs = 0
+    undated = 0
     for e in entries:
         if e.event is not FabricEvent.LOOK or e.stage not in _STAGE_ORDER:
             continue
+        when = e.occurred_at
         if e.stage == "hand_off":
             handoffs += 1
+            if recorded not in (e.findings or ""):
+                undated += 1
+                when = e.recorded_on
         patch = marks.setdefault(e.patch_id, {})
-        if e.stage not in patch or e.occurred_at < patch[e.stage]:
-            patch[e.stage] = e.occurred_at
+        if e.stage not in patch or when < patch[e.stage]:
+            patch[e.stage] = when
     if handoffs == 0:
         status = ("no hand_off rows yet — the shadow phase's incumbent "
                   "still chooses, so latency past the fabric's own stages "
@@ -54,7 +71,12 @@ def pipeline_latency(entries: Sequence[FabricEntry]
                   "declared neutral prior (P-R23)")
     else:
         status = (f"{handoffs} hand_off row(s); join to the creation "
-                  "ledger by strategy id for spawn/batch/pilot marks")
+                  "ledger by strategy id for spawn/batch/pilot marks"
+                  + (f"; {undated} of them record no spawn day (dated by "
+                     "the pool's trial date, a bar date in continuous mode; "
+                     "F335 / CL-1415) and are marked by the day the fabric "
+                     "recorded them, an upper bound"
+                     if undated else ""))
     return {p: dict(stages) for p, stages in sorted(marks.items())}, status
 
 

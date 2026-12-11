@@ -5269,6 +5269,9 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # as a FIELD of the frozen record and the KC4 row.
             route=_rt.SWEEP,
             regime_weight_values=_f20_values,
+            # F335 / CL-1415: `use_run_on` is the cell's BAR date in
+            # continuous mode; the day of the act is this pass's `run_on`.
+            registered_on=run_on,
             # F88 / CL-298: the form, assessed in SHADOW before the pilot and
             # the judge; its digest rides on the trial's hashed basis.
             form=_form_rec)
@@ -5338,7 +5341,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 origin_reference=(strategy.origin_reference
                                   + f"; measured respawn "
                                     f"{measured:.5f}"),
-                regime_label=_dev_label)
+                regime_label=_dev_label,
+                registered_on=run_on)   # F335 / CL-1415
             pool_ids.add(sid2)
             trips = measured
         if outcome != "continue":
