@@ -257,3 +257,55 @@ and `tools/fold_claim.py` refuses `--provisional` for Sharia rows. The ask is **
 - (c) After O1, the testing gate still reads any of the 74 as PASS.
 - (d) After O1, a twin of any of the 74 loses its PASS (coverage lost).
 - (e) The window boundary is inclusive: a PASS with `valid_until == on` is not swept.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+**Gate:** `scripts/mc_cl1405_lapsed_approvals.py`, committed ALONE after this section and before any
+scored run. Nothing is built: the row is ruling-held (3.2). The gate therefore carries the
+recommendation as two candidate functions of its own: `sweep_lapsed`, which is R1 to R3, and
+`bridge_o1`, which is R4. They are the specification the build must reproduce after the ruling. The
+gate calls the real `ScreenOnTouchGate`, `universe_screener`, `build_synced_universe` and
+`screening_stage.resolve`. **There are no random draws.** The gate is deterministic, so the
+fixed-and-fresh seed leg of FIX_DRILL step 13 does not apply, and this says so instead of inventing a
+seed.
+
+**Inputs, fixed now.** Copies, taken at the results run, of the live tree's
+`data/prospecting/screen_buckets.json`, `config/instrument_universe.yaml`,
+`data/prospecting/instrument_universe_discovered.yaml`, every `universe_u-*.json` and
+`data/compliance/screening_register.jsonl`. The gate prints each file's sha256 and row count. `on` is
+2026-12-11. Plants are built inside the gate on top of the copied record.
+
+**Criteria. Each one is PASS or FAIL, and each says what a FAIL does to R-CL1405-1:**
+
+- **C1, the real record, O0 reproduced.** On the copied record with today's code, the count of
+  lapsed approvals that the testing gate reads as PASS equals the count of lapsed approvals that are
+  synced. Step 1 measured 74 and 74. *FAIL means step 1's measurement does not reproduce, and the
+  ask is not sent.*
+- **C2, the real record, O1 (3.3 a, c).** After `sweep_lapsed` and `bridge_o1`: 0 lapsed approvals
+  remain; 0 of the 1,160 in-window verdicts change bucket, `screened_on` or `valid_until`; 0 of the
+  formerly lapsed instruments read PASS at the testing gate; and the synced file loses exactly the
+  formerly lapsed approvals that did not re-approve. *FAIL means O1 is wrong as specified, and it is
+  not recommended.*
+- **C3, coverage (3.3 d).** After O1, every mirror twin of a formerly lapsed instrument that read
+  PASS before still reads PASS at the testing gate. *FAIL means coverage was lost, and the ask must
+  say so.*
+- **C4, plant, still passing (3.3 b).** A lapsed approval outside every snapshot whose `*.FOREX`
+  symbol carries a `PASS` note in the discovered file re-approves, with `valid_until` equal to the
+  tick's window, and stays synced. *FAIL means O1 drops a passing instrument, and there is no build.*
+- **C5, plant, boundary (3.3 e).** An approval with `valid_until == on` is untouched by the sweep and
+  stays synced. *FAIL means an off-by-one, and there is no build until it is fixed.*
+- **C6, plant, R1.** A second sweep on the same `on`, after the first, re-screens 0 verdicts.
+  *FAIL means break O1 (c) is not cured.*
+- **C7, plant, R4.** With the sweep NOT run, `bridge_o1` alone still keeps every lapsed approval out
+  of the synced file. *FAIL means the defence for a missed tick does not hold.*
+
+**Materiality.** Every criterion is a count compared with zero, or with a count measured in step 1.
+Each guards one item of 3.3, or the reproduction of step 1. No tolerance is set, because none is
+needed: no figure is estimated.
+
+**What is NOT tested, and stays a stated limit:** a fabric that stalls across a window boundary
+(3.1, "not taken"); whether quarterly is the right cadence (Q16, ruled); the crypto screener's
+review-queue side effect on an out-of-snapshot re-screen (break O1 b). There are 0 such verdicts
+today, so it cannot be measured on the real record.
