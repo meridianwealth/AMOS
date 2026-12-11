@@ -2472,7 +2472,7 @@ CLUSTERS = (
     Cluster(
         key="F245-AUTHORITY-LADDER-NEVER-STEPS",
         mechanism="the authority ladder's one promotion and repair step, SuiteRecord.step_at_boundary, is called by no nightly, loop or tool, so no health suite can earn RED or leave quarantine and the freeze board is inert with no until; what a boundary is for a nightly suite is not ruled",
-        rows=("914", "1142", "1424"),
+        rows=("914", "1142", "1424", "1425"),
         founded_on=("914",),
         files=("adaptive_apex/health/authority.py", "scripts/run_health_checker.py"),
         tier=2,

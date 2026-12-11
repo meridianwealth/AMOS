@@ -1,0 +1,18 @@
+{
+ "fault": "**[PROSPECTING]** A failed acquisition fetch is ledgered at zero data_fetch_cost although the vendor charges a failed lookup: `governed_series_provider` writes the FAILED entry with `cost_vector=dict(_ZERO_COST)` after the EODHD call has been made, so the per-day line reads about 230 calls a day as none, and every reader of the line (the ceiling check, `spend_from_ledger`, any dual price) under-reads the quota by the failed share",
+ "where": "`adaptive_apex/prospecting/emission.py` (`governed_series_provider.provide`, the `except Exception` branch after `_fetch(node)`: `cost_vector=dict(_ZERO_COST)` on the `-acqfetch-failed-` entry, line 316) `adaptive_apex/data_vendors/fetch_memory.py` (docstring: the vendor quote)",
+ "today": "Each prospecting tick asks EODHD for the uncached nodes; a node the vendor answers with a 404 or an empty body is written FAILED with a zero cost vector and an ACQUISITION_PROPOSAL, and is asked again the next tick (the acquisition lane does not read fetch_memory's 28-day park). The data_fetch_cost line therefore records 775 charged calls in its lifetime while 24,646 failed calls, each charged by the vendor, are recorded as cost 0.",
+ "evidence": "measured 2026-12-11 by A8 at wt-A8 HEAD 2ae03ebf, live fabric ledger read by research/R-CL1142-gate/measure_spend.py (output research/R-CL1142-gate/measure_spend.out.json): ACQUISITION_FETCH metered 775, failed 24,646 (230 on 2026-12-10, 230 on 2026-12-11), every failed row `\"data_fetch_cost\": 0.0`; a 2026-12-10 failed row reads `151.HK: fetch FAILED (MarketDataMisuse: 151.HK: the vendor returned nothing)` and 24 of that day's read `VendorNotFoundError: not found (404) calling https://eodhd.com/`. Code: `emission.py:316` `cost_vector=dict(_ZERO_COST),` inside the `except Exception as exc:` branch that follows `series = _fetch(node)`. Vendor (grade B, the vendor's own limits page, quoted in-repo): `fetch_memory.py:15` `EODHD's own limits page says *\"Failed lookups are charged\"*`. Not measured: whether a MarketDataMisuse 'returned nothing' made a vendor call in every case (a cache-side refusal would not); the 404 rows did. Found while routing CL-1142 (F245).",
+ "why": "The per-day line is Hussain's ruled ceiling (addendum 166) and its unit is vendor calls. A charged call written as zero is R4 clause (c)'s case in a cost field: readers take it as nothing spent, so the line can read far below the vendor's own count and the ceiling or a dual price would bind late or never.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K07",
+ "class_comment": "a vendor-charged failed call ledgered at zero cost",
+ "owner_module": "adaptive_apex/prospecting/emission.py",
+ "cluster": "F245-AUTHORITY-LADDER-NEVER-STEPS",
+ "related": {
+  "CL-1406": "CL-1406 is costs the fabric does NOT meter (compute, tokens) written as measured zeros, and proposals never costed; this row is a cost the vendor DOES charge, one call per failed lookup, written as zero on the fetch entry. Fixing CL-1406's unmetered zeros leaves this row's charged call at zero.",
+  "CL-1424": "CL-1424 is the window the spend is summed over (lifetime against a per-day line); this row is a charged call missing from the sum whatever the window.",
+  "CL-1142": "CL-1142 is that no tick moves the dual price; this row is that the spend a price or ceiling would read leaves out the failed calls."
+ }
+}

@@ -3848,6 +3848,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1422": "K05",
     # a per-day budget line read with a lifetime spend total
     "CL-1424": "K07",
+    # a vendor-charged failed call ledgered at zero cost
+    "CL-1425": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
