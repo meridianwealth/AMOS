@@ -124050,3 +124050,5 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
 - the O3' DATE-locator build `CL-1269` (BUILD)
+
+*Dated note 2026-12-11 (amos-assistant), so the ruling recorder can bind one quote:* CL-1269 RULED by Hussain, *"yes"* (the O3' DATE-locator build of Q1, with Q2 keeping section 46.9 as stated above); assigned to A3.
