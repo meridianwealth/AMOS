@@ -122731,3 +122731,41 @@ LEFTOVERS: CL-1428 open in F58 (A4 next) | submit a new F58 close after CL-1428 
 FILES. `adaptive_apex/governance/live_stores.py` (`snapshot_paths`), `adaptive_apex/governance/evidence_snapshot.py` (`take`), `tests/test_cl1423_cache_evidence_walk.py` (new), `research/R-CL1423-cache-evidence-walk.md` (new, with its `.refetch.json` and `.verify.json`), `research/cl1423/focused_raw.txt`, `adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json` (1423 DONE).
 
 RULINGS: R-CL1423-1 PROVISIONAL, self-resolved. It widens the snapshot's walk only, chosen over reclassing (O2) and a hash chain only (O3), with its seven-item break-test in the note's section 3. Its note is NOT READY on G1 alone, said above. Sent to amos-assistant for Hussain's confirm.
+
+## Addendum 1706 — F322 / CL-1403, CL-1426 BUILT PROVISIONAL at bb3a9cf9: the targeting table's cut orders every patch by the attention index, not by daily volatility; the index reaches each row; a level_moves freeze no longer crashes the cut (session A3, worktree wt-A3, 2026-12-11)
+
+Handed by amos-assistant from batch B-2026-12-11 (fabric first). The defect, as A6 measured it in fabric contract step 3 (`research/R-FABRIC-CONTRACT-2026-12-10.md` section 5.2 (a)): `adaptive_apex/prospecting/emission.py` sorted with *"patch_rank.get(r[0].patch_id, 10 ** 6), -(r[2].daily_vol or 0.0)"* and cut with *"rows = rows[:top_n]"*, and the allocator handed it *"ranks = {p: i for i, p in enumerate(result.focus)}"* (`scripts/run_prospecting.py`). Every unfocused patch tied at 10**6, so raw daily volatility filled the 73 slots past the focus with crypto. Meanwhile forex/global/majors (0.2192) and commodity/global/spot-metals (0.1142) out-indexed crypto/global/board-admitted (0.0714). Each row wrote *"index_value=reading.daily_vol"* and claimed *"allocator focus order across patches"*.
+
+**The gap (R3).** The allocator indexed all 43 patches each tick and wrote each index to the ledger, but the cut never read those indexes. Without it, the slots past the focus went to the most volatile instruments whatever the index said, and creation's attention order (`creation_universe_sync.attention_order`, ranked by `index_value`) read a volatility as the index.
+
+**The build (bb3a9cf9).**
+- `focus_allocator.AllocationResult` gains `index_values` (each patch's index this tick, the INDEX_VALUE row's own figure) and `cut_order()`: the focus in focus order, then every other patch by index, ties by patch id.
+- `emission.PatchOrder` carries the ranks, the index and the focused set. `run_tick` cuts by it, writes the patch index as `index_value` (None where none was computed, including the a-priori path), and writes a per-row `rank_basis` naming the order that placed the row.
+- `run_prospecting.py`'s allocator returns `PatchOrder.from_allocation(result)`; the pre-screener keeps the focus ranks it always read.
+- `health/stage_probers.py` formats a None index as "none" rather than raising.
+
+**What it does that the check does not require.** Creation's attention order now reads the fabric's own index; a patch with no index is named on its row and placed last; and the basis is per row, so a focused row and an index-placed row are told apart.
+
+**CL-1426, found on the way and logged through the door (K05, joined to F322; door lines e4655e17).** The allocator's `level_moves` freeze branch returned 0, which `run_tick` took as a rank map, so a freeze crashed the day's table cut instead of skipping the allocation. Fixed in the same build: the branch returns None, and `run_tick` raises a named TypeError for any other non-order return.
+
+**Measured (derived from data: `research/data/R-CL1403/measure_cut.py` over the live `data/prospecting/` stores written 2026-12-11 00:37).** The shipped reconstruction matches A6's count and today's table: equity 47, crypto 73. The build's cut on both 2026-12-10 and 2026-12-11 is equity 81, crypto 39. The 73 slots past the focus go to 15 equity patches (index 0.30 to 1.12), crypto/global/commodity-gold (0.7362) and crypto/global/lookthrough-admitted (0.3627, 37 rows); board-admitted crypto leaves. **Where the verdict does not move, that is the finding (R3):** forex first enters at row 136 and spot metals at row 253, on merit, because 22 patches out-index forex. The cut fix alone does not put FX or commodity on the table. What keeps forex's index low is F324 / CL-1404 (forex never seeded, landed upstream today, so it changes future indexes only) and the provisional index terms (R-CL729-1). C-G20's watch floor was already met: 73 FX and 21 commodity are watched daily.
+
+**Proof.**
+- `tests/test_cl1403_table_cut_by_index.py`: 18 collected, 18 passed.
+- Six plants are RED on HEAD: the four cut plants at import (`PatchOrder` absent); the prober plant on the HEAD `stage_probers.py`; and `test_plant_cl1426_the_freeze_branch_skips_with_none_not_a_number` on the HEAD script.
+- Twins: focus order held against a higher index, ties broken by patch id, vol inside a patch, an unindexed patch last, the a-priori path, a legacy rank mapping, a None return writing the table.
+- Focused with scanners (`tools/suite_time.py focused --scanners --run`) on 5d8a723b: 2,088 collected, 2,088 passed. Live lane: 5 collected, 5 passed.
+- An earlier run on 1fbc6563 (2,078 collected, 2,074 passed) had 3 ENV errors (git object writes "Permission denied" in pytest temp repos) and 1 PEER failure (`tools/batch_close.py`, the UTF-8 console scan, changed upstream since). None of them recurred on the synced head.
+- `scripts/fix_loop.py take CL-1403` REFUSED: *"not a live row in the queue"*. The note `research/R-CL1403-table-cut-by-index.md` carries Route, Differential, Gap, Classification, Pre-mortem, graded research, Reconciliation, the measurement, the simulation leg (planted run) and Agreement.
+
+**The worktree.** wt-A3 could not sync while it held A3's parked CL-1154 edits. On Hussain's "yes to both the blocked ones" (relayed by amos-assistant, 2026-12-11), the parked set was saved byte-exact to `C:/dev/AdaptiveApex/_drafts/A3_CL1154_parked/` (binary patch, whole copies of all 10 files, SHA256SUMS.txt). The 9 tracked files were then restored to HEAD by path, the untracked test was removed, and the tree synced.
+
+RULINGS: none yet. One self-resolved reading, PROVISIONAL **R-CL1403-1**, routed to amos-assistant: C-O7 (index ordering) and Q20 ("entry to the list stays on merit") require the cut to order every patch by the attention index, with no reserved table slots for any class. Recommendation: confirm. Break-test: reserving ~10 FX and ~10 commodity rows would read Q20's floor on what the fabric WATCHES as a floor on what it hands to creation, which his answer rules out.
+
+FILES. `adaptive_apex/prospecting/emission.py`, `adaptive_apex/prospecting/focus_allocator.py`, `scripts/run_prospecting.py`, `adaptive_apex/health/stage_probers.py`, `tests/test_cl1403_table_cut_by_index.py` (new), `research/R-CL1403-table-cut-by-index.md` (new), `research/data/R-CL1403/` (new: measure_cut.py, measure_2026-12-10.txt, measure_2026-12-11.txt, fault_freeze_return.json), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1426 door lines, e4655e17), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- The cut ranked unfocused patches by daily vol and wrote vol as index_value: built in bb3a9cf9. `FIXED CL-1403`
+- A level_moves freeze returned 0 and crashed the cut: built in bb3a9cf9. `FIXED CL-1426`
+- The cut fix does not table FX or commodity today (forex row 136, spot metals row 253, by the index). `LIMIT — the index's own value, F324 and R-CL729-1 own it`
+- Within one patch, creation keeps its own catalogue order, since all of a patch's rows share one index_value; reading the table position needs creation_universe_sync.py, held by A5 (F325). `LIMIT — stated in the note, not built`
