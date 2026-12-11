@@ -4,7 +4,7 @@ Session A3, worktree wt-A3, 2026-12-11. The build is bb3a9cf9 (ledger addendum 1
 build note is `research/R-CL1403-table-cut-by-index.md`. This note carries the four steps of the
 one reading the build rests on.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **The question.** Hussain's Q20 answer (`research/R-FABRIC-CONTRACT-2026-12-10.md` 4.1, "yes")
 made "~10 FX pairs and ~10 commodities" a FLOOR on what the fabric WATCHES, "not on what it
@@ -58,3 +58,15 @@ volatility as `index_value`, and claims "allocator focus order" for a volatility
 Only A orders by merit. B and C admit FX and commodity by class, at a lower index than what they
 displace, and each adds a number. D is the defect. A's own break is real: it inherits the index's
 known under-rating of forex. That break is owned by the index (F324, R-CL729-1), not by the cut.
+
+## 2. Step 2 — graded sources, full text, at each break
+
+| Grade | # | Source | Locator | Read | Bears on |
+|---|---|---|---|---|---|
+| A | S1 | Villar, S. S., Bowden, J. & Wason, J. (2015), "Multi-armed Bandit Models for the Optimal Design of Clinical Trials: Benefits and Challenges", *Statistical Science* 30(2), doi:10.1214/14-STS504 | https://ar5iv.labs.arxiv.org/html/1507.08025 (arXiv 1507.08025) | full text, section 3.1 "The Gittins Index Theorem" | Option A: allocate to the arm with the highest index, the index of each arm computed from that arm alone. A peer-reviewed review restating a theorem proved independently several times; it does not prove it itself |
+| E | S2 | Li, F., Liu, J. & Ji, B. (2019), "Combinatorial Sleeping Bandits with Fairness Constraints", arXiv:1901.04891 v3 (peer-reviewed venue not checked, so graded E here) | https://arxiv.org/html/1901.04891v3 | full text, sections I-III (the first ~40,000 characters verbatim) | ARGUES THE OTHER WAY, for Options B and C: a learner may be required to give each arm a minimum share of plays |
+| E | S3 | Cohen, S. N. & Treetanthiploet, T. (2019), "Gittins' theorem under uncertainty", arXiv:1907.05689 | https://arxiv.org/abs/1907.05689 | ABSTRACT ONLY — NOT USED | would limit S1 under model uncertainty; abstract only, so not leaned on |
+
+**At Option A's break (the index under-rates forex).** S1, section 3.1, verbatim (the fetch tool returned the sentence as consecutive fragments of at most 125 characters, joined here): *"Specifically, the optimal policy pi* for problem P is to work on the bandit process with the highest index value, breaking ties randomly."* And: *"The Index theorem's significant impact derives from the possibility of using such a result to break the curse of dimensionality by decomposing the optimal solution to a K-armed MABP in terms of its independent parts"*. Scope: infinite horizon, geometric discounting, independent arms that do not change while idle. The fabric's patches are not that setting (the index is grade E and the patches drift while unfocused), so S1 shapes the ordering principle and does not prove the cut optimal. What S1 does settle for this break: the index policy ranks EVERY arm by its own index, and a wrong index is cured by computing the index correctly, not by overriding it per class. Forex's under-seeding is an index input (F324 / CL-1404).
+
+**At Options B and C (a reserved share).** S2, section I, verbatim fragment: *"the player must ensure a (possibly different) minimum selection fraction for each individual arm"*; and *"she is also faced with a _new dilemma_: how to manage the balance between maximizing the reward and satisfying the fairness requirement"*. So a reserved floor is a legitimate design, but it is a REQUIREMENT someone sets: a constraint imposed from outside the reward. It is not something the reward-maximising order produces. In S2 the requirement is given; here, the one requirement Hussain gave (Q20) is a floor on what is WATCHED, and he said entry to the list stays on merit. S2 therefore argues for B only if Hussain sets a hand-off floor, which he has not.
