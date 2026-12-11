@@ -1,0 +1,200 @@
+{
+ "version": 1,
+ "note": "research/R-CL1142-1-dual-price-four-steps.md",
+ "claims": [
+  {
+   "key": "054e0a347dcea53a",
+   "claim": "Self-resolved under ledger 0766b79b, built PROVISIONAL, surfaced to amos-assistant.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "self-resolution asserted only in note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "0c908b1d9d26c062",
+   "claim": "A price on this line becomes a RANKING device only when acquisitions carry unequal measured gains; that is named as a seam, not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "design claim only in research note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "21e5aebba544694d",
+   "claim": "P-R11 and P-R18 implemented with their shipped constants; the phase horizon is an UNRULED a-priori choice already in the code, used PROVISIONAL and surfaced.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "implementation claim only in note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "2516a8fc24f4d992",
+   "claim": "--plant-skip-day now makes I6r FAIL (156 worlds): the plant is seen.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1142-gate/mc_cl1142_i6r_plant_skip_day.out",
+   "why": "I6r fails 156 worlds, verdict FAIL",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2724fb9a8354eeeb",
+   "claim": "A per-day (renewing) line's dual price is 0, by construction, and says so. Unused quota is lost at the reset (4.1), so a cross-day price that banks a look while today's room remains gives up quota for nothing; within the day the ceiling's c",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "design claim only in research note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "371797be1759fb3d",
+   "claim": "A budget the ceiling truncates (G2): covered by O2 on renewing worlds (price 0 on every day, I7).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "coverage claim only in note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "39cd41eaf4b09d5d",
+   "claim": "The phase horizon is the calendar quarter, PROVISIONAL (R-CL1142-1). The envelope phase has no end date (4.2); phase_calendar (\"calendar quarter; chosen a priori, UNRULED\") is the horizon the governor's callers already use.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/phase_calendar.py",
+   "why": "quarter phase chosen a priori, UNRULED in code docstring",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "4190d83b27900f0a",
+   "claim": "I8 (reported): I1, I4, I5 and every I7 figure equal section 7's; 1142: equal; 20261211: equal; fresh 1952167015: —; bar: —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1142_dual_price.json",
+   "why": "I1/I5/I7 figures match section 7 record",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "4d725a8cdf8d7b07",
+   "claim": "Unknown horizon: not simulated; the horizon is the PROVISIONAL quarter (R-CL1142-1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "scope statement only in note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "5b4a4d916d63b600",
+   "claim": "A failed fetch is charged one call (CL-1425), on the side of the ceiling (an over-count makes the ceiling refuse earlier, never later; a 'returned nothing' that never reached the vendor is counted, and that is stated).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "failed-fetch charge only described in note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "67b0de4b9531b22d",
+   "claim": "Runs: fixed seeds 1142 and 20261211 with the live record, record artifacts/mc_cl1142_dual_price_i6r.json;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1142_dual_price_i6r.json",
+   "why": "seeds 1142, 20261211, live record read, PASS",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "739b67a267b496e9",
+   "claim": "Gate scripts/mc_cl1142_dual_price.py at blob c304a423d656, unedited since bb243647.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1142_dual_price.py",
+   "why": "git denied; blob hash unreadable",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "74f85e081a1e8826",
+   "claim": "Verdict: GREEN on every seed. With section 7: I1 (no carried price serves more on a renewing line), I4 (no false price on a slack phase line), I5 (an over-pace phase line is priced within 3 days) and now I6r/I6s (the replay is the stepped r",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1142_dual_price_i6r.json",
+   "why": "all invariants pass; plant outs not opened",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "98ca16290dbafc2b",
+   "claim": "NEW fresh seed 1952167015 (secrets.randbelow(231), never run before), record research/R-CL1142-gate/mc_cl1142_i6r_fresh_seed1952167015.json; the skip-day plant on seed 1142, research/R-CL1142-gate/mc_cl1142_i6r_plant_skip_day.out.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1142-gate/mc_cl1142_i6r_fresh_seed1952167015.json",
+   "why": "fresh seed record and skip-day plant out exist",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a20c9fac85319ba7",
+   "claim": "Spend by the line's period (CL-1424): spend_so_far for a per-day line is today's ledgered spend; for every other line the lifetime sum, as shipped (the ceiling check is unchanged and the ceiling is never raised).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "no spend reader in code; described in note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "c350c95a43d2f393",
+   "claim": "Cost differences: CL-1425 raises the per-day line's ledgered spend by about 230 calls a day (2.4% of the line on the busiest day counting failures); the price does not move on it by design.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "230 calls and 2.4% not recomputable",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "e04a286f55725b09",
+   "claim": "I6s days where sum() rounding changes sign or banking; 1142: 0; 20261211: 0; fresh 1952167015: 0; bar: 0 — PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1142_dual_price_i6r.json",
+   "why": "I6s days 0 on both seeds and fresh",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "e82211ff3864150d",
+   "claim": "I6r worlds where the fresh replay ≠ the stepped object (both +=); 1142: 0; 20261211: 0; fresh 1952167015: 0; bar: 0 — PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1142_dual_price_i6r.json",
+   "why": "I6r differs 0 on both seeds and fresh",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "f60d69d8ae77ebd7",
+   "claim": "R-CL1142-1, self-resolved under ledger 0766b79b: O7r — a per-day line's price is 0 by construction and reported; a phase line is priced by the shipped P-R18 rule replayed per completed tick day over the calendar quarter (the horizon is phas",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "ruling text only in note",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91"
+  },
+  {
+   "key": "fb7757e6f259fca3",
+   "claim": "Small N per cell: the record has 0 binding days and 1 pilot-spend day; nothing is decided on it.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1142-gate/measure_spend.out.json",
+   "why": "pilot_capital spend on exactly one day",
+   "run": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91",
+   "override": "the checker read VERIFIED on a note-only source"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a426f15a-d26a-46ff-b470-bd3cb0a3dc91",
+   "cost_usd": 0.3811424,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 20,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

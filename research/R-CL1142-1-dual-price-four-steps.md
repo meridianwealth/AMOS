@@ -525,3 +525,30 @@ construction and reported; a phase line is priced by the shipped P-R18 rule repl
 day over the calendar quarter (the horizon is phase_calendar's UNRULED a-priori basis: the one clause
 Hussain may want to rule); spend is read by the line's period (CL-1424) and a failed fetch is charged one
 call (CL-1425). Break-test: the gate above, and the build's identity test against the gate's reference.
+
+## 10. Step 4a — pre-registration, amended for the feasibility block (2026-12-11; committed before the gate is changed)
+
+**Why.** `tools/ask_readiness.py` read the note NOT READY on F2: the deciding inputs I6r and I6s are
+declared, and no record carries the `prereg_feasibility.require_inputs` block read before scoring
+(R-CL951-1 o4e, addendum 1542). Nothing else in sections 6 and 8 changes.
+
+**The gate change, and only it.** `run_seed` calls `prereg_feasibility.require_inputs` before any world
+is scored, with `times_entry` counts read from the design alone: **I6r** = the seed's phase worlds
+(WORLDS / 2 = 1,000 decisions), **I6s** = their world-days (1,000 × 120 = 120,000 decisions); minimum
+the module's FLOOR (1), no power floor declared. The block is written into each run's record. Committed
+ALONE after this section.
+
+**Seeds.** Fixed 1142 and 20261211; a NEW fresh seed. **Bars, plants and predictions:** section 8's,
+unchanged; I8 again reported (every other figure must equal section 9's).
+
+Deciding inputs: I6r, I6s
+
+**Disclosure, carried with this amendment.** `tools/refetch_check.py` (record
+`research/R-CL1142-1-dual-price-four-steps.refetch.json`) read both step-2 full-text sources as
+SUMMARY-ONLY: no verbatim text was seen on re-fetch, and for arXiv 2011.10124 the words *"if its
+consumption fits the remaining budget"* are reported to be worded differently in the source. The two
+quotes in section 2 are therefore the research leg's rendering, not verified verbatim; the
+recommendation leans on what they describe (the dual step uses the chosen action's consumption against
+a per-period pace), which the step-2 table states, not on their exact words. `tools/verify_claims.py`
+(record `research/R-CL1142-1-dual-price-four-steps.verify.json`): 6 VERIFIED, 13 LEAD, 1
+UNVERIFIABLE, 0 contradicted.
