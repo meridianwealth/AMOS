@@ -1,0 +1,121 @@
+# R-CL1407-1 — CL-1407: how does a patch climb the attention ladder, and how far may it climb today? (F327, session A15, 2026-12-11)
+
+Ruling ask R-CL1407-1, four steps. Row CL-1407 (vault `05-build/open-items.md`): *"The attention ladder above
+L0 does not run: `attention_index.level_move` (P-R24) and the L1 `light_scan` have no production caller and
+the tick passes the allocator no `next_level_cost`"*. The row's own words name what it decides: the ladder
+moves ATTENTION (an allocation), which the provisional claim refuses as a kept kind (F272 / CL-1043), so this
+is an ask, not a self-resolved provisional. Measured data and scripts: `research/data/R-CL1407-1/`. Tree
+d6a0d7cd; live stores read 2026-12-11 ~18:50Z.
+
+## 1. Route (R4)
+
+Claim: the ladder never moves a patch. FILE and QUOTE: `amos_edge_prospecting_v4.yaml` `attention_ladder.rule`:
+*"a patch may only move one level per cadence tick, and only if its index justifies the cost step; the cost
+ratios between levels are MEASURED from the fabric ledger per instrument class (~10x is the a-priori
+placeholder until then, P-R31); every level records what it spent and found"*. `scripts/run_prospecting.py`
+(the freeze guard before `allocate_attention`): *"level moves are the focus allocation"*. Step 1 (our data)
+answered: the live `data/prospecting/fabric_ledger.jsonl` holds 104,491 LOOK rows, stage `sentinel` 94,779
+and `hand_off` 9,712, **0 at L1, L2 or L3**, and every one carries the same all-zero cost vector, so no ratio
+between levels can be measured from it. Step 2 (the docstrings) agrees and adds a reason: `light_scan.py`
+names the gap it was built for (*"patches climb from L0 straight to L2 — a ~100x cost step — on volatility
+alone"*) and has no production caller. The defect survives the routing: the ladder's parts exist, nothing
+runs them.
+
+## 2. Differential
+
+- **G-A: the ladder is unwired.** `level_move` and `light_scan` have no production caller (row CL-1407's grep;
+  re-checked on d6a0d7cd: `level_move` appears only at its def and the freeze board's name `level_moves`).
+- **G-B: `level_move` itself is wrong for a level-dependent cost step.** It takes ONE `cost_step` and uses it
+  both to climb out of the current level and to descend from it. With a step that grows per level (the design's
+  ~10x), a patch that just climbed is judged against the NEXT level's step and falls back at once. Step 1
+  replays it: 1,887 reversals within three ticks in 1,939 moves.
+- **G-C: the cost step has no unit the index can be compared with.** The index is already *"expected objective
+  gain per unit cost of the NEXT level"* (`focus_allocator.index_policy`). A cost step that multiplies by ~10
+  per level, compared with a per-unit-cost figure, charges the cost twice. Step 1: no recorded index (max
+  2.596) ever clears ten times the fabric mean (median 0.344).
+- **G-D: the levels above L1 have no machinery to run.** L2 is *"the existing edge_screen machinery pointed at
+  it; episodes enter the trial registry"* (KC4-counted) and is preceded by an availability probe that does not
+  exist (`capability_inventory --check availability_probe` and `--check estimate_mode`: no module).
+Evidence that separates them: G-A is measured (0 rows above L0). G-B is reproduced by replaying the shipped
+function. G-C is measured on the recorded index values. G-D is an inventory result. All four are real, and
+each needs a different part of the fix.
+
+## 3. Gap (R3)
+
+Missing: a per-patch ladder level, kept on the fabric ledger, moved at most one level a tick against a cost
+step the index can be compared with, with the L1 look actually run (the light scan, zero KC4) and recorded
+with what it spent and found; and a hold at L1 until L2's probe and machinery exist. Today, in its absence,
+every patch is read at L0 and the top 8 by index are focused; no patch is ever scanned at L1, nothing records
+a level, and C-D3, C-D4 and C-D5 cannot be met.
+
+## 4. Classification (drill step 6)
+
+An allocation of attention: which patches get the L1 scan's compute, and later the L2 trials (KC4-counted).
+Not money, not a venue order, not compliance. It is a kept kind for the provisional claim (F272 / CL-1043:
+the row's word "allocation"), so this is an ask with four steps, and the build waits his word. The hysteresis
+band (0.15, a priori in `attention_index.HYSTERESIS`) is CL-1392's figure (fabric contract Q14) and is NOT
+asked or moved here.
+
+## 5. Pre-mortem
+
+Assume in a month this failed. Why? (i) Patches flapped between L0 and L1 every tick, the scan's compute was
+spent on entries and exits, and no level held long enough to mean anything (G-B); (ii) no patch ever climbed,
+because the cost step was set in units the index cannot reach (G-C), and the ladder looked wired while doing
+nothing; (iii) a patch reached L2 and spent KC4 trials with no availability probe before it (C-D5); (iv) the
+L1 scan of a 331-member patch ran 331 scans and the tick overran; (v) a patch jumped two levels in a tick
+when a later code path moved it again; (vi) the L1 finding was fed into the index, changing a ruled formula
+without a ruling. Each is scored in step 1 or planted in step 4.
+
+## 6. Step 1: each option broken alone on our stores
+
+**Stores read.** The live `data/prospecting/fabric_ledger.jsonl` (2026-09-01 to 2026-12-11, 104,491 LOOK and
+4,774 INDEX_VALUE rows) and the live `data/cache/*_daily.csv`. Scripts and outputs in
+`research/data/R-CL1407-1/`: `measure_ledger.py`, `replay_options.py`, `measure_noise.py` (output
+`measure_ledger_2026-12-11.txt`) and `measure_cost.py` (output `measure_cost_2026-12-11.txt`).
+
+**What the store says before any option** (derived from data):
+- 122 allocating ticks, 2026-09-02 to 2026-12-11, 22 to 43 patches a tick (median 43).
+- A patch's index barely moves tick to tick: median absolute log change 0.0002, 90th percentile 0.011; 3.1%
+  of changes exceed 0.15 (sd 0.151, carried by those jumps). The fabric mean index per tick: median 0.344
+  (0.296 to 1.713).
+- Focus is already stable: 78% of ticks bring no new patch into the top 8 (mean 0.6 entrants a tick), although
+  the 8th and 9th index values sit a median 1.4% apart.
+- **The L1 look costs about a thousand times the L0 look in compute**, not ten: on 12 cached daily series
+  (531 to 9,702 bars) the sentinel took a median 3.1 ms and the light scan a median 3,024 ms, ratio median 959
+  (714 to 3,410; crypto 714 to 3,410, equity 886 to 1,398, fx 1,038 to 2,005). Wall time on this machine, one
+  run: a measurement for this note, not a decision input.
+- Patch sizes on the last day: 43 patches, 941 members, median 3 members, maximum 331. A scan per member of a
+  large patch is hundreds of scans; a scan of the patch basket is one.
+
+**Each option replayed on the 122 recorded ticks** (`replay_options.py`, the shipped `level_move` and
+`HYSTERESIS` 0.15; "flips" = a move reversed within three ticks):
+
+| Option | Cost step | Patches at L1 or above per tick (median, max) | Focused patches at L1+ (median) | Moves | Flips | Highest level |
+|---|---|---|---|---|---|---|
+| O0 no ladder (today) | none | 0, 0 | 0 | 0 | 0 | L0 |
+| O1 the design's letter, shipped `level_move` | median index x 10^level | 8, 15 | 0.50 | 1,939 | 1,887 | L1 |
+| O1' the letter, descent judged against the step INTO the level | median x 10^level | 19, — | — | 46 | 3 | L1 (L2 never) |
+| O1' with a 3x ratio | mean x 3^level | 18, — | — | 63 | 3 | L2 (one patch) |
+| O2 opportunity rate (MVT), climb to L3 | fabric mean index, every level | 18, 25 | 1.00 | 160 | 3 | L3 |
+| O2c opportunity rate, held at L1 | fabric mean index | 18, 20 | 1.00 | 58 | 3 | L1 |
+| O5 only focused patches may climb, opportunity rate, held at L1 | fabric mean index | 8, 8 | 1.00 | 86 | 22 | L1 |
+| O5k only focused patches, the 8th index as the step, held at L1 | 8th index | 8, 8 | 1.00 | 146 | 55 | L1 |
+
+**Breaks, option by option:**
+- **O0** meets nothing: no level, no L1 look, no ratio (C-D3, C-D4, C-D5 all unmet). It is today.
+- **O1 as shipped** breaks on G-B: 97% of its moves are reversed within three ticks. The L1 scan's ~3 s per
+  series would be spent on entries and exits.
+- **O1'** (descent fixed) is stable, but with the design's 10x no patch ever reaches L2 on 122 ticks of real
+  indices (G-C). With 3x one patch does. The ratio in index units is a NEW NUMBER with no basis: the measured
+  compute ratio (~960x) would put L2 out of reach by three orders of magnitude.
+- **O2** is stable (3 flips) and climbs above-average patches to L3 in three ticks: with no probe and no L2
+  machinery (G-D), it would either spend KC4 trials unprobed or record levels that ran nothing.
+- **O2c** is O2 held at L1: stable (3 flips in 58 moves), every focused patch reaches L1, about 18 patch
+  scans a tick (one basket each: ~1 minute at the measured 3 s).
+- **O5** ties the ladder to the top-k cut: the load is 8 scans, but flips rise sevenfold (22), because the
+  focus boundary, 1.4% wide, decides who may climb, and the scan's level is lost whenever a patch leaves the
+  top 8 by a hair. It also makes the ladder a copy of the focus cut, which is the freeze comment's reading
+  ("level moves are the focus allocation") that the row says is not the design.
+- **O5k** is worse on the same ground (55 flips).
+
+**Four-step: step 1 of 4**

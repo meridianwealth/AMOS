@@ -1,0 +1,13 @@
+000270_KO_daily              bars   7619  L0     6.18 ms  L1    5843.5 ms  ratio      946
+AR-USD_CC_daily              bars   2388  L0     1.72 ms  L1    1715.7 ms  ratio      996
+BTT-USD_CC_daily             bars   2871  L0     0.62 ms  L1    2119.3 ms  ratio     3410
+CRL_US_daily                 bars   6656  L0     3.68 ms  L1    5138.8 ms  ratio     1398
+EUR-USD_CC_daily             bars    746  L0     0.27 ms  L1     537.6 ms  ratio     2005
+GSG_US_daily                 bars   5130  L0     4.36 ms  L1    3861.9 ms  ratio      886
+K_TO_daily                   bars   9039  L0     7.24 ms  L1    7035.5 ms  ratio      971
+MS_US_daily                  bars   8509  L0     7.23 ms  L1    6817.4 ms  ratio      944
+P_US_daily                   bars   2811  L0     2.45 ms  L1    2185.9 ms  ratio      894
+SAHARA-USD_CC_daily          bars    531  L0     0.48 ms  L1     341.3 ms  ratio      714
+SUN-USD_CC_daily             bars   1997  L0     1.53 ms  L1    1394.7 ms  ratio      912
+USDSGD_FOREX_daily           bars   9702  L0     7.86 ms  L1    8152.4 ms  ratio     1038
+n=12  median bars 4000.5  median L0 3.06 ms  median L1 3024 ms  median ratio L1/L0 959

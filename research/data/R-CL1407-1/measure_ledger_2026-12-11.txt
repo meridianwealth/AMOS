@@ -1,0 +1,18 @@
+ticks 122 2026-09-02 2026-12-11
+patches/tick min/med/max 22 43.0 43
+focus entrants per tick: n 121 mean 0.6 median 0 max 8 zero-share 0.78
+index deciles [0.093, 0.149, 0.186, 0.258, 0.317, 0.39, 0.459, 0.52, 0.982] min 0.022 max 2.596
+rel gap 8th-9th median 0.0142 share<0.15 0.98
+LOOK stages {'sentinel': 94779, 'hand_off': 9712}
+distinct LOOK cost vectors 1 [104491]
+O1 literal 10x/level, base=median  at>=L1/tick med   8.0 max  15 | focus at>=L1 med 0.50 | moves 1939 flips<=3t 1887 | top level reached 1
+O2 MVT mean, cap L3                at>=L1/tick med  18.0 max  25 | focus at>=L1 med 1.00 | moves  160 flips<=3t   3 | top level reached 3
+O2c MVT mean, cap L1               at>=L1/tick med  18.0 max  20 | focus at>=L1 med 1.00 | moves   58 flips<=3t   3 | top level reached 1
+O5 focus-gated, MVT mean, cap L1   at>=L1/tick med   8.0 max   8 | focus at>=L1 med 1.00 | moves   86 flips<=3t  22 | top level reached 1
+O5k focus-gated, kth idx, cap L1   at>=L1/tick med   8.0 max   8 | focus at>=L1 med 1.00 | moves  146 flips<=3t  55 | top level reached 1
+--- O1 with descent judged against the step INTO the current level
+O1' median base, R=10, cap L3      at>=L1 med 19.0 | moves 46 flips 3 | levels [(0, 21), (1, 22)]
+O1' mean base, R=10, cap L3        at>=L1 med 18.0 | moves 58 flips 3 | levels [(0, 23), (1, 20)]
+O1' mean base, R=3, cap L3         at>=L1 med 18.0 | moves 63 flips 3 | levels [(0, 23), (1, 19), (2, 1)]
+tick-to-tick log change of a patch's index: n 4731, sd 0.1513, median |x| 0.0002, p90 |x| 0.0111, share |x|>0.15 0.031
+fabric mean index per tick: median 0.344, min 0.296, max 1.713
