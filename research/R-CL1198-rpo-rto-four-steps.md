@@ -269,8 +269,11 @@ miles away"*. Neither states an RPO figure.
 - **O4 is not built.** It tightens only the loss 863 already covers. Its measured cost is now known
   (§1.3, about 33 MB a day) and is offered to Hussain as an option with that figure. Its interval
   N would be a new number in a decision path, and nothing on the stores bases one.
-- **O5 is not built.** A return-to-service drill would start loops from a restored tree, which is
-  the kept kind (live order path, 0766b79b), and on one host it still cannot measure a host loss.
+- **O5 is not built.** A return-to-service drill would start loops from a restored tree, and the
+  loops include the paper and live order path. That is a kind Hussain kept: the ledger note at
+  commit 0766b79b keeps *"Sharia, live-money and ARCH-06 ratification rows still waiting for him"*
+  (the same note also carries his "no cap" answer on the timer, which does not bear here). On one
+  host it still cannot measure a host loss.
   It is offered as **E, worth pre-registering**, held with 863.
 
 ### 3.2 The recommendation, and its reason
@@ -373,7 +376,7 @@ run on 2026-12-11 against `adaptive_apex/governance/recovery_objectives.py` as w
 | C3 newest copy 27 h old | **PASS** | now EXCEEDED, every group |
 | C4 GREEN twin, 24 h | **PASS** | MET on both, every group |
 | C5 failed copy | **PASS** | the gap is read across the failed night: 48.0 h EXCEEDED |
-| C6 RTO | **PASS** | UNMEASURED; lower bound 36.41 s from the newest drill row; no numeric RTO field |
+| C6 RTO | **PASS** | on the PLANTED record (drills 13.74, 12.54, 36.41 s; the last is newest): UNMEASURED, lower bound 36.41 s from the newest drill row, no numeric RTO field. On the real record the lower bound is 12.54 s (below) |
 | C7 host loss | **PASS** | UNBOUNDED, cites 863, in the rendered table |
 | C8 unclassified | **PASS** | the probe path is counted as unclassified and sits under no group |
 

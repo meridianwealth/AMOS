@@ -1,0 +1,441 @@
+{
+ "version": 1,
+ "note": "research/R-CL1198-rpo-rto-four-steps.md",
+ "claims": [
+  {
+   "key": "17d84125524167c6",
+   "claim": "If (a) fails on the real record, the recommendation is wrong as built and is not sent as PROVISIONAL.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Conditional stated only in research note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "1cb17dfea20b54d8",
+   "claim": "That is a kind Hussain kept: the ledger note at commit 0766b79b keeps \"Sharia, live-money and ARCH-06 ratification rows still waiting for him\" (the same note also carries his \"no cap\" answer on the timer, which does not bear here).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Quoted phrase not found in ledger; git unavailable",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "27eb8da47f152b91",
+   "claim": "Hindsight labels: none; groups are the CL-167 ruled classes, fixed on 2026-10-12.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "CL-167 date only in note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "28099a9dedfcd3d8",
+   "claim": "(2) refuses to report any drill's seconds as the RTO;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Proposed behaviour; not built",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "2b62b6b126f7b2c0",
+   "claim": "Separately, amos-assistant has queued his question on re-opening 863.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "assistant queueing of 863 question not in primary source",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a"
+  },
+  {
+   "key": "32c7a667f15b7f73",
+   "claim": "Asked of Hussain (one at a time, through amos-assistant): R-CL1198-1, the values: the RPO per group (provisional 26 h for every group), and whether the RTO stays declared UNMEASURED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "ask to Hussain recorded only in research note",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a"
+  },
+  {
+   "key": "35d91f3edc9d47d8",
+   "claim": "It was run on 2026-12-11 against adaptive_apex/governance/recovery_objectives.py as written for the build (uncommitted at this commit; it lands under the provisional claim).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "module only in wt-A11, uncommitted; output declared 2026-12-11",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "3dfecb393b80b588",
+   "claim": "What the results do to R-CL1198-1 (§3.3 applied as written): none of the four failure modes occurs and C1 holds on the real record, so the recommendation stands and is built PROVISIONAL.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "judgement from all-PASS; only the research note states it",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a"
+  },
+  {
+   "key": "431130a35f94d60e",
+   "claim": "The table still carries per-group lines, because O4 or a re-opening of 863 would change one group and not the others (O3 break (i) is real, and stated as a limit).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Design rationale stated only in research note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "5aa5b7cef29751ca",
+   "claim": "Reason. It is the only option that answers the row's question, \"the loss a host failure would cost is neither bounded nor measured\", without re-opening 863 and without inventing a number.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Rationale only in research note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "5bff286072ae4eea",
+   "claim": "O5 is not built. A return-to-service drill would start loops from a restored tree, and the loops include the paper and live order path.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Option status stated only in research note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "6441fcf46cb6ee7d",
+   "claim": "Criterion: C5 failed copy; Result: PASS; Reading: the gap is read across the failed night: 48.0 h EXCEEDED",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "C5 PASS shown; 48.0 h reading not seen",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "670a119cbfb7b169",
+   "claim": "On the real record the RTO lower bound reads 12.54 s (2026-12-02 store_drill_s, the newest drill row).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "RTO lower bound 12.54 s, 2026-12-02 store_drill_s",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "674a9ac2dcd8a881",
+   "claim": "(3) puts the host loss beside the on-machine figures;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Proposed behaviour; not built",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "68ea66d10058a29e",
+   "claim": "R-CL1198-1 (PROVISIONAL, self-resolved; the values are Hussain's to rule): build O3′. It is a writer-free module beside backup_verdict.py, adaptive_apex/governance/recovery_objectives.py:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Recommendation; module file does not exist",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "6b8bea807e888f07",
+   "claim": "It has a host-loss line, UNBOUNDED, citing addendum 863, in the same table as the on-machine figures (S4's counter-reading, §2.3 item 5;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Proposed host-loss line; addendum 863 exists, module absent",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "7c08452b08a43ce0",
+   "claim": "Criterion: C4 GREEN twin, 24 h; Result: PASS; Reading: MET on both, every group",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "C4 PASS shown; reading not seen",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7f8f835b498398c2",
+   "claim": "Output: research/R-CL1198-gate.out.txt, exit 0.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "file exists, all PASS; exit code unchecked",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7fdbaa47fe64a0db",
+   "claim": "O4 is not built. It tightens only the loss 863 already covers.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Option status stated only in research note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "7feb4ad158be86d6",
+   "claim": "Its PROVISIONAL RPO is 26 h for every group, the existing STALE_HOURS (a priori, prod-18 §1.6).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "STALE_HOURS=26 exists; proposed use only in note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "8211bd8afff22a8e",
+   "claim": "(4) refuses to default an unclassified store.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Proposed behaviour; not built",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "83907d57faff1441",
+   "claim": "Criterion: C6 RTO; Result: PASS; Reading: on the PLANTED record (drills 13.74, 12.54, 36.41 s; the last is newest): UNMEASURED, lower bound 36.41 s from the newest drill row, no numeric RTO field. On the real record the lower bound is 12.54",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1198_recovery_objectives.py",
+   "why": "plant drills 13.74/12.54/36.41 asserts 36.41; real 12.54",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a"
+  },
+  {
+   "key": "85043d7ee3f39514",
+   "claim": "863's LIMIT is displayed, not changed;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Design intent; addendum 863 exists",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "8afd8e51ec47e355",
+   "claim": "The claim \"max gap 24.0 h\" is a description of 45 nights, not a prediction, and the table re-reads it every run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "24.0 h gap not re-derived",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "9577b23cf5502c93",
+   "claim": "The options he can take with them: O4 (an intraday tail-copy of E and D, measured at about 33 MB a day, §1.3) and O5 (a return-to-service drill, E, held with 863).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "options O4/O5 appear only in research note",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a"
+  },
+  {
+   "key": "98905d9648128a88",
+   "claim": "O3 refined (O3′). It declares an objective per GROUP of the ruled CL-167 classes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Design proposal; module recovery_objectives.py not built",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "9ba97918420cf080",
+   "claim": "Its measured cost is now known (§1.3, about 33 MB a day) and is offered to Hussain as an option with that figure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "33 MB figure only in research note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "a48b14f20a98fa81",
+   "claim": "a dated declaration table: group -> ruled classes, RPO hours (provisional 26, basis named), RTO state (UNMEASURED), loss scope covered (C: disk loss, corruption, deletion), host loss (UNBOUNDED, 863);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Proposed table; not implemented",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "a57c0a6c4d11c993",
+   "claim": "Gate scripts/mc_cl1198_recovery_objectives.py, committed alone at 333665cd, unedited since.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "data/governance/repo_watch.jsonl",
+   "why": "sha exists; alone/unedited needs git, which was denied",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a"
+  },
+  {
+   "key": "affe4bd6a234ecf0",
+   "claim": "This also (1) reads ACHIEVED against DECLARED from the record, so a declared figure the estate stops meeting is visible;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Proposed behaviour; not built",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "b5061bb1e306c3f2",
+   "claim": "It is offered as E, worth pre-registering, held with 863.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Grade E offer stated only in research note",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "bcf202e1190496dd",
+   "claim": "Real record: the live tree's data/governance/backup/runs.jsonl, 45 rows, sha256 c84ed28ef8048ae8fb79f35bf504f7c9493133c4c3b39fded8c08c98fc5a1124, NOW 1796967002.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "line 1 gives 45 rows, sha, now 1796967002",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "cf65661ec8f10824",
+   "claim": "863's monthly drill and 905f4bc5's quarterly store drill are read, not altered.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup_verdict.py",
+   "why": "863 monthly drill and 905f4bc5 quarterly drill exist",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "d29e9dfb44cc0d9b",
+   "claim": "Both are read from runs.jsonl, with NOW passed in (S8).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Proposed design reading runs.jsonl; not implemented",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "d45b4186322cd60c",
+   "claim": "Criterion: C7 host loss; Result: PASS; Reading: UNBOUNDED, cites 863, in the rendered table",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "HOST LOSS UNBOUNDED cites 863; C7 PASS",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d9716b460f050044",
+   "claim": "Criterion: C1 real record; Result: PASS; Reading: every group: now 0.0 h MET, worst 24.0 h MET, against 26 h",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "C1 PASS; every group now 0.0 worst 24.0 MET",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "df040247a1daa8c3",
+   "claim": "Criterion: C2 one 30 h gap; Result: PASS; Reading: worst 30.0 h EXCEEDED, every group",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "C2 PASS shown; 30 h reading not seen",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "eb3370c7709b02ab",
+   "claim": "Criterion: C3 newest copy 27 h old; Result: PASS; Reading: now EXCEEDED, every group",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1198-gate.out.txt",
+   "why": "C3 PASS shown; reading not seen",
+   "run": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ecf925b843476ebc",
+   "claim": "Small N per cell: the cadence record is 45 rows.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/backup/runs.jsonl",
+   "why": "45 copy_ok rows counted in record",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "f601c2aa80041e51",
+   "claim": "Break-test, the seven items (addendum 411):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Heading only; asserts nothing checkable",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  },
+  {
+   "key": "f67376016b369602",
+   "claim": "An existing module it duplicates: tools/capability_inventory.py --check \"recovery objective\" -> no module; --check \"rebuild t1_state\" -> no module. backup_verdict.reading gives a verdict and no objective. live_stores.classify is imported, n",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1198-rpo-rto-four-steps.md",
+   "why": "Inventory results not re-run; Bash denied",
+   "run": "89711af6-525a-404e-881b-d33a5dd2a20f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c8cc9426-6dd6-49fb-9d05-dbfbbc02ca63",
+   "cost_usd": 0.33202729999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "3870c958-7629-4c8d-9326-39d8e2ada571",
+   "cost_usd": 0.2899234,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "ed5b9d92-ee30-4029-b34d-fa1a5e34d0e4",
+   "cost_usd": 0.30208090000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "fab4c87a-2dbf-447e-aa80-88ea86145995",
+   "cost_usd": 0.2957114,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "89711af6-525a-404e-881b-d33a5dd2a20f",
+   "cost_usd": 0.3144345,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "d99f8704-25c5-4c9f-8b5d-2d8e3b44935a",
+   "cost_usd": 0.2813564,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-11"
+  }
+ ]
+}
