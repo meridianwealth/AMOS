@@ -123044,3 +123044,68 @@ RULINGS: none yet. Nothing self-resolved and nothing PROVISIONAL: the value is r
 FILES. `adaptive_apex/runtime/session_calendar.py`, `tests/test_cl1115_lse_closing_auction.py` (new), `tests/test_cl1343_held_series.py`, `research/R-CL1115-lse-closing-auction.md` (new), `research/R-CL1115-gate/read_business_parameters.py` (new) and `research/R-CL1115-gate/business_parameters_rows.txt` (new) (338b3066); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: CL-1200 consumes provisional daily closes until R-CL1200-1 is answered — `RULING — R-CL1200-1`
+
+## Addendum 1716 — F331 / CL-1412 BUILT, PROVISIONAL R-CL1412-1: the fabric's two vindication loops get their inputs. P-R40's arms are measured at a phase boundary from the judgement record, and each stamp class steps by comparator d or holds. P-R39 reads batch closure from the KC4 pool at the boundary, and its result is persisted (session A13, worktree wt-A13, 2026-12-11)
+
+Session A13, worktree wt-A13. Cluster F331-VINDICATION-INPUTS-UNWRITTEN, handed by amos-assistant on 2026-12-11. Row CL-1412, `eng | no`. Build bc1f2997, and the hand-down class marker f1ca449a, which landed after A3's F326 released `handoff.py`. Four-step note `research/R-CL1412-vindication-inputs.md`: steps 700c47e1, 3dcd93a6, 2dccbc1f; pre-registration 3da54de3; gate script 04637e1c; results 6a56bdd0; verify b8452386; refetch 9804c05c. ask_readiness: READY. Evidence: A6's fabric contract step 3 (`research/R-FABRIC-CONTRACT-2026-12-10.md` section 5, defects 2 and 3; C-L11, C-L12).
+
+**The gap (R3).**
+- P-R40: `boundary_learning.step_weights` read `arms` from `exploration_slice.json`. The file never carried that key and no code wrote it. `build_slice` writes the cutover slice's formula and says "Yield NEVER enters". Every boundary recorded "table arm 0 attempts < N_FLOOR 384 or yields unmeasured", which reads as a throughput deferral when the input did not exist. Since 2026-10-01, `stamp_weights.json` has held all four classes at 1.0.
+- P-R39: `simplicity_for_row` hard-coded `"batch_closed": False`. `bucket_vindication` raises on the first open row, so every verdict would have refused the whole vindication. The P2 result was printed and not persisted.
+- Route: R4 step 2 (the docstrings), then step 5 (the stores), with clause (c).
+
+**Measured on the live stores** (`research/data/R-CL1412/measure_arms_jr.py`, read-only, `judgement_record.reconcile`; derived from data). Spawn dates 2026-10-01..12-31:
+- table arm 2 passes in 421 answered;
+- shadow arm 3 in 151;
+- off both arms 1,231;
+- no patch 216;
+- open batches 14.
+
+**What is built.**
+- `adaptive_apex/prospecting/vindication_arms.py` (new). `measure` counts the phase that just ended. An attempt is an answered timing-judge batch `BG-<sid>` of a strategy spawned in the phase, and a pass is its `final_pass` (Rule B, Q4); an open batch is counted beside the arms, never as a fail.
+  - TABLE arm: strategies with a fabric hand_off LOOK.
+  - SHADOW arm: strategies not handed down whose patch was in the shadow slice (`SHADOW_CHALLENGE`, P-R5) on the spawn date, from that day's universe snapshot.
+  - Classes: the class recorded at hand-down, else the boundary table's class, else `class unrecorded`, with the provenance counted.
+  - The live-contribution half is written ABSENT (X1), never 0, and per level is stated as degenerate (no level on the table; the ladder is unwired).
+  - `write_arms` writes the arms into `exploration_slice.json`, which is in the named write set (C-G15) and had no writer. The ratified slice fields are kept.
+- `boundary_learning`:
+  - `run` measures and writes the arms at a boundary before the step reads them.
+  - `_step_by_class` steps each class by comparator d when the arms carry counts. This is **R-CL1412-1, PROVISIONAL**: comparator d with `focus_allocator.d_probability`, bar 0.80, N0 500 and floor 1e-4, as ruled under 13089836; both priors are centred on the arms' pooled rate. A class steps down at P(shadow > class) ≥ 0.80 and up at P(class > shadow) ≥ 0.80; otherwise it HOLDS, and the phase counter moves only on a decided call. The pooled table arm must still reach N_FLOOR 384.
+  - `_closed_verdicts` reads closure from the KC4 pool (the batch is resolved). An open or unplaceable verdict is refused BY NAME, and only closed rows reach the unchanged `bucket_vindication`.
+  - P2 is persisted on the boundary's `router_credits.jsonl` row.
+- `creation_feedback.simplicity_for_row` writes `batch_id` and claims no closure.
+- `handoff.sync` writes `stamp class <c> at hand-down` onto every new hand_off finding.
+- Unchanged: `_WEIGHT_STEP` (OPEN on CL-1392), N_FLOOR, comparator d's constants, and the pooled-yield path of `step_weights`, which `tests/test_learning_wires_fabric.py`'s pin still uses.
+
+**What it does that the check does not require.** Every boundary now records the real counts on both arms, the provenance of each class, the open batches and the absent live half, so a deferral can be told apart from a missing input. Future hand-offs carry their class, and P-R39 names its refusals one row at a time.
+
+**The simulation** (`scripts/mc_cl1412_vindication_step.py`, R24, seeds 1412, 7 and 20261211, 400 worlds each; records under `artifacts/mc_cl1412_vindication_step/`):
+- `run_20261211.json`: **PASS** on criteria (a) to (d).
+  - In a null world at the measured N, d-hold steps 3.0-3.9% of class-phases and drops 0-0.1%.
+  - At 20× the N, a 5×-worse class drops within two phases in 97.8-98.4% of class-worlds.
+- `plant_sign_20261211.json`: **RED-AS-EXPECTED**. The raw sign steps 100% of null class-phases and drops 26.5-31.2% of classes.
+
+**Tests.**
+- `tests/test_cl1412_vindication_inputs.py`: 7 collected, 7 passed. 6 are RED on HEAD's modules (`research/R-CL1412-vindication-inputs.md` section 5).
+- `tests/test_cl1412_handoff_class.py`: 1 collected, 1 passed; RED on HEAD's `handoff.sync`.
+- Focused run (this build's paths, `--scanners`): 1,235 collected, 1,224 passed.
+  - The 5 failed and 6 errors are all `git` object-write Permission denied in pytest temp repos (ENV).
+  - The 11 nodes rerun alone: 56 passed.
+- Live lane: 6 collected, 6 passed.
+- After the marker: the two CL-1412 files plus `test_learning_wires_fabric.py` and `test_cl1406_unmetered_cost.py`, 27 passed.
+
+**Stated limits.**
+- At today's pass rates (0.5-2%), d-hold seldom decides. A 5×-worse class is decided in about 10% of class-phases at the measured N, so the weights will mostly hold until more passes accrue. The record shows why.
+- At 20× the N, a null class still takes a wrong step in about 30% of class-phases, because the bar is 0.80 on each side. It drops in 2.2-3.6%.
+- The stamp weights are read by no allocator yet.
+- P-R39 stays empty, because creation spawns singles first (R-CL-27) and writes a verdict only for a judged multi with member series. The record now says that, not "no gate outcomes".
+
+RULINGS: R-CL1412-1 PROVISIONAL, self-resolved (step 3, option b: comparator d with a hold; (a) the raw sign and (c) a fresh two-proportion test rejected). Routed to amos-assistant with its break-test.
+
+FILES. `adaptive_apex/prospecting/vindication_arms.py` (new), `adaptive_apex/prospecting/boundary_learning.py`, `adaptive_apex/research/creation_feedback.py`, `tests/test_cl1412_vindication_inputs.py` (new), all at bc1f2997; `adaptive_apex/prospecting/handoff.py`, `tests/test_cl1412_handoff_class.py` (new), at f1ca449a; `scripts/mc_cl1412_vindication_step.py` (new) at 04637e1c; `artifacts/mc_cl1412_vindication_step/` (new) at 6a56bdd0; `research/R-CL1412-vindication-inputs.md` with its `.verify.json` and `.refetch.json`, `research/data/R-CL1412/` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — at today's pass rates d-hold seldom decides a class (about 10% for a 5x-worse class at the measured N); weights mostly hold until passes accrue
+* LIMIT — the stamp-class weights are read by no allocator yet; the P-R40 step moves a record only
+* LIMIT — P-R39 has no input until a multi lane exists (R-CL-27); the boundary now says so
+* LIMIT — per-level vindication is degenerate until the attention ladder runs (fabric contract step 3, defect 7)
