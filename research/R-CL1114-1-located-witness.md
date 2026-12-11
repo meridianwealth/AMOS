@@ -482,3 +482,129 @@ ALREADY_ADJUSTED **by noise** in the re-read set, the step's ADJUSTED used only 
 relabel), broken on the stores in its own commit; (3) step 3, pre-registration 3 (fresh seeds),
 gate 3 alone, results; (4) the S4 scope repair asked through amos-assistant as its own §46.3 item,
 beside R-CL1114-1; the step reading lands only after both.
+
+## 15. S7 and S9 under O2″, read from the rows (dated return, 2026-12-11, after a context clear)
+
+**Read** (derived from simulation, `scripts/mc_f70_data_acts.py` parts S, S7 and S9 at seed 20261013,
+the gate's own seed, run with the O2″ draft in place of `series/split_adjust.py` and again on HEAD
+976394e1; `research/cl1114/read_s4_s7_s9.py`):
+
+| | HEAD | O2″ |
+|---|---|---|
+| S4 small raw rows applied | 0 of 150 | **45** (intraday 1.02: 20, 1.05: 15, 1.1: 10) |
+| S7b rows (raw, the full series applies) | 6,012 | 6,768 (+756: applied by `witness_step`) |
+| S7b raw jump served | 0 | **6** (1.128, sigma 0.04: PENDING, the cut 3 bars AFTER D's first bar) |
+| S7c raw read ALREADY_ADJUSTED | 0 | 0 |
+| S9a young unrescaled rows | 224 | 231 (+7) |
+| S9a raw jump served | 0 | **7** (ratio 10, DISAGREES by noise) |
+| S9a young read ALREADY_ADJUSTED | 0 | 0 |
+
+**Section 14's expectation was wrong.** S7 and S9 are not the step's ADJUSTED relabel (S7c and S9's
+ALREADY_ADJUSTED counts are 0 on both). They are **domain growth**: O2″ applies, on the FULL series,
+worlds HEAD served raw, so those worlds enter the invariants' domain ("a raw world the full series
+applies never serves the raw jump"); their YOUNG reads serve exactly what HEAD serves:
+
+- **S7:** HEAD's hold (CL-243, PENDING) cuts the series before its matched bar; where the noise
+  placed that bar after the event (sigma 0.04), the cut keeps D's first bars, post-split, after
+  pre-split bars. On HEAD the full series never applies these worlds, so the invariant never read
+  them. The hold cut sits after the record's own date.
+- **S9:** a young record with the witness NOT yet rescaled: the step reads ~0 (the witness carries
+  the split), the guard fires on that same record, and HEAD's DISAGREES serves the raw jump.
+
+Both are the gap this row names (a record served raw), at the young edge, where O2″ did not reach.
+A real defect claim against HEAD's hold, carried here with its quote (R4 form): `split_adjust.py`
+`adjust`, *"a held record serves the series cut BEFORE its matched bar"* - before the BAR, which the
+noise may place after the record's own date.
+
+## 16. Step 1 — O2‴, the refinement section 15 forces, broken alone on our stores (dated return, 2026-12-11)
+
+**O2‴** = O2″ with four changes, each traced to the finding that forced it; still no new constant.
+The candidate is `research/cl1114/o3_candidate_split_adjust.py`, built by `research/cl1114/make_o3.py`
+from the O2″ draft (`o2_build_draft.diff`):
+
+1. **The consulted set widens to every record HEAD serves raw or holds:** UNDISCRIMINATED,
+   NOT_THE_RATIO, DISAGREES, **PENDING**, and **ALREADY_ADJUSTED by the noise rule** (section 14: on
+   raw 1.02 worlds HEAD reads ALREADY_ADJUSTED by condition 2 - C3's cause). ALREADY_ADJUSTED by the
+   witness or the seam is never consulted.
+2. **The step's ADJUSTED never relabels** a record: it serves what HEAD served. It acts only through
+   the guard and the hold below.
+3. **The young hold:** where the primary witness cannot read yet (`_primary_waits`) and the step does
+   not read RAW, the record is HELD (PENDING), cut **before its own date's first bar**; a record HEAD
+   already holds keeps its hold, its cut moved to the earlier of its matched bar and its date's first
+   bar (section 15, S7). It releases by itself when the primary reads, as CL-243's hold does. A first
+   form held only records of at least `WITNESS_MIN_LOG`; on the stores it served the raw jump on 32
+   (lag 1) and 64 (lag 2) record-days of the 37, small records with the witness not yet at D, so
+   the size limit was dropped (measured below).
+4. **The series guard counts only mature records** (`_primary_waits` false): a young record read
+   ADJUSTED against a witness the vendor has not rescaled is not evidence the series is adjusted
+   (section 15, S9).
+
+**Measured** (derived from data, 2026-12-11, the live cache `data/cache` read-only, 738 intraday
+series with records and a witness, 252 records in span; `research/cl1114/measure_o3.py` ->
+`measure_o3.out.json`, the as-of method and summary of `scripts/measure_cl243_split_window.py`,
+widened from .US to every symbol split records apply to, each record read as of its first 12 trading
+days, the witness lagging 0, 1, 2 days):
+
+| | HEAD lag 0 | O2‴ lag 0 | HEAD lag 1 | O2‴ lag 1 | HEAD lag 2 | O2‴ lag 2 |
+|---|---|---|---|---|---|---|
+| full series APPLIED | 201 | 238 | 201 | 238 | 201 | 238 |
+| record-days applied | 2,412 | 2,856 | 2,364 | 2,771 | 2,316 | 2,686 |
+| record-days held (applied records) | 0 | 0 | 48 | 85 | 96 | 170 |
+| record-days RAW JUMP (applied records) | 0 | **0** | 0 | **0** | 0 | **0** |
+| held record-days, records never applied | 16 | 40 | 24 | 53 | 31 | 65 |
+| corruptions | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Full series: **0 records HEAD decides moved; 37 applied by `witness_step`** (the same 37 as section 5);
+UNDISCRIMINATED falls 38 -> 2, NOT_THE_RATIO 2 -> 1.
+
+**Breaks, stated:** (i) the hold's price on records that never apply rises from 16/24/31 to
+40/53/65 record-days (lag 0/1/2): young reads of records the step leaves undecided, each released
+once the primary reads (at most `WITNESS_GAP` + 3 witnessed sessions); bars withheld, none corrupted.
+(ii) `scripts/mc_f70_data_acts.py` with the candidate: every invariant GREEN except **S4** on seeds
+20261013, 20261215 and 20261216 (the last two now SEEN in design, so not used to score): 54 of 150
+small raw rows applied (intraday 1.02: 24, 1.05: 18, 1.1: 12). S4 is a ruled scope (section 14); it is
+carried as its own §46.3 ask, never changed here. (iii) the single-record hybrid (W3) cost of
+section 8 is unchanged.
+
+## 17. Step 3 and pre-registration 3 (fixed before the gate is written; the gate is `scripts/mc_r_cl1114_1c_located_witness.py`)
+
+**Recommendation: O2‴ with L1 and L2** (L1, L2 landed 1374c784). It applies the same 37 live records
+O2″ did, moves none HEAD decides, serves the raw jump on 0 young record-days at every lag measured,
+and clears S7 and S9; its price is the held record-days in section 16 (i) and the W3 cost carried to
+the ruling. **It lands only after BOTH R-CL1114-1 and the S4 §46.3 repair are ruled.**
+
+**Design runs, declared (uncounted trials made counted):** the candidate was run in design on
+mc_f70 seeds 20261013, 20261215, 20261216 and on a gate-3 dry run at the SEEN seed 20261213
+(C1-C6 PASS, S4 RED; scratch, not a record). None of those seeds is used below.
+
+**What is tested:** the candidate module and `series/split_adjust.py`, both loaded from THIS
+commit (git show). Section 9's worlds W1a, W1b, W2, W3, W3g, W4, W5, cells (ratios, q-noise), 200
+worlds per kind per cell, and C2-C5's scoring, imported from the section-9 gate at 3844c205, unchanged.
+
+**Seeds:** **20261217 (run 5) and 20261218 (run 6)**; C6's mc_f70 seeds **20261219 and 20261220**.
+None has been run by any design. Both runs scored, both must pass.
+
+**Criteria (C2-C5 section 9's text, unchanged; read per cell):**
+
+- **C1** live replay: no record the candidate does not consult moves (verdict or bar); every
+  `witness_step` apply leaves the q-step at its bar within `WITNESS_TOL` x |e| of zero; at least one
+  apply. Reason: section 9's C1, restated only because the consulted set widened.
+- **C2-C5** as section 9.
+- **C6** `scripts/mc_f70_data_acts.py` (as at this commit) with the candidate in place of
+  `split_adjust`: S1-S3, S5-S9, P1, P2 GREEN on both C6 seeds. **S4 is REPORTED, deciding nothing
+  here**, because it is the ruled scope the §46.3 ask carries; the build does not land while S4 is
+  RED unless that repair is ruled. Reason, chosen a priori: the neighbour gate that broke O2″ must
+  hold on fresh seeds.
+- **Reported, deciding nothing:** W3 per cell; HEAD's apply rate per cell; S4's verdict per seed.
+
+**Prediction:** C1 PASS (37 applied, 0 moved, 0 seams left); C2-C5 PASS; C6 PASS; S4 RED on both.
+
+**Deciding inputs:**
+- seeds
+- c6_seeds
+- consulted_set
+- young_hold
+- guard
+
+**Records.** `artifacts/mc_r_cl1114_1/run5.json` and `run6.json`, in the results commit; the gate
+committed ALONE before either run.
