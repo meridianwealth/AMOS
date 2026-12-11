@@ -242,3 +242,75 @@ miles away"*. Neither states an RPO figure.
 6. **S2's "prove it by exercise" supports O5, the measured return-to-service drill, as the route to
    a measured RTO.** The research-leg grades a full return to service on a second machine as **E**,
    worth pre-registering. That is an off-host act, and it is held with 863.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 3.1 Refinements, each from a break in step 1 or a finding in step 2
+
+- **O3 refined (O3′).** It declares an objective per GROUP of the ruled CL-167 classes. It never
+  invents a class, and it reports `U-UNCLASSIFIED` as *"no objective: unclassified (n files)"*,
+  never defaulted (fixes O3 break (ii); `live_stores` forbids the default). Its PROVISIONAL RPO
+  is **26 h for every group, the existing `STALE_HOURS`** (a priori, prod-18 §1.6). It reuses a
+  number the estate already holds instead of adding one, so the build moves no number and the
+  value stays Hussain's to rule (S1 §2.3 item 1). Its RTO is **UNMEASURED**, a declared, dated
+  state with the newest scratch-restore seconds shown beside it as a LOWER BOUND, never as the RTO
+  (S1, S2, S3, §2.3 item 3). It has a **host-loss line, UNBOUNDED, citing addendum 863**, in the
+  same table as the on-machine figures (S4's counter-reading, §2.3 item 5; S1's "document the
+  situation", item 4).
+- **Achieved RPO, read from the record, not from the copy's schedule.** For each group, the
+  achieved recovery point at NOW is the age of the newest `copy_ok` row, and the worst on record is
+  the largest gap between consecutive `copy_ok` rows. Both are read from `runs.jsonl`, with NOW
+  passed in (S8). Today every group shares one nightly copy, so every group reads the same. The
+  table still carries per-group lines, because O4 or a re-opening of 863 would change one group
+  and not the others (O3 break (i) is real, and stated as a limit).
+- **O4 is not built.** It tightens only the loss 863 already covers. Its measured cost is now known
+  (§1.3, about 33 MB a day) and is offered to Hussain as an option with that figure. Its interval
+  N would be a new number in a decision path, and nothing on the stores bases one.
+- **O5 is not built.** A return-to-service drill would start loops from a restored tree, which is
+  the kept kind (live order path, 0766b79b), and on one host it still cannot measure a host loss.
+  It is offered as **E, worth pre-registering**, held with 863.
+
+### 3.2 The recommendation, and its reason
+
+**R-CL1198-1 (PROVISIONAL, self-resolved; the values are Hussain's to rule): build O3′.** It is a
+writer-free module beside `backup_verdict.py`, `adaptive_apex/governance/recovery_objectives.py`:
+- a dated declaration table: group -> ruled classes, RPO hours (provisional 26, basis named), RTO
+  state (UNMEASURED), loss scope covered (C: disk loss, corruption, deletion), host loss
+  (UNBOUNDED, 863);
+- `assess(rows, now, class_bytes=None)`, pure: per group, achieved RPO now and worst-on-record,
+  MET or EXCEEDED against the declared RPO, RTO UNMEASURED with its lower bound and the drill it
+  came from, the host-loss line, and the unclassified count when the caller supplies a census;
+- `tools/recovery_objectives.py`, which prints the table over a tree's record (read-only).
+
+**Reason.** It is the only option that answers the row's question, *"the loss a host failure would
+cost is neither bounded nor measured"*, without re-opening 863 and without inventing a number. The
+loss a D: copy covers is bounded and measured per group. The loss it does not cover is declared
+UNBOUNDED in the same table. The recovery time is declared UNMEASURED instead of being filled by a
+scratch-restore figure (R4 clause (c)).
+
+**What it does that the check does not require (R3).** The row's check is "an objective is
+declared". This also (1) reads ACHIEVED against DECLARED from the record, so a declared figure the
+estate stops meeting is visible; (2) refuses to report any drill's seconds as the RTO; (3) puts
+the host loss beside the on-machine figures; (4) refuses to default an unclassified store.
+
+**Break-test, the seven items (addendum 411):**
+- Reused holdout: none; nothing is fitted.
+- Hindsight labels: none; groups are the CL-167 ruled classes, fixed on 2026-10-12.
+- Small N per cell: the cadence record is 45 rows. The claim "max gap 24.0 h" is a description of
+  45 nights, not a prediction, and the table re-reads it every run.
+- Uncounted trials: one design; O1, O2, O4 and O5 are recorded above.
+- Cost differences: none; nothing is copied or sent.
+- A settled ruling it re-opens: **none**. 863's LIMIT is displayed, not changed; STALE_HOURS is
+  reused, not moved; 863's monthly drill and 905f4bc5's quarterly store drill are read, not altered.
+- An existing module it duplicates: `tools/capability_inventory.py --check "recovery objective"`
+  -> no module; `--check "rebuild t1_state"` -> no module. `backup_verdict.reading` gives a
+  verdict and no objective. `live_stores.classify` is imported, not copied.
+
+### 3.3 What step 4 must be able to overturn
+
+The pre-registration must be able to fail O3′ if, on the real record or a planted one, it (a)
+reads MET when a gap exceeded the declared RPO, (b) reports any drill seconds as an RTO, (c) omits
+the host-loss line, or (d) puts an unclassified store under any group. If (a) fails on the real
+record, the recommendation is wrong as built and is not sent as PROVISIONAL.
