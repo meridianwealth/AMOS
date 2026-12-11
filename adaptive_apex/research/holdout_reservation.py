@@ -132,17 +132,38 @@ def reserve(path, *, instrument: str, bar_size: str, series_end: str, total_bars
 
 
 def check(reservation: Optional[Reservation], *, holdout_start_index: int,
-          n_in_sample: int) -> Tuple[str, str]:
+          n_in_sample: int, located=None) -> Tuple[str, str]:
     """What the slice a stage was handed says against the record.
 
     Returns (state, reason): VERIFIED when the index equals the recorded
     boundary and the slice ends there; MISMATCH when either differs (the
     caller's holdout is not the reserved one — a leak or a moved boundary);
     UNVERIFIED when no reservation is on record. Never proves non-contamination.
+
+    `located` (F62 / CL-1269, addendum 1743) is the visit's
+    `holdout.VisitBoundary`. A LOCATED boundary is the reservation placed by
+    its DATE on today's series, so a slice ending there is the reserved one
+    even where the vendor has moved the index: LOCATED, with the offset, when
+    the index differs from the record; VERIFIED when it does not. A slice that
+    does not end at the located index is still a MISMATCH.
     """
     if reservation is None:
         return "UNVERIFIED", ("no reservation on record for this instrument — the boundary the caller "
                               "states cannot be checked (CL-59: reserve before the family touches it)")
+    if located is not None and getattr(located, "state", None) == "LOCATED":
+        li = located.index
+        if holdout_start_index == li and n_in_sample == li:
+            if li == reservation.boundary_index:
+                return "VERIFIED", (f"boundary at bar {li} ({reservation.boundary_date}) matches the "
+                                    f"reservation of {reservation.reserved_on}, located by date; order "
+                                    "and boundary verified, not purity")
+            return "LOCATED", (f"boundary located by date at bar {li} (first row of "
+                               f"{reservation.boundary_date}); the reservation of "
+                               f"{reservation.reserved_on} says bar {reservation.boundary_index} of "
+                               f"{reservation.total_bars}, offset {li - reservation.boundary_index} "
+                               "(bars the vendor inserted or removed before the boundary, or the "
+                               "day's first bar on an intraday series); order and boundary "
+                               "verified by date, not purity")
     b = reservation.boundary_index
     if holdout_start_index != b:
         return "MISMATCH", (f"the caller says the holdout starts at bar {holdout_start_index}; the "

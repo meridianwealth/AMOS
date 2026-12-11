@@ -332,7 +332,8 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
               run_on: str,
               reservation=None,
               in_sample_positions: Optional[Sequence] = None,
-              reservation_mode: str = "enforce") -> PilotVerdict:
+              reservation_mode: str = "enforce",
+              located=None) -> PilotVerdict:
     """Size the window, place it, verify it, and return continue-or-kill.
 
     `in_sample_returns` is the strategy's dated-order return sequence up to
@@ -369,6 +370,11 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
     by the check that asks it to, and is not allowed to look verified either.
     A positions sequence of the wrong length is REFUSED: a misaligned count
     is worse than an absent one.
+
+    **F62 / CL-1269 (addendum 1743).** `located` is the visit's
+    `holdout.VisitBoundary`, handed to the reservation check: a boundary the
+    reservation's DATE placed on today's series reads LOCATED, with its offset
+    from the recorded index, never a MISMATCH. None is the check as before.
     """
     from adaptive_apex.research.holdout_reservation import check as _check_reservation
     if in_sample_positions is not None and len(in_sample_positions) != len(in_sample_returns):
@@ -382,7 +388,7 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
             "a mode nobody defined would decide what a moved boundary does by accident")
     res_state, res_reason = _check_reservation(
         reservation, holdout_start_index=holdout_start_index,
-        n_in_sample=len(in_sample_returns))
+        n_in_sample=len(in_sample_returns), located=located)
     if res_state == "MISMATCH" and reservation_mode == "record":
         # F62 / CL-96: R-L02-1 ruled the reservation RECORDING only, so the
         # creation loop states a moved boundary and is not halted by it.

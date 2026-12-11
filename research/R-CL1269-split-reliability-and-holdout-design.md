@@ -655,3 +655,57 @@ simulation finds that gain short of the pre-registered bar on one seed of three.
 
 **Simulation leg:** scripts/mc_cl1269_rep_wrapper.py (the wrapper of section 7; the simulation it runs is
 the gate under test pinned at blob 1446099541bce5f4b83f3d0e14a25d9e4cd43a8f, first run in section 6)
+
+## 9. The build — O3' with the DATE locator, RULED (addendum 1743; recorded under 1744)
+
+Hussain, 2026-12-11, *"yes"* to Q1 (build O3' with a DATE locator in place of the index confirmation)
+and *"yes. thats okay"* to Q2 (keep §46.9). Session A3, worktree wt-A3, built on 5a85ceb1.
+
+**The gap (R3), restated for the build.** Every stage of a creation visit cut its own sequence at 75% of
+TODAY's bars (`holdout.boundary_for_dated`), so a revisit of a grown series developed (screened,
+piloted, swept, merged) on bars its first visit had reserved as holdout. The reservation recorded the
+boundary (R-L02-1) and no stage read it.
+
+**The mechanism.**
+- `adaptive_apex/research/holdout.py` `visit_boundary(rows, reservation)` returns a `VisitBoundary`:
+  LOCATED at the first row dated `boundary_date` (development is every row dated before it); UNLOCATED
+  (the rolling cut, with the reason) when the date is not a row of the series or is its first row;
+  UNRESERVED (the rolling cut) with no reservation. It carries `record_index`, `offset`,
+  `rolling_index` and `holdout_share`. It reads the reservation and never writes it.
+- `scripts/loop_background.py` `run_cell_pipeline`: the reservation is looked up (and written at a first
+  visit) BEFORE `dev_n`; `dev_n = visit_boundary(dated, reservation).index`, so the screen's
+  `development_bars`, the regime join, the trade unit and the pilot read the one boundary. The pilot is
+  handed `located=`; the judge is handed `reservation=`.
+- `judge_survivor(reservation=)`: the regime-label windows, the §18 registration row
+  (`_registration_record(reservation=)`), every sweep variant and the station
+  (`station_doors.build(reservation=)`) cut at the same located boundary. The row gains
+  `holdout_boundary` (state, index, record index, offset, rolling index, share, reason).
+- `holdout_reservation.check(located=)` and `run_pilot(located=)`: a slice ending at a date-located
+  boundary reads LOCATED with its offset (VERIFIED where the offset is 0), never MISMATCH.
+- `judged_replay.MANIFEST` gains `reservation` with `reservation_identity`, and
+  `scripts/replay_judged_row.py` rebuilds the recorded reservation for a re-judge, handing it only to
+  code whose judge takes one.
+
+**What the mechanism does that the checks do not require.** One boundary for every stage of the visit
+(not only the pilot the plants name), including the registration row's planned holdout and the station's
+merge span; the replay of a judged row reproduces the boundary it was judged at; the offset makes every
+vendor restatement before a boundary visible on the row.
+
+**Not changed, by the ruling.** §46.9's 25%; no cap on the holdout share (a new number); no reservation
+rewritten; restated values (CL-1266). The other callers of `boundary_for_dated` (one-shot loops,
+`premium_stage`, re-judge scripts) hold no reservation and keep the rolling cut. CL-1447 (the screen
+calibration's always-False thin flag, found while building) is logged, not fixed here.
+
+**Plants.** `tests/test_cl1269_date_located_boundary.py`: 15 tests run on HEAD 809f862a (a `git archive`
+scratch tree), 15 failed (`research/data/R-CL1269/head_run.txt`); the two replay tests were added
+after. All 17 pass after the build. The station twin shows the defect on the shipped path: with no
+reservation the rolling cut ends later than the reserved date.
+
+**Simulation leg:** scripts/mc_cl1269_rep_wrapper.py (sections 7 and 8), and A7's
+scripts/mc_r_cl96_1_rep_wrapper.py for O3' against O1 (R-CL96-1 note, sections 5 to 11). No figure,
+threshold or policy beyond the ruled one moves in this build.
+
+**Agreement:** the code (no stage read the reservation), the vault ruling (addendum 1743) and the research
+(date holds on 1,282 of 1,282 reservations, the index on 1,275) agree that a revisit must cut at the
+reserved DATE. They disagree only where the research said they would: on an intraday series the date
+moves the boundary earlier by under a day's bars, which the plant measures and the ruling accepted.

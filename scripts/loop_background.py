@@ -2523,7 +2523,7 @@ JUDGED_OBJECT = "station"
 
 def _registration_record(batch_id, run_on, family, inst_key, interval,
                          window_dates, bars_per_year, pool_trials_before,
-                         registered_day=None):
+                         registered_day=None, reservation=None):
     """F24 / CL-99: write the batch's §18 registration row beside the pool.
 
     `window_dates` is the batch's labelled window, the same dates the judge
@@ -2545,13 +2545,18 @@ def _registration_record(batch_id, run_on, family, inst_key, interval,
     is None and the row says so. The SESOI inputs (R-CL99-1) are not supplied
     here: a creation batch belongs to no book, so the framework gives it no
     deployed size, and the row names that input as missing.
+
+    `reservation` (F62 / CL-1269, addendum 1743): the cell's holdout
+    reservation, so the held-out count is read at the boundary the judge
+    cuts (`holdout.visit_boundary`); None is the rolling cut, as before.
     """
     try:
         from adaptive_apex.research import family_mechanism as _fm
+        from adaptive_apex.research.holdout import visit_boundary as _vb
         from adaptive_apex.research import registration_record as _rr
         _rec = _record()
         _stamp = (_rec.stamp() if _rec is not None and _rec.armed else None)
-        cut = boundary_for_dated([(d, 0.0) for d in window_dates]).index
+        cut = _vb([(d, 0.0) for d in window_dates], reservation).index
         try:
             mech, mech_version = _fm.mechanism_of(family)
             mech_note = ""
@@ -2623,8 +2628,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    prior_judgements=None, discipline=None, cross_rule=None,
                    prior_rows=None, judged_object="candidate", fill_plan=None,
                    fold_select=None, order_charge=None, registered_day=None,
-                   station_strategy=None):
+                   station_strategy=None, reservation=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `reservation` (F62 / CL-1269, RULED by Hussain, addendum 1743): the cell's
+    holdout reservation (`holdout_reservation.lookup`). Every cut below (the
+    regime-label windows, the registration row, each sweep variant, the
+    station) reads ONE boundary, `holdout.visit_boundary`: the reservation
+    located by its DATE, so a revisit never trains on bars its first visit
+    reserved. The row's `holdout_boundary` block states where it came from.
+    None (a direct caller, a test) is the rolling cut, as before, and the
+    block says UNRESERVED.
 
     `station_strategy` (F11 / CL-782): the frozen `SpawnedStrategy` the cell
     pipeline judged. With it the nested regime-weight station runs once
@@ -2743,8 +2757,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     from adaptive_apex.research import trial_registry as _tr
     _win = [series[i][0] for i in range(rs.WARMUP, len(series))
             if series[i][0] in labels]
+    from adaptive_apex.research.holdout import visit_boundary as _visit_boundary
     try:
-        _wn = boundary_for_dated([(d, 0.0) for d in _win]).index
+        _wn = _visit_boundary([(d, 0.0) for d in _win], reservation).index
         dev_label = _tr.join_regime_label(labels, _win[:_wn])
         held_label = _tr.join_regime_label(labels, _win[_wn:])
     except Exception:                                   # noqa: BLE001
@@ -2763,6 +2778,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # judged exactly as before. The count is the pool BEFORE this batch.
         _registration_record(batch_id, run_on, family, inst_key, interval,
                              _win, bars_per_year, len(pool_ids),
+                             reservation=reservation,
                              registered_day=registered_day)
         pool_ids.add(batch_id)
 
@@ -2782,6 +2798,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # resolution is deferred until the partition exists. The answer itself
     # is unchanged: the same dev Sharpe over the same bars.
     pending = []
+    _holdout_boundary = None      # F62 / CL-1269: the candidate's, set below
     for params in grid:
         vid = (f"SWEEP-{family}-{inst_key}-"
                + "-".join(f"{k}{v}" for k, v in sorted(params.items()))
@@ -2801,7 +2818,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         dated = [(series[i][0], net[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
-        dev_n = boundary_for_dated(dated).index
+        _vbd = _visit_boundary(dated, reservation)
+        dev_n = _vbd.index
+        if is_cand:
+            _holdout_boundary = _vbd.as_dict()
         key = ",".join(f"{k}={v}" for k, v in sorted(params.items()))
         if not is_cand and vid not in resolved:
             vals = [r for _, r in dated[:dev_n]]
@@ -2854,6 +2874,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                         labels=labels, warmup=rs.WARMUP,
                         registered=_conv.grid,  # F147 / CL-584
                         charge=order_charge,    # F12 / CL-361 (a+)
+                        reservation=reservation,  # F62 / CL-1269
                         fills=fill_plan)
         if ([d for d, _ in _sb.dated] != [d for d, _ in dated]
                 or _sb.dev_n != dev_n):
@@ -3452,6 +3473,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # F176 / CL-697: what the sample-size door read, and the holdout-only
         # reading beside it (gates nothing)
         "sample_reading": _sample_reading,
+        # F62 / CL-1269 (addendum 1743): which boundary every stage read --
+        # the reservation located by DATE, its offset from the recorded
+        # index, the rolling cut beside it, and the holdout's share
+        "holdout_boundary": _holdout_boundary,
         "door_p": _door_p,
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
@@ -3586,7 +3611,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             cross_rule=cross_rule, prior_rows=prior_rows,
             judged_object=judged_object, fill_plan=fill_plan,
             fold_select=fold_select, order_charge=order_charge,
-            labeller=_jr_lab),
+            reservation=reservation, labeller=_jr_lab),
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
@@ -4935,12 +4960,11 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         dated = [(series[i][0], net[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
-        dev_n = boundary_for_dated(dated).index
         # CL-721 (R-L02-1, RATIFIED 1f14895b): the holdout RESERVATION at the
         # cell's first visit, before its first holdout read, RECORDING only.
         # Once per (instrument, interval): an existing reservation is never
         # re-written, and a failure is logged, never the cell's end.
-        from adaptive_apex.research.holdout import reserve_dated
+        from adaptive_apex.research.holdout import reserve_dated, visit_boundary
         from adaptive_apex.research.holdout_reservation import lookup as _res_lookup
         if _res_lookup(str(RESERVATIONS), sym, hunt_iv) is None:
             try:
@@ -4949,6 +4973,17 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             except Exception as exc:              # noqa: BLE001 - a record only
                 log(f"  holdout reservation not written for {sym} {hunt_iv}: "
                     f"{type(exc).__name__}: {exc}"[:300])
+        # F62 / CL-1269 (RULED by Hussain, addendum 1743): the visit's ONE
+        # boundary, the reservation located by its DATE (`visit_boundary`).
+        # The screen, the regime join, the pilot and the judge all read it, so
+        # a revisit never trains on bars its first visit reserved. Where the
+        # reservation cannot be placed the rolling cut stands, and says so.
+        try:
+            _reservation = _res_lookup(str(RESERVATIONS), sym, hunt_iv)
+        except Exception:                         # noqa: BLE001 - a record only
+            _reservation = None
+        _visit = visit_boundary(dated, _reservation)
+        dev_n = _visit.index
         # positions ONCE per cell: turnover and per-trip capture
         # are MEASURED on this instrument at this interval, not
         # read from a global constant (addendum 162's toll rule)
@@ -5282,12 +5317,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         trips = trips_bar          # measured on THIS cell
         outcome = None
         # F62 / CL-96: the reservation this cell's first visit wrote, handed to
-        # the pilot RECORD-ONLY (R-L02-1): a moved boundary is stated on the
-        # verdict, never refused here (that is R-CL96-1, Hussain's).
-        try:
-            _reservation = _res_lookup(str(RESERVATIONS), sym, hunt_iv)
-        except Exception:                         # noqa: BLE001 - a record only
-            _reservation = None
+        # the pilot RECORD-ONLY (R-L02-1); CL-1269: with the visit's located
+        # boundary, so a date-located offset reads LOCATED, not MISMATCH.
         for attempt in ("apriori", "measured"):
             try:
                 pilot = run_pilot(
@@ -5299,6 +5330,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                     trips_per_bar=trips, regime_labels=plabels,
                     run_on=use_run_on,
                     reservation=_reservation, reservation_mode="record",
+                    located=_visit,           # F62 / CL-1269
                     # F198 / CL-38: the pilot counts COMPLETED round trips
                     # off the positions, aligned bar for bar with
                     # `in_sample`, never off net-return runs
@@ -5485,6 +5517,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             screening_note, interval=hunt_iv, cross_rule=_xr_pool,
             registered_day=run_on,          # CL-916: the run's day, not the data's
             station_strategy=strategy,      # F11 / CL-782: the nested station
+            reservation=_reservation,       # F62 / CL-1269: one boundary
             fold_select=_fold_select,
             bars_per_year=bpy,
             capture_per_trip_bps=capture_per_trip * 1e4,

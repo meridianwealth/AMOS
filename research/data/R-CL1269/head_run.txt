@@ -1,0 +1,17 @@
+CL-1269 plants on HEAD 809f862a (git archive of adaptive_apex/ scripts/ config/ conftest.py into a scratch tree; the new test file copied in), 2026-12-11, session A3:
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   AttributeError: module 'adaptive_apex.research.holdout' has no attribute 'visit_boundary'
+E   TypeError: build() got an unexpected keyword argument 'reservation'
+E   TypeError: _registration_record() got an unexpected keyword argument 'reservation'
+E   assert False
+E   AssertionError: assert ([Call(func=Name(id='judge_survivor', ctx=Load()), args=[Attribute(value=Name(id='strategy', ctx=Load(...)), attr='stra...=Load(...))), ..., keyword(arg='order_charge', value=IfExp(test=Compare(...), body=Call(...), orelse=Constant(...)))])] and False)
+15 failed in 0.90s

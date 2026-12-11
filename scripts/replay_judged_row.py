@@ -114,6 +114,18 @@ def child(root: str, arm: str, spec: dict) -> dict:
         kw["order_charge"] = ccs.order_charge(
             sym, as_of=run_on, round_trip=cost,
             share_price_usd=series[-1][1] if series else None)
+    # F62 / CL-1269: the reservation the row was judged at, rebuilt from its
+    # manifest, handed only to code whose judge takes one (a release from
+    # before the build has no such argument and cut at the rolling boundary).
+    _res = spec.get("reservation")
+    if _res and "reservation" in __import__("inspect").signature(
+            lb.judge_survivor).parameters:
+        from adaptive_apex.research.holdout_reservation import Reservation
+        kw["reservation"] = Reservation(
+            **{k: _res[k] for k in ("instrument", "bar_size", "series_end",
+                                    "total_bars", "boundary_index",
+                                    "boundary_date", "reserved_on")},
+            basis="replayed from the judged row's inputs manifest (CL-827)")
     eff = [e for e, f in dict(lb.EFFECTS).items() if f == family][0]
     shape = (lb.KU_HYPS[eff][0] if eff in getattr(lb, "KU_HYPS", {})
              else lb.known_knowns.by_name(eff).shape)
@@ -172,6 +184,9 @@ def recorded_spec(row: dict) -> tuple:
         spec["judged_object"] = m.get("judged_object")
         spec["fill_plan"] = bool((m.get("fill_plan") or {}).get("supplied"))
         spec["order_charge"] = bool((m.get("order_charge") or {}).get("supplied"))
+        _res = m.get("reservation")
+        if isinstance(_res, dict) and _res.get("supplied"):
+            spec["reservation"] = {k: v for k, v in _res.items() if k != "supplied"}
     else:
         spec["fill_plan"] = row.get("fill_convention") is not None and \
             (row.get("fill_convention") or {}).get("plan") not in (None, "close")

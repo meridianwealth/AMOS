@@ -355,6 +355,133 @@ def reserve_dated(reservation_path, rows: Sequence, *, instrument: str,
     return b, r
 
 
+#: The states a visit's boundary can be in (F62 / CL-1269, addendum 1743).
+VISIT_LOCATED = "LOCATED"        #: the reserved date found; development ends before it
+VISIT_UNLOCATED = "UNLOCATED"    #: a reservation exists, its date is not in this series
+VISIT_UNRESERVED = "UNRESERVED"  #: no reservation on record for this (instrument, interval)
+
+
+@dataclass(frozen=True)
+class VisitBoundary:
+    """The ONE boundary every stage of a creation visit reads (F62 / CL-1269).
+
+    `index` is the first holdout row of the caller's sequence. `state` says
+    where it came from; `record_index` is the reservation's own
+    `boundary_index` (None with no reservation), `rolling_index` the §46.9
+    count rule on today's sequence, and `offset` the located index minus the
+    record's, so a vendor restatement is visible on the verdict, never silent.
+    """
+    index: int
+    total: int
+    state: str
+    rolling_index: int
+    record_index: Optional[int] = None
+    boundary_date: Optional[str] = None
+    reserved_on: Optional[str] = None
+    reason: str = ""
+
+    @property
+    def offset(self) -> Optional[int]:
+        """Located index minus the recorded one; None unless LOCATED."""
+        if self.state != VISIT_LOCATED or self.record_index is None:
+            return None
+        return self.index - self.record_index
+
+    @property
+    def holdout(self) -> int:
+        return self.total - self.index
+
+    @property
+    def holdout_share(self) -> float:
+        """The share of today's rows the holdout holds. Recorded, never
+        capped: a cap would be a new number in a decision path (A7's
+        R-CL96-1 note, section 3)."""
+        return self.holdout / self.total if self.total else 0.0
+
+    def as_dict(self) -> dict:
+        return {"state": self.state, "index": self.index, "total": self.total,
+                "record_index": self.record_index, "offset": self.offset,
+                "rolling_index": self.rolling_index,
+                "boundary_date": self.boundary_date,
+                "reserved_on": self.reserved_on,
+                "holdout_share": round(self.holdout_share, 6),
+                "reason": self.reason}
+
+
+def visit_boundary(rows: Sequence, reservation, *,
+                   fraction: float = HOLDOUT_FRACTION) -> VisitBoundary:
+    """The revisit boundary RULED for CL-1269 (addendum 1743): O3', fixed at
+    the reservation, located by its DATE.
+
+    **THE GAP (R3).** Every visit cut its own sequence at 75% of TODAY's rows
+    (`boundary_for_dated`), so a revisit of a grown series trained on bars the
+    first visit had reserved as holdout and a judge had read. The reservation
+    recorded the boundary (`holdout_reservation`, R-L02-1) and no stage read it.
+
+    **THE RULE.** Development is every row dated BEFORE the reserved
+    `boundary_date`; the holdout starts at the FIRST row of that date. Located
+    by date, not by `boundary_index`, because the vendor inserts and removes
+    bars before the boundary (measured on 1,282 reservations, 2026-12-11: the
+    index named another bar on 7 daily series after the 2026-12-08 FX Sunday
+    bars and two respanned heads; the date held on all 1,282,
+    `research/R-CL1269-split-reliability-and-holdout-design.md` section 1.1).
+    On an intraday series the date check cannot tell one day's bars apart, so
+    the first bar of the day is taken: the boundary can only move EARLIER, by
+    under one day's bars, and the holdout can only grow. No new number.
+
+    **WHERE IT CANNOT.** No reservation: UNRESERVED, the rolling cut. A
+    reservation whose date is not a row of this sequence, or is its first row
+    (no development left): UNLOCATED, the rolling cut, with the reason, which
+    is R-L02-1's record-only rule kept wherever the record cannot be placed.
+    The reservation is read, never re-written. Restated VALUES are not a
+    boundary question (CL-1266).
+    """
+    rolling = boundary_for_dated(rows, fraction=fraction).index
+    total = len(rows)
+    if reservation is None:
+        return VisitBoundary(index=rolling, total=total, state=VISIT_UNRESERVED,
+                             rolling_index=rolling,
+                             reason="no reservation on record: the rolling §46.9 cut")
+    rec_idx = int(reservation.boundary_index)
+    bdate = _iso(getattr(reservation, "boundary_date", "") or "")
+    common = dict(total=total, rolling_index=rolling, record_index=rec_idx,
+                  boundary_date=bdate,
+                  reserved_on=getattr(reservation, "reserved_on", None))
+    if bdate is None:
+        return VisitBoundary(index=rolling, state=VISIT_UNLOCATED,
+                             reason="the reservation's boundary_date is not an ISO "
+                                    "date: the rolling cut, recorded only (R-L02-1)",
+                             **common)
+    located = None
+    for i, row in enumerate(rows):
+        key = _iso(row[0]) if isinstance(row, (tuple, list)) and row else None
+        if key is None:
+            return VisitBoundary(index=rolling, state=VISIT_UNLOCATED,
+                                 reason=f"row {i} carries no ISO date key: a date "
+                                        "cannot be located; the rolling cut, "
+                                        "recorded only (R-L02-1)", **common)
+        if key == bdate:
+            located = i
+            break
+        if key > bdate:
+            break
+    if located is None:
+        return VisitBoundary(index=rolling, state=VISIT_UNLOCATED,
+                             reason=f"the reserved boundary date {bdate} is not a row "
+                                    "of this series: the rolling cut, recorded only "
+                                    "(R-L02-1)", **common)
+    if located <= 0:
+        return VisitBoundary(index=rolling, state=VISIT_UNLOCATED,
+                             reason=f"the reserved boundary date {bdate} is this "
+                                    "series' first row, which leaves no development "
+                                    "span: the rolling cut, recorded only (R-L02-1)",
+                             **common)
+    return VisitBoundary(index=located, state=VISIT_LOCATED,
+                         reason=(f"located by date: first row of {bdate} at {located}; "
+                                 f"the record says {rec_idx} (offset {located - rec_idx})"),
+                         **common)
+
+
 def partition(rows: Sequence, *, fraction: float = HOLDOUT_FRACTION
               ) -> HoldoutPartition:
     """Reserve the most-recent `fraction` of SPAN as an untouched holdout.

@@ -50,7 +50,7 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import spec_ensemble as se
-from .holdout import boundary_for_dated
+from .holdout import visit_boundary
 from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 #: The plateau door's own minimum, `loop_background.judge_survivor`'s
@@ -147,7 +147,7 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
           weighting: str = se.WEIGHTING, line: float = se.MERGE_LINE,
           merge_span: str = "development", fills=None,
           registered: Optional[Sequence[Mapping]] = None,
-          charge=None) -> StationBuild:
+          charge=None, reservation=None) -> StationBuild:
     """Build the station over the family's whole pre-registered grid.
 
     The merge reads the members' GROSS label-filtered returns on the
@@ -163,7 +163,13 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
     `charge` (F12, CL-361 (a+), ratified 2026-11-17): what each change of
     p-bar is charged at, per order at the station's running equity
     (`cell_cost.RegistryCharge` for a registry-priced cell); None is
-    `ProportionalCharge(cost)`."""
+    `ProportionalCharge(cost)`.
+
+    `reservation` (F62 / CL-1269, addendum 1743): the cell's holdout
+    reservation. The development span then ends where
+    `holdout.visit_boundary` places it, by the reservation's DATE, the
+    boundary the judge cuts the candidate at; None is the rolling cut, as
+    before."""
     if merge_span not in ("development", "full"):
         raise se.EnsembleMisuse(f"merge_span {merge_span!r}")
     dates = [series[i][0] for i in range(warmup, len(series))]
@@ -193,7 +199,7 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
             prev2, prev = prev, pos[i]
         member_gross[k] = tuple((dates[i], g[i]) for i in keep)
     filtered_dates = [dates[i] for i in keep]
-    dev_n = boundary_for_dated([(d, 0.0) for d in filtered_dates]).index
+    dev_n = visit_boundary([(d, 0.0) for d in filtered_dates], reservation).index
     span = dev_n if merge_span == "development" else len(filtered_dates)
     gross_span = {k: [r for _, r in v[:span]] for k, v in member_gross.items()}
     bets = se.merge_members(gross_span, line=line, linkage="complete")

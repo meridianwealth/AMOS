@@ -82,6 +82,8 @@ MANIFEST = {
     "fill_plan": "the price every decision is scored at (CL-476)",
     "fold_select": "the sample-size door's walk-forward reading (CL-697)",
     "order_charge": "the station's per-order charge (CL-361 (a+))",
+    "reservation": "the holdout boundary every door cuts at, located by its "
+                   "date (F62 / CL-1269, addendum 1743)",
 }
 
 #: Judge arguments that are NOT in the manifest, each with where the row
@@ -163,6 +165,7 @@ def inputs_block(*, labels, cost, trips, candidate, interval, bars_per_year,
                  capture_per_trip_bps, cost_basis, prior_judgements,
                  discipline, cross_rule, prior_rows, judged_object,
                  fill_plan, fold_select, order_charge,
+                 reservation=None,
                  labeller: Optional[str] = None) -> dict:
     """The manifest. Never raises on a field: an input that cannot be read is
     recorded as `{"unreadable": reason}`. Losing a judged cell to bookkeeping
@@ -198,7 +201,20 @@ def inputs_block(*, labels, cost, trips, candidate, interval, bars_per_year,
     put("fill_plan", lambda: fill_plan_identity(fill_plan))
     put("fold_select", lambda: _supplied(fold_select, "holdout-only reading"))
     put("order_charge", lambda: _charge_identity(order_charge))
+    put("reservation", lambda: reservation_identity(reservation))
     return out
+
+
+def reservation_identity(reservation) -> dict:
+    """F62 / CL-1269: the holdout reservation the judge cut at, by its fields.
+    None is stated as not supplied: the rolling §46.9 cut."""
+    if reservation is None:
+        return {"supplied": False,
+                "meaning": "no reservation: the rolling §46.9 cut"}
+    return {"supplied": True,
+            **{k: getattr(reservation, k, None)
+               for k in ("instrument", "bar_size", "series_end", "total_bars",
+                         "boundary_index", "boundary_date", "reserved_on")}}
 
 
 # ---------------------------------------------------------------- code join
