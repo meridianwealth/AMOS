@@ -122446,3 +122446,44 @@ FILES. `adaptive_apex/governance/governing_copies.py` (new); `adaptive_apex/aler
 LEFTOVERS:
 - The two clerical vault acts the disposition leaves are not done by this build. Restore S03 line 18 to HEAD's text, and commit the four `ARCH06-Amendment-*` files as they stand. The `00-ARCH-06-index.md` dated correction is to be committed or restored against the ledger — `LIMIT — vault acts reported to amos-assistant under addenda 1676 and 1678`
 - The alert first fires on the live estate once a release carrying faaf0272 is adopted — `LIMIT — the alerts loop runs releases\current, not the working tree`
+
+## Addendum 1696 — F104 / CL-1198 BUILT PROVISIONAL, its RPO/RTO half: the live stores' recovery objectives are declared per ruled store class and read against the backup record (RPO provisional 26 h, the existing STALE_HOURS; RTO declared UNMEASURED; a host loss UNBOUNDED by addendum 863); the off-machine half stays Hussain's 863 LIMIT (session A11, worktree wt-A11, 2026-12-11)
+
+Session A11, worktree wt-A11. Cluster F104-NO-BACKUP, row CL-1198 (logged by audit role R06, door lines 830767de). Handed by amos-assistant 2026-12-11: *"Run CL-1198's four steps in F104, build the recommendation PROVISIONAL, hold any off-host send for Hussain"*, and, after A11 found the row re-opens a ruling: *"Start the RPO/RTO half now, since it re-opens nothing. Record the off-machine half as Hussain's addendum-863 LIMIT, citing 863 and 1274."*
+
+**The off-machine half: NOT built, a ruled LIMIT.** CL-1198 says *"no row owns that gap"*. The gap is a limit Hussain accepted on purpose. Addendum 863's LEFTOVERS: *"a D: copy shares the machine, so only the push is off-site, and the stores never go off-site — LIMIT — by design of option A"*. The proposal he ruled says *"Never: ... the live stores to any remote"* (`research/SPLIT-backup-and-account.md` line 45). Addendum 1274 confirms it is respected. Whether to re-open it, now that the paper book has been Stage 1 evidence since 2026-11-16, is his question, and amos-assistant has queued it.
+
+**The RPO/RTO half: four steps, note `research/R-CL1198-rpo-rto-four-steps.md`, READY on `tools/ask_readiness.py`.** Step 1 3085d01e, step 2 866a199f, step 3 db2bc62a, pre-registration 8e64b812, gate `scripts/mc_cl1198_recovery_objectives.py` alone at 333665cd, results 1775916e, re-fetch 7cc86c61, verify 49213d54 (41 claims checked, 0 WRONG after two corrections in place).
+- Measured on the live record (`research/measure_cl1198_rpo_rto.out.txt`): 45 of 45 nightly copies, gaps max 24.0 h, so the achieved recovery point against a C: loss is at most 24 h. Every 24 h window writes the never-re-derivable classes, about 33 MB of new E and D bytes a day. No recovery time is measured anywhere: the 12.5-50.1 s drill figures are restores into a scratch directory.
+- Graded sources: NIST SP 800-34r1 §3.2 p.17 (A, read in full text). *"Recovery Point Objective (RPO). The RPO represents the point in time ... to which mission/business process data can be recovered (given the most recent backup copy of the data)"*; the owner sets the values; *"When it is not feasible to immediately meet the RTO ... document the situation"*. SRE ch. 26 (B) and Redgate (B, arguing the other way) say a scratch restore is not an RTO. Veeam and Backblaze (B, they sell backup) argue that an RPO without an off-site copy misleads, which is why the host loss sits in the same table.
+
+**The build (7e28a9f3).**
+- `adaptive_apex/governance/recovery_objectives.py`, pure, no clock:
+  - a dated table per group of the ruled CL-167 classes (evidence E+D, control K+R, memory_logs M+L, derived S, tracked F+W);
+  - RPO PROVISIONAL 26 h for every group, the existing `STALE_HOURS` re-used, so no number moves;
+  - RTO UNMEASURED, with the newest scratch-restore seconds shown only as a lower bound;
+  - a HOST LOSS line, UNBOUNDED, citing 863;
+  - `assess(rows, now, census=None)`: achieved now and worst-on-record against declared. A failed or undrillable night is not a recovery point. An unclassified store gets no objective and no group.
+- `tools/recovery_objectives.py` prints the table, read-only.
+- What it does that the check does not require (R3): it reads achieved against declared, never reports a drill as the RTO, shows the host loss beside the on-machine figures, and never defaults an unclassified store.
+
+**On the live tree now** (`tools/recovery_objectives.py --census`): every group MET (now 0.0 h, worst 24.0 h, against 26 h); RTO UNMEASURED, lower bound 12.54 s (2026-12-02 `store_drill_s`); HOST LOSS UNBOUNDED (863); no objective for 1,272 unclassified files (mostly `aux/`).
+
+**Proof.**
+- `tests/test_cl1198_recovery_objectives.py`: 11 tests, 11 passed. All are RED on HEAD 49213d54, where the module is absent. The plant (a 30 h gap reads EXCEEDED) and its twin (the same record at 24 h reads MET) are among them.
+- Gate C1-C8: PASS.
+- Focused set (`tools/suite_time.py focused --paths ... --scanners --run`): 1063 collected, 1062 passed. The one failure was this build's own: `tests/test_cl853_tool_console_utf8.py`, the new tool's `utf8_stdio` order. It was fixed before landing, and that file with its neighbours re-ran 28 collected, 28 passed.
+- Live lane: 4 collected, 4 passed.
+
+**Offered, not built.**
+- O4: an intraday tail-copy of E and D to D:, measured at about 33 MB a day. It tightens only the loss 863 already covers, and its interval would be a new number.
+- O5: a return-to-service drill, graded E. It would start loops, which are a kept kind (ledger 0766b79b: *"Sharia, live-money and ARCH-06 ratification rows still waiting for him"*), and on one host it cannot measure a host loss.
+
+**Drill step skipped (step 23):** none. The claim was taken after the results (the provisional claim needs a READY note). The module was written in the worktree before the claim, as new files only, so no peer held them; the claim's re-verify printed them as uncommitted and unchanged since research.
+
+RULINGS: R-CL1198-1 PROVISIONAL (self-resolved; built 7e28a9f3; the values are Hussain's to rule): the declared RPO per group (provisional 26 h for every group) and the RTO declared UNMEASURED; O4 and O5 offered. CL-1198's off-machine half: not ruled here; it is addendum 863's LIMIT, and its re-opening is queued with amos-assistant.
+
+FILES. `adaptive_apex/governance/recovery_objectives.py`, `tools/recovery_objectives.py`, `tests/test_cl1198_recovery_objectives.py` (7e28a9f3); `scripts/mc_cl1198_recovery_objectives.py` (333665cd); `research/R-CL1198-rpo-rto-four-steps.md`, `research/R-CL1198-rpo-rto-four-steps.refetch.json`, `research/R-CL1198-rpo-rto-four-steps.verify.json`, `research/R-CL1198-gate.out.txt`, `research/measure_cl1198_rpo_rto.py`, `research/measure_cl1198_rpo_rto.out.txt`; `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the off-machine copy of the stores — `LIMIT — addendum 863, his to re-open`
+LEFTOVERS: the recovery time to service is unmeasured — `LIMIT — a return-to-service drill starts loops, a kept kind`
