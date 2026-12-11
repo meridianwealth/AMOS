@@ -1160,7 +1160,8 @@ def _median_dollar_volume(instrument: str) -> "float | None":
 def _budget_for(s: dict, cls: str, dial_bps: float,
                 framework: "dict | None" = None,
                 as_of: "str | None" = None,
-                deployment: "dict | None" = None) -> dict:
+                deployment: "dict | None" = None,
+                book_es: "tuple | None" = None) -> dict:
     """The per-strategy recommended budget range, from what is measured
     today: forward returns from the T1 equity path, ADV from the OHLCV
     cache, sizing via the ruled machinery. Every gap declared."""
@@ -1275,6 +1276,11 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         exposure_now=exposure_now,
         fixed_fees=fixed_fees,
         fees_in_path=fixed_fees is not None,
+        # F101 / CL-1183 (R-CL1183-1, PROVISIONAL): the book-level ES budget on the paper book, computed once
+        # by main over the budgeted strategies (budget_estimator.paper_book_es); None leaves the record saying
+        # that no tail clamp applies, never claiming one.
+        book_es_fraction=(book_es or (None, None))[0],
+        book_es_basis=(book_es or (None, None))[1],
         # R-CL-16's calculated limit needs forward history this book
         # does not have yet; path_risk's stated 30% ruin floor stands
         # in, declared provisional. This is addendum 151's LAYER-2 melt,
@@ -1462,16 +1468,42 @@ def main() -> int:
                       .get("framework") or {}).get("book") or {}
     except (OSError, ValueError):
         _prev_book = {}
+    # F101 / CL-1183 (R-CL1183-1, PROVISIONAL): the ladder's ES arm (risk_switches: "ES budget used ...:
+    # budget halved until inside") read a constant 0.0. It now reads the ES budget USED: the previous cycle's
+    # recommended points on the venue over that cycle's book ES budget (fraction x capital). The ladder runs
+    # before this cycle's budgets exist, so it reads the last cycle's, one cycle late, and says so.
+    try:
+        _prev_doc = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _prev_doc = {}
+    _prev_es = ((_prev_doc.get("framework") or {}).get("book_es") or {})
+    def _es_used(venue):
+        frac = _prev_es.get("fraction")
+        cap = ((((_prev_doc.get("framework") or {}).get("venues") or {}).get(venue) or {})
+               .get("limits") or {}).get("capital_gbp")
+        pts = [float((r.get("budget") or {}).get("point_gbp") or 0.0)
+               for r in (_prev_doc.get("status") or {}).values()
+               if (r.get("budget") or {}).get("recommended_gbp")
+               and (r.get("budget") or {}).get("venue") == venue]
+        if not frac or not cap:
+            return 0.0, ("no ES budget used: the last cycle had no book ES budget above zero, so no range "
+                         "was recommended (R-CL1183-1)")
+        used = sum(pts) / (float(frac) * float(cap))
+        return used, (f"last cycle: {len(pts)} recommended point(s) GBP{sum(pts):,.0f} over the book ES "
+                      f"budget {float(frac):.4f} x GBP{float(cap):,.0f} (one cycle late, R-CL1183-1)")
     for venue, vrec in deployment["venues"].items():
         if vrec.get("state") != "SIZED":
             book[venue] = {"reading": None, "why": vrec.get("why")}
             continue
         reading = read_book(venue, args.as_of)
+        _used, _used_why = _es_used(venue)
         book[venue] = {"reading": reading.as_record(),
                        "tier": book_tier(
                            limits_for(venue, args.as_of), reading.drawdown,
+                           es_used_fraction=_used,
                            previous_multiplier=((_prev_book.get(venue) or {})
-                                                .get("tier") or {}).get("multiplier"))}
+                                                .get("tier") or {}).get("multiplier")),
+                       "es_used": {"fraction": round(_used, 4), "basis": _used_why}}
     deployed_by_sid = deployment["strategies"]
     # F102 (CL-348): each order restated at its own size — the flat fee is
     # per order, so a partial order of an averaged strategy pays it in full.
@@ -1521,6 +1553,19 @@ def main() -> int:
     #: priori: each is its own forward test (Bonferroni, sesoi.power_at).
     _k = len(priceable)
     sesoi_by_sid = {}
+    # F101 / CL-1183 (R-CL1183-1, PROVISIONAL): the book-level ES budget, computed ONCE over the strategies
+    # this loop budgets (priceable, less the screen-held), on the paper book (budget_estimator.paper_book_es).
+    from adaptive_apex.testing.budget_estimator import paper_book_es
+    from adaptive_apex.testing.paper_rate import restated_bar_path as _rbp  # noqa: F401 (the helper's reader)
+    from adaptive_apex.testing.series_seam import on_current as _oc
+    from adaptive_apex.testing.window_restart import windowed as _win
+    _es_state = _win(REPO, list(_jsonl_rows(T1_STATE))) if T1_STATE.exists() else []
+    _es_trades = ([r for r in _oc(_jsonl_rows(TELEMETRY))
+                   if r.get("shape") in ("trade", "bucket_fields", "series_rebase")]
+                  if TELEMETRY.exists() else [])
+    _book_es = paper_book_es(_es_state, _es_trades,
+                             [s["strategy_id"] for s in priceable if s["strategy_id"] not in _scr_held],
+                             judge_day=str(args.as_of)[:10])
     for s in priceable:
         sid = s["strategy_id"]
         if sid in _scr_held:
@@ -1589,7 +1634,10 @@ def main() -> int:
                 [w for s2, w in _live_cost_gaps if s2 == sid], dial_rec),
         }
         budget = _budget_for(s, cls, dial, framework, as_of=args.as_of,
-                             deployment=dep if _in_force else None)
+                             deployment=dep if _in_force else None,
+                             book_es=_book_es)
+        if isinstance(budget, dict):
+            budget["venue"] = VENUE_BY_CLASS.get(cls)    # CL-1183: the ladder's ES-used reads it next cycle
         if allin is None:
             status[sid] = {
                 "state": "HOLDING_AT_T1",
@@ -1735,7 +1783,11 @@ def main() -> int:
     from adaptive_apex.runtime.durable_replace import write_json as _write_json
     _write_json(str(OUT), json.loads(json.dumps({"as_of": args.as_of, "status": status,
                                "framework": {"venues": deployment["venues"],
-                                             "book": book},
+                                             "book": book,
+                                             # F101 / CL-1183: this cycle's book ES budget, read by the
+                                             # next cycle's ladder (ES used)
+                                             "book_es": {"fraction": _book_es[0],
+                                                         "basis": _book_es[1]}},
                                "exchange_rates": exchange_rates,
                                "live_rows_without_shortfall": _live_without,
                                "live_settlement": _settlement,

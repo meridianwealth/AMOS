@@ -392,3 +392,59 @@ def estimate_budget(*, strategy_id: str, venue: str,
                f"{RULED_BASIS}"
                + ("; " + "; ".join(gaps) if gaps else "")),
         evidence=ev, bound=bound, point_gbp=round(point, 2))
+
+
+#: F101 / CL-1183 (R-CL1183-1, PROVISIONAL): a single strategy step whose equity ratio is at least this factor
+#: (up, or down by its inverse) is not a market move a daily paper path makes; it is an unmarked rescale, a
+#: power of ten (S-BG-7900's x1001 step, logged by amos-assistant). Such a path is LEFT OUT of the paper book
+#: and named. Chosen a priori: an order of magnitude, so a genuine large loss (a -50% day) stays IN the book;
+#: a looser cut (0.5 as a return) was break-tested and dropped because leaving out a real tail loss makes the
+#: book look safer than it is. The live paper paths' largest genuine step was 0.23
+#: (research/R-CL1183-measure-2026-12-10.txt), far inside either cut.
+UNMARKED_RESCALE = 10.0
+
+
+def paper_book_es(state_rows, trades, strategy_ids, *, judge_day: str):
+    """F101 / CL-1183 (R-CL1183-1, PROVISIONAL; research/R-CL1183-book-es-budget.md): the book-level ES
+    budget on the PAPER book, the equal-weight mean of the given strategies' paper bar returns, each the
+    sizer's own path (`paper_rate.restated_bar_path` at `judge_day`). Returns (fraction, basis).
+
+    The fraction is `dynamic_envelope.es_budget_fraction` of that book, reused unchanged, hard zeros
+    included. The basis says which book, how long, why a zero is a zero, and that the paper book is a PROXY
+    for the venue book with no measured fit (the venue book observes equity only at fills). A path that cannot
+    be restated, or that carries a step of `UNMARKED_RESCALE` or more either way, is left out and named."""
+    from collections import defaultdict
+    from adaptive_apex.testing.dynamic_envelope import MIN_FORWARD_OBS, es_budget_fraction
+    from adaptive_apex.testing.paper_rate import restated_bar_path
+    per_day, n_paths, left_out = defaultdict(list), 0, []
+    for sid in sorted(set(strategy_ids)):
+        path = restated_bar_path(state_rows, trades, sid, judge_day=judge_day)
+        if not isinstance(path, list) or len(path) < 2:
+            continue
+        steps = [(d1, e1 / e0 - 1) for (_d0, e0), (d1, e1) in zip(path, path[1:]) if e0 > 0]
+        if any(1 + r >= UNMARKED_RESCALE or 1 + r <= 1 / UNMARKED_RESCALE for _, r in steps):
+            left_out.append(sid)
+            continue
+        n_paths += 1
+        for d, r in steps:
+            per_day[d].append(r)
+    days = sorted(per_day)
+    book = [sum(per_day[d]) / len(per_day[d]) for d in days]
+    frac = es_budget_fraction(book) if book else 0.0
+    why = ""
+    if frac == 0.0:
+        if len(book) < MIN_FORWARD_OBS:
+            why = f"; 0.0 because {len(book)} days is below the {MIN_FORWARD_OBS}-observation floor"
+        elif sum(book) <= 0:
+            why = (f"; 0.0 because the book's mean is non-positive ({sum(book) / len(book):.6f} a day)"
+                   + (f", and {len(book)} days is below path_risk's 100 periods" if len(book) < 100 else ""))
+        else:
+            why = ("; 0.0 because the drawdown machinery refused (path_risk needs 100 periods; "
+                   f"the book has {len(book)})")
+    basis = (f"paper book: equal-weight mean of {n_paths} budgeted strategies' restated paths, "
+             f"{len(book)} days" + (f" ({days[0]} to {days[-1]})" if days else "")
+             + f", es_budget_fraction {frac}{why}; a PROXY for the venue book, no measured fit "
+             "(R-CL1183-1)"
+             + (f"; left out for an unmarked step of x{UNMARKED_RESCALE:g} or more: {left_out}"
+                if left_out else ""))
+    return frac, basis

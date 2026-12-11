@@ -1,0 +1,6 @@
+{
+ "as_of": "2026-12-11",
+ "budgeted": 46,
+ "fraction": 0.0,
+ "basis": "paper book: equal-weight mean of 46 budgeted strategies' restated paths, 91 days (2026-09-02 to 2026-12-11), es_budget_fraction 0.0; 0.0 because the book's mean is non-positive (-0.000122 a day), and 91 days is below path_risk's 100 periods; a PROXY for the venue book, no measured fit (R-CL1183-1)"
+}
