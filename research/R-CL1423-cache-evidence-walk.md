@@ -200,6 +200,42 @@ re-fetchable vendor cache. That was true of the series CSVs the CL-167 census ha
 mind and false of the ledgers beside them. The walk is corrected here. The backup is
 CL-1429 (F104), not built here.
 
+## 5. Step 4 pre-registration, second (gate scripts/mc_cl1423_cache_walk.py)
+
+**This is a second pre-registration, said plainly.** The first (45646c55, its text
+committed in e4822f50, before any code) named four plants and no gate script. The
+results under section 4 scored them PASS at 7ae0ee21. `tools/ask_readiness.py` then read
+the note NOT READY on G1 alone: *"the pre-registration (45646c55) names no gate script"*.
+amos-assistant chose this route on 2026-12-11. A gate is written after this
+pre-registration, committed alone, run, and scored in a new results section.
+
+**The criteria are NOT changed.** They are the four fixed at 45646c55, restated word for
+word. The gate tests the BUILT mechanism (7ae0ee21) end to end on throwaway repositories,
+so nothing here is tuned to what section 4 saw. The gate adds a planted control and
+seeded worlds the unit plants do not have.
+
+**The gate:** `scripts/mc_cl1423_cache_walk.py`. Each world is a throwaway repository with
+1 to 6 D/E stores outside the cache, 1 to 30 vintage ledgers under
+`data/cache/vintages/`, 0 to 2 Binance OHLCV logs, and 1 to 5 U-class cache files
+(`.csv`), all drawn by the seed. Fixed seeds 1423 and 7, plus one fresh seed (the run day
+as YYYYMMDD). 200 worlds per seed.
+
+**The four criteria, as fixed at 45646c55:**
+- (a) a whole take captures a D/E file under `data/cache/`;
+- (b) a take that names every `on_disk` store but not the cache store is NOT whole;
+- (c) `on_disk(SNAPSHOT)` is unchanged, so the monitor and the ignore block do not grow;
+- (d) a `cache` U-class file is never captured.
+
+**Pass means all four hold in every world of every seed** (the healthy arm, GREEN).
+
+**The planted control (RED):** `--plant-prune-cache` makes the snapshot's list
+`on_disk(SNAPSHOT)` alone, the mechanism as it stood before 7ae0ee21. It MUST fail (a) or
+(b) in every world that holds a cache ledger. A plant that does not alarm makes the gate
+INCONCLUSIVE, never PASS.
+
+**The record:** `artifacts/mc_cl1423_cache_walk/run_<run day>.json`, written through
+`gate_report.write_record`.
+
 ## Appendix A: the measurement script, verbatim (run as `py -3.14 pack_measure.py <scratch dir> 300 8`)
 
 ```python
