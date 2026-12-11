@@ -34,6 +34,8 @@ DETERMINISM: pure computation; the sign-off file is the only read.
 
 from __future__ import annotations
 
+import math
+
 import json
 import pathlib
 from typing import Mapping, Optional, Sequence
@@ -77,6 +79,20 @@ def require_authority(instrument_class: str,
     return rec
 
 
+def _require_finite(**values) -> None:
+    """F286: a live-gate input that is not a finite number is refused by name.
+    The gate cannot refuse what it cannot compare (K01)."""
+    for name, v in values.items():
+        try:
+            ok = math.isfinite(float(v))
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            raise LiveGateMisuse(
+                f"{name}={v!r} is not a finite number; the gate cannot judge it "
+                "and refuses (F286)")
+
+
 def pilot_size(*, venue_minimum: float, modelled_impact_bps: float,
                impact_provenance: str, cost_dial_bps: float) -> float:
     """T-R4: the pilot is a measuring instrument."""
@@ -84,6 +100,12 @@ def pilot_size(*, venue_minimum: float, modelled_impact_bps: float,
         raise LiveGateMisuse(
             "a modelled impact without provenance is an unmeasured "
             "number wearing a model (R1); the pilot refuses")
+    # F286 / CL-1278: every refusal below is a comparison, and a comparison
+    # with NaN is False, so a NaN impact or dial switched the bound off and a
+    # NaN minimum came back as the pilot size. Finite first.
+    _require_finite(venue_minimum=venue_minimum,
+                    modelled_impact_bps=modelled_impact_bps,
+                    cost_dial_bps=cost_dial_bps)
     if venue_minimum <= 0:
         raise LiveGateMisuse("a venue minimum must be positive")
     if modelled_impact_bps > 0.10 * cost_dial_bps:
@@ -181,6 +203,16 @@ def net_book_check(*, instrument: str, live_positions: Mapping,
     net_now = float(sum(live_positions.get(instrument, {}).values())) \
         if isinstance(live_positions.get(instrument), Mapping) else \
         float(live_positions.get(instrument, 0.0))
+    # F286 / CL-1291: a NaN cash read, a NaN quantity or a NaN book position
+    # failed both comparisons below and was admitted; a negative price made
+    # the buy's cost negative and passed the borrowed-exposure line. The book
+    # gate refuses exactly the inputs that mean the book is unknown.
+    _require_finite(order_qty=order_qty, price=price,
+                    cash_available=cash_available, net_now=net_now)
+    if price <= 0:
+        raise LiveGateMisuse(
+            f"{instrument}: price {price} is not positive; a buy's cost cannot "
+            "be judged against cash on it (T-R9)")
     net_after = net_now + order_qty
     if net_after < 0:
         raise LiveGateMisuse(

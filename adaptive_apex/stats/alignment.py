@@ -121,8 +121,16 @@ def pearson(a: Sequence[float], b: Sequence[float]) -> Optional[float]:
     series nobody could compare — the same error class as reporting a
     correlation for a pair with three shared observations.
     """
+    # F286 / CL-1283: `n` came from `a` and `zip` cut `b`, so unequal lengths
+    # gave a number; and NaN came back as NaN, which every caller's threshold
+    # then read as "uncorrelated". Unequal lengths are a caller's misuse and
+    # raise; a non-finite value makes the pair unmeasured, which is None.
+    if len(a) != len(b):
+        raise ValueError(f"pearson needs equal lengths, got {len(a)} and {len(b)}")
     n = len(a)
     if n < 2:
+        return None
+    if not all(math.isfinite(x) for x in a) or not all(math.isfinite(y) for y in b):
         return None
     ma, mb = sum(a) / n, sum(b) / n
     va = sum((x - ma) ** 2 for x in a)

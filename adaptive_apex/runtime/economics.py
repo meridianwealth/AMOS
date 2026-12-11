@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 
 from adaptive_apex.alpha.types import AlphaForecast
@@ -180,6 +182,13 @@ class EconomicsEngine:
 
         # ── Bounds validation ─────────────────────────────────────────────
         # Prevent silent gate disablement via invalid config.
+        # F286 / CL-1229: finite first. `nan < 0.0` and `nan < 1.0` are False,
+        # so a NaN threshold passed the checks below and its arm never refused.
+        for _name in ("min_net_edge_bps", "min_edge_to_cost", "min_confidence",
+                      "edge_realization_haircut"):
+            if not math.isfinite(getattr(self, _name)):
+                raise ValueError(
+                    f"{_name} must be a finite number, got {getattr(self, _name)}")
         if self.min_net_edge_bps < 0.0:
             raise ValueError(
                 f"min_net_edge_bps must be >= 0.0, got {self.min_net_edge_bps}"
@@ -213,6 +222,21 @@ class EconomicsEngine:
 
         gross_edge_bps = float(alpha.gross_edge_bps)
         round_trip_cost_bps = float(cost.round_trip_cost_bps)
+
+        # F286 / CL-1229: every refusal below is a `<` comparison, False for
+        # NaN, so a NaN or infinite forecast or cost passed as OK. An input
+        # the gate cannot compare is refused by name, before any arithmetic.
+        if not all(math.isfinite(v) for v in (
+                gross_edge_bps, round_trip_cost_bps, float(alpha.confidence))):
+            return TradeEconomics(
+                expected_net_edge_bps=0.0,
+                edge_to_cost=0.0,
+                realistic_net_edge_bps=0.0,
+                realistic_edge_to_cost=0.0,
+                trade_score=0.0,
+                pass_trade=False,
+                reason="NON_FINITE_INPUT",
+            )
 
         if round_trip_cost_bps <= 0.0:
             return TradeEconomics(

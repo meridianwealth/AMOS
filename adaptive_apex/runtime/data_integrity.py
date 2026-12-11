@@ -34,6 +34,7 @@ difference.
 from __future__ import annotations
 
 import datetime as _dt
+import math
 import statistics
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
@@ -123,6 +124,14 @@ class DataIntegrityVerdict:
         return f"{self.event_kind}: {self.reason}"
 
 
+def _non_finite(value) -> bool:
+    """A NUMBER that is NaN or infinite (F286 / CL-1230). A string or None is
+    not judged here: presence is `required_fields`' question, and a text field
+    is not a number this gate compares."""
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and not math.isfinite(value))
+
+
 class DataIntegrityGate:
     """`gates.data_integrity`, finally evaluated.
 
@@ -177,7 +186,10 @@ class DataIntegrityGate:
         if ts is None:
             return None
         if isinstance(ts, (int, float)):
-            return float(ts)
+            # F286 / CL-1282: NaN and inf are not instants. NaN failed every
+            # comparison and passed; inf became the stream's position and
+            # every later true bar read FROZEN against it.
+            return float(ts) if math.isfinite(ts) else None
         if not isinstance(ts, str):
             return None
         text = ts.strip()
@@ -241,12 +253,25 @@ class DataIntegrityGate:
 
     # ---------------------------------------------------------------- checks
 
-    def evaluate(self, market_event: dict) -> DataIntegrityVerdict:
+    def evaluate(self, market_event: dict, *, now=None) -> DataIntegrityVerdict:
         """Judge one event. Order matters and is not arbitrary.
 
         Fields first: a missing `ts` makes every later check meaningless, so
         reporting "stale" on an event that never carried a timestamp would name
         the wrong fault.
+
+        F286 / CL-1230, CL-1282: a field that is PRESENT but not a finite
+        number is malformed, not present. A NaN close passed the outlier test
+        (`z > sigma` is False for NaN), was learned into the price window, and
+        then made `statistics.pstdev` raise on every later bar of the symbol.
+
+        `now` (S8: the caller's clock, threaded, never read here) bounds the
+        event's own time: a `ts` later than `now` is refused as
+        FUTURE_TIMESTAMP and does NOT move the stream position, because a
+        stamp from the future recorded as the position makes every later true
+        bar read FROZEN. Without `now` the gate holds no clock and cannot see
+        a future stamp (a caller-visible limit; `checks_run` names
+        `future_timestamp` only when a clock was given).
         """
         run, deferred, notes = [], [], {}
 
@@ -263,15 +288,43 @@ class DataIntegrityGate:
                 detail={"missing": missing},
             )
 
+        fields = dict.fromkeys(self._required_for(market_event) + (PRICE_FIELD,))
+        non_finite = [f for f in fields if _non_finite(market_event.get(f))]
+        if non_finite:
+            return DataIntegrityVerdict(
+                ok=False,
+                reason=("field(s) present but not a finite number: "
+                        + ", ".join(f"{f}={market_event.get(f)!r}"
+                                    for f in non_finite)),
+                event_kind="FIELD_MALFORMED",
+                checks_run=tuple(run),
+                detail={"non_finite": non_finite},
+            )
+
         symbol = market_event.get("symbol")
         ts = self._epoch(market_event.get("ts"))
         if ts is None:
             return DataIntegrityVerdict(
                 ok=False,
-                reason="the event's `ts` could not be read as a timestamp",
+                reason=("the event's `ts` could not be read as a finite "
+                        "timestamp"),
                 event_kind="FIELD_MALFORMED",
                 checks_run=tuple(run),
             )
+
+        clock = self._epoch(now) if now is not None else None
+        if clock is not None:
+            run.append("future_timestamp")
+            if ts > clock:
+                return DataIntegrityVerdict(
+                    ok=False,
+                    reason=(f"the event's `ts` {ts} is later than the "
+                            f"decision clock {clock}: a stamp from the future "
+                            "is refused and does not move the stream position"),
+                    event_kind="FUTURE_TIMESTAMP",
+                    checks_run=tuple(run),
+                    detail={"ts": ts, "now": clock},
+                )
 
         # F14 / CL-72: a POLLED event carries `observed_at` beside its origin
         # `ts`, and its freshness is the ORIGIN's age. A replayed bar carries

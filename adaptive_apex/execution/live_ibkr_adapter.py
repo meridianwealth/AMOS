@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 
 from adaptive_apex.connectors.ibkr_adapter import IBKRAdapter, IBKRConfig
@@ -382,6 +384,16 @@ class LiveIBKRAdapter(LiveAdapterBase):
         return state.get("positions", [])
 
     def submit_order(self, order_request: dict) -> dict:
+        # F286 / CL-1357: this adapter checked no quantity at all. The last
+        # order boundary refuses a size that is not a finite positive number,
+        # before anything else is read or sent.
+        try:
+            _qty = float(order_request.get("quantity"))
+        except (TypeError, ValueError):
+            _qty = float("nan")
+        if not math.isfinite(_qty) or _qty <= 0.0:
+            raise ValueError(f"IBKR order quantity {order_request.get('quantity')!r} "
+                             "is not a finite positive number; nothing was sent")
         account_id = self.state.cfg.account_id
         if not account_id:
             raise ValueError("IBKR account_id is required for order submission")

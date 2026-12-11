@@ -36,6 +36,8 @@ share one balance — stated, not split).
 """
 from __future__ import annotations
 
+import math
+
 import time
 from adaptive_apex.contracts import origin_time as _origin
 import hmac
@@ -363,6 +365,11 @@ class LiveKrakenAdapter(LiveAdapterBase):
         )
 
         quantity = float(order_request["quantity"])
+        # F286 / CL-1357: `nan <= 0` and `nan > cap` are both False, so a NaN
+        # size reached the payload as volume 'nan'. The last order boundary
+        # refuses a size that is not a finite number.
+        if not math.isfinite(quantity):
+            raise ValueError(f"Quantity {quantity} is not a finite number")
         if quantity <= 0:
             raise ValueError("Quantity must be positive")
 

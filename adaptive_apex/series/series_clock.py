@@ -157,8 +157,15 @@ PLANT: Optional[str] = None
 # ---------------------------------------------------------------- arithmetic
 
 def _pearson(a: Sequence[float], b: Sequence[float]) -> Optional[float]:
+    # F286 / CL-1292: CL-1283's mechanism in a second copy. Unequal lengths
+    # raise; a non-finite value makes the lag unmeasured (None), so
+    # `read_period` reads UNMEASURED instead of a verdict built on NaN.
+    if len(a) != len(b):
+        raise ValueError(f"_pearson needs equal lengths, got {len(a)} and {len(b)}")
     n = len(a)
     if n < 3:
+        return None
+    if not all(math.isfinite(x) for x in a) or not all(math.isfinite(y) for y in b):
         return None
     ma, mb = sum(a) / n, sum(b) / n
     sa = sum((x - ma) ** 2 for x in a)

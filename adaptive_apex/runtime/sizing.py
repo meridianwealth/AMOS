@@ -107,14 +107,17 @@ class VenueIncrements:
     effective_from: Optional[str] = None
 
     def __post_init__(self) -> None:
-        if self.lot_size <= 0.0:
+        # F286 / CL-1231: NaN passes `<= 0` and `< 0`, so a NaN minimum
+        # switched the below-minimum refusal off. Finite first, then the sign.
+        if not math.isfinite(self.lot_size) or self.lot_size <= 0.0:
             raise ValueError(
                 f"{self.instrument}: lot size {self.lot_size} is not positive. "
                 "A zero or negative increment cannot round anything, and "
                 "defaulting it would invent a venue rule.")
-        if self.venue_minimum < 0.0:
+        if not math.isfinite(self.venue_minimum) or self.venue_minimum < 0.0:
             raise ValueError(
-                f"{self.instrument}: negative venue minimum {self.venue_minimum}")
+                f"{self.instrument}: venue minimum {self.venue_minimum} is not a "
+                "finite, non-negative number")
 
 
 @dataclass(frozen=True)
@@ -130,8 +133,13 @@ class FxRate:
     as_of: str
 
     def __post_init__(self) -> None:
-        if self.rate <= 0.0:
-            raise ValueError(f"{self.pair}: rate {self.rate} is not positive")
+        if not math.isfinite(self.rate) or self.rate <= 0.0:
+            raise ValueError(
+                f"{self.pair}: rate {self.rate} is not a finite positive number")
+        if not (self.pair or "").strip():
+            raise ValueError(
+                "an FX rate with no pair cannot be checked against the "
+                "currencies it converts (F286 / CL-1231: never defaulted)")
         if not self.as_of:
             raise ValueError(
                 f"{self.pair}: a rate with no as-of moment cannot be checked "
@@ -206,6 +214,15 @@ class SizingStage:
                     provenance=f"{self.rule_id}@{increments.venue}"
                                f"/increments-v{increments.version}")
 
+        # ── NOT A NUMBER ─────────────────────────────────────────────────
+        # F286 / CL-1231: NaN made `math.floor` raise and inf overflow; a size
+        # that is not a finite number is refused by name, never rounded.
+        if not math.isfinite(computed_qty):
+            return SizingVerdict(
+                rounded_qty=None, refused=True, reason="NON_FINITE_QUANTITY",
+                detail={"basis": f"computed quantity {computed_qty!r} is not a "
+                                 "finite number"}, **base)
+
         rounded = round_to_increment(computed_qty, increments.lot_size)
 
         # ── ROUNDED TO ZERO ──────────────────────────────────────────────
@@ -238,7 +255,25 @@ class SizingStage:
 
         # ── FX AT THE DECISION ───────────────────────────────────────────
         stale = self._staleness_days(fx.as_of, decision_date)
-        if stale is not None and stale > self.max_fx_age_days:
+        # F286 / CL-1231: `_staleness_days` returns None for an unreadable
+        # date and says why ("an unparseable date is not a fresh one"); the
+        # stage then accepted the rate. And a rate dated AFTER the decision is
+        # one the decision could not have known (look-ahead), not a fresh one.
+        if stale is None:
+            return SizingVerdict(
+                rounded_qty=rounded, fx_rate=fx.rate, fx_rate_asof=fx.as_of,
+                refused=True, reason="FX_RATE_UNDATED",
+                detail={"basis": f"rate as at {fx.as_of!r} or decision dated "
+                                 f"{decision_date!r} cannot be read as a date"},
+                **base)
+        if stale < 0:
+            return SizingVerdict(
+                rounded_qty=rounded, fx_rate=fx.rate, fx_rate_asof=fx.as_of,
+                refused=True, reason="FX_RATE_FROM_THE_FUTURE",
+                detail={"basis": f"rate as at {fx.as_of} is {-stale} day(s) "
+                                 f"after a decision dated {decision_date}"},
+                **base)
+        if stale > self.max_fx_age_days:
             return SizingVerdict(
                 rounded_qty=rounded, fx_rate=fx.rate, fx_rate_asof=fx.as_of,
                 refused=True, reason="FX_RATE_STALE",
@@ -279,14 +314,23 @@ def increments_from_event(market_event: dict, *, instrument: str,
     were supplied", not "the venue has none". The stage is then not run at
     all, and the sizing fields stay `None` rather than carrying an invented
     increment.
+
+    F286 / CL-1376: the same holds for HALF a rule set. A lot size declared
+    without a minimum was read as a minimum of 0.0, so a size below the
+    venue's real minimum passed. It now raises, as `VenueIncrements` does for
+    any rule it cannot stand on: missing is not zero.
     """
     lot = market_event.get("lot_size")
     minimum = market_event.get("venue_minimum")
     if lot is None:
         return None
+    if minimum is None:
+        raise ValueError(
+            f"{instrument}@{venue}: the event declares a lot size and no venue "
+            "minimum; an undeclared minimum is not a minimum of zero")
     return VenueIncrements(
         instrument=instrument, venue=venue, lot_size=float(lot),
-        venue_minimum=float(minimum if minimum is not None else 0.0),
+        venue_minimum=float(minimum),
         version=int(market_event.get("increments_version", 1)),
         effective_from=market_event.get("increments_effective_from"))
 
@@ -301,6 +345,7 @@ def fx_from_event(market_event: dict) -> Optional[FxRate]:
     rate = market_event.get("fx_rate")
     if rate is None:
         return None
-    return FxRate(pair=str(market_event.get("fx_pair", "GBPUSD")),
+    # F286 / CL-1231: no pair is not GBPUSD. `FxRate` refuses an empty pair.
+    return FxRate(pair=str(market_event.get("fx_pair") or ""),
                   rate=float(rate),
                   as_of=str(market_event.get("fx_rate_asof") or ""))

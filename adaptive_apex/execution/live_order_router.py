@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 
 class LiveOrderRouter:
     """
@@ -40,6 +42,22 @@ class LiveOrderRouter:
         order.update(session.fields())
         return order
 
+    @staticmethod
+    def _quantity(quantity) -> float:
+        """F286 / CL-1357: an order size is a finite, positive number. A NaN
+        live price became a NaN size that every local check passed to the
+        venue (`volume: 'nan'`); the router is where both T2 and the bar loop
+        build their orders, so it refuses here, before any payload."""
+        try:
+            q = float(quantity)
+        except (TypeError, ValueError):
+            raise ValueError(f"order quantity {quantity!r} is not a number")
+        if not math.isfinite(q) or q <= 0.0:
+            raise ValueError(
+                f"order quantity {quantity!r} is not a finite positive number; "
+                "nothing was built")
+        return q
+
     def build_entry_order(
         self,
         symbol: str,
@@ -54,7 +72,7 @@ class LiveOrderRouter:
             "symbol": symbol,
             "venue": venue,
             "side": "BUY",
-            "quantity": float(quantity),
+            "quantity": self._quantity(quantity),
             "order_type": "MKT",
             "intent": intent,
         }, session), tif)
@@ -73,7 +91,7 @@ class LiveOrderRouter:
             "symbol": symbol,
             "venue": venue,
             "side": "SELL",
-            "quantity": float(quantity),
+            "quantity": self._quantity(quantity),
             "order_type": "MKT",
             "exit_reason": reason,
         }, session), tif)

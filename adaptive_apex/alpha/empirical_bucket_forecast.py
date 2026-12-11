@@ -1,10 +1,21 @@
 from __future__ import annotations
 
+import math
+
 from adaptive_apex.alpha.base import SCORECARD_ID_UNKNOWN, BaseAlphaModel
 from adaptive_apex.alpha.types import AlphaForecast
 from adaptive_apex.features.combine import FeatureBundle
 from adaptive_apex.research.bucket_model import BucketModel
 from adaptive_apex.research.calibration_dataset import build_runtime_lookup_row
+
+
+def _unit(x) -> float:
+    """Clip into [0, 1]; a non-finite value is returned as NaN, never clipped
+    to a bound (F286 / CL-1229)."""
+    x = float(x)
+    if not math.isfinite(x):
+        return float("nan")
+    return max(0.0, min(1.0, x))
 
 
 class EmpiricalBucketForecastModel(BaseAlphaModel):
@@ -78,11 +89,14 @@ class EmpiricalBucketForecastModel(BaseAlphaModel):
 
         # Confidence proxy:
         # use hit_target_rate, clipped into [0,1]
-        confidence = max(0.0, min(1.0, prediction.hit_target_rate))
+        # F286 / CL-1229: `max(0.0, min(1.0, nan))` is 1.0, so a NaN hit rate
+        # became FULL confidence. A non-finite rate stays NaN and the
+        # economics gate refuses it by name (NON_FINITE_INPUT).
+        confidence = _unit(prediction.hit_target_rate)
 
         # Regime alignment proxy:
         # use edge-to-cost scaled into [0,1]
-        regime_alignment = max(0.0, min(1.0, prediction.edge_to_cost / 3.0))
+        regime_alignment = _unit(prediction.edge_to_cost / 3.0)
 
         return AlphaForecast(
             direction="long",
