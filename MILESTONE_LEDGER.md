@@ -123109,3 +123109,18 @@ LEFTOVERS:
 * LIMIT — the stamp-class weights are read by no allocator yet; the P-R40 step moves a record only
 * LIMIT — P-R39 has no input until a multi lane exists (R-CL-27); the boundary now says so
 * LIMIT — per-level vindication is degenerate until the attention ladder runs (fabric contract step 3, defect 7)
+
+## Addendum 1717 — R-CL96-1 RULED in part: the fixed revisit boundary is chosen, built only after research shows the split is reliable and weighs the most-recent 25% holdout against alternatives (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-11, one question at a time. Asked "Fixed cut-off (a) or moving cut-off (b) for revisits?", he answered "fixed cut off works but before we implement that we need to first research and find out whether the current split is reliable". Asked to confirm the reading, he answered: "yes and for the held back 25% let's aso check if whether or not 25% of most recent is better or are the better alternatives, like same period last year but 3-4 weeks ahead? this is just an example you come back to me with a well thoughtout andresearched answer".*
+
+RULINGS: CL-1269 — R-CL96-1 RULED in part by Hussain, 2026-12-11: *"fixed cut off works but before we implement that we need to first research and find out whether the current split is reliable"* (option a, O3', the fixed confirmed boundary, is chosen; its build waits on the research below; the 8 read-then-trained trials are not re-opened).
+
+**What is owed before the build.** Four-step research, brought back to him as one researched answer:
+1. **Is the current split reliable?** Does each reservation's recorded boundary match the series as it stands today, by date and by bar? Is the reserved holdout what the record says it is? Are bars on each side what they should be (vendor restatements, CL-1200's settle lag, gaps)?
+2. **Is ARCH-06 §46.9's single most-recent 25% holdout the best design, or are there better alternatives?** His example: the same period last year, shifted 3 to 4 weeks ahead. He named it only as an example; the research weighs the real candidates on our stores. Possible candidates include seasonal or shifted holdouts, multiple disjoint holdout blocks, purged and embargoed cross-validation, and walk-forward windows sized by MinTRL. A change to §46.9 is a §51 amendment, his to ratify. A3's R-CL1065-d ("keep §46.9's cut unchanged?", note research/R-CL1065-holdout-wear-four-steps.md) is folded into this question and is not asked separately.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the split-reliability and holdout-design research, then the O3' build `CL-1269` (RULING)
