@@ -1,0 +1,201 @@
+# R-CL1269 — is the current holdout split reliable, and is ARCH-06 §46.9's most-recent 25% the best design? (four steps)
+
+F62-BOUNDARY-OWNER-CALLERS / CL-1269, session A3, worktree wt-A3, 2026-12-11. Owed by ledger addendum 1717
+(R-CL96-1 RULED in part by Hussain: *"fixed cut off works but before we implement that we need to first
+research and find out whether the current split is reliable"*; and *"for the held back 25% let's aso check
+if whether or not 25% of most recent is better or are the better alternatives, like same period last year
+but 3-4 weeks ahead? this is just an example you come back to me with a well thoughtout andresearched
+answer"*). Handed by amos-assistant, 2026-12-11: research only, no change to the loops, one recommendation
+per question. A3's R-CL1065-d (keep §46.9's cut, `research/R-CL1065-holdout-wear-four-steps.md` §7.1) folds
+into question 2. Builds on A7's `research/R-CL96-1-revisit-boundary-four-steps.md` (O3', its gate and its
+nine seeds), which is cited here and not re-run.
+
+**Four-step: step 1 of 4**
+
+## Route (R4, the claim with its FILE and QUOTE)
+
+The claim under test is the record's own: `adaptive_apex/research/holdout_reservation.py` docstring,
+*"Order and boundary: a later reader can check that the slice it was handed ends where the reservation says
+and that the reservation predates the first trial on that instrument."* The reservation stores the boundary
+as `boundary_index` AND `boundary_date` (date only) with `total_bars` and `series_end`. Question 1 asks
+whether that index still names the same bar of today's series.
+
+1. Our own cached data: answered here (section 1.1, a replay of all 1,294 reservations against today's
+   cache and its vintage ledgers).
+2. The failing thing's own docstring: `holdout.py` `boundary_for_dated`, *"The arithmetic is the loops' own,
+   `int(total * (1 - fraction))`"*: an INDEX rule over a sequence whose length the vendor can change.
+3. Provenance and scope: R-L02-1 (ledger 1f14895b) rules the reservation *"written once, never
+   re-written"*, recording only. Its scope is order, not bar identity: nothing on record rules what a
+   reservation means once the vendor inserts or removes bars before its boundary.
+5. The store of what happened: `data/cache/vintages/*.jsonl` (F29) records every publish since
+   2026-10-16/17 with the years each restating publish changed.
+
+## Differential (drill step 4)
+
+- **G-a, the index drifts:** a vendor publish that adds or removes bars BEFORE the boundary moves the bar
+  the index names. Separated by: today's `dated[boundary_index]` date against `boundary_date` (BAR), and the
+  vintage ledger's bar count across the reservation.
+- **G-b, the values drift:** the bars are where they were, but their values were restated after the
+  reservation (CL-1200's settle lag at the tail; CL-1266's back-adjustments). Separated by: BAR and END hold,
+  and the ledger shows a CORRECTED / BACK_ADJUSTED publish after `reserved_on`.
+- **G-c, the record is ambiguous:** `boundary_date` is date-only, so on a 15m to 8h series a date check
+  cannot tell the bars of one day apart. Separated by: SPAN (bars sharing the boundary date today).
+- **G-d, the design is wrong, not the record:** the single most-recent 25% block is a poor holdout for
+  these series (power, regime coverage, staleness). Separated by: question 2's measurements, never by the
+  replay.
+
+## Gap (R3)
+
+What is missing: a way for a revisit to KNOW its reserved boundary is still the bar it was, and evidence on
+whether the reserved design is the right one. What the system does today in its absence: every visit cuts
+at 75% of today's series (O1, the PROVISIONAL in force), so neither question is ever asked by the code.
+
+## Classification (drill step 6)
+
+Research only. Question 1's recommendation refines the O3' build that addendum 1717 already chose. Question
+2 touches §46.9: any change is a §51 amendment, his to ratify, never taken in this act (R3). No code in a
+decision path changes here.
+
+## Pre-mortem — "this answer was taken and failed within a month: why?"
+
+- The replay checked dates and lengths but not the bytes, and a restatement inside the holdout moved its
+  values (G-b) unseen. Guard: the vintage-ledger leg.
+- The simulation's null was not null on our series (drift, or a common factor between donor and target),
+  so every design's false-pass rate read high or low together. Guard: donor offset, demeaning, and plants
+  that must read RED.
+- An alternative design looked better only on the one scenario that favoured it (an edge that dies favours a
+  recent block; a new edge favours walk-forward). Guard: four scenarios, all reported, criteria on each.
+
+## 1. Step 1 — each option broken alone, on our stores
+
+### 1.1 Question 1, measured: does each reservation still name the bar it reserved? (derived from data)
+
+`py -3.14 research/R-CL1269-gate/measure_split_reliability.py <live root> <out>`, run 2026-12-11 on the
+live tree, read-only. Output `research/R-CL1269-gate/split_reliability.out.jsonl`, one row per reservation.
+It rebuilds TODAY's `dated` exactly as `prepare_instrument` and `run_cell_pipeline` do: the cache CSV, the
+clock cut to 4h/8h, `trusted_reading`, TRUNCATE, WARMUP 252, and `d in filtered_labels(...)`. Before the
+run, the labeller's coverage was checked to be one contiguous tail (BTC-USD daily and CADEUR 1h, first
+labelled bar 272). Reservations were written 2026-10-08 to 2026-12-11 07:30.
+
+| Reading | Count |
+|---|---|
+| reservations | 1,294 |
+| no cache file under the key's spelling | 12, five legacy bare keys (AMD, BTC, EURUSD, SPY, XAUUSD at 1d), written before the suffixed spelling; EURUSD and SPY carry 4 rows each and XAUUSD 2, keyed by `series_end` |
+| readable | 1,282 (548 daily, 734 intraday); every one `trusted_state` OK |
+| **daily, bar-exact** (`dated[boundary_index]` is `boundary_date` AND the bars dated up to `series_end` number `total_bars`) | **541 of 548** |
+| **daily, moved** | **7 of 548**, listed below |
+| intraday, confirmed by date (BAR and END) | 734 of 734 |
+| intraday, bars sharing the boundary date (the date check's blind span) | median 3 (8h) up to 96 (15m) |
+| intraday, today's bars up to `series_end` minus `total_bars` | 0 to below one day's bars on every row (the reserving run's last day was partial) |
+| repeated stamps (CL-1393) in development / holdout | 23 / 1 reservation, all FX intraday, 2 to 16 rows each |
+| provisional tail (holdout bars dated within 2 days of `series_end`) | median 0.28%, max 1.3% of the holdout |
+
+**The seven daily reservations whose index no longer names its bar**, each traced to a publish in its
+vintage ledger after `reserved_on`:
+
+| Key | Today vs the record | Cause in the ledger |
+|---|---|---|
+| AUDNZD, NOKSEK, EURNOK .FOREX 1d | 429 / 429 / 554 MORE bars before the boundary date | a BACK_ADJUSTED publish on 2026-12-08 added 621 bars to AUDNZD (9,709 to 10,330), 429 of them Sunday bars before 2018 |
+| XAUUSD.FOREX 1d | 51 FEWER before, 434 fewer to `series_end` | the same 2026-12-08 restatement, in the other direction |
+| USDEUR.FOREX 1d | boundary bar unmoved, 77 fewer bars inside the holdout | CORRECTED publishes |
+| TSCO.US 1d | 1 fewer | RESPANNED (the first bar moved) |
+| BHP.AU 1d | 856 fewer | RESPANNED, the head trimmed |
+
+In all seven the boundary DATE is still a bar of today's series.
+
+**Restated after the reservation (the vintage ledgers, F29; every one of the 1,282 has a ledger from
+2026-10-16/17).** A ledger names the YEARS a publish changed, not the bars, so these are year-level:
+- a development year restated: 52 reservations, 45 of them still bar-exact. These are mostly US daily
+  back-adjustments, which rescale history for a dividend or split;
+- a holdout year BEFORE the final year restated: 48 (BACK_ADJUSTED 47, CORRECTED 3, RESPANNED 2). US daily
+  is 24 of them;
+- the final year restated: nearly every daily key, on most days. This is CL-1200's settle lag on the newest
+  bars, measured there at crypto median 141 bp on 126 of 270 bars seen twice; fx 19.8 bp; US 14.4 bp.
+
+**What the settle lag can do to a holdout verdict (derived, not simulated).** One revised bar of size δ
+moves a holdout t-statistic by about δ / (σ·√H). For daily crypto (σ about 350 bp, H about 1,000 bars,
+δ = 141 bp) that is 0.013 a bar. The provisional tail is at most 1.3% of a holdout, so the effect is
+hundredths of a t-unit: real, but small beside the 1.645 bar. By R4 (c), the median is not a bound: the
+crypto maximum is 2,682 bp, which on one bar is 0.24 of a t-unit.
+
+### 1.2 Question 1, the options for USING a reservation on a revisit, each broken alone
+
+- **Q1-a, index only** (A7's plant P2). **Breaks** on 7 of 548 daily keys: development would run 429 to
+  554 bars INTO the reserved holdout (the three FX), or stop up to 856 bars short of it (BHP). It cannot
+  see a CL-1393 de-duplication, which would move 23 intraday reservations by 2 to 16 bars.
+- **Q1-b, index confirmed by date and end (O3' as A7 refined it).** **Holds** on 1,275 of 1,282: no wrong
+  bar is ever used. **Breaks** on the 7: the confirmation fails, the visit falls back to the ROLLING cut
+  (UNLOCATED), and that cut trains on reserved bars, the hazard O3' exists to remove. Intraday it confirms
+  only to the day: the record is date-only, so a shift of fewer bars than one day's count would pass
+  unseen.
+- **Q1-c, locate the boundary by its DATE**, conservatively at the FIRST bar of `boundary_date` in today's
+  series. **Holds** on all 1,282, the 7 included: development is every bar dated before the reserved date,
+  whatever the vendor inserted or removed. Intraday it moves the boundary EARLIER by less than one day's
+  bars, so the holdout can only grow. **Breaks** on nothing the replay saw. It does not see restated
+  VALUES (48 holdout and 52 development reservations, year-level), and neither does any index rule.
+- **Q1-d, pin the bytes** (judge the reserved vintage). **Breaks:** kept year blocks exist only from
+  2026-12-03T22:16Z, so a reservation from October or November cannot be restored. A pinned vintage would
+  also freeze a provisional tail that the vendor later corrected (CL-1200).
+
+### 1.3 Question 2, measured: each candidate design laid over our series (derived from data)
+
+`py -3.14 research/R-CL1269-gate/measure_design_structure.py <live root> <out>`, run 2026-12-11, read-only.
+Output `research/R-CL1269-gate/design_structure.out.jsonl`: 1,282 (instrument, bar size) series, today's
+`dated` as in 1.1. MinTRL is Bailey & López de Prado eq. 13 at an annual Sharpe of 1.0, the estate's own
+target (`holdout_discipline.mintrl_at_target`, R-CL774-1 (d)), on each series' own skew and raw kurtosis.
+
+The designs:
+- **D1:** last 25% (§46.9).
+- **D2:** a 25% block ending one year before the series end plus four weeks (Hussain's example, at
+  §46.9's size).
+- **D2s:** the literal seasonal window, 13 weeks from series end − 365 d + 21 d.
+- **D3:** five disjoint 5% blocks.
+- **D4:** purged 5-fold CV.
+- **D5:** walk-forward over D1's bars in five steps.
+
+Each cell below is the median (p10 to p90):
+
+| | daily (548; median 23.5 y) | 8h (277; 5.8 y) | 4h (233; 5.6 y) | 1h (110; 6.0 y) | 15m (114; 6.2 y) |
+|---|---|---|---|---|---|
+| MinTRL, bars | 726 | 2,122 | 4,521 | 16,463 | 93,624 |
+| **D1 holdout / MinTRL** | 2.1 (0.50 to 3.29); 66% ≥ 1 | 0.52 (0.43 to 0.64); **0% ≥ 1** | 0.53; **0%** | 0.56; **0%** | 0.57; **0%** |
+| D2 holdout / MinTRL | as D1 | as D1 | as D1 | as D1 | as D1 |
+| **D2s holdout / MinTRL** | **0.09**; 0% | 0.09; 0% | 0.09; 0% | 0.09; 0% | 0.09; 0% |
+| D3 holdout / MinTRL | as D1 | as D1 | as D1 | as D1 | as D1 |
+| D4 out-of-fold / MinTRL | 8.4; 99.5% | 2.1; 96% | 2.1; 93% | 2.2; 94% | 2.3; 97% |
+| development AFTER the holdout starts: D1, D5 / D2 / D2s / D3 / D4 | 0 / 6% / 3.5% / 90% / 50% | 0 / 21% / 13% / 90% / 50% | 0 / 22% / 13% / 90% / 50% | 0 / 21% / 12% / 90% / 50% | 0 / 20% / 12% / 90% / 50% |
+| regime mix, TV distance to the whole series: D1 / D2 / D2s / D3 | .063 / .060 / **.199** / .058 | .075 / .055 / .155 / .062 | .057 / .039 / .189 / .051 | .021 / .019 / .124 / .024 | .008 / .008 / .022 / .007 |
+| a regime label absent from the holdout: D1 / D2s | 1.3% / **41%** | 1.4% / 17% | 0.4% / 11% | 0% / 1% | 0% / 0% |
+| median holdout age at the series end, days: D1 / D2 / D3 | 1,030 / 1,386 / 4,247 | 264 / 601 / 1,059 | 255 / 602 / 1,030 | 268 / 614 / 1,116 | 275 / 617 / 1,120 |
+
+### 1.4 Question 2, each design broken alone
+
+- **D1, most-recent 25% (as built).** **Holds:** no development bar lies after the holdout, and it holds the
+  newest bars. Its regime mix sits as close to the whole series as any other 25% block (TV 0.06 daily).
+  **Breaks on power, not on placement:** on EVERY intraday series the block is 0.41 to 0.69 of MinTRL, so an
+  annual-Sharpe-1.0 edge cannot be confirmed at 95% on it. On daily, a third of series (the short ones)
+  fall under MinTRL too.
+- **D2, the 25% block a year back, shifted four weeks.** **Breaks:** it has the same length, so it gives no
+  power. Six to 22% of development is then dated AFTER the holdout starts, which is look-ahead. Its regime
+  mix is no better than D1's (0.06 against 0.063). And the newest 11 months become TRAINING bars, so the
+  verdict is on older data (age 1,386 against 1,030 days daily; 601 against 264 on 8h).
+- **D2s, the literal seasonal window (13 weeks, a year back, 3 to 4 weeks ahead).** **Breaks** outright: it
+  is 0.09 of MinTRL on every bar size, so it can confirm almost nothing. Its regime mix is the furthest from
+  the series (TV 0.199 daily, and a regime absent in 41% of daily series). No source measures this design
+  (section 2).
+- **D3, five disjoint 5% blocks.** **Breaks:** it gives no power over D1 (the same total), puts 90% of
+  development after the first block, and needs an embargo at ten block edges. Its regime mix is about D1's.
+- **D4, purged and embargoed 5-fold CV.** **Holds on power:** every bar is out-of-fold once, 2 to 8.4 times
+  MinTRL, which a single block reaches on no intraday series. **Breaks:**
+  - half of each fold's training lies after its test fold, which a purge and embargo bound but do not
+    remove;
+  - it re-fits five times;
+  - every bar becomes a READ holdout bar, so no fresh bar is left for a later look.
+  Whether its out-of-fold false-pass rate stays at 5% on our series, and whether that power is real or
+  optimistic on non-stationary data, cannot be read off a store. That is step 4's simulation.
+- **D5, walk-forward over D1's bars in five steps.** It has D1's structure exactly and refits at each step.
+  Whether the refit buys power or only adds trials is also step 4's.
+
+**What step 2 must answer:** whether the literature measures any of these against a single most-recent
+block (false-pass rate, power, non-stationarity); whether ANY source measures a seasonal or
+same-period-last-year holdout; and what it says about bars a vendor rewrites after they were first read.
