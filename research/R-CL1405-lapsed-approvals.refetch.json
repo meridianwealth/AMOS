@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1405-lapsed-approvals.md",
+ "rows": [
+  {
+   "key": "466de2906f5d79d1",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; no readable text obtained",
+   "run": "0488df5b-741e-4c8b-b286-9caf03caa132"
+  },
+  {
+   "key": "774ded1a3ad673d3",
+   "url": "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/methodology-sp-shariah-indices_20140206.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; no readable text obtained",
+   "run": "0488df5b-741e-4c8b-b286-9caf03caa132"
+  },
+  {
+   "key": "c505430aad3b0d8e",
+   "url": "https://arxiv.org/html/2512.22858v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and scope seen only in the tool's summary",
+   "run": "0488df5b-741e-4c8b-b286-9caf03caa132"
+  },
+  {
+   "key": "f8a0c0001d49c3a9",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20241030.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; no readable text obtained",
+   "run": "0488df5b-741e-4c8b-b286-9caf03caa132"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0488df5b-741e-4c8b-b286-9caf03caa132",
+   "cost_usd": 0.16831260000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
