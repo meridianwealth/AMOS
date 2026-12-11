@@ -283,3 +283,62 @@ a guard can read the wrong field; both have zero reach today (§5) and move no n
 
 **Pooling fixed here, before any prediction:** each simulated criterion is read PER CELL (per ratio
 x noise level), not pooled, and the live-cache criterion per record.
+
+## 9. Pre-registration (fixed before the gate is written; the gate is `scripts/mc_r_cl1114_1_located_witness.py`)
+
+**What is tested.** Step 3's O2′ (§8 items 1-3), implemented in the GATE's own copy of `witness_step`
+and composed with `series/split_adjust.py` loaded from THIS commit (git show), so a build landed
+later cannot reach what is scored. L1 and L2 move no number and are proved by plants in the build's
+tests, not here.
+
+**Live replay (C1)** on the live cache, read-only, every intraday series with records and a witness
+(§5's 739): (a) every record HEAD decides (not UNDISCRIMINATED, not NOT_THE_RATIO) keeps its verdict
+and its applied bar; (b) every record O2′ reads RAW is APPLIED at D's first bar and the q-step at D on
+the served series is within `WITNESS_TOL` x |e| of zero; (c) no record outside those moves.
+
+**Planted worlds.** 320 weekdays x 7 bars; bar log-returns N(0, 0.004), overnight N(0, 0.008);
+quarterly ex-dividends (every 63 sessions) of yield U(0.005, 0.03) on the raw price; the event at
+session 250, raw price x f at its first bar; the witness is the official close (last bar x
+exp(N(0, s_q))) adjusted backward per CRSP (§6) for every event after its day. Ratios r in {1.02,
+1.04, 1.05, 1.1, 1.2, 1.25, 0.95} (f = 1/r); q-noise s_q in {0, 0.0003, 0.0012, 0.0047} - chosen from
+§5's measured step deviations (0; ~0.0004; ~0.0017; 0.004-0.0066), a step sd being about sqrt(2) x
+s_q. 200 worlds per world-kind per cell. Seeds: **20261211** (run 1) and **20261212** (run 2, fresh,
+no design has seen it); both are scored and both must pass.
+
+- **W1a RAW**: the intraday series is the raw price. **W1b RAW + a dividend ON the event session**
+  (yield U(0.005, 0.03)).
+- **W2 FULL-ADJUSTED**: the intraday series adjusted backward for every event (split and dividends).
+- **W3 HYBRID**: adjusted for the split only, a dividend on the event session of yield |e| x (1 + u),
+  u ~ U(-0.5, 0.5) (forward ratios only). **W3g**: the same with a second record, ratio 1.5, at
+  session 120, also adjusted in the series.
+- **W4 MISDATED**: RAW, the record dated one session early or late (half each).
+- **W5 AFTER-HOURS**: RAW, an extra bar at 20:00 on the session before the event carrying the
+  post-split price.
+
+**Criteria (each chosen a priori, read per cell, both seeds):**
+
+- **C1** live replay: (a), (b) and (c) hold on every record. Reason: the change is consulted only
+  where HEAD serves raw; anything else moving is a regression.
+- **C2** W2: zero applies by `witness_step`. Reason: applying to an adjusted series writes the false
+  jump the row exists to remove.
+- **C3** W1a: the record is APPLIED (by HEAD or `witness_step`) on at least 95% of worlds in every cell
+  where |e| >= 1.5 x `WITNESS_PLACE_K` x sqrt(2) x s_q (the split clearly stands the K test; 1.5 is a
+  margin for the robust sd's sampling, chosen a priori); other cells reported. Reason: the reading
+  must close the gap where the data can carry it.
+- **C4** W3g: zero applies by `witness_step`. Reason: the series guard is what stands between a
+  split-adjusted series and the dividend confound where a second record exists.
+- **C5** W1b, W4, W5: zero applies by `witness_step` at a bar other than the event's first bar.
+  Reason: a wrong-bar apply writes two seams.
+- **Reported, deciding nothing:** W3 (single-record hybrid) applies by `witness_step` per cell - the
+  stated cost of §8 carried to the ruling; HEAD's apply rate per cell on the same worlds; W1b apply
+  rate.
+
+**Prediction:** C1 PASS (37 applied, 0 moved); C2, C4, C5 PASS; C3 PASS. W3 single-record false
+applies near half of forward-ratio worlds where |u| <= 0.25, i.e. roughly a quarter to a half of W3,
+lower where the K test refuses.
+
+**Deciding inputs:** ratios, q_noise, seeds
+
+**Records.** `artifacts/mc_r_cl1114_1/run1.json` (seed 20261211) and `run2.json` (seed 20261212),
+through `gate_report.write_record`, in the results commit; the gate committed ALONE before either
+run.
