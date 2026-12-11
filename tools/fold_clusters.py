@@ -3234,6 +3234,15 @@ CLUSTERS = (
         tier=3,
         note="Hussain 2026-12-11: log it with four-step research into a crowding measure that works (fabric contract C-O13) DECLINED PROPOSALS at intake — F208-ATTENTION-INDEX-SURROGATE: that cluster is the attention index running on a surrogate formula; this row is one named term, crowding, withdrawn and never replaced; F321-INDEX-EXTRACTABILITY-UNMEASURED: that cluster is the extractability terms (long leg, life, diversification); crowding is a separate P-R13 term with its own measure; F327-ATTENTION-LADDER-UNWIRED: that cluster is built learners and levels never called; this row is a term whose measure was withdrawn as an artifact and needs research, not wiring.",
     ),
+    Cluster(
+        key="F342-TABLE-SAMPLE-UNDRAWN",
+        mechanism="the ratified exploration slice (table sample at a measured fraction) has no consumer in the creation daemon",
+        rows=("1444",),
+        founded_on=("1444",),
+        files=("adaptive_apex/prospecting/exploration_slice.py", "scripts/loop_background.py"),
+        tier=3,
+        note="leftover of F330 / CL-1435 (A14); a ruling, because the draw changes the daemon's spend DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: shares only loop_background.py; judge validation sets, not a sample draw; F330-SHADOW-SLICE-OFF-PREREG: F330 fixes the slice's derivation and the shadow seed; this row is the missing CONSUMER in the creation daemon, a draw of table instruments, which F330 leaves unbuilt as a ruling; F331-VINDICATION-INPUTS-UNWRITTEN: F331 measures the P-R40 arms from hand_off attribution at a boundary; this row is the daemon never drawing the sample that would feed the table arm.",
+    ),
 )
 
 

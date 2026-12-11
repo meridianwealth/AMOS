@@ -3902,6 +3902,8 @@ FAULT_CLASS: Dict[str, str] = {
     # stamp_weights.json written each boundary by the P-R40 step; no module
     # reads it, drop_attention_level never applied
     "CL-1443": "K07",
+    # exploration slice fraction written, never read (no table draw)
+    "CL-1444": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
