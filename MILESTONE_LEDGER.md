@@ -122517,8 +122517,12 @@ RULINGS: none yet. Nothing self-resolved: the fix carries P-R28's ruled seed to 
 
 FILES. `adaptive_apex/prospecting/cold_start.py`, `adaptive_apex/prospecting/universe_graph.py`, `tests/test_cl1404_cold_start_class_key.py`, `research/R-CL1404-cold-start-class-key.md` (d3a54e72); `MILESTONE_LEDGER.md` (this addendum).
 
-LEFTOVERS: the tick does not yet print or record seed_coverage — `HELD — its caller scripts/run_prospecting.py is claimed by A3 for F322`
-LEFTOVERS: nothing records the cold-start seed in fabric_ledger.jsonl, the evidence column of C-D13 — `UNLOGGED — a separate gap from contract note 5.2 (e), offered to amos-assistant for the door`
+~~LEFTOVERS: the tick does not yet print or record seed_coverage — `HELD — its caller scripts/run_prospecting.py is claimed by A3 for F322`~~
+~~LEFTOVERS: nothing records the cold-start seed in fabric_ledger.jsonl, the evidence column of C-D13 — `UNLOGGED — a separate gap from contract note 5.2 (e), offered to amos-assistant for the door`~~
+
+*Dated note, 2026-12-11 (session A11):* the two LEFTOVERS lines above are struck because their tags (HELD, UNLOGGED) are not tags the hand-off check reads. Both are one fault, logged by amos-assistant from this session's draft as CL-1427 (K14, new cluster F338-COLD-START-SEED-UNRECORDED, vault 8e47863e, door lines badeb39d), released to the pool. Checked: `tools/handoff_check.py F324-COLD-START-CLASS-KEY --no-tests` read L BAD on the struck tags.
+
+LEFTOVERS: the tick neither prints nor records the cold-start seed or its coverage, so C-D13 cannot be graded from fabric_ledger.jsonl — `CL-1427`
 
 ## Addendum 1698 — F281 / CL-1154 BUILT PROVISIONAL at c4353c67: a provenance sidecar can name where its bars CAME FROM (`data_venue`) apart from the venue they are priced at, the Binance intraday writer declares it, and a replay priced at another venue says so; no venue, cost schedule or calendar moves (session A9, worktree wt-A9, 2026-12-11)
 
