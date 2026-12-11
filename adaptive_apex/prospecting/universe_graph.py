@@ -37,6 +37,16 @@ from typing import Mapping, Optional, Tuple
 
 STORE_VERSION = 1
 
+#: The asset classes a node carries, spelled as the universe builder writes
+#: them (`emission.build_universe_v1`) and so as every patch id begins.
+#: Derived from code and data (F324 / CL-1404): the builder's literals, and
+#: the live `universe_u-2026-12-11.json` (crypto 556, equity 534, forex 76,
+#: commodity 21). NOT the compliance vocabulary: `compliance/universe.py`
+#: spells forex "fx", and a fabric key copied from it seeds nothing. Nodes
+#: are not refused for another class; a reader keyed by class checks its
+#: own keys against this (`cold_start.check_class_keys`).
+ASSET_CLASSES = ("crypto", "equity", "forex", "commodity")
+
 
 class UniverseGraphMisuse(Exception):
     """The graph was asked to hold something that would misrepresent it."""

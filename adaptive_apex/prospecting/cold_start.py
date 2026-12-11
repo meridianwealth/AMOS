@@ -31,6 +31,16 @@ no fourth copy of the citations; they are read from it at import):
 * **volatility_risk_premium** -> no seed: maps to a family with no
   convention (SPEC SILENT, per its own inventory note).
 
+**THE CLASS KEY (F324 / CL-1404).** The classes are keyed by the fabric's
+own spelling, `universe_graph.ASSET_CLASSES`, which is how every patch id
+begins. Until 2026-12-11 forex was keyed "fx" (the compliance vocabulary),
+matched no patch, and forex was never seeded, silently: a class absent from
+the map reads exactly like a deliberate non-seed. Now the map is checked at
+import (`check_class_keys`, a misspelling refuses), and `seed_coverage`
+names, per universe, the classes seeded, the known classes deliberately
+unseeded, and any class the vocabulary does not know: a new asset class
+entering is the event on which C-D13 re-arms (contract Q18).
+
 Each seeded effect contributes PSEUDO-EVIDENCE: SEED_FINDS_PER_EFFECT finds
 over SEED_LOOKS pseudo-looks. Both a priori, grade E, sized so ONE real
 phase of measured evidence outweighs the seed (the anti-chasing posture:
@@ -43,6 +53,7 @@ from dataclasses import replace
 from typing import Mapping, Sequence
 
 from adaptive_apex.prospecting.attention_index import PatchEvidence
+from adaptive_apex.prospecting.universe_graph import ASSET_CLASSES
 from adaptive_apex.research.known_knowns import INVENTORY, by_name
 
 #: Pseudo-counts per documented grade-A effect — a priori, grade E. Sized
@@ -56,13 +67,49 @@ GRADE_B_WEIGHT = 0.5
 #: Which inventory effects seed which asset classes. Effects absent here
 #: are deliberate non-seeds; the module docstring names each reason.
 EFFECT_CLASS_MAP = {
-    "trend": ("crypto", "equity", "fx", "commodity"),
+    "trend": ("crypto", "equity", "forex", "commodity"),
     "value": ("equity",),
     "low_volatility": ("equity",),
     "seasonality": ("equity",),
     "short_term_reversal": ("equity",),
-    "breakout": ("crypto", "equity", "fx", "commodity"),
+    "breakout": ("crypto", "equity", "forex", "commodity"),
 }
+
+
+
+class ColdStartMisuse(Exception):
+    """The seed was keyed by a class no patch carries."""
+
+
+def check_class_keys(mapping: Mapping[str, Sequence[str]]) -> None:
+    """Refuse a class key outside `ASSET_CLASSES`: a key no patch id carries
+    seeds nothing and says nothing (F324 / CL-1404, the "fx" spelling)."""
+    bad = sorted({c for classes in mapping.values() for c in classes
+                  if c not in ASSET_CLASSES})
+    if bad:
+        raise ColdStartMisuse(
+            f"cold-start class key(s) {bad} match no patch class "
+            f"{ASSET_CLASSES} (universe_graph.ASSET_CLASSES): the class "
+            "would silently receive no seed")
+
+
+check_class_keys(EFFECT_CLASS_MAP)
+
+
+def seed_coverage(patch_ids: Sequence[str]) -> Mapping[str, object]:
+    """Per universe, what the seed covers: `seeded` (class -> find-weight),
+    `unseeded` (known classes with no mapped effect, deliberate), and
+    `unknown` (classes outside `ASSET_CLASSES`: a new class entering, on
+    which C-D13 re-arms, never read as a deliberate non-seed)."""
+    classes = sorted({p.split("/", 1)[0] for p in patch_ids})
+    weights = {c: seed_weight_for_class(c) for c in classes}
+    return {
+        "seeded": {c: w for c, w in weights.items()
+                   if c in ASSET_CLASSES and w > 0},
+        "unseeded": tuple(c for c in classes
+                          if c in ASSET_CLASSES and weights[c] <= 0),
+        "unknown": tuple(c for c in classes if c not in ASSET_CLASSES),
+    }
 
 
 def seed_weight_for_class(asset_class: str) -> float:
