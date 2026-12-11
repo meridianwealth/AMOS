@@ -207,3 +207,21 @@ Deciding inputs: I1b, I2, I3, I4
 | A | Blitz, Baltussen & van Vliet 2020, "When equity factors drop their shorts", FAJ 76(4) (Robeco, which sells long-only factor products) — argues the other way | FULL TEXT | "the short legs are fully subsumed by the long legs and provide no added value whatsoever" (p.8) | cross-sectional equity factors 1963-2018 |
 | A | Stambaugh, Yu & Yuan 2012, "The short of it", JFE 104:288-302 | ABSTRACT | "sentiment exhibits no relation to returns on the long legs of the strategies" | 11 cross-sectional anomalies |
 | A | Israel & Moskowitz 2013, JFE 108:275-301 (AQR authors) | ABSTRACT | "long positions comprise almost all of size, 60% of value and half of momentum profits" | cross-sectional stock portfolios |
+
+## 11. Step 4 — results, round 3, against the pre-registration 8fbd55ab, gate 667c6b82 (2026-12-11)
+
+Records: `artifacts/mc_cl1402_long_leg_r3_seed1402.json`, `..._r3_seed20261211.json`, `..._r3_seed1402003.json`, each with a top-level `feasibility` block (FEASIBLE: I1b 100, I2 200, I3 300, I4 6). **GREEN on all three seeds.**
+
+| seed | P: I1b credit (<= 0.05) | I2 (<= 0.10) | I3 (>= 0.5) | I1 reported | I4 | plants C/I1b, B/I3 |
+|---|---|---|---|---|---|---|
+| 1402 | 0.0246 | 0.0728 | 0.944 | 0.75 | holds | both fail as planted |
+| 20261211 | 0.0112 | 0.0649 | 0.960 | 0.80 | holds | both fail as planted |
+| 1402003 (fresh) | 0.0219 | 0.0748 | 0.942 | 0.82 | holds | both fail as planted |
+
+The fixed seeds reproduce round 2 exactly (the feasibility block draws nothing). **Disclosed:** one unregistered smoke run on seed 7 was made after the round-3 edit and before its commit 667c6b82; it printed GREEN and is not a record.
+
+**Agreement:** as section 9 — store, gate and contract agree the carried 1.0 over-credits and a measured zero scores zero; they disagree at the noise floor, where the contract's exact zero holds only for a pooled long leg <= 0 (I1 0.75-0.82), disclosed with PROVISIONAL R-CL1402-1.
+
+### The ask (for amos-assistant; built PROVISIONAL)
+
+R-CL1402-1: confirm (a) the flat benchmark (long leg = `on` over flat; the mean-benchmark is degenerate, `1 - f`); (b) the pooled patch share with coverage stated and None when unmeasured; (c) the disclosure: a short-only effect whose long leg sits within sampling noise of zero is credited ~1-2.5% of a full score, not exactly zero. Break test: section 3.1, re-read in section 7.
