@@ -1,0 +1,154 @@
+# R-CL1142-1 — the governor's dual prices never move: how a price is computed, fed and kept, per kind of budget line (F245-AUTHORITY-LADDER-NEVER-STEPS, CL-1142, with CL-1424 and CL-1425): four steps
+
+Session A8, worktree wt-A8, 2026-12-11. Handed by amos-assistant ("F245 ... is handed to you").
+Scripts and outputs: `research/R-CL1142-gate/` (committed). Live tree read: `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\`.
+
+## Route (R4, in order; the claim with its FILE and QUOTE)
+
+The claim (CL-1142): **no tick or sweep moves a dual price, so the reserve can never bind.**
+`adaptive_apex/prospecting/budget_governor.py:128` reads `self.dual_prices = {k: 0.0 for k in BUDGET_TYPES}`;
+`authorise_look` reads `if cost > 0 and self.dual_prices[k] > 0:`; `pre_screener.py:91` reads
+`binding = {k: p for k, p in governor.dual_prices.items() if p > 0}`. A grep for `update_dual_price`
+finds only `tests/test_budget_governor.py` and a comment in `adaptive_apex/health/benchmark.py`.
+
+1. **Our own cached data.** `research/R-CL1142-gate/measure_spend.py` over the live fabric ledger
+   (160,692 rows, output `measure_spend.out.json`): lifetime data_fetch_cost 903.0, max day 414.0
+   (2026-09-18); pilot_capital 0.1512; every other line spends 0 or is unbound; 0 rows ever carry a
+   "reserve:" refusal; 976 FOCUS_DECISION rows, all authorised. Universe 1,187 nodes.
+2. **The module's own docstring** claims: *"A look proceeds only if expected gain per unit cost
+   exceeds the current dual price for every budget type it spends"* and *"Dual updates are smoothed
+   and rate-limited"*. The claim is vacuous while the price is 0 — it answers nothing.
+3. **Provenance and its scope.** The envelope (`data/prospecting/envelope_phase1.json`, Hussain
+   2026-09-02, addendum 166) binds two lines: data_fetch_cost `100000.0`
+   `"eodhd_api_calls_per_day"` and pilot_capital `1000.0` GBP. **The update rule's scope does not
+   fit the first line**: `update_dual_price` prorates `line.ceiling * phase_elapsed`, a lifetime
+   reading, and its only input is realised `spend`.
+4. **Who consumes the value.** `authorise_look` (allocator `focus_allocator.py:377`, acquisition
+   `emission.py:288`) and the pre-screener's yield (`pre_screener.py:91`). The allocator passes a
+   zero cost vector (`next_level_cost` is never given), so on that path no price can bind either way.
+5. **The store of what happened**: no reserve refusal in 102 days of ledger. Answered: the claim
+   survives as stated.
+6. **The ledger**: addendum 598 (I54 blind reads, 2026-10-06) lists *"the resource governor's dual
+   prices never updated (the reserve is a fixed zero)"* among seven spec gaps. No ruling on how.
+7. External research: step 2.
+
+**Clause (a), a contradiction between two owners**: `emission.governed_series_provider` reads the
+per-day line against TODAY's spend (*"compares against TODAY's ledgered spend ... not lifetime"*),
+while `run_prospecting.py:370` hands `spend_from_ledger` (lifetime) to the allocator and the
+pre-screener. Logged as **CL-1424** (door, 2026-12-11, 2ae03ebf, vault 6ef0818c).
+**Clause (c)**: a failed acquisition fetch is ledgered at `data_fetch_cost` 0.0 although the vendor
+charges it (`fetch_memory.py:15`: *EODHD's own limits page says "Failed lookups are charged"*):
+24,646 failed rows vs 775 charged. Logged as **CL-1425** (75138bc7, vault c6831e38).
+
+## Differential
+
+- **G1 — no caller.** Nothing calls `update_dual_price`; prices stay at 0.0. Separates: a grep.
+- **G2 — the rule cannot price a renewing line before its ceiling refuses.** The hinge
+  `max(0, utilisation - 1)` is positive only after realised spend has passed the pro-rata allowance;
+  for a per-day line the ceiling refuses the overspend first, so realised spend never exceeds it.
+  Separates: step 1's replay (O2 below is blind at every scale).
+- **G3 — the governor is rebuilt three times per tick** (`run_prospecting.py` 369, 445, 466) and
+  once per creation sweep (`loop_background.py`), so any smoothed price state dies with the object.
+  The module forbids a second store (*"Spend is computed from the fabric ledger's cost vectors, never
+  tracked in a second store"*), so a price must be REPLAYED from the ledger. Separates: code read.
+- **G4 — the inputs a price would read are wrong** (CL-1424 window, CL-1425 missing charges).
+  Separates: step 1's O1 arm, which prices a per-day line from a lifetime sum.
+
+G1 alone is the narrow reading; wiring the existing rule (G1 only) is the build-the-check failure R3
+names, because of G2 and G4. The gap is G1+G2+G3+G4.
+
+## Gap (R3)
+
+**What is missing:** a dual price per budget line that (i) is computed every tick by the loops that
+spend, (ii) is fed by DEMAND (what was asked for, refused and failed calls included), not by the
+spend a ceiling has already truncated, (iii) paces against the line's OWN period (a per-day line
+renews; a phase line spreads over the phase), and (iv) is a pure function of the fabric ledger, so a
+governor rebuilt three times a tick reads the same price.
+**What the system does today in its absence:** every price is 0.0; the only refusal is the ceiling
+breach; the pre-screener never yields on budget; the module's "reserve price" design claim is
+unexercised. At today's demand that is the RIGHT price (no line is scarce: 2.4% of the per-day line
+on its busiest day), so the defect is the mechanism's inability to price scarcity, not a wrong price
+today.
+
+## Classification (drill step 6)
+
+Not money, not a venue order, not the universe or compliance, not a §51/§46.3 amendment, not an
+append-only rewrite, not an external send. **A number in a decision path:** the price's step size and
+move cap already exist (`DUAL_STEP 0.25`, `DUAL_MAX_MOVE 0.5`, chosen a priori, research lane, "a
+mid-phase change is a phase re-ruling"); a build that REUSES them adds no new number. Any option that
+needs a new constant (a threshold, a horizon) is a NEW NUMBER and is built PROVISIONAL with its
+four-step note (ledger 0766b79b), never resolved silently. The envelope's ceilings are not touched:
+*"the governor may NEVER raise it"*.
+
+## Pre-mortem — "this was built and failed within a month: why?"
+
+1. Wired as-is (lifetime spend, quarter proration), the price on the per-day line went positive on
+   the first day of a quarter and banked every acquisition fetch and the pre-screener for weeks,
+   with the line 2% used. (Step 1 shows this is what O1 does on the live record.)
+2. The price never moved because the feed was realised spend, which the ceiling truncates.
+3. Three governors in one tick read three different prices (state in the object).
+4. The price moved on failed-lookup charges after CL-1425 was fixed and nobody had re-measured the
+   per-day demand, so a 230-a-day retry storm looked like scarcity.
+5. With every acquisition's expected gain fixed at 1.0 a priori, a price ≥ 1 refused ALL fetches,
+   i.e. a price acted as an on/off throttle, not a ranking.
+
+## 1. Step 1 — each option broken alone, on the live record (2026-12-11)
+
+Replay: `py -3.14 research/R-CL1142-gate/replay_options.py <live root>`, output
+`research/R-CL1142-gate/replay_options.out.json`. Daily demand on the data_fetch_cost line =
+charged + refused + failed fetches (CL-1425; the 404 rows certainly reached the vendor, the
+'returned nothing' rows may not have — stated as an upper bound). 102 tick days, 2026-09-01 to
+2026-12-11; demand lifetime 25,549, max day 2,416 (2026-09-09); charged lifetime 903, max 414. The
+live record never binds the line, so each option is also run on the same demand SHAPE scaled by k
+until it does (k = 41.4 is the first scale where the busiest day reaches 100,000). Every option uses
+the module's own DUAL_STEP and DUAL_MAX_MOVE; an acquisition's gain/cost is 1.0 (a priori, as
+`emission.py` ships it), so a price ≥ 1 banks every fetch.
+
+| Option | k = 1 (the live record) | k = 41.4 / 60 / 100 |
+|---|---|---|
+| **O1** wire as built: hinge on lifetime spend, prorated over the quarter (what `run_prospecting` would pass) | price **positive on 72 of 102 days, from 2026-10-01**: the quarter restarts the proration while the lifetime sum does not, so at 1/92 of Q4 the line reads 23x "over pace"; within 2 days the price passes 1.0 and banks every acquisition fetch and stops the pre-screener, with the line 2.4% used. **BROKEN: a false price.** | first refusal at k=10 on 2026-11-19 (lifetime passes 100,000) and 50,900 calls refused although no day overspent; 0.5–1.3 M refused at higher k |
+| **O2** hinge on today's realised spend, elapsed = 1 at day end | 0 days positive | **0 days positive at every scale**; 22 / 44,960 / 141,600 calls refused by the ceiling. **BROKEN: blind** (G2: realised spend can never exceed the ceiling that truncates it) |
+| **O3** dual mirror descent on DEMAND, per-day pace ρ = ceiling (μ ← max(0, μ + η(d/ρ − 1)), η = DUAL_STEP, move capped) | 0 days positive (correct: no scarcity) | positive from the first over-quota day (2026-09-09), 1–2 days; refusals equal to O2's. Prices the day AFTER the spike: on this record's spike-shaped demand, never before the first refusal |
+| **O4** per-tick knapsack: price = gain/cost of the marginal admitted item when the tick's demand exceeds the room | 0 days positive | positive on the spike day only; same refusals. Exact within a tick, but with uniform gains it ranks nothing |
+| **O5** smoothed threshold at 80% of pace (0.8 chosen a priori for this break only) | 0 days positive | positive 94–95 days after the first spike (it stays up), price before first refusal only at k = 100 |
+
+**What step 1 breaks, and what it leaves.**
+- O1 is not a candidate: on today's real demand it would halt acquisition and the pre-screener. Wiring
+  the existing method as it stands is worse than leaving it unwired.
+- O2 is not a candidate: structurally blind for a renewing line (G2, shown).
+- On this record no option prices BEFORE the first refusal, for two measured reasons: (a) the
+  pressure comes as a one-day spike (2,416 on 09-09 against ~230 on a typical day), which no
+  backward-looking price foresees; (b) every acquisition has the same gain/cost (1.0), so a price
+  can only switch all fetches on or off — it cannot rank them. Neither is the price's fault; both say
+  what the price can be FOR on this estate: pacing a sustained pressure, and yielding the pre-screener.
+- O3 and O4 read 0 today, which is the correct dual of a slack line (complementary slackness), and
+  move on the first over-quota day. O5 needs a new number (0.8) and stays up long after the pressure
+  goes.
+- pilot_capital (the other bound line, lifetime, £1,000): 0.1512 spent on 2026-09-03; every option
+  reads 0 on it. It is not reached by `authorise_look` at all (`authorise_pilot_commitment` reads no
+  price), so a price on it has no consumer today.
+
+## Reconciliation (code, vault, research)
+
+- **Code** runs no price (G1) and, if wired, carries a rule whose input (realised spend) and period
+  (the phase) do not fit the one line that binds (G2, G4).
+- **Vault / ruled**: the envelope (addendum 166, ratified 209) makes the EODHD line PER DAY; the
+  module docstring's P-R11/P-R18 design (reserve = dual price; smoothed, rate-limited updates) is the
+  intended mechanism; addendum 598 already named the gap. The design was written for a lifetime
+  budget and was never re-read when the binding line turned out to renew daily — an UNBUILT INTENT
+  plus a stale assumption.
+- **Research** (step 2): the standard rule is fed by the chosen (intended) consumption before the
+  budget check, and paces against ρ = budget per period.
+
+### Source rows this step already leans on (graded; step 2 fetches and quotes them in full)
+
+| Grade | Source | What it is used for |
+|---|---|---|
+| A | Balseiro, Lu & Mirrokni, "Dual mirror descent for online allocation problems", arXiv 2011.10124 (Operations Research); peer-reviewed, with a matching lower bound | the dual step is fed by the chosen action's consumption before the budget check, against a per-period pace ρ |
+| B | EODHD limits page, quoted in `adaptive_apex/data_vendors/fetch_memory.py:15`; the vendor's own page, and it sells the data plan whose quota this is | *"Failed lookups are charged"* (the demand measure counts failed fetches) |
+
+Simulation leg: a Monte Carlo over demand worlds, its gate pre-registered in step 4 and committed alone after the pre-registration.
+
+**Four-step: step 1 of 4**
+
+**Agreement:** code and record agree that no price moves and that the line is slack today; the vault's design (P-R11/P-R18) and the code disagree with the envelope's per-day unit, because the rule was written for a lifetime budget; research (step 2) is expected to side with a demand-fed, per-period pace.

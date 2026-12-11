@@ -1,0 +1,197 @@
+{
+ "days": 102,
+ "first": "2026-09-01",
+ "last": "2026-12-11",
+ "max_day_attempted": 2416.0,
+ "max_day_charged": 414.0,
+ "lifetime_attempted": 25549.0,
+ "lifetime_charged": 903.0,
+ "scale_to_bind": 41.390728476821195,
+ "by_scale": {
+  "1": {
+   "O1_hinge_lifetime": {
+    "days_price_positive": 72,
+    "first_price_positive": "2026-10-01",
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": true
+   },
+   "O2_hinge_per_day": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   },
+   "O3_dmd_demand": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   },
+   "O4_tick_knapsack": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   },
+   "O5_threshold_0p8": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   }
+  },
+  "10": {
+   "O1_hinge_lifetime": {
+    "days_price_positive": 72,
+    "first_price_positive": "2026-10-01",
+    "first_ceiling_refusal": "2026-11-19",
+    "calls_refused_by_ceiling": 50900,
+    "price_before_first_refusal": true
+   },
+   "O2_hinge_per_day": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   },
+   "O3_dmd_demand": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   },
+   "O4_tick_knapsack": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   },
+   "O5_threshold_0p8": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "price_before_first_refusal": false
+   }
+  },
+  "41.4": {
+   "O1_hinge_lifetime": {
+    "days_price_positive": 94,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 495912,
+    "price_before_first_refusal": false
+   },
+   "O2_hinge_per_day": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 22,
+    "price_before_first_refusal": false
+   },
+   "O3_dmd_demand": {
+    "days_price_positive": 1,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 22,
+    "price_before_first_refusal": false
+   },
+   "O4_tick_knapsack": {
+    "days_price_positive": 1,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 22,
+    "price_before_first_refusal": false
+   },
+   "O5_threshold_0p8": {
+    "days_price_positive": 94,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 22,
+    "price_before_first_refusal": false
+   }
+  },
+  "60": {
+   "O1_hinge_lifetime": {
+    "days_price_positive": 94,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 763640,
+    "price_before_first_refusal": false
+   },
+   "O2_hinge_per_day": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 44960,
+    "price_before_first_refusal": false
+   },
+   "O3_dmd_demand": {
+    "days_price_positive": 1,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 44960,
+    "price_before_first_refusal": false
+   },
+   "O4_tick_knapsack": {
+    "days_price_positive": 1,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 44960,
+    "price_before_first_refusal": false
+   },
+   "O5_threshold_0p8": {
+    "days_price_positive": 94,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 44960,
+    "price_before_first_refusal": false
+   }
+  },
+  "100": {
+   "O1_hinge_lifetime": {
+    "days_price_positive": 95,
+    "first_price_positive": "2026-09-08",
+    "first_ceiling_refusal": "2026-09-08",
+    "calls_refused_by_ceiling": 1339400,
+    "price_before_first_refusal": false
+   },
+   "O2_hinge_per_day": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 141600,
+    "price_before_first_refusal": false
+   },
+   "O3_dmd_demand": {
+    "days_price_positive": 2,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 141600,
+    "price_before_first_refusal": false
+   },
+   "O4_tick_knapsack": {
+    "days_price_positive": 1,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 141600,
+    "price_before_first_refusal": false
+   },
+   "O5_threshold_0p8": {
+    "days_price_positive": 95,
+    "first_price_positive": "2026-09-08",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 141600,
+    "price_before_first_refusal": true
+   }
+  }
+ }
+}
