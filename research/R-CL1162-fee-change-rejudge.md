@@ -8,6 +8,8 @@ made the fee-change watcher's verdict the engine's own. This note is about who C
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -158,3 +160,74 @@ re-run for strategy verdicts** (the leg searched and found none); that compariso
   DAY, known by that day"*. So every NEW paper or live decision already prices at the schedule in force. The gap is
   narrower than the row's words: nothing says that an admitted strategy's standing verdict, judged before the change,
   rests on a figure since superseded.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1162-1: RECOMMEND O2a with O1's forward half folded in (PROVISIONAL, self-resolved)
+
+**What is built.** In `adaptive_apex/runtime/fee_change.py`, beside the unused `detect_schedule_change`:
+
+- `schedule_changes(registry, *, on, lookback_days)`: every registered schedule version that has a predecessor on
+  the same (instrument, venue, account class) key and was RECORDED in the window `(on - lookback_days, on]`. A change
+  is dated by its `recorded_at`, because that is when the estate could first know it. Each change carries a kind
+  read from its own dates: **ANNOUNCED** (`effective_from > recorded_at`, O1's forward case, the 1 in 11),
+  **LANDED** (equal dates, 8 in 11) or **RESTATED** (`effective_from < recorded_at`, 2 in 11, a past already priced
+  at the old figure).
+- `verdicts_on_superseded(change, tester_rows, pass_rows)`: the admitted tester strategies (`data/tester/registry.jsonl`,
+  `verified_on`) and creation passes (`data/loop_state/bg_passes.jsonl`, `run_on`) on that instrument dated before
+  `max(effective_from, recorded_at)`, the last day a verdict could have stood on the old schedule.
+
+In `adaptive_apex/alerts/rules.py`, `fee_schedule_change(root, *, day)`: one P1 candidate per change that has at
+least one admitted tester strategy standing on the superseded schedule, keyed on the change
+(`fee_schedule:<instrument>:<venue>:<account>:<version>`), naming the strategies, the kind, both schedule ids, and
+the act: *re-judge at the new schedule is a decision for the strategy's owner (§19); this rule re-judges nothing*. A
+change touching only creation passes is not paged. Their ids are listed in the same rule's diagnostics, so they are
+recorded without paging.
+
+**Why O2a.** It closes the measured gap: 10 of 11 changes stood admitted verdicts on a superseded figure and nobody
+was told (1.3). It needs no stored gross edge, which does not exist (2.1). It re-judges nothing, so it adds no
+trial (S4, S5) and takes no §19 act (`fee_change.py`'s own docstring). Following S2's split, it IDENTIFIES the
+affected results and leaves the decision to redo them where §19 puts it.
+
+**Why not each other option.**
+- O1 alone fires 1 in 11 and has no reader. Its case is kept: an ANNOUNCED change is reported by the same sweep, with
+  no pipeline wiring and no alpha needed.
+- O2b has no gross edge to read (2.1).
+- O3 is a counted re-trial and a §19 act (S4, S5). It needs Hussain, and this note does not resolve it.
+- O4 re-opens CL-802's ruled pin 3.
+- O5 leaves the 10 in 11 untold.
+
+**The three provisional choices in R-CL1162-1, each with its basis (R1).**
+- (a) **Report only, never re-judge.** Basis: S4, S5 and §19 (cited above). The routed alternative is O3.
+- (b) **P1, and only where an admitted tester strategy stands on the old schedule.** Chosen a priori. A standing
+  paper or live verdict on a superseded figure is the case that carried four strategies at five times the cost
+  (CLAUDE.md R4 (c)). A creation pass has not been admitted, and its next judgement prices at the new schedule
+  through the cell's cost door. P1 is the tier of the neighbouring cost lines (`cost_drift`,
+  `cost_registration_needs`).
+- (c) **A 14-day lookback.** Chosen a priori. Each change is told once under its own key (`alerts/queue.py`: P1 is
+  sent once and repeated once at 24 h), so the window bounds only how long a missed alerts loop can be absent and
+  still tell. It is also what keeps the 11 historical changes, the newest recorded 2026-10-19 and 53 days before
+  2026-12-11, from all paging on the day the rule deploys. A longer window would re-page history, and a shorter one
+  would lose a change during a two-week outage of the alerts loop.
+
+**What it does that the check does not require (R3).** The row's check is "a production caller exists". This
+build:
+- names the stale verdicts, not only the change;
+- reads a RESTATED past, which a forward watch never sees;
+- covers every registered key, not one pipeline's instrument;
+- needs no alpha, so it works where no stored edge exists.
+
+### 3.2 The seven break-test items, against the recommendation
+
+- **Reused holdout.** None: nothing is fitted. The gate (step 4) replays the 11 real changes the options were broken
+  on, which confirms and is not out of sample. The seeded planted registries are the out-of-sample leg.
+- **Hindsight labels.** Each change's kind is read from its own two dates, fixed at registration.
+- **Small N per cell.** 11 real changes, 3 kinds, 1 ANNOUNCED. The kind rule does not rest on them. The planted
+  worlds carry every kind many times.
+- **Uncounted trials.** The rule counts none: it re-judges nothing (S4, S5).
+- **Cost differences.** None: no figure moves, and the rule prices nothing.
+- **A settled ruling it re-opens.** None. CL-802's pin 3 is untouched (O4 rejected). §19 is respected, since the rule
+  names the owner's act and does not take it. Addendum 291's cycle-day dial is unchanged.
+- **An existing module it duplicates.** It reuses `fee_change.py`, where `detect_schedule_change` was built for D5-2
+  and never called in production, and `registry`'s own schedule list. It does not duplicate `venue_fees` (which
+  measures the venue against the registry) or `cost_sensitivity` (which is a counterfactual over a ruled grid).
