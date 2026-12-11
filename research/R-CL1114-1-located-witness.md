@@ -146,3 +146,61 @@ intraday series. Reach today is still zero: none has a split record inside its i
 (HSBA.LSE's newest is 1999-07-05; the other two have none). One option: no witness where the
 sidecar names another field (the record falls to HEAD's other readings). Break: a sidecar absent or
 unreadable - read as HEAD reads it (`_field_changed` returns False then), stated.
+
+**Four-step: step 2 of 4**
+
+## 6. Step 2 — every source in full text, graded
+
+Read in this run by the `research-leg` agent (2026-12-11) at the depth stated; nothing carried over
+from another note unread. `research/R-CL243-split-witness-window.md` grades the same EODHD pages B
+and is consistent with them; it is cited as our own earlier reading, not as a source.
+
+### Sources used
+
+| Grade | Source | URL | Read at | Finding, verbatim, and its scope |
+|---|---|---|---|---|
+| B (EODHD sells the data) | EODHD, Intraday API documentation | https://eodhd.com/financial-apis/intraday-historical-data-api | full page | *"Intraday bars are raw OHLCV values only – the response has no adjusted_close field"*; *"EODHD does not retroactively adjust historical intraday prices for later stock splits or dividends"*. Scope: silent on how spin-offs, bonus issues and stock dividends are recorded. |
+| B (EODHD sells the data) | EODHD, EOD API documentation | https://eodhd.com/financial-apis/api-for-historical-data-and-volumes | full page | *"adjusted for both splits and dividends"*; *"Adjusted closes are recomputed, not stored"*; *"Every new dividend re-scales the whole history behind it"*. Scope: silent on spin-offs. |
+| B (EODHD sells the data) | EODHD, Methodology | https://eodhd.com/help/methodology | full page | *"Adjusted values are calculated with the CRSP methodology"*; *"adjusted_close is recalculated across the whole history every time a new split or dividend is added"*. Scope: daily only. |
+| B (Yahoo sells data products and advertising) | Yahoo Help, "What is the adjusted close?" | https://help.yahoo.com/kb/SLN28256.html | full page | *"the pre-dividend data is multiplied by (1-0.08/24.96) = 0.9968"*; *"In a 2 for 1 split, the pre-split data is multiplied by 0.5"*. Scope: Yahoo's data; a second-hand statement of the CRSP method. |
+| B (Databento sells the data) | Databento, "Adjustment factors" | https://databento.com/docs/datasets/adjustment-factors | full page | bonus issues carry their own code (*"13 \| Bonus (same class)"*); prices multiplied *"for all dates before the ex-date"*; *"Be prepared for corrections to come through, at a later date, in the form of rescinded adjustment records"*, which *"can happen years after the `ex_date`"*. Scope: Databento's file, not EODHD's. |
+| B (Daloopa sells the data) | Daloopa, "Adjustment Factors" | https://docs.daloopa.com/docs/adjustment-factors | full page | a spin-off is its own factor type, *"Spinoff or distribution of another entity's shares"*, scaling the parent's history by the value that left; the factor *"never applies on the ex-date itself"*. Scope: this vendor only. |
+| B (measured against CRSP; the author sells nothing - the scale has no slot for that, flagged) | Gow, I.D. (2025), "Stock returns on Yahoo Finance" | https://iangow.github.io/notes/published/yahoo-returns.html | full text | Yahoo's adjusted series implies r_t = c_t/(c_{t-1} - d_t) - 1, *"unorthodox rather than simply wrong"*, against CRSP's (c_t + d_t)/c_{t-1} - 1. Scope: one stock, dividends only. |
+| C (QuantConnect sells a platform; one forum thread) | QuantConnect forum (2022), "GOOG split problem" | https://www.quantconnect.com/forum/discussion/14008/goog-split-problem/ | full thread | staff: *"we found the underlying issue in the integration to one of our data providers"*. Scope: one wrong split record, cause unconfirmed. |
+| C, **argues the other way** (not peer-reviewed) | Norton, V. (arXiv 1105.2956) | https://ar5iv.labs.arxiv.org/html/1105.2956 | full text | adjusted closes *"because of missing dividends, these prices may be inaccurate"*; *"Yahoo! FINANCE would have you believe that SHY lost money in December 2007"*; recommends computing your own adjustments from issuer distribution data. Scope: one ETF, a missing dividend. It argues against trusting the vendor's adjusted series as a witness at all. |
+
+### NOT USED (not reached in full text)
+
+- Ince, O.S. and Porter, R.B. (2006), J. Financial Research 29(4) - abstract only
+  (https://ideas.repec.org/a/bla/jfnres/v29y2006i4p463-479.html). Not used for misdated splits.
+- CRSP's own CFACPR guide - the copies reached were binary PDFs that did not extract. **CRSP's spin-off
+  factor is not sourced first-hand in this note.**
+- Grinblatt, Masulis and Titman (1984); Graham, Michaely and Roberts (2003) - no text reached.
+
+**No A-grade source was reached in full text.** The decision therefore rests on our own measurement
+(§5, grade D in the estate's figure scale) shaped by B; nothing leans on C.
+
+### What the sources say, read against step 1
+
+1. Under the backward CRSP-style method EODHD states, log(raw / adjusted) on day d is the sum of the
+   log factors of every event after d, so **the one-session step at D is the whole event factor on D**
+   and a later recomputation moves both sides of D equally. This is why §5's steps match e to 1e-4 on
+   most records, and why the windowed reading (O1) is the worse instrument: its windows collect other
+   events' steps (IBM.US, KAOOY.US, ULVR.LSE).
+2. **The dividend confound is real and sized by the sources:** a cash dividend on D adds
+   log(1 - D/C_{d-1}) to the step (Yahoo). On a RAW intraday series the step becomes e + log(1 - y),
+   which leaves the tolerance for small e and the record undecided (served as HEAD serves it).
+   068270.KO 2020-12-29 is exactly this: step -0.0358 against e -0.0198. On a series ALREADY adjusted
+   for splits but not dividends, a dividend of y close to |e| on D is the same data as a raw split.
+   EODHD says its intraday is never adjusted (B), and §5 found no such series; it is planted in step 4.
+3. **Spin-offs:** the vendors (Daloopa, B) price a spin-off as a value ratio. If EODHD records it as a
+   "split", the daily witness carries the vendor's factor, and the step confirms the vendor's record,
+   not the market's value. Applying it makes the intraday series the SAME quantity as the adjusted
+   daily series the judge reads (`default_field` adjusted_close), which is the consistency this read
+   path exists for. HON.US, BDX.US, IBM.US and MRK.US in §5 are spin-offs.
+4. **Rescinded and misdated records** (Databento, B; QuantConnect, C): a wrong date moves the step off
+   D; dominance within +-`MATCH_WIN` and the tolerance refuse a step that is not at D. A record
+   rescinded years later is re-read on every read (`adjust` is a pure function of the cached
+   records), so a rescission lands by itself at the next refetch of the record file.
+5. Norton (C, the other way) is the reason the step reading is consulted ONLY where HEAD serves the
+   raw jump: it never replaces a reading HEAD already decides.
