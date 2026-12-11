@@ -170,3 +170,52 @@ closure fact was never available at write time, so it has to be read where the v
 - **An existing module it duplicates:** none. The counts come from `judgement_record` (the one judged-count reader),
   the direction from `focus_allocator.d_probability`, and the spawn join from `handoff.spawned_strategies`.
 
+## 4. Step 4 — pre-registration, committed alone before the code lands (session A13, 2026-12-11)
+
+**Four-step: step 4 of 4, the pre-registration.**
+
+**What is built, and no more:**
+- `vindication_arms.py`;
+- the boundary's P2/P3 wiring and `_step_by_class` / `_closed_verdicts`;
+- `simplicity_for_row`'s `batch_id`;
+- `handoff.sync`'s class marker.
+
+No step size, floor, bar or prior is changed.
+
+**Simulation leg** (`scripts/mc_cl1412_vindication_step.py`, R24 literal in the script; seeds 1412 and 7 plus the run
+day; same path: `boundary_learning._step_by_class` and `step_weights`). The criteria are fixed in the script's docstring:
+- (a) null world at the measured N: (b) steps ≤ 20% of class-phases;
+- (b) null world: drops ≤ 5% of class-worlds;
+- (c) every scenario: (b)'s wrong-direction steps are at most (a)'s;
+- (d) at 20× the N, a 5×-worse class drops within two phases in ≥ 50% of class-worlds.
+
+RED (`--plant-sign`, (a) as the shipped rule) must fail (a).
+
+**Planted run** (`tests/test_cl1412_vindication_inputs.py`, 8 tests). Four plants:
+- arms written and read;
+- verdict names its batch;
+- closure read from the pool and persisted;
+- hand-off carries its class.
+
+Four twins:
+- nothing judged defers WITH the measured counts;
+- an undecided class holds;
+- a class off the table is unrecorded and steps nothing;
+- off a boundary nothing is measured.
+
+Expected RED on HEAD's modules, GREEN after.
+
+**Unmoved:** `tests/test_learning_wires_fabric.py` and `tests/test_overlay_adoption_2026_09_03.py` pass unchanged.
+
+**Agreement:**
+- The code leg, the store leg and the research leg agree:
+  - the code: a reader with no writer, and a writer that cannot know closure;
+  - the stores: no arms key, no verdict store, weights frozen at 1.0 since 2026-10-01, and Q4's 421 against 151
+    attempts with 5 passes in all;
+  - the research: shrink toward the pooled rate, allow "undecided".
+- They agree that the arms must be measured from the judgement record and that the direction cannot be a raw sign.
+- They DISAGREE on speed. Russo et al. weigh the cost of holding, and the simulation shows (b) seldom decides at
+  today's N. That cost is accepted and stated: at today's pass rates the weights will mostly hold until more passes
+  accrue, and the record will show why.
+
+RULINGS: R-CL1412-1 PROVISIONAL (step 3, option b), self-resolved, routed to amos-assistant.
