@@ -184,3 +184,12 @@ store (483 vendor-side adjacent repeats, 13 true conflicts) and the research (co
 exact duplicates, never silently resolve a conflict) agree, and agree with the estate's
 own fx_candle rule. **Where they disagree:** the practitioner default (keep one row) and
 this build part on the 13 conflicts; the estate's ruled precedent decides it.
+
+### Break test F319-REPEATED-BAR-STAMPS#1
+- attack the check's own claim :: `research/R-CL1393-gate/replay_rule_on_store_run.log` (the claim "no repeat survives the writer" attacked on every live 1h and 15m file: 0 left not strictly advancing) and `tests/test_cl1393_repeated_stamps.py::test_plant_the_declared_trusted_count_is_over_the_collapsed_rows`
+- include files I did not write :: `research/R-CL1393-gate/replay_rule_on_store.py` over 1,895 vendor-written cache files (`replay_rule_on_store_run.log`)
+- vary the world size :: `tests/test_cl1393_repeated_stamps.py::test_collapse_rule_units` (runs of 2 and 3, 30 conflicts past LISTED_CONFLICTS) and the store replay over files of about 38,000 (1h) and 146,000 (15m) rows
+- try the obvious fix and show it is wrong :: `research/R-CL1393-gate/break_test.py` item (1), output `research/R-CL1393-gate/break_test_out.txt`: collapsing at the READ then slicing by the file's declared count keeps the open 13:00 bar; collapsing at the WRITE then declaring keeps 3 of 4, the open bar withheld
+- run it where I did not write the tests :: `tests/test_cl963_precut_15m.py`, `tests/test_market_data_eodhd_intraday.py`, `tests/test_cl518_clock_bars.py`, `tests/test_cl1267_prefix_chronology.py` (68 passed with the plants), and the focused set over the changed paths (1,543 of 1,544 passed, 1 ENV git error; ledger addendum 1731)
+- reproduce on the unchanged code first :: commit 16c10f1d (plants landed before the fix: 4 RED, twin GREEN)
+- walk it on the AST, not on a string :: `research/R-CL1393-gate/break_test.py` item (2): of the five `_publish` callers in market_data.py only `_eodhd_intraday` calls `collapse`; `get_bars` and `_write_companion` (Binance) and `get_daily`/`get_daily_ohlcv` (daily) do not, the declared scope, with 0 repeats in their files on the store (`research/R-CL1267-gate/measure_run.log`)

@@ -1,0 +1,8 @@
+(1) declared over the file: 4 of 5
+    collapse at the READ then slice: ['2026-09-17 10:00', '2026-09-17 11:00', '2026-09-17 12:00', '2026-09-17 13:00'] -> keeps the open 13:00 bar: True
+    collapse at the WRITE then declare: 3 of 4 -> kept ['2026-09-17 10:00', '2026-09-17 11:00', '2026-09-17 12:00']
+(2) _write_companion: publishes; calls collapse: False
+(2) get_daily: publishes; calls collapse: False
+(2) get_daily_ohlcv: publishes; calls collapse: False
+(2) _eodhd_intraday: publishes; calls collapse: True
+(2) get_bars: publishes; calls collapse: False
