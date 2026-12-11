@@ -3515,6 +3515,10 @@ CL_DISPOSITION: dict = {
     # runs a station's own averaged position, reads window bounds by date, and records an intraday cell unmeasured,
     # PROVISIONAL R-CL1366-1 (READY four-step note). Build f13feac8
     "1366": FOLDED_DONE,
+    # F08 / CL-1064, CL-1394 (session A8, 2026-12-11, ledger addendum 1685; vault 99abea0b): queue_ab_readout.py
+    # and batch_close.py set utf8 stdio as main's first two statements (CL-853). Builds 75afd2b3, 457d5f6f
+    "1064": FOLDED_DONE,
+    "1394": FOLDED_DONE,
 }
 
 

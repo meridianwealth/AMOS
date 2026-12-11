@@ -1573,7 +1573,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 123~~   # struck 2026-12-04 by the F192 / CL-1069 fold below; was: 2026-12-04 by the F03 / F25 / F57 fold of CL-1026, CL-918, CL-1032, CL-813 (A1; left since the pin d3980c9: CL-813, CL-918, CL-1026, CL-1032; arrived: CL-1069, CL-1071) MEASURED with tools/ratchet_pin.py at vault 27f50e8
 #: ~~UNFOLDED_CL_VAULT = "27f50e8ab7708305f76dbb72592c335285a2caf4"~~   # its pin, struck 2026-12-04 by the F192 fold below
 #: ~~UNFOLDED_CL_BASELINE = 137~~   # struck 2026-12-10 by the F272 / CL-1083 fold below; was: 2026-12-04 by the F192 / CL-1069 fold
-UNFOLDED_CL_BASELINE = 136   # 2026-12-10 by the F272 / CL-1083 fold (A15, ledger addendum 1670; left since the pin 906d964: CL-1083; arrived: none) MEASURED with tools/ratchet_pin.py at vault 906d964
+#: ~~UNFOLDED_CL_BASELINE = 136~~   # struck 2026-12-11 by the F08 / CL-1064, CL-1394 fold below; was: 2026-12-10 by the F272 / CL-1083 fold (A15, ledger addendum 1670; left since the pin 906d964: CL-1083; arrived: none) MEASURED with tools/ratchet_pin.py at vault 906d964
+UNFOLDED_CL_BASELINE = 135   # 2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger addendum 1685; left since the pin 906d964: CL-1064; arrived: none; CL-1394 is not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
 #: (the struck line's tail, kept whole:)  2026-12-04 by the F192 / CL-1069 fold (A5, ledger addendum 1638; left since the pin 27f50e8: CL-1069; arrived: CL-1064, CL-1070, CL-1072 to CL-1084) MEASURED with tools/ratchet_pin.py at vault 906d964
 UNFOLDED_CL_VAULT = "906d964dcb8da770550e83822288cbb11733dd5e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
@@ -3046,6 +3047,8 @@ FOLDED_CL_IDS = frozenset({
     "1270",  # FOLDED_STRUCK - WITHDRAWN by the R10 judge, no build owed (F176, addendum 1673)
     "1367",  # FOLDED_DONE - the universe writer derives listing status and records departures (F314, d69aa54f, addendum 1680)
     "1366",  # FOLDED_DONE - the PIT companion runs a station's averaged position, dates compared by date, intraday unmeasured, PROVISIONAL R-CL1366-1 (F313, f13feac8, addendum 1682)
+    "1064",  # FOLDED_DONE - queue_ab_readout.py sets utf8 stdio first (F08, 75afd2b3, addendum 1685)
+    "1394",  # FOLDED_DONE - batch_close.py sets utf8 stdio first (F08, 457d5f6f, addendum 1685)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
