@@ -123553,3 +123553,31 @@ LEFTOVERS: none
 FILES. `adaptive_apex/series/repeated_stamps.py` (new), `adaptive_apex/data_vendors/market_data.py`, `tests/test_cl1393_repeated_stamps.py` (new), `research/R-CL1393-repeated-bar-stamps.md` (new), `research/R-CL1393-gate/` (new: measure_repeat_sites, measure_repeat_neighbours, measure_return_effect, replay_rule_on_store, each with its run log), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none yet. The row is `eng`, ruling `no`; the conflicting-repeat rule is addendum 797's, applied unchanged.
+
+## Addendum 1732 — F327 / CL-1409 parts (2) and (3) BUILT at a5c0b858: a PARK is shown on the targeting table with its reason, and the pre-screener's empty record says it cannot screen; part (1) and the PIN/PARK writer stay open (session A15, worktree wt-A15, 2026-12-11)
+
+**Hand.** F327-ATTENTION-LADDER-UNWIRED, row CL-1409 (vault `05-build/open-items.md`, measured 2026-12-10 by A6, research/R-FABRIC-CONTRACT-2026-12-10.md section 5, C-G12 and C-G5). CL-1410 landed in addendum 1729.
+
+**The gap (R3).** (2) `emission.run_tick` dropped a parked patch's rows with `continue` and nothing on the table showed the park, against the spec's `manual_lane` text, *"logged with a one-line reason, shown on the targeting table (P-R29)"*; the code's own docstring said *"Parked patches leave the table"*, a contradiction between two owners (R4 clause (a)), reconciled on the spec. (3) `pre_screen_tick` runs after the tick has routed every snapshot node through the gate, so its queue is empty by construction, and it reported *"queue drained"*, which reads as nothing to screen.
+
+**The build (a5c0b858).**
+- `targeting_table.TargetingTable.manual_lane`: every PIN and PARK in force, each with its patch, event, reason, recorded_on, entry_id and `instruments_held_out`; saved and loaded (an older table without the block loads as an empty lane); a lane entry without a reason is refused.
+- `emission.run_tick` fills the block from `manual_lane_state` (the one fold of the lane, reused) and counts the instruments a park held out; a parked patch's instruments still leave the rows creation reads. The docstring line is corrected by a dated note in place.
+- `pre_screener.pre_screen_tick`: an empty queue over a non-empty snapshot reports *"cannot screen"* with the node count. No screening verdict, bucket or order changes.
+
+**What it does that the check does not require.** It shows how many instruments each park held out, so a park's effect on the table is visible and not only its existence; and it names why the pre-screener is inert instead of leaving a record of zero verdicts.
+
+**Not built, open on the row.** Part (1): `prospecting/taxonomy.py` has no importer; its caller is the tick in `scripts/run_prospecting.py`, held by A8 (F321). The PIN/PARK writer: P-R29 makes the lane Hussain's, and who may write it is not decided here. Moving the pre-screen ahead of touch reorders the compliance path; named, not built.
+
+**Tests.**
+- `tests/test_cl1409_lane_shown_and_prescreen_record.py` (new): 6 collected, 6 passed. On 9d6f6793, 5 RED and 1 GREEN (the drain twin, which the old code already satisfies); the pre-screen plant fails on *"queue drained"*.
+- Focused (`--scanners`, 76 files for 4 paths): 1104 collected, 1102 passed, 2 errors at setup (`test_f45_citation_artifacts_path`, `test_f48_cited_evidence_unstaged`), ENV: both pass alone (2/2) and import nothing of this build.
+- Live lane: 6 collected, 6 passed.
+
+RULINGS: none given; no reading self-resolved. Who may write a PIN or PARK is an open question for the row, not decided by this build.
+
+LEFTOVERS:
+- CL-1409 part (1), the taxonomy importer, waits on `scripts/run_prospecting.py` (A8, F321). `OPEN - on the row`
+- No PIN/PARK writer exists; the live table's lane block is empty until one does. `OPEN - on the row, authority question`
+
+FILES. `adaptive_apex/prospecting/targeting_table.py`, `adaptive_apex/prospecting/emission.py`, `adaptive_apex/prospecting/pre_screener.py`, `tests/test_cl1409_lane_shown_and_prescreen_record.py` (new), `research/R-CL1409-lane-shown-and-prescreen-record.md` (new), `MILESTONE_LEDGER.md` (this addendum).
