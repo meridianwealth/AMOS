@@ -2,7 +2,6 @@
 
 Session A4, worktree wt-A4, F58-TRACKED-LIVE-STORES / CL-1423, 2026-12-11.
 
-**Four-step: step 3 of 4**
 
 ## 1. Step 1: what exists, measured (live tree, read-only, 2026-12-11)
 
@@ -99,7 +98,7 @@ Scaled to all 3,695 files (444.6 MB): about 52 MB packed for 9 weeks of history,
 - **The backup.** `adaptive_apex/governance/backup.py` line 138: *"data/ subtrees not copied: the vendor series cache (refetchable, 6.3 GB)"*, so `SKIP_DATA_DIRS = ("data/cache",)`. "Refetchable" is true of the series CSVs and FALSE of the vintage ledgers and their `kept/` copies. So the stated reason does not cover what the exclusion drops: R4 clause (a), the finding itself.
 - **The other readers of `on_disk(SNAPSHOT)`.** `scripts/run_health_checker.py` line 222 builds the nightly append-only monitor from it, with one ARCH.append_only receipt per store. `adaptive_apex/health/aimed_plants.py` line 75 also reads it, and `live_stores` lines 484 and 543 read it for drift and the ignore block. Widening `on_disk` itself would add about 4,038 nightly receipts and 4,038 ignore-block lines (the whole of `data/cache/` is already ignored by one line). **So the snapshot's walk must widen, not `on_disk` for everyone.**
 
-The measurement script is Appendix A, run on a copy. Step 4 declares the simulation leg.
+The measurement script is Appendix A, run on a copy.
 
 ## 3. Step 3: the recommendation, R-CL1423-1 (PROVISIONAL, self-resolved)
 
@@ -166,6 +165,40 @@ the code:
 (twin);
 (d) a `cache` U-class file is never captured (twin).
 Pass means all four hold.
+
+## 4. Step 4 results against the pre-registration at 45646c55 (committed in e4822f50, before any code)
+
+**Simulation leg (planted run):** tests/test_cl1423_cache_evidence_walk.py
+
+**Built.**
+- `live_stores.snapshot_paths(repo)` returns `on_disk(repo, SNAPSHOT)` plus every D/E
+  file under `data/cache/`, skipping `.tmp`, `.lock` and `.rwlock` as `on_disk` does.
+- `evidence_snapshot.take` uses it as its default list and as the whole set (CL-1203).
+- `on_disk` is unchanged.
+
+**Pre-registration (section 3), scored.** Plants (a) "a whole take captures a cache
+ledger" and (b) "a take skipping it is not whole" were RED on e4822f50 and pass after
+the build. Twins (c) "`on_disk(SNAPSHOT)` unchanged" and (d) "a U-class cache file is
+never captured" passed before and after. All four hold: **PASS**. The CL-1203 plants
+pass alongside them: 11/11 together.
+
+**Measured on the live tree (read-only, 2026-12-11):** `on_disk(SNAPSHOT)` lists 227
+paths in 0.1 s. `snapshot_paths` lists 4,265 paths in 0.3 s. The difference is exactly
+the 4,038 cache E files of section 1.2. The first whole take after the release adopts
+this writes about 4,038 new blobs. Section 3, item 2 bounds them at about 200 MB loose
+until gc, then 0.118 of current size packed.
+
+**Proof.** Focused set, `tools/suite_time.py focused --paths <3> --scanners --run`: 1,242 collected, 1,242 passed. Live lane: 4 collected, 4 passed. Raw output in `research/cl1423/focused_raw.txt`.
+
+**Agreement:** all three legs agree that the cache's vintage ledgers are evidence whose
+history must be kept as bytes. The code's class table says so (E). The research says it
+(A: history kept means bytes kept). The measurement says the cost is small: 0.118
+packed over 9 weeks, and 0.3 s to walk.
+**They DISAGREE in two places.** The walker's prune (5e303035) and the backup's
+"refetchable" (`backup.py` line 138) both treat the whole of `data/cache/` as
+re-fetchable vendor cache. That was true of the series CSVs the CL-167 census had in
+mind and false of the ledgers beside them. The walk is corrected here. The backup is
+CL-1429 (F104), not built here.
 
 ## Appendix A: the measurement script, verbatim (run as `py -3.14 pack_measure.py <scratch dir> 300 8`)
 

@@ -245,7 +245,7 @@ def take(repo: str, taken_on: str, *, paths: Optional[Iterable[str]] = None,
         raise SnapshotError(f"{repo} is not the live tree (a copy, a worktree or a "
                             "planted estate under another tree's git dir): its stores "
                             "are not evidence and no snapshot is taken")
-    disk = LS.on_disk(repo, LS.SNAPSHOT)
+    disk = LS.snapshot_paths(repo)          # CL-1423: on_disk plus the cache's D/E stores
     want = sorted(set(paths) if paths is not None else disk)
     bad = [p for p in want if not LS.snapshotted(p)]
     if bad:
