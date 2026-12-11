@@ -228,3 +228,56 @@ Seeds 1409 and 20261211 fixed, and a fresh seed drawn from the OS and printed; 5
 waits for a terminal day (mean wait 1 / 0.2 = 5 ticks) and under O2R takes one. O2R's ROGUE at f = 0.10 is
 small but not 0.
 A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
+
+## 10. Step 4: results (against the pre-registration 8cd8fa6b)
+
+Gate `scripts/mc_r_cl1409_1_lane_writer.py` (a5dc7681, committed alone, unedited since; its first commit
+attempt was refused by the record-writers check and the gate was changed to write no file before it ever
+landed), run 2026-12-11. Record `artifacts/mc_r_cl1409_1/run_2026-12-11.txt` (stdout, with the full JSON).
+**GREEN**: K1-K4 held on seeds 1409, 20261211 and fresh 594139803, and the prediction held.
+
+| Seed | K1 | K2 | K3 | K4 | AGREE O1 / O3 / O4 / O2R | ROGUE mean O1 / O4 / O2R / O2R f=.10 | STOP mean O3 |
+|---|---|---|---|---|---|---|---|
+| 1409 | pass | pass | pass | pass | .9682 / .9601 / .9892 / 1.0000 | 160.4 / 38.4 / 0.0 / 10.46 | 1.00 |
+| 20261211 | pass | pass | pass | pass | .9676 / .9590 / .9884 / 1.0000 | 159.8 / 39.4 / 0.0 / 13.28 | 1.06 |
+| 594139803 | pass | pass | pass | pass | .9679 / .9596 / .9886 / 1.0000 | 158.7 / 38.8 / 0.0 / 10.66 | 1.02 |
+
+All five plants (P-NOAUTH, P-REPLAY, P-NOBIND, P-RAW, P-NOLIFT) were RED on every seed; the twin (O2R at
+f = 0) had ROGUE 0, STOP 0 and NOLIFT 0 in every world at every swept phi and r.
+
+**K5, reported.** LAG (ticks from his intent to its row in force): O2R 1.0 at every phi; O1 2.9 to 3.0 at
+phi = 0.5, 4.1 at 0.8, 4.9 at 1.0. O2R's one tick never shows in AGREE, by construction (an intent made after a
+tick's table is first served the next tick), so AGREE 1.0000 is not a claim of zero latency. With forged
+addenda at f = 0.10, O2R carries 10 to 13 rogue patch-ticks per 120-tick world against O1's 159 to 160 and
+O4's 38 to 40: the known gap, much smaller, not zero. O4's nightly list cuts O1's rogue exposure by about
+three quarters at the a-priori three-day review.
+
+**Simulation leg:** scripts/mc_r_cl1409_1_lane_writer.py (R24 literal: RED plants P-NOAUTH, P-REPLAY, P-NOBIND,
+P-RAW and P-NOLIFT; GREEN twin O2R at f=0; shared event stream per world; fixed seeds 1409 and 20261211 and a
+fresh seed). It covers the scenarios the research raised: S1's authorization that tells roles apart (ROGUE
+under O1 and O4), S2 and S3's binding and replay (P-NOBIND, P-REPLAY), S4's reversal (P-NOLIFT), and the
+friction route to a hand edit (O3's STOP, which reproduces step 1's measured whole-ledger refusal).
+
+**Agreement:** the three legs agree that a lane writer must record on whose word a row stands and refuse a
+replay. On the stores, a hand-typed row stops the fabric and one account cannot tell his run from a session's.
+S1 says an override must be authorised by role and logged, and S3 says a bound approval can still be
+replayed. The gate's plants each RED when the matching guard is removed. They DISAGREE on friction. The
+gate's O2R costs one tick and no new step for him, because his rulings already reach the ledger daily. The
+friction sources say heavy authorization drives users round it, but those were read only at abstract
+depth, and no store measures his tolerance. That is the part he confirms.
+
+## 11. Reconciliation (code, vault, research)
+
+- **Code (what runs):** the lane reader exists (`emission.manual_lane_state`) and is shown on the table
+  (a5c0b858); the ledger validates a PIN or PARK's reason; nothing writes one; there is no lift.
+- **Vault (what was ruled):** P-R29 / C-G12, "let Hussain PIN or PARK a patch at any time, logged with a
+  one-line reason and shown on the table"; addendum 1134, his word relayed by amos-assistant counts.
+- **Research:** S1 (authorised override, logged), S2 and S3 (bind, refuse replay), S4 (reversible).
+- **Where they disagreed, and why:** an UNBUILT intent. The rule names him as the writer and the code has no
+  way to know who wrote a row. The vault's "at any time" reads, from the code's side, as "any process"; the
+  recommendation reads it as "any day, on his recorded word", which is how his decisions reach the system.
+
+Own measurement: derived from data, the live `data/prospecting/fabric_ledger.jsonl` and `targeting_table.json`
+and the committed ledger (step 1, `research/data/R-CL1409-1/measure_2026-12-11.txt`).
+
+**Four-step: step 4 of 4**
