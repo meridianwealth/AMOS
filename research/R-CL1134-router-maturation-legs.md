@@ -231,3 +231,91 @@ text there and are cited here, not re-read.
 **Disagreements.** S1/S2 against S3/S8: rigour needs a long window fixed in advance, while
 non-stationarity says a long window learns the past. They are not reconciled by a source. The ruled
 rule settles which side governs here, and the record keeps the cost visible.
+
+## 3. Step 3 — the options refined, broken again, and the recommendation (session A13, 2026-12-11)
+
+**Four-step: step 3 of 4**
+
+**Maturation (CL-1134, CL-1401).** O1 is broken: it is unreachable and is not the ruled rule. O2 is
+broken: every strategy the stop-out retires is dropped, so only survivors are credited; in the
+exploratory run no strategy survives to its window at all. O3 is broken: losers mature first, so every
+early boundary reads low (-6.5 bp/day against a truth of +0.37). O4 / F2 are broken by S2 and by the
+run: the outcome moves the window (+23 against +0.37). F3 has no number for any live strategy.
+
+**The RECOMMENDATION, R-CL1134-1 (PROVISIONAL): O5 with F1. Both legs and the maturation date are
+fixed at hand-off from records. The contribution is the intention-to-treat mean over that window.**
+
+1. **Triple-penance leg.** Read from the strategy's verdict-of-record pass row (the EARLIEST pass row,
+   the same rule as `forward_judge.creation_limits`): `performance.drawdown_limit.time_under_water_limit_bars`
+   (R-CL-16, `drawdown_limit.py:261`), in that row's bar interval. It is converted to paper periods by the
+   interval's bars per paper period, rounded up. It is never taken from the forward re-fit (O4).
+   - Absent: the leg reads UNRECORDED, with the reason "pass row carries no R-CL-16 time bound (written
+     before F09 / CL-49, 2026-10-12)".
+2. **Family MinTRL leg.** `holdout_discipline.mintrl_at_target` (S1's eq. 13, 95%) at the RATIFIED target
+   `RETRY_TARGET_SHARPE_ANNUAL` (1.0; R-CL774-1, addendum 1542).
+   - Moments: the MEDIAN holdout skewness and the median raw kurtosis over the family's judged rows on
+     record ON OR BEFORE the strategy's pass date, at the strategy's own interval.
+   - Those rows are read from `bg_passes.jsonl` and `bg_failures.jsonl`, `performance.holdout`. "Family"
+     is read as the design's word: a family's track-record need, not the strategy's own.
+   - The count is in bars of that interval and is converted to paper periods as in leg 1.
+   - No family row carrying the moments: UNRECORDED, with the reason.
+   - Why the ratified target and not another number: S1 makes SR* a chosen threshold. The estate has
+     exactly one ratified choice of it for a forward track-record length (the retry block). Carrying it
+     here is a SCOPE extension (R4 step 3), so it is PROVISIONAL and named.
+3. **Maturation date.** It is the strategy's first paper period plus max(leg 1, leg 2) paper periods,
+   counted on the strategy's own paper periods while it trades.
+   - A strategy that has LEFT the tester (absent from the live registry) keeps its window. Its date is
+     counted in weekdays from its first paper period, a stated approximation of paper periods it can no
+     longer produce.
+   - `MaturedOutcome` receives the two legs' own end dates. Its guard is then real: `matured_on` is their
+     max and can never precede it.
+4. **Contribution.** The sum of the strategy's paper daily returns inside the window, divided by the
+   window length in periods. Days after it left count 0, because the flattened position earned nothing.
+   This is the intention-to-treat estimand (S2: the window is fixed before the outcome is seen).
+5. **Recorded per strategy, every boundary,** in a new store `data/prospecting/maturation_legs.json`
+   (replaced whole, kill-safe):
+   - each leg with its value, units, source row and reason;
+   - the window, the projected maturity date, and the state: MATURED, IMMATURE (with its date) or
+     UNRECORDED (with which leg and why).
+   The router row's `maturity` block reports these counts instead of the 63/30 text. A strategy with no
+   paper record is counted apart as "never entered the tester": it has no live contribution, and a barren
+   hand-off is the deep-dive debit, not this router's.
+
+**Reader (CL-1137).** Rd1 is broken: the loop stays open. Rd2 needs a conversion weight, which would be a
+new number. **Recommendation: Rd3 as a shrunk VINDICATION MULTIPLIER on the patch's finds.**
+- Over every boundary row of `router_credits.jsonl`, take each patch's matured outcomes with their signs:
+  n matured, k with contribution > 0.
+- multiplier = (k + 1) / (n + 2) / 0.5. That is the Beta(1,1) posterior mean (the router's own
+  `_VIND_PRIOR`, a priori, P-R39's) over its prior mean.
+- It is exactly 1 with no matured outcome, so the index is unchanged today, byte for byte.
+- The attention index multiplies `finds` by it inside the shrunk-yield term and names it in its basis.
+- What it does that the check does not require: a falsified find LOWERS its patch's yield, and a vindicated
+  one RAISES it. The router row therefore now carries per-patch `n_matured` and `n_positive`.
+
+**Broken again before adoption (step 14's seven):**
+- **Reused holdout.** None: the router reads paper outcomes, never a creation holdout. The family moments
+  come from judged rows dated on or before the pass, so they are pre-hand-off.
+- **Hindsight labels.** The window and legs are fixed from pre-hand-off records. A family's later judged
+  rows never move an existing strategy's window: the "on or before the pass date" cut.
+- **Small N per cell.**
+  - The family moments rest on the family's judged rows; families with few rows swing the kurtosis. The
+    leg records its row count.
+  - The multiplier is Beta-shrunk: one outcome moves it to 1.33 or 0.67, never to 0 or 2.
+- **Uncounted trials.** None: no selection is made on the credits.
+- **Cost differences.** Paper returns are net of the registry's declared costs by construction.
+- **A settled ruling it re-opens.**
+  - Q13 is kept: the max(...) rule, and no credit while a leg is unrecorded.
+  - R-CL774-1's target is reused, not re-chosen.
+  - P-R13's crowding exponent is untouched.
+- **An existing module it duplicates.** No: the legs are read from `drawdown_limit`'s recorded output and
+  computed by `mintrl_at_target`, with no fourth copy (`return_router`'s own docstring rule).
+
+**What the record will say today.** All 47 live strategies are UNRECORDED on the triple-penance leg:
+their pass rows predate F09. The router credits nothing, says so per strategy, and the reader stays at 1.
+That is Q13's "no credit while a leg is unrecorded", applied. The first strategy passed after 2026-10-12
+carries both legs.
+
+**Not done here, and named.**
+- The forward judge's verdict row drops the re-fit's `tuw_limit_bars` (step 1). It is not used by this
+  design (O4), so it is left alone.
+- Shortening the window against staleness (S3) is a change to the ruled rule, and it is Hussain's.
