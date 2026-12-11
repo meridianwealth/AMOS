@@ -122244,3 +122244,24 @@ LEFTOVERS: none
 FILES. `adaptive_apex/testing/budget_estimator.py` (`UNMARKED_RESCALE`, `paper_book_es`), `scripts/t2_live_run.py` (`_budget_for`, `main`), `tests/test_cl1183_wiring.py` (new), `research/cl1183/live_paper_book_es.py`, `research/cl1183/live_paper_book_es_2026-12-11.json`, `research/cl1183/focused_wiring_raw.txt`, vault `05-build/open-items.md` (the CL-1183 cell), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: R-CL1183-1 stays self-resolved PROVISIONAL (addendum 1683), now including the wiring and the `UNMARKED_RESCALE` cut, with its break-test in the note's section 6 and above; sent to amos-assistant for Hussain's confirm or overturn. No ruling was given in this build.
+
+## Addendum 1689 — F121 / CL-1387 FIXED PROVISIONAL at 0487c85b: the suite holds no credential, so a failing test's traceback can no longer print one (session A5, worktree wt-A5, 2026-12-11)
+
+**The defect, with its file and quote.** Register row CL-1387: *"pytest's long traceback shows a `subprocess` call's `env=` argument, a full copy of the environment, so the Alpha Vantage API key's value reached two session transcripts"* (measured 2026-12-10, research/R-CL1204-credential-reads-four-steps.md section 6). `conftest.py` dropped only GIT_* at import, and `adaptive_apex/governance/git_env.py` `scrubbed` copies the rest whole: *"env = dict(os.environ if base is None else base)"*. pytest's own source prints each drawn frame's arguments (its traceback code's `repr_args`, `saferepr` of every argument), and by its own docstring the credential rule *"reads the TEXT a model wrote"*, never output.
+
+**The gap (R3).** Nothing kept credentials out of the test process or its reports. The suite inherited ALPHAVANTAGE_API_KEY, ALPHA_VANTAGE_API_KEY and CLAUDE_CODE_MESSAGING_TOKEN (names measured 2026-12-11), every child copied them, and no test reads a real credential (names-only scan of `tests/`).
+
+**The build (0487c85b).** At import, `conftest.py` drops every variable the credential rule reads as a credential (`credential_law.withhold`, over the rule's own `secret_var`), following the CL-358 GIT_* precedent beside it. A value that comes back another way (code under test re-reading the live tree's `.env`) is replaced by `<secret>` in each report's failure text and captured sections, `tryfirst` in `pytest_runtest_logreport`, through `alerts/content.py` `scrub` and `secret_values` (reused, not copied). **What it does that the check does not require:** it withholds every credential-named variable, not just the leaked key; it covers every child of every test, whatever site copies the environment; and it scrubs captured output as well as tracebacks. Removal is the primary mechanism and masking only the backstop: CWE-526 *"remove it entirely"*, and GitHub's own docs, *"automatic redaction is not guaranteed"*.
+
+**Evidence.** `tests/test_cl1387_suite_withholds_credentials.py` (fake values only; the child is given no real credential even on HEAD): on an archived copy of 1fbc6563, 5 collected, 4 failed, 1 passed (both plants RED, the twin GREEN); on the fix, 5 collected, 5 passed. Focused (`tools/suite_time.py focused`, 6 files): 147 collected, 147 passed. With `test_cl1204_credential_law`, `test_single_venue_discipline`, `test_alerts`, `test_cl894_noop_gate_data_layer` and `test_git_env_census`: 136 collected, 136 passed. Note `research/R-CL1387-suite-credentials.md`; simulation leg is the planted run (no figure moves; `SCRUB_MIN_LEN = 6` repeats `content.MIN_SECRET_LEN` and governs test reports only).
+
+**LEARN (drill step 23).** My first reproduction missed: the sentinel sorted late and fell outside pytest's truncated argument repr. A canary for a truncated print must sort first. That is recorded in the note as an uncounted trial.
+
+RULINGS: none given or asked in this build. It is PROVISIONAL only because F121 is ruling-held by CL-1204 (R-CL1204-1, -2, -3 of addendum 1664 stand unruled). The carrier question the dissenting sources raise (the session environment should not hold the key at all) stays with R-CL1204-1 and Hussain's rotation of the Alpha Vantage key, still his act.
+
+FILES. `conftest.py`, `adaptive_apex/governance/credential_law.py`, `tests/test_cl1387_suite_withholds_credentials.py` (new), `research/R-CL1387-suite-credentials.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — a credential under a name the rule does not read as one is neither withheld nor scrubbed
+* LIMIT — a transformed value (base64, URL-encoded) passes the scrub; removal is what covers it
+* LIMIT — output from processes outside pytest is not covered by this fix
