@@ -124411,3 +124411,64 @@ Tests:
 LEFTOVERS:
 - LIMIT — a future regime-consuming decision carries its own lateness check against its own forward paper P&L (CL-719 (A)); component 19 does not resurrect the dial for it
 - LIMIT — Q8 (is self-agreement with the smoother accuracy) stays with Hussain, untouched
+
+## Addendum 1753 — F62 / CL-1269 BUILT at cb440dce and CL-1447 FIXED at eccfb745: a creation revisit cuts at the reserved holdout boundary, located by its DATE, every stage of the visit reads that one boundary, and the screen calibration's thin-holdout flag is real (session A3, worktree wt-A3, 2026-12-11)
+
+**The hand.** CL-1269, RULED by Hussain, addendum 1743 (*"yes"*; recorded with one quote under addendum 1744): build O3', the fixed revisit boundary, with a DATE locator in place of the index confirmation, and keep ARCH-06 §46.9 unchanged. Basis: `research/R-CL1269-split-reliability-and-holdout-design.md` (four steps, READY; section 9 is this build) and A7's `research/R-CL96-1-revisit-boundary-four-steps.md`.
+
+**THE GAP (R3).** Every stage of a creation visit cut its own sequence at 75% of TODAY's bars (`holdout.boundary_for_dated`). A revisit of a grown series therefore screened, piloted, swept and merged on bars its first visit had reserved as holdout. The reservation (R-L02-1) recorded the boundary, and no stage read it.
+
+**BUILT (cb440dce).**
+- `adaptive_apex/research/holdout.py` `visit_boundary` / `VisitBoundary`:
+  - LOCATED at the first row dated the reservation's `boundary_date`, with `record_index`, `offset`, `rolling_index` and `holdout_share`;
+  - UNLOCATED (the rolling cut, with the reason) when that date is not a row of the series or is its first row;
+  - UNRESERVED (the rolling cut) when there is no reservation.
+  - Reads the reservation and never writes it.
+- `scripts/loop_background.py`:
+  - `run_cell_pipeline` reads (and at a first visit writes) the reservation BEFORE `dev_n`, and `dev_n` is the located index;
+  - `judge_survivor(reservation=)` cuts the regime-label windows, the §18 registration row (`_registration_record(reservation=)`), every sweep variant and the station (`station_doors.build(reservation=)`) at the same boundary;
+  - the judged row carries `holdout_boundary`.
+- `holdout_reservation.check(located=)` and `pilot_test.run_pilot(located=)`: a slice that ends at a date-located boundary reads LOCATED with its offset (VERIFIED at offset 0), never MISMATCH.
+- `judged_replay.MANIFEST` gains `reservation` (`reservation_identity`), and `scripts/replay_judged_row.py` rebuilds the recorded reservation for a re-judge, handing it only to code whose judge takes one.
+- **What the mechanism does that the checks do not require:**
+  - one boundary for every stage, the registration row's planned holdout and the station's merge span included;
+  - a replay reproduces the boundary a row was judged at;
+  - every vendor restatement before a boundary is visible on the row as an offset.
+- **Not changed, by the ruling:**
+  - §46.9's 25%;
+  - no cap on the holdout share (a cap would be a new number);
+  - no reservation rewritten;
+  - restated values stay with CL-1266.
+- **Other callers keep the rolling cut:** the one-shot loops, `premium_stage` and the re-judge scripts hold no reservation.
+
+**Measured (the note, section 1.1, derived from data):**
+- On 1,282 readable reservations, the date places the boundary on all 1,282. The index names its bar on 1,275.
+- The 7 moved series are vendor restatements: FX Sunday bars of 2026-12-08, and two respanned heads.
+- Intraday, the first bar of the day moves the boundary earlier by under a day's bars, so the holdout can only grow.
+
+**PROOF.**
+- `tests/test_cl1269_date_located_boundary.py`: 17 collected, 17 passed.
+  - On HEAD 809f862a (a `git archive` scratch tree), the first 15 all failed (`research/data/R-CL1269/head_run.txt`).
+  - The station twin shows the defect on the shipped path: with no reservation, the rolling cut ends after the reserved date.
+- Focused (`tools/suite_time.py focused --scanners --run`): 3,345 collected, 3,341 passed, 1 skipped, 3 failed.
+  - The 3 (`test_f21_ninth_fold` x2, `test_release_gates`) were git "Permission denied" in pytest temporary repositories.
+  - Run alone, they pass: 3 collected, 3 passed. Read as ENV.
+- Live lane: 43 collected, 41 passed. The 2 reds were red before this change too (`test_band_bound_is_declared`, `test_cost_coverage`).
+- Three existing pins needed code changes, none to a test:
+  - `test_cl99` pins `registered_day=registered_day)` last, and `test_fill_convention` pins `fills=fill_plan)` last, so `reservation=` sits before each;
+  - `test_cl827` requires MANIFEST plus EXEMPT to equal the judge's signature, so `reservation` was added to MANIFEST.
+- No Monte Carlo in this act: the ruled rule was simulated in the note (sections 6 and 8) and in R-CL96-1 (sections 5 to 11). No other figure, threshold or policy moves.
+
+**CL-1447 (K02, eng, ruling `no`), found while building, logged through the door (fc5dd813, vault 933c8f16) and FIXED at eccfb745.**
+- The gap: `run_cell_pipeline` handed the screen calibration `holdout_is_thin=getattr(boundary_for_dated(dated), "thin", False)`. `DatedBoundary` had no `thin` attribute, so the flag read False on every cell. `screen_core.dev_frame` carried the same `getattr`.
+- The fix is at the owner: `DatedBoundary.thin` (true where `thin_note` is set, under `THIN_HOLDOUT_ROWS` holdout rows) and `VisitBoundary.thin` (over the visit's located holdout). The loop hands `holdout_is_thin=_visit.thin`, and `dev_frame` now reads correctly through the same property.
+- What it moves: a report note only (`screen_core.run_screen`, *"holdout is THIN and was reported, never resized"*). No verdict reads the flag.
+- Proof: 4 new tests in the same file, RED on HEAD cb440dce (`research/data/R-CL1269/head_run_cl1447.txt`), 21 of 21 green after. Thin-flag tests (`test_boundary_owner`, `test_holdout_partition`, this file): 59 passed. Focused: 3,213 collected, 3,212 passed, 1 skipped. Live lane: 43 collected, 41 passed, the same 2 reds as at cb440dce.
+
+**Claim route.** Claimed at function level. `run_cell_pipeline` waited on A12/F335 (released after 043a5ff3; A12's two keyword arguments did not touch these lines). `judged_replay.py` and `scripts/replay_judged_row.py` were added to the claim when the CL-827 pin named them. FAULT_CLASS and CLUSTERS were released mid-build for amos-assistant's CL-1448.
+
+LEFTOVERS: none
+
+RULINGS: CL-1269 — built as RULED by Hussain in addendum 1743 (recorded under 1744); nothing self-resolved, no provisional. CL-1447: none (eng, ruling `no`). CL-184, CL-185, CL-96: none given in this act.
+
+FILES. Build cb440dce: `adaptive_apex/research/holdout.py`, `adaptive_apex/research/holdout_reservation.py`, `adaptive_apex/research/pilot_test.py`, `adaptive_apex/research/station_doors.py`, `adaptive_apex/research/judged_replay.py`, `scripts/loop_background.py`, `scripts/replay_judged_row.py`, `tests/test_cl1269_date_located_boundary.py` (new), `research/R-CL1269-split-reliability-and-holdout-design.md` (section 9), `research/data/R-CL1269/head_run.txt` (new). Door lines fc5dd813. Fix eccfb745: `adaptive_apex/research/holdout.py`, `scripts/loop_background.py`, `tests/test_cl1269_date_located_boundary.py`, `research/data/R-CL1269/head_run_cl1447.txt` (new). This act: `MILESTONE_LEDGER.md` (this addendum).
