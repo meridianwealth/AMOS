@@ -167,3 +167,14 @@ refused-mean ABSENT retirement is confirmed decay. They disagree only with the t
 HEAD lines, which were the gap. The one reading this build chooses (condition, not lesson id, as
 g5's unit) agrees with the A source and with CL-1240's measurement, and is right with or without
 CL-1240's fix.
+
+## 11. Break test (step 14), registered (session A9, 2026-12-11)
+
+### Break test F17-CREATION-FEEDBACK-CIRCUIT#1
+- attack the check's own claim :: `tests/test_learning_wires_fabric.py` `test_decayed_member_pools_nothing_and_a_resolved_lesson_clears_it` passed on HEAD 976394e1 by setting a lesson row's own `resolved: True`, which no writer does; the plants in `tests/test_cl1138_cl1146_cl1211_decay_learning.py` use writer-shaped rows (a RESOLUTION event row, a `lesson_resolutions.jsonl` row) and fail on HEAD (`research/cl1138_head_run.txt`)
+- include files I did not write :: `tests/test_f50_forward_judge.py`, `tests/test_held_book.py`, `tests/test_learning_wires_fabric.py`, A13's `tests/test_cl1412_vindication_inputs.py` and `tests/test_cl1412_handoff_class.py`: 77 collected, 77 passed on the synced tree with the build (aee879f1)
+- vary the world size :: the live stores, 1,519 lessons, 634 resolutions and 47 live registry rows, against the plants' 1 to 4 rows: `research/cl1138_live_measure.txt`, `research/cl1138/break_test_out.txt`
+- try the obvious fix and show it is wrong :: the obvious fix for CL-1211, counting the T-R14 route as decay, flags 4 live instruments (DPLM.LSE 36, 009150.KO 32, CHRW.US 29, ATEYY.US 24 lessons) on unconfirmed decay and zeroes their odds, undoing CL-162: `py -3.14 research/cl1138/break_test.py <live tree>`, output `research/cl1138/break_test_out.txt`; the twin `test_cl1211_twin_an_open_decay_lesson_still_flags_and_t_r14_never_does` pins it
+- run it where I did not write the tests :: `py -3.14 tools/suite_time.py focused --paths <the six paths> --scanners --run`: 3,378 collected, 3,364 passed; cl395 names files this build did not touch; the other 8 failures and 4 errors were git object-database write refusals and pass in isolation, 157 collected, 157 passed; live lane 47 collected, 44 passed, 3 red before the change
+- reproduce on the unchanged code first :: `research/cl1138_head_run.txt`: on HEAD 976394e1, 10 failed and 1 passed, each plant for the defect's own reason
+- walk it on the AST, not on a string :: `research/cl1138/break_test.py` walks `scripts/loop_background.py` and `adaptive_apex/prospecting/boundary_learning.py` with `ast`: `fade_rate_for` at loop_background.py:3300 passes `registry` and `resolutions`; `decayed_instruments` at boundary_learning.py:372 passes three positional arguments (`research/cl1138/break_test_out.txt`)

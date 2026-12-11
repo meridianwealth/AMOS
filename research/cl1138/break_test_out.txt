@@ -1,0 +1,5 @@
+AST scripts/loop_background.py:3300 fade_rate_for keywords=['registry', 'resolutions'] positional=2 OK
+AST adaptive_apex/prospecting/boundary_learning.py:372 decayed_instruments keywords=[] positional=3 OK
+T-R14 lessons: 121
+as built: {}
+obvious fix (T-R14 counted as decay): {'DPLM.LSE': 36, '009150.KO': 32, 'CHRW.US': 29, 'ATEYY.US': 24}
