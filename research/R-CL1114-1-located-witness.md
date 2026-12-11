@@ -374,3 +374,28 @@ the finding).**
 D) applies by `witness_step` on 73 to 112 of 200 per forward cell where the K test admits; HEAD
 applies 0 there (it serves the adjusted series as it is, correctly). W1b (raw, a dividend on D)
 applied 0 to 153 of 200, by cell; every apply there is correct.
+
+## 11. Step 1 — O2″, the refinement section 10 forces, broken alone on our stores (dated return, 2026-12-11)
+
+Section 10 found two misidentifications. **O2″** = O2 with (a) DISAGREES added to the records it may
+re-read (HEAD serves those raw too), and (b) the series guard keyed on the STEP itself: no
+`witness_step` apply on a series where any record with |e| >= `WITNESS_MIN_LOG` reads ADJUSTED by
+`witness_step` (a large event neither the series nor the witness moved on). Still no new constant.
+
+**Measured** (derived from data, 2026-12-11, the live cache read-only;
+`research/cl1114/measure_o2b.py` -> `measure_o2b.out.json`; `split_adjust` as at ca64c03e and
+`witness_step` imported from the committed gate 3844c205):
+
+- 45 records HEAD serves raw under the widened set: UNDISCRIMINATED 38, NOT_THE_RATIO 2,
+  DISAGREES 5. `witness_step` reads RAW on 37 (the same 37 as section 5), ADJUSTED on 2 (CSU.TO 1h and
+  15m, a 0.0667 "ratio" whose step is 0.0007: the vendor's record of a distribution that moved
+  neither series), and undecided on 6 (1093.HK 15m and SAUHY.US 1h and 15m among them).
+  **(a) adds no apply on the stores**, and changes no served series.
+- The guard fires on 7 series: CSU.TO 1h and 15m, GSK.US 1h and 15m (non-price records), and
+  SMERY.US 1h, VWDRY.US 1h and 15m. **Break:** the last three are RAW series whose split HEAD applies;
+  their step reads ~0 because a post-split print sits on the session before (the stale and
+  after-hours prints `misplaced_prints` exists for). On those series the guard would refuse a future
+  small record (served raw, HEAD's behaviour), the safe direction. **It blocks 0 of the 37.**
+- What O2″ still cannot cover: a split-adjusted series with ONE record and a cash dividend of about
+  |e| on D (section 10, W3). No reading of the data separates it; it is the cost carried to the
+  ruling.
