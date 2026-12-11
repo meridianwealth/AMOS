@@ -6,63 +6,72 @@
    "key": "03ff3c956868fcc3",
    "url": "https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "PDF returned as compressed binary; no verbatim text",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
+   "why": "PDF binary unreadable; alternate URL 404",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
   },
   {
    "key": "142669b9572fb40d",
    "url": "https://exp-platform.com/Documents/2009-ExPpitfalls.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "PDF returned as compressed binary; no verbatim text",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
-  },
-  {
-   "key": "14ef196d09eda6a3",
-   "url": "https://arxiv.org/abs/1512.04922",
-   "verdict": "UNFETCHABLE",
-   "why": "Abstract reads 'large scale' commercial platform; body quotes unreadable in binary PDF",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
+   "why": "PDF returned as compressed binary, no readable text",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
   },
   {
    "key": "3271c83978f4aea7",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6135538",
    "verdict": "UNFETCHABLE",
-   "why": "PMC returned a browser verification wall, no article text",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
+   "why": "PMC reCAPTCHA wall; Europe PMC 403",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
+  },
+  {
+   "key": "38510e6ef75d141c",
+   "url": "https://arxiv.org/abs/1512.04922",
+   "verdict": "UNFETCHABLE",
+   "why": "Abstract seen only via summary; PDF body unreadable binary",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
   },
   {
    "key": "6a0e9bc0a2654f33",
    "url": "https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "Expired certificate error on the only host; no text read",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
+   "why": "Expired certificate error; alternate host redirects back",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
   },
   {
    "key": "91fbea55d99fff08",
    "url": "https://research.google.com/pubs/archive/aad9f93b86b7addfea4c419b9100c6cdd26cacea.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "Redirect followed; PDF still compressed binary, unreadable",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
+   "why": "PDF returned as compressed binary after redirect",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
   },
   {
    "key": "c1c6cfc35ee452d5",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/",
    "verdict": "UNFETCHABLE",
-   "why": "PMC returned a browser verification wall, no article text",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
+   "why": "PMC returned a browser-check wall; Europe PMC 403",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
   },
   {
    "key": "e9c553d7deff51c2",
    "url": "https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "PDF returned as compressed binary; no verbatim text",
-   "run": "8df30ebe-699e-4400-8631-0a87bc6d7a1c"
+   "why": "PDF returned as compressed binary, no readable text",
+   "run": "bd8a9428-61cd-4843-9f07-eb23276b8973"
   }
  ],
  "runs": [
   {
    "session_id": "8df30ebe-699e-4400-8631-0a87bc6d7a1c",
    "cost_usd": 0.17633700000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "bd8a9428-61cd-4843-9f07-eb23276b8973",
+   "cost_usd": 0.1831492,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
