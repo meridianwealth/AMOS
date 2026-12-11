@@ -123518,3 +123518,16 @@ LEFTOVERS:
 - The live tree's `.git/index.lock` (stale since 14:27) blocked safe_commit's shared-index re-sync; A12 reported it to amos-assistant. `ENV - reported`
 
 FILES. `adaptive_apex/prospecting/timeframe_label_history.py` (new), `adaptive_apex/prospecting/timeframe_labels.py`, `adaptive_apex/prospecting/condition_stamps.py`, `adaptive_apex/prospecting/emission.py`, `.gitignore`, `tests/test_cl1410_timeframe_label_hysteresis.py` (new), `research/R-CL1410-label-hysteresis.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1730 — CL-1247's A1 build (66a92c57) to be reverted on Hussain's word; the calendar-aware redo comes back to him (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-11. The question: "Undo the CL-1247 fix now so closes pass again, while A10 redoes it using trading days (a), or leave it in until the redo lands (b)?" He answered "yes", and asked to confirm, "yes to a".*
+
+RULINGS: CL-1247 — RULED by Hussain, 2026-12-11: *"yes to a"* (revert A10's A1 build 66a92c57 now; CL-1247 re-opens; A10 redoes it calendar-aware by the four steps and brings it back); assigned to A10.
+
+**Why.** A1's exclusion replay (adaptive_apex/health/checkers/alive.py, ruled "adopt" in addendum 1687) holds out every spacing above the limit in force when it closed. A business-day store's weekend and holiday spacings recur but are never consecutive, so they are dropped forever. The deadline then shrinks to about 1.5 days and every weekend reads AMBER. tests/test_cl780_panel_alarm_adopted.py fails on the tip and turns every peer's close red (A5's F24 close -310). The CL-1247 gate never simulated a calendar store (drill step 13). Two ruled owners now contradict each other: R4 (a), recorded as the finding. The revert restores the panel tests. CL-1247's own plant test_cl1247_alive_exclusion then reads red until the redo, and that is stated, not hidden. The redo measures spacing in trading days (series_clock or session_calendar), with calendar-store scenarios added to CL-1247's gate. It goes PROVISIONAL with four steps and comes back to him.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the calendar-aware redo of CL-1247 `CL-1247` (RULING)
