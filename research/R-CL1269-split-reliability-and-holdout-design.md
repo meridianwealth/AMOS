@@ -16,6 +16,8 @@ nine seeds), which is cited here and not re-run.
 
 **Four-step: step 3 of 4**
 
+**Four-step: step 4 of 4**
+
 ## Route (R4, the claim with its FILE and QUOTE)
 
 The claim under test is the record's own: `adaptive_apex/research/holdout_reservation.py` docstring,
@@ -491,3 +493,111 @@ As section 4: each is counted from the world before any cell is scored.
 
 The gate is `scripts/mc_cl1269_holdout_design.py`, committed alone after this section. The records go to
 `artifacts/mc_cl1269_holdout_design_2026-12-11/`.
+
+## 6. Step 4 — results against the pre-registrations (948febe3, and df747bb4 for CQ1 and P3; gate 567fcd52)
+
+Run 2026-12-11 on the live cache, read-only. World: 469 daily and 230 4h series, 938 and 460 cells per
+scenario a seed. Feasibility (o4e) read FEASIBLE before any cell was scored, on every seed. Records:
+`artifacts/mc_cl1269_holdout_design_2026-12-11/gate_seeds.json`,
+`artifacts/mc_cl1269_holdout_design_2026-12-11/plant_P1.json`,
+`artifacts/mc_cl1269_holdout_design_2026-12-11/plant_P2.json` and
+`artifacts/mc_cl1269_holdout_design_2026-12-11/plant_P3.json`. Disclosed in 567fcd52's message: the gate's
+functions were smoke-run on a synthetic 3-series world and the live world was loaded without scoring. No
+result on our series was seen before the gate was committed.
+
+**Verdict: GREEN on seeds 1269, 20261211 and fresh 739961.** C0 held at both bar sizes on every seed (D1
+FP 0.024 to 0.041). CQ1 held: the date locator misplaced nothing on 469 of 469 daily series under INSERT
+and REMOVE, and the index locator misplaced on 469 of 469.
+
+**Plants, seed 1269 (each must turn the gate RED):**
+- **P1** (look-ahead positions): RED, D1 FP 1.00 at both bar sizes.
+- **P2** (split mining): RED, D1 FP 0.145 daily and 0.148 4h. That is Hansen & Timmermann's mechanism
+  reproduced; they report 15% at a nominal 5%.
+- **P3** (index locator): RED, CQ1 fails.
+
+**Rates, FP / POW / STALE / NEW, per seed (1269 ; 20261211 ; 739961):**
+
+| Daily | FP | POW | STALE (dead edge passed) | NEW (new edge found) |
+|---|---|---|---|---|
+| D1 (§46.9) | .037 ; .041 ; .038 | .763 ; .781 ; .756 | .036 ; .045 ; .038 | .430 ; .441 ; .428 |
+| D1m | .043 ; .037 ; .042 | .773 ; .787 ; .763 | .046 ; .045 ; .039 | .434 ; .442 ; .432 |
+| D2 (shifted year) | .042 ; .030 ; .044 | .762 ; .754 ; .748 | .035 ; .033 ; .037 | .408 ; .404 ; .419 |
+| D3 (5 blocks) | .036 ; .043 ; .043 | .675 ; .686 ; .686 | **.353 ; .338 ; .329** | .168 ; .158 ; .166 |
+| D4 (purged CV) | **.078 ; .077 ; .096** | .908 ; .920 ; .910 | **.655 ; .637 ; .649** | .340 ; .337 ; .353 |
+| D5 (walk-forward) | .034 ; .044 ; .039 | .778 ; .780 ; .763 | .037 ; .039 ; .038 | .515 ; .525 ; .499 |
+
+| 4h | FP | POW | STALE | NEW |
+|---|---|---|---|---|
+| D1 (§46.9) | .024 ; .030 ; .033 | .278 ; .270 ; .311 | .026 ; .030 ; .026 | .172 ; .161 ; .154 |
+| D1m | .035 ; .030 ; .048 | .326 ; .378 ; .367 | .041 ; .046 ; .059 | .150 ; .148 ; .135 |
+| D2 (shifted year) | .046 ; .052 ; .039 | .235 ; .250 ; .257 | .039 ; .035 ; .037 | .144 ; .157 ; .146 |
+| D3 (5 blocks) | .035 ; .035 ; .046 | .235 ; .246 ; .263 | **.111 ; .113 ; .117** | .072 ; .074 ; .076 |
+| D4 (purged CV) | **.094 ; .070 ; .096** | .517 ; .587 ; .596 | **.278 ; .270 ; .287** | .189 ; .178 ; .161 |
+| D5 (walk-forward) | .026 ; .037 ; .035 | .285 ; .287 ; .320 | .024 ; .033 ; .035 | .167 ; .176 ; .163 |
+
+**The pre-registered decision: no design beats D1 at either bar size, so §46.9's most-recent 25% stands.**
+- **D4 (purged CV)** fails FP (0.070 to 0.096, against D1 + 0.02) and STALE on every seed. It nearly
+  doubles power, but it passes a strategy whose edge DIED 40% of the span ago in 64% of daily cells and
+  28% of 4h cells, against D1's 4%. That is Cerqueira 2020's optimism under non-stationarity (A),
+  measured on our series. Every bar it reads is a read holdout bar. Fits are 5 per cell against D1's 1.
+- **D1m** fails POW on one seed: 4h power +4.8, +10.9 and +5.6 points; seed 1269's +4.8 is under the
+  +5.0 bar. Daily it gains under 1 point. FP and STALE stay inside their bounds. **Under the
+  pre-registered rule it is not adopted**, and no criterion is changed after seeing it (R3).
+- **D2 (the shifted-year holdout, Hussain's example)** never beats D1:
+  - power equal or lower (daily −0.1 to −2.8 points; 4h −2.0 to −5.4);
+  - new edges found less often;
+  - 6 to 22% look-ahead (1.3).
+- **D3 (multiple blocks)** loses power and passes dead edges 9 to 10 times as often as D1 (daily STALE
+  0.33 to 0.35).
+- **D5 (walk-forward over D1's bars)** matches D1 on FP, POW and STALE, and finds NEW edges more often
+  (daily 0.50 to 0.53 against 0.43 to 0.44). It is reported, not deciding, and it re-fits five times.
+
+**What it shows.**
+- On our series a single most-recent block is the design that does NOT pass dead edges. Every design that
+  trains on bars after its holdout (D3, D4), or holds out older bars, pays in STALE.
+- The binding weakness is POWER on sub-daily series (4h: 27 to 31%), as step 1's MinTRL reading
+  predicted. No placement fixes it.
+- Lengthening the most-recent block (D1m) buys 5 to 11 points on 4h at no measurable cost, but not
+  reliably past the pre-registered 5 on every seed. That trade is Hussain's to weigh; it is not adopted
+  here.
+- Q1: a DATE locator holds a reserved boundary under insertion and removal on every series, where an
+  index locator misplaces on every one (CQ1, and P3).
+
+**Agreement:**
+- **The three legs agree on Q1.** The code (R-L02-1's reservation carries `boundary_date`), the vendors (a
+  commit is a timestamp; Kraken, B) and the measurement (1.1 on 1,282 reservations; CQ1 on 469 series)
+  all say a boundary is named by its date. The index drifted on 7 daily series under vendor restatements.
+- **The three legs agree on placement in Q2.** §46.9 as built, Cerqueira 2020 (A: the end block is best
+  under non-stationarity, CV optimistic) and the simulation (D4 and D3 pass dead edges; D2 gains nothing)
+  favour a single contiguous most-recent block.
+- **They DISAGREE on size.**
+  - Hansen & Timmermann (A) and step 1's MinTRL reading say a longer evaluation buys power, and 4h holdouts
+    are about half of MinTRL.
+  - Bailey et al. (A) say the end block spends the most representative bars.
+  - The simulation finds D1m's 4h gain real on two seeds and short of the pre-registered bar on the third.
+  - **That disagreement is the open question for Hussain, not this note's to settle.**
+
+**Simulation leg:** scripts/mc_cl1269_holdout_design.py (gate 567fcd52, pre-registrations 948febe3 and df747bb4)
+
+### 6.1 The two answers
+
+- **Q1 — is the current split reliable?** Yes, as a DATE.
+  - It is reliable on 1,275 of 1,282 reservations by index, and on all 1,282 by date. The 7 index
+    failures are vendor restatements (FX Sunday bars on 2026-12-08; two respanned heads).
+  - The values are NOT frozen: 48 holdouts had a past year restated after reservation, almost all
+    back-adjustments, and the newest bars settle for up to about a day (CL-1200; a t-effect of
+    hundredths).
+  - **Recommendation: build the ruled O3' with a DATE locator (Q1-c'): development is every bar dated
+    before the reserved `boundary_date`. Write the located index and its distance from the record on the
+    verdict. Leave restated values to CL-1266.** It needs no new number, and no reservation is re-written.
+- **Q2 — is §46.9's single most-recent 25% the best design?** On our series, yes, for its placement.
+  - The same-period-last-year holdout (D2, and its literal 13-week window D2s) has no source and no
+    measured gain. It adds 6 to 22% look-ahead, and the 13-week window is 0.09 of MinTRL.
+  - Multiple blocks and purged CV pass dead edges 9 to 18 times as often.
+  - **Recommendation: keep §46.9 unchanged, a single contiguous most-recent block of at least 25%
+    (R-CL1065-d folds in: keep the cut).**
+  - Stated for him, not adopted: on 4h and finer series the 25% block is about half of MinTRL. A
+    most-recent block sized to MinTRL, capped at 50%, gained 5 to 11 power points on 4h on two of three
+    seeds, and fell 0.2 points short of the pre-registered bar on the third. Lengthening within §46.9's
+    "at least 25%" is the open lever. It would take its own pre-registration with more seeds before any
+    build.

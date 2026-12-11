@@ -1,0 +1,20 @@
+{
+ "records": [
+  {
+   "seed": 1269,
+   "plant": "P3",
+   "run_on": "2026-12-11",
+   "R24": "research/R-CL1269-split-reliability-and-holdout-design.md sections 4 and 5",
+   "gate": null,
+   "CQ1": {
+    "series": 469,
+    "date_ok": 0,
+    "index_misplaces": 469,
+    "pass": false
+   },
+   "verdict": "RED"
+  }
+ ],
+ "decision": null,
+ "verdict": "RED"
+}

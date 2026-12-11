@@ -1,0 +1,180 @@
+{
+ "records": [
+  {
+   "seed": 1269,
+   "plant": "P1",
+   "run_on": "2026-12-11",
+   "R24": "research/R-CL1269-split-reliability-and-holdout-design.md sections 4 and 5",
+   "gate": {
+    "seed": 1269,
+    "plant": "P1",
+    "feasibility": {
+     "read_before_scoring": true,
+     "deciding": {
+      "null_cells_1d": 938,
+      "edge_cells_1d": 938,
+      "null_cells_4h": 460,
+      "edge_cells_4h": 460
+     },
+     "minimum": {
+      "null_cells_1d": 1,
+      "edge_cells_1d": 1,
+      "null_cells_4h": 1,
+      "edge_cells_4h": 1
+     },
+     "infeasible": [],
+     "verdict": "FEASIBLE",
+     "inputs": {
+      "null_cells_1d": {
+       "count_from": "decision_times",
+       "count": 938,
+       "minimum": 1
+      },
+      "edge_cells_1d": {
+       "count_from": "decision_times",
+       "count": 938,
+       "minimum": 1
+      },
+      "null_cells_4h": {
+       "count_from": "decision_times",
+       "count": 460,
+       "minimum": 1
+      },
+      "edge_cells_4h": {
+       "count_from": "decision_times",
+       "count": 460,
+       "minimum": 1
+      }
+     }
+    },
+    "by_bar_size": {
+     "1d": {
+      "series": 469,
+      "cells_per_scenario": {
+       "D1": 938,
+       "D1m": 938,
+       "D2": 938,
+       "D3": 938,
+       "D4": 938,
+       "D5": 938
+      },
+      "rates": {
+       "D1": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D1m": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D2": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D3": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D4": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D5": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       }
+      },
+      "fits_per_cell": {
+       "D1": 1,
+       "D1m": 1,
+       "D2": 1,
+       "D3": 1,
+       "D4": 5,
+       "D5": 5
+      },
+      "C0": false
+     },
+     "4h": {
+      "series": 230,
+      "cells_per_scenario": {
+       "D1": 460,
+       "D1m": 460,
+       "D2": 460,
+       "D3": 460,
+       "D4": 460,
+       "D5": 460
+      },
+      "rates": {
+       "D1": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D1m": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D2": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D3": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D4": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       },
+       "D5": {
+        "FP": 1.0,
+        "POW": 1.0,
+        "STALE": 1.0,
+        "NEW": 1.0
+       }
+      },
+      "fits_per_cell": {
+       "D1": 1,
+       "D1m": 1,
+       "D2": 1,
+       "D3": 1,
+       "D4": 5,
+       "D5": 5
+      },
+      "C0": false
+     }
+    }
+   },
+   "CQ1": {
+    "series": 469,
+    "date_ok": 469,
+    "index_misplaces": 469,
+    "pass": true
+   },
+   "verdict": "RED"
+  }
+ ],
+ "decision": null,
+ "verdict": "RED"
+}
