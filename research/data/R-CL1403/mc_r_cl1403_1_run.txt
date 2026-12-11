@@ -1,0 +1,13 @@
+== seed 1403 (fixed), 5000 worlds per beta
+  beta +0.0  share V_D < V_A 0.9960  mean(V_A - V_B) +0.00034 [+0.00025, +0.00043]  share B beats A 0.0392
+  beta -0.3  share V_D < V_A 0.9962  mean(V_A - V_B) -0.00314 [-0.00339, -0.00288]  share B beats A 0.3396
+  P0 HOLD (V_D < V_A in >= 95% of unbiased worlds)
+  P1 HOLD (mean(V_A - V_B) > 0, interval above 0, unbiased)
+  P2 reported: forex biased -0.3, mean(V_A - V_B) -0.00314 [-0.00339, -0.00288], B beats A in 0.3396 of worlds
+== seed 20261211 (fresh), 5000 worlds per beta
+  beta +0.0  share V_D < V_A 0.9948  mean(V_A - V_B) +0.00045 [+0.00035, +0.00054]  share B beats A 0.0362
+  beta -0.3  share V_D < V_A 0.9958  mean(V_A - V_B) -0.00332 [-0.00358, -0.00306]  share B beats A 0.3470
+  P0 HOLD (V_D < V_A in >= 95% of unbiased worlds)
+  P1 HOLD (mean(V_A - V_B) > 0, interval above 0, unbiased)
+  P2 reported: forex biased -0.3, mean(V_A - V_B) -0.00332 [-0.00358, -0.00306], B beats A in 0.3470 of worlds
+VERDICT GREEN: P0 and P1 hold on both seeds; CONFIRM R-CL1403-1 (option A)

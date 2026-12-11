@@ -4,7 +4,7 @@ Session A3, worktree wt-A3, 2026-12-11. The build is bb3a9cf9 (ledger addendum 1
 build note is `research/R-CL1403-table-cut-by-index.md`. This note carries the four steps of the
 one reading the build rests on.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 **The question.** Hussain's Q20 answer (`research/R-FABRIC-CONTRACT-2026-12-10.md` 4.1, "yes")
 made "~10 FX pairs and ~10 commodities" a FLOOR on what the fabric WATCHES, "not on what it
@@ -144,3 +144,36 @@ on steps 1 to 3 alone, said.
 
 **The draws.** Seed 1403, fixed; fresh seed 20261211, declared. One run per seed, no re-runs, no
 amendments. The output is kept verbatim in `research/data/R-CL1403/mc_r_cl1403_1_run.txt`.
+
+## 5. Results of the pre-registered gate (pre-registration 035269d9, gate d7f76af8)
+
+One run per seed, output verbatim in `research/data/R-CL1403/mc_r_cl1403_1_run.txt`. **VERDICT
+GREEN** on both seeds.
+
+| Seed | beta | share V_D < V_A | mean(V_A - V_B) [95% interval] | share B beats A |
+|---|---|---|---|---|
+| 1403 (fixed) | 0.0 | 0.9960 | +0.00034 [+0.00025, +0.00043] | 0.0392 |
+| 1403 (fixed) | -0.3 | 0.9962 | -0.00314 [-0.00339, -0.00288] | 0.3396 |
+| 20261211 (fresh) | 0.0 | 0.9948 | +0.00045 [+0.00035, +0.00054] | 0.0362 |
+| 20261211 (fresh) | -0.3 | 0.9958 | -0.00332 [-0.00358, -0.00306] | 0.3470 |
+
+- **P0 holds:** the shipped vol cut loses to the index cut in about 99.5% of worlds.
+- **P1 holds:** with an unbiased index, the floor costs value. The cost is SMALL, though: about
+  0.0004 of mean true value per row, on a U(0, 1) scale.
+- **P2, reported:** with forex read 0.3 low, the floor GAINS about 0.003, and B beats A in about
+  34% of worlds. That is the price of leaving the bias to the index. It is real and is ten times P1's
+  margin.
+
+**What this changes.** Nothing in the decision: GREEN, so confirm A. But the recommendation is held
+to its premise. A is right because forex's under-rating is cured at the index (F324 / CL-1404,
+landed 2026-12-11). Had that cure not landed, P2 says a floor would be the better interim. The
+reading to watch: whether forex's index rises on the ticks after F324. If it does not, the bias has
+another source, and B's case reopens.
+
+**Simulation leg:** scripts/mc_r_cl1403_1_floor.py
+
+**Agreement:** the stores (step 1: a floor admits rows at index 0.059-0.219 over rows at 0.30-0.36),
+the research (S1: rank every arm by its own index; S2: a floor is a requirement someone sets) and the
+simulation (P1: an unbiased index beats a floor) agree on A. They DISAGREE where the index is biased.
+There the simulation (P2) favours the floor, and S1 assumes the index is right. That disagreement is
+why the recommendation rests on F324's cure and names the reading that would reopen it.
