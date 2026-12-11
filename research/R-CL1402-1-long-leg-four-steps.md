@@ -261,3 +261,7 @@ Sections 13 and 14 landed in ONE commit, 8b668859, whose message names only step
 | A | Israel & Moskowitz 2013, JFE 108:275-301 (AQR authors) | https://econpapers.repec.org/RePEc:eee:jfinec:v:108:y:2013:i:2:p:275-301 | ABSTRACT | "long positions comprise almost all of size, 60% of value and half of momentum profits" | cross-sectional stock portfolios |
 
 What they settle and do not: section 2.1, unchanged.
+
+## 17. Step 3 — the recommendation, in a commit of its own (2026-12-11; same text as section 14)
+
+**Recommendation: O3p, PROVISIONAL R-CL1402-1.** (1) Per present screen with both legs: long leg = `on` over FLAT; share 0 if `on <= 0`, 1 if `off >= 0`, else `on/(on - off)`. (2) Per patch: `leg_share(mean on, mean off)` over its present screens carrying both legs, POOLED; coverage `measured/present` in the basis; None when none is measured (the prior stays and its basis states "C-O8 UNENFORCED"). (3) The index scores EXACTLY 0.0, bonus included, on a measured share of 0. (4) The calibrated screen line carries both legs again. Disclosure owed with it: a short-only effect whose long leg is within sampling noise of zero is credited ~1-2.5% of a full score, not exactly zero. Break test: section 3.1, re-read in section 7; nothing in it moved since.
