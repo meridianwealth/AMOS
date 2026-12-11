@@ -1424,6 +1424,18 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
         raise IntradayUnavailable(
             f"{symbol}: EODHD served no {native} bars since "
             f"{_EODHD_INTRADAY_START}")
+    # F319 / CL-1393: the vendor serves some bars twice at one stamp (483 in
+    # 66 live files, 13 with differing values). On the NATIVE rows, before the
+    # clock cut (a 5m repeat at a slot's end would close the slot twice), and
+    # before the declaration below, so the file, its trusted count and every
+    # reader agree: an identical repeat is kept once, a conflicting one keeps
+    # neither row, and both are recorded on the sidecar.
+    from adaptive_apex.series import repeated_stamps as _rs
+    _repeats = _rs.collapse(series)
+    series = list(_repeats.bars)
+    if not series:
+        raise IntradayUnavailable(
+            f"{symbol}: every {native} bar EODHD served conflicted with a repeat of its own stamp")
     if interval in _EODHD_RESAMPLE:
         from adaptive_apex.series import clock_bars as _CB
         series = _CB.cut_for(symbol, series, span_minutes=15, step_minutes=5)
@@ -1438,7 +1450,8 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
         "note": "disposable cache of an API fetch (addendum 132); "
                 "ALL-IN-ONE plan purchased 2026-09-17; closes only, "
                 "UTC stamps; non-US history from the vendor's "
-                "October 2020 start"}
+                "October 2020 start",
+        **_repeats.sidecar_fields()}
     # CL-83's Where cell names only the Binance branch. This one has the
     # same defect - 4 files measured 2026-10-05, small because the vendor's
     # own publication lag usually hides it, which is luck not a mechanism.
