@@ -75,7 +75,55 @@ from adaptive_apex.prospecting.universe_graph import (
     InstrumentNode,
     UniverseSnapshot,
 )
+from adaptive_apex.series.fingerprint import fingerprint_rows, fingerprint_text
 
+
+#: F323 / CL-1417: this process's code identity, read once (the code a
+#: process runs cannot change under it — `live_root.release_id_here`'s rule).
+_CODE_REF: dict = {}
+
+
+def code_ref_here() -> dict:
+    """Contract Q1 field 5, WHICH CODE WROTE THE ROW: `live_root.code_identity`
+    of the root that holds this very module — a release's id and commit from
+    its stamp, or a tree's HEAD. In a tree, edits not yet committed are not
+    named here; `why` says so, and `run_identity` is where they are named."""
+    if "v" not in _CODE_REF:
+        from adaptive_apex.governance import live_root as _lr
+        try:
+            ident = _lr.code_identity(_lr.root_of(__file__))
+        except Exception as exc:  # never blocks the tick: says why instead
+            ident = {"kind": "tree", "release_id": None, "commit": None,
+                     "why": f"code identity unreadable: "
+                            f"{type(exc).__name__}: {exc}"[:200]}
+        ref = {"kind": ident.get("kind"), "release_id": ident.get("release_id"),
+               "commit": ident.get("commit")}
+        if ident.get("why"):
+            ref["why"] = ident["why"]
+        elif ref["kind"] == "tree":
+            ref["why"] = ("a working tree: HEAD is named; edits not yet "
+                          "committed are not (run_identity names them)")
+        _CODE_REF["v"] = ref
+    return dict(_CODE_REF["v"])
+
+
+def _cache_file(cache: Path, node: InstrumentNode) -> Path:
+    symbol = str(node.catalogue.get("research_symbol") or node.instrument)
+    safe = symbol.replace("/", "-").replace(".", "_")
+    return cache / f"{safe}_daily.csv"
+
+
+def _data_ref(series, source) -> dict:
+    """Contract Q1 field 6, WHICH DATA THE ROW STOOD ON (F323 / CL-1417): the
+    series exactly as the sentinel consumed it, fingerprinted the way a judged
+    row is (`fingerprint_rows`, F29), and the provider's source file with the
+    csv-text digest of the bytes it read — comparable with the cache
+    sidecar's `content_digest`. A provider that names no file gets `file`
+    None and a reason, never an empty identity."""
+    src = dict(source) if source else {
+        "file": None, "digest": None,
+        "why": "the series provider names no source file"}
+    return {"consumed": fingerprint_rows(series).compact(), "source": src}
 
 
 class PatchOrder:
@@ -296,17 +344,30 @@ def cache_only_series_provider(cache_dir) -> SeriesProvider:
     """Reads `market_data`'s disposable cache and NOTHING else — no network,
     no fetch cost. Absence returns None; the tick routes it to P-R9."""
     cache = Path(cache_dir)
+    import threading
+    lock = threading.Lock()
+    sources: dict = {}
 
     def provide(node: InstrumentNode):
-        symbol = str(node.catalogue.get("research_symbol") or node.instrument)
-        safe = symbol.replace("/", "-").replace(".", "_")
-        path = cache / f"{safe}_daily.csv"
+        path = _cache_file(cache, node)
         if not path.exists():
             return None
         from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
-        rows = list(csv.DictReader(read_shared_text(path, encoding="utf-8").splitlines()))
+        text = read_shared_text(path, encoding="utf-8")
+        rows = list(csv.DictReader(text.splitlines()))
+        # F323 / CL-1417: the source is the digest of the very text parsed,
+        # so file and series are one pair by construction.
+        with lock:
+            sources[f"{node.instrument}@{node.venue}"] = {
+                "file": str(path), "digest": fingerprint_text(text).digest,
+                "basis": "csv-text digest of the bytes this tick read"}
         return [(r["date"], float(r["value"])) for r in rows]
 
+    def source_of(node: InstrumentNode):
+        with lock:
+            return sources.get(f"{node.instrument}@{node.venue}")
+
+    provide.source_of = source_of
     return provide
 
 
@@ -435,6 +496,8 @@ def governed_series_provider(cache_dir, *, governor, ledger, on,
             return None
         with lock:
             spent_state["today"] += cost["data_fetch_cost"]
+            fetched_sources[f"{node.instrument}@{node.venue}"] = \
+                _fetched_source(node)
         _queue(node, FabricEntry(
             entry_id=f"{tick}-acqfetch-{node.instrument}@{node.venue}",
             event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
@@ -451,8 +514,46 @@ def governed_series_provider(cache_dir, *, governor, ledger, on,
         with lock:
             return pending.pop(f"{node.instrument}@{node.venue}", [])
 
+    # F323 / CL-1417: the source of a FETCHED series is the cache file the
+    # data layer published it to, with the sidecar text served WITH that
+    # series (market_data.served_sidecar, CL-359) — never a later re-read.
+    # An injected fetch_fn (tests) publishes nothing, and says so.
+    fetched_sources: dict = {}
+    cache = Path(cache_dir)
+
+    def _fetched_source(node: InstrumentNode) -> dict:
+        path = _cache_file(cache, node)
+        if fetch_fn is not None:
+            return {"file": None, "digest": None,
+                    "why": "an injected fetch published no cache file"}
+        try:
+            from adaptive_apex.data_vendors.market_data import served_sidecar
+            from adaptive_apex.series.fingerprint import SIDECAR_DIGEST
+            import json as _json
+            served, text = served_sidecar(path)
+            digest = (_json.loads(text).get(SIDECAR_DIGEST)
+                      if served and text else None)
+        except Exception as exc:
+            return {"file": str(path), "digest": None,
+                    "why": f"sidecar unreadable: {type(exc).__name__}"}
+        out = {"file": str(path), "digest": digest,
+               "basis": "the sidecar's content_digest served with the "
+                        "fetched series (CL-359)"}
+        if not digest:
+            out["why"] = ("the data layer served no sidecar digest with "
+                          "this fetch")
+        return out
+
+    def source_of(node: InstrumentNode):
+        key = f"{node.instrument}@{node.venue}"
+        with lock:
+            if key in fetched_sources:
+                return fetched_sources[key]
+        return cache_read.source_of(node)
+
     provide.drain_pending = drain_pending
     provide.fetch_cost = fetch_cost
+    provide.source_of = source_of
     return provide
 
 
@@ -497,13 +598,24 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
                                                 Optional[Sequence[float]]]] = None,
              bucket_of: Optional[Mapping[str, str]] = None,
              bucket_weight: Optional[Mapping[str, float]] = None,
-             reference_prices: Optional[Mapping[str, float]] = None
+             reference_prices: Optional[Mapping[str, float]] = None,
+             code_ref: Optional[Mapping[str, object]] = None
              ) -> dict:
     """`tick_id` defaults to `on` — one tick per day is the cadence. A
     second same-day tick (a re-run after a mechanism fix) supplies its own
     id so its looks append rather than collide; the ledger keeps both,
-    which is the append-only rule doing its job."""
+    which is the append-only rule doing its job.
+
+    `code_ref` (F323 / CL-1417) is contract Q1's field 5 for every row;
+    None takes `code_ref_here()`, the code this process runs."""
     tick = tick_id or on
+    code = dict(code_ref) if code_ref is not None else code_ref_here()
+    # F323 / CL-1417: where this tick's appends begin, so field 7's pointers
+    # are read from what THIS tick wrote, never rebuilt from an id
+    # convention an earlier same-day tick also satisfies.
+    import os as _os
+    _ledger_start = (_os.path.getsize(ledger.path)
+                     if Path(ledger.path).exists() else 0)
     lane = manual_lane_state(ledger.path)
     buckets_seen: dict = {}
     readings: list = []
@@ -536,12 +648,18 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     # class caught by this module's own tests the same hour. Absent ->
     # the sentinel's identity check is a named gap, never a verdict.
     _ref_prices = dict(reference_prices or {})
+    data_refs: dict = {}   # one key per node, each written by one worker
+    look_ids: dict = {}
 
     def _compute(pair):
         node, verdict = pair
         series = provider(node)
         if series is None:
             return (node, verdict, None, None)
+        # F323 / CL-1417: field 6, fingerprinted on the worker (pure).
+        _source_of = getattr(provider, "source_of", None)
+        data_refs[f"{node.instrument}@{node.venue}"] = _data_ref(
+            series, _source_of(node) if _source_of else None)
         volumes = volume_provider(node) if volume_provider else None
         reading = compute_sentinel(series, instrument=node.instrument,
                                    venue=node.venue, computed_on=on,
@@ -567,6 +685,8 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             unfetched_nodes.append((node, verdict))
             continue
         readings.append((node, verdict, reading))
+        look_ids[f"{node.instrument}@{node.venue}"] = \
+            f"{tick}-sentinel-{node.instrument}@{node.venue}"
         ledger.append(FabricEntry(
             entry_id=f"{tick}-sentinel-{node.instrument}@{node.venue}",
             event=FabricEvent.LOOK,
@@ -595,6 +715,48 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
                     f"({ranked!r}); return None to skip the allocation, or "
                     "a PatchOrder / patch-rank mapping")
             patch_rank = ranked
+
+    # F323 / CL-1417: the allocator's INDEX_VALUE and FOCUS_DECISION ids per
+    # patch, from the bytes this tick appended (the newest per patch wins).
+    tick_index: dict = {}
+    tick_focus: dict = {}
+    import json as _json
+    _tail = b""
+    if Path(ledger.path).exists():   # a tick that appended nothing
+        from adaptive_apex.runtime.durable_replace import open_shared  # CL-351
+        with open_shared(str(ledger.path), binary=True) as _fh:
+            _fh.seek(_ledger_start)
+            _tail = _fh.read()
+    # CL-544 / CL-672: a hard stop's NUL residue is split off by the one line
+    # reader, and a line that still does not parse is skipped.
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows
+    for _line in _jsonl_rows.lines(_tail.decode("utf-8").splitlines(),
+                                   str(ledger.path)):
+        if not _line.strip():
+            continue
+        try:
+            _e = _json.loads(_line)
+        except ValueError:
+            continue
+        if _e.get("event") == FabricEvent.INDEX_VALUE.value:
+            tick_index[_e.get("patch_id")] = _e.get("entry_id")
+        elif _e.get("event") == FabricEvent.FOCUS_DECISION.value:
+            tick_focus[_e.get("patch_id")] = _e.get("entry_id")
+
+    def _ledger_record(node, pinned: bool) -> dict:
+        """Contract Q1 field 7: the row's pointers into the fabric ledger,
+        and `decision`, the record that placed it — the PIN that ranked it
+        first, else the FOCUS_DECISION, else its patch's INDEX_VALUE, else
+        the sentinel LOOK the a-priori vol order stood on."""
+        lane_e = lane.get(node.patch_id)
+        rec = {"ledger": str(ledger.path),
+               "look": look_ids[f"{node.instrument}@{node.venue}"],
+               "index": tick_index.get(node.patch_id),
+               "focus": tick_focus.get(node.patch_id),
+               "lane": lane_e.entry_id if pinned else None}
+        rec["decision"] = (rec["lane"] or rec["focus"] or rec["index"]
+                           or rec["look"])
+        return rec
 
     # F322 / CL-1403: a PatchOrder carries every indexed patch's rank and
     # index; a bare mapping (the pre-F322 shape, or `patch_rank`) carries
@@ -707,7 +869,11 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             bucket_weight=(bucket_weight or {}).get(node.instrument),
             stamps=stamps_for(
                 reading, universe_vols=_vols, universe_amihuds=_amihuds,
-                round_trip_cost=_rt_cost.get(node.asset_class, 0.032)))
+                round_trip_cost=_rt_cost.get(node.asset_class, 0.032)),
+            # F323 / CL-1417: contract Q1's ruled fields 5 to 7.
+            code_ref=code,
+            data_ref=data_refs[f"{node.instrument}@{node.venue}"],
+            ledger_record=_ledger_record(node, pinned))
         for i, (node, verdict, reading, pinned, pin_reason) in enumerate(rows))
 
     table = TargetingTable(generated_on=on, ledger_ref=str(ledger.path),
