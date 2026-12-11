@@ -228,3 +228,51 @@ O4 as a new row against CL-1026, never an allowlist.
 - try the obvious fix and show it is wrong :: `research/cl1293/measure_options.py`
 - walk the seven routing steps in order :: `research/R-CL1293-1-j8-recorded-drops.md`
 - a declared gap bounds an ABSENCE, never a VALUE :: NOT PERFORMED (no declared gap is read here: CL-1026's record is a measurement of each bar, re-derived, not an "unmeasured" declaration)
+
+## 9. Step 4: pre-registration (committed alone, before the gate)
+
+**Four-step: step 4 of 4**
+
+**The gate:** `scripts/mc_r_cl1293_1_j8_drops.py`, committed alone after this
+section. It holds the recommended reading itself, `j8_drop_failures(old, res,
+snap, stem)` (O3 with R-a to R-d), and J8 of `scripts/
+mc_cl279_money_path_source.py` will call THAT function, so the gate scores the
+code that ships, not a copy.
+
+**Worlds.** Per seed, 300 synthetic stems in a throwaway folder, each an
+`{stem}_ohlcv.csv` (date, open, high, low, close, adjusted_close, volume) of
+200 to 800 weekday bars, ending on or after its sibling so `resolve` takes
+`_ohlcv` (a tie in about half), and, in 90% of worlds, an `{stem}_daily.csv`
+(date, value) sibling. Drawn per world: 0 to 10 vendor holidays (volume 0.0
+in `_ohlcv`, absent from the sibling, inside its span); 0 to 10 zero-volume
+days the sibling DOES carry (the rule must keep them); 0 to 3 zero-volume bars
+outside the sibling's span (kept). Values a random walk.
+
+**Arms** (one `resolve` per world and arm; the old loader is
+`scripts/measure_cl279_before_after.old_load_adjusted_series`, unchanged):
+- **GREEN, healthy:** the shipped `adjusted_source.resolve`.
+- **P-RULE:** `vendor_non_trading.drop` patched to also drop (and record) the
+  first bar with volume > 0 after the first recorded holiday (or the first
+  such bar).
+- **P-GAP:** one bar removed from `resolve`'s rows, unrecorded.
+- **P-VALUE:** one served value multiplied by 1.001.
+- **P-VERSION:** the record's `rule_version` set to 2.
+- **O2 arm (reported, not judged):** O2 (old loader through the same
+  `drop`) on P-RULE.
+
+**Seeds.** Fixed 1293 and 7; fresh = the run day as YYYYMMDD.
+
+**Criteria, fixed now:**
+- **K1** GREEN: `j8_drop_failures` returns no reason in every world of every
+  seed.
+- **K2** each of P-RULE, P-GAP, P-VALUE, P-VERSION returns at least one reason
+  in every world it applies to (P-RULE and P-VERSION apply where a sibling
+  exists; P-GAP and P-VALUE everywhere), on every seed.
+- **K3** the real leg on the live cache (`real_leg(shipped())` after the
+  build): J8 PASS, with every kept stem whose series is not byte-identical
+  carrying recorded drops (LRLCY_US and SGLN_LSE today, or whichever the cache
+  then holds, named).
+- **K4** reported, not judged: O2's catches on P-RULE (step 1 measured 0 of 12).
+
+A K1-K3 failure is recorded as found and the recommendation revisited in a new
+step 3, not tuned here. **Prediction:** K1-K3 hold; K4 near 0.
