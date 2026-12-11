@@ -148,6 +148,11 @@ class PatchEvidence:
     #: are CL-729's (F208), unruled, and are not changed here.
     passes: Optional[int] = None
     pass_attempts: Optional[int] = None
+    #: F321 / CL-1433: per extractability factor, the producer's own basis
+    #: as ``((name, text), ...)``, written into the index basis beside that
+    #: factor whether it was measured or stayed on its prior (R1: a measured
+    #: factor names what it rests on; a prior names what is missing).
+    factor_basis: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -193,6 +198,8 @@ def attention_index(evidence: PatchEvidence, *,
     for name in ("long_leg_share", "life_remaining", "diversification",
                  "capacity"):
         extract *= _factor(getattr(evidence, name), name, gaps)
+    for name, text in evidence.factor_basis:
+        gaps.append(f"{name}: {text}")
 
     crowding = evidence.crowding
     if crowding is None:

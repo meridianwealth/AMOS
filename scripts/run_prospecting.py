@@ -279,6 +279,7 @@ def main() -> int:
             per_patch: dict = {}
             patch_members: dict = {}
             patch_capacity: dict = {}
+            patch_series: dict = {}
             provider = cache_only_series_provider(REPO / "data" / "cache")
             market_sums: dict = {}
             for node, _verdict, reading in readings:
@@ -288,6 +289,11 @@ def main() -> int:
                     finds + (1 if (reading.quality_passed
                                    and reading.anomaly_flag) else 0))
                 series = provider(node)
+                # F321 / CL-1433: the FULL cached history per member, for the
+                # patch basket C-O10's downside correlation is measured on.
+                if series and len(series) > 1:
+                    patch_series.setdefault(node.patch_id, {})[
+                        node.instrument] = series
                 if series and len(series) > 251:
                     rets = {series[i][0]:
                             _math.log(series[i][1] / series[i - 1][1])
@@ -369,6 +375,30 @@ def main() -> int:
                   f"patch(es) measured; "
                   f"{sum(1 for v in _legs.values() if v.share == 0.0)} "
                   "exactly zero (C-O8)")
+            # F321 / CL-1433 (PROVISIONAL R-CL1433-1): C-O10, each patch's
+            # 1 - downside correlation of its equal-weight basket to the held
+            # book (g4's estimator and book; the slot score's D), None where
+            # g4 reads unmeasured; C-O9, the creation-half latency measured and
+            # the factor left on its prior (edge half-life unmeasured).
+            from adaptive_apex.prospecting.diversification import (
+                basket_returns, patch_diversification)
+            from adaptive_apex.prospecting.life_remaining import (
+                creation_latency, life_basis)
+            from adaptive_apex.research.held_book import load_held_book
+            _book, _ = load_held_book(REPO)
+            _div = {p: patch_diversification(
+                        p, basket_returns(patch_series.get(p, {})),
+                        held_book=_book)
+                    for p in sorted(per_patch)}
+            del patch_series
+            _registry = read_pool(REPO / "data" / "tester" / "registry.jsonl")
+            _lat = creation_latency(
+                read_pool(REPO / "data" / "trials" / "kc4_pool.jsonl"),
+                _registry, lambda i: inst_patch.get(research_to_inst.get(i)))
+            print(f"diversification: "
+                  f"{sum(1 for v in _div.values() if v.value is not None)} of "
+                  f"{len(_div)} patch(es) measured against a held book of "
+                  f"{len(_book)} (C-O10)")
             from adaptive_apex.prospecting.cold_start import seeded
             evidence = seeded([
                 PatchEvidence(
@@ -379,6 +409,9 @@ def main() -> int:
                     trials_in_cluster=patch_att.get(p, 0),
                     capacity=capacity_of.get(p),
                     long_leg_share=(_legs[p].share if p in _legs else None),
+                    diversification=_div[p].value,
+                    factor_basis=(("diversification", _div[p].basis),
+                                  ("life_remaining", life_basis(p, _lat))),
                     passes=patch_pass.get(p, (None, None))[0],
                     pass_attempts=patch_pass.get(p, (None, None))[1])
                 for p, (looks, finds) in sorted(per_patch.items())])
