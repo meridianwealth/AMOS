@@ -1,0 +1,19 @@
+base: ada17cf7f (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (MERGED) — your change, built on f1429a757, re-applied onto the line's a5826cc4b on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over a5826cc4b
+  MILESTONE_LEDGER.md  +32 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-zfrto4a8\ledger-rebased
+    bytes 12,059,732 -> 12,064,443, CR 106,654 -> 106,654, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json  +4 -1  from worktree
+    bytes 266 -> 320, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 0aa69b27d206813af5be2448da8420f37a64523e on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 0aa69b27d
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

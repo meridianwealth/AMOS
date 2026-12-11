@@ -1,0 +1,6 @@
+T 192  B 196  D' 196  ADD-1562 in B: False
+restored by the cue (B - T): ['ADD-1636', 'ADD-1636.s2', 'ADD-1647', 'ADD-664']
+lost under D' (T - D'): []
+ADD-612 in T/B/D': False False False
+C1 True  C2 True  C3 False  C4 False (SILENT)  C5 True (new OWED, today PROVISIONAL)
+RED

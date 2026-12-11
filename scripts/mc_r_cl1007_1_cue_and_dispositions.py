@@ -34,6 +34,10 @@ R24 = {
 NEG = re.compile(r"\b(?:not|never|nor)\s+(?:been\s+|was\s+|were\s+)?self[- ](?:resolved|ruled)\b", re.I)
 QUOTES = re.compile(r'\*"[^"]*"\*|"[^"]*"|“[^”]*”')
 OLD = RL._LEDGER_PROVISIONAL_CUE
+#: CL-1150 (F35, session A2, 2026-12-11): the shipped reader (a3018291) calls `provisional_cued`, which applies D'
+#: itself; each arm swaps that function back to the pre-build reading (`cue.search(flat)`), so an arm reads its OWN
+#: cue exactly as written. A harness repair: no arm, plant or criterion changes.
+OLD_CUED = RL.provisional_cued
 
 
 class NegationAwareCue:
@@ -68,21 +72,25 @@ def items(ledger: str, cue) -> set:
     try:
         (d / "MILESTONE_LEDGER.md").write_text(ledger, encoding="utf-8")
         RL._LEDGER_PROVISIONAL_CUE = cue
+        RL.provisional_cued = (lambda t, c=cue: c.search(t) is not None)
         for cache in ("_DISPOSED_INDEX",):
             if isinstance(getattr(RL, cache, None), dict):
                 getattr(RL, cache).clear()
         return {i.id for i in RL._ledger_items(str(d))}
     finally:
         RL._LEDGER_PROVISIONAL_CUE = OLD
+        RL.provisional_cued = OLD_CUED
         shutil.rmtree(d, ignore_errors=True)
 
 
 def sentence_class(text: str, cue) -> str:
     RL._LEDGER_PROVISIONAL_CUE = cue
+    RL.provisional_cued = (lambda t, c=cue: c.search(t) is not None)
     try:
         return RL.ruling_sentence(text)
     finally:
         RL._LEDGER_PROVISIONAL_CUE = OLD
+        RL.provisional_cued = OLD_CUED
 
 
 def main() -> int:

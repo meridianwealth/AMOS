@@ -239,3 +239,26 @@ They DISAGREE with nothing measured. ADD-612's loss remains another cause, named
 (S1, relayed by amos-assistant). Re-checked after the rename: the plants read exactly as recorded (PLANT-ZZ-1
 PROVISIONAL under both cues, PLANT-ZZ-2 OWED new and PROVISIONAL today). No criterion, threshold or result moves.
 The sections above keep the old spelling as recorded.
+
+## 9. CL-1150, 2026-12-11: the two gates crashed after D' shipped; harness repaired, and one clause found stale
+
+*Dated note, 2026-12-11 (session A2, F35 / CL-1150):* both gates swapped `rulings._LEDGER_PROVISIONAL_CUE` for
+stand-ins with `search` only. The shipped reader (a3018291) calls `provisional_cued`, which iterates `finditer`, so
+each gate ended in *"AttributeError: 'NegationAwareCue' object has no attribute 'finditer'"* (the row, measured by
+A9 2026-12-09). Before a3018291, both call sites read `_LEDGER_PROVISIONAL_CUE.search(flat)`
+(`git show a3018291^:adaptive_apex/alerts/rulings.py`, lines 660 and 1045).
+
+**Repair (harness only).** Each arm now also swaps `rulings.provisional_cued` for `cue.search(t) is not None`, the
+pre-build reading, so an arm reads its OWN cue exactly as written. No arm, plant or criterion changes.
+
+**Re-run on today's ledger** (`research/f35_runs/mc_r_cl1007_1_cue_and_dispositions_repaired.txt`,
+`research/f35_runs/mc_r_cl1007_1_run2_repaired.txt`). Both gates now run. Run 1 reads C1 True, C2 True, C3 False,
+C4 False (SILENT) and C5 True. Run 2 reads C1 True, C2 True, C3 False, C4' True, C5 True and C6 True.
+
+**C3 is stale on its own build's landing.** C3 is a live condition: the cue alone re-queues ADD-766, ADD-945 and
+ADD-1515. Addendum 1646 wrote those three dispositions into the ledger, so the defect C3 detects is no longer in the
+record. This is CL-1089's shape, a gate made stale by its build. It is logged as its own row through the door. It is
+not re-pointed here: R3 forbids changing the check in the act that repairs its harness.
+
+**Agreement:** the repair and the recorded runs agree on every clause except C3. C3 disagrees because the record it
+reads has moved, not because the reader did.
