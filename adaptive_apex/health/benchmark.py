@@ -3868,6 +3868,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a hand fold and fold_apply.apply_pin disagree on the ratchet pair's
     # shape (comment between BASELINE and VAULT); every auto fold deferred
     "CL-1430": "K05",
+    # the table names equity/fx by full vendor spelling, the consumer matches
+    # on the base only: two owners of one instrument identity disagree
+    "CL-1431": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

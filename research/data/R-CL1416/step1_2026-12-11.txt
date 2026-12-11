@@ -1,0 +1,69 @@
+day 2026-12-11: table generated_on 2026-12-11 mode shadow cutover_ref None rows 120; sentinel approved+PASS candidates 794 by class {'equity': 475, 'commodity': 21, 'forex': 73, 'crypto': 225}
+  SHIPPED: 120 instruments, by class {'equity': 47, 'crypto': 73}
+  F322: 120 instruments, by class {'equity': 81, 'crypto': 39}
+
+M1 creation universe (hand of the running release + synced + discovered):
+  against SHIPPED:
+    crypto     instruments   552 kept   73 lost   479 (hand-ruled lost 48; attention_order matches 73)
+    equities_screened instruments     5 kept    0 lost     5 (hand-ruled lost 5; attention_order matches 0)
+    equities_research_proxies instruments     4 kept    0 lost     4 (hand-ruled lost 4; attention_order matches 0)
+    commodities instruments    17 kept    0 lost    17 (hand-ruled lost 17; attention_order matches 0)
+    research_only instruments    11 kept    0 lost    11 (hand-ruled lost 7; attention_order matches 0)
+    fixed_income instruments     2 kept    0 lost     2 (hand-ruled lost 2; attention_order matches 0)
+    real_estate instruments     2 kept    0 lost     2 (hand-ruled lost 2; attention_order matches 0)
+    forex      instruments    28 kept    0 lost    28 (hand-ruled lost 28; attention_order matches 0)
+    equities_singles instruments   637 kept   47 lost   590 (hand-ruled lost 48; attention_order matches 0)
+    intervals hunted per class: [('1d', '8h', '4h', '1h', '15m')]
+    TOTAL instruments 1258 kept 120 (9.5%); cells 6290 kept 600 (9.5%)
+  against F322:
+    crypto     instruments   552 kept   39 lost   513 (hand-ruled lost 50; attention_order matches 39)
+    equities_screened instruments     5 kept    0 lost     5 (hand-ruled lost 5; attention_order matches 0)
+    equities_research_proxies instruments     4 kept    0 lost     4 (hand-ruled lost 4; attention_order matches 0)
+    commodities instruments    17 kept    0 lost    17 (hand-ruled lost 17; attention_order matches 0)
+    research_only instruments    11 kept    0 lost    11 (hand-ruled lost 7; attention_order matches 0)
+    fixed_income instruments     2 kept    0 lost     2 (hand-ruled lost 2; attention_order matches 0)
+    real_estate instruments     2 kept    0 lost     2 (hand-ruled lost 2; attention_order matches 0)
+    forex      instruments    28 kept    0 lost    28 (hand-ruled lost 28; attention_order matches 0)
+    equities_singles instruments   637 kept   81 lost   556 (hand-ruled lost 34; attention_order matches 0)
+    intervals hunted per class: [('1d', '8h', '4h', '1h', '15m')]
+    TOTAL instruments 1258 kept 120 (9.5%); cells 6290 kept 600 (9.5%)
+
+M2 REGISTERED trials 2026-11-11..2026-12-11: 33664 (S-BG strategies 21385)
+  SHIPPED: on table 3540 (10.5%), off 30124
+    by class (on/off): {'?': (0, 32), 'commodities': (0, 1075), 'crypto': (1326, 2680), 'equities_screened': (0, 731), 'equities_singles': (2214, 22915), 'fixed_income': (0, 418), 'forex': (0, 1785), 'real_estate': (0, 25), 'research_only': (0, 463)}
+    families tried 9; families with NO on-table trial 0: []
+    intervals (all/on): {'15m': (1211, 205), '1d': (19787, 1676), '1h': (2534, 389), '4h': (4949, 589), '8h': (5183, 681)}
+    S-BG strategies registered: 21385, on table 2385
+  F322: on table 4216 (12.5%), off 29448
+    by class (on/off): {'?': (0, 32), 'commodities': (0, 1075), 'crypto': (356, 3650), 'equities_screened': (0, 731), 'equities_singles': (3860, 21269), 'fixed_income': (0, 418), 'forex': (0, 1785), 'real_estate': (0, 25), 'research_only': (0, 463)}
+    families tried 9; families with NO on-table trial 0: []
+    intervals (all/on): {'15m': (1211, 205), '1d': (19787, 2128), '1h': (2534, 427), '4h': (4949, 755), '8h': (5183, 701)}
+    S-BG strategies registered: 21385, on table 2699
+  daily on-SHIPPED share, last 7 days with trials:
+    2026-12-05: 331 trials, 52 on today's table
+    2026-12-06: 199 trials, 51 on today's table
+    2026-12-07: 623 trials, 85 on today's table
+    2026-12-08: 376 trials, 78 on today's table
+    2026-12-09: 200 trials, 31 on today's table
+    2026-12-10: 448 trials, 22 on today's table
+    2026-12-11: 25 trials, 11 on today's table
+
+M3 Q20 watch floor: screened (approved) + sentinel PASS today, vs on table
+  forex: watched+PASS 73; on SHIPPED 0; on F322 0; in creation universe 73
+  commodity: watched+PASS 21; on SHIPPED 0; on F322 0; in creation universe 21
+
+M4 shadow records in the fabric ledger: 154
+   ('SHADOW_CHALLENGE', 'forex/global/majors') x10
+   ('SHADOW_CHALLENGE', 'crypto/global/board-admitted') x9
+   ('SHADOW_CHALLENGE', 'crypto/global/spot-route') x9
+   ('SHADOW_CHALLENGE', 'crypto/global/lookthrough-admitted') x8
+   ('SHADOW_CHALLENGE', 'equity/US/unclassified') x8
+   ('SHADOW_PROMOTION', 'crypto/global/board-admitted') x7
+   ('SHADOW_CHALLENGE', 'equity/US/tech') x7
+   ('SHADOW_CHALLENGE', 'commodity/global/physical-etf') x7
+   ('SHADOW_CHALLENGE', 'commodity/global/spot-metals') x7
+   ('SHADOW_CHALLENGE', 'crypto/global/research-only') x7
+   ('SHADOW_PROMOTION', 'crypto/global/lookthrough-admitted') x6
+   ('SHADOW_CHALLENGE', 'equity/AU/unclassified') x5
+
+M5 crypto/global/spot-route approved+PASS: 43; on SHIPPED 2; on F322 0; BTC-USD on SHIPPED False, on F322 False
