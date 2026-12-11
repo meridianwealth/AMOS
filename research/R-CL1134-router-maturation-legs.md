@@ -375,3 +375,22 @@ mean 120 days); each is followed for 7 years.
 The 0.5 bp/day bound is chosen a priori. It is one seventh of O1's exploratory bias (+3.7) and above
 O5's exploratory error (at most 0.17), so it separates the rules without sitting at either. It gates
 this research only, never a decision path.
+
+### 4.1 Pre-registration 2 — the world's creation draw, corrected after gate 1 crashed (session A13, 2026-12-11)
+
+**Four-step: step 4 of 4 — pre-registration 2**
+
+**What happened.** Gate 1 (`scripts/mc_r_cl1134_1_maturation.py`, 28c3f5de) was run once, healthy, with
+`--fresh 20261211`. It crashed on seed 1134, in its first world, before any criterion was read. Its
+error: `DrawdownLimitMisuse: mean -0.000091 is not positive: the quantile path never recovers, so no
+maximum quantile loss exists`. One simulated creation series of 504 bars had drawn a negative sample
+mean, and the shipped `calculate` refuses that, by design. No record was written; nothing was scored.
+
+**The correction, and only this.** A strategy whose creation series the shipped calculator refuses could
+not have passed creation: no R-CL-16 limit, no pass. So the world REDRAWS that strategy's creation series
+until `calculate` accepts it, and counts the redraws per seed in the record. The true Sharpe, the paper
+path and every other draw are unchanged.
+
+**Gate 2:** `scripts/mc_r_cl1134_1b_maturation.py`, committed ALONE after this section. It is gate 1's
+text with the redraw and its count, and it cites this pre-registration. Seeds and criteria (a)-(e) are
+unchanged, and so is the RED: section 4 stands as written. Gate 1 is not run again.
