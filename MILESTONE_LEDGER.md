@@ -123487,3 +123487,34 @@ LEFTOVERS:
 *Dated note, 2026-12-11 (session A1, F320), the RULINGS line above corrected:* the struck clause sat inside the RULINGS seam and was read by `tools/handoff_check.py` (check A, F272 / CL-1043) as this build declaring A4's reading self-resolved; checked by running the pre-check at d7b8acf7. This build declares no self-resolved reading. The scale bound is A4's figure in `budget_estimator.UNMARKED_RESCALE`, cited and not decided here; its four steps are owed by A4's own F101 close, and if that figure moves, this hold moves with it (the LEFTOVERS LIMIT above).
 
 RULINGS: none.
+
+## Addendum 1729 — F327 / CL-1410 BUILT at 2de4ca16: P-R34's timeframe labels run with their 5-day hysteresis on a recorded per-day history, and every hunted bar carries a label (session A15, worktree wt-A15, 2026-12-11)
+
+**Hand.** F327-ATTENTION-LADDER-UNWIRED, handed by amos-assistant 2026-12-11; this build is its row CL-1410 (vault `05-build/open-items.md`, measured 2026-12-10 by A6, research/R-FABRIC-CONTRACT-2026-12-10.md section 5, C-O4). CL-1407, CL-1408 and CL-1409 stay open on the hand.
+
+**The gap (R3).** `timeframe_labels.apply_hysteresis` (P-R34's five-day flip rule, self-resolved 2026-09-03, held IN FORCE by contract Q12) had no production caller, `condition_stamps.stamps_for` called `raw_label` and labelled `1d` only, and no store kept a day's label. Every label creation's try-order reads (`creation_feedback.prior_order`) was one day's raw read, and a flip could not be counted.
+
+**The build (2de4ca16).**
+- `prospecting/timeframe_label_history.py` (new): an append-only store `timeframe_label_history.jsonl` beside the targeting table, one row per (day, instrument, venue, bar) with the RAW read and its basis, appended through `locked_append.append_line` and read through `jsonl_rows` (damage named and counted, never fatal). Ignored by git like the table.
+- `timeframe_labels.standing_from_history`: replays the reads in date order through `apply_hysteresis`; the standing label is derived on every read, never stored. Seeding, chosen a priori and stated in the note: UNMEASURED is an absence (P-R34 "never guessed"), so the first measured read fills it and is no flip; a flip is SUITABLE to UNSUITABLE or back, only after five consecutive contrary reads. `apply_hysteresis` is unchanged.
+- `condition_stamps.stamps_for(label_history=...)`: the 1d label is the standing one, with today's `raw`, `standing_since`, `flips` and `days_on_record` beside it. Without a history the label is the raw read and its basis says hysteresis was not applied. The four intraday bars (`INTRADAY_BARS`, pinned equal to config/hunt_config.yaml) are labelled UNMEASURED with a basis, never estimated (CL-24's coverage decision kept).
+- `emission.run_tick` loads the history, passes each row's reads, and records today's raw reads after the table is saved; the tick result carries `label_history_recorded` and `label_history_unparsed`. Rebased onto A12's F323 landing (34158ec9) by agreement; no F323 line changed.
+
+**What it does that the check does not require.** It carries the raw read and the standing label's age on every stamp, so a lagging or stale standing is visible; it makes every flip countable by replay; and it states the absence of the four intraday labels instead of leaving the keys missing.
+
+**Own measurement, the finding (R3).** Replaying `compute_sentinel` and `raw_label` over the last 120 cached days of the 47 table rows that have a cached daily series: 0 raw flips, 0 standing flips. On today's full-history medians the hysteresis holds back nothing; it matters when a registry toll changes or a short-history listing moves. The other 73 rows (crypto) have no daily cache under the provider's name, so their flip rate is UNMEASURED, not zero.
+
+**Tests.**
+- `tests/test_cl1410_timeframe_label_hysteresis.py` (new): 10 collected, 10 passed. All 10 RED on 3ef37e56; the tick plant on the flip itself (`'UNSUITABLE' == 'SUITABLE'`).
+- Focused (`--scanners`, 86 files for 6 paths): 1367 collected, 1364 passed, 1 failed, 2 errors. The failure was OWN (`test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`, the new reader's bare `json.loads`), fixed before the commit; the two setup errors (`test_cl907_import_check_blind_spot`, `test_cl594_cl605_tree_lifecycle`) are ENV: both pass alone and import nothing of this build. After the fix those five files: 37 collected, 37 passed.
+- Live lane: 9 collected, 9 passed.
+
+RULINGS: none given; no reading self-resolved. The seeding rule is a stated a-priori reading of P-R34's own text (UNMEASURED is not a side), recorded in the note for Hussain to see; 1.0x and 5 days are P-R34's figures, unchanged.
+
+LEFTOVERS:
+- The forex and commodity rows are labelled against a 320 bps toll fallback (`emission.run_tick` `_rt_cost`), named by the fabric contract audit. `LIMIT - not this row, not logged here`
+- The 73 crypto rows' raw-label flip rate is unmeasured from the cache. `LIMIT - measurement gap`
+- The label history store grows about 120 rows a day, uncapped. `LIMIT - named`
+- The live tree's `.git/index.lock` (stale since 14:27) blocked safe_commit's shared-index re-sync; A12 reported it to amos-assistant. `ENV - reported`
+
+FILES. `adaptive_apex/prospecting/timeframe_label_history.py` (new), `adaptive_apex/prospecting/timeframe_labels.py`, `adaptive_apex/prospecting/condition_stamps.py`, `adaptive_apex/prospecting/emission.py`, `.gitignore`, `tests/test_cl1410_timeframe_label_hysteresis.py` (new), `research/R-CL1410-label-hysteresis.md` (new), `MILESTONE_LEDGER.md` (this addendum).
