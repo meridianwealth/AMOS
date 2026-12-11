@@ -1,0 +1,31 @@
+mc_cl242_sitting_reach rc 2
+mc_cl231_series_scope rc 0
+mc_cl394_ruled_negation rc 0
+mc_cl406_adopt_negation rc 1
+mc_cl196_ledger_raises rc 0
+mc_cl413_partial_scope rc 1
+mc_cl498_500_record_gaps rc 0
+mc_cl703_deferred_to_occasion rc 0
+mc_cl382_ruling_quote rc 0
+mc_cl132_sitting_route rc 0
+mc_cl942_record_claim rc 1
+mc_cl639_cl640_claims rc 0
+mc_r_cl1007_1_cue_and_dispositions rc 1
+mc_r_cl1007_1_run2 rc 1
+mc_cl313_ruling_anchor rc 0
+mc_r_cl1082_1_answered_later rc 1
+mc_r_cl1082_1_run2 rc 0
+mc_r_cl995_1_misshape_excusal rc 1
+mc_r_cl995_1_run2 rc 0
+mc_rulings_queue rc 0
+mc_r_cl1089_1_repoint rc 0
+mc_wave_claims rc 0
+mc_cl460_label_drift rc 1
+mc_cl788_fault_rows_and_loss_page rc 1
+mc_cl105_presentation_route rc 0
+mc_cl307_ruling_record rc 0
+mc_cl730_one_hand rc 1
+mc_f100_vault_readers rc 0
+mc_cl460_label_drift serial rc 0
+mc_cl788_fault_rows_and_loss_page serial rc 0
+mc_cl242_sitting_reach serial rc 1

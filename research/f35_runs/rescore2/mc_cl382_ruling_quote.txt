@@ -1,0 +1,280 @@
+{
+ "gate": "mc_cl382_ruling_quote",
+ "seeds": [
+  20261023,
+  382
+ ],
+ "R24": {
+  "red": [
+   "OLD binds another ruling's quote on 863, 864 and 851 (Q1)",
+   "a quote-less segment among two distinct segment quotes is refused (Q2)"
+  ],
+  "green": [
+   "NEW binds each row's own quote on the real addenda (Q1)",
+   "a quote-less segment with one quote in sight binds as before (Q2)",
+   "43 of 49 historical pairs are unchanged (Q3)",
+   "the sitting retires exactly the same rows, plus the three R-CL413-1 admits (Q4)"
+  ],
+  "same_path": "OLD and NEW read the same ledger text through the same functions; only the module differs",
+  "seeds": {
+   "fixed": [
+    20261023,
+    382
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "Q1 plants: OLD wrong, NEW right on 863, 864, 851": true,
+  "Q2 synth: own quote bound, ambiguity refused, fallback unchanged": true,
+  "Q3 history: every change is the segment's own quote": true,
+  "Q4 sitting: the same rows retired": true
+ },
+ "plants": {
+  "863 CL-368": {
+   "old": "leave it",
+   "new": "yes",
+   "truth": "yes",
+   "old_wrong": true,
+   "new_right": true
+  },
+  "864 CL-368": {
+   "old": "Do you rule (A), the nightly push plus the D: copy?",
+   "new": "yes",
+   "truth": "yes",
+   "old_wrong": true,
+   "new_right": true
+  },
+  "851 CL-322": {
+   "old": "yes",
+   "new": "A' abd s1 approved",
+   "truth": "A' abd s1 approved",
+   "old_wrong": true,
+   "new_right": true
+  }
+ },
+ "synth": {
+  "20261023": {
+   "own_right": 3013,
+   "own_total": 3013,
+   "refused_right": 670,
+   "refused_total": 670,
+   "fallback_same": 1317,
+   "fallback_total": 1317,
+   "old_wrong_on_own": 2572,
+   "bad": []
+  },
+  "382": {
+   "own_right": 3027,
+   "own_total": 3027,
+   "refused_right": 675,
+   "refused_total": 675,
+   "fallback_same": 1318,
+   "fallback_total": 1318,
+   "old_wrong_on_own": 2612,
+   "bad": []
+  }
+ },
+ "history": {
+  "pairs": 72,
+  "same": 63,
+  "changed": [
+   {
+    "addendum": 810,
+    "row": "CL-334",
+    "old": "that was retired because it was an extra step and we already",
+    "new": "yes.",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 813,
+    "row": "CL-328",
+    "old": "WRITTEN BEFORE ANY DATA WAS EXAMINED",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 834,
+    "row": "CL-301",
+    "old": "secdef search STK (OTC)",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 851,
+    "row": "CL-322",
+    "old": "yes",
+    "new": "A' abd s1 approved",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 863,
+    "row": "CL-368",
+    "old": "leave it",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 864,
+    "row": "CL-368",
+    "old": "Do you rule (A), the nightly push plus the D: copy?",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 876,
+    "row": "CL-382",
+    "old": "...",
+    "new": "prod 07's",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 884,
+    "row": "CL-308",
+    "old": "out of the forward book",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 953,
+    "row": "CL-433",
+    "old": "Keep today's Kraken charge, and register a break world above",
+    "new": "yes",
+    "is_own_quote": true
+   }
+  ],
+  "changed_not_own": []
+ },
+ "sitting": {
+  "old_rows": 75,
+  "new_rows": 78,
+  "only_old": [],
+  "only_new": [
+   "CL-02",
+   "CL-03",
+   "CL-26"
+  ],
+  "quote_changed": [
+   "CL-301",
+   "CL-308",
+   "CL-322",
+   "CL-328",
+   "CL-382"
+  ]
+ },
+ "live_not_own": [
+  {
+   "addendum": 621,
+   "row": "CL-01",
+   "old": "was g2 meant to gate, or is it a ranking statistic to be sta",
+   "new": "adopt it",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 624,
+   "row": "CL-65",
+   "old": "never derivable from the sample",
+   "new": "edge has to be tied to capital and what I dont want is us mi",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 633,
+   "row": "CL-131",
+   "old": "not engineering's unilateral call",
+   "new": "adopt it",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 643,
+   "row": "CL-140",
+   "old": "partly researched",
+   "new": "adopt",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1143,
+   "row": "CL-656",
+   "old": "if isinstance(d, dict) and d.get(\"sessionId\") == sid and d.g",
+   "new": "yes",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1609,
+   "row": "CL-1057",
+   "old": "ok now present one by one. store my answers quickly and then",
+   "new": "recommendation taken",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1609,
+   "row": "CL-616",
+   "old": "ok now present one by one. store my answers quickly and then",
+   "new": "",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1609,
+   "row": "CL-695",
+   "old": "ok now present one by one. store my answers quickly and then",
+   "new": "dont adopt it, so your recommendation basically",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1609,
+   "row": "CL-748",
+   "old": "ok now present one by one. store my answers quickly and then",
+   "new": "",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1609,
+   "row": "CL-780",
+   "old": "ok now present one by one. store my answers quickly and then",
+   "new": "yes.",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1609,
+   "row": "CL-781",
+   "old": "ok now present one by one. store my answers quickly and then",
+   "new": "",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1630,
+   "row": "CL-1069",
+   "old": "yes",
+   "new": "",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1630,
+   "row": "CL-616",
+   "old": "yes",
+   "new": "",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1630,
+   "row": "CL-809",
+   "old": "yes",
+   "new": "",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1653,
+   "row": "CL-1208",
+   "old": "finish all the logging jobs from wave 1 before starting wave",
+   "new": "yes. these faults should be logged atleast. they can stay di",
+   "is_own_quote": false
+  },
+  {
+   "addendum": 1653,
+   "row": "CL-1209",
+   "old": "finish all the logging jobs from wave 1 before starting wave",
+   "new": "",
+   "is_own_quote": false
+  }
+ ],
+ "verdict": "GREEN (4 of 4 invariants)"
+}

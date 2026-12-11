@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl788_fault_rows_and_loss_page.py", line 304, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl788_fault_rows_and_loss_page.py", line 273, in main
+    t = run(a.worlds, seeds, live, vault_live)
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl788_fault_rows_and_loss_page.py", line 228, in run
+    state, loss, alive, root, vault, da = alarm_world(rng, live, tmp, w)
+                                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl788_fault_rows_and_loss_page.py", line 185, in alarm_world
+    (vault / REL).write_text(text, encoding="utf-8", newline="\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 810, in write_text
+    return f.write(data)
+           ~~~~~~~^^^^^^
+MemoryError

@@ -1,0 +1,7 @@
+GREEN — 6 of 6 plants RED; shipped fails {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0, 'f': 0} over 900 worlds
+  plant negation_ignored: RED  {'a': 746, 'b': 0, 'c': 0, 'd': 0, 'e': 746, 'f': 746}
+  plant bare_claim_admitted: RED  {'a': 0, 'b': 0, 'c': 373, 'd': 0, 'e': 0, 'f': 301}
+  plant in_force_dropped: RED  {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 672, 'f': 672}
+  plant blanket_unread: RED  {'a': 0, 'b': 377, 'c': 0, 'd': 110, 'e': 377, 'f': 243}
+  plant newly_asked: RED  {'a': 0, 'b': 0, 'c': 0, 'd': 540, 'e': 0, 'f': 0}
+  plant standing_ignored: RED  {'a': 0, 'b': 0, 'c': 785, 'd': 318, 'e': 0, 'f': 672}

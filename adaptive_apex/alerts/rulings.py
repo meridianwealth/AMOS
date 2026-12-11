@@ -931,6 +931,81 @@ def _fault_log_carries(vault: Optional[str]) -> Optional[set]:
         return None
 
 
+# ------------------------------------------- CL-1082: a raise whose question a LATER addendum rules (REPORT only)
+#: R-CL1082-1 C' (F35, session A2, PROVISIONAL; `research/R-CL1082-1-answered-later.md` sections 7-10, gate
+#: scripts/mc_r_cl1082_1_run2.py GREEN, replicated exactly). Information automation, never decision automation
+#: (Parasuraman, Sheridan and Wickens 2000, s IV.C): the finder REPORTS, and a reading session writes the disposition.
+_QUESTION_ID = re.compile(r"\bR-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-\d+\b")
+ANSWERED_LATER = "ANSWERED LATER? "
+
+
+def ruled_question_ids(block: str, n: int) -> set:
+    """The question ids addendum `n` rules WHOLE: in a RULINGS segment read through `whole_reading` (CL-413) with
+    no id-less partial segment after it on the same line before the next ruled one (CL-413's anaphor guard, carried
+    across `;`), or in a structured dated note's ruled head clauses (`note_rulings`, not partial, not an item)."""
+    from adaptive_apex.governance import ruling_record as RR
+    out: set = set()
+    for line in block.split("\n"):
+        if not line.startswith("RULINGS"):
+            continue
+        parts = RR.split_top(RR.rulings_body(line))
+        for i, seg in enumerate(parts):
+            if not RR.is_ruled_segment(seg):
+                continue
+            after = []
+            for later in parts[i + 1:]:
+                if RR.is_ruled_segment(later):
+                    break
+                after.append(later)
+            if any(RR.is_partial(s) and not RR._ANY_ID.search(s) and not RR._NOTHING_PARTIAL.match(s)
+                   for s in after):
+                continue
+            wr = RR.whole_reading(seg.strip(), block)
+            if wr is None or not wr.quote:
+                continue
+            out |= set(_QUESTION_ID.findall(wr.text))
+    for seg in RR.option_segments(block):                       # CL-1391: "RULED (A) by Hussain"
+        wr = RR.whole_reading(seg, block)
+        if wr is not None and wr.quote:
+            out |= set(_QUESTION_ID.findall(wr.text))
+    for rec in RR.note_rulings(block, n):
+        if getattr(rec, "partial", True) or getattr(rec, "item", ""):
+            continue
+        out |= set(_QUESTION_ID.findall(RR._ruled_clauses(RR._note_subject(rec.segment))))
+    return out
+
+
+def answered_later(ledger_text: str, items: Sequence[Item]) -> Dict[str, Tuple[List[str], List[int]]]:
+    """item id -> (its question ids, the later addenda that rule them), only where EVERY question id the raise
+    names is ruled whole by an addendum after the raise's own. A REPORT: retires nothing (ADD-760 is a known
+    false match, measured; a reading refuses it)."""
+    from adaptive_apex.governance import ruling_record as RR
+    idx: Dict[str, List[int]] = {}
+    for m in RR._ADDENDUM.finditer(ledger_text):
+        n = int(m.group(1))
+        for rid in ruled_question_ids(m.group(0), n):
+            idx.setdefault(rid, []).append(n)
+    out: Dict[str, Tuple[List[str], List[int]]] = {}
+    for it in items:
+        mm = re.match(r"ADD-(\d+)", it.id)
+        if not mm:
+            continue
+        n = int(mm.group(1))
+        rids = sorted(set(_QUESTION_ID.findall(it.waits_on + " " + it.title)))
+        if rids and all(any(a > n for a in idx.get(r, [])) for r in rids):
+            out[it.id] = (rids, sorted({a for r in rids for a in idx[r] if a > n}))
+    return out
+
+
+def _report_answered_later(text: str, items: List[Item]) -> None:
+    """Prefix each found item's `waits_on`; the item stays on the queue (membership unchanged)."""
+    for iid, (rids, at) in answered_later(text, items).items():
+        for it in items:
+            if it.id == iid:
+                it.waits_on = (f"{ANSWERED_LATER}{', '.join(rids)} at {', '.join(str(a) for a in at)}: read both "
+                               f"records and write the disposition, or say why it stands. " + it.waits_on)
+
+
 def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
     path = os.path.join(repo, "MILESTONE_LEDGER.md")
     if not os.path.exists(path):
@@ -984,6 +1059,7 @@ def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
             out.append(Item(id=rid, source="ledger", title=title, waits_on=words[:400],
                             proposed=_proposal_from(words)[:300], frees=0, tier=5, age_key=10_000 - n,
                             one_way=bool(ONE_WAY.search(words))))
+    _report_answered_later(text, out)           # CL-1082: REPORT only, after `proposed`/`one_way` were read
     return out
 
 

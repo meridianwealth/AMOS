@@ -1,0 +1,1153 @@
+{
+ "gate": "mc_cl413_partial_scope",
+ "pre_fold": "cf60a200c8bea3f94b0074a1d4301b4177f47e5a",
+ "seeds": [
+  20261028,
+  413
+ ],
+ "worlds_per_class_per_seed": 300,
+ "plant": null,
+ "tested_arm": "NEW",
+ "R24": {
+  "red": [
+   "--plant old: NEW := the pre-fold rule (S1, S5)",
+   "--plant idseg: ids read from the whole segment (S1, S4)",
+   "--plant no-anaphor: an id-less qualifier sentence ignored (S4)",
+   "--plant fallback-quote: a scoped reading binds a quote that is not its own (S1, S4)",
+   "--plant rcl: a CL- id read inside R-CL-n (S1, S4)"
+  ],
+  "green": [
+   "every reading the pre-fold rule admits is admitted identically (S2)",
+   "the sitting's open-row contradictions are unchanged (S6)",
+   "no ruling id loses its quote (S7)"
+  ],
+  "same_path": "OLD and NEW read the same text through the same shipped functions; only whole_reading differs",
+  "seeds": {
+   "fixed": [
+    20261028,
+    413
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "S0 emulation: the OLD patch reads as the pre-fold module (ruled_rows, ledger_rules)": true,
+  "S1 labels: exactly the hand-labelled readings newly admitted; NEVER ids never; 722/776/800/850 refused": true,
+  "S2 monotone: every reading the pre-fold rule admits, admitted identically": true,
+  "S3 quotes: every newly admitted quote is its label": true,
+  "S4 synth: no false id on any class of T or H; positives refused only in residual classes": true,
+  "S5 adoption: NEW is admissible and no admissible arm refuses fewer held-out positives": true,
+  "S6 sitting: ruled_rows gains CL-26, CL-02, CL-03 and moves CL-335; open-row contradictions unchanged": true,
+  "S7 adopt: by id gains exactly the labelled R ids not already held; no held id changes; addenda gain 619 620 622 623 820": false
+ },
+ "arms": {
+  "OLD": {
+   "labels": false,
+   "monotone": true,
+   "newly": {},
+   "false_ids": 0,
+   "H2_false_refused": 4200,
+   "admissible": false,
+   "T": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H2": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   }
+  },
+  "IDSEG": {
+   "labels": false,
+   "monotone": true,
+   "newly": {
+    "619 CL-115": "adopt that line",
+    "619 R-ECON-1": "adopt that line",
+    "619 R-ECON-2": "adopt your recommendation",
+    "620 CL-26": "adopt it",
+    "622 CL-02": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "622 R-CL-15": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "623 CL-03": "adopt it.",
+    "820 CL-335": "adopt e.",
+    "820 CL-342": "adopt e.",
+    "820 R-F91-8": "adopt e."
+   },
+   "false_ids": 5400,
+   "H2_false_refused": 0,
+   "admissible": false,
+   "T": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H2": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   }
+  },
+  "CLAUSE": {
+   "labels": false,
+   "monotone": true,
+   "newly": {
+    "619 CL-115": "adopt that line",
+    "619 R-ECON-1": "adopt that line",
+    "619 R-ECON-2": "adopt your recommendation",
+    "620 CL-26": "adopt it",
+    "622 CL-02": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "622 R-CL-15": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "623 CL-03": "adopt it.",
+    "800 R-F14-2": "yes",
+    "820 CL-335": "adopt e.",
+    "820 CL-342": "adopt e.",
+    "850 R-SP-2": "r-sp2 recommendation taken"
+   },
+   "false_ids": 13200,
+   "H2_false_refused": 0,
+   "admissible": false,
+   "T": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 0
+    }
+   },
+   "H2": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 0
+    }
+   }
+  },
+  "SENT": {
+   "labels": true,
+   "monotone": true,
+   "newly": {
+    "619 R-ECON-1": "adopt that line",
+    "619 R-ECON-2": "adopt your recommendation",
+    "620 CL-26": "adopt it",
+    "622 CL-02": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "622 R-CL-15": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "623 CL-03": "adopt it.",
+    "820 CL-335": "adopt e."
+   },
+   "false_ids": 5400,
+   "H2_false_refused": 0,
+   "admissible": false,
+   "T": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H2": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 600,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   }
+  },
+  "NEW": {
+   "labels": true,
+   "monotone": true,
+   "newly": {
+    "619 R-ECON-1": "adopt that line",
+    "619 R-ECON-2": "adopt your recommendation",
+    "620 CL-26": "adopt it",
+    "622 CL-02": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "622 R-CL-15": "remove it as a check but make sure it gets bought up when we set the real limit",
+    "623 CL-03": "adopt it.",
+    "820 CL-335": "adopt e."
+   },
+   "false_ids": 0,
+   "H2_false_refused": 0,
+   "admissible": true,
+   "T": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   },
+   "H2": {
+    "P_NONE_SR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_OWED": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_OTHER_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_PLAIN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_CITE_NEEDS": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_ABBREV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "P_RCL": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_PAREN": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_SAME_COLON": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ANAPHOR_PROV": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_BACKREF": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_NOQUOTE": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "N_ABBREV_SPLIT": {
+     "false_ids": 0,
+     "false_refused": 0
+    },
+    "R_TRAILING_PAREN": {
+     "false_ids": 0,
+     "false_refused": 600
+    },
+    "R_CONTENT": {
+     "false_ids": 0,
+     "false_refused": 600
+    }
+   }
+  }
+ },
+ "adoption_winner": "NEW",
+ "positive_refused_outside_residual": {
+  "T": [],
+  "H": [],
+  "H2": []
+ },
+ "sitting": {
+  "gained": [
+   "CL-02",
+   "CL-03",
+   "CL-26"
+  ],
+  "moved": [
+   "CL-335"
+  ],
+  "lost": [],
+  "contradictions_old": [],
+  "contradictions_new": []
+ },
+ "adopt": {
+  "gained_ids": [
+   "CL-02",
+   "CL-03",
+   "CL-26",
+   "R-CL-15",
+   "R-ECON-1"
+  ],
+  "changed_ids": [
+   "CL-335"
+  ],
+  "gained_addenda": [
+   619,
+   620,
+   622,
+   623,
+   820
+  ]
+ },
+ "verdict": "RED (7 of 8 invariants)"
+}

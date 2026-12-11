@@ -210,7 +210,7 @@ def addendum_rulings(block: str, n: int) -> List[Ruling]:
     `ADD-N`, never as an id."""
     from adaptive_apex.governance import ruling_record as RR
     out: List[Ruling] = []
-    for seg in RR.ruled_segments(block):          # negated, hypothetical and struck verbs already refused
+    for seg in RR.ruled_segments(block) + RR.option_segments(block):   # refused verbs stay out; CL-1391 option letters in
         wr = RR.whole_reading(seg, block)         # CL-413: a partial word scoped to its sentence
         if wr is None:
             continue

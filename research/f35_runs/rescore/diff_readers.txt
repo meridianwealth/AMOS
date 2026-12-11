@@ -1,0 +1,2 @@
+ruled_rows HEAD 267 built 268 gained ['CL-920'] lost [] changed ['CL-814']
+ruled_index without option segments 515 with 517 gained ['CL-814', 'R-CL814-2']

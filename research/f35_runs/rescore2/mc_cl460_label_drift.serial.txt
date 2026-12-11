@@ -1,0 +1,34 @@
+seed 7 day   0 D0: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00  D1: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  10 D0: fr=0.24 n= 61.8 old_subst=1.00 condition=0.77  D1: fr=0.00 n= 60.9 old_subst=1.00 condition=0.69  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  20 D0: fr=0.27 n= 42.8 old_subst=0.99 condition=0.63  D1: fr=0.00 n= 41.6 old_subst=0.99 condition=0.47  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  30 D0: fr=0.33 n= 30.1 old_subst=0.96 condition=0.58  D1: fr=0.00 n= 28.6 old_subst=0.95 condition=0.34  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  40 D0: fr=0.30 n= 21.1 old_subst=0.88 condition=0.48  D1: fr=0.00 n= 19.6 old_subst=0.86 condition=0.25  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  50 D0: fr=0.26 n= 14.7 old_subst=0.73 condition=0.40  D1: fr=0.00 n= 13.4 old_subst=0.72 condition=0.17  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  60 D0: fr=0.21 n= 10.5 old_subst=0.62 condition=0.29  D1: fr=0.00 n=  9.4 old_subst=0.61 condition=0.10  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  70 D0: fr=0.18 n=  7.4 old_subst=0.49 condition=0.23  D1: fr=0.00 n=  6.5 old_subst=0.47 condition=0.06  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  80 D0: fr=0.12 n=  5.2 old_subst=0.41 condition=0.17  D1: fr=0.00 n=  4.6 old_subst=0.39 condition=0.04  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 day  90 D0: fr=0.08 n=  3.7 old_subst=0.32 condition=0.11  D1: fr=0.00 n=  3.2 old_subst=0.29 condition=0.03  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 7 decision {'D3_zero_false_red': True, 'D3_power_ge_D1': True, 'D0_gap_reproduced': True, 'D1_meets_its_bar': False, 'adopt': 'D3'}
+seed 11 day   0 D0: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00  D1: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  10 D0: fr=0.26 n= 61.6 old_subst=1.00 condition=0.79  D1: fr=0.00 n= 60.7 old_subst=1.00 condition=0.69  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  20 D0: fr=0.36 n= 43.0 old_subst=1.00 condition=0.65  D1: fr=0.00 n= 41.7 old_subst=1.00 condition=0.46  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  30 D0: fr=0.34 n= 30.2 old_subst=0.98 condition=0.55  D1: fr=0.00 n= 28.8 old_subst=0.98 condition=0.33  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  40 D0: fr=0.27 n= 21.3 old_subst=0.90 condition=0.42  D1: fr=0.00 n= 20.1 old_subst=0.88 condition=0.22  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  50 D0: fr=0.23 n= 15.0 old_subst=0.78 condition=0.35  D1: fr=0.00 n= 13.9 old_subst=0.74 condition=0.17  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  60 D0: fr=0.18 n= 10.5 old_subst=0.60 condition=0.28  D1: fr=0.00 n=  9.6 old_subst=0.57 condition=0.10  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  70 D0: fr=0.17 n=  7.3 old_subst=0.50 condition=0.26  D1: fr=0.00 n=  6.5 old_subst=0.45 condition=0.08  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  80 D0: fr=0.13 n=  5.2 old_subst=0.34 condition=0.20  D1: fr=0.00 n=  4.6 old_subst=0.32 condition=0.06  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 day  90 D0: fr=0.12 n=  3.6 old_subst=0.26 condition=0.17  D1: fr=0.00 n=  3.2 old_subst=0.23 condition=0.04  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 11 decision {'D3_zero_false_red': True, 'D3_power_ge_D1': True, 'D0_gap_reproduced': True, 'D1_meets_its_bar': False, 'adopt': 'D3'}
+seed 739961 day   0 D0: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00  D1: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  10 D0: fr=0.23 n= 62.7 old_subst=1.00 condition=0.72  D1: fr=0.00 n= 61.6 old_subst=1.00 condition=0.67  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  20 D0: fr=0.32 n= 43.3 old_subst=1.00 condition=0.63  D1: fr=0.00 n= 41.9 old_subst=0.99 condition=0.47  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  30 D0: fr=0.34 n= 30.2 old_subst=0.98 condition=0.54  D1: fr=0.00 n= 28.6 old_subst=0.98 condition=0.29  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  40 D0: fr=0.35 n= 20.9 old_subst=0.92 condition=0.48  D1: fr=0.00 n= 19.5 old_subst=0.89 condition=0.20  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  50 D0: fr=0.30 n= 14.7 old_subst=0.78 condition=0.38  D1: fr=0.00 n= 13.6 old_subst=0.75 condition=0.12  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  60 D0: fr=0.23 n= 10.1 old_subst=0.68 condition=0.28  D1: fr=0.00 n=  9.2 old_subst=0.66 condition=0.07  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  70 D0: fr=0.18 n=  7.0 old_subst=0.56 condition=0.23  D1: fr=0.00 n=  6.4 old_subst=0.54 condition=0.04  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  80 D0: fr=0.14 n=  4.9 old_subst=0.45 condition=0.18  D1: fr=0.00 n=  4.4 old_subst=0.43 condition=0.03  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 day  90 D0: fr=0.14 n=  3.4 old_subst=0.32 condition=0.17  D1: fr=0.00 n=  3.0 old_subst=0.30 condition=0.01  D3: fr=0.00 n= 89.0 old_subst=1.00 condition=1.00
+seed 739961 decision {'D3_zero_false_red': True, 'D3_power_ge_D1': True, 'D0_gap_reproduced': True, 'D1_meets_its_bar': False, 'adopt': 'D3'}
+GREEN - adopt D3

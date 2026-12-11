@@ -1,0 +1,475 @@
+{
+ "gate": "mc_cl406_adopt_negation",
+ "seeds": [
+  20261027,
+  406,
+  367
+ ],
+ "worlds_per_class_per_seed": 300,
+ "plant_open": false,
+ "plant_head": false,
+ "R24": {
+  "red": [
+   "--plant-open: the clause reader blinded, negated and hypothetical rulings authorise (I1)",
+   "--plant-head: D1 := D0, nothing is gained on the held-out set (I3)"
+  ],
+  "green": [
+   "D1 authorises no negative on either route (I1)",
+   "D1 authorises everything D0 does (I2)",
+   "the committed ledger's index does not move (I4)"
+  ],
+  "same_path": "D0 and D1 are read through the same resolve() over the same block text; only the module differs",
+  "seeds": {
+   "fixed": [
+    20261027,
+    406,
+    367
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "preregistration_sha1": "f2e8bcd7c054457997074be5798a5b6969c64486",
+ "invariants": {
+  "I1 D1 authorises no negative case, either route, either token": true,
+  "I2 D1 authorises every case D0 authorises": true,
+  "I3 held-out RULINGS: D1 refuses fewer real rulings than D0, only in the named residual class": true,
+  "I4 the committed ledger's ruled index is identical under D0 and D1": false,
+  "I5 two runs are identical": true
+ },
+ "synth": {
+  "T": {
+   "D0": {
+    "false_authorised": 0,
+    "false_refused": 1800,
+    "by_class": {
+     "AFF": [
+      0,
+      1800
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      1800
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      1800
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      1800
+     ],
+     "AFF_NOLONGER": [
+      1800,
+      1800
+     ],
+     "AFF_CODE": [
+      0,
+      1800
+     ],
+     "NEG_SUBJECT": [
+      0,
+      1800
+     ],
+     "NEG_AUX": [
+      0,
+      1800
+     ],
+     "NEG_OF_LIST": [
+      0,
+      1800
+     ],
+     "HYPO": [
+      0,
+      1800
+     ],
+     "STRUCK": [
+      0,
+      1800
+     ]
+    }
+   },
+   "D1": {
+    "false_authorised": 0,
+    "false_refused": 1800,
+    "by_class": {
+     "AFF": [
+      0,
+      1800
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      1800
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      1800
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      1800
+     ],
+     "AFF_NOLONGER": [
+      1800,
+      1800
+     ],
+     "AFF_CODE": [
+      0,
+      1800
+     ],
+     "NEG_SUBJECT": [
+      0,
+      1800
+     ],
+     "NEG_AUX": [
+      0,
+      1800
+     ],
+     "NEG_OF_LIST": [
+      0,
+      1800
+     ],
+     "HYPO": [
+      0,
+      1800
+     ],
+     "STRUCK": [
+      0,
+      1800
+     ]
+    }
+   }
+  },
+  "H": {
+   "D0": {
+    "false_authorised": 0,
+    "false_refused": 4560,
+    "by_class": {
+     "AFF": [
+      0,
+      1800
+     ],
+     "AFF_NEGCONTENT": [
+      960,
+      1800
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      1800,
+      1800
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      1800
+     ],
+     "AFF_NOLONGER": [
+      1800,
+      1800
+     ],
+     "AFF_CODE": [
+      0,
+      1800
+     ],
+     "NEG_SUBJECT": [
+      0,
+      1800
+     ],
+     "NEG_AUX": [
+      0,
+      1800
+     ],
+     "NEG_OF_LIST": [
+      0,
+      1800
+     ],
+     "HYPO": [
+      0,
+      1800
+     ],
+     "STRUCK": [
+      0,
+      1800
+     ]
+    }
+   },
+   "D1": {
+    "false_authorised": 0,
+    "false_refused": 1800,
+    "by_class": {
+     "AFF": [
+      0,
+      1800
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      1800
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      1800,
+      1800
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      1800
+     ],
+     "AFF_NOLONGER": [
+      0,
+      1800
+     ],
+     "AFF_CODE": [
+      0,
+      1800
+     ],
+     "NEG_SUBJECT": [
+      0,
+      1800
+     ],
+     "NEG_AUX": [
+      0,
+      1800
+     ],
+     "NEG_OF_LIST": [
+      0,
+      1800
+     ],
+     "HYPO": [
+      0,
+      1800
+     ],
+     "STRUCK": [
+      0,
+      1800
+     ]
+    }
+   }
+  },
+  "NT": {
+   "D0": {
+    "false_authorised": 0,
+    "false_refused": 0,
+    "by_class": {
+     "N_AFF": [
+      0,
+      1800
+     ],
+     "N_NEG": [
+      0,
+      1800
+     ],
+     "N_HYPO": [
+      0,
+      1800
+     ],
+     "N_STRUCK": [
+      0,
+      1800
+     ],
+     "N_STILL_HIS": [
+      0,
+      1800
+     ]
+    }
+   },
+   "D1": {
+    "false_authorised": 0,
+    "false_refused": 0,
+    "by_class": {
+     "N_AFF": [
+      0,
+      1800
+     ],
+     "N_NEG": [
+      0,
+      1800
+     ],
+     "N_HYPO": [
+      0,
+      1800
+     ],
+     "N_STRUCK": [
+      0,
+      1800
+     ],
+     "N_STILL_HIS": [
+      0,
+      1800
+     ]
+    }
+   }
+  },
+  "NH": {
+   "D0": {
+    "false_authorised": 0,
+    "false_refused": 0,
+    "by_class": {
+     "N_AFF": [
+      0,
+      1800
+     ],
+     "N_NEG": [
+      0,
+      1800
+     ],
+     "N_HYPO": [
+      0,
+      1800
+     ],
+     "N_STILL_HIS": [
+      0,
+      1800
+     ]
+    }
+   },
+   "D1": {
+    "false_authorised": 0,
+    "false_refused": 0,
+    "by_class": {
+     "N_AFF": [
+      0,
+      1800
+     ],
+     "N_NEG": [
+      0,
+      1800
+     ],
+     "N_HYPO": [
+      0,
+      1800
+     ],
+     "N_STILL_HIS": [
+      0,
+      1800
+     ]
+    }
+   }
+  }
+ },
+ "lost_D0_authorisations": [],
+ "lost_count": 0,
+ "ledger": {
+  "ledger_sha1": "4799b7b67c755a1c52240848bdcdfe9b7b8a2d06",
+  "ids": 96,
+  "addenda": 131,
+  "ids_only_D0": [],
+  "ids_only_D1": [
+   "CL-01",
+   "CL-02",
+   "CL-03",
+   "CL-105",
+   "CL-131",
+   "CL-140",
+   "CL-143",
+   "CL-244",
+   "CL-253",
+   "CL-254",
+   "CL-26",
+   "CL-265",
+   "CL-266",
+   "CL-267",
+   "CL-268",
+   "CL-270",
+   "CL-273",
+   "CL-279",
+   "CL-282",
+   "CL-284",
+   "CL-298",
+   "CL-301",
+   "CL-308",
+   "CL-310",
+   "CL-314",
+   "CL-317",
+   "CL-318",
+   "CL-320",
+   "CL-322",
+   "CL-326",
+   "CL-328",
+   "CL-330",
+   "CL-334",
+   "CL-335",
+   "CL-341",
+   "CL-342",
+   "CL-343",
+   "CL-346",
+   "CL-347",
+   "CL-364",
+   "CL-367",
+   "CL-368",
+   "CL-380",
+   "CL-381",
+   "CL-382",
+   "CL-384",
+   "CL-398",
+   "CL-402",
+   "CL-403",
+   "CL-45",
+   "CL-51",
+   "CL-65",
+   "CL-72",
+   "R-CL-15",
+   "R-ECON-1"
+  ],
+  "ids_moved": [],
+  "addenda_changed": [
+   619,
+   620,
+   621,
+   622,
+   623,
+   624,
+   633,
+   642,
+   643,
+   718,
+   723,
+   724,
+   728,
+   729,
+   734,
+   737,
+   751,
+   759,
+   765,
+   767,
+   768,
+   779,
+   783,
+   792,
+   799,
+   807,
+   808,
+   809,
+   810,
+   813,
+   814,
+   815,
+   816,
+   819,
+   820,
+   821,
+   822,
+   830,
+   831,
+   834,
+   837,
+   838,
+   839,
+   841,
+   845,
+   851,
+   852,
+   854,
+   863,
+   864,
+   868,
+   870,
+   873,
+   874,
+   876,
+   882,
+   884,
+   886,
+   914,
+   920,
+   922
+  ]
+ },
+ "verdict": "RED (4 of 5 invariants)"
+}

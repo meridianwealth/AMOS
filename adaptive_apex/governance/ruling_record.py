@@ -142,6 +142,11 @@ HISTORY_DEPTH = 300                             #: vault commits walked to recov
 
 _ADDENDUM = re.compile(r"(?ms)^## Addendum (\d+)\b.*?(?=^## Addendum \d+\b|\Z)")
 _RULED_BY = re.compile(r"\b(ruled|ratified)\s+by\s+Hussain\b", re.I)
+#: CL-1391 (F35, session A2; `research/R-CL1391-ruled-parenthesised-option.md`): an OPTION LETTER between the verb
+#: and "by" is the record's own form ("RULED (A) by Hussain", 1345 and 1431; four forms on the ledger, measured).
+#: Letters or digits only: "(in part)" stays `_RULED_PART_BY`'s. Read by `option_segments`, never by `_RULED_BY`,
+#: whose acceptances CL-394's pin freezes (`tests/test_ruled_negation.py`: the reader only ever REMOVES them)
+_RULED_OPTION_BY = re.compile(r"\b(ruled|ratified)\s+\(([A-Za-z]{1,3}|\d{1,3})\)\s+by\s+Hussain\b", re.I)
 _NONE_LEAD = re.compile(r"^\s*none\b", re.I)
 _QUOTE = re.compile(r'\*"(.+?)"\*', re.S)
 #: never inside a ruling id: 622's `R-CL-15` amends a ruling and rules no fault row CL-15 (CL-413)
@@ -289,6 +294,27 @@ def reference_segments(block: str) -> List[str]:
     return segs
 
 
+def option_segments(block: str) -> List[str]:
+    """CL-1391: the `RULINGS:` segments that rule by an OPTION LETTER ("CL-814's R-CL814-2 RULED (A) by Hussain,
+    *"yes"*", 1431), made explicit as "RULED by Hussain (option A)" so every reader binds them as it binds a ruled
+    segment. Kept apart from `ruled_segments`, as CL-971's `reference_segments` is, because CL-394's pin freezes
+    that reader's acceptances. A negated or hypothetical verb, a "none" lead or an already-ruled segment is not
+    one. Measured 2026-12-11: two on the ledger, 1345 (CL-62) and 1431 (R-CL814-2)."""
+    segs = []
+    for line in block.split("\n"):
+        if not line.startswith("RULINGS"):
+            continue
+        for seg in split_top(rulings_body(line)):
+            s = seg.strip()
+            if not s or is_ruled_segment(s) or _NONE_LEAD.match(s):
+                continue
+            hits = [v for v in _RULED_OPTION_BY.finditer(s) if not verb_negated(s, v.start())]
+            if hits:
+                v = hits[0]
+                segs.append(s[:v.start()] + f"{v.group(1)} by Hussain (option {v.group(2)})" + s[v.end():])
+    return segs
+
+
 _RULING_ID = re.compile(r"\bR-CL(\d+)-\d+\b")
 
 
@@ -356,6 +382,18 @@ class WholeReading:
     scoped: bool = False        #: True when sentence scope admitted it (CL-413); False is the unchanged path
 
 
+#: his quotations, emphasised or plain: set aside before a partial word is looked for (CL-1422)
+_HIS_QUOTES = re.compile(r'\*"[^\n]*?"\*|"[^"\n]{1,200}"')
+
+
+def own_words(text: str) -> str:
+    """CL-1422 (F35, session A2): `text` with HIS quotations set aside. A partial word inside his words (1591's
+    *"provisional accepted"*) is his, never the record's partial claim: the rule `_BODY_OPEN` already states for
+    dated notes (CL-313). Measured 2026-12-11: of 13 ruled segments `whole_reading` refused, this changes 1591's
+    alone. Known limit: his quote saying a part stays open reads whole; the record states the part in its own words."""
+    return _HIS_QUOTES.sub(" ", text)
+
+
 def whole_reading(seg: str, block: str) -> Optional[WholeReading]:
     """CL-413 (2026-10-28, session prod-e0; `research/R-CL413-partial-scope.md`).
 
@@ -369,11 +407,11 @@ def whole_reading(seg: str, block: str) -> Optional[WholeReading]:
       and a citation without its own quote ("verbatim there", 776) would shadow the quoted ruling it cites.
     Fail-closed residual: a partial word in the ruled sentence itself refuses it, even where it qualifies the work
     ("replay owed", 850) or is the ruled content (722)."""
-    if not is_partial(seg):
+    if not is_partial(own_words(seg)):
         q, why = segment_quote(seg, block)
         return WholeReading(seg, q, why)
     units = sentences(seg)
-    partial_units = [u for u in units if _PARTIAL.search(u)]
+    partial_units = [u for u in units if _PARTIAL.search(own_words(u))]
     for u in partial_units:
         if not _ANY_ID.search(u) and not _NOTHING_PARTIAL.match(u):
             return None
@@ -626,7 +664,7 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
         hit = None
         fallback = False
         if q:
-            for seg in ruled_segments(block) + reference_segments(block):     # CL-971: and by reference
+            for seg in ruled_segments(block) + reference_segments(block) + option_segments(block):  # CL-971, CL-1391
                 if allow_partial:
                     if names_row(seg, row, ruling_ids=True):
                         rc = row_clause(seg, row, ruling_ids=True)        # CL-1066: the row's own clause
@@ -749,7 +787,7 @@ def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
     for m in _ADDENDUM.finditer(ledger_text):
         n, block = int(m.group(1)), m.group(0)
         fell = set()                                  #: rows THIS addendum bound by the fallback (CL-384)
-        segs = ruled_segments(block) + reference_segments(block)          # CL-971: and by reference
+        segs = ruled_segments(block) + reference_segments(block) + option_segments(block)  # CL-971, CL-1391
         q = verbatim_quote(block) if segs else None
         if q:
             for seg in segs:

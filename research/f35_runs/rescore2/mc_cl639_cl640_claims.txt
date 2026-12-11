@@ -1,0 +1,47 @@
+[
+ {
+  "seed": 639,
+  "worlds": 3000,
+  "n1": 0,
+  "n2": 0,
+  "n3": 0,
+  "d1_false_releases": 0,
+  "d1_negatives": 2314,
+  "d2_recall": 1.0,
+  "d2_positives": 686,
+  "d3_record": {
+   "CL-616": true,
+   "CL-140": false,
+   "CL-48": false,
+   "CL-45": false,
+   "CL-51": false,
+   "CL-521": false
+  },
+  "d4_any_deferral_false_rate": 0.5955056179775281,
+  "d4_se": 0.010202756015355472,
+  "fails": []
+ },
+ {
+  "seed": 640,
+  "worlds": 3000,
+  "n1": 0,
+  "n2": 0,
+  "n3": 0,
+  "d1_false_releases": 0,
+  "d1_negatives": 2282,
+  "d2_recall": 1.0,
+  "d2_positives": 718,
+  "d3_record": {
+   "CL-616": true,
+   "CL-140": false,
+   "CL-48": false,
+   "CL-45": false,
+   "CL-51": false,
+   "CL-521": false
+  },
+  "d4_any_deferral_false_rate": 0.5937773882559159,
+  "d4_se": 0.01028101646224187,
+  "fails": []
+ }
+]
+GREEN: every pre-registered clause holds

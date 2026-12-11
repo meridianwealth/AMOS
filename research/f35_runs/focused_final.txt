@@ -1,0 +1,19 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 80%]
+........................................................................ [ 90%]
+.....................................................................    [100%]
+717 passed in 979.52s (0:16:19)
+focused (test-select-4 direct): 46 test file(s) for 5 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/alerts/rulings.py, adaptive_apex/governance/adopt_authority.py, adaptive_apex/governance/ruling_record.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/alerts/rulings.py, adaptive_apex/governance/adopt_authority.py, adaptive_apex/governance/ruling_record.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+rc 0

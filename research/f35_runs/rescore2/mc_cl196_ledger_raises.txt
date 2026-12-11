@@ -1,0 +1,11 @@
+GREEN — 8 of 8 plants RED; shipped reader misroutes 0 of 9000 generated paragraphs and 0 of 300 retirement worlds; row claim HOLDS
+  L2_dev: shipped recall 0.896 precision 0.935 (false asks [635, 660, 663], missed [557, 583, 612, 626, 658]) | old reader recall 0.229 precision 0.733
+  L2_heldout: shipped recall 0.727 precision 0.889 (false asks [402, 482, 493], missed [404, 430, 442, 443, 446, 454, 457, 471, 483]) | old reader recall 0.061 precision 1.0
+  plant old_reader: RED  L1 5778/9000  retire 0/300  row-claim {'hidden_now_read': [], 'asked_wrongly_now_read': [528, 531, 534, 574]}
+  plant lead_none_scopes_paragraph: RED  L1 1607/9000  retire 0/300  row-claim {'hidden_now_read': [], 'asked_wrongly_now_read': []}
+  plant first_line_only: RED  L1 3593/9000  retire 0/300  row-claim {'hidden_now_read': [584, 629], 'asked_wrongly_now_read': []}
+  plant one_item_per_paragraph: RED  L1 2704/9000  retire 0/300  row-claim {'hidden_now_read': [584, 589, 591, 629], 'asked_wrongly_now_read': []}
+  plant negation_cue_ignored: RED  L1 3621/9000  retire 300/300  row-claim {'hidden_now_read': [584, 589, 591, 629], 'asked_wrongly_now_read': [528, 531, 534, 574]}
+  plant scope_ignores_terminator: RED  L1 1585/9000  retire 0/300  row-claim {'hidden_now_read': [584, 589, 591, 629], 'asked_wrongly_now_read': []}
+  plant provisional_read_as_owed: RED  L1 605/9000  retire 0/300  row-claim {'hidden_now_read': [584, 589, 591, 629], 'asked_wrongly_now_read': []}
+  plant waiting_noun_retires: RED  L1 0/9000  retire 148/300  row-claim {'hidden_now_read': [584, 589, 591, 629], 'asked_wrongly_now_read': []}

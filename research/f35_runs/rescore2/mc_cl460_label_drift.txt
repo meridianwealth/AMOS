@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl460_label_drift.py", line 242, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl460_label_drift.py", line 223, in main
+    res = run(s, a.worlds, a.vault, tmp)
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl460_label_drift.py", line 193, in run
+    acc[day][k][p] += _bad(leg(k, lines, held, fp0, sub / p, pinned))
+                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl460_label_drift.py", line 163, in leg
+    return G.score(vault, repo, truth)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl132_sitting_route.py", line 214, in score
+    listed = sorted(k for k in truth if k in named and k in _gfm_misshaped(vault))       # CL-995: A''
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl132_sitting_route.py", line 214, in <genexpr>
+    listed = sorted(k for k in truth if k in named and k in _gfm_misshaped(vault))       # CL-995: A''
+                                                            ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl132_sitting_route.py", line 206, in _gfm_misshaped
+    return {ln.split("|")[1].strip(" *") for ln in path.read_text(encoding="utf-8").splitlines()
+                                                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 788, in read_text
+    return f.read()
+           ~~~~~~^^
+MemoryError

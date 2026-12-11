@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_r_cl1007_1_run2.py", line 124, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_r_cl1007_1_run2.py", line 99, in main
+    T, B = items(led, OLD), items(led, cue)
+                            ~~~~~^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_r_cl1007_1_run2.py", line 82, in items
+    return {i.id for i in RL._ledger_items(str(d))}
+                          ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\adaptive_apex\alerts\rulings.py", line 1042, in _ledger_items
+    raises = [r for r in ledger_raises(para)
+                         ~~~~~~~~~~~~~^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\adaptive_apex\alerts\rulings.py", line 783, in ledger_raises
+    kind = ruling_sentence(s)
+  File "C:\dev\AdaptiveApex\wt-A2\adaptive_apex\alerts\rulings.py", line 679, in ruling_sentence
+    if provisional_cued(flat):                 # CL-1007: a negated cue in the record's own words is set aside
+       ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\adaptive_apex\alerts\rulings.py", line 627, in provisional_cued
+    for m in _LEDGER_PROVISIONAL_CUE.finditer(text))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NegationAwareCue' object has no attribute 'finditer'
