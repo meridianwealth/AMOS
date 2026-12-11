@@ -1,15 +1,8 @@
 {
- "addendum": 1691,
+ "addendum": 1702,
  "cluster": "F246-RULED-BEHAVIOUR-UNPLANTED",
  "dispositions": {
-  "1054": "DONE",
-  "1055": "DONE",
-  "1382": "DONE",
-  "1389": "DONE",
-  "1421": "DONE",
-  "920": "DONE",
-  "925": "DONE",
-  "934": "DONE"
+  "1326": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A15"
