@@ -1,0 +1,10 @@
+tests\test_cl1413_family_quota.py:103: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1413_family_quota.py::test_plant_a_row_whose_only_member_is_refused_is_not_owed
+FAILED tests/test_cl1413_family_quota.py::test_plant_a_bucket_with_no_queued_member_is_named_unreachable
+FAILED tests/test_cl1413_family_quota.py::test_plant_a_refused_member_never_carries_the_look
+FAILED tests/test_cl1413_family_quota.py::test_plant_unbucketed_members_match_the_spend_site_default
+FAILED tests/test_cl1413_family_quota.py::test_twin_a_creatable_member_keeps_every_row
+FAILED tests/test_cl1413_family_quota.py::test_twin_an_errored_quota_passes_through_unchanged
+FAILED tests/test_cl1413_family_quota.py::test_plant_hunt_plan_splits_the_quota_and_picks_creatable_members
+7 failed, 1 passed in 1.66s

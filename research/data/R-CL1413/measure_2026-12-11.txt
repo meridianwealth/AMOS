@@ -1,0 +1,23 @@
+cut ebkt-2026-10-01 cut_on 2026-10-01
+bucket ebkt-000: 1 members, register status {'FAIL': 1}, creation refused ['IEF.US']
+bucket ebkt-001: 184 members, register status {'PASS': 101, 'NO_RECORD': 70, 'FAIL': 10, 'NEEDS_LOOKTHROUGH': 3}, creation refused ['CANE.US', 'CORN.US', 'CPER.US', 'EFA.US', 'GSG.US']
+last plan 2026-12-11 phase 2026-Q4
+last plan quota rows 16 buckets Counter({'ebkt-000': 16})
+quota report {'density_gate': {'authorised': True, 'reason': 'density 10509.4 clears the floor 30.0'}, 'matrix_cells': 62, 'queue': 16, 'already_spent_this_phase': 0, 'cap': 8, 'charged_to': 'KU+UU tier share (P-R37); reported, UU has no lane in this loop'}
+  UNREACHABLE ma_crossover ebkt-000 members ['IEF.US']
+  UNREACHABLE log_corridor ebkt-000 members ['IEF.US']
+  UNREACHABLE aux_trend ebkt-000 members ['IEF.US']
+  UNREACHABLE lead_lag ebkt-000 members ['IEF.US']
+  UNREACHABLE aux_extreme ebkt-000 members ['IEF.US']
+  UNREACHABLE volume_spike ebkt-000 members ['IEF.US']
+  UNREACHABLE volatility_risk_premium ebkt-000 members ['IEF.US']
+  UNREACHABLE low_volatility ebkt-000 members ['IEF.US']
+  UNREACHABLE rsi2_trend ebkt-000 members ['IEF.US']
+  UNREACHABLE intraday_momentum ebkt-000 members ['IEF.US']
+  UNREACHABLE opex_week ebkt-000 members ['IEF.US']
+  UNREACHABLE nr7_close ebkt-000 members ['IEF.US']
+  UNREACHABLE abnormal_drop ebkt-000 members ['IEF.US']
+  UNREACHABLE abnormal_fall_fx ebkt-000 members ['IEF.US']
+  UNREACHABLE abnormal_rise_fx ebkt-000 members ['IEF.US']
+  UNREACHABLE abnormal_day_momentum ebkt-000 members ['IEF.US']
+Q4 sweep_end 184 with quota_spent 0
