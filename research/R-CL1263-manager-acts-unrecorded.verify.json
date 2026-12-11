@@ -1,0 +1,275 @@
+{
+ "version": 1,
+ "note": "research/R-CL1263-manager-acts-unrecorded.md",
+ "claims": [
+  {
+   "key": "0295fcf3db35127e",
+   "claim": "What stays open, stated. The scheduled task still has no redirect, so a line the manager prints and does not record (the per-loop \"skipped\" lines and the not-judged notices, which guard_not_judged.jsonl already records) is still lost.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1263-manager-acts-unrecorded.md",
+   "why": "Only the research note states the task has no redirect",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "05004ee10f92a79b",
+   "claim": "On an export of HEAD 7248aa83's tree (git archive), 7 failed, including every plant (P1, P2, P3).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:396a94dc",
+   "why": "Commit message: 7 RED on HEAD export incl. plants",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "0effdbb996c1b068",
+   "claim": "All 16 reds came from git harness fixtures.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1263/focused_build.txt",
+   "why": "Sampled tracebacks are all git fixture Permission denied",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1930a0c84069ad61",
+   "claim": "G2. 200 planted worlds per seed: the built record() equals TRUTH in every world (0 mismatches on each seed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1263_manager_acts/run_2026-12-11.json",
+   "why": "200 worlds each seed, g2_fail_count 0",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "266d06348594063c",
+   "claim": "Focused (tools/suite_time.py focused --scanners --run, 116 files, with the loop and store-write censuses): 1882 collected, 1864 passed, 2 skipped, 10 failed, 6 errors.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1263/focused_build.txt",
+   "why": "10 failed,1864 passed,2 skipped,6 errors =1882",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "30bcb304c85fb89c",
+   "claim": "CL-540's DAEMON_PAGE_AFTER_S = 660 is untouched; the page gains a line, not a new trigger.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "DAEMON_PAGE_AFTER_S still 660; page gains a why: line",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "35f40d8bf6dcd5b0",
+   "claim": "Worlds differing per seed (20261211 / 1263 / 51263): acts deduplicated 193 / 188 / 187; no dedup 192 / 189 / 191;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1263_manager_acts/run_2026-12-11.json",
+   "why": "old 193/188/187, none 192/189/191 match",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "4a395363b73ab288",
+   "claim": "G1. The live record replayed: 648 rows in, 648 out, in the same order (the predicted 648; the count did not move).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1263_manager_acts/run_2026-12-11.json",
+   "why": "g1_in 648, g1_out 648, predicted 648",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "4c7f2b3c3d9d505d",
+   "claim": "Output: research/data/R-CL1263/focused_build.txt and focused_reds_rerun_alone.txt.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1263/focused_build.txt",
+   "why": "Both named output files exist",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5fc9dbc5d0823704",
+   "claim": "The one error is a different test in test_cl907_import_check_blind_spot.py, where git said \"unable to write file .git/objects/...: Permission denied\", the shared .git/objects denial already with Hussain (ENV).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1263/focused_reds_rerun_alone.txt",
+   "why": "cl907 test error, .git/objects Permission denied",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "66a751a0efed7f80",
+   "claim": "Plants and twins (tests/test_cl1263_manager_acts_recorded.py, 9 tests).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1263_manager_acts_recorded.py",
+   "why": "Nine test functions counted",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "69a4cd2dd962979b",
+   "claim": "With tests/test_deploy_gate.py: 21 collected, 21 passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:396a94dc",
+   "why": "Commit message records 21 collected, 21 passed",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "711b59afb46a6e29",
+   "claim": "G4. A planted boot of 15 loops onto unchanged code adds 15 rows (the old rule: 0).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1263_manager_acts/run_2026-12-11.json",
+   "why": "g4_added 15",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "75b71eb70a5cff39",
+   "claim": "The 2 that passed are the deferral twin and the page without a root, both of which are correct on HEAD.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1263-manager-acts-unrecorded.md",
+   "why": "Two-passing-twins detail only in research note",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "764480645a3dae8d",
+   "claim": "CL-1264 (recovery A0, F203) is a different row and is not touched.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No git access; cannot confirm CL-1264 untouched",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "863b2745534dc7d2",
+   "claim": "Vault: CL-1263, W08.01 and W08.05.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "audit/handbacks/door_drafts/challenge/A6/r12_loop_manager_output.json",
+   "why": "Audit draft cites W08.01/W08.05; ledger grep found no CL-1263",
+   "run": "fbb9521f-a4af-4d3c-b3c1-fdea60ef92aa"
+  },
+  {
+   "key": "9d5b064ea7f32875",
+   "claim": "And it carries the cause to the page that already reaches a person, which the row names as the consumer (W08.05) but does not ask to be built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/Users/info/Documents/AMOS-vault/05-build/open-items.md",
+   "why": "Row cites W08.05 as consumer, requests no build",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "a7fe4a2a158d558e",
+   "claim": "On the build, 9 passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:396a94dc",
+   "why": "Commit message records 9 collected, 9 passed",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "b06a086391c44e6b",
+   "claim": "The 11 files carrying them were rerun alone: 264 collected, 263 passed, 1 error.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1263/focused_reds_rerun_alone.txt",
+   "why": "263 passed, 1 error = 264",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bbb0c425aa85fffa",
+   "claim": "A settled ruling it re-opens: CL-244's ruling (addendum 717) made the deferral one row, \"not 288 a day\".",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/deploy_gate.py",
+   "why": "Quote is a docstring; addendum 717 is the release-model ruling",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "c01d956b06cc14db",
+   "claim": "The gate scripts/mc_cl1263_manager_acts.py was committed ALONE at e8e8ccdb and is unchanged since.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1263_manager_acts.py",
+   "why": "Git history unreadable here; commit contents unchecked",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "cb0872a654f3b936",
+   "claim": "It ran on the build to its record with the fresh seed 51263: artifacts/mc_cl1263_manager_acts/run_2026-12-11.json, verdict GREEN, seeds [20261211, 1263, 51263], 0 failures.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1263_manager_acts/run_2026-12-11.json",
+   "why": "GREEN, three seeds, empty failures list",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "e520d35d8bf347e3",
+   "claim": "Every one of the 16 passed alone.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1263/focused_reds_rerun_alone.txt",
+   "why": "Only one error remains, a different test",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f164c3bb3ca42d0f",
+   "claim": "LAUNCH_REFUSED as an act 151 / 145 / 140.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1263_manager_acts/run_2026-12-11.json",
+   "why": "launch_act 151/145/140 match",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "f47f481fd85c1b80",
+   "claim": "It is why O2 was rejected and O1 built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1263-manager-acts-unrecorded.md",
+   "why": "Rationale only in research note; commit shows O1-style build",
+   "run": "fbb9521f-a4af-4d3c-b3c1-fdea60ef92aa"
+  },
+  {
+   "key": "f9be58f89720c047",
+   "claim": "A refusal that cannot be recorded is printed and never raises (the manager's existing fail-open shape for its recorders).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/daemon_manager.py",
+   "why": "_record_launch_refusal catches Exception and prints, never raises",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  },
+  {
+   "key": "fdc78edca73b3f2b",
+   "claim": "The plants were shown RED on HEAD by the test file instead (below).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1263-manager-acts-unrecorded.md",
+   "why": "Only the research note says plants shown RED on HEAD",
+   "run": "05ec5f95-ce73-450e-95f9-e0dc848889c4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "05ec5f95-ce73-450e-95f9-e0dc848889c4",
+   "cost_usd": 0.4665417,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "fbb9521f-a4af-4d3c-b3c1-fdea60ef92aa",
+   "cost_usd": 0.2321408,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

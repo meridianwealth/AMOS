@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1263-manager-acts-unrecorded.md",
+ "rows": [
+  {
+   "key": "1005ae3111a0b8dd",
+   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create",
+   "verdict": "VERIFIED",
+   "why": "Raw page text contains the sentence; claim fits",
+   "run": "fcb5a010-4a4b-4a4a-88d6-6ee8089a8737"
+  },
+  {
+   "key": "a04bb71b1979295b",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via summarizing tool",
+   "run": "fcb5a010-4a4b-4a4a-88d6-6ee8089a8737"
+  },
+  {
+   "key": "b28af38b89c3566b",
+   "url": "https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sentence seen only via tool summary",
+   "run": "fcb5a010-4a4b-4a4a-88d6-6ee8089a8737"
+  },
+  {
+   "key": "de016c8df8e22d4b",
+   "url": "https://csf.tools/reference/nist-sp-800-53/r5/au/au-3/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only in fetch-tool summary, not raw text",
+   "run": "fcb5a010-4a4b-4a4a-88d6-6ee8089a8737"
+  },
+  {
+   "key": "e4f18cb831e42e23",
+   "url": "https://supervisord.org/logging.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Log lines seen only via tool summary",
+   "run": "fcb5a010-4a4b-4a4a-88d6-6ee8089a8737"
+  },
+  {
+   "key": "efd2a64709e73f14",
+   "url": "https://docs.rsyslog.com/doc/configuration/action/rsconf1_repeatedmsgreduction.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes appeared only in tool summary at offset 100000",
+   "run": "fcb5a010-4a4b-4a4a-88d6-6ee8089a8737"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fcb5a010-4a4b-4a4a-88d6-6ee8089a8737",
+   "cost_usd": 0.19172960000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
