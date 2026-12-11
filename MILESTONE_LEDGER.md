@@ -122858,3 +122858,40 @@ LEFTOVERS: submit a new F58 close (A4, now) | receipt wording via last_whole aft
 FILES. `adaptive_apex/governance/evidence_snapshot.py` (`OBJECT_WRITES`, `WRITE_RETRY_DELAYS_S`, `_git`), `tests/test_cl1428_live_object_write_retry.py` (new), `research/R-CL1428-live-object-write-retry.md` (new), `research/cl1428/focused_raw.txt`, `adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json` (1428 DONE).
 
 RULINGS: none yet. Nothing was self-resolved: the marks and the delays are CL-550's (addendum 1275), reused.
+
+## Addendum 1709 — F245 / CL-1142 and CL-1424 BUILT PROVISIONAL (R-CL1142-1, O7r) and CL-1425 FIXED: the governor prices each bound line by its PERIOD, replayed from the fabric ledger every tick; a per-day line reads today's spend; a failed fetch is charged its call (session A8, worktree wt-A8, 2026-12-11)
+
+**The hand.** F245-AUTHORITY-LADDER-NEVER-STEPS, row CL-1142, handed by amos-assistant after the clear. CL-914 in the same cluster was built at addendum 1525. CL-1424 and CL-1425 were found while routing CL-1142 and were logged through the door (CL-1424: 2ae03ebf, vault 6ef0818c; CL-1425: 75138bc7, vault c6831e38). Both joined F245, owned by A8.
+
+**THE GAP (R3).** `BudgetGovernor.update_dual_price` had no caller, so every dual price stayed 0.0 and the reserve could never bind. Wiring it as built would have done harm, and the research shows why. Fed lifetime spend and prorated over the quarter, it prices the per-DAY data_fetch_cost line on 72 of 102 days of the live record, at 2.4% use. That price would bank every acquisition fetch and stop the pre-screener. Fed today's spend, it is blind at every scale, because realised spend never passes the ceiling that truncates it. The governor is also rebuilt three times per tick, so any price held in the object is lost. And the spend it reads was wrong in two ways: lifetime spend was checked against a per-day line (CL-1424), and failed fetches were ledgered at zero (CL-1425: 24,646 failed vs 775 charged).
+
+**BUILT.**
+- 01f49a18: `BudgetGovernor.for_tick(envelope, ledger, on)` replays each bound line's price from the ledger, strictly before `on`, and states why in `dual_basis`.
+  - A per-day line is 0 by construction. Its quota renews at midnight, so a carried price only wastes quota: about 13% fewer calls served in sustained-pressure worlds.
+  - A phase line uses the SHIPPED P-R18 rule with its unchanged constants, replayed over the completed days of the calendar quarter.
+- 01f49a18: `spend_by_period` returns today's spend for a per-day line and the lifetime sum for any other line (CL-1424). `line_period` is added.
+- d9dccbc6: `scripts/run_prospecting.py` builds all three governors with `for_tick`, prints each bound line's price and reason, and hands `spend_by_period` to the allocator and the pre-screener.
+- d9dccbc6: `emission.governed_series_provider` charges a failed fetch one call and counts it against today (CL-1425).
+
+**PROOF.**
+- Four-step note `research/R-CL1142-1-dual-price-four-steps.md`: READY on `tools/ask_readiness.py`.
+  - Step 1 at 9cf26961, broken again at aaba4fdb. Step 2 at d8bc6d96. Step 3 at 148a7dac, restated at 3cffc283.
+  - Pre-registration eb7e1675, amended at b5590be4, 2b098ddb and d4b26a45.
+- Gate `scripts/mc_cl1142_dual_price.py` (20e1af16): GREEN on seeds 1142 and 20261211 and a fresh seed at each run of record. Record `artifacts/mc_cl1142_dual_price_r12.json`, with the feasibility block read before scoring.
+  - Every plant failed its invariant: carried price fails I1, lifetime spend fails I4, a skipped day fails I6r.
+  - The first run read FAIL on I6. That was 1-ulp float rounding in the gate (`sum()` against `+=`): 0 days differed in sign or banking. It was re-registered and is recorded at section 7.
+- Tests:
+  - `tests/test_cl1142_dual_price_by_period.py`: 9 collected, 9 passed. 8 were RED on HEAD before the build. The two twins were RED there too, because `for_tick` did not exist yet.
+  - `tests/test_cl1425_failed_fetch_charged.py`: 3 collected, 3 passed. Both plants were RED on HEAD; the twin was GREEN.
+  - Focused set (34 files touching the governor, emission and run_prospecting): 343 collected, 340 passed, 3 deselected.
+- On the live record the per-day price reads 0 on all 102 days, which is correct: the line is slack.
+
+**Disclosed.** `tools/refetch_check.py` read both step-2 full-text quotes as SUMMARY-ONLY (note section 10). The recommendation rests on what those sources describe, not on their exact words.
+
+RULINGS: R-CL1142-1 PROVISIONAL, self-resolved under ledger 0766b79b. Four-step note `research/R-CL1142-1-dual-price-four-steps.md` (READY). The clause Hussain may want to rule is the phase horizon: the envelope phase has no end date, so this build uses `phase_calendar`'s calendar quarter (UNRULED, chosen a priori). Queued with amos-assistant for his confirm.
+
+LEFTOVERS:
+- a per-day line's price as a RANKING device needs measured unequal acquisition gains (gain is 1.0 a priori, UNMEASURED) `LIMIT — no measured acquisition gain`
+- the phase horizon for phase lines `RULING CL-1142`
+
+FILES. 01f49a18: `adaptive_apex/prospecting/budget_governor.py`, `tests/test_cl1142_dual_price_by_period.py` (new). d9dccbc6: `adaptive_apex/prospecting/emission.py`, `scripts/run_prospecting.py`, `tests/test_cl1425_failed_fetch_charged.py` (new), `tests/test_cl1142_dual_price_by_period.py`. Research: `research/R-CL1142-1-dual-price-four-steps.md`, `research/R-CL1142-gate/`, `scripts/mc_cl1142_dual_price.py`, `artifacts/mc_cl1142_dual_price*.json`. This commit: this addendum.
