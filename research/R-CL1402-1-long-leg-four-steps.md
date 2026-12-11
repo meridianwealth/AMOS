@@ -225,3 +225,12 @@ The fixed seeds reproduce round 2 exactly (the feasibility block draws nothing).
 ### The ask (for amos-assistant; built PROVISIONAL)
 
 R-CL1402-1: confirm (a) the flat benchmark (long leg = `on` over flat; the mean-benchmark is degenerate, `1 - f`); (b) the pooled patch share with coverage stated and None when unmeasured; (c) the disclosure: a short-only effect whose long leg sits within sampling noise of zero is credited ~1-2.5% of a full score, not exactly zero. Break test: section 3.1, re-read in section 7.
+
+## 12. Step 1 — each option broken alone, restated as of round 3 (2026-12-11; its own commit)
+
+On the live store (`research/R-CL1402-gate/measure_legs.py`, section 1) and the round-3 gate (section 11):
+- **O1 carried 1.0:** scores the 83 short-only present screens in full; fails I1b as a plant on every seed. Broken.
+- **O4 mean benchmark:** share = 1 - f whatever the returns; fails I3 as a plant. Broken.
+- **O3 per-screen share, averaged:** short-only credit ~6% (section 6); RED in round 1 on I1 and I2. Broken.
+- **O3p pooled per patch:** short-only credit 1.1-2.5%, I2 0.065-0.075, I3 0.94-0.96 (section 11). Holds; breaks only at the noise floor, where no estimator scores a near-zero long leg at exactly zero (I1 0.75-0.82).
+- **O5 zero until measured:** erases every patch without legs on record; reads absence as 0 (R4 (c)). Broken.
