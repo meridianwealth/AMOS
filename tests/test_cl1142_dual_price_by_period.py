@@ -125,3 +125,12 @@ def test_unbound_lines_keep_price_zero(tmp_path):
     gov = BudgetGovernor.for_tick(_env(), path, "2027-01-02")
     assert gov.dual_prices["tokens"] == 0.0
     assert "unbound" in gov.dual_basis["tokens"]
+
+
+def test_the_prospecting_tick_builds_every_governor_by_replay():
+    """Wiring (CL-1142 + CL-1424): the three governors run_prospecting builds
+    are replayed for the tick, and no site hands lifetime spend to a check."""
+    src = (REPO / "scripts" / "run_prospecting.py").read_text(encoding="utf-8")
+    assert src.count(".for_tick(") == 3
+    assert "spend_from_ledger(" not in src
+    assert src.count("spend_by_period(") == 2

@@ -366,8 +366,16 @@ def main() -> int:
                     passes=patch_pass.get(p, (None, None))[0],
                     pass_attempts=patch_pass.get(p, (None, None))[1])
                 for p, (looks, finds) in sorted(per_patch.items())])
-            gov = BudgetGovernor(Envelope.load(OUT / "envelope_phase1.json"))
-            spend = BudgetGovernor.spend_from_ledger(ledger.path)
+            # F245 / CL-1142 + CL-1424 (PROVISIONAL R-CL1142-1): prices
+            # replayed from the ledger by each line's period; spend read as
+            # each ceiling means it (a per-day line: today's).
+            _env1 = Envelope.load(OUT / "envelope_phase1.json")
+            gov = BudgetGovernor.for_tick(_env1, ledger.path, on)
+            spend = BudgetGovernor.spend_by_period(_env1, ledger.path, on)
+            for _k in sorted(gov.dual_basis):
+                if _env1.lines[_k].ceiling is not None:
+                    print(f"dual price {_k}: {gov.dual_prices[_k]:.4f} "
+                          f"({gov.dual_basis[_k]})")
             tick = args.tick or on
             # I27 HC-FREEZE (2026-10-03, R-7): level moves are the focus
             # allocation. The board is read before it; fail-open; a freeze
@@ -450,7 +458,8 @@ def main() -> int:
         ledger=FabricLedger(OUT / "fabric_ledger.jsonl"),
         provider=governed_series_provider(
             REPO / "data" / "cache",
-            governor=_AcqGov(_AcqEnv.load(OUT / "envelope_phase1.json")),
+            governor=_AcqGov.for_tick(_AcqEnv.load(OUT / "envelope_phase1.json"),
+                                      _acq_ledger.path, on),
             ledger=_acq_ledger, on=on, tick_id=(args.tick or on)),
         on=on,
         table_path=OUT / "targeting_table.json",
@@ -471,10 +480,11 @@ def main() -> int:
         BudgetGovernor as _Gov, Envelope as _Env)
     from adaptive_apex.prospecting.pre_screener import pre_screen_tick
     _ledger = FabricLedger(OUT / "fabric_ledger.jsonl")
-    _gov = _Gov(_Env.load(OUT / "envelope_phase1.json"))
+    _env3 = _Env.load(OUT / "envelope_phase1.json")
+    _gov = _Gov.for_tick(_env3, _ledger.path, on)
     prescreen = pre_screen_tick(
         snapshot=snapshot, gate=gate, governor=_gov,
-        spend_so_far=_Gov.spend_from_ledger(_ledger.path),
+        spend_so_far=_Gov.spend_by_period(_env3, _ledger.path, on),
         ledger=_ledger, on=on, tick_id=(args.tick or on),
         patch_rank=focus_ranks)
     # Kraken listings feed (addendum 213): the venue proposes, the board

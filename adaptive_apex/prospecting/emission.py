@@ -355,15 +355,24 @@ def governed_series_provider(cache_dir, *, governor, ledger, on,
         try:
             series = _fetch(node)
         except Exception as exc:
+            # F245 / CL-1425: the vendor charges a failed lookup (EODHD's
+            # limits page, quoted in data_vendors/fetch_memory.py: "Failed
+            # lookups are charged"), so a failed fetch costs its one call on
+            # the per-day line. A failure that never reached the vendor is
+            # counted too: an over-count makes the ceiling refuse earlier,
+            # never later.
+            with lock:
+                spent_state["today"] += cost["data_fetch_cost"]
             _queue(node, FabricEntry(
                 entry_id=f"{tick}-acqfetch-failed-"
                          f"{node.instrument}@{node.venue}",
                 event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
                 occurred_at=on, patch_id=node.patch_id,
-                cost_vector=dict(_ZERO_COST),
+                cost_vector=dict(cost),
                 findings=(f"{node.instrument}: fetch FAILED "
                           f"({type(exc).__name__}: {str(exc)[:150]}) — "
-                          "vendor error, not an envelope refusal")))
+                          "vendor error, not an envelope refusal; one call "
+                          "charged (CL-1425)")))
             return None
         with lock:
             spent_state["today"] += cost["data_fetch_cost"]

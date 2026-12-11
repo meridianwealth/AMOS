@@ -1,0 +1,13 @@
+________________ test_plant_a_failed_fetch_is_charged_one_call ________________
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-1abnu63t/ptoydoi22v/pytest-of-info/pytest-0/test_plant_a_fai
+    def test_plant_a_failed_fetch_is_charged_one_call(tmp_path):
+        assert "FAILED" in entry.findings
+tests\test_cl1425_failed_fetch_charged.py:18: AssertionError
+___________ test_plant_a_failed_fetch_counts_against_todays_ceiling ___________
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-1abnu63t/ptoydoi22v/pytest-of-info/pytest-0/test_plant_a_fai
+    def test_plant_a_failed_fetch_counts_against_todays_ceiling(tmp_path):
+        assert prov(_node("A-USD")) is None          # failed, but charged
+tests\test_cl1425_failed_fetch_charged.py:31: AssertionError
+FAILED tests/test_cl1425_failed_fetch_charged.py::test_plant_a_failed_fetch_is_charged_one_call
+FAILED tests/test_cl1425_failed_fetch_charged.py::test_plant_a_failed_fetch_counts_against_todays_ceiling
+2 failed, 1 passed in 1.67s
