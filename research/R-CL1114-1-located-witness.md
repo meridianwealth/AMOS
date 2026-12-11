@@ -1027,3 +1027,31 @@ half of the 1.02-1.1 worlds and under 5% at 1.2 and above.
 
 **Records.** `artifacts/mc_r_cl1114_1/run11.json` and `run12.json`, in the results commit; the
 wrapper gate committed ALONE before either run.
+
+## 29. Step 4d: results against pre-registration 6 at cb39358b (wrapper gate f2b6abb9; gates under test at blobs 0615572c and 347cf28c)
+
+Runs 11 (seed 20261229) and 12 (seed 20261230), C6 on 20261231 and 20270101, each run once; the
+wrapper unchanged since f2b6abb9 and both gates under test at their pinned blobs. Feasibility (o4e)
+FEASIBLE on both, read before anything was scored. Records `artifacts/mc_r_cl1114_1/run11.json`,
+`run12.json` (each carries `prereg` cb39358b).
+
+| Criterion | Prediction | Run 11 | Run 12 |
+|---|---|---|---|
+| C1 live | PASS: 34 applied, 0 moved, 0 seams | PASS: 34 applied of 738 series, 0 moved, 0 seams left | PASS: same |
+| C2 adjusted (W2) | PASS | PASS: 0 step-applies | PASS: 0 |
+| C3 raw (W1a) | PASS | PASS: no failing cell (4,946 of 5,600 applied) | PASS: none (4,932 of 5,600) |
+| C4 guard (W3g) | PASS | PASS | PASS |
+| C5′ served bytes | PASS: 0 wrong | PASS: W1b 1,118 step-applies, W5 22, W4 0; 0 wrong, 0 gaps | PASS: W1b 1,151, W5 22, W4 0; 0 wrong, 0 gaps |
+| C6 mc_f70 (S4 reported) | PASS, S4 RED | PASS: every scenario but S4 GREEN on both seeds | PASS: same |
+
+**Reported, deciding nothing:**
+- **C5 (bar label):** FAIL as predicted, only on W5 at 1.02 (run 11: 4, 5, 8 worlds at s_q 0, 0.0003,
+  0.0012; run 12: 6, 3, 11), each a placement at the bit-identical post-split print, scored exact by C5′.
+- **S4:** RED on 20261231 and 20270101: 54 of 150 small-split rows each (intraday 1.02 x24, 1.05 x18,
+  1.1 x12), every one APPLIED and exact (`research/cl1114/read_s4_exact_run1112.out.txt`). The §46.3 item.
+- **W3:** up to 100 (run 11) and 109 (run 12) of 200 step-applied at 1.02-1.1, up to 5 and 3 at 1.2
+  and above: within the prediction (about half; under 5%).
+
+**Verdict: GREEN.** The ruled step 4 for R-CL1114-1. Round 5d with L1 and L2 is the recommendation; it
+lands only after both R-CL1114-1 and the S4 §46.3 repair are ruled. Runs 7-10 (sections 24, 27), on
+pre-registrations the readiness reader could not read, agree in every figure and are kept as history.
