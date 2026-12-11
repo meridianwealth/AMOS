@@ -124052,3 +124052,14 @@ LEFTOVERS:
 - the O3' DATE-locator build `CL-1269` (BUILD)
 
 *Dated note 2026-12-11 (amos-assistant), so the ruling recorder can bind one quote:* CL-1269 RULED by Hussain, *"yes"* (the O3' DATE-locator build of Q1, with Q2 keeping section 46.9 as stated above); assigned to A3.
+
+## Addendum 1744 — CL-1269 RULED: the DATE-locator revisit boundary is built, as addendum 1743 records; one quote, for the ruling recorder (2026-12-11)
+
+*Session amos-assistant, live tree. Addendum 1743 records Hussain's two answers on CL-1269 in one sentence, so the ruling recorder could not tell which quote was the row's (CL-1066). This addendum restates the row's ruling with one quote only. It adds nothing: the grounds, the evidence and Q2's answer stand in 1743.*
+
+RULINGS: CL-1269 — RULED by Hussain, 2026-12-11: *"yes"* (build O3', the fixed revisit boundary located by DATE, per addendum 1743); assigned to A3.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the O3' DATE-locator build `CL-1269` (BUILD)
