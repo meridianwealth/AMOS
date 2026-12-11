@@ -124089,3 +124089,64 @@ RULINGS: none outstanding. CL-1420 is an engineering row (needs ruling: no).
 FILES. `adaptive_apex/governance/row_relations.py`, `adaptive_apex/governance/fault_intake.py`, `tools/log_fault.py`, `tests/test_cl1420_door_refusal_prints.py`, `research/R-CL1420-door-refusal-crash.md`, `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1718 — F120 / CL-1263 BUILT PROVISIONAL at 396a94dc: every Loop Manager act is now a row in the deploy decisions record, a refused launch is a LAUNCH_REFUSED row with its reason, and the page for a loop that stays down names the recorded cause (R-CL1263-1, PROVISIONAL, four-step note READY) (session A6, worktree wt-A6, 2026-12-11)
+
+**The hand.** F120-NIGHTLY-OVER-ITS-LIMIT, reopened. amos-assistant, 2026-12-11: *"Your hand is F120-NIGHTLY-OVER-ITS-LIMIT, REOPENED: close -442 is queued while CL-1263 is open (rows CL-726 + CL-1029, 1056, 1263). Build CL-1263, PROVISIONAL if unruled, focused WITH --scanners, W6. -442 repins."* F211 / CL-1248 was parked for this, with its step-1 measurements kept untracked in `research/data/R-CL1248-1/`.
+
+**The fault, routed (R4, answered at step 2, with clause (a)).** `scripts/daemon_manager.py` `start()`: `return f"{name}: REFUSED — {_launch_refusal()}"`. That line goes only to `print`. `adaptive_apex/governance/deploy_gate.py` `record()`: `if last and last.get("action") == d.action and last.get("fp_disk") == fp_disk: return False`. That drops every START onto the code a loop last started on, although its own docstring scopes the dedup to a deferral (*"so a deferral is one row, not 288 a day"*). Measured on the live record: the 2026-12-10 23:32Z boot started all 15 loops (their pid files' `started_at`) and `deploy_decisions.jsonl` has 0 rows between 23:00 and 01:00. With the two boots the row names, that is **3 boots, 45 loop starts, 0 rows**. **Clause (a):** the row and A12's note say a store-guard refusal and a stop are print-only. The code records both (`store_floor.record_refusal`; `guard_refusals.jsonl` has 3 rows under git's common directory). That half of the row does not hold, and the note says so.
+
+**The gap (R3).** Missing: a record of each act the manager takes (each start, each refused launch), and a page that names the recorded reason a loop is down. In its absence, a refused launch printed to a console the scheduled task does not keep, a boot or crash restart left only an overwritten pid file, and the P0 page said only that the loop was down. **What the build does that the check does not require:** it keeps every boot and crash restart with its release, so which code each loop came back on, and when, is answerable after the pid file is overwritten. It also carries the cause to the page that already reaches a person.
+
+**The build (396a94dc).**
+- `adaptive_apex/governance/deploy_gate.py`:
+  - `ACTS = (START, START_UNCOMMITTED, RESTART, "RESTART_RELEASE")` are always recorded. The one-row dedup is kept for the standing verdicts.
+  - `LAUNCH_REFUSED` is a new standing verdict.
+- `scripts/daemon_manager.py`: `_record_launch_refusal` records the refusal with its reason, release and root, before `start()` returns the refusal line. If the recording fails it prints, and never raises.
+- `adaptive_apex/governance/store_floor.py`: `refusal_rows` reads the guard's refusals.
+- `adaptive_apex/alerts/rules.py`:
+  - `down_cause` gives the loop's newest non-act decision, and a guard refusal dated on or after its newest act. When neither exists, it says no recorded refusal names a cause.
+  - `daemons_down(daemon_alive, root=None)` adds that as a "why:" line. The key `daemon:<name>` is unchanged, and an unreadable record is a diagnostic that never suppresses the page.
+  - `evaluate()` passes its root.
+
+**R-CL1263-1, PROVISIONAL (self-resolved; `research/R-CL1263-manager-acts-unrecorded.md` reads READY; routed to amos-assistant).** The choice is O1 (record every act; LAUNCH_REFUSED) with O4 (the page names the cause). Basis:
+- The code's own docstring scopes the dedup to a deferral.
+- NIST SP 800-53 AU-3 (A, through a mirror) sets what a record carries.
+- OWASP (B) lists start-ups and shut-downs among the events to log.
+- supervisord (B) writes a line per spawn and per exit.
+- rsyslog's own authors (B, Adiscon sells support) call repeat-collapsing *"a misfeature"*.
+
+Rejected:
+- O2, a row per printed line: about 4,300 rows a day; it duplicates three records; OWASP's *"It is important not to log too much"*.
+- O3, redirect the scheduled task: Hussain's act; prose, not rows.
+- O4 alone: it cannot name an unrecorded refusal.
+
+No new number. No ruling re-opened: CL-244's one-row deferral (addendum 717) and CL-540's `DAEMON_PAGE_AFTER_S = 660` are kept.
+
+**Four steps.** Step 1 9a47e3ad, step 2 b3c95740, step 3 7248aa83, pre-registration 63fa5258, gate committed ALONE e8e8ccdb, note records 776292ca. The gate ran on the build GREEN on seeds 20261211, 1263 and the fresh 51263 (`artifacts/mc_cl1263_manager_acts/run_2026-12-11.json`):
+- G1: the live record replayed, 648 rows in, 648 out.
+- G2: exact over 200 planted worlds per seed.
+- G3: every plant caught (acts deduplicated; no dedup; LAUNCH_REFUSED as an act).
+- G4: a planted boot adds 15 rows.
+- G5: the six page cases.
+
+**Tests.**
+- `tests/test_cl1263_manager_acts_recorded.py`: 9 collected. On an export of HEAD 7248aa83, 7 failed, every plant among them; the 2 that passed are the deferral twin and the page without a root. 9 passed on the build.
+- With `tests/test_deploy_gate.py`: 21 collected, 21 passed.
+- Focused (`tools/suite_time.py focused --scanners --run`): 1882 collected, 1864 passed, 2 skipped, 10 failed, 6 errors. All 16 reds came from git harness fixtures. Rerun alone, the 11 files gave 264 collected, 263 passed, 1 error. Every one of the 16 passed. The error was a different `test_cl907` test refused by git *"unable to write file .git/objects/...: Permission denied"* (ENV; the shared `.git/objects` denial already with Hussain).
+- The live lane did not run, for the same denial.
+- Output: `research/data/R-CL1263/`.
+- `scripts/fix_blast.py --commit 396a94dc` was started at about 15:35Z into `artifacts/fix_blast/cl1263_2026-12-11.json` and is still RUNNING at landing. It is cited as running, never as a result (CL-1068: its noise floor is open).
+
+**Classification.** Not money, a venue order, the universe or compliance. No §51 or §46.3 amendment. No external send beyond a line added to an existing page. No new number in a decision path.
+
+**Limits.**
+- The scheduled task still has no output redirect, so a printed line that is not recorded is still lost (by choice; O3 is Hussain's).
+- The guard's refusal record lives under git's common directory. A root that is not a git tree cannot resolve it, and the page then says so.
+- The loops and the notifier run the adopted release (CL-244), so nothing changes until a release carrying 396a94dc is adopted.
+
+RULINGS: PROVISIONAL R-CL1263-1 (O1 with O4), self-resolved and routed to amos-assistant for Hussain's confirm. No ruling was given in this session.
+
+FILES. Build 396a94dc: `adaptive_apex/governance/deploy_gate.py`, `scripts/daemon_manager.py`, `adaptive_apex/governance/store_floor.py`, `adaptive_apex/alerts/rules.py`, `tests/test_cl1263_manager_acts_recorded.py`, `research/R-CL1263-manager-acts-unrecorded.md` (section 5), `artifacts/mc_cl1263_manager_acts/run_2026-12-11.json`, `research/data/R-CL1263/focused_build.txt`, `research/data/R-CL1263/focused_reds_rerun_alone.txt`. Gate e8e8ccdb: `scripts/mc_cl1263_manager_acts.py`. Note records 776292ca. Vault 717ca9da: `05-build/open-items.md` (the CL-1263 cell). `MILESTONE_LEDGER.md` (this addendum). `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold).
+LEFTOVERS:
+- R-CL1263-1 is PROVISIONAL, awaiting Hussain's confirm through amos-assistant. `RULING CL-1263`

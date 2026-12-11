@@ -3538,6 +3538,10 @@ CL_DISPOSITION: dict = {
     # adjacent again (a hand fold had written a comment between, so fold_apply.apply_pin refused every automatic fold),
     # and a test asks apply_pin itself for the shape. Build dd4b6ca8
     "1430": FOLDED_DONE,
+    # F120 / CL-1263 (session A6, 2026-12-11, ledger addendum 1718; vault 717ca9da): every Loop Manager act is a row
+    # in the deploy decisions record, a refused launch is LAUNCH_REFUSED with its reason, and the down page names the
+    # recorded cause; PROVISIONAL R-CL1263-1 (READY four-step note). Build 396a94dc
+    "1263": FOLDED_DONE,
     # F286 / CL-1229..1376 (session A7, 2026-12-11, ledger addendum 1694; vault 7e95d3b5): ten gates that admitted
     # NaN or inf (economics, data integrity, sizing, the T2 live gate, both pearsons, the order boundary) refuse a
     # non-finite input by name. Build 5fa948af
