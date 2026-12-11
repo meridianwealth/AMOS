@@ -1,0 +1,61 @@
+{
+ "new_in_library": [
+  "adaptive_apex/alerts/ask.py: cost_usd: float = 0.0",
+  "adaptive_apex/research/basket_hold.py: turnover_cost: float = 0.0",
+  "adaptive_apex/research/cs_momentum.py: m_cost = s_cost = 0.0",
+  "adaptive_apex/research/design_sims/checker_v8_sim.py: OP_FIX_COST = 0.5",
+  "adaptive_apex/research/design_sims/harmonysim_repro.py: edge_share: float = 0.15, deep_cost: float = 10.0",
+  "adaptive_apex/research/design_sims/multisim.py: def run(e_ts, e_cs, N=10, T=750, k=3, seeds=200, cost=0.0005):",
+  "adaptive_apex/research/family_collinearity.py: cost: float = 0.0, pairs: int = 3) -> Breadth:",
+  "adaptive_apex/research/family_convention.py: COST_ROUND_TRIP = 0.0020",
+  "adaptive_apex/research/implementation_shortfall.py: explicit_cost_bps: float = 0.0,",
+  "adaptive_apex/research/rule_bench.py: COST_SHARPE_LIMIT = 1.0",
+  "adaptive_apex/runtime/cash_ledger.py: cost = 0.0",
+  "adaptive_apex/runtime/paper_portfolio.py: matched_cost = 0.0",
+  "adaptive_apex/strategy_testing/t1_strategy_tester.py: entry_cost = _field(cost, \"entry_cost_bps\", 12.5)",
+  "adaptive_apex/strategy_testing/t1_strategy_tester.py: exit_cost = _field(cost, \"exit_cost_bps\", 12.5)",
+  "adaptive_apex/testing/averaged_position.py: logret=sd.bar_logrets(series, rs.WARMUP), cost=0.0,",
+  "adaptive_apex/testing/containment.py: COST_MARGIN = 0.5"
+ ],
+ "ratio_excluded": [
+  "adaptive_apex/research/bucket_model.py: min_edge_to_cost: float = 1.5,",
+  "adaptive_apex/runtime/economics.py: cost_amplification: float = 0.0",
+  "adaptive_apex/runtime/economics.py: ~~With default haircut=0.25 and min_edge_to_cost=3.5, the gate effectively",
+  "adaptive_apex/runtime/economics.py: min_edge_to_cost: float = 2.0,",
+  "adaptive_apex/runtime/economics.py: edge_to_cost=0.0,",
+  "adaptive_apex/runtime/economics.py: realistic_edge_to_cost=0.0,",
+  "adaptive_apex/runtime/economics.py: edge_to_cost=0.0,",
+  "adaptive_apex/runtime/economics.py: realistic_edge_to_cost=0.0,",
+  "adaptive_apex/runtime/economics.py: edge_to_cost=0.0,",
+  "adaptive_apex/runtime/economics.py: realistic_edge_to_cost=0.0,",
+  "adaptive_apex/runtime/order_race_harness.py: economics=SimpleNamespace(expected_net_edge_bps=150.0, edge_to_cost=4.0,",
+  "adaptive_apex/runtime/order_race_harness.py: realistic_edge_to_cost=3.8))"
+ ],
+ "tiers": {
+  "config": {
+   "files": 23,
+   "old_scan": 0,
+   "widened": 4
+  },
+  "fixtures": {
+   "files": 3,
+   "old_scan": 0,
+   "widened": 0
+  },
+  "library": {
+   "files": 895,
+   "old_scan": 30,
+   "widened": 46
+  },
+  "notebooks": {
+   "files": 0,
+   "old_scan": 0,
+   "widened": 0
+  },
+  "scripts": {
+   "files": 1084,
+   "old_scan": 26,
+   "widened": 108
+  }
+ }
+}

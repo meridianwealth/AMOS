@@ -67,19 +67,41 @@ LOOKUP = dict(
 
 # --------------------------------------------------------------- T1 fixtures
 
+# CL-1359 (F310, 2026-12-11): the stem carries the plain word `cost`. Before,
+# it listed round_trip_cost, entry_cost and exit_cost only, so
+# `PLANTED_SIDE_COST_BPS = 80.0` on the decision path, `cost_side` (the name
+# T1's paper step takes) and `SIDE_COST` (the name the paper stage once used)
+# all read green. `cost` subsumes the three it replaces.
 _COST_STEM = (
-    r"(?:commission|fees?|slippage|spread|taker|maker|transaction_tax"
-    r"|round_trip_cost|entry_cost|exit_cost)"
+    r"(?:commission|fees?|slippage|spread|taker|maker|transaction_tax|cost)"
 )
 _COST_NAME = r"\w*" + _COST_STEM + r"\w*"
+
+# A RATIO of edge to cost is dimensionless, not a cost rate: `min_edge_to_cost`,
+# `realistic_edge_to_cost`, `cost_amplification` (cost bps per bp of net edge,
+# T8). Declared here, by name shape, and pinned by
+# tests/test_cl1359_cost_scan_scope.py's ratio twin. Deliberately NOT excluded:
+# `ratio` or `share` in a name, since a cost written as a fraction of notional
+# (`cost_ratio = 0.002`) is a rate.
+_COST_RATIO_NAME = re.compile(r"(?i)(?:_to_cost|cost_to_|amplification)")
 
 # A cost *rate* being declared: `fees_bps = 40.0`, `spread_bps: float = 8.0`,
 # `commission_bps=40.0,`. Deliberately not matched: reading a field off an
 # event with a fallback (`market_event.get("fees_bps", 0.0)`) declares no rate,
 # and neither does an edge/target/stop figure that merely ends in `_bps`.
 _COST_RATE_DECL = re.compile(
-    r"(?i)(?<![\w.])" + _COST_NAME + r"\s*(?::\s*[\w\[\], .|]+?\s*)?"
+    r"(?i)(?<![\w.])(?P<name>" + _COST_NAME + r")\s*(?::\s*[\w\[\], .|]+?\s*)?"
     r"=\s*[-+]?\d+(?:\.\d+)?\s*(?:[,)\]]|$)"
+)
+# Section 39's T1 scope is "source, configuration, fixtures and notebooks"
+# (CL-1359). A configuration key carrying a number: YAML `name: 80.0` on its own
+# line, JSON `"name": 80.0`.
+_COST_RATE_YAML = re.compile(
+    r"(?i)^\s*-?\s*[\"']?(?P<name>" + _COST_NAME + r")[\"']?\s*:\s*"
+    r"[-+]?\d+(?:\.\d+)?\s*(?:#.*)?$"
+)
+_COST_RATE_JSON = re.compile(
+    r"(?i)\"(?P<name>" + _COST_NAME + r")\"\s*:\s*[-+]?\d+(?:\.\d+)?\s*(?:[,}\]]|$)"
 )
 # A cost rate supplied as a positional fallback: `_field(cost, "entry_cost_bps", 12.5)`.
 # Zero fallbacks are excluded for the same reason as above — zero fabricates nothing.
@@ -89,6 +111,10 @@ _COST_RATE_FALLBACK = re.compile(
 
 # The registry is the one place a cost rate may be written down.
 _REGISTRY_MODULE = "adaptive_apex/execution/cost_registry.py"
+# ...and the configuration the registry itself loads its schedules from
+# (cost_registry.COST_SCHEDULES_CONFIG), which is the registry, not a second
+# source.
+_REGISTRY_CONFIG = "config/cost_schedules.yaml"
 
 # Every module the pipeline touches between a market event arriving and a
 # decision leaving. Mirrors test_determinism_harness._REPLAY_PATH_MODULES,
@@ -156,24 +182,229 @@ _KNOWN_COST_RATES_OUTSIDE_REGISTRY = {
     # appearing anywhere else under adaptive_apex/scenarios/ — the harness
     # included — still fails T1b.
     "adaptive_apex/scenarios/family_e.py": 1,
+    # CL-1359 (F310, 2026-12-11): the stem gained the plain word `cost`, so
+    # these were found by the WIDENED scan, not added since; each was read.
+    # (a) The one real rate. R1, chosen a priori for the measurement the
+    # family-convention rule stands on (addendum 1075), "a known gap of the
+    # ruling, stated there"; executed by the tester and creation loops. It is
+    # a revalidation measurement's flat rate, not a decision-path price.
+    "adaptive_apex/research/family_convention.py": 1,
+    # (b) Zero: an accumulator, a gross call or a defaulted field. A zero
+    # fabricates no rate but is a silent zero if it ever prices a trade, so it
+    # is frozen like live_binance_adapter.py's, not special-cased.
+    "adaptive_apex/alerts/ask.py": 1,  # cost_usd of a model call, not a trade
+    "adaptive_apex/research/basket_hold.py": 1,
+    "adaptive_apex/research/cs_momentum.py": 1,
+    "adaptive_apex/research/family_collinearity.py": 1,
+    "adaptive_apex/research/implementation_shortfall.py": 1,
+    "adaptive_apex/runtime/cash_ledger.py": 1,
+    "adaptive_apex/runtime/paper_portfolio.py": 1,
+    "adaptive_apex/testing/averaged_position.py": 1,
+    # (c) Not a cost rate though named for cost: a Sharpe limit (R-CL577-2,
+    # PROVISIONAL) and a pre-registered cost-basis margin (R-F68).
+    "adaptive_apex/research/rule_bench.py": 1,
+    "adaptive_apex/testing/containment.py": 1,
+    # (d) Design simulations' own parameters (research/design_sims/), read by
+    # no loop's pricing.
+    "adaptive_apex/research/design_sims/checker_v8_sim.py": 1,
+    "adaptive_apex/research/design_sims/harmonysim_repro.py": 1,
+    "adaptive_apex/research/design_sims/multisim.py": 1,
+}
+
+# CL-1359 (F310, 2026-12-11): T1c, scripts/ and tools/. Every entry but one is
+# a simulation, break-test, measurement or proof script (mc_, break_,
+# measure_, prove_) carrying its own pre-registered cost assumption, the R24
+# literal its gate is judged with. 30 of these files are inside a standing
+# loop's static import closure (measured 2026-12-11 with
+# governance/import_closure over health/reach.entries), so reach does not
+# exempt them; they are frozen. The one other is scripts/crypto_probe_run.py,
+# a `fees = 0.0` accumulator. A new script that needs a cost reads the
+# registry, or is listed here with its reason.
+_KNOWN_COST_RATES_IN_SCRIPTS = {
+    "scripts/break_cost_screen_selection.py": 3,
+    "scripts/break_paper_defects_3_to_13.py": 2,
+    "scripts/break_t1_paper.py": 5,
+    "scripts/crypto_probe_run.py": 1,
+    "scripts/mc_account_fee_state.py": 2,
+    "scripts/mc_cl1183_book_es.py": 1,
+    "scripts/mc_cl329_fx_floor_form.py": 1,
+    "scripts/mc_cl412_carried_decisions.py": 1,
+    "scripts/mc_cl482_forward_trusted_prefix.py": 1,
+    "scripts/mc_cl484_premium_data_block.py": 1,
+    "scripts/mc_cl486_forward_aux_replay.py": 1,
+    "scripts/mc_cl487_bar_clock.py": 1,
+    "scripts/mc_cl502_hold_run_record.py": 1,
+    "scripts/mc_cl517_intraday_family.py": 1,
+    "scripts/mc_cl521_per_bar_writes.py": 1,
+    "scripts/mc_cl534_queued_carry.py": 1,
+    "scripts/mc_cl577_rule_programme.py": 1,
+    "scripts/mc_cl614_nr4_point.py": 1,
+    "scripts/mc_cl65_sesoi_v2.py": 4,
+    "scripts/mc_cl697_fold_refit.py": 1,
+    "scripts/mc_cl721_replay_gate.py": 1,
+    "scripts/mc_cl762_delay_sweep.py": 1,
+    "scripts/mc_cl762_redo.py": 1,
+    "scripts/mc_cl778_tier_pass_power.py": 1,
+    "scripts/mc_cl803_probe_runner.py": 1,
+    "scripts/mc_cl808_corroborated_flat.py": 1,
+    "scripts/mc_cl880_forward_label.py": 1,
+    "scripts/mc_cost_model_false_negatives.py": 2,
+    "scripts/mc_cost_schedule_config.py": 1,
+    "scripts/mc_cost_sensitivity.py": 2,
+    "scripts/mc_cost_wiring_proposal.py": 2,
+    "scripts/mc_data_requirement_key.py": 1,
+    "scripts/mc_door_record.py": 2,
+    "scripts/mc_edge_hunt.py": 1,
+    "scripts/mc_edge_screen_shapes3.py": 2,
+    "scripts/mc_f02_gates.py": 2,
+    "scripts/mc_f02_wiring.py": 1,
+    "scripts/mc_f12_ensemble_rule.py": 1,
+    "scripts/mc_f174_swing_overlay.py": 2,
+    "scripts/mc_f199_cl59_admissibility.py": 1,
+    "scripts/mc_f57_proxy_fidelity.py": 3,
+    "scripts/mc_f60_regime_window.py": 1,
+    "scripts/mc_f68_forward_cost_basis.py": 4,
+    "scripts/mc_f72_fill_capture.py": 1,
+    "scripts/mc_f81_us_equity_spread_point.py": 1,
+    "scripts/mc_family_collinearity.py": 1,
+    "scripts/mc_fit_arms.py": 3,
+    "scripts/mc_impact_import.py": 1,
+    "scripts/mc_joint_signal_replay.py": 9,
+    "scripts/mc_joint_signal_replay_v2.py": 9,
+    "scripts/mc_judgement_audit.py": 2,
+    "scripts/mc_pilot_trade_unit.py": 1,
+    "scripts/mc_pit_replay.py": 1,
+    "scripts/mc_pooled_floor.py": 2,
+    "scripts/mc_position_sync.py": 1,
+    "scripts/mc_r_f94_1_witness.py": 1,
+    "scripts/mc_roll_identification.py": 1,
+    "scripts/measure_cl243_split_window.py": 1,
+    "scripts/measure_f01_validators.py": 1,
+    "scripts/measure_f212_kraken_tier_route.py": 3,
+    "scripts/prove_door_record_live.py": 2,
+    "scripts/sim_envelope_campaign2.py": 1,
+}
+
+# CL-1359 (F310, 2026-12-11): T1d, configuration, fixtures and notebooks.
+_KNOWN_COST_RATES_IN_CONFIG = {
+    # spread_bps_hard_block / soft / soft2 are spread GATE thresholds, and
+    # round_trip_cost_bps: 160.0 is the undated scalar CLAUDE.md's Cost
+    # section pins as a known limitation
+    # (test_cost_registry_pipeline_integration's
+    # test_the_undated_config_scalar_cannot_match_a_superseded_schedule).
+    "config/system.yaml": 4,
 }
 
 
-def _scan_cost_rates(paths) -> dict:
+def _declares_cost_rate(line: str, suffix: str = ".py") -> bool:
+    """Whether one line writes a cost rate down, read by the file's type.
+
+    Python (and a notebook's code cells): a declaration or a positional
+    fallback. YAML and JSON: a cost-named key carrying a number. A ratio of
+    edge to cost is not a rate (`_COST_RATIO_NAME`). Comments are not read.
+    """
+    stripped = line.strip()
+    if stripped.startswith("#"):
+        return False
+    suffix = suffix.lower()
+    if suffix in (".yaml", ".yml"):
+        matches = [_COST_RATE_YAML.search(line)]
+    elif suffix == ".json":
+        matches = list(_COST_RATE_JSON.finditer(line))
+    else:
+        matches = [_COST_RATE_DECL.search(line)]
+        if ".get(" not in line:
+            matches.append(_COST_RATE_FALLBACK.search(line))
+    for m in matches:
+        if m is None:
+            continue
+        name = m.groupdict().get("name") or m.group(0)
+        if not _COST_RATIO_NAME.search(name):
+            return True
+    return False
+
+
+def _lines_of(p: Path):
+    """(line, suffix) pairs a scan reads: a notebook's CODE cells only, read as
+    Python; any other file as itself."""
+    text = p.read_text(encoding="utf-8", errors="replace")
+    if p.suffix.lower() != ".ipynb":
+        return [(line, p.suffix) for line in text.splitlines()]
+    try:
+        cells = json.loads(text).get("cells", [])
+    except ValueError:
+        return []
+    out = []
+    for cell in cells:
+        if cell.get("cell_type") != "code":
+            continue
+        src = cell.get("source", [])
+        src = "".join(src) if isinstance(src, list) else str(src)
+        out.extend((line, ".py") for line in src.splitlines())
+    return out
+
+
+def _scan_cost_rates(paths, root: Path = REPO_ROOT) -> dict:
     found = collections.Counter()
     for rel in paths:
-        p = REPO_ROOT / rel
-        if not p.exists():
+        p = Path(root) / rel
+        if not p.is_file():
             continue
-        for line in p.read_text(encoding="utf-8").splitlines():
-            stripped = line.strip()
-            if stripped.startswith("#"):
-                continue
-            if _COST_RATE_DECL.search(line) or (
-                ".get(" not in line and _COST_RATE_FALLBACK.search(line)
-            ):
+        for line, suffix in _lines_of(p):
+            if _declares_cost_rate(line, suffix):
                 found[rel] += 1
     return dict(found)
+
+
+# Section 39, T1: "Static scan for cost literals across source, configuration,
+# fixtures and notebooks" (vault 01-architecture/S39-conformance-criteria.md).
+# Until CL-1359 the scan walked adaptive_apex/ only. Trees that are not this
+# repository's own code are not scanned: legend/ (archived, S7),
+# meridian-reference/ (S14), and caches.
+_NOT_OURS = ("legend/", "meridian-reference/", ".git/", ".venv/", "releases/")
+_CONFIG_SUFFIXES = (".yaml", ".yml", ".json")
+
+
+def _rel_files(root: Path, top: str, suffixes) -> list:
+    base = Path(root) / top
+    if not base.is_dir():
+        return []
+    return sorted(
+        p.relative_to(root).as_posix() for p in base.rglob("*")
+        if p.is_file() and p.suffix.lower() in suffixes
+        and "__pycache__" not in p.parts
+    )
+
+
+def _t1_scope_files(root: Path = REPO_ROOT) -> dict:
+    """Every file section 39's T1 scan reads, by tier."""
+    root = Path(root)
+    fixtures = _rel_files(root, "tests/fixtures", (".py",) + _CONFIG_SUFFIXES)
+    fixtures += sorted(
+        p.relative_to(root).as_posix() for p in (root / "tests").glob("*fixture*.py"))
+    notebooks = sorted(
+        rel for rel in (p.relative_to(root).as_posix()
+                        for p in root.rglob("*.ipynb"))
+        if not rel.startswith(_NOT_OURS) and ".ipynb_checkpoints" not in rel)
+    return {
+        "library": [p for p in _rel_files(root, "adaptive_apex", (".py",))
+                    if p != _REGISTRY_MODULE],
+        "scripts": _rel_files(root, "scripts", (".py",))
+        + _rel_files(root, "tools", (".py",)),
+        "config": [p for p in _rel_files(root, "config", _CONFIG_SUFFIXES)
+                   if p != _REGISTRY_CONFIG],
+        "fixtures": fixtures,
+        "notebooks": notebooks,
+    }
+
+
+def _inventory_breaches(found: dict, known: dict):
+    """(files with a rate the inventory does not list, {file: (found, allowed)}
+    where a listed file grew). The inventory may shrink; it must never grow."""
+    new_files = sorted(set(found) - set(known))
+    grown = {f: (n, known[f]) for f, n in found.items()
+             if f in known and n > known[f]}
+    return new_files, grown
 
 
 # ------------------------------------------------------------ T1: no literals
@@ -194,20 +425,32 @@ def test_t1a_no_cost_rate_is_written_anywhere_on_the_decision_path():
 def test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory():
     """Everything off the decision path that still writes a cost rate down.
     The inventory may shrink; it must never grow."""
-    all_py = sorted(
-        p.relative_to(REPO_ROOT).as_posix()
-        for p in (REPO_ROOT / "adaptive_apex").rglob("*.py")
-    )
-    found = _scan_cost_rates([p for p in all_py if p != _REGISTRY_MODULE])
+    found = _scan_cost_rates(_t1_scope_files()["library"])
+    new_files, grown = _inventory_breaches(found, _KNOWN_COST_RATES_OUTSIDE_REGISTRY)
+    assert not new_files, f"cost rate appeared in a new file: {new_files}"
+    assert not grown, f"cost rates added to {grown} (found, allowed)"
 
-    new_files = set(found) - set(_KNOWN_COST_RATES_OUTSIDE_REGISTRY)
-    assert not new_files, f"cost rate appeared in a new file: {sorted(new_files)}"
 
-    grown = {
-        f: (n, _KNOWN_COST_RATES_OUTSIDE_REGISTRY[f])
-        for f, n in found.items()
-        if n > _KNOWN_COST_RATES_OUTSIDE_REGISTRY[f]
-    }
+def test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory():
+    """Section 39's "source" is more than adaptive_apex/ (CL-1359): the loops
+    run scripts/ too (scripts/t1_paper_run.py is the tester's). Frozen as T1b
+    is: may shrink, never grow."""
+    found = _scan_cost_rates(_t1_scope_files()["scripts"])
+    new_files, grown = _inventory_breaches(found, _KNOWN_COST_RATES_IN_SCRIPTS)
+    assert not new_files, (
+        f"cost rate written in a script the inventory does not list: {new_files}. "
+        "Read it from the registry, or list the file in "
+        "_KNOWN_COST_RATES_IN_SCRIPTS with the reason it is not a second source")
+    assert not grown, f"cost rates added to {grown} (found, allowed)"
+
+
+def test_t1d_configuration_fixtures_and_notebooks_match_the_frozen_inventory():
+    """Section 39's "configuration, fixtures and notebooks" (CL-1359). The
+    registry's own schedule file is the registry and is not scanned."""
+    tiers = _t1_scope_files()
+    found = _scan_cost_rates(tiers["config"] + tiers["fixtures"] + tiers["notebooks"])
+    new_files, grown = _inventory_breaches(found, _KNOWN_COST_RATES_IN_CONFIG)
+    assert not new_files, f"cost rate written in configuration/fixture/notebook: {new_files}"
     assert not grown, f"cost rates added to {grown} (found, allowed)"
 
 
