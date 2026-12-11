@@ -6,6 +6,8 @@ on 2026-12-11 ("Build CL-1263, PROVISIONAL if unruled"). The row was logged from
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## 1. Step 1: the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -85,3 +87,30 @@ number**: no threshold or window is introduced. Engineering's to build, PROVISIO
 
 **Leaning: O1 with O4.** O1 makes the act and the refusal readable, and O4 carries the reason to the person the
 page already reaches. Step 2 grades the sources on recording each event versus deduplicating it.
+
+## 2. Step 2: the sources at each break, graded, and the stores re-read
+
+The sources were fetched by a research leg on 2026-12-11. WebFetch renders a page through a summariser, so each
+quote is the fetch's rendering of the page. NIST SP 800-92 and the csrc pages of SP 800-53 did not fetch (503, and
+the PDF came back as binary), so neither is cited. SP 800-53 AU-3 is cited from a mirror and marked as such.
+
+| Grade | # | Source | Read | Grade detail | Quote (verbatim, as fetched) | Bears on |
+|---|---|---|---|---|---|---|
+| A | S1 | NIST SP 800-53 Rev. 5, AU-3 "Content of Audit Records" (https://csf.tools/reference/nist-sp-800-53/r5/au/au-3/) | control text, from a mirror | A as an official federal standard; not a measurement; secondary copy | *"Ensure that audit records contain information that establishes the following: What type of event occurred; When the event occurred; Where the event occurred; Source of the event; Outcome of the event"* | What a row must carry (O1's row: action, at, loop, release, reason). It says what a record contains, not which events (AU-2, not fetched) |
+| B | S2 | OWASP Logging Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | page | B-equivalent: a community standard, not peer-reviewed; OWASP sells nothing | *"Application and related systems start-ups and shut-downs, and logging initialization (starting, stopping or pausing)"*; *"It is important not to log too much, or too little."* | For O1 (a start is an event to log), and the other way on volume (against O2) |
+| B | S3 | supervisord, "Logging" (https://supervisord.org/logging.html) | page | B: the tool's own specification; open source, sells nothing | *"INFO spawned: 'listener_00' with pid 27349"*; *"INFO exited: listener_00 (exit status 2; not expected)"* | An established supervisor writes one line per spawn and per exit with its cause, no dedup seen, and keeps the child's console in a SEPARATE channel (O1, and O3 as a different channel) |
+| B | S4 | rsyslog, "$RepeatedMsgReduction" (https://docs.rsyslog.com/doc/configuration/action/rsconf1_repeatedmsgreduction.html) | page | B: Adiscon sells rsyslog support | *"many people, including the rsyslog authors, consider this to be a misfeature."*; *"most log analysis tools need to see the repeated messages, they can't handle the 'last message repeated' format."* | Against deduplicating repeated EVENTS: even a counted collapse loses what readers need. Our dedup keeps no count at all |
+| B | S5 | systemd, journald.conf(5) (https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html) | page | B: the tool's own specification; open source | *"A message about the number of dropped messages is generated."* | Where suppression is needed for volume, the drop is itself recorded. Our dedup drops silently |
+| B | S6 | Microsoft Learn, "schtasks create" (https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) | page | B: Microsoft sells Windows | *"Users can't see or interact with programs or tasks run with system permissions."* | Confirms the console the Loop Manager prints to has no viewer (the row's premise) |
+
+**The other way.** S2 warns against logging too much and against *"alarm fog"*. It is the case against O2, which
+would write about 4,300 rows a day of "skipped". It does not argue against O1, whose rows are bounded by real
+launches. No fetched source argues that a redirected console should replace a discrete event record.
+
+### 2.1 The stores, re-read
+
+- Volume O1 would add, derived from data: the starts that the dedup dropped are at least the 45 boot starts of 1.1
+  over 6 days. Every other START, RESTART and RESTART_RELEASE is already written (289 rows in 648), because the
+  dedup only drops a repeat of the same action on the same fingerprint. O1 adds, at most, one row per real launch.
+- `daemon_code._held_since` re-read on 976394e1: it starts from the loop's newest row and returns None unless that
+  row is a hold. A recorded START after a hold is correct there: the held process was replaced.
