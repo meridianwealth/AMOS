@@ -456,3 +456,35 @@ world-days. The live record through O7r: 102 days, demand 25,549, served 25,549,
 **What the results say.** On the three deciding invariants that tested the recommendation (I1, I4,
 I5), O7r holds on every seed; the plants for I1 and I4 are seen. I6 is unanswered, not refuted: it
 must be re-registered with both paths summing alike, and its plant re-run.
+
+## 8. Step 4a — pre-registration, amended for I6 (2026-12-11; committed before the gate is changed)
+
+**Why.** Section 7: I6 failed on 1-ulp rounding because the gate's stepped object sums spend with
+`sum()` and the replay with `+=`. Nothing else in section 6 changes: I1, I4 and I5 stand as scored in
+section 7 and are not re-scored here.
+
+**The gate change, and only it.** In `scripts/mc_cl1142_dual_price.py`, `run_phase`'s stepped object
+accumulates the phase's (or, under the plant, the lifetime's) spend by `+=` in day order, exactly as
+`replay_phase_price` does. No other line changes. Committed ALONE after this section.
+
+**Seeds.** Fixed 1142 and 20261211; a NEW fresh seed drawn at run time (not 1164510693).
+
+**Invariants. Per seed, never pooled.**
+
+| | Invariant | Bar | If it fails (materiality) |
+|---|---|---|---|
+| I6r | Every phase world: the fresh replay's price for day t equals the stepped object's, at every t, both summing alike | exact, every world, every seed | the replay is not the stepped rule: the build may not ship the replay |
+| I6s | Reported with I6r, a bar: under section 6's original summation, the days on which the two differ in the price's sign or in whether the day is banked | 0, every seed | rounding changes a decision: the build must fix one summation for every reader |
+| I8 | Reported, NOT a bar: I1, I4, I5 as re-run by the changed gate, which must equal section 7's | none | a difference means the change touched more than I6: the gate is void |
+
+Deciding inputs: I6r, I6s
+
+**Plant.** `--plant-skip-day` (the stepped object misses one day's update) must make I6r fail.
+
+**Predictions.** I6r holds (one summation, the same order); I6s holds (section 7's diagnosis measured
+0 days); the skip-day plant fails I6r.
+
+**Break-test of this amendment.** *Reused holdout:* the change is to the gate's arithmetic, fixed
+before any run of it; seeds 1142 and 20261211 are re-used deliberately so I8 can compare, and a new
+fresh seed is drawn. *Uncounted trials:* this is the second registration of I6, recorded as such. The
+other five items are unchanged from section 6.
