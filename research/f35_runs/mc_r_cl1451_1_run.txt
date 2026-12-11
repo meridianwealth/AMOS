@@ -1,0 +1,14 @@
+scripts.mc_r_cl1007_1_cue_and_dispositions pinned c6cbfdb1: rc 1
+  now      C1 True  C2 True  C3 True  C4 False (SILENT)  C5 True (new OWED, today PROVISIONAL)
+  recorded C1 True  C2 True  C3 True  C4 False (SILENT)  C5 True (new OWED, today PROVISIONAL)
+scripts.mc_r_cl1007_1_run2 pinned e29a4e73: rc 0
+  now      C1 True  C2 True  C3 True  C4' True (new PROVISIONAL, today PROVISIONAL)  C5 True (new OWED, today PROVISIONAL)  C6 True (Q - B: ['ADD-1508'])
+  recorded C1 True  C2 True  C3 True  C4' True (new PROVISIONAL, today PROVISIONAL)  C5 True (new OWED, today PROVISIONAL)  C6 True (Q - B: ['ADD-1508'])
+scripts.mc_r_cl1007_1_cue_and_dispositions unpinned (live ledger): rc 1
+  now      C1 True  C2 True  C3 False  C4 False (SILENT)  C5 True (new OWED, today PROVISIONAL)
+scripts.mc_r_cl1007_1_run2 unpinned (live ledger): rc 1
+  now      C1 True  C2 True  C3 False  C4' True (new PROVISIONAL, today PROVISIONAL)  C5 True (new OWED, today PROVISIONAL)  C6 True (Q - B: ['ADD-1508'])
+K4: refused as a harness error: git show 0000000000000000000000000000000000000000:MILESTONE_LEDGER.md failed
+K1 True  K2 True  K3 True  K4 True  K5 True
+GREEN: A' reproduces both records and keeps the plant RED
+rc 0

@@ -5,7 +5,7 @@ F35-SITTING-RULING-ROUTE / CL-1451, session A2, worktree wt-A2, 2026-12-11. Logg
 (ledger 0766b79b; amos-assistant's relay of 2026-12-11, "an open ruling never stops a build"), it is researched by
 the four steps and the recommendation is built PROVISIONAL.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## 1. The question
 
@@ -115,3 +115,21 @@ Fixed seed 1451, declared and unused: nothing is sampled.
 - **K5, the mutant killed:** C3 True on both pinned runs.
 
 GREEN iff K1 to K5 all hold. One run, no re-runs, no amendments. On any miss, A' is not built.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_r_cl1451_1_pinned.py` (58232f5f), committed alone after the pre-registration (dfa8a994). It
+was compiled, never run, before commit. Run once, with the output kept verbatim in
+`research/f35_runs/mc_r_cl1451_1_run.txt`: **GREEN**, K1 to K5 all True.
+- **K1, K2:** pinned to c6cbfdb1 and e29a4e73, each gate's criteria line equals its record. Run 2's rc is 0.
+- **K3:** on today's ledger both read C3 False, so the plant of the defect stays RED.
+- **K4:** an unservable commit raises the harness error.
+- **K5:** C3 True on both pinned runs, so the bare-cue mutant is killed.
+
+Nothing was re-run or amended. **A' is adopted as the build, PROVISIONAL**, pending Hussain's ruling on
+R-CL1451-1. Overturn = revert the two gates' ledger-read lines.
+
+**Agreement:** step 1's measurement and the gate agree line for line. The pinned gates reproduce their records,
+and the unpinned ones read only C3 differently, which is the record moving, not the reader. Barr et al.'s caution
+(step 2) bounds A' to step-4 records of a fixed moment; it would not fit a clause about the present, and none is
+pinned.
