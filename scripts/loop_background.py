@@ -5195,8 +5195,10 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         _screen_cal = _fr.Calibration(
             shape=srec.shape, instrument=sym, trial_id=probe,
             total_bars=len(dated),
-            holdout_is_thin=bool(getattr(boundary_for_dated(dated),
-                                         "thin", False)),
+            # F62 / CL-1447: the visit's own holdout (CL-1269), and a real
+            # attribute; `getattr(boundary_for_dated(dated), "thin", False)`
+            # read one DatedBoundary never had, so it was False on every cell
+            holdout_is_thin=_visit.thin,
             available_marks=tuple(_cg.fields_held(str(REPO), sym, hunt_iv)))
         if probe in pool_ids:
             row = next(t for t in read(POOL)

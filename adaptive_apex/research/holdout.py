@@ -204,6 +204,14 @@ class DatedBoundary:
     thin_note: str = ""
 
     @property
+    def thin(self) -> bool:
+        """True where the holdout is under `THIN_HOLDOUT_ROWS` (F62 / CL-1447).
+        Callers read `boundary.thin`; before this property existed they read
+        it through `getattr(..., "thin", False)`, which answered False on every
+        boundary. Reported only, never a resize."""
+        return bool(self.thin_note)
+
+    @property
     def span_note(self) -> str:
         """What to report where the ruled span floor is not met. Reported,
         never acted on — moving the boundary would change past verdicts."""
@@ -390,6 +398,12 @@ class VisitBoundary:
     @property
     def holdout(self) -> int:
         return self.total - self.index
+
+    @property
+    def thin(self) -> bool:
+        """The visit's holdout is under `THIN_HOLDOUT_ROWS` (F62 / CL-1447):
+        reported, never resized."""
+        return self.holdout < THIN_HOLDOUT_ROWS
 
     @property
     def holdout_share(self) -> float:

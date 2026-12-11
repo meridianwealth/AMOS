@@ -1,0 +1,13 @@
+CL-1447 plants on HEAD cb440dce (git archive scratch tree; the test file copied in), 2026-12-11, session A3:
+E   TypeError: 'NoneType' object is not subscriptable
+E   AttributeError: 'DatedBoundary' object has no attribute 'thin'
+E   AttributeError: 'DatedBoundary' object has no attribute 'thin'
+E   AttributeError: 'VisitBoundary' object has no attribute 'thin'
+E   AssertionError: assert ([Call(func=Attribute(value=Name(id='_fr', ctx=Load(...)), attr='Calibration', ctx=Load()), args=[], keywords=[keyword(...pe', ctx=Load(...))), ..., keyword(arg='available_marks', value=Call(func=Name(...), args=[Call(...)], keywords=[]))])] and False)
+FAILED tests/test_cl1269_date_located_boundary.py::test_plant_the_registration_row_counts_the_located_holdout
+FAILED tests/test_cl1269_date_located_boundary.py::test_plant_a_thin_holdout_reads_thin_on_the_boundary_owner
+FAILED tests/test_cl1269_date_located_boundary.py::test_twin_a_full_holdout_is_not_thin
+FAILED tests/test_cl1269_date_located_boundary.py::test_plant_the_visit_reports_thin_on_its_own_located_holdout
+FAILED tests/test_cl1269_date_located_boundary.py::test_plant_the_creation_screen_calibration_reads_the_visits_thin_flag
+5 failed, 16 passed in 3.47s
+NOTE: test_plant_the_registration_row_counts_the_located_holdout fails in this scratch tree ('NoneType' object is not subscriptable: _registration_record returns None there) because the archive carries no data/; the existing tests/test_cl99_registration_record.py::test_the_loop_writes_the_registration_row_for_a_batch fails the same way in it. Both pass in the worktree. The CL-1447 plants are the four *thin* tests.

@@ -293,3 +293,31 @@ def test_plant_a_replay_rebuilds_the_reservation_from_the_rows_manifest():
     assert got["reservation"]["boundary_index"] == 75
     row["inputs"]["reservation"] = jr.reservation_identity(None)
     assert "reservation" not in mod.recorded_spec(row)[0]
+
+
+# ------------------------------------------------------------------ CL-1447: the thin flag
+
+def test_plant_a_thin_holdout_reads_thin_on_the_boundary_owner():
+    rows = [(d, 0.0) for d in _days("2020-01-01", 100)]          # 25 holdout rows
+    b = ho.boundary_for_dated(rows)
+    assert b.holdout < ho.THIN_HOLDOUT_ROWS and b.thin_note
+    assert b.thin is True
+    assert getattr(b, "thin", False) is True                    # the callers' reading
+
+
+def test_twin_a_full_holdout_is_not_thin():
+    rows = [(d, 0.0) for d in _days("2020-01-01", 1000)]
+    assert ho.boundary_for_dated(rows).thin is False
+    assert ho.visit_boundary(rows, None).thin is False
+
+
+def test_plant_the_visit_reports_thin_on_its_own_located_holdout():
+    first = [(d, 0.0) for d in _days("2020-01-01", 100)]
+    res = _reserve(first)
+    assert ho.visit_boundary(first, res).thin is True
+
+
+def test_plant_the_creation_screen_calibration_reads_the_visits_thin_flag():
+    fn = _func(LOOP, "run_cell_pipeline")
+    cals = [c for c in _calls(fn, "Calibration") if _kw(c, "holdout_is_thin") is not None]
+    assert cals and all(ast.unparse(_kw(c, "holdout_is_thin")) == "_visit.thin" for c in cals)
