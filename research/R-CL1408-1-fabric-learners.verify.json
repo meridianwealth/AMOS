@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "note": "research/R-CL1408-1-fabric-learners.md",
+ "claims": [
+  {
+   "key": "029fd116c7025d43",
+   "claim": "Kept: the sum (741) exceeds T and has no meaning in the formula.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "only the research note states it",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "107ad16e84743fb8",
+   "claim": "What the gate does show, as predicted: the shipped detector alarms on 99% of ticks in every world, with or without change (P-SHIPPED RED; step 1 reproduced).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "ship_density 0.9902 everywhere; P-SHIPPED RED",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "154ef7c3f2d6a5cf",
+   "claim": "New step 3 (revisiting the recommendation, as the pre-registration requires): the recommendation stands with one change and one reason added.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "Recommendation text appears only in research note",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "390a806dcfa87ea5",
+   "claim": "Seed: 1408; K1: pass; K2: fail; K3: pass; K4: pass; CAL alarm instants ρ 0 / .005 / .02: 0.16 / 1.99 / 4.03; SHIP alarm density: 0.990; γ error CAL / SHIP at ρ 0: 0.004 / 0.249; CAL detects jumps ≥ 0.3 within 10 ticks, ρ .005 / .02: 0.1% / ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "seed 1408 figures match artifact JSON",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "3e40a48138c0edf4",
+   "claim": "(5) the index basis says plainly that no window applies.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "3fa981c986af953c",
+   "claim": "At the calibrated λ (median 12.8, maximum 25.6, against the shipped 0.05) each patch alarms at most about once in a horizon, so the sum and the instant count nearly coincide (γ error 0.1395 against 0.1414 at ρ 0.02, seed 20261211): the guar",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "Gate figures match; 741 vs 95 only in research note",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "425a2516b3e301d2",
+   "claim": "Why K2 failed (found, not tuned). P-SUM removes one guard, counting alarm instants instead of their sum.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1408_1_detector.py",
+   "why": "P-SUM defined as sum counting; record shows it not RED",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "4635d9c3a0af35d8",
+   "claim": "γ and the window recorded each tick, AMBER only, fed to nothing this phase (S5: overstated change costs over-exploration; the design's own words \"re-ruled at boundaries\"): the phase boundary reads the recorded instant density and his ruling",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation text only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "four-step marker only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "55c010aa5ab3f47a",
+   "claim": "GREEN twin CAL; the same seeded world per draw; fixed seeds 1408 and 20261211 and a fresh seed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "Seeds 1408, 20261211, fresh; CAL green twin, same world",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "5693aca51071f37d",
+   "claim": "ALTERNATIVE: feed the shrunk ready rate now (C-L13 met at once), everything else as recommended.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "alternative only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "599160074070f792",
+   "claim": "Small N per cell: about 3 members a patch makes each daily yield a coarse share; the calibration is per patch-set, not per patch.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "break-test text only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "5eeaf0080cd8c725",
+   "claim": "Simulation leg: scripts/mc_r_cl1408_1_detector.py (R24 literal: RED plants P-SHIPPED and P-SUM, P-SUM found not to RED;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1408_1_detector.py",
+   "why": "Script names plants P-SHIPPED and P-SUM; P-SUM not RED",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "632e99397989dd2c",
+   "claim": "K1, K3 and K4 held on seeds 1408, 20261211 and fresh 2063853445.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "K1,K3,K4 True on all three seeds",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "72e4ce65fa92386d",
+   "claim": "Cost differences: one ledger fold a tick (measured ~1 s).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "~1 s measurement only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "740ea11470aa0820",
+   "claim": "Gate scripts/mc_r_cl1408_1_detector.py (a447ec8c, committed alone, unedited since; smoke-run on one world per ρ for crashes before its commit, no criterion read), run 2026-12-11.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:a447ec8c",
+   "why": "single commit touching gate script, script only",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "7777b215af79eb61",
+   "claim": "Uncounted trials: 14 options and refinements above; the detector and the report are zero KC4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "option count only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "7bbbfcb2d8e90fe6",
+   "claim": "Seed: 20261211; K1: pass; K2: fail; K3: pass; K4: pass; CAL alarm instants ρ 0 / .005 / .02: 0.18 / 1.88 / 4.29; SHIP alarm density: 0.990; γ error CAL / SHIP at ρ 0: 0.003 / 0.249; CAL detects jumps ≥ 0.3 within 10 ticks, ρ .005 / .02: 0.5",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "All seed 20261211 figures match after rounding",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "8ff34affa389a714",
+   "claim": "Kept: R-a zeroes 11 patches, some only unfetched.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "11-patch count only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "97afbb08484d4fec",
+   "claim": "Calibrated to one false alarm per horizon, it is honest under no change (γ within 0.004 of the truth) but nearly blind: it catches 0.1-0.5% of real jumps of 0.3 or more within ten ticks, because a coarse share of about three members leaves ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "err_cal ≤0.0044 at rho 0; detect 0.1-0.5%",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "a4933ad7c9814316",
+   "claim": "At ρ 0.02 it under-reports change (γ error 0.14 against the uncalibrated detector's 0.06, the uncalibrated one right by accident because it alarms on every tick).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "err_cal 0.14 vs err_ship 0.06 at rho 0.02",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "a695b104be1c9f31",
+   "claim": "Dated correction to step 3, 2026-12-11 (session A15), before the pre-registration: the calibration target \"at most one alarm per patch over the horizon\" is wrong for the count it feeds: 43 patches each allowed one false alarm give up to 43 ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "derived_discount(43,102) gives γ 0.838",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "b6f6918d4e938867",
+   "claim": "The phase-boundary ruling on feeding γ should therefore also consider a detector on a less coarse signal (the patch's recut pass rate or a pooled class yield), which this ask does not build.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "Proposal appears only in research note",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "b8f750980d98d91a",
+   "claim": "Reason: the gate shows the calibrated detector cannot see changes of realistic size on yields of this coarseness, so a γ fed from it would be ~1 (no forgetting) whatever happens, and an uncalibrated γ forgets on noise.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "g_cal 0.95-0.997, near 1; ship forgets on noise",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "bbf0584ed28d7a4d",
+   "claim": "The effective patch count is left as computed (2a1879a4), its vacuity printed each tick with the strongest link; whether the linkage moves is not asked here (a new number with its own measurement: research/R-CL1409-taxonomy-importer.md, 39 ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "only the research note states it",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "c014b549ba21350d",
+   "claim": "At the phase boundary the report is read and each feed (γ, ready rate, screening yield) is a ruling on its recorded figure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "c144f8bf0753494a",
+   "claim": "(4) the tier grid, one row per phase;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "c4491c8143558ed3",
+   "claim": "(3) the screening yield per patch;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "c52ad3d6a32c025b",
+   "claim": "On the store it alarms on 95 of 102 days; in the gate it alarms on 99% of ticks with or without change.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "99% in gate verified; 95 of 102 only in note",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "c775f2911f418f75",
+   "claim": "Break-test (addendum 411's seven items): reused holdout / hindsight labels: λ is calibrated on shuffled yields (change removed), never on outcomes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "break-test text only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "d0f0b22a7e0b4415",
+   "claim": "(2) the ready rate per patch, shrunk toward the pool, with P-R9 proposals counted apart;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "d200d0461bcadfe8",
+   "claim": "A settled ruling it re-opens: none: the design rules the detector AMBER-only and γ \"re-ruled at boundaries\"; the hysteresis band and exploration cap stay CL-1392's.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "design ruling cited only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "d99ad7fb19b708ed",
+   "claim": "Ready rate recorded beside the index, proposals kept apart from refusals, shrunk toward the pool (S4), feeding nothing this phase.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation text only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "db42fbb4f503f863",
+   "claim": "RECOMMENDATION: record every learner this phase, feed none, calibrate the detector. Each tick: (1) the change detector on each patch's yields with λ calibrated on that patch-set's shuffled yields at one false alarm per patch per horizon, it",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "recommendation only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "db58d0287b288bc1",
+   "claim": "Seed: 2063853445; K1: pass; K2: fail; K3: pass; K4: pass; CAL alarm instants ρ 0 / .005 / .02: 0.30 / 1.81 / 4.13; SHIP alarm density: 0.990; γ error CAL / SHIP at ρ 0: 0.004 / 0.249; CAL detects jumps ≥ 0.3 within 10 ticks, ρ .005 / .02: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "All seed 2063853445 figures match after rounding",
+   "run": "996a70f4-73ca-4735-bb15-4e2caa5a845b"
+  },
+  {
+   "key": "e0e2a3c3ae6dd4cc",
+   "claim": "RED: K2 failed on every seed (P-SUM did not RED);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "K2 False on all seeds; P-SUM False",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "eefa74fa66980fce",
+   "claim": "Record artifacts/mc_r_cl1408_1/run_2026-12-11.txt (stdout, with the full JSON).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1408_1/run_2026-12-11.txt",
+   "why": "artifact exists with stdout and full JSON",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  },
+  {
+   "key": "fd522ea438e7a8f2",
+   "claim": "The basis text stops implying a window: every INDEX_VALUE basis says \"SW-UCB form\"; it will say \"no window (forgetting deferred: γ 1, recorded γ x on the calibrated detector)\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1408-1-fabric-learners.md",
+   "why": "design intent only in research note",
+   "run": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "97dbe766-e75d-41aa-9f8c-a2f77b5b8261",
+   "cost_usd": 0.3119916,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "996a70f4-73ca-4735-bb15-4e2caa5a845b",
+   "cost_usd": 0.24847299999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1408-1-fabric-learners.md",
+ "rows": [
+  {
+   "key": "183727b4be30e89d",
+   "url": "https://ar5iv.labs.arxiv.org/html/2210.17342",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Lorden quote and e^b relation via summary; partial read",
+   "run": "cee8edab-7c9f-4e5e-8630-bb3cbcbac71d"
+  },
+  {
+   "key": "258de66d9a2537b1",
+   "url": "https://ar5iv.labs.arxiv.org/html/1012.1161",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes and 18-player scope via summary only",
+   "run": "cee8edab-7c9f-4e5e-8630-bb3cbcbac71d"
+  },
+  {
+   "key": "81b03b472f65d133",
+   "url": "https://ar5iv.labs.arxiv.org/html/1210.5552",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported via summary; only first 100k read",
+   "run": "cee8edab-7c9f-4e5e-8630-bb3cbcbac71d"
+  },
+  {
+   "key": "d93df541908130a9",
+   "url": "https://ar5iv.labs.arxiv.org/html/0805.3415",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All four quotes reported present, only via WebFetch summary",
+   "run": "cee8edab-7c9f-4e5e-8630-bb3cbcbac71d"
+  },
+  {
+   "key": "e3b2b0b0d8c4283b",
+   "url": "https://ar5iv.labs.arxiv.org/html/1802.03692",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Remark 3 and Theorem 1 phrases seen via summary only",
+   "run": "cee8edab-7c9f-4e5e-8630-bb3cbcbac71d"
+  },
+  {
+   "key": "ffeea11e67d5ed28",
+   "url": "https://arxiv.org/html/1405.3316v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported via summary; partial read",
+   "run": "cee8edab-7c9f-4e5e-8630-bb3cbcbac71d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "cee8edab-7c9f-4e5e-8630-bb3cbcbac71d",
+   "cost_usd": 0.1584633,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
