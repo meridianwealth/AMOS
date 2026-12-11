@@ -2,7 +2,7 @@
 
 Session A8, worktree wt-A8, 2026-12-11. CL-1433 was split from CL-1402 (F321, PROVISIONAL R-CL1402-1, ledger addendum 1722) and kept in F321 by amos-assistant the same day. The two clauses are RULED contract rows (C-O9, C-O10); every new number below is PROVISIONAL R-CL1433-1 with its break test.
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ *(struck 2026-12-11: step 4 run, section 5)*
 
 **Simulation leg:** scripts/mc_cl1433_extractability.py
 
@@ -159,3 +159,27 @@ Plants: C must FAIL J2; B must FAIL J5. **GREEN** = A passes J2, J5 and J4 on ev
 **Why level, not rank, decides — and the feasibility probe, disclosed.** Before this section, six probe runs on seed 7 only (never a gate seed): the first world design (no volatility state, T in {2000, 4000}, weaker loadings) left the true D at 0.87-0.95 and every T=2000 world unmeasured; it was widened and given the volatility state, which brought the true D to 0.42-0.74, the live range (section 1: 0.50-0.82). On that design, 60 worlds: A's mean abs error 0.093, bias -0.016; B's bias -0.341; C's error 0.470; **A's Spearman to the truth 0.30 overall — 0.23 at T=3000, 0.63 at T=6000.** At 3,000 days the factor's sampling error (sd 0.136) exceeds the true spread between patches (sd 0.071), so it ranks short-history patches little better than chance. The probe first ran with a rank bar J1 >= 0.6 that A failed; J1 was then made reported, and the bars J2 <= 0.12 and J5 <= 0.05 were set AFTER seeing the probe. That is disclosed here, not hidden. The basis for deciding on level: `attention_index.level_move` compares the index's ABSOLUTE value with a cost step, so a level error moves attention directly; the ranking cost at short histories is carried with PROVISIONAL R-CL1433-1 as a disclosure.
 
 Deciding inputs: J2, J5, J4
+
+## 5. Step 4 — results, against the pre-registration 09a74707, gate f05e6bcb (2026-12-11)
+
+Records: `artifacts/mc_cl1433_extractability_seed1433.json`, `artifacts/mc_cl1433_extractability_seed20261211.json`, `artifacts/mc_cl1433_extractability_seed14331211.json`; each names prereg 09a74707. **GREEN on all three seeds.** The build these figures describe is committed with the gate (f05e6bcb).
+
+| seed | A: J2 mean abs err (<= 0.12, below B and C) | A: J5 bias (<= 0.05) | J4 | plant C: J2 (must fail) | plant B: J5 (must fail) | A Spearman, all / T=3000 / T=6000 (reported) | B Spearman, all / 3000 / 6000 (reported) | J3 measured (reported) | M - A (reported) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1433 | 0.078 | -0.029 | holds | 0.483, fails as planted | -0.348, fails as planted | 0.34 / 0.21 / 0.52 | 0.46 / 0.34 / 0.57 | 0.96 | +0.056 |
+| 20261211 | 0.090 | -0.011 | holds | 0.455, fails as planted | -0.352, fails as planted | 0.52 / 0.26 / 0.69 | 0.65 / 0.54 / 0.71 | 0.96 | +0.038 |
+| 14331211 (fresh) | 0.096 | -0.012 | holds | 0.461, fails as planted | -0.337, fails as planted | 0.39 / 0.21 / 0.54 | 0.46 / 0.40 / 0.45 | 0.91 | +0.041 |
+
+**Read with the numbers, not past them:**
+- **Level:** the shipped factor is unbiased to within 0.03 and its error (0.08-0.10) is a fifth of the carried prior's (0.46-0.48). That is what C-O10 asks of a multiplier.
+- **Rank:** at 3,000 days the factor orders patches weakly (0.21-0.26); at 6,000, moderately (0.52-0.69). **The Pearson plant ranks as well or better at both lengths** while sitting 0.34-0.35 too low in level: the average is the better-ordered and the worse-levelled number. This is the disclosure carried with PROVISIONAL R-CL1433-1: on short-history patches C-O10 adds noise to the ordering it corrects in level. Of the 44 live patches it measures (section 1), every one holds at least 2,630 days and the two largest hold 9,304 and 11,256.
+- **Basket vs member (arm M, pre-mortem 3):** a single member's D is HIGHER than its basket's by 0.04-0.06 on every seed, so the basket penalises more than a member a strategy would trade — the conservative direction, as the module's docstring says.
+
+### Scenarios the research covered, checked against the gate
+
+- Tail co-movement above the average (Longin & Solnik; Forbes & Rigobon's volatility mechanism): planted by the volatility state; A tracks it, B misses it by 0.34.
+- Thin joint tails (R-CL-25): unmeasured worlds 4-9%, kept None, never scored; J4 pins None on an independent-tail probe.
+- The truncation bias under normality (Malevergne & Sornette): NOT tested separately. The truth here is the ruled estimator's own large-sample value, so a bias the estimator shares with its truth cannot show. Disclosed in section 3, not resolved.
+- Edge decay (C-O9): no factor, no figure; pinned by `tests/test_cl1433_diversification.py` (plant a: no `life_remaining=` is fabricated; the latency fold's exclusions and the unmeasured half-life text).
+
+**Agreement:** store, gate and contract agree the carried 1.0 over-credits diversification (live mean D 0.656; plant C's error 0.46-0.48) and that the ruled tail estimator recovers a patch's level within 0.10, unbiased; they DISAGREE on ordering, where the average (Pearson) ranks patches as well or better than the ruled tail at every length tested, and on short histories (3,000 days) the tail ranks weakly. For C-O9 every leg agrees no factor can be built honestly today: latency is measured (0-10 days, creation half) and edge life is not.
