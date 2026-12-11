@@ -123227,3 +123227,36 @@ LEFTOVERS: none
 FILES. `adaptive_apex/research/creation_gate.py`, `adaptive_apex/research/required_depth.py`, `scripts/loop_background.py`, `tests/test_cl1349_variant_count.py` (new), `research/R-CL1349-variant-count-at-trial.md` (new), `research/measure_cl1349_variant_count.py` (new), `artifacts/cl1349_variant_count/measure_20261211.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none yet. The row is `eng`, ruling `no`; nothing self-resolved, no provisional.
+
+## Addendum 1722 — F321 / CL-1402 BUILT PROVISIONAL (R-CL1402-1): the attention index's long-leg share has a producer, a short-leg-only patch scores EXACTLY zero (C-O8), and the screen record keeps the legs it had dropped; CL-1433 logged for the two terms still unproduced (2026-12-11)
+
+*Session A8, worktree wt-A8. Dispatched from batch B-2026-12-11b (Hussain, "yes"); confirmed by amos-assistant.*
+
+**THE GAP (R3).** The index multiplied by a long-leg share that nothing produced: every patch entered at a 1.0 prior, so an effect resting on the short leg alone scored in full, against C-O8 (contract Q10, RULED 2026-12-10: *"an effect that rests on the short leg alone scores EXACTLY ZERO; a mixed effect credits only the long leg"*). Two causes found on the route: the calibrated screen's result line kept only the on-off contrast, so the leg was lost from every new screen record; and the index ADDED its exploration bonus after the extractability product, so even a measured 0 could not score exactly zero.
+
+**BUILT.**
+- 4866f0b0 (with 027a4469): `adaptive_apex/prospecting/long_leg.py`. Long leg = `on` over FLAT; share 0 if `on <= 0`, 1 if `off >= 0`, else `on/(on - off)`; per patch the legs are POOLED over its present screens; coverage in the basis; None when no leg is on record, never 0 or 1.
+- b5109ae2: `screen_core.OnOff` keeps `mean_on`/`mean_off` and the calibrated line carries `legs: on X vs off Y bps/day` again. `attention_index` scores 0.0, bonus included, on a measured share of 0, and each unmeasured prior now states its consequence (C-O8/C-O9/C-O10 unenforced). `scripts/run_prospecting.py` passes `long_leg_share` to every `PatchEvidence` and prints the coverage.
+
+**PROOF.**
+- Four-step note `research/R-CL1402-1-long-leg-four-steps.md`: READY on `tools/ask_readiness.py`. Steps 1, 2 and 3 in their own commits at f41f2fdc, 8fc7a57f and bc8122f2; the pre-registration of record is 755acaa7, its gate is 1c42e12b, and the results are a453baa8. Verify record 2769220a: 12 of 12 claims checked, none WRONG. Re-fetch ada17cf7.
+- Gate `scripts/mc_cl1402_long_leg.py`: GREEN on seeds 1402, 20261211 and a fresh seed in every round from 2 on. Round-6 arm P credits short-only patches 0.0246 / 0.0112 / 0.0253 (bar 0.05). I2 is 0.0728 / 0.0649 / 0.0698. I3 is 0.944 / 0.960 / 0.954. I4 identity holds against the shipped functions. Plant C (carried 1.0) fails I1b, and plant B (mean benchmark, degenerate `1 - f`) fails I3.
+- Round 1 was RED (per-screen shares, I1 and I2). Rounds 3 to 6 restate the same criteria, re-run because `ask_readiness` found my process at fault: steps sharing commits, the gate not committed alone or after its pre-registration, no feasibility block, an ambiguous column. Every round stands on the record.
+- Own store (live `data/trials/kc4_pool.jsonl`, snapshot evidence@f5ac134a2eb3:data/trials/kc4_pool.jsonl): of 15,380 present screens with legs on record, 83 are short-only, 7,326 mixed and 7,971 long-only, with mean share 0.846 against the prior's 1.0. Pooled by instrument: 1 exactly zero, 729 partial, 177 full.
+- Tests:
+  - `tests/test_cl1402_long_leg.py`: 13 collected, 13 passed. Plants a to f were RED on 9a996750.
+  - Focused with scanners: 1,295 collected, 1,286 passed, 6 failed, 2 errors, 1 skipped. For the `run_prospecting` set: 904 collected, 900 passed, 1 failed, 3 errors. Live lane 4 collected, 4 passed. Every failure was a git object-write error inside a temp repo, and all 25 passed on re-run (ENV).
+
+**Disclosed.**
+- The gate's first run had I4 FALSE. The shipped `leg_share` returned 1 on `on >= off` (it scored every mixed effect in full). It was fixed before any record was written.
+- The exact zero holds wherever the pooled long leg is <= 0. A short-only effect whose long leg sits within sampling noise of zero is credited about 1 to 2.6% of a full score; the exact-zero rate on short-only worlds is 0.75 to 0.82, and no estimator does better there.
+- One unregistered smoke run, on seed 7, was made before 667c6b82.
+- `refetch_check` could not decode either PDF. The Israel-Moskowitz verb is unresolved ("comprise" against "make up").
+
+RULINGS: R-CL1402-1 PROVISIONAL, self-resolved under ledger 0766b79b; note READY. For Hussain to confirm: (a) the flat benchmark; (b) the pooled patch share, None when unmeasured; (c) the noise-floor disclosure above, on his Sharia rule. C-O8 itself is RULED and is implemented, not re-read.
+
+LEFTOVERS:
+- the C-O9 life-remaining and C-O10 diversification terms still have no producer `FAULT CL-1433`
+- historic calibrated-era screens (115 present) carry no legs and stay UNMEASURED until re-screened `LIMIT — legs were never written for them`
+
+FILES. 027a4469 and 4866f0b0: `adaptive_apex/prospecting/long_leg.py` (new), `scripts/mc_cl1402_long_leg.py` (new), `artifacts/mc_cl1402_long_leg_r{1,2}_seed*.json`. b5109ae2: `adaptive_apex/prospecting/attention_index.py`, `adaptive_apex/research/screen_core.py`, `scripts/run_prospecting.py`, `tests/test_cl1402_long_leg.py` (new). Research: `research/R-CL1402-1-long-leg-four-steps.md` (with `.verify.json` and `.refetch.json`), `research/R-CL1402-gate/measure_legs.py`, `artifacts/mc_cl1402_long_leg_r{3,4,5,6}_seed*.json`. Vault c06827b7 (CL-1433 row). This addendum.
