@@ -150,3 +150,54 @@ ibkr verdict, FX included, under `equities_singles` (154 FOREX symbols); (ii) th
 a mirror without withdrawing its approval, which is how the 74 survived. (ii) is this row's cause and
 O1 cures its effect; (i) is a separate class defect, to be checked against the register before it is
 drafted.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources, fetched, quoted from FULL TEXT, and graded
+
+Read by a research-leg agent for this session on 2026-12-11. Every quote below is from a full text
+that was fetched and read. Anything that was not read in full is listed in 2.2 and is not leaned on.
+
+### 2.1 Sources read in full text
+
+| # | Source | Grade | Verbatim, with section | What it bears on |
+|---|---|---|---|---|
+| S1 | MSCI Islamic Index Series Methodology, October 2024 (msci.com, 2_MSCI_Islamic_Index_Series_Methodology_20241030.pdf, all 21 pages) | **B**, MSCI sells index licences | §3.1 *"MSCI will fully reassess the composition of the Islamic Indexes by applying the Business Activity Screening in Section 2.1 and the Financial Screening in Section 2.2 to all the applicable securities on a quarterly basis at the Quarterly Index Review."* §2 *"Securities for which sufficient financial information is not available to determine the business activity information and financial ratios described in the following sections are considered non-compliant with the Islamic Index Methodology."* §3.3 a failing security *"will be excluded from any Islamic Index until its compliance with the Islamic Index Screens in Section 2 above can be positively determined."* §3.4 *"MSCI's Sharia advisors will issue a periodic certification covering that period of review"* | Cadence: quarterly, applied to ALL applicable securities, not to touched ones. Status: a verdict that cannot be determined is non-compliant; re-entry needs a POSITIVE determination; the certificate covers its own period only. |
+| S2 | S&P Shariah Indices Methodology, February 2014 edition (spice-indices.com, all 32 pages; superseded) | **B**, S&P DJI sells index licences; Ratings Intelligence is a paid screening consultancy | Compliance Audit: *"As soon as any new information regarding a constituent company is collected, compliance is reviewed. RI provides the compliance data to S&P Dow Jones Indices via a monthly compliance report."* Timing of Changes: *"Updates due to changes in compliance are applied once a month on the third Friday of the month."* | **Argues the other way on cadence:** monthly and ongoing, not quarterly. Bears on Q16's cadence, which is ruled and not re-opened here. |
+| S3 | FTSE Yasaar Global Equity Shariah Index Series Ground Rules v4.6, February 2026 (lseg.com, all 19 pages) | **B**, FTSE Russell sells index licences; Yasaar is the paid screener | §4.3 *"Yasaar will ensure that all constituents and potential constituents are screened quarterly to determine their Shariah status."* §5.2 *"Shariah screening will be reassessed quarterly in March, June, September and December"* | Cadence: quarterly, of ALL constituents AND potential constituents: the re-check is not limited to what is currently looked at. |
+| S4 | Qadi, Sharma, Medda, "When Values-Based Screens Disagree: Continuous Shariah Compliance and Classification Dynamics", arXiv:2512.22858 v3, 19 October 2026 (html, read to character 100,000 of 100,695) | **E**: an unrefereed preprint with no seller; worth pre-registering, never decides | §5 *"AAOIFI changes state in 3.36% of all consecutive pairs"*; *"4.60% of compliant states breach the next month"* | **Against** a quarterly PASS being current inside its quarter: on US equities a monthly recomputation flips about 1 in 22 compliant states the next month. Scope: US equities 1999-2024, not FX, not crypto. |
+
+### 2.2 NOT USED (not read in full)
+
+- Current S&P Shariah methodology (reportedly February 2026): HTTP 403 on every spglobal.com URL.
+  Only search snippets were seen. Not cited.
+- AAOIFI Shari'ah Standard No. 1, Trading in Currencies: members-only full text. The AAOIFI page
+  shows its scope only. A secondary summary (islamicfinance.com, grade C) was read and is not leaned
+  on. Its point, that the spot conditions attach to the TRANSACTION and not to a pair's changing
+  financials, is the argument the other way for FX. That argument is already on the record from
+  `research/R-CL652-screen-basis.md` (addendum 137's class rule) and is not re-sourced here.
+- Derigs and Marzban 2008, IJIMEFM 1(4):285-303: abstract only. It concerns methods disagreeing, not
+  cadence.
+
+### 2.3 What the full texts change against step 1
+
+1. **No source covers a review that never happened.** All three providers assume the next review
+   takes place. That is silence, not support for either reading (R4 clause b). Two clauses come
+   closest and both point the same way: S1 §2 (insufficient information means non-compliant) and
+   S1 §3.4 (the certificate covers its own period only). **An expired PASS is not a PASS** in the
+   only primary text that speaks near the case. That supports O1 and O2 against O0.
+2. **The re-check covers everything held, not only what is looked at** (S1 §3.1 *"all the
+   applicable securities"*; S3 §4.3 *"all constituents and potential constituents"*). Today's
+   re-screen covers only snapshot nodes. That supports O1 against O2: O2 never re-checks.
+3. **Re-entry needs a positive determination** (S1 §3.3). Under O1 the 74 re-screen to
+   `pending_screen` because no record names them today. That is the fail-closed default the gate
+   already applies (`hand_ruled_screener`, *"commodity/forex admissions are ruling acts, never
+   defaults"*), not a new judgement.
+4. **Against:** S2 (monthly) and S4 (4.60% monthly breach) say a quarterly cadence can be stale
+   inside its own quarter. Q16 RULED quarterly as the only scheduled re-check, and the stated limit
+   is carried in C-G3. This note does not re-open it. S4's scope is equities; for spot FX the
+   argument the other way (2.2) says a pair's status does not drift with financials at all.
+5. **The class finding of step 1 (i) is already known and handled.** `scripts/loop_background.py`
+   ~5584: *"keyed on WHAT THE INSTRUMENT IS and not on the universe bucket: 125 fx pairs sit in
+   `equities_singles`"*, so creation's cost no longer reads the bucket. It is not drafted as a new
+   fault.
