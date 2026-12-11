@@ -293,13 +293,13 @@ keeps FX and commodity out: measured, the index itself ranks 22 patches above
 forex today, so the cut fix alone does not bring FX or commodity onto the
 table (12.2).
 
-## 14. Break test F322-TABLE-CUT-BY-VOLATILITY#1, performed 2026-12-11
+### Break test F322-TABLE-CUT-BY-VOLATILITY#1
 
 Claim: the cut orders every patch by the attention index (the focus first, then by index, vol only inside a patch), `index_value` is the patch index, and a `level_moves` freeze no longer crashes the cut (bb3a9cf9).
 
 - attack the check's own claim :: `research/data/R-CL1403/breaktest_integration.py` runs the REAL `allocate_attention` (live `envelope_phase1.json`, read only) into `run_tick` and asserts the saved table against the ledger's own INDEX_VALUE rows, not against the plants' fixed numbers. Survived.
 - include files I did not write :: the same script feeds the saved rows to `creation_universe_sync.attention_order` (A5's held file, read only) and asserts creation's queue follows the patch index order. Survived.
-- vary the world size :: 40 seeded worlds, 3 to 40 patches, top_k 1 to n/2, top_n 1 to 4n: "OK: 40 worlds ... every claim held".
+- vary the world size :: `research/data/R-CL1403/breaktest_integration.py` runs 40 seeded worlds, 3 to 40 patches, top_k 1 to n/2, top_n 1 to 4n: "OK: 40 worlds ... every claim held".
 - try the obvious fix and show it is wrong :: the obvious fixes are a reserved FX/commodity floor and class quotas; `research/R-CL1403-1-index-order-no-floor.md` step 1 (3d239990) shows each admits rows at index 0.059-0.219 over displaced rows at 0.30-0.36, against Q20's "on merit".
 - run it where I did not write the tests :: focused with scanners on 5d8a723b, 2,088 collected, 2,088 passed, including `tests/test_prospecting_sentinel_and_emission.py`, `tests/test_futures_screener_and_parallel_tick.py`, `tests/test_look_make_attention_handoff.py` and `tests/test_health_stage_probers.py`.
 - reproduce on the unchanged code first :: the six plants in `tests/test_cl1403_table_cut_by_index.py` RED on 1fbc6563 (import refused; HEAD `stage_probers.py`; HEAD `scripts/run_prospecting.py`), section 12.5.
