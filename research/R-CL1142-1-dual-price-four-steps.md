@@ -149,7 +149,7 @@ the module's own DUAL_STEP and DUAL_MAX_MOVE; an acquisition's gain/cost is 1.0 
 
 Simulation leg: a Monte Carlo over demand worlds, its gate pre-registered in step 4 and committed alone after the pre-registration.
 
-**Four-step: step 1 of 4** (re-opened: section 4 breaks step 3's O3r; step 3 is restated in section 5)
+**Four-step: step 3 of 4** (restated in section 5)
 
 **Agreement:** code and record agree that no price moves and that the line is slack today; the vault's design (P-R11/P-R18) and the code disagree with the envelope's per-day unit, because the rule was written for a lifetime budget; research (step 2) is expected to side with a demand-fed, per-period pace.
 
@@ -290,3 +290,60 @@ of £1,000. A price on it would be read only by the pre-screener's yield, which 
 dual is 0 and the within-day allocation is the ceiling's cut; a price there is a RANKING device that
 needs unequal gains, which do not exist (acquisition gain is UNMEASURED). For phase lines, a price
 needs a ruled horizon.
+
+## 5. Step 3 restated — the recommendation after section 4 (2026-12-11; supersedes section 3's O3r)
+
+**RECOMMENDATION: O7r — price each bound line by its PERIOD, computed every tick from the ledger,
+on corrected inputs.** Each clause, with its basis:
+
+1. **A per-day (renewing) line's dual price is 0, by construction, and says so.** Unused quota is
+   lost at the reset (4.1), so a cross-day price that banks a look while today's room remains gives
+   up quota for nothing; within the day the ceiling's cut is the allocation (DMD's void action,
+   step 2). The tick reports the line's price, its reason and today's room. A price on this line
+   becomes a RANKING device only when acquisitions carry unequal measured gains; that is named as a
+   seam, not built.
+2. **A phase line is priced by the module's SHIPPED P-R18 rule** (`update_dual_price`: smoothed,
+   rate-limited, `DUAL_STEP`, `DUAL_MAX_MOVE`), replayed once per completed tick day of the phase,
+   fed by that day's cumulative phase spend. No new rule and no new number. Its hinge turns positive
+   on the same day as DMD's integrator would (both change sign when cumulative spend crosses the
+   pace), and on a phase line the ceiling refuses only at the whole budget, so the realised spend it
+   reads is not truncated before the pace is crossed — the reason the hinge fails a per-day line
+   (G2) does not hold here.
+3. **The phase horizon is the calendar quarter, PROVISIONAL (R-CL1142-1).** The envelope phase has no
+   end date (4.2); `phase_calendar` (*"calendar quarter; chosen a priori, UNRULED"*) is the horizon the
+   governor's callers already use. Self-resolved under ledger 0766b79b, built PROVISIONAL, surfaced
+   to amos-assistant. If Hussain rules another horizon, only `phase_elapsed`'s source changes.
+4. **Replayed, never stored** (G3): a governor for tick date `on` replays the ledger days strictly
+   before `on`; every governor a tick builds reads the same prices. No clock.
+5. **Spend by the line's period (CL-1424):** `spend_so_far` for a per-day line is today's ledgered
+   spend; for every other line the lifetime sum, as shipped (the ceiling check is unchanged and the
+   ceiling is never raised). One reader, used at the three `run_prospecting` sites.
+6. **A failed fetch is charged one call (CL-1425)**, on the side of the ceiling (an over-count makes
+   the ceiling refuse earlier, never later; a 'returned nothing' that never reached the vendor is
+   counted, and that is stated).
+
+**What it does that the check does not require (R3):** the row asks that prices move. This computes a
+price for every bound line every tick, by the line's own period, makes a renewing line's zero a
+DERIVED, reported value instead of an unexercised default, prices a phase line on the shipped rule
+from a replay three governors agree on, and corrects both spend readings a price and a ceiling depend
+on. **What it does not do:** it does not make the data_fetch_cost price positive (that is correct, 4.1),
+and it does not rank fetches.
+
+**Why not the alternatives:** O1 shows a false price today (section 1); O2 is blind and refuted by the
+source (2.1); O3/O3r waste a renewing quota (4.1); O4 banks ties and leans on no fetched source; O5 adds
+a number and holds the price up for weeks.
+
+### 5.1 The seven-item break test of O7r
+
+- **Reused holdout:** the record shaped the options; the gate's deciding worlds are simulated and
+  seeded, the record arm is reported only.
+- **Hindsight labels:** none; a replay reads only days strictly before `on`.
+- **Small N per cell:** the record has 0 binding days and 1 pilot-spend day; nothing is decided on it.
+- **Uncounted trials:** none spent; one restatement (this section) is recorded as such.
+- **Cost differences:** CL-1425 raises the per-day line's ledgered spend by about 230 calls a day
+  (2.4% of the line on the busiest day counting failures); the price does not move on it by design.
+- **A settled ruling it re-opens:** none. Ceilings untouched; P-R11 and P-R18 implemented with their
+  shipped constants; the phase horizon is an UNRULED a-priori choice already in the code, used
+  PROVISIONAL and surfaced.
+- **An existing module it duplicates:** none; `budget_governor.py` gains the replay and the period
+  reader beside the rule it already has; `phase_calendar` supplies the horizon.
