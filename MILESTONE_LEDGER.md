@@ -122809,3 +122809,29 @@ RULINGS: PROVISIONAL R-CL1162-1 (a), (b), (c), self-resolved and routed to amos-
 FILES. Build 0fae9efb: `adaptive_apex/runtime/fee_change.py`, `adaptive_apex/alerts/rules.py`, `tests/test_cl1162_schedule_change_told.py`, `research/R-CL1162-fee-change-rejudge.md` (section 5, results), `artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json`. Research commits as listed under Four steps. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (the CL-1162 cell). `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold).
 LEFTOVERS:
 - R-CL1162-1 is PROVISIONAL, awaiting Hussain's confirm through amos-assistant. `RULING CL-1162`
+
+## Addendum 1707 — F140 / CL-1430 FIXED at dd4b6ca8: the ratchet pair in tests/test_one_register.py is adjacent again, so every automatic fold lands; a test asks fold_apply.apply_pin itself for the pair's shape (session A14, worktree wt-A14, 2026-12-11)
+
+**The hand.** amos-assistant relayed F82 close F82-20261120T112402Z-309 (run 2, NOT_CLOSED) with seven reds in `tests/test_cl676_fold_runner.py`, red in every builder's closure set (A1 and A8 hit them too), and asked for a route under R4 and a draft through the door. The draft was logged as CL-1430 (F140-CLOSE-COST, K05; vault 98ddd03a, door lines 6afee17b), owner A14, and the assistant asked for option (a): *"restore the adjacent UNFOLDED_CL_BASELINE / UNFOLDED_CL_VAULT pair ... and add a shape assertion so a hand fold fails its own focused set."*
+
+**The fault, routed (R4, answered at step 2 and step 5).** Step 2, the failing test's own fixture: `Line()` seeds from `git show HEAD:` of `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`; it never reads F140's live fold state. On it, `fold_runner.fold_closed` returned `{'event': 'fold_deferred', 'why': ['refused: the ratchet pair is not one UNFOLDED_CL_BASELINE line followed by its UNFOLDED_CL_VAULT']}`. `adaptive_apex/governance/fold_apply.py`, `apply_pin`: `if len(lit) != 1 or len(pin) != 1 or pin[0] != lit[0] + 1: raise FoldRefused(...)`. Step 5, git: the twin replayed with the fixture seeded from 7c9b94c9^ landed 1 fold, and seeded from 7c9b94c9 (the F272 fold of CL-1083, A15, 2026-12-10) it landed 0. That commit wrote `#: (the struck line's tail, kept whole:) ...` between the two lines. No tool writes that text (`grep -rn "struck line's tail" adaptive_apex tools scripts`: nothing), so it was a hand edit; the F08 fold (A8, addendum 1685) carried it forward under `UNFOLDED_CL_BASELINE = 135`.
+
+**The gap (R3).** Two writers of one ratchet pair, the fold applier and a hand fold, and only the applier checked the shape, and only when the next close folded. So the fold that broke the pair passed its own focused set (`test_one_register.py` 19 of 19), and from then on every automatic fold of a CLOSED close was deferred and every closure set carried seven reds that were not its own.
+
+**The build (dd4b6ca8).**
+- `tests/test_one_register.py`: the tail line is moved, unchanged, above the pair with a dated note naming 7c9b94c9; `UNFOLDED_CL_BASELINE = 135` and `UNFOLDED_CL_VAULT` are adjacent again. No count or pin moved.
+- New `test_the_ratchet_pair_is_the_shape_the_fold_applier_writes`: runs `fold_apply.apply_pin` on the file's own bytes at the pair's own values and asserts it returns the text unchanged. The applier stays the one owner of the shape rule; the test does not restate it. What it does that the check did not require: it fails in the FOLDING session's focused set, not in the next session's close.
+
+**Proof.** The new test was RED on the broken pair (`FoldRefused: the ratchet pair is not one UNFOLDED_CL_BASELINE line followed by its UNFOLDED_CL_VAULT`) and green on the fix. `tests/test_cl676_fold_runner.py` reads HEAD's bytes, so it was checked twice: seeded from the fixed working bytes before the commit, 16 of 16 passed; at dd4b6ca8, 16 collected, 16 passed.
+
+**Tests.** Before: `test_cl676_fold_runner.py` + `test_one_register.py` 35 collected, 28 passed, 7 failed (all cl676). After the build: `test_one_register.py` 20 collected (19 before), 20 passed; cl676 16 of 16. After this fold: `test_one_register.py` + `test_id_registry.py` + `test_cl676_fold_runner.py` 54 collected, 54 passed.
+
+**Fold.** `adaptive_apex/governance/id_registry.py` CL_DISPOSITION `"1430": FOLDED_DONE`; `tests/test_one_register.py` FOLDED_CL_IDS `"1430"`. The ratchet does not move: CL-1430 is not in the index pinned at 906d964.
+
+**Classification.** Not money, a venue order, the universe or compliance; no §51 or §46.3 amendment; no new number in a decision path; no external send. A test-file data repair and a test.
+
+**Limits.** The test guards the shape `apply_pin` checks today; if the applier's rule changes, the test follows it, by design. The other F82 reds (test_shell_law x6, test_cl1088, test_commit_route, test_cl616) are not routed here, as the assistant asked. F82 itself was released on Hussain's fresh start of 2026-12-11 and needs no resubmit. No F140 close is submitted: CL-1103 and CL-1390 wait on R-CL1103-1.
+
+RULINGS: none. No ruling was needed or given; option (a) was the assistant's routing of an engineering fix.
+
+FILES. Build dd4b6ca8: `tests/test_one_register.py`. This act: `MILESTONE_LEDGER.md` (this addendum), `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`. Vault: `05-build/open-items.md` CL-1430 Status cell.

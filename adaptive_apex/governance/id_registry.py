@@ -3528,6 +3528,10 @@ CL_DISPOSITION: dict = {
     # told when an admitted tester strategy's verdict stands on the superseded schedule; report only, PROVISIONAL
     # R-CL1162-1 (READY four-step note). Build 0fae9efb
     "1162": FOLDED_DONE,
+    # F140 / CL-1430 (session A14, 2026-12-11, ledger addendum 1707): the ratchet pair in tests/test_one_register.py is
+    # adjacent again (a hand fold had written a comment between, so fold_apply.apply_pin refused every automatic fold),
+    # and a test asks apply_pin itself for the shape. Build dd4b6ca8
+    "1430": FOLDED_DONE,
     # F286 / CL-1229..1376 (session A7, 2026-12-11, ledger addendum 1694; vault 7e95d3b5): ten gates that admitted
     # NaN or inf (economics, data integrity, sizing, the T2 live gate, both pearsons, the order boundary) refuse a
     # non-finite input by name. Build 5fa948af
