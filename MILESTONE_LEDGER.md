@@ -123174,3 +123174,56 @@ LEFTOVERS: E1 Flex pull (a broker read, Hussain's) recording tradePrice proceeds
 RULINGS: R-CL1350-1 PROVISIONAL, self-resolved under the hand's "PROVISIONAL where unruled": derive the Flex unit from the row's own cash fields and refuse otherwise, with the three a-priori numbers above; break test `scripts/mc_cl1350_flex_unit.py`; routed to amos-assistant. CL-1350 stays OPEN by Hussain's "keep it open" (addendum 1654), and this build starting is the trigger that note names, reported to him through amos-assistant. CL-1145 and CL-1351: none.
 
 FILES. Build 11d323a7: `adaptive_apex/connectors/venue_telemetry.py`, `adaptive_apex/connectors/fill_capture.py`, `adaptive_apex/connectors/fill_backfill.py`, `adaptive_apex/testing/venue_book.py`, `tests/test_f79_venue_fill_fields.py`, `tests/test_f80_capture_hole_backfill.py`, `scripts/mc_cl1350_flex_unit.py`, `research/R-CL1145-venue-fill-fields.md`, `research/data/R-CL1145/mc_run.txt`. This act: `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` Status cells of CL-1145, CL-1350, CL-1351.
+
+## Addendum 1721 — F339 / CL-1349 BUILT at c85c26e4: the MinBTL variant cap counts a variant when its trial outcome is written, not when the cell passes the gate; the cap is read at the live count; one trial predicate serves the store and the sweep (session A1, worktree wt-A1, 2026-12-11)
+
+**The hand.** CL-1349 (K05, eng, ruling `no`) was logged by A2 from audit depth R02 (W06.07). It was split out of F03 into F339-VARIANT-CAP-COUNTS-UNTRIED (fold_clusters fb169dcd, Hussain's yes relayed by amos-assistant 2026-12-11) so it could be claimed apart from F03's ruling-held rows. Claimed at fbdb8707c, function level.
+
+**The row (R4, with file and quote).** `adaptive_apex/research/creation_gate.py`, `_gate_cell`, on a pass: `ctx.note_tried(symbol, effect, interval)`, before any trial. **Answered at step 2 (the failing thing's own docstring), by clause (a).** `required_depth.variants_spent` defines the count as *"one per distinct (symbol, effect, interval) that reached a trial outcome"*. The sweep context's in-memory count was raised at gate pass, and its rebuild from `bg_progress.jsonl` counts trial outcomes: the two owners of one count disagreed.
+
+**The gap, named (R3).** One owner for "how many variants this instrument has tried" was missing. In its absence, a cell that passed and was then deferred (arm cap, tier share) or refused ex ante (no completed round trip, infeasible window) counted for the rest of its run date, and its siblings parked VARIANT_CAP on a count the store never holds. A second gap was found by the route, in the opposite direction: the cell read the cap at the count frozen when the instrument was gated, so a sibling tried earlier in the same pass was not seen and the cap over-admitted. What the mechanism does that the check does not require: it counts at the loop's one progress writer, with the same predicate the store rebuild reads, so the two counts agree by construction for every mark site (relook and re-judge included). It reads the cap live at every cell, which closes the over-admission no check asked about. It unparks nothing.
+
+**The build.** c85c26e4.
+- `required_depth.is_trial` (new) is the one predicate, with `NOT_A_TRIAL` = 'screen refused before the look', which the loop's own comment says spends no trial; `variants_spent` reads it.
+- `creation_gate.context` rebuilds through `is_trial`. `_gate_cell` no longer counts on a pass and reads `rdp.assess(span, ctx.spent)` live. `creation_gate.note_outcome` (new) counts a trial outcome once in the live context and never raises.
+- `loop_background.mark` calls `note_outcome` after the row is written.
+
+**Measured on this tree** (`research/measure_cl1349_variant_count.py`, live loop_state read through `read_shared_bytes`, never written; `artifacts/cl1349_variant_count/measure_20261211.json`):
+- 538,517 progress rows.
+- Trial keys: 31,959 under the old prefix predicate, 31,957 under `is_trial`. The 2 dropped are BSX.US, 'screen refused before the look'.
+- 7,779 keys on 1,022 instruments carry only post-gate non-trial marks. This matches A2.
+- Of the 34,720 cells whose latest park is variant_cap, **0 would be admitted at today's store count**: every such instrument already holds its cap in true trials. 1,658 record a figure above the store's; their verdict holds and the figure is corrected on the next visit.
+- No standing park needs a re-ask or an unpark (D04: "no unsupported unpark"). The yield is forward, on instruments near their cap.
+
+**Classification.** Engineering. No money, venue, universe, compliance, amendment, append-only rewrite or external act. No new number: the cap, MinBTL and PARK_SHARPE are unchanged, and only WHEN the ruled count is taken is corrected. Exposure is research yield, not capital.
+
+**Research, graded** (`research/R-CL1349-variant-count-at-trial.md` section 6).
+- A: Harvey & Liu (2015), *"we assume that researchers have tried N strategies"*.
+- B (López de Prado sold investment management): Bailey, Borwein, López de Prado & Zhu (2014), *"MinBTL must grow as the researcher tries more independent model configurations (N)"*; and Bailey & López de Prado (2014), *"N independent backtests"*.
+- C, argues the other way: Gelman & Loken (2013), forking paths, which counts an uncomputed path only where running it depended on the data.
+- The deferrals do not depend on the data. The ex-ante refusals read development-span positions, which is carried as an E item: the residue is stated, not counted.
+
+**Proof.**
+- `tests/test_cl1349_variant_count.py`, 11 collected. On HEAD 1fbc6563: 8 failed, 3 passed. The deferred-sibling plant reproduces A2's false park (cap 17, 16 tried). With the build: 11 passed.
+- Beside it, on the tree synced to 11d323a7: `test_f03_data_gate`, `test_cell_prediction` and the reruns, 116 collected, 116 passed.
+- Focused WITH scanners (on fbdb8707 plus the build): 3,132 collected, 3,119 passed, 12 failed, 1 skipped. Ten are A9's F17 plants, committed at a9ce5588 ahead of their fix and cured by it at aee879f1. The other two (`test_f21_ninth_fold` cl533, `test_done_index` misdated claim) were transient git index refusals. All 12 pass on the synced tree.
+- Earlier focused run without scanners: 2,293 collected, 2,292 passed, 1 skipped.
+- Live lane: 43 collected, 41 passed, 2 red before this change too (`test_band_bound_is_declared`, `test_cost_coverage` disjoint).
+- Simulation leg (planted run): the plant file. No figure moves, and the whole-store census stands in for an MC.
+
+**Break-test, the seven items.**
+- No holdout, no labels, no cost.
+- The count is a census.
+- Uncounted trials: closed in both directions.
+- CL-41 (ii), 642 and 643 are kept; RETRY_ALLOWED is still counted from failures at rebuild.
+- No duplicate: two spellings of the predicate are now one.
+
+**Claim route.** The F03 claim was refused (CL-1171/1205/1206/1255 ruling-held, three of them Sharia), so the row was split out. The F339 claim then WAITED on A9/F17's whole-file reservation of `loop_background.py`; A9 narrowed it at amos-assistant's request and the claim was granted. Before landing, my 4-line `mark` patch was set aside, the tree was synced over aee879f1 and 11d323a7, and the patch re-applied cleanly. The landing's re-sync of the shared tree's index was skipped because another process held `index.lock`; it was not touched.
+
+**Learn (step 23).** The row's own measurement found the early count. Reading the consumer (R4 step 4: what `_gate_cell` passes to `cell_findings`) found the frozen read, which no plant from the row alone would have asked about.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/research/creation_gate.py`, `adaptive_apex/research/required_depth.py`, `scripts/loop_background.py`, `tests/test_cl1349_variant_count.py` (new), `research/R-CL1349-variant-count-at-trial.md` (new), `research/measure_cl1349_variant_count.py` (new), `artifacts/cl1349_variant_count/measure_20261211.json` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none yet. The row is `eng`, ruling `no`; nothing self-resolved, no provisional.
