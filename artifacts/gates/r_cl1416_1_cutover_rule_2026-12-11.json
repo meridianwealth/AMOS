@@ -1,0 +1,100 @@
+{
+ "deltas": [
+  -0.2,
+  -0.1,
+  0.0,
+  0.1,
+  0.2
+ ],
+ "gate": "mc_r_cl1416_1_cutover_rule",
+ "measured": {
+  "a": {
+   "inc_n": 4539,
+   "inc_rate": 0.7384886538885217,
+   "tab_n": 425,
+   "tab_rate": 0.5647058823529412
+  },
+  "b": {
+   "inc_n": 2019,
+   "inc_rate": 0.003467062902426944,
+   "tab_n": 182,
+   "tab_rate": 0.0
+  },
+  "gate_run_on": "2026-12-11",
+  "table_rows": 120,
+  "window": [
+   "2026-10-01",
+   "2026-12-11"
+  ]
+ },
+ "outcome": "FAIL",
+ "per_seed": [
+  {
+   "criteria": {
+    "C1": true,
+    "C2": false
+   },
+   "p_cutover": {
+    "+0.00": 0.254,
+    "+0.10": 0.535,
+    "+0.20": 0.546,
+    "-0.10": 0.0,
+    "-0.20": 0.0
+   },
+   "seed": 1416
+  },
+  {
+   "criteria": {
+    "C1": true,
+    "C2": false
+   },
+   "p_cutover": {
+    "+0.00": 0.2495,
+    "+0.10": 0.5,
+    "+0.20": 0.533,
+    "-0.10": 0.0005,
+    "-0.20": 0.0
+   },
+   "seed": 1712
+  },
+  {
+   "criteria": {
+    "C1": true,
+    "C2": false
+   },
+   "p_cutover": {
+    "+0.00": 0.248,
+    "+0.10": 0.5275,
+    "+0.20": 0.5545,
+    "-0.10": 0.0,
+    "-0.20": 0.0
+   },
+   "seed": 20261211
+  }
+ ],
+ "phase_days": 92,
+ "phases": 2000,
+ "r24": {
+  "green": [
+   "the shipped pre-registered rule (point estimates, both criteria, ties pass), scored on C1-C3"
+  ],
+  "red": [
+   "--plant-coinflip: the rule replaced by a fair coin per phase; C1 must fail"
+  ],
+  "same_path": "data/prospecting/cutover_preregistration.md decision rule, verbatim; creation_universe_sync.row_symbols / lookup; judgement_record.reconcile",
+  "seeds": {
+   "fixed": [
+    1416,
+    1712
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "run_on": "2026-12-11",
+ "seeds": [
+  1416,
+  1712,
+  20261211
+ ],
+ "window_days": 71
+}

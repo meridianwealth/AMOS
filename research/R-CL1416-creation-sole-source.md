@@ -323,3 +323,42 @@ for a source swap that moves 90% of creation's cells):**
 - **FAIL on C2** (a better table is held too often): the same, with the cost being delay, not a
   bad cutover.
 - No outcome makes O-A the recommendation (step 3).
+
+## 5. Results of the pre-registered gate (pre-registration 6081706c, gate d4d10c95)
+
+Run 2026-12-11. Command: `py -3.14 scripts/mc_r_cl1416_1_cutover_rule.py --live <live root> --fresh
+20261211`. Records: `artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json` and, for the RED plant,
+`artifacts/gates/r_cl1416_1_cutover_rule_red_2026-12-11.json`.
+
+**Outcome: FAIL on C2. C1 holds. The RED plant reads RED-AS-EXPECTED, so the gate is live.**
+
+| P(cutover), 2,000 phases | 20% worse | 10% worse | equal | 10% better | 20% better |
+|---|---|---|---|---|---|
+| seed 1416 | 0.000 | 0.000 | 0.254 | 0.535 | 0.546 |
+| seed 1712 | 0.000 | 0.0005 | 0.2495 | 0.500 | 0.533 |
+| seed 20261211 | 0.000 | 0.000 | 0.248 | 0.5275 | 0.5545 |
+
+- **C1 holds on every seed:** a table 20% worse on both criteria never cuts over (0.000 ≤ 0.05).
+- **C2 fails on every seed:** a table 20% better on both cuts over only 0.53-0.55 of the time
+  (< 0.80). Under the pre-registered rule, a better table would be held at the boundary about
+  half the time.
+- **C3, the equal case:** 0.25, the rule's tie policy over two criteria.
+
+**Why, from the measured inputs (derived from data, the live stores, 2026-12-11):** (b)'s base
+rate is 0.35% (7 passes in 2,019 judged strategies in the window; the table's share is 182). Over
+a 92-day phase the table expects about one pass, so its yield per look is mostly 0 or 1 pass. The
+`>=` with ties passing then turns on whether that one pass happens. (a) is well powered (4,539
+cells, 425 on the table), so it is (b) that fails C2. This is the low-power case S7 describes.
+
+**The partial proxy read, stated because it was measured and must not be hidden (NOT the cutover
+read: today's table stands in for each tick's, over 71 of 92 days):** on the table, the ready rate
+is 0.565 against the incumbent's 0.738, and the yield per look is 0 of 182 against 7 of 2,019.
+On both proxies the table is BELOW the incumbent. If that held over the full phase, the
+pre-registered rule would hold the table in shadow (no cutover) at the 2027-01-01 boundary.
+
+**What this does to the recommendation, as section 4 said before the run.** The recommendation
+stays O-B. A separate question goes to Hussain alongside it, because C2 failed: the pre-registered
+rule is underpowered on (b) at our N. A better table would be held about half the time, at the
+cost of delay rather than a bad cutover. Whether the pre-registration should be re-ruled (for
+example a longer phase for (b), or an interval in place of a bare `>=`) is his to decide,
+KC4-counted. Nothing here edits it.
