@@ -232,6 +232,7 @@ class Snapshot:
     notes: Dict[str, str] = field(default_factory=dict)
     parent: Optional[str] = None
     absent: List[str] = field(default_factory=list)     # CL-1071: looked for, not there
+    whole: bool = False                                 # CL-1203: looked at every store on disk
 
 
 def take(repo: str, taken_on: str, *, paths: Optional[Iterable[str]] = None,
@@ -244,14 +245,18 @@ def take(repo: str, taken_on: str, *, paths: Optional[Iterable[str]] = None,
         raise SnapshotError(f"{repo} is not the live tree (a copy, a worktree or a "
                             "planted estate under another tree's git dir): its stores "
                             "are not evidence and no snapshot is taken")
-    want = sorted(set(paths) if paths is not None else LS.on_disk(repo, LS.SNAPSHOT))
+    disk = LS.on_disk(repo, LS.SNAPSHOT)
+    want = sorted(set(paths) if paths is not None else disk)
     bad = [p for p in want if not LS.snapshotted(p)]
     if bad:
         raise SnapshotError(f"not a D/E store under the CL-167 ruling: {bad}")
+    # CL-1203: WHOLE is what the take looks at, however it was asked: every
+    # D/E store on disk (a Full is defined by its file set, not its caller)
+    whole = set(disk) <= set(want)
     last_exc: Optional[Exception] = None
     for _ in range(max(1, attempts)):
         try:
-            return _take_once(repo, taken_on, want, reason)
+            return _take_once(repo, taken_on, want, reason, whole)
         except _Moved as exc:
             last_exc = exc
     raise SnapshotError(f"{REF} kept moving under this snapshot ({last_exc}); nothing landed")
@@ -261,7 +266,8 @@ class _Moved(Exception):
     pass
 
 
-def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapshot:
+def _take_once(repo: str, taken_on: str, want: List[str], reason: str,
+               whole: bool = False) -> Snapshot:
     parent = newest(repo)
     prev = manifest(repo, parent) if parent else {}
     prev_meta = manifest_meta(repo, parent) if parent else {}
@@ -271,7 +277,10 @@ def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapsh
         # its content was seen (the copy-run defect, 2026-10-12): refused
         raise SnapshotError(f"taken_on {taken_on} is earlier than the newest snapshot's "
                             f"{last_on}: a snapshot's date never goes backwards")
-    snap = Snapshot(None, taken_on, parent=parent)
+    snap = Snapshot(None, taken_on, parent=parent, whole=whole)
+    # CL-1203: the date of the newest WHOLE take travels in every manifest;
+    # a partial take carries its parent's, never its own date
+    whole_on = taken_on if whole else prev_meta.get("whole_on")
     # CL-1074: what the parent's TREE really holds. A manifest entry whose
     # path is not in it was never kept; it is re-captured whenever the store
     # is on disk, whether or not this take named it, so the hole heals.
@@ -312,13 +321,17 @@ def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapsh
             stores[rel]["tree"] = tree_path(rel)       # CL-1074: a reserved name, marked
         snap.captured.append(rel)
     snap.carried = sorted(p for p in stores if p not in blobs)
-    if not blobs and absent == prev_absent:
+    if not blobs and absent == prev_absent and whole_on == prev_meta.get("whole_on"):
         return snap                                    # nothing new to record
+    # (a whole take that found nothing changed still lands: "every store was
+    # looked at on this date" is the fact the weekly duty is judged on)
     meta = {"format": 1, "taken_on": taken_on, "reason": reason, "parent": parent,
             "ruling": "CL-167, ledger addendum 665 note of 2026-10-12",
             "layout": f"each store at {PREFIX}<its path>; never at its live path",
             "captured": sorted(blobs), "not_captured": snap.not_captured,
             "stores": stores}
+    if whole_on:
+        meta["whole_on"] = whole_on                    # CL-1203; omitted until a whole take
     if absent:
         meta["absent"] = absent                        # CL-1071; key omitted when empty
     man_blob = _out(_git(repo, "hash-object", "-w", "--stdin",
@@ -346,6 +359,7 @@ def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapsh
         msg = (f"evidence snapshot {taken_on}: {len(blobs)} store(s) captured, "
                f"{len(snap.carried)} carried"
                + (f", {len(snap.absent)} recorded absent" if snap.absent else "")
+               + (", whole" if whole else "")
                + f" ({reason})\n\n"
                f"CL-167 (F58): live stores leave git; their history is kept here.\n"
                f"Evidence-Snapshot: {taken_on}\n")
@@ -361,13 +375,26 @@ def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapsh
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def weekly_due(repo: str, run_on: str) -> bool:
-    """True when no snapshot exists or the newest was taken WEEKLY_DAYS or
-    more before `run_on` (the caller's date)."""
+def last_whole(repo: str) -> Optional[str]:
+    """CL-1203: the date of the newest WHOLE take (every D/E store on disk
+    looked at), read from the tip's manifest; None when no snapshot records
+    one (every tip written before 2026-12-11)."""
     tip = newest(repo)
-    if not tip:
-        return True
-    last = manifest_meta(repo, tip).get("taken_on")
+    return manifest_meta(repo, tip).get("whole_on") if tip else None
+
+
+def weekly_due(repo: str, run_on: str) -> bool:
+    """True when no WHOLE take is on record or the newest was taken
+    WEEKLY_DAYS or more before `run_on` (the caller's date).
+
+    CL-1203: this read the newest snapshot of ANY kind. One-store addendum
+    takes landed every few days, so the whole capture the ruling's "weekly"
+    owes was never due (audit R12 W02.01: 123 snapshots, 0 weekly; 53 nightly
+    receipts all GREEN "not due"). A partial take re-reads only what it
+    names, so it says nothing about the stores it carried: only a whole take
+    moves the clock (Bacula's Max Full Interval is measured from the last
+    successful Full, never from a job of any level)."""
+    last = last_whole(repo)
     if not last:
         return True
     return (_dt.date.fromisoformat(run_on) - _dt.date.fromisoformat(last)).days >= WEEKLY_DAYS

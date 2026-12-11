@@ -3853,6 +3853,9 @@ FAULT_CLASS: Dict[str, str] = {
     # cold-start seed applied on every tick, recorded in no store; C-D13
     # ungradeable from the ledger
     "CL-1427": "K14",
+    # the snapshot walker prunes data/cache while the class table names 4,038
+    # files there evidence ledgers
+    "CL-1423": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
