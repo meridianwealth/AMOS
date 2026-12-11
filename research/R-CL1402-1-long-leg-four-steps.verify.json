@@ -3,130 +3,113 @@
  "note": "research/R-CL1402-1-long-leg-four-steps.md",
  "claims": [
   {
-   "key": "07461a19f7168fb1",
-   "claim": "(b) the pooled patch share with coverage stated and None when unmeasured;",
+   "key": "028ec706a0e760dc",
+   "claim": "Disclosure owed with it: a short-only effect whose long leg is within sampling noise of zero is credited ~1-2.5% of a full score, not exactly zero.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/prospecting/long_leg.py",
-   "why": "Pooled share with coverage; None when unmeasured",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "file": "artifacts/mc_cl1402_long_leg_r5_seed20261211.json",
+   "why": "short-only credits 0.0112-0.0255 across the three seeds",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   },
   {
-   "key": "10b702c0c26671ac",
-   "claim": "Agreement: as section 9 — store, gate and contract agree the carried 1.0 over-credits and a measured zero scores zero; they disagree at the noise floor, where the contract's exact zero holds only for a pooled long leg <= 0 (I1 0.75-0.82), d",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1402-1-long-leg-four-steps.md",
-   "why": "Section 9 agreement claim only in research note",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
-  },
-  {
-   "key": "1548d898abb1bdaa",
-   "claim": "R-CL1402-1: confirm (a) the flat benchmark (long leg = on over flat; the mean-benchmark is degenerate, 1 - f);",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1402-1-long-leg-four-steps.md",
-   "why": "Confirmation request exists only in research note",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "key": "1338149bc3599ce9",
+   "claim": "seed: 1402005 (fresh); P: I1b credit (<= 0.05): 0.0255; I2 (<= 0.10): 0.0708; I3 (>= 0.5): 0.952; I1 reported: 0.75; I4: holds; plants C/I1b, B/I3: both fail as planted",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402005.json",
+   "why": "0.0255, 0.0708, 0.952, I1 exact-zero 0.75 match",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   },
   {
    "key": "40141e7977372903",
    "claim": "GREEN on all three seeds.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r3_seed1402.json",
-   "why": "All three records carry verdict GREEN",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402.json",
+   "why": "verdict GREEN on all three seeds",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   },
   {
-   "key": "593f9c6c5c973f37",
-   "claim": "Records: artifacts/mc_cl1402_long_leg_r3_seed1402.json, ..._r3_seed20261211.json, ..._r3_seed1402003.json, each with a top-level feasibility block (FEASIBLE: I1b 100, I2 200, I3 300, I4 6).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r3_seed1402.json",
-   "why": "Three records exist with FEASIBLE block 100/200/300/6",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "key": "50e9fe5b41a67db7",
+   "claim": "(3) The index scores EXACTLY 0.0, bonus included, on a measured share of 0.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "value adds exploration bonus after the extract factor",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   },
   {
-   "key": "5b303a34d722d417",
-   "claim": "seed: 1402003 (fresh); P: I1b credit (<= 0.05): 0.0219; I2 (<= 0.10): 0.0748; I3 (>= 0.5): 0.942; I1 reported: 0.82; I4: holds; plants C/I1b, B/I3: both fail as planted",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r3_seed1402003.json",
-   "why": "P arm 0.0219/0.0748/0.9418, I1 0.82 match",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
-  },
-  {
-   "key": "67454fde052bf765",
-   "claim": "Items 1, 3, 4 stand (item 1 as corrected).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1402-1-long-leg-four-steps.md",
-   "why": "Directive appears only in research note",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
-  },
-  {
-   "key": "68b7b38f94d3392e",
-   "claim": "The fixed seeds reproduce round 2 exactly (the feasibility block draws nothing).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r2_seed1402.json",
-   "why": "Round-2 P-arm numbers identical to round 3",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
-  },
-  {
-   "key": "7d3d3d699cadf514",
-   "claim": "Disclosed: one unregistered smoke run on seed 7 was made after the round-3 edit and before its commit 667c6b82; it printed GREEN and is not a record.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/mc_cl1402_long_leg_r3_seed1402.json",
-   "why": "Unrecorded smoke run leaves no readable trace",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
-  },
-  {
-   "key": "a95399e0d356fd5c",
-   "claim": "(c) the disclosure: a short-only effect whose long leg sits within sampling noise of zero is credited ~1-2.5% of a full score, not exactly zero.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1402-1-long-leg-four-steps.md",
-   "why": "Disclosure ask in note; measured 1.1-2.5% consistent",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
-  },
-  {
-   "key": "aa03b75356d261e8",
-   "claim": "Item 2 becomes: per patch, share = leg_share(mean on, mean off) over its present screens carrying both legs (pooled); coverage measured/present in the basis;",
+   "key": "520e36e7848c3a9c",
+   "claim": "Recommendation: O3p, PROVISIONAL R-CL1402-1. (1) Per present screen with both legs: long leg = on over FLAT; share 0 if on <= 0, 1 if off >= 0, else on/(on - off).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/long_leg.py",
-   "why": "Code pools legs over present screens, coverage in basis",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "why": "leg_share and pooled_share implement the stated rule",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+  },
+  {
+   "key": "83bef25df55ac3b6",
+   "claim": "Agreement: store, gate and contract agree the carried 1.0 over-credits (store mean share 0.85; plant C fails) and that a measured zero scores exactly zero (plant a in tests/test_cl1402_long_leg.py); they DISAGREE at the noise floor, where t",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1402-1-long-leg-four-steps.md",
+   "why": "store mean 0.85 and plant a test not found",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+  },
+  {
+   "key": "a60d29fd5327b11b",
+   "claim": "(4) The calibrated screen line carries both legs again.",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "adaptive_apex/research/screen_core.py",
+   "why": "result_summary emits only on-off, no legs clause",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "af015069d11ba448",
+   "claim": "Records: artifacts/mc_cl1402_long_leg_r5_seed1402.json, artifacts/mc_cl1402_long_leg_r5_seed20261211.json, artifacts/mc_cl1402_long_leg_r5_seed1402005.json; each FEASIBLE and naming prereg e9e3cd34.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402.json",
+   "why": "all three FEASIBLE, prereg e9e3cd34",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+  },
+  {
+   "key": "cb5a269d67e42cb3",
+   "claim": "Disclosed with PROVISIONAL R-CL1402-1 (section 17), not resolved here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1402-1-long-leg-four-steps.md",
+   "why": "section 17 disclosure only in research note",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   },
   {
    "key": "d109eb4e663855bf",
    "claim": "seed: 20261211; P: I1b credit (<= 0.05): 0.0112; I2 (<= 0.10): 0.0649; I3 (>= 0.5): 0.960; I1 reported: 0.80; I4: holds; plants C/I1b, B/I3: both fail as planted",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r3_seed20261211.json",
-   "why": "P arm 0.0112/0.0649/0.9604, I1 0.8 match",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1402_long_leg_r5_seed20261211.json",
+   "why": "I1 reported is false; 0.80 is exact-zero rate",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   },
   {
    "key": "f1c592b7edde6ad9",
    "claim": "seed: 1402; P: I1b credit (<= 0.05): 0.0246; I2 (<= 0.10): 0.0728; I3 (>= 0.5): 0.944; I1 reported: 0.75; I4: holds; plants C/I1b, B/I3: both fail as planted",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r3_seed1402.json",
-   "why": "P arm numbers match; plants fail as planted",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402.json",
+   "why": "I1 reported is false; 0.75 is exact-zero rate",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   },
   {
-   "key": "f870de45c95ca3c1",
-   "claim": "PROVISIONAL R-CL1402-1, and a disclosure owed to Hussain with it: C-O8's exact zero is met wherever the pooled long leg is <= 0; a short-only effect whose long leg sits within sampling noise of zero is credited a small share (measured ~1.4%",
+   "key": "fcb64a91bdc2b0b5",
+   "claim": "(2) Per patch: leg_share(mean on, mean off) over its present screens carrying both legs, POOLED; coverage measured/present in the basis;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/long_leg.py",
-   "why": "Docstring discloses ~1.4% credit and exact-zero limit",
-   "run": "08a2c271-dfa8-4d5f-935b-0c155e20d0d3"
+   "why": "patch_long_leg pools mean legs, reports measured/present",
+   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
   }
  ],
  "runs": [
@@ -137,6 +120,33 @@
     "claude-sonnet-5-5"
    ],
    "claims": 14,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "0a1be70d-1bd4-434b-9653-cf09a847278f",
+   "cost_usd": 0.4193291,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "30f8a982-4c94-4576-a7cc-637f52f145d9",
+   "cost_usd": 0.38956109999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "45407d37-f74d-4e8d-89b5-672018c907b4",
+   "cost_usd": 0.3649787,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
    "as_of": "2026-12-11"
   }
  ]
