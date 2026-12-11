@@ -180,3 +180,29 @@ Expected: every figure identical to section 5's table (the gate is deterministic
 verdict GREEN. A different figure is itself a finding (non-determinism) and is recorded as it fell.
 The records go to `artifacts/mc_cl1350_flex_unit_rep_2026-12-11/`, one file per mode and seed, plus
 `summary.json`.
+
+## 7. Step 4d: results of pre-registration 2
+
+**Four-step: step 4 of 4 (results, against pre-registration 2 at 27df30de)**
+
+Run 2026-12-11 16:29Z at 64ea002b by the wrapper gate `scripts/mc_cl1350_rep_wrapper.py` (committed alone at
+64ea002b, after 27df30de, not run before that commit), the gate under test at blob
+`00839608a12545ee42efb26562ee0f22ccf62b4f` (unchanged). Records, one per mode and seed, each with its o4e
+`feasibility` block at top level (FEASIBLE: 300 worlds per deciding input, floor 1, read before scoring):
+`artifacts/mc_cl1350_flex_unit_rep_2026-12-11/summary.json`, and beside it
+`artifacts/mc_cl1350_flex_unit_rep_2026-12-11/healthy_seed1350.json`,
+`artifacts/mc_cl1350_flex_unit_rep_2026-12-11/plant_default_unit_seed1350.json`,
+`artifacts/mc_cl1350_flex_unit_rep_2026-12-11/plant_cash_mismatch_seed1350.json` and their seed 7 and 1724
+twins. Columns as section 5: RIGHT, WRONG, WRONG_PENCE, REFUSED, REFUSED_GE_1GBP, of 300.
+
+| Mode | Seed 1350 | Seed 7 | Seed 1724 |
+|---|---|---|---|
+| healthy (B') | 300, 0, 0, 0, 0 | 300, 0, 0, 0, 0 | 300, 0, 0, 0, 0 |
+| `--plant-default-unit` | 163, 137, 137, 0, 0 | 142, 158, 158, 0, 0 | 132, 168, 168, 0, 0 |
+| `--plant-cash-mismatch` | 0, 0, 0, 300, 300 | 0, 0, 0, 300, 300 | 0, 0, 0, 300, 300 |
+
+- **P1 HOLDS**, **P2 HOLDS**, **P3 HOLDS**, in every seed.
+- Every figure is identical to section 5's table: the gate is deterministic in its seed, as predicted.
+
+**Verdict: GREEN.** Section 3's recommendation (B') is unchanged; CL-1350 stays OPEN for E1 (a real Flex
+statement), as section 5 says.

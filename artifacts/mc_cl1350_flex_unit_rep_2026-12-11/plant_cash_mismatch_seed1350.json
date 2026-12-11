@@ -1,0 +1,51 @@
+{
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "healthy_worlds": 300,
+   "plant_unit_worlds": 300,
+   "plant_cash_worlds": 300
+  },
+  "minimum": {
+   "healthy_worlds": 1,
+   "plant_unit_worlds": 1,
+   "plant_cash_worlds": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "healthy_worlds": {
+    "count_from": "decision_times",
+    "count": 300,
+    "minimum": 1
+   },
+   "plant_unit_worlds": {
+    "count_from": "decision_times",
+    "count": 300,
+    "minimum": 1
+   },
+   "plant_cash_worlds": {
+    "count_from": "decision_times",
+    "count": 300,
+    "minimum": 1
+   }
+  }
+ },
+ "deciding_input": "plant_cash_worlds",
+ "mode": "plant_cash_mismatch",
+ "seed": 1350,
+ "prediction": "P3",
+ "held": true,
+ "run_on": "2026-12-11",
+ "R24": "research/R-CL1350-1-flex-unit.md section 6",
+ "gate_under_test": "scripts/mc_cl1350_flex_unit.py@00839608a12545ee42efb26562ee0f22ccf62b4f",
+ "gate": {
+  "seed": 1350,
+  "RIGHT": 0,
+  "WRONG": 0,
+  "REFUSED": 300,
+  "REFUSED_GE_1GBP": 300,
+  "WRONG_PENCE": 0,
+  "worlds": 300
+ }
+}

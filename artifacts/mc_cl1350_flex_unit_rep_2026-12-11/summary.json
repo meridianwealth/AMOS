@@ -1,0 +1,81 @@
+{
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "healthy_worlds": 300,
+   "plant_unit_worlds": 300,
+   "plant_cash_worlds": 300
+  },
+  "minimum": {
+   "healthy_worlds": 1,
+   "plant_unit_worlds": 1,
+   "plant_cash_worlds": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "healthy_worlds": {
+    "count_from": "decision_times",
+    "count": 300,
+    "minimum": 1
+   },
+   "plant_unit_worlds": {
+    "count_from": "decision_times",
+    "count": 300,
+    "minimum": 1
+   },
+   "plant_cash_worlds": {
+    "count_from": "decision_times",
+    "count": 300,
+    "minimum": 1
+   }
+  }
+ },
+ "R24": "research/R-CL1350-1-flex-unit.md section 6",
+ "seeds": [
+  1350,
+  7,
+  1724
+ ],
+ "gate_under_test": "scripts/mc_cl1350_flex_unit.py@00839608a12545ee42efb26562ee0f22ccf62b4f",
+ "run_on": "2026-12-11",
+ "by_mode_seed": {
+  "healthy/1350": {
+   "prediction": "P1",
+   "held": true
+  },
+  "healthy/7": {
+   "prediction": "P1",
+   "held": true
+  },
+  "healthy/1724": {
+   "prediction": "P1",
+   "held": true
+  },
+  "plant_default_unit/1350": {
+   "prediction": "P2",
+   "held": true
+  },
+  "plant_default_unit/7": {
+   "prediction": "P2",
+   "held": true
+  },
+  "plant_default_unit/1724": {
+   "prediction": "P2",
+   "held": true
+  },
+  "plant_cash_mismatch/1350": {
+   "prediction": "P3",
+   "held": true
+  },
+  "plant_cash_mismatch/7": {
+   "prediction": "P3",
+   "held": true
+  },
+  "plant_cash_mismatch/1724": {
+   "prediction": "P3",
+   "held": true
+  }
+ },
+ "verdict": "GREEN"
+}
