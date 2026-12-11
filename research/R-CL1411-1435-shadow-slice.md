@@ -309,3 +309,20 @@ table in section 2 stands. What the results do to each source's bearing:
   S3 is not refuted (its argument needs a hierarchical model fitted to the comparisons, which d is not); its scope
   does not reach our case.
 - S4 (B) and S5, S6 (C): unchanged; the 10% stays an a-priori figure, never leaned on.
+
+## 8. Step 3, restated after the results: the recommendation
+
+**Four-step: step 3 of 4 (restated)**
+
+**Recommendation unchanged: S1, PROVISIONAL R-CL1411-1.** One challenger a tick, its share of the tick's L0 looks
+recorded against the pre-registered 10% on every SHADOW_CHALLENGE row, until the attention ladder (CL-1407) gives the
+slice looks to spend; built at c69f5410. The seed (tick ordinal) is built as pre-registered and is not part of the ask.
+- Why, on the results (50ef85ea): under the null, S1 promotes on 0.028-0.037 of ticks and S2 (O3, a median 19
+  challengers) on 0.19-0.20; the cap holds S2 at one promotion, so the extra challengers buy noise, not evidence (the
+  L0 looks they would "spend" are spent on every patch anyway).
+- What S1 gives up: the letter of Q7 (10% of looks), and S2's faster first look at a truly better passive patch,
+  which the gate did not measure; with the ordinal seed S1 reaches every passive patch within 35 ticks.
+- S2 stays the alternative offered: fill to 10% of the tick's L0 looks now, d's bar unchanged, a phase re-ruling
+  counted under KC4. S3 (a corrected bar) stays unoffered: a new number in a decision path.
+- What would change the recommendation: the replication of section 9 failing P1 (S2 at least 3x S1 under the null),
+  or the ladder landing (CL-1407), which gives "looks" a lever and makes the 10% answerable as written.
