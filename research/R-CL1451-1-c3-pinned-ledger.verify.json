@@ -8,8 +8,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Build-contingent statement only in the research note",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "Conditional build intent stated only in research note",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "1306c694f7098c0a",
@@ -17,8 +17,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Both gates read C3 False on the live ledger",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f",
+   "why": "Both unpinned gates read C3 False",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -27,8 +27,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "K4 only shows an error raised, not exit 70",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "Gate tests a raise, not an exit 70",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "2f0b9d05430c09f9",
@@ -36,17 +36,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Describes the proposed A' behaviour, only in the note",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "Design property asserted in note; gates not modified",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "8231412e5be4e9da",
    "claim": "R-CL1007-1's own question is untouched, and R-CL1089-1 RULED the same shape \"yes\".",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Ledger shows a yes on R-CL1089-1; same-shape claim is the note's",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1642 item 12: R-CL1089-1 RULED yes",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "85e68aa76e7bed6c",
@@ -54,8 +54,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Run file shows K1-K5 True and GREEN, rc 0",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f",
+   "why": "Output shows K1-K5 True and GREEN",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -64,8 +64,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Pinned lines equal recorded lines for both commits",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f",
+   "why": "Pinned now lines equal recorded lines",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -74,18 +74,18 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Unpinned both gates show C3 False, rc 1",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f",
+   "why": "Unpinned runs both print C3 False",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "abfdeb4c4a697ea4",
    "claim": "A' is adopted as the build, PROVISIONAL, pending Hussain's ruling on R-CL1451-1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Adoption stated only in the note; no ledger entry found",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:e5eb00a0",
+   "why": "Commit message: A' adopted PROVISIONAL; no ledger ruling",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "b3698cac2446f37d",
@@ -93,8 +93,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Code 70 exists, but the proposal is only in the note",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "Exit-70 behaviour not implemented in any gate script",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "c4098afdf6b495ee",
@@ -102,8 +102,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Run 2 pinned e29a4e73 shows rc 0",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f",
+   "why": "Run 2 pinned shows rc 0",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -112,8 +112,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Absence claim made only in the research note",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "No-duplicate claim only in the note",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "d5d3a553cd3be26e",
@@ -121,8 +121,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Recommendation text only; gates still read the live ledger",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "Design only in research note; gates unchanged",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "de2b07569b300b72",
@@ -130,8 +130,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Pinned now and recorded lines identical for both runs",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f",
+   "why": "Now and recorded lines identical for both pinned runs",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -140,17 +140,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Recommendation statement only in the research note",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "Recommendation text exists only in research note",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "e95e13b8be91e836",
    "claim": "Run 1 becomes a class entry under R-CL958-1. CL-1007 is FIXED (1646), and run 1's recorded RED is C4 alone, which the pinned gate reproduces.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Run 1 pinned RED is C4 alone (run file); FIXED wording not found",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
+   "why": "C4-alone reproduced; ledger says BUILT PROVISIONAL, not FIXED",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "eeb9ae95f6b25781",
@@ -158,23 +158,32 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Interpretive claim from the note, no primary source",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "why": "Interpretive statement only in research note",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   },
   {
    "key": "ef20bb9efe511319",
    "claim": "The gate is scripts/mc_r_cl1451_1_pinned.py (58232f5f), committed alone after the pre-registration (dfa8a994).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_r_cl1451_1_pinned.py",
-   "why": "Script exists; hashes unchecked without git",
-   "run": "61111522-96be-4e13-8ea3-1c360bbea97f"
+   "file": "git:58232f5f",
+   "why": "Gate commit follows pre-registration dfa8a994 per log",
+   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
   }
  ],
  "runs": [
   {
    "session_id": "61111522-96be-4e13-8ea3-1c360bbea97f",
    "cost_usd": 0.3438058,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
+   "cost_usd": 0.29255099999999995,
    "model_ids": [
     "claude-sonnet-5-5"
    ],

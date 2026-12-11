@@ -6,21 +6,30 @@
    "key": "8ea6d6f10c5fc067",
    "url": "https://doi.org/10.1109/TSE.2010.62",
    "verdict": "UNFETCHABLE",
-   "why": "IEEE page empty; mirror PDF undecodable, no verbatim text read",
-   "run": "8a602a9f-cbd3-4a5d-a420-3c76958ec729"
+   "why": "IEEE page empty; mirror PDFs 404 or unreadable binary",
+   "run": "85f95e48-408a-4613-85b9-275afd897fea"
   },
   {
    "key": "dd0e20a2688140a3",
    "url": "https://doi.org/10.1109/TSE.2014.2372785",
    "verdict": "UNFETCHABLE",
-   "why": "IEEE page empty, UCL PDF 403; no verbatim text read",
-   "run": "8a602a9f-cbd3-4a5d-a420-3c76958ec729"
+   "why": "IEEE page empty; mirror PDFs unreadable binary; no verbatim text",
+   "run": "85f95e48-408a-4613-85b9-275afd897fea"
   }
  ],
  "runs": [
   {
    "session_id": "8a602a9f-cbd3-4a5d-a420-3c76958ec729",
    "cost_usd": 0.1877698,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  },
+  {
+   "session_id": "85f95e48-408a-4613-85b9-275afd897fea",
+   "cost_usd": 0.11004100000000003,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
