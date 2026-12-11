@@ -196,3 +196,17 @@ Gate: `scripts/mc_cl1433_extractability.py`. Its ONLY change, committed alone af
 Criteria restated VERBATIM from section 4 (09a74707), nothing moved: **J2** mean |A - true D| <= 0.12 and below B's and C's; **J5** |bias| <= 0.05; **J4** identity; **J1** (rank, overall and per T), **J3** and M - A reported. Plants: C must FAIL J2; B must FAIL J5. GREEN = A passes J2, J5 and J4 on every seed and both plants fail. Seeds 1433, 20261211 and **14331212** (fresh, never run); 120 worlds each. Records `artifacts/mc_cl1433_extractability_r2_seed<seed>.json`, run with `--prereg` naming this section's commit. The fixed seeds must reproduce round 1 exactly (the block draws nothing).
 
 Deciding inputs: J2, J5, J4
+
+## 7. Step 4 — results, round 2, against the pre-registration 6e240f7d, gate f1a1aef6 (2026-12-11)
+
+Records: `artifacts/mc_cl1433_extractability_r2_seed1433.json`, `artifacts/mc_cl1433_extractability_r2_seed20261211.json`, `artifacts/mc_cl1433_extractability_r2_seed14331212.json`; each FEASIBLE and naming prereg 6e240f7d. **GREEN on all three seeds.** The fixed seeds reproduce round 1 exactly, as pre-registered (the block draws nothing). The build is f05e6bcb.
+
+| seed | A: J2 (<= 0.12, below B and C) | A: J5 bias (<= 0.05) | J4 | plant C: J2 (must fail) | plant B: J5 (must fail) | A rank all / 3000 / 6000 (reported) | B rank all / 3000 / 6000 (reported) | J3 (reported) | M - A (reported) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1433 | 0.078 | -0.029 | holds | 0.483, fails as planted | -0.348, fails as planted | 0.34 / 0.21 / 0.52 | 0.46 / 0.34 / 0.57 | 0.96 | +0.056 |
+| 20261211 | 0.090 | -0.011 | holds | 0.455, fails as planted | -0.352, fails as planted | 0.52 / 0.26 / 0.69 | 0.65 / 0.54 / 0.71 | 0.96 | +0.038 |
+| 14331212 (fresh) | 0.100 | -0.007 | holds | 0.484, fails as planted | -0.348, fails as planted | 0.42 / 0.32 / 0.52 | 0.57 / 0.67 / 0.53 | 0.95 | +0.050 |
+
+Over the four seeds run in rounds 1 and 2, Pearson ranks better than the shipped factor at T=3,000 on all four (0.34-0.67 against 0.21-0.32), and at T=6,000 on three of four (it trails only on 14331211, 0.45 against 0.54). The shipped factor's level error is 0.078-0.100 and its bias within 0.03 on every seed; Pearson's bias is 0.34-0.35. The basket penalises more than one member on every seed (M - A +0.04 to +0.06).
+
+**Agreement:** store, gate and contract agree the carried 1.0 over-credits diversification (live mean D 0.656; plant C's error 0.46-0.48) and that the ruled tail estimator recovers a patch's level within 0.10, unbiased; they DISAGREE on ordering: the average ranks patches better at 3,000 days on every seed and at 6,000 on three of four, and the measured live patches start at 3,305 days. Disclosed with PROVISIONAL R-CL1433-1, not resolved here. For C-O9 every leg agrees no factor can be built honestly today.
