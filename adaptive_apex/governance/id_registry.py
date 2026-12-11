@@ -3377,6 +3377,12 @@ CL_DISPOSITION: dict = {
     # F245 (session A8, 2026-12-02, ledger addendum 1525; vault 7e24ebaf): CL-914 the authority ladder steps
     # once a night (SuiteRecord.step_night); R-CL914-1 (S7) PROVISIONAL. Build fce3c8e1
     "914": FOLDED_DONE,
+    # F245 (session A8, 2026-12-11, ledger addendum 1709; vault 6aef3453): CL-1142 and CL-1424 the governor
+    # prices each bound line by its period, replayed per tick, and reads a per-day line's spend as today's;
+    # R-CL1142-1 (O7r) PROVISIONAL. CL-1425 a failed fetch is charged its call. Builds 01f49a18, d9dccbc6
+    "1142": FOLDED_DONE,
+    "1424": FOLDED_DONE,
+    "1425": FOLDED_DONE,
     # F266 (session A3, 2026-12-02, ledger addendum 1529; vault 6c41cdc9): CL-994 the nested regime-weight look
     # is counted in its own cell and named on every pool reading; R-CL994-1 (R2) PROVISIONAL. Build 9c64a5a5
     "994": FOLDED_DONE,
