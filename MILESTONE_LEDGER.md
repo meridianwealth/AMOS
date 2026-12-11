@@ -122541,3 +122541,32 @@ LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are now superseded by 
 FILES. `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/replay/csv_replay_adapter.py`, `adaptive_apex/series/provenance.py`, `data/BTCUSDT_1d_full.csv.provenance.json`, `data/btc_1m_march.csv.provenance.json`, `data/markets/real/BTCUSDT_BINANCE_1d.jsonl.provenance.json`, `data/markets/real/BTCUSDT_BINANCE_4h.jsonl.provenance.json`, `data/markets/regime/ETH_USD_BINANCE_1d.jsonl.provenance.json`, `tests/test_cl1154_data_venue.py` (new), `research/R-CL1154-data-venue.md`, `research/R-CL1154-data-venue.verify.json`, `artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: R-CL1154-1 (option (b2): an optional `data_venue` declared by the writer and the five hand-made files, `venue` untouched, no live cache rewrite): PROVISIONAL, self-resolved by A9 on the four-step note (READY), awaiting Hussain's confirm via amos-assistant.
+
+## Addendum 1699 — F168 / CL-1158 and CL-1377 FIXED: earned authority reads every dated ruling of his, and every standing runner carries an explicit trading-pipeline class (session A12, worktree wt-A12, 2026-12-11)
+
+**The gaps (R3).**
+- CL-1158: `earned_authority.decisions_from_vault` kept one ruling per register row, the newest, and only on rows whose cell classed RULED or DEFERRED. A CHANGE followed by a later ruling on the same row (CL-695) never reached graduation's clause (ii), separate questions ruled apart counted once, and a row whose lead was later written `no` lost every ruling on it.
+- CL-1377: `trading_constraint.stages_of` reads any unlisted path as estate, and `scripts/loop_bars.py` (the sub-day live order sender) and four cost runners were unlisted, so they voted estate while the library each drives voted pipeline. Nothing told an unlisted runner from a deliberate estate one.
+
+**Built (78946f79).**
+- `earned_authority.his_ruling(seg)`: a disposition is his ruling when the cell's OWN words (quotations masked, before any DEFERRED occasion) carry a RULED word and no provisional or self-resolved word, with `rulings.py`'s own predicates. `decisions_from_vault` returns one Decision per such disposition on every fault-log row, oldest first; `Decision.id` stays the row.
+- `trading_constraint.STAGE_PATHS`: the six runners take their library's stage (loop_bars, venue_fee_measure, measure_per_instrument_cost, measure_kraken_kappa: 3; cost_sensitivity_weekly, loop_fabric: 1); the six deliberate estate runners are listed with (). `classed_explicitly(path)` and `unlisted_runners(repo)` (the daemon's LOOPS and the scheduled `.cmd` scripts, read through `store_write_census`) name any runner no entry classes.
+
+**What the mechanism does that the check does not require:** CL-1158 reads rulings on rows of every lead class and refuses a session's provisional note as his; CL-1377 lists the deliberate estate runners and names the next unlisted runner before it is mis-ordered.
+
+**Measured (research/R-CL1158-1377-every-ruling-and-every-runner.md, conforming).**
+- CL-1158, vault working copy: 157 decisions at HEAD, 199 built (157 + 29 newer-than-newest on RULED rows + 13 on 12 rows of other classes), every HEAD decision among them. ACCEPT/UNREAD/CHANGE 107/46/4 -> 131/63/5; the new CHANGE is CL-695. Class 4 moves NEEDS_READING -> NOT_ELIGIBLE, class "none" UNMEASURED -> NEEDS_READING; no class becomes ELIGIBLE, none graduates (his act).
+- CL-1377, live assignments store (2,635 rows, sha256 305d8106da3aeb0d), read-only: since 2026-11-23, 127 -> 129 of 208 hands pipeline; flipped exactly F287-SENSITIVITY-LEG-UNRESOLVABLE and F293-CREDENTIAL-SCOPE (A9's two, reproduced). 18 standing and scheduled runners, 9 estate by default at HEAD, all explicit after.
+
+RULINGS: none. Both rows registered `eng | no`; no ruled number moves (R-CL684-1's bar 30, R-CL683-1's floor 0.60 and FALL_WEEKS read as ruled).
+
+FILES. `adaptive_apex/governance/earned_authority.py`, `adaptive_apex/governance/trading_constraint.py`, `tests/test_cl1158_every_ruling_read.py` (new), `tests/test_cl1377_standing_runners_classed.py` (new), `research/R-CL1158-1377-every-ruling-and-every-runner.md` (new), all at 78946f79. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` Status cells of CL-1158 and CL-1377.
+
+Tests:
+- `tests/test_cl1158_every_ruling_read.py`: 7 collected; on 52c98704 4 plants failed, 3 twins passed; built 7 passed.
+- `tests/test_cl1377_standing_runners_classed.py`: 10 collected; on 52c98704 10 failed (3 twins call the new `classed_explicitly`/`unlisted_runners`); built 10 passed.
+- Focused (`tools/suite_time.py focused --paths` the five changed paths `--scanners --run`, on 52c98704 + this build): 1,022 collected, 1,019 passed, 2 failed and 1 error, all ENV (git object write Permission denied under xdist): `test_f58_live_stores::test_safe_commit_untracks_a_live_store_and_keeps_the_file`, `test_cl907_import_check_blind_spot::test_plant_a_module_reading_an_untracked_file_is_not_measured_not_inherited`, `test_f48_cited_evidence_unstaged::test_cl173_plant_a_named_peer_cannot_carry_a_cited_file_the_index_deletes` (error); rerun serially, 3 collected, 3 passed. Live lane: 4 collected, 4 passed.
+
+LEFTOVERS:
+- LIMIT — his words are still the first quotation in a disposition; an unquoted or title-quoting one reads UNREAD, which blocks rather than grants.
+- LIMIT — `s42_instruments.reliance` times decisions by the row's ask date, so several rulings on one row share it.
