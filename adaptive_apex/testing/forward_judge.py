@@ -329,6 +329,11 @@ def forward_stopout(refit: Optional[Mapping], creation: Optional[Mapping], *,
     return out
 
 
+#: The retire cause of the refused-mean stop-out whose edge check read ABSENT
+#: (R-F50-4); `is_confirmed_absent_retirement` keys the decay lesson on it.
+REFUSED_MEAN_ABSENT = "stopout|refused-mean|edge-ABSENT"
+
+
 def stopout_breached(so: Optional[Mapping]) -> bool:
     """R-CL-16's breach: a measured limit with negative room, or a
     non-positive-mean refusal whose edge check reads ABSENT (R-F50-4)."""
@@ -496,7 +501,7 @@ def judge_one(ev: StrategyEvidence, state: StageState, *, on: str,
     events: List[Mapping] = []
     if v.verdict == "retire":
         if breached and so.get("needs_edge"):
-            cause = "stopout|refused-mean|edge-ABSENT"
+            cause = REFUSED_MEAN_ABSENT
         elif breached:
             cause = (f"stopout|{so.get('limit_source') or 'forward_refit'}|"
                      f"{so.get('limit')}")
@@ -563,8 +568,11 @@ def _lessons_by_strategy(lessons_rows: Sequence[Mapping],
     declined with a reason), or a row in `data/forward/lesson_resolutions.
     jsonl` written by `testing/lesson_resolution.py` when the cause's own rule
     holds on a later record. Reading one and not the other would hold a
-    demotion open on a lesson the estate has closed."""
-    folded = _fold_lessons_rows(lessons_rows) if lessons_rows else {}
+    demotion open on a lesson the estate has closed. The fold is
+    `lesson_resolution.fold_closures`, the one copy of this rule (F17 /
+    CL-1211: the fabric's decay reader now reads through it too)."""
+    from adaptive_apex.testing.lesson_resolution import fold_closures
+    folded = fold_closures(lessons_rows, resolution_rows) if lessons_rows else {}
     closed = {str(r["lesson_id"]) for r in resolution_rows
               if r.get("lesson_id")}
     by: Dict[str, List[Mapping]] = {}
@@ -586,16 +594,34 @@ def _append_jsonl(path, row: Mapping) -> None:
 
 
 def _fold_lessons_rows(rows: Sequence[Mapping]) -> Dict[str, dict]:
-    """`decay_monitor._fold_lessons` over rows already read (same rule)."""
-    folded: Dict[str, dict] = {}
-    for row in rows:
-        if row.get("event") == "RESOLUTION":
-            base = folded.get(row.get("lesson_id"))
-            if base is not None:
-                base.update(resolved=True, resolution=row.get("resolution"))
-        elif "lesson_id" in row:
-            folded[row["lesson_id"]] = dict(row)
-    return folded
+    """`decay_monitor._fold_lessons` over rows already read (same rule),
+    now `lesson_resolution.fold_closures` with no second store (F17)."""
+    from adaptive_apex.testing.lesson_resolution import fold_closures
+    return fold_closures(rows)
+
+
+def is_confirmed_absent_retirement(e: Mapping) -> bool:
+    """A retirement whose edge check read ABSENT: confirmed decay, the one
+    thing the router's decay lesson is filed on (CL-162). F17 / CL-1146:
+    there are TWO such paths and the filing read only the first. T-R14
+    (`running_score_floor`, a decay lesson then ABSENT) and the refused-
+    mean stop-out (R-F50-4, addendum 678: no recorded limit, a non-
+    positive-mean refusal routed to the edge check, ABSENT; `stopout`
+    channel, cause `REFUSED_MEAN_ABSENT`). A measured-limit stop-out breach
+    reads no edge and is NOT decay; nor is a bound re-judge."""
+    if e.get("event") != "retire":
+        return False
+    ch = tuple(e.get("channels_fired") or ())
+    if "running_score_floor" in ch:
+        return True
+    return "stopout" in ch and str(e.get("cause_ref", "")) == REFUSED_MEAN_ABSENT
+
+
+def _decay_lesson_cause(e: Mapping) -> str:
+    if "running_score_floor" in tuple(e.get("channels_fired") or ()):
+        return "T-R14: fresh-data edge check reads ABSENT"
+    return ("stopout refused-mean: fresh-data edge check reads ABSENT "
+            "(R-F50-4, addendum 678)")
 
 
 def run_cycle(repo, *, on: str,
@@ -743,15 +769,17 @@ def run_cycle(repo, *, on: str,
     if write:
         lessons_path = repo / "data" / "forward" / "lessons.jsonl"
         for e in new_events:
-            if e["event"] == "retire" and \
-                    "running_score_floor" in e["channels_fired"]:
+            # F17 / CL-1146: on EITHER confirmed-ABSENT retirement path.
+            if is_confirmed_absent_retirement(e):
+                _path = ("T-R14" if "running_score_floor" in e["channels_fired"]
+                         else "the refused-mean stop-out")
                 _append_jsonl(lessons_path, {
                     "lesson_id": f"RETIRED-{e['event_id']}", "kind": "REAL",
                     "date": on, "source": f"forward_judge:{e['event_id']}",
                     "strategy_id": e["strategy_id"],
-                    "cause": "T-R14: fresh-data edge check reads ABSENT",
+                    "cause": _decay_lesson_cause(e),
                     "statement": (f"[REAL] {e['strategy_id']}: retired under "
-                                  f"T-R14 ({e['cause_ref']}) -> required "
+                                  f"{_path} ({e['cause_ref']}) -> required "
                                   f"response: {ROUTE_DECAY}"),
                     "response_route": ROUTE_DECAY, "resolved": False})
     out["verdicts_written"] = (write_verdicts(

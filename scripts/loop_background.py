@@ -678,6 +678,38 @@ def _continuous_plan(sym, series, interval, run_on, lat, basis, inputs,
                                           ("clock", "series/series_clock.py")))
 
 
+_LESSON_RES = None
+_LIVE_REG = None
+
+
+def _lesson_resolutions():
+    """F17 / CL-1138: the second store a lesson closes in, read once a run
+    like `_lessons` (`lesson_resolution.RESOLUTIONS`)."""
+    global _LESSON_RES
+    if _LESSON_RES is None:
+        from adaptive_apex.testing.lesson_resolution import RESOLUTIONS
+        p = REPO / RESOLUTIONS
+        _LESSON_RES = []
+        if p.exists():
+            for l in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
+                if l.strip():
+                    try:
+                        _LESSON_RES.append(json.loads(l))
+                    except ValueError:
+                        continue
+    return _LESSON_RES
+
+
+def _live_registry():
+    """F17 / CL-1138: the tester registry's LIVE rows (a ruled-void id is
+    not evidence, CL-395), which carry each strategy's `family`."""
+    global _LIVE_REG
+    if _LIVE_REG is None:
+        from adaptive_apex.testing.forward_registry import live_rows
+        _LIVE_REG = list(live_rows(REPO))
+    return _LIVE_REG
+
+
 def _lessons():
     global _LESSONS
     if _LESSONS is None:
@@ -3260,7 +3292,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         candidate_interval=_g4_iv,
         candidate_clock=(_g4c.clock_one(dict(_g4_cand), inst_key)
                          if _g4_daily_clock else None))
-    _fade_rate, _fade_why = fade_rate_for(family, _lessons())
+    # F17 / CL-1138: the class joined through the registry, both closing stores
+    _fade_rate, _fade_why = fade_rate_for(family, _lessons(), registry=_live_registry(),
+                                          resolutions=_lesson_resolutions())
     from adaptive_apex.research.robustness_gate import DoorState
     verdict = None
     if g2 is not None or g1.state is not DoorState.PASSED:

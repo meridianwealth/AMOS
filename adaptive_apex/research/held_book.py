@@ -34,7 +34,12 @@ edge class. Today there are none (5 filled trades against a floor of 30;
 0 resolved lessons), so it returns None WITH ITS REASON, and the reason
 travels onto `G5Annotation.note`. The difference between this and the
 constant it replaces is that the absence is now a measured fact that
-flips to a number the day a decay lesson resolves.
+flips to a number the day a decay lesson resolves. *(Dated note,
+2026-12-11, F17 / CL-1138: until this date it could not flip. It joined on
+a lesson's `edge_class`/`family`, which no writer sets, and read the row's
+own `resolved`, which no writer updates, so the class's count read 0 on
+every verdict. It now joins through the tester registry, folds both
+closing stores, and counts CONDITIONS, not filing days; see the function.)*
 
 R1 — BASES. Replay accumulation is the SAME arithmetic as `scripts/
 measure_strategy_metrics.measure` (net equity, side cost on entry and
@@ -556,21 +561,69 @@ def load_held_book(repo) -> Tuple[list, dict]:
     return book, report
 
 
-def fade_rate_for(edge_class: str, lessons_rows: Sequence[Mapping]
+#: The decay-CANDIDATE causes g5 counts: a falling score with no dial crossed
+#: (decay_monitor, routed to T-R14) and the drawdown-envelope cause. A T-R14
+#: or refused-mean RETIREMENT lesson is an OUTCOME, not a candidate: it is
+#: what IMPLEMENTED looks like, so counting it too would count a fade twice.
+FADE_CAUSES = ("none crossed", "drawdown outside")
+
+
+def fade_rate_for(edge_class: str, lessons_rows: Sequence[Mapping], *,
+                  registry: Sequence[Mapping] = (),
+                  resolutions: Sequence[Mapping] = ()
                   ) -> Tuple[Optional[float], str]:
     """g5's historical fade rate per edge class from RESOLVED decay
-    lessons — the share of the class's resolved decay lessons that were
-    IMPLEMENTED as a retirement. None with its reason until any exist."""
-    mine = [r for r in lessons_rows
-            if str(r.get("cause", "")).startswith(("none crossed", "drawdown outside"))
-            and str(r.get("edge_class") or r.get("family") or "") == edge_class]
-    resolved = [r for r in mine if r.get("resolved")]
+    lessons — the share of the class's resolved decay conditions that were
+    IMPLEMENTED as a retirement. None with its reason until any exist.
+
+    F17 / CL-1138, three readings the estate's own writers require:
+      * the CLASS: a lesson row carries `strategy_id` and neither
+        `edge_class` nor `family` (decay_monitor, forward_judge), so the
+        class is joined through `registry` (the tester registry's live
+        rows, `family`); a row that names its own class is read on it.
+      * RESOLVED: a row is written `resolved: False` and never updated; it
+        closes by a RESOLUTION event row or a `lesson_resolutions.jsonl`
+        row (`resolutions`), folded by `lesson_resolution.fold_closures`.
+        A rule closure carries no resolution: resolved, not implemented.
+      * the UNIT is a CONDITION, (strategy_id, cause), not a lesson id:
+        the monitor files a new id each day a condition persists (CL-1240),
+        so ids count filing days. A condition is implemented if any of its
+        lessons is; else resolved when its latest-dated lesson is closed.
+        A row with no strategy_id is its own condition."""
+    from adaptive_apex.testing.lesson_resolution import fold_closures
+    fam = {str(r.get("strategy_id")): str(r.get("family") or "")
+           for r in registry if r.get("strategy_id")}
+    conds: Dict[object, List[Mapping]] = {}
+    n = 0
+    # (a synthetic id only gives an id-less row a place in the fold)
+    rows_in = [({"lesson_id": f"#row{k}", **r} if "lesson_id" not in r
+                and r.get("event") != "RESOLUTION" else r)
+               for k, r in enumerate(lessons_rows)]
+    for k, r in enumerate(fold_closures(rows_in, resolutions).values()):
+        if not str(r.get("cause", "")).startswith(FADE_CAUSES):
+            continue
+        sid = r.get("strategy_id")
+        cls = str(r.get("edge_class") or r.get("family")
+                  or (fam.get(str(sid), "") if sid is not None else ""))
+        if cls != edge_class:
+            continue
+        n += 1
+        key = (str(sid), str(r.get("cause"))) if sid is not None else ("#", k)
+        conds.setdefault(key, []).append(r)
+    impl, resolved = 0, 0
+    for rows in conds.values():
+        if any(str(r.get("resolution", "")).upper() == "IMPLEMENTED"
+               for r in rows if r.get("resolved")):
+            impl += 1
+            resolved += 1
+        elif max(rows, key=lambda r: str(r.get("date", ""))).get("resolved"):
+            resolved += 1
     if not resolved:
-        return None, (f"UNMEASURED: {len(mine)} decay lesson(s) for edge class "
-                      f"{edge_class!r}, {len(resolved)} resolved — no matured "
-                      "forward outcome yet (addendum 308); not a rate of zero")
-    retired = sum(1 for r in resolved
-                  if str(r.get("resolution", "")).upper() == "IMPLEMENTED")
-    return retired / len(resolved), (f"{retired} of {len(resolved)} resolved "
-                                     f"decay lessons for {edge_class!r} "
-                                     "implemented as retirement")
+        return None, (f"UNMEASURED: {n} decay lesson(s) on {len(conds)} "
+                      f"condition(s) for edge class {edge_class!r}, 0 "
+                      "resolved — no matured forward outcome yet (addendum "
+                      "308); not a rate of zero")
+    return impl / resolved, (f"{impl} of {resolved} resolved decay "
+                             f"condition(s) for {edge_class!r} implemented as "
+                             f"retirement ({n} lesson(s) on {len(conds)} "
+                             "condition(s))")

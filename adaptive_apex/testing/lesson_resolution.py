@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Dict, Iterable, List, Optional, Sequence, Set
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Set
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 from adaptive_apex.governance.locked_append import open_append
 
@@ -192,3 +192,35 @@ def resolved_ids(root: str) -> Optional[Set[str]]:
     absent (the reader says 'no resolution store', never 'none resolved')."""
     rows = _read(os.path.join(root, RESOLUTIONS))
     return None if rows is None else {str(r.get("lesson_id")) for r in rows}
+
+
+def fold_closures(lessons_rows: Iterable[Mapping],
+                  resolution_rows: Iterable[Mapping] = ()) -> Dict[str, dict]:
+    """lesson_id -> the lesson row with its closure folded in (F17 / CL-1138,
+    CL-1211). Pure; reads rows already read.
+
+    A lesson closes in EITHER of two stores, and neither writes the lesson
+    row's own ``resolved`` (it is written False and never updated): a
+    ``RESOLUTION`` event row in the lessons ledger
+    (``decay_monitor.resolve_lesson``: IMPLEMENTED, or declined with a
+    reason), or a row in ``lesson_resolutions.jsonl`` (this module, by the
+    cause's own rule). A folded row reads ``resolved`` True and
+    ``closed_by`` names the store; ``resolution`` is the event's value, or
+    None for a rule closure (the condition cleared on a later record: not a
+    retirement). The same rule as ``forward_judge._lessons_by_strategy``,
+    which now reads through this. A RESOLUTION row with no lesson before it
+    closes nothing (decay_monitor's own fold)."""
+    folded: Dict[str, dict] = {}
+    for row in lessons_rows:
+        if row.get("event") == "RESOLUTION":
+            base = folded.get(row.get("lesson_id"))
+            if base is not None:
+                base.update(resolved=True, resolution=row.get("resolution"),
+                            closed_by="RESOLUTION")
+        elif "lesson_id" in row:
+            folded[str(row["lesson_id"])] = dict(row)
+    for row in resolution_rows:
+        base = folded.get(str(row.get("lesson_id")))
+        if base is not None and not base.get("resolved"):
+            base.update(resolved=True, closed_by=RESOLUTIONS)
+    return folded

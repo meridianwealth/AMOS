@@ -103,12 +103,23 @@ def _num(v) -> Optional[float]:
 # ------------------------------------------------------------- P5 (daily)
 
 def decayed_instruments(lessons: Sequence[Mapping],
-                        registry: Sequence[Mapping]) -> Dict[str, List[str]]:
+                        registry: Sequence[Mapping],
+                        resolutions: Sequence[Mapping] = ()
+                        ) -> Dict[str, List[str]]:
     """instrument -> open decay lesson ids. A lesson counts when its route
-    is the router's decay route and it is not resolved."""
+    is the router's decay route and it is not resolved.
+
+    F17 / CL-1211: "resolved" is read where the estate writes it. A lesson
+    row is written `resolved: False` and never updated; it closes by a
+    RESOLUTION event row in the same ledger or a row in
+    `data/forward/lesson_resolutions.jsonl` (`resolutions` here), folded by
+    `lesson_resolution.fold_closures`, the rule `forward_judge` reads. Before
+    this, a flag raised once could never clear. The route filter is
+    unchanged: a T-R14 score-fell lesson is NOT decay (CL-162)."""
+    from adaptive_apex.testing.lesson_resolution import fold_closures
     inst_of = {r["strategy_id"]: r.get("instrument") for r in registry}
     out: Dict[str, List[str]] = {}
-    for l in lessons:
+    for l in fold_closures(lessons, resolutions).values():
         if l.get("resolved") or str(l.get("response_route", "")) != ROUTE_DECAY:
             continue
         inst = inst_of.get(l.get("strategy_id"))
@@ -356,7 +367,9 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
     from adaptive_apex.testing.forward_registry import read as _read_registry
     _view = _read_registry(repo)
     registry = _view.live
-    decayed = decayed_instruments(lessons, registry)
+    # F17 / CL-1211: the second closing store, so a resolved lesson clears
+    resolutions = _jsonl(repo / "data" / "forward" / "lesson_resolutions.jsonl")
+    decayed = decayed_instruments(lessons, registry, resolutions)
     from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
     _dr.write_text(out_dir / "decay_flags.json", json.dumps(
         {"on": on, "flags": decayed, "void_excluded": _view.void_record(),
