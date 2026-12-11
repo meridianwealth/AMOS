@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "note": "research/R-CL1416-creation-sole-source.md",
+ "claims": [
+  {
+   "key": "0f4d3c38b6fea287",
+   "claim": "Command: py -3.14 scripts/mc_r_cl1416_1_cutover_rule.py --live <live root> --fresh 20261211.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1416_1_cutover_rule.py",
+   "why": "Script requires --live and --fresh; matches command",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "10f0bd61b9db56dc",
+   "claim": "A separate question goes to Hussain alongside it, because C2 failed: the pre-registered rule is underpowered on (b) at our N.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "Gate FAIL on C2 all seeds; (b) rates 0.0035 vs 0.0, tiny N",
+   "run": "0711a877-e120-4fdb-b053-eacaa9ca12a9"
+  },
+  {
+   "key": "1468c65dbf9974a7",
+   "claim": "Until then the table reorders creation's queue (it now matches equity and fx too, CL-1431) and filters nothing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1726 fronts equity and fx rows; table still shadow",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "29d9ab75e37ac0a7",
+   "claim": "Why, from the measured inputs (derived from data, the live stores, 2026-12-11): (b)'s base rate is 0.35% (7 passes in 2,019 judged strategies in the window; the table's share is 182).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "inc_rate 0.00347 of 2019; tab_n 182",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "2a181df50211cdd9",
+   "claim": "C2 fails on every seed: a table 20% better on both cuts over only 0.53-0.55 of the time (< 0.80).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "C2 false all seeds; 0.533-0.5545",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "32f62c024fa637ba",
+   "claim": "RECOMMENDATION: O-B — read addendum 1712 as the design's gated cutover. The fabric's targeting table becomes creation's sole instrument source when the pre-registered comparison (2026-09-01) shows the table at least the incumbent's equal ov",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "data/prospecting/cutover_preregistration.md",
+   "why": "Recommendation is a judgement; pre-reg dated 2026-09-01 though",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "32fb21ecde1053c7",
+   "claim": "C1 holds on every seed: a table 20% worse on both criteria never cuts over (0.000 ≤ 0.05).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "C1 true all seeds; -0.2 gives 0.000",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "33618b2e9ba425ae",
+   "claim": "(a) is well powered (4,539 cells, 425 on the table), so it is (b) that fails C2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "a: inc_n 4539, tab_n 425",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-creation-sole-source.md",
+   "why": "Step label only in research note",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "42b3a6523b278937",
+   "claim": "Whether the pre-registration should be re-ruled (for example a longer phase for (b), or an interval in place of a bare >=) is his to decide, KC4-counted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-creation-sole-source.md",
+   "why": "No ledger or gate record of this re-ruling question found",
+   "run": "0711a877-e120-4fdb-b053-eacaa9ca12a9"
+  },
+  {
+   "key": "526315794454efca",
+   "claim": "What would change this recommendation: Hussain stating that 1712 was meant to override Q3, which is O-A, his call.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Hypothetical about Hussain's intent; 1712 ruling is ambiguous",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "56606643333c5ce9",
+   "claim": "Run 2026-12-11.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "run_on 2026-12-11",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "6069f32a459e5253",
+   "claim": "The partial proxy read, stated because it was measured and must not be hidden (NOT the cutover read: today's table stands in for each tick's, over 71 of 92 days): on the table, the ready rate is 0.565 against the incumbent's 0.738, and the ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "0.565 vs 0.738; 0/182 vs 7/2019; 71 of 92 days",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "6431b1a39b638de3",
+   "claim": "P(cutover), 2,000 phases: seed 1712; 20% worse: 0.000; 10% worse: 0.0005; equal: 0.2495; 10% better: 0.500; 20% better: 0.533",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "Seed 1712 values match exactly",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "71d5cef6521b979d",
+   "claim": "A better table would be held about half the time, at the cost of delay rather than a bad cutover.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "p_cutover at +0.20 is 0.53-0.55; C1 holds at ~0",
+   "run": "0711a877-e120-4fdb-b053-eacaa9ca12a9"
+  },
+  {
+   "key": "7c09c3bb621530c6",
+   "claim": "And its named cover does not reach creation (step 1, 1.1 and 1.2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Q20 floor covers what fabric watches, not creation's input",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "818fac11798cb6fa",
+   "claim": "The measured cost of O-A is large and lands now. It keeps 120 of 1,258 instruments (9.5%).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1726: 120 of 1,258 instruments, 9.5%",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "8f742ec7a7a74463",
+   "claim": "\"Stick to the design\" binds to the design's text, and that text gates the cutover (Q3, addendum 163; the constructor refuses sole_source without cutover_ref).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/targeting_table.py",
+   "why": "Constructor refuses sole_source without cutover_ref, cites Q3",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "a11e247be82b9f80",
+   "claim": "Under the F322 cut it drops BTC-USD and every Group A spot-route crypto.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1726: 0 of 43 Group A stay; BTC-USD on neither",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "a2e9ff4bbe6cf378",
+   "claim": "P(cutover), 2,000 phases: seed 1416; 20% worse: 0.000; 10% worse: 0.000; equal: 0.254; 10% better: 0.535; 20% better: 0.546",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "Seed 1416 values match; 2000 phases",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "aa88260ef753beb4",
+   "claim": "Records: artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json and, for the RED plant, artifacts/gates/r_cl1416_1_cutover_rule_red_2026-12-11.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_red_2026-12-11.json",
+   "why": "Both named record files exist",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "b6e2f402d5ae286f",
+   "claim": "Under the pre-registered rule, a better table would be held at the boundary about half the time.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "+20% better cuts over only ~0.55",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "b7d058678d333ecd",
+   "claim": "The RED plant reads RED-AS-EXPECTED, so the gate is live.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_red_2026-12-11.json",
+   "why": "outcome RED-AS-EXPECTED",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "c3e2b81dfb00ee35",
+   "claim": "If that held over the full phase, the pre-registered rule would hold the table in shadow (no cutover) at the 2027-01-01 boundary.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/prospecting/cutover_preregistration.md",
+   "why": "Both criteria needed; table lower on both, so held",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "de9d644d1441e7c7",
+   "claim": "P(cutover), 2,000 phases: seed 20261211; 20% worse: 0.000; 10% worse: 0.000; equal: 0.248; 10% better: 0.5275; 20% better: 0.5545",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "Seed 20261211 values match exactly",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "e08495b8d014aed2",
+   "claim": "Pooling, fixed before any prediction. Each criterion is pooled over the full phase per source, as the pre-registration says (\"each computed over the FULL phase, no partial reads\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/prospecting/cutover_preregistration.md",
+   "why": "Rule says FULL phase, no partial reads",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "e908481988c27858",
+   "claim": "Over a 92-day phase the table expects about one pass, so its yield per look is mostly 0 or 1 pass.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "182 looks per 71d scaled to 92d at 0.35% ≈0.8",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  },
+  {
+   "key": "f63c2f2e91739854",
+   "claim": "That is the contract as already built, and it adds no new number.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/targeting_table.py",
+   "why": "mode and cutover_ref exist; sole_source requires reference",
+   "run": "c0c3abd8-22b5-41b0-995f-7af375063110"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c0c3abd8-22b5-41b0-995f-7af375063110",
+   "cost_usd": 0.32000700000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "0711a877-e120-4fdb-b053-eacaa9ca12a9",
+   "cost_usd": 0.2315719,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
+   "as_of": "2026-12-11"
+  }
+ ]
+}
