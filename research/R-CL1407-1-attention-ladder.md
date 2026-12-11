@@ -119,3 +119,23 @@ without a ruling. Each is scored in step 1 or planted in step 4.
 - **O5k** is worse on the same ground (55 flips).
 
 **Four-step: step 1 of 4**
+
+## 7. Step 2: sources, fetched and quoted
+
+A research leg fetched and quoted these on 2026-12-11 (agent report kept in this section; our own stores were
+checked first: `research/R-F183-shadow-comparator.md` row S8 already cites Kandasamy 2016 and records Charnov's
+primary as unobtainable, *"no: 403"*). Grades on addendum 411's scale.
+
+| # | Source | Depth / grade | Locator and verbatim quote | What it says about this ask | Scope limit |
+|---|---|---|---|---|---|
+| S1 | Kandasamy, Dasarathy, Schneider, Póczos (2016), "The Multi-fidelity Multi-armed Bandit", NIPS, https://ar5iv.arxiv.org/html/1610.09726 | primary (HTML) / **A** (peer-reviewed theory, not independently replicated) | §1/§4: MF-UCB *"reserves the higher fidelity plays for arms with rewards close to the optimal value"*; §3 eq. 4: the switching threshold *"γ^(m) = ψ⁻¹((λ^(m)/λ^(m+1))·ψ(ζ^(m)))"*, *"the given choice represents an optimal tradeoff under the given assumptions"*; caveat: *"It is possible for the lower fidelities to be misleading under this assumption"* | A costlier level is spent on candidates near the best, and the climb threshold is per level, set by the ADJACENT cost ratio acting on the cheap level's confidence width, not on the arm's value. Multiplying an index value by the cost ratio (O1) is not what the theory does (G-C). | needs a KNOWN bias bound ζ per level (we have none); stationary rewards, not restless; best-arm regret, not a portfolio |
+| S2 | Dixit (1989), "Entry and Exit Decisions under Uncertainty", J. Political Economy 97(3):620-638, https://econpapers.repec.org/RePEc:ucp:jpolec:v:97:y:1989:i:3:p:620-38 | **abstract only** / **A** (peer-reviewed, widely built on) | abstract: *"The solution is a pair of trigger prices for entry and exit."* *"These gaps produce "hysteresis."" "hysteresis is found to be significant" "even with small sunk costs."* | Separate climb and descent triggers are optimal when a switch has a sunk cost. Supports a band, and supports judging descent against its OWN trigger (the entry trigger and the exit trigger are different numbers), which is G-B's fix. Its width is not this ask's (CL-1392). | one firm, two states; band comes from sunk switching cost; body not read |
+| S3 | Niño-Mora (2023), "Markovian restless bandits and index policies: A review", Mathematics 11:1639, https://arxiv.org/html/2601.13045v1 | primary for the review; **second-hand** for Whittle 1988 and Papadimitriou & Tsitsiklis 1999 / **A** | §3: *"index policies are generally not optimal for the resulting RMABP"*; §4: P&T *"showed the RMABP to be PSPACE-hard, even for projects with deterministic state transitions"* | **Argues the other way**: no index rule over restless patches, ladder or top-k, is optimal in general. The design already grades the policy E (*"graded E until the return router measures it"*); the ladder inherits that grade. | second-hand for both primaries; fixed number of active arms |
+| S4 | Lagziel & Lehrer (2025), "Dynamics of Multi-Stage Screening", Economic Modelling 151, 107204, https://ideas.repec.org/a/eee/ecmode/v151y2025ics0264999325001993.html | **abstract only** / A- (peer-reviewed, single study) | abstract: *"adding a single stage to a screening process may produce inferior results in terms of stochastic dominance"* | **Argues the other way**: a new stage that DISCARDS on noisy evidence can make survivors worse. Points at an L1 that records and does not cut. | independent noise, fixed discard per stage; no cost per level, no demotion |
+| S5 | Wang, Gang, Sun, "Sparse Recovery With Multiple Data Streams", arXiv 1707.07215, https://ar5iv.arxiv.org/html/1707.07215 | primary (partial) / **E** (venue not confirmed; not leaned on) | §1.4: *"missed signals will not be revisited in subsequent stages"* | A one-way filter loses good candidates for good. Our L0 reads every patch every tick and a patch can climb again, so a miss is never final. | multiple testing, no cost per look |
+| — | Charnov (1976), "Optimal foraging, the marginal value theorem" | **NOT USED**: primary unobtainable (ScienceDirect 403, PubMed bot wall; as in `R-F183-shadow-comparator.md` S10) | — | The opportunity-rate step (O2) rests on MVT, which the estate already cites as grade A in `attention_index.mvt_should_leave`'s docstring; this note does not re-read it and does not lean on it beyond that existing citation. | — |
+
+No source sets a numeric climb threshold for an index of our kind, and none sets a band width: any figure is
+chosen a priori or derived from data.
+
+**Four-step: step 2 of 4**
