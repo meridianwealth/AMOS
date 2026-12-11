@@ -1,0 +1,14 @@
+{
+ "addendum": 1703,
+ "cluster": "F20-HEALTH-ESTATE",
+ "dispositions": {
+  "1175": "DONE",
+  "1213": "DONE",
+  "1247": "DONE",
+  "1352": "DONE",
+  "1353": "DONE",
+  "1378": "DONE"
+ },
+ "schema": "fold-note-1",
+ "session": "A10"
+}
