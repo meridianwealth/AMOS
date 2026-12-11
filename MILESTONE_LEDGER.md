@@ -124474,3 +124474,35 @@ LEFTOVERS: none
 RULINGS: CL-1269 — built as RULED by Hussain in addendum 1743 (recorded under 1744); nothing self-resolved, no provisional. CL-1447: none (eng, ruling `no`). CL-184, CL-185, CL-96: none given in this act.
 
 FILES. Build cb440dce: `adaptive_apex/research/holdout.py`, `adaptive_apex/research/holdout_reservation.py`, `adaptive_apex/research/pilot_test.py`, `adaptive_apex/research/station_doors.py`, `adaptive_apex/research/judged_replay.py`, `scripts/loop_background.py`, `scripts/replay_judged_row.py`, `tests/test_cl1269_date_located_boundary.py` (new), `research/R-CL1269-split-reliability-and-holdout-design.md` (section 9), `research/data/R-CL1269/head_run.txt` (new). Door lines fc5dd813. Fix eccfb745: `adaptive_apex/research/holdout.py`, `scripts/loop_background.py`, `tests/test_cl1269_date_located_boundary.py`, `research/data/R-CL1269/head_run_cl1447.txt` (new). This act: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1754 — F35 / CL-1082 BUILT PROVISIONAL (R-CL1082-1 C', a sitting raise answered later is REPORTED, never retired), CL-1391 (an option-letter ruling is read) and CL-1422 (a partial word inside his quote is his) BUILT at f1429a75 (session A2, worktree wt-A2, 2026-12-11)
+
+**The claim.** `fold_claim.py claim F35-SITTING-RULING-ROUTE --provisional research/R-CL1082-1-answered-later.md` was granted at ada17cf7 after Hussain typed `clear-kind` for CL-876 and CL-1342 at A2's terminal (2026-12-11). Both were word-only keeps (CL-1083), and each clear is listed for his review under R-CL1083-1. The claim was extended to `adaptive_apex/governance/adopt_authority.py` once the build needed it.
+
+**CL-1082 / R-CL1082-1 C'** (`research/R-CL1082-1-answered-later.md`, READY at 633b3255). Run 2 of the gate `scripts/mc_r_cl1082_1_run2.py` (a9841c39) was GREEN against its pre-registration 51b16f0a. The F2-repair replication `scripts/mc_r_cl1082_1_run2_rep.py` (849ea0f9) reproduced it exactly. The build adds `rulings.ruled_question_ids` and `rulings.answered_later`, the gate's finder ported unchanged in reading. `_ledger_items` prefixes each found item's waits_on with `ANSWERED LATER? <ids> at <addenda>: read both records and write the disposition, or say why it stands`. Nothing is retired: on the live queue, `queue()` reads 253 items with the prefix and 253 without, in the same order, and 24 carry it (`research/f35_runs/rescore2/queue_membership_final.txt`). Step 3's "(19 today)" is a run-1 count; the shipped finder reports 24, and ADD-760 is still the known false match a reading refuses.
+
+**CL-1391** (`research/R-CL1391-ruled-parenthesised-option.md`). "RULED (A) by Hussain" was not read as a ruling, so `adopt_authority.ruled_index` omitted R-CL814-2. The plan widened `_RULED_BY`, and the focused set refused it: CL-394's pin `tests/test_ruled_negation.py::test_the_fix_only_removes_acceptances_on_the_whole_ledger` read *"AssertionError: ('1345', ['CL-62'])"*. By S1 and R3 the pin stands. The build follows CL-971's shape instead: `ruling_record.option_segments` makes an option-letter ruling explicit beside `ruled_segments`, and `ledger_rules`, `ruled_rows`, `adopt_authority.addendum_rulings` and the finder read it.
+
+**CL-1422** (same note). `whole_reading` refused 1591's `CL-920 RULED by Hussain, *"provisional accepted"*` on a partial word inside his quote. It now tests partial words on the record's own words (`ruling_record.own_words`), which is the rule `_BODY_OPEN` already states for notes (CL-313).
+
+**What moved, measured on the whole ledger** (`research/f35_runs/rescore/diff_readers.txt`):
+- `ruled_rows` goes from 267 to 268. It gains CL-920 and loses none, and CL-814 moves to its newer addendum.
+- `ruled_index` goes from 515 to 517. It gains CL-814 and R-CL814-2.
+- `_ledger_items` membership is identical with and without the two reader changes, at 193 items (`research/f35_runs/rescore2/membership_heads.txt`).
+
+**Tests.**
+- `tests/test_cl1082_answered_later.py` (7) and `tests/test_cl1391_ruled_option_letter.py` (6): 5 plants RED on HEAD, every twin green.
+- Focused set (`tools/suite_time.py focused`, `research/f35_runs/focused_final.txt`): 717 collected, 717 passed.
+
+**Gates re-scored.** All 28 `scripts/mc_` gates that import `ruling_record` or `alerts.rulings` were re-run on the final build (`research/f35_runs/rescore2/`).
+- No gate that was green moved.
+- cl460 and cl788 ran out of memory under eight parallel runs, and are GREEN run serially.
+- cl942 is RED on this tree's binding to A2 (an environment red, A9's tree).
+- The old reds are unchanged: cl406 and cl413 (CL-1089), cl730 (a TypeError in its own mutation), the two CL-1007 gates (CL-1150), the CL-1082 run-1 gate (CL-1152), and the CL-995 run-1 gate (CL-1151).
+- cl242 reads `no_item_lost` false against its pinned old reader. Membership is unchanged by this build, so it is not attributable here (CL-1084's gate).
+
+RULINGS: none yet. R-CL1082-1 C' BUILT PROVISIONAL for Hussain's confirm or overturn. Overturn = revert `_report_answered_later`'s call in `_ledger_items` (the finder is report-only). CL-1391 and CL-1422 are eng rows with no ruling.
+
+FILES. `adaptive_apex/alerts/rulings.py`, `adaptive_apex/governance/ruling_record.py`, `adaptive_apex/governance/adopt_authority.py`, `tests/test_cl1082_answered_later.py`, `tests/test_cl1391_ruled_option_letter.py`, `research/R-CL1391-ruled-parenthesised-option.md`, `research/f35_runs/` (build f1429a75); `adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json` and `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: CL-1147, CL-1150, CL-1151, CL-1152, CL-1216, CL-1340 and CL-1342 stay open in F35 and are built next by A2.
