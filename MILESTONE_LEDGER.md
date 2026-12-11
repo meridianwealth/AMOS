@@ -124063,3 +124063,29 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
 - the O3' DATE-locator build `CL-1269` (BUILD)
+
+## Addendum 1746 — F27 / CL-1420 FIXED: the fault door's SHARED_LOCUS_UNREASONED refusal ends in its own REFUSED line, never a KeyError traceback (2026-12-11)
+
+Session A10, worktree wt-A10. Cluster F27-FAULT-INTAKE (hand #8). Build 5ca6d179.
+
+**Gap (R3).** `tools/log_fault.py` `run` composed the dry-run preview row through `fault_intake.compose_row` before returning on a fatal problem, and `row_relations.relation_text` indexed the draft's `related` for every shared OPEN row. A draft refused SHARED_LOCUS_UNREASONED (CL-1228) for lacking `related` therefore crashed with `KeyError` after printing the problem; the row preview and the `REFUSED:` summary never printed. Nothing was written (the write path is after, and refused in the lock before composing). Reproduced by A12 on 96c8d4ec (vault row CL-1420).
+
+**Built.**
+
+- `adaptive_apex/governance/row_relations.py`: `relation_text(..., preview=False)`. A shared row whose relation is owed (`relation_problems`, `MIN_RELATION` unchanged) is MARKED in a preview as `RELATION_OWED`; for a landing row it raises `RelationOwed` naming the rows.
+- `adaptive_apex/governance/fault_intake.py`: `compose_row(..., preview=False)` turns `RelationOwed` into `IntakeRefused` by name.
+- `tools/log_fault.py`: the dry-run preview composes with `preview=True`.
+- Beyond the check: `compose_row` now refuses by name for ANY landing caller (the write path held the guard only by its call order), and the preview shows which shared rows still owe a relation.
+- Note: `research/R-CL1420-door-refusal-crash.md` (route answered at step 2, clause (a): the door's screen refuses a state its composer assumed impossible). No simulation: no figure, threshold or policy moves.
+
+**Proof.**
+
+- Plants: `tests/test_cl1420_door_refusal_prints.py`, on HEAD cb06e7ed 3 failed (`KeyError: 'CL-1180'`), 1 passed (the door twin with `related`); on the build 4/4.
+- Focused set (`tools/suite_time.py focused`, loop census added): 530 collected, 530 passed.
+- Callers checked: `scripts/mc_cl1262_intake.py` gives a 51-character relation per hit, so its output is unchanged.
+
+RULINGS: none outstanding. CL-1420 is an engineering row (needs ruling: no).
+
+FILES. `adaptive_apex/governance/row_relations.py`, `adaptive_apex/governance/fault_intake.py`, `tools/log_fault.py`, `tests/test_cl1420_door_refusal_prints.py`, `research/R-CL1420-door-refusal-crash.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
