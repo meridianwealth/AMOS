@@ -1,0 +1,51 @@
+{
+ "dropped_state": {
+  "LRLCY_US": 1,
+  "SGLN_LSE": 22
+ },
+ "kept": 436,
+ "options": {
+  "O0": {
+   "fails": 2,
+   "stems": [
+    "LRLCY_US",
+    "SGLN_LSE"
+   ]
+  },
+  "O1": {
+   "fails": 0,
+   "stems": []
+  },
+  "O2": {
+   "fails": 0,
+   "stems": []
+  },
+  "O3": {
+   "fails": 0,
+   "stems": []
+  }
+ },
+ "plants": {
+  "silent_gap": {
+   "O0": 436,
+   "O1": 434,
+   "O2": 436,
+   "O3": 436,
+   "n": 436
+  },
+  "traded_day_dropped": {
+   "O0": 433,
+   "O1": 431,
+   "O2": 433,
+   "O3": 433,
+   "n": 433
+  },
+  "value_moved": {
+   "O0": 436,
+   "O1": 434,
+   "O2": 436,
+   "O3": 436,
+   "n": 436
+  }
+ }
+}
