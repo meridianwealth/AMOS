@@ -123994,7 +123994,13 @@ RULINGS: none yet. The row is `eng`, ruling `no`; nothing self-resolved, no prov
 
 **Limits.** Arm N's draws rest on 19 d-era challenge rows (small N, a direction not a figure) and a null of equal rates, so S2's gain in finding a truly better patch sooner is unmeasured. 185,299 progress rows written before the run stamp are outside the rate. The ordinal counts tick ids: a tick re-run under a NEW id is a new ordinal. Readiness of R-CL1411-1 (`tools/ask_readiness.py`) is NOT READY: O1/O3 (steps 1-3 landed together with the pre-registration; cure: a restated step 2/3 and a replication pre-registration) and R1/V1 (paid; Hussain's spend). It is not presented until READY.
 
-LEFTOVERS: CL-1435 consumer half — nothing reads slice_fraction or instruments and the creation daemon draws no table sample; door draft ready at audit/handbacks/door_drafts/A14_F330/fault_consumer.json (new cluster F342-TABLE-SAMPLE-UNDRAWN, K07, needs ruling YES), refused only OWNER_BUSY (A14 holds F330), owner to be named by amos-assistant | R-CL1411-1 readiness O1/O3 restate + replication, then R1/V1 on Hussain's spend, owner A14
+~~LEFTOVERS: CL-1435 consumer half — nothing reads slice_fraction or instruments and the creation daemon draws no table sample; door draft ready at audit/handbacks/door_drafts/A14_F330/fault_consumer.json (new cluster F342-TABLE-SAMPLE-UNDRAWN, K07, needs ruling YES), refused only OWNER_BUSY (A14 holds F330), owner to be named by amos-assistant | R-CL1411-1 readiness O1/O3 restate + replication, then R1/V1 on Hussain's spend, owner A14~~ *(struck 2026-12-11, corrected on the next line: the two items carried no leading tag, so the close read them UNTAGGED)*
+
+*Dated note, 2026-12-11 (session A14):* the LEFTOVERS line above is restated with the close's own tags, `LIMIT —` for the consumer half (no row exists yet: the door refused only OWNER_BUSY) and `CL-1411` for the readiness work; nothing else changes.
+
+LEFTOVERS:
+- LIMIT — CL-1435's consumer half: nothing reads slice_fraction or instruments and the creation daemon draws no table sample, door draft ready at audit/handbacks/door_drafts/A14_F330/fault_consumer.json (new cluster F342-TABLE-SAMPLE-UNDRAWN, K07, needs ruling YES), refused only OWNER_BUSY, owner to be named by amos-assistant
+- CL-1411 R-CL1411-1 readiness: O1/O3 restate and a replication pre-registration, then R1/V1 on Hussain's spend, owner A14
 
 RULINGS: R-CL1411-1 PROVISIONAL, self-resolved under the build method (a ruling never parks a build): the shadow slice stays one challenger a tick, its share of the tick's L0 looks recorded against the pre-registered 10%, until the attention ladder (CL-1407) gives the slice looks to spend; break test scripts/mc_cl1411_shadow_slice.py (Arm N); the alternative is S2 (fill to 10% of L0 looks now, a phase re-ruling, KC4-countable). Not yet presented: ask_readiness NOT READY.
 
