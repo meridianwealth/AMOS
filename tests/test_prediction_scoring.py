@@ -215,14 +215,20 @@ def test_the_only_divergence_from_milestone_9_is_the_one_the_ledger_records():
     # progress here**: it means the M14 Step 1 tranche-4 improvement for this
     # scenario has been undone by a later ruling, and the frozen record is
     # once more what Apex produces. Nine remain.
+    # ~~Nine remain~~ — **E1-3 RE-ENTERED ON 2026-12-11 (CL-1161, F74,
+    # session A6; recorded in the ledger addendum for CL-1161).** R-ECON-1 had
+    # NOT undone the improvement: the engine still refused the hypothesis
+    # before the cut, on its edge-to-cost limb, and the reconsideration's
+    # net-edge-only copy of the gate could not see it. It now reads the
+    # engine's verdict, and E1-3 passes as it did on 2026-08-07. Ten.
     assert set(div) == {"F3-4", "F4-1", "F4-2", "E1-1", "E2-1",
-                       "E1-2", "F2-1", "E2-2", "F2-4"}, (
+                       "E1-2", "F2-1", "E2-2", "F2-4", "E1-3"}, (
         f"divergence from Milestone 9's measured outcome: {sorted(div)}. "
-        "Exactly NINE are expected, each with a ledger entry: F3-4 (open "
+        "Exactly TEN are expected, each with a ledger entry: F3-4 (open "
         "item #10), F4-1/F4-2 (open item #18), E1-1/E2-1/E1-2/F2-1 "
-        "(M14 Step 1, 2026-08-06), and E2-2/F2-4 (Step 1 tranche 4, "
-        "2026-08-07). E1-3 was the tenth and RETURNED to M9's outcome "
-        "under R-ECON-1 on 2026-08-21."
+        "(M14 Step 1, 2026-08-06), E2-2/F2-4 (Step 1 tranche 4, "
+        "2026-08-07), and E1-3 (Step 1 tranche 4, 2026-08-07; left under "
+        "R-ECON-1 on 2026-08-21; re-entered under CL-1161 on 2026-12-11)."
     )
     for sid in ("F3-4", "F4-1", "F4-2"):
         assert div[sid] == (False, True), (

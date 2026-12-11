@@ -1,0 +1,26 @@
+{
+ "cells": 1760,
+ "grosses": "10..1600 step 10",
+ "multipliers": [
+  0.05,
+  0.1,
+  0.2,
+  0.3,
+  0.5,
+  0.75,
+  1.25,
+  1.5,
+  2.0,
+  3.0,
+  4.0
+ ],
+ "old_newly_viable_wrong": 76,
+ "old_would_demote_wrong": 508,
+ "new_wrong": 0,
+ "old_wrong_by_engine_reason": {
+  "newly_viable missed: before=REALISTIC_EDGE_TO_COST_TOO_LOW after=OK": 69,
+  "newly_viable missed: before=REALISTIC_EDGE_TO_COST_TOO_LOW after=REALISTIC_EDGE_TO_COST_TOO_LOW": 7,
+  "would_demote missed: before=REALISTIC_EDGE_TO_COST_TOO_LOW after=REALISTIC_EDGE_TO_COST_TOO_LOW": 89,
+  "would_demote missed: before=OK after=REALISTIC_EDGE_TO_COST_TOO_LOW": 419
+ }
+}

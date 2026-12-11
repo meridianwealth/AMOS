@@ -1,0 +1,303 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+..............................................................s......... [ 62%]
+........................................................................ [ 67%]
+.............F.......................................................... [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+.....E.E..............................................                   [100%]
+=================================== ERRORS ====================================
+________ ERROR at setup of test_twin_a_module_reading_config_is_clean _________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-l213sa0k/pt4g32717z/pytest-of-info/pytest-0/popen-gw2/test_twin_a_module_reading_con0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        d = str(tmp_path / "r")
+        os.makedirs(d)
+        for a in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"),
+                  ("config", "user.name", "t"), ("config", "core.autocrlf", "false"),
+                  ("config", "commit.gpgsign", "false")):
+            git(d, *a)
+        _write(d, "adaptive_apex/__init__.py", "")
+        _write(d, "tests/helper_rows.py", "ROWS = [1, 2]\n")
+        _write(d, "config/knobs.txt", "7\n")
+        _write(d, "scripts/gate_reads_tests.py",
+               "from pathlib import Path\n"
+               "HEALTHY = (Path(__file__).resolve().parents[1] / 'tests' / 'helper_rows.py').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/gate_reads_config.py",
+               "from pathlib import Path\n"
+               "K = (Path(__file__).resolve().parents[1] / 'config' / 'knobs.txt').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/gate_reads_store.py",
+               "from pathlib import Path\n"
+               "S = (Path(__file__).resolve().parents[1] / 'data' / 'cache' / 'series.csv').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/broken_at_head.py", "import a_module_nobody_has\n" + GUARD)
+        _write(d, "scripts/plain.py", "X = 1\n" + GUARD)
+>       git(d, "add", "-A")
+
+tests\test_cl907_import_check_blind_spot.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl907_import_check_blind_spot.py:33: in git
+    return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True, input=inp,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', 'add', '-A'],)
+kwargs = {'cwd': 'C:\\Users\\info\\AppData\\Local\\Temp\\as-l213sa0k\\pt4g32717z\\pytest-of-info\\pytest-0\\popen-gw2\\test_twi...331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ALPHAVANTAGE_API_KEY': ' HG33Y0DFF7QY9YZU', ...}, 'stderr': -1, ...}
+process = <Popen: returncode: 128 args: ['git', 'add', '-A']>, stdout = ''
+stderr = "error: unable to write file .git/objects/6a/7b3e272c1371f66870cf1b5427c87c985a0472: Permission denied\nerror: scripts... failed to insert into database\nerror: unable to index file 'scripts/broken_at_head.py'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'add', '-A']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+_ ERROR at setup of test_twin_a_module_broken_at_head_for_its_own_reason_stays_inherited _
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-l213sa0k/pt4g32717z/pytest-of-info/pytest-0/popen-gw2/test_twin_a_module_broken_at_h0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        d = str(tmp_path / "r")
+        os.makedirs(d)
+        for a in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"),
+                  ("config", "user.name", "t"), ("config", "core.autocrlf", "false"),
+                  ("config", "commit.gpgsign", "false")):
+            git(d, *a)
+        _write(d, "adaptive_apex/__init__.py", "")
+        _write(d, "tests/helper_rows.py", "ROWS = [1, 2]\n")
+        _write(d, "config/knobs.txt", "7\n")
+        _write(d, "scripts/gate_reads_tests.py",
+               "from pathlib import Path\n"
+               "HEALTHY = (Path(__file__).resolve().parents[1] / 'tests' / 'helper_rows.py').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/gate_reads_config.py",
+               "from pathlib import Path\n"
+               "K = (Path(__file__).resolve().parents[1] / 'config' / 'knobs.txt').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/gate_reads_store.py",
+               "from pathlib import Path\n"
+               "S = (Path(__file__).resolve().parents[1] / 'data' / 'cache' / 'series.csv').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/broken_at_head.py", "import a_module_nobody_has\n" + GUARD)
+        _write(d, "scripts/plain.py", "X = 1\n" + GUARD)
+>       git(d, "add", "-A")
+
+tests\test_cl907_import_check_blind_spot.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl907_import_check_blind_spot.py:33: in git
+    return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True, input=inp,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', 'add', '-A'],)
+kwargs = {'cwd': 'C:\\Users\\info\\AppData\\Local\\Temp\\as-l213sa0k\\pt4g32717z\\pytest-of-info\\pytest-0\\popen-gw2\\test_twi...331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ALPHAVANTAGE_API_KEY': ' HG33Y0DFF7QY9YZU', ...}, 'stderr': -1, ...}
+process = <Popen: returncode: 128 args: ['git', 'add', '-A']>, stdout = ''
+stderr = "error: unable to write file .git/objects/6a/7b3e272c1371f66870cf1b5427c87c985a0472: Permission denied\nerror: scripts... failed to insert into database\nerror: unable to index file 'scripts/broken_at_head.py'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'add', '-A']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+__________ test_safe_commit_untracks_a_live_store_and_keeps_the_file __________
+[gw5] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-l213sa0k/pt4g32717z/pytest-of-info/pytest-0/popen-gw5/test_safe_commit_untracks_a_li0/r')
+
+    def test_safe_commit_untracks_a_live_store_and_keeps_the_file(repo):
+        before = (repo / STORE).read_bytes()
+>       p = SC.plan(str(repo), [], untrack=[STORE])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f58_live_stores.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\governance\safe_commit.py:469: in plan
+    expected = rev(repo, branch)
+               ^^^^^^^^^^^^^^^^^
+adaptive_apex\governance\safe_commit.py:195: in rev
+    return git(repo, "rev-parse", "--verify", ref + "^{commit}").stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = 'C:\\Users\\info\\AppData\\Local\\Temp\\as-l213sa0k\\pt4g32717z\\pytest-of-info\\pytest-0\\popen-gw5\\test_safe_commit_untracks_a_li0\\r'
+env = None, check = True, text = True
+args = ('rev-parse', '--verify', 'refs/heads/main^{commit}')
+
+    def git(repo: str, *args: str, env: Optional[dict] = None, check: bool = True,
+            text: bool = True) -> subprocess.CompletedProcess:
+        e = dict(os.environ)
+        e.update(env or {})
+        r = subprocess.run(["git", *args], cwd=repo, capture_output=True,
+                           text=text, encoding="utf-8" if text else None,
+                           errors="replace" if text else None, env=e)
+        if check and r.returncode != 0:
+>           raise Refused(f"git {' '.join(args)}: {(r.stderr or '').strip()}")
+E           adaptive_apex.governance.safe_commit.Refused: git rev-parse --verify refs/heads/main^{commit}: fatal: Needed a single revision
+
+adaptive_apex\governance\safe_commit.py:183: Refused
+=========================== short test summary info ===========================
+FAILED tests/test_f58_live_stores.py::test_safe_commit_untracks_a_live_store_and_keeps_the_file
+ERROR tests/test_cl907_import_check_blind_spot.py::test_twin_a_module_reading_config_is_clean
+ERROR tests/test_cl907_import_check_blind_spot.py::test_twin_a_module_broken_at_head_for_its_own_reason_stays_inherited
+1 failed, 1490 passed, 1 skipped, 2 errors in 525.86s (0:08:45)
+focused (test-select-4 direct, with scanners): 85 test file(s) for 9 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/runtime/economics.py, adaptive_apex/runtime/fee_change.py, adaptive_apex/scenarios/apex_harness.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 4 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 4 collected, 4 passed (sealed, read-only, snapshot 502181b940dc, 10.8 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

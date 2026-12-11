@@ -1,0 +1,32 @@
+{
+ "assessments": [
+  {
+   "gross": 140.4,
+   "cost": [
+    80.0,
+    16.0
+   ],
+   "engine_before": [
+    false,
+    "REALISTIC_EDGE_TO_COST_TOO_LOW",
+    0.8775,
+    30.2
+   ],
+   "engine_after": [
+    true,
+    "OK",
+    4.3875,
+    62.2
+   ],
+   "reconsider": "BTC-USD: net edge 30.2 -> 62.2bp against a 25.0bp threshold \u2014 still below the bar",
+   "newly_viable": false
+  }
+ ],
+ "stressor": {
+  "cost_change_bps": -64.0,
+  "newly_viable": false
+ },
+ "events": [
+  "NET_EDGE_RECOMPUTED"
+ ]
+}

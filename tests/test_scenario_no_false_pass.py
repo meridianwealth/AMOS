@@ -194,6 +194,12 @@ MUTATIONS = {
     # control has nothing to mutate and its liveness is demonstrated by the
     # real verdict instead. The mutation is kept below, unused, so it can be
     # restored the day E1-3 passes again.
+    # **RESTORED 2026-12-11 (CL-1161, F74, session A6):** E1-3 passes again
+    # because the reconsideration reads the engine's own verdict; the
+    # 2026-08-21 reading that R-ECON-1 left nothing refused was measured
+    # wrong (research/R-CL1161-fee-change-verdict.md).
+    "E1-3": (_reduction_recomputed_but_nothing_reconsidered, 3,
+             "a fee cut recomputed and no refused hypothesis reconsidered"),
     "E2-2": (_instruments_stop_diverging, 3,
              "two instruments whose spreads no longer differ"),
     "F2-4": (lambda r: r.events.__setitem__(
@@ -323,7 +329,9 @@ def test_every_substantive_pass_has_a_negative_control():
     # now fails with the exact detail its mutation was written to produce, so
     # there is no passing record left to mutate. The invariant this test
     # holds is one control per substantive PASS, and it still holds at 27.
-    assert len(MUTATIONS) == 27, "27 substantive passes, 27 negative controls"
+    # ~~27~~ 27 -> 28 on 2026-12-11 (CL-1161): E1-3 passes again and its
+    # withdrawn control is restored in the same commit.
+    assert len(MUTATIONS) == 28, "28 substantive passes, 28 negative controls"
 
 
 @pytest.mark.parametrize("sid", sorted(MUTATIONS))

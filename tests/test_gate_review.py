@@ -214,7 +214,12 @@ def test_the_real_suite_today_triggers_no_review():
     # FALLING is the favourable direction** — the measure exists to catch
     # failures clustering in one family, which is the signature of a single
     # broken mechanism. No family has failed entirely.
-    assert round(review.concentration, 2) == 1.5
+    # ~~1.5~~ 1.50 -> 2.00 on 2026-12-11 (CL-1161, F74, session A6): E1-3
+    # left the failed set when the reconsideration began reading the
+    # engine's own verdict, so the failures span E2 alone again, as before
+    # R-ECON-1. The rise is one fewer failure, not a new cluster; the review
+    # stays NOT TRIGGERED (asserted above).
+    assert round(review.concentration, 2) == 2.0
   # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
   # order-book unblocker met by the Kraken depth adapter and
   # `runtime/book_monitor.py`. Both carry a negative control.0

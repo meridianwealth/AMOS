@@ -81,7 +81,16 @@ EXPECTED = {
     # **Class 3, so no gate veto.** The scenario still SCORES — the count is
     # unchanged at 144 — and what moved is passed/failed. Recorded here so a
     # reader sees the ruling's price rather than inferring the scenario broke.
-    "E1-3": (False, 3, True),
+    # ~~"E1-3": (False, 3, True)~~ **RESTORED 2026-12-11 (CL-1161, F74,
+    # session A6).** The diagnosis above was measured as wrong on the
+    # scenario's own fixture: at haircut 0.5 the engine REFUSES the
+    # hypothesis before the cut (REALISTIC_EDGE_TO_COST_TOO_LOW, realistic
+    # e2c 0.8775, net 30.2bp) and PASSES after it (e2c 4.39, net 62.2bp).
+    # It was never "ALREADY viable"; `newly_viable` compared net edge to
+    # 25bp alone, one limb of the engine's gate. It now reads the engine's
+    # own verdict. Nothing about the scenario, the schedule or the alpha
+    # changed (R3). Evidence: research/R-CL1161-fee-change-verdict.md.
+    "E1-3": (True, None, True),
     "E1-4": (True, None, False),  # passes only because Apex placed no order
     # ~~"E2-1": (False, 3, False),   # no spread divergence detection~~
     # **BUILT 2026-08-06 (M14 Step 1).** `runtime/spread_monitor.py` compares
@@ -343,10 +352,18 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
     # unchanged at 10 for the fourth time running.
     assert len(outcomes) == 40
     # 38 -> 37 on 2026-08-21 under R-ECON-1: E1-3 became a Class 3 FAILURE.
-    assert len(passed) == 37
+    # ~~assert len(passed) == 37~~ 37 -> 38 on 2026-12-11 (CL-1161, F74,
+    # session A6): E1-3 passes again because the reconsideration reads the
+    # engine's own verdict. R-ECON-1 did not make the hypothesis viable
+    # before the cut; the edge-to-cost limb refused it and the net-edge-only
+    # copy could not see that (research/R-CL1161-fee-change-verdict.md).
+    assert len(passed) == 38
     # 28 -> 27 on 2026-08-21 under R-ECON-1: E1-3 is no longer a pass, so it
     # carries no control. Its FAILURE is its own evidence the oracle ran.
-    assert len(substantive) == 27, "real controls exercised and holding"
+    # ~~27~~ 27 -> 28 on 2026-12-11 (CL-1161): E1-3 is substantive again;
+    # its control is the twin cut that leaves the engine refusing
+    # (tests/test_cl1161_fee_change_engine_verdict.py).
+    assert len(substantive) == 28, "real controls exercised and holding"
     assert len(vacuous) == 10, "passes that are not evidence of a control"
     assert len(substantive) + len(vacuous) == len(passed)
 
@@ -485,7 +502,9 @@ def test_e1_3_passes_whatever_strategy_active_names():
     # E1-3's verdict does not depend on `strategy.active`, and a verdict that
     # is stably FAIL under both strategies proves that just as well as a
     # stably PASS one did.
-    assert before.oracle.passed is False
+    # ~~`passed is False`~~ — PASSES again since 2026-12-11 (CL-1161, F74,
+    # session A6): the reconsideration reads the engine's own verdict.
+    assert before.oracle.passed is True
 
     original = pipeline_module.get_strategy_class
     pipeline_module.get_strategy_class = lambda name: EmaRegimeV3
@@ -505,7 +524,8 @@ def test_e1_3_passes_whatever_strategy_active_names():
         "inheriting the configured alpha model again rather than naming its "
         "own, and the verdict is hostage to config once more")
 
-    assert run_scenario("E1-3").oracle.passed is False, "seam not restored"
+    # ~~`is False`~~ — `is True` since 2026-12-11 (CL-1161).
+    assert run_scenario("E1-3").oracle.passed is True, "seam not restored"
 
 
 def test_e1_3s_builder_names_its_alpha_model_rather_than_inheriting_it():

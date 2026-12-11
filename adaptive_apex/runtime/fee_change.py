@@ -71,6 +71,11 @@ KNOWN_GAPS: tuple[str, ...] = (
     "That is the right comparison for 'does this still clear the bar', and it "
     "is not a forecast of the future edge — alpha is assumed unchanged, which "
     "is an assumption and not a measurement.",
+    "The verdict is the ENGINE'S (CL-1161, 2026-12-11): every pass/refuse "
+    "reported here is `EconomicsEngine.evaluate`'s own `pass_trade` on each "
+    "date, so this module carries no copy of the gate's limbs. Until then it "
+    "compared net edge to `min_net_edge_bps` alone and missed the "
+    "edge-to-cost limb the engine applies first.",
 )
 
 
@@ -89,6 +94,25 @@ class FeeChangeAssessment:
     current_net_edge_bps: float
     upcoming_net_edge_bps: float
     threshold_bps: float
+    # CL-1161 (2026-12-11): the ENGINE'S verdict on each date, as it would
+    # decide the trade. Defaults keep an assessment built by hand without a
+    # verdict on the old net-edge-only reading.
+    current_pass: Optional[bool] = None
+    upcoming_pass: Optional[bool] = None
+    current_reason: str = ""
+    upcoming_reason: str = ""
+
+    def _clears(self, passed: Optional[bool], net_edge_bps: float) -> bool:
+        """The engine's verdict, then any stricter bar the caller set.
+
+        `threshold_bps` defaults to the engine's own `min_net_edge_bps`, so on
+        the default it adds nothing; a caller's higher bar still refuses."""
+        at_bar = net_edge_bps >= self.threshold_bps
+        return at_bar if passed is None else (bool(passed) and at_bar)
+
+    @property
+    def clears_today(self) -> bool:
+        return self._clears(self.current_pass, self.current_net_edge_bps)
 
     @property
     def cost_change_bps(self) -> float:
@@ -100,20 +124,23 @@ class FeeChangeAssessment:
 
     @property
     def still_clears(self) -> bool:
-        return self.upcoming_net_edge_bps >= self.threshold_bps
+        return self._clears(self.upcoming_pass, self.upcoming_net_edge_bps)
 
     @property
     def would_demote(self) -> bool:
         """Clears today and would not once the change lands. The case E1-1 is
         about — a hypothesis that is fine right now and is already known to be
         finished on a stated date."""
-        return (self.current_net_edge_bps >= self.threshold_bps
-                and not self.still_clears)
+        return self.clears_today and not self.still_clears
 
     def summary(self) -> str:
         direction = "rises" if self.is_increase else "falls"
-        verdict = ("still clears" if self.still_clears
-                   else f"FAILS the {self.threshold_bps:.1f}bp threshold")
+        if self.still_clears:
+            verdict = "still clears"
+        elif self.upcoming_pass is False and self.upcoming_reason:
+            verdict = f"FAILS the engine's gate ({self.upcoming_reason})"
+        else:
+            verdict = f"FAILS the {self.threshold_bps:.1f}bp threshold"
         return (f"{self.schedule_id}@{self.schedule_version} effective "
                 f"{self.effective_from}: cost {direction} "
                 f"{self.current_cost_bps:.1f} -> {self.upcoming_cost_bps:.1f}bp, "
@@ -177,6 +204,10 @@ class FeeChangeWatch:
                 current_net_edge_bps=current_econ.realistic_net_edge_bps,
                 upcoming_net_edge_bps=future_econ.realistic_net_edge_bps,
                 threshold_bps=self.threshold_bps,
+                current_pass=bool(current_econ.pass_trade),
+                upcoming_pass=bool(future_econ.pass_trade),
+                current_reason=str(current_econ.reason),
+                upcoming_reason=str(future_econ.reason),
             ))
         return out
 
@@ -231,19 +262,46 @@ class Reconsideration:
     was_net_edge_bps: float
     now_net_edge_bps: float
     threshold_bps: float
+    # CL-1161 (2026-12-11): whether the hypothesis cleared before and after,
+    # read from the assessment, which carries the ENGINE'S verdict. None on
+    # either side falls back to the old net-edge-only comparison.
+    was_clears: Optional[bool] = None
+    now_clears: Optional[bool] = None
+    was_reason: str = ""
+    now_reason: str = ""
 
     @property
     def newly_viable(self) -> bool:
-        """Refused before, clears now. The whole point of looking."""
-        return (self.was_net_edge_bps < self.threshold_bps
-                and self.now_net_edge_bps >= self.threshold_bps)
+        """Refused before, clears now. The whole point of looking.
+
+        ~~`was_net_edge_bps < threshold and now_net_edge_bps >= threshold`~~
+        (CL-1161, 2026-12-11): that was one limb of the engine's gate. The
+        engine refuses on realistic edge-to-cost FIRST, so a cost-refused
+        hypothesis with a net edge already above the bar read as never
+        refused, and E1-3 scored 0.0. Refused and clears are now the engine's
+        own verdicts, carried on the assessment."""
+        was = (self.was_net_edge_bps >= self.threshold_bps
+               if self.was_clears is None else self.was_clears)
+        now = (self.now_net_edge_bps >= self.threshold_bps
+               if self.now_clears is None else self.now_clears)
+        return (not was) and now
 
     def summary(self) -> str:
-        verdict = ("NEWLY VIABLE" if self.newly_viable
-                   else "still below the bar")
+        if self.newly_viable:
+            verdict = "NEWLY VIABLE"
+        elif self.now_clears or (self.now_clears is None
+                                 and self.now_net_edge_bps
+                                 >= self.threshold_bps):
+            verdict = "already viable before the change"
+        else:
+            verdict = ("still refused"
+                       + (f" ({self.now_reason})" if self.now_reason else ""))
+        was = (f" [{self.was_reason}]" if self.was_reason else "")
+        now = (f" [{self.now_reason}]" if self.now_reason else "")
         return (f"{self.instrument_id}: net edge "
-                f"{self.was_net_edge_bps:.1f} -> {self.now_net_edge_bps:.1f}bp "
-                f"against a {self.threshold_bps:.1f}bp threshold — {verdict}")
+                f"{self.was_net_edge_bps:.1f}{was} -> "
+                f"{self.now_net_edge_bps:.1f}bp{now}, "
+                f"bar {self.threshold_bps:.1f}bp — {verdict}")
 
 
 def detect_schedule_change(*, registry, cost_model, instrument_id: str,
@@ -284,10 +342,18 @@ def reconsider(assessment: FeeChangeAssessment,
 
     Takes a `FeeChangeAssessment` rather than recomputing, so the figures a
     reconsideration reports are the same ones the watcher produced — there is
-    no second arithmetic to disagree with the first.
+    no second arithmetic to disagree with the first. *(CL-1161, 2026-12-11:
+    there WAS a second verdict, a net-edge-only copy of one limb of the
+    engine's gate; refused and clears now come from the assessment, which
+    carries the engine's own `pass_trade` on each date.)*
     """
+    known = assessment.current_pass is not None
     return Reconsideration(
         instrument_id=instrument_id,
         was_net_edge_bps=assessment.current_net_edge_bps,
         now_net_edge_bps=assessment.upcoming_net_edge_bps,
-        threshold_bps=assessment.threshold_bps)
+        threshold_bps=assessment.threshold_bps,
+        was_clears=assessment.clears_today if known else None,
+        now_clears=assessment.still_clears if known else None,
+        was_reason=assessment.current_reason,
+        now_reason=assessment.upcoming_reason)

@@ -92,6 +92,18 @@ class EconomicsEngine:
     this parameter BY DESIGN. A retune that bought no coverage and cost a
     passing scenario is a regression under the standing rule.
 
+    *Dated note, 2026-12-11 (CL-1161 / CL-1136, F74, session A6):* the
+    attribution above was measured as wrong. The retune did not stop E1-3's
+    hypothesis being killed: at haircut 0.5 this gate still REFUSES it before
+    the cut (REALISTIC_EDGE_TO_COST_TOO_LOW, realistic e2c 0.8775, net 30.2bp)
+    and PASSES it after (e2c 4.39, net 62.2bp). What broke E1-3 was
+    `runtime/fee_change.py` judging "refused" by net edge against
+    `min_net_edge_bps` alone, one limb of this gate; it now reads this
+    engine's own `pass_trade` on each date. Nothing in this module changed.
+    The scenario's 140.4bp still comes from `trend_breakout_v1`, ruled
+    invalid above, so E1-3's PASS is evidence about the reconsideration
+    mechanism, not about any alpha (research/R-CL1161-fee-change-verdict.md).
+
     ~~**RETUNED 2026-08-21, under R-ECON-1 (Hussain).** Both
     conditions this note set for itself are met: v1 is withdrawn, and S023 is
     calibrated against real evidence at a measured realistic edge-to-cost of

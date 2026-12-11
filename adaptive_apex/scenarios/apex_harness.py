@@ -876,6 +876,10 @@ def e1_3() -> RunRecord:
     # The cut: commission falls to a tenth. Large deliberately — the point is
     # a hypothesis crossing back over the threshold, and a marginal cut would
     # leave `newly_viable` False and the scenario proving nothing.
+    # Dated note, 2026-12-11 (CL-1161, F74, session A6): `newly_viable` now
+    # reads the ENGINE'S verdict on each date, not net edge against 25bp; on
+    # this fixture the engine refuses before the cut (edge-to-cost limb) and
+    # passes after it. This builder is unchanged by that repair (R3).
     v3 = replace(v2, version="v3", effective_from=effective_on,
                  effective_to=None, recorded_at=_date(2026, 6, 1),
                  commission_bps=v2.commission_bps * 0.1)
