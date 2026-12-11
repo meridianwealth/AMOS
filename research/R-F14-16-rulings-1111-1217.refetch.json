@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "note": "research/R-F14-16-rulings-1111-1217.md",
+ "rows": [
+  {
+   "key": "05678da211a34927",
+   "url": "https://irs.gov/pub/irs-wd/24-0002.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; unreadable",
+   "run": "df9d19e7-30bb-47bb-bc4f-dd98ef517edb"
+  },
+  {
+   "key": "059d340ce0e30c6c",
+   "url": "https://gov.uk/hmrc-internal-manuals/international-manual/intm164020",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote matched via extractor only; row's inference is flagged as ours",
+   "run": "df9d19e7-30bb-47bb-bc4f-dd98ef517edb"
+  },
+  {
+   "key": "55766ef75ca08f8f",
+   "url": "https://irs.gov/publications/p515",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes via extractor; presumed-status sentence is conditional, row drops it",
+   "run": "df9d19e7-30bb-47bb-bc4f-dd98ef517edb"
+  },
+  {
+   "key": "78374bc9b9d98c59",
+   "url": "https://gov.uk/government/publications/usa-tax-treaties/2001-uk-usa-double-taxation-convention-as-amended-by-the-2002-protocol-in-force",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Extractor returned the quote; no verbatim page text seen; partial read",
+   "run": "df9d19e7-30bb-47bb-bc4f-dd98ef517edb"
+  },
+  {
+   "key": "a8bfd2dddfadd933",
+   "url": "https://mpra.ub.uni-muenchen.de/38303/1/MPRA_paper_38303.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; unreadable",
+   "run": "df9d19e7-30bb-47bb-bc4f-dd98ef517edb"
+  },
+  {
+   "key": "e50bf81738469191",
+   "url": "https://legislation.gov.uk/ukpga/2009/4/section/931A",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes via extractor only, not verbatim text",
+   "run": "df9d19e7-30bb-47bb-bc4f-dd98ef517edb"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6cb68aa7-b88a-4d57-a5d2-d3e1584f4f8c",
+   "cost_usd": 0.14704679999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  },
+  {
+   "session_id": "df9d19e7-30bb-47bb-bc4f-dd98ef517edb",
+   "cost_usd": 0.1764948,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
