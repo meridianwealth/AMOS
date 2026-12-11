@@ -108,6 +108,42 @@ def loop_scripts(repo=REPO) -> Dict[str, str]:
     raise LookupError("LOOPS not found in scripts/daemon_manager.py")
 
 
+_CMD_SCRIPT = re.compile(r"""(?:^|[\s"'])((?:scripts|tools)[\\/][\w./\\-]+\.py)(?=$|[\s"'])""")
+_CMD_REMARK = re.compile(r"^\s*(?:@?rem\b|::)", re.I)
+
+
+def scheduled_scripts(repo=REPO) -> Dict[str, str]:
+    """F140 / CL-1104 (R-CL1104-1, PROVISIONAL): the SCHEDULED processes, read
+    from the code, beside the daemon's `LOOPS`. Each `scripts/*.cmd` is a
+    scheduled task's action (the Health Watcher every five minutes, the
+    nightly checker, the nightly backup on 2026-12-11); the Python script each
+    command line runs is that process's entry. name (the .cmd stem, with the
+    script appended where one .cmd runs several) -> the script, repo-relative
+    in forward slashes. Remarks are not read; a .cmd that runs no Python
+    script contributes nothing.
+
+    WHY BESIDE `LOOPS`, NOT IN IT: `loop_scripts` also feeds the cache and
+    store READ censuses, `suite_time`'s loop reach and the CL-731 loop-reach
+    test, so a non-daemon added there would move five consumers at once
+    (research/R-CL1103-1104-estate-census-selection.md, option O1 broken).
+    LIMIT: whether a .cmd is REGISTERED with the task scheduler is live state,
+    not code; this reads what the code would run, not what is scheduled."""
+    repo = pathlib.Path(repo).resolve()
+    out: Dict[str, str] = {}
+    for cmd in sorted(pathlib.Path(repo, "scripts").glob("*.cmd")):
+        found: List[str] = []
+        for line in cmd.read_text(encoding="utf-8", errors="replace").splitlines():
+            if _CMD_REMARK.match(line):
+                continue
+            for m in _CMD_SCRIPT.finditer(line):
+                rel = m.group(1).replace("\\", "/")
+                if rel not in found and pathlib.Path(repo, rel).is_file():
+                    found.append(rel)
+        for rel in found:
+            out[cmd.stem if len(found) == 1 else f"{cmd.stem}:{rel}"] = rel
+    return out
+
+
 def _calls_spawn(nodes) -> bool:
     for s in nodes:
         for c in ast.walk(s):

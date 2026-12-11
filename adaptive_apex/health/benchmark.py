@@ -3834,6 +3834,12 @@ FAULT_CLASS: Dict[str, str] = {
     # C-O2 ruled fields 5-7 (code, data, ledger pointer) absent from every
     # table row
     "CL-1417": "K09",
+    # scheduled processes' in-place store writes, the CL-1104 backlog
+    "CL-1418": "K03",
+    # HC-REACH's what-runs omits the watcher and backup scheduled tasks
+    "CL-1419": "K05",
+    # door's shared-locus refusal raises KeyError in the preview
+    "CL-1420": "K05",
     # H41 escalation id: the writer puts finding_class where the inlet reads
     # the gap class
     "CL-1421": "K05",
