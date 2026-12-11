@@ -122905,3 +122905,16 @@ LEFTOVERS:
 - the phase horizon for phase lines `RULING CL-1142`
 
 FILES. 01f49a18: `adaptive_apex/prospecting/budget_governor.py`, `tests/test_cl1142_dual_price_by_period.py` (new). d9dccbc6: `adaptive_apex/prospecting/emission.py`, `scripts/run_prospecting.py`, `tests/test_cl1425_failed_fetch_charged.py` (new), `tests/test_cl1142_dual_price_by_period.py`. Research: `research/R-CL1142-1-dual-price-four-steps.md`, `research/R-CL1142-gate/`, `scripts/mc_cl1142_dual_price.py`, `artifacts/mc_cl1142_dual_price*.json`. This commit: this addendum.
+
+## Addendum 1710 — R-CL1265-1 RULED: an off-machine dead-man's switch pages Hussain when the estate stops checking in (healthchecks.io free tier, 30-minute grace) (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-11. He first said "lets rule the alternative as yes id rather stop" (the alternative offered was to rule CL-1265 rather than type more claims). amos-assistant then asked "Is that right: an outside dead-man alert on healthchecks.io's free tier, with a 30-minute grace period?" and he answered "yes".*
+
+RULINGS: CL-1265 — R-CL1265-1 RULED by Hussain, 2026-12-11: *"yes"* (O5: an off-machine dead-man's switch; the estate pings an external receiver while the notifier is fresh and the receiver pages him when the pings stop; receiver healthchecks.io free tier; grace 30 minutes); assigned to A10.
+
+**What it means.** The evidence is A10's note research/R-CL1265-1-out-of-band-route-four-steps.md (READY 960e5970). The one notifier outage on record (2026-11-05, 51 minutes) was a whole-machine unclean reboot. Every on-host route sent 0 messages in it. The off-host dead-man paged on every machine, watcher, torn-heartbeat and notifier plant, and at a 30-minute grace it would have paged once in 83 days. The two pre-registered runs read NOT ADOPTED on a latency statement, not a missed outage; adopting it is his ruling, and the gate's record stands as written. Live acts that stay his: creating the healthchecks.io account and handing over its check URL. The code is built and the ping stays UNCONFIGURED (named, not silent) until the URL exists. The URL carries no payload (content rule).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the healthchecks.io account and check URL, his act `CL-1265` (LIMIT)
