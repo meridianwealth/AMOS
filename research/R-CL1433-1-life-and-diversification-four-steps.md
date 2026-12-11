@@ -2,7 +2,7 @@
 
 Session A8, worktree wt-A8, 2026-12-11. CL-1433 was split from CL-1402 (F321, PROVISIONAL R-CL1402-1, ledger addendum 1722) and kept in F321 by amos-assistant the same day. The two clauses are RULED contract rows (C-O9, C-O10); every new number below is PROVISIONAL R-CL1433-1 with its break test.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Simulation leg:** scripts/mc_cl1433_extractability.py
 
@@ -81,3 +81,34 @@ The negative latencies are hand-offs dated by a BAR date (`S-BG-6843`, `occurred
 - **L-O3 2^(-L/H), L = spawn -> passed per family, H measured from our own re-screen persistence:** the 96% persistence is an OVERLAP artefact: repeat screens 5 days apart read windows of 252 bars, sharing ~98% of their bars; no repeat is 252 bars apart (max gap 56 days). Breaks on hindsight / reused data — H cannot be measured on our stores today.
 - **L-O4 2^(-L/H), L = spawn -> passed, H a priori from literature:** depends on section 2 finding a half-life in days for these rule families. Materiality, by arithmetic: with L <= 10 days, the factor is >= 0.90 unless H < 66 days, and >= 0.99 for L <= 1 unless H < 69 days; for 42 of the 49 admitted strategies L <= 1. A priori H would move the index little and rest on no measurement.
 - **L-O5 measure and report the latency, keep the factor None until edge life is measured:** honest to R4 (c); leaves C-O9 unenforced, with the measured L and the unmeasured H named in the basis. Breaks C-O9's "the factor is present" acceptance.
+
+## 2. Step 2 — the sources, graded (2026-12-11; two research legs, abstracts mostly — every journal PDF but one refused the fetch)
+
+**C-O9, edge life:**
+
+| Grade | Source | Locator | Depth | Quoted (verbatim) | Scope, as the source states it |
+|---|---|---|---|---|---|
+| A | Neely, Weller & Ulrich 2009, "The adaptive markets hypothesis: evidence from the foreign exchange market", JFQA 44(2):467-488 | https://econpapers.repec.org/RePEc:cup:jfinqa:v:44:y:2009:i:02:p:467-488_09 | ABSTRACT | "these profit opportunities had disappeared by the early 1990s for filter and moving average rules" | daily FX, filter and MA rules; decay over one to two decades, no fitted rate |
+| A | McLean & Pontiff 2016, "Does academic research destroy stock return predictability?", J Finance 71(1):5-32 (full text read by another session, research/R-F199-cl59-step2-sources.md line 20) | https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary | SECONDARY (digest) | "58 pps lower after publication" | 97 US cross-sectional predictors, monthly; a level gap between periods, not a rate |
+| A | Chordia, Subrahmanyam & Tong 2014, "Have capital market anomalies attenuated in the recent era of high liquidity and trading activity?", JAE 58(1):41-58 | https://econpapers.repec.org/RePEc:eee:jaecon:v:58:y:2014:i:1:p:41-58 | ABSTRACT | "the average returns from a portfolio strategy based on prominent anomalies have approximately halved after decimalization" | US cross-sectional anomalies; a one-time break, not a half-life |
+| A | Penasse 2022, "Understanding alpha decay", Management Science 68(5):3966-3973; argues the other way on method | https://ideas.repec.org/a/inm/ormnsc/v68y2022i5p3966-3973.html | ABSTRACT (paraphrase only from the fetch tool) | "about 1.4% per year" | well-known anomalies; decay is nonstationary, so a constant exponential half-life is the wrong model |
+| A | Jacobs & Müller 2020, "Anomalies across the globe: once public, no longer existent?", JFE 135(1):213-230; argues the other way | https://econpapers.repec.org/RePEc:eee:jfinec:v:135:y:2020:i:1:p:213-230 | ABSTRACT | "the United States is the only country with a reliable post-publication decline in long-short returns" | 241 anomalies, 39 markets |
+| A | Bajgrowicz & Scaillet 2012, "Technical trading revisited: false discoveries, persistence tests, and transaction costs", JFE 106(3):473-491 | https://ideas.repec.org/a/eee/jfinec/v106y2012i3p473-491.html | ABSTRACT | "an investor would never have been able to select ex ante the future best-performing rules" | DJIA daily 1897-2011 |
+
+**C-O10, downside correlation:**
+
+| Grade | Source | Locator | Depth | Quoted (verbatim) | Scope, as the source states it |
+|---|---|---|---|---|---|
+| A | Longin & Solnik 2001, "Extreme correlation of international equity markets", J Finance 56(2):649-676 | https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:2:p:649-676 | ABSTRACT | "Correlation increases in bear markets, but not in bull markets." | monthly country equity indices |
+| A | Forbes & Rigobon 2002, "No contagion, only interdependence: measuring stock market comovements", J Finance 57(5):2223-2261; argues the other way | https://econpapers.repec.org/RePEc:bla:jfinan:v:57:y:2002:i:5:p:2223-2261 | ABSTRACT | "correlation coefficients are conditional on market volatility" | crisis comovement; heteroskedasticity bias |
+| A | Boyer, Gibson & Loretan 1999, "Pitfalls in tests for changes in correlations", Fed IFDP 597; argues the other way | https://www.federalreserve.gov/econres/ifdp/pitfalls-in-tests-for-changes-in-correlations.htm | ABSTRACT | "can easily be generated by data whose distribution is stationary" | conditional correlations under a stationary process |
+| B | Malevergne & Sornette, "Investigating extreme dependences: concepts and tools", arXiv cond-mat/0203166 (journal status not checked; nothing sold) | https://ar5iv.labs.arxiv.org/html/cond-mat/0203166 | FULL TEXT (first 100k of 156k characters) | "conditioning on exceedance leads to conditional correlation coefficients that may be very different" (abstract; section 1.6.2 Eq. 17: the both-tails Gaussian exceedance rho "goes to zero") | asymptotic in the threshold; no finite-threshold figure |
+| A | Ang, Chen & Xing 2006, "Downside risk", RFS 19(4):1191-1239 | https://econpapers.repec.org/RePEc:oup:rfinst:v:19:y:2006:i:4:p:1191-1239 | ABSTRACT | "Stocks that covary strongly with the market during market declines have high average returns." | cross-sectional asset pricing, not portfolio construction |
+| B | Tasche 2008, "Capital allocation to business units and sub-portfolios: the Euler principle", arXiv 0708.2542 (preprint; nothing sold) | https://arxiv.org/abs/0708.2542 | ABSTRACT | "has been adopted by many financial institutions" | Euler (marginal) contributions to SD, VaR, ES |
+
+### 2.1 What the sources settle, and what they do not
+
+- **Edge life (C-O9): no A source gives a half-life usable for a daily single-asset rule.** Every decay figure is cross-market, measured from publication or a market-structure break, over years to decades; none measures what a privately found rule loses while waiting L days. Penasse (A) argues a constant exponential is the wrong form. So 2^(-L/H) has no sourced H, and section 1 found none on our stores. Grade E, worth pre-registering when it can be measured: forward edge against admission lag across judged cells.
+- **The scale, not a figure:** every time scale above is years; with L <= 10 days (section 1), any H of years gives a factor near 1. That is arithmetic on an assumed scale and is not used as a measurement.
+- **Downside correlation (C-O10): settled (A) that lower-tail dependence differs from the body** (Longin & Solnik; our own measurement in `tail_correlation.py`, tail 0.45 against full 0.25). **Argued the other way (A, B):** a conditioned correlation is not comparable to an unconditional one without its null benchmark; under a bivariate normal, conditioning BOTH series into the tail pulls rho toward zero (Malevergne & Sornette Eq. 17). Direction for us: the raw tail rho, if anything, UNDERSTATES dependence, so D = 1 - rho under-penalises; the size at q = 0.10 is unsourced (E).
+- **Not settled:** whether an equal-weight basket's tail rho is a fair proxy for one member a strategy would trade (no source found), and whether 1 - rho is the best marginal form (the Euler / marginal-ES contribution is the established alternative, B). The form 1 - rho is not ours to choose: C-O10 rules it ("1 minus downside correlation ... the slot score's D") and `testing/scheduler.Candidate.score` implements it.
