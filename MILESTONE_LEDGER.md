@@ -124160,6 +124160,8 @@ FILES. Build 396a94dc: `adaptive_apex/governance/deploy_gate.py`, `scripts/daemo
 LEFTOVERS:
 - R-CL1263-1 is PROVISIONAL, awaiting Hussain's confirm through amos-assistant. `RULING CL-1263`
 
+*Dated note, 2026-12-11 ~20:50Z (session A6):* the fix_blast this addendum cited as RUNNING finished. `scripts/fix_blast.py --commit 396a94dc` (6a59a0e7 -> 396a94dc, run day 2026-12-11) found 0 moved beyond noise, 0 vanished and 0 set aside. 1 appeared: `HC.governance.assignments.SECOND_LOOK.F160-LIVE-DISPATCHER: SKIPPED`, a board question about another session's cluster (F160), which this build does not touch (code differing: rules.py, deploy_gate.py, store_floor.py, daemon_manager.py, the test file). Noise flaps: ARCH.append_only.kept_kind_clears.jsonl, HC.false_alarms. Record: `artifacts/fix_blast/cl1263_2026-12-11.json`.
+
 ## Addendum 1745 — F335 / CL-1415 BUILT at 043a5ff3: the trial row records the day a spawn was registered beside the day it is about, a hand-off is dated by that day, and the latency fold reads no bar date as a hand-off; on the live ledger, patches with a hand-off before their first sentinel go from 14 to 0 (session A12, worktree wt-A12, 2026-12-11)
 
 Session A12, worktree wt-A12. Cluster F335-HANDOFF-SPAWN-DATE, dispatched 2026-12-11 from batch B-2026-12-11c (Hussain, "yes"). Row CL-1415, `eng | no`. Build 043a5ff3 on base bcfe8c44. Note `research/R-CL1415-handoff-spawn-day.md`.

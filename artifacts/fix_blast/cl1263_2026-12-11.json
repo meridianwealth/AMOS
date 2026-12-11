@@ -1,0 +1,44 @@
+{
+ "after": "396a94dc",
+ "after_run": {
+  "rc": 0,
+  "seconds": 5623.0,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 7387.3,
+  "stderr_tail": ""
+ },
+ "after_sha": "396a94dc",
+ "appeared": [
+  "HC.governance.assignments.SECOND_LOOK.F160-LIVE-DISPATCHER"
+ ],
+ "base": "396a94dc^",
+ "base_sha": "6a59a0e7",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 396a94dc",
+ "before_run": {
+  "rc": 0,
+  "seconds": 6944.4,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/alerts/rules.py",
+  "adaptive_apex/governance/deploy_gate.py",
+  "adaptive_apex/governance/store_floor.py",
+  "scripts/daemon_manager.py",
+  "tests/test_cl1263_manager_acts_recorded.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.kept_kind_clears.jsonl",
+  "HC.false_alarms"
+ ],
+ "questions_after": 931,
+ "questions_before": 930,
+ "reading": "READING",
+ "run_on": "2026-12-11",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
