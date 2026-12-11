@@ -213,3 +213,12 @@ by hand, and measures 0 false exclusions among the 12 ratios.
   is not matched; `config/` holds none today.
 - Tests outside `tests/fixtures` and `tests/*fixture*.py` are not read: test
   bodies plant costs on purpose.
+
+### Break test F310-COST-SCAN-BLIND#1
+- attack the check's own claim :: `tests/test_cl1359_cost_scan_scope.py::test_twin_the_decision_path_stays_clean` (T1a's own strong claim re-run under the widened stem; it holds only because the ratio shapes are excluded, which the ratio twin pins)
+- include files I did not write :: `artifacts/cl1359_cost_scan/measure_20261211.json` (the whole tree's five tiers, 2,005 files, nearly all written by other sessions)
+- vary the world size :: `research/measure_cl1359_cost_scan.py` (tiers of 0, 3, 23, 895 and 1,084 files)
+- try the obvious fix and show it is wrong :: `research/R-CL1359-cost-scan-scope.md` section 8 (the obvious fix, exempting simulation scripts as never run, is false for 30 of 62: they are in a standing loop's import closure)
+- run it where I did not write the tests :: `tools/suite_time.py focused --scanners` (19 test files, 404 collected, 404 passed, ledger addendum 1737)
+- reproduce on the unchanged code first :: commit 84e805e5 (plants 8 RED on HEAD before the build)
+- walk it on the AST, not on a string :: NOT PERFORMED (T1 is a line scan by design, and YAML, JSON and notebooks have no Python AST; an AST walk of Python declarations is the stronger detector and is left as a stated limit, section 11)
