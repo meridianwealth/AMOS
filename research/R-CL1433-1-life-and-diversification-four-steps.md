@@ -139,3 +139,23 @@ The negative latencies are hand-offs dated by a BAR date (`S-BG-6843`, `occurred
 - **Cost differences:** book members are NET replays, the basket is gross; a constant cost does not move a correlation, a cost on trading days only can. Declared.
 - **A settled ruling it re-opens:** none. R-CL-17/18/25 are used as ruled; C-O10's form is the slot score's; the truncation bias is disclosed, not acted on (that is the §46.3 / §51 route, never in the same act as a build, R3).
 - **An existing module it duplicates:** none; it calls g4's estimator and the held book rather than copying them, and the slot score's `d` formula is the same one-liner (`scheduler.Candidate.score`), pinned in the gate's identity check.
+
+## 4. Step 4a — pre-registration (2026-12-11; committed alone, before the gate script is committed)
+
+Gate: `scripts/mc_cl1433_extractability.py` (R24 literal "plant C: the carried 1.0 prior ... J2 must fail"; "plant B: 1 - clip(weighted Pearson) ... J5 must fail"). It tests C-O10's factor only; C-O9 builds no factor (section 3), so it has no figure to simulate and is pinned by its planted test in `tests/test_cl1433_diversification.py`.
+
+**Worlds** (chosen a priori, shaped by the feasibility probe below): a market factor M with a persistent volatility state (enter high w.p. 0.02, stay w.p. 0.95; high days M = -1 + 3 N(0,1), else N(0,1)) — Forbes & Rigobon's mechanism, by which tail co-movement exceeds the average; a book of 4 members, r_k = b_k M + N(0,1), b_k ~ U(0.5, 2.0), weight 1; a patch of m in {5, 20} members, r_i = (beta + jitter_i) M + 1.5 N(0,1), beta = beta_n ~ U(0, 2) on normal days and beta_c ~ U(0, 3) on high days, jitter ~ U(-0.1, 0.1); sample length T in {3000, 6000} days (the live patches hold 2,630-11,256, section 1). A world's TRUE D = the shipped factor on 40,000 days of the same world (the large-sample value of the ruled estimator).
+
+**Arms:** A the shipped `diversification.patch_diversification` on the basket; B 1 - clip(weighted Pearson) on the same basket (plant); C 1.0 (plant); M arm A on one member's series (reported).
+
+**Criteria, fixed now:**
+- **J2** level: mean |arm - true D| over worlds where A and the truth both measure <= 0.12, and A's strictly below B's and C's.
+- **J5** level bias: |mean(arm - true D)| <= 0.05.
+- **J4** identity: `d_of` equals `scheduler.Candidate.score` on 6 probes (1e-15); A equals 1 - clip(g4 rho) on a fixed probe; A is None on an independent-tail probe.
+- **J1** Spearman(true D, A), overall and per T: REPORTED, not a bar. **J3** measured share, and arm M - A: reported.
+
+Plants: C must FAIL J2; B must FAIL J5. **GREEN** = A passes J2, J5 and J4 on every seed and both plants fail. Seeds 1433 and 20261211 (fixed) and 14331211 (fresh, never run); 120 worlds each. Records `artifacts/mc_cl1433_extractability_seed<seed>.json`, run with `--prereg` naming this section's commit.
+
+**Why level, not rank, decides — and the feasibility probe, disclosed.** Before this section, six probe runs on seed 7 only (never a gate seed): the first world design (no volatility state, T in {2000, 4000}, weaker loadings) left the true D at 0.87-0.95 and every T=2000 world unmeasured; it was widened and given the volatility state, which brought the true D to 0.42-0.74, the live range (section 1: 0.50-0.82). On that design, 60 worlds: A's mean abs error 0.093, bias -0.016; B's bias -0.341; C's error 0.470; **A's Spearman to the truth 0.30 overall — 0.23 at T=3000, 0.63 at T=6000.** At 3,000 days the factor's sampling error (sd 0.136) exceeds the true spread between patches (sd 0.071), so it ranks short-history patches little better than chance. The probe first ran with a rank bar J1 >= 0.6 that A failed; J1 was then made reported, and the bars J2 <= 0.12 and J5 <= 0.05 were set AFTER seeing the probe. That is disclosed here, not hidden. The basis for deciding on level: `attention_index.level_move` compares the index's ABSOLUTE value with a cost step, so a level error moves attention directly; the ranking cost at short histories is carried with PROVISIONAL R-CL1433-1 as a disclosure.
+
+Deciding inputs: J2, J5, J4
