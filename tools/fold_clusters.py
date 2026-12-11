@@ -1018,7 +1018,7 @@ CLUSTERS = (
     Cluster(
         key="F62-BOUNDARY-OWNER-CALLERS",
         mechanism="callers of the boundary owner (holdout.py: boundary_for_dated, reserve_dated) that do not use it as the owner defines: the creation loop never passes the screen's development span, and loop_kk_queue splits raw bars where every other caller splits label-filtered returns",
-        rows=("184", "185", "96", "1269"),
+        rows=("184", "185", "96", "1269", "1447"),
         founded_on=("184", "185"),
         files=("scripts/loop_background.py", "scripts/loop_kk_queue.py", "adaptive_apex/research/edge_screen.py", "adaptive_apex/research/holdout.py"),
         tier=2,

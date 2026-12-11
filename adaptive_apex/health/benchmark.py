@@ -3909,6 +3909,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1445": "K12",
     # run_scratch's transient marks miss git's could-not-lock-config text
     "CL-1446": "K05",
+    # holdout_is_thin read off a DatedBoundary attribute that does not exist;
+    # always False
+    "CL-1447": "K02",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
