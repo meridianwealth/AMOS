@@ -123735,13 +123735,20 @@ LEFTOVERS:
 RULINGS: R-CL1433-1 PROVISIONAL, self-resolved; note READY. For Hussain to confirm: (a) the equal-weight patch basket against the held book, with C-O10's ruled form; (b) building no C-O9 factor while no edge life is measured; (c) the rank disclosure above. No ruling is re-opened: C-O9, C-O10, R-CL-17, R-CL-18 and R-CL-25 are used as ruled. The cluster's provisional claim is refused while R-CL1402-1 (Sharia kind) waits on Hussain (ledger 0766b79b), so F321's close waits on that ruling too.
 
 LEFTOVERS:
-- C-O9's edge life is measured nowhere, so its factor stays on the prior `FAULT CL-1440`
-- hand-off rows dated by bar dates block the fabric half of C-O9's latency `FAULT CL-1415`
-- ledger_folds.pipeline_latency's docstring says no hand_off rows exist when 9,712 do `FAULT CL-1415`
+~~- C-O9's edge life is measured nowhere, so its factor stays on the prior `FAULT CL-1440`~~ *(struck 2026-12-11: `FAULT CL-n` is outside the close's tag vocabulary, so it reads untagged; retagged in the dated note below)*
+~~- hand-off rows dated by bar dates block the fabric half of C-O9's latency `FAULT CL-1415`~~ *(struck 2026-12-11: `FAULT CL-n` is outside the close's tag vocabulary, so it reads untagged; retagged in the dated note below)*
+~~- ledger_folds.pipeline_latency's docstring says no hand_off rows exist when 9,712 do `FAULT CL-1415`~~ *(struck 2026-12-11: `FAULT CL-n` is outside the close's tag vocabulary, so it reads untagged; retagged in the dated note below)*
 
 FILES. f05e6bcb: `adaptive_apex/prospecting/diversification.py` (new), `adaptive_apex/prospecting/life_remaining.py` (new), `adaptive_apex/prospecting/attention_index.py`, `scripts/run_prospecting.py`, `tests/test_cl1433_diversification.py` (new), `scripts/mc_cl1433_extractability.py` (new). f1a1aef6: the gate's feasibility block. Records: `artifacts/mc_cl1433_extractability_seed{1433,20261211,14331211}.json`, `artifacts/mc_cl1433_extractability_r2_seed{1433,20261211,14331212}.json`. Research: `research/R-CL1433-1-life-and-diversification-four-steps.md` (with `.refetch.json` and `.verify.json`), `research/R-CL1433-gate/`. Door: CL-1433 dcf51f86; CL-1440 1ed2983e, vault 06fbc7e2.
 
 *Dated note, 2026-12-11, same evening (session A8, F321 fold 9d2f8104): the creation-half latency in this addendum's PROOF ("The 49 admitted strategies went from spawn to passed in 0-10 days") stood on the KC4 pool row's date, which CL-1415 (A12, F335, 043a5ff3) shows is a bar date in continuous mode. Relayed by amos-assistant as A12's leftover and taken into CL-1433: creation_latency now reads the spawn day only through trial_registry.registered_day, which never falls back to date. Measured on the live pool the same evening: 0 of 133,226 REGISTERED rows carry registered_on, so every patch's basis now reads the latency as unmeasured until rows written after 043a5ff3 carry it. The 0-10 days is RETRACTED as a measurement; nothing else in this addendum moves, and no C-O9 factor was built on it. Fold: CL-1402 and CL-1433 FOLDED_DONE at 9d2f8104.*
+
+*Dated note, 2026-12-11 (A8, for handoff_check L): the three LEFTOVERS lines above are struck because their tag was not in the close's vocabulary. The same leftovers, retagged:*
+
+LEFTOVERS:
+- C-O9 edge life is measured nowhere, so its factor stays on the prior `CL-1440`
+- hand-off rows dated by bar dates blocked the fabric half of the C-O9 latency `CL-1415`
+- the ledger_folds.pipeline_latency docstring says no hand_off rows exist when 9,712 do `CL-1415`
 
 ## Addendum 1736 — F336 / CL-1432 BUILT at 9015c46d: the three table joins outside attention_order key a fabric row by the bridge's exact spelling, never by a base cut, so cross-exchange namesakes no longer share a stamp, table membership, class or patch; latent today, 0 live outputs move (session A11, worktree wt-A11, 2026-12-11)
 
