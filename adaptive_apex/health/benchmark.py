@@ -3904,6 +3904,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1443": "K07",
     # exploration slice fraction written, never read (no table draw)
     "CL-1444": "K07",
+    # test_scanners sees .glob/.rglob methods only;
+    # glob.glob(os.path.join(root, PAT)) census never selected
+    "CL-1445": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
