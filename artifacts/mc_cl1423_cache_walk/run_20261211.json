@@ -1,0 +1,84 @@
+{
+ "criteria_fixed_at": "45646c55",
+ "gate": "mc_cl1423_cache_walk",
+ "green": true,
+ "healthy": [
+  {
+   "alarmed_a_or_b": 0,
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 1423,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 0,
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 7,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 0,
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 20261211,
+   "worlds": 200
+  }
+ ],
+ "outcome": "PASS",
+ "planted": [
+  {
+   "alarmed_a_or_b": 200,
+   "fails": {
+    "a": 200,
+    "b": 200,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 1423,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 200,
+   "fails": {
+    "a": 200,
+    "b": 200,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 7,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 200,
+   "fails": {
+    "a": 200,
+    "b": 200,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 20261211,
+   "worlds": 200
+  }
+ ],
+ "prereg": "9382a2b8",
+ "red_alarmed_every_world": true,
+ "seeds": [
+  1423,
+  7,
+  20261211
+ ],
+ "worlds_per_seed": 200
+}

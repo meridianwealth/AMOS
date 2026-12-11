@@ -1,0 +1,57 @@
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): : Invalid argument
+error: unable to write file .git/objects/98/40119e393b1b4715e21eeef87824e6ed3e3673: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/dc/6c2cbb28bcf3ecd4d8682f173ab09958b005e2: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/30/a06870512f6c634b6777b1693e0e946763e1d9: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/3e/6bd07b9ffc7ba9f7f0fc69a1e6f87ed7b2182b: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/2f/82a3457b0b727f87fc4cb1bc9c4f88b5d5fcff: Permission denied
+fatal: Unable to add (NULL) to database
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_strl35xb', 'add', 'code.py'] exited 128 on a held file; waiting 0.5 s
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/e7/0cb7759327f2cd5782f1307e6adc73d4fe2c85: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/33/b019b750c2a02b2c48d4f15261b26d900a69d9: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): : Invalid argument
+error: unable to write file .git/objects/59/d85def752fcbcf72a69acb619da601225cfbfa: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/e2/b85ed7f2d49a4e1666d156892960e16e01ba62: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/97/8bf72301fedf104eb284221c6fd716d6b7c547: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/80/4746b05caa69b8a62d65db01c4ad41a2fde836: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): : Invalid argument
+error: unable to write file .git/objects/6c/f506f7a487146c1742dccb2c42f1ba0056b51a: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): : Invalid argument
+error: unable to write file .git/objects/60/0a56cbbd09b1a4ae2f6b0ff6522949942b4909: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/cb/d5cb7f139107678e5e78b5eb08c682b4a1fdfc: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/f7/8c6d540d2598ae625f0c634e669e4203585f25: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git commit-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/84/b23bfd17ce81ceccf04ce682b2131c0d0e9537: Permission denied
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_c65uap81', 'init', '-q', '-b', 'main'] exited 128 on a held file; waiting 0.5 s
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl1423_cache_walk.py", line 152, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl1423_cache_walk.py", line 134, in main
+    healthy = [run_arm(s, args.worlds, False) for s in seeds]
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl1423_cache_walk.py", line 114, in run_arm
+    tmp, w = world(rng)
+             ~~~~~^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl1423_cache_walk.py", line 65, in world
+    _git(d, "init", "-q", "-b", "main")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl1423_cache_walk.py", line 55, in _git
+    return git_env.run_scratch(["git", "-C", str(d), *a], env=git_env.scrubbed())
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\adaptive_apex\governance\git_env.py", line 237, in run_scratch
+    raise ScratchGitError(r.returncode, argv, r.stdout, r.stderr, attempts=attempts, transient=transient)
+adaptive_apex.governance.git_env.ScratchGitError: HARNESS: scratch git ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_c65uap81', 'init', '-q', '-b', 'main'] exited 128 after 2 attempt(s), not transient: error: could not lock config file C:/Users/info/AppData/Local/Temp/mc_cl1423_c65uap81/.git/config: File exists
+fatal: could not set 'core.repositoryformatversion' to '0'

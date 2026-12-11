@@ -1,0 +1,188 @@
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_e79xnt89', 'commit', '-qm', 'code'] exited 128 on a held file; waiting 0.5 s
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_kx7s9k92', 'commit', '-qm', 'code'] exited 128 on a held file; waiting 0.5 s
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/54/a07dd980a4498b7b4f59d803676b25aef9af34: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 1.0s (CL-1428): error: unable to write file .git/objects/54/a07dd980a4498b7b4f59d803676b25aef9af34: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/42/e2fae0f74575386a315e770e4a786f20faa05b: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/46/13ce74cbf10400f91102138e24327271f1874e: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/1e/c106e810e5926dca3942f5842a9af176f56ea1: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): : Invalid argument
+error: unable to write file .git/objects/9b/8596ae28e39cd651a6f751d750936c4ae87aa9: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/bb/1697664d292d1153f338aac9c4326af62d0c92: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git commit-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/1f/2297c7338731240bbf29b58380b16702160179: Permission denied
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/48/56f18303bf45057139f6b8cb2737b9a46f7ab6: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/6d/3139659c85892f73034e6fedc0cecd6b9e367b: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/5b/bea7250414d0ea2441bd187c30591c9b8c63ca: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/61/7a0799685008fd897ed84bf5f03a17699aa06b: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git commit-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/53/d0061b22b2ab9f66da00c92764b3cc4543d2a4: Permission denied
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/fe/bc52c5bc385dd8f22e691f62b6e0824d77c994: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/f6/62866e11370b0dd527f21f4e21231921e35f0f: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): valid argument
+error: unable to write file .git/objects/7b/7ddb69e3b82466203edab50d173fb7a5f1ba71: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 1.0s (CL-1428): error: unable to write file .git/objects/7b/7ddb69e3b82466203edab50d173fb7a5f1ba71: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/c7/87a5d8fb59b78d1ee8aeb98e97e47aa2c819c6: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/de/eff6e6483250cbfc86930a6b36aa2e3439d5b5: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/ef/18f6f91962caee4880e5f39638edc444ca2c04: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): valid argument
+error: unable to write file .git/objects/c0/fa8e0b662d2339867c747925e94e2dc85eb93e: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/71/ada01c3e08f2be837777828d41893e4d0c19bd: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/40/ca2f8806bf1060df10925ba25ed3e82edb4501: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/8f/21ddd06d6d978a672c897aa2413e20bab28837: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/22/dc2a68b60401508e329e815fe4fed0f4cff7de: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/e2/52dae5a93fed38f5bdf54b07eec876bf1a7927: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/cb/9c78ef54e75c1c45a4f500dd1ba40f6e2069e3: Permission denied
+fatal: git-write-tree: error building trees
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_114x5k27', 'commit', '-qm', 'code'] exited 128 on a held file; waiting 0.5 s
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/f3/4b7a6c9b42edf0650037f59715ca43fef770f4: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): valid argument
+error: unable to write file .git/objects/a7/4c588eb2a5a475d2977c49171fb6507f95378e: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 1.0s (CL-1428): error: unable to write file .git/objects/8f/5c91f84fe3d1c90b8c422a93174ba0e2fc1c92: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/0c/a738fd86d5bb85ebd0b8f488c8df02d2ee9e48: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/b9/9fb8fc3f520897c31b06e288ca8f5bcf80f05b: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/79/8e856e3e273e229202b93799885278c75ce5c9: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/14/a926f3e69518a37e6cf5c0a72534080ca2f8c4: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/95/012dcc9ffeba68b1c878ae13e1552d693b2c2f: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/24/05ac14cc11fb854f4469f96a7a4351ff21bae3: Permission denied
+fatal: Unable to add (NULL) to database
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/0b/888c70212b5e05b5c762c8e8391a9135ffba27: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/e6/03651f729454fa9142836c7c9471e64d1d255e: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/2e/fbc20a2898afcbd75013656d8ca8601b950dc7: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/8c/c4e2b437168519bd71870333549cb6b26ebe83: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/b8/47a5d16af983abf665e16f81724e1af0034825: Permission denied
+fatal: git-write-tree: error building trees
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_1__zg3u2', 'commit', '-qm', 'code'] exited 128 on a held file; waiting 0.5 s
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_tdz8mya7', 'commit', '-qm', 'code'] exited 128 on a held file; waiting 0.5 s
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc_cl1423_99fw2u76', 'commit', '-qm', 'code'] exited 128 on a held file; waiting 0.5 s
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/b7/48c97a0b765ba0a656f6803ac0b605d22a15e1: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git commit-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/3a/fd1a8983d9c3810a8355a28198f9b35c80c3f3: Permission denied
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/cb/9c78ef54e75c1c45a4f500dd1ba40f6e2069e3: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/9f/b654408d26bb0842b44943a0c921b569b71673: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/b5/e507fd5fc053b98da8ca8afd5b40335fd19c5f: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git write-tree refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/5b/1f9a0b8156eff7c8865eca7497ec170d25d017: Permission denied
+fatal: git-write-tree: error building trees
+evidence snapshot: git hash-object refused on a held file, retrying in 0.5s (CL-1428): error: unable to write file .git/objects/a2/ffb3b6d890beb24b7ba9011f5352c89709ea79: Permission denied
+fatal: Unable to add (NULL) to database
+{
+ "criteria_fixed_at": "45646c55",
+ "gate": "mc_cl1423_cache_walk",
+ "green": true,
+ "healthy": [
+  {
+   "alarmed_a_or_b": 0,
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 1423,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 0,
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 7,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 0,
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 20261211,
+   "worlds": 200
+  }
+ ],
+ "outcome": "PASS",
+ "planted": [
+  {
+   "alarmed_a_or_b": 200,
+   "fails": {
+    "a": 200,
+    "b": 200,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 1423,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 200,
+   "fails": {
+    "a": 200,
+    "b": 200,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 7,
+   "worlds": 200
+  },
+  {
+   "alarmed_a_or_b": 200,
+   "fails": {
+    "a": 200,
+    "b": 200,
+    "c": 0,
+    "d": 0
+   },
+   "seed": 20261211,
+   "worlds": 200
+  }
+ ],
+ "prereg": "9382a2b8",
+ "red_alarmed_every_world": true,
+ "seeds": [
+  1423,
+  7,
+  20261211
+ ],
+ "worlds_per_seed": 200
+}
+

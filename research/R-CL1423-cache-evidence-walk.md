@@ -236,6 +236,39 @@ INCONCLUSIVE, never PASS.
 **The record:** `artifacts/mc_cl1423_cache_walk/run_<run day>.json`, written through
 `gate_report.write_record`.
 
+## 6. Step 4 results against the pre-registration at 9382a2b8 (gate scripts/mc_cl1423_cache_walk.py, committed alone at 976394e1)
+
+**Run:** `py -3.14 -I scripts/mc_cl1423_cache_walk.py --worlds 200 --fresh 20261211`.
+Record: `artifacts/mc_cl1423_cache_walk/run_20261211.json`. Log:
+`research/cl1423/gate_run_20261211.txt`.
+
+| Arm | Seed | Worlds | (a) fails | (b) fails | (c) fails | (d) fails | Alarmed on (a) or (b) |
+|---|---|---|---|---|---|---|---|
+| healthy | 1423 | 200 | 0 | 0 | 0 | 0 | 0 |
+| healthy | 7 | 200 | 0 | 0 | 0 | 0 | 0 |
+| healthy | 20261211 | 200 | 0 | 0 | 0 | 0 | 0 |
+| plant `--plant-prune-cache` | 1423 | 200 | 200 | 200 | 0 | 0 | 200 |
+| plant | 7 | 200 | 200 | 200 | 0 | 0 | 200 |
+| plant | 20261211 | 200 | 200 | 200 | 0 | 0 | 200 |
+
+**Scored against the pre-registration:** all four criteria hold in every one of the 600
+healthy worlds (GREEN), and the planted control alarmed in all 600 of its worlds (RED).
+**Outcome: PASS.** The plant does not touch (c) or (d), as expected: it changes only the
+snapshot's list.
+
+**One run before this one crashed with no verdict, said.** The first run of the
+unchanged gate stopped in the healthy arm on a scratch `git init`: *"error: could not lock
+config file C:/... fatal: could not set 'core.repositoryformatversion' to '0'"*.
+`git_env.run_scratch` read it as not transient and raised `ScratchGitError`. No record was
+written. That log is kept at `research/cl1423/gate_run_20261211_crash1.txt`. The gate was
+re-run unchanged (blob as committed at 976394e1), and the result above is the
+re-run's. A harness crash is not a result, so no result was discarded. The "could not lock
+config file" text is not in `git_env.TRANSIENT_MARKS`, which is CL-550's, and it is
+reported to amos-assistant for routing.
+
+**CL-1428 seen live:** the snapshot's new object-write retry fired 48 times in the
+re-run (16 in the crashed run). Every retried write landed.
+
 ## Appendix A: the measurement script, verbatim (run as `py -3.14 pack_measure.py <scratch dir> 300 8`)
 
 ```python
