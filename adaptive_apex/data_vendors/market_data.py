@@ -1033,17 +1033,35 @@ def _split_adjusted(symbol: str, series: list) -> list:
         return series
 
 
-def split_adjustment(symbol: str, series: list):
+def _split_adjusted_as(symbol: str, series: list, field: str) -> list:
+    """`_split_adjusted` for a daily series read on a field OTHER than the
+    declared one (`get_daily`'s `foreign` path). CL-1114 (L1): keyed on the
+    field actually read, so a non-US equity's `close` series gets a split
+    reading instead of the "adjusted by definition" pass-through. Never
+    raises, as `_split_adjusted`."""
+    try:
+        a = split_adjustment(symbol, series, field=field)
+        return a.series if a is not None else series
+    except Exception:                                  # noqa: BLE001
+        return series
+
+
+def split_adjustment(symbol: str, series: list, field=None):
     """The ONE decision `_split_adjusted` applies, with its per-record
-    readings — or None where nothing is consulted (not an equity; a `.US`
-    daily series; no record file). `tools/data_acts.py` reports through this
-    same function, so the report is what the read does. May raise; the read
-    path catches."""
+    readings — or None where nothing is consulted (not an equity; a daily
+    series read on the adjusted close; no record file). `tools/data_acts.py`
+    reports through this same function, so the report is what the read does.
+    May raise; the read path catches.
+
+    `field` is the daily field the series was ACTUALLY read on (None: the
+    declared `default_field`). CL-1114 (L1): the guard below keyed on the
+    default alone, so a non-US daily series read on `close` (`get_daily`'s
+    `foreign` path) was served raw with no split reading at all."""
     from adaptive_apex.data_vendors import split_records as _sr
     if not _sr.applies_to(symbol):
         return None
     if (series and len(str(series[0][0])) <= 10
-            and default_field(symbol) == "adjusted_close"):
+            and (field or default_field(symbol)) == "adjusted_close"):
         # A daily series read on the vendor's ADJUSTED close is adjusted
         # by definition: a record applied to it can only write a false
         # jump (planted, seed 739539). Never touched.
@@ -1187,7 +1205,7 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     if foreign:
         # F14 / CL-1290: another series than the file declares: served to
         # its caller, never published over the declared file.
-        return _split_adjusted(symbol, series)
+        return _split_adjusted_as(symbol, series, field)
     sidecar = {
         "symbol": symbol, "vendor": "EODHD", "field": field,
         "interval": "1d",

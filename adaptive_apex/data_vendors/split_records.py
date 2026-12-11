@@ -179,6 +179,12 @@ def adjusted_daily_witness(symbol: str, series: list) -> Optional[dict]:
     p = md.CACHE / f"{safe}_daily.csv"
     if not p.exists():
         return None
+    # CL-1114 (L2): the file must BE the adjusted close. A daily file holding
+    # `close` (HSBA.LSE, ISDE.LSE, SGLN.LSE on 2026-12-11, each with an
+    # intraday series) read as the witness would call a raw intraday split
+    # ALREADY_ADJUSTED. An absent or unreadable sidecar reads as before.
+    if md._field_changed(p, "adjusted_close"):
+        return None
     return md._read_cached(p, lambda rows: {
         r["date"][:10]: float(r["value"]) for r in rows if r.get("value")})
 
