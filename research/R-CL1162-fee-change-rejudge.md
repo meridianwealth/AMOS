@@ -6,6 +6,8 @@ made the fee-change watcher's verdict the engine's own. This note is about who C
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -124,3 +126,35 @@ the cost change, which these stores support today, or (O2b) reprices through a p
 strategy's own measurement record (`data/backtests/<strategy>/post_test.jsonl`, last row, per CLAUDE.md's index).
 Step 2 checks whether that record carries a gross edge and a cost basis for these eleven strategies. The split
 between O2a and O2b is the main question step 3 has to answer.
+
+## 2. Step 2 — the sources at each break, graded, and the stores re-read
+
+The sources were fetched by a research leg on 2026-12-11. No PDF rendered, so every source was read at abstract level
+except S2 (the paper's text as HTML). The quotes were copied from the fetched pages; the one secondary reading is
+marked.
+
+| Grade | # | Source | Read | Grade detail | Quote (verbatim) | Bears on |
+|---|---|---|---|---|---|---|
+| A | S1 | Mokhov, Mitchell, Peyton Jones, "Build systems à la carte: Theory and practice", J. Functional Programming 30, e11 (2020) (https://www.cambridge.org/core/journals/journal-of-functional-programming/article/build-systems-a-la-carte-theory-and-practice/097CE52C750E69BD16B78C318754C7A4) | abstract; minimality definition from a secondary page, unverified | A (peer-reviewed; replication not established) | *"we offer a systematic, and executable, framework for developing and comparing build systems"* | For recomputing exactly the dependents of a changed input, in a DETERMINISTIC setting (O3's shape) |
+| A | S3 | Novy-Marx & Velikov, "A Taxonomy of Anomalies and Their Trading Costs", RFS 29(1):104-147 (2016) (https://ideas.repec.org/a/oup/rfinst/v29y2016i1p104-147..html) | abstract | A | *"Transaction costs always reduce strategy profitability, increasing data-snooping concerns."* | Both ways: a cost change can flip a verdict (so a stale verdict matters), and cost-sensitive re-evaluation feeds data snooping |
+| A | S4 | Harvey, Liu & Zhu, "... and the Cross-Section of Expected Returns", RFS 29(1):5-68 (2016) (https://ideas.repec.org/a/oup/rfinst/v29y2016i1p5-68..html) | abstract | A | *"Given this extensive data mining, it does not make sense to use the usual criteria for establishing significance."* | The other way: an automatic re-judgement is another test and raises the bar (against O3) |
+| A | S5 | Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting", J. Computational Finance 20(4) (2017) (https://ideas.repec.org/a/rsk/journ0/2471206.html) | abstract | A (one author then a practitioner) | *"Standard statistical techniques designed to prevent regression overfitting, such as hold-out, tend to be unreliable and inaccurate in the context of investment backtests."* | The other way: re-selecting on the same history is the overfitting it measures (against O3) |
+| C | S2 | Missier, Cala & Wijaya, "The data, they are a-changin'", arXiv 1604.06412 (2016) (https://ar5iv.arxiv.org/html/1604.06412) | text (HTML) | C (preprint) | *"We note that changes in the content of the external resources may invalidate some, but not all, of the results"* | The middle path: provenance names WHICH results a change invalidates; a separate decision chooses which to redo |
+
+**Read across the breaks.** S1 is the case for O3, but for deterministic builds, where a re-run is free of
+statistical cost. S4 and S5 say a re-run of a strategy judgement is NOT free: it is another trial on the same window,
+which is what CL-802's relook already prices as one counted look. S3 says the stale verdict matters, because cost
+moves viability. S2 (C, so shape only, never decisive) names the split this note reaches: first identify which
+results a change touched, then decide separately which to redo. **No source compares flag-and-report with automatic
+re-run for strategy verdicts** (the leg searched and found none); that comparison rests on our own measurement.
+
+### 2.1 The stores, re-read for O2b (2026-12-11, live tree, read-only)
+
+- The eight admitted strategies in 1.3 have no `data/backtests/<id>/` folder. None of `data/tester/t1_state.jsonl`,
+  `t0_frozen.jsonl` or `telemetry.jsonl` carries a gross edge or a cost basis for S-BG-7669 (only
+  `dials_vs_f28.cost = "paper charge inside the declared interim by construction"`). **O2b (reprice from a stored
+  gross edge) has nothing to read.** Repricing would mean re-running the strategy, which is O3.
+- `adaptive_apex/testing/cost_dial.py` (the T2 dial, RULED addendum 291): *"The dial is the schedule as of the CYCLE
+  DAY, known by that day"*. So every NEW paper or live decision already prices at the schedule in force. The gap is
+  narrower than the row's words: nothing says that an admitted strategy's standing verdict, judged before the change,
+  rests on a figure since superseded.
