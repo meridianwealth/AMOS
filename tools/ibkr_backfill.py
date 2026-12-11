@@ -8,7 +8,12 @@ Dry run by default; `--write` APPENDS (held fills, then one backfill row).
 
 THE STATEMENT. A Flex ACTIVITY query in IBKR's Client Portal (Performance &
 Reports > Flex Queries) with the Trades section at the Executions level, and
-the period set to cover the hole (up to 365 days). `import` reads one saved
+the period set to cover the hole (up to 365 days). The Trades section must
+carry **Proceeds** and **Net Cash** (F79 / CL-1434): a Flex row states the
+unit of its price (pence or pounds on an LSE line) only through them
+(`fill_backfill.flex_price_unit`, CL-1350), and a fill held without a unit is
+refused by the venue book. Both `import` and `fetch` say, before anything is
+written, how many executions state no unit. `import` reads one saved
 as XML; `fetch` asks the Flex Web Service for it with the token and query id
 read from the `.env` (`IBKR_FLEX_TOKEN`, `IBKR_FLEX_QUERY_ID`), never from the
 command line, so the token never reaches a shell history or a log. Neither
@@ -63,6 +68,21 @@ def open_holes(runs_path, held_path, *, as_of: str) -> list:
     return [h for h in cov.holes if h[1][:10] >= grant], grant
 
 
+def unitless_line(read) -> str:
+    """The line `import` and `fetch` print about price units (F79 / CL-1434):
+    how many of the statement's executions state no unit, and why that
+    matters, or that every one states it. Printed in the dry run too, so an
+    operator learns it before --write, not from the book's refusal after."""
+    bad = [f.fill_id for f in read.fills if f.price_units_per_money_unit is None]
+    if not bad:
+        return f"PRICE UNIT: stated by all {len(read.fills)} execution(s)"
+    return (f"PRICE UNIT NOT STATED by {len(bad)} of {len(read.fills)} execution(s) "
+            f"({', '.join(bad[:5])}{', ...' if len(bad) > 5 else ''}): their proceeds and "
+            "netCash are absent or do not reconcile, so the venue book will refuse them; "
+            "add Proceeds and Net Cash to the Flex query's Trades section "
+            "(fill_backfill.flex_price_unit, F79 / CL-1350)")
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
@@ -113,6 +133,7 @@ def main(argv=None) -> int:
     print(f"STATEMENT {read.statement_from}..{read.statement_to} covers "
           f"{read.window_from} -> {read.window_to}; {len(read.fills)} execution(s); "
           f"sha256 {read.sha256[:12]}")
+    print(unitless_line(read))
     print("LEFT OPEN after it: " + ("none" if not left else
           "; ".join(f"{h[0]} -> {h[1]}" for h in left)))
     if not a.write:

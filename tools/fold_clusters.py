@@ -1171,7 +1171,7 @@ CLUSTERS = (
     Cluster(
         key="F79-VENUE-FILL-FIELDS",
         mechanism="a live venue adapter returns a fill without a field the forward stage's realised-cost reading needs, so that venue's fills are counted and never costed (IBKR: the commission)",
-        rows=("277", "278", "713", "1145", "1350", "1351"),
+        rows=("277", "278", "713", "1145", "1350", "1351", "1434"),
         founded_on=("277",),
         files=("adaptive_apex/execution/live_ibkr_adapter.py",),
         tier=3,

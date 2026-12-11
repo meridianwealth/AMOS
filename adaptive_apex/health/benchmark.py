@@ -3874,6 +3874,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a table-to-instrument join cut to a base pairs two listings of one name
     # across exchanges
     "CL-1432": "K05",
+    # ibkr_backfill never says a statement's fills will carry no price unit
+    # (F79 leftover)
+    "CL-1434": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
