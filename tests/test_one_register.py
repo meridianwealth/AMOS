@@ -3051,6 +3051,16 @@ FOLDED_CL_IDS = frozenset({
     "1394",  # FOLDED_DONE - batch_close.py sets utf8 stdio first (F08, 457d5f6f, addendum 1685)
     "1161",  # FOLDED_DONE - the fee-change watcher reads the engine's own verdict on each date (F74, 93607baf, addendum 1690)
     "1136",  # FOLDED_DONE - gate scenario E1-3 passes again, its cause CL-1161 fixed (F74, 93607baf, addendum 1690)
+    "1229",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1230",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1231",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1278",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1282",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1283",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1291",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1292",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1357",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1376",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

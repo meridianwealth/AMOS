@@ -3524,6 +3524,19 @@ CL_DISPOSITION: dict = {
     # gate; gate scenario E1-3 passes again with its negative control restored. Build 93607baf
     "1161": FOLDED_DONE,
     "1136": FOLDED_DONE,
+    # F286 / CL-1229..1376 (session A7, 2026-12-11, ledger addendum 1694; vault 7e95d3b5): ten gates that admitted
+    # NaN or inf (economics, data integrity, sizing, the T2 live gate, both pearsons, the order boundary) refuse a
+    # non-finite input by name. Build 5fa948af
+    "1229": FOLDED_DONE,
+    "1230": FOLDED_DONE,
+    "1231": FOLDED_DONE,
+    "1278": FOLDED_DONE,
+    "1282": FOLDED_DONE,
+    "1283": FOLDED_DONE,
+    "1291": FOLDED_DONE,
+    "1292": FOLDED_DONE,
+    "1357": FOLDED_DONE,
+    "1376": FOLDED_DONE,
 }
 
 
