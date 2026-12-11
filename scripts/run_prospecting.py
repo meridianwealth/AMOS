@@ -505,6 +505,25 @@ def main() -> int:
         record_cycle("fabric.loop", on, FABRIC_READS, FABRIC_WRITES)
     except Exception:
         pass
+    # F325 / CL-1405 (R-CL1405-1, RULED yes, ledger addendum 1701): every
+    # PASS past its window is re-screened now, on this tick's gate and
+    # shelf, whether or not the snapshot still carries the instrument;
+    # touch alone re-screens only snapshot nodes. BEFORE buckets.save, so
+    # the bridge below reads the re-screened verdicts from disk. A sweep
+    # failure is PRINTED and the tick's other verdicts still save: the
+    # bridge refuses a lapsed PASS on its own (R4), so a failed sweep
+    # leaves the lapsed rows out of creation, never in it.
+    from adaptive_apex.prospecting.screening_gate import sweep_lapsed
+    try:
+        _swept = sweep_lapsed(gate, on, snapshot_dir=OUT, hand=_hand)
+        if _swept:
+            print(f"lapsed approvals re-screened (CL-1405): {len(_swept)}: "
+                  + ", ".join(_swept[:12])
+                  + (" ..." if len(_swept) > 12 else ""))
+    except Exception as exc:
+        print(f"lapsed-approval sweep FAILED (CL-1405; the bridge still "
+              f"refuses every lapsed PASS): {type(exc).__name__}: "
+              f"{str(exc)[:160]}")
     buckets.save(buckets_path)
 
     # The fabric's learning edges (item 14 S2, 2026-09-18). Three acts,

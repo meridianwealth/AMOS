@@ -345,6 +345,94 @@ def rebase_misattributed(buckets: ScreeningBuckets, screener: Screener, *,
     return sorted(set(moved))
 
 
+def lapsed_approvals(buckets: ScreeningBuckets, on: str) -> list:
+    """F325 / CL-1405, refinement R1: the APPROVED verdicts whose window
+    closed before `on` (the window's end is inclusive). A pending row is
+    never listed, so a lapsed PASS that re-screens to pending with no
+    window is swept once, not on every tick after."""
+    return [v for v in buckets.all_verdicts()
+            if v.bucket == APPROVED and v.valid_until is not None
+            and v.valid_until < on]
+
+
+def _snapshot_nodes(path) -> list:
+    """The nodes of ONE dated universe snapshot: a whole JSON document the
+    fabric writes whole (`departures.write_snapshot`), not a line of a row
+    store, so `store_read_census`'s per-line rule does not apply. An
+    unreadable or malformed snapshot yields no nodes (the next older one
+    decides, else venue and spelling)."""
+    try:
+        nodes = json.loads(Path(path).read_text(encoding="utf-8"))["nodes"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    return nodes if isinstance(nodes, list) else []
+
+
+def lapsed_asset_class(instruments, *, snapshot_dir, hand: Mapping) -> dict:
+    """F325 / CL-1405, refinement R2: the asset class `route` needs for an
+    instrument the tick's snapshot may not carry. The newest dated universe
+    snapshot (`universe_u-<date>.json` under `snapshot_dir`) that names it
+    decides; where none does, venue and spelling do, on the gate's own
+    screener keys: kraken is crypto, `*.FOREX` is forex, a hand-file
+    commodity is commodity, anything else equity. No new classifier.
+    `instruments` is (instrument, venue) pairs; an unreadable snapshot is
+    skipped, and the files are read newest first only until all are found."""
+    wanted = {i: venue for i, venue in instruments}
+    out: dict = {}
+    root = Path(snapshot_dir)
+    files = sorted(root.glob("universe_u-*.json"), reverse=True) \
+        if root.is_dir() else []
+    for p in files:
+        if len(out) == len(wanted):
+            break
+        for n in _snapshot_nodes(p):
+            i = n.get("instrument") if isinstance(n, dict) else None
+            if i in wanted and i not in out and n.get("asset_class"):
+                out[i] = str(n["asset_class"])
+    commodities = {str(s.get("symbol")) for s in (hand.get("commodities") or [])
+                   if isinstance(s, dict)}
+    for i, venue in wanted.items():
+        if i in out:
+            continue
+        if venue == "kraken":
+            out[i] = "crypto"
+        elif i.endswith(".FOREX"):
+            out[i] = "forex"
+        elif i in commodities:
+            out[i] = "commodity"
+        else:
+            out[i] = "equity"
+    return out
+
+
+def sweep_lapsed(gate: "ScreenOnTouchGate", on: str, *, snapshot_dir,
+                 hand: Mapping) -> list:
+    """F325 / CL-1405 (R-CL1405-1, RULED yes by Hussain, ledger addendum
+    1701): every Sharia PASS past its window is re-screened at the first
+    fabric tick after it, whether or not the fabric still watches the
+    instrument (refinements R1-R3 of research/R-CL1405-lapsed-approvals.md,
+    reproduced from its gate scripts/mc_cl1405_lapsed_approvals.py).
+
+    Without this, step 2 of the lookup order re-screens a lapsed PASS only
+    when something ROUTES it, and only snapshot nodes are routed: an
+    approval whose instrument left, or never entered, the snapshot kept its
+    PASS forever (74 FOREX mirror spellings on 2026-12-11), so the quarterly
+    re-screen (Q16) never ran on it. R3: one shelf, one gate. Each lapsed
+    verdict goes through the tick's own `gate.route` on the same buckets,
+    so the caller saves the buckets once and the bridge reads the result.
+    A re-screen that still finds a PASS note re-approves with the tick's
+    window; one that finds none lands where the screener puts it (pending,
+    fail-closed). Returns the instruments re-screened, sorted."""
+    lap = lapsed_approvals(gate.buckets, on)
+    if not lap:
+        return []
+    cls = lapsed_asset_class([(v.instrument, v.venue) for v in lap],
+                             snapshot_dir=snapshot_dir, hand=hand)
+    for v in lap:
+        gate.route(v.instrument, v.venue, cls[v.instrument], on)
+    return sorted(v.instrument for v in lap)
+
+
 def discovered_aware(base: Screener, notes: Mapping[str, str],
                      pass_valid_until: str) -> Screener:
     """Wrap a class screener so catalogue-DISCOVERED entries (addendum

@@ -31,6 +31,9 @@ What the mechanism does that the triggering check did not require
 approved bucket vanishes from the synced file on the next tick, so a
 revoked screening verdict withdraws the hunt cell without an operator
 edit (the hand file, being ruled, still needs its own governance act).
+And (F325 / CL-1405, R-CL1405-1, addendum 1701) a LAPSED one does too:
+an approval past its `valid_until` is not copied once the tick's date is
+given, so it stops being a hunt cell and stops reading PASS at testing.
 """
 
 from __future__ import annotations
@@ -42,14 +45,34 @@ from typing import Dict, List, Optional, Tuple
 SYNCED_BASENAME = "instrument_universe_synced.yaml"
 
 
-def build_synced_universe(buckets_path: str) -> Dict[str, List[dict]]:
-    """Pure derivation: screening register in, class->entries out."""
+def lapsed_on(verdict: dict, on: Optional[str]) -> bool:
+    """F325 / CL-1405 (R-CL1405-1, addendum 1701): an approval whose window
+    closed before `on` answers for nothing (`ScreenVerdict.valid_until` is
+    the last date, INCLUSIVE, the verdict answers for). No date, or no
+    window on the row, is not called lapsed."""
+    until = verdict.get("valid_until")
+    return bool(on and until and verdict.get("bucket") == "approved"
+                and str(until) < on)
+
+
+def build_synced_universe(buckets_path: str, *,
+                          on: Optional[str] = None) -> Dict[str, List[dict]]:
+    """Pure derivation: screening register in, class->entries out.
+
+    With `on` (the tick's date), an approval past its window is NOT copied
+    (F325 / CL-1405, refinement R4): the fabric tick re-screens it first
+    (`screening_gate.sweep_lapsed`), and this refusal holds the line when
+    that did not run (a crashed tick, a hand-run sync). A lapsed PASS then
+    never reaches the synced file, so the testing gate finds no universe
+    row and reads NO_RECORD, held until screened (addendum 665)."""
     with open(buckets_path, encoding="utf-8") as fh:
         buckets = json.load(fh)
     out: Dict[str, List[dict]] = {"crypto": [], "research_only": [],
                                   "equities_singles": []}
     for v in sorted(buckets.get("verdicts", []),
                     key=lambda v: v.get("instrument", "")):
+        if lapsed_on(v, on):
+            continue
         inst = v.get("instrument", "")
         bucket = v.get("bucket")
         basis = str(v.get("basis", ""))
@@ -127,7 +150,7 @@ def merge_universes(hand: Dict[str, List[dict]],
 
 def sync_and_report(buckets_path: str, synced_path: str, *, on: str,
                     ) -> Tuple[bool, Dict[str, int]]:
-    universe = build_synced_universe(buckets_path)
+    universe = build_synced_universe(buckets_path, on=on)
     changed = write_synced(universe, synced_path, on=on)
     return changed, {k: len(v) for k, v in universe.items()}
 

@@ -1,0 +1,6 @@
+spec lapsed 74 swept 74 synced 1164 testing PASS after 0
+built lapsed 74 swept 74 synced 1164 testing PASS after 0
+swept identical: True
+bucket bytes identical: True
+synced identical: True
+C7 built: lapsed in synced without sweep: 0

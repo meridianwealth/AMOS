@@ -354,3 +354,46 @@ as AUDEUR for EURAUD) to `pending_screen` and takes them out of creation. Their 
 and stay PASS. Basis: sections 1.0, 2.3, 3.2 and 5 of this note.
 
 RULINGS: R-CL1405-1 open, for Hussain. No self-resolved provisional (a Sharia row).
+
+## 6. Build, after R-CL1405-1 was RULED (yes, ledger addendum 1701)
+
+Session A5, worktree wt-A5, 2026-12-11, claimed at 976394e1 (`creation_universe_sync.py`,
+`screening_gate.py`, `scripts/run_prospecting.py`). Built exactly as the gate d5675efb specifies.
+
+- **R1-R3**, `adaptive_apex/prospecting/screening_gate.py`: `lapsed_approvals` (approved, window
+  closed before `on`, the end inclusive), `lapsed_asset_class` (newest `universe_u-*.json` naming the
+  instrument, read newest first and only until every lapsed instrument is found; else kraken crypto,
+  `*.FOREX` forex, hand-file commodity, else equity) and `sweep_lapsed` (each lapsed verdict through
+  the tick's own `gate.route`, on the same shelf).
+- **Wiring**, `scripts/run_prospecting.py`: `sweep_lapsed(gate, on, snapshot_dir=OUT, hand=_hand)`
+  after the pre-screener and before `buckets.save`, so the bridge reads the re-screened verdicts from
+  disk. A sweep failure is printed and the tick's other verdicts still save, because R4 keeps every
+  lapsed PASS out on its own.
+- **R4**, `adaptive_apex/prospecting/creation_universe_sync.py`: `build_synced_universe(path, on=...)`
+  skips an approval past its window (`lapsed_on`); `sync_and_report` passes the tick's `on`. Without a
+  date the bridge is unchanged (it cannot know a window closed), and a row with no window is not
+  called lapsed.
+
+**What it does that the check does not require (R3).** It re-screens the lapsed rows on the record
+rather than hiding them (C2's bucket truth, Q16's re-check), it acts on any instrument class and venue
+rather than the 74 FOREX mirrors, and the bridge's refusal holds even on a tick where the sweep failed
+or a sync was run by hand.
+
+**The build reproduces the gate.** `research/R-CL1405-build-reproduces-gate.out.txt` runs the gate's
+own harness on fresh copies of the live stores twice, once with the gate's candidate functions and
+once with the built ones: lapsed 74, swept 74, synced 1,164, testing PASS after 0 in both; swept
+lists identical, the saved `screen_buckets.json` BYTE-identical, the synced symbol sets identical; the
+built bridge alone (C7) leaves 0 lapsed approvals in the synced file.
+
+**Simulation leg (planted run):** tests/test_cl1405_lapsed_approvals.py — no figure, threshold or
+policy number moves (the window is the tick's own quarter end, unchanged), so the simulation is the
+planted run plus the gate d5675efb. On HEAD 976394e1 the plant
+`test_plant_lapsed_pass_never_reaches_synced_file_or_reads_pass` FAILED at *"assert 'AUDEUR.FOREX' not
+in {'AUDEUR.FOREX', 'EURAUD.FOREX'}"* and its twin
+`test_twin_in_window_and_boundary_pass_stay_synced_and_pass` passed (7 collected, 6 failed, 1 passed;
+the other four failed on the missing sweep). On the build: 7 collected, 7 passed.
+
+**Stated limits, carried from section 4.** A fabric that stalls across a window boundary leaves the
+testing gate's universe read undated (the bridge then holds the last synced file); the crypto and
+equity screeners on an out-of-snapshot lapse are not exercised on the real record (0 such verdicts
+today), and the crypto screener files a review request on a miss.
