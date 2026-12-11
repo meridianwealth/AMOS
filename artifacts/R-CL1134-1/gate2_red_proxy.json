@@ -1,0 +1,525 @@
+{
+ "bound_bp": 0.5,
+ "gate": "mc_r_cl1134_1b_maturation",
+ "mintrl_target_annual": 1.0,
+ "outcome": "RED-AS-EXPECTED",
+ "patches": 20,
+ "per_seed": [
+  {
+   "creation_redraws": 604,
+   "criteria": {
+    "a": false,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": false
+   },
+   "result": {
+    "mixed": {
+     "guard": {
+      "constructed": 709,
+      "plants": 24,
+      "refused_plant": 24
+     },
+     "multiplier_exactly_1_when_unmatured": true,
+     "n_truth": 1065,
+     "patches_routed": 158,
+     "rules": {
+      "O1": {
+       "y5": {
+        "bias_bp": 3.038,
+        "mean_bp": 3.384,
+        "n": 122
+       },
+       "y7": {
+        "bias_bp": 3.13,
+        "mean_bp": 3.476,
+        "n": 126
+       }
+      },
+      "O2": {
+       "y5": {
+        "bias_bp": 12.094,
+        "mean_bp": 12.44,
+        "n": 2
+       },
+       "y7": {
+        "bias_bp": 10.966,
+        "mean_bp": 11.312,
+        "n": 3
+       }
+      },
+      "O3": {
+       "y5": {
+        "bias_bp": -8.145,
+        "mean_bp": -7.799,
+        "n": 1250
+       },
+       "y7": {
+        "bias_bp": -7.656,
+        "mean_bp": -7.31,
+        "n": 1317
+       }
+      },
+      "O4": {
+       "y5": {
+        "bias_bp": 22.405,
+        "mean_bp": 22.751,
+        "n": 272
+       },
+       "y7": {
+        "bias_bp": 22.065,
+        "mean_bp": 22.411,
+        "n": 278
+       }
+      },
+      "O5": {
+       "y5": {
+        "bias_bp": -0.007,
+        "mean_bp": 0.339,
+        "n": 378
+       },
+       "y7": {
+        "bias_bp": 0.054,
+        "mean_bp": 0.399,
+        "n": 709
+       }
+      }
+     },
+     "spearman_mean": 0.13,
+     "truth_bp": 0.346,
+     "withheld_credits": 0
+    },
+    "zero": {
+     "guard": {
+      "constructed": 839,
+      "plants": 24,
+      "refused_plant": 24
+     },
+     "multiplier_exactly_1_when_unmatured": true,
+     "n_truth": 839,
+     "patches_routed": 159,
+     "rules": {
+      "O1": {
+       "y5": {
+        "bias_bp": 2.973,
+        "mean_bp": 2.828,
+        "n": 160
+       },
+       "y7": {
+        "bias_bp": 2.811,
+        "mean_bp": 2.666,
+        "n": 164
+       }
+      },
+      "O2": {
+       "y5": {
+        "bias_bp": 7.801,
+        "mean_bp": 7.656,
+        "n": 1
+       },
+       "y7": {
+        "bias_bp": 7.801,
+        "mean_bp": 7.656,
+        "n": 1
+       }
+      },
+      "O3": {
+       "y5": {
+        "bias_bp": -8.882,
+        "mean_bp": -9.026,
+        "n": 1179
+       },
+       "y7": {
+        "bias_bp": -8.375,
+        "mean_bp": -8.52,
+        "n": 1259
+       }
+      },
+      "O4": {
+       "y5": {
+        "bias_bp": 20.751,
+        "mean_bp": 20.606,
+        "n": 175
+       },
+       "y7": {
+        "bias_bp": 20.575,
+        "mean_bp": 20.43,
+        "n": 177
+       }
+      },
+      "O5": {
+       "y5": {
+        "bias_bp": 0.003,
+        "mean_bp": -0.141,
+        "n": 464
+       },
+       "y7": {
+        "bias_bp": 0.0,
+        "mean_bp": -0.145,
+        "n": 839
+       }
+      }
+     },
+     "spearman_mean": -0.138,
+     "truth_bp": -0.145,
+     "withheld_credits": 0
+    }
+   },
+   "seed": 1134
+  },
+  {
+   "creation_redraws": 614,
+   "criteria": {
+    "a": false,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": false
+   },
+   "result": {
+    "mixed": {
+     "guard": {
+      "constructed": 757,
+      "plants": 24,
+      "refused_plant": 24
+     },
+     "multiplier_exactly_1_when_unmatured": true,
+     "n_truth": 1125,
+     "patches_routed": 158,
+     "rules": {
+      "O1": {
+       "y5": {
+        "bias_bp": 2.412,
+        "mean_bp": 2.829,
+        "n": 108
+       },
+       "y7": {
+        "bias_bp": 2.251,
+        "mean_bp": 2.668,
+        "n": 113
+       }
+      },
+      "O2": {
+       "y5": {
+        "bias_bp": 13.643,
+        "mean_bp": 14.06,
+        "n": 2
+       },
+       "y7": {
+        "bias_bp": 12.696,
+        "mean_bp": 13.114,
+        "n": 5
+       }
+      },
+      "O3": {
+       "y5": {
+        "bias_bp": -8.085,
+        "mean_bp": -7.667,
+        "n": 1310
+       },
+       "y7": {
+        "bias_bp": -7.707,
+        "mean_bp": -7.289,
+        "n": 1369
+       }
+      },
+      "O4": {
+       "y5": {
+        "bias_bp": 21.671,
+        "mean_bp": 22.089,
+        "n": 278
+       },
+       "y7": {
+        "bias_bp": 21.409,
+        "mean_bp": 21.826,
+        "n": 283
+       }
+      },
+      "O5": {
+       "y5": {
+        "bias_bp": 0.05,
+        "mean_bp": 0.467,
+        "n": 408
+       },
+       "y7": {
+        "bias_bp": 0.04,
+        "mean_bp": 0.458,
+        "n": 757
+       }
+      }
+     },
+     "spearman_mean": 0.007,
+     "truth_bp": 0.417,
+     "withheld_credits": 0
+    },
+    "zero": {
+     "guard": {
+      "constructed": 886,
+      "plants": 24,
+      "refused_plant": 24
+     },
+     "multiplier_exactly_1_when_unmatured": true,
+     "n_truth": 886,
+     "patches_routed": 160,
+     "rules": {
+      "O1": {
+       "y5": {
+        "bias_bp": 2.474,
+        "mean_bp": 2.383,
+        "n": 155
+       },
+       "y7": {
+        "bias_bp": 2.389,
+        "mean_bp": 2.299,
+        "n": 161
+       }
+      },
+      "O2": {
+       "y5": {
+        "bias_bp": 3.821,
+        "mean_bp": 3.731,
+        "n": 2
+       },
+       "y7": {
+        "bias_bp": 5.312,
+        "mean_bp": 5.221,
+        "n": 3
+       }
+      },
+      "O3": {
+       "y5": {
+        "bias_bp": -8.445,
+        "mean_bp": -8.536,
+        "n": 1208
+       },
+       "y7": {
+        "bias_bp": -7.919,
+        "mean_bp": -8.01,
+        "n": 1299
+       }
+      },
+      "O4": {
+       "y5": {
+        "bias_bp": 22.112,
+        "mean_bp": 22.022,
+        "n": 175
+       },
+       "y7": {
+        "bias_bp": 21.729,
+        "mean_bp": 21.639,
+        "n": 180
+       }
+      },
+      "O5": {
+       "y5": {
+        "bias_bp": 0.0,
+        "mean_bp": -0.09,
+        "n": 455
+       },
+       "y7": {
+        "bias_bp": 0.0,
+        "mean_bp": -0.09,
+        "n": 886
+       }
+      }
+     },
+     "spearman_mean": -0.028,
+     "truth_bp": -0.09,
+     "withheld_credits": 0
+    }
+   },
+   "seed": 1401
+  },
+  {
+   "creation_redraws": 563,
+   "criteria": {
+    "a": false,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": false
+   },
+   "result": {
+    "mixed": {
+     "guard": {
+      "constructed": 701,
+      "plants": 24,
+      "refused_plant": 24
+     },
+     "multiplier_exactly_1_when_unmatured": true,
+     "n_truth": 1055,
+     "patches_routed": 160,
+     "rules": {
+      "O1": {
+       "y5": {
+        "bias_bp": 2.849,
+        "mean_bp": 3.239,
+        "n": 109
+       },
+       "y7": {
+        "bias_bp": 3.068,
+        "mean_bp": 3.458,
+        "n": 112
+       }
+      },
+      "O2": {
+       "y5": {
+        "bias_bp": 12.072,
+        "mean_bp": 12.462,
+        "n": 3
+       },
+       "y7": {
+        "bias_bp": 11.392,
+        "mean_bp": 11.782,
+        "n": 4
+       }
+      },
+      "O3": {
+       "y5": {
+        "bias_bp": -8.092,
+        "mean_bp": -7.702,
+        "n": 1246
+       },
+       "y7": {
+        "bias_bp": -7.772,
+        "mean_bp": -7.382,
+        "n": 1293
+       }
+      },
+      "O4": {
+       "y5": {
+        "bias_bp": 21.464,
+        "mean_bp": 21.853,
+        "n": 279
+       },
+       "y7": {
+        "bias_bp": 21.133,
+        "mean_bp": 21.523,
+        "n": 285
+       }
+      },
+      "O5": {
+       "y5": {
+        "bias_bp": 0.02,
+        "mean_bp": 0.41,
+        "n": 378
+       },
+       "y7": {
+        "bias_bp": 0.009,
+        "mean_bp": 0.399,
+        "n": 701
+       }
+      }
+     },
+     "spearman_mean": 0.048,
+     "truth_bp": 0.39,
+     "withheld_credits": 0
+    },
+    "zero": {
+     "guard": {
+      "constructed": 861,
+      "plants": 24,
+      "refused_plant": 24
+     },
+     "multiplier_exactly_1_when_unmatured": true,
+     "n_truth": 861,
+     "patches_routed": 159,
+     "rules": {
+      "O1": {
+       "y5": {
+        "bias_bp": 1.92,
+        "mean_bp": 1.797,
+        "n": 169
+       },
+       "y7": {
+        "bias_bp": 1.839,
+        "mean_bp": 1.715,
+        "n": 175
+       }
+      },
+      "O2": {
+       "y5": {
+        "bias_bp": null,
+        "mean_bp": null,
+        "n": 0
+       },
+       "y7": {
+        "bias_bp": null,
+        "mean_bp": null,
+        "n": 0
+       }
+      },
+      "O3": {
+       "y5": {
+        "bias_bp": -9.301,
+        "mean_bp": -9.424,
+        "n": 1166
+       },
+       "y7": {
+        "bias_bp": -8.621,
+        "mean_bp": -8.744,
+        "n": 1261
+       }
+      },
+      "O4": {
+       "y5": {
+        "bias_bp": 21.881,
+        "mean_bp": 21.758,
+        "n": 197
+       },
+       "y7": {
+        "bias_bp": 21.522,
+        "mean_bp": 21.399,
+        "n": 202
+       }
+      },
+      "O5": {
+       "y5": {
+        "bias_bp": -0.054,
+        "mean_bp": -0.178,
+        "n": 439
+       },
+       "y7": {
+        "bias_bp": 0.0,
+        "mean_bp": -0.123,
+        "n": 861
+       }
+      }
+     },
+     "spearman_mean": 0.16,
+     "truth_bp": -0.123,
+     "withheld_credits": 0
+    }
+   },
+   "seed": 20261211
+  }
+ ],
+ "preregistration": [
+  "7440e7f4",
+  "54613e71"
+ ],
+ "r24": {
+  "green": [
+   "healthy (O5 + F1 + Rd3, R-CL1134-1): criteria (a)-(e) hold for every seed"
+  ],
+  "red": [
+   "--plant-proxy: O1 (63 periods AND 30 fills, legs stubbed) as the shipped rule; (b) must fail"
+  ],
+  "same_path": "drawdown_limit.calculate, holdout_discipline.mintrl_at_target, return_router.MaturedOutcome / ReturnRouter",
+  "seeds": {
+   "fixed": [
+    1134,
+    1401
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "seeds": [
+  1134,
+  1401,
+  20261211
+ ],
+ "shipped": "O1",
+ "worlds_per_seed": 8
+}

@@ -394,3 +394,59 @@ path and every other draw are unchanged.
 **Gate 2:** `scripts/mc_r_cl1134_1b_maturation.py`, committed ALONE after this section. It is gate 1's
 text with the redraw and its count, and it cites this pre-registration. Seeds and criteria (a)-(e) are
 unchanged, and so is the RED: section 4 stands as written. Gate 1 is not run again.
+
+## 5. Step 4 results — gate 2 of record and the RED run (session A13, 2026-12-11)
+
+These results are read against pre-registration 7440e7f4 (section 4) and pre-registration 2 54613e71
+(section 4.1). The gate is `scripts/mc_r_cl1134_1b_maturation.py` (2982049a), with seeds 1134, 1401 and
+20261211.
+
+Records:
+- `artifacts/R-CL1134-1/gate2_healthy.json`: outcome FAIL, on (e) only.
+- `artifacts/R-CL1134-1/gate2_red_proxy.json`: RED-AS-EXPECTED.
+
+Creation redraws per seed: 604, 614 and 563 (section 4.1's correction, counted).
+
+| seed | world | truth bp/day | O5 bias y5 / y7 | O1 y7 | O3 y7 | O4 y7 | O2 matured | Spearman (e) |
+|---|---|---|---|---|---|---|---|---|
+| 1134 | mixed | +0.346 | -0.007 / +0.054 | +3.13 | -7.66 | +22.07 | 3 | 0.161 |
+| 1134 | zero | -0.145 | +0.003 / 0.000 | +2.81 | -8.38 | +20.58 | 1 | -0.019 |
+| 1401 | mixed | +0.417 | +0.050 / +0.040 | +2.25 | -7.71 | +21.41 | 5 | 0.206 |
+| 1401 | zero | -0.090 | 0.000 / 0.000 | +2.39 | -7.92 | +21.73 | 3 | -0.043 |
+| 20261211 | mixed | +0.390 | +0.020 / +0.009 | +3.07 | -7.77 | +21.13 | 4 | 0.143 |
+| 20261211 | zero | -0.123 | -0.054 / 0.000 | +1.84 | -8.62 | +21.52 | 0 | 0.086 |
+
+Criteria:
+- **(a) PASS, every seed.** In the zero-edge world O5 is within 0.054 bp/day of the truth.
+- **(b) PASS, every seed.** In the mixed world O5 is within 0.054 bp/day of the truth.
+- **(c) PASS, every seed.** O1 (+1.8..+3.1), O3 (-7.7..-8.6) and O4 (+20.6..+22.1) each breach 0.5 bp/day.
+  O2 matures 0 to 5 strategies per seed: under the stop-out almost nothing survives to its window.
+- **(d) PASS, every seed.** 0 credits from a withheld-leg strategy. 24 of 24 planted outcomes per world
+  set were refused by the shipped `MaturedOutcome` guard. 158 to 160 patches were routed through the
+  shipped `ReturnRouter`.
+- **(e) FAIL, every seed.** The multiplier is exactly 1.0 wherever nothing matured. But the mixed world's
+  mean Spearman with q is 0.161, 0.206 and 0.143, all below 0.3. The zero world reads -0.04..+0.09.
+- **RED.** With O1 as the shipped rule, (a) and (b) fail on all three seeds.
+
+**Disposition, by the rule fixed in section 4.**
+- **Maturation (CL-1134, CL-1401): ADOPT O5 with F1.** It is unbiased in both worlds on every seed, the
+  proxy is caught, and the Q13 guard is real.
+- **Reader (CL-1137): DROPPED to Rd1.** Section 4: "(e) fails: the reader carries no information about
+  patch quality at Stage-1-plus horizons, and it is dropped to Rd1 with the reason recorded." The finding,
+  under R3 ("where a build does not move the verdict, that is the finding"): a Beta-shrunk sign over the
+  roughly four matured outcomes a patch accrues in seven years carries a weak signal (0.14-0.21). That
+  falls below the bar, and the gap is larger than a reader. A credit needs either more outcomes per patch
+  or a magnitude, and a magnitude is Rd2's conversion weight: a new number that is not engineering's to
+  set. **CL-1137 stays OPEN**, and this section is its evidence. Nothing is built for it in this cluster.
+
+**Agreement:**
+- The three legs AGREE on maturation:
+  - the code's own guard (`MaturedOutcome`) already encodes the design's max(...);
+  - the record (Q13) rules it;
+  - the research (S1, S2) and our simulation agree that only a window fixed before the outcome credits
+    without bias.
+- They DISAGREE on time. S3 and S8 say a two-to-three-year window learns a stale edge, and the ruled
+  rule and S2 say to wait. That cost is recorded, not resolved: it is the rule's, and the rule is
+  Hussain's.
+- On the reader, the simulation disagrees with the design's expectation that matured credits steer
+  attention: at the outcome counts a patch can accrue, they barely do.
