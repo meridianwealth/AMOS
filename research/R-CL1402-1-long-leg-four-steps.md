@@ -2,7 +2,9 @@
 
 Session A8, worktree wt-A8, 2026-12-11. Dispatched from batch B-2026-12-11b (Hussain, "yes"); confirmed by amos-assistant the same day. The exact-zero rule is RULED (contract Q10 -> C-O8); every new number below is PROVISIONAL R-CL1402-1 with its break test.
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ *(struck 2026-12-11: step 4 run, section 9)*
+
+**Simulation leg:** scripts/mc_cl1402_long_leg.py
 
 ## Route (R4, in order; the claim with its FILE and QUOTE)
 
@@ -160,3 +162,48 @@ Gate `scripts/mc_cl1402_long_leg.py`, records `artifacts/mc_cl1402_long_leg_r2_s
 Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on both seeds and both plants fail as stated.
 
 Deciding inputs: I1b, I2, I3, I4
+
+## 9. Step 4 — results, against the amended pre-registration f2f025bf (and ec9a6adc), gate 4866f0b0 (2026-12-11)
+
+Records: `artifacts/mc_cl1402_long_leg_r2_seed1402.json`, `artifacts/mc_cl1402_long_leg_r2_seed20261211.json`. **GREEN on both seeds.**
+
+| arm (patch worlds) | I1b short-only credit (<= 0.05) | I2 (<= 0.10) | I3 (>= 0.5) | I1 reported |
+|---|---|---|---|---|
+| P pooled (shipped) | 0.0246 / 0.0112 pass | 0.0728 / 0.0649 pass | 0.944 / 0.960 pass | 0.75 / 0.80 |
+| C carried 1.0 (plant) | FAIL as planted | | | |
+| B unconditional mean (plant) | | | FAIL as planted | |
+
+I4 holds against the shipped `long_leg.patch_long_leg` (three-screen probe) and `leg_share`. The plant B on patch worlds is fed `(on + off)/2` for the mean (the patch worlds keep no per-bar weights); it fails I3 as planted either way.
+
+### Scenarios the research covered, checked against the gate
+
+- short-leg-only effects (Stambaugh-Yu-Yuan): short-only worlds, I1b. Covered.
+- long-leg-dominated effects (Blitz et al., the other way): long-only worlds, I2. Covered.
+- mixed, about half long (Israel-Moskowitz on momentum): mixed worlds with long fraction U(0.15, 0.85). Covered.
+- benchmark dependence (Blitz Table A2): arm B against arm P. Covered; B's degeneracy is the finding.
+- a timing return's static-drift piece (MOP Eq. 7): NOT separately simulated — credited to the long leg by design (section 2.1); declared.
+
+### Own store after the build (derived from data, live `kc4_pool.jsonl`, instrument as patch)
+
+907 instruments with a present screen; the pooled fold gives 1 exactly-zero, 729 partial, 177 full, 0 unmeasured, mean 0.80 (the per-screen mean, before pooling and the `off >= 0` fix, read 883 full: the I4 defect, in the store).
+
+**Agreement:** the store (0.5% short-only screens, mean share 0.85), the gate (P credits short-only patches 1-2.5%) and the contract (exact zero) agree that the carried 1.0 over-credits and that a measured zero must score zero; they DISAGREE at the noise floor — the contract's exact zero is met only where the pooled long leg is <= 0, and the gate shows no estimator meets it on a long leg within noise of zero (I1 0.75 / 0.80). That disagreement is disclosed with PROVISIONAL R-CL1402-1, not resolved here.
+
+## 10. Step 4a — pre-registration, round 3 (2026-12-11; committed ALONE, before the gate is changed)
+
+**Why a third round.** `tools/ask_readiness.py` read this note NOT READY on my own process, and each finding is correct: steps 1-3 landed in the SAME commit as the first pre-registration ec9a6adc (O1, O4); the gate's commit 027a4469 also carried the module and the round-1 records (G1); no record carries an o4e feasibility block (F2). Rounds 1 and 2 stand on the record as run; this round is the one the recommendation rests on, with steps 1-3 (sections 1-3, 5-7) landed before it at f2f025bf.
+
+Criteria restated VERBATIM from section 8 (f2f025bf), nothing moved: gate `scripts/mc_cl1402_long_leg.py`; patch worlds of k in {3, 5, 10} screens sharing one planted leg, 300 per seed; arm P pooled; **I1** reported, not deciding; **I1b** mean share credited to short-only worlds <= 0.05; **I2** <= 0.10; **I3** >= 0.5; **I4** identity against the shipped `leg_share` and `patch_long_leg`. Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on every seed and both plants fail as stated.
+
+Seeds: 1402 and 20261211 (as before) and **1402003** (fresh, never run). Records `artifacts/mc_cl1402_long_leg_r3_seed<seed>.json`, each carrying a top-level `feasibility` block from `prereg_feasibility.require_inputs`, read from the design before any world is drawn: I1b = 100 short-only patch worlds, I2 = 200 mixed and long-only patch worlds, I3 = 300 patch worlds, I4 = 6 identity probes (five `leg_share`, one `patch_long_leg`); minimum 30 worlds for I1b/I2/I3 (chosen a priori: the smallest count at which a mean absolute error of 0.10 is read to about +-0.03 at share variance <= 0.1) and 6 for I4 (every probe must run).
+
+Deciding inputs: I1b, I2, I3, I4
+
+### 10.1 Section 2's source rows, in the checker's form (grade first; same sources, same reading)
+
+| Grade | Source | Depth | Quoted (verbatim) | Scope, as the source states it |
+|---|---|---|---|---|
+| A | Moskowitz, Ooi & Pedersen 2012, "Time series momentum", JFE 104:228-250 (AQR authors; AQR sells trend funds) | FULL TEXT | "(plus the average squared mean excess return)" (Eq. 7, p.241) | long/short futures 1985-2009, no leg split |
+| A | Blitz, Baltussen & van Vliet 2020, "When equity factors drop their shorts", FAJ 76(4) (Robeco, which sells long-only factor products) — argues the other way | FULL TEXT | "the short legs are fully subsumed by the long legs and provide no added value whatsoever" (p.8) | cross-sectional equity factors 1963-2018 |
+| A | Stambaugh, Yu & Yuan 2012, "The short of it", JFE 104:288-302 | ABSTRACT | "sentiment exhibits no relation to returns on the long legs of the strategies" | 11 cross-sectional anomalies |
+| A | Israel & Moskowitz 2013, JFE 108:275-301 (AQR authors) | ABSTRACT | "long positions comprise almost all of size, 60% of value and half of momentum profits" | cross-sectional stock portfolios |
