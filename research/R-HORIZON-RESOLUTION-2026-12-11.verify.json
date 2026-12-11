@@ -1,0 +1,405 @@
+{
+ "version": 1,
+ "note": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+ "claims": [
+  {
+   "key": "0b9e78e4ff7a39db",
+   "claim": "Offline first, because the variant cap already binds on the live loop (246,611 parked rows) and adding resolutions there spends it; a probe on a bounded set measures whether D1 finds anything before it spends live trials.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_parked.jsonl",
+   "why": "246,611 rows cite variant cap or MinBTL",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "18e2712662baee1f",
+   "claim": "Criterion: C4 counted pass rate over oracle's, edge replicates; 1211: 0.146 / 0.161; 7: 0.138 / 0.160; 739961: 0.133 / 0.156; Rule: >= 0.75; Held on every seed: YES",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "pass counted/oracle match; C4 true all seeds",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "2f62963c84369fbb",
+   "claim": "D1 beats it by 2 to 5 points only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "c1_hit minus always-1d gives 1.9, 3.9, 5.3 points",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "32823703f3f91548",
+   "claim": "Scored run 2026-12-11 (--run-on 2026-12-11), gate 20c9c2f4 (landed alone after the pre-registration 8bccc1f2), 72 worlds x 30 replicates, seeds 1211, 7 and fresh 739961, 500 resamples.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "worlds, reps, seeds, resamples, prereg match; gate sha unchecked",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "3f0e2018051cabfb",
+   "claim": "Criterion: C2 counted false-pass rate on null replicates; 1211: 0.061; 7: 0.074; 739961: 0.068; Rule: <= 0.066; Held on every seed: NO",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "fp_counted .061/.074/.068; C2 false on two seeds",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "42a11f69178b0806",
+   "claim": "Feasibility, read before scoring: null_reps 720 on every seed; clear_edge_reps 1,260, 1,230 and 1,290; floor 100;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "720 null; 1260/1230/1290 edge; minimum 100",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "4439f3b7dc690cd4",
+   "claim": "Why daily wins here is mostly cost. In 22 to 24 of the 48 edge worlds every resolution loses net of cost over 40 years (the 40 bps worlds), and the \"best\" is the least bad, the one that trades least.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "68 all-negative worlds across seeds; 40bps worlds pass lowest",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "48ada6c8e7b3a47b",
+   "claim": "The shipped SPA's consistent p reads slightly liberal on these daily series at block length 5 and 500 resamples.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "Null false-pass 0.06-0.07 at 500 resamples exceeds 0.05",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "4f898bba30f8a8b4",
+   "claim": "Only D1 can answer the question asked. Step 1 showed today's sweep varies horizon and resolution together (table 1.1), and step 2 found no published test of a fixed horizon at different resolutions: the answer has to be measured on our data",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Rationale and literature claim only in note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "560862bdb43c19d8",
+   "claim": "This is recorded as an observation about the instrument, not a finding about KC4, which runs 10,000 resamples.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/hansen_spa.py",
+   "why": "KC4_RESAMPLES = 10_000; run used 500",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "563c4da795014f1b",
+   "claim": "P1 (best of 30 noise series, uncounted) passed 0.449, 0.453 and 0.425 against the line 0.066, RED as required;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "P1 0.449/0.453/0.425 vs line 0.0662, red ok",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "5a288ebb2d84f476",
+   "claim": "The simulation shows a fixed-horizon probe finds the best resolution, but in a cost-dominated world that is almost always daily.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "high C1 hit rate; truth mostly 1d, cost-driven",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "5efec7751ace6e0e",
+   "claim": "Design: D1 fixed-horizon resolution probe; Parts: O2 + O4: each family's lookback and hold stated in trading days and converted to bars per input resolution; one strategy judged on 1d, 4h and 1h input; all resolutions judged on the SAME cal",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Design table row only in research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "6bdab412e8fa5e8b",
+   "claim": "The resolution count is NOT SHOWN NEEDED. The uncounted form over-rejected by only 1.4 to 1.7 points more than the counted one, under the 2-point line.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "count_needed false; gaps 1.39-1.67 points",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "6eefeeba33a649f5",
+   "claim": "(2) the data resolution a strategy reads is chosen per strategy by evidence, as in his weekly mean-reversion example.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Design purpose appears only in research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "75aa3aceb76b31fa",
+   "claim": "In this model the true best resolution is 1d in 36 of 42, 35 of 41 and 36 of 43 clear edge worlds, so a picker that ALWAYS answers \"1d\" scores 0.857, 0.854 and 0.837.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "42/41/43 clear worlds; 1d share matches 0.857/0.854/0.837",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "790ed6601fcdc44c",
+   "claim": "Criterion: C3 uncounted minus counted false-pass; 1211: 0.075 - 0.061; 7: 0.089 - 0.074; 739961: 0.085 - 0.068; Rule: >= 0.02 and 25%; Held on every seed: NO",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "Uncounted/counted rates match; C3 false all seeds",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "834ef68b8bb9c42e",
+   "claim": "Pass rates by cost: 5 bps 0.25 to 0.28 counted;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "5bps pass_counted 0.253-0.278",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "880422b1a4df5609",
+   "claim": "The two exceptions are the 25 bps noise, 5 bps cost worlds, where 1h wins with Sharpe about 1.8 to 2.0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "H=5 25bps/5bps worlds top 1h, Sharpe 1.795 and 2.021",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "9ccd345adaa6d5bd",
+   "claim": "THE RECOMMENDATION: D1, with D3's record, built first as an OFFLINE PROBE beside the loop, not inside it. Why, from steps 1 and 2:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Recommendation only in research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "9ef37c33a2442a86",
+   "claim": "Record: artifacts/mc_horizon_resolution/run_2026-12-11.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "Record file exists at stated path",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "9f1f23faa9e8354b",
+   "claim": "The truth is the best over k on one 40-year sample per world.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "design limit stated only in research note",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "a31b31e4808026c1",
+   "claim": "Plants (gate validity): identity I max difference 0.0 against the shipped spa_test;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "identity max_diff 0.0, identity_ok true",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "a381556a9d4d2d6a",
+   "claim": "C1's baseline was the wrong one. The pre-registration took chance as 1/3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "1/3 baseline only in research note; prereg commit unread",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "a734232570367969",
+   "claim": "Verdict line, verbatim: \"GREEN: plants behave;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "plants_ok true, d1_stands false; exact string only in note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "afbb9d6c8eea372c",
+   "claim": "The oracle's were 0.23 to 0.24 and 0.076 to 0.09.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "oracle reversion 0.232-0.235, momentum 0.076-0.090",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "bdef26cb7fec4c3d",
+   "claim": "P2 (its counted twin) 0.060, 0.065 and 0.065, at or under the line.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "P2 0.060/0.065/0.065 at or under line",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "c57acbd326692cd7",
+   "claim": "The literature (step 2) has no published test of a fixed horizon at different resolutions, and it puts finer data's cost in turnover and bounce.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "literature leg recorded only in research note",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "c8c87234804151b5",
+   "claim": "Hussain's weekly mean reversion (H = 5, reversion): the truth is 1d in 6 of 8 edge worlds on every seed, as his example says.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "weekly_reversion_truth truth_1d 6 of 8 on all seeds",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "cdb58b669f8ae680",
+   "claim": "Even the counted form, and P2's pure-noise twin (0.060 to 0.065), sit above the nominal 0.05.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "P2 0.060-0.065 and counted 0.061-0.074, all above 0.05",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "d4118caa1acffd00",
+   "claim": "500 resamples, not KC4's 10,000.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "resamples 500; KC4 is 10,000",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "d64e0b5ab2363fcc",
+   "claim": "I-x (block length 1) differs on all five probes;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "All five block1_diffs nonzero",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "d7972bb69e2e194b",
+   "claim": "Criterion: C1 resolution found (hit rate on clear edge replicates); 1211: 0.876; 7: 0.893; 739961: 0.890; Rule: >= 0.483; Held on every seed: YES",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "c1_hit .876/.893/.890; C1 true all seeds",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "da234c8d1eb482c4",
+   "claim": "Not carried: O3 (the noise-share rule) cannot pick a resolution until bounce is separated from reversal by midquotes or a lag test (step 2 point 3), and the estate holds no quotes; it is named for later, not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Not-carried rationale only in research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "e43fd11205dbc51a",
+   "claim": "Hussain's two asks are kept as the designs' purpose: (1) the frequency a strategy trades at is a property of the STRATEGY, varied per rule;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Design purpose appears only in research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "ed23360583d905de",
+   "claim": "So every resolution is judged on the intraday overlap, on daily returns, net of cost (step 2 point 2: finer data costs through turnover).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Design rationale only in research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "ee6cf1c06975281d",
+   "claim": "The criteria, scored as written (seeds 1211 / 7 / 739961):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "Three seeds scored with criteria C1-C4",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "f4b0512c85d317e2",
+   "claim": "D1 DOES NOT STAND. C2 fails on two of three seeds, by 0.002 and 0.008.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "d1_stands false; C2 misses 0.002 and 0.007 (0.008 rounded)",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "f5f1462d8340673a",
+   "claim": "The comparison is fair only on one span and one clock. Intraday history is about 6 years against decades of daily (step 1); the overfitting method needs synchronous trials (Bailey et al.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Span claim sourced only from research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "f92546b7c459ec6e",
+   "claim": "By family, counted pass rates were reversion 0.20 to 0.22 and momentum 0.065 to 0.08.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "reversion 0.200-0.218, momentum 0.065-0.079",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  },
+  {
+   "key": "f973f32813308628",
+   "claim": "Design: D3 D1 with cross-resolution robustness RECORDED; Parts: D1 + O5 as a recorded property, never a gate: the strategy's net Sharpe at each resolution on the record; What it answers: which strategies \"can trade in multiple timeframes\" (",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+   "why": "Design table row only in research note",
+   "run": "80ecd5a6-8238-4b63-9e72-cba1638c266e"
+  },
+  {
+   "key": "fffcfe3b781b4f6d",
+   "claim": "40 bps 0.013 to 0.014.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_horizon_resolution/run_2026-12-11.json",
+   "why": "40bps pass_counted 0.0125-0.0139",
+   "run": "5521331c-0e10-4ccc-8811-55080918cd5c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "80ecd5a6-8238-4b63-9e72-cba1638c266e",
+   "cost_usd": 0.4205216,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "5521331c-0e10-4ccc-8811-55080918cd5c",
+   "cost_usd": 0.37743809999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

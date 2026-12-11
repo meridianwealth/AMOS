@@ -1,6 +1,6 @@
 # R-HORIZON-RESOLUTION-2026-12-11 — trading horizon and data resolution per strategy in the creation loop
 
-**Four-step: step 3 of 4** (step 4 pre-registration below; the gate and results follow, each in its own commit)
+**Four-step: step 4 of 4** (complete: pre-registration 8bccc1f2, gate 20c9c2f4, results below)
 
 Session live-review, 2026-12-11. Asked by Hussain (verbatim): "what i'm trying to establish here is 1) the frequency we
 trade with for which rules and strategy would be varied. 2) Data depth requirement per strategy. So we want strategies
@@ -300,3 +300,71 @@ Input provenance (R1):
   fixed probes, within 1e-12.
 - **RED I-x:** the same copy with block length 1 MUST differ from the shipped function on at least one probe.
 - A plant that misbehaves reads the gate RED, and no criterion is read.
+
+## 5. Step 4 — results against pre-registration 8bccc1f2
+
+**Simulation leg:** scripts/mc_horizon_resolution.py
+
+Scored run 2026-12-11 (`--run-on 2026-12-11`), gate 20c9c2f4 (landed alone after the pre-registration 8bccc1f2), 72
+worlds x 30 replicates, seeds 1211, 7 and fresh 739961, 500 resamples. Record:
+artifacts/mc_horizon_resolution/run_2026-12-11.json. Verdict line, verbatim: "GREEN: plants behave; D1 DOES NOT STAND
+under the pre-registered rule; the resolution count is NOT SHOWN NEEDED (C3)".
+
+**Feasibility, read before scoring:** null_reps 720 on every seed; clear_edge_reps 1,260, 1,230 and 1,290; floor 100;
+FEASIBLE.
+
+**Plants (gate validity):** identity I max difference 0.0 against the shipped `spa_test`; I-x (block length 1) differs
+on all five probes; P1 (best of 30 noise series, uncounted) passed 0.449, 0.453 and 0.425 against the line 0.066,
+RED as required; P2 (its counted twin) 0.060, 0.065 and 0.065, at or under the line. The gate is valid.
+
+**The criteria, scored as written (seeds 1211 / 7 / 739961):**
+
+| Criterion | 1211 | 7 | 739961 | Rule | Held on every seed |
+|---|---|---|---|---|---|
+| C1 resolution found (hit rate on clear edge replicates) | 0.876 | 0.893 | 0.890 | >= 0.483 | YES |
+| C2 counted false-pass rate on null replicates | 0.061 | 0.074 | 0.068 | <= 0.066 | NO |
+| C3 uncounted minus counted false-pass | 0.075 - 0.061 | 0.089 - 0.074 | 0.085 - 0.068 | >= 0.02 and 25% | NO |
+| C4 counted pass rate over oracle's, edge replicates | 0.146 / 0.161 | 0.138 / 0.160 | 0.133 / 0.156 | >= 0.75 | YES |
+
+- **D1 DOES NOT STAND.** C2 fails on two of three seeds, by 0.002 and 0.008. The recommendation of step 3 is WITHDRAWN
+  as stated.
+- **The resolution count is NOT SHOWN NEEDED.** The uncounted form over-rejected by only 1.4 to 1.7 points more than
+  the counted one, under the 2-point line.
+- Even the counted form, and P2's pure-noise twin (0.060 to 0.065), sit above the nominal 0.05. The shipped SPA's
+  consistent p reads slightly liberal on these daily series at block length 5 and 500 resamples. This is recorded as
+  an observation about the instrument, not a finding about KC4, which runs 10,000 resamples. It is not routed or
+  logged here.
+
+**What the run shows that the rule did not decide (exploratory; each needs its own pre-registration before it is
+recommended).**
+- **C1's baseline was the wrong one.** The pre-registration took chance as 1/3. In this model the true best
+  resolution is 1d in 36 of 42, 35 of 41 and 36 of 43 clear edge worlds, so a picker that ALWAYS answers "1d" scores
+  0.857, 0.854 and 0.837. D1 beats it by 2 to 5 points only. On this model the probe mostly confirms "daily is best".
+- **Why daily wins here is mostly cost.** In 22 to 24 of the 48 edge worlds every resolution loses net of cost over
+  40 years (the 40 bps worlds), and the "best" is the least bad, the one that trades least. Pass rates by cost: 5 bps
+  0.25 to 0.28 counted; 40 bps 0.013 to 0.014.
+- **Hussain's weekly mean reversion (H = 5, reversion):** the truth is 1d in 6 of 8 edge worlds on every seed, as his
+  example says. The two exceptions are the 25 bps noise, 5 bps cost worlds, where 1h wins with Sharpe about 1.8 to
+  2.0. That is a MODEL ARTEFACT: the strategy trades at the noisy observed price and pays only c, so it harvests the
+  planted bounce, which a real order cannot do, because it pays the spread.
+- By family, counted pass rates were reversion 0.20 to 0.22 and momentum 0.065 to 0.08. The oracle's were 0.23 to
+  0.24 and 0.076 to 0.09.
+
+**Limits of this run.** Every world parameter is a priori (section 4). The bounce is tradable at the mid in this model
+(above). The strategy is one z-score rule per family, not the loop's families. 500 resamples, not KC4's 10,000. The
+truth is the best over k on one 40-year sample per world.
+
+**Agreement:** the three legs agree that the loop cannot answer Hussain's question today, and disagree on what to
+build.
+- Our stores (step 1) show the sweep varies horizon and resolution together.
+- The literature (step 2) has no published test of a fixed horizon at different resolutions, and it puts finer data's
+  cost in turnover and bounce.
+- The simulation shows a fixed-horizon probe finds the best resolution, but in a cost-dominated world that is almost
+  always daily. A daily-only rule does nearly as well. And counting the resolution at SPA was not shown to matter at
+  this scale.
+
+The recommendation is therefore NARROWED:
+- No change to the significance gate is recommended.
+- D1 as a probe adds little over "trade the strategy's own horizon on daily bars, net of cost" in this model.
+- The one result that would change that, a resolution choice where the bounce is NOT tradable, needs the model
+  corrected (spread paid on every trade) in a next pre-registration. That pre-registration is not made here.

@@ -1,0 +1,157 @@
+{
+ "version": 1,
+ "note": "research/R-HORIZON-RESOLUTION-2026-12-11.md",
+ "rows": [
+  {
+   "key": "1552d99173769a27",
+   "url": "https://www.nber.org/papers/w10914.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "1759885fa44728ed",
+   "url": "https://arxiv.org/html/2607.01550v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via tool summary; read stopped at 100k",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "2d9a412a748b7a20",
+   "url": "https://econ-papers.upf.edu/papers/1404.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "2f40ada29bb6a091",
+   "url": "https://escholarship.org/content/qt4w1110bb/qt4w1110bb.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "5f75e85b67f87fe4",
+   "url": "https://www.cmegroup.com/content/dam/cmegroup/education/files/improving-time-series-momentum-strategies.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Fetch timed out; no page content obtained",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "776a69f001ae13d0",
+   "url": "https://www.nber.org/papers/w17653.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "8222b3f4843d10c0",
+   "url": "http://epchan.blogspot.com/2016/04/mean-reversion-momentum-and-volatility.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and Hurst figures only via tool summary",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "853cfd317dd5093b",
+   "url": "https://rady.ucsd.edu/_files/faculty-research/timmermann/estimation-window.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "8a28afe9010ed9f7",
+   "url": "https://carmamaths.org/jon/backtest.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "9dfdfe1d9e3ca9d9",
+   "url": "https://fairmodel.econ.yale.edu/ec439/jpde.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "a47fb7a7c0a08fe0",
+   "url": "https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2012-Barcelona/papers/BK_MOMF_Full.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "aadd1ac1584e0995",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "ad1448678852f0dd",
+   "url": "https://www.stat.cmu.edu/tr/tr786/tr786.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "b8e9230853118dcd",
+   "url": "https://www.bauer.uh.edu/rsusmel/phd/roll1984.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Scanned/compressed PDF; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "d1ac6ae22c13296c",
+   "url": "https://www.nber.org/system/files/working_papers/w2977/w2977.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Compressed PDF with JBIG2 scans; unreadable",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "d3d26629558f2b48",
+   "url": "https://www.kansascityfed.org/documents/5375/pdf-RWP04-10.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "d3e149fc01097937",
+   "url": "https://www.nbim.no/globalassets/documents/news/2014/discussionnote_time_series_momentum_latest.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "e65a07c9c211e210",
+   "url": "https://cdr.lib.unc.edu/downloads/zp38wf793",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF not fetched; same tool returns binary for PDFs",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "e8feb9f7e2fe0c81",
+   "url": "https://users.ssc.wisc.edu/~bhansen/718/White2000.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  },
+  {
+   "key": "fad86ebd520d98d9",
+   "url": "https://www.nber.org/papers/w9611.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "eae792ec-929c-4c9a-a616-644407a04ad8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "eae792ec-929c-4c9a-a616-644407a04ad8",
+   "cost_usd": 0.2361397,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 20
+  }
+ ]
+}
