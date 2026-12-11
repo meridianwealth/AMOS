@@ -121,3 +121,56 @@ No source measures whether a token-bound writer prevents misuse on a shared acco
 gate is that experiment on the lane's own scenarios.
 
 **Four-step: step 2 of 4**
+
+## 8. Step 3: options refined, and the recommendation
+
+Refinements tried and kept or dropped:
+- **O2 + one use** (S3's replay): an authority writes ONE lane row per (authority, patch, act); a second use is
+  refused. Kept: without it, his "park X" of March could be re-run in June after he pinned X in May.
+- **O2 + the act bound** (S2's binding, to the act as well as the artefact): the addendum must name the patch
+  AND the act word (pin, park, or lift). Kept: a ruling "pin equity/US/energy" must not authorise a PARK of it.
+- **A LIFT act** (G-C; S4's "reverse"): a third lane event that returns a patch to neutral; the fold drops a
+  lifted patch from the lane. Kept: with no lift, his only reversal of a PARK is a PIN to the top.
+- **O1 with a "terminal" flag** (he types `--by terminal`): dropped. One account; the flag is free text, which
+  S1 and `adopt_authority` both say is no authority.
+- **O4's nightly list beside O2**: dropped as a separate mechanism. The lane rows already show on the table's
+  `manual_lane` block with reason and authority (a5c0b858), which is what he reads; a second list is a
+  second thing to read (S5's friction, at abstract depth, points the same way).
+
+**RECOMMENDATION: O2 refined.** `tools/manual_lane.py pin|park|lift PATCH --reason TEXT --by ADD-N|R-...-n --on DATE`:
+1. **Authority from the committed record, bound to patch and act.** `--by` is read by `adopt_authority.resolve`
+   (the reader that already decides who may adopt; no second reader) against the COMMITTED ledger; it is
+   AUTHORISED only if the ruling quotes his words and its addendum names the patch id and the act word.
+   Free text, an unresolved id, or a ruling about another patch or act is refused, with the reason printed.
+2. **One use.** The tool refuses an authority already carried by a lane row for the same patch and act.
+3. **Through the ledger's own door.** The row is a `FabricEntry` (`PIN`, `PARK`, or the new `LIFT`) appended
+   by `FabricLedger.append` (validation, locked append), with the one-line reason in `reason` and the
+   authority (id, addendum, his quoted words) in `findings`. A hand-typed line is never the route.
+4. **Lift.** `manual_lane_state` treats a `LIFT` as removing the patch from the lane.
+5. **Dates supplied** (`--on`), never read from a clock (S8).
+
+What the mechanism does that the check does not require (R3): it records on whose word every lane row
+stands, refuses a replay and a mis-bound ruling, and gives the lane a way back to neutral. The check (C-G12)
+asks only that every pin and park carry a reason and show on the table.
+
+**Break-test of the recommendation (addendum 411's seven items):**
+- *Reused holdout / hindsight labels.* No fitted parameter and no labels: the policy is rules. The gate's
+  scenario rates are chosen a priori and swept.
+- *Small N per cell.* The live lane has 0 rows; every figure in step 4 is a simulated count, said so.
+- *Uncounted trials.* Four options and five refinements, all above.
+- *Cost differences.* O2 costs his word becoming an addendum before the row is written. That route already
+  runs every day he rules (step 1: RULED addenda on each of the last 14 dated days), so it adds no new step
+  for him; it adds latency against O1 at a terminal, which the gate reports.
+- *A settled ruling it re-opens.* P-R29 ("let Hussain PIN or PARK a patch at any time") is kept; "at any time"
+  is read as "on his word, any day", not "only at a keyboard". That reading is his to confirm, which is why
+  this is an ask. Addendum 1134 (his word relayed by amos-assistant counts) is applied, not re-opened.
+- *An existing module it duplicates.* `adopt_authority.resolve` is REUSED, not copied; `FabricLedger.append`
+  is the writer; `manual_lane_state` is the one reader. Nothing else writes the lane.
+- *The friction risk (S5, not relied on).* If O2 is too heavy he may hand-edit the ledger, which step 1
+  measured as stopping the fabric. The gate counts that route under each option.
+
+**Stated limits.** A session that writes a forged RULED addendum can authorise a lane row: `adopt_authority`'s
+ruled known gap, *"detected, not prevented"*. A patch id that is a prefix of a longer id followed by `/` may be
+read as named; the tool checks the act word and the patch together, not the patch alone.
+
+**Four-step: step 3 of 4**
