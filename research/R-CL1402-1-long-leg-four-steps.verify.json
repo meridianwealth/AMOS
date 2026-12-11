@@ -7,36 +7,18 @@
    "claim": "Disclosure owed with it: a short-only effect whose long leg is within sampling noise of zero is credited ~1-2.5% of a full score, not exactly zero.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r5_seed20261211.json",
-   "why": "short-only credits 0.0112-0.0255 across the three seeds",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
-  },
-  {
-   "key": "1338149bc3599ce9",
-   "claim": "seed: 1402005 (fresh); P: I1b credit (<= 0.05): 0.0255; I2 (<= 0.10): 0.0708; I3 (>= 0.5): 0.952; I1 reported: 0.75; I4: holds; plants C/I1b, B/I3: both fail as planted",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402005.json",
-   "why": "0.0255, 0.0708, 0.952, I1 exact-zero 0.75 match",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
-  },
-  {
-   "key": "40141e7977372903",
-   "claim": "GREEN on all three seeds.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402.json",
-   "why": "verdict GREEN on all three seeds",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "file": "artifacts/mc_cl1402_long_leg_r6_seed20261211.json",
+   "why": "credits 0.0112-0.0253 match ~1-2.5%",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   },
   {
    "key": "50e9fe5b41a67db7",
    "claim": "(3) The index scores EXACTLY 0.0, bonus included, on a measured share of 0.",
-   "verdict": "WRONG",
-   "said": "WRONG",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/attention_index.py",
-   "why": "value adds exploration bonus after the extract factor",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "why": "share 0.0 returns value 0.0, bonus not added",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   },
   {
    "key": "520e36e7848c3a9c",
@@ -44,36 +26,27 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/long_leg.py",
-   "why": "leg_share and pooled_share implement the stated rule",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "why": "leg_share matches the on/(on-off) rule with clips",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   },
   {
-   "key": "83bef25df55ac3b6",
-   "claim": "Agreement: store, gate and contract agree the carried 1.0 over-credits (store mean share 0.85; plant C fails) and that a measured zero scores exactly zero (plant a in tests/test_cl1402_long_leg.py); they DISAGREE at the noise floor, where t",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1402-1-long-leg-four-steps.md",
-   "why": "store mean 0.85 and plant a test not found",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "key": "98a941c5febf6c16",
+   "claim": "Records: artifacts/mc_cl1402_long_leg_r6_seed1402.json, artifacts/mc_cl1402_long_leg_r6_seed20261211.json, artifacts/mc_cl1402_long_leg_r6_seed1402006.json; each FEASIBLE and naming prereg 755acaa7.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1402_long_leg_r6_seed1402.json",
+   "why": "three records exist, FEASIBLE, prereg 755acaa7",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   },
   {
    "key": "a60d29fd5327b11b",
    "claim": "(4) The calibrated screen line carries both legs again.",
    "verdict": "LEAD",
-   "said": "WRONG",
-   "file": "adaptive_apex/research/screen_core.py",
-   "why": "result_summary emits only on-off, no legs clause",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4",
-   "override": "the checker read WRONG on a note-only source"
-  },
-  {
-   "key": "af015069d11ba448",
-   "claim": "Records: artifacts/mc_cl1402_long_leg_r5_seed1402.json, artifacts/mc_cl1402_long_leg_r5_seed20261211.json, artifacts/mc_cl1402_long_leg_r5_seed1402005.json; each FEASIBLE and naming prereg e9e3cd34.",
-   "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402.json",
-   "why": "all three FEASIBLE, prereg e9e3cd34",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "file": "adaptive_apex/research/screen_core.py",
+   "why": "result_summary emits legs: on vs off clause",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "cb5a269d67e42cb3",
@@ -82,25 +55,52 @@
    "said": "LEAD",
    "file": "research/R-CL1402-1-long-leg-four-steps.md",
    "why": "section 17 disclosure only in research note",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   },
   {
-   "key": "d109eb4e663855bf",
-   "claim": "seed: 20261211; P: I1b credit (<= 0.05): 0.0112; I2 (<= 0.10): 0.0649; I3 (>= 0.5): 0.960; I1 reported: 0.80; I4: holds; plants C/I1b, B/I3: both fail as planted",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/mc_cl1402_long_leg_r5_seed20261211.json",
-   "why": "I1 reported is false; 0.80 is exact-zero rate",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "key": "d57844dafe990515",
+   "claim": "Agreement: store, gate and contract agree the carried 1.0 over-credits (store mean share 0.85; plant C fails) and that a measured zero scores exactly zero (plant a in tests/test_cl1402_long_leg.py); they DISAGREE at the noise floor, where t",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1402-1-long-leg-four-steps.md",
+   "why": "0.85 store mean only in note; zero rates confirmed",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   },
   {
-   "key": "f1c592b7edde6ad9",
-   "claim": "seed: 1402; P: I1b credit (<= 0.05): 0.0246; I2 (<= 0.10): 0.0728; I3 (>= 0.5): 0.944; I1 reported: 0.75; I4: holds; plants C/I1b, B/I3: both fail as planted",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/mc_cl1402_long_leg_r5_seed1402.json",
-   "why": "I1 reported is false; 0.75 is exact-zero rate",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "key": "de60b0f3c3b85a29",
+   "claim": "GREEN on all three seeds. The build these figures describe is committed (b5109ae2).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1402_long_leg_r6_seed1402.json",
+   "why": "GREEN confirmed; commit b5109ae2 could not be checked",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
+  },
+  {
+   "key": "e3077c8b2412229d",
+   "claim": "seed: 1402006 (fresh); P: I1b credit (<= 0.05): 0.0253; I2 (<= 0.10): 0.0698; I3 (>= 0.5): 0.954; I1 exact-zero rate (reported; 0.95 not met, not a bar): 0.76; I4: holds; plants C/I1b, B/I3: both fail as planted",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1402_long_leg_r6_seed1402006.json",
+   "why": "0.0253, 0.0698, 0.954, 0.76 match",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
+  },
+  {
+   "key": "e95b8c365358c802",
+   "claim": "seed: 20261211; P: I1b credit (<= 0.05): 0.0112; I2 (<= 0.10): 0.0649; I3 (>= 0.5): 0.960; I1 exact-zero rate (reported; 0.95 not met, not a bar): 0.80; I4: holds; plants C/I1b, B/I3: both fail as planted",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1402_long_leg_r6_seed20261211.json",
+   "why": "0.0112, 0.0649, 0.9604, 0.80 match",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
+  },
+  {
+   "key": "f3528269811f0ace",
+   "claim": "seed: 1402; P: I1b credit (<= 0.05): 0.0246; I2 (<= 0.10): 0.0728; I3 (>= 0.5): 0.944; I1 exact-zero rate (reported; 0.95 not met, not a bar): 0.75; I4: holds; plants C/I1b, B/I3: both fail as planted",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1402_long_leg_r6_seed1402.json",
+   "why": "0.0246, 0.0728, 0.944, 0.75, plants fail match",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   },
   {
    "key": "fcb64a91bdc2b0b5",
@@ -108,8 +108,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/long_leg.py",
-   "why": "patch_long_leg pools mean legs, reports measured/present",
-   "run": "45407d37-f74d-4e8d-89b5-672018c907b4"
+   "why": "pooled_share and measured/present coverage in basis",
+   "run": "489e938c-b95d-4fbf-90cb-dec644d1f5a6"
   }
  ],
  "runs": [
@@ -143,6 +143,15 @@
   {
    "session_id": "45407d37-f74d-4e8d-89b5-672018c907b4",
    "cost_usd": 0.3649787,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "489e938c-b95d-4fbf-90cb-dec644d1f5a6",
+   "cost_usd": 0.341098,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
