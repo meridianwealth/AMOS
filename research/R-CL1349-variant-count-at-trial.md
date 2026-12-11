@@ -232,3 +232,12 @@ and the build keeps the ruled rule.
   verdicts hold, and the figure is corrected on the cell's next visit.
 - Arm and tier deferrals leave no row, so they remain unmeasurable in the
   store (A2's limit).
+
+### Break test F339-VARIANT-CAP-COUNTS-UNTRIED#1
+- attack the check's own claim :: `tests/test_cl1349_variant_count.py::test_plant_a_trial_in_this_pass_is_seen_by_its_sibling` (the cap's own read attacked: it found the frozen-count over-admission, G3)
+- include files I did not write :: `artifacts/cl1349_variant_count/measure_20261211.json` (the loop's own live stores, 538,517 progress rows, read only)
+- vary the world size :: `research/measure_cl1349_variant_count.py` (whole live store, 34,720 parked cells, against the cap-17 fixture of the plants)
+- try the obvious fix and show it is wrong :: NOT PERFORMED (the obvious fix, deleting the gate-pass count alone, leaves G3; argued in section 2, not executed)
+- run it where I did not write the tests :: `tools/suite_time.py focused --scanners` (181 test files, ledger addendum 1721, commit fdc34a19)
+- reproduce on the unchanged code first :: commit 1fbc6563 (plants 8 RED on HEAD before the build)
+- walk it on the AST, not on a string :: `tests/test_cl1349_variant_count.py::test_plant_mark_is_where_a_trial_is_counted` (executes loop_background.mark; no source-string match)
