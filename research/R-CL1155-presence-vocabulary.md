@@ -227,3 +227,13 @@ seed (0.0653 of 0.075), as expected when the loss IS the freeze rate.
 | A | RFC 761 / RFC 1122 (by analogy: IETF standards), the opposing view | S2 |
 | B | Robinson 2006, Thoughtworks consulting | S3 |
 | B | Fowler 2011, Thoughtworks consulting | S4 |
+
+### Break test F10-LOOP-COST-INPUT#1
+*2026-12-11, session A13, at c519092d (live store data/loop_state/bg_progress.jsonl, 538,678 outcome rows). Scripts committed beside this note.*
+- attack the check's own claim :: `py -3.14 research/cl1155_bt/bt_keys.py`: the claim is that every CELL outcome on the store classifies; 18,200 rows classify None, all instrument-level (key without a bar, skipped by the recut), 0 at cell level. The claim holds on today's store.
+- include files I did not write :: `py -3.14 -m pytest tests/test_presence_seeding.py tests/test_presence_records.py -q`: 16 passed, 1 deselected, on the fabric's own tests (d580002e, not mine).
+- vary the world size :: `py -3.14 research/cl1155_bt/bt_cl1155.py`: the recut on today's larger store gives 8,712 records (8,709 at the build), no raise; hit 15,928, miss 6,960, excluded 497,590.
+- try the obvious fix and show it is wrong :: `py -3.14 research/cl1155_bt/bt_old_and_obvious.py OLD`: defaulting an unnamed kind to EXCLUDED would silently drop 7,376 of 15,928 cell hits if one hit prefix (judged:) were renamed; the strict refusal plus the writer contract fails the build instead.
+- run it where I did not write the tests :: `research/cl1155_bt/bt_cl1155.py` run on the LIVE tree's store, not on a test fixture; same result as item 3.
+- reproduce on the unchanged code first :: `git show 1973bd47^:adaptive_apex/prospecting/presence_seeding.py` loaded by `research/cl1155_bt/bt_old_and_obvious.py`: the pre-build recut on today's store still raises SeedingMisuse on the F198 outcome.
+- walk it on the AST, not on a string :: adaptive_apex/prospecting/presence_seeding.py:128 `writer_outcome_prefixes`: 20 mark() calls in scripts/loop_background.py, one with a run-time prefix (line 6046, key iv_key, instrument-level, so outside the contract by design) and 0 attribute-style .mark( calls. LIMIT: the walk sees only a bare-name call named mark; a writer that renames or aliases it is not seen.
