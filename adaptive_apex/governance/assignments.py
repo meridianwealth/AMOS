@@ -1085,10 +1085,39 @@ def handoff_key_check(cluster: str, *, known: Iterable[str]) -> Optional[str]:
             + " (CL-452)")
 
 
+def handoff_digest(row: dict) -> str:
+    """F272 / CL-1438: a hand-off record's name, the first 12 hex digits of the sha256 of the record exactly as the
+    store writes it (`json.dumps(row, sort_keys=True)`). A correction names the record it replaces by this."""
+    import hashlib
+    return hashlib.sha256(json.dumps(row, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+
+
+def uncorrected_handoffs(records: Iterable[dict]) -> List[dict]:
+    """F272 / CL-1438: the hand-off records no LATER record of the same cluster and session names in `corrects`.
+
+    The store is append-only and a session files one report per landing, so the reports of one hand ADD to each
+    other: a later "none" is not a retraction of an earlier id, and reading only the newest record would drop a
+    self-resolved reading still in force (measured 2026-12-11 on the live store: F160, F257, F147 and others carry an
+    id in an early record and "none" after it). A record is taken back only by name, as `correct_move` takes back a
+    move (CL-826): order is kept, the corrected record stays in the store for anyone reading the history."""
+    rows = list(records)
+    gone = set()
+    for i, r in enumerate(rows):
+        c = r.get("corrects")
+        if not c:
+            continue
+        for j in range(i):
+            p = rows[j]
+            if (p.get("cluster") == r.get("cluster") and p.get("session") == r.get("session")
+                    and handoff_digest(p) == c):
+                gone.add(j)
+    return [r for k, r in enumerate(rows) if k not in gone]
+
+
 def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, str],
                    by: str, tests: Iterable[str] = (), root=None,
                    board: Optional[Iterable[str]] = None,
-                   for_hand: Optional[str] = None) -> dict:
+                   for_hand: Optional[str] = None, corrects: Optional[str] = None) -> dict:
     """The assistant's record that it RECEIVED the five-section report.
 
     *(2026-10-29, CL-452.)* The key must be a cluster on the board or a key
@@ -1098,7 +1127,12 @@ def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, s
     *(F144 / CL-583.)* `for_hand` names the hand date of the reporting
     session's own ordinary hand of this cluster that the report covers; it is
     refused unless that hand exists. Optional: without it the record is read
-    by addendum 8's on-or-after rule, as every record before it is."""
+    by addendum 8's on-or-after rule, as every record before it is.
+
+    *(F272 / CL-1438.)* `corrects` names, by `handoff_digest`, an earlier
+    record of the same cluster and session that this one REPLACES; the close
+    then reads this record in its place (`uncorrected_handoffs`). Refused
+    unless that record exists. Without it the record adds to the earlier ones."""
     missing = [s for s in SECTIONS if not str(sections.get(s, "")).strip()]
     if missing:
         raise AssignmentRefused(f"the report lacks section(s) {missing}: each says "
@@ -1113,6 +1147,13 @@ def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, s
         if for_hand not in mine:
             raise AssignmentRefused(f"{session} holds no ordinary hand of {cluster} dated "
                                     f"{for_hand}; its hands: {mine or 'none'}")
+    if corrects:
+        prior = [r for r in uncorrected_handoffs(handoffs(root))
+                 if r.get("cluster") == cluster and r.get("session") == session]
+        if corrects not in {handoff_digest(r) for r in prior}:
+            raise AssignmentRefused(
+                f"no standing hand-off record of {cluster} from {session} is named {corrects}; its records: "
+                + (", ".join(f"{handoff_digest(r)} ({r.get('on')})" for r in prior) or "none"))
     p = handoffs_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
     row = {"cluster": cluster, "session": session, "on": on, "by": by,
@@ -1120,6 +1161,8 @@ def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, s
            "tests": sorted(set(tests))}
     if for_hand:
         row["for_hand"] = for_hand
+    if corrects:
+        row["corrects"] = corrects
     append_line(str(p), json.dumps(row, sort_keys=True))
     return row
 

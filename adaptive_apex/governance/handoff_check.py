@@ -1377,15 +1377,23 @@ def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_anc
                   + (f", {len(proofs)} proof commit(s) off HEAD by design" if proofs else ""))
 
 
-def check_handoff(records: Iterable[dict], cluster: str, session: str, since: str
-                  ) -> Tuple[bool, str, List[str]]:
+def newest_handoff(records: Iterable[dict], cluster: str, session: str, since: str) -> Optional[dict]:
+    """The hand-off record the close reads: `session`'s NEWEST five-section record for `cluster` on or after
+    `since`, or None: what check H reads. F272 / CL-1438: NOT what check A's PROVISIONALS read; the reports of one
+    hand add to each other, so check A reads every record no later record corrects (`AS.uncorrected_handoffs`)."""
     ok = [r for r in records if r.get("cluster") == cluster and r.get("session") == session
           and str(r.get("on", "")) >= since
           and all(str((r.get("sections") or {}).get(s, "")).strip() for s in AS.SECTIONS)]
-    if not ok:
+    return ok[-1] if ok else None
+
+
+def check_handoff(records: Iterable[dict], cluster: str, session: str, since: str
+                  ) -> Tuple[bool, str, List[str]]:
+    r = newest_handoff(records, cluster, session, since)
+    if r is None:
         return False, (f"no five-section hand-off record from {session} for {cluster} "
                        f"on or after {since}"), []
-    return True, f"report received {ok[-1]['on']}", list(ok[-1].get("tests") or [])
+    return True, f"report received {r['on']}", list(r.get("tests") or [])
 
 
 def _note_text(repo: Path, note: str) -> Optional[str]:
@@ -1432,10 +1440,17 @@ def provisional_readiness(block: Optional[Tuple[int, str, str]], records: Iterab
         return None
     n, _date, text = block
     text = live_text(text)
+    records = list(records)
     mine = [r for r in records if r.get("cluster") == cluster and r.get("session") == session
             and str(r.get("on", "")) >= since]
     secs = [(r.get("sections") or {}) for r in mine]
-    prov = " ".join(str(s.get("provisionals") or "") for s in secs)
+    # F272 / CL-1438: the ids are declared by every record of the hand that no later record CORRECTS by name
+    # (`AS.uncorrected_handoffs`). The reports of one hand add to each other (one per landing), so the union stands
+    # and a later "none" retracts nothing; a record filed with `corrects` takes the one it names out. Notes are read
+    # from every record: each is re-read READY at HEAD, so an older citation admits nothing undeclared.
+    standing = [r for r in AS.uncorrected_handoffs(records) if r.get("cluster") == cluster
+                and r.get("session") == session and str(r.get("on", "")) >= since]
+    prov = " ".join(str((r.get("sections") or {}).get("provisionals") or "") for r in standing)
     # F272 / CL-1051: an id the ledger at HEAD records as HIS ruling (ratified later) is not self-resolved;
     # an unreadable ledger gives no ids, so every declared id is still owed its note (fails closed)
     ids = PB.self_resolved_ids(text, prov, his=PB.his_ruled_ids(ledger_at_head(repo)))
