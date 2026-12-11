@@ -124188,3 +124188,37 @@ LEFTOVERS:
 - LIMIT — legacy birth days could be recovered from registration_record.jsonl BG-sid registered_on for strategies that reached a held-out batch; not built
 
 *Dated note, 2026-12-11 (session A12, F335 / CL-1415):* the PEER line above carried no tag `handoff_check` reads (addendum 700's vocabulary), so L refused it; it is struck whole and restated after the strike with its owner's row, CL-1433, as a trailing tag. No other text of this addendum changed. Checked by `tools/handoff_check.py F335-HANDOFF-SPAWN-DATE --session A12 --no-tests`.
+
+## Addendum 1747 — F118 / CL-1446 FIXED at ca9b2fa0: a scratch git retry removes the lock its own failed attempt left behind; the row's proposed mark is NOT added, because the lock is residue, not transient (2026-12-11, session A4, worktree wt-A4)
+
+**Context.** CL-1446 was logged by amos-assistant (K05, F118; vault 2e13bd51, door 263fa680), owner A4, from the first crash of `scripts/mc_cl1423_cache_walk.py` (`research/cl1423/gate_run_20261211_crash1.txt` line 56, d5434832). Note: `research/R-CL1446-scratch-lock-residue.md`.
+
+**THE GAP (R3), with a correction to the row.** The row read "could not lock config file ..: File exists" as a transient lock and proposed adding it to `git_env.TRANSIENT_MARKS`. Line 38 of the same log shows a retry of attempt 1 on a held-file text. Measured on Git for Windows 2.53.0 (note section 8):
+- When something holds `config.lock` or `index.lock` as git takes it, git fails on a held-file text, cannot remove its own lock, and says so: "warning: unable to unlink '<path>.lock'" (40 of 40 runs).
+- The lock then stays. Every later attempt fails "File exists" until it is removed (3 of 3 attempts over 2 s).
+- So CL-550's retry defeated itself, and the new mark would only have spent 4 more retries.
+- The same happens behind CL-550's own retried text, "unable to write new index file".
+
+**BUILT (ca9b2fa0).**
+- `git_env.own_lock_residue` reads the `.lock` paths git said it could not unlink. A relative path is read against `-C` or `cwd=`.
+- `run_scratch` removes those locks before the next attempt, but only those from an attempt of the same call that failed on a held file. While the holder keeps a lock, a failure naming it reads as held-file, so a spent call raises `transient=True` (a gate reads that as ERROR/ENV, never as a crash).
+- A lock git did not name is never touched and is still refused at once (CL-550's differential (b), unchanged).
+- Each retry line now carries git's stderr, so the next case is recorded rather than inferred.
+- No new number: CL-550's delays are reused.
+
+**What the mechanism does that the check does not require:** it covers `index.lock` and any lock git names, not only the config text CL-1446 was found on. It also keeps git's own "remove the file manually" rule for any lock that is not this call's own.
+
+**PROOF.**
+- Real git, end to end, 40 trials each (`research/cl1446/e2e_real_git.txt`):
+  - HEAD bcfe8c44: 40 of 40 raise "2 attempts, not transient", the mc_cl1423 crash.
+  - The build: 40 of 40 land, each with 1 retry and 1 lock removed.
+- `tests/test_cl1446_scratch_lock_residue.py` (new): 8 collected, 8 passed. On bcfe8c44, 6 failed (the 5 plants, plus the twin on the new helper) and the 2 foreign-lock twins passed.
+- With `tests/test_cl550_scratch_git.py`: 21/21.
+- Focused (`tools/suite_time.py focused --scanners --run`): 2,530 collected, 2,527 passed. 1 failed and 2 errors are ENV: fixture git calls outside `run_scratch` hit Permission denied, and one `git init` exited 128. All 3 pass alone (`research/cl1446/rerun_three_alone.txt`).
+- Live lane: 4 collected, 4 passed.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/governance/git_env.py` (`own_lock_residue`, `_git_cwd`, `_names_residue`, `run_scratch`), `tests/test_cl1446_scratch_lock_residue.py` (new), `research/R-CL1446-scratch-lock-residue.md` (new), `research/cl1446/` (e2e, focused, rerun), `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json` (1446 DONE).
+
+RULINGS: none yet. Nothing was self-resolved: the delays and differential (b) are CL-550's (addendum 1275), reused unchanged.
