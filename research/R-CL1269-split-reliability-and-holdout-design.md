@@ -365,3 +365,97 @@ This also answers A3's R-CL1065-d (*"keep §46.9's cut unchanged?"*), folded in 
 - **An existing module it duplicates:** `holdout.py` `boundary_for_dated` and `holdout_reservation.lookup`
   are the owners. Q1-c' is a locator beside `check`, not a second boundary owner (CL-95's "one owner").
   `holdout_discipline.mintrl_at_target` is reused, not copied.
+
+## 4. Pre-registration (fixed before the gate is written; the gate is `scripts/mc_cl1269_holdout_design.py`)
+
+The gate is committed alone after this section and is not edited before the results.
+
+**World: our own series.**
+- Every reservation key at 1d or 4h with a cache file, read read-only from the live cache. 4h is cut from
+  1h by `clock_bars.cut_for`.
+- The first 272 bars are dropped (the labeller's start, measured in 1.1).
+- A series enters if at least 2,000 bars remain. That floor is chosen a priori: room for D1m's 50% and for
+  a MinTRL-sized block.
+- Returns are close-to-close log returns, DEMEANED per series, so no drift can pass for edge.
+
+**Positions (non-adaptive, a priori):**
+- A grid of M = 8 momentum rules, lookbacks 5, 10, 20, 40, 60, 120, 180 and 250 bars. Rule L's position at
+  t is the sign of the sum of the DONOR series' previous L returns (a zero sum reads +1).
+- The donor is another series of the same bar size, drawn by the seed, aligned with a circular offset drawn
+  uniform in 25% to 75% of its length. This gives real persistence and turnover, and no causal link to the
+  target.
+- Strategy return: position × target return.
+- No trading cost. Every design trades the same positions, so a cost cannot separate them (item 5 of the
+  break-test).
+
+**Scenarios, per cell:**
+- **NULL:** the demeaned real returns.
+- **E1 (persistent edge):** add a·σ·pos_k(t) at every bar.
+- **E2 (dead edge):** the same, only on bars before 60% of the span.
+- **E3 (new edge):** the same, only from 60% on.
+
+Here k is a grid member drawn by the seed and σ is the series' own standard deviation. a = 1/√(bars per
+year) is the per-bar Sharpe of an annual 1.0, the estate's own target (R-CL774-1 (d)). Bars per year are
+365 for .CC daily, 252 for other daily, and the series' own count over its span for 4h.
+
+**One judgement:**
+- The candidate is the grid member with the highest mean strategy return on the design's development bars.
+- It PASSES if its holdout returns' one-sided t-statistic is at least 1.645, a stand-in for the judge, as in
+  A7's gate.
+
+**Designs (N = the series' bars; embargo E = ⌈0.01·N⌉ bars each side of every held-out block):**
+- **D1:** holdout [⌊0.75N⌋, N).
+- **D1m:** a most-recent holdout of h = min(max(⌈0.25N⌉, ⌈MinTRL⌉), ⌊0.5N⌋) bars. MinTRL is
+  `holdout_discipline.mintrl_at_target(bars per year, skew, raw kurtosis)` on the series' own returns.
+- **D2:** a ⌊0.25N⌋ block ending at the first bar dated after (last date − 365 days + 28 days).
+  Development is every other bar except the embargo. The cell is skipped and counted where the block would
+  start before bar 0.
+- **D3:** five blocks of ⌊0.05N⌋ centred at 10, 30, 50, 70 and 90%. Development is the rest minus the
+  embargoes. The test is on the pooled blocks.
+- **D4:** five contiguous folds. Each fold's candidate is selected on the other folds minus the embargoes.
+  The out-of-fold candidate returns are pooled and tested once.
+- **D5:** the last 25% in five equal steps. Each step's candidate is selected on every bar before the step.
+  The steps are pooled and tested once.
+
+**Measured per bar size and design:** FP = NULL pass rate; POW = E1; STALE = E2 (a pass on a strategy whose
+edge died); NEW = E3; fits per cell (compute) and bars read as holdout (evidence spent). Regime coverage and
+look-ahead were measured in 1.3 and are not re-measured here.
+
+**Criteria (every deciding one on every seed):**
+- **C0 (deciding, the gate's own validity):** D1 FP ≤ 0.075 at each bar size. The nominal is 0.05; 0.075 is
+  a priori, about 3.5 standard errors at the cell counts below.
+- **CQ1 (deciding, question 1):** a deterministic replay. On every daily series in the world, 400 bars are
+  inserted at 50% of its span, each dated with a copy of the bar before (the Sunday-insertion shape of
+  1.1). A reservation is taken before the insertion. The INDEX locator must then put bars dated on or
+  after the reserved date into development on every series (the hazard reproduced). The DATE locator
+  (Q1-c') must put none there, on every series.
+- **The decision rule (fixed now; it decides the recommendation, not the exit code):** at a bar size, X in
+  {D1m, D4} BEATS D1 iff, on every seed:
+  - FP_X ≤ FP_D1 + 0.02;
+  - POW_X ≥ POW_D1 + 0.05;
+  - STALE_X ≤ STALE_D1 + 0.05.
+
+  The tolerances are a priori:
+  - 0.02 is about 3 standard errors on a false-pass rate;
+  - 0.05 is a power gain worth a §46.9 question;
+  - 0.05 bounds a dead-edge pass.
+
+  Where neither beats D1, §46.9's 25% stands at that bar size. Where one does, it is recommended. Where
+  both do, the one with the higher mean POW across seeds is recommended. D2, D3 and D5 are scored by the
+  same rule and reported, not deciding (step 3 dropped them or kept them as comparators).
+- GREEN (exit 0) = C0 and CQ1 on every seed. Any deciding criterion failing is RED (exit 1).
+
+**Plants (each must turn the gate RED):**
+- **P1 (look-ahead):** rule L's position uses the TARGET's own returns at t-L+1..t, including bar t. It
+  must break C0.
+- **P2 (split mining):** D1's boundary is chosen after the fact, among fractions 0.55 to 0.95 in steps of
+  0.05, as the one with the highest holdout t (Hansen & Timmermann's mechanism). It must break C0.
+- **P3:** the date locator replaced by the index locator in CQ1's check. It must break CQ1.
+
+**Deciding inputs:** null_cells_1d, null_cells_4h, edge_cells_1d, edge_cells_4h
+
+Each is counted from the world (eligible series × 2 donor repetitions) before any cell is scored, and is
+handed to `prereg_feasibility.require_inputs` with its floor.
+
+**Seeds:** fixed 1269 and 20261211, and fresh the ordinal of `--run-on`, refused if it equals a fixed seed.
+The plants run on 1269. The records go to `artifacts/mc_cl1269_holdout_design_2026-12-11/`.
