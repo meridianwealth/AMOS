@@ -231,3 +231,55 @@ build:
 - **An existing module it duplicates.** It reuses `fee_change.py`, where `detect_schedule_change` was built for D5-2
   and never called in production, and `registry`'s own schedule list. It does not duplicate `venue_fees` (which
   measures the venue against the registry) or `cost_sensitivity` (which is a counterfactual over a ruled grid).
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1162_schedule_sweep.py
+
+The gate is committed ALONE after this section and before any build code or scored run. Fixed seeds 20261211 and
+1162; one fresh seed at run time, named in the results. Every invariant is exact: one miss is RED. Materiality: one
+untold change, or one change told twice under two keys, is the defect itself, so no tolerance is meaningful.
+
+**The interfaces the build will expose, named now so the gate is written against them:**
+- `fee_change.schedule_changes(registry, *, on, lookback_days) -> list[ScheduleChangeNotice]`, ordered by
+  `(recorded_at, instrument_id, venue, account_class, version)`. A notice carries `instrument_id`, `venue`,
+  `account_class`, `before` and `after` (`schedule_id@version`), `version`, `effective_from`, `recorded_at` and
+  `kind` (one of `ANNOUNCED`, `LANDED`, `RESTATED`). A version is a change when another version exists on its key
+  with an earlier `effective_from`, and it is in the window when `on - lookback_days < recorded_at <= on`.
+- `fee_change.verdicts_on_superseded(notice, tester_rows, pass_rows) -> (tester_ids, pass_ids)`. A row is on the
+  notice's instrument when the two instrument names agree after upper-casing, dropping `-` and dropping any `.SUFFIX`.
+  It stood on the old schedule when its date (`verified_on`, `run_on`) is before `max(effective_from, recorded_at)`.
+- `alerts.rules.fee_schedule_change(root, *, day, registry=None) -> (candidates, diagnostics)`, with
+  `FEE_CHANGE_LOOKBACK_DAYS = 14`. One P1 per notice with at least one tester id, keyed
+  `fee_schedule:<instrument>:<venue>:<account>:<version>`.
+
+**The invariants.**
+- **M1, the real registry replayed.** For each of the 11 changes in 1.1:
+  - `on = recorded_at`, then `+7`, then `+13` days: the change is found exactly once.
+  - `on = recorded_at - 1` and `on = recorded_at + 14`: it is not found.
+  - PREDICTED kinds: 1 ANNOUNCED (ISUS v2), 8 LANDED, 2 RESTATED (CHFZAR v2, MXNZAR v2).
+- **M2, no deploy flood.** On the real registry, `on = 2026-12-11` with the 14-day window finds 0 changes.
+- **M3, the real stores (live tree, read-only).** `verdicts_on_superseded` per change. PREDICTED: the tester counts
+  of table 1.3 (0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1). A RESTATED change's cutoff is its `recorded_at`, which is 1-2 days
+  after the 1.3 cutoff, so a count that moves there is REPORTED with its row, not scored.
+- **M4, the rule replayed.** `fee_schedule_change` with the real registry and the live stores, run on each change's
+  `recorded_at`. PREDICTED: exactly one P1 for each of the 10 changes with a tester admission and none for BTC-USD
+  v2. All 10 keys are distinct. On 2026-12-11 there are 0 candidates.
+- **M5, planted registries.** 200 worlds per seed: 5 to 30 keys, 1 to 4 versions per key, and per-version notice
+  drawn from -3 to +10 days. The sweep's set over a sweep of `on` days equals the planted set of changed versions
+  recorded in each window, exactly (recall and precision both 1). A key with one version yields nothing.
+- **M6, the gate's own plants.** Each must turn M5 RED:
+  - (a) a sweep dated by `effective_from` instead of `recorded_at`;
+  - (b) a window closed at its far end (`>=`) instead of open;
+  - (c) a version counted as a change when it is its key's FIRST.
+  If any one passes M5, the gate cannot tell the built rule from that error.
+- **M7, the tier.** In planted stores, a change touching only creation passes gives no candidate and lists its ids in
+  a diagnostic. A change touching a tester id gives one P1.
+
+**Plants and twins in the test file** (`tests/test_cl1162_schedule_change_told.py`). Each plant is RED on HEAD
+before the build.
+- P1: a LANDED change with an admitted tester strategy gives one P1 naming it. TWIN: the same change with no tester
+  row gives none.
+- P2: a RESTATED change (recorded after its effective date) is found and named RESTATED. TWIN: a version that is its
+  key's first is never a change.
+- P3: `rules.evaluate` carries the candidate.
