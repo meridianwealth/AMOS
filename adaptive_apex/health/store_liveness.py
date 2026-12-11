@@ -115,6 +115,19 @@ RETIRED: Dict[str, Retirement] = {
         reason="AppendOnlyMonitor writes <git common dir>/amos-live-stores/"
                "<tree>/append_only; the in-tree file is read once, as the "
                "migration seed, and never written again"),
+    # F130 / CL-1385: F28's hand-made regime-lag dial. It never had a writer;
+    # its one code reader was the session class's seed in
+    # `_class_dial_measure`, reached only through the class_dial 9e5049c7
+    # retired. Health component 19 reads this row (monitors.c19 and Q19.P1)
+    # so the dial is counted and not judged as a live input.
+    "data/forward/regime_lag_dial.json": Retirement(
+        by="9e5049c7",
+        basis="CL-719, ruled option (A) by Hussain, ledger 37c72257: the "
+              "regime-lag door scoped to regime-label consumers and the class "
+              "dial retired with it",
+        reason="hand-made 2026-08-28 under FILTERED-1 as F28's dial and the "
+               "session class's seed; kept as the record of what the retired "
+               "door assumed (research/R-CL1385-c19-retired-lag-dial.md)"),
 }
 
 

@@ -1237,10 +1237,56 @@ def c18(ctx):  # not-ready remedy: blocked items carry their station
               f"blocked={len(d.get('blocked') or [])}")
 
 
+_LAG_DIAL = "data/forward/regime_lag_dial.json"
+
+
+def _retired_input(ctx, rel):
+    """F130 / CL-1385: an input a ruling RETIRED, read from the one
+    retirement record (`store_liveness.RETIRED`, CL-723) on its own clock
+    (`in_force_from`: the first adopted release carrying the retiring
+    commit). Returns None while the input is live or its retirement is not
+    yet in force (or cannot be read), so it is judged as before. Otherwise
+    ``(retirement, in_force_day, written_on_after)``: the last is the day the
+    file was written if that is AFTER the retirement took force, a
+    contradiction (R4 clause (a)), else None."""
+    from adaptive_apex.health import store_liveness as sl
+    r = sl.RETIRED.get(rel)
+    if r is None:
+        return None
+    since = sl.in_force_from(r.by, live=ctx.root)
+    if since is None:
+        return None
+    p = ctx.path(rel)
+    after = None
+    if os.path.exists(p):
+        import datetime as _dt
+        on = _dt.datetime.fromtimestamp(os.path.getmtime(p),
+                                        tz=_dt.timezone.utc).date().isoformat()
+        after = on if on > since else None
+    return r, since, after
+
+
 def c19(ctx):  # regime detection: lag MEASURED and accuracy scored
-    lag = ctx.json("data/forward/regime_lag_dial.json")
+    lag = ctx.json(_LAG_DIAL)
     acc = ctx.json("data/loop_state/regime_estimator_accuracy.json")
+    # F130 / CL-1385: the lag dial was F28's, and CL-719 (A) retired the door
+    # it fed and its one code reader. Once that retirement is in force the
+    # dial is COUNTED in the reading and not judged as a live input (it could
+    # only ever read AMBER: nothing may re-measure it, research/
+    # R-CL1385-c19-retired-lag-dial.md); a write to it after that day is
+    # named AMBER, the record and the disk disagreeing.
+    retired = _retired_input(ctx, _LAG_DIAL) if lag is not None else None
+    retired_note, rewritten = "", None
+    if retired is not None:
+        r, since, rewritten = retired
+        retired_note = (f"lag dial retired ({r.basis.split(':')[0]}, in force "
+                        f"{since}): counted, not judged")
+        if rewritten is None:
+            lag = None
     if lag is None and acc is None:
+        if retired_note:
+            return _c(SKIPPED, "UNMEASURED — waiting on: estimator accuracy "
+                      f"record; {retired_note}", "module present")
         if not ctx.exists("adaptive_apex/runtime/regime_filter.py"):
             return _c(RED, "regime_filter.py absent", "")
         return _c(SKIPPED, "UNMEASURED — waiting on: regime_lag_dial / "
@@ -1280,12 +1326,20 @@ def c19(ctx):  # regime detection: lag MEASURED and accuracy scored
             stale.append(f"{name} was made by {v}; the shipped labeller is "
                          f"{LABELLER_VERSION}: re-measure it")
     problems += unknown
+    if rewritten is not None:
+        stale.append(f"lag dial is retired ({retired[0].basis.split(':')[0]}, "
+                     f"in force {retired[1]}) but was written on {rewritten}: "
+                     "its retirement and the disk disagree")
     if problems:
         return _c(RED, "; ".join(problems),
                   f"lag_trial={lag.get('trial_id') if lag else None}")
     if stale:
         return _c(AMBER, "; ".join(stale),
                   f"lag_trial={lag.get('trial_id') if lag else None}")
+    if retired_note:
+        return _c(GREEN,
+                  "causal-vs-hindsight accuracy scored per instrument by "
+                  f"{LABELLER_VERSION}; {retired_note}", "lag_trial=retired")
     return _c(GREEN,
               f"lag dial {lag.get('regime_lag_dial_bars') if lag else '?'} "
               "bars (worst-median, KC4-cited); causal-vs-hindsight "
@@ -1980,6 +2034,44 @@ def _m_blocked(ctx):
     return None if d is None else ("blocked_items",
                                    float(len(d.get("blocked") or [])))
 
+def _q19_alive(ctx):
+    """Q19.A1, "labels produced every bar". F130 / CL-1385: the retired lag
+    dial read GREEN "snapshot store present" whatever the regime loop did.
+    The loop's call log is NOT wired here: its freshness is store_liveness's
+    question by Hussain's CL-131 ruling (ledger addendum 633), pinned by
+    tests/test_cl123_regime_loop_lifecycle.py, and wiring it would take it
+    out of that census. Once the dial's retirement is in force this lens
+    names where the question is answered; until then it reads as before."""
+    retired = _retired_input(ctx, _LAG_DIAL)
+    if retired is not None and retired[2] is None:
+        return MonitorResult(
+            "Q19.A1", SKIPPED,
+            "the lag dial is retired (CL-719, in force "
+            f"{retired[1]}); whether labels are produced is HC.store_liveness's "
+            "reading of data/loop_state/regime_loop_calls.jsonl (CL-131, "
+            "ledger addendum 633)", "artifact=retired")
+    return alive_monitor(19, _LAG_DIAL, "regime_lag_dial.json")(ctx)
+
+
+def _q19_productive(ctx):
+    """Q19.P1, "live lag vs assumed F28 lag". F130 / CL-1385: once CL-719's
+    retirement of the F28 dial is in force there is no assumed lag to compare
+    against, and CL-719 (A) says to record the door vacuous with its reason.
+    Until then, and when the retired dial was written after it, the dial is
+    read as before (a write is c19's AMBER)."""
+    retired = _retired_input(ctx, _LAG_DIAL)
+    if retired is not None and retired[2] is None:
+        return MonitorResult(
+            "Q19.P1", SKIPPED,
+            "VACUOUS: the assumed F28 lag dial is retired (CL-719, ruled "
+            f"option (A), ledger 37c72257; in force {retired[1]}) and no "
+            "decision consumes a filtered regime label; a future regime "
+            "consumer carries its own lateness check against its own forward "
+            "paper P&L", "metric=retired")
+    return productive_monitor(19, _m_regime_lag,
+                              "regime_lag_dial.json")(ctx)
+
+
 def _m_regime_lag(ctx):
     d = ctx.json("data/forward/regime_lag_dial.json")
     if d is None or not isinstance(d.get("regime_lag_dial_bars"),
@@ -2074,6 +2166,8 @@ WIRINGS: Dict[int, Wiring] = {
                "targeting_table", _m_targeting_rows, "targeting_table"),
     18: Wiring("data/tester/blocked_snapshot.json", None, (),
                "blocked_snapshot", _m_blocked, "blocked_snapshot.json"),
+    # F130 / CL-1385: A1 and P1 are `_q19_alive` and `_q19_productive`,
+    # which read this row only while the dial's retirement is not in force.
     19: Wiring("data/forward/regime_lag_dial.json", None, (),
                "regime_lag_dial", _m_regime_lag, "regime_lag_dial.json"),
     20: Wiring(_KC, _kc4_registrations, ("trial_id", "basis"),
@@ -2189,7 +2283,11 @@ STAGE_BATCH = {24: "edge-map weight store", 25: "family-convention store",
 SNAPSHOT_G = {
     10: ("data/prospecting/crowding_gate.json", ("run_on", "seed_base")),
     18: ("data/tester/blocked_snapshot.json", ("as_of", "station")),
-    19: ("data/forward/regime_lag_dial.json", ("trial_id", "measured_on")),
+    # F130 / CL-1385: the label's provenance is the labeller that made the
+    # accuracy record (governing: "each label cites the window and estimator
+    # version"), not the retired lag dial's trial id.
+    19: ("data/loop_state/regime_estimator_accuracy.json",
+         ("labeller_version", "measured_on")),
     26: ("data/trials/cs_momentum_first_spawn.json",
          ("strategy_id", "basis")),
     31: ("data/trials/cs_momentum_first_spawn.json",
@@ -2413,6 +2511,8 @@ def build_registry() -> Dict[str, Monitor]:
     # stage-lens wait on T2 live. The creation funnel's own ledgers exist
     # NOW and nothing read them — see creation_funnel.py for the gap.
     reg["Q26.P1"] = _creation_funnel_monitor
+    reg["Q19.P1"] = _q19_productive
+    reg["Q19.A1"] = _q19_alive
     return reg
 
 
