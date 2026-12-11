@@ -122946,3 +122946,35 @@ RULINGS: CL-1416 — RULED by Hussain, 2026-12-11: *"yes stick to the design"* (
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1713 — F325 / CL-1405 BUILT at ec6ff710: a Sharia PASS past its window is re-screened at the first fabric tick after it, in or out of the snapshot, and the bridge never syncs a lapsed PASS, as R-CL1405-1 was RULED in addendum 1701 (session A5, worktree wt-A5, 2026-12-11)
+
+**The defect, with its file and quote.** `adaptive_apex/prospecting/creation_universe_sync.py` copied every approved ibkr verdict without reading its window: *"elif v.get("venue") == "ibkr" and bucket == "approved":"*. `ScreenOnTouchGate.route` re-screens a lapsed PASS only when something routes it, and only snapshot nodes are routed. Measured 2026-12-11 (`research/R-CL1405-lapsed-approvals.md` section 1.0): 74 FOREX approvals past their 2026-09-30 window, all mirror spellings outside every snapshot, all 74 synced into creation and all 74 read PASS at the testing gate (`forward_holds.screening_of`). No strategy stood on any of them.
+
+**The gap (R3).** Nothing re-screened a PASS whose instrument the fabric no longer watched, so the quarterly re-check (Q16) never ran on it. Nothing stopped the bridge copying a PASS that answers for nothing. Q8's "nothing past creation until it passes" was therefore unmet for those instruments.
+
+**The build (ec6ff710), exactly as the gate d5675efb specifies.**
+- `screening_gate.py`: `lapsed_approvals` (R1; an approved verdict whose window closed before `on`, the end inclusive, so a pending row with no window is swept once, not every tick), `lapsed_asset_class` (R2; the newest `universe_u-*.json` that names the instrument, else venue and spelling on the gate's own screener keys) and `sweep_lapsed` (R3; each lapsed verdict through the tick's own `gate.route`, on the same shelf).
+- `scripts/run_prospecting.py`: the sweep runs after the pre-screener and before `buckets.save`. A sweep failure is printed and the tick's other verdicts still save.
+- `creation_universe_sync.py` (R4): `build_synced_universe(path, on=...)` skips an approval past its window, and `sync_and_report` passes the tick's date. A lapsed PASS never reaches the synced file, even on a tick where the sweep did not run, so the testing gate reads NO_RECORD, held until screened (addendum 665).
+
+**What it does that the check does not require.** It makes the bucket record true rather than hiding the rows. It acts on every class and venue, not only the 74 FOREX mirrors. The bridge's refusal holds on a crashed tick or a hand-run sync.
+
+**Evidence.**
+- Gate reproduction, `research/R-CL1405-build-reproduces-gate.out.txt`: the gate's own harness on fresh copies of the live stores, run once with its candidate functions and once with the built ones. Both give lapsed 74, swept 74, synced 1,164 and testing PASS after 0. The swept lists and synced sets are identical, and the saved `screen_buckets.json` is byte-identical. The built bridge alone (C7) leaves 0 lapsed approvals synced.
+- Plants, `tests/test_cl1405_lapsed_approvals.py`: on HEAD 976394e1, 7 collected, 6 failed, 1 passed. The plant `test_plant_lapsed_pass_never_reaches_synced_file_or_reads_pass` failed at *"assert 'AUDEUR.FOREX' not in {'AUDEUR.FOREX', 'EURAUD.FOREX'}"*, and its twin `test_twin_in_window_and_boundary_pass_stay_synced_and_pass` passed. On the build, 7 collected, 7 passed.
+- Focused (`tools/suite_time.py focused --scanners`, 84 files): 1233 collected, 1231 passed, 1 failed, 1 error.
+  - The failure was `tests/test_cl544_nul_tail_readers.py`'s census on my first draft of `lapsed_asset_class`, which read a snapshot document inside a loop. Fixed before landing: one whole document now goes through the loop-free `_snapshot_nodes`.
+  - The error was `tests/test_f48_cited_evidence_unstaged.py`'s fixture hitting *"Permission denied"* on a temp git object (the environment, not this code).
+  - Both reran with the new tests and their neighbours: 65 collected, 65 passed. Live lane: 7 collected, 7 passed.
+- Note `research/R-CL1405-lapsed-approvals.md` section 6.
+
+**What it moves on the next fabric tick.** The 74 lapsed FOREX approvals go to `pending_screen` and leave creation. Their 74 twins stay hunted and stay PASS. The 1,160 in-window verdicts are untouched until 2027-01-01.
+
+RULINGS: R-CL1405-1 RULED yes by Hussain (addendum 1701); built as ruled, nothing provisional, no new ruling asked.
+
+FILES. `adaptive_apex/prospecting/screening_gate.py`, `adaptive_apex/prospecting/creation_universe_sync.py`, `scripts/run_prospecting.py`, `tests/test_cl1405_lapsed_approvals.py` (new), `research/R-CL1405-lapsed-approvals.md`, `research/R-CL1405-build-reproduces-gate.out.txt` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — a fabric that stalls across a window boundary leaves the last synced file in place; the testing gate's universe read stays undated
+* LIMIT — the crypto and equity screeners on an out-of-snapshot lapse are not exercised on the real record (0 such verdicts today); the crypto screener files a review request on a miss
