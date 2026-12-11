@@ -219,3 +219,37 @@ Expected RED on HEAD's modules, GREEN after.
   accrue, and the record will show why.
 
 RULINGS: R-CL1412-1 PROVISIONAL (step 3, option b), self-resolved, routed to amos-assistant.
+
+## 5. Step 4 results — the gate of record and the planted run (session A13, 2026-12-11)
+
+**Read against the pre-registration 3da54de3 (section 4).** The build is as section 4 says, and nothing more. It is in
+this tree's working copy and lands once the claim on `boundary_learning.py` clears. The claim waits on A9's F17, whose
+hunks are P5 only.
+
+**Gate of record** (`scripts/mc_cl1412_vindication_step.py`, committed alone at 04637e1c; 400 worlds per seed; seeds
+1412, 7 and 20261211):
+- `artifacts/mc_cl1412_vindication_step/run_20261211.json`: **PASS**. Criteria (a), (b), (c) and (d) hold for every
+  seed.
+  - Null world at the measured N: (b) steps 3.0-3.9% of class-phases and drops 0-0.1% of class-worlds.
+  - 5×-worse class at the measured N: decided in 9.5-10.3% of class-phases. This is the low power section 3 states.
+  - At 20× the N, the worse class drops within two phases in 97.8-98.4% of class-worlds.
+  - Null world at 20× the N: 28.9-31.3% wrong steps, drops 2.2-3.6%.
+- `artifacts/mc_cl1412_vindication_step/plant_sign_20261211.json`: **RED-AS-EXPECTED**. The raw sign as the shipped rule
+  fails (a) and (b) on every seed: it steps 100% of class-phases in the null world and drops 26.5-31.2% of classes.
+
+**Planted run** (`tests/test_cl1412_vindication_inputs.py`, 8 tests):
+- On HEAD's three modules, with only the new `vindication_arms.py` beside them: **7 failed, 1 passed**.
+  - The four plants failed for the reasons named: no slice report written; `KeyError: 'batch_id'`; the whole
+    vindication refused, `KeyError: 'b1'`; no class on the hand-off.
+  - Three twins also failed on HEAD. Their assertions read the new record: `MEASURED` in the deferral, `held`, and the
+    slice report. The off-boundary twin passed on both, as it should.
+- On the build: **8 passed**.
+
+**Unmoved:** `tests/test_learning_wires_fabric.py` (its P-R40 pin `test_pr40_step_defers_below_floor_and_holds_weights`
+uses the pooled-yield shape, kept) and `tests/test_overlay_adoption_2026_09_03.py` are in the focused set. Its counts
+are recorded in the build's addendum.
+
+**Agreement:**
+- The gate confirms the break-test: (a) is noise at today's N, and (b) holds without losing the demotion once the
+  evidence exists.
+- It also confirms the stated cost: at today's pass rates (b) seldom moves a weight.

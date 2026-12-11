@@ -1,0 +1,202 @@
+{
+ "class_sizes": [
+  181,
+  95,
+  80,
+  58,
+  7
+ ],
+ "gate": "mc_cl1412_vindication_step",
+ "outcome": "PASS",
+ "p0": 0.008741258741258742,
+ "per_seed": [
+  {
+   "criteria": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true
+   },
+   "scaled_20x": {
+    "better": {
+     "drop_rate": 0.0,
+     "step_rate": 1.0,
+     "wrong_rate": 0.0
+    },
+    "null": {
+     "drop_rate": 0.022,
+     "step_rate": 0.289,
+     "wrong_rate": 0.289
+    },
+    "worse": {
+     "drop_rate": 0.984,
+     "step_rate": 0.991,
+     "wrong_rate": 0.0
+    }
+   },
+   "seed": 1412,
+   "shipped": {
+    "better": {
+     "drop_rate": 0.0,
+     "step_rate": 0.3392,
+     "wrong_rate": 0.0
+    },
+    "null": {
+     "drop_rate": 0.001,
+     "step_rate": 0.0385,
+     "wrong_rate": 0.0385
+    },
+    "worse": {
+     "drop_rate": 0.013,
+     "step_rate": 0.0948,
+     "wrong_rate": 0.0013
+    }
+   },
+   "sign": {
+    "better": {
+     "drop_rate": 0.061,
+     "step_rate": 1.0,
+     "wrong_rate": 0.1988
+    },
+    "null": {
+     "drop_rate": 0.265,
+     "step_rate": 1.0,
+     "wrong_rate": 1.0
+    },
+    "worse": {
+     "drop_rate": 0.4595,
+     "step_rate": 1.0,
+     "wrong_rate": 0.0783
+    }
+   }
+  },
+  {
+   "criteria": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true
+   },
+   "scaled_20x": {
+    "better": {
+     "drop_rate": 0.0,
+     "step_rate": 1.0,
+     "wrong_rate": 0.0
+    },
+    "null": {
+     "drop_rate": 0.022,
+     "step_rate": 0.297,
+     "wrong_rate": 0.297
+    },
+    "worse": {
+     "drop_rate": 0.978,
+     "step_rate": 0.989,
+     "wrong_rate": 0.0
+    }
+   },
+   "seed": 7,
+   "shipped": {
+    "better": {
+     "drop_rate": 0.0,
+     "step_rate": 0.334,
+     "wrong_rate": 0.0
+    },
+    "null": {
+     "drop_rate": 0.0,
+     "step_rate": 0.0345,
+     "wrong_rate": 0.0345
+    },
+    "worse": {
+     "drop_rate": 0.0175,
+     "step_rate": 0.1,
+     "wrong_rate": 0.0013
+    }
+   },
+   "sign": {
+    "better": {
+     "drop_rate": 0.068,
+     "step_rate": 1.0,
+     "wrong_rate": 0.196
+    },
+    "null": {
+     "drop_rate": 0.284,
+     "step_rate": 1.0,
+     "wrong_rate": 1.0
+    },
+    "worse": {
+     "drop_rate": 0.471,
+     "step_rate": 1.0,
+     "wrong_rate": 0.0698
+    }
+   }
+  },
+  {
+   "criteria": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true
+   },
+   "scaled_20x": {
+    "better": {
+     "drop_rate": 0.0,
+     "step_rate": 1.0,
+     "wrong_rate": 0.0
+    },
+    "null": {
+     "drop_rate": 0.036,
+     "step_rate": 0.313,
+     "wrong_rate": 0.313
+    },
+    "worse": {
+     "drop_rate": 0.984,
+     "step_rate": 0.992,
+     "wrong_rate": 0.0
+    }
+   },
+   "seed": 20261211,
+   "shipped": {
+    "better": {
+     "drop_rate": 0.0,
+     "step_rate": 0.3257,
+     "wrong_rate": 0.0
+    },
+    "null": {
+     "drop_rate": 0.0,
+     "step_rate": 0.0297,
+     "wrong_rate": 0.0297
+    },
+    "worse": {
+     "drop_rate": 0.0175,
+     "step_rate": 0.1027,
+     "wrong_rate": 0.0013
+    }
+   },
+   "sign": {
+    "better": {
+     "drop_rate": 0.063,
+     "step_rate": 1.0,
+     "wrong_rate": 0.1923
+    },
+    "null": {
+     "drop_rate": 0.3115,
+     "step_rate": 1.0,
+     "wrong_rate": 1.0
+    },
+    "worse": {
+     "drop_rate": 0.492,
+     "step_rate": 1.0,
+     "wrong_rate": 0.0705
+    }
+   }
+  }
+ ],
+ "rule": "dhold",
+ "seeds": [
+  1412,
+  7,
+  20261211
+ ],
+ "shadow_n": 151,
+ "worlds_per_seed": 400
+}
