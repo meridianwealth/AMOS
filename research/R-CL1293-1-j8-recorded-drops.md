@@ -276,3 +276,41 @@ outside the sibling's span (kept). Values a random walk.
 
 A K1-K3 failure is recorded as found and the recommendation revisited in a new
 step 3, not tuned here. **Prediction:** K1-K3 hold; K4 near 0.
+
+## 10. Step 4: results (against the pre-registration 23bfdf3c)
+
+Run 2026-12-11: `py -3.14 -I scripts/mc_r_cl1293_1_j8_drops.py --live
+C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod --fresh 20261211 --out
+artifacts/r_cl1293_1/gate_run1.json`. **Verdict GREEN.** One harness change
+after the gate commit d0c19393, before this run, committed with these results:
+`--live PATH` names the repository whose `data/cache` and registry the real leg
+READS (each stem copied to a temp snapshot first), because a session worktree
+carries no live stores (§28.F). No criterion, arm or seed changed.
+
+| Seed | Worlds (with sibling) | Worlds with drops (bars) | K1 healthy fails | P-RULE caught | P-VERSION caught | P-GAP caught | P-VALUE caught | K4 O2 on P-RULE |
+|---|---|---|---|---|---|---|---|---|
+| 1293 | 300 (276) | 247 (1,415) | 0 | 276/276 | 276/276 | 300/300 | 300/300 | 0 |
+| 7 | 300 (275) | 257 (1,377) | 0 | 275/275 | 275/275 | 300/300 | 300/300 | 0 |
+| 20261211 | 300 (272) | 242 (1,281) | 0 | 272/272 | 272/272 | 300/300 | 300/300 | 0 |
+
+- **K1 holds**: 0 of 900 healthy worlds fail, 4,073 recorded drops all
+  re-derived from the bytes; every world resolved onto `_ohlcv` as drawn.
+- **K2 holds**: every plant caught in every world it applies to, every seed.
+- **K3 holds** (real leg, with the uncommitted build in this tree): J8 PASS on
+  the live cache, 436 kept stems, `fails` empty; the two stems not
+  byte-identical are LRLCY_US (1 recorded drop) and SGLN_LSE (22), both with
+  no J8 reason.
+- **K4 (reported)**: O2 catches 0 of 823 rule-defect worlds, as step 1's 0
+  of 12 predicted. The case for O3 over O2 is now our own measurement, not
+  only B sources.
+
+**Agreement:** the three legs agree that O0 (red on ruled behaviour) and O1
+(allowlist) fail; code and measurement agree that the drops are exactly
+CL-1026's record. They DISAGREE on one point: the vault's 751 text ("a tie
+reads byte-identically") against CL-1026's built drop. The measurement cannot
+settle that; it is the ruling R-CL1293-1 asks, with O3 recommended and O4 the
+alternative.
+
+**Simulation leg:** scripts/mc_r_cl1293_1_j8_drops.py
+
+The plants `tests/test_cl1293_j8_recorded_drops.py` (5 tests, RED on HEAD 976394e1 for the pre-registered reason, 5 passed with the build) land with the build, after the ruling.

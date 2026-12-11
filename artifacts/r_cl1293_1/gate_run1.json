@@ -1,0 +1,71 @@
+{
+ "gate": "mc_r_cl1293_1_j8_drops",
+ "preregistered": "research/R-CL1293-1-j8-recorded-drops.md section 9 (23bfdf3c)",
+ "real": {
+  "J8": "PASS",
+  "K3": true,
+  "fails": [],
+  "kept": 436,
+  "not_byte_identical_with_drops": {
+   "LRLCY_US": 1,
+   "SGLN_LSE": 22
+  }
+ },
+ "runs": {
+  "1293": {
+   "K1": true,
+   "K2": true,
+   "bars_dropped": 1415,
+   "first_green_fail": null,
+   "gap_caught": 300,
+   "green_fail": 0,
+   "not_on_ohlcv": 0,
+   "o2_rule_caught": 0,
+   "rule_caught": 276,
+   "value_caught": 300,
+   "version_caught": 276,
+   "with_sibling": 276,
+   "worlds": 300,
+   "worlds_with_drops": 247
+  },
+  "20261211": {
+   "K1": true,
+   "K2": true,
+   "bars_dropped": 1281,
+   "first_green_fail": null,
+   "gap_caught": 300,
+   "green_fail": 0,
+   "not_on_ohlcv": 0,
+   "o2_rule_caught": 0,
+   "rule_caught": 272,
+   "value_caught": 300,
+   "version_caught": 272,
+   "with_sibling": 272,
+   "worlds": 300,
+   "worlds_with_drops": 242
+  },
+  "7": {
+   "K1": true,
+   "K2": true,
+   "bars_dropped": 1377,
+   "first_green_fail": null,
+   "gap_caught": 300,
+   "green_fail": 0,
+   "not_on_ohlcv": 0,
+   "o2_rule_caught": 0,
+   "rule_caught": 275,
+   "value_caught": 300,
+   "version_caught": 275,
+   "with_sibling": 275,
+   "worlds": 300,
+   "worlds_with_drops": 257
+  }
+ },
+ "seeds": [
+  1293,
+  7,
+  20261211
+ ],
+ "verdict": "GREEN",
+ "worlds": 300
+}

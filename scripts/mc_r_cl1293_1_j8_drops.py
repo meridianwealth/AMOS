@@ -257,9 +257,14 @@ def run_seed(seed: int, worlds: int) -> dict:
     return t
 
 
-def real_leg() -> dict:
+def real_leg(live=None) -> dict:
+    """K3 on a cache. `live` names a repository whose `data/` is READ (each
+    stem copied to a temp snapshot first, CL-631): a session worktree carries
+    no live stores (ARCH-06 section 28.F), so its real leg names the live tree."""
     import scripts.mc_cl279_money_path_source as g
-    real = g.real_leg(g.shipped())
+    if live is not None:
+        g.REPO = pathlib.Path(live)
+    real = g.real_leg(g.shipped(), cache=g.REPO / "data" / "cache")
     drops = {k: v.get("recorded_drops") for k, v in real["kept_on_ohlcv"].items()
              if not v["byte_identical"]}
     return {"J8": real["J8"], "fails": real["fails"], "kept": len(real["kept_on_ohlcv"]),
@@ -273,6 +278,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--fresh", default=None, help="the fresh seed, YYYYMMDD (default: today UTC)")
     ap.add_argument("--no-real", action="store_true")
+    ap.add_argument("--live", default=None, help="the repository whose data/cache the real leg reads (read-only)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     fresh = int(a.fresh or _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%d"))
@@ -282,7 +288,7 @@ def main(argv=None):
               "preregistered": "research/R-CL1293-1-j8-recorded-drops.md section 9 (23bfdf3c)",
               "worlds": a.worlds, "seeds": seeds, "runs": runs}
     if not a.no_real:
-        report["real"] = real_leg()
+        report["real"] = real_leg(a.live)
     ok = all(r["K1"] and r["K2"] for r in runs.values()) and (a.no_real or report["real"]["K3"])
     report["verdict"] = "GREEN" if ok else "RED"
     text = json.dumps(report, indent=1, sort_keys=True) + "\n"
