@@ -173,6 +173,7 @@ Records: `artifacts/mc_cl1433_extractability_seed1433.json`, `artifacts/mc_cl143
 **Read with the numbers, not past them:**
 - **Level:** the shipped factor is unbiased to within 0.03 and its error (0.08-0.10) is a fifth of the carried prior's (0.46-0.48). That is what C-O10 asks of a multiplier.
 - **Rank:** at 3,000 days the factor orders patches weakly (0.21-0.26); at 6,000, moderately (0.52-0.69). **The Pearson plant ranks as well or better at both lengths** while sitting 0.34-0.35 too low in level: the average is the better-ordered and the worse-levelled number. This is the disclosure carried with PROVISIONAL R-CL1433-1: on short-history patches C-O10 adds noise to the ordering it corrects in level. Of the 44 live patches it measures (section 1), every one holds at least 2,630 days and the two largest hold 9,304 and 11,256.
+- *(Dated correction to the Rank bullet above, 2026-12-11, same day; the bullet is RETRACTED in two clauses, not deleted:)* (i) "ranks as well or better at both lengths" is WRONG — `tools/verify_claims.py` read it so against the records: at T=6,000 on seed 14331211 Pearson ranks 0.45 against A's 0.54. Read: **Pearson ranks better at T=3,000 on every seed (0.34-0.54 against 0.21-0.26) and at T=6,000 on two seeds of three.** (ii) "every one holds at least 2,630 days" is WRONG — 2,630 is `crypto/global/commodity-gold`, which is UNMEASURED; re-read from `research/R-CL1433-gate/step1_diversification.out`, the measured minimum is 3,305 days (`equity/UK/health`), then 4,337, 5,168, 5,531, so some live patches sit near the gate's T=3,000, where the factor ranks weakly.
 - **Basket vs member (arm M, pre-mortem 3):** a single member's D is HIGHER than its basket's by 0.04-0.06 on every seed, so the basket penalises more than a member a strategy would trade — the conservative direction, as the module's docstring says.
 
 ### Scenarios the research covered, checked against the gate
@@ -183,3 +184,15 @@ Records: `artifacts/mc_cl1433_extractability_seed1433.json`, `artifacts/mc_cl143
 - Edge decay (C-O9): no factor, no figure; pinned by `tests/test_cl1433_diversification.py` (plant a: no `life_remaining=` is fabricated; the latency fold's exclusions and the unmeasured half-life text).
 
 **Agreement:** store, gate and contract agree the carried 1.0 over-credits diversification (live mean D 0.656; plant C's error 0.46-0.48) and that the ruled tail estimator recovers a patch's level within 0.10, unbiased; they DISAGREE on ordering, where the average (Pearson) ranks patches as well or better than the ruled tail at every length tested, and on short histories (3,000 days) the tail ranks weakly. For C-O9 every leg agrees no factor can be built honestly today: latency is measured (0-10 days, creation half) and edge life is not.
+
+*(Dated correction to the Agreement line above, 2026-12-11, same day: "ranks patches as well or better than the ruled tail at every length tested" is RETRACTED as WRONG; read "the average (Pearson) ranks better at 3,000 days on every seed and at 6,000 on two of three", as the correction under the Rank bullet says.)*
+
+## 6. Step 4a — pre-registration, round 2 (2026-12-11; committed alone, before the gate is changed)
+
+**Why a second round.** `tools/ask_readiness.py` read this note NOT READY, and each finding is correct: the gate's commit f05e6bcb also carried the build (G1: a gate is committed alone); no record carries an o4e feasibility block (F2); and the re-fetch and verify records were missing (R1, V1). Round 1's numbers stand as run (section 5). The verify run also read one result claim WRONG, struck and corrected above.
+
+Gate: `scripts/mc_cl1433_extractability.py`. Its ONLY change, committed alone after this section: before any world is drawn or scored it calls `prereg_feasibility.require_inputs` on the deciding inputs' counts, read from the design alone — J2 and J5 over the 120 design worlds (`times_entry(120, 30)` each; measured worlds are a subset, reported as J3), J4 over its 6 identity probes (`times_entry(6, 6)`) — and writes the block into the record. No world, arm, criterion or score line changes.
+
+Criteria restated VERBATIM from section 4 (09a74707), nothing moved: **J2** mean |A - true D| <= 0.12 and below B's and C's; **J5** |bias| <= 0.05; **J4** identity; **J1** (rank, overall and per T), **J3** and M - A reported. Plants: C must FAIL J2; B must FAIL J5. GREEN = A passes J2, J5 and J4 on every seed and both plants fail. Seeds 1433, 20261211 and **14331212** (fresh, never run); 120 worlds each. Records `artifacts/mc_cl1433_extractability_r2_seed<seed>.json`, run with `--prereg` naming this section's commit. The fixed seeds must reproduce round 1 exactly (the block draws nothing).
+
+Deciding inputs: J2, J5, J4
