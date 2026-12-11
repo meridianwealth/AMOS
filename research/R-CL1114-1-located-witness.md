@@ -993,3 +993,37 @@ FEASIBLE on both, read before anything was scored. Records `artifacts/mc_r_cl111
 
 **Verdict: GREEN**, figures in line with section 24's. Round 5d with L1 and L2 is the recommendation
 for R-CL1114-1; it lands only after both R-CL1114-1 and the S4 §46.3 repair are ruled.
+
+## 28. Step 4c: pre-registration 6 (fixed before the wrapper gate `scripts/mc_r_cl1114_1f_located_witness.py` is written)
+
+*Why a sixth:* pre-registration 5 (a4d3480a) named the scenario gate without pinning it by blob
+(ask_readiness G1) and listed its deciding inputs one per line where the reader takes one line (F2),
+so its results (section 27) cannot stand as the ruled step 4. Its text is not edited; this one is
+the same test, written so it is read, on fresh seeds. Seeds 20261221-20261228 are SEEN.
+
+**What is tested:** round 5d, exactly as gate 4 tests it, with nothing changed but two constants
+(the commit the candidate, `series/split_adjust.py` and the scenario gate are loaded from, set to
+THIS commit; and the C6 seeds). The gates under test, each existing and unchanged since:
+
+The gate under test: `scripts/mc_r_cl1114_1d_located_witness.py` at blob `0615572c2f01edc46019112a965cca2684ff559f`
+
+The scenario gate C6 runs: `scripts/mc_f70_data_acts.py` at blob `347cf28c63f46ee3fdfbcef0fe79dc7640712690`
+
+Gate 3's code (worlds, cells, C1-C4, C6's wiring) is loaded by gate 4 at commit f6c29579.
+
+**Seeds:** **20261229 (run 11) and 20261230 (run 12)**; C6's seeds **20261231 and 20270101**. None
+has been run by any design or gate. Both runs scored, both must pass.
+
+**Criteria:** section 23's, unchanged in text: C1, C2, C3, C4, C6 as section 17 (C6: S4 REPORTED,
+deciding nothing); C5′ the served bytes of every `witness_step` application on W1b, W4, W5 against
+the true adjusted series, no bar off by more than 1e-6 and no missing bar the reading did not drop.
+Reported, deciding nothing: C5 (the bar label), W3 per cell, HEAD's apply rate, S4 per seed.
+
+**Prediction:** C1 PASS (34 applied, 0 moved, 0 seams left); C2-C4 PASS; C5′ PASS (0 wrong); C6 PASS;
+S4 RED on both C6 seeds; C5 (reported) failing only on W5 at small ratios; W3 (reported) up to about
+half of the 1.02-1.1 worlds and under 5% at 1.2 and above.
+
+**Deciding inputs:** seeds, c6_seeds, consulted_set, young_hold, guard, served
+
+**Records.** `artifacts/mc_r_cl1114_1/run11.json` and `run12.json`, in the results commit; the
+wrapper gate committed ALONE before either run.
