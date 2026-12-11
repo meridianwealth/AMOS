@@ -93,3 +93,31 @@ from a session's, and O1 does not fit the route his decisions take. O2 is the on
 whose word a lane row stands; its costs are latency and a patch binding. G-C is a gap in every option.
 
 **Four-step: step 1 of 4**
+
+## 7. Step 2: sources, fetched and quoted
+
+Fetched 2026-12-11 by a research leg in this session. Grades by addendum 411's scale. The estate's own store
+was read first: `research/R-F109-adopt-authority.md` already grades in-toto and TUF A for *bind the approval
+to the artefact, check at consumption*, and `research/R-CL616-role-7-release-operator.md` relies on it. Every
+quote below came back through the fetch tool's summariser (quotes cut near 125 characters); the bytes were
+not seen raw, which is stated so a reader checks the words before leaning on them.
+
+| Grade | # | Source (for B: what the publisher sells) | Depth | Verbatim | Bears on |
+|---|---|---|---|---|---|
+| A | S1 | NIST SP 800-53 Rev 5, official OSCAL catalog, https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json (an official standard; controls, not measurements) | full text of AC-3, AC-5, AC-6 (AU-2, AU-3, AU-10 not read) | AC-5: "Define system access authorizations to support separation of duties." AC-6(9): "Log the execution of privileged functions." AC-3(10) Audited Override: "Override conditions are defined by organizations and used only in those limited circumstances." | An override (a PIN or PARK is one) is logged, and an authorization must be able to tell roles apart. On one account O1 and O3 cannot; O2 is a way to; O4 is the audit half only. AC-3(10)'s "by" names who may override; a free-text "by" does not establish it. |
+| A | S2 | The Update Framework specification, https://theupdateframework.github.io/specification/latest/ (an official spec; graded A in R-F109) | full text | §2.1.4: "To prevent an adversary from replaying an out-of-date signed metadata file whose signature has not yet expired" | For O2: bind the approval to the artefact (here, the patch) and refuse a replay. |
+| A | S3 | in-toto specification, https://raw.githubusercontent.com/in-toto/docs/master/in-toto-spec.md (the USENIX 2019 paper is graded A in R-F109; this run read the spec) | full text of the spec | §1.5.2: "Finally, in-toto inherently does not protect against attackers replaying older, as-yet unexpired layouts." | **Argues against binding alone:** a bound approval can still be replayed for the SAME artefact later; replay needs its own defence (one use, or a date). Against O2 as first stated. |
+| A | S4 | EU AI Act, Article 14, read on https://artificialintelligenceact.eu/article/14/ (official law, third-party mirror, not EUR-Lex) | full text of Art. 14 | Art. 14(4)(d): "to otherwise disregard, override or reverse the output of the high-risk AI system" | A human override must exist and be reversible ("reverse"): bears on G-C, the lift. Does not choose among O1-O4; this system's legal class is not assessed. |
+| A | S5 | Stanton, Theofanos, Prettyman & Furman, "Security Fatigue", IT Professional 18(5), 2016 | abstract only, **NOT USED** | "Participants expressed a sense of resignation, loss of control, fatalism, risk minimization, and decision avoidance." | Argues the other way: friction in authorization leads users to route around it (here, a hand edit, O3). Not relied on. |
+| A | S6 | Beautement, Sasse & Wonham, "The compliance budget", NSPW 2008 | not read (403/404), **NOT USED** | none | Listed as the literature the friction argument belongs to. Not relied on. |
+
+**What step 2 settles.** S1 (read in full): an override is a privileged act, it is logged, and the log must say
+on whose authority, which a shared account cannot supply by itself. That is against O1 and O4 and for O2's
+shape. S2 and S3 (read in full) agree on binding the approval to the artefact, and S3 adds what O2 lacks as
+first stated: a bound approval can be replayed later for the same patch, so each authority must be usable
+ONCE. S4 (read in full) requires that an override can be reversed, which is G-C. The friction argument (S5,
+S6) could not be read past an abstract: it is carried to step 3 as a risk to break-test, not as a finding.
+No source measures whether a token-bound writer prevents misuse on a shared account: that is E, and step 4's
+gate is that experiment on the lane's own scenarios.
+
+**Four-step: step 2 of 4**
