@@ -3912,6 +3912,9 @@ FAULT_CLASS: Dict[str, str] = {
     # holdout_is_thin read off a DatedBoundary attribute that does not exist;
     # always False
     "CL-1447": "K02",
+    # dispatcher re-hands a no-open-row cluster whose close is held; no park
+    # possible
+    "CL-1448": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
