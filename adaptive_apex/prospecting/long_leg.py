@@ -25,8 +25,14 @@ is the benchmark. The asset's drift on held bars is credited to the long leg on
 purpose: the question is what a long-only holder can EXTRACT (P-R22), not alpha,
 which is the judge's (MOP 2012 Eq. 7 names the drift piece).
 
-A patch's share is the MEAN over its present screens that carry both legs, with
-coverage (measured / present) in the basis. No measured screen -> None: the
+A patch's share is POOLED: ``leg_share(mean on, mean off)`` over its present
+screens that carry both legs, with coverage (measured / present) in the basis.
+Pooling averages the noise out before the clip; a mean of per-screen shares
+carries each clipped share's upward bias (research note sections 5-7: credited to
+short-only patches ~1.4% pooled against ~6% averaged). DISCLOSED with the
+PROVISIONAL: a short-only effect whose long leg sits within sampling noise of
+zero is credited a small share, not exactly zero; exact zero holds wherever the
+pooled long leg is <= 0. No measured screen -> None: the
 index's neutral prior stays and its basis says C-O8 is unenforced for that
 patch. An unmeasured screen is never read as 0 or as 1 (R4 clause (c)).
 
@@ -64,6 +70,18 @@ def leg_share(on: float, off: float) -> float:
     return on / (on - off)  # on > 0 > off, so this lies in (0, 1)
 
 
+def pooled_share(legs: Iterable[Tuple[float, float]]) -> float:
+    """One patch's share from its screens' (on, off) legs, POOLED: the
+    share of the mean legs, not the mean of the shares."""
+    legs = list(legs)
+    if not legs:
+        raise LongLegMisuse("pooled_share of no legs: UNMEASURED is None, "
+                            "never a number")
+    on = sum(a for a, _ in legs) / len(legs)
+    off = sum(b for _, b in legs) / len(legs)
+    return leg_share(on, off)
+
+
 def screen_legs(summary: str) -> Tuple[bool, Optional[Tuple[float, float]]]:
     """(present, legs or None) from one screen trial's result line."""
     s = summary or ""
@@ -83,6 +101,7 @@ class PatchLongLeg:
     share: Optional[float]
     measured: int
     present: int
+    #: measured screens whose own on-leg is <= 0 (reported; the share is pooled)
     short_only: int
     basis: str
 
@@ -116,26 +135,25 @@ def patch_long_leg(pool_rows: Iterable[Mapping],
         patch = patch_of(inst) if inst else None
         if patch is None:
             continue
-        shares, n_present, n_short = acc.get(patch, ([], 0, 0))
+        legs_seen, n_present, n_short = acc.get(patch, ([], 0, 0))
         n_present += 1
         if legs is not None:
-            s = leg_share(*legs)
-            shares.append(s)
-            n_short += 1 if s == 0.0 else 0
-        acc[patch] = (shares, n_present, n_short)
+            legs_seen.append(legs)
+            n_short += 1 if legs[0] <= 0 else 0
+        acc[patch] = (legs_seen, n_present, n_short)
     out = {}
-    for patch, (shares, n_present, n_short) in sorted(acc.items()):
-        if shares:
-            share = sum(shares) / len(shares)
-            basis = (f"long_leg_share {share:.3f} measured: mean over "
-                     f"{len(shares)} of {n_present} present screens carrying "
-                     f"both legs ({n_short} short-leg-only, scored 0 by C-O8); "
-                     "against flat, PROVISIONAL R-CL1402-1")
+    for patch, (legs_seen, n_present, n_short) in sorted(acc.items()):
+        if legs_seen:
+            share = pooled_share(legs_seen)
+            basis = (f"long_leg_share {share:.3f} measured: pooled legs of "
+                     f"{len(legs_seen)} of {n_present} present screens "
+                     f"({n_short} with on <= 0); against flat, C-O8 exact zero "
+                     "where the pooled long leg <= 0, PROVISIONAL R-CL1402-1")
         else:
             share = None
             basis = (f"long_leg_share UNMEASURED: 0 of {n_present} present "
                      "screens carry both legs")
-        out[patch] = PatchLongLeg(patch, share, len(shares), n_present,
+        out[patch] = PatchLongLeg(patch, share, len(legs_seen), n_present,
                                   n_short, basis)
     return out
 

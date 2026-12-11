@@ -1,0 +1,80 @@
+{
+  "I4_identity": true,
+  "R24": "CL-1402 long-leg share: cash-benchmark arm vs unconditional-mean arm vs carried 1.0 prior",
+  "arms": {
+    "A_cash": {
+      "I1_exact_zero_rate": 0.655,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 0.0693,
+      "I2": false,
+      "I2_mean_abs_err": 0.1468,
+      "I3": true,
+      "I3_spearman": 0.8539,
+      "pass": false
+    },
+    "B_uncond": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 0.5143,
+      "I2": false,
+      "I2_mean_abs_err": 0.3494,
+      "I3": false,
+      "I3_spearman": 0.0172,
+      "pass": false
+    },
+    "B_uncond_patch": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 0.5,
+      "I2": false,
+      "I2_mean_abs_err": 0.3406,
+      "I3": false,
+      "I3_spearman": 0.047,
+      "pass": false
+    },
+    "C_prior": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 1.0,
+      "I2": false,
+      "I2_mean_abs_err": 0.2482,
+      "I3": false,
+      "I3_spearman": 0.0,
+      "pass": false
+    },
+    "C_prior_patch": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 1.0,
+      "I2": false,
+      "I2_mean_abs_err": 0.2596,
+      "I3": false,
+      "I3_spearman": 0.0,
+      "pass": false
+    },
+    "P_pooled_patch": {
+      "I1_exact_zero_rate": 0.8,
+      "I1_reported": false,
+      "I1b": true,
+      "I1b_short_only_credit": 0.0112,
+      "I2": true,
+      "I2_mean_abs_err": 0.0649,
+      "I3": true,
+      "I3_spearman": 0.9604,
+      "pass": true
+    }
+  },
+  "plants": {
+    "B_uncond_fails_I3": true,
+    "C_prior_fails_I1b": true
+  },
+  "prereg": "f2f025bf (amending ec9a6adc)",
+  "seed": 20261211,
+  "verdict": "GREEN",
+  "worlds": 600
+}
