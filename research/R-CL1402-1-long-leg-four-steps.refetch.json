@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1402-1-long-leg-four-steps.md",
+ "rows": [
+  {
+   "key": "0da9610953a01e32",
+   "url": "https://fairmodel.econ.yale.edu/ec439/jpde.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text read",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  },
+  {
+   "key": "27a5451f04d87ce3",
+   "url": "https://repub.eur.nl/pub/130144/Repub_130144_O-A.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF undecodable; quote, pages and Table A2 unchecked",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  },
+  {
+   "key": "32d29f7b89f8d4ae",
+   "url": "https://fairmodel.econ.yale.edu/ec439/jpde.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF undecodable; Eq. 7 phrase not readable",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  },
+  {
+   "key": "3dfac0d61da3d337",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:288-302",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only through tool summary of abstract",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  },
+  {
+   "key": "63e19562c20ae42c",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:108:y:2013:i:2:p:275-301",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract seen only via summary; summary says 'make up'",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  },
+  {
+   "key": "682647d7402463a7",
+   "url": "https://repub.eur.nl/pub/130144/Repub_130144_O-A.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF undecodable; short-legs quote not readable",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  },
+  {
+   "key": "a71a2e637f6bbfca",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:108:y:2013:i:2:p:275-301",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract seen only via tool summary; wording make up vs comprise unresolved",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  },
+  {
+   "key": "d1fa1a630ca6201e",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:288-302",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both abstract sentences seen only through tool summary",
+   "run": "978c04aa-5829-4a57-a5bc-063f2c310aab"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "978c04aa-5829-4a57-a5bc-063f2c310aab",
+   "cost_usd": 0.15045299999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
