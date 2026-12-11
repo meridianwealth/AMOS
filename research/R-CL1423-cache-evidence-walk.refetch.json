@@ -3,66 +3,75 @@
  "note": "research/R-CL1423-cache-evidence-walk.md",
  "rows": [
   {
-   "key": "14134711f96aa5d0",
-   "url": "https://git-scm.com/book/en/v2/Git-Internals-Packfiles",
-   "verdict": "PARTIAL",
-   "why": "Quote present; page prose says 9 bytes, row says ~20.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
-  },
-  {
    "key": "17fb284950775107",
    "url": "https://dev.to/shcheklein/how-to-version-large-files-with-git-2ij1",
-   "verdict": "VERIFIED",
-   "why": "Exact sentence present in the article.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and Iterative CTO affiliation via tool only",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
   },
   {
    "key": "208c77874854b32a",
    "url": "https://github.com/git/git/blob/master/Documentation/technical/pack-heuristics.adoc",
-   "verdict": "VERIFIED",
-   "why": "Quote present in the gitster IRC delta-rules list.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via extraction tool; looked present",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
   },
   {
    "key": "38abf4b21e525316",
    "url": "https://git-scm.com/docs/git-gc",
-   "verdict": "VERIFIED",
-   "why": "gc.auto text and default 6700 match.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
+   "verdict": "SUMMARY-ONLY",
+   "why": "gc.auto text, default 6700, via extraction only",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
   },
   {
    "key": "7be629b01ebe54a7",
    "url": "https://csrc.nist.gov/glossary/term/log_archival",
-   "verdict": "UNFETCHABLE",
-   "why": "Timeout once, then HTTP 503; page never read.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Definition shown only through tool extraction",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
   },
   {
    "key": "88189f740883d18e",
    "url": "https://blog.github.com/engineering/scaling-gits-garbage-collection/",
-   "verdict": "VERIFIED",
-   "why": "150 bytes per object during repacking sentence present.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
+   "verdict": "SUMMARY-ONLY",
+   "why": "150-byte sentence seen only via tool extraction",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
+  },
+  {
+   "key": "c3730312b39ecc92",
+   "url": "https://git-scm.com/book/en/v2/Git-Internals-Packfiles",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and 9-byte figure seen only via tool summary",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
   },
   {
    "key": "ed7cba0d1f3061af",
    "url": "https://csrc.nist.gov/glossary/term/log_file_integrity_checking",
-   "verdict": "VERIFIED",
-   "why": "Definition begins with the quoted comparison text.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Definition shown only through tool extraction",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
   },
   {
    "key": "f1459f8d3f2e75d1",
    "url": "https://www.rfc-editor.org/rfc/rfc6962",
-   "verdict": "VERIFIED",
-   "why": "Section 3.1 contains the MUST store entire chain sentence.",
-   "run": "4a055365-6132-461a-8415-8ce6b8414eeb"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Phrase in section 3.1 seen via tool only",
+   "run": "7b8b646d-f1f7-4146-8852-da6590c74a54"
   }
  ],
  "runs": [
   {
    "session_id": "4a055365-6132-461a-8415-8ce6b8414eeb",
    "cost_usd": 0.1371367,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  },
+  {
+   "session_id": "7b8b646d-f1f7-4146-8852-da6590c74a54",
+   "cost_usd": 0.12797640000000002,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
