@@ -309,3 +309,48 @@ needed: no figure is estimated.
 (3.1, "not taken"); whether quarterly is the right cadence (Q16, ruled); the crypto screener's
 review-queue side effect on an out-of-snapshot re-screen (break O1 b). There are 0 such verdicts
 today, so it cannot be measured on the real record.
+
+## 5. Step 4c — results, against the pre-registration 2dedc6e8
+
+Gate `scripts/mc_cl1405_lapsed_approvals.py` at d5675efb, committed alone before this run. It was run
+once, 2026-12-11, on copies of the live tree's stores. The output is `research/R-CL1405-gate.out.txt`,
+and it prints every input's sha256 (buckets 5e15be1ba47e96bc, hand file 5c428ffba7cc4d39, discovered
+3c9fe4387742705b, register 3242b9acf3851b71, 102 snapshots).
+
+| Criterion | Result | Figure |
+|---|---|---|
+| C1, O0 reproduced | **PASS** | lapsed 74, synced 74, testing gate reads PASS on 74 |
+| C2, O1 on the real record | **PASS** | swept 74; still lapsed 0; in-window verdicts moved 0; testing PASS after 0; re-approved 0; left the synced file 74 of the expected 74; the 74 now `pending_screen` |
+| C3, coverage | **PASS** | 74 mirror twins read PASS before and 74 after; lost 0 |
+| C4, plant still passing | **PASS** | re-approved until 2026-12-31 and still synced |
+| C5, plant boundary | **PASS** | `valid_until == on` not swept, still approved, still synced |
+| C6, R1 | **PASS** | a second sweep re-screened 0 |
+| C7, R4 | **PASS** | with no sweep, the bridge alone keeps 0 lapsed approvals in the synced file |
+
+**GATE PASS. The recommendation of 3.2 stands as specified.** None of 3.3's five failure modes
+occurred. The 74 re-screen to `pending_screen`, the fail-closed default (*"commodity/forex admissions
+are ruling acts, never defaults"*), because no universe file names them today. All 74 leave creation,
+and no economic coverage is lost: each one's twin is still hunted and still reads PASS.
+
+**Did it miss a scenario the research covered?** S1 §3.3's "re-entry needs a positive determination"
+is C4 (a re-screen that still finds a PASS note re-approves) and C2 (one that finds none does not).
+S1 §3.1 and S3 §4.3's "all holdings" is C2's sweep over instruments outside every snapshot. S2 and
+S4's monthly-cadence argument is out of scope by Q16 and is stated as a limit in section 4. The
+crypto and equity screeners on an out-of-snapshot lapse are not exercised, because there are 0 such
+verdicts today (section 4, NOT tested). The gate's screeners for those classes RAISE if called, and
+none was called.
+
+**Agreement:** the three legs agree. The code (step 1) shows a lapsed PASS reaching testing as PASS.
+The record (Q8, Q16 and CL-652's "keeps its approval to its own expiry") intended it to lapse. The
+research (S1 §2, §3.4) reads an undetermined status as not compliant. They DISAGREE on one point
+only, cadence: S2 and S4 argue monthly, and Q16 rules quarterly. That is carried as a limit and not
+re-opened.
+
+**R-CL1405-1, for Hussain (Sharia screen and creation universe; not built, not provisional):**
+Approve O1: every Sharia PASS past its window is re-screened at the first fabric tick after it,
+whether or not the fabric still watches the instrument, and creation and the testing gate never read
+a lapsed PASS as a PASS. Today that moves the 74 lapsed FOREX approvals (all mirror spellings, such
+as AUDEUR for EURAUD) to `pending_screen` and takes them out of creation. Their 74 twins stay hunted
+and stay PASS. Basis: sections 1.0, 2.3, 3.2 and 5 of this note.
+
+RULINGS: R-CL1405-1 open, for Hussain. No self-resolved provisional (a Sharia row).

@@ -1,0 +1,15 @@
+R24: deterministic: no draws; the seed leg of FIX_DRILL step 13 does not apply
+ON 2026-12-11 WINDOW 2026-12-31
+input config/instrument_universe.yaml: sha256 5c428ffba7cc4d39 lines 244
+input data/prospecting/instrument_universe_discovered.yaml: sha256 3c9fe4387742705b lines 4603
+input data/prospecting/screen_buckets.json: sha256 5e15be1ba47e96bc lines 10238
+input data/compliance/screening_register.jsonl: sha256 3242b9acf3851b71 lines 188
+input snapshots: 102 files, 1205 instruments
+C1 PASS: lapsed 74, synced 74, testing PASS 74
+C2 PASS: swept 74, still lapsed 0, in-window moved 0, testing PASS after 0, re-approved 0, left synced 74 (expected 74); buckets after: {"approved": 0, "pending_screen": 74}
+C3 PASS: twins 74, PASS before 74, PASS after 74, lost 0
+C4 PASS: plant approved until 2026-12-31, synced True
+C5 PASS: swept False, bucket approved until 2026-12-11, synced True
+C6 PASS: second sweep re-screened 0
+C7 PASS: lapsed in synced without the sweep: 0
+GATE PASS
