@@ -3198,6 +3198,15 @@ CLUSTERS = (
         tier=3,
         note="fabric contract step 3 (session A6, 2026-12-10); tier 3 by the stated definition, provisional DECLINED PROPOSALS at intake — F07-HUNT-ALLOCATOR-LEARNER: F07 is creation's hunt allocator learner (arm rates, tier budget, spawn priors); this row is the fabric's own output or record, which F07's code neither writes nor fixes; F103-CACHE-PAIR-JOINT-READ: F103 is a torn read of a cache CSV and its sidecar; this row has nothing to do with series cache reads and shares emission.py by file only; F314-UNIVERSE-DEPARTURE-UNWIRED: F314 is the universe writer never deriving a node's listing status (departures); this row is a different fabric mechanism that only shares emission.py / run_prospecting.py; F322-TABLE-CUT-BY-VOLATILITY: that cluster is which patches the table cut keeps (ranking by volatility); this row is the provenance fields every kept row lacks, whatever the ranking; F327-ATTENTION-LADDER-UNWIRED: that cluster is built fabric mechanisms the tick never calls; this row is table rows written without ruled provenance fields 5-7, a writer field gap not an unwired module.",
     ),
+    Cluster(
+        key="F338-COLD-START-SEED-UNRECORDED",
+        mechanism="the cold-start seed is merged into patch evidence on every tick and no store records what was seeded or which classes went unseeded",
+        rows=("1427",),
+        founded_on=("1427",),
+        files=("scripts/run_prospecting.py", "adaptive_apex/prospecting/cold_start.py"),
+        tier=3,
+        note="found closing F324 / CL-1404 (session A11, 2026-12-11); contract step 3 section 5.2 (e) DECLINED PROPOSALS at intake — F142-RULE-BREADTH: that cluster is rule breadth across families; this row is the cold-start seed application left unrecorded; F156-DISCOVERED-BASIS-MISATTRIBUTED: that cluster is a discovered instrument basis misattributed; this row is the unrecorded cold-start seed; F324-COLD-START-CLASS-KEY: that cluster is the seed class key spelling; this row is that no store records the seed being applied, a recording gap.",
+    ),
 )
 
 

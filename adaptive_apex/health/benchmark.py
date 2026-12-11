@@ -3850,6 +3850,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1424": "K07",
     # a vendor-charged failed call ledgered at zero cost
     "CL-1425": "K07",
+    # cold-start seed applied on every tick, recorded in no store; C-D13
+    # ungradeable from the ledger
+    "CL-1427": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
