@@ -208,3 +208,51 @@ not money; the L1/L2 ratio stays unmeasurable until L2 runs. The L1 finding feed
 ruling lets the index read it.
 
 **Four-step: step 3 of 4**
+
+## 9. Step 4: pre-registration (committed alone, before the gate)
+
+Gate `scripts/mc_r_cl1407_1_ladder.py`, committed ALONE after this section. It imports one estate name,
+`attention_index.HYSTERESIS` (0.15, CL-1392's figure, used as it stands); the ladder rules are written in the
+gate so the plants can remove one guard at a time.
+
+**World** (one per draw; 43 patches, step 1's median; 120 ticks). Each patch's true index starts at
+exp(N(ln 0.317, 0.92)) (derived from data: step 1's median index 0.317 and the 10th-90th spread 0.093 to
+0.982, log sd = ln(0.982/0.093)/2.56). Each tick it jumps with probability 0.031 to a fresh draw from the same
+law (derived from data: step 1's share of tick-to-tick changes above 0.15), else is multiplied by exp(N(0,
+0.01)) (derived from data: step 1's 90th percentile absolute change 0.011). The observed index is the true
+one (the allocator writes what it computes). Each patch at L1 on a tick is unscannable with probability 0.10
+(chosen a priori: a short basket).
+
+**Policies.** Step = the tick's mean observed index unless stated; h = HYSTERESIS.
+- **O2c (the recommendation, the twin):** climb if index > step(1+h), descend if index < step_into(1-h),
+  one level a tick, never above L1; an unscannable L1 patch writes a row saying so.
+- **O5:** as O2c, but only the 8 highest-index patches may hold or climb; the rest descend one level a tick.
+- **O1:** the design's letter with the SHIPPED rule: step_L = median index x 10^L, one step used for climb and
+  descent (the shipped `level_move`), up to L3.
+- **O1':** as O1 with descent judged against step_(L-1), up to L3.
+
+**Metrics per world.** MULTI: moves of more than one level in a tick. L2: patch-ticks at L2 or above (no
+probe exists). FLIPS: moves reversed within three ticks. LOAD: mean L1 scans a tick. SILENT: unscannable L1
+patch-ticks with no row. A **good spell** is a run of at least 5 ticks with the true index above the tick's
+mean x (1+h); MISS: good spells in which the patch never reaches L1; LAG: mean ticks from a spell's start to the
+patch's first tick at L1 within it.
+
+**Plants (R24), each the twin with one guard removed, must RED:**
+- **P-JUMP** (the move goes straight to the highest level whose step the index clears, cap L3): MULTI > 0.
+- **P-NOHOLD** (cap L3 instead of L1): L2 > 0.
+- **P-NOBAND** (h = 0): mean FLIPS greater than the twin's.
+- **P-ONESTEP** (a per-level step, mean x 3^L, with ONE step for climb and descent, cap L3): mean FLIPS more
+  than ten times the twin's plus one.
+- **P-SILENT** (an unscannable L1 patch writes no row): SILENT > 0.
+**Healthy twin:** O2c on the same worlds.
+
+**Criteria, fixed now:**
+- **K1** the twin: MULTI 0, L2 0 and SILENT 0 in every world on every seed.
+- **K2** every plant REDs on every seed.
+- **K3** on every seed, the twin's mean FLIPS is at most O5's, and its mean MISS is at most O5's.
+- **K4** on every seed, the twin's mean LAG is at most 2 ticks.
+- **K5** reported, not judged: mean LOAD per policy; O1's FLIPS; O1''s share of worlds that ever reach L2.
+Seeds 1407 and 20261211 fixed, and a fresh seed drawn from the OS and printed; 300 worlds per seed.
+**Prediction, fixed now:** K1-K4 hold. O5 flips more than O2c, because the top-8 boundary moves on every
+jump while O2c's mean barely moves; O2c's LOAD is about 40% of patches against O5's 8; O1 flips on most moves.
+A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
