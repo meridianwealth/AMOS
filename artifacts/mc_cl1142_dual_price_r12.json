@@ -1,0 +1,279 @@
+{
+ "R24": {
+  "green": [
+   "no plant: I1, I4, I5, I6r, I6s hold on every seed; I7 is reported and is not a bar"
+  ],
+  "red": [
+   "--plant-carried-price: O7r's renewing price replaced by O3r's carried price; I1 must fail",
+   "--plant-lifetime-spend: the phase replay fed lifetime spend, not the phase's; I4 must fail",
+   "--plant-skip-day: the stepped object misses one day's update; I6r must fail (section 8's amendment: I6 re-registered as I6r and I6s)"
+  ],
+  "same_path": "the shipped BudgetGovernor.update_dual_price and phase_calendar over the same drawn world (common random numbers) for every arm",
+  "seeds": {
+   "fixed": [
+    1142,
+    20261211
+   ],
+   "fresh": "--seed"
+  }
+ },
+ "feasibility": {
+  "deciding": {
+   "I6r": 1000,
+   "I6s": 120000
+  },
+  "infeasible": [],
+  "inputs": {
+   "I6r": {
+    "count": 1000,
+    "count_from": "decision_times",
+    "minimum": 1
+   },
+   "I6s": {
+    "count": 120000,
+    "count_from": "decision_times",
+    "minimum": 1
+   }
+  },
+  "minimum": {
+   "I6r": 1,
+   "I6s": 1
+  },
+  "read_before_scoring": true,
+  "verdict": "FEASIBLE"
+ },
+ "gate": "scripts/mc_cl1142_dual_price.py",
+ "runs": [
+  {
+   "I7_reported": {
+    "live_record_through_O7r": {
+     "days": 102,
+     "days_price_positive": 0,
+     "demand": 25549.0,
+     "max_day": 2416.0,
+     "read": true,
+     "served": 25549.0
+    },
+    "price_positive_days": {
+     "PHASE-OVER-PACE": 17490,
+     "PHASE-SLACK": 0,
+     "SLACK/O1": 29182,
+     "SLACK/O2": 0,
+     "SLACK/O3r": 0,
+     "SLACK/O7r": 0,
+     "SPIKE/O1": 32893,
+     "SPIKE/O2": 0,
+     "SPIKE/O3r": 553,
+     "SPIKE/O7r": 0,
+     "SUSTAINED/O1": 34593,
+     "SUSTAINED/O2": 0,
+     "SUSTAINED/O3r": 6937,
+     "SUSTAINED/O7r": 0
+    },
+    "refused_by_ceiling": {
+     "SLACK/O1": 305082269,
+     "SLACK/O2": 0,
+     "SLACK/O3r": 0,
+     "SLACK/O7r": 0,
+     "SPIKE/O1": 344583299,
+     "SPIKE/O2": 36512550,
+     "SPIKE/O3r": 36512550,
+     "SPIKE/O7r": 36512550,
+     "SUSTAINED/O1": 1143049725,
+     "SUSTAINED/O2": 311726612,
+     "SUSTAINED/O3r": 427652072,
+     "SUSTAINED/O7r": 311726612
+    },
+    "served": {
+     "SLACK/O1": 26151966,
+     "SLACK/O2": 331234235,
+     "SLACK/O3r": 331234235,
+     "SLACK/O7r": 331234235,
+     "SPIKE/O1": 32804372,
+     "SPIKE/O2": 340875121,
+     "SPIKE/O3r": 340875121,
+     "SPIKE/O7r": 340875121,
+     "SUSTAINED/O1": 33300000,
+     "SUSTAINED/O2": 864623112,
+     "SUSTAINED/O3r": 748697652,
+     "SUSTAINED/O7r": 864623112
+    },
+    "sustained_worlds_where_O3r_served_less_than_O7r": "264/333"
+   },
+   "days": 120,
+   "feasibility": {
+    "deciding": {
+     "I6r": 1000,
+     "I6s": 120000
+    },
+    "infeasible": [],
+    "inputs": {
+     "I6r": {
+      "count": 1000,
+      "count_from": "decision_times",
+      "minimum": 1
+     },
+     "I6s": {
+      "count": 120000,
+      "count_from": "decision_times",
+      "minimum": 1
+     }
+    },
+    "minimum": {
+     "I6r": 1,
+     "I6s": 1
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+   },
+   "invariants": {
+    "I1": {
+     "pass": true,
+     "worlds_where_a_carried_arm_served_more": 0
+    },
+    "I4": {
+     "pass": true,
+     "phase_slack_price_positive_share": 0.0
+    },
+    "I5": {
+     "over_pace_priced_within_3_days": 1.0,
+     "pass": true,
+     "worlds": 290
+    },
+    "I6r": {
+     "pass": true,
+     "worlds_replay_differs_from_stepped": 0
+    },
+    "I6s": {
+     "days_sum_rounding_changes_sign_or_banking": 0,
+     "pass": true
+    }
+   },
+   "plant": null,
+   "preregistration": [
+    "eb7e1675",
+    "b5590be4",
+    "2b098ddb"
+   ],
+   "seed": 1142,
+   "verdict": "PASS",
+   "worlds": 2000
+  },
+  {
+   "I7_reported": {
+    "live_record_through_O7r": {
+     "days": 102,
+     "days_price_positive": 0,
+     "demand": 25549.0,
+     "max_day": 2416.0,
+     "read": true,
+     "served": 25549.0
+    },
+    "price_positive_days": {
+     "PHASE-OVER-PACE": 16859,
+     "PHASE-SLACK": 0,
+     "SLACK/O1": 28694,
+     "SLACK/O2": 0,
+     "SLACK/O3r": 0,
+     "SLACK/O7r": 0,
+     "SPIKE/O1": 33601,
+     "SPIKE/O2": 0,
+     "SPIKE/O3r": 574,
+     "SPIKE/O7r": 0,
+     "SUSTAINED/O1": 34832,
+     "SUSTAINED/O2": 0,
+     "SUSTAINED/O3r": 6952,
+     "SUSTAINED/O7r": 0
+    },
+    "refused_by_ceiling": {
+     "SLACK/O1": 328558508,
+     "SLACK/O2": 0,
+     "SLACK/O3r": 0,
+     "SLACK/O7r": 0,
+     "SPIKE/O1": 447951092,
+     "SPIKE/O2": 36711208,
+     "SPIKE/O3r": 36711208,
+     "SPIKE/O7r": 36711208,
+     "SUSTAINED/O1": 1169017792,
+     "SUSTAINED/O2": 305942776,
+     "SUSTAINED/O3r": 418470051,
+     "SUSTAINED/O7r": 305942776
+    },
+    "served": {
+     "SLACK/O1": 25544992,
+     "SLACK/O2": 354103500,
+     "SLACK/O3r": 354103500,
+     "SLACK/O7r": 354103500,
+     "SPIKE/O1": 32838159,
+     "SPIKE/O2": 444078042,
+     "SPIKE/O3r": 444078042,
+     "SPIKE/O7r": 444078042,
+     "SUSTAINED/O1": 33300000,
+     "SUSTAINED/O2": 896375016,
+     "SUSTAINED/O3r": 783847742,
+     "SUSTAINED/O7r": 896375016
+    },
+    "sustained_worlds_where_O3r_served_less_than_O7r": "255/333"
+   },
+   "days": 120,
+   "feasibility": {
+    "deciding": {
+     "I6r": 1000,
+     "I6s": 120000
+    },
+    "infeasible": [],
+    "inputs": {
+     "I6r": {
+      "count": 1000,
+      "count_from": "decision_times",
+      "minimum": 1
+     },
+     "I6s": {
+      "count": 120000,
+      "count_from": "decision_times",
+      "minimum": 1
+     }
+    },
+    "minimum": {
+     "I6r": 1,
+     "I6s": 1
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+   },
+   "invariants": {
+    "I1": {
+     "pass": true,
+     "worlds_where_a_carried_arm_served_more": 0
+    },
+    "I4": {
+     "pass": true,
+     "phase_slack_price_positive_share": 0.0
+    },
+    "I5": {
+     "over_pace_priced_within_3_days": 1.0,
+     "pass": true,
+     "worlds": 279
+    },
+    "I6r": {
+     "pass": true,
+     "worlds_replay_differs_from_stepped": 0
+    },
+    "I6s": {
+     "days_sum_rounding_changes_sign_or_banking": 0,
+     "pass": true
+    }
+   },
+   "plant": null,
+   "preregistration": [
+    "eb7e1675",
+    "b5590be4",
+    "2b098ddb"
+   ],
+   "seed": 20261211,
+   "verdict": "PASS",
+   "worlds": 2000
+  }
+ ],
+ "verdict": "PASS"
+}

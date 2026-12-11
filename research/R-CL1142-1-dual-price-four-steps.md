@@ -588,3 +588,21 @@ top level, as well as in each run. Committed ALONE after this section.
 reported (every figure must equal section 11's).
 
 Deciding inputs: I6r, I6s
+
+## 13. Step 4 — results, against the pre-registration amended at d4b26a45 (with eb7e1675, b5590be4, 2b098ddb), gate 20e1af16 (2026-12-11)
+
+Gate `scripts/mc_cl1142_dual_price.py` at blob ba6b4cd498de, unedited since 20e1af16. Runs: fixed seeds
+1142 and 20261211 with the live record, record `artifacts/mc_cl1142_dual_price_r12.json` (feasibility block
+at its top level: read before scoring, infeasible none); NEW fresh seed **1214275001**
+(`secrets.randbelow(2**31)`, never run before), record
+`research/R-CL1142-gate/mc_cl1142_r12_fresh_seed1214275001.json`; the skip-day plant on seed 1142,
+`research/R-CL1142-gate/mc_cl1142_r12_plant_skip_day.out`.
+
+| | 1142 | 20261211 | fresh 1214275001 | bar |
+|---|---|---|---|---|
+| I6r | 0 | 0 | 0 | 0 — **PASS** |
+| I6s | 0 | 0 | 0 | 0 — **PASS** |
+| I8 (reported): every invariant and I7 figure equal section 11's | equal | equal | — | — |
+
+The skip-day plant fails I6r (156 worlds). **Verdict: GREEN on every seed.** Every figure equals sections
+9 and 11; this run changes only where the record carries the feasibility block.
