@@ -399,3 +399,21 @@ re-read (HEAD serves those raw too), and (b) the series guard keyed on the STEP 
 - What O2″ still cannot cover: a split-adjusted series with ONE record and a cash dividend of about
   |e| on D (section 10, W3). No reading of the data separates it; it is the cost carried to the
   ruling.
+
+## 12. Step 3 — the recommendation restated from sections 10 and 11 (dated return, 2026-12-11)
+
+**Dropped:** O2′ as pre-registered (section 10: RED on C3 and C4). O0, O1 and O3 stay dropped for
+section 8's reasons.
+
+**Recommendation: O2″ with L1 and L2.** Section 8's design with two changes, each traced to the
+finding that forced it: (a) `witness_step` may re-read UNDISCRIMINATED, NOT_THE_RATIO **and
+DISAGREES** records, because each serves the raw jump (section 10, C3); (b) the series guard is
+**any record with |e| >= `WITNESS_MIN_LOG` that `witness_step` reads ADJUSTED**, because HEAD's own
+verdicts never mark a split-adjusted series (section 10, C4). On the stores it applies the same 37,
+blocks none of them, and refuses 7 series in the safe direction (section 11). The stated cost is
+unchanged and is the ruling's to accept: a split-adjusted series with one record and a dividend of
+about |e| on D is read RAW about half the time (section 10, W3). The vendor says that series does
+not exist, and the stores hold none.
+
+**Pooling, fixed here before any prediction:** per cell, as section 8; C3 and C4 are read on both
+fresh seeds.
