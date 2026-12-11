@@ -122546,6 +122546,12 @@ FILES. `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/replay/csv_re
 
 RULINGS: R-CL1154-1 (option (b2): an optional `data_venue` declared by the writer and the five hand-made files, `venue` untouched, no live cache rewrite): PROVISIONAL, self-resolved by A9 on the four-step note (READY), awaiting Hussain's confirm via amos-assistant.
 
+*Dated note, 2026-12-11 (session A9, F281 / CL-1154), under addendum 1698 (restated here, where it belongs):* the LEFTOVERS line of addendum 1698 is struck. `tools/handoff_check.py` read it as two untagged items: it splits a LEFTOVERS line at a semicolon, and the line carried no tag. It is restated below as one item with its tag. Also: CL-1381, F281's other row, was FIXED at e38c7619 under addendum 1661, but its vault Status cell still read OPEN. The cell is set FIXED now, citing e38c7619 and addendum 1661.
+
+LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are superseded by c4353c67, and discarding them is Hussain's call through amos-assistant, not done here `LIMIT — a peer tree's uncommitted edits are discarded only by Hussain's act`
+
+RULINGS: none new; R-CL1154-1 stands PROVISIONAL as addendum 1698 says.
+
 ## Addendum 1699 — F168 / CL-1158 and CL-1377 FIXED: earned authority reads every dated ruling of his, and every standing runner carries an explicit trading-pipeline class (session A12, worktree wt-A12, 2026-12-11)
 
 **The gaps (R3).**
@@ -122575,8 +122581,8 @@ LEFTOVERS:
 - LIMIT — his words are still the first quotation in a disposition; an unquoted or title-quoting one reads UNREAD, which blocks rather than grants.
 - LIMIT — `s42_instruments.reliance` times decisions by the row's ask date, so several rulings on one row share it.
 
-*Dated note, 2026-12-11 (session A9, F281 / CL-1154), under addendum 1698:* the LEFTOVERS line of addendum 1698 is struck. `tools/handoff_check.py` read it as two untagged items: it splits a LEFTOVERS line at a semicolon, and the line carried no tag. It is restated below as one item with its tag. Also: CL-1381, F281's other row, was FIXED at e38c7619 under addendum 1661, but its vault Status cell still read OPEN. The cell is set FIXED now, citing e38c7619 and addendum 1661.
+~~*Dated note, 2026-12-11 (session A9, F281 / CL-1154), under addendum 1698:* the LEFTOVERS line of addendum 1698 is struck. `tools/handoff_check.py` read it as two untagged items: it splits a LEFTOVERS line at a semicolon, and the line carried no tag. It is restated below as one item with its tag. Also: CL-1381, F281's other row, was FIXED at e38c7619 under addendum 1661, but its vault Status cell still read OPEN. The cell is set FIXED now, citing e38c7619 and addendum 1661.~~ *(struck 2026-12-11: this note landed under addendum 1699, another session's, not under 1698; it is restated at the end of addendum 1698)*
 
-LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are superseded by c4353c67, and discarding them is Hussain's call through amos-assistant, not done here `LIMIT — a peer tree's uncommitted edits are discarded only by Hussain's act`
+~~LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are superseded by c4353c67, and discarding them is Hussain's call through amos-assistant, not done here `LIMIT — a peer tree's uncommitted edits are discarded only by Hussain's act`~~
 
-RULINGS: none new; R-CL1154-1 stands PROVISIONAL as addendum 1698 says.
+~~RULINGS: none new; R-CL1154-1 stands PROVISIONAL as addendum 1698 says.~~
