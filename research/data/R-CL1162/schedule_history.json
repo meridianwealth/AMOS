@@ -1,0 +1,150 @@
+{
+ "attr": "_schedules",
+ "schedules": 61,
+ "keys": 50,
+ "keys_with_changes": 7,
+ "later_versions": 11,
+ "later_versions_with_positive_notice": 1,
+ "changed": {
+  "BTC-USD|kraken|retail_spot": [
+   {
+    "version": "1",
+    "effective_from": "2026-05-31",
+    "effective_to": "2026-07-31",
+    "recorded_at": "2026-05-31",
+    "notice_days": 0
+   },
+   {
+    "version": "2",
+    "effective_from": "2026-07-31",
+    "effective_to": "None",
+    "recorded_at": "2026-07-31",
+    "notice_days": 0
+   }
+  ],
+  "ISUS|ibkr|retail_spot": [
+   {
+    "version": "1",
+    "effective_from": "2026-07-31",
+    "effective_to": "2026-09-22",
+    "recorded_at": "2026-07-31",
+    "notice_days": 0
+   },
+   {
+    "version": "2",
+    "effective_from": "2026-09-22",
+    "effective_to": "2026-10-05",
+    "recorded_at": "2026-09-21",
+    "notice_days": 1
+   },
+   {
+    "version": "3",
+    "effective_from": "2026-10-05",
+    "effective_to": "None",
+    "recorded_at": "2026-10-05",
+    "notice_days": 0
+   }
+  ],
+  "CHFSGD.FOREX|ibkr|retail_spot": [
+   {
+    "version": "1",
+    "effective_from": "2026-09-11",
+    "effective_to": "2026-10-01",
+    "recorded_at": "2026-09-11",
+    "notice_days": 0
+   },
+   {
+    "version": "2",
+    "effective_from": "2026-10-01",
+    "effective_to": "2026-10-19",
+    "recorded_at": "2026-10-01",
+    "notice_days": 0
+   },
+   {
+    "version": "3",
+    "effective_from": "2026-10-19",
+    "effective_to": "None",
+    "recorded_at": "2026-10-19",
+    "notice_days": 0
+   }
+  ],
+  "CHFZAR.FOREX|ibkr|retail_spot": [
+   {
+    "version": "1",
+    "effective_from": "2026-09-11",
+    "effective_to": "2026-09-29",
+    "recorded_at": "2026-09-11",
+    "notice_days": 0
+   },
+   {
+    "version": "2",
+    "effective_from": "2026-09-29",
+    "effective_to": "2026-10-19",
+    "recorded_at": "2026-09-30",
+    "notice_days": -1
+   },
+   {
+    "version": "3",
+    "effective_from": "2026-10-19",
+    "effective_to": "None",
+    "recorded_at": "2026-10-19",
+    "notice_days": 0
+   }
+  ],
+  "MXNZAR.FOREX|ibkr|retail_spot": [
+   {
+    "version": "1",
+    "effective_from": "2026-09-11",
+    "effective_to": "2026-09-24",
+    "recorded_at": "2026-09-11",
+    "notice_days": 0
+   },
+   {
+    "version": "2",
+    "effective_from": "2026-09-24",
+    "effective_to": "2026-10-19",
+    "recorded_at": "2026-09-26",
+    "notice_days": -2
+   },
+   {
+    "version": "3",
+    "effective_from": "2026-10-19",
+    "effective_to": "None",
+    "recorded_at": "2026-10-19",
+    "notice_days": 0
+   }
+  ],
+  "AMD.US|ibkr|retail_spot": [
+   {
+    "version": "1",
+    "effective_from": "2026-09-22",
+    "effective_to": "2026-10-16",
+    "recorded_at": "2026-09-22",
+    "notice_days": 0
+   },
+   {
+    "version": "2",
+    "effective_from": "2026-10-16",
+    "effective_to": "None",
+    "recorded_at": "2026-10-16",
+    "notice_days": 0
+   }
+  ],
+  "CHRW.US|ibkr|retail_spot": [
+   {
+    "version": "1",
+    "effective_from": "2026-09-22",
+    "effective_to": "2026-10-16",
+    "recorded_at": "2026-09-22",
+    "notice_days": 0
+   },
+   {
+    "version": "2",
+    "effective_from": "2026-10-16",
+    "effective_to": "None",
+    "recorded_at": "2026-10-16",
+    "notice_days": 0
+   }
+  ]
+ }
+}
