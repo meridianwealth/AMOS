@@ -440,3 +440,45 @@ above 95% where the K test admits); C4 PASS (0 applies on W3g); C5 PASS. W3 repo
 
 **Records.** `artifacts/mc_r_cl1114_1/run3.json` and `run4.json`, in the results commit; the gate
 committed ALONE before either run.
+
+## 14. Step 4 — results against pre-registration 2 (96246644; gate 574c2af2, fixed 45da0df5)
+
+**Departure, stated:** the first runs of gate 2 crashed in `git show` before scoring anything (the
+loaded section-9 gate took its repo root from a stand-in `__file__`); no record was written. The fix
+(45da0df5) was committed alone; runs 3 and 4 below are its only scored runs, seeds unchanged.
+
+| criterion | run 3 (20261213) | run 4 (20261214) |
+|---|---|---|
+| C1 live | PASS: 37 applied, 0 moved, 0 seams left | PASS, identical |
+| C2 adjusted | PASS: 0 | PASS: 0 |
+| C3 raw | **FAIL**: ratio 1.02 at s_q 0 (178/200) and 0.0003 (175/200) | **FAIL**: 180/200, 180/200 |
+| C4 guard | **PASS: 0 applies on W3g** (section 10's FAIL cured) | PASS: 0 |
+| C5 wrong bar | PASS: 0 | PASS: 0 |
+
+**Verdict: RED on C3. O2″ is NOT adopted.** C4's cure (the guard keyed on the step) holds on fresh
+seeds. **Section 10's diagnosis of C3 was wrong** (R3: the finding): read from the failing worlds of
+run 3 at 1.02 / s_q 0, all 22 are records HEAD reads **ALREADY_ADJUSTED by the noise rule's
+condition 2** - the overnight move cancels a 1.02 split, the bar's jump falls under its residual,
+and the raw jump is served - while `witness_step` reads RAW on all 22. DISAGREES was never the cause.
+
+**A second finding, from the build's neighbour suite (this is a check, not a design, so it is NOT
+changed here - R3):** with O2″ built, `scripts/mc_f70_data_acts.py --seed 20261013` reads RED on S4,
+S7 and S9 (`tests/test_cl243_split_window.py`, two tests GREEN on the base 3844c205, RED on the
+build). **S4 is a ruled invariant whose scope conflicts with this design:** *"where the noise rule
+alone decides (daily, or a factor too small for the witness), a raw split DEEP under the noise line
+... is never applied at a guess"* - it scopes intraday by |e| < `WITNESS_MIN_LOG`, written when no
+witness reading existed below it. The step reading applies exactly those records, on the q-step's
+noise, not the bar's. Whether S4 is wrong for an intraday series WITH a witness is a §46.3 repair
+with its own evidence and ruling, never taken in the act of this build. S7 and S9 are expected to be
+the step reading's ADJUSTED relabel (S7 (c): a raw world never reads ALREADY_ADJUSTED, and a lagging
+witness puts the step at ~0); unconfirmed, to be read first by whoever resumes.
+
+**State left:** the O2″ build is NOT landed. Its code and tests are kept as
+`research/cl1114/o2_build_draft.diff` and `research/cl1114/o2_build_draft_tests.py`. L1 and L2,
+which move no number, are built and land on their own (focused set 145 collected, 145 passed).
+
+**Next, in order:** (1) read S7 and S9's failing rows to confirm the relabel; (2) O2‴ = O2″ +
+ALREADY_ADJUSTED **by noise** in the re-read set, the step's ADJUSTED used only as the guard (no
+relabel), broken on the stores in its own commit; (3) step 3, pre-registration 3 (fresh seeds),
+gate 3 alone, results; (4) the S4 scope repair asked through amos-assistant as its own §46.3 item,
+beside R-CL1114-1; the step reading lands only after both.
