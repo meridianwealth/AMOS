@@ -767,9 +767,13 @@ def release(cluster: str, *, by: str, on: str, why: str, root=None,
             raise AssignmentRefused("release refused: a park names each wait as R-CLn-k (a ruling), CL-n (a row), "
                                     "a cluster key (F<n>-NAME) or 'act: <what he does>'; got "
                                     + ", ".join(repr(b) for b in bad) + " (CL-1035)")
-        if not open_rows:
+        # ~~`if not open_rows:`~~ (struck 2026-12-11, F160 / CL-1448, session A5): an EMPTY reading is a reading.
+        # A cluster whose rows are all built and fold-noted owes only its close; when that close waits on his act
+        # it must park too, or the pick hands it straight back (F330 to A14). Rows never read stay refused.
+        if open_rows is None:
             raise AssignmentRefused("release refused: a park records the cluster's open rows at the release, so "
-                                    "a row joining or folding lifts it (CL-1035)")
+                                    "a row joining or folding lifts it (CL-1035); an empty reading is recorded as "
+                                    "empty, for a cluster that owes only its close (CL-1448)")
         parked = {"waits_on": waits, "rows": sorted(str(r) for r in open_rows)}
     p = ledger_path(root)
     with pair_lock(str(p)):
