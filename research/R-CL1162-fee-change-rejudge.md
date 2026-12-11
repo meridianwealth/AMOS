@@ -93,3 +93,34 @@ practice; one source arguing against automatic re-judgement), and step 3 refines
   (`data/tester/registry.jsonl`, `data/loop_state/bg_progress*.jsonl`, `data/loop_state/bg_passes.jsonl`, live tree,
   read-only).
 - Whether each verdict store carries the gross edge needed to reprice it, or only a pass/fail.
+
+### 1.3 The owed measurement: verdicts standing on each superseded schedule (2026-12-11, live tree, read-only)
+
+`research/data/R-CL1162/verdicts_per_change.py` -> `verdicts_per_change.json`, over `data/tester/registry.jsonl`
+(49 rows) and `data/loop_state/bg_passes.jsonl` (57 rows) in the live tree:
+
+| Change (key, version, effective, notice) | Tester admissions before | Creation passes before |
+|---|---|---|
+| BTC-USD/kraken v2, 2026-07-31, 0 | 0 | 0 |
+| ISUS/ibkr v2, 2026-09-22, 1 | 1 (BH-ISUS-001) | 0 |
+| ISUS/ibkr v3, 2026-10-05, 0 | 1 | 0 |
+| CHFSGD/ibkr v2, 2026-10-01, 0 | 1 (S-BG-7669) | 1 |
+| CHFSGD/ibkr v3, 2026-10-19, 0 | 1 | 1 |
+| CHFZAR/ibkr v2, 2026-09-29, -1 | 1 (S-BG-7685) | 1 |
+| CHFZAR/ibkr v3, 2026-10-19, 0 | 1 | 2 |
+| MXNZAR/ibkr v2, 2026-09-24, -2 | 2 (S-BG-7900, S-BG-7903) | 2 |
+| MXNZAR/ibkr v3, 2026-10-19, 0 | 2 | 4 |
+| AMD.US/ibkr v2, 2026-10-16, 0 | 2 (S-BG-0238, S-BG-0239) | 7 |
+| CHRW.US/ibkr v2, 2026-10-16, 0 | 1 (S-BG-11265) | 1 |
+
+**10 of the 11 changes had at least one admitted tester strategy standing on the superseded schedule**, and each of
+those 10 changed with no notice. Nothing re-judged any of them on the change: by CL-1162's own grep the
+reconsideration has no production caller, and `venue_fees` and `cost_sensitivity` say of themselves that they apply
+and re-judge nothing (1.1).
+
+**Neither store carries a cost or edge figure** (no key containing cost, edge, bps or fee in any of the 106 rows).
+So O2 cannot reprice from these rows. It either (O2a) LISTS each affected verdict with the old and new schedule and
+the cost change, which these stores support today, or (O2b) reprices through a per-strategy gross edge read from the
+strategy's own measurement record (`data/backtests/<strategy>/post_test.jsonl`, last row, per CLAUDE.md's index).
+Step 2 checks whether that record carries a gross edge and a cost basis for these eleven strategies. The split
+between O2a and O2b is the main question step 3 has to answer.

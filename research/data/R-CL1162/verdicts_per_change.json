@@ -1,0 +1,129 @@
+{
+ "changes": [
+  {
+   "key": "BTC-USD|kraken|retail_spot",
+   "version": "2",
+   "effective_from": "2026-07-31",
+   "notice_days": 0,
+   "tester_admitted_before": 0,
+   "creation_passes_before": 0,
+   "tester_ids": []
+  },
+  {
+   "key": "ISUS|ibkr|retail_spot",
+   "version": "2",
+   "effective_from": "2026-09-22",
+   "notice_days": 1,
+   "tester_admitted_before": 1,
+   "creation_passes_before": 0,
+   "tester_ids": [
+    "BH-ISUS-001"
+   ]
+  },
+  {
+   "key": "ISUS|ibkr|retail_spot",
+   "version": "3",
+   "effective_from": "2026-10-05",
+   "notice_days": 0,
+   "tester_admitted_before": 1,
+   "creation_passes_before": 0,
+   "tester_ids": [
+    "BH-ISUS-001"
+   ]
+  },
+  {
+   "key": "CHFSGD.FOREX|ibkr|retail_spot",
+   "version": "2",
+   "effective_from": "2026-10-01",
+   "notice_days": 0,
+   "tester_admitted_before": 1,
+   "creation_passes_before": 1,
+   "tester_ids": [
+    "S-BG-7669"
+   ]
+  },
+  {
+   "key": "CHFSGD.FOREX|ibkr|retail_spot",
+   "version": "3",
+   "effective_from": "2026-10-19",
+   "notice_days": 0,
+   "tester_admitted_before": 1,
+   "creation_passes_before": 1,
+   "tester_ids": [
+    "S-BG-7669"
+   ]
+  },
+  {
+   "key": "CHFZAR.FOREX|ibkr|retail_spot",
+   "version": "2",
+   "effective_from": "2026-09-29",
+   "notice_days": -1,
+   "tester_admitted_before": 1,
+   "creation_passes_before": 1,
+   "tester_ids": [
+    "S-BG-7685"
+   ]
+  },
+  {
+   "key": "CHFZAR.FOREX|ibkr|retail_spot",
+   "version": "3",
+   "effective_from": "2026-10-19",
+   "notice_days": 0,
+   "tester_admitted_before": 1,
+   "creation_passes_before": 2,
+   "tester_ids": [
+    "S-BG-7685"
+   ]
+  },
+  {
+   "key": "MXNZAR.FOREX|ibkr|retail_spot",
+   "version": "2",
+   "effective_from": "2026-09-24",
+   "notice_days": -2,
+   "tester_admitted_before": 2,
+   "creation_passes_before": 2,
+   "tester_ids": [
+    "S-BG-7900",
+    "S-BG-7903"
+   ]
+  },
+  {
+   "key": "MXNZAR.FOREX|ibkr|retail_spot",
+   "version": "3",
+   "effective_from": "2026-10-19",
+   "notice_days": 0,
+   "tester_admitted_before": 2,
+   "creation_passes_before": 4,
+   "tester_ids": [
+    "S-BG-7900",
+    "S-BG-7903"
+   ]
+  },
+  {
+   "key": "AMD.US|ibkr|retail_spot",
+   "version": "2",
+   "effective_from": "2026-10-16",
+   "notice_days": 0,
+   "tester_admitted_before": 2,
+   "creation_passes_before": 7,
+   "tester_ids": [
+    "S-BG-0238",
+    "S-BG-0239"
+   ]
+  },
+  {
+   "key": "CHRW.US|ibkr|retail_spot",
+   "version": "2",
+   "effective_from": "2026-10-16",
+   "notice_days": 0,
+   "tester_admitted_before": 1,
+   "creation_passes_before": 1,
+   "tester_ids": [
+    "S-BG-11265"
+   ]
+  }
+ ],
+ "cost_or_edge_fields_in_rows": [],
+ "tester_rows": 49,
+ "pass_rows": 57
+}
