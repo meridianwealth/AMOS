@@ -106,10 +106,100 @@ not about what is spent. The pre-registration was written (2026-09-02) for a fab
 
 **Four-step: step 2 of 4**
 
-(pending: the research leg's graded table)
+One research leg (a research-leg agent of session A14, 2026-12-11) read these. Grades by addendum 411's scale. Not
+retrieved, so NOT cited: Auer et al. 2002, Sutton & Barto, Lattimore & Szepesvari, Lee & Shen 2018 (login, decode or
+certificate failures). The question: how large should a fixed exploration share be, and what happens when many
+challengers meet one incumbent at a fixed per-comparison bar?
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| A | S1 Chou, Gray, Bibaut, Ejdemyr, Kallus, "Evaluating Decision Rules Across Many Weak Experiments", KDD 2025, https://arxiv.org/html/2502.08763v2 (Netflix and Cornell authors; peer-reviewed venue) | *"since winning arms are sometimes chosen due to noise, the underlying treatment effects of winning arms are likely smaller than the raw historical lifts suggest"* | A challenger promoted for clearing a bar overstates its rate; more challengers, more chances to be chosen by noise. The paper does not measure how the bias scales with the count of arms |
+| A | S2 NIST/SEMATECH e-Handbook, Bonferroni, https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm | *"the Bonferroni inequality insures that the overall confidence coefficient is at least \(1 - \alpha\)."* | A per-comparison threshold held fixed does not hold the family's error; frequentist, not a posterior bar |
+| A (argues the other way) | S3 Gelman, Hill & Yajima 2012, "Why we (usually) don't have to worry about multiple comparisons", https://arxiv.org/abs/0907.2478 | *"the problem of multiple comparisons can disappear entirely when viewed from a hierarchical Bayesian perspective"* | d's prior (strength 500, centred on the class's pooled rate) is partial pooling, so d may need no correction. Its scope: the pooling must do the work; it does not speak to keeping the first of k that clears an unshrunk bar |
+| B | S4 Kuleshov & Precup 2014, "Algorithms for multi-armed bandit problems", https://arxiv.org/abs/1402.6028 (preprint; sells nothing; one study) | *"the performance of most algorithms varies dramatically with the parameters of the bandit problem."* | Any exploration share is tuned to the problem, not universal; 10% is an a-priori figure (the pre-registration already says grade E) |
+| C | S5 Wikipedia, "Multi-armed bandit", https://en.wikipedia.org/wiki/Multi-armed_bandit | *"A typical parameter value might be ϵ=0.1"* | 10% is a conventional default, unsourced on the page. Never leaned on |
+| C | S6 Wikipedia, "Dunnett's test", https://en.wikipedia.org/wiki/Dunnett%27s_test | *"designed to hold the family-wise error rate at or below α"* | Many-to-one is its own design (k treatments, one control); the shared opponent makes the comparisons correlated. Never leaned on |
+
+**What the sources settle, and what they do not.** None measures our case. S1 and S2 (A) say a fixed per-comparison
+bar does not hold across many comparisons and that the chosen winner is biased upward; S3 (A, the other way) says a
+pooled Bayesian comparator may not need a correction. They disagree on whether O3 breaks d, and the disagreement is
+exactly what our prior's strength decides. So it is grade E: **simulate the false-promotion rate at one challenger
+against O3's count, under a null of equal rates, with d's ruled prior in place** (step 4). Decide on A: the
+direction of the risk. Let B shape: 10% is a tuning figure. Never lean on C.
 
 ## 3. Step 3: the options refined, and the recommendation
 
 **Four-step: step 3 of 4**
 
-(pending)
+**Reconciliation (code, vault, research).** The code runs one patch and a character-sum seed. The vault (Q7, the
+pre-registration) rules 10% of L0/L1 looks and seed = tick ordinal. The research says a fixed bar weakens as
+challengers multiply unless pooling holds it. They disagree for two named causes: **an unbuilt intent** (the seed;
+the ladder that would give the slice looks to spend, CL-1407) and **a document written for a fabric that does not
+exist yet** (the slice's unit is looks, and no look is allocated by the allocator today).
+
+**The seed is not a question.** The pre-registration says seed = tick ordinal, Q7 ruled it governs, and O2 closes
+the coverage defect (0 of 25 never challenged, from 10). Built as the pre-registration states: the ordinal is the
+number of distinct allocating ticks before this one in the fabric ledger, so a missed day skips no residue and a
+re-run keeps its ordinal. Not KC4-countable: the value is the pre-registered one; the code had departed from it.
+
+**The size is the question, R-CL1411-1.**
+- **S1 (recommended, PROVISIONAL).** One challenger a tick, as d was ruled and measured, until the attention ladder
+  (CL-1407, F327) gives the slice looks to spend. Every SHADOW_CHALLENGE row records the challenged patch's share of
+  the tick's L0 looks beside the pre-registered 10%, so the departure is on the record every tick and the size moves
+  only by Hussain's word (a phase re-ruling, KC4-countable, as the pre-registration says).
+- **S2.** O3 now: challengers fill 10% of the tick's L0 looks, d's bar unchanged. Conforms to the letter; step 4
+  measures the churn it brings.
+- **S3.** O3 with a corrected bar: a NEW NUMBER in a decision path. Not offered: step 6's interval, a re-ruling of d.
+
+**Why S1.** It changes nothing d was ruled on. S2 multiplies d's comparisons by about 19 on a ruling made for one,
+and spends nothing in return, because L0 looks are spent on every patch already: re-reading 19 patches buys no
+evidence one patch does not, it only buys more draws at the bar. The pre-registration's own basis line ("sized small
+enough not to starve focus") is about spend, which the ladder will create. **What S1 does not do**: meet the letter of
+Q7. That is why it is a ruling ask and PROVISIONAL, not a disposition.
+
+**CL-1435 is not a question.** P3 is the docstring's ratified intent ("re-derived at each boundary") with its
+measurement repaired: a visit's day is its run stamp `t`, rows without one are counted and left out of the rate. No
+ruled figure moves (N_FLOOR, the 0.25 cap, phase days untouched). The report gains `consumer`: none of
+`slice_fraction` or `instruments` is read; the daemon draws no table sample. That missing consumer is a leftover for
+the sitting (it changes what the creation loop spends visits on), logged through the door, not built here.
+
+## 4. Step 4a: pre-registration (fixed before the gate is written)
+
+**Four-step: step 4 of 4**
+
+Written 2026-12-11 before `scripts/mc_cl1411_shadow_slice.py` exists; the gate is committed ALONE after this section.
+Nothing below has been run. Seeds: **1411** and **20261211** (fixed) and **14351211** (fresh, never used before).
+
+**Arm N, the null churn of the slice size (decides S1 against S2).** The opponent's and the challengers' evidence comes
+from the live ledger's SHADOW_CHALLENGE rows since 2026-11-17 (comparator d's ruling): every row whose findings carry
+both sides' pass counts gives one (passes, attempts) pair per side. In a world, one class rate r is drawn from those
+rows' pooled rates; every patch's TRUE rate is r (the null: no challenger is better); attempts are drawn from the
+rows' attempt counts; passes ~ Binomial(attempts, r); each challenger meets the weakest with
+`focus_allocator.d_probability` at `D_PROB`, class rates = r. A tick promotes when ANY challenger clears the bar (the cap
+keeps one). k = 1 (S1) against k drawn from step 1's O3 per-tick counts (S2). 2,000 worlds per seed.
+- **P1.** In every seed, S2's null promotion rate is at least **3x** S1's, or S1's is 0 and S2's is above 0.05.
+- **P2.** In every seed, S1's null promotion rate is at most **0.25** (live, one challenger promoted on 5 of 25 days,
+  but live is not the null).
+
+**Arm C, coverage (decides the seed).** Live replay (step 1's reader) and a plant: 35 passive patches in sorted
+order, one PLANTED better patch at a seeded position, the tick ids being the real allocating tick ids since 2026-09-18
+(86 ticks). A world counts the ticks until the planted patch is first challenged.
+- **P3.** Live replay: O1 leaves **10** always-passive patches never challenged, O2 leaves **0** (a replication of
+  step 1).
+- **P4.** Plant: O2 challenges the planted patch within 35 ticks in **100%** of worlds; O1 never challenges it in
+  the 86 ticks in at least **20%** of worlds (10 of 35 positions are never reached, about 29%).
+
+**Arm B, the slice's re-derivation (decides P2 against P3 of CL-1435).** The live `data/loop_state/bg_progress.jsonl`
+read twice: the shipped `measured_throughput`, and the run-stamp reading (a visit's day = its `t`, rows without `t`
+counted and excluded), written inside the gate as the reference the build must match.
+- **P5.** The shipped reading counts **0** days and divides by **8**; its visits a day are more than **10x** the
+  run-stamp reading's.
+- **P6.** The run-stamp reading counts at least **30** days, and `slice_fraction` from it differs from the frozen
+  0.0404 by more than a factor of 2.
+
+**Plants.** `--plant-charsum` (O2 replaced by O1 in Arm C: P4's O2 leg must fail), `--plant-fallback` (the
+run-stamp reading replaced by the shipped one in Arm B: P6 must fail). Healthy runs must be green.
+
+**What decides.** P1 holding is the measured reason S1 is recommended over S2; P1 failing withdraws the
+recommendation (S2 is then offered as recommended, and the note says so). P3-P4 decide the seed is built as
+pre-registered. P5-P6 decide P3 of CL-1435 is built. A failed prediction is recorded, never repaired after reading.
