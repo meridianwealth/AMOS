@@ -3,130 +3,265 @@
  "note": "research/R-CL1154-data-venue.md",
  "claims": [
   {
-   "key": "19acc7f19d6092de",
-   "claim": "A settled ruling it re-opens: none. venue's meaning, as R-TB-1's sidecar declares it, stands.",
+   "key": "0917a5e5a1bf914b",
+   "claim": "plants: P1 RED (268 / 259 / 270 wrong), P2 RED (165 / 168 / 159), P3 RED (184 / 177 / 182), P4 RED (20 / 20 / 20).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json",
+   "why": "P1-P4 red with exactly the stated wrong counts",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "2519c538cc3c9729",
+   "claim": "Option: (b3) (b2) plus a one-off backfill of the 762 live cache sidecars; What it is: a session rewrites live cache sidecars; Breaks on: it writes a live store under the cache-pair protocol while the loops read it, for files that are dispos",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1154-data-venue.md",
-   "why": "no-reopened-ruling claim only in research note",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "why": "Rejection of b3 recorded only in research note",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
   },
   {
-   "key": "32ba936d7d068fc6",
-   "claim": "On the build: 3 passed.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "key": "28bcbbdb62adcf75",
+   "claim": "Its patch was read hunk by hunk against section 9 and landed unchanged at c4353c67, on bbf70ca2:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:c4353c67",
+   "why": "Commit message states A3 patch landed unchanged on bbf70ca2",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "2c9bbb3dc700530c",
+   "claim": "The planted run. tests/test_cl1154_data_venue.py, 10 tests (plant, twin, explicit venue, never-from-source, three refused declarations, the writer, the call site and companion, the five tracked files):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "tests/test_cl1154_data_venue.py",
-   "why": "no recorded run; could not execute tests",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "why": "8 defs, one parametrized x3, gives 10 tests",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
   },
   {
-   "key": "4e48dadc60fa891a",
-   "claim": "Four-step: step 3 of 4",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:1d5de784",
-   "why": "Step 3 commit records options broken and recommendation",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
-  },
-  {
-   "key": "7b5c24e4d2e12c36",
-   "claim": "The two real files, read through the build: data/BTCUSDT_1d_full.csv and data/btc_1m_march.csv load venue \"kraken\" and data_venue \"binance\".",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "C:/dev/AdaptiveApex/wt-A9/data/btc_1m_march.csv.provenance.json",
-   "why": "venue kraken and data_venue binance in both sidecars",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
-  },
-  {
-   "key": "8462090543220803",
-   "claim": "Read against the pre-registration b80ee8bd (section 4). Built as section 4 says, nothing more (in the working tree, landed after this note reads READY):",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:b80ee8bd",
-   "why": "pre-registration commit exists; wt-A9 holds the listed build",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
-  },
-  {
-   "key": "8d7ab974a49c4b77",
-   "claim": "RECOMMENDATION: (b), PROVISIONAL R-CL1154-1. amos-assistant relayed it on 2026-12-09 (\"(b).",
+   "key": "35816ae72d6e0ba4",
+   "claim": "A3's own section 10 text, in wt-A3, is not taken; this section replaces it.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1154-data-venue.md",
-   "why": "relay quote appears only in research note",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "why": "Wt-A3 text not readable; note only",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
   },
   {
-   "key": "922921b0263cb599",
-   "claim": "The planted run. tests/test_cl1154_data_venue.py, 3 tests:",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "C:/dev/AdaptiveApex/wt-A9/tests/test_cl1154_data_venue.py",
-   "why": "file exists with exactly three tests",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
-  },
-  {
-   "key": "a09bd6cc4d4e35c1",
-   "claim": "Option: (c) rename venue to pricing_venue everywhere; What it is: the schema says what it means; Breaks on: a migration across 5,317 sidecars and every reader, far wider than the row; it renames a meaning nobody misreads except where origin",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:1d5de784",
-   "why": "commit rejects (c) as 5,317-sidecar migration",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
-  },
-  {
-   "key": "b28b42c44eacb30a",
-   "claim": "Build it now, PROVISIONAL\").",
+   "key": "3c8aef51923241b5",
+   "claim": "Agreement: the code leg (section 1's readers take venue as the pricing and calendar venue, unmoved by the build), the store leg (section 7's 767 cross-venue sidecars: 762 from the one writer that now declares the origin, 5 tracked files tha",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1154-data-venue.md",
-   "why": "quote appears only in research note",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "why": "code leg holds; sidecar counts only in research note",
+   "run": "f19cda1e-1d69-48f7-aa69-b1839fe92290"
   },
   {
-   "key": "bdef019587ec311d",
-   "claim": "On HEAD's code: 3 failed (the field and the statement are absent).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "tests/test_cl1154_data_venue.py",
-   "why": "no recorded run; could not execute tests",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
-  },
-  {
-   "key": "c42db0f8cd2ea606",
-   "claim": "The audit's one file is fixed, and so is the second file the measurement found (btc_1m_march.csv), which the audit did not name.",
+   "key": "3cfc0b41bea9316f",
+   "claim": "Row 3, arguing the other way (cross-exchange deviation small outside episodes): the build moves no price and no schedule; it states the choice, so an episode is visible on the adapter's record and nothing is re-priced on a guess.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "C:/dev/AdaptiveApex/wt-A9/data/BTCUSDT_1d_full.csv.provenance.json",
-   "why": "both sidecars in wt-A9 carry data_venue binance",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "file": "adaptive_apex/data_vendors/market_data.py",
+   "why": "venue unchanged; data_venue added only when passed; no price change",
+   "run": "f19cda1e-1d69-48f7-aa69-b1839fe92290"
   },
   {
-   "key": "c4c9921d956d781a",
-   "claim": "With the unmoved files tests/test_csv_replay_adapter.py, tests/test_series_provenance_and_alignment.py and tests/test_trusted_bar_count.py: 72 collected, 72 passed.",
+   "key": "44a2bc2b14611773",
+   "claim": "with tests/test_csv_replay_adapter.py, tests/test_series_provenance_and_alignment.py, tests/test_trusted_bar_count.py, tests/test_binance_series_provenance.py and tests/test_single_history_channel.py: 118 collected, 118 passed.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "tests/test_csv_replay_adapter.py",
-   "why": "72 collected/passed not recorded; could not run",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "file": "git:c4353c67",
+   "why": "Cannot run suite; commit message asserts 118/118",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
   },
   {
-   "key": "cd92aaec006cc5e3",
-   "claim": "Option: (a) rewrite venue to \"binance\"; What it is: the label names the origin; Breaks on: csv_replay_adapter.py:137 takes the replay's cost schedule from it; the registry has no Binance schedule, so a replay of these files raises CostSched",
+   "key": "457cf287dbafcd8e",
+   "claim": "Read against the pre-registration a03213c4 (section 9) and the gate ecb017c3. F281 was re-handed to A9 on 2026-12-11 by amos-assistant, to land the parked build after comparing it with session A3's rebuild.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "Re-handing and comparison narrative only in note",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "4699f3a80a469ee8",
+   "claim": "RECOMMENDATION: (b2), PROVISIONAL R-CL1154-1. It is (b) of section 3 with the writer in scope.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "Recommendation recorded only in research note",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "483c15f0de259499",
+   "claim": "A source string is never parsed into a venue, which is R-TB-1's posture and plant P3's target.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/replay/csv_replay_adapter.py",
-   "why": "line 137 uses provenance venue; registry lacks binance; 5317 sidecars",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "why": "Adapter reads data_venue field only, never parses source",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
   },
   {
-   "key": "eda45cfdab558fda",
-   "claim": "RULINGS: R-CL1154-1 (option (b)): PROVISIONAL, self-resolved, awaiting Hussain's confirm.",
+   "key": "70e92a4f659acc86",
+   "claim": "Row 2 (a venue is its own identifier): venue never moves (P2 RED, D3 venue_moved empty).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "Coverage mapping in note; gate shows venue_moved empty",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "74dc72022fd83f8d",
+   "claim": "The 762 live cache sidecars gain the field on their next refetch.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:1d5de784",
-   "why": "commit labels PROVISIONAL R-CL1154-1; no ledger ruling exists",
-   "run": "333fa89e-eb9d-4b27-8311-3039449e8ac2"
+   "file": "adaptive_apex/data_vendors/market_data.py",
+   "why": "Binance fetch writer passes data_venue on each refetch",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "7b722daab5a6f6db",
+   "claim": "on HEAD bbf70ca2's code: 10 failed;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:c4353c67",
+   "why": "Cannot run tests on old HEAD; commit message asserts",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "91fe5cf84756ee07",
+   "claim": "on the build: 10 passed;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:c4353c67",
+   "why": "Cannot run tests; commit message asserts 10 passed",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "92286accaa25d61e",
+   "claim": "D3: 9 tracked sidecars, all load, data_venue binance on exactly the five, venue_moved empty;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json",
+   "why": "D3: 9 files, five binance, venue_moved empty",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "96d27e80de77d401",
+   "claim": "Scenario coverage against the research (drill step 13). Row 1 (origin as its own relation): D1 and D2 read the field, never source (P3 RED).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "Coverage mapping in note; code reads field not source",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "9a65618e3f964fef",
+   "claim": "VERDICT: GREEN, 4 of 4 plants RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json",
+   "why": "Verdict string GREEN - 4 of 4 plants RED",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "a059132a5374a516",
+   "claim": "Option: (b2) the writer and the five hand-made files; What it is: _completeness_sidecar takes an explicit data_venue argument, and the Binance intraday fetch passes \"binance\". The OHLCV companion copies the declaration, as it already copies",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "Design matches code, but counts/recommendation only in note",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "a41811180ff90381",
+   "claim": "On 2026-12-11 wt-A9 was clean and no commit on any ref has ever carried data_venue (git log --all -S data_venue -- adaptive_apex tests, empty).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:c4353c67",
+   "why": "git denied; only c4353c67 message says no commit held it",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "c068301bcd0c9716",
+   "claim": "D1, 400 worlds per seed: 0 wrong on 1154, 20261209 and the fresh 1209;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json",
+   "why": "D1 n=400 wrong=0 on all three seeds",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "d5a6733a210561c2",
+   "claim": "The comparison, and what it found. A9's own build (section 5's, then widened toward section 9) was held uncommitted in wt-A9.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:c4353c67",
+   "why": "wt-A9 uncommitted state not readable",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "d61b57662c78c993",
+   "claim": "RULINGS: R-CL1154-1 (option (b2)): PROVISIONAL, self-resolved by A9, awaiting Hussain's confirm via amos-assistant.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:cb33ed59",
+   "why": "commit records R-CL1154-1 (b2) PROVISIONAL; confirm-awaited not in ledger",
+   "run": "f19cda1e-1d69-48f7-aa69-b1839fe92290"
+  },
+  {
+   "key": "d73e2e0149d8ba87",
+   "claim": "Option: (b1) two files only, sections 4 and 6; What it is: data_venue on two hand-made sidecars; Breaks on: leaves 765 sidecars silent, and the Binance fetch keeps writing new ones on every refetch: it is scoped to the audit's one file, whi",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "Option table exists only in research note",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "d8179ebf2f0f8e01",
+   "claim": "Session A3 had rebuilt (b2) to section 9's text in wt-A3 (plant 10/10, gate GREEN).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "A3 rebuild claim only in note and commit message",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "e3f61b44bcc7d633",
+   "claim": "D2, 20 writer calls per seed: 0 wrong; get_bars passes it;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json",
+   "why": "D2 n=20 wrong=0, get_bars_passes_it true",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "e620e6274d5683d6",
+   "claim": "The gate of record (py -3.14 scripts/mc_cl1154_data_venue.py --seed 1209 --record on c4353c67; record artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json",
+   "why": "Record exists with seeds 1154, 20261209, 1209",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
+  },
+  {
+   "key": "eb58a2e3d14d9f60",
+   "claim": "LEARN (drill step 23): section 5 recorded a build as done while it lived only in a working tree, and the tree lost it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:cb33ed59",
+   "why": "commit says A9's uncommitted build lost; no commit held data_venue",
+   "run": "f19cda1e-1d69-48f7-aa69-b1839fe92290"
+  },
+  {
+   "key": "ebf1db16e688a472",
+   "claim": "Four-step: step 3 again, after the corrected step 1. Section 3 rejected options (a) and (c), and those rejections stand: 767 files make (a) and (c) wider still.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1154-data-venue.md",
+   "why": "Only the research note records rejections and 767 count",
+   "run": "b6a98d28-261b-4f4c-abba-b9af471de91b"
   }
  ],
  "runs": [
@@ -147,6 +282,24 @@
    ],
    "claims": 14,
    "as_of": "2026-12-09"
+  },
+  {
+   "session_id": "b6a98d28-261b-4f4c-abba-b9af471de91b",
+   "cost_usd": 0.2789421,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "f19cda1e-1d69-48f7-aa69-b1839fe92290",
+   "cost_usd": 0.26403680000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
+   "as_of": "2026-12-11"
   }
  ]
 }
