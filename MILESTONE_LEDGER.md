@@ -124310,3 +124310,42 @@ FILES. `adaptive_apex/governance/assignments.py`, `tests/test_cl1448_close_only_
 
 LEFTOVERS:
 * LIMIT — a close-only park on an `act:` wait lifts only by the record moving (CL-1035, as ruled); name the ruling as R-CLn-k where one exists so its fold lifts the park
+
+## Addendum 1750 — F20 / CL-1247 arm E built PROVISIONAL (R-CL1247-2): an outage is held out of the liveness limit only once it passed RED; the business-day panel stays green (2026-12-11)
+
+*Session A10, worktree wt-A10. This is the calendar-aware redo that addendum 1730 asked for after Hussain's "yes to a". Built on amos-assistant's routing of his standing instruction ("R-CL1247-2: build arm E (hold a spacing out only if it reached RED) provisional, as your recommendation, and close").*
+
+**What landed, at 82441c7a.** `adaptive_apex/health/checkers/alive.py` gains `xmr_limit`, `EscalationReplay` and `admitted`, moved from the gate `scripts/mc_cl1247_2_calendar.py` (75842ec4). `AliveBaselines.deadline` now reads `xmr_limit(admitted(samples))`, replayed from the recorded order. No store is rewritten.
+- A closed spacing is held out only when it closed more than `ESCALATE` (3) days past the limit in force. That is the estate's three ambers to RED (`amos_health_checker_v10.yaml`:164), not a new number.
+- `ADMIT_RUN` (3) held out in a row are admitted together as a change of cadence.
+- A business-day store's weekend (3 d) and holiday (4 d) spacings stay in the limit. That is what the reverted A1 rule (66a92c57) got wrong.
+
+**The evidence, and the verdict it goes over.** Run 3 (pre-registration cd14a403, results 2b20089a, seed 91247) was ADOPT NEITHER by its pre-registered rule. E failed only by near-ties:
+- weekly change: 0.226-0.229 of looks against the shipped 0.222-0.224;
+- daily k=2: 0.003 and 0.03 below the shipped rule, on two seeds;
+- bizday detection by look 3: a cell no arm could pass.
+
+E is the one arm that keeps the CL-780 panel green. It also restores detection after outages: hourly k=1/k=2 0.995/0.965 against 0.160/0.000, and daily 0.565/0.570 against 0.010/0.000.
+
+This build goes OVER the pre-registered verdict, as the recommendation, and is declared as a fourth decision on the same evidence. Neither the verdict nor the bars are moved (R3).
+
+**Live replay** (derived from data: `data/health/alive_baselines.json` and `alive_last_write.json`, read-only). 21 of 156 stages tighten and none loosens.
+- `presence_records.json` (c11/c13): 4.00 to 1.58 d, at age 3.11 d. It is a daily writer that has stalled and that the shipped rule reads GREEN.
+- `harness_runs_sources.jsonl`: 10.70 to 4.69 d, at age 9.62 d.
+
+**Tests (S2):**
+- `tests/test_cl1247_2_escalation_exclusion.py` is new. On HEAD 8f49324c: 4 red (a daily store with one 21-day outage keeps a 3.57 d deadline; the replay class is absent) and 2 twins green. On the build: 6 of 6.
+- With the CL-780 and alive-cadence tests: 32 collected, 32 passed.
+- Focused (`tools/suite_time.py focused`): 155 collected, 155 passed.
+- Live lane: 5 collected, 5 passed.
+
+**Note readiness, stated.** `research/R-CL1247-2-calendar-stores.md` reads NOT READY on `tools/ask_readiness.py`. Its steps 1 to 3 have no 'Step k' heading and landed in the pre-registration's own commit (O1, O3). A heading rename cannot cure that. The skipped step is the four-step order, one commit each. The note's provisional section carries the seven-item break-test.
+
+RULINGS: R-CL1247-2 — PROVISIONAL, self-resolved on amos-assistant's routing of Hussain's standing instruction (2026-12-11): arm E is built over run 3's pre-registered ADOPT NEITHER. Hussain confirms or reverts. The revert is `AliveBaselines.deadline` reading the plain XmR limit again: one function body.
+
+LEFTOVERS:
+- PROVISIONAL — R-CL1247-2 arm E built over the pre-registered ADOPT NEITHER, Hussain confirms or reverts `CL-1247`
+- LIMIT — a weekly store whose cadence halves ambers slightly more often than shipped, 0.226-0.229 against 0.222-0.224 of looks `CL-1247`
+- LIMIT — research/R-CL1247-2-calendar-stores.md is NOT READY on ask_readiness, O1 and O3, steps landed with the prereg `CL-1247`
+
+FILES. `adaptive_apex/health/checkers/alive.py`, `tests/test_cl1247_2_escalation_exclusion.py` (new), `research/R-CL1247-2-calendar-stores.md`, `MILESTONE_LEDGER.md` (this addendum).
