@@ -1,0 +1,99 @@
+# CL-1328: the weekly sealed-plant NULL leg cannot see a Judge admitting nulls at twice the nominal rate
+
+Cluster F20-HEALTH-ESTATE, engineering row (no ruling). Session A10, worktree wt-A10, 2026-12-11.
+
+**Four-step: step 3 of 4**
+
+## Route (R4, with file and quote)
+
+The defect claim, vault `05-build/open-items.md`, CL-1328: *"HC.plants.power reads only the newest seed's 24
+NULL cells against a band of 0.05 + 2*sqrt(0.0475/n) = 0.139, so it flags at 4 of 24 or more, and a Judge
+admitting nulls at 10% is flagged in about 22% of weeks; the seven sound seeds already on record are never
+pooled"*.
+
+Step 1, our own data: the seven sound seeds are on disk (`data/plants`, measured below). Step 2, the failing
+thing's own code, `adaptive_apex/health/plant_weekly.py` `power_receipt`: *"band = 0.05 + 2 * math.sqrt(0.05 *
+0.95 / null[1])"* and `plant_weekly_receipts` reads *"complete = newest_complete_seed(plants, sound=True)"*, one
+seed. Step 3, provenance and its scope: the band is a two-sigma Wald band, a normal approximation stated for no
+particular n; at n = 24 and p = 0.05 the expected count is 1.2, where the normal approximation does not hold
+(Sources). Step 4, the consumer: the receipt is the only blinded known-truth reading of the Judge's false
+acceptance (row's own impact column; R-F21-1). The routing did not explain the claim away: it survives.
+
+## Differential
+
+- **D1, too few cells per reading** (the band is right, n is too small): predicts that the same rule on pooled
+  seeds detects a doubled rate. The row's simulation: pooled n = 168 detects 0.10 in 70.9% of weeks against
+  21.7% for n = 24. Consistent.
+- **D2, the band is wrong** (Wald at an expected count of 1.2): predicts a false-amber rate away from the
+  nominal 2.5% even in control. The row measured 3.0% in control at 0.05; the band's error is small next to
+  D1's power loss. Contributory, not the cause.
+- **D3, the cells are not independent** (6 symbols x 4 families): predicts that any rule assuming 24 or 168
+  independent cells overstates its power and understates its false ambers. Our own record shows it: of the
+  four NULL cells that passed G1 on any sound seed, three are the `stretch_reversion` family (measured below).
+  This is a property every option must survive, so the gate simulates it.
+
+D1 is the gap; D2 and D3 are what the fix must not get wrong.
+
+## Gap
+
+What is missing: a reading of the Judge's NULL false acceptance over more than one week's cells. What the
+system does today: each Sunday it compares one seed's 24 clustered cells with a Wald band, so a Judge that
+admits nulls at 10% reads GREEN in about four weeks of five, and 168 cells of evidence on disk are unread.
+
+## Classification
+
+Health check only. No money, venue order, universe, compliance, s51 or s46.3 amendment, append-only rewrite
+or external send. A threshold of a HEALTH reading moves (a window length and a test level), not a number in a
+trading decision path; health-checker upgrades need no ruling (F20 cluster note, Hussain 2026-10-05). The
+threshold is chosen by the gate below, not a priori.
+
+## Pre-mortem
+
+Assume this failed in a month. (1) The pooled window spans a Judge change, so a regression in this week's
+Judge is diluted by six weeks of the old Judge and reads GREEN for a month: answered by keeping the newest-seed
+reading beside the pooled one (an abrupt shift still flags in one week), and by the gate's shift scenarios,
+which measure the delay. (2) Clustering makes the pooled test cry wolf: a single family that admits one null a
+week trips it: answered by the gate's family-concentrated and clustered in-control scenarios. (3) Seeds stop
+again (CL-1028/CL-1175) and the pooled window reads stale seeds as current: the dark-seed receipt already ages
+the reading (`dark_seeds`); the pooled reading must name its seeds and their dates.
+
+## Own measurement (derived from data, live tree, 2026-12-11)
+
+`data/plants`, the seven seeds `complete_seeds(sound=True)` accepts (20260930, 20261006, 20261011, 20261018,
+20261025, 20261101, 20261108), `tally` NULL leg: 0/24 on six seeds, 2/24 on 20261108; pooled 2/168 (1.2%).
+NULL cells that passed G1 on any seed: 20261108 PLANT-AVJD.US `stretch_reversion` (final), 20261108
+PLANT-PTKW.US `breakout` (final), 20261108 PLANT-UTWF.US `stretch_reversion` (not final), 20261018 PLANT-PBZY.US
+`stretch_reversion` (not final). Three of four are one family: the clustering is by FAMILY as much as by symbol.
+
+## Pre-registration (committed BEFORE the gate `scripts/mc_cl1328_null_pooled.py` exists)
+
+**Model.** A week is one sealed seed: 6 NULL symbols x 4 families = 24 cells. A cell is admitted with
+probability p_cell = logistic(logit(p) + u_symbol + v_family), u ~ N(0, s_u^2), v ~ N(0, s_v^2), redrawn for
+the symbols each week and held FIXED for the families across weeks (a family's bias is a property of its
+code). Correlation scenarios: independent (s_u = s_v = 0) and clustered (s_u = 0.5, s_v = 1.0).
+
+**Arms.** Every arm keeps the shipped newest-seed reading (A0, through the SHIPPED `power_receipt`), so an
+abrupt shift still reads in one week; an arm adds one pooled reading, and ambers when either reads.
+- A0: as built, alone.
+- A1: + the last K = 4 sound seeds pooled, exact one-sided binomial P(X >= k | n, 0.05) < 0.01.
+- A2: + the last K = 8 sound seeds pooled, the same test.
+- A3: + a binomial CUSUM over weekly counts, p0 = 0.05, p1 = 0.10, decision interval h set by the gate from
+  the independent in-control scenario so that the in-control run length to a false amber is at least 52 weeks,
+  then held fixed for every other scenario.
+
+**Scenarios.** 16 in-control weeks, then a step at week 17 that holds for 8 weeks. In control p = 0.05.
+Shifts: S10 p = 0.10; S20 p = 0.20; SFAM one family's cells at 0.40, the others at 0.05.
+
+**Bars, all must hold for an arm to be ADOPTABLE.**
+- GREEN-1: in control, independent: false amber on at most 5% of weeks 9-16 (after a full window).
+- GREEN-2: in control, clustered: false amber on at most 10% of weeks 9-16.
+- RED-1: S10, independent: amber by the 4th look after the step (weeks 17-20) in at least 80% of timelines.
+- RED-2: S20, independent: amber by the 2nd look in at least 90% of timelines.
+- RED-3: SFAM, clustered: amber by the 4th look in at least 80% of timelines.
+
+**Choice.** Of the arms that hold every bar, the one with the fewest in-control false ambers (GREEN-2); a tie
+goes to the simpler (A1 before A2 before A3). If none holds, nothing is adopted and the finding is recorded.
+Seeds: fixed 1328 and 20261211, and one fresh seed passed on the command line; 2,000 timelines per scenario.
+Every bar must hold on all three seeds.
+
+**Counted trials.** This is run 1 of the NULL leg's redesign; arms A0-A3 are its four counted trials.
