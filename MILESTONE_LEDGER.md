@@ -123884,3 +123884,29 @@ LEFTOVERS:
 - LIMIT — `config` `symbol_to_conid` is still keyed by the bare ticker, so a registered `0700` would answer for any `0700.X`; no such key exists today
 - LIMIT — the grade-E exchange codes are unconfirmed until the first live resolve of each market; no gateway call was made in this build
 - LIMIT — the main tree's `.git/index.lock` was present when a2d94eba landed, so safe_commit did not re-sync the shared tree's index; the lock was left, not deleted
+
+## Addendum 1739 — F332 / CL-1413 BUILT at 9ec5340e: a family-coverage quota row (P-R37) is owed only where a queued member of its bucket may be created; rows with none are reported UNREACHABLE with their refused members, and a refused member never carries a look (session A9, worktree wt-A9, 2026-12-11)
+
+**Context.** Handed by amos-assistant on 2026-12-11. The row was found by A6 in the fabric contract's step 3, `research/R-FABRIC-CONTRACT-2026-12-10.md` section 5, clause C-D10. Row `eng`. Note: `research/R-CL1413-family-quota.md` (6ef63b49: route, differential, gap, classification, pre-mortem, graded research, reconciliation, store measurements, break test, planted run), with measurements under `research/data/R-CL1413/`.
+
+**THE GAP (R3).** Nothing on the quota path tested whether a member of a quota row's bucket can be created. Every 2026-Q4 plan queued 16 rows, all on bucket ebkt-000. The cut `ebkt-2026-10-01` puts exactly one instrument there, IEF.US, and the screening register refuses it: *"conventional US Treasury fund — a portfolio of interest contracts (riba)"*. CL-39 sub-ruling 2 makes that refusal final at creation. The F15 member choice handed all 16 rows to IEF.US on every plan (`bg_run.log`: *"16 of 16 pending row(s) assigned a member"*). IEF.US has 0 rows in `bg_progress.jsonl`, and 0 of 184 Q4 sweep ends spent quota (Q3 spent up to 2, so the spend path works). The same gap reaches mixed buckets: the member list did not exclude refused members (ebkt-001 holds 10 FAIL of 184), and it never matched `"unbucketed"`, the spend site's default.
+
+**BUILT (9ec5340e).** In `adaptive_apex/research/hunt_allocation.py`:
+- `quota_members(bucket, *, bucket_of, queued)`: the bucket's queued members that may be created, in queue order, keyed with the spend site's `"unbucketed"` default.
+- `split_quota(quota, *, bucket_of, queued)`: returns the OWED rows as the quota's rows, and reports `unreachable` beside them. Each unreachable row names its reason and its refused members. The report also carries `owed`, `unreachable_count` and `reach_basis` (`QUOTA_REACH_BASIS`).
+
+`scripts/loop_background.py` `hunt_plan` resolves each queued spec through `screening_stage.resolve(...).creation_allowed`, the creation gate's own test, against the register at `screening_stage.REGISTER`. It splits the quota before the plan is written and chooses members only among those that can be created. An unreadable register treats every queued member as creatable (the behaviour before this build), and `reach_basis` says so. **What it does that the check does not require:** the check reads "quota_spent is never non-empty", and on today's stores it stays empty, because no reachable pair is untried (every family has been tried in ebkt-001 and `unbucketed`). The build makes the plan state owed 0 and unreachable 16 with the reason, where before it recorded 16 owed. It also stops any bucket's look from going to a member that cannot carry it.
+
+**R1.** No new number. Reachability is the boolean the creation gate already computes.
+
+**PROOF.** `tests/test_cl1413_family_quota.py`: 8 collected. On 6ef63b49 (the plants landed before the fix) 7 failed: 5 plants, plus 2 twins that failed only because the helpers did not exist; 1 twin passed (`research/data/R-CL1413/plants_on_head_6916e7b4.out`). With the build, 8 passed. Store replay (`research/data/R-CL1413/replay.py`, output `replay_2026-12-11.txt`) on the 2026-12-11 live plan: 16 rows, 0 owed, 16 unreachable (*"every queued member is refused at creation: IEF.US"*), and 174 of ebkt-001's 184 members can be created. Focused (`suite_time.py focused --paths <the three changed paths> --scanners --run`): 3,062 collected, 3,055 passed, 1 skipped, 6 failed, every failure in `tests/test_cl1065_readback_census.py` naming undeclared readers in peer files (`boundary_learning.py`, `maturation_legs.py`, `vindication_arms.py`; last touched by 9015c46d), none in this diff. Live lane: 43 collected, 41 passed; the 2 failures (`test_band_bound_is_declared`, `test_cost_coverage`) were red at 6ef63b49 too.
+
+**Claim route.** Claimed normally at build start on 6916e7b4 (hunt_allocation.py, loop_background.py, the test, the note). The claim is released after landing.
+
+**Environment, reported.** The live tree's `.git/index.lock` still stands (routed to Hussain by amos-assistant earlier today). Each commit's shared-tree index re-sync was refused by it; the files landed.
+
+LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone in ebkt-000), so K7 coverage under the Q4 cut has no reachable untried pair; whether the cut should exclude them is for the 2027-Q1 boundary — `RULING — P-R33 cut over creation-refused instruments`
+
+FILES. `adaptive_apex/research/hunt_allocation.py`, `scripts/loop_background.py`, `tests/test_cl1413_family_quota.py` (new), `research/R-CL1413-family-quota.md` (new), `research/data/R-CL1413/` (new: measure.py, measure_2026-12-11.txt, replay.py, replay_2026-12-11.txt, plants_on_head_6916e7b4.out), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none yet. The row is `eng`. P-R37 and CL-39 sub-ruling 2 are applied unchanged; the P-R33 cut question is a LEFTOVER for its boundary, not asked here.
