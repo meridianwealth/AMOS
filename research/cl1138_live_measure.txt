@@ -1,0 +1,16 @@
+measured 2026-12-11 on live tree at ref: refs/heads/m14/kc4-spa-and-library-backtesting
+lessons 1519 resolutions 634 live registry 47
+NEW breakout (None, "UNMEASURED: 32 decay lesson(s) on 1 condition(s) for edge class 'breakout', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW buy_and_hold (None, "UNMEASURED: 0 decay lesson(s) on 0 condition(s) for edge class 'buy_and_hold', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW divergence (None, "UNMEASURED: 0 decay lesson(s) on 0 condition(s) for edge class 'divergence', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW ma_cross (None, "UNMEASURED: 0 decay lesson(s) on 0 condition(s) for edge class 'ma_cross', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW ma_crossover (None, "UNMEASURED: 36 decay lesson(s) on 1 condition(s) for edge class 'ma_crossover', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW macd (None, "UNMEASURED: 24 decay lesson(s) on 1 condition(s) for edge class 'macd', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW rsi_reversion (None, "UNMEASURED: 29 decay lesson(s) on 1 condition(s) for edge class 'rsi_reversion', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW stoch_rsi (None, "UNMEASURED: 0 decay lesson(s) on 0 condition(s) for edge class 'stoch_rsi', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+NEW stretch_reversion (None, "UNMEASURED: 0 decay lesson(s) on 0 condition(s) for edge class 'stretch_reversion', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+HEAD ma_crossover (None, "UNMEASURED: 0 decay lesson(s) for edge class 'ma_crossover', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+HEAD breakout (None, "UNMEASURED: 0 decay lesson(s) for edge class 'breakout', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+HEAD rsi_reversion (None, "UNMEASURED: 0 decay lesson(s) for edge class 'rsi_reversion', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+HEAD macd (None, "UNMEASURED: 0 decay lesson(s) for edge class 'macd', 0 resolved — no matured forward outcome yet (addendum 308); not a rate of zero")
+decayed now {}
