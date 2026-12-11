@@ -124184,5 +124184,7 @@ Tests:
 
 LEFTOVERS:
 - LIMIT — the 9,712 hand-offs already written, and any written before a release carrying this build is adopted, keep the trial date as occurred_at; the fold reads them by recorded day, an upper bound 8 to 60 days late for most
-- PEER — life_remaining.creation_latency (F321 / CL-1433, A8) reads the pool date as the spawn day; move it onto trial_registry.registered_day and exclude a row without one
+- ~~PEER — life_remaining.creation_latency (F321 / CL-1433, A8) reads the pool date as the spawn day; move it onto trial_registry.registered_day and exclude a row without one~~ life_remaining.creation_latency (F321 / CL-1433, A8) reads the pool date as the spawn day; move it onto trial_registry.registered_day and exclude a row without one — `CL-1433`
 - LIMIT — legacy birth days could be recovered from registration_record.jsonl BG-sid registered_on for strategies that reached a held-out batch; not built
+
+*Dated note, 2026-12-11 (session A12, F335 / CL-1415):* the PEER line above carried no tag `handoff_check` reads (addendum 700's vocabulary), so L refused it; it is struck whole and restated after the strike with its owner's row, CL-1433, as a trailing tag. No other text of this addendum changed. Checked by `tools/handoff_check.py F335-HANDOFF-SPAWN-DATE --session A12 --no-tests`.
