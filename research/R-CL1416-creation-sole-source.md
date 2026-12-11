@@ -273,3 +273,53 @@ which is O-A, his call. Step 4 cannot change it in O-A's favour. If step 4 finds
 rule uninformative at our N, that is a finding about O-B's gate, carried to him as a separate
 question (§46.3 or a re-ruling of the pre-registration), never as a reason to cut over without a
 gate.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate is written into the tree or run. The gate,
+`scripts/mc_r_cl1416_1_cutover_rule.py`, is committed alone after this, then run, and the results
+cite this commit.
+
+**Question.** At the scale our stores run at, can the 2026-09-01 pre-registered cutover rule tell a
+better table from a worse one? The rule is: cutover iff the table's point estimate is >= the
+incumbent's on BOTH (a) data-gate ready rate and (b) yield per look, over one full phase, with ties
+passing. This tests O-B's gate. It does not re-run the cutover comparison and it does not change the
+rule.
+
+**Inputs, measured by the gate at run time from the live stores, read-only (derived from data):**
+- (a) `data/loop_state/bg_data_gate.json` records: incumbent = every record, table = records whose
+  instrument is on today's `targeting_table.json` (matched through `row_symbols`/`lookup`), and
+  the rate = `ready` true.
+- (b) the timing judge's BG batches (`judgement_record.reconcile`) for strategies spawned
+  2026-10-01 to 2026-12-11: incumbent = every judged strategy, table = those on today's table, and
+  the rate = `final_pass`.
+- **Stated proxy (R1):** today's table stands in for each tick's (the fabric keeps no table
+  history), and the window is 71 days of 2026-Q4. These inputs SIZE the simulation (N and base
+  rate). They are not the cutover read.
+
+**Simulation (chosen a priori).** One phase = 92 days. N for (b) is the window's N scaled by
+92/71. N for (a) is the record count, since the gate re-reads each cell. The table's true rate is
+the incumbent's measured rate × (1 + d) on both criteria, for d in {-0.20, -0.10, 0, +0.10,
++0.20}. Binomial draws: the table's draws are a subset of the incumbent's, so overlap counts for
+both, which is the pre-registration's own attribution. 2,000 phases per (seed, d). Seeds: fixed
+1416 and 1712, plus a fresh seed, the run day as YYYYMMDD.
+
+**Criteria, fixed now (chosen a priori; ±20% is the smallest relative difference worth acting on
+for a source swap that moves 90% of creation's cells):**
+- **C1, discrimination:** P(cutover | table 20% worse on both) <= 0.05, on every seed.
+- **C2, power:** P(cutover | table 20% better on both) >= 0.80, on every seed.
+- **C3, the equal case:** P(cutover | equal) is REPORTED with no threshold. It is the rule's own tie
+  policy, not a defect.
+- **PASS** = C1 and C2 hold on every seed. **RED plant** `--plant-coinflip` (a fair coin per
+  phase) must fail C1 on at least one seed. If it does not, the gate is broken and its result is void.
+
+**What each outcome means for the ask, stated before the run.**
+- **PASS:** O-B's gate is informative at our N. The recommendation (O-B) stands as is.
+- **FAIL on C1** (a worse table cuts over too often): the recommendation stays O-B. A separate
+  question goes to Hussain alongside it: whether the pre-registered rule should carry an interval
+  (a re-ruling of the pre-registration, KC4-counted).
+- **FAIL on C2** (a better table is held too often): the same, with the cost being delay, not a
+  bad cutover.
+- No outcome makes O-A the recommendation (step 3).
