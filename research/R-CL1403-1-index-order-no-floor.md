@@ -4,7 +4,7 @@ Session A3, worktree wt-A3, 2026-12-11. The build is bb3a9cf9 (ledger addendum 1
 build note is `research/R-CL1403-table-cut-by-index.md`. This note carries the four steps of the
 one reading the build rests on.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **The question.** Hussain's Q20 answer (`research/R-FABRIC-CONTRACT-2026-12-10.md` 4.1, "yes")
 made "~10 FX pairs and ~10 commodities" a FLOOR on what the fabric WATCHES, "not on what it
@@ -70,3 +70,36 @@ known under-rating of forex. That break is owned by the index (F324, R-CL729-1),
 **At Option A's break (the index under-rates forex).** S1, section 3.1, verbatim (the fetch tool returned the sentence as consecutive fragments of at most 125 characters, joined here): *"Specifically, the optimal policy pi* for problem P is to work on the bandit process with the highest index value, breaking ties randomly."* And: *"The Index theorem's significant impact derives from the possibility of using such a result to break the curse of dimensionality by decomposing the optimal solution to a K-armed MABP in terms of its independent parts"*. Scope: infinite horizon, geometric discounting, independent arms that do not change while idle. The fabric's patches are not that setting (the index is grade E and the patches drift while unfocused), so S1 shapes the ordering principle and does not prove the cut optimal. What S1 does settle for this break: the index policy ranks EVERY arm by its own index, and a wrong index is cured by computing the index correctly, not by overriding it per class. Forex's under-seeding is an index input (F324 / CL-1404).
 
 **At Options B and C (a reserved share).** S2, section I, verbatim fragment: *"the player must ensure a (possibly different) minimum selection fraction for each individual arm"*; and *"she is also faced with a _new dilemma_: how to manage the balance between maximizing the reward and satisfying the fairness requirement"*. So a reserved floor is a legitimate design, but it is a REQUIREMENT someone sets: a constraint imposed from outside the reward. It is not something the reward-maximising order produces. In S2 the requirement is given; here, the one requirement Hussain gave (Q20) is a floor on what is WATCHED, and he said entry to the list stays on merit. S2 therefore argues for B only if Hussain sets a hand-off floor, which he has not.
+
+## 3. Step 3 — refine, and the recommendation
+
+**Refinement.** Step 1 found one real break in A: the table inherits the index's errors, and today
+that includes forex never being seeded. Step 2 says the way to cure that is to correct the index's
+input, not to override the order by class (S1). It also says a per-arm floor is a requirement
+someone sets (S2), which Hussain has set for WATCHING only. A refined A therefore keeps the index
+order and names, on every row, the order that placed it (built: the per-row `rank_basis`). It
+leaves forex's index to F324 / CL-1404, which landed on 2026-12-11 and changes future ticks. A
+refined B (a floor that applies only while a class's index is known to be biased) would need a
+bias detector and a number for "biased". That is a new mechanism with a new number, and the bias
+is already fixed at its source, so B is not refined further.
+
+**Reconciliation (code · vault · research).** The code (bb3a9cf9) orders by the index. The vault
+(C-O7, Q9, Q20) asks for index ordering, entry on merit, and a floor on watching only. The
+research (S1) ranks every arm by its own index; S2 says a reserved share is a separate
+requirement. All three agree on A. They disagree with a reading of C-G20 that would carry the
+watch floor into the table, and Q20's own words settle that reading against it.
+
+**Break-test before adopting (the seven items).**
+- reused holdout: none, nothing is fitted;
+- hindsight labels: none, the index is computed before the cut each tick;
+- small N per cell: the index's own problem (grade E), not the cut's; the cut adds no estimate;
+- uncounted trials: none, the order is not tuned;
+- cost differences: none, nothing is charged differently;
+- a settled ruling it re-opens: none; it applies Q20 and C-O7 as answered, and B would re-open Q20;
+- an existing module it duplicates: none; it reads `allocate_attention`'s own index.
+
+**Recommendation: CONFIRM R-CL1403-1 — option A.** The cut orders every patch by the attention
+index, with no reserved table rows for any class. The reason: it is the only option that orders
+by merit, as Q20 requires. Its one break, the under-seeded forex index, is cured at the index
+(F324), and Hussain set no hand-off floor. What would change this: Hussain setting a floor on what
+is HANDED to creation, which would make B (S2's constraint) the ruled design.
