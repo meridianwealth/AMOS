@@ -6,22 +6,50 @@
    "key": "00cf02ba315dfbf2",
    "url": "https://doi.org/10.21314/JOR.2012.255",
    "verdict": "UNFETCHABLE",
-   "why": "Paywalled risk.net shows abstract only; SSRN returned 403",
-   "run": "e6aea489-9c86-405d-a024-5c75b53e7a30"
+   "why": "PDF returned as unreadable compressed binary",
+   "run": "be7e1633-08f9-4423-8cc0-96524e27cfe9"
+  },
+  {
+   "key": "1612814dcb57405a",
+   "url": "https://jamanetwork.com/journals/jama/articlepdf/190302/joc90013.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes appeared only in the tool's summary",
+   "run": "be7e1633-08f9-4423-8cc0-96524e27cfe9"
+  },
+  {
+   "key": "2e62c060c0e2a083",
+   "url": "https://www.gwern.net/doc/statistics/bayes/1977-efron.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "gwern PDF unreadable compressed binary, truncated",
+   "run": "be7e1633-08f9-4423-8cc0-96524e27cfe9"
   },
   {
    "key": "409bd51bd5af9cbd",
    "url": "https://doi.org/10.3905/jfds.2019.1.064",
    "verdict": "UNFETCHABLE",
-   "why": "Publisher login wall; SSRN returned 403; no full text",
-   "run": "e6aea489-9c86-405d-a024-5c75b53e7a30"
+   "why": "Duke PDF unreadable; search did not surface the phrase",
+   "run": "be7e1633-08f9-4423-8cc0-96524e27cfe9"
   },
   {
    "key": "75354595c49ece45",
    "url": "https://arxiv.org/abs/0805.3415",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quote seen only via WebFetch summarizer, not verbatim page text",
-   "run": "e6aea489-9c86-405d-a024-5c75b53e7a30"
+   "why": "ar5iv quote confirmed only via tool summary",
+   "run": "be7e1633-08f9-4423-8cc0-96524e27cfe9"
+  },
+  {
+   "key": "e1208f3e413d1617",
+   "url": "https://arxiv.org/abs/1306.0686",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract and lower-bounds lines seen only via summary",
+   "run": "be7e1633-08f9-4423-8cc0-96524e27cfe9"
+  },
+  {
+   "key": "e8b2f760b891e65d",
+   "url": "https://www.bristol.ac.uk/media-library/sites/cmm/migrated/documents/limitations-of-league-tables.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Bristol PDF unreadable compressed binary, truncated",
+   "run": "be7e1633-08f9-4423-8cc0-96524e27cfe9"
   }
  ],
  "runs": [
@@ -33,6 +61,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 3
+  },
+  {
+   "session_id": "be7e1633-08f9-4423-8cc0-96524e27cfe9",
+   "cost_usd": 0.2142209,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
   }
  ]
 }
