@@ -3896,6 +3896,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a screening lookup falls back to a base, so a bare register key speaks
     # for every listing of that name
     "CL-1441": "K05",
+    # TECH_US_daily.csv adjusted_close history not restated for the 2022-11-30
+    # 4:1 split (4.0x the ohlcv adjusted_close before it)
+    "CL-1442": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

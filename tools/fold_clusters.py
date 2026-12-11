@@ -1090,7 +1090,7 @@ CLUSTERS = (
     Cluster(
         key="F70-DATA-GAP-OPEN-ITEMS",
         mechanism="`adaptive_apex/research/data_gaps.py` holds one open item per distinct missing data input the creation gate parks cells on (more history, a clean series, a field the rule reads); each item's opportunity cost is the refreshed gap fold, and the item closes when its kind has no parked cell and no SHORT near-miss",
-        rows=("212", "213", "243", "261", "271", "272", "273", "274", "285", "784", "816", "1114", "1437"),
+        rows=("212", "213", "243", "261", "271", "272", "273", "274", "285", "784", "816", "1114", "1437", "1442"),
         founded_on=("212", "213"),
         files=("adaptive_apex/research/data_gaps.py", "data/loop_state/bg_data_gap_state.json"),
         tier=2,
