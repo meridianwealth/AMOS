@@ -3,3 +3,5 @@ breakpoints total B=741; per patch: max 88, zero on 26 patches
 derived_discount: {'gamma': 0.32617204150684065, 'window': 1.5957893768444626, 'basis': 'Garivier-Moulines from measured breakpoints (grade A)'}
 most alarms: [('equity/US/discretionary', 88), ('equity/TW/semis', 85), ('equity/KR/unclassified', 70), ('equity/US/unclassified', 70), ('equity/BR/materials', 68)]
 patches alarming on their last day: 9
+distinct alarm days (instants): 95 of 102
+derived_discount on instants: {'gamma': 0.7587308881897115, 'window': 4.456797183510506, 'basis': 'Garivier-Moulines from measured breakpoints (grade A)'}

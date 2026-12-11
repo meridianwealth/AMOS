@@ -95,3 +95,30 @@ share of looks that are quality-passed anomaly flags):
   no allocation change; a record build, not an ask, and listed here only so the cluster's six are complete.
 
 **Four-step: step 1 of 4**
+
+*Dated addition to step 1, 2026-12-11 (session A15), from source S1 below:* Garivier and Moulines count
+breakpoints as TIME INSTANTS (*"the number of abrupt changes in the reward distributions that occur before time
+T"*), so the 741 above, a SUM of per-patch alarms, is not their Υ_T. Counted as instants
+(`measure_detector.py`, re-run, same output file): the detector alarms on **95 of 102 days**, and
+`derived_discount(95, 102)` gives **γ 0.759, window 4.5 days**. The step-1 conclusion stands in kind (the index
+would forget within days) and the figure is corrected; the step-1 text is left as written.
+
+## 7. Step 2: sources, fetched and quoted
+
+A research leg fetched these on 2026-12-11. Grades on addendum 411's scale. Not obtained, so not cited: Page
+(1954, paywalled), Basseville & Nikiforov (1993, 403 and a failed certificate), Efron & Morris (1975, unreadable
+scan), Lorden (1971, empty page).
+
+| # | Source | Depth / grade | Locator and verbatim quote | What it says about this ask | Scope limit |
+|---|---|---|---|---|---|
+| S1 | Garivier & Moulines, "On upper-confidence bound policies for switching bandit problems", ALT 2011, arXiv 0805.3415, https://ar5iv.labs.arxiv.org/html/0805.3415 | primary / **A** | §1.2: *"we denote by ΥT the number of abrupt changes in the reward distributions that occur before time T"*; Remark 4: *"if the breakpoints have a positive density over time (say, if ΥT≤rT for a small positive constant r)"* … *"Theorem 1 gives a linear, non-trivial bound on the regret"*; §5: *"The parameters are tuned to obtain roughly optimal performance for the chosen horizon T and the number of breakpoints."* | Υ_T counts true changes as instants. Alarms on 95 of 102 days (r 0.93) are far outside "small r", where the tuning gives only a linear bound: the formula cannot be fed alarms of this density. | counts TRUE changes, not detector alarms; no rule for an unknown Υ_T beyond a doubling trick |
+| S2 | Veeravalli & Banerjee, "Quickest Change Detection", arXiv 1210.5552, https://ar5iv.labs.arxiv.org/html/1210.5552 | primary (first 100k characters) / **A** (survey; venue not confirmed in the run) | §I: *"minimizing the average detection delay under a false alarm constraint"*; §IV: *"the mean time to false alarm, or its reciprocal, which is the false alarm rate"* | A detector's threshold is set by a target mean time to false alarm (ARL0). λ 0.05 was set a priori with no ARL0 stated: the calibration this ask needs. | likelihood-ratio procedures with known densities; Page-Hinkley on raw yields is not that statistic |
+| S3 | Sokolov, Spivak & Tartakovsky, arXiv 2210.17342, https://ar5iv.labs.arxiv.org/html/2210.17342 | primary (first 100k characters) / A- (preprint) | §2.4: *"Lorden proved that Page's CUSUM detection procedure is asymptotically first-order minimax optimal as γ→∞"*; §4.1: ARL0 grows as e^b in the threshold b | The false-alarm interval grows exponentially with the threshold, so a modest λ change moves ARL0 a lot; it must be measured on our yields, not assumed. | asymptotic, likelihood-ratio CUSUM |
+| S4 | Efron, "The Future of Indirect Evidence", Statistical Science 25(2), 2010, https://ar5iv.labs.arxiv.org/html/1012.1161 | primary / **A** | §5: *"James–Stein wins handsomely: its total squared prediction error was less than one-third of that for the observed averages"*; **against**: *"Low total squared error can conceal poor performance on genuinely unusual cases"* | Shrinking each patch's ready rate toward the pool cuts total error (R-b), and pulls a genuinely different patch wrongly toward the pool. | normal approximation on 18 groups; not beta-binomial |
+| S5 | Besbes, Gur & Zeevi, arXiv 1405.3316 (Stochastic Systems, 2019), https://arxiv.org/html/1405.3316v2 | primary (first 100k characters) / **A** | §1: *"if the variation budget is such that V_T is of the same order as the time horizon T, then the regret is linear (and no policy can achieve sublinear regret)"*; §5: a policy tuned for more variation than the environment has *"ends up 'over exploring'"* | **Argues the other way** on forgetting: overstating the change rate (as false alarms do) costs over-exploration; if change really is of order T, no tuning helps. Supports deferring forgetting until the change rate is MEASURED. | V_T is a drift budget, not a breakpoint count; minimax |
+| S6 | Cao, Wen, Kveton & Xie, "Nearly optimal adaptive procedure with change detection for piecewise-stationary bandit", arXiv 1802.03692, https://ar5iv.labs.arxiv.org/html/1802.03692 | primary / A- (venue not confirmed in the run) | Remark 3: *"it is expected to raise at most only one false alarm in a stationary scenario"*; Thm 1: a cost *"incurred by the unsuccessful and incorrect detections"* | Active detection helps only when calibrated to about one false alarm under no change; each false alarm discards history. Our detector is at 95 alarm days of 102. | authors' own tests only |
+
+No source sets λ for Page-Hinkley on a share-valued yield of three members; the calibration has to be
+measured on our yields (an ARL0 on change-free shuffles), which is grade E, pre-registered in step 4.
+
+**Four-step: step 2 of 4**

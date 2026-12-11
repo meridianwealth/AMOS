@@ -25,3 +25,13 @@ top = sorted(bc.items(), key=lambda kv: -kv[1])[:5]
 print("most alarms:", top)
 last = [p for p, h in hist.items() if page_hinkley_flags(h)[0] and page_hinkley_flags(h)[0][-1] == len(h) - 1]
 print(f"patches alarming on their last day: {len(last)}")
+
+# Step 2 addition (2026-12-11): Garivier-Moulines count breakpoints as TIME INSTANTS ("abrupt changes ... that
+# occur before time T"), so the count is the number of distinct days on which any patch alarms, not the sum.
+alarm_days = set()
+for p, v in y.items():
+    ds = sorted(v)
+    for i in page_hinkley_flags(hist[p])[0]:
+        alarm_days.add(ds[i])
+print(f"distinct alarm days (instants): {len(alarm_days)} of {T}")
+print("derived_discount on instants:", derived_discount(breakpoints=len(alarm_days), horizon=T))
