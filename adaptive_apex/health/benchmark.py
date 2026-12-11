@@ -3883,6 +3883,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1434": "K05",
     # C-O9/C-O10 extractability priors with no producer (split from CL-1402)
     "CL-1433": "K09",
+    # a young seam reading decides a raw split already adjusted (simulated)
+    "CL-1437": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
