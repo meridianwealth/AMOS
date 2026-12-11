@@ -1,0 +1,135 @@
+{
+  "I4_identity": true,
+  "R24": {
+    "green": [
+      "no plant: arm P (the shipped pooled share) holds I1b, I2, I3 and I4 on every seed; I1 is reported and is not a bar"
+    ],
+    "red": [
+      "plant C: the carried 1.0 prior (today's index) on the patch worlds; I1b must fail",
+      "plant B: the unconditional-mean benchmark (share = 1 - f) on the patch worlds; I3 must fail"
+    ],
+    "same_path": "the shipped long_leg.leg_share, pooled_share and patch_long_leg over the same drawn worlds for every arm (common random numbers)",
+    "seeds": {
+      "fixed": [
+        1402,
+        20261211
+      ],
+      "fresh": "--seed"
+    }
+  },
+  "arms": {
+    "A_cash": {
+      "I1_exact_zero_rate": 0.705,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 0.056,
+      "I2": false,
+      "I2_mean_abs_err": 0.1365,
+      "I3": true,
+      "I3_spearman": 0.8637,
+      "pass": false
+    },
+    "B_uncond": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 0.5232,
+      "I2": false,
+      "I2_mean_abs_err": 0.3665,
+      "I3": false,
+      "I3_spearman": -0.0124,
+      "pass": false
+    },
+    "B_uncond_patch": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 0.5,
+      "I2": false,
+      "I2_mean_abs_err": 0.3302,
+      "I3": false,
+      "I3_spearman": -0.0623,
+      "pass": false
+    },
+    "C_prior": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 1.0,
+      "I2": false,
+      "I2_mean_abs_err": 0.2456,
+      "I3": false,
+      "I3_spearman": 0.0,
+      "pass": false
+    },
+    "C_prior_patch": {
+      "I1_exact_zero_rate": 0.0,
+      "I1_reported": false,
+      "I1b": false,
+      "I1b_short_only_credit": 1.0,
+      "I2": false,
+      "I2_mean_abs_err": 0.2421,
+      "I3": false,
+      "I3_spearman": 0.0,
+      "pass": false
+    },
+    "P_pooled_patch": {
+      "I1_exact_zero_rate": 0.75,
+      "I1_reported": false,
+      "I1b": true,
+      "I1b_short_only_credit": 0.0246,
+      "I2": true,
+      "I2_mean_abs_err": 0.0728,
+      "I3": true,
+      "I3_spearman": 0.9444,
+      "pass": true
+    }
+  },
+  "feasibility": {
+    "deciding": {
+      "I1b": 100,
+      "I2": 200,
+      "I3": 300,
+      "I4": 6
+    },
+    "infeasible": [],
+    "inputs": {
+      "I1b": {
+        "count": 100,
+        "count_from": "decision_times",
+        "minimum": 30
+      },
+      "I2": {
+        "count": 200,
+        "count_from": "decision_times",
+        "minimum": 30
+      },
+      "I3": {
+        "count": 300,
+        "count_from": "decision_times",
+        "minimum": 30
+      },
+      "I4": {
+        "count": 6,
+        "count_from": "decision_times",
+        "minimum": 6
+      }
+    },
+    "minimum": {
+      "I1b": 30,
+      "I2": 30,
+      "I3": 30,
+      "I4": 6
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "plants": {
+    "B_uncond_fails_I3": true,
+    "C_prior_fails_I1b": true
+  },
+  "prereg": "e9e3cd34",
+  "seed": 1402,
+  "verdict": "GREEN",
+  "worlds": 600
+}

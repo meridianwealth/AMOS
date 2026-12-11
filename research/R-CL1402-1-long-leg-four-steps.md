@@ -295,3 +295,15 @@ Why: `ask_readiness` G1 reads the gate as run (667c6b82) as committed BEFORE the
 Criteria restated VERBATIM from section 18 (ee4d5aa3), nothing moved: arm P pooled on 300 patch worlds; **I1** reported, not deciding; **I1b** short-only credit <= 0.05; **I2** <= 0.10; **I3** >= 0.5; **I4** identity. Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on every seed and both plants fail. Feasibility block as section 10. Seeds 1402, 20261211 and **1402005** (fresh, never run). Records `artifacts/mc_cl1402_long_leg_r5_seed<seed>.json`.
 
 Deciding inputs: I1b, I2, I3, I4
+
+## 22. Step 4 — results, round 5, against the pre-registration e9e3cd34, gate 5329df01 (2026-12-11)
+
+Records: `artifacts/mc_cl1402_long_leg_r5_seed1402.json`, `artifacts/mc_cl1402_long_leg_r5_seed20261211.json`, `artifacts/mc_cl1402_long_leg_r5_seed1402005.json`; each FEASIBLE and naming prereg e9e3cd34. **GREEN on all three seeds.**
+
+| seed | P: I1b credit (<= 0.05) | I2 (<= 0.10) | I3 (>= 0.5) | I1 reported | I4 | plants C/I1b, B/I3 |
+|---|---|---|---|---|---|---|
+| 1402 | 0.0246 | 0.0728 | 0.944 | 0.75 | holds | both fail as planted |
+| 20261211 | 0.0112 | 0.0649 | 0.960 | 0.80 | holds | both fail as planted |
+| 1402005 (fresh) | 0.0255 | 0.0708 | 0.952 | 0.75 | holds | both fail as planted |
+
+**Agreement:** store, gate and contract agree the carried 1.0 over-credits (store mean share 0.85; plant C fails) and that a measured zero scores exactly zero (plant a in `tests/test_cl1402_long_leg.py`); they DISAGREE at the noise floor, where the contract's exact zero holds only for a pooled long leg <= 0 (I1 0.75-0.80) and a near-zero short-only patch is credited 1-2.6%. Disclosed with PROVISIONAL R-CL1402-1 (section 17), not resolved here.
