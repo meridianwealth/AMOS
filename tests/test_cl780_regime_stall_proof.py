@@ -45,7 +45,12 @@ SEEDS = [780, 20261120, 61120]  # the gate's fixed seeds and its 2026-11-20 fres
 def test_p1_plant_a_stalled_panel_store_goes_amber_then_red(seed, tmp_path):
     r = G.p1(seed, str(tmp_path))
     deadline = r["plant"]["deadline"]
-    assert deadline == pytest.approx(4.284, abs=0.01)
+    # Dated correction 2026-12-11 (F20 / CL-1247, session A10): 4.284 was the deadline under the XmR rule
+    # over every spacing, as the gate read it at 74aa4ba4. CL-1247's A1 exclusion replay, RULED by Hussain
+    # (ledger addendum 1687, built 66a92c57), admits only spacings inside the limit in force, which gives
+    # 1.643 days on this plant's history; the criterion below (AMBER at the first look past the deadline,
+    # RED within two more, GREEN before) is unchanged and holds on all three seeds.
+    assert deadline == pytest.approx(1.643, abs=0.01)
     assert r["first_past_deadline"] is not None
     assert r["first_amber"] == r["first_past_deadline"]
     assert r["first_red"] is not None
