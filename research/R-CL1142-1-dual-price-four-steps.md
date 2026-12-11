@@ -552,3 +552,24 @@ recommendation leans on what they describe (the dual step uses the chosen action
 a per-period pace), which the step-2 table states, not on their exact words. `tools/verify_claims.py`
 (record `research/R-CL1142-1-dual-price-four-steps.verify.json`): 6 VERIFIED, 13 LEAD, 1
 UNVERIFIABLE, 0 contradicted.
+
+## 11. Step 4 — results, against the pre-registration amended at 2b098ddb (with eb7e1675 and b5590be4), gate d38297f5 (2026-12-11)
+
+Gate `scripts/mc_cl1142_dual_price.py` at blob 8a189637205f, unedited since d38297f5. Runs: fixed seeds
+1142 and 20261211 with the live record, record `artifacts/mc_cl1142_dual_price_o4e.json`; NEW fresh seed
+**980193473** (`secrets.randbelow(2**31)`, never run before), record
+`research/R-CL1142-gate/mc_cl1142_o4e_fresh_seed980193473.json`; the skip-day plant on seed 1142,
+`research/R-CL1142-gate/mc_cl1142_o4e_plant_skip_day.out`.
+
+Feasibility block (o4e), read before any world was drawn, in every run record: I6r 1,000 decisions, I6s
+120,000, floor 1, **infeasible: none**.
+
+| | 1142 | 20261211 | fresh 980193473 | bar |
+|---|---|---|---|---|
+| I6r | 0 | 0 | 0 | 0 — **PASS** |
+| I6s | 0 | 0 | 0 | 0 — **PASS** |
+| I8 (reported): every invariant and I7 figure equal section 9's | equal | equal | — | — |
+
+`--plant-skip-day` fails I6r (156 worlds), as in section 9. **Verdict: GREEN on every seed**, with the
+feasibility block on record. Sections 7 and 9 stand as written; this section adds the block and a third
+fresh seed, and changes no figure.
