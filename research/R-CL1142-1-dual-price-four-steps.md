@@ -311,8 +311,8 @@ on corrected inputs.** Each clause, with its basis:
    (G2) does not hold here.
 3. **The phase horizon is the calendar quarter, PROVISIONAL (R-CL1142-1).** The envelope phase has no
    end date (4.2); `phase_calendar` (*"calendar quarter; chosen a priori, UNRULED"*) is the horizon the
-   governor's callers already use. Self-resolved under ledger 0766b79b, built PROVISIONAL, surfaced
-   to amos-assistant. If Hussain rules another horizon, only `phase_elapsed`'s source changes.
+   governor's callers already use. ~~Self-resolved under ledger 0766b79b, built PROVISIONAL, surfaced
+   to amos-assistant.~~ *(Dated correction, 2026-12-11, A8: `tools/verify_claims.py` read this WRONG against the ledger, rightly: when written nothing was built or surfaced. It is to be self-resolved under ledger 0766b79b, built PROVISIONAL after the gate reads GREEN, and surfaced to amos-assistant in the hand-off.)* If Hussain rules another horizon, only `phase_elapsed`'s source changes.
 4. **Replayed, never stored** (G3): a governor for tick date `on` replays the ledger days strictly
    before `on`; every governor a tick builds reads the same prices. No clock.
 5. **Spend by the line's period (CL-1424):** `spend_so_far` for a per-day line is today's ledgered

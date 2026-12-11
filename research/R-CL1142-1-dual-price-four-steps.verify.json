@@ -3,22 +3,13 @@
  "note": "research/R-CL1142-1-dual-price-four-steps.md",
  "claims": [
   {
-   "key": "054e0a347dcea53a",
-   "claim": "Self-resolved under ledger 0766b79b, built PROVISIONAL, surfaced to amos-assistant.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "0766b79b is the no-daily-cap ruling, not CL-1142's",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
-  },
-  {
    "key": "0c908b1d9d26c062",
    "claim": "A price on this line becomes a RANKING device only when acquisitions carry unequal measured gains; that is named as a seam, not built.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1142-1-dual-price-four-steps.md",
-   "why": "Only research note carries it",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "Design statement only in research note",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "1d0748f8545ad243",
@@ -26,8 +17,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1142_dual_price_r12.json",
-   "why": "Seeds 1142, 20261211 PASS; feasibility top-level, none infeasible",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "Seeds 1142, 20261211, feasibility block top-level, infeasible empty",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "21e5aebba544694d",
@@ -35,8 +26,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1142-1-dual-price-four-steps.md",
-   "why": "Only research note states it",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "Implementation claim only in note; code lacks per-day rule",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "2724fb9a8354eeeb",
@@ -44,8 +35,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1142-1-dual-price-four-steps.md",
-   "why": "Text found only in research note",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "Design text only in research note; shipped governor lacks it",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "29f519bdef96b9b0",
@@ -53,18 +44,18 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1142-gate/mc_cl1142_r12_plant_skip_day.out",
-   "why": "Plant FAIL, I6r 156 worlds differ",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60",
+   "why": "Plant output: I6r fails, 156 worlds differ, FAIL",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "39cd41eaf4b09d5d",
-   "claim": "The phase horizon is the calendar quarter, PROVISIONAL (R-CL1142-1). The envelope phase has no end date (4.2); phase_calendar (\"calendar quarter; chosen a priori, UNRULED\") is the horizon the governor's callers already use.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1142-1-dual-price-four-steps.md",
-   "why": "Research note only; ledger lacks R-CL1142-1",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "key": "362188870feced9f",
+   "claim": "The phase horizon is the calendar quarter, PROVISIONAL (R-CL1142-1). The envelope phase has no end date (4.2); phase_calendar (\"calendar quarter; chosen a priori, UNRULED\") is the horizon the governor's callers already use. ~~Self-resolved ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/phase_calendar.py",
+   "why": "Calendar quarter, chosen a priori, UNRULED confirmed in code",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "3adbe02c78baf90e",
@@ -72,35 +63,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1142_dual_price_r12.json",
-   "why": "I6r replay-differs 0 on all three seeds",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "I6r 0 differing worlds on all three seeds, PASS",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "3f5f2e8f3c681d8d",
    "claim": "I8 (reported): every invariant and I7 figure equal section 11's; 1142: equal; 20261211: equal; fresh 1214275001: —; bar: —",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_cl1142_dual_price_r12.json",
-   "why": "Section 11 comparison source not found",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "I7 figures equal the earlier o4e record on both fixed seeds",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "5b4a4d916d63b600",
    "claim": "A failed fetch is charged one call (CL-1425), on the side of the ceiling (an over-count makes the ceiling refuse earlier, never later; a 'returned nothing' that never reached the vendor is counted, and that is stated).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/benchmark.py",
-   "why": "CL-1425 only mapped; implementation not found",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "CL-1425 behaviour described only in note",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
+  },
+  {
+   "key": "5c4e00ae6ce9f6dd",
+   "claim": "It is to be self-resolved under ledger 0766b79b, built PROVISIONAL after the gate reads GREEN, and surfaced to amos-assistant in the hand-off.) If Hussain rules another horizon, only phase_elapsed's source changes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "Plan statement, only in research note; no ledger entry found",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "a20c9fac85319ba7",
    "claim": "Spend by the line's period (CL-1424): spend_so_far for a per-day line is today's ledgered spend; for every other line the lifetime sum, as shipped (the ceiling check is unchanged and the ceiling is never raised).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/benchmark.py",
-   "why": "No spend_so_far code found for CL-1424",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1142-1-dual-price-four-steps.md",
+   "why": "CL-1424 behaviour described only in note",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "c350c95a43d2f393",
@@ -108,8 +108,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1142-1-dual-price-four-steps.md",
-   "why": "Only research note states it",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "230 calls and 2.4% figures only in note",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "cc7501adba1fda31",
@@ -117,8 +117,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1142_dual_price_r12.json",
-   "why": "All seeds PASS; section-9/11 equality unchecked",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "Overall PASS; figures equal o4e; feasibility block added",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "e989138152cdcc34",
@@ -126,8 +126,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1142_dual_price_r12.json",
-   "why": "I6s rounding changes 0 on all three seeds",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "I6s rounding changes 0 on all three seeds, PASS",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "f550e7ff5ca1d0c1",
@@ -135,8 +135,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1142-gate/mc_cl1142_r12_fresh_seed1214275001.json",
-   "why": "Fresh seed and plant records exist; never-run unchecked",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60",
+   "why": "Fresh seed record and plant output files exist",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -145,8 +145,8 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "scripts/mc_cl1142_dual_price.py",
-   "why": "Bash denied; could not hash blob or read git history",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "Bash denied; blob hash and git history not checkable",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   },
   {
    "key": "fb7757e6f259fca3",
@@ -154,8 +154,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1142-1-dual-price-four-steps.md",
-   "why": "Only research note states it",
-   "run": "c8b66e09-7df8-485a-be58-2299c6141e60"
+   "why": "Record shows 0 price-positive days; pilot-spend day unconfirmed",
+   "run": "42595dfa-8f9f-4428-b169-37cb2bfb8178"
   }
  ],
  "runs": [
@@ -171,6 +171,15 @@
   {
    "session_id": "c8b66e09-7df8-485a-be58-2299c6141e60",
    "cost_usd": 0.30123239999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "42595dfa-8f9f-4428-b169-37cb2bfb8178",
+   "cost_usd": 0.3479556,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
