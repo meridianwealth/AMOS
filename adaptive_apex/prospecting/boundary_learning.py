@@ -28,11 +28,18 @@ AT A BOUNDARY ONLY (phase_calendar.is_boundary; a first-ever tick is not one)
   P2  bucket vindication — from the simplicity-gate verdicts the creation
       loop records (`data/loop_state/simplicity_verdicts.jsonl`); an
       open-batch verdict is refused by the mechanism and the refusal is
-      recorded, not skipped.
+      recorded, not skipped. CL-1412: a verdict carries its batch id and
+      its closure is read HERE from the KC4 pool (the writer hard-coded
+      `batch_closed: False`, so every row would have been refused); the
+      result is persisted on the boundary's `router_credits.jsonl` row.
   P3  passing vindication — one step per phase on the stamp-class
       weights (`stamp_weights.json`, initialised at 1.0 per class the
       table carries), against the exploration slice's shadow arm; below
       N_FLOOR the ruled comparison DEFERS and the weights hold, recorded.
+      CL-1412: the arms are MEASURED here for the phase that ended
+      (`vindication_arms.measure`, written into `exploration_slice.json`,
+      which no code wrote), and each class's direction is comparator d's
+      (PROVISIONAL R-CL1412-1).
   P5' the bucket cut recomputed with the decayed set (P-R33's boundary
       act) from the presence store, and saved.
 
@@ -206,6 +213,9 @@ def step_weights(weights: dict, *, classes: Mapping[str, int],
         weights.setdefault(c, {"weight": 1.0, "initial": 1.0,
                                "phases_below_shadow": 0})
     arm = (slice_report or {}).get("arms") or {}
+    if isinstance(arm.get("by_class"), Mapping) and isinstance(
+            arm.get("shadow"), Mapping):
+        return _step_by_class(weights, arm=arm, slice_report=slice_report)
     table_yield = _num(arm.get("table_yield"))
     shadow_yield = _num(arm.get("shadow_yield"))
     n = _num(arm.get("table_attempts")) or 0
@@ -228,6 +238,105 @@ def step_weights(weights: dict, *, classes: Mapping[str, int],
         w["basis"] = r["basis"]
         rep["stepped"] += 1
     return weights, rep
+
+
+#: F331 / CL-1412, PROVISIONAL R-CL1412-1: a class's direction is decided by
+#: comparator d (ruled for the shadow challenge, ledger note 13089836) over
+#: the two arms' pass counts, both sides' priors centred on the arms' pooled
+#: rate; below the bar either way the class HOLDS (no step). The raw-yield
+#: sign the step used before stepped on any difference, however few passes.
+VINDICATION_BASIS = (
+    "R-CL1412-1, PROVISIONAL: class direction by comparator d "
+    "(focus_allocator.d_probability, bar D_PROB, prior N0 D_PRIOR_ATTEMPTS "
+    "centred on the two arms' pooled rate, floor D_CLASS_RATE_FLOOR — the "
+    "ruled constants of 13089836); undecided -> hold, no step")
+
+
+def _step_by_class(weights: dict, *, arm: Mapping,
+                   slice_report: Optional[Mapping]) -> Tuple[dict, dict]:
+    """One P-R40 step per class from MEASURED arms (CL-1412): the pooled
+    table arm must reach N_FLOOR (the ratified slice's refusal, unchanged);
+    then each class against the shadow arm by comparator d."""
+    from adaptive_apex.prospecting.focus_allocator import (
+        D_PROB, d_probability)
+    floor = _num((slice_report or {}).get("n_floor")) or 384
+    table, shadow = arm.get("table") or {}, arm["shadow"]
+    n_table = int(table.get("attempts") or 0)
+    s_p, s_n = int(shadow.get("passes") or 0), int(shadow.get("attempts") or 0)
+    rep: dict = {"stepped": 0, "held": 0, "deferred": None,
+                 "arms_phase": arm.get("phase"), "basis": VINDICATION_BASIS,
+                 "classes": {}}
+    if n_table < floor or s_n < 1:
+        rep["deferred"] = (
+            f"exploration slice: table arm {n_table} answered attempts "
+            f"(N_FLOOR {floor:.0f}), shadow arm {s_n} — MEASURED "
+            f"({arm.get('phase')}); the ruled comparison DEFERS; weights hold")
+        return weights, rep
+    pooled = ((int(table.get("passes") or 0) + s_p) / (n_table + s_n))
+    by_class = arm["by_class"]
+    for c, w in weights.items():
+        m = by_class.get(c) or {}
+        k_p, k_n = int(m.get("passes") or 0), int(m.get("attempts") or 0)
+        if k_n < 1:
+            rep["classes"][c] = "no table attempt in the phase: holds"
+            rep["held"] += 1
+            continue
+        p_below = d_probability(s_p, s_n, pooled, k_p, k_n, pooled)
+        p_above = d_probability(k_p, k_n, pooled, s_p, s_n, pooled)
+        line = (f"{k_p}/{k_n} vs shadow {s_p}/{s_n}: P(shadow > class) "
+                f"{p_below:.3f}, P(class > shadow) {p_above:.3f}, bar {D_PROB}")
+        if p_below < D_PROB and p_above < D_PROB:
+            rep["classes"][c] = line + ": undecided, holds"
+            rep["held"] += 1
+            continue
+        k_yield, s_yield = k_p / k_n, s_p / s_n
+        if p_below >= D_PROB:      # the step's sign must follow d's call
+            k_yield = min(k_yield, s_yield - 1e-12)
+        else:
+            k_yield = max(k_yield, s_yield + 1e-12)
+        r = passing_vindication_step(
+            current_weight=w["weight"], initial_weight=w["initial"],
+            row_class_yield=k_yield, shadow_yield=s_yield,
+            phases_below_shadow=w["phases_below_shadow"])
+        w["phases_below_shadow"] = (w["phases_below_shadow"] + 1
+                                    if p_below >= D_PROB else 0)
+        w["weight"] = r["weight"]
+        w["drop_attention_level"] = r["drop_attention_level"]
+        w["basis"] = r["basis"] + "; " + line
+        rep["classes"][c] = line + (": BELOW" if p_below >= D_PROB else ": ABOVE")
+        rep["stepped"] += 1
+    return weights, rep
+
+
+def _closed_verdicts(repo: Path, verdicts: Sequence[Mapping]
+                     ) -> Tuple[List[dict], dict]:
+    """P-R39's timing clause, resolved at the boundary (CL-1412): a verdict's
+    batch is CLOSED when the KC4 pool holds its answer (the held-out batch
+    `batch_id` is resolved). The creation loop cannot know that when it
+    writes the verdict, so it records the batch and not a closure. An open
+    or unplaceable batch is refused, named and counted — it never enters the
+    rate."""
+    from adaptive_apex.research.trial_registry import read as _read_pool
+    try:
+        resolved = {t.trial_id for t in _read_pool(
+            repo / "data" / "trials" / "kc4_pool.jsonl") if t.is_resolved}
+    except Exception as exc:                            # noqa: BLE001
+        return [], {"pool_unreadable": f"{type(exc).__name__}: {exc}"[:160]}
+    closed, refused = [], {}
+    for v in verdicts:
+        b = v.get("batch_id")
+        if not b:
+            refused[str(v.get("strategy_id"))] = (
+                "no batch_id: written before CL-1412 with batch_closed "
+                f"{v.get('batch_closed')!r}, closure cannot be read")
+        elif b not in resolved:
+            refused[str(v.get("strategy_id"))] = (
+                f"{b} is OPEN in the KC4 pool: P-R39 reads no current "
+                "held-out result")
+        else:
+            closed.append({**v, "batch_closed": True,
+                           "matured_on": v.get("matured_on") or v.get("on", "")})
+    return closed, {"closed": len(closed), "refused": refused}
 
 
 # ------------------------------------------------------------------ the act
@@ -283,27 +392,52 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
     outcomes, m_rep = matured_outcomes(telemetry=tel, state=state,
                                        handoffs=handoffs)
     r_rep, credits = route_and_apply(outcomes, entries, boundary_on=on)
-    with open_append(out_dir / "router_credits.jsonl", "a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"boundary_on": on, "credits": credits,
-                             "routed": r_rep, "maturity": m_rep,
-                             "basis": MATURITY_BASIS},
-                            ensure_ascii=False) + "\n")
     rep["router"] = {"handoffs": len(handoffs), **m_rep, **r_rep,
                      "patches_credited": len(credits)}
 
-    # ---- boundary: bucket vindication (P2)
-    verdicts = _jsonl(repo / "data" / "loop_state" / "simplicity_verdicts.jsonl")
+    # ---- boundary: bucket vindication (P2). CL-1412: closure is read here
+    # from the pool, an open batch is refused per row, and the result is
+    # PERSISTED on the boundary's router row (it was printed only).
+    vpath = repo / "data" / "loop_state" / "simplicity_verdicts.jsonl"
+    verdicts = _jsonl(vpath)
+    closed, closure = _closed_verdicts(repo, verdicts)
     try:
-        vind = bucket_vindication(verdicts, boundary_on=on)
+        vind = bucket_vindication(closed, boundary_on=on)
         rep["bucket_vindication"] = {k: dict(v) for k, v in vind.items()} \
-            if vind else {"note": "no gate outcomes on record"}
+            if vind else {"note": (
+                "no closed-batch simplicity verdict: " + (
+                    f"{len(verdicts)} verdict(s), {len(closure.get('refused', {}))} "
+                    "refused as open or unplaceable" if verdicts else
+                    "the store holds none — the creation loop spawns singles "
+                    "first (R-CL-27) and writes a verdict only for a judged "
+                    "multi with member series"))}
     except Exception as exc:
         rep["bucket_vindication"] = {"refused": f"{type(exc).__name__}: {exc}"[:200]}
+    rep["bucket_vindication_closure"] = closure
+    with open_append(out_dir / "router_credits.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"boundary_on": on, "credits": credits,
+                             "routed": r_rep, "maturity": m_rep,
+                             "basis": MATURITY_BASIS,
+                             "bucket_vindication": rep["bucket_vindication"],
+                             "bucket_vindication_closure": closure},
+                            ensure_ascii=False) + "\n")
 
     # ---- boundary: passing vindication step (P3)
     wpath = out_dir / "stamp_weights.json"
     weights = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() else {}
     slice_path = out_dir / "exploration_slice.json"
+    # CL-1412: the arms the step reads, MEASURED for the phase that just
+    # ended and written into the slice report (no code wrote them before).
+    if previous_on:
+        from adaptive_apex.prospecting import vindication_arms as _va
+        from adaptive_apex.prospecting.phase_calendar import phase_started_on
+        try:
+            _va.write_arms(slice_path, _va.measure(
+                repo=repo, phase_start=phase_started_on(previous_on),
+                phase_end=previous_on, ledger_entries=entries,
+                table_rows=table_rows), on=on)
+        except Exception as exc:                        # noqa: BLE001
+            rep["arms_error"] = f"{type(exc).__name__}: {exc}"[:200]
     slice_report = (json.loads(slice_path.read_text(encoding="utf-8"))
                     if slice_path.exists() else None)
     weights, w_rep = step_weights(weights, classes=stamp_classes(table_rows),

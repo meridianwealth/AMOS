@@ -322,10 +322,15 @@ def simplicity_for_row(*, strategy_id: str, instrument, pool_path, on: str,
                             "credit_rule": "router credits selection only (R-CL-29)"},
            "basis": v.basis, "bucket_id": bucket_id,
            "membership_version": membership_version,
-           "batch_closed": False,
-           "batch_note": ("this loop has no batch close; P-R39 consumes "
-                          "only closed batches and will refuse this row "
-                          "until one exists")}
+           # F331 / CL-1412: the row names its held-out batch (the timing
+           # judge's `BG-<strategy id>`, judgement_record.PREFIX) and claims
+           # no closure: closure is a fact of the boundary that reads it
+           # (`boundary_learning._closed_verdicts`, from the KC4 pool). The
+           # hard-coded `batch_closed: False` this replaced made every row
+           # refusable forever.
+           "batch_id": f"BG-{strategy_id}",
+           "batch_note": ("closure is read at the phase boundary from the "
+                          "KC4 pool; P-R39 consumes only a resolved batch")}
     if verdict_store is not None:
         p = Path(verdict_store)
         p.parent.mkdir(parents=True, exist_ok=True)
