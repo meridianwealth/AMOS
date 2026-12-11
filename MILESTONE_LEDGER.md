@@ -123398,3 +123398,31 @@ LEFTOVERS:
 * three table joins key by a base cut, so cross-exchange namesakes share one key. `CL-1432`
 * whether creation may hunt outside the table: CL-1416 step 1 done, the reading of addendum 1712 asked of Hussain through amos-assistant. `RULING CL-1416`
 * the hand-off changes creation's order only on a release that carries 43537320; the loops run r20261207-0ba5bb7. `LIMIT — release cadence, CL-244`
+
+## Addendum 1727 — F323 / CL-1417 FIXED at 34158ec9: every targeting-table row carries contract Q1's ruled fields 5 to 7, which code wrote it, which data it stood on, and a pointer to its fabric-ledger decision record (session A12, worktree wt-A12, 2026-12-11)
+
+**The gap (R3).** Contract Q1 (C-O2, RULED by Hussain 2026-12-10, "yes to q1", `research/R-FABRIC-CONTRACT-2026-12-10.md` section 4.1) rules seven fields on every targeting-table row. `TargetingRow` had no field for three of them, so `emission.run_tick`, which holds every input when it builds a row, dropped them. Measured on the live table (sha256 617d8cfadc8b0fca, 2026-12-11, read-only): 0 of 120 rows carry any of the three. A row could not say whether it came from a release or a working tree, which vintage of a restated series it stood on, or which ledger record placed it.
+
+**Built (34158ec9), rebased onto A3's F326 7b995fcb (one conflict, both provider attributes kept).**
+- `targeting_table.TargetingRow` gains `code_ref`, `data_ref` and `ledger_record`. They are optional, so a table written before them still loads and reads None. Each present field is shape-checked in the constructor (`_check_provenance`): a code reference must name a release or a commit or say why not; a data reference must carry the consumed digest and a source file or a reason; a ledger record must name the ledger and the row's own LOOK, and its `decision` must be one of the row's own pointers. `save` writes all three.
+- `emission.code_ref_here()`: field 5 from `live_root.code_identity`, read once per process. In a tree it names HEAD and says that uncommitted edits are named by `run_identity`, not here.
+- Field 6: `fingerprint_rows(series).compact()` of the series as the sentinel consumed it, plus the provider's `source_of`. The cache provider gives the file and the csv-text digest of the very bytes it parsed; the governed provider gives, for a fetched series, the sidecar digest served with it (`market_data.served_sidecar`, CL-359).
+- Field 7: the row's sentinel LOOK, its patch's INDEX_VALUE and FOCUS_DECISION read from the bytes THIS tick appended, and its PIN. `decision` is the one that placed it: PIN, else FOCUS_DECISION, else INDEX_VALUE, else the LOOK the a-priori order stood on.
+
+**What the mechanism does that the check does not require:** a restated series can be told apart from the one a row stood on (the consumed digest moves while the date does not); a same-day re-run points at its own records, never at the first run's; a blank or dangling pointer cannot be written or loaded.
+
+**Measured (`research/R-CL1417-table-row-provenance.md`, conforming).** The live ledger (160,692 entries) holds every row's LOOK and every row's patch INDEX_VALUE that day, and 47 rows' FOCUS_DECISION, so 47 rows will name a focus and 73 an index. On the live cache, 953 of 1,187 listed nodes read: the recorded source digest agrees with the sidecar's `content_digest` on 950, differs on 0, and 3 sidecars carry none (before F29). Fingerprinting costs 6.8 s per tick.
+
+RULINGS: none. CL-1417 is engineering's (`eng | no`); Q1 is ruled; reading "decision record" as the record that placed the row, and the LOOK where no allocator placed it, is stated in the note and the code, and decides nothing.
+
+FILES. `adaptive_apex/prospecting/targeting_table.py`, `adaptive_apex/prospecting/emission.py`, `tests/test_cl1417_table_row_provenance.py` (new), `research/R-CL1417-table-row-provenance.md` (new), all at 34158ec9. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` Status cell of CL-1417.
+
+Tests:
+- `tests/test_cl1417_table_row_provenance.py`: 17 collected; on f2f025bf 16 failed (15 plants, and one twin that reads the new field), 1 twin passed; built 17 passed, again after the rebase onto 16da3eb7.
+- Neighbours (`test_targeting_table`, `test_cl1403_table_cut_by_index`, `test_presence_records`, `test_futures_screener_and_parallel_tick`, `test_prospecting_sentinel_and_emission`, and A3's `test_cl1406_unmetered_cost`, `test_cl1405_lapsed_approvals`) with this file: 81 collected, 80 passed, 1 deselected.
+- Focused (`tools/suite_time.py focused --base 16da3eb7 --paths` the three changed code and test paths `--scanners --run`): first run 1,080 collected, 1,078 passed, 2 failed, both OWN scanner findings on my ledger-tail read in `run_tick` (`test_cl544_nul_tail_readers::test_no_standing_loop_reads_a_row_store_unguarded`, `test_cl807_cache_pair_and_staleness::test_no_standing_loop_reads_a_sidecar_apart_from_its_pair_undeclared`, a plain `open` and a parse outside `jsonl_rows.lines`), fixed in the build (read through `durable_replace.open_shared` and `jsonl_rows.lines`); the two scanners with the own and neighbour files then 67 collected, 67 passed. Second run: 1,080 collected, 1,078 passed, 1 failed and 1 error, both ENV (git object write Permission denied under xdist): `test_f21_ninth_fold::test_cl533_a_module_already_broken_at_head_is_inherited_not_refused`, `test_cl397_cl581_citation_reading::test_twin_cl397_a_bare_code_basename_is_still_code` (error at setup); rerun serially, 2 collected, 2 passed. Live lane: 6 collected, 6 passed.
+
+LEFTOVERS:
+- LIMIT — in a working tree field 5 names HEAD only, the standing loops run from releases, where it is exact.
+- LIMIT — the nightly field wiring (`health/monitors.py` WIRING, components 9, 14 and 17) does not watch the three fields, that belongs with the C-O2 contract checker's observable.
+- LIMIT — the main tree's `.git/index.lock` (dated 14:27) was present when 34158ec9 landed, safe_commit landed past it but did not re-sync the shared tree's index, and the lock was left for amos-assistant, not deleted
