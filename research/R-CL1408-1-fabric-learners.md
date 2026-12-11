@@ -174,3 +174,47 @@ the hysteresis band and exploration cap stay CL-1392's. *An existing module it d
 *The other way (S5, S6):* forgetting on uncalibrated alarms is worse than none, which is why nothing is fed.
 
 **Four-step: step 3 of 4**
+
+*Dated correction to step 3, 2026-12-11 (session A15), before the pre-registration:* the calibration target
+*"at most one alarm per patch over the horizon"* is wrong for the count it feeds: 43 patches each allowed one
+false alarm give up to 43 alarm INSTANTS in a world with no change, and `derived_discount(43, 102)` would forget
+(γ 0.84) where nothing changed. S1 counts instants across all arms and S6 calibrates to *"one false alarm in a
+stationary scenario"* for the whole bandit, so the target is **at most one false-alarm instant across the patch
+set over the horizon**, on the shuffled yields. The recommendation is otherwise unchanged.
+
+## 9. Step 4: pre-registration (committed alone, before the gate)
+
+Gate `scripts/mc_r_cl1408_1_detector.py`, committed ALONE after this section. It imports
+`change_detector.page_hinkley_flags` with its shipped δ and `attention_index.derived_discount`; λ is passed in by
+monkey-free re-implementation of the same statistic with λ as an argument (the shipped function fixes λ), and the
+gate checks the two agree at λ 0.05 on every world before scoring.
+
+**World** (one per draw; 43 patches; T = 102 ticks, step 1's counts). Members per patch m = 1 + a geometric draw
+with mean 4 (chosen a priori to give step 1's median of 3; capped at 331, step 1's maximum). Each patch has a
+true flag rate q drawn uniform on [0.05, 0.6] (chosen a priori), which at each tick jumps to a fresh draw with
+probability ρ, swept {0, 0.005, 0.02} (chosen a priori: none, about one change per patch per 2 horizons, two per
+horizon). The daily yield is Binomial(m, q)/m. True breakpoint instants = ticks on which any patch's q jumped.
+
+**Policies.**
+- **CAL (the recommendation, the twin):** λ = the smallest of 0.05 x 2^k, k = 0..10 (a priori grid) at which the
+  detector run on each patch's yields SHUFFLED (a seeded permutation per patch) raises at most one alarm instant
+  across the patch set; then run on the unshuffled yields; count alarm instants; γ from `derived_discount`.
+- **SHIP:** λ 0.05 as shipped, alarm instants counted.
+**Plants (R24), each must RED:**
+- **P-SHIPPED** (CAL without the calibration, i.e. SHIP): at ρ = 0, mean alarm-instant density above 0.5.
+- **P-SUM** (CAL counting the SUM of per-patch alarms instead of instants): at ρ = 0.02, mean |γ − γ_true|
+  greater than CAL's, where γ_true = `derived_discount` on the true instants (γ 1 when none).
+**Healthy twin:** CAL on the same worlds.
+
+**Criteria, fixed now:**
+- **K1** CAL at ρ = 0: mean alarm instants per world at most 2.
+- **K2** both plants RED on every seed.
+- **K3** at ρ = 0 and at ρ = 0.005, CAL's mean |γ − γ_true| is below SHIP's on every seed.
+- **K4** the re-implemented statistic equals the shipped `page_hinkley_flags` at λ 0.05 in every world.
+- **K5** reported, not judged: the share of true jumps of size at least 0.3 that CAL alarms on within 10 ticks,
+  per ρ; the distribution of calibrated λ; CAL's mean γ per ρ.
+Seeds 1408 and 20261211, and a fresh seed from the OS, printed; 200 worlds per seed and ρ.
+**Prediction, fixed now:** K1-K4 hold. SHIP alarms on most ticks at every ρ (step 1 reproduced). CAL's
+detection rate of real jumps is low (one false instant per horizon forces a high λ on coarse shares), so the
+gate will show forgetting can be made honest but not sensitive on this data: the reason nothing is fed now.
+A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
