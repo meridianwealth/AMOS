@@ -315,3 +315,15 @@ Why: `ask_readiness` G1 read section 21 as naming no gate script, and V1 read se
 Gate: `scripts/mc_cl1402_long_leg.py`. Its only change, committed after this section: the docstring names this round. Criteria restated VERBATIM from section 21 (e9e3cd34), nothing moved: arm P pooled on 300 patch worlds; **I1** exact-zero rate, reported, not deciding (its 0.95 bar is not met and is not a bar); **I1b** short-only credit <= 0.05; **I2** <= 0.10; **I3** >= 0.5; **I4** identity. Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on every seed and both plants fail. Feasibility block as section 10. Seeds 1402, 20261211 and **1402006** (fresh). Records `artifacts/mc_cl1402_long_leg_r6_seed<seed>.json`, run with `--prereg` naming this section's commit.
 
 Deciding inputs: I1b, I2, I3, I4
+
+## 24. Step 4 — results, round 6, against the pre-registration 755acaa7, gate 1c42e12b (2026-12-11)
+
+Records: `artifacts/mc_cl1402_long_leg_r6_seed1402.json`, `artifacts/mc_cl1402_long_leg_r6_seed20261211.json`, `artifacts/mc_cl1402_long_leg_r6_seed1402006.json`; each FEASIBLE and naming prereg 755acaa7. **GREEN on all three seeds.** The build these figures describe is committed (b5109ae2).
+
+| seed | P: I1b credit (<= 0.05) | I2 (<= 0.10) | I3 (>= 0.5) | I1 exact-zero rate (reported; 0.95 not met, not a bar) | I4 | plants C/I1b, B/I3 |
+|---|---|---|---|---|---|---|
+| 1402 | 0.0246 | 0.0728 | 0.944 | 0.75 | holds | both fail as planted |
+| 20261211 | 0.0112 | 0.0649 | 0.960 | 0.80 | holds | both fail as planted |
+| 1402006 (fresh) | 0.0253 | 0.0698 | 0.954 | 0.76 | holds | both fail as planted |
+
+**Agreement:** store, gate and contract agree the carried 1.0 over-credits (store mean share 0.85; plant C fails) and that a measured zero scores exactly zero (plant a in `tests/test_cl1402_long_leg.py`); they DISAGREE at the noise floor, where the contract's exact zero holds only for a pooled long leg <= 0 (exact-zero rate 0.75-0.80) and a near-zero short-only patch is credited 1-2.5%. Disclosed with PROVISIONAL R-CL1402-1 (section 17), not resolved here.
