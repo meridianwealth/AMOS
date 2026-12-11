@@ -97,3 +97,21 @@ record cannot be read.
 - An existing module it duplicates: none; `git show` is the route R-CL1089-1's re-point used.
 
 **Recommendation: A', built PROVISIONAL.** Overturn = revert the two gates' ledger-read lines.
+
+## 5. Step 4 — pre-registration
+
+**Simulation leg:** scripts/mc_r_cl1451_1_pinned.py
+
+Written and committed BEFORE its gate, `scripts/mc_r_cl1451_1_pinned.py`, which is committed alone after this
+section. It applies A' to each R-CL1007-1 gate, unchanged except for its one ledger read, and prints to stdout.
+Fixed seed 1451, declared and unused: nothing is sampled.
+
+**Conditions, fixed now.**
+- **K1:** pinned to c6cbfdb1, run 1's criteria line equals the line recorded in `research/f35_runs/mc_r_cl1007_1_run.txt`.
+- **K2:** pinned to e29a4e73, run 2's criteria line equals the line recorded in `research/f35_runs/mc_r_cl1007_1_run2.txt`,
+  and its rc is 0.
+- **K3, the plant of the defect:** unpinned (today's ledger), both gates read C3 False.
+- **K4:** pinned to a commit git cannot serve, the read raises the harness error. It is never a criteria line.
+- **K5, the mutant killed:** C3 True on both pinned runs.
+
+GREEN iff K1 to K5 all hold. One run, no re-runs, no amendments. On any miss, A' is not built.
