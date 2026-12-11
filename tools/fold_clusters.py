@@ -3084,7 +3084,7 @@ CLUSTERS = (
     Cluster(
         key="F322-TABLE-CUT-BY-VOLATILITY",
         mechanism="the targeting table's cut orders every unfocused patch by raw daily volatility and records the volatility as the row's index value, so the attention index decides only the top-k focus",
-        rows=("1403",),
+        rows=("1403", "1426"),
         founded_on=("1403",),
         files=("adaptive_apex/prospecting/emission.py", "scripts/run_prospecting.py"),
         tier=3,
