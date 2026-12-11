@@ -1,6 +1,16 @@
 """CL-1402 / F321 gate: does the long-leg share recover the leg an effect rests on?
 
-R24 = "CL-1402 long-leg share: cash-benchmark arm vs unconditional-mean arm vs carried 1.0 prior"
+R24 = {
+    "red": [
+        "plant C: the carried 1.0 prior (today's index) on the patch worlds; I1b must fail",
+        "plant B: the unconditional-mean benchmark (share = 1 - f) on the patch worlds; I3 must fail",
+    ],
+    "green": ["no plant: arm P (the shipped pooled share) holds I1b, I2, I3 and I4 on every seed; "
+              "I1 is reported and is not a bar"],
+    "same_path": "the shipped long_leg.leg_share, pooled_share and patch_long_leg over the same drawn "
+                 "worlds for every arm (common random numbers)",
+    "seeds": {"fixed": [1402, 20261211], "fresh": "--seed"},
+}
 
 Pre-registered in research/R-CL1402-1-long-leg-four-steps.md, section "Step 4a".
 Worlds: one asset, long/flat timing rule, `f` = fraction of bars on, daily log
@@ -44,7 +54,17 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-R24 = "CL-1402 long-leg share: cash-benchmark arm vs unconditional-mean arm vs carried 1.0 prior"
+R24 = {
+    "red": [
+        "plant C: the carried 1.0 prior (today's index) on the patch worlds; I1b must fail",
+        "plant B: the unconditional-mean benchmark (share = 1 - f) on the patch worlds; I3 must fail",
+    ],
+    "green": ["no plant: arm P (the shipped pooled share) holds I1b, I2, I3 and I4 on every seed; "
+              "I1 is reported and is not a bar"],
+    "same_path": "the shipped long_leg.leg_share, pooled_share and patch_long_leg over the same drawn "
+                 "worlds for every arm (common random numbers)",
+    "seeds": {"fixed": [1402, 20261211], "fresh": "--seed"},
+}
 
 
 def _clip(x):
