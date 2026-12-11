@@ -1,0 +1,104 @@
+{
+ "R24": {
+  "green": [
+   "no plant: I1, I4, I5, I6r, I6s hold on every seed; I7 is reported and is not a bar"
+  ],
+  "red": [
+   "--plant-carried-price: O7r's renewing price replaced by O3r's carried price; I1 must fail",
+   "--plant-lifetime-spend: the phase replay fed lifetime spend, not the phase's; I4 must fail",
+   "--plant-skip-day: the stepped object misses one day's update; I6r must fail (section 8's amendment: I6 re-registered as I6r and I6s)"
+  ],
+  "same_path": "the shipped BudgetGovernor.update_dual_price and phase_calendar over the same drawn world (common random numbers) for every arm",
+  "seeds": {
+   "fixed": [
+    1142,
+    20261211
+   ],
+   "fresh": "--seed"
+  }
+ },
+ "gate": "scripts/mc_cl1142_dual_price.py",
+ "runs": [
+  {
+   "I7_reported": {
+    "live_record_through_O7r": {
+     "read": false
+    },
+    "price_positive_days": {
+     "PHASE-OVER-PACE": 16911,
+     "PHASE-SLACK": 0,
+     "SLACK/O1": 29816,
+     "SLACK/O2": 0,
+     "SLACK/O3r": 0,
+     "SLACK/O7r": 0,
+     "SPIKE/O1": 33232,
+     "SPIKE/O2": 0,
+     "SPIKE/O3r": 572,
+     "SPIKE/O7r": 0,
+     "SUSTAINED/O1": 34719,
+     "SUSTAINED/O2": 0,
+     "SUSTAINED/O3r": 6947,
+     "SUSTAINED/O7r": 0
+    },
+    "refused_by_ceiling": {
+     "SLACK/O1": 321396261,
+     "SLACK/O2": 0,
+     "SLACK/O3r": 0,
+     "SLACK/O7r": 0,
+     "SPIKE/O1": 397832937,
+     "SPIKE/O2": 36962088,
+     "SPIKE/O3r": 36962088,
+     "SPIKE/O7r": 36962088,
+     "SUSTAINED/O1": 1181850408,
+     "SUSTAINED/O2": 307808456,
+     "SUSTAINED/O3r": 422217155,
+     "SUSTAINED/O7r": 307808456
+    },
+    "served": {
+     "SLACK/O1": 26005574,
+     "SLACK/O2": 347401835,
+     "SLACK/O3r": 347401835,
+     "SLACK/O7r": 347401835,
+     "SPIKE/O1": 32528524,
+     "SPIKE/O2": 393399373,
+     "SPIKE/O3r": 393399373,
+     "SPIKE/O7r": 393399373,
+     "SUSTAINED/O1": 33300000,
+     "SUSTAINED/O2": 907341952,
+     "SUSTAINED/O3r": 792933253,
+     "SUSTAINED/O7r": 907341952
+    },
+    "sustained_worlds_where_O3r_served_less_than_O7r": "268/333"
+   },
+   "days": 120,
+   "invariants": {
+    "I1": {
+     "pass": true,
+     "worlds_where_a_carried_arm_served_more": 0
+    },
+    "I4": {
+     "pass": true,
+     "phase_slack_price_positive_share": 0.0
+    },
+    "I5": {
+     "over_pace_priced_within_3_days": 1.0,
+     "pass": true,
+     "worlds": 280
+    },
+    "I6r": {
+     "pass": true,
+     "worlds_replay_differs_from_stepped": 0
+    },
+    "I6s": {
+     "days_sum_rounding_changes_sign_or_banking": 0,
+     "pass": true
+    }
+   },
+   "plant": null,
+   "seed": 1952167015,
+   "verdict": "PASS",
+   "worlds": 2000
+  }
+ ],
+ "verdict": "PASS"
+}

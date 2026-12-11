@@ -488,3 +488,40 @@ Deciding inputs: I6r, I6s
 before any run of it; seeds 1142 and 20261211 are re-used deliberately so I8 can compare, and a new
 fresh seed is drawn. *Uncounted trials:* this is the second registration of I6, recorded as such. The
 other five items are unchanged from section 6.
+
+## 9. Step 4 — results, against the amended pre-registration b5590be4 (and eb7e1675), gate bb243647 (2026-12-11)
+
+Gate `scripts/mc_cl1142_dual_price.py` at blob c304a423d656, unedited since bb243647. Runs: fixed seeds
+1142 and 20261211 with the live record, record `artifacts/mc_cl1142_dual_price_i6r.json`; NEW fresh
+seed **1952167015** (`secrets.randbelow(2**31)`, never run before), record
+`research/R-CL1142-gate/mc_cl1142_i6r_fresh_seed1952167015.json`; the skip-day plant on seed 1142,
+`research/R-CL1142-gate/mc_cl1142_i6r_plant_skip_day.out`.
+
+| | 1142 | 20261211 | fresh 1952167015 | bar |
+|---|---|---|---|---|
+| I6r worlds where the fresh replay ≠ the stepped object (both `+=`) | 0 | 0 | 0 | 0 — **PASS** |
+| I6s days where `sum()` rounding changes sign or banking | 0 | 0 | 0 | 0 — **PASS** |
+| I8 (reported): I1, I4, I5 and every I7 figure equal section 7's | equal | equal | — | — |
+
+`--plant-skip-day` now makes I6r FAIL (156 worlds): the plant is seen.
+
+**Verdict: GREEN on every seed.** With section 7: I1 (no carried price serves more on a renewing line),
+I4 (no false price on a slack phase line), I5 (an over-pace phase line is priced within 3 days) and now
+I6r/I6s (the replay is the stepped rule; rounding changes no decision) all hold on two fixed seeds and a
+fresh one each, and every plant fails its invariant.
+
+### Scenarios the research covered, checked against the gate
+
+- DMD's horizon pacing (step 2): covered by the PHASE worlds (I4, I5).
+- A budget the ceiling truncates (G2): covered by O2 on renewing worlds (price 0 on every day, I7).
+- Replenishment (BwRK): not a per-day reset; not simulated, and O7r does not lean on it.
+- Unknown horizon: not simulated; the horizon is the PROVISIONAL quarter (R-CL1142-1).
+- Unequal gains: not simulated (none measured); O7r names the seam.
+
+### The ask as it now stands (for amos-assistant; built PROVISIONAL)
+
+R-CL1142-1, self-resolved under ledger 0766b79b: **O7r** — a per-day line's price is 0 by
+construction and reported; a phase line is priced by the shipped P-R18 rule replayed per completed tick
+day over the calendar quarter (the horizon is phase_calendar's UNRULED a-priori basis: the one clause
+Hussain may want to rule); spend is read by the line's period (CL-1424) and a failed fetch is charged one
+call (CL-1425). Break-test: the gate above, and the build's identity test against the gate's reference.
