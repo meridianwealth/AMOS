@@ -150,3 +150,33 @@ the one-unit shape: it is E1's question, and CL-1350 stays OPEN for it.
 simulation (900 worlds, 0 wrong), our stores (n = 0 Flex rows, so no assumed unit can be checked), and the sources
 (none states the Flex unit). They DISAGREE on which shape Flex uses (S1 against S3/S4/M3), and B' is built not to
 depend on it.
+
+## 6. Step 4c: pre-registration 2, section 4 reproduced through a wrapper gate (fixed before the wrapper is written)
+
+**Four-step: step 4 of 4 (pre-registration 2, committed before the wrapper gate)**
+
+**Why.** `tools/ask_readiness.py` read this note NOT READY on G1 (the gate run at section 5 is
+`scripts/mc_cl1350_flex_unit.py`, committed with the build at 11d323a7, not alone and not after a
+pre-registration) and on F2 (deciding inputs declared, and no record carries an o4e `feasibility` block).
+The gate cannot be edited after its results. The cure on record is A7's (R-CL96-1 section 10) and A3's
+(R-CL1269 section 7): a wrapper gate, committed alone after this section, runs the gate under test on
+EXACTLY section 4's seeds and modes and writes one JSON record per mode and seed with the block at top level.
+No figure, criterion or verdict changes.
+
+The gate under test: `scripts/mc_cl1350_flex_unit.py` at blob `00839608a12545ee42efb26562ee0f22ccf62b4f`
+
+The wrapper is `scripts/mc_cl1350_rep_wrapper.py`. It calls the gate under test's own `run` and `WORLDS`,
+and adds nothing to the scoring.
+
+**Deciding inputs:** healthy_worlds, plant_unit_worlds, plant_cash_worlds
+
+Each is the number of worlds its mode scores for one seed, `WORLDS` = 300 (the gate's literal), counted by
+`prereg_feasibility.times_entry` and read by `prereg_feasibility.require_inputs` before any world is
+scored. The floor is the module's `FLOOR` = 1 (primary source: its docstring, the logical edge), so 300
+holds every prediction; no new minimum is set.
+
+**Seeds and predictions.** Section 4's: seeds 1350, 7 and 1724; P1, P2 and P3 as stated there, unchanged.
+Expected: every figure identical to section 5's table (the gate is deterministic in its seed), and the
+verdict GREEN. A different figure is itself a finding (non-determinism) and is recorded as it fell.
+The records go to `artifacts/mc_cl1350_flex_unit_rep_2026-12-11/`, one file per mode and seed, plus
+`summary.json`.
