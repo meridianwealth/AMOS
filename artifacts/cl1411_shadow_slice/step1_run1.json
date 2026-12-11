@@ -1,0 +1,65 @@
+{
+ "allocating_ticks": 122,
+ "since": "2026-09-18",
+ "rules": [
+  {
+   "rule": "O1",
+   "ticks": 86,
+   "share_median": 0.0181,
+   "share_min": 0.001,
+   "share_max": 0.3609,
+   "ticks_share_ge_10pct": 15,
+   "patches_per_tick_median": 1.0,
+   "patches_per_tick_max": 1,
+   "always_passive": 25,
+   "always_passive_never_challenged": [
+    "equity/IN/tech",
+    "equity/JP/discretionary",
+    "equity/TW/semis",
+    "equity/UK/health",
+    "equity/UK/staples",
+    "equity/UK/unclassified",
+    "equity/US/discretionary",
+    "equity/US/energy",
+    "equity/US/industrials",
+    "equity/US/materials"
+   ]
+  },
+  {
+   "rule": "O2",
+   "ticks": 86,
+   "share_median": 0.0042,
+   "share_min": 0.001,
+   "share_max": 0.4492,
+   "ticks_share_ge_10pct": 6,
+   "patches_per_tick_median": 1.0,
+   "patches_per_tick_max": 1,
+   "always_passive": 25,
+   "always_passive_never_challenged": []
+  },
+  {
+   "rule": "O3",
+   "ticks": 86,
+   "share_median": 0.0994,
+   "share_min": 0.0972,
+   "share_max": 0.4492,
+   "ticks_share_ge_10pct": 17,
+   "patches_per_tick_median": 19.0,
+   "patches_per_tick_max": 26,
+   "always_passive": 25,
+   "always_passive_never_challenged": []
+  },
+  {
+   "rule": "O4",
+   "ticks": 86,
+   "share_median": 0.3771,
+   "share_min": 0.1,
+   "share_max": 0.4603,
+   "ticks_share_ge_10pct": 86,
+   "patches_per_tick_median": 12.5,
+   "patches_per_tick_max": 24,
+   "always_passive": 25,
+   "always_passive_never_challenged": []
+  }
+ ]
+}
