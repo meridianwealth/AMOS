@@ -122934,3 +122934,15 @@ SANCTION REVERSED: 12495b66d301-0
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1712 — CL-1416 RULED: the fabric's targeting table is the creation loop's sole instrument source, as the design says (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-11. The question, put one at a time: "Should the fabric's daily list be creation's only source of markets (a), or just set the order (b)?"; his answer: "yes stick to the design".*
+
+RULINGS: CL-1416 — RULED by Hussain, 2026-12-11: *"yes stick to the design"* (option a: the targeting table is the data gate's SOLE instrument source for the creation loop, per amos_edge_prospecting_v4.yaml; creation stops hunting instruments outside the table).
+
+**What it means.** A6's fabric contract step 3 (research/R-FABRIC-CONTRACT-2026-12-10.md section 5, CL-1416) found that creation treats the table as a reordering of its own universe, so the fabric's scope does not bound creation. The ruling binds creation to the table. The cover against missed markets is the contract's own: the Q20 watch floor (about 10 FX and 10 commodities always screened and scored), the shadow-slice challengers (Q7), and A3's F322 cut by attention index (bb3a9cf9). The build is F336-CREATION-OFF-TABLE-SOURCE, released to the pool for the next free builder.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
