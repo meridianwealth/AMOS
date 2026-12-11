@@ -121,3 +121,16 @@ The history records drift without a noise baseline (S2). The cut uses each baske
 the series C-O10 already uses; a window would be a new number. Baskets join on dates across calendars
 (crypto seven days, equities five), as `tail_correlations` aligns them. The wiring waits on A14's F330
 release of `scripts/run_prospecting.py`.
+
+*Dated addition, 2026-12-11 (session A15):* the tick wiring landed after A14 released `scripts/run_prospecting.py`
+(F330, 738b0c3b). The allocator builds each patch basket once, and C-O10's diversification and the taxonomy
+read the same baskets. It cuts at the module's linkage, records a version only on drift, and prints the
+bloc count and strongest link. A misuse (an empty universe, a tail-estimator refusal) is printed and the tick
+goes on. Plant P4, an AST read of the runner's calls, is RED on 738b0c3b and GREEN after
+(`research/data/R-CL1409-p1/plant_p4_on_head_738b0c3b.out`). Cost: one extra `tail_correlations` pass,
+6.6 s a tick (measured above).
+The first focused run of the wiring found two reds, both from the loop census. Once the module was on the
+fabric tick's path, `history` parsed lines without the guarded reader (CL-544), and the pre-existing `save`
+wrote its file in place (F98). `history` now reads through `jsonl_rows.rows`, and `save` writes through
+`durable_replace.write_text`. Both census tests are green (`research/data/R-CL1409-p1/focused_wiring.txt`,
+the rerun).

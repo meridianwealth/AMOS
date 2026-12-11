@@ -386,11 +386,41 @@ def main() -> int:
                 creation_latency, life_basis)
             from adaptive_apex.research.held_book import load_held_book
             _book, _ = load_held_book(REPO)
+            # Each patch basket is built once: C-O10 above and the taxonomy
+            # below read the same series (basket_returns({}) is {}, as before).
+            _baskets = {p: basket_returns(m) for p, m in patch_series.items()}
             _div = {p: patch_diversification(
-                        p, basket_returns(patch_series.get(p, {})),
+                        p, _baskets.get(p, {}),
                         held_book=_book)
                     for p in sorted(per_patch)}
             del patch_series
+            # F327 / CL-1409 part 1: P-R20's dual versioned taxonomy, cut on
+            # the same baskets and recorded as a version only when it drifts
+            # (taxonomy.record_version). The linkage is the module's own
+            # (a priori 0.85, unchanged); the strongest measured link is
+            # recorded beside it, so a cut that groups nothing says so.
+            # Nothing decides on the history yet (CL-1408's question).
+            from adaptive_apex.prospecting import taxonomy as _tx
+            from adaptive_apex.research.tail_correlation import (
+                TailCorrelationMisuse)
+            _tx_in = {p: b for p, b in _baskets.items() if b}
+            try:
+                _cut = _tx.cut_return_taxonomy(_tx_in, version=f"tx-{on}",
+                                               taken_on=on)
+                _row = _tx.record_version(
+                    _cut, OUT / "taxonomy_history.jsonl",
+                    strongest=_tx.strongest_link(_tx_in))
+            except (_tx.TaxonomyMisuse, TailCorrelationMisuse) as _exc:
+                print(f"taxonomy: not cut ({type(_exc).__name__}: {_exc})")
+            else:
+                print(f"taxonomy: {_tx.effective_patch_count(_cut)} bloc(s) "
+                      f"over {len(_cut.cluster_of)} patch(es) at linkage "
+                      f"{_cut.linkage}; "
+                      + (f"version {_row['version']} recorded "
+                         f"(strongest link {_row['strongest_link']}; "
+                         f"moved {len(_row['drift']['moved'])})"
+                         if _row else "unchanged, no version recorded"))
+            del _baskets, _tx_in
             _registry = read_pool(REPO / "data" / "tester" / "registry.jsonl")
             _lat = creation_latency(
                 read_pool(REPO / "data" / "trials" / "kc4_pool.jsonl"),

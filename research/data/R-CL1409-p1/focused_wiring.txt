@@ -1,0 +1,11 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+.......................................................................  [100%]
+215 passed in 308.06s (0:05:08)
+focused (test-select-4 direct): 18 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/prospecting/taxonomy.py, scripts/run_prospecting.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/prospecting/taxonomy.py, scripts/run_prospecting.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)

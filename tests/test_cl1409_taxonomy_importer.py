@@ -57,3 +57,13 @@ def test_twin_strongest_link_reads_the_estimator():
     rets = {f"2026-01-{d:02d}": (0.01 if d % 2 else -0.01) for d in range(1, 29)}
     top, measured, total = TX.strongest_link({"a": rets, "b": dict(rets)})
     assert total == 1 and measured in (0, 1) and 0.0 <= top <= 1.0
+
+
+def test_plant_p4_the_tick_records_a_taxonomy_version():
+    """RED on 738b0c3b: no caller of the taxonomy anywhere on the tick's path (the row's part 1)."""
+    import ast
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "scripts" / "run_prospecting.py").read_text(encoding="utf-8")
+    calls = {n.func.attr for n in ast.walk(ast.parse(src))
+             if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
+    assert {"cut_return_taxonomy", "record_version", "strongest_link"} <= calls

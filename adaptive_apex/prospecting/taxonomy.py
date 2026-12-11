@@ -156,9 +156,10 @@ def history(history_path) -> list:
     if not p.exists():
         return []
     from adaptive_apex.governance import jsonl_rows
-    return [json.loads(line) for line in
-            jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines())
-            if line.strip()]
+    # the guarded reader (CL-544): crash residue (a NUL run, a torn final
+    # line) is skipped and named on stderr; a whole line that is not JSON
+    # still raises, so a damaged history is never read as a shorter one
+    return jsonl_rows.rows(p)
 
 
 def effective_patch_count(snapshot: TaxonomySnapshot) -> int:
@@ -176,8 +177,10 @@ def save(snapshot: TaxonomySnapshot, path) -> int:
     }
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(payload, indent=2, sort_keys=True),
-                 encoding="utf-8")
+    # F327 / CL-1409: kill-safe (F98), now the module is on the fabric tick's path
+    from adaptive_apex.runtime.durable_replace import write_text
+    write_text(p, json.dumps(payload, indent=2, sort_keys=True),
+               encoding="utf-8")
     return len(snapshot.cluster_of)
 
 

@@ -1,0 +1,3 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1409_taxonomy_importer.py::test_plant_p4_the_tick_records_a_taxonomy_version
+1 failed, 5 passed in 2.22s
