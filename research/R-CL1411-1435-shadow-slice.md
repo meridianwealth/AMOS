@@ -292,3 +292,20 @@ apart.
 code's mechanism has no looks to apportion, and the research says multiplying challengers at a fixed bar buys
 noise (A) unless pooling holds it (A, the other way); our Arm N says the pooling in place does not hold it (7x).
 That disagreement is R-CL1411-1.
+
+## 7. Step 2, restated after the results: the sources against what the gate measured
+
+**Four-step: step 2 of 4 (restated)**
+
+Written 2026-12-11 after 50ef85ea, because steps 1-3 first landed in one commit (c52a71a5, steps 2 and 3 as placeholder
+headings) and the readiness reader rightly counts that as one step. No new source is added and no grade changes; the
+table in section 2 stands. What the results do to each source's bearing:
+- S1 (A, Chou et al.): its claim, that a winner chosen at a bar is chosen partly by noise, is what Arm N measured in
+  our own comparator: under the null, every promotion is noise, and their count rises about 7x with O3's challengers.
+- S2 (A, NIST, Bonferroni): a fixed per-comparison threshold does not hold the family; Arm N is the Beta-posterior
+  case the handbook does not cover, and it agrees in direction.
+- S3 (A, Gelman, Hill & Yajima, the other way): its remedy is partial pooling. d's prior (500 attempts, centred on the
+  class rate) IS partial pooling, and Arm N ran with it in place: the pooling d has does not hold the rate at k = 19.
+  S3 is not refuted (its argument needs a hierarchical model fitted to the comparisons, which d is not); its scope
+  does not reach our case.
+- S4 (B) and S5, S6 (C): unchanged; the 10% stays an a-priori figure, never leaned on.
