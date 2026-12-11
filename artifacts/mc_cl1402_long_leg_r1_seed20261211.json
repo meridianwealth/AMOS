@@ -1,0 +1,40 @@
+{
+  "I4_identity": true,
+  "R24": "CL-1402 long-leg share: cash-benchmark arm vs unconditional-mean arm vs carried 1.0 prior",
+  "arms": {
+    "A_cash": {
+      "I1": false,
+      "I1_exact_zero_rate": 0.71,
+      "I2": false,
+      "I2_mean_abs_err": 0.1476,
+      "I3": true,
+      "I3_spearman": 0.8478,
+      "pass": false
+    },
+    "B_uncond": {
+      "I1": false,
+      "I1_exact_zero_rate": 0.0,
+      "I2": false,
+      "I2_mean_abs_err": 0.3689,
+      "I3": false,
+      "I3_spearman": -0.0841,
+      "pass": false
+    },
+    "C_prior": {
+      "I1": false,
+      "I1_exact_zero_rate": 0.0,
+      "I2": false,
+      "I2_mean_abs_err": 0.251,
+      "I3": false,
+      "I3_spearman": 0.0,
+      "pass": false
+    }
+  },
+  "plants": {
+    "B_uncond_fails_I3": true,
+    "C_prior_fails_I1": true
+  },
+  "seed": 20261211,
+  "verdict": "RED",
+  "worlds": 600
+}
