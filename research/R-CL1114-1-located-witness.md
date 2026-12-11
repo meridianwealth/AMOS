@@ -342,3 +342,35 @@ lower where the K test refuses.
 **Records.** `artifacts/mc_r_cl1114_1/run1.json` (seed 20261211) and `run2.json` (seed 20261212),
 through `gate_report.write_record`, in the results commit; the gate committed ALONE before either
 run.
+
+## 10. Step 4 — results against the pre-registration (ca64c03e; gate 3844c205)
+
+Records `artifacts/mc_r_cl1114_1/run1.json` (seed 20261211) and `run2.json` (seed 20261212), both
+written by the gate as committed, no departure from section 9.
+
+| criterion | run 1 | run 2 |
+|---|---|---|
+| C1 live replay | PASS: 738 series, 37 applied by `witness_step`, 0 HEAD-decided records moved, 0 seams left | PASS, identical |
+| C2 W2 adjusted | PASS: 0 applies in every cell | PASS |
+| C3 W1a raw | **FAIL**: ratio 1.02 at s_q 0 (180/200) and 0.0003 (183/200), under 95% | **FAIL**: 187/200 and 180/200 |
+| C4 W3g guard | **FAIL**: 70 to 105 of 200 per forward cell applied on a split-adjusted series | **FAIL**, same range |
+| C5 wrong bar | PASS: 0 in W1b, W4, W5 | PASS |
+
+**Verdict: RED. O2′ is NOT adopted as pre-registered.** The prediction was wrong on C3 and C4.
+
+**Why C3 fails (read from the worlds, not argued):** HEAD's ruled match (`matched_index`, `MATCH_TOL`)
+reads a 1.02 record DISAGREES when the event bar's overnight move puts it outside the tolerance, and
+DISAGREES also serves the raw jump; O2′ consults only UNDISCRIMINATED and NOT_THE_RATIO, so those
+worlds stay raw. The 5 live DISAGREES records (1093.HK 15m, CSU.TO 1h and 15m, SAUHY.US 1h and 15m)
+are large records whose step does not match (step 0.0007 against e 2.708; -1.609 against -2.303).
+
+**Why C4 fails:** on a split-adjusted series no bar moves by the 1.5 record's size, so HEAD reads it
+DISAGREES, not ALREADY_ADJUSTED by the witness (the build's own twin test found the same before the
+gate finished). The guard keyed on HEAD's witness verdicts therefore never fires in the world it
+exists for. **The guard was misidentified (R3: where the build does not move the verdict, that is
+the finding).**
+
+**Reported, deciding nothing:** W3 (single-record hybrid, a dividend of |e| x (1 + U(-0.5, 0.5)) on
+D) applies by `witness_step` on 73 to 112 of 200 per forward cell where the K test admits; HEAD
+applies 0 there (it serves the adjusted series as it is, correctly). W1b (raw, a dividend on D)
+applied 0 to 153 of 200, by cell; every apply there is correct.
