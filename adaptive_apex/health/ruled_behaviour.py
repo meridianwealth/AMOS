@@ -469,8 +469,10 @@ def grade(baseline: Mapping[str, str], planted: Mapping[str, Tuple[str, str]], n
 def read_history(path: str) -> List[dict]:
     rows = []
     try:
+        from adaptive_apex.governance import jsonl_rows as _JR
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            # F246 / CL-1326: reached from the digest's standing loop, so a NUL tail's glued row is kept (CL-544)
+            for line in _JR.lines(fh, path):
                 line = line.strip()
                 if line:
                     try:

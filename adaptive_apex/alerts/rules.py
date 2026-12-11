@@ -1481,6 +1481,13 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
             lines.append("disk: no free-space record yet")
     except Exception as e:                                  # noqa: BLE001
         lines.append(f"disk: UNREAD ({e!r})"[:200])
+    # F246 / CL-1326 (RULED, addendum 1693): a shadow-exit line its reader has left unanswered for
+    # AMBER_PERSISTENCE_DAYS is one digest line, aged; never a page, and no new channel
+    try:
+        from adaptive_apex.health import shadow_exit as _SX
+        lines.extend(_SX.digest_lines(root, day))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"shadow exit: UNREAD ({e!r})"[:200])
     if candidates is not None:
         p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
         lines.append(f"open conditions: {p0} P0, {p1} P1")

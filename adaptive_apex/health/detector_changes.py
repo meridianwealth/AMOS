@@ -1435,8 +1435,10 @@ def load_history(repo_root=".") -> List[dict]:
     p = Path(repo_root).joinpath(*HISTORY)
     if not p.exists():
         return []
-    return [json.loads(line) for line in
-            p.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # F246 / CL-1326 (2026-12-11): the alerts digest now reaches this reader from a standing loop, so it
+    # reads a hard stop's NUL residue past (CL-544); a whole non-JSON line still raises, as before
+    from adaptive_apex.governance import jsonl_rows as _JR
+    return _JR.rows(p)
 
 
 def benchmark_checks(reg: Registered, history: Sequence[dict]

@@ -160,3 +160,48 @@ CL-1421.
 CAPABILITY finding a work order, the code dropped a family the exclusion was never about, and SRE practice keeps
 the persistence rule that guards against noise. They disagree on one thing, which stays open: whether these HC
 questions should sit on CAPABILITY at all (G-b). That is left as built, because H34 fits them.
+
+## Dated addition, 2026-12-11 (same session, after the clear): CL-1326 BUILT as RULED, and the S1 red of f7c4de8c cured
+
+**Ruling.** CL-1326 RULED by Hussain, ledger addendum 1693, *"yes"*: an exit line unanswered after
+AMBER_PERSISTENCE_DAYS reaches him as one line in the existing alerts digest. The Classification above (an
+external send and a new number) is answered by that ruling: the digest is the existing channel, and the age is
+the estate's own figure, reused (`receipt_findings.AMBER_PERSISTENCE_DAYS` = 3, chosen a priori there: "one day a
+pause, two a coincidence, three a condition"). No new number.
+
+**Gap.** An unanswered exit line reached only its reader's session start (`tools/hooks/session_start`), with no
+age, so a line the reader kept not answering was seen by no one else. Measured on the live stores 2026-12-11: 6
+exit lines raised, all 6 unanswered for 7 to 52 days (`HC.governance.assignments` since 2026-10-20, 1100 more
+keys behind it).
+
+**Mechanism.** `shadow_exit.overdue_lines` / `digest_lines`: one line per exit line (per question, its oldest
+key, the unit `lines` already shows), once its age reaches the figure, carrying its age, the count of keys
+behind it, the false count and its reader. `alerts.rules.digest` appends them; a failure to read is named
+(`shadow exit: UNREAD`), never silent. It reads the same `state` the session start reads, so the two can never
+disagree. What it does that the check does not require: it ages the line, names how many keys wait behind it and
+who owes the answer, and names its own read failure.
+
+**Plants.** `tests/test_cl1326_shadow_exit_digest.py`: P1 and P1b RED on 0dc82f75 (absent), twins (younger,
+answered, one line per question, the figure is the estate's, an empty store adds nothing) green; 7/7 after.
+
+**S1 red of f7c4de8c (found by A10, relayed by amos-assistant).** `HC_CAPABILITY_CLASSES` wrote eight families
+as quoted prefixes ending in a dot; `detector_changes.unclaimed_questions` reads every quoted `HC.` literal in
+the health package as an ASKED question, so the census saw eight unclaimed questions and three tests went red
+(`test_health_detector_changes`, `test_protocol_lens`, `test_question_proof`). A family is not a question: they
+are now written `HC.x.*`, and `hc_capability_class` reads `.*` as "this node or its subtree", the same matching
+as before. No test changed. Drill step skipped: step 18's focused set was run without `--scanners`, which is
+what selects those three; this build ran it with them.
+
+**Agreement:** code (the digest has carried every other "seen by no one" condition as a line: closes, disk,
+self-healed loops), vault (addendum 1693) and the SRE rule already graded above (a page must be actionable;
+persistence before escalation) agree. No disagreement found.
+
+**The focused set's own finding (2026-12-11, first run with `--scanners`, 1704 passed, 1 failed).**
+`tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded` named four per-line
+parses the digest's standing loop now reaches: `detector_changes.load_history`, `ruled_behaviour.read_history`,
+`shadow_exit.read_answers`, `shadow_exit.read_rows`. OWN, and a real gap, not the census's quirk: on a hard
+stop's NUL tail the first would raise (the digest would print `shadow exit: UNREAD` every day until the store
+was repaired) and the other three would drop the row a restarted loop glued onto the NULs (CL-544's I3/I7).
+All four now read through `governance/jsonl_rows` (`rows` for the strict one, keeping its raise on a whole
+non-JSON line; `lines` for the three that skip a bad line, keeping their policy). On an undamaged store
+`lines` is the identity, so nothing read today changes. The census's declarations were not touched.

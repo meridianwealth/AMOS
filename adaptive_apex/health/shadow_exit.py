@@ -33,6 +33,9 @@ WHAT THIS DOES.
   * `caught_by_question`: what `detector_changes.gate` reads as the prospective check: a "caught" answer on a
     raised line passes it, and the question leaves shadow at the next nightly with no flag typed.
   * `lines`: one line per raised, unanswered key, shown to the reader at each session start until answered.
+  * `overdue_lines` / `digest_lines` (F246 / CL-1326, RULED by Hussain, ledger addendum 1693): the same line,
+    once it has gone unanswered for AMBER_PERSISTENCE_DAYS (the estate's figure, reused), is also one line in
+    the owner's daily alerts digest (`alerts.rules.digest`), with its age. No new channel, no page.
 
 WHAT IT DOES NOT DO. It never adopts on its own: only a reader's "caught" does. It decides no catch: R-COV-13's
 REGRESSED on 2026-12-04 may be a ruled rewrite or a lost enforcement, and no source decides that for us
@@ -50,6 +53,8 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from . import ruled_behaviour as RB
+from adaptive_apex.governance import jsonl_rows as JR
+from .receipt_findings import AMBER_PERSISTENCE_DAYS
 
 #: The reader's answers, a live store (E, `governance/live_stores.py`), appended under its lock by the door.
 ANSWERS = os.path.join("data", "health", "shadow_exit_answers.jsonl")
@@ -232,12 +237,46 @@ def lines(states: Mapping[str, QState]) -> List[str]:
     return out
 
 
+#: F246 / CL-1326 (RULED by Hussain, ledger addendum 1693, "yes"): the age at which an unanswered exit line
+#: also reaches the owner's daily digest. NOT a new number: the estate's persistence figure, reused (one day a
+#: pause, two a coincidence, three a condition).
+OVERDUE_DAYS = AMBER_PERSISTENCE_DAYS
+
+
+def overdue_lines(states: Mapping[str, QState], today: str, days: int = OVERDUE_DAYS) -> List[str]:
+    """F246 / CL-1326: one digest line per exit line (one per question, its OLDEST raised key, as `lines`)
+    left unanswered for `days` or more. The session-start line is the reader's; this one tells the owner the
+    reader has not answered it, with its age. It answers nothing and adopts nothing: only the door does."""
+    out = []
+    for q, s in sorted(states.items()):
+        if not s.open:
+            continue
+        key, raised = sorted(s.open, key=lambda kr: (kr[1], kr[0]))[0]
+        age = _ord(today) - _ord(raised)
+        if age < days:
+            continue
+        more = len(s.open) - 1
+        out.append(f"shadow exit unanswered {age} days: {q}: {key} (raised {raised}"
+                   + (f"; {more} more raised" if more else "") + f"; {s.false} false so far); "
+                   f"its reader {READER} answers it with tools/shadow_exit.py answer")
+    return out
+
+
+def digest_lines(root, today: str, registered: Optional[Mapping[str, str]] = None) -> List[str]:
+    """The digest's read (`alerts.rules.digest`): the same state the reader's session start reads, under `root`."""
+    registered = hand_shadowed() if registered is None else registered
+    if not registered:
+        return []
+    return overdue_lines(state(read_rows(root, registered), read_answers(root), today, registered), today)
+
+
 def read_answers(root) -> List[dict]:
     p = Path(root) / ANSWERS
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+    # F246 / CL-1326: reached from the digest's standing loop, so a NUL tail's glued row is kept (CL-544)
+    for line in JR.lines(p.read_text(encoding="utf-8", errors="replace").splitlines(), str(p)):
         try:
             out.append(json.loads(line))
         except ValueError:
@@ -253,7 +292,7 @@ def read_rows(root, questions: Iterable[str]) -> List[dict]:
     pat = re.compile('"question_id": "(?:' + "|".join(re.escape(q) for q in questions) + ')[".]')
     out = []
     with open(p, encoding="utf-8", errors="replace") as fh:
-        for line in fh:
+        for line in JR.lines(fh, str(p)):
             if pat.search(line):
                 try:
                     out.append(json.loads(line))

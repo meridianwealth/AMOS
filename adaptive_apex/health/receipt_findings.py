@@ -99,6 +99,11 @@ _RUNBOOK_11 = ("runbook 11 (Harness red overnight): real break or flaky "
 #: class at the site (`spec_scope` G11/G2/G8/G12, `interface_questions` G3).
 #: `tests/test_cl1382_capability_inlet.py` P2 holds every HC question a
 #: health module stamps CAPABILITY to an entry here.
+#: A FAMILY is written `HC.x.*`, never as a quoted prefix ending in a dot: a quoted
+#: `HC.` literal is what `detector_changes.unclaimed_questions` reads as an
+#: ASKED question, and a family is not a question (F246 S1, 2026-12-11: the
+#: dotted form put eight unclaimed "questions" on the census). An entry
+#: without `.*` is a real question id and matches it and its subtree.
 HC_CAPABILITY_CLASSES: Tuple[Tuple[str, str, str, str], ...] = (
     # prefix, gap class, decision choice, what the question measures
     ("HC.reach", "G6", "connect",
@@ -107,21 +112,21 @@ HC_CAPABILITY_CLASSES: Tuple[Tuple[str, str, str, str], ...] = (
      "a field written and read by nothing (field_reach.py): the consumer side of an interface is missing"),
     ("HC.fixloop.untaken", "G5", "fix",
      "a handed engineering row nobody took (fix_loop.py): no owner acted on it"),
-    ("HC.fixloop.", "G11", "fix", "the fix loop's checks on its own judgement (fix_loop.py, fix_judgement.py, "
+    ("HC.fixloop.*", "G11", "fix", "the fix loop's checks on its own judgement (fix_loop.py, fix_judgement.py, "
                                   "order_retirement.py)"),
     ("HC.release.environment", "G1", "fix",
      "the release's interpreter or package pins moved (environment_pins.py)"),
     ("HC.release.promotion", "G6", "fix", "the nightly promotion chain did not promote (release_promotion.py)"),
-    ("HC.nightly.", "G6", "fix", "the scheduled nightly task's own result (nightly_task.py)"),
-    ("HC.release.", "G11", "fix", "release authority recorded against the record (release_authority.py)"),
-    ("HC.governance.", "G11", "fix", "a governance control checked against its record (commit_route.py, "
+    ("HC.nightly.*", "G6", "fix", "the scheduled nightly task's own result (nightly_task.py)"),
+    ("HC.release.*", "G11", "fix", "release authority recorded against the record (release_authority.py)"),
+    ("HC.governance.*", "G11", "fix", "a governance control checked against its record (commit_route.py, "
                                      "governance_interval.py, lens_record.py, release_promotion.py)"),
     ("HC.protocol", "G11", "fix", "the build protocol's steps checked on the record (protocol_lens.py)"),
-    ("HC.components.", "G11", "fix", "component vetting on the record (component_vetting.py)"),
-    ("HC.breadth.", "G11", "fix", "the breadth schedule's record (breadth_schedule.py)"),
-    ("HC.gates.", "G11", "fix", "a gate's run budget (gate_budgets.py)"),
+    ("HC.components.*", "G11", "fix", "component vetting on the record (component_vetting.py)"),
+    ("HC.breadth.*", "G11", "fix", "the breadth schedule's record (breadth_schedule.py)"),
+    ("HC.gates.*", "G11", "fix", "a gate's run budget (gate_budgets.py)"),
     ("HC.authority", "G11", "fix", "the authority gate's own pass (authority_gate.py)"),
-    ("HC.section.", "G11", "fix", "a full-assurance section that ran (full_assurance.py)"),
+    ("HC.section.*", "G11", "fix", "a full-assurance section that ran (full_assurance.py)"),
 )
 
 #: The class an HC question with no entry above files under: the finding is
@@ -141,10 +146,10 @@ def hc_capability_class(question_id: str) -> Optional[Tuple[str, str, str]]:
     q = str(question_id)
     best = None
     for prefix, gap, choice, what in HC_CAPABILITY_CLASSES:
-        if (q == prefix or q.startswith(prefix if prefix.endswith(".") else prefix + ".")
-                or (prefix.endswith(".") and q == prefix[:-1])):
-            if best is None or len(prefix) > len(best[0]):
-                best = (prefix, gap, choice, what)
+        root = prefix[:-2] if prefix.endswith(".*") else prefix
+        if q == root or q.startswith(root + "."):
+            if best is None or len(root) > len(best[0]):
+                best = (root, gap, choice, what)
     return None if best is None else best[1:]
 
 
