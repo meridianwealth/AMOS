@@ -307,3 +307,11 @@ Records: `artifacts/mc_cl1402_long_leg_r5_seed1402.json`, `artifacts/mc_cl1402_l
 | 1402005 (fresh) | 0.0255 | 0.0708 | 0.952 | 0.75 | holds | both fail as planted |
 
 **Agreement:** store, gate and contract agree the carried 1.0 over-credits (store mean share 0.85; plant C fails) and that a measured zero scores exactly zero (plant a in `tests/test_cl1402_long_leg.py`); they DISAGREE at the noise floor, where the contract's exact zero holds only for a pooled long leg <= 0 (I1 0.75-0.80) and a near-zero short-only patch is credited 1-2.6%. Disclosed with PROVISIONAL R-CL1402-1 (section 17), not resolved here.
+
+## 23. Step 4a — pre-registration, round 6 (2026-12-11; committed alone, before the gate is changed)
+
+Why: `ask_readiness` G1 read section 21 as naming no gate script, and V1 read section 22's "I1 reported" column as WRONG against the record (whose `I1_reported` is the boolean `false`; the column held the exact-zero rate). Both are corrected here; section 22's numbers stand as run.
+
+Gate: `scripts/mc_cl1402_long_leg.py`. Its only change, committed after this section: the docstring names this round. Criteria restated VERBATIM from section 21 (e9e3cd34), nothing moved: arm P pooled on 300 patch worlds; **I1** exact-zero rate, reported, not deciding (its 0.95 bar is not met and is not a bar); **I1b** short-only credit <= 0.05; **I2** <= 0.10; **I3** >= 0.5; **I4** identity. Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on every seed and both plants fail. Feasibility block as section 10. Seeds 1402, 20261211 and **1402006** (fresh). Records `artifacts/mc_cl1402_long_leg_r6_seed<seed>.json`, run with `--prereg` naming this section's commit.
+
+Deciding inputs: I1b, I2, I3, I4
