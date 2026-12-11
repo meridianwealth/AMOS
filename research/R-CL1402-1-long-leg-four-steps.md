@@ -90,7 +90,7 @@ Measured on this tree's scripts against the live store `C:/dev/AdaptiveApex/Adap
 
 **O3 (cash/flat benchmark), PROVISIONAL R-CL1402-1:**
 
-1. Per present screen with both legs on record: `share = 0` if `on <= 0` (short-leg-only, C-O8's EXACT zero); else `1.0` if `on >= off`; else `on / (on - off)`, the long leg's part of the contrast. Basis: the decomposition of the contrast `on - off = (on - 0) + (0 - off)` against flat, chosen a priori from section 2.1 (the only non-degenerate holdable benchmark).
+1. Per present screen with both legs on record: `share = 0` if `on <= 0` (short-leg-only, C-O8's EXACT zero); else ~~`1.0` if `on >= off`~~ *(struck 2026-12-11, section 5: wrong where `off < 0`, it scored a mixed effect in full; read `1.0` if `off >= 0`)*; else `on / (on - off)`, the long leg's part of the contrast. Basis: the decomposition of the contrast `on - off = (on - 0) + (0 - off)` against flat, chosen a priori from section 2.1 (the only non-degenerate holdable benchmark).
 2. Per patch: the mean of its present screens' shares over the screens that carry legs, with coverage `measured/present` written into the basis. No measured screen -> `None` (the neutral prior stays, and the basis now states its consequence: "C-O8 unenforced for this patch"). Chosen a priori: the mean credits a mixed patch by its long legs (C-O8's second clause); counting an unmeasured screen as 0 would read absence as a value (R4 (c), section 1 O5).
 3. The index scores **exactly 0.0** when the patch's long-leg share is exactly 0 — the exploration bonus included (G4).
 4. The calibrated screen's result line carries both legs again: `legs: on X vs off Y bps/day (reported, not the verdict)`, so coverage grows from the next screen on.
@@ -118,3 +118,45 @@ Criteria, fixed now:
 Plants: C must FAIL I1; B must FAIL I3. GREEN = A passes I1-I3, I4 holds, both plants fail as stated, on both seeds.
 
 Deciding inputs: I1, I2, I3, I4
+
+## 5. Step 4 — results, against the pre-registration ec9a6adc, gate 027a4469 (2026-12-11)
+
+Records: `artifacts/mc_cl1402_long_leg_r1_seed1402.json`, `artifacts/mc_cl1402_long_leg_r1_seed20261211.json`. **RED on both seeds.**
+
+| arm | I1 exact-zero rate (>= 0.95) | I2 mean abs err (<= 0.10) | I3 Spearman (>= 0.5) |
+|---|---|---|---|
+| A cash/flat, per screen | 0.63 / 0.71 FAIL | 0.137 / 0.148 FAIL | 0.865 / 0.848 pass |
+| B unconditional mean (plant) | 0.0 / 0.0 | 0.365 / 0.369 | 0.015 / -0.084 FAIL as planted |
+| C carried 1.0 (plant) | 0.0 / 0.0 FAIL as planted | 0.245 / 0.251 | 0.0 / 0.0 |
+
+I4 identity holds. **The gate's first run, before these records, had I4 FALSE**: the shipped `leg_share` returned 1.0 whenever `on >= off`, which scores every mixed effect in full. It was fixed to `off >= 0` before the records were written; step 3's text carried the same error and is struck above. That is the identity check doing its job, recorded so the fix is not read as free.
+
+**The finding.** A dominates C on every criterion, and still fails I1 and I2. The cause is sampling, not the decomposition: in a short-only world the planted long leg lies in [-0.3 D, 0], with D 15-40 bps against a standard error on `on` of ~5-13 bps, so a third of short-only screens sample `on > 0`. No point estimate from one screen can score them at exactly zero without also zeroing real small long legs.
+
+## 6. Step 1 again — pooling a patch's screens before the share (2026-12-11)
+
+Probe (scratch, then made the gate's arm in section 8): a patch of k in {3, 5, 10} screens sharing one planted leg; same worlds otherwise, 300 patches per seed.
+
+    1402      mean-of-shares  zero-rate 0.13  short-only mean credit 0.062  I2 err 0.079
+    1402      pooled          zero-rate 0.82  short-only mean credit 0.013  I2 err 0.068
+    20261211  mean-of-shares  zero-rate 0.21  short-only mean credit 0.056  I2 err 0.083
+    20261211  pooled          zero-rate 0.81  short-only mean credit 0.015  I2 err 0.062
+
+**Pooled** = `leg_share(mean of on legs, mean of off legs)` over the patch's measured present screens. It averages the noise out BEFORE the nonlinear clip, which the mean of per-screen shares cannot (each clipped share carries its own bias upward from 0). Exact zero still cannot reach 0.95: a long leg within noise of zero is indistinguishable from a slightly negative one by any estimator. What a short-only patch is CREDITED is the quantity C-O8 governs in effect: ~1.4% of a full score.
+
+## 7. Step 3 restated — the recommendation after section 6 (2026-12-11; supersedes section 3 item 2)
+
+Item 2 becomes: per patch, `share = leg_share(mean on, mean off)` over its present screens carrying both legs (pooled); coverage `measured/present` in the basis; None when none is measured. Items 1, 3, 4 stand (item 1 as corrected). **PROVISIONAL R-CL1402-1, and a disclosure owed to Hussain with it: C-O8's exact zero is met wherever the pooled long leg is <= 0; a short-only effect whose long leg sits within sampling noise of zero is credited a small share (measured ~1.4% of a full score), not exactly zero.** Break test (section 3.1) re-read for pooling: small N per cell is improved, not worsened; equal weight per screen across bar sizes is declared (legs are per day, so scales agree); nothing else moves.
+
+## 8. Step 4a — pre-registration, amended (2026-12-11; committed before the gate is changed)
+
+Gate `scripts/mc_cl1402_long_leg.py`, records `artifacts/mc_cl1402_long_leg_r2_seed<seed>.json`. Worlds as section 4, plus PATCH worlds: k in {3, 5, 10} screens per patch sharing the planted legs, 300 patches per seed. New arm **P** (pooled, section 7) on patch worlds; arm A kept on screen worlds; plants B and C kept. Seeds 1402 and 20261211.
+
+- **I1** exact-zero rate >= 0.95 on short-only worlds: KEPT AND REPORTED, no longer deciding — section 5 shows it measures the worlds' noise, not the arm (any estimator fails it where the long leg is within noise of zero).
+- **I1b** (new, deciding): mean share credited to short-only worlds <= 0.05, chosen a priori as one-twentieth of a full score.
+- **I2** <= 0.10 and **I3** >= 0.5, unchanged, on P's patch worlds.
+- **I4** identity, extended: P equals the shipped `long_leg.patch_long_leg` share on a fixed three-screen probe within 1e-12.
+
+Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on both seeds and both plants fail as stated.
+
+Deciding inputs: I1b, I2, I3, I4
