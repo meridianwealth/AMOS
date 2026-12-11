@@ -227,22 +227,43 @@ def answer_kind(his_words: str) -> str:
 _QUOTE = re.compile(r'"([^"\n]{1,600})"|“([^”\n]{1,600})”')
 
 
+def his_ruling(seg: str) -> bool:
+    """Whether one dated disposition records a ruling of HIS (CL-1158). Read as `rulings.ruling_cell` reads a
+    disposition, on the cell's OWN words (a quotation is his words, never the cell's claim) before any
+    DEFERRED occasion: a RULED word, and no self-resolved or provisional word. A partly-owed ruling ("RULED:
+    "yes"; q2 still open") is still a ruling he gave, so `ruling_cell`'s still-open clause does not apply."""
+    from adaptive_apex.alerts import rulings as RL      # call-time import: rulings imports this module
+    own = RL._QUOTED.sub('"…"', seg or "").partition(RL.DEFERRED_WORDS)[0]
+    return bool(RL._RULED_WORD.search(own)) and not RL._PROVISIONAL_WORD.search(own)
+
+
 def decisions_from_vault(vault: Optional[str] = None) -> List[Decision]:
-    """Every fault-log row whose ruling cell reads RULED (or DEFERRED: he ruled), with the first quotation
-    in its newest ruling disposition as his words. A row with no quotation gives an empty answer, which
-    reads UNREAD: an unquoted ruling is not evidence of what he said."""
+    """EVERY dated ruling of his on the fault log, oldest first within a row: one Decision per disposition
+    `his_ruling` reads, with that disposition's first quotation as his words and its first date as its day.
+    A disposition with no quotation gives an empty answer, which reads UNREAD: an unquoted ruling is not
+    evidence of what he said.
+
+    ~~Every fault-log row whose ruling cell reads RULED (or DEFERRED), with the first quotation in its
+    NEWEST ruling disposition as his words~~ *(struck 2026-12-11, F168 / CL-1158, session A12:)* that kept
+    one ruling per row, so a CHANGE followed by a later ruling on the same row never reached graduation's
+    clause (ii), separate questions ruled apart counted once, and a row whose lead was later written `no`
+    lost every ruling on it. Measured on the vault working copy 2026-12-11: of 201 dispositions carrying a
+    RULED word, the newest-only reader read 157 and this reads 199, every one of the 157 among them; the two
+    left out are a session's provisional note citing another row's ruling (CL-978) and an undated fragment
+    whose only RULED word is inside a quotation (CL-30), neither read before
+    (research/R-CL1158-every-ruling-read.md). `Decision.id` is the ROW, so several decisions may share it; a
+    consumer that needs one per row groups by it."""
     from adaptive_apex.alerts import rulings as RL      # call-time import: rulings imports this module
     out: List[Decision] = []
     for c in RL._fault_rows(vault or RL.DEFAULT_VAULT):
-        cls, _why = RL.ruling_cell(c[7])
-        if cls not in (RL.RULED, RL.DEFERRED):
-            continue
         _lead, _head, disp = RL._lead_parts(c[7])
-        seg = next((s for s in reversed(disp) if RL._RULED_WORD.search(s)), "")
-        q = [x or y for x, y in _QUOTE.findall(seg)]
-        day = (re.search(r"\b(20\d\d-\d\d-\d\d)\b", seg) or [None, ""])[1]
-        out.append(Decision(id=c[0].strip("| *"), text=" ".join([c[1], c[7]]), his_words=q[0] if q else "",
-                            day=day))
+        rid, text = c[0].strip("| *"), " ".join([c[1], c[7]])
+        for seg in disp:
+            if not his_ruling(seg):
+                continue
+            q = [x or y for x, y in _QUOTE.findall(seg)]
+            day = (re.search(r"\b(20\d\d-\d\d-\d\d)\b", seg) or [None, ""])[1]
+            out.append(Decision(id=rid, text=text, his_words=q[0] if q else "", day=day))
     return out
 
 

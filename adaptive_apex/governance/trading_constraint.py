@@ -125,6 +125,23 @@ STAGE_PATHS: Dict[str, Tuple[int, ...]] = {
     "scripts/capture_venue_telemetry.py": (3,),
     # estate inside a pipeline folder: the store-write helper every loop uses
     "adaptive_apex/runtime/durable_replace.py": (),
+    # F168 / CL-1377 (session A12, 2026-12-11): every STANDING runner the estate starts (the daemon's LOOPS
+    # and each scheduled scripts/*.cmd) is listed here, so an unlisted runner is told apart from a
+    # deliberate estate one (`unlisted_runners`). Each takes the stage of the library it drives, the same
+    # rule the folder entries above already apply; none is a new reading of R-CL683-1.
+    "scripts/loop_bars.py": (3,),                       # runtime/bar_orders.py: the sub-day live order sender
+    "scripts/venue_fee_measure.py": (3,),               # execution/cost_registry.py: what the venue charges
+    "scripts/measure_per_instrument_cost.py": (3,),     # execution/per_instrument_cost.py
+    "scripts/measure_kraken_kappa.py": (3,),            # execution/kappa_estimate.py
+    "scripts/cost_sensitivity_weekly.py": (1,),         # research/cost_sensitivity.py: the creation judge's costs
+    "scripts/loop_fabric.py": (1,),                     # prospecting/: screening and the learning inputs
+    # standing runners that are estate, BY DECISION (each listed so it is not read as forgotten):
+    "scripts/loop_alerts.py": (),                       # alerts and the weekly record's writer
+    "scripts/loop_shared_watch.py": (),                 # the shared-file watcher
+    "scripts/weekly_probe.py": (),                      # release assurance: a GBP 10 round trip, capital zero
+    "scripts/run_backup.py": (),                        # scheduled: the nightly backup
+    "scripts/run_health_checker.py": (),                # scheduled: the nightly checker
+    "scripts/run_health_watcher.py": (),                # scheduled: the Health Watcher
     # 4 and 5: the forward judge, one set of modules for both rungs
     "adaptive_apex/testing/forward_judge.py": (4, 5),
     "adaptive_apex/testing/forward_exposure.py": (4, 5),
@@ -154,11 +171,33 @@ def stages_of(path: str) -> Optional[Tuple[int, ...]]:
     p = _path(path)
     if p.startswith(UNCLASSIFIED_PREFIXES) or p.endswith(".md") or "/" not in p and not p.endswith((".py", ".yaml")):
         return None
+    best = _entry(p)
+    return STAGE_PATHS[best] if best else ()
+
+
+def _entry(p: str) -> str:
     best = ""
     for prefix in STAGE_PATHS:
         if (p == prefix or (prefix.endswith("/") and p.startswith(prefix))) and len(prefix) > len(best):
             best = prefix
-    return STAGE_PATHS[best] if best else ()
+    return best
+
+
+def classed_explicitly(path: str) -> bool:
+    """Whether a `STAGE_PATHS` entry (the file or its folder) classes the path, pipeline or estate; False
+    when it is estate only because nothing matched (CL-1377)."""
+    return bool(_entry(_path(path)))
+
+
+def unlisted_runners(repo) -> Dict[str, str]:
+    """F168 / CL-1377: every STANDING runner the estate starts, the daemon's `LOOPS` and each scheduled
+    `scripts/*.cmd` script (read from the code by `store_write_census`), that no `STAGE_PATHS` entry
+    classes. name -> script. Empty is the healthy state: a runner named here votes estate by default, which
+    is indistinguishable from a decision until someone lists it, so the order R-CL683-1 puts on its
+    clusters is unread. This names it; it decides no class."""
+    from adaptive_apex.governance import store_write_census as SWC   # call-time: reads scripts/ by syntax
+    runners = {**SWC.loop_scripts(repo), **SWC.scheduled_scripts(repo)}
+    return {n: p for n, p in runners.items() if not classed_explicitly(p)}
 
 
 @dataclass(frozen=True)
