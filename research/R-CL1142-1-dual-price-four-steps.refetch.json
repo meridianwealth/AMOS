@@ -6,21 +6,30 @@
    "key": "41d16d69a1a82431",
    "url": "https://arxiv.org/html/2011.10124v3",
    "verdict": "SUMMARY-ONLY",
-   "why": "Seen only via summaries; 'fits remaining budget' reportedly worded differently; read incomplete",
-   "run": "1a0c51e2-0ef3-4918-a5c4-5c78312e5cd7"
+   "why": "Only tool summaries; four quotes unconfirmed; 130k chars unread",
+   "run": "8f0c1832-deb2-4c3b-9027-107ca1127b90"
   },
   {
    "key": "c0e54e590f0042f5",
    "url": "https://arxiv.org/html/2306.08470",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quotes reported present only via summarizer; no verbatim text seen",
-   "run": "1a0c51e2-0ef3-4918-a5c4-5c78312e5cd7"
+   "why": "Quote reported only via summary; no verbatim text seen",
+   "run": "8f0c1832-deb2-4c3b-9027-107ca1127b90"
   }
  ],
  "runs": [
   {
    "session_id": "1a0c51e2-0ef3-4918-a5c4-5c78312e5cd7",
    "cost_usd": 0.1389586,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  },
+  {
+   "session_id": "8f0c1832-deb2-4c3b-9027-107ca1127b90",
+   "cost_usd": 0.047798400000000005,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
