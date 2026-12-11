@@ -3859,6 +3859,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the live object store refuses writes transiently while only the
     # scratch-git path retries
     "CL-1428": "K05",
+    # the backup skips data/cache as refetchable while the vintage ledgers in
+    # it cannot be re-fetched
+    "CL-1429": "K05",
     # the allocator's freeze path returns 0 while run_tick reads non-None as a
     # rank map; the two disagree on what 'skip' is
     "CL-1426": "K05",
