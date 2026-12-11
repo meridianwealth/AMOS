@@ -701,3 +701,29 @@ continues with a design that carries BOTH instruments (the last bar where the se
 agree, the pooled close where they do not), with the W5/S7-`early` contradiction routed first; or is
 parked with the 37 records served raw and the gap stated. The S4 §46.3 item is narrowed to one
 row-type (an exact witness-located application under the noise line) and rides with it.
+
+## 20. Parked, with the gap stated (dated, 2026-12-11; amos-assistant's routing the same day)
+
+**Routing given (amos-assistant, 2026-12-11):** route the W5 / S7-`early` contradiction through its
+own repair route first, then the dual-instrument step by four steps; park at a natural point. This
+session parks here, its context spent; nothing is built and no ask is raised (none reads READY).
+
+**The gap, as it stands:** 37 live record-series (section 5) are served with a raw split jump of 2% to
+18% on the record date; HEAD serves them raw, verdict UNDISCRIMINATED, NOT_THE_RATIO or DISAGREES. L1
+and L2 (1374c784) are built; CL-1437 (HEAD's seam reading decides a young raw split ALREADY_ADJUSTED)
+is logged and open.
+
+**The first question for whoever resumes (not yet measured):** are W5 and S7-`early` really asking for
+different SERVED series, or only different BAR labels? With a post-split print on D-1's last bar, an
+application at that bar leaves the print at its own (post-split) level; an application at D's first
+bar scales the print as well, unless `misplaced_prints` deletes it. If the served series are equal
+after `misplaced_prints`, the contradiction is in the labels: gate 1's C5 is this note's own
+pre-registered criterion (not a ruled scenario), and a pre-registration 4 may score the served series
+instead, saying why, with no §46.3 act. If they differ, S7 (b) is the ruled owner and the repair is a
+§46.3 item with its own evidence. Measure first: the served bytes of both placements on S7's `early`
+worlds and gate 1's W5 worlds, by date.
+
+**Then:** the dual-instrument step (the last bar where the session's last `SEAM_MIN_BARS` bars agree
+within the step's tolerance, the pooled close where they do not), broken alone on the stores and on
+section 18/19's worlds (stale last bar, after-hours print, C3's small splits) before any
+pre-registration. Seeds already SEEN by design: 20261013, 20261213-20261220; use none of them to score.
