@@ -124037,3 +124037,16 @@ LEFTOVERS:
 - The drift history has no noise baseline (Onnela et al. 2003). `OPEN - stated limit`
 
 FILES. `adaptive_apex/prospecting/taxonomy.py`, `scripts/run_prospecting.py`, `.gitignore`, `tests/test_cl1409_taxonomy_importer.py` (new), `research/R-CL1409-taxonomy-importer.md` (new), `research/data/R-CL1409-p1/` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1743 — CL-1269 RULED: build the fixed revisit boundary with a DATE locator, and keep section 46.9's most-recent 25% holdout (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-11, one question at a time, on A3's READY note research/R-CL1269-split-reliability-and-holdout-design.md (prereg 769dc5dc, results 5391f812), the research addendum 1717 asked for. Q1, "Build the fixed cut-off, located by date?": "yes". Q2, "Keep the most-recent 25% hold-out unchanged?": "yes. thats okay".*
+
+RULINGS: CL-1269 — RULED by Hussain, 2026-12-11: *"yes"* (Q1: build O3', the fixed revisit boundary, with a DATE locator in place of the index confirmation: development is every bar dated before the reserved boundary_date, and the verdict carries the located index and its offset; no reservation is rewritten; restated values stay with CL-1266) and Q2 answered *"yes. thats okay"* (keep ARCH-06 section 46.9 unchanged, one contiguous most-recent block of at least 25%; R-CL1065-d is folded in and answered: keep the cut); assigned to A3.
+
+**Evidence, as presented.** Q1: all 1,282 readable reservations hold their boundary DATE, and 1,275 still hold their bar by index. The 7 that moved were moved by vendor restatements. On 469 daily series with a planted 400-bar insert and removal, the date locator misplaced 0 and the index locator 469. Q2: the shifted same-period-last-year block has equal or lower power and puts 6-22% of development after the holdout start (look-ahead). Purged CV passes dead edges in 64% of daily cells, against 4% for most-recent. Multiple blocks lose power. Stated, not adopted: a MinTRL-sized most-recent block capped at 50% gained 4h power but missed its pre-registered bar on one seed by 0.2.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the O3' DATE-locator build `CL-1269` (BUILD)
