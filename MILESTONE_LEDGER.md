@@ -122202,3 +122202,16 @@ LEFTOVERS: none
 FILES. `adaptive_apex/data_vendors/market_data.py`, `tests/test_cl1268_cl1290_daily_field.py` (new), `research/R-CL1268-CL1290-daily-field.md` (new), `research/cl1268_cl1290/measure_alternation.py` (new), `research/cl1268_cl1290/measure_one_series.py` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none given in this build. Both rows were ruled BUILD by the judge and approved in batch B-2026-12-10. The split into F337 is Hussain's (1fbc6563). The creation callers' blanket `adjusted_close` spec text is left as it is: it is correct for equities and harmless once the writer canonicalises.
+
+## Addendum 1687 — CL-1247 RULED: the liveness deadline keeps an outage's spacing out of its own limit (A10's option A1), adopted despite the gate's NOT ADOPTED (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain typed "adopt" at A10's terminal on 2026-12-11, about 10:47Z, straight after A10's question. amos-assistant then asked him "Did you mean 'adopt' at A10's terminal as yes to CL-1247's fix?", and he answered "yes".*
+
+RULINGS: CL-1247 — RULED by Hussain, 2026-12-11: *"adopt"* (confirmed "yes" to amos-assistant): A1, the exclusion replay, is adopted for the alive deadline although its two pre-registered runs read NOT ADOPTED; the weekly cadence-change limit (a weekly store that permanently halves its cadence keeps ambering, 24% of looks under A1 against 22% under the current rule) is stated as shared with the current rule; assigned to A10.
+
+**What it means.** The evidence is A10's note `research/R-CL1247-alive-deadline-outages.md` in wt-A10 (results 7a3dfad8). In simulation, detection within 3 nightly looks for an hourly store after past outages rises from 0.025 (as built) to 0.965, with no false amber in any cell. On the live baselines, the presence store's deadline falls from 4.00 to 1.13 days. A1 also narrowly missed one daily cell on two of three seeds (0.530 against 0.531, and 0.490 against 0.540), and that is stated here. Adopting against a pre-registered NOT ADOPTED is a ruling, not a gate verdict: the gate's record stands as written. A10 builds A1 under F20.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- a design that also absorbs a permanent weekly cadence change `CL-1247` (LIMIT)
