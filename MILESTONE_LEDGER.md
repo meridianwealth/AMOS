@@ -122624,3 +122624,33 @@ LEFTOVERS: CL-1423 open in F58 (A4 next) | receipt wording via last_whole after 
 FILES. `adaptive_apex/governance/evidence_snapshot.py` (`Snapshot.whole`, `take`, `_take_once`, `last_whole`, `weekly_due`), `tests/test_cl1203_weekly_full_snapshot.py` (new), `research/R-CL1203-weekly-whole-snapshot.md` (new), `research/cl1203/focused_raw.txt`, `adaptive_apex/health/benchmark.py` (FAULT_CLASS CL-1423), `tools/fold_clusters.py` (F58 rows add 1423), `adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json` (1203 DONE).
 
 RULINGS: none yet. No reading was self-resolved: WEEKLY_DAYS and the two-halves cadence are addendum 665's, and "whole" is the set the take read.
+
+## Addendum 1702 — F246 / CL-1326 BUILT at 170a2f11 as RULED in addendum 1693: an exit line unanswered for AMBER_PERSISTENCE_DAYS is one aged line in the alerts digest; and the S1 red of f7c4de8c cured (session A15, worktree wt-A15, 2026-12-11)
+
+**Hand.** F246-RULED-BEHAVIOUR-UNPLANTED, CL-1326, released by addendum 1693 (Hussain, *"yes"*) and relayed by amos-assistant. The S1 item came first, also relayed by amos-assistant (found by A10).
+
+**S1, cured first.** At f7c4de8c, `receipt_findings.HC_CAPABILITY_CLASSES` wrote eight families as quoted prefixes ending in a dot. `detector_changes.unclaimed_questions` reads every quoted `HC.` literal in the health package as an asked question. It therefore counted eight unclaimed questions, and three tests went red: `test_health_detector_changes::test_every_question_the_health_package_asks_is_claimed_by_a_change`, `test_protocol_lens::test_the_lens_is_claimed_by_the_detector_gate_and_can_shadow` and `test_question_proof::test_its_own_receipt_is_never_counted_and_the_nightly_and_gate_are_wired`. A family is not a question. Families are now written `HC.x.*`, and `hc_capability_class` matches them exactly as before. No test changed. **Drill step skipped (step 23):** step 18's focused set at f7c4de8c ran without `--scanners`, and the scanners are what select those three tests. This build ran with them.
+
+**The gap (R3).** An unanswered shadow-exit line reached only its reader's session start, with no age. A line the reader kept not answering was seen by nobody else. Measured on the live stores 2026-12-11: 6 exit lines raised, all 6 unanswered for 7 to 52 days. One of them, `HC.governance.assignments`, has 1100 more keys behind its oldest.
+
+**The build (170a2f11).**
+- `shadow_exit.overdue_lines` / `digest_lines` give one digest line per exit line (per question, its oldest key: the unit the session-start line already uses) once it has gone unanswered for `AMBER_PERSISTENCE_DAYS` (3). That is the estate's figure, reused, so no new number. The line carries its age, the keys behind it, the false count and its reader.
+- `alerts.rules.digest` appends these lines and names a read failure (`shadow exit: UNREAD`). No new channel and no page.
+- The digest's standing loop now reaches four per-line readers: `detector_changes.load_history`, `ruled_behaviour.read_history`, `shadow_exit.read_answers` and `shadow_exit.read_rows`. All four now read through `governance/jsonl_rows`. The first focused run's CL-544 census found this (OWN): on a hard stop's NUL tail the first would raise and the other three would drop a glued row. On an undamaged store this is the identity.
+- Note: `research/R-F246-capability-inlet-and-same-day-answer.md`, dated addition 2026-12-11.
+
+**What it does that the check does not require.** It ages the line and names how many keys wait behind it and who owes the answer. It reads the same `state` the session start reads, so the two cannot disagree. It names its own read failure. The guarded readers also protect the nightly's own use of them.
+
+**Tests.**
+- `tests/test_cl1326_shadow_exit_digest.py` (new): 7 collected, 7 passed. P1 and P1b failed on 0dc82f75, where the mechanism is absent. The twins (a younger line, an answered line, one line per question, the figure is the estate's, an empty store) pass.
+- The three S1 tests and `test_cl544_nul_tail_readers.py` pass.
+- Focused (test-select-4, `--scanners`, 107 files for 6 paths): 1881 collected, 1879 passed, 1 skipped, 1 failed. The failure is `tests/test_cl1222_governing_copies.py::test_one_state_is_one_key_and_a_new_state_is_a_new_key`, attributed ENV: its scratch-repo `git commit` exited 128 under parallel load, it passes alone (1/1), and it imports none of this build's files.
+- Live lane: 7 collected, 7 passed.
+
+RULINGS: CL-1326 RULED in addendum 1693 (Hussain, *"yes"*), built as ruled. None given in this build; no reading self-resolved.
+
+LEFTOVERS:
+- `tests/test_cl1222_governing_copies.py` scratch `git commit` exit 128 under xdist load, passes alone. `LIMIT - ENV, seen in the focused set, not logged`
+- The fault door raises KeyError when a shared-locus draft carries no `related` (carried from addendum 1691). `LIMIT - not logged`
+
+FILES. `adaptive_apex/health/receipt_findings.py`, `adaptive_apex/health/shadow_exit.py`, `adaptive_apex/alerts/rules.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/ruled_behaviour.py`, `tests/test_cl1326_shadow_exit_digest.py` (new), `research/R-F246-capability-inlet-and-same-day-answer.md`, `MILESTONE_LEDGER.md` (this addendum).
