@@ -123656,3 +123656,38 @@ LEFTOVERS:
 * LIMIT — only 1d pass rows convert to paper periods; intraday rows read UNRECORDED
 * LIMIT — the maturation window is 2.2-3 years at the ratified target; staleness is the ruled rule's cost
 * LIMIT — MaturedOutcome's sum-to-1 guard (C-L6) stays until A6's contract change, by amos-assistant's word
+
+## Addendum 1734 — F160 / CL-1439 BUILT at 4dab35c1: a park records the cluster's open rows as the dispatcher reads them, so a fold-noted cluster's park no longer lapses the moment it is written (session A5, worktree wt-A5, 2026-12-11)
+
+Session A5, worktree wt-A5. Cluster F160-LIVE-DISPATCHER (handed 2026-11-18, batch B-6, Hussain "yes"); row CL-1439 joined it from A12's draft (vault 9ffa5e61, door lines 439d0fed), `eng | no`. Build 4dab35c1 on base 439d0fed. Note `research/R-CL1439-park-open-rows.md`.
+
+**The defect, with its file and quote.** `tools/assignments.py` `_open_rows`: *"live = live_open_rows()"* / *"return [f"CL-{r}" for r in c.rows if r in live]"*, the rows `release --waits-on` recorded as the park's rows. `adaptive_apex/governance/dispatcher.py` `read_world`: *"open_of = open_rows_reader(table, live_rows, fc.open_in, noted=noted, unread=unread)"*, which subtracts the rows a committed fold note disposes (CL-1019), and `assignments.parked_reading` drops the park when *"set(rows) != set(pk.get("rows") or [])"*. Two readings of "open", so a fold-noted cluster's park was born lapsed.
+
+**Measured on the live stores (derived from data, 2026-12-11; evidence@3924043f46b0).** `research/data/R-CL1439/measure_parks.py` over `data/governance/assignments/assignments.jsonl` (2,710 events, 87 releases carrying a park, 60 clusters) and the live register: the writer's and the dispatcher's readings agree on 52 and differ on 8 (F43, F217, F13, F20, F115, F246, F281, F320), every difference exactly the cluster's fold-noted rows. F43's and F217's rows match the register row's own measurement.
+
+**The gap (R3).** No one reading of a cluster's open rows was shared by the park's writer and its reader. Without it, every park of a cluster with a committed but unapplied fold note lapsed at the next read, and the cluster was re-handed at the next close submit (F43 five times, F217 three times on 2026-12-11).
+
+**What is built (4dab35c1).** `tools/assignments.py` `_park_rows`: the park's rows are read through `dispatcher.live_open_of` with `handoff_check.noted_reader` (both register copies, less the fold-noted), the reader the hand route already uses (CL-1046); `release --waits-on` records them. A park whose dispatcher reading cannot be made (a register copy or a fold note unreadable) is REFUSED, naming CL-1439, instead of being written lapsed. No new reader is written.
+
+**What it does that the check does not require.** The writer now reads the dispatcher's own reader, so any later change to what "open" means moves the writer and the reader together; it also reads both register copies (CL-890), a second divergence the row does not name; and an unreadable reading refuses the park rather than re-handing silently.
+
+**Not built.** The 8 lapsed parks already on the board are not rewritten (the board is append-only, and later hands ended them). A cluster whose every open row is fold-noted now reads no open rows, and the store refuses a park with none (CL-1035): it waits on its close, not on a ruling. 4 of the 8 are that case today (F115, F246, F281, F320).
+
+**Evidence.**
+- Plants, `tests/test_cl1439_park_open_rows.py`: on HEAD 439d0fed, 9 collected, 4 failed (the 4 plants: the fold-noted park does not stand; its rows are the register's; an unreadable fold note and an unreadable register each write a born-lapsed park), 5 passed (the twins). On the build: 9 collected, 9 passed.
+- With `tests/test_cl1035_parked_release.py` and `tests/test_cl1046_stale_snapshot_busy.py`: 39 collected, 39 passed.
+- Focused (`tools/suite_time.py focused`): 304 collected, 302 passed, 1 failed and 1 error, both "Permission denied" on a scratch `.git/objects` write (`test_f91_session_accountability.py::test_q4_twin_a_red_at_head_stays_red`, `test_session_binding.py::test_a_separate_clone_is_refused`); rerun alone, 2 collected, 2 passed. A Windows file-lock flake, not this build.
+- Simulation leg: the planted run on the shipped path (the release CLI, then `read_world`'s `open_rows_reader` and `parked_reading`). No figure, threshold or policy moves.
+
+**LEARN (drill step 23).** The mismatch was built by this session's own CL-1035 build (96f4f700, 2026-12-02), one day after CL-1019 changed the reader. Its simulation (`scripts/mc_cl1035_parked_release.py`) passed ONE planted `open_of` to both the writer and the reader, so it could not see the two shipped readers differ. Drill step 13 was run on a planted path, not the shipped one.
+
+**What it moves.** The tool route only (`tools/assignments.py`); no standing loop imports it. From this commit, a release with `--waits-on` records the dispatcher's rows. The assistant re-parks a cluster still waiting.
+
+RULINGS: none. Engineering row; no ruling asked, nothing provisional.
+
+FILES. `tools/assignments.py`, `tests/test_cl1439_park_open_rows.py` (new), `research/R-CL1439-park-open-rows.md` (new), `research/data/R-CL1439/measure_parks.py` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — `read_world` reads `open_rows_reader` and the tool routes read `live_open_of`; they agree today (pinned by test_twin_the_two_dispatcher_readers_answer_the_same_rows), and an edit to one alone would re-open this
+* LIMIT — a fold note unreadable at the dispatcher's read subtracts nothing there, so a park lifts for that read only, named in the pick's unread list
+* LIMIT — the 8 parks that lapsed before this build are not re-parked by it
