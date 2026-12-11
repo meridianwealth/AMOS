@@ -1,0 +1,69 @@
+{
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "null_cells_1d": 938,
+   "edge_cells_1d": 938,
+   "null_cells_4h": 460,
+   "edge_cells_4h": 460
+  },
+  "minimum": {
+   "null_cells_1d": 1,
+   "edge_cells_1d": 1,
+   "null_cells_4h": 1,
+   "edge_cells_4h": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "null_cells_1d": {
+    "count_from": "decision_times",
+    "count": 938,
+    "minimum": 1
+   },
+   "edge_cells_1d": {
+    "count_from": "decision_times",
+    "count": 938,
+    "minimum": 1
+   },
+   "null_cells_4h": {
+    "count_from": "decision_times",
+    "count": 460,
+    "minimum": 1
+   },
+   "edge_cells_4h": {
+    "count_from": "decision_times",
+    "count": 460,
+    "minimum": 1
+   }
+  }
+ },
+ "R24": "research/R-CL1269-split-reliability-and-holdout-design.md section 7",
+ "seeds": [
+  1269,
+  20261211,
+  739961
+ ],
+ "decision": {
+  "1d": {
+   "beats_D1": {
+    "D1m": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false
+   },
+   "recommended": "D1"
+  },
+  "4h": {
+   "beats_D1": {
+    "D1m": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false
+   },
+   "recommended": "D1"
+  }
+ }
+}

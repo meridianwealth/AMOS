@@ -1,0 +1,445 @@
+{
+ "version": 1,
+ "note": "research/R-CL1269-split-reliability-and-holdout-design.md",
+ "claims": [
+  {
+   "key": "035ce4fc8fc4d4e8",
+   "claim": "D3 (five 5% blocks): kept in step 4 as the multiple-block representative (Cerqueira 2020's Rep-Holdout is its nearest measured relative).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "design decision stated only in note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "03e7da1e82e9b430",
+   "claim": "Q1: build the ruled O3' with a DATE locator.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Recommendation stated in research note only",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "0a73c5dd4d378e88",
+   "claim": "The criteria are on pooled rates with stated standard errors.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Only the research note states it",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "10d4fb9d92f98e50",
+   "claim": "By bar, the reserved boundary still names its bar on 1,275 of 1,282 readable reservations (541 of 548 daily exactly;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1269-gate/split_reliability.out.jsonl",
+   "why": "1282 OK rows; only 7 daily rows fail BAR/END",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "112e7ced386c17f7",
+   "claim": "By date, it holds on all 1,282.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "date-hold on all 1,282 not re-derived from SPAN field",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "1851f4f9e20b78e6",
+   "claim": "D1m (most-recent, sized to MinTRL up to 50%);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "design label only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "1cd7c4b372608d1f",
+   "claim": "It loses nothing O3' keeps, because A7's head-trim plant P2 is also a date shift.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "argument stated only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "1dd1a332a9c4a884",
+   "claim": "Uncounted trials: the grid is fixed at 8 for every design.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Only the research note states grid fixed at 8",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "2a1ad34069eb8e39",
+   "claim": "R-L02-1's \"never re-written\" holds. §46.9's design is untouched unless step 4 says otherwise, and then it goes to Hussain as §51 (D4) or as a reading of \"at least 25%\" (D1m).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Only the research note states it",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "2a2e6ac70042664e",
+   "claim": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed20261211.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed20261211.json",
+   "why": "Exists in wt-A3 worktree only; GREEN",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "2cb9e7394b6123f7",
+   "claim": "Q1-a (index only): dropped (step 1: 7 wrong bars, blind to a de-dup).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "design verdict stated only in note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "31325441b7c871af",
+   "claim": "Cerqueira 2020 (A) measured CV as optimistic on non-stationary data, which is exactly what step 4 must test.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "external literature claim, no primary source here",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "3f51a6d4e5b9efd3",
+   "claim": "A settled ruling it re-opens: O3' is ruled (1717) and Q1-c' only changes its locator.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "O3' ruled in 1717 per note; ledger not fully read",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "5323af02e50f03b5",
+   "claim": "12 rows are legacy bare keys with no cache file under their spelling, and they name no live series.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1269-gate/split_reliability.out.jsonl",
+   "why": "12 rows are state NO_FILE",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "56606643333c5ce9",
+   "claim": "Run 2026-12-11.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Run date stated only in the note",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "5d6548e198309217",
+   "claim": "If neither D1m nor D4 beats D1 on every seed, §46.9 stands unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Rule stated only in research note section 4",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "5fa21131138d345f",
+   "claim": "Q1-d (pinned bytes): dropped (step 1: unrestorable before 2026-12-03;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "design verdict stated only in note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "5fb4a2c40518d4bd",
+   "claim": "52 had a development year restated.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1269-gate/split_reliability.out.jsonl",
+   "why": "52 rows have dev_restated at least 1",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "61baaa1eb5e1d475",
+   "claim": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P2.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P2.json",
+   "why": "Exists in wt-A3 worktree only; RED",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "61c850d7fbed7a0d",
+   "claim": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P3.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P3.json",
+   "why": "Exists in wt-A3 worktree only; RED",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "679d6f4389e68aa2",
+   "claim": "Simulation leg: scripts/mc_cl1269_rep_wrapper.py (the wrapper of section 7; the simulation it runs is the gate under test pinned at blob 1446099541bce5f4b83f3d0e14a25d9e4cd43a8f, first run in section 6)",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1269_rep_wrapper.py",
+   "why": "Wrapper exists; blob hash not checkable without git",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "787c3d77e4019209",
+   "claim": "Build O3' (ruled in addendum 1717) with Q1-c', the date locator, in place of the index confirmation. It cures the 7 restated series that O3' would otherwise send back to the rolling cut.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "1717 chose O3' fixed boundary; Q1-c' pairing only in note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "7b7763464da0c062",
+   "claim": "It is 0.09 of MinTRL on every bar size, its regime mix is the furthest from the series, and no source supports it.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1269-gate/design_structure.out.jsonl",
+   "why": "D2s H_over_mintrl is 0.088 to 0.095",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7cd22d88b8a7f78a",
+   "claim": "Break-test before adopting (addendum 411's seven items), on the recommendation:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Only the research note states it",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "89506bd0ff6afee2",
+   "claim": "Recommendation Q2, stated before any gate: keep §46.9's design, a single contiguous MOST-RECENT block; reject the seasonal and shifted holdouts (D2s, D2) and the multiple blocks (D3). The open question is SIZE, not placement.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "recommendation stated only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "8d0f272eb33e5ce8",
+   "claim": "The 7 that moved were moved by the vendor (FX Sunday bars inserted or removed on 2026-12-08, and two RESPANNED heads), never by our code.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "vendor cause stated only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "92ec69a8e56cf94b",
+   "claim": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed1269.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed1269.json",
+   "why": "Exists in wt-A3 worktree only; GREEN",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "a73c4eeb6a921539",
+   "claim": "D1 as built (25%);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "design label only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "b5be62d68d62abc2",
+   "claim": "The 12 legacy keys are reported, not acted on.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "stated only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "b82f846b41c75241",
+   "claim": "D4 (purged and embargoed 5-fold CV, 1% embargo): kept.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "design decision stated only in note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "c7c39d6b7a605fc3",
+   "claim": "D2 (the shifted 25% block): kept in step 4 only because Hussain asked for it by name.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "note-only; ledger shows he named an example",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "c811ed126920d2e3",
+   "claim": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P1.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P1.json",
+   "why": "Exists in wt-A3 worktree only; RED",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "cfd4278f40cd3349",
+   "claim": "The rule is fixed in section 4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "note-only statement about its section 4",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "d4d585de7499f9a7",
+   "claim": "§46.9 reads \"contiguous most-recent holdout of at least 25% of span\" (the reservation's own basis), so a longer most-recent block is inside §46.9's letter.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "46.9 quote not checked in vault",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "d7a4741b3d827d0f",
+   "claim": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/decision.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/decision.json",
+   "why": "Exists in wt-A3 worktree only; D1 recommended",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "d7de7050c872dc89",
+   "claim": "Pre-registration 3 reads GREEN, as expected. The decision is unchanged: no design beats D1 at 1d or 4h.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/decision.json",
+   "why": "No design beats D1 at 1d or 4h; seeds GREEN",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "d865c7e764c4b769",
+   "claim": "48 reservations had a holdout year restated after reservation, 47 of them back-adjustments, which is the vendor's method (Yahoo, B).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "48 BACK_ADJUSTED rows seen; 47/48 split unconfirmed",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "dec7c35d9ab62d90",
+   "claim": "The wrapper exited 0: seeds 1269, 20261211 and 739961 GREEN; plants P1, P2 and P3 RED.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed1269.json",
+   "why": "Verdicts match; exit code 0 not recorded",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "dec9b6ce1747417a",
+   "claim": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed739961.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed739961.json",
+   "why": "Exists in wt-A3 worktree only; GREEN",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "e7013a575a9fda3d",
+   "claim": "Restated VALUES are CL-1266's (F43) and are not changed by any boundary rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "stated only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "e9cca20790e2bd3d",
+   "claim": "This also answers A3's R-CL1065-d (\"keep §46.9's cut unchanged?\"), folded in here by addendum 1717.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1717 exists and mentions R-CL1065-d fold",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "f3b6a5e6741211b1",
+   "claim": "Every seed's and plant's figures are identical to section 6's, checked field by field against artifacts/mc_cl1269_holdout_design_2026-12-11/gate_seeds.json.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1269_holdout_design_2026-12-11/gate_seeds.json",
+   "why": "Field-by-field comparison not performed",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "f4992f6a6af4e277",
+   "claim": "734 intraday to the day).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1269-gate/split_reliability.out.jsonl",
+   "why": "all 7 failures are daily, so 734 intraday are clean",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f5d6822481d1d170",
+   "claim": "Q1-c' is a locator beside check, not a second boundary owner (CL-95's \"one owner\"). holdout_discipline.mintrl_at_target is reused, not copied.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "Only the research note states it",
+   "run": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66"
+  },
+  {
+   "key": "f5f9a17bd6d22b07",
+   "claim": "Step 1 found no structural gain, 6 to 22% look-ahead, and older evidence.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "step 1 findings only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  },
+  {
+   "key": "f772a0639e56fc8f",
+   "claim": "The most-recent CONTIGUOUS block, sized to max(25%, MinTRL at annual Sharpe 1.0), capped at 50% of the span.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1269-split-reliability-and-holdout-design.md",
+   "why": "design description only in the note",
+   "run": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c3944ac2-fe91-4400-b2cf-2e7ed6abdbf4",
+   "cost_usd": 0.4526280000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "2fbcf9ba-7b0d-46ed-99ad-beafc7926e66",
+   "cost_usd": 0.327925,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

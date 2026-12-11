@@ -1,0 +1,214 @@
+{
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "null_cells_1d": 938,
+   "edge_cells_1d": 938,
+   "null_cells_4h": 460,
+   "edge_cells_4h": 460
+  },
+  "minimum": {
+   "null_cells_1d": 1,
+   "edge_cells_1d": 1,
+   "null_cells_4h": 1,
+   "edge_cells_4h": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "null_cells_1d": {
+    "count_from": "decision_times",
+    "count": 938,
+    "minimum": 1
+   },
+   "edge_cells_1d": {
+    "count_from": "decision_times",
+    "count": 938,
+    "minimum": 1
+   },
+   "null_cells_4h": {
+    "count_from": "decision_times",
+    "count": 460,
+    "minimum": 1
+   },
+   "edge_cells_4h": {
+    "count_from": "decision_times",
+    "count": 460,
+    "minimum": 1
+   }
+  }
+ },
+ "seed": 20261211,
+ "plant": null,
+ "run_on": "2026-12-11",
+ "R24": "research/R-CL1269-split-reliability-and-holdout-design.md section 7",
+ "gate_under_test": "scripts/mc_cl1269_holdout_design.py@1446099541bce5f4b83f3d0e14a25d9e4cd43a8f",
+ "gate": {
+  "seed": 20261211,
+  "plant": null,
+  "feasibility": {
+   "read_before_scoring": true,
+   "deciding": {
+    "null_cells_1d": 938,
+    "edge_cells_1d": 938,
+    "null_cells_4h": 460,
+    "edge_cells_4h": 460
+   },
+   "minimum": {
+    "null_cells_1d": 1,
+    "edge_cells_1d": 1,
+    "null_cells_4h": 1,
+    "edge_cells_4h": 1
+   },
+   "infeasible": [],
+   "verdict": "FEASIBLE",
+   "inputs": {
+    "null_cells_1d": {
+     "count_from": "decision_times",
+     "count": 938,
+     "minimum": 1
+    },
+    "edge_cells_1d": {
+     "count_from": "decision_times",
+     "count": 938,
+     "minimum": 1
+    },
+    "null_cells_4h": {
+     "count_from": "decision_times",
+     "count": 460,
+     "minimum": 1
+    },
+    "edge_cells_4h": {
+     "count_from": "decision_times",
+     "count": 460,
+     "minimum": 1
+    }
+   }
+  },
+  "by_bar_size": {
+   "1d": {
+    "series": 469,
+    "cells_per_scenario": {
+     "D1": 938,
+     "D1m": 938,
+     "D2": 938,
+     "D3": 938,
+     "D4": 938,
+     "D5": 938
+    },
+    "rates": {
+     "D1": {
+      "FP": 0.04051172707889126,
+      "POW": 0.7814498933901919,
+      "STALE": 0.04477611940298507,
+      "NEW": 0.44136460554371004
+     },
+     "D1m": {
+      "FP": 0.03731343283582089,
+      "POW": 0.7867803837953091,
+      "STALE": 0.04477611940298507,
+      "NEW": 0.44243070362473347
+     },
+     "D2": {
+      "FP": 0.029850746268656716,
+      "POW": 0.753731343283582,
+      "STALE": 0.03304904051172708,
+      "NEW": 0.40405117270788915
+     },
+     "D3": {
+      "FP": 0.042643923240938165,
+      "POW": 0.685501066098081,
+      "STALE": 0.337953091684435,
+      "NEW": 0.15778251599147122
+     },
+     "D4": {
+      "FP": 0.0767590618336887,
+      "POW": 0.920042643923241,
+      "STALE": 0.6364605543710021,
+      "NEW": 0.3368869936034115
+     },
+     "D5": {
+      "FP": 0.04371002132196162,
+      "POW": 0.7803837953091685,
+      "STALE": 0.039445628997867806,
+      "NEW": 0.5245202558635395
+     }
+    },
+    "fits_per_cell": {
+     "D1": 1,
+     "D1m": 1,
+     "D2": 1,
+     "D3": 1,
+     "D4": 5,
+     "D5": 5
+    },
+    "C0": true
+   },
+   "4h": {
+    "series": 230,
+    "cells_per_scenario": {
+     "D1": 460,
+     "D1m": 460,
+     "D2": 460,
+     "D3": 460,
+     "D4": 460,
+     "D5": 460
+    },
+    "rates": {
+     "D1": {
+      "FP": 0.030434782608695653,
+      "POW": 0.26956521739130435,
+      "STALE": 0.030434782608695653,
+      "NEW": 0.1608695652173913
+     },
+     "D1m": {
+      "FP": 0.030434782608695653,
+      "POW": 0.3782608695652174,
+      "STALE": 0.04565217391304348,
+      "NEW": 0.14782608695652175
+     },
+     "D2": {
+      "FP": 0.05217391304347826,
+      "POW": 0.25,
+      "STALE": 0.034782608695652174,
+      "NEW": 0.1565217391304348
+     },
+     "D3": {
+      "FP": 0.034782608695652174,
+      "POW": 0.24565217391304348,
+      "STALE": 0.11304347826086956,
+      "NEW": 0.07391304347826087
+     },
+     "D4": {
+      "FP": 0.06956521739130435,
+      "POW": 0.5869565217391305,
+      "STALE": 0.26956521739130435,
+      "NEW": 0.1782608695652174
+     },
+     "D5": {
+      "FP": 0.03695652173913044,
+      "POW": 0.28695652173913044,
+      "STALE": 0.03260869565217391,
+      "NEW": 0.17608695652173914
+     }
+    },
+    "fits_per_cell": {
+     "D1": 1,
+     "D1m": 1,
+     "D2": 1,
+     "D3": 1,
+     "D4": 5,
+     "D5": 5
+    },
+    "C0": true
+   }
+  }
+ },
+ "CQ1": {
+  "series": 469,
+  "date_ok": 469,
+  "index_misplaces": 469,
+  "pass": true
+ },
+ "verdict": "GREEN"
+}

@@ -628,3 +628,30 @@ Each is counted from the world before any cell is scored, by the gate under test
 on 1269. Expected: figures identical to section 6's and the verdict GREEN, with P1, P2 and P3 RED. A
 different figure is itself a finding (non-determinism). The records go to
 `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/`.
+
+## 8. Step 4 — results against pre-registration 3 (769dc5dc; wrapper d7361537, gate under test at blob 14460995)
+
+Run 2026-12-11. The wrapper exited 0: seeds 1269, 20261211 and 739961 GREEN; plants P1, P2 and P3 RED.
+Every seed's and plant's figures are identical to section 6's, checked field by field against
+`artifacts/mc_cl1269_holdout_design_2026-12-11/gate_seeds.json`. The gate is deterministic. Each record
+carries the o4e block at top level, read before scoring:
+- `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed1269.json`
+- `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed20261211.json`
+- `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/gate_seed739961.json`
+- `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P1.json`
+- `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P2.json`
+- `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/plant_P3.json`
+- `artifacts/mc_cl1269_holdout_design_rep_2026-12-11/decision.json`
+
+**Pre-registration 3 reads GREEN, as expected.** The decision is unchanged: no design beats D1 at 1d or 4h.
+Section 6's tables, its Agreement line and section 6.1's two answers stand as written:
+- **Q1:** build the ruled O3' with a DATE locator.
+- **Q2:** keep §46.9 unchanged. The MinTRL-sized most-recent block on sub-daily series is stated for
+  Hussain, not adopted.
+
+**Agreement:** as section 6. The legs agree on Q1 (date, not index) and on Q2's placement (one contiguous
+most-recent block), and DISAGREE on size: the literature and MinTRL say longer for sub-daily, and the
+simulation finds that gain short of the pre-registered bar on one seed of three.
+
+**Simulation leg:** scripts/mc_cl1269_rep_wrapper.py (the wrapper of section 7; the simulation it runs is
+the gate under test pinned at blob 1446099541bce5f4b83f3d0e14a25d9e4cd43a8f, first run in section 6)

@@ -1,0 +1,54 @@
+{
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "null_cells_1d": 938,
+   "edge_cells_1d": 938,
+   "null_cells_4h": 460,
+   "edge_cells_4h": 460
+  },
+  "minimum": {
+   "null_cells_1d": 1,
+   "edge_cells_1d": 1,
+   "null_cells_4h": 1,
+   "edge_cells_4h": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "null_cells_1d": {
+    "count_from": "decision_times",
+    "count": 938,
+    "minimum": 1
+   },
+   "edge_cells_1d": {
+    "count_from": "decision_times",
+    "count": 938,
+    "minimum": 1
+   },
+   "null_cells_4h": {
+    "count_from": "decision_times",
+    "count": 460,
+    "minimum": 1
+   },
+   "edge_cells_4h": {
+    "count_from": "decision_times",
+    "count": 460,
+    "minimum": 1
+   }
+  }
+ },
+ "seed": 1269,
+ "plant": "P3",
+ "run_on": "2026-12-11",
+ "R24": "research/R-CL1269-split-reliability-and-holdout-design.md section 7",
+ "gate_under_test": "scripts/mc_cl1269_holdout_design.py@1446099541bce5f4b83f3d0e14a25d9e4cd43a8f",
+ "gate": null,
+ "CQ1": {
+  "series": 469,
+  "date_ok": 0,
+  "index_misplaces": 469,
+  "pass": false
+ },
+ "verdict": "RED"
+}

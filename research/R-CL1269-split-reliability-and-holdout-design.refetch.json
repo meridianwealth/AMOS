@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "note": "research/R-CL1269-split-reliability-and-holdout-design.md",
+ "rows": [
+  {
+   "key": "0cc96887eb30dd5c",
+   "url": "https://arxiv.org/abs/2608.27734",
+   "verdict": "UNFETCHABLE",
+   "why": "row has no URL or quote to check",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "25e78dd5db4277e9",
+   "url": "https://databento.com/docs/datasets.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote via summary; only first 100k of 214k read",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "2cec59a9c0854f46",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary, no readable text",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "43afeb0b48edab4c",
+   "url": "https://ar5iv.labs.arxiv.org/html/2104.00584",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quotes via summary; accuracy 7-10% context omitted by row",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "61f8e3b471fda5e6",
+   "url": "https://arxiv.org/abs/1506.02629",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote returned by tool only, abstract page",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "6cf49cb03ca06c21",
+   "url": "https://docs.kraken.com/api/docs/rest-api/get-ohlc-data/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes via tool summary",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "ab1f4f4a107641d0",
+   "url": "https://forum.alpaca.markets/t/edsa-daily-low-value-changed-after-the-day-ended/16170",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote via tool summary",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "babb74bc8c244f99",
+   "url": "https://repec.econ.au.dk/repec/creates/rp/12/rp12_43.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary, no readable text",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "c4d2ff26b0219121",
+   "url": "https://ar5iv.labs.arxiv.org/html/1905.11744",
+   "verdict": "SUMMARY-ONLY",
+   "why": "all three quotes and counts came via tool summary",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "d0093685966da595",
+   "url": "https://help.yahoo.com/kb/SLN28256.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote via tool summary",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "dd11c684dff79f76",
+   "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary, no readable text",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  },
+  {
+   "key": "ef379397c537b436",
+   "url": "https://ar5iv.labs.arxiv.org/html/2209.05559",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote and context via tool summary",
+   "run": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "4e30eca3-45dc-4d7a-925f-f7f585ad3aef",
+   "cost_usd": 0.17853450000000004,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 12
+  }
+ ]
+}
