@@ -122586,3 +122586,41 @@ LEFTOVERS:
 ~~LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are superseded by c4353c67, and discarding them is Hussain's call through amos-assistant, not done here `LIMIT — a peer tree's uncommitted edits are discarded only by Hussain's act`~~
 
 ~~RULINGS: none new; R-CL1154-1 stands PROVISIONAL as addendum 1698 says.~~
+
+## Addendum 1700 — F58 / CL-1203 FIXED at 5e400287: the weekly evidence snapshot is due from the newest WHOLE take, and every snapshot says when every store was last looked at; CL-1423 logged (the whole take never walks data/cache) (2026-12-11, session A4, worktree wt-A4)
+
+**Context.** amos-assistant re-handed F58-TRACKED-LIVE-STORES to A4 on 2026-12-11 with CL-1071, CL-1072, CL-1074 and CL-1203 named open. The register already read CL-1071, CL-1072 and CL-1074 FIXED (567f5098, addendum 1628), and the fold note already carried all three DONE. CL-1203 was the open row. Four-step and research note: `research/R-CL1203-weekly-whole-snapshot.md`.
+
+**THE GAP (R3).** `evidence_snapshot.weekly_due` read `taken_on` of the newest snapshot, whatever it captured. One-store addendum takes land every few days, so the nightly never took the weekly snapshot that the CL-167 ruling's "weekly and at each addendum" owes. Measured on the live branch, read-only: 129 snapshots, 0 with reason weekly. `data/health/harness_ledger.jsonl` (evidence@ae6b869b1842:data/health/harness_ledger.jsonl) holds 55 ARCH.evidence_snapshot receipts, all GREEN "not due".
+
+**The differential moved the row's premise.** Whole takes DO happen. `tools/evidence_snapshot.py take --addendum N` without `--path` reads every store, and that is the command the stager's refusal text tells authors to run. 22 takes captured 40 or more stores, the newest on 2026-12-10 (addendum 1671, 102 captured), and all 81 on-disk stores that have grown since capture date from that take. So the gap is not that whole captures never happen. Nothing records WHEN one last ran, the due-test reads partial takes, and an uncited store's coverage rests on authors' habits. The gap between takes of 40 or more stores reached 15 days (2026-11-19 to 2026-12-04); "40 or more" stands in for "whole", chosen a priori, because nothing recorded wholeness before this build. The audit's "95 grown, oldest 2026-10-13" count comes from two other causes. `data/cache/` is never walked, which is CL-1423 below. And a store reclassified out of the snapshot classes (`register_snapshots/open-items/index.jsonl`, now M-MEMORY) is carried with its old capture date.
+
+**BUILT (5e400287).** `adaptive_apex/governance/evidence_snapshot.py`:
+- `take` marks a take WHOLE when the set it read covers every D/E store `on_disk` lists, however it was asked. A Full is defined by its file set (Bacula, B).
+- Every manifest now carries `whole_on`: the take's own date if it was whole, otherwise its parent's.
+- A whole take that found nothing changed still lands a manifest-only commit, so "looked and nothing moved" is evidence with a date.
+- `last_whole(repo)` reads that date.
+- `weekly_due` reads `last_whole`. A tip with no `whole_on` (every tip before this build) is due, so the first nightly after the code reaches the release takes the whole snapshot.
+
+No number moves: WEEKLY_DAYS stays 7, as ruled.
+
+**What the mechanism does that the check does not require:** every snapshot states when every store was last looked at, not only when its own store was. Any whole take counts toward the weekly, including today's addendum habit. A no-change whole take is recorded. The weekly duty becomes measurable, not just triggerable.
+
+**Sources (graded in the note, section 8).** Bacula's Max Full Interval runs from "the most recent successful Full backup" (B, Bacula Systems sells support). Borg leaves checkpoint archives out of retention counts (B). restic applies policy per path group (B). NIST SP 800-53r5 CP-9 leaves the frequency to the organisation (A), and ours is ruled. NCSC NZ: cover "all the different systems, databases, and data sets" (A-minus, government guidance). The source arguing the other way is Veeam's forever-forward incremental (B, Veeam sells the product). It drops the periodic full only because every run examines the whole machine, which our addendum takes do not.
+
+**PROOF.**
+- `tests/test_cl1203_weekly_full_snapshot.py` (new): 7 collected. On 52c98704, 5 fail: the 4 defect plants, and the naming twin, which fails only on the new `Snapshot.whole` field. After the build, 7/7 pass, and again after syncing to 1cba4572. `tests/test_f58_live_stores.py::test_the_weekly_cadence_is_due_from_the_callers_date` is unedited and passes, because its single store is the whole set.
+- Snapshot-touching suites together: 117 passed, 1 deselected. `scripts/mc_f58_live_stores.py`: GREEN.
+- Focused (`tools/suite_time.py focused --scanners --run`, the two changed paths): 996 collected, 994 passed, 2 errors at setup. Both are git object writes refused under xdist: `tests/test_f48_cited_evidence_unstaged.py::test_a_tracked_style_store_under_data_is_judged_like_any_file` and `tests/test_cl907_import_check_blind_spot.py::test_plant_a_real_break_of_a_module_that_reads_tests_at_import_is_refused`. That is ENV: 2/2 pass alone. Live lane: 4 collected, 4 passed. Raw output in `research/cl1203/focused_raw.txt`.
+
+**CL-1423, logged through the door in this build (K05, joined F58, owned by A4).** `live_stores.on_disk` prunes every `cache` directory, but `classify` names 4,038 files under `data/cache/` E-EVIDENCE-LEDGER (449.7 MB: 3,695 vintage ledgers, 340 Binance OHLCV logs, 3 single files). Only 3 are in the manifest, so whole takes have never captured the other 4,035. Its vault row landed in amos-assistant's vault commit 8e47863e. The benchmark and cluster lines are in 5e400287. NOT built here. Whether to widen the whole take by 450 MB a week, or to reclass those files, is its own four-step: `on_disk` also feeds the ignore block, the drift receipt and the lost-store record.
+
+**Not changed, said:** the nightly's receipt wording (`scripts/run_health_checker.py`, held by A10 for F20 at build time) still reads "not due: newest snapshot ...". The behaviour is right without touching it, because the nightly already calls `take(paths=None)`. Naming `last_whole` in the receipt waits for that file.
+
+**Evidence snapshot for this addendum:** `tools/evidence_snapshot.py take --addendum 1700` (whole) failed in the live tree on a git object write, "unable to write file .git/objects/f8/...: Permission denied", the same symptom as the two focused-set ENV errors. The path-only take succeeded: evidence@ae6b869b1842. The weekly whole take this build makes due will meet the same refusal if the cause persists. Its receipt says ERROR, never GREEN.
+
+LEFTOVERS: CL-1423 open in F58 (A4 next) | receipt wording via last_whole after A10 releases run_health_checker.py
+
+FILES. `adaptive_apex/governance/evidence_snapshot.py` (`Snapshot.whole`, `take`, `_take_once`, `last_whole`, `weekly_due`), `tests/test_cl1203_weekly_full_snapshot.py` (new), `research/R-CL1203-weekly-whole-snapshot.md` (new), `research/cl1203/focused_raw.txt`, `adaptive_apex/health/benchmark.py` (FAULT_CLASS CL-1423), `tools/fold_clusters.py` (F58 rows add 1423), `adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json` (1203 DONE).
+
+RULINGS: none yet. No reading was self-resolved: WEEKLY_DAYS and the two-halves cadence are addendum 665's, and "whole" is the set the take read.
