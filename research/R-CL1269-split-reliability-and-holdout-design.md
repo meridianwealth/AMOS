@@ -14,6 +14,8 @@ nine seeds), which is cited here and not re-run.
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## Route (R4, the claim with its FILE and QUOTE)
 
 The claim under test is the record's own: `adaptive_apex/research/holdout_reservation.py` docstring,
@@ -274,3 +276,92 @@ Tashman 2000; Racine 2000; Bergmeir & Benítez 2012; AFML 2018; Croushore & Star
 - **Q2: the seasonal holdout has no measured support**, and step 1 breaks its literal form on power (0.09
   of MinTRL) and on regime coverage. D2 at §46.9's size gains nothing measurable over D1 and adds
   look-ahead.
+
+## 3. Step 3 — the options refined, and one recommendation per question
+
+### Question 1 — is the current split reliable?
+
+**The answer, from step 1:**
+- **By bar,** the reserved boundary still names its bar on 1,275 of 1,282 readable reservations (541 of 548
+  daily exactly; 734 intraday to the day).
+- **The 7 that moved** were moved by the vendor (FX Sunday bars inserted or removed on 2026-12-08, and two
+  RESPANNED heads), never by our code.
+- **By date,** it holds on all 1,282.
+- **What does NOT hold is the bytes.**
+  - 48 reservations had a holdout year restated after reservation, 47 of them back-adjustments, which is
+    the vendor's method (Yahoo, B).
+  - 52 had a development year restated.
+  - Nearly every daily holdout has its newest bars settled after first use, a t-effect of hundredths
+    (section 1.1).
+- **12 rows are legacy bare keys** with no cache file under their spelling, and they name no live series.
+
+**Refined:**
+- **Q1-a (index only)**: dropped (step 1: 7 wrong bars, blind to a de-dup).
+- **Q1-d (pinned bytes)**: dropped (step 1: unrestorable before 2026-12-03; Databento, B: judge final
+  values).
+- **Q1-b (O3', index confirmed)**: kept as the comparator. It is safe where it confirms, and on a vendor
+  restatement it falls back to the rolling cut.
+- **Q1-c' (locate by DATE, the refinement)**:
+  - The revisit's development is every bar dated before the reserved `boundary_date`. The holdout is every
+    bar from the first bar of that date.
+  - The located index and its difference from `boundary_index` are written on the verdict, so a
+    restatement is visible and never silent.
+  - Where the date is absent from today's series (no case on the store today), the visit records
+    UNLOCATED and keeps O1's record-only rule (R-L02-1).
+  - Intraday, it can only move the boundary EARLIER, by under one day's bars.
+  - It needs no new number. It reads `boundary_date`, which every reservation already carries, and it
+    re-writes no reservation, so R-L02-1's "never re-written" holds.
+
+**Recommendation Q1: the split is reliable as a DATE and not as an index. Build O3' (ruled in addendum 1717)
+with Q1-c', the date locator, in place of the index confirmation.** It cures the 7 restated series that
+O3' would otherwise send back to the rolling cut. It loses nothing O3' keeps, because A7's head-trim plant
+P2 is also a date shift. Restated VALUES are CL-1266's (F43) and are not changed by any boundary rule. The
+12 legacy keys are reported, not acted on.
+
+### Question 2 — is §46.9's single most-recent 25% the best design?
+
+**Refined from steps 1 and 2:**
+- **D2s (the literal seasonal window)**: dropped. It is 0.09 of MinTRL on every bar size, its regime mix is
+  the furthest from the series, and no source supports it.
+- **D2 (the shifted 25% block)**: kept in step 4 only because Hussain asked for it by name. Step 1 found no
+  structural gain, 6 to 22% look-ahead, and older evidence.
+- **D3 (five 5% blocks)**: kept in step 4 as the multiple-block representative (Cerqueira 2020's
+  Rep-Holdout is its nearest measured relative).
+- **D4 (purged and embargoed 5-fold CV, 1% embargo)**: kept. It is the only design with power past MinTRL
+  on intraday series, and Bailey et al. (A) argue for its family. Cerqueira 2020 (A) measured CV as
+  optimistic on non-stationary data, which is exactly what step 4 must test.
+- **D5 (walk-forward on D1's bars)**: kept as the refit comparator.
+- **D1m (the refinement step 1 points to)**:
+  - The most-recent CONTIGUOUS block, sized to max(25%, MinTRL at annual Sharpe 1.0), capped at 50% of the
+    span. The cap is chosen a priori, so development is never less than half.
+  - It keeps D1's recency and zero look-ahead, and attacks the binding break, which is length and not
+    placement.
+  - §46.9 reads *"contiguous most-recent holdout of at least 25% of span"* (the reservation's own `basis`),
+    so a longer most-recent block is inside §46.9's letter. It is still a change to what the loop does,
+    and therefore his.
+
+**Recommendation Q2, stated before any gate: keep §46.9's design, a single contiguous MOST-RECENT block;
+reject the seasonal and shifted holdouts (D2s, D2) and the multiple blocks (D3).** The open question is
+SIZE, not placement. Step 4 decides between:
+- D1 as built (25%);
+- D1m (most-recent, sized to MinTRL up to 50%);
+- D4 (purged CV).
+
+The rule is fixed in section 4. If neither D1m nor D4 beats D1 on every seed, §46.9 stands unchanged.
+This also answers A3's R-CL1065-d (*"keep §46.9's cut unchanged?"*), folded in here by addendum 1717.
+
+**Break-test before adopting (addendum 411's seven items), on the recommendation:**
+- **Reused holdout:** D4 reads every bar. Step 4 counts its five fits as five trials, and section 4
+  reports it.
+- **Hindsight labels:** none. The regime labels are `filtered_labels` (causal).
+- **Small N per cell:** step 4 pools hundreds of series per bar size. The criteria are on pooled rates
+  with stated standard errors.
+- **Uncounted trials:** the grid is fixed at 8 for every design. D4's and D5's refits are reported.
+- **Cost differences:** every design trades the same positions at the same cost, so cost cannot separate
+  them. Compute (fits per cell) and evidence spent (bars read) are reported.
+- **A settled ruling it re-opens:** O3' is ruled (1717) and Q1-c' only changes its locator. R-L02-1's
+  "never re-written" holds. §46.9's design is untouched unless step 4 says otherwise, and then it goes to
+  Hussain as §51 (D4) or as a reading of "at least 25%" (D1m).
+- **An existing module it duplicates:** `holdout.py` `boundary_for_dated` and `holdout_reservation.lookup`
+  are the owners. Q1-c' is a locator beside `check`, not a second boundary owner (CL-95's "one owner").
+  `holdout_discipline.mintrl_at_target` is reused, not copied.
