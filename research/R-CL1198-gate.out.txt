@@ -1,0 +1,20 @@
+real record C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\data\governance\backup\runs.jsonl: 45 rows, sha256 c84ed28ef8048ae8fb79f35bf504f7c9493133c4c3b39fded8c08c98fc5a1124, now 1796967002
+RECOVERY OBJECTIVES, declared 2026-12-11 — PROVISIONAL (R-CL1198-1, self-resolved; the values are Hussain's to rule)
+  RPO basis: chosen a priori: backup_verdict.STALE_HOURS (prod-18 §1.6, one nightly cycle plus a two-hour slip), re-used provisionally as the declared RPO for every group
+  covered: the C: disk failing, a store corrupted or deleted, a bad write (the D: copy, same host) (45 recovery points on record)
+  evidence     E+D  RPO 26 h | now 0.0 h MET | worst 24.0 h MET | RTO UNMEASURED, lower bound 12.54 s (2026-12-02 store_drill_s)
+  control      K+R  RPO 26 h | now 0.0 h MET | worst 24.0 h MET | RTO UNMEASURED, lower bound 12.54 s (2026-12-02 store_drill_s)
+  memory_logs  M+L  RPO 26 h | now 0.0 h MET | worst 24.0 h MET | RTO UNMEASURED, lower bound 12.54 s (2026-12-02 store_drill_s)
+  derived      S    RPO 26 h | now 0.0 h MET | worst 24.0 h MET | RTO UNMEASURED, lower bound 12.54 s (2026-12-02 store_drill_s)
+  tracked      F+W  RPO 26 h | now 0.0 h MET | worst 24.0 h MET | RTO UNMEASURED, lower bound 12.54 s (2026-12-02 store_drill_s)
+  HOST LOSS    RPO UNBOUNDED (theft, fire, power surge or controller failure of the one host): ledger addendum 863 (2026-10-23, option A ruled: 'the stores never go off-site — LIMIT — by design of option A'), restated in addendum 1274
+  RTO: no drill returns the estate to service: drill_s, store_drill_s and remote_drill restore into a scratch directory, so their seconds are a lower bound on the recovery time
+
+C1 PASS
+C2 PASS
+C3 PASS
+C4 PASS
+C5 PASS
+C6 PASS
+C7 PASS
+C8 PASS

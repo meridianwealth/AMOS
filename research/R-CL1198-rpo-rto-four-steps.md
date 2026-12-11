@@ -355,3 +355,34 @@ from the record against 26.
 
 **What is NOT tested, and stays a stated limit:** the recovery time to service (UNMEASURED by
 design), a host loss (UNBOUNDED by 863), and whether 26 h is the right value (Hussain's).
+
+## 5. Step 4c — results, against the pre-registration 8e64b812
+
+Gate `scripts/mc_cl1198_recovery_objectives.py`, committed alone at 333665cd, unedited since. It was
+run on 2026-12-11 against `adaptive_apex/governance/recovery_objectives.py` as written for the build
+(uncommitted at this commit; it lands under the provisional claim). Output:
+`research/R-CL1198-gate.out.txt`, exit 0. Real record: the live tree's
+`data/governance/backup/runs.jsonl`, 45 rows, sha256
+`c84ed28ef8048ae8fb79f35bf504f7c9493133c4c3b39fded8c08c98fc5a1124`, NOW 1796967002.
+
+| Criterion | Result | Reading |
+|---|---|---|
+| C1 real record | **PASS** | every group: now 0.0 h MET, worst 24.0 h MET, against 26 h |
+| C2 one 30 h gap | **PASS** | worst 30.0 h EXCEEDED, every group |
+| C3 newest copy 27 h old | **PASS** | now EXCEEDED, every group |
+| C4 GREEN twin, 24 h | **PASS** | MET on both, every group |
+| C5 failed copy | **PASS** | the gap is read across the failed night: 48.0 h EXCEEDED |
+| C6 RTO | **PASS** | UNMEASURED; lower bound 36.41 s from the newest drill row; no numeric RTO field |
+| C7 host loss | **PASS** | UNBOUNDED, cites 863, in the rendered table |
+| C8 unclassified | **PASS** | the probe path is counted as unclassified and sits under no group |
+
+**What the results do to R-CL1198-1 (§3.3 applied as written):** none of the four failure modes
+occurs and C1 holds on the real record, so the recommendation stands and is built PROVISIONAL. On
+the real record the RTO lower bound reads 12.54 s (2026-12-02 `store_drill_s`, the newest drill
+row). That is a lower bound and nothing more, as declared.
+
+**Asked of Hussain (one at a time, through amos-assistant):** R-CL1198-1, the values: the RPO per
+group (provisional 26 h for every group), and whether the RTO stays declared UNMEASURED. The
+options he can take with them: O4 (an intraday tail-copy of E and D, measured at about 33 MB a day,
+§1.3) and O5 (a return-to-service drill, E, held with 863). Separately, amos-assistant has queued
+his question on re-opening 863.
