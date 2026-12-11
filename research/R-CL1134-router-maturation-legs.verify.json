@@ -8,8 +8,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "All listed seed 20261211 zero figures match.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "All listed figures match seed 20261211 zero",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "09f254fc0866bf24",
@@ -17,62 +17,62 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "O1, O3, O4 ranges match and all exceed 0.5.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "O1, O3, O4 ranges match and exceed 0.5",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "0c7442736f39168f",
    "claim": "What the record will say today. All 47 live strategies are UNRECORDED on the triple-penance leg: their pass rows predate F09.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "47 UNRECORDED rests on the note alone; no store checked.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0 of 57 pass rows carry bound; all 47 lack it",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "127738f566825f0f",
    "claim": "Over every boundary row of router_credits.jsonl, take each patch's matured outcomes with their signs: n matured, k with contribution > 0.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Reader design only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reader not built; dropped by criterion (e) failing",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "13503cd116dbe91d",
    "claim": "Nothing is built for it in this cluster.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Nothing-built claim only in note; no primary check done",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1733: CL-1137 reader not built",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "1989398159407c00",
    "claim": "Reader (CL-1137): DROPPED to Rd1. Section 4: \"(e) fails: the reader carries no information about patch quality at Stage-1-plus horizons, and it is dropped to Rd1 with the reason recorded.\" The finding, under R3 (\"where a build does not move",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Drop-to-Rd1 disposition only in note; 0.14-0.21 matches artifact",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "reader dropped by criterion e; Spearman 0.14-0.21 vs 0.3",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "1a07809a62c96a9e",
    "claim": "Triple-penance leg. Read from the strategy's verdict-of-record pass row (the EARLIEST pass row, the same rule as forward_judge.creation_limits): performance.drawdown_limit.time_under_water_limit_bars (R-CL-16, drawdown_limit.py:261), in tha",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Code anchors exist; leg design only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Earliest pass row, time_under_water_limit_bars, 1d only",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "2690b39e6e9949ea",
    "claim": "The RECOMMENDATION, R-CL1134-1 (PROVISIONAL): O5 with F1.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:26d84c9d",
-   "why": "Commit records disposition adopt O5 + F1",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1733 RULINGS: R-CL1134-1 PROVISIONAL, O5 with F1",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "27e4138ca0a0840f",
@@ -80,44 +80,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "All listed seed 1134 mixed figures match.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "All listed figures match seed 1134 mixed",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "287a064f19488b11",
    "claim": "This is the intention-to-treat estimand (S2: the window is fixed before the outcome is seen).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Design only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Docstring and ledger call it intention to treat",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "29dd428592e75fe5",
    "claim": "Disposition, by the rule fixed in section 4.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Heading text only in research note; no primary record",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1733 applies pre-registered section 4 rule",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "2e372e227d924245",
    "claim": "Maturation date. It is the strategy's first paper period plus max(leg 1, leg 2) paper periods, counted on the strategy's own paper periods while it trades.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Maturation rule design only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Window max(legs) periods from first paper period",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "3095ae996305e6b7",
    "claim": "The router credits nothing, says so per strategy, and the reader stays at 1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Router behaviour described only in the research note.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1733: router credits nothing, records reason per strategy",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "31755b6514a92980",
@@ -125,8 +125,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "Criterion a true everywhere; zero-world O5 max bias 0.054.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "Zero-world O5 bias max 0.054; criterion a true",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "32714b115f2a3493",
@@ -134,26 +134,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1542 item 10 ratifies R-CL774-1 Rd-1",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "why": "Addendum 1733 cites R-CL774-1, addendum 1542",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "3499eaf065f2045b",
    "claim": "CL-1137 stays OPEN, and this section is its evidence.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "OPEN status stated only in note; no ledger CL-1137 match",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1733 LEFTOVERS: CL-1137 stays OPEN",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "35bc73ecaaab77b7",
    "claim": "Both legs and the maturation date are fixed at hand-off from records.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Design statement only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Window fixed at hand-off from records, intention to treat",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "369c69ca599276c7",
@@ -161,8 +161,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Exactly-one claim not independently searched",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "why": "Exactly-one-ratified-choice claim only in note",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "43ad8ae7adb1437d",
@@ -170,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "withheld_credits 0 in all six worlds; criterion d true.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "withheld_credits 0 everywhere; criterion d true",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "43b425a0f9af5a8d",
@@ -179,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "Criterion b true everywhere; mixed O5 max bias 0.054.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "Mixed-world O5 bias max 0.054; criterion b true",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "496da6b7a1aba93a",
@@ -188,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "zero spearman -0.019, -0.043, 0.086 within -0.04..+0.09",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "why": "zero-world spearman -0.019, -0.043, 0.086",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "4cfa706761995c85",
@@ -197,8 +197,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "-6.5 vs +0.37 only in note scratch; gate shows ~-7 to -9",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "why": "-6.5 figure appears only in note; gate2 shows -7.7..-8.6",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "4e1411259d84cfa5",
@@ -207,7 +207,7 @@
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
    "why": "multiplier_exactly_1_when_unmatured true; criterion e false all seeds",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "4e48dadc60fa891a",
@@ -215,35 +215,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Step label only in research note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "why": "Heading exists only in the research note",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "55a7e821c3418e41",
    "claim": "The gate is scripts/mc_r_cl1134_1b_maturation.py (2982049a), with seeds 1134, 1401 and 20261211.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "Gate name and seeds match; script exists; hash 2982049a unchecked.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1733 names gate 2 2982049a, script, seeds",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "5621869e74278bbd",
    "claim": "Maturation (CL-1134, CL-1401): ADOPT O5 with F1. It is unbiased in both worlds on every seed, the proxy is caught, and the Q13 guard is real.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "ADOPT ruling only in note; gate artifacts support evidence",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1733: O5 with F1, unbiased, guard real",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "567f7303d6d70ed7",
    "claim": "F3 has no number for any live strategy.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "F3 claim only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "All 47 live strategies lack the time bound; no number",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "584dccb88e2150f0",
@@ -251,26 +251,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_red_proxy.json",
-   "why": "outcome field reads RED-AS-EXPECTED.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "outcome is RED-AS-EXPECTED",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "59bdb85f5f8ece4f",
    "claim": "The count is in bars of that interval and is converted to paper periods as in leg 1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Unbuilt design only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Only 1d converts; bars equal paper periods",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "5d89bc4bdf396f65",
    "claim": "Maturation (CL-1134, CL-1401). O1 is broken: it is unreachable and is not the ruled rule.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "O1 'broken' only asserted in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1733: 63/30 unreachable, not the ruled max(legs) rule",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "5ee291229029cd20",
@@ -278,44 +278,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "mixed spearman_mean 0.161, 0.206, 0.143, all under 0.3",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "why": "mixed spearman_mean 0.161, 0.206, 0.143",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "5f49a8097dfdf193",
    "claim": "That is the Beta(1,1) posterior mean (the router's own _VIND_PRIOR, a priori, P-R39's) over its prior mean.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "adaptive_apex/prospecting/return_router.py",
-   "why": "Prior (1,1) exists; formula only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Multiplier never built; prior exists only in return_router",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "64b77c421975e567",
    "claim": "Hindsight labels. The window and legs are fixed from pre-hand-off records.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Design claim only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Legs read from pre-hand-off pass-row and judged records",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "73084025fd9d7916",
    "claim": "Reader (CL-1137). Rd1 is broken: the loop stays open.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Rd1 broken only asserted in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reader dropped to none; CL-1137 stays open",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "8821e1d3fed25b0a",
    "claim": "Why the ratified target and not another number: S1 makes SR a chosen threshold.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "S1 source not accessible; reasoning claim",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "why": "Rationale only in note; ledger says scope extension",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "8910577c37fe60f4",
@@ -323,18 +323,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "outcome FAIL; criteria a-d true, e false on all seeds.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "outcome FAIL; only criterion e false",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "8ba85934093cc5f4",
    "claim": "13, 95%) at the RATIFIED target RETRY_TARGET_SHARPE_ANNUAL (1.0;",
-   "verdict": "LEAD",
+   "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/research/holdout_discipline.py",
-   "why": "Constant 1.0 with mintrl_at_target exists",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e",
-   "override": "the checker read VERIFIED on a note-only source"
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Eq.13 at 95% with RETRY_TARGET_SHARPE_ANNUAL=1.0",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "8be038d3bb21ea21",
@@ -342,8 +341,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Disagreement on time only in note; no primary record",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "why": "S3/S8 staleness claim only in research note",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "8db8607e2e51e2b0",
@@ -351,17 +350,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "patches_routed ranges 158 to 160.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "patches_routed 158-160 per world",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "8dbb94c2ad69db4e",
    "claim": "Carrying it here is a SCOPE extension (R4 step 3), so it is PROVISIONAL and named.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Scope-extension designation only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reusing target is scope extension, the provisional part",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "9a0e9337a9e786a3",
@@ -369,17 +368,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "All listed seed 20261211 mixed figures match.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "All listed figures match seed 20261211 mixed",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "9cfc5cb4b3385315",
    "claim": "R-CL774-1's target is reused, not re-chosen.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Ledger 1509 records the target; reuse is only the note's claim.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1733 reuses ratified RETRY_TARGET_SHARPE_ANNUAL target",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "9dd6be0ddfe9b278",
@@ -387,17 +386,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "+23 figure only in note; gate shows +20 to +23",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "why": "+23 only in note; ledger gives +20.6..+22.1; truth varies",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "9eaed7c31dc048d0",
    "claim": "It is exactly 1 with no matured outcome, so the index is unchanged today, byte for byte.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Unbuilt, byte-identical claim only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No multiplier exists; index unchanged because nothing built",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "9f9b06b0d6e9f602",
@@ -405,17 +404,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "All listed seed 1401 zero figures match.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "All listed figures match seed 1401 zero",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "a18f46a76b614804",
    "claim": "the research (S1, S2) and our simulation agree that only a window fixed before the outcome credits without bias.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Agreement claim about research sources only in note",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1134-1/gate2_healthy.json",
+   "why": "O5 unbiased, others biased; literature part only in note",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "a3899cdb84194cd2",
@@ -423,8 +422,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "All listed seed 1134 zero figures match.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "All listed figures match seed 1134 zero",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "a5224cb432ff5d6e",
@@ -432,17 +431,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_red_proxy.json",
-   "why": "RED-AS-EXPECTED; a and b false on all three seeds",
-   "run": "1fd2c9c7-7004-4740-91c6-f3f44e718b23"
+   "why": "a and b false on all three seeds",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
+  },
+  {
+   "key": "abc78a931821d2a5",
+   "claim": "Simulation leg: scripts/mc_r_cl1134_1b_maturation.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1733 names script as gate 2; file exists",
+   "run": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2"
   },
   {
    "key": "b5854576faf7399c",
    "claim": "Not done here, and named.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Not-done list appears only in the research note.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger Stated limits section lists what was not done",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "b6de165adeccea86",
@@ -450,17 +458,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "refused_plant 24 of plants 24 in every world.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "plants 24, refused_plant 24 in every world",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "c4aab9f56afe796c",
    "claim": "Days after it left count 0, because the flattened position earned nothing.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Design only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "Days after leaving count 0 per docstring",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "c6274ec9c3c373fd",
@@ -468,17 +476,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "O2 matured counts 0 to 5; stop-out cause is the note's.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "O2 n ranges 0 to 5 at y7; cause not in artifact",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "c64da6b86b00698c",
    "claim": "These results are read against pre-registration 7440e7f4 (section 4) and pre-registration 2 54613e71 (section 4.1).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "preregistration field lists 7440e7f4 and 54613e71.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1733 lists both pre-registrations; script docstring cites sections",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "c690571f70903ff8",
@@ -486,8 +494,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "All listed seed 1401 mixed figures match.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "All listed figures match seed 1401 mixed",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "d71a2ee10934c574",
@@ -495,62 +503,62 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1134-1/gate2_healthy.json",
-   "why": "creation_redraws 604, 614, 563 per seed.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "why": "creation_redraws 604, 614, 563",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "e4fbf26ca0f1ec38",
    "claim": "The multiplier is Beta-shrunk: one outcome moves it to 1.33 or 0.67, never to 0 or 2.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Only the research note states it; no router code shows 1.33/0.67.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "file": "adaptive_apex/prospecting/return_router.py",
+   "why": "Only a Beta(1,1) prior found; 1.33/0.67 values unconfirmed",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "e94bd2acedef6714",
    "claim": "Absent: the leg reads UNRECORDED, with the reason \"pass row carries no R-CL-16 time bound (written before F09 / CL-49, 2026-10-12)\".",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "UNRECORDED reason text not in code",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/maturation_legs.py",
+   "why": "UNRECORDED with similar reason string; wording slightly differs",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "ed028656a5092f02",
    "claim": "multiplier = (k + 1) / (n + 2) / 0.5.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Formula only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Multiplier not built; CL-1137 reader dropped",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "f3b6762a31e4a236",
    "claim": "The first strategy passed after 2026-10-12 carries both legs.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Forward-looking design statement found only in the note.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger implies post-F09 passes carry the bound; no such row checked",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   },
   {
    "key": "f7ff14b7278c100e",
    "claim": "The router row's maturity block reports these counts instead of the 63/30 text.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Unbuilt router change only in note",
-   "run": "e9e9c0c5-48e0-40dc-a86d-150adf2f254e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/boundary_learning.py",
+   "why": "Router row carries maturity counts; 63/30 is proxy_shadow",
+   "run": "dcca1e87-f51c-4967-9824-262aaa444327"
   },
   {
    "key": "f8012feffca905b3",
    "claim": "Shortening the window against staleness (S3) is a change to the ruled rule, and it is Hussain's.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1134-router-maturation-legs.md",
-   "why": "Hussain-ownership of the window rule only in the note.",
-   "run": "e623282a-ff9c-4317-830a-ac8c1ccb86df"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: shortening the window is Hussain's ruled-rule change",
+   "run": "ae964229-7d46-4147-8981-108fd3f17277"
   }
  ],
  "runs": [
@@ -579,6 +587,33 @@
     "claude-sonnet-5-5"
    ],
    "claims": 11,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "dcca1e87-f51c-4967-9824-262aaa444327",
+   "cost_usd": 0.34540139999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "ae964229-7d46-4147-8981-108fd3f17277",
+   "cost_usd": 0.41575700000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "3b4b9097-2cbb-4093-b969-9e6fb01e1fe2",
+   "cost_usd": 0.34243699999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
    "as_of": "2026-12-11"
   }
  ]

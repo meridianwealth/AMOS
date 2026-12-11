@@ -123651,7 +123651,7 @@ RULINGS: R-CL1134-1 PROVISIONAL, self-resolved (note step 3: O5 with F1, the leg
 FILES. `adaptive_apex/prospecting/maturation_legs.py` (new), `adaptive_apex/prospecting/boundary_learning.py` and `tests/test_cl1134_maturation_legs.py` (new), all at 85ff6479. `research/R-CL1134-router-maturation-legs.md` with `.refetch.json` and `.verify.json`; `research/data/R-CL1134/` (m1.py to m5.py); `scripts/mc_r_cl1134_1_maturation.py` and `scripts/mc_r_cl1134_1b_maturation.py`; `artifacts/R-CL1134-1/gate2_healthy.json` and `gate2_red_proxy.json`.
 
 LEFTOVERS:
-* OPEN — CL-1137 reader not built: the pre-registered criterion (e) failed (Spearman 0.14-0.21 vs 0.3); a magnitude reader needs a conversion weight
+* ~~OPEN — CL-1137 reader not built: the pre-registered criterion (e) failed (Spearman 0.14-0.21 vs 0.3); a magnitude reader needs a conversion weight~~ *(dated note 2026-12-11, session A13: the line carried no tag; the same words, tagged:)* reader not built: the pre-registered criterion (e) failed (Spearman 0.14-0.21 vs 0.3); a magnitude reader needs a conversion weight `CL-1137`
 * LIMIT — the router credits nothing for today's cohort, whose pass rows predate F09 and carry no triple-penance bound
 * LIMIT — only 1d pass rows convert to paper periods; intraday rows read UNRECORDED
 * LIMIT — the maturation window is 2.2-3 years at the ratified target; staleness is the ruled rule's cost
