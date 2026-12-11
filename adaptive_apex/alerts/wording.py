@@ -139,6 +139,14 @@ def _register_shape(c):
             ASK_SESSION)
 
 
+def _governing_copies(c):
+    return (f"The architecture or decision records read differently in the vault you open and in its "
+            f"saved history ({c.source_id}).",
+            "A session and a check can each be reading different governing text. The ledger says which "
+            "is ratified.",
+            ASK_SESSION)
+
+
 def _shared_file(c):
     return (f"A shared record lost content: {c.source_id} ({c.title.split()[-1].lower().replace('_', ' ')}).",
             "Any session's unsaved additions to it since the last copy may be gone. A copy from before the "
@@ -256,7 +264,7 @@ WORDED: Dict[str, Callable] = {
     "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "input:": _input, "t2:": _t2,
     "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,
     "addendum:": _ruling, "executor_fault:": _executor, "register_shape:": _register_shape,
-    "shared_file:": _shared_file,
+    "shared_file:": _shared_file, "governing_copies:": _governing_copies,
     "receipt_chain:": _chain, "assignment:": _assignment,
     "convention_proposal:": _convention, "close_result:": _close_result,
     "ibkr:": _ibkr, "nightly_task:": _nightly,

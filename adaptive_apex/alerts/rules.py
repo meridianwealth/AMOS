@@ -809,6 +809,49 @@ def register_shape(root: str, *, vault=None,
     return out, diags
 
 
+def governing_copies(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]]:
+    """F238 / CL-1222: the governing text (vault `01-architecture`, `03-decisions`) reads
+    differently in the vault working copy and at the vault's HEAD. A session reads the one,
+    a gate the other (`vault_path.committed_copy`); on 2026-12-10 an unratified section 3
+    edit and four ratified, never-committed amendments stood three months unnamed.
+
+    P2: nothing breaks today, and the remedy is a session's (settle each against the
+    ledger, then commit or restore), not the operator's phone. Keyed on the vault HEAD and
+    the disagreement's fingerprint, so one state is one alert however long it stands. An
+    unreadable vault is a diagnostic, never agreement.
+
+    It reads the RECORD under `root` that the alerts loop writes before the rules run
+    (`governing_copies.observe`), as `disk_space` does, and compares nothing itself: a
+    rule reads the estate it is given. `vault` is for a direct reading (a test, a CLI):
+    given, the two copies are compared now and no record is read."""
+    try:
+        from adaptive_apex.governance import governing_copies as GC
+        if vault is not None:
+            gc = GC.compare(vault)
+        else:
+            rec = GC.read(root)
+            if rec is None:
+                return [], ["governing copies record: none yet (the alerts loop writes it)"]
+            gc = GC.from_record(rec)
+    except Exception as e:                # noqa: BLE001 - named, never read as agreement
+        return [], [f"governing copies unreadable: {e!r}"[:200]]
+    if gc.unread:
+        return [], [f"governing copies unread: {gc.unread}"]
+    if not gc.items:
+        return [], []
+    named = "; ".join(f"{d.kind} {d.path} (+{d.added} -{d.removed})" for d in gc.items[:8])
+    more = f"; and {len(gc.items) - 8} more" if len(gc.items) > 8 else ""
+    return [Candidate(
+        P2, f"governing_copies:{gc.head}:{gc.fingerprint()}", f"{len(gc.items)} file(s)",
+        "GOVERNING TEXT: WORKING COPY AND HEAD DISAGREE",
+        ((named + more)[:600],
+         "the ledger is the record of ratification (CLAUDE.md S13 (b)): a ratified file is "
+         "committed as it stands; an edit with no ledger record is restored to HEAD",
+         "`py -3.14 -c \"from adaptive_apex.governance import governing_copies as g; "
+         "print(g.compare())\"` lists them"),
+        "vault 01-architecture, 03-decisions", 50)], []
+
+
 def shared_file_loss(root: str) -> Tuple[List[Candidate], List[str]]:
     """F150 / CL-621: the ledger or a vault register EMPTIED or LOST LINES,
     as the shared-file watcher recorded it (`governance/shared_watch.py`
@@ -1273,6 +1316,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  cost_fidelity(root),
                  stale_traded_series(root, day=day), ruling_raised(root), reask_due(root),
                  executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
+                 governing_copies(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
                  ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now),

@@ -195,9 +195,19 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
         _dw.observe(root, now=now)
     except Exception as e:                                  # noqa: BLE001
         disk_err = f"disk free sample failed: {e!r}"[:200]
+    # F238 / CL-1222: compare the vault's governing text in both copies (at most every
+    # 15 min) and write the record the governing_copies rule reads
+    gov_err = None
+    try:
+        from adaptive_apex.governance import governing_copies as _gc
+        _gc.observe(root, now=now)
+    except Exception as e:                                  # noqa: BLE001
+        gov_err = f"governing copies observe failed: {e!r}"[:200]
     cands, diags = rules.evaluate(root, now=now, day=day, daemon_alive=shown)
     if disk_err:
         diags.append(disk_err)
+    if gov_err:
+        diags.append(gov_err)
     # F46 (CL-146): a last-known-good copy of each SOUND vault register, so the
     # rows written since the vault's last commit have a second source when an
     # editor re-renders it (a git checkout loses them). A damaged register is
