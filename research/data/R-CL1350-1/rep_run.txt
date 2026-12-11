@@ -1,0 +1,19 @@
+# replication pre-registered at 77401333; gate blob 00839608a12545ee42efb26562ee0f22ccf62b4f; HEAD 77401333; 2026-12-11T15:40:16Z
+## mode: healthy
+{"seed": 1350, "RIGHT": 300, "WRONG": 0, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": true}
+{"seed": 7, "RIGHT": 300, "WRONG": 0, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": true}
+{"seed": 1724, "RIGHT": 300, "WRONG": 0, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": true}
+GATE HOLDS
+exit 0
+## mode: --plant-default-unit
+{"seed": 1350, "RIGHT": 163, "WRONG": 137, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 137, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+{"seed": 7, "RIGHT": 142, "WRONG": 158, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 158, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+{"seed": 1724, "RIGHT": 132, "WRONG": 168, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 168, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+GATE HOLDS
+exit 0
+## mode: --plant-cash-mismatch
+{"seed": 1350, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+{"seed": 7, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+{"seed": 1724, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+GATE HOLDS
+exit 0

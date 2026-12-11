@@ -122,3 +122,31 @@ one wrong world fails P1.
 
 **Verdict rule.** GREEN when P1-P3 hold. Any miss is recorded as it fell, and the gate is not repaired in this act.
 The record is `research/data/R-CL1350-1/rep_run.txt`, written by the three runs' own output.
+
+## 5. Step 4b: results of the replication
+
+**Four-step: step 4 of 4 (results, against the pre-registration 77401333)**
+
+Run 2026-12-11 15:40Z at 77401333, gate blob `00839608a12545ee42efb26562ee0f22ccf62b4f` (unchanged), record
+`research/data/R-CL1350-1/rep_run.txt`. Columns: RIGHT, WRONG, WRONG_PENCE, REFUSED, REFUSED_GE_1GBP, of 300.
+
+| Mode | Seed 1350 | Seed 7 | Seed 1724 (fresh) |
+|---|---|---|---|
+| healthy (B') | 300, 0, 0, 0, 0 | 300, 0, 0, 0, 0 | 300, 0, 0, 0, 0 |
+| `--plant-default-unit` | 163, 137, 137, 0, 0 | 142, 158, 158, 0, 0 | 132, 168, 168, 0, 0 |
+| `--plant-cash-mismatch` | 0, 0, 0, 300, 300 | 0, 0, 0, 300, 300 | 0, 0, 0, 300, 300 |
+
+- **P1 HOLDS:** 0 wrong and 0 refused at notionals of GBP 1 or more, in 900 worlds.
+- **P2 HOLDS:** the pre-F79 unit books 137, 158 and 168 worlds wrong, every one a pence world.
+- **P3 HOLDS:** every world with cash 10p off is refused.
+
+**Verdict: GREEN.** Seeds 1350 and 7 reproduce run 2 of the build's record exactly; the fresh seed agrees.
+
+**Coverage against step 2.** Both shapes the sources leave open are simulated (pence price with pounds cash: S3,
+S4; one unit throughout: S1). The all-pence shape is NOT simulated, because no row-level test can tell it from
+the one-unit shape: it is E1's question, and CL-1350 stays OPEN for it.
+
+**Agreement:** the three legs agree that B' books right in both open shapes and refuses everywhere else: the
+simulation (900 worlds, 0 wrong), our stores (n = 0 Flex rows, so no assumed unit can be checked), and the sources
+(none states the Flex unit). They DISAGREE on which shape Flex uses (S1 against S3/S4/M3), and B' is built not to
+depend on it.
