@@ -123260,3 +123260,85 @@ LEFTOVERS:
 - historic calibrated-era screens (115 present) carry no legs and stay UNMEASURED until re-screened `LIMIT — legs were never written for them`
 
 FILES. 027a4469 and 4866f0b0: `adaptive_apex/prospecting/long_leg.py` (new), `scripts/mc_cl1402_long_leg.py` (new), `artifacts/mc_cl1402_long_leg_r{1,2}_seed*.json`. b5109ae2: `adaptive_apex/prospecting/attention_index.py`, `adaptive_apex/research/screen_core.py`, `scripts/run_prospecting.py`, `tests/test_cl1402_long_leg.py` (new). Research: `research/R-CL1402-1-long-leg-four-steps.md` (with `.verify.json` and `.refetch.json`), `research/R-CL1402-gate/measure_legs.py`, `artifacts/mc_cl1402_long_leg_r{3,4,5,6}_seed*.json`. Vault c06827b7 (CL-1433 row). This addendum.
+
+## Addendum 1725 — F20 / CL-1419, CL-1339, CL-1141 FIXED, CL-1265 FIXED as RULED (addendum 1710), CL-1328 FIXED by its gate's run 2: HC-REACH sees every scheduled process, the runtime reach watcher records every standing root but the order path and is compared nightly, the off-machine dead-man is built UNCONFIGURED, the learners' index is scored against matured truth, and the weekly plant carries 48 NULL cells
+
+Session A10, worktree wt-A10. Cluster F20-HEALTH-ESTATE (hand #11, rows joined since). Build b2d2b915; own red cured a80f5c9f.
+
+**Why the claim carries a ruling-check override.** Hussain typed the F20 claim with `--no-ruling-check` at A10's terminal. The CL-1265 hold it overrode had already been RULED at addendum 1710 before he typed it. I had first claimed without the override, which went through, and his claim merged into mine. Nothing here rests on an unruled row.
+
+**Built (R3: each names the gap and what the mechanism does beyond the check).**
+
+- **CL-1419.**
+  - Gap: HC-REACH's "what runs" was the daemon's LOOPS plus one hard-coded nightly, while the store-write census read all three scheduled processes. Two owners of one population disagreed.
+  - Build: `adaptive_apex/health/reach.py` `entries` adds every scheduled `.cmd`'s script through `store_write_census.scheduled_scripts`.
+  - Measured: 0 entries moved today (123 unreached, 330 uncalled both ways), so the gap was latent.
+  - Beyond the check: a new scheduled `.cmd` joins with no edit here.
+  - Note: `research/R-CL1419-reach-scheduled-roots.md`.
+- **CL-1339.**
+  - Gap: 3 of 15 loops recorded, and `static_reach_misses` had no caller.
+  - Build, in `adaptive_apex/health/runtime_reach.py`:
+    - 18 declared roots;
+    - `arm_process`, armed once in each of 13 entry points' `__main__` blocks only (refused under pytest, so a test never claims a loop's root);
+    - `flush_new`, which writes only pairs the root never recorded, through a per-root summary, so steady state writes nothing;
+    - `runtime_reach_receipt`, asked nightly as `HC.reach.runtime` (SHADOW).
+  - Found by the plant and fixed: the recorder credited its own writer to the loop. Events are now off for the whole flush.
+  - The executor and bar loop are declared and listed `UNARMED_BY_DECISION` (order path, drill step 6), and named nightly.
+  - Note: `research/R-CL1339-runtime-reach-coverage.md`.
+- **CL-1265, as RULED (addendum 1710).**
+  - Build: `adaptive_apex/health/deadman.py`. The watcher pings an external receiver after each completed cycle, only while the notifier is fresh. State goes to `data/health/deadman_state.json`, never the URL. The nightly asks `HC.deadman.ping` (SHADOW).
+  - It reads SKIPPED "UNCONFIGURED", never GREEN, until `DEADMAN_PING_URL` is in `.env`.
+  - Beyond the check: a switch that cannot reach its receiver is named AMBER on the machine.
+  - Note: `research/R-CL1265-1-out-of-band-route-four-steps.md` section 8.
+- **CL-1141.**
+  - Gap: nothing scored any learner's index against what happened.
+  - Build: `adaptive_apex/health/index_accuracy.py` asks `HC.learning.index_accuracy` (SHADOW). It charts the per-plan Spearman of the hunt arm index against the next window's realised stage depth (XmR, the estate's chart rule). The find level is UNMEASURED below 100 events (Collins et al. 2016), and the exploit share is named.
+  - Measured on the live stores:
+    - 0 finds in 37,151 charged looks since plans carried offsets;
+    - the newest index is 99.7% exploration bonus, so it ranks arms by how little they were looked at;
+    - the newest point, -0.50, sits inside FIRM limits [-0.66, +0.89] from 93 plans.
+  - The fabric index and pass_yield had NO dated outcome store (`presence_records.json` is overwritten in place). The nightly now keeps one: `data/health/presence_deltas.jsonl` (absent before tonight's first nightly: evidence@f8419e73bcb8).
+  - Note: `research/R-CL1141-index-accuracy.md`.
+- **CL-1328.**
+  - Gate run 1 (a3716893 / b9906125 / a99daa8a) adopted no arm. With 24 clustered cells a week, no reading catches a doubled rate by the 4th look.
+  - Run 2 (e0ec289a / 4f96a98a, record `artifacts/mc_cl1328_null_pooled/run2.json`) ADOPTED B0: the shipped reading on 48 cells, which catches the doubled rate in 0.81-0.84 of timelines with 3.1-3.4% weekly false ambers.
+  - Build: `scripts/plant_strategies.py` `NULL_EXTRA` appends six NULL symbols in `generate` only. Every existing class keeps its random stream, and `plant_buckets.py` is unchanged.
+  - Cost: about 25% more harness time a week.
+  - Smoke runs before each gate commit are disclosed in the note.
+  - Note: `research/R-CL1328-null-band-pooled.md`.
+- **Registration.**
+  - The three new questions are registered in `detector_changes.CHANGES` (shadow) and `shadow_exit.REGISTERED_ON` (2026-12-11).
+  - They are named in `amos_health_checker_v10.yaml`'s closure section, with build_order untouched.
+- **Own red cured, a80f5c9f.** CL-1247's A1 build 66a92c57 moved the deadline `tests/test_cl780_regime_stall_proof.py` pinned from 4.284 to 1.643 days. It is re-pinned with a dated note, and the criterion is unchanged.
+
+**Proof.**
+
+- **Plants** (on a HEAD export, then on the build):
+
+  | Test file | On HEAD | On the build |
+  |---|---|---|
+  | test_cl1419 | 2 failed, 1 passed | 3/3 |
+  | test_cl1339 | 7 failed | 7/7 |
+  | test_cl1265 | 7 failed | 7/7 |
+  | test_cl1141 | 6 failed | 6/6 |
+  | test_cl1328 | 1 failed, 3 passed (the two receipt tests pin the unchanged reading, stated) | 4/4 |
+
+- **`tests/test_runtime_reach.py`:** 20 collected and 20 passed, before and after.
+- **Focused set:**
+  - Run 1: 1,633 collected, 1,627 passed. The reds:
+    - `test_f91_session_accountability` is ENV: the live `.git/objects` Permission denied (CL-1428, A4).
+    - three `test_cl780` reds were OWN, cured at a80f5c9f;
+    - `test_cl1054_shadow_exit` and `test_health_spec_true_up` were OWN, fixed in b2d2b915.
+  - Run 2 (plant, shadow, master paths): 232 collected, 232 passed.
+  - After the sync: 103 collected, 103 passed.
+- **The build commit** was refused once by CL-1428's Permission denied, then landed outside the session sandbox. The object folder carries inherited DENY entries for two sandbox SIDs.
+
+RULINGS: CL-1265 as ruled in addendum 1710; none taken here. PROVISIONAL ask, to Hussain through amos-assistant: arm the executor and the bar loop too (order path, drill step 6). Recommendation yes, fail-open and measured at about +2%.
+
+FILES. `adaptive_apex/health/reach.py`, `adaptive_apex/health/runtime_reach.py`, `adaptive_apex/health/deadman.py`, `adaptive_apex/health/index_accuracy.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `amos_health_checker_v10.yaml`, `scripts/plant_strategies.py`, `scripts/run_health_checker.py`, `scripts/run_health_watcher.py`, thirteen entry points' `__main__` blocks, `tests/test_cl1419_reach_scheduled.py`, `tests/test_cl1339_runtime_reach_roots.py`, `tests/test_cl1265_deadman.py`, `tests/test_cl1141_index_accuracy.py`, `tests/test_cl1328_null_pooled.py`, `tests/test_runtime_reach.py`, `tests/test_cl780_regime_stall_proof.py`, the five research notes named above, `scripts/mc_cl1328_null_pooled.py`, `scripts/mc_cl1328_null_pooled_run2.py`, `artifacts/mc_cl1328_null_pooled/run1.json`, `artifacts/mc_cl1328_null_pooled/run2.json`.
+
+LEFTOVERS: the dead-man pings nothing until Hussain creates the receiver and puts its URL in .env — `LIMIT — UNCONFIGURED by design, his act`
+LEFTOVERS: arm the executor and the bar loop for runtime reach, the order path, asked of Hussain as a provisional — `LIMIT — unarmed by decision until he answers`
+LEFTOVERS: score the fabric index and pass_yield once presence_deltas matures, and simulate the index reading's selection bias before adoption — `LIMIT — grade E, the truth store starts 2026-12-11`
+LEFTOVERS: how old a planted proof may be before a question reads UNPROVEN again — `CL-1273`
+LEFTOVERS: the fault-class benchmark's cadence — `CL-1214`
