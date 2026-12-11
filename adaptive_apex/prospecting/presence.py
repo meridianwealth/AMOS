@@ -81,6 +81,70 @@ class PresenceMisuse(Exception):
     evidence it does not have."""
 
 
+#: F333 / CL-1414: the date an attempt's own record does not carry. A source
+#: row written before F09 / CL-69 (2026-10-13) has no time; the record says
+#: UNRECORDED rather than the day the recut ran, which is a different event
+#: (R4 (c): a declared gap explains the ABSENCE of a value, never stands in
+#: for one). Not a date, so no date reader can mistake it for one.
+UNRECORDED = "UNRECORDED"
+
+
+@dataclass(frozen=True)
+class PresenceAttempt:
+    """F333 / CL-1414: ONE attempt behind a recut record, as its source row
+    recorded it. Every field is None where that row carries none (a row
+    written before F09 / CL-69): never filled in, never guessed.
+
+    * `at` — when the attempt was written (the loop's `t`, UTC ISO);
+    * `trial_id` — its KC4 trial: the SCREEN's registered trial id
+      (`edge_screen.screen_trial_id`), the trial that asked the presence
+      question; `trial_id_basis` says how it was found ("row": written on
+      the attempt's own row; "joined": the unique KC4 pool registration
+      matching the cell key, `presence_seeding.join_screen_trial`);
+    * `data_as_of` — the newest bar the attempt read: the DATA's time, the
+      one a held-out boundary is checked against (C-G17), not the clock's;
+    * `run_id`, `seq` — which run wrote the row, and where in it;
+    * `strategy_id` — on a judged row, the STRATEGY's trial (a later KC4
+      trial than the screen), as the row recorded it."""
+    at: Optional[str] = None
+    trial_id: Optional[str] = None
+    trial_id_basis: Optional[str] = None
+    data_as_of: Optional[str] = None
+    run_id: Optional[str] = None
+    seq: Optional[int] = None
+    strategy_id: Optional[str] = None
+
+    def __post_init__(self):
+        if bool(self.trial_id) != bool(self.trial_id_basis) or (
+                self.trial_id_basis not in (None, "row", "joined")):
+            raise PresenceMisuse(
+                f"attempt trial id {self.trial_id!r} with basis "
+                f"{self.trial_id_basis!r}: an id carries how it was found "
+                "('row' or 'joined'), and a basis carries an id (CL-1414)")
+
+    @property
+    def on(self) -> Optional[str]:
+        return self.at[:10] if self.at else None
+
+
+def attempt_span(attempts) -> Tuple[str, str]:
+    """(first, last) attempt dates that the attempts, IN SOURCE ORDER, show.
+
+    The source is append-only, so its first row is the earliest attempt and
+    its last row the newest. First is the oldest stamped date only when the
+    FIRST attempt is stamped (an unstamped one before it is older and
+    unknown); last is the newest stamped date only when the LAST attempt is
+    stamped. Otherwise that end is UNRECORDED. Min and max, not the end
+    rows' own dates, because concurrent runs append a few rows out of
+    clock order."""
+    attempts = tuple(attempts)
+    dated = [a.on for a in attempts if a.on]
+    if not dated:
+        return (UNRECORDED, UNRECORDED)
+    return (min(dated) if attempts[0].on else UNRECORDED,
+            max(dated) if attempts[-1].on else UNRECORDED)
+
+
 def _refuse_performance_text(value: Optional[str], where: str) -> None:
     hit = PERFORMANCE_TERMS.search(value or "")
     if hit:
@@ -114,6 +178,28 @@ class PresenceRecord:
     #: None = UNMEASURED: a store written before CL-718, or a tier that does
     #: not count passes (documented, fresh). Never read as zero (R4 (c)).
     n_passes: Optional[int] = None
+    #: F333 / CL-1414: the attempts behind a recut record, one per attempt in
+    #: source order. Empty = UNMEASURED (a store written before CL-1414, or a
+    #: tier that keeps no per-attempt rows), never read as "no attempts".
+    attempts: Tuple[PresenceAttempt, ...] = ()
+    #: F333 / CL-1414: the day this record was WRITTEN (the recut's own
+    #: date), carried apart from the attempt dates it used to overwrite.
+    #: None on a store written before CL-1414.
+    recorded_on: Optional[str] = None
+
+    @property
+    def n_attempts_undated(self) -> Optional[int]:
+        """Attempts whose source row carries no time; None = UNMEASURED."""
+        if not self.attempts:
+            return None
+        return sum(1 for a in self.attempts if not a.at)
+
+    @property
+    def n_attempts_unidentified(self) -> Optional[int]:
+        """Attempts whose source row names no KC4 trial; None = UNMEASURED."""
+        if not self.attempts:
+            return None
+        return sum(1 for a in self.attempts if not a.trial_id)
 
     def __post_init__(self):
         if self.tier not in TIERS:
@@ -141,6 +227,25 @@ class PresenceRecord:
                 f"{len(self.trial_ids)} trial ids for {self.n_attempts} "
                 "attempts — every fresh attempt costs one KC4 trial, "
                 "registered before its answer (the spec's own wording)")
+        if self.attempts:
+            if len(self.attempts) != self.n_attempts:
+                raise PresenceMisuse(
+                    f"{self.family}/{self.instrument}: {len(self.attempts)} "
+                    f"attempt rows for {self.n_attempts} attempts")
+            span = attempt_span(self.attempts)
+            if (self.first_attempt_on, self.last_attempt_on) != span:
+                raise PresenceMisuse(
+                    f"{self.family}/{self.instrument}: attempt dates "
+                    f"{self.first_attempt_on}..{self.last_attempt_on} are not "
+                    f"what its attempts show ({span[0]}..{span[1]}); a record "
+                    "is dated by its attempts, never by the day it was "
+                    "written (CL-1414)")
+            ids = tuple(a.trial_id for a in self.attempts if a.trial_id)
+            if tuple(self.trial_ids) != ids:
+                raise PresenceMisuse(
+                    f"{self.family}/{self.instrument}: trial ids "
+                    f"{list(self.trial_ids)[:3]} are not its attempts' own "
+                    "trial ids, one per identified attempt (CL-1414)")
         if self.tier == "documented" and not (self.source_citation or "").strip():
             raise PresenceMisuse(
                 f"{self.family}/{self.instrument}: documented presence "
@@ -341,6 +446,12 @@ def save_records(records, path) -> int:
         "source_citation": r.source_citation,
         "statistic_basis": r.statistic_basis, "note": r.note,
         "n_passes": r.n_passes,
+        # F333 / CL-1414: written only where measured, so a record with none
+        # keeps the shape every earlier store had.
+        **({"recorded_on": r.recorded_on} if r.recorded_on else {}),
+        **({"attempts": [[a.at, a.trial_id, a.trial_id_basis, a.data_as_of,
+                          a.run_id, a.seq, a.strategy_id]
+                         for a in r.attempts]} if r.attempts else {}),
     } for r in records]
     payload = {"store_version": STORE_VERSION,
                "record_count": len(rows), "records": rows}
@@ -362,8 +473,10 @@ def load_records(path) -> tuple:
     rows = payload.get("records")
     if not isinstance(rows, list) or payload.get("record_count") != len(rows):
         raise PresenceMisuse(f"{p}: record census disagrees with rows")
-    return tuple(PresenceRecord(**{**d, "trial_ids": tuple(d.get("trial_ids") or ())})
-                 for d in rows)
+    return tuple(PresenceRecord(**{
+        **d, "trial_ids": tuple(d.get("trial_ids") or ()),
+        "attempts": tuple(PresenceAttempt(*a) for a in d.get("attempts") or ())})
+        for d in rows)
 
 
 def patch_pass_counts(rows, patch_of) -> dict:

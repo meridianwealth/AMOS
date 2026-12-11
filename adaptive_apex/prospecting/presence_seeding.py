@@ -29,11 +29,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
-from typing import Iterable, Mapping, Tuple
+from typing import Iterable, Mapping, Optional, Tuple
 
 from adaptive_apex.prospecting.cold_start import EFFECT_CLASS_MAP
-from adaptive_apex.prospecting.presence import PresenceRecord
+from adaptive_apex.prospecting.presence import (
+    UNRECORDED, PresenceAttempt, PresenceRecord, attempt_span)
 from adaptive_apex.research.known_knowns import by_name
 
 PREREG = "data/prospecting/presence_preregistration.md (2026-09-02)"
@@ -139,10 +141,16 @@ def writer_outcome_prefixes(source_text: str):
     return sorted(out)
 
 
-def recut_from_bg_progress(path, *, recut_on: str) -> Tuple[PresenceRecord, ...]:
+def recut_from_bg_progress(path, *, recut_on: str,
+                           pool_path=None) -> Tuple[PresenceRecord, ...]:
     """Tier 1: the daemon's screen-station outcomes, aggregated per
     (family, instrument). Zero new trials — every source row was counted
-    when it happened."""
+    when it happened.
+
+    F333 / CL-1414: `pool_path` (the KC4 pool) is read to find the screen
+    trial of an attempt whose row does not name it (`join_screen_trial`).
+    Without it, only row-carried ids are recorded."""
+    screens = screen_trials_by_key(pool_path) if pool_path else None
     p = Path(path)
     raw = p.read_bytes()
     snapshot = "sha256:" + hashlib.sha256(raw).hexdigest()[:16]
@@ -171,28 +179,113 @@ def recut_from_bg_progress(path, *, recut_on: str) -> Tuple[PresenceRecord, ...]
                 f"unrecognised outcome {outcome!r} — the pre-registration "
                 "enumerates the vocabulary; a new outcome kind is a "
                 "re-registration, never a silent guess")
-        attempts, hits, passes = counts.get((family, instrument), (0, 0, 0))
+        attempts, hits, passes, rows_of = counts.get(
+            (family, instrument), (0, 0, 0, ()))
         counts[(family, instrument)] = (
             attempts + 1, hits + (1 if hit else 0),
-            passes + (1 if outcome.startswith(_PASS_PREFIX) else 0))
+            passes + (1 if outcome.startswith(_PASS_PREFIX) else 0),
+            rows_of + (attempt_of(row, screens),))
 
     records = []
-    for (family, instrument), (attempts, hits, passes) in sorted(counts.items()):
+    for (family, instrument), (attempts, hits, passes, rows_of) in sorted(
+            counts.items()):
+        first, last = attempt_span(rows_of)
         records.append(PresenceRecord(
             family=family, instrument=instrument,
             present=hits > 0, n_hits=hits, n_attempts=attempts,
             n_passes=passes,
-            first_attempt_on=recut_on, last_attempt_on=recut_on,
+            # F333 / CL-1414: ~~first_attempt_on=recut_on,
+            # last_attempt_on=recut_on~~ and ~~one "kc4-pool:cells ...
+            # (already counted at occurrence)" citation per cell~~: the dates
+            # and trial ids are the attempts' own, and the recut's date is
+            # `recorded_on`.
+            first_attempt_on=first, last_attempt_on=last,
             data_snapshot_hash=snapshot, tier="recut",
-            trial_ids=(f"kc4-pool:cells {instrument}|{family} (already "
-                       "counted at occurrence)",),
+            trial_ids=tuple(a.trial_id for a in rows_of if a.trial_id),
+            attempts=rows_of, recorded_on=recut_on,
             statistic_basis=(f"screen-station recut per {PREREG}: attempt = "
                              "screen/judged/pilot outcome; hit = not "
                              "'screen: absent'; cost and data refusals "
                              "excluded from the denominator"),
-            note=("dates span the ledger's life, stamped at recut; "
-                  "intervals aggregated per the pre-registration")))
+            note=("dates and trial ids are each attempt's own; an attempt "
+                  "written before the loop stamped them (F09 / CL-69, "
+                  f"2026-10-13) reads {UNRECORDED}; intervals aggregated per "
+                  "the pre-registration")))
     return tuple(records)
+
+
+#: F333 / CL-1414: how an attempt's screen trial id was found. "row": the
+#: loop wrote it on the attempt's own row (since CL-1414). "joined": read
+#: from the KC4 pool's REGISTERED screen row whose instrument, bar size,
+#: rule and date are the cell key's own, and ONLY when exactly one such row
+#: exists. The pool row was written when the screen ran; the join finds it,
+#: it does not write it (MHRA GXP 2018 section 5.1: a record is never
+#: recreated). Anything else stays unidentified.
+TRIAL_ID_BASES = ("row", "joined")
+
+_CELL_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$")
+
+
+def screen_trials_by_key(pool_path) -> Mapping[Tuple[str, str], Tuple[str, ...]]:
+    """(instrument and bar size, upper-cased; the pool's date) -> the screen
+    trial ids REGISTERED for it, from the KC4 pool. Read only. A missing pool
+    reads empty and an unparsable line is skipped (named on stderr): a join
+    it cannot make leaves an attempt unidentified, never stops the refresh
+    (CL-1155 is the third presence outage a strict read would repeat)."""
+    from adaptive_apex.governance import jsonl_rows as _jr
+    out: dict = {}
+    for r in _jr.rows(Path(pool_path), strict=False):
+        tid = str(r.get("trial_id") or "")
+        if r.get("event") != "REGISTERED" or not tid.startswith("SCREEN-"):
+            continue
+        key = (str(r.get("instrument_bar_size") or "").upper(),
+               str(r.get("date") or ""))
+        out[key] = out.get(key, ()) + (tid,)
+    return out
+
+
+def join_screen_trial(cell: str, screens) -> Optional[str]:
+    """The ONE registered screen trial whose id is the cell's own: same
+    instrument and bar size, same date, and the cell's effect as the rule
+    segment (`edge_screen.screen_trial_id` spells it
+    SCREEN-<SYM BAR>-<SHAPE>-<RULE>-<DATE>-<NN>). None when the key carries
+    no date (a non-continuous cell) or when zero or several rows fit."""
+    from adaptive_apex.research.cell_prediction import parse_cell_key
+    parsed = parse_cell_key(cell)
+    if parsed is None:
+        return None
+    sym, effect, iv, _ = parsed
+    # parse_cell_key reads a 10-character date only; a 15m cell carries
+    # "YYYY-MM-DD HH:MM", read here (no caller of its date exists today).
+    date = next((p for p in cell.split("|")[2:] if _CELL_DATE.match(p)), None)
+    if date is None:
+        return None
+    mid = f"-{effect}-{date}-".upper()
+    fits = [t for t in screens.get((f"{sym} {iv}".upper(), date), ())
+            if mid in t]
+    return fits[0] if len(fits) == 1 else None
+
+
+def attempt_of(row, screens=None) -> PresenceAttempt:
+    """F333 / CL-1414: one source row as the attempt it records. The trial
+    id is the SCREEN's KC4 trial, the trial that asked the presence
+    question: the row's own `trial_id` (written by the loop since CL-1414),
+    else the unique pool join (`join_screen_trial`), else none. A judged
+    row's `strategy_id` (written since F09 / CL-69) is its STRATEGY's trial,
+    a later and different one, and rides beside it."""
+    seq = row.get("seq")
+    tid, basis = row.get("trial_id") or None, None
+    if tid:
+        basis = "row"
+    elif screens:
+        tid = join_screen_trial(str(row.get("cell") or ""), screens)
+        basis = "joined" if tid else None
+    return PresenceAttempt(
+        at=row.get("t") or None, trial_id=tid, trial_id_basis=basis,
+        data_as_of=row.get("data_as_of") or None,
+        run_id=row.get("run_id") or None,
+        seq=seq if isinstance(seq, int) else None,
+        strategy_id=row.get("strategy_id") or None)
 
 
 def documented_from_inventory(*, recorded_on: str) -> Tuple[PresenceRecord, ...]:

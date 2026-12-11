@@ -160,8 +160,11 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
         from adaptive_apex.prospecting.presence import save_records
         from adaptive_apex.prospecting.presence_seeding import (
             documented_from_inventory, recut_from_bg_progress)
+        # F333 / CL-1414: the KC4 pool names the screen trial of an attempt
+        # whose row does not (`presence_seeding.join_screen_trial`).
         recut = recut_from_bg_progress(
-            REPO / "data" / "loop_state" / "bg_progress.jsonl", recut_on=on)
+            REPO / "data" / "loop_state" / "bg_progress.jsonl", recut_on=on,
+            pool_path=REPO / "data" / "trials" / "kc4_pool.jsonl")
         doc = documented_from_inventory(recorded_on=on)
         return save_records(list(recut) + list(doc),
                             REPO / "data" / "prospecting" /

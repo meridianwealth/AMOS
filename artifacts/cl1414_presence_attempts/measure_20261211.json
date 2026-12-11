@@ -1,0 +1,43 @@
+{
+  "attempts": 22903,
+  "attempts_dated": 7811,
+  "attempts_sharing_a_screen_trial": 0,
+  "attempts_with_data_as_of": 7808,
+  "attempts_with_strategy_id": 1481,
+  "attempts_with_trial_id": 10283,
+  "base": "4d6d5780",
+  "census_moved": 0,
+  "census_moved_first": [],
+  "first_attempt_on": {
+    "UNRECORDED": 7484,
+    "dated": 1228
+  },
+  "last_attempt_on": {
+    "UNRECORDED": 3546,
+    "dated": 5166
+  },
+  "last_attempt_on_range": [
+    "2026-10-13",
+    "2026-12-11"
+  ],
+  "ledger": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/loop_state/bg_progress.jsonl",
+  "ledger_bytes": 115056132,
+  "multi_attempt_records": 5524,
+  "multi_attempt_records_one_id_per_attempt": 868,
+  "records_dated_recut_day_old": 8712,
+  "records_new": 8712,
+  "records_old": 8712,
+  "recut_on": "2026-12-11",
+  "recut_seconds_new": 7.09,
+  "recut_seconds_old": 4.24,
+  "round_trip_equal": true,
+  "store_bytes_new": 12623888,
+  "store_bytes_old": 7102453,
+  "trial_id_source": {
+    "joined": 10283,
+    "none": 12620
+  },
+  "unidentified_by_stamp": {
+    "unstamped": 12620
+  }
+}

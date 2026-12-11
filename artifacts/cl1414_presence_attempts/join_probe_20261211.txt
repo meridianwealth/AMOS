@@ -1,0 +1,11 @@
+stamped attempts without an id, by candidate screen trials: {'0': 6330}
+newest screen registration date: 2026-12-11 07:30
+by data_as_of date: {'0': 6330}
+key t[:10]: instrument only {'0': 6330}; instrument+effect {'0': 6330}
+key data_as_of[:10]: instrument only {'0': 6330}; instrument+effect {'0': 6330}
+cell-keyed join (instrument bar date, rule = effect): {'1': 6330}
+('stamped', '1') 6330
+('stamped+strategy_id', '1') 1481
+('unstamped', '0') 11942
+('unstamped', '1') 2472
+('unstamped', 'no date in cell') 678
