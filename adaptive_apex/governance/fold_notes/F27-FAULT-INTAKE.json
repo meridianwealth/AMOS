@@ -1,12 +1,13 @@
 {
- "addendum": 1433,
+ "addendum": 1746,
  "cluster": "F27-FAULT-INTAKE",
  "dispositions": {
+  "1420": "DONE",
   "834": "DONE",
   "939": "DONE",
   "942": "DONE",
   "986": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A9"
+ "session": "A10"
 }
