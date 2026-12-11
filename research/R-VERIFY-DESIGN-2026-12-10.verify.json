@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "note": "research/R-VERIFY-DESIGN-2026-12-10.md",
+ "claims": [
+  {
+   "key": "02cd823755fdc79b",
+   "claim": "Design: A2; escapes / 100 builds: 172.2; never caught / 100: 172.2; builds a caught fault lived: 0.00; verifier minutes / build: 0.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 A2 row matches",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "050f763f942d8bf8",
+   "claim": "H5 (a different model family as verifier) reduces it and is Hussain's grant under 775; a ruled oracle reaches it per row.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "ruling 775 not checked; Bash denied",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "064a3208b949ef45",
+   "claim": "So the hard gates are executable (A1's tests, A3 reach).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design assertion; no primary source readable",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "0c70e1c8418577a1",
+   "claim": "Design: H5; escapes / 100 builds: 60.2; never caught / 100: 41.1; builds a caught fault lived: 1.26; verifier minutes / build: 405.6",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 H5 row matches",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "0cd9c41791fd23ac",
+   "claim": "H2's calibration beat H1 by the material margin in 42, 47 and 50 of 72 skim worlds, below the 90% rule (65 of 72).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "42, 47, 50 of 72; 90% is 65",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "1b679b6b1920a92a",
+   "claim": "Plants (gate validity): on every seed, placebo_red 0, blind_red 0, blind_twin_catches 144 of 144.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "all seeds: placebo_red 0, blind_red 0, twin 144",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "291fe3db6fb1ae75",
+   "claim": "Medians over the 144 worlds (seed 11; seeds 20261211 and 739961 agree in every ordering):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "144 worlds per seed; seed 11 medians reported",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "2a8db9e4863cf922",
+   "claim": "Design: H4; escapes / 100 builds: 73.3; never caught / 100: 51.2; builds a caught fault lived: 1.47; verifier minutes / build: 405.4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 H4 row matches",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "31254ccbe6e7d3cb",
+   "claim": "The builder never grades its own work, twice over. Before the build, a session that will not build the row writes tests from the row's named gap without seeing the code (A1;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design assertion; no primary source readable",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "34e754ba2972be1d",
+   "claim": "Design: O3; escapes / 100 builds: 169.7; never caught / 100: 169.7; builds a caught fault lived: 0.00; verifier minutes / build: 23.5",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 O3 row matches exactly",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "3c8f8d059dc1a6ba",
+   "claim": "AgentCoder 51.8 to 89.9).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "external literature figure",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "44c03b60f0adba78",
+   "claim": "Record: artifacts/mc_verify_design/rep_2026-12-11.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "record file exists at that path",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "46bb1a8377cace81",
+   "claim": "(i) H4's escapes below each of O1-O4, A1-A3 and H1 by the material margin: 144 of 144 worlds on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "h4_beats_each_worlds 144 for all, all seeds",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "4e5dcb32292b671a",
+   "claim": "Feasibility, read before scoring: worlds 144, floor 1, FEASIBLE (the record's feasibility block).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "feasibility: 144 worlds, minimum 1, FEASIBLE",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "54108613d56119d9",
+   "claim": "Mutation on the changed lines (A2) starts as information, because 66% of today's plants survive and a hard gate would refuse most closes; it becomes a gate when the survival rate on new code falls (that threshold is a governance figure, rai",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "66% survival figure not found in readable source",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "5a2db4765e33ce75",
+   "claim": "Scored run 2026-12-11 (--run-on 2026-12-11, BUILDS 2,000), gate of this test 30484411 (landed alone after the pre-registration 615f153e), gate under test scripts/mc_verify_design.py at blob c28fd61a, imported unchanged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "gate blob, prereg, run date, builds 2000 match; 30484411 unchecked",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "66472bc48574b377",
+   "claim": "Section 5's conclusion stands unchanged: no design is recommended under this pre-registration;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "section 5 conclusion has no primary source readable",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "75531c875b16cce1",
+   "claim": "Executable checks carry the weight; readings carry the scope. Step 2: a reading without an oracle can lower accuracy (Huang), and same-model readers share about 60% of errors.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "external literature claim",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "79531c383c9badc9",
+   "claim": "Design: A1; escapes / 100 builds: 133.0; never caught / 100: 133.0; builds a caught fault lived: 0.00; verifier minutes / build: 25.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 A1 row matches exactly",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "86e0b1e29bb502b3",
+   "claim": "Design: H1; escapes / 100 builds: 127.9; never caught / 100: 127.9; builds a caught fault lived: 0.00; verifier minutes / build: 83.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 H1 row matches",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "888c05a89c1531d1",
+   "claim": "Replication against section 5: every registered outcome agrees (H4 does not stand; calibration does not work; plants valid), and every median in the table is within 2.5 escapes per 100 builds of section 5's.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "outcomes agree; section 5 medians not in primary source",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "8dcd2dbf95e6fbd1",
+   "claim": "Seeds 11, 20261211 and fresh 739961; none was used by section 5.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seeds 11, 20261211, 739961 present; section-5 non-use unchecked",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "8eb3827fad1811a5",
+   "claim": "Design: A3; escapes / 100 builds: 189.1; never caught / 100: 189.1; builds a caught fault lived: 0.00; verifier minutes / build: 0.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 A3 189.05 rounds to 189.1",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "90d8057c44a0b940",
+   "claim": "Design: O2; escapes / 100 builds: 150.8; never caught / 100: 150.8; builds a caught fault lived: 0.00; verifier minutes / build: 58.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "O2 seed 11: 150.775, 150.775, 0.0, 58.0",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "91051187648a429f",
+   "claim": "N ~ 106-132 against 52 reported), so the size of what remains is estimated, not assumed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "estimate; no primary source readable",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "9d9337e3cce8c203",
+   "claim": "Design: H2 Hussain's pipeline, doubled down; Parts: H1, with the reading ORDERED by the changed-line trace (A6: un-run changed lines first), depth weighted by risk (A7), and the verifier's recall calibrated by faults planted in its scope (A",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design assertion; no primary source readable",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "a734232570367969",
+   "claim": "Verdict line, verbatim: \"GREEN: plants behave;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_verify_design_rep.py",
+   "why": "script prints 'GREEN: plants behave;' when plants pass",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "b449d3914d9d0242",
+   "claim": "Design: O1; escapes / 100 builds: 126.8; never caught / 100: 126.8; builds a caught fault lived: 0.00; verifier minutes / build: 54.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "O1 seed 11: 126.825, 126.825, 0.0, 54.0",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "b7404f26e33fd676",
+   "claim": "Design: H3 executable ratchet; Parts: before the build, blind spec-tests by a session that will not build it (A1); at close, the reach gate (A3) and mutation on the changed lines (A2, reported first, gated later); Inherits: A1 a-c, A2 a-c, ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design assertion; no primary source readable",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "b99a9f67aa9f89fd",
+   "claim": "The team works as a team without double hands. The verifier and spec-test roles are short jobs (step 1: about 25 active minutes against a 70-minute build) taken from a pool by any builder between hands, so one cluster no longer holds a sess",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design proposal; CL-692 rule not checked",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "bb8e5b6392e47dd8",
+   "claim": "Design: H2; escapes / 100 builds: 115.3; never caught / 100: 115.3; builds a caught fault lived: 0.00; verifier minutes / build: 110.7",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 H2 row matches",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "c24c7551573a5b78",
+   "claim": "The residue: a shared misreading of the gap. No same-model design reaches it (2606.20158).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "external citation claim",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "c61770ef374086d4",
+   "claim": "Fixing the close route is its own work (CL-1223, CL-1329) and is named, not built here.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "CL-1223/CL-1329 not checked; Bash denied",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "cb6c623c0d0f7e64",
+   "claim": "Design: H5 H4 with a different-model verifier; Parts: H4, the H2 verifier from another model family (A4); Inherits: A4 a-b: Hussain's grant (HALT class 6)",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design/grant claim; ledger not checkable without git",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "dd1b102a4cfefde1",
+   "claim": "H5 over H4 (reported, not decided): median gain 11.7, 11.0 and 10.9 escapes per 100 builds by seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "gains 11.675, 10.975, 10.9 round correctly",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "de757d95251b7fdb",
+   "claim": "The verifier's recall is measured on planted faults (A5) so a verifier that skims is caught (Cemri: verifiers \"perform only superficial checks\").",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design assertion plus external citation",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "e719a1b21b5b8a6e",
+   "claim": "Design: H3; escapes / 100 builds: 112.9; never caught / 100: 112.9; builds a caught fault lived: 0.00; verifier minutes / build: 25.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 H3 row matches",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "e8d2773194818473",
+   "claim": "(ii) H4's verifier minutes per build at or below 70: 0 of 144 worlds on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "h4_cost_ok_worlds is 0 on all seeds",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "f323a4952eb183cd",
+   "claim": "Hussain's breadth-then-depth and line-by-line ideas are kept as the verifier's method, made mechanical: breadth over the cluster's scope first, then depth in execution order, starting from the changed lines no test ran (A6) and weighted to ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "design assertion; no primary source readable",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  },
+  {
+   "key": "f6eb577d4f339475",
+   "claim": "Design: O4; escapes / 100 builds: 199.8; never caught / 100: 114.6; builds a caught fault lived: 10.52; verifier minutes / build: 270.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_verify_design/rep_2026-12-11.json",
+   "why": "seed 11 O4 row matches exactly",
+   "run": "f160e270-5a22-466c-b5f0-a63b68690234"
+  },
+  {
+   "key": "fb6c813ae6fbf61e",
+   "claim": "Precondition. The close route delivered 2 verdicts in 52 since 2026-11-25.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "close-verdict store not checked; Bash denied",
+   "run": "a001d575-f7f6-40a1-b0e5-286931abed5f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a001d575-f7f6-40a1-b0e5-286931abed5f",
+   "cost_usd": 0.2735087,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "f160e270-5a22-466c-b5f0-a63b68690234",
+   "cost_usd": 0.270119,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

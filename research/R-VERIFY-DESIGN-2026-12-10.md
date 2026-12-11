@@ -60,11 +60,11 @@ numbers where pages were not recoverable. Sources read only as abstracts are lis
 | Break | Source (depth, grade) | What the full text says |
 |---|---|---|
 | same-model reviewers share blind spots (O1, O3, O4) | Knight & Leveson 1986, IEEE TSE 12(1) (PRIMARY, A) | 27 versions from one specification, 1M tests: coincident failures "substantially more than expected" (z = 100.55) |
-| same, for coding agents | N-Version Programming with Coding Agents, arXiv 2606.20158 (PRIMARY, E: preprint replicating Knight & Leveson) | 48 agent-written versions: coincident failures 429 against an expected 115.36 (z = 29.20); "Crossing an agent boundary therefore does not eliminate highly correlated failure profiles" (IV-C); yet 3-version voting cut mean failures 387.44 to 130.99 (IV-E); the shared root cause was a misreading of the specification |
-| same, across models | Kim et al., arXiv 2506.07962 (PRIMARY, E) | "models agree 60% of the time when both models err" against about 33% by chance; same provider and architecture raise it |
+| same, for coding agents | N-Version Programming with Coding Agents, arXiv 2606.20158 (PRIMARY, E: preprint replicating Knight & Leveson) | 48 agent-written versions: coincident failures 429 against an expected 115.36 (z = 29.20); "Crossing an agent boundary therefore does not eliminate highly correlated failure profiles" (IV-C); yet 3-version voting cut mean failures 387.44 to 130.99 (IV-E); ~~the shared root cause was a misreading of the specification~~ *(corrected 2026-12-11 after the re-fetch read this row PARTIAL; full text re-read, section 8):* the dominant co-failure cluster was a shared algorithmic mistake, "many implementations compute the circumcircle of the selected triple instead of the minimum enclosing circle" (IV-D), and "the dominant mechanisms are concrete implementation errors rather than specification mistakes" (IV-D); a specification ambiguity explains LICs #3 and #10 only; the abstract and conclusion still trace co-failures to "a small set of specification weaknesses" (VII) |
+| same, across models | Kim et al., arXiv 2506.07962 (PRIMARY, E) | "models agree 60% of the time when both models err" against ~~about 33% by chance~~ *(corrected 2026-12-11 after the re-fetch read this row PARTIAL, section 8):* on the Helm leaderboard (MMLU), against 1/3 by chance there ("3 incorrect answer choices", 3.2); on HuggingFace the mean is 0.423 against a chance rate of about 0.12 (3.2); same provider and architecture raise it |
 | a reviewer favours its own model's work | Panickssery et al., NeurIPS 2024 (PRIMARY, A) | GPT-4 recognised its own output 73.5% of the time; "Self-preference strength is linearly correlated with self-recognition" |
 | self-checking without an oracle (O1-O4 as readings) | Huang et al., ICLR 2024 (PRIMARY, A) | intrinsic self-correction LOWERED accuracy (GPT-4 GSM8K 95.5 to 89.0); "the improvements vanish when oracle labels are not available"; debate no better than self-consistency |
-| locating the error is the weak step (O2) | Tyen et al., arXiv 2311.08516 (PRIMARY, E) | best mistake-location accuracy 52.87 (GPT-4); given the location, correction gains +18 to +44 points |
+| locating the error is the weak step (O2) | Tyen et al., arXiv 2311.08516 (PRIMARY, E) | best mistake-location accuracy 52.87 (GPT-4); ~~given the location, correction gains +18 to +44 points~~ *(corrected 2026-12-11 after the re-fetch read this row PARTIAL, section 8):* given the mistake location, backtracking raised accuracy by +18.04 to +43.92 points per task on traces whose answer was wrong (Table 6), and lowered it by up to 11.43 points on traces whose answer was right but held a mistaken step ("we take losses here", 4.1) |
 | review finds few defects (O3) | Bacchelli & Bird, ICSE 2013 (PRIMARY, A); Czerwonka et al., ICSE 2015 (PRIMARY, A-weak) | defect comments 14% of 570; "Only about 15% of comments provided by reviewers indicate a possible defect"; usefulness falls with review size; median sign-off about 24 hours |
 | perspective-based reading for teams (O3 variant) | UMD report T136, PBR replications (PRIMARY, unreviewed) | the original team gain did not replicate (p = 0.33 and 0.14) |
 | verifier agents skim (O1, O3) | Cemri et al., arXiv 2503.13657 (PRIMARY, E) | 1,642 traces: "many existing verifiers perform only superficial checks, despite being prompted to perform thorough verification" |
@@ -283,3 +283,84 @@ parameter of section 4 are unchanged and are not deciding inputs.
 
 **Decision rule, materiality, metrics, plants:** section 4's, verbatim by reference, unchanged. H4 STANDS, H2's
 calibration WORKS, and H5's gain is reported, exactly as section 4 defines them.
+
+## 7. Step 4 (replication) — results against pre-registration 615f153e
+
+**Simulation leg:** scripts/mc_verify_design_rep.py
+
+Scored run 2026-12-11 (`--run-on 2026-12-11`, BUILDS 2,000), gate of this test 30484411 (landed alone after the
+pre-registration 615f153e), gate under test `scripts/mc_verify_design.py` at blob c28fd61a, imported unchanged.
+Record: artifacts/mc_verify_design/rep_2026-12-11.json. Seeds 11, 20261211 and fresh 739961; none was used by
+section 5. Verdict line, verbatim: "GREEN: plants behave; H4 DOES NOT STAND under the pre-registered rule; H2
+calibration DOES NOT WORK".
+
+**Feasibility, read before scoring:** worlds 144, floor 1, FEASIBLE (the record's `feasibility` block).
+
+**Plants (gate validity):** on every seed, placebo_red 0, blind_red 0, blind_twin_catches 144 of 144. Valid.
+
+**Medians over the 144 worlds (seed 11; seeds 20261211 and 739961 agree in every ordering):**
+
+| Design | escapes / 100 builds | never caught / 100 | builds a caught fault lived | verifier minutes / build |
+|---|---|---|---|---|
+| O1 | 126.8 | 126.8 | 0.00 | 54.0 |
+| O2 | 150.8 | 150.8 | 0.00 | 58.0 |
+| O3 | 169.7 | 169.7 | 0.00 | 23.5 |
+| O4 | 199.8 | 114.6 | 10.52 | 270.0 |
+| A1 | 133.0 | 133.0 | 0.00 | 25.0 |
+| A2 | 172.2 | 172.2 | 0.00 | 0.0 |
+| A3 | 189.1 | 189.1 | 0.00 | 0.0 |
+| H1 | 127.9 | 127.9 | 0.00 | 83.0 |
+| H2 | 115.3 | 115.3 | 0.00 | 110.7 |
+| H3 | 112.9 | 112.9 | 0.00 | 25.0 |
+| H4 | 73.3 | 51.2 | 1.47 | 405.4 |
+| H5 | 60.2 | 41.1 | 1.26 | 405.6 |
+
+**Section 4's rule, scored as written on the replication seeds:**
+- (i) H4's escapes below each of O1-O4, A1-A3 and H1 by the material margin: **144 of 144 worlds on every seed**. MET.
+- (ii) H4's verifier minutes per build at or below 70: **0 of 144 worlds on every seed**. NOT MET.
+- **H4 DOES NOT STAND**, as in section 5.
+- H2's calibration beat H1 by the material margin in **42, 47 and 50 of 72** skim worlds, below the 90% rule (65 of 72).
+  **The calibration DOES NOT WORK**, as in section 5.
+- H5 over H4 (reported, not decided): median gain 11.7, 11.0 and 10.9 escapes per 100 builds by seed.
+
+**Replication against section 5:** every registered outcome agrees (H4 does not stand; calibration does not work;
+plants valid), and every median in the table is within 2.5 escapes per 100 builds of section 5's. Section 5's
+conclusion stands unchanged: no design is recommended under this pre-registration; H3 (the executable ratchet) and a
+cheaper H4 (no wave, or reading on a share of builds weighted by risk) are the candidates for a next
+pre-registration, which is not made here.
+
+## 8. Dated correction, 2026-12-11: three step-2 source rows read PARTIAL by the re-fetch
+
+**What was checked and how.** `tools/refetch_check.py run` (record `research/R-VERIFY-DESIGN-2026-12-10.refetch.json`,
+run 93c92e9f) read six external source rows: three VERIFIED (2503.13657, 2312.13010, 2407.00215) and three PARTIAL
+(2606.20158, 2506.07962, 2311.08516). The three PARTIAL papers were then re-read in full HTML (2606.20158 whole;
+2506.07962 sections 1-3.2; 2311.08516 sections 1-4.2 with Tables 4 and 6). Each row is struck and restated in place in
+step 2 with verbatim quotes. The figures the rows carry (429 against 115.36, z = 29.20; 387.44 to 130.99; 60%; 52.87)
+were all confirmed. The errors were in scope and attribution.
+
+**What each correction reaches, read line by line through the note:**
+- *2606.20158, "the shared root cause was a misreading of the specification".* The paper's dominant co-failure cluster
+  is a shared algorithmic mistake (IV-D); specification ambiguity explains two of its LICs; its abstract and section VII
+  still trace co-failures to specification weaknesses. Step 2's summary (iii), step 3 item 5 ("a shared misreading of
+  the gap") and section 4's SHARE_SPEC basis ("spec misreading is the residue 2606.20158 names") rest on the struck
+  reading and are narrowed by this note: the residue the paper shows is a SHARED BLIND SPOT, of which a misreading of
+  the specification is one kind and a shared implementation mistake is another. Section 4's model applies RHO to the
+  SPEC kind only, so it treats same-model readings as independent on SLIP faults, which this paper shows they are not.
+  That error favours the same-model reading designs (O1-O3, H1, H2), not the executable ones. It does not reverse any
+  ordering reported in sections 5 and 7. Its size is UNMEASURED. Section 4 is not edited: it is the pre-registration as
+  committed.
+- *2506.07962, "about 33% by chance".* The 60% against 1/3 is Helm's; on HuggingFace the mean is 0.423 against about
+  0.12. The ratio to chance is larger, so the direction of step 2's summary (i) stands. Section 4's RHO in {0.5, 0.8}
+  was chosen a priori "around Kim et al.'s 60%"; HuggingFace's 0.423 lies below that range. A lower RHO would help the
+  same-model reading designs and shrink H5's gain over H4. Rule (ii), the cost rule H4 fails in every world, does not
+  depend on RHO, so H4's verdict cannot change through it. H2's calibration verdict is driven by SKIM, not RHO; whether
+  a lower RHO moves it is UNMEASURED.
+- *2311.08516, "+18 to +44 points".* The figures are per-task gains on traces whose answer was wrong, with losses of up
+  to 11.43 points on traces whose answer was right but carried a mistaken step. No input of section 4 uses this
+  figure. O2's break (c) rests on the 52.87 location accuracy, which is confirmed, and stands.
+
+**Net effect on the verdicts.** None. H4 DOES NOT STAND and H2's calibration DOES NOT WORK, in sections 5 and 7, by the
+pre-registered rule. The corrections widen two stated limits: the model's same-model correlation applies to one fault
+kind only, and its RHO range sits above one of the two datasets in its own source. A next pre-registration should
+model shared blindness on SLIP faults and carry RHO down to about 0.4. Both points are recorded here and are not built
+here.

@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "note": "research/R-VERIFY-DESIGN-2026-12-10.md",
+ "rows": [
+  {
+   "key": "40847b72d108a153",
+   "url": "https://arxiv.org/abs/2506.07962",
+   "verdict": "VERIFIED",
+   "why": "60%, 1/3, 0.12, 0.423, 3 incorrect choices all present",
+   "run": "35cce158-dcf0-4e0b-b307-a7e795f0e3ad"
+  },
+  {
+   "key": "639bc6071ddc009c",
+   "url": "https://arxiv.org/abs/2312.13010",
+   "verdict": "VERIFIED",
+   "why": "Quote and 51.8, 79.4, 89.9 found; pass@1 89.9 context unclear",
+   "run": "93c92e9f-ca48-4720-87cf-3c06346b9733"
+  },
+  {
+   "key": "806f0d268b3466ab",
+   "url": "https://arxiv.org/abs/2311.08516",
+   "verdict": "VERIFIED",
+   "why": "52.87, Table 6 range +18.04..+43.92, -11.43, losses quote present",
+   "run": "35cce158-dcf0-4e0b-b307-a7e795f0e3ad"
+  },
+  {
+   "key": "9db018acb45568ac",
+   "url": "https://arxiv.org/abs/2503.13657",
+   "verdict": "VERIFIED",
+   "why": "Quote and 1642 traces found in Section 4/3.4",
+   "run": "93c92e9f-ca48-4720-87cf-3c06346b9733"
+  },
+  {
+   "key": "b36d8917f1b55a16",
+   "url": "https://arxiv.org/abs/2407.00215",
+   "verdict": "VERIFIED",
+   "why": "Both quotes found verbatim in paper",
+   "run": "93c92e9f-ca48-4720-87cf-3c06346b9733"
+  },
+  {
+   "key": "be76ce40ae0f0710",
+   "url": "https://arxiv.org/abs/2606.20158",
+   "verdict": "VERIFIED",
+   "why": "All key quotes and figures found; z and LIC #3/#10 unchecked",
+   "run": "35cce158-dcf0-4e0b-b307-a7e795f0e3ad"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "93c92e9f-ca48-4720-87cf-3c06346b9733",
+   "cost_usd": 0.24707449999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  },
+  {
+   "session_id": "35cce158-dcf0-4e0b-b307-a7e795f0e3ad",
+   "cost_usd": 0.16813939999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}

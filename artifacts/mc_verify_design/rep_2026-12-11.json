@@ -1,0 +1,364 @@
+{
+ "gate": "mc_verify_design_rep",
+ "gate_under_test": "scripts/mc_verify_design.py@c28fd61a",
+ "pre_registration": "615f153e",
+ "run_on": "2026-12-11",
+ "fresh_seed": 739961,
+ "builds": 2000,
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "worlds": 144
+  },
+  "minimum": {
+   "worlds": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "worlds": {
+    "count_from": "decision_times",
+    "count": 144,
+    "minimum": 1
+   }
+  }
+ },
+ "runs": [
+  {
+   "seed": 11,
+   "worlds": 144,
+   "builds": 2000,
+   "median_by_design": {
+    "O1": {
+     "faults_per_100": 199.8,
+     "escapes_per_100": 126.825,
+     "never_caught_per_100": 126.825,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 54.0
+    },
+    "O2": {
+     "faults_per_100": 199.45,
+     "escapes_per_100": 150.775,
+     "never_caught_per_100": 150.775,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 58.0
+    },
+    "O3": {
+     "faults_per_100": 200.7,
+     "escapes_per_100": 169.675,
+     "never_caught_per_100": 169.675,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 23.5
+    },
+    "O4": {
+     "faults_per_100": 199.8,
+     "escapes_per_100": 199.8,
+     "never_caught_per_100": 114.6,
+     "mean_lived_caught": 10.523261588842708,
+     "minutes_per_build": 270.0
+    },
+    "A1": {
+     "faults_per_100": 200.025,
+     "escapes_per_100": 133.0,
+     "never_caught_per_100": 133.0,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 25.0
+    },
+    "A2": {
+     "faults_per_100": 200.125,
+     "escapes_per_100": 172.175,
+     "never_caught_per_100": 172.175,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 0.0
+    },
+    "A3": {
+     "faults_per_100": 200.8,
+     "escapes_per_100": 189.05,
+     "never_caught_per_100": 189.05,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 0.0
+    },
+    "H1": {
+     "faults_per_100": 200.425,
+     "escapes_per_100": 127.9,
+     "never_caught_per_100": 127.9,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 83.0
+    },
+    "H2": {
+     "faults_per_100": 199.875,
+     "escapes_per_100": 115.32499999999999,
+     "never_caught_per_100": 115.32499999999999,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 110.68575
+    },
+    "H3": {
+     "faults_per_100": 200.1,
+     "escapes_per_100": 112.925,
+     "never_caught_per_100": 112.925,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 25.0
+    },
+    "H4": {
+     "faults_per_100": 200.025,
+     "escapes_per_100": 73.32499999999999,
+     "never_caught_per_100": 51.150000000000006,
+     "mean_lived_caught": 1.4746200600344381,
+     "minutes_per_build": 405.4185
+    },
+    "H5": {
+     "faults_per_100": 199.875,
+     "escapes_per_100": 60.225,
+     "never_caught_per_100": 41.075,
+     "mean_lived_caught": 1.2557457205237503,
+     "minutes_per_build": 405.584
+    }
+   },
+   "h4_beats_all_singles_and_h1_worlds": 144,
+   "h4_cost_ok_worlds": 0,
+   "h4_beats_each_worlds": {
+    "O1": 144,
+    "O2": 144,
+    "O3": 144,
+    "O4": 144,
+    "A1": 144,
+    "A2": 144,
+    "A3": 144,
+    "H1": 144
+   },
+   "h2_calibration_beats_h1_in_skim_worlds": 42,
+   "skim_worlds": 72,
+   "h5_minus_h4_escapes_median_gain": 11.675000000000004,
+   "plants": {
+    "placebo_red": 0,
+    "blind_red": 0,
+    "blind_twin_catches": 144
+   }
+  },
+  {
+   "seed": 20261211,
+   "worlds": 144,
+   "builds": 2000,
+   "median_by_design": {
+    "O1": {
+     "faults_per_100": 200.7,
+     "escapes_per_100": 126.19999999999999,
+     "never_caught_per_100": 126.19999999999999,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 54.0
+    },
+    "O2": {
+     "faults_per_100": 199.275,
+     "escapes_per_100": 148.875,
+     "never_caught_per_100": 148.875,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 58.0
+    },
+    "O3": {
+     "faults_per_100": 200.225,
+     "escapes_per_100": 168.325,
+     "never_caught_per_100": 168.325,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 23.5
+    },
+    "O4": {
+     "faults_per_100": 200.64999999999998,
+     "escapes_per_100": 200.64999999999998,
+     "never_caught_per_100": 112.92500000000001,
+     "mean_lived_caught": 10.519782668983355,
+     "minutes_per_build": 270.0
+    },
+    "A1": {
+     "faults_per_100": 200.0,
+     "escapes_per_100": 132.975,
+     "never_caught_per_100": 132.975,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 25.0
+    },
+    "A2": {
+     "faults_per_100": 201.05,
+     "escapes_per_100": 171.97500000000002,
+     "never_caught_per_100": 171.97500000000002,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 0.0
+    },
+    "A3": {
+     "faults_per_100": 199.625,
+     "escapes_per_100": 188.425,
+     "never_caught_per_100": 188.425,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 0.0
+    },
+    "H1": {
+     "faults_per_100": 199.72500000000002,
+     "escapes_per_100": 126.75,
+     "never_caught_per_100": 126.75,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 83.0
+    },
+    "H2": {
+     "faults_per_100": 199.825,
+     "escapes_per_100": 115.4,
+     "never_caught_per_100": 115.4,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 110.69175
+    },
+    "H3": {
+     "faults_per_100": 200.60000000000002,
+     "escapes_per_100": 112.85,
+     "never_caught_per_100": 112.85,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 25.0
+    },
+    "H4": {
+     "faults_per_100": 199.075,
+     "escapes_per_100": 72.425,
+     "never_caught_per_100": 52.15,
+     "mean_lived_caught": 1.5361347404903838,
+     "minutes_per_build": 405.67525
+    },
+    "H5": {
+     "faults_per_100": 200.2,
+     "escapes_per_100": 59.75,
+     "never_caught_per_100": 42.575,
+     "mean_lived_caught": 1.2528848130228942,
+     "minutes_per_build": 405.75149999999996
+    }
+   },
+   "h4_beats_all_singles_and_h1_worlds": 144,
+   "h4_cost_ok_worlds": 0,
+   "h4_beats_each_worlds": {
+    "O1": 144,
+    "O2": 144,
+    "O3": 144,
+    "O4": 144,
+    "A1": 144,
+    "A2": 144,
+    "A3": 144,
+    "H1": 144
+   },
+   "h2_calibration_beats_h1_in_skim_worlds": 47,
+   "skim_worlds": 72,
+   "h5_minus_h4_escapes_median_gain": 10.97499999999999,
+   "plants": {
+    "placebo_red": 0,
+    "blind_red": 0,
+    "blind_twin_catches": 144
+   }
+  },
+  {
+   "seed": 739961,
+   "worlds": 144,
+   "builds": 2000,
+   "median_by_design": {
+    "O1": {
+     "faults_per_100": 199.75,
+     "escapes_per_100": 126.8,
+     "never_caught_per_100": 126.8,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 54.0
+    },
+    "O2": {
+     "faults_per_100": 200.27499999999998,
+     "escapes_per_100": 149.45,
+     "never_caught_per_100": 149.45,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 58.0
+    },
+    "O3": {
+     "faults_per_100": 200.05,
+     "escapes_per_100": 168.475,
+     "never_caught_per_100": 168.475,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 23.5
+    },
+    "O4": {
+     "faults_per_100": 198.725,
+     "escapes_per_100": 198.725,
+     "never_caught_per_100": 113.575,
+     "mean_lived_caught": 10.52480512050347,
+     "minutes_per_build": 270.0
+    },
+    "A1": {
+     "faults_per_100": 200.075,
+     "escapes_per_100": 133.05,
+     "never_caught_per_100": 133.05,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 25.0
+    },
+    "A2": {
+     "faults_per_100": 200.55,
+     "escapes_per_100": 170.60000000000002,
+     "never_caught_per_100": 170.60000000000002,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 0.0
+    },
+    "A3": {
+     "faults_per_100": 199.3,
+     "escapes_per_100": 187.75,
+     "never_caught_per_100": 187.75,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 0.0
+    },
+    "H1": {
+     "faults_per_100": 199.8,
+     "escapes_per_100": 127.69999999999999,
+     "never_caught_per_100": 127.69999999999999,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 83.0
+    },
+    "H2": {
+     "faults_per_100": 198.75,
+     "escapes_per_100": 115.15,
+     "never_caught_per_100": 115.15,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 110.54675
+    },
+    "H3": {
+     "faults_per_100": 200.15,
+     "escapes_per_100": 112.4,
+     "never_caught_per_100": 112.4,
+     "mean_lived_caught": 0.0,
+     "minutes_per_build": 25.0
+    },
+    "H4": {
+     "faults_per_100": 200.825,
+     "escapes_per_100": 73.925,
+     "never_caught_per_100": 51.2,
+     "mean_lived_caught": 1.496748275632402,
+     "minutes_per_build": 405.76475
+    },
+    "H5": {
+     "faults_per_100": 200.225,
+     "escapes_per_100": 59.775,
+     "never_caught_per_100": 40.625,
+     "mean_lived_caught": 1.2718016152866163,
+     "minutes_per_build": 405.63300000000004
+    }
+   },
+   "h4_beats_all_singles_and_h1_worlds": 144,
+   "h4_cost_ok_worlds": 0,
+   "h4_beats_each_worlds": {
+    "O1": 144,
+    "O2": 144,
+    "O3": 144,
+    "O4": 144,
+    "A1": 144,
+    "A2": 144,
+    "A3": 144,
+    "H1": 144
+   },
+   "h2_calibration_beats_h1_in_skim_worlds": 50,
+   "skim_worlds": 72,
+   "h5_minus_h4_escapes_median_gain": 10.899999999999995,
+   "plants": {
+    "placebo_red": 0,
+    "blind_red": 0,
+    "blind_twin_catches": 144
+   }
+  }
+ ],
+ "plants_ok": true,
+ "h4_stands": false,
+ "h2_calibration_works": false
+}
