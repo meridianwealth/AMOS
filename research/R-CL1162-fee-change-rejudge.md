@@ -283,3 +283,36 @@ before the build.
 - P2: a RESTATED change (recorded after its effective date) is found and named RESTATED. TWIN: a version that is its
   key's first is never a change.
 - P3: `rules.evaluate` carries the candidate.
+
+## 5. Step 4c — results, against the pre-registration at bbf70ca2
+
+The gate `scripts/mc_cl1162_schedule_sweep.py` was committed ALONE at 98785237 and is unchanged since. It was run on
+the build, first on the fixed seeds and then to its record with the fresh seed 51211:
+`artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json`, **verdict GREEN**, seeds
+[20261211, 1162, 51211], 0 failures.
+
+- **M1 (the 11 real changes).** Each was found exactly once on `recorded_at`, +7 and +13, and not on -1 or +14.
+  Kinds were {'ANNOUNCED': 1, 'LANDED': 8, 'RESTATED': 2}, as predicted; the RESTATED pair is CHFZAR v2 and MXNZAR v2, as predicted.
+- **M2.** 0 changes in the window on 2026-12-11. There is no deploy flood.
+- **M3 (live stores, read-only), tester/creation per change.** AMD.US v2 2/7; BTC-USD v2 0/0; CHFSGD.FOREX v2 1/1; CHFSGD.FOREX v3 1/1; CHFZAR.FOREX v2 1/1; CHFZAR.FOREX v3 1/2; CHRW.US v2 1/1; ISUS v2 1/0; ISUS v3 1/0; MXNZAR.FOREX v2 2/2; MXNZAR.FOREX v3 2/4. Every tester count equals table 1.3,
+  including the two RESTATED changes, whose later cutoff moved nothing (reported: none).
+- **M4.** One P1 for each of the 10 changes with a tester admission, 10 distinct keys, and none for BTC-USD v2. 0
+  candidates on 2026-12-11.
+- **M5.** 200 planted registries per seed, swept every third day over 260 days: the sweep's set equals the planted
+  changed versions in every window, exactly.
+- **M6.** Each of the gate's own wrong sweeps differs from the truth on many (world, day) pairs, so each one turns
+  M5 RED: seed 20261211: dated-by-effective 6104, closed window 1441, first version 4360, seed 1162: dated-by-effective 6232, closed window 1495, first version 4411, seed 51211: dated-by-effective 6061, closed window 1475, first version 4358.
+- **M7.** A change touching only creation passes gives no candidate, and a diagnostic names it. A change touching a
+  tester id gives one P1 naming the strategy.
+
+**One deviation from the pre-registration, a name only.** The constant section 4 named `FEE_CHANGE_LOOKBACK_DAYS` is built as `SCHEDULE_CHANGE_LOOKBACK_DAYS` (value 14, unchanged). `tests/test_cost_registry_conformance.py` `test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory` reads any `FEE...= <number>` assignment as a cost rate written outside the registry. A day count is not a rate, and renaming it keeps the inventory exact. The gate does not read the constant.
+
+**Plants and twins** (`tests/test_cl1162_schedule_change_told.py`). All 7 were RED on 5d8a723b before the build; the
+twins could not run there either, since the functions did not exist. All 7 pass on the build.
+
+**Agreement:** the three legs agree that the estate must NAME the verdicts a schedule change stranded, and that
+it must not re-judge them on its own: code (10 of 11 changes stranded admitted verdicts, and new decisions already
+price at the cycle day), vault (CL-1162, and §19's lifecycle owner) and research (S4 and S5 against an automatic
+re-run; S2's split between identifying and redoing). They DISAGREE on one point: S1 favours automatic
+recomputation of dependents. That holds for deterministic builds, not for a statistical judgement on a reused
+window. It is why O3 is routed to Hussain and not built.

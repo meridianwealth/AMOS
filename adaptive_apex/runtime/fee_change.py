@@ -47,7 +47,7 @@ occasion it mattered, because nobody recorded the announcement.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from typing import Optional
 
 #: Event kinds. Named here so a recorder cannot invent a second spelling.
@@ -357,3 +357,105 @@ def reconsider(assessment: FeeChangeAssessment,
         now_clears=assessment.still_clears if known else None,
         was_reason=assessment.current_reason,
         now_reason=assessment.upcoming_reason)
+
+
+# ------------------------------------------------- CL-1162: schedule changes, told
+
+#: The kinds of a schedule change, read from its own two dates (R-CL1162-1).
+KIND_ANNOUNCED = "ANNOUNCED"    # recorded before it takes effect: notice
+KIND_LANDED = "LANDED"          # recorded the day it takes effect
+KIND_RESTATED = "RESTATED"      # recorded AFTER it took effect: a past restated
+
+
+@dataclass(frozen=True)
+class ScheduleChangeNotice:
+    """One registered schedule version that replaced an earlier one on its key.
+
+    F74 / CL-1162 (2026-12-11, session A6; PROVISIONAL R-CL1162-1). Dated by
+    `recorded_at`, the day the estate could first know it: of the 11 changes
+    the shipped registry carried on 2026-12-11, 1 was announced (1 day), 8 were
+    recorded the day they took effect, and 2 after it
+    (`research/R-CL1162-fee-change-rejudge.md` section 1.1). A forward watch
+    alone sees the first kind only."""
+    instrument_id: str
+    venue: str
+    account_class: str
+    before: str
+    after: str
+    version: str
+    effective_from: date
+    recorded_at: date
+    kind: str
+
+    @property
+    def stood_until(self) -> date:
+        """The last day a verdict could have stood on the OLD schedule: the
+        later of the day it took effect and the day it was recorded."""
+        return max(self.effective_from, self.recorded_at)
+
+    def summary(self) -> str:
+        return (f"{self.instrument_id}/{self.venue}: {self.before} -> {self.after} "
+                f"({self.kind}; effective {self.effective_from}, recorded "
+                f"{self.recorded_at})")
+
+
+def schedule_changes(registry, *, on: date, lookback_days: int) -> list:
+    """Every schedule version with an earlier sibling on its (instrument, venue,
+    account class) key, RECORDED in `(on - lookback_days, on]`.
+
+    Reads the registry's own schedules; prices nothing and re-judges nothing.
+    Ordered by (recorded_at, instrument, venue, account class, version)."""
+    lo = on - timedelta(days=int(lookback_days))
+    by: dict = {}
+    for s in getattr(registry, "_schedules", ()):
+        by.setdefault((s.instrument_id, s.venue, s.account_class), []).append(s)
+    out = []
+    for versions in by.values():
+        versions = sorted(versions, key=lambda s: s.effective_from)
+        for prev, s in zip(versions, versions[1:]):
+            if not (lo < s.recorded_at <= on):
+                continue
+            if s.effective_from > s.recorded_at:
+                kind = KIND_ANNOUNCED
+            elif s.effective_from == s.recorded_at:
+                kind = KIND_LANDED
+            else:
+                kind = KIND_RESTATED
+            out.append(ScheduleChangeNotice(
+                instrument_id=s.instrument_id, venue=s.venue,
+                account_class=s.account_class,
+                before=f"{prev.schedule_id}@{prev.version}",
+                after=f"{s.schedule_id}@{s.version}", version=str(s.version),
+                effective_from=s.effective_from, recorded_at=s.recorded_at,
+                kind=kind))
+    out.sort(key=lambda n: (n.recorded_at, n.instrument_id, n.venue,
+                            n.account_class, n.version))
+    return out
+
+
+def _instrument_base(name) -> str:
+    """Upper-cased, `-` dropped, any `.SUFFIX` dropped: `CHFSGD.FOREX`,
+    `chfsgd` and `CHF-SGD` agree. A known limit: two listings of one ticker on
+    different exchanges (`AMD.US`, `AMD.LSE`) also agree."""
+    return str(name or "").split(".")[0].replace("-", "").upper()
+
+
+def verdicts_on_superseded(notice: ScheduleChangeNotice, tester_rows,
+                           pass_rows) -> tuple:
+    """(tester ids, creation pass ids) on the notice's instrument dated before
+    `notice.stood_until`: the verdicts that stood on the superseded schedule.
+    Rows are the stores' own (`data/tester/registry.jsonl` `verified_on`,
+    `data/loop_state/bg_passes.jsonl` `run_on`); an undated row is left out."""
+    base = _instrument_base(notice.instrument_id)
+    cut = notice.stood_until.isoformat()
+
+    def pick(rows, field):
+        ids = []
+        for r in rows or ():
+            when = str(r.get(field) or "")[:10]
+            if (when and when < cut
+                    and _instrument_base(r.get("instrument")) == base):
+                ids.append(str(r.get("strategy_id") or "?"))
+        return tuple(sorted(set(ids)))
+
+    return pick(tester_rows, "verified_on"), pick(pass_rows, "run_on")

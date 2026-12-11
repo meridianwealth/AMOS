@@ -1294,6 +1294,84 @@ def backup_copy(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
     return [Candidate(P1, key, r["state"], "BACKUP NOT COPYING OFF THE DISK", tuple(lines), rel, 50)], diags
 
 
+#: F74 / CL-1162 (R-CL1162-1 (c), PROVISIONAL) — chosen a priori. Each change is
+#: told once under its own key (P1: once, repeated once at 24 h), so the window
+#: only bounds how long the alerts loop may be absent and still tell; it also
+#: keeps the 11 historical changes (newest recorded 2026-10-19) from paging on
+#: the day this rule deploys.
+SCHEDULE_CHANGE_LOOKBACK_DAYS = 14
+
+
+def _fee_change_rows(root: str):
+    """(tester rows, creation pass rows, diagnostics) for `fee_schedule_change`."""
+    diags: List[str] = []
+    out = []
+    for rel in (os.path.join("data", "tester", "registry.jsonl"),
+                os.path.join("data", "loop_state", "bg_passes.jsonl")):
+        path = os.path.join(root, rel)
+        if not os.path.exists(path):
+            out.append([])
+            continue
+        try:
+            got = _jsonl_rows.read_rows(path)
+            if got.unreadable:
+                diags.append(f"{rel}: {got.describe()}"[:200])
+            out.append(list(got.rows))
+        except Exception as e:                              # noqa: BLE001
+            diags.append(f"{rel} unreadable: {e!r}"[:200])
+            out.append([])
+    return out[0], out[1], diags
+
+
+def fee_schedule_change(root: str, *, day: str, registry=None
+                        ) -> Tuple[List[Candidate], List[str]]:
+    """F74 / CL-1162 (R-CL1162-1, PROVISIONAL): a cost schedule CHANGED in the
+    registry while an admitted tester strategy's verdict stands on the old one.
+
+    Before this, nothing in the estate said so: of the registry's 11 changes,
+    10 had an admitted tester strategy judged on the superseded figure, and no
+    loop re-judged or told (research/R-CL1162-fee-change-rejudge.md 1.3). New
+    decisions already price at the new schedule (`testing/cost_dial.py`, the
+    cycle day); this rule names the STANDING verdicts. It re-judges nothing: a
+    re-judgement is a counted trial and a §19 act for the strategy's owner.
+
+    One P1 per change with a tester id, keyed on the change. A change touching
+    only creation passes is a diagnostic, never a page."""
+    from datetime import date as _date
+    from adaptive_apex.runtime import fee_change as FC
+    try:
+        on = _date.fromisoformat(str(day)[:10])
+        if registry is None:
+            from adaptive_apex.execution.cost_registry import build_default_registry
+            registry = build_default_registry()
+        notices = FC.schedule_changes(registry, on=on,
+                                      lookback_days=SCHEDULE_CHANGE_LOOKBACK_DAYS)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"fee schedule changes unreadable: {e!r}"[:200]]
+    if not notices:
+        return [], []
+    tester, passes, diags = _fee_change_rows(root)
+    out: List[Candidate] = []
+    for n in notices:
+        t_ids, p_ids = FC.verdicts_on_superseded(n, tester, passes)
+        if not t_ids:
+            if p_ids:
+                diags.append(f"fee schedule {n.summary()}: creation passes on "
+                             f"the old schedule, not paged: {', '.join(p_ids[:8])}"[:300])
+            continue
+        key = f"fee_schedule:{n.instrument_id}:{n.venue}:{n.account_class}:{n.version}"
+        lines = (n.summary()[:300],
+                 "admitted tester strategies judged on the old schedule: "
+                 + ", ".join(t_ids[:8]),
+                 ("creation passes on the old schedule: " + ", ".join(p_ids[:8]))
+                 if p_ids else "no creation pass on the old schedule",
+                 "new decisions already price at the new schedule; re-judging a "
+                 "standing verdict is its owner's act (§19), not this rule's")
+        out.append(Candidate(P1, key, n.instrument_id, "COST SCHEDULE CHANGED",
+                             lines, "adaptive_apex/execution/cost_registry.py", 45))
+    return out, diags
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -1313,6 +1391,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
                  input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
+                 fee_schedule_change(root, day=day),  # F74 / CL-1162, R-CL1162-1 provisional
                  cost_fidelity(root),
                  stale_traded_series(root, day=day), ruling_raised(root), reask_due(root),
                  executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
