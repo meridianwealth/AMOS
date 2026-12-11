@@ -287,3 +287,11 @@ Records: `artifacts/mc_cl1402_long_leg_r4_seed1402.json`, `artifacts/mc_cl1402_l
 ## 20. Re-fetch, and the source rows' locators (2026-12-11)
 
 `tools/refetch_check.py` (record `research/R-CL1402-1-long-leg-four-steps.refetch.json`): the two PDFs (MOP, Blitz et al.) are UNFETCHABLE to the checker (undecodable), so their quotes rest on the research leg's full-text read alone; the two abstracts are SUMMARY-ONLY, and the Israel-Moskowitz verb is unresolved ("comprise" in our quote, "make up" in the checker's summary). No quote was contradicted; the meaning ("almost all of size, 60% of value and half of momentum") is the same either way. Section 2's rows now carry their locators in place (added, nothing struck), as sections 13 and 16 do.
+
+## 21. Step 4a — pre-registration, round 5 (2026-12-11; committed alone, before the gate is changed)
+
+Why: `ask_readiness` G1 reads the gate as run (667c6b82) as committed BEFORE the pre-registration ee4d5aa3; a gate must be committed after the pre-registration it runs under. The gate's ONLY change, committed after this section: its record's `prereg` field names `--prereg` (this pre-registration) instead of the hard-coded 8fbd55ab. No world, arm, criterion or score line changes.
+
+Criteria restated VERBATIM from section 18 (ee4d5aa3), nothing moved: arm P pooled on 300 patch worlds; **I1** reported, not deciding; **I1b** short-only credit <= 0.05; **I2** <= 0.10; **I3** >= 0.5; **I4** identity. Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on every seed and both plants fail. Feasibility block as section 10. Seeds 1402, 20261211 and **1402005** (fresh, never run). Records `artifacts/mc_cl1402_long_leg_r5_seed<seed>.json`.
+
+Deciding inputs: I1b, I2, I3, I4
