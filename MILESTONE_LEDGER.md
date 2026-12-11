@@ -122487,3 +122487,35 @@ FILES. `adaptive_apex/governance/recovery_objectives.py`, `tools/recovery_object
 
 LEFTOVERS: the off-machine copy of the stores — `LIMIT — addendum 863, his to re-open`
 LEFTOVERS: the recovery time to service is unmeasured — `LIMIT — a return-to-service drill starts loops, a kept kind`
+
+## Addendum 1697 — F324 / CL-1404 BUILT: the cold-start seed keyed forex as "fx", which no patch id carries, so forex was never seeded; the fabric's class spelling is now declared once, a class key outside it refuses at import, and a seed coverage names a class that enters unseeded (session A11, worktree wt-A11, 2026-12-11)
+
+Session A11, worktree wt-A11. Cluster F324-COLD-START-CLASS-KEY, row CL-1404 (defect 4 of `research/R-FABRIC-CONTRACT-2026-12-10.md` section 5.3, found by A6, logged by amos-assistant). Handed by amos-assistant from batch B-2026-12-11. Note `research/R-CL1404-cold-start-class-key.md`.
+
+**The defect, file and quote.** `adaptive_apex/prospecting/cold_start.py:59` at 0dc82f75: *`"trend": ("crypto", "equity", "fx", "commodity"),`*, and `:64` the same for breakout. Every forex node is built as `("forex", "forex")` (`emission.py:115`), and a patch id begins with its node's class. So `seed_weight_for_class('forex')` was 0.0 (measured on the HEAD module: forex 0.0, fx 1.5). Forex (76 nodes in the live universe of 2026-12-11) has never been seeded since the seed arrived on 2026-09-03. The tier-2 presence rows inherited the spelling as two `class:fx` markers that join nothing. The spelling is the compliance vocabulary (`compliance/universe.py:6`, *`Literal["crypto", "fx", "equity", "commodity"]`*): two owners, two spellings, and nothing checked the seed's key against the classes patches carry.
+
+**The build (d3a54e72).**
+- `universe_graph.ASSET_CLASSES` = crypto, equity, forex, commodity: the fabric's own spelling, derived from code and data (the builder's literals; the live universe's classes), pinned by a test to what `build_universe_v1` writes. Nodes are not refused for another class.
+- `cold_start.EFFECT_CLASS_MAP` keys forex as `forex`. Forex now receives P-R28's ruled 1.5 (trend 1.0 plus breakout at 0.5). No figure changed.
+- `cold_start.check_class_keys` runs at import and refuses a class key outside `ASSET_CLASSES`.
+- `cold_start.seed_coverage(patch_ids)` returns seeded (class to weight), deliberately unseeded, and unknown classes. A whole new class entering, the event on which C-D13 re-arms (contract Q18), is named and never read as a deliberate non-seed.
+- What it does that the check does not require (R3): it declares the vocabulary, refuses the next misspelling at import, corrects the presence marker to `class:forex`, and separates a deliberate non-seed from an unknown class.
+
+**On the live universe** (`universe_u-2026-12-11.json`, 1,187 nodes, 54 patches) through `seed_coverage`: seeded commodity 1.5, crypto 1.5, equity 5.5, forex 1.5; unseeded none; unknown none. The presence store's documented tier keeps 12 rows, `class:forex` in place of `class:fx`. Its only reader, `bucket_admission.profiles_from_records`, skips `class:*` rows, so no admission figure moves. Forex's index input changes for one class only. The figures are P-R28's (a priori, grade E), and passes are never seeded.
+
+**Proof.**
+- `tests/test_cl1404_cold_start_class_key.py`: 10 collected. On HEAD 0dc82f75 the 7 plants were RED and the 3 twins GREEN (equity 5.5, crypto 1.5, commodity 1.5 unchanged; `bond` 0.0 with its evidence untouched; 12 documented rows). After the build, 10 passed.
+- Focused set (`tools/suite_time.py focused --paths ... --scanners --run`): 1031 collected, 1030 passed, 1 ENV error. The error was `tests/test_f48_cited_evidence_unstaged.py::test_cl173_the_commit_routes_tree_cannot_be_refused_by_a_stale_index`: git *"unable to write file .git/objects/... Permission denied"* in a pytest temp repository under parallel load. It passed alone, 1 of 1.
+- Live lane: 4 collected, 4 passed.
+- Break test F324-COLD-START-CLASS-KEY#1: 7 evidenced, 0 skipped.
+
+**Not unified, recorded:** the estate keeps `fx` in compliance and execution and `forex` in the fabric. Renaming either would rewrite patch ids or venue keys in append-only stores. The fabric's own spelling is now declared and checked.
+
+**Drill step skipped (step 23):** none. The row is not open in the fix loop's queue (`fix_loop.py take CL-1404`: *"not a live row in the queue"*), so `take`/`prove`/`record` do not apply. The proof is the plants above and the progress row at step 20.
+
+RULINGS: none yet. Nothing self-resolved: the fix carries P-R28's ruled seed to the class its map always named, and moves no figure.
+
+FILES. `adaptive_apex/prospecting/cold_start.py`, `adaptive_apex/prospecting/universe_graph.py`, `tests/test_cl1404_cold_start_class_key.py`, `research/R-CL1404-cold-start-class-key.md` (d3a54e72); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the tick does not yet print or record seed_coverage — `HELD — its caller scripts/run_prospecting.py is claimed by A3 for F322`
+LEFTOVERS: nothing records the cold-start seed in fabric_ledger.jsonl, the evidence column of C-D13 — `UNLOGGED — a separate gap from contract note 5.2 (e), offered to amos-assistant for the door`
