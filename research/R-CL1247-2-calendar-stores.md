@@ -6,7 +6,7 @@ REVERTED at 0945615a on his "yes to a" (addendum 1730): it ambered the cross-ass
 note is the redo amos-assistant routed (2026-12-11): four steps, calendar stores in the gate, the CL-780
 tests kept green, built PROVISIONAL and returned through amos-assistant.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 (An engineering row returned PROVISIONAL, not a ruling ask; the marker moves to step 4 with the results,
 the simulation leg and the Agreement line.)
@@ -146,3 +146,61 @@ there is no fourth run on this question. A0 and A1 are reported, deciding nothin
 **What is NOT claimed.** The world is synthetic and the holiday list is the one the calendar arm also uses,
 so bizday measures the arm with a correct calendar, not a wrong one. No store's real write times are
 replayed beyond the PINNED panel.
+
+## Results, run 3, against the pre-registration at cd14a403 (gate committed alone at 75842ec4)
+
+Run 2026-12-11 by `py -3.14 scripts/mc_cl1247_2_calendar.py --seed 91247 --out
+artifacts/mc_cl1247_alive_deadline/run3.json` (fresh seed 91247, distinct from 1247, 20261210, 58123 and
+66407; 200 timelines per cell per seed). Before the run, one crash-only smoke of 12 timelines; no arm scored.
+
+| Arm | Panel (iv) | What fails, by seed 1247 / 20261210 / 91247 |
+|---|---|---|
+| A0 (as built) | PASS (q5 limit 4.287) | detection after outages, every seed (hourly k=1 0.15 to 0.20, daily 0.00 to 0.03) |
+| A1 (reverted) | FAIL q4 [21, 25, 30, 33, 34] | bizday false ambers 0.08 to 0.12 of looks, bizday change 0.13 to 0.22, every seed |
+| C (calendar-aware) | FAIL q4 [25, 33], q5 age 2.67 active d > limit 1.08 | panel, every seed; daily k=2 0.525 / 0.490 (seeds 1 and 2); weekly change 0.228 > A0 0.222 |
+| E (escalation) | PASS (q5 limit 4.287) | weekly change 0.2255 / 0.2267 / 0.2287 against A0 0.2217 / 0.2221 / 0.2244; daily k=2 0.510 / 0.470 against 0.513 / 0.500 (seeds 1 and 2); bizday detection against a k=0 base of 0.005 to 0.010 |
+
+E, seed 91247: hourly detection 1.000 / 0.995 / 0.965 at k = 0 / 1 / 2 (A0 1.000 / 0.160 / 0.000); daily
+0.600 / 0.565 / 0.570 (A0 0.600 / 0.010 / 0.000); no false amber in any cell; passes every bar but the
+weekly change one.
+
+**VERDICT by the rule fixed at cd14a403: ADOPT NEITHER.** No fourth run on this question. CL-1247 stays OPEN;
+nothing is built.
+
+### What it means, deciding nothing
+
+- **C fails where the calendar is not the one it knows.** In the CL-780 world the panel's writes fall
+  Wednesday to Sunday, so its dark days are Monday and Tuesday and no holiday list applies; the 4.0 d holiday
+  spacing reads as 2 active days, A1's replay holds it out, and the limit falls to 1.08 active days. A
+  calendar arm needs a store's real holiday calendar, which a store does not declare. The A-graded source
+  (Buckingham-Jeffery et al.) says the same thing from the other side: day-of-week correction alone misleads
+  without the holidays.
+- **E passes the panel and restores detection after outages**, and fails on three things: the weekly change
+  bar by 0.004 to 0.006 of looks (about one extra amber in 250; "no worse than shipped" was set strict); daily
+  k=2 by 0.003 and 0.03 on two seeds; and bizday detection held to a k=0 base of 1 or 2 timelines in 200.
+- **The bizday detection bar was infeasible for every arm, and that is mine again (drill step 23, the same
+  step as run 1).** The planted outage starts on day 60, a Friday; a business-day store's first three looks
+  after it are Saturday, Sunday and Monday, when nothing is due, so no honest arm can detect by look 3 (A0
+  0.000 to 0.010). The bar measured the weekend, not the rule. I checked q4 and q5 for feasibility before
+  pre-registering and did not check the new cadence's detection cell. The bar is not moved.
+- For Hussain, through amos-assistant: take E on this evidence (it is the one arm that keeps the panel green
+  and restores detection after outages, failing only near-ties against the shipped rule and an infeasible
+  cell), or leave CL-1247 open. A1 was taken on evidence once and reverted; that history is the reason this
+  goes to him and is not built.
+
+**Simulation leg:** scripts/mc_cl1247_2_calendar.py (record artifacts/mc_cl1247_alive_deadline/run3.json; NOT ADOPTED)
+
+## Reconciliation
+
+Code (A0, after the revert): every spacing sets the limit. Vault: CL-1247 is open, A1 ruled then reverted
+(1687, 1730). Research: the A-graded sources say model a known calendar, holidays included; the B-graded ones
+say exclude only on a known cause; Wheeler says exclude nothing. They disagree because each assumes something
+this estate does not have: the modelling sources assume the calendar is known, and here it is read from the
+store and is wrong in a shifted world; Wheeler assumes enough data that an outlier barely moves the limit,
+and a 21-day outage among 57 daily spacings moves it from about 1.1 to 3.3 d.
+
+**Agreement:** the simulation and the live replay agree that outages inflate the deadline and that E undoes
+it while keeping the business-day panel green; the sources split (model the calendar, exclude on a known
+cause, exclude nothing), and the simulation sides against modelling a calendar read from the store (C failed
+the panel). The verdict is ADOPT NEITHER under bars two of which were near-ties or infeasible; that
+disagreement between the evidence and the verdict is recorded, not resolved, and goes to Hussain.
