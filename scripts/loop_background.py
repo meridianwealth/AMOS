@@ -2081,6 +2081,10 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
     from adaptive_apex.governance.locked_append import open_append
     with open_append(PROGRESS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    # F03 / CL-1349: the variant cap counts a variant HERE, when its trial
+    # outcome is on disk, never when the cell merely passed the gate.
+    from adaptive_apex.research import creation_gate as _cg_count
+    _cg_count.note_outcome(cell, outcome)
     if _PRED_SEAM is not None and _PRED_SEAM.is_open(cell):
         try:
             _PRED_SEAM.resolve(cell=cell, outcome=outcome, judged_row=judged,

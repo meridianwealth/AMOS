@@ -1,0 +1,16 @@
+{
+ "progress_rows": 538517,
+ "failure_rows": 7104,
+ "trial_keys_prefix_predicate": 31959,
+ "trial_keys_is_trial": 31957,
+ "keys_counted_only_by_prefix": [
+  "BSX.US|short_term_reversal|1h",
+  "BSX.US|stoch_rsi|1h"
+ ],
+ "keys_with_only_post_gate_non_trial_marks": 7779,
+ "instruments_with_only_non_trial_keys": 1022,
+ "latest_variant_cap_parked_cells": 34720,
+ "of_which_admitted_at_todays_store_count": 0,
+ "of_which_record_more_variants_than_store_holds": 1658,
+ "admitted_by_park_run_on": {}
+}

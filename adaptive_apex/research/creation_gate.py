@@ -102,7 +102,7 @@ def context(run_on: str, root: str = ".") -> SweepContext:
     failures = list(rdp.read_jsonl(failures_p))
     tried: Set[Tuple[str, str, str]] = set()
     for r in rdp.read_jsonl(progress):
-        if not str(r.get("outcome") or "").startswith(rdp.TRIAL_OUTCOMES):
+        if not rdp.is_trial(r.get("outcome")):          # CL-1349: one predicate
             continue
         parts = str(r.get("cell") or "").split("|")
         if len(parts) >= 2:
@@ -346,15 +346,26 @@ def _gate_cell(*, run_on: str, gate: InstrumentGate, cell: str, symbol: str,
     except Exception:
         return None
     tried = (symbol, effect, interval) in ctx.tried
+    # F03 / CL-1349 (2026-12-11, session A1): the cap is read at the LIVE
+    # count. ~~`depth=gate.depth`~~ read the count frozen when the instrument
+    # was gated, so a sibling tried earlier in the same pass was not seen.
+    depth = rdp.assess(span=gate.depth.span_years,
+                       spent=ctx.spent.get(symbol, 0))
     found = dg.cell_findings(registry=ctx.registry, interval=interval,
                              family=family, fields_available=gate.fields,
-                             depth=gate.depth, already_tried=tried)
+                             depth=depth, already_tried=tried)
     hit = next((f for f in found if f.breach and f.state == "GATING"), None)
     if hit is None:
         for f in found:
             ctx.changed |= ctx.ledger.clear(cell=_cell_base(cell),
                                             check=f.check, run_on=run_on)
-        ctx.note_tried(symbol, effect, interval)
+        # ~~`ctx.note_tried(symbol, effect, interval)`~~ (CL-1349): passing
+        # the gate is not a trial. A passed cell the loop then defers (arm
+        # cap, tier share) or refuses ex ante (no completed round trip,
+        # infeasible window) was counted for the rest of the run date and
+        # parked its siblings on a count the store never holds (84,281 false
+        # variant_cap parks, A2's measurement). The variant is counted when
+        # the loop WRITES a trial outcome: `note_outcome`, from its `mark`.
         return None
     missing_field = None
     if hit.check == "fields_required":
@@ -371,6 +382,34 @@ def _gate_cell(*, run_on: str, gate: InstrumentGate, cell: str, symbol: str,
         measured=hit.measured[:160], shortfall=shortfall,
         shortfall_unit=unit, route=walk.as_dict(), run_on=run_on))
     return f"parked: {hit.check} — {hit.measured}"
+
+
+def note_outcome(cell: str, outcome: str) -> bool:
+    """F03 / CL-1349: the creation loop's one progress writer (`mark` in
+    `scripts/loop_background.py`) reports every outcome it writes here, and a
+    TRIAL outcome (`required_depth.is_trial`, the predicate the store's
+    rebuild reads) counts its (symbol, effect, interval) once in the live
+    sweep context. So the count the cap reads within a run date is the count
+    the next date's rebuild from `bg_progress.jsonl` will read: one owner.
+    True when a new variant was counted. Never raises: a count failure must
+    not stop the writer. With no live context there is nothing to keep in
+    step (the next build reads the store)."""
+    try:
+        if not rdp.is_trial(outcome):
+            return False
+        parts = str(cell or "").split("|")
+        if len(parts) < 2:
+            return False
+        iv = parts[2][1:] if len(parts) > 2 and parts[2].startswith("@") else "1d"
+        counted = False
+        for ctx in _CTX.values():
+            key = (parts[0], parts[1], iv)
+            if key not in ctx.tried:
+                ctx.note_tried(*key)
+                counted = True
+        return counted
+    except Exception:
+        return False
 
 
 def _cell_base(cell: str) -> str:

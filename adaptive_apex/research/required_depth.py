@@ -90,6 +90,21 @@ TIER_2 = "TIER 2"
 #: a data gate or an ex-ante infeasible window is not a look.
 TRIAL_OUTCOMES = ("toll gate", "screen", "pilot", "judged",
                   "holdout discipline", "cost abstain", "hunt-config")
+#: F03 / CL-1349 (2026-12-11, session A1): outcomes a TRIAL_OUTCOMES prefix
+#: matches that are NOT a look. The creation loop writes 'screen refused
+#: before the look' when the screening stage refuses a cell before its
+#: holdout is read, and its own comment says that spends no trial; the bare
+#: prefix 'screen' counted it (2 keys on the live store, A2's measurement).
+NOT_A_TRIAL = ("screen refused before the look",)
+
+
+def is_trial(outcome: str) -> bool:
+    """THE one predicate for 'this progress outcome is a trial' (CL-1349):
+    `variants_spent`, the sweep context's rebuild from the store, and the
+    loop's writer (`creation_gate.note_outcome`) all read it, so the
+    in-memory count and the next day's rebuild cannot disagree."""
+    out = str(outcome or "")
+    return out.startswith(TRIAL_OUTCOMES) and not out.startswith(NOT_A_TRIAL)
 
 
 def door_power(sr_ann: float, holdout_years: float, kappa: float = 1.0) -> float:
@@ -184,8 +199,7 @@ def variants_spent(progress_rows: Iterable[Mapping],
     overlapping re-read adds nothing — 642: re-reads are not trials)."""
     seen = set()
     for r in progress_rows:
-        out = str(r.get("outcome") or "")
-        if not out.startswith(TRIAL_OUTCOMES):
+        if not is_trial(r.get("outcome")):
             continue
         parts = str(r.get("cell") or "").split("|")
         if len(parts) < 2:
