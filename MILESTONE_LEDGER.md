@@ -123364,3 +123364,37 @@ LEFTOVERS:
 RULINGS: R-CL1350-1 stays PROVISIONAL (addendum 1720); its four steps are landed and GREEN, and not READY until G1, F2, R1 and V1. None new.
 
 FILES. 7e4cb39a: `tools/ibkr_backfill.py`, `tests/test_cl1434_backfill_names_unit_fields.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/fold_notes/F79-VENUE-FILL-FIELDS.json`. Steps: `research/R-CL1350-1-flex-unit.md`, `research/data/R-CL1350-1/rep_run.txt`. This act: `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` CL-1434 Status cell.
+
+## Addendum 1726 — F336 / CL-1431 BUILT at 43537320: creation's attention hand-off fronts the targeting table's equity and fx rows, not only crypto, by one exact fabric-to-creation spelling rule; CL-1416 step 1 found that the design gates sole source, and that question is with Hussain (session A11, worktree wt-A11, 2026-12-11)
+
+Session A11, worktree wt-A11. Cluster F336-CREATION-OFF-TABLE-SOURCE, handed by amos-assistant on 2026-12-11 for CL-1416 (addendum 1712). CL-1431 was found in CL-1416's step 1 and logged through the door by this session (door lines 919d10a7, vault 9f867d70). amos-assistant: *"Build CL-1431 now on its own ... eng, no ruling, a defect under either reading. Hold CL-1416 until he answers."*
+
+**The defect, with its file and quote.** `adaptive_apex/prospecting/creation_universe_sync.py` `attention_order`: *"# Hunt specs carry vendor symbols ("KEEP-USD.CC"); the table carries instruments ("KEEP-USD"). Match on the base."* then *"return str(cell.get("symbol", "")).split(".", 1)[0]"*. The cell was cut to its base and the row was not. The table spells equity and fx with their exchange suffix (`SONY.US`, `EURUSD.FOREX`), as the fabric's universe does, so only crypto rows ever matched. All 461 *"attention handoff"* lines in the live `data/loop_state/bg_run.log` read *"across ['crypto']"*. The newest read *"365 cell(s) front-loaded from the targeting table (120 rows)"*, which is 73 crypto rows × 5 intervals. The table's 47 equity rows were never fronted.
+
+**The gap (R3).** No module named the one rule mapping a fabric (instrument, venue) to creation's hunt symbol. The bridge wrote it inline (`f"{inst}.CC"` for kraken, the instrument verbatim for ibkr), and the hand-off guessed its inverse with a base cut that holds for crypto only.
+
+**The build (43537320).** `creation_symbol(instrument, venue)` is that rule. `build_synced_universe` writes through it: on the live `screen_buckets.json` the output is identical, 1,164 entries. `attention_order` maps each row through it and matches cells exactly. A row with no venue matches `inst` or `inst.CC`, never a base. It is still a reordering, never a filter.
+
+**What it does that the check does not require.** It names the spelling rule once, so the bridge that writes creation's universe and the hand-off that reads the table back cannot drift apart. It also refuses the obvious fix, cutting both sides to the base: that would pair two listings of one name, and today's table carries both `ASML.US` (equity/EU/semis) and `ASML.AS` (equity/NL/unclassified).
+
+**Evidence.**
+- Replay on the live table (`research/data/R-CL1431/replay_2026-12-11.txt`, derived from data): HEAD 919d10a7 fronts 73 instruments (365 cells), equal to the live log; the build fronts 120 (600 cells: crypto 73, equities_singles 47), with 0 rows unmatched.
+- World size: every node of `universe_u-2026-12-11.json` (1,187) as a row. HEAD fronts 556 cells (crypto and research_only only); the build fronts 1,164, every synced entry, across crypto, commodities, forex, equities_singles and research_only.
+- `tests/test_cl1431_attention_match.py`: 8 collected. On HEAD 919d10a7, 5 plants RED and 3 twins green; on the build, 8 passed. The neighbours (`test_look_make_attention_handoff`, `test_creation_universe_bridge`, `test_cl1405_lapsed_approvals`) are unedited: 30 passed together.
+- Focused with scanners (`tools/suite_time.py focused --scanners --run --base 919d10a7`): 1,002 collected, 1,000 passed, plus 1 failed and 1 error. Both are ENV, git object writes in pytest temp repos reading *"Permission denied"*; rerun alone, 2 passed. Live lane: 7 collected, 7 passed.
+- Break test F336-CREATION-OFF-TABLE-SOURCE#1: 7 of 7 evidenced. The obvious-fix item caught CL-1432 in test.
+- Note: `research/R-CL1431-attention-match.md`.
+
+**Found on the way, logged through the door.** CL-1432 (vault 1d679325, door lines 4878c621, joined to F336, fabric, no ruling): `creation_feedback.prior_order`, `handoff` and `vindication_arms` join the table by a base cut at the last ".". So `ASML.US` and `ASML.AS` share one key, and in `prior_order` one listing's stamps are read for both listings' cells. The fix is `creation_symbol` at those three sites, which are outside this claim.
+
+**CL-1416, held.** Step 1 is `research/R-CL1416-creation-sole-source.md` (919d10a7). Binding creation to today's table keeps 120 of 1,258 instruments (9.5%), with 0 forex, commodity, sukuk, REIT or certified fund. Under F322's cut, 0 of 43 Group A spot-route crypto stay, and BTC-USD is on neither table. The Q20 floor is ruled to be on what the fabric watches, not on what it hands to creation. The design 1712 points to gates sole source: Q3 (addendum 163) rules cutover *"only when a PRE-REGISTERED comparison ... shows the table at least the incumbent's equal"*. The pre-registration is `data/prospecting/cutover_preregistration.md`; the comparison was never built, and `targeting_table.py` refuses a `sole_source` table without a `cutover_ref`. The question, (A) cut over now, overriding Q3, or (B) the design's gated cutover at the phase boundary, recommended (B), went to amos-assistant (msg c8cfbc1a), who is putting it to Hussain. Addendum 1712 is not re-asked (R2); only which reading it carries.
+
+RULINGS: none yet. CL-1431 is engineering, built as logged, with nothing self-resolved and nothing PROVISIONAL. CL-1416's reading question is with amos-assistant for Hussain, and no build was made on it.
+
+FILES. `adaptive_apex/prospecting/creation_universe_sync.py`, `tests/test_cl1431_attention_match.py` (new), `research/R-CL1431-attention-match.md` (new), `research/data/R-CL1431/` (new), all at 43537320; `research/R-CL1416-creation-sole-source.md` and `research/data/R-CL1416/` (919d10a7); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines 919d10a7, 4878c621); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* attention_order matched only the table's crypto rows: built in 43537320. `FIXED CL-1431`
+* three table joins key by a base cut, so cross-exchange namesakes share one key. `CL-1432`
+* whether creation may hunt outside the table: CL-1416 step 1 done, the reading of addendum 1712 asked of Hussain through amos-assistant. `RULING CL-1416`
+* the hand-off changes creation's order only on a release that carries 43537320; the loops run r20261207-0ba5bb7. `LIMIT — release cadence, CL-244`
