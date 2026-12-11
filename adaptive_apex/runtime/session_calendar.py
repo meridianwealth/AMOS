@@ -169,6 +169,10 @@ KNOWN_GAPS_UK = (
     "Easter computation. The LSE IS closed both days and this calendar will "
     "report OPEN.",
     "Ad-hoc closures (state occasions, outages) are not modelled.",
+    "F43 / CL-1115: on an Early Close Day the closing auction runs 12:30 to "
+    "*12:35 (crossing to ~12:40), but the daily bar's close reads "
+    "closing_print_end (16:50) on every day, so a half-day bar is withheld "
+    "until 16:50: late, never early.",
 )
 
 
@@ -466,12 +470,27 @@ def build_default_session_calendar() -> SessionCalendar:
         VenueCalendar(
             venue="lse", timezone="Europe/London",
             open_time=_dt.time(8, 0), close_time=_dt.time(16, 30),
+            # F43 / CL-1115 (2026-12-11): the official close is the closing
+            # auction's uncross, not the end of continuous trading. The bound
+            # covers every published extension (research/R-CL1115-lse-
+            # closing-auction.md).
+            closing_print_end=_dt.time(16, 50),
             half_day_close=_dt.time(12, 30),
             holidays=uk_market_holidays, half_days=uk_market_half_days,
             source="LSE published trading hours: continuous trading "
                    "08:00-16:30 Europe/London, early closes 12:30 on 24 and "
                    "31 December; holidays are the published LSE closures; "
-                   "see KNOWN_GAPS_UK for what is deliberately omitted."),
+                   "see KNOWN_GAPS_UK for what is deliberately omitted. "
+                   "Closing auction: LSEG 'Millennium Exchange & TRADEcho "
+                   "Business Parameters' (as at 23 October 2026), Trading "
+                   "Cycles: call 16:30 to '*16:35', Closing Price Crossing to "
+                   "'~16:40', '* = subject to 30 second random periods and any "
+                   "price or market order extensions', '~ = delayed by 5 "
+                   "minutes if 1 extension or by 10 minutes if more than 1 "
+                   "extension'; so the closing price is set before 16:50 "
+                   "(Trading Service Breakdown, SETS and ETPs: PME 5 min, at "
+                   "most 2; MOE 2 min, at most 1; random 30 s: latest uncross "
+                   "16:49:00)."),
         VenueCalendar(
             venue="ibkr", timezone="America/New_York",
             source="NYSE/NASDAQ published calendar: regular session "

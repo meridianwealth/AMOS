@@ -1,0 +1,46 @@
+# LSEG 'Millennium Exchange & TRADEcho Business Parameters' (as at 23 October 2026), rows read 2026-12-11 by session A11
+# source: https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx
+# sha256 of the bytes read: c6779adfc40993c0f4e882957612c860aa6a35d70e804852eb20c460474952d2
+# extracted with read_business_parameters.py <xlsx> <sheet> (cell=value; a time fraction shown as fraction=hh:mm:ss)
+
+## Trading Service Breakdown, header row 4 and rows 5 (SETS) and 6 (ETPs)
+A4='Trading Service' | B4='Standard Settlement' | C4='Start of TRADEcho manual reporting - OTC & SI\n' | D4='Start of TRADEcho manual reporting - On Exchange' | E4='start of Pre-Mandatory quote period / opening auction call' | F4='Start of Mandatory quote period / scheduled opening auction' | G4='Closing Auction Call (see Note 3)' | H4='Scheduled closing auction / Start of Post Mandatory period.  N.B. mandatory period does not end until the auction process including any extensions and random periods has concluded  ' | I4='End of TRADEcho manual reporting - On Exchange' | J4='End of TRADEcho manual reporting - OTC & SI ' | K4='Basis of Opening Price priority' | L4='Basis of Closing Price priority' | M4='Closing Price Crossing Session takes place after dissemination of closing UT' | N4='Duration of each price monitoring extensions in minutes' | O4='Duration of Market order extension in minutes' | P4='Maximum possible number of opening auction price monitoring extensions' | Q4='Maximum possible number of opening auction market order extensions' | R4='Maximum possible number of price monitoring extension periods following an intra day AESP' | S4='Maximum possible number of market order extension periods following an intra day AESP' | T4='Maximum possible number of closing & EDSP auction price monitoring periods ' | U4='Maximum possible number of closing & EDSP auction market order extensions' | V4='Random period before uncrossing or extension invoked in seconds' | W4='Volume check - execution volume must exceed % of EMS for UT to stand if variance from reference greater than final PME parameter' | X4='Number of scheduled Intra Day auctions' | Y4='intra day auction details' | Z4='REGULAR TRADING\n \nMaximum order value in sterling (or equivalent in trading currency).  \nn.b. the Dynamic Reference price is used for (unpriced) Market Orders and also for sell limit orders where it is greater than the limit price' | AA4='Where Time in Force (TIF) only permitted for AUCTIONS (OPG, GFA, GFS, GFX & ATC) \n\nMaximum order value in sterling (or equivalent in trading currency).  \nn.b. the Dynamic Reference price is used for (unpriced) Market Orders and also for sell limit orders where it is greater than the limit price'
+A5='SETS' | B5='Notes 1 & 2' | C5='0.25=06:00:00' | D5='0.30208333333333298=07:14:60' | E5='0.32638888888888901=07:50:00' | F5='0.33333333333333298=07:59:60' | G5='0.6875=16:30:00' | H5='0.69097222222222199=16:34:60' | I5='0.71875=17:15:00' | J5='0.80208333333333304=19:14:60' | K5='First UT / AT' | L5="1. That day's closing auction UT \n2. Mid best bid-offer immediately before start of closing auction\n3. Last Order Book Trade that day \n4. Previous close" | M5='Yes' | N5='5' | O5='2' | P5='see sector breakdown' | Q5='1' | R5='1' | S5='1' | T5='2' | U5='1' | V5='30' | W5='N/A' | X5='Only on  EDSP Fridays (1)' | Y5='EDSP: SET1 3rd Friday of month. STMM 3rd Friday Mar, Jun, Sep, Dec.  Five minute call at 10:10 follows closing auction methodology with revised price monitoring parameters' | Z5='SET1: all FTSE 100 securities £150m\n\nall other SETS segments £100m' | AA5='SET1: all FTSE 100 securities £399m\n\nall other SETS segments £266m'
+A6='ETPs - ICSD settlement model' | B6='Notes 1 & 2' | C6='0.25=06:00:00' | D6='0.30208333333333298=07:14:60' | E6='0.32638888888888901=07:50:00' | F6='0.33333333333333298=07:59:60' | G6='0.6875=16:30:00' | H6='0.69097222222222199=16:34:60' | I6='0.71875=17:15:00' | J6='0.80208333333333304=19:14:60' | K6='First UT / AT' | L6="1. That day's closing auction UT \n2. Mid best bid-offer immediately before start of closing auction\n3. Last Order Book Trade that day \n4. Previous close" | M6='Yes' | N6='5' | O6='2' | P6='see sector breakdown' | Q6='1' | R6='1' | S6='1' | T6='2' | U6='1' | V6='30' | W6='N/A' | X6='0' | Z6='£100m' | AA6='£266m'
+
+## Trading Cycles, legend and the SETS-L1 and NE OB CAC closing rows
+A6='Order Book' | B6='Session\n* = subject to 30 second random periods and any price or market order extensions\n~ = delayed by 5 minutes if 1 extension or by 10 minutes if more than 1 extension\n\n# =only occurs if there is a closing auction UT\n' | C6='Standard Day Start time' | D6='Standard Day End time' | F6='Early Close Day Start time.' | G6='Early Close Day End time' | I6='Expiry Day Start time ' | J6='Expiry Day End time' | L6='PVT MKT Day Start time ' | M6='PVT MKT Day End time'
+B23='Closing Auction Call' | C23='0.6875=16:30:00' | D23='*16:35:00' | F23='0.52083333333333304=12:29:60' | G23='*12:35:00' | I23='0.6875=16:30:00' | J23='*16:35:00'
+B24='Auction Volume Discovery (AVD) execution #' | C24='*16:35:00' | D24='~16:40:00' | F24='*12:35:00' | G24='~12:40:00' | I24='*16:35:00' | J24='~16:40:00'
+B25='Closing Price Crossing Session #' | C25='*16:35:00' | D25='~16:40:00' | F25='*12:35:00' | G25='~12:40:00' | I25='*16:35:00' | J25='~16:40:00'
+B26='Post Close' | C26='~16:40:00' | D26='0.71875=17:15:00' | F26='~12:40:00' | G26='0.55208333333333304=13:14:60' | I26='~16:40:00' | J26='0.71875=17:15:00'
+A27='Segment/Sectors:' | B27='AMSM, SET1, SET3, SFM1, SSMM,  STMM, GES1\n& (TSET sector TSX2- reserved for LSE internal use only)'
+A29='NE OB CAC' | B29='Pre-Trading' | C29='0.211805555555556=05:05:00' | D29='0.32638888888888901=07:50:00' | F29='0.211805555555556=05:05:00' | G29='0.32638888888888901=07:50:00'
+B30='Opening Auction Call' | C30='0.32638888888888901=07:50:00' | D30='*08:00:00' | F30='0.32638888888888901=07:50:00' | G30='*08:00:00'
+B31='Regular Trading' | C31='*08:00:00' | D31='0.6875=16:30:00' | F31='*08:00:00' | G31='0.52083333333333304=12:29:60'
+B32='Closing Auction Call' | C32='0.6875=16:30:00' | D32='*16:35:00' | F32='0.52083333333333304=12:29:60' | G32='*12:35:00'
+B33='Auction Volume Discovery (AVD) execution #' | C33='*16:35:00' | D33='~16:40:00' | F33='*12:35:00' | G33='~12:40:00'
+B34='Closing Price Crossing Session #' | C34='*16:35:00' | D34='~16:40:00' | F34='*12:35:00' | G34='~12:40:00'
+B35='Post Close' | C35='~16:40:00' | D35='0.71875=17:15:00' | F35='~12:40:00' | G35='0.55208333333333304=13:14:60'
+
+## Sector Breakdown, column BB header and every distinct BB value with its trading service
+BB5='Maximum possible number of Closing Auction & EDSP price monitoring extensions'
+     75 'ETPs -> closing PMEs max '2'
+     30 'European -> closing PMEs max 'N/A'
+     57 'Fixed -> closing PMEs max 'N/A'
+      3 'Gilts' -> closing PMEs max 'N/A'
+     15 'International -> closing PMEs max '2'
+      2 'Open -> closing PMEs max 'N/A'
+     25 'Order -> closing PMEs max '2'
+     10 'Order -> closing PMEs max 'N/A'
+      2 'Private -> closing PMEs max '5'
+      1 'SEAQ' -> closing PMEs max 'N/A'
+    109 'SETS' -> closing PMEs max '2'
+      2 'SETS' -> closing PMEs max 'N/A'
+     10 'SETSqx' -> closing PMEs max '1'
+     17 'SETSqx' -> closing PMEs max '2'
+      1 'SETSqx' -> closing PMEs max 'N/A'
+      8 'Securitised -> closing PMEs max '2'
+      3 'Securitised -> closing PMEs max 'N/A'
+      2 'TRADEcho -> closing PMEs max 'N/A'
+     21 'Trade -> closing PMEs max 'N/A'

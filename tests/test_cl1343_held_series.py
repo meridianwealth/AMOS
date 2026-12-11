@@ -137,7 +137,14 @@ def _epoch(s):
 def test_plant_t2_decision_bar_reads_the_held_route_on_its_own_close(t2):
     day, px, close = t2._decision_bar("ISUS", "2026-12-09", at_epoch=_epoch("2026-12-09T18:00:00+00:00"))
     assert (day, px) == ("2026-12-07", 7369.0)        # pence: the unit the venue fills in
-    assert close == _epoch("2026-12-07T16:30:00+00:00")
+    # the held series' own ruled close, not midnight. F43 / CL-1115 (2026-12-11) moved the LSE
+    # daily close from 16:30 (end of continuous trading) to the closing auction's bound; read it
+    # from the calendar rather than restating the literal.
+    import datetime as dt
+    from adaptive_apex.runtime.session_calendar import build_default_session_calendar
+    own = build_default_session_calendar().for_venue("lse").bar_close_utc(dt.date(2026, 12, 7))
+    assert close == own.timestamp()
+    assert own.date() == dt.date(2026, 12, 7) and own.hour >= 16   # the day's close, not midnight
 
 
 def test_twin_t2_decision_bar_of_an_undeclared_leg_is_unchanged(t2):
