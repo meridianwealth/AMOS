@@ -48,6 +48,10 @@ section 3). They are reused here, not re-read.
 | A | Barr, Harman, McMinn, Shahbaz and Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015 | https://doi.org/10.1109/TSE.2014.2372785 | A: the previous version as the oracle; B and D: a partial oracle stated |
 | A | Jia and Harman, *An Analysis and Survey of the Development of Mutation Testing*, IEEE TSE 37(5), 2011 | https://doi.org/10.1109/TSE.2010.62 | A's repair: a re-pointed check must still kill the mutant it was written for |
 
+Verbatim, one per line (as read at full text by R-CL995-1's research leg):
+- Barr et al. 2015, s5.3, p.15: *"It rests on the implicit assumption that the previous version can serve as an oracle for existing functionality."*
+- Barr et al. 2015, s2.3, p.5: *"While test oracles cannot, in general, be both sound and complete, we can, nevertheless, define and use partially correct test oracles."*
+
 **At A.** Barr et al. 2015, s5.3, p.15, **arguing the other way**: *"It rests on the implicit assumption that the
 previous version can serve as an oracle for existing functionality."* Pinning C3 to the ledger at the
 pre-registration makes the previous record the oracle, and that assumption is exactly what A leans on. It holds
