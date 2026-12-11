@@ -417,3 +417,26 @@ not exist, and the stores hold none.
 
 **Pooling, fixed here before any prediction:** per cell, as section 8; C3 and C4 are read on both
 fresh seeds.
+
+## 13. Pre-registration 2 (fixed before the gate is written; the gate is `scripts/mc_r_cl1114_1b_located_witness.py`)
+
+**What is tested:** section 12's O2″, in the gate's own copy, composed with `series/split_adjust.py`
+loaded from THIS commit (git show). The worlds W1a, W1b, W2, W3, W3g, W4 and W5, the cells (ratios
+and q-noise), 200 worlds per kind per cell, and the live replay are **section 9's, unchanged**; the
+world generator is imported from the section-9 gate at commit 3844c205 (`git show`), not rewritten.
+The only change is the reading under test: consulted set {UNDISCRIMINATED, NOT_THE_RATIO,
+DISAGREES}; guard = any record with |e| >= `WITNESS_MIN_LOG` read ADJUSTED by `witness_step`.
+
+**Seeds: 20261213 (run 3) and 20261214 (run 4)**, fresh: no design has run on either. Both scored,
+both must pass.
+
+**Criteria C1 to C5: section 9's text, unchanged**, read per cell. C1's (a) now exempts the
+consulted set including DISAGREES.
+
+**Prediction:** C1 PASS (37 applied, 0 moved, 0 seams left); C2 PASS; C3 PASS (ratio 1.02 now at or
+above 95% where the K test admits); C4 PASS (0 applies on W3g); C5 PASS. W3 reported as in section 10.
+
+**Deciding inputs:** seeds, consulted_set, guard
+
+**Records.** `artifacts/mc_r_cl1114_1/run3.json` and `run4.json`, in the results commit; the gate
+committed ALONE before either run.
