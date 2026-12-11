@@ -149,6 +149,49 @@ the module's own DUAL_STEP and DUAL_MAX_MOVE; an acquisition's gain/cost is 1.0 
 
 Simulation leg: a Monte Carlo over demand worlds, its gate pre-registered in step 4 and committed alone after the pre-registration.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Agreement:** code and record agree that no price moves and that the line is slack today; the vault's design (P-R11/P-R18) and the code disagree with the envelope's per-day unit, because the rule was written for a lifetime budget; research (step 2) is expected to side with a demand-fed, per-period pace.
+
+## 2. Step 2 — the sources, fetched and quoted from full text, graded (2026-12-11)
+
+Fetched by a research-leg agent in this session (it informs and decides nothing). Full text was read
+for two sources (arXiv HTML); every other source was read at abstract depth only and is marked
+**NOT USED** below: it shapes no decision in step 3. No PDF could be decoded in the run.
+
+| Grade | Source | Depth | Quoted (verbatim) | Scope, as the source states it |
+|---|---|---|---|---|
+| A | Balseiro, Lu & Mirrokni, "Dual mirror descent for online allocation problems", arxiv.org/html/2011.10124v3 (Operations Research); peer-reviewed, proves a matching lower bound (Lemma 1) | FULL TEXT (HTML) | the action x̃_t maximises f_t(x) − μ_tᵀb_t(x) and is taken *"if its consumption fits the remaining budget"*, else the void action; the dual step uses g_t = −b_t(x̃_t) + ρ; *"By design, they target to consume a constant number of resources per period."* | budget is a horizon total Tρ; *"Our model assumes that the number of requests T in the horizon is known in advance"*; with unknown T, ρ = B/E[T], otherwise *"it is not possible to attain vanishing regret even when the input is stochastic"*; periodic inputs of cycle q give O(√(qT)) and *"require that the dual variables are stable"* |
+| A | Bernasconi, Castiglioni, Celli & Fusco, "Bandits with Replenishable Knapsacks" (ICLR 2024), arxiv.org/html/2306.08470; peer-reviewed conference | FULL TEXT (HTML) | dual payoff ⟨λ, c_t(x_t) − ρ⟩ by online gradient descent from λ₀ = 0; when a resource's budget is below 1 the algorithm plays void, which *"ensures that the budget will never fall below 0"* | replenishment is a negative cost and the constraint is still a horizon total; NOT a hard reset each day |
+| A | Badanidiyuru, Kleinberg & Slivkins, "Bandits with Knapsacks", arXiv 1305.2545 (FOCS 2013) | abstract only | — | **NOT USED** |
+| A | Immorlica, Sankararaman, Schapire & Slivkins, "Adversarial Bandits with Knapsacks", arXiv 1811.11881 (FOCS 2019, JACM 2022) | abstract only | — | **NOT USED** |
+| A | Agrawal, Wang & Ye, "A dynamic near-optimal algorithm for online linear programming", arXiv 0911.2974 | abstract only | — | **NOT USED** |
+| A | Balseiro & Gur, "Learning in repeated auctions with budgets", Management Science 65(9) 2019 | abstract only | — | **NOT USED** |
+| A | Jasin & Kumar, Operations Research 61(6) 2013 (the source arguing the other way: re-solving bid prices does not cut asymptotic loss) | abstract only | — | **NOT USED** |
+| A | Chen et al., "Dynamic Budget Throttling", arXiv 2207.04690 (AAAI-24) (partly the other way: throttling optimal under adversarial values) | abstract only | — | **NOT USED** |
+| E | "Bandits with Anytime Knapsacks" (SUAK), arXiv 2501.18560 | abstract only | — | **NOT USED** (an anytime constraint that under-uses on purpose: worth pre-registering as an arm only if a per-day line ever binds) |
+| C | Talluri & van Ryzin 1998 static bid price, O(√T) | search snippet; the publisher page refused the fetch | — | **NOT USED** (unsourced) |
+
+**Not found by any fetched source:** that the fractional-knapsack dual equals the value-per-cost of the
+marginal admitted item (O4's price). Stated as textbook LP duality, unsourced here; O4 does not lean on
+a source.
+
+### 2.1 What the two full-text sources settle, and what they do not
+
+1. **The price is fed by INTENDED consumption, before the budget check.** DMD's gradient is
+   ρ − b_t(x̃_t), and x̃_t is chosen before *"if its consumption fits the remaining budget"*. Demand
+   that the ceiling refuses still moves the price. Our rule reads realised spend, which the ceiling
+   truncates: this is G2, now with an A source behind it. **O2 is refuted by the source, not only by
+   our replay.**
+2. **The price is an integrator that moves both ways and keeps state**, projected onto μ ≥ 0, from
+   λ₀ = 0. It is not a hinge recomputed from the cumulative ratio. Our module's P-R18 smoothing and
+   rate limit have no source in the fetched texts beyond DMD's step-size trade-off and its need for
+   dual variables that are *"stable"*: the existing constants stay as the module's a-priori choice.
+3. **The pace is per period: ρ = budget per period.** For a phase line that is the ceiling over the
+   phase's days; nothing in either source fixes ρ for a budget that RESETS each day. The nearest
+   reading is DMD's periodic case (cycle q = one day) with ρ = the daily quota per day.
+4. **Neither source covers a hard per-day reset with one burst per tick**, nor uniform gains. Inside a
+   day the horizon is a few ticks, so the √T guarantees say nothing there. Step 1's finding stands:
+   on this record no price can lead the ceiling on a spike, and with uniform gains no price can rank.
+5. **The source that argues the other way** (Jasin & Kumar; Chen et al.) was read at abstract depth
+   only and is NOT USED; recorded so step 3 does not claim the opposing view was answered.
