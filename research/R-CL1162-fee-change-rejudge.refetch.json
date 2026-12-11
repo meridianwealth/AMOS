@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1162-fee-change-rejudge.md",
+ "rows": [
+  {
+   "key": "217e49fd7a245191",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v29y2016i1p5-68..html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote shown only via fetch tool's model output",
+   "run": "141747dd-36b0-456d-a460-e044964aec49"
+  },
+  {
+   "key": "671a55db28d98fd9",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v29y2016i1p104-147..html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote shown only via fetch tool's model output",
+   "run": "141747dd-36b0-456d-a460-e044964aec49"
+  },
+  {
+   "key": "a13d9d25f8f1b55d",
+   "url": "https://ar5iv.arxiv.org/html/1604.06412",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote shown only via fetch tool's model output",
+   "run": "141747dd-36b0-456d-a460-e044964aec49"
+  },
+  {
+   "key": "bc55faf1e303516a",
+   "url": "https://www.cambridge.org/core/journals/journal-of-functional-programming/article/build-systems-a-la-carte-theory-and-practice/097CE52C750E69BD16B78C318754C7A4",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote shown only via fetch tool's model output",
+   "run": "141747dd-36b0-456d-a460-e044964aec49"
+  },
+  {
+   "key": "be4a778465898c16",
+   "url": "https://ideas.repec.org/a/rsk/journ0/2471206.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote shown only via fetch tool's model output",
+   "run": "141747dd-36b0-456d-a460-e044964aec49"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "141747dd-36b0-456d-a460-e044964aec49",
+   "cost_usd": 0.11387300000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

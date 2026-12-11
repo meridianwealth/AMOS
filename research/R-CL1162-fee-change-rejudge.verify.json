@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "note": "research/R-CL1162-fee-change-rejudge.md",
+ "claims": [
+  {
+   "key": "04ae51972846dafc",
+   "claim": "M2. 0 changes in the window on 2026-12-11.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "m2_fails empty",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "04c73d78e90c5dad",
+   "claim": "Plants and twins (tests/test_cl1162_schedule_change_told.py).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1162_schedule_change_told.py",
+   "why": "file exists with plant and twin tests",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "134a2f49c3f3e3ef",
+   "claim": "MXNZAR.FOREX v3 2/4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [2,4]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "14ecb73b4def08c9",
+   "claim": "(c) A 14-day lookback. Chosen a priori.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "SCHEDULE_CHANGE_LOOKBACK_DAYS = 14",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "194acc24b3462450",
+   "claim": "The gate scripts/mc_cl1162_schedule_sweep.py was committed ALONE at 98785237 and is unchanged since.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1162_schedule_sweep.py",
+   "why": "git denied; commit 98785237 and later changes unchecked",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "19d9947c60498f06",
+   "claim": "MXNZAR.FOREX v2 2/2;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [2,2]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "1d29703a26a8641f",
+   "claim": "Small N per cell. 11 real changes, 3 kinds, 1 ANNOUNCED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "11 changes, kinds 1/8/2, one ANNOUNCED",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "20797e30109b5e39",
+   "claim": "O1 alone fires 1 in 11 and has no reader.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "1 ANNOUNCED of 11 confirmed; 'no reader' unconfirmed",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "26b19c471093f40e",
+   "claim": "M5. 200 planted registries per seed, swept every third day over 260 days: the sweep's set equals the planted changed versions in every window, exactly.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "m5_fails empty, 200 worlds per seed",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "4209b08b77869f58",
+   "claim": "reads a RESTATED past, which a forward watch never sees;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/fee_change.py",
+   "why": "RESTATED kind is assigned when effective_from precedes recorded_at",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "4486c98c56fd021e",
+   "claim": "One deviation from the pre-registration, a name only. The constant section 4 named FEE_CHANGE_LOOKBACK_DAYS is built as SCHEDULE_CHANGE_LOOKBACK_DAYS (value 14, unchanged). tests/test_cost_registry_conformance.py test_t1b_cost_rates_outside",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "constant renamed, value 14; scan pattern covers FEE names",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "474d5836e8bb1859",
+   "claim": "(b) P1, and only where an admitted tester strategy stands on the old schedule. Chosen a priori.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "fee_schedule_change emits P1 only where a tester id exists",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "50321d2a19b61a2a",
+   "claim": "CHFSGD.FOREX v3 1/1;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [1,1]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "5a2c4643846cb261",
+   "claim": "Hindsight labels. Each change's kind is read from its own two dates, fixed at registration.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/fee_change.py",
+   "why": "kind computed only from the change's own two dates",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "5b0072694e3fea23",
+   "claim": "Each change carries a kind read from its own dates: ANNOUNCED (effective_from > recorded_at, O1's forward case, the 1 in 11), LANDED (equal dates, 8 in 11) or RESTATED (effective_from < recorded_at, 2 in 11, a past already priced at the old",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/fee_change.py",
+   "why": "kind derived from effective_from versus recorded_at; run shows 1/8/2",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "60c7ddb3f53b8345",
+   "claim": "All 7 were RED on 5d8a723b before the build; the twins could not run there either, since the functions did not exist.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_cl1162_schedule_change_told.py",
+   "why": "needs git checkout of 5d8a723b and a run; Bash denied",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "6472f2772568014c",
+   "claim": "It was run on the build, first on the fixed seeds and then to its record with the fresh seed 51211: artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json, verdict GREEN, seeds [20261211, 1162, 51211], 0 failures.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "GREEN, seeds 20261211, 1162, 51211, failures empty",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "69acb7e97048659c",
+   "claim": "CHFZAR.FOREX v3 1/2;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [1,2]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "6d4224c3fb1212ff",
+   "claim": "M3 (live stores, read-only), tester/creation per change. AMD.US v2 2/7;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "AMD.US v2 counts are [2, 7]",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "7b6b3cf9d28add91",
+   "claim": "Addendum 291's cycle-day dial is unchanged.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 291 dial not checked against a diff",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "7c987b3d783878b3",
+   "claim": "It is also what keeps the 11 historical changes, the newest recorded 2026-10-19 and 53 days before 2026-12-11, from all paging on the day the rule deploys.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/execution/cost_registry.py",
+   "why": "53 days matches arithmetic; 2026-10-19 newest recorded_at not confirmed",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "7e25288d26d0f1fb",
+   "claim": "Each change is told once under its own key (alerts/queue.py: P1 is sent once and repeated once at 24 h), so the window bounds only how long a missed alerts loop can be absent and still tell.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/queue.py",
+   "why": "P1 sent once, repeated once at P1_REPEAT_S of 24 h; keyed per change",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "7ff9a378a148c618",
+   "claim": "The gate (step 4) replays the 11 real changes the options were broken on, which confirms and is not out of sample.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1162_schedule_sweep.py",
+   "why": "M1 and M4 replay the 11 real registry changes",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "80ebeb7981327e2b",
+   "claim": "It does not duplicate venue_fees (which measures the venue against the registry) or cost_sensitivity (which is a counterfactual over a ruled grid).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/runtime/fee_change.py",
+   "why": "venue_fees and cost_sensitivity not compared",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "823cfaf59afd5cc3",
+   "claim": "Every tester count equals table 1.3, including the two RESTATED changes, whose later cutoff moved nothing (reported: none).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "m3_fails and m3_reported both empty",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "82df5d50201180b3",
+   "claim": "Kinds were {'ANNOUNCED': 1, 'LANDED': 8, 'RESTATED': 2}, as predicted; the RESTATED pair is CHFZAR v2 and MXNZAR v2, as predicted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "kinds 1/8/2, m1_fails empty so RESTATED pair matches",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "8d9d4c44d2b4c576",
+   "claim": "The three provisional choices in R-CL1162-1, each with its basis (R1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "R-CL1162-1 text not read; its three choices appear in code",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "94d3ef6a425a73dd",
+   "claim": "What is built. In adaptive_apex/runtime/fee_change.py, beside the unused detect_schedule_change:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/fee_change.py",
+   "why": "schedule_changes added beside detect_schedule_change, which only a scenario harness calls",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "a5cf0952a16015b7",
+   "claim": "Why O2a. It closes the measured gap: 10 of 11 changes stood admitted verdicts on a superseded figure and nobody was told (1.3).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "10 of 11 changes have tester counts above zero; BTC-USD v2 has none",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "a6481f1d5062a032",
+   "claim": "CL-802's pin 3 is untouched (O4 rejected). §19 is respected, since the rule names the owner's act and does not take it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-802 pin 3 and §19 text not located",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "bf507846b376321f",
+   "claim": "ISUS v3 1/0;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [1,0]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "c2d122970fd3ebf5",
+   "claim": "BTC-USD v2 0/0;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts BTC-USD v2 [0,0]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "caf0b9e1cbf894f9",
+   "claim": "All 7 pass on the build.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_cl1162_schedule_change_told.py",
+   "why": "7 tests exist; could not run them",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "ce4bd197601ae5dd",
+   "claim": "ISUS v2 1/0;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [1,0]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "ced8d5a8eec57584",
+   "claim": "O4 re-opens CL-802's ruled pin 3.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-802 pin 3 and option O4 not found in readable sources",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "d2b7e3bca22045a0",
+   "claim": "An existing module it duplicates. It reuses fee_change.py, where detect_schedule_change was built for D5-2 and never called in production, and registry's own schedule list.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/fee_change.py",
+   "why": "reuses registry._schedules; detect_schedule_change only called by a scenario harness",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "d5082815f0cc28ef",
+   "claim": "O5 leaves the 10 in 11 untold.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "O5 text not found; only the 1/8/2 split is checkable",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "d76a5295276d5024",
+   "claim": "CHRW.US v2 1/1;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [1,1]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "d940b59cd9354a5a",
+   "claim": "M1 (the 11 real changes). Each was found exactly once on recorded_at, +7 and +13, and not on -1 or +14.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "m1_fails empty; script tests 0, +7, +13, -1, +14",
+   "run": "5cc71131-f064-46f9-a65a-6a371329f53f"
+  },
+  {
+   "key": "dddc99e7fb616c6f",
+   "claim": "M4. One P1 for each of the 10 changes with a tester admission, 10 distinct keys, and none for BTC-USD v2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "10 distinct keys, no BTC-USD key, m4_fails empty",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "e63a5171b84b6344",
+   "claim": "M6. Each of the gate's own wrong sweeps differs from the truth on many (world, day) pairs, so each one turns M5 RED: seed 20261211: dated-by-effective 6104, closed window 1441, first version 4360, seed 1162: dated-by-effective 6232, closed ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "m6 counts match all three seeds",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "e6c6c2880cb52d52",
+   "claim": "Agreement: the three legs agree that the estate must NAME the verdicts a schedule change stranded, and that it must not re-judge them on its own: code (10 of 11 changes stranded admitted verdicts, and new decisions already price at the cycl",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1162-fee-change-rejudge.md",
+   "why": "code leg checks out; research leg only in note",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "ed34fbeea513c0ed",
+   "claim": "CHFZAR.FOREX v2 1/1;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [1,1]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "ef4349eab8a49c93",
+   "claim": "0 candidates on 2026-12-11.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "m4_fails empty, no candidate on TODAY",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "efb69e9418e9bb4a",
+   "claim": "CHFSGD.FOREX v2 1/1;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json",
+   "why": "counts [1,1]",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  },
+  {
+   "key": "f34fa66e27980c42",
+   "claim": "It is why O3 is routed to Hussain and not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1162-fee-change-rejudge.md",
+   "why": "O3 needing Hussain stated only in research note",
+   "run": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "5cc71131-f064-46f9-a65a-6a371329f53f",
+   "cost_usd": 0.3714861,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "d9e6e04b-5642-4d56-8f54-1d04f209e1a0",
+   "cost_usd": 0.3969037999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-11"
+  }
+ ]
+}
