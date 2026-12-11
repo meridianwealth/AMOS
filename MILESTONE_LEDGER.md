@@ -122918,3 +122918,19 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
 - the healthchecks.io account and check URL, his act `CL-1265` (LIMIT)
+
+## Addendum 1711 — R-LAW-4 rung 2 reversed for A1 by Hussain's ruling, so A1 may take F339 (CL-1349) (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-11. The question, put one at a time: "Let A1 take F339 despite its refusals (a), or give it to the next free builder (b)?"; his answer: "a for q2".*
+
+RULINGS: R-LAW-4 / A1 — RULED by Hussain, 2026-12-11: *"a for q2"* (option a: A1 takes F339 despite its three refusals in the window; the sanction ladder's rung 2 is reversed for these rows, addendum 943's "every rung reversible by ruling").
+
+SANCTION REVERSED: ef292e4c2a2d-0
+SANCTION REVERSED: 63f5d01319cb-0
+SANCTION REVERSED: 12495b66d301-0
+
+**What it means.** The three refusal rows stay on the record. Only their weight in the ladder's count is removed (R-F121-3), so A1 may be handed F339-VARIANT-CAP-COUNTS-UNTRIED (CL-1349, split from F03 at fb169dcd on his word). Row 12495b66d301-0, a stray stash segment stopped before it ran, is already explained in addendum 1675. A further refusal starts a fresh count.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
