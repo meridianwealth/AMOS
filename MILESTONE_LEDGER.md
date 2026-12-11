@@ -123474,7 +123474,7 @@ LEFTOVERS:
 
 **PROOF.** `tests/test_cl1397_scale_break.py`: 16 collected, 16 passed. On HEAD b2d2b915's engine: 13 failed, 3 passed (`research/cl1397_head_run.txt`): 10 plants fail because the step is booked or the leg reads WAITING, 3 because `_scale_break` is absent; the 3 green twins pass on both. Focused (with scanners): 1,272 collected, 1,272 passed; live lane: 6 collected, 6 passed (`research/cl1397_focused_run.txt`). Measured on the live stores (`artifacts/cl1397_scale_break/measure_20261211.json`): one booked step at x10 or more in 49 T1 legs (S-BG-7900); 23 consecutive-close breaks since 2026-08-01 in 3 of 1,349 daily cache files, all crypto tokens with no T1 leg, so the hold stops no live leg today. S-BG-7900's stored rows are not rewritten (S6).
 
-RULINGS: none. The bound is R-CL1183-1's (PROVISIONAL, A4); it is read, not re-decided.
+RULINGS: none. ~~The bound is R-CL1183-1's (PROVISIONAL, A4); it is read, not re-decided.~~
 
 FILES. `adaptive_apex/testing/t1_paper.py`, `adaptive_apex/testing/forward_exposure.py`, `tests/test_cl1397_scale_break.py` (new), `research/R-CL1397-t1-scale-break.md` (new), `research/measure_cl1397_scale_break.py` (new), `research/cl1397_head_run.txt` (new), `research/cl1397_focused_run.txt` (new), `artifacts/cl1397_scale_break/measure_20261211.json` (new), all at eabce310; `MILESTONE_LEDGER.md` (this addendum).
 
@@ -123483,3 +123483,7 @@ LEFTOVERS:
 * LIMIT — a bad print booked before this build and still served holds the bar after it (pinned by test_limit_a_bad_print_already_booked_and_still_served_holds_the_next_bar)
 * LIMIT — the vendor cause of 2026-10-10's 899.0 is not on record (vintages start 2026-10-17)
 * LIMIT — the bound moves with R-CL1183-1, which is PROVISIONAL
+
+*Dated note, 2026-12-11 (session A1, F320), the RULINGS line above corrected:* the struck clause sat inside the RULINGS seam and was read by `tools/handoff_check.py` (check A, F272 / CL-1043) as this build declaring A4's reading self-resolved; checked by running the pre-check at d7b8acf7. This build declares no self-resolved reading. The scale bound is A4's figure in `budget_estimator.UNMARKED_RESCALE`, cited and not decided here; its four steps are owed by A4's own F101 close, and if that figure moves, this hold moves with it (the LEFTOVERS LIMIT above).
+
+RULINGS: none.
