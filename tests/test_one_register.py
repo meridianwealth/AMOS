@@ -1574,8 +1574,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "27f50e8ab7708305f76dbb72592c335285a2caf4"~~   # its pin, struck 2026-12-04 by the F192 fold below
 #: ~~UNFOLDED_CL_BASELINE = 137~~   # struck 2026-12-10 by the F272 / CL-1083 fold below; was: 2026-12-04 by the F192 / CL-1069 fold
 #: ~~UNFOLDED_CL_BASELINE = 136~~   # struck 2026-12-11 by the F08 / CL-1064, CL-1394 fold below; was: 2026-12-10 by the F272 / CL-1083 fold (A15, ledger addendum 1670; left since the pin 906d964: CL-1083; arrived: none) MEASURED with tools/ratchet_pin.py at vault 906d964
-UNFOLDED_CL_BASELINE = 135   # 2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger addendum 1685; left since the pin 906d964: CL-1064; arrived: none; CL-1394 is not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
 #: (the struck line's tail, kept whole:)  2026-12-04 by the F192 / CL-1069 fold (A5, ledger addendum 1638; left since the pin 27f50e8: CL-1069; arrived: CL-1064, CL-1070, CL-1072 to CL-1084) MEASURED with tools/ratchet_pin.py at vault 906d964
+#: Dated note, 2026-12-11 (CL-1430, F140, session A14): the tail line above is the struck "137" line's, written by the F272 fold (7c9b94c9) BETWEEN the live pair below, which made fold_apply.apply_pin refuse every automatic fold. Moved here unchanged; the pair below is again two adjacent lines, and test_the_ratchet_pair_is_the_shape_the_fold_applier_writes holds it so.
+UNFOLDED_CL_BASELINE = 135   # 2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger addendum 1685; left since the pin 906d964: CL-1064; arrived: none; CL-1394 is not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
 UNFOLDED_CL_VAULT = "906d964dcb8da770550e83822288cbb11733dd5e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -3190,6 +3191,21 @@ def test_the_ratchet_pin_is_a_full_commit_id():
     which the replay read RED on most commits (research/R-CL335 §4)."""
     import re as _re
     assert _re.fullmatch(r"[0-9a-f]{40}", UNFOLDED_CL_VAULT), UNFOLDED_CL_VAULT
+
+
+def test_the_ratchet_pair_is_the_shape_the_fold_applier_writes():
+    """CL-1430 (F140, session A14, 2026-12-11). A hand fold (7c9b94c9) put a
+    comment line between UNFOLDED_CL_BASELINE and UNFOLDED_CL_VAULT; this file's
+    own tests stayed green, and `fold_apply.apply_pin` then refused EVERY
+    automatic fold ("the ratchet pair is not one UNFOLDED_CL_BASELINE line
+    followed by its UNFOLDED_CL_VAULT"). The applier owns the shape, so this
+    asks the applier itself, at the pair's own values: a fold that breaks the
+    pair now fails here, in the folding session's own focused set."""
+    from adaptive_apex.governance import fold_apply as _FA
+    text = Path(__file__).read_bytes().decode("utf-8")
+    measured = {"count": UNFOLDED_CL_BASELINE, "pin": UNFOLDED_CL_VAULT, "left": [], "arrived": []}
+    assert _FA.apply_pin(text, measured, on="2026-12-11", cluster="F140-CLOSE-COST",
+                         session="A14", addendum=0) == text
 
 
 def test_the_unfolded_fault_set_may_only_shrink(pinned_index, index):
