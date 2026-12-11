@@ -228,6 +228,8 @@ seed (0.0653 of 0.075), as expected when the loss IS the freeze rate.
 | B | Robinson 2006, Thoughtworks consulting | S3 |
 | B | Fowler 2011, Thoughtworks consulting | S4 |
 
+## Break-test record (FIX_DRILL step 14, the lens record)
+
 ### Break test F10-LOOP-COST-INPUT#1
 *2026-12-11, session A13, at c519092d (live store data/loop_state/bg_progress.jsonl, 538,678 outcome rows). Scripts committed beside this note.*
 - attack the check's own claim :: `py -3.14 research/cl1155_bt/bt_keys.py`: the claim is that every CELL outcome on the store classifies; 18,200 rows classify None, all instrument-level (key without a bar, skipped by the recut), 0 at cell level. The claim holds on today's store.
