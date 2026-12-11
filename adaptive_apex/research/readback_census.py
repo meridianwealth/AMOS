@@ -91,6 +91,17 @@ DECLARED: Dict[str, Dict[str, str]] = {
     _R + "selection_overfit.py": {"SelectionOverfit": "RECORD"},
     _R + "spawn_priors.py": {"family_prior_reading": "ALLOCATION", "pooled_family_prior": "ALLOCATION"},
     _R + "sufficiency_attribution.py": {"load_rows": "RECORD", "module::STORE": "RECORD"},
+    # F283 / CL-1134, CL-1401 (session A13, 2026-12-11, 85ff6479; declared late, at amos-assistant's S1
+    # report): the return router's maturation legs read the judged rows' holdout skewness and kurtosis
+    # (family MinTRL) and the verdict-of-record pass row (triple penance) ONLY to size the window after
+    # which a FORWARD paper outcome is credited; no strategy rule, parameter or try is chosen from them
+    # (the same read as forward_expectation's, FORWARD).
+    "adaptive_apex/prospecting/boundary_learning.py": {"recorded_outcomes": "FORWARD"},
+    "adaptive_apex/prospecting/maturation_legs.py": {"family_mintrl_leg": "FORWARD"},
+    # F331 / CL-1412 (session A13, 2026-12-11, bc1f2997; declared late, as above): P-R40's arms count
+    # final_pass per arm (table vs shadow slice) to step stamp-class weights, which steer WHERE attention
+    # goes, never which rule; the weights have no reader yet (CL-1443). R-3's owed experiment covers it.
+    "adaptive_apex/prospecting/vindication_arms.py": {"measure": "ALLOCATION"},
     # run_cell_pipeline and main both screen and judge; the census cannot split their lines (the
     # stated limit): the screen's own read is dated[:dev_n], read at step 1.
     "scripts/loop_background.py": {"_as_of_date": "RECORD", "_intraday_order": "ALLOCATION",
