@@ -224,3 +224,12 @@ every twin keeps its verdict.
 - `increments_from_event` raising on a half rule set fails the bar loudly, consistent with
   `FxRate`'s construction refusal. No production event carries `lot_size` today (CL-1376's
   census).
+
+### Break test F286-NONFINITE-GATE-INPUTS#1
+- attack the check's own claim :: `tests/test_f286_nonfinite_gate_inputs.py` twins (`test_twin_cl1229_economics_finite_verdicts_unchanged` pins 640 passes and 639 fails at 160 bps; every twin keeps its base verdict), and the break found in section 9 (always-on `checks_run` / `checks_deferred` entries) was removed before landing
+- include files I did not write :: `py -3.14 tools/suite_time.py focused --paths <the eleven paths> --run` over 49 files, 869 collected, 869 passed, including the loop and store-write census tests
+- vary the world size :: NOT PERFORMED (deterministic constructed cases; no world or sample in this build)
+- try the obvious fix and show it is wrong :: the producer-only fix (section 3, G2): `adaptive_apex/alpha/empirical_bucket_forecast.py` clipped NaN to confidence 1.0, so fixing producers alone hides the fault; `test_plant_cl1229_producer_does_not_turn_a_nan_hit_rate_into_full_confidence`
+- run it where I did not write the tests :: `py -3.14 -m pytest tests/test_data_integrity_gate.py tests/test_j2_anti_vacuity_probe.py tests/test_evidence_sizing.py tests/test_replay_feature_integrity.py` 86 passed
+- reproduce on the unchanged code first :: `tests/test_f286_nonfinite_gate_inputs.py` on 1fbc6563: 59 collected, 45 failed, 14 passed
+- walk it on the AST, not on a string :: NOT PERFORMED (no check in this build reads source text)
