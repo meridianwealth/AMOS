@@ -265,3 +265,9 @@ What they settle and do not: section 2.1, unchanged.
 ## 17. Step 3 — the recommendation, in a commit of its own (2026-12-11; same text as section 14)
 
 **Recommendation: O3p, PROVISIONAL R-CL1402-1.** (1) Per present screen with both legs: long leg = `on` over FLAT; share 0 if `on <= 0`, 1 if `off >= 0`, else `on/(on - off)`. (2) Per patch: `leg_share(mean on, mean off)` over its present screens carrying both legs, POOLED; coverage `measured/present` in the basis; None when none is measured (the prior stays and its basis states "C-O8 UNENFORCED"). (3) The index scores EXACTLY 0.0, bonus included, on a measured share of 0. (4) The calibrated screen line carries both legs again. Disclosure owed with it: a short-only effect whose long leg is within sampling noise of zero is credited ~1-2.5% of a full score, not exactly zero. Break test: section 3.1, re-read in section 7; nothing in it moved since.
+
+## 18. Step 4a — pre-registration, round 4 (2026-12-11; committed alone, after step 1 (f41f2fdc), step 2 (8fc7a57f) and step 3 (bc8122f2))
+
+Criteria restated VERBATIM from section 10 (8fbd55ab), nothing moved: gate `scripts/mc_cl1402_long_leg.py` as committed at 667c6b82, UNCHANGED; arm P pooled on 300 patch worlds; **I1** reported, not deciding; **I1b** short-only credit <= 0.05; **I2** <= 0.10; **I3** >= 0.5; **I4** identity. Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on every seed and both plants fail. Feasibility block as section 10 (I1b 100, I2 200, I3 300, I4 6). Seeds 1402, 20261211 and **1402004** (fresh, never run). Records `artifacts/mc_cl1402_long_leg_r4_seed<seed>.json`. Why a fourth round: ask_readiness required each step in its own commit, in order (O1, O3), locators on source rows (R1), and the word in step 3 (Q2); round 3's numbers stand as run.
+
+Deciding inputs: I1b, I2, I3, I4
