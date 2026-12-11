@@ -122,3 +122,55 @@ No source sets λ for Page-Hinkley on a share-valued yield of three members; the
 measured on our yields (an ARL0 on change-free shuffles), which is grade E, pre-registered in step 4.
 
 **Four-step: step 2 of 4**
+
+## 8. Step 3: options refined, and the recommendation
+
+Refinements tried and kept or dropped:
+- **Breakpoints counted as instants** (S1): the number of distinct ticks on which any patch alarms, never the
+  sum of per-patch alarms. Kept: the sum (741) exceeds T and has no meaning in the formula.
+- **λ calibrated on our own yields** (S2, S3, S6): the smallest λ at which the detector, run on each patch's
+  yields SHUFFLED (change removed, same values), raises at most one alarm per patch over the horizon, the
+  stationary false-alarm rate S6 calibrates to. Derived from data each phase, not chosen. Kept.
+- **γ and the window recorded each tick, AMBER only, fed to nothing this phase** (S5: overstated change costs
+  over-exploration; the design's own words *"re-ruled at boundaries"*): the phase boundary reads the recorded
+  instant density and his ruling decides whether γ enters. Kept. Feeding a derived γ mid-phase is dropped.
+- **The basis text stops implying a window**: every INDEX_VALUE basis says "SW-UCB form"; it will say "no window
+  (forgetting deferred: γ 1, recorded γ x on the calibrated detector)". Kept: a reader of "SW-UCB form" believes
+  a window exists (the row's own consequence).
+- **Ready rate recorded beside the index, proposals kept apart from refusals, shrunk toward the pool** (S4),
+  feeding nothing this phase. Kept: R-a zeroes 11 patches, some only unfetched. Feeding it at once is dropped:
+  S4's warning (a genuinely different patch pulled to the pool) and the proposals' mixing both need a phase of
+  record first.
+- **Screening yield recorded per patch, feeding nothing** (S-b). Kept: feeding it uses a compliance screen as an
+  attention signal (pre-mortem iii); his.
+- **Crowding stays declared unmeasured** (C-b). Kept: no proxy on the record measures arbitrage crowding rather
+  than sector membership.
+- **The effective patch count is left as computed** (2a1879a4), its vacuity printed each tick with the strongest
+  link; whether the linkage moves is not asked here (a new number with its own measurement:
+  `research/R-CL1409-taxonomy-importer.md`, 39 blocs at 0.70).
+- **The tier grid stored as one report per phase** (T-a): a record build, no ruling.
+
+**RECOMMENDATION: record every learner this phase, feed none, calibrate the detector.** Each tick: (1) the
+change detector on each patch's yields with λ calibrated on that patch-set's shuffled yields at one false alarm
+per patch per horizon, its alarm instants, and γ and the window from `derived_discount` on the instant count,
+written to a learner report and the tick's output, AMBER only; (2) the ready rate per patch, shrunk toward the
+pool, with P-R9 proposals counted apart; (3) the screening yield per patch; (4) the tier grid, one row per
+phase; (5) the index basis says plainly that no window applies. At the phase boundary the report is read and
+each feed (γ, ready rate, screening yield) is a ruling on its recorded figure.
+**ALTERNATIVE:** feed the shrunk ready rate now (C-L13 met at once), everything else as recommended.
+
+What the mechanism does that the check does not require (R3): it makes every learner's figure visible each tick
+on calibrated inputs, so the boundary ruling decides on a phase of record, and it stops the index basis from
+claiming a window it does not have. The contract rows ask for the feeds; the recommendation defers them on the
+evidence, which is the departure he rules.
+
+**Break-test (addendum 411's seven items):** *reused holdout / hindsight labels:* λ is calibrated on shuffled
+yields (change removed), never on outcomes. *Small N per cell:* about 3 members a patch makes each daily yield a
+coarse share; the calibration is per patch-set, not per patch. *Uncounted trials:* 14 options and refinements
+above; the detector and the report are zero KC4. *Cost differences:* one ledger fold a tick (measured ~1 s).
+*A settled ruling it re-opens:* none: the design rules the detector AMBER-only and γ "re-ruled at boundaries";
+the hysteresis band and exploration cap stay CL-1392's. *An existing module it duplicates:* `change_detector`,
+`derived_discount`, `gate_feedback`, `taxonomy` reused; the report is a report, the ledger stays the record.
+*The other way (S5, S6):* forgetting on uncalibrated alarms is worse than none, which is why nothing is fed.
+
+**Four-step: step 3 of 4**
