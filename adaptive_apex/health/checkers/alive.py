@@ -87,59 +87,6 @@ SIGMA_LIMIT = 3.0
 #: is the standard dispersion basis for individuals data (grade A).
 XMR_CONSTANT = 2.66
 
-#: F20 / CL-1247 (RULED A1 by Hussain, "adopt", ledger addendum 1687): an outage's own closing
-#: spacing is kept out of the limit; this many held out IN A ROW are admitted together as a real
-#: change of cadence. The estate's existing three-count (freeze_policy's three ambers, the watcher's
-#: STALL_DAYS), not a new number.
-ADMIT_RUN = 3
-
-
-def xmr_limit(xs: Sequence[float]) -> Optional[float]:
-    """mean + XMR_CONSTANT x mean moving range; None under PROVISIONAL_FLOOR or with no dispersion."""
-    if len(xs) < PROVISIONAL_FLOOR:
-        return None
-    mrs = [abs(b - a) for a, b in zip(xs, xs[1:])]
-    mr = statistics.fmean(mrs) if mrs else 0.0
-    return None if mr == 0 else statistics.fmean(xs) + XMR_CONSTANT * mr
-
-
-class ExclusionReplay:
-    """F20 / CL-1247 A1, moved unchanged from scripts/mc_cl1247_alive_deadline.py (gate cdbfabd9):
-    fed one spacing at a time in the order recorded, a spacing above the limit in force when it
-    closed is held out (an outage: the event the limit exists to catch); ADMIT_RUN held out in a
-    row are admitted together (a change of cadence). Simulated in research/R-CL1247-alive-deadline-
-    outages.md: hourly detection after outages 0.025 -> 0.965, no false amber in any cell. Stated
-    limit, shared with the rule before it: a weekly store whose cadence halves keeps ambering for
-    weeks (0.24 of looks; 0.22 before)."""
-
-    def __init__(self) -> None:
-        self.keep: List[float] = []
-        self.run: List[float] = []
-        self.excluded: List[float] = []
-
-    def feed(self, x: float) -> None:
-        d = xmr_limit(self.keep)
-        if d is not None and x > d:
-            self.run.append(x)
-            if len(self.run) >= ADMIT_RUN:
-                self.keep.extend(self.run)
-                self.run = []
-        else:
-            self.excluded.extend(self.run)
-            self.run = []
-            self.keep.append(x)
-
-    def limit(self) -> Optional[float]:
-        return xmr_limit(self.keep)
-
-
-def admitted(xs: Sequence[float]) -> List[float]:
-    """The spacings A1 lets set the limit, replayed from the recorded order (no store rewrite)."""
-    r = ExclusionReplay()
-    for x in xs:
-        r.feed(x)
-    return r.keep
-
 
 @dataclass(frozen=True)
 class StageObservation:
@@ -267,10 +214,16 @@ class AliveBaselines:
         xs = self.samples.get(stage, [])
         if len(xs) < PROVISIONAL_FLOOR:
             return None
-        # F20 / CL-1247 (A1, addendum 1687): the limit is set by the spacings the exclusion replay
-        # admits, so an outage that closed does not widen the next deadline. No dispersion observed
-        # still gives None (2026-09-07: a zero-width deadline is a hair-trigger, not a measurement).
-        return xmr_limit(admitted(xs))
+        mean = statistics.fmean(xs)
+        mrs = [abs(b - a) for a, b in zip(xs, xs[1:])]
+        mr_bar = statistics.fmean(mrs) if mrs else 0.0
+        if mr_bar == 0:
+            # No dispersion OBSERVED yet (e.g. several same-day probe
+            # runs all reading age ~0): limits need measured variation;
+            # a zero-width deadline is a hair-trigger, not a measurement
+            # (2026-09-07 — the first run's own false ambers).
+            return None
+        return mean + XMR_CONSTANT * mr_bar
 
     def tier(self, stage: str) -> str:
         n = len(self.samples.get(stage, []))
