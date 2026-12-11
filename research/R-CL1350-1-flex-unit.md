@@ -63,3 +63,36 @@ and that netCash is pounds to a working importer (S4). They do NOT settle the un
 our own M3 say pence on other interfaces, S1 reads same-unit. No source shows a real Flex LSE row. Decide on: none
 is A. Let B shape: S1's own definition is the reconciliation test B applies; S3/S4 make "pence price, pounds cash"
 the expected shape and S1 makes "one unit throughout" possible, so the reading must work in both. Never lean on C.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Refined after steps 1 and 2.**
+- **A is dropped.** It is right only if Flex prices in pence, and step 2 found no source for that on Flex while S1,
+  IBKR's own definition, reads the other way. If wrong, it books every LSE fill at 1/100 of its value.
+- **C is dropped as the standing answer.** It is safe but cures nothing: the IBKR capture hole has no other cure
+  (step 1). It stays as the FALLBACK if E1 shows the all-pence shape.
+- **D is dropped**: it is the defect (step 1).
+- **B is kept and refined to B'.** S1's netCash definition becomes B's first test, so the reading leans on IBKR's
+  own words rather than on any one importer. The unit is admitted only from `FLEX_PRICE_UNITS = (1.0, 100.0)`
+  (chosen a priori: every value the registry has measured, step 1 M2). Its residual world, every field in pence, is
+  named and handed to E1: one real statement, read once, decides it (needs Hussain: a broker read).
+
+**RECOMMENDATION: B'** (as built at 11d323a7): derive the unit from the row's own cash fields, refuse otherwise; keep
+CL-1350 OPEN until E1 is read, as Hussain ruled.
+
+**Reason:** B' is right in both shapes the sources leave open (pence price with pounds cash; one unit throughout),
+and in every other shape it refuses rather than books. A and D each book 100x wrong in one of the two open shapes.
+
+**Break-test of B' (the seven items).**
+1. **Reused holdout:** none; nothing is fitted.
+2. **Hindsight labels:** none; the oracle is arithmetic on the world's own prices.
+3. **Small N per cell:** STANDS, stated: n = 0 real Flex rows. That is why B' refuses rather than assumes, and why
+   E1 is named.
+4. **Uncounted trials:** the gate ran twice before this note (run 1 failed on its own oracle, both recorded in
+   `research/data/R-CL1145/mc_run.txt`); the replication below is the third, pre-registered.
+5. **Cost differences:** none charged; `fee_bps` on a held IBKR row is evidence, not a registry cost.
+6. **A settled ruling it re-opens:** none. "Keep it open" (addendum 1654) is honoured: CL-1350 stays OPEN.
+7. **An existing module it duplicates:** none. It reuses `VenueFill.price_units_per_money_unit` (CL-713) and adds
+   no second unit table.
