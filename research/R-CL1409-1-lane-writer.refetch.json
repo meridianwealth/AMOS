@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1409-1-lane-writer.md",
+ "rows": [
+  {
+   "key": "3f41161846e5d256",
+   "url": "https://raw.githubusercontent.com/in-toto/docs/master/in-toto-spec.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sentence and §1.5.2 seen only via tool summary",
+   "run": "d198bff7-ea9a-44b4-a376-3b788ff2b80d"
+  },
+  {
+   "key": "496c0187c59dad45",
+   "url": "https://theupdateframework.github.io/specification/latest/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and §2.1.4 seen only via tool summary",
+   "run": "d198bff7-ea9a-44b4-a376-3b788ff2b80d"
+  },
+  {
+   "key": "8007cbc8a706274b",
+   "url": "https://artificialintelligenceact.eu/article/14/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only a paraphrased fragment via summary, no verbatim text",
+   "run": "d198bff7-ea9a-44b4-a376-3b788ff2b80d"
+  },
+  {
+   "key": "c815b6238c332793",
+   "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+   "verdict": "UNFETCHABLE",
+   "why": "10.4M-char file; read covered only first 100k, before AC-3/5/6",
+   "run": "d198bff7-ea9a-44b4-a376-3b788ff2b80d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d198bff7-ea9a-44b4-a376-3b788ff2b80d",
+   "cost_usd": 0.1118168,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

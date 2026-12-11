@@ -281,3 +281,14 @@ Own measurement: derived from data, the live `data/prospecting/fabric_ledger.jso
 and the committed ledger (step 1, `research/data/R-CL1409-1/measure_2026-12-11.txt`).
 
 **Four-step: step 4 of 4**
+
+*Dated correction, 2026-12-11 (session A15), from `tools/verify_claims.py` (record
+`research/R-CL1409-1-lane-writer.verify.json`), two step-3 claims read WRONG against the code; the step-3 text
+is left as written and corrected here:* (1) the table's `manual_lane` block (a5c0b858) shows each PIN and PARK
+with its REASON only, not its authority; the build adds the authority to the block, and until then the
+dropped O4 list's argument ("already show ... with reason and authority") holds for the reason only. (2)
+`adopt_authority.resolve` binds a ruling to a NAME (it is called with the patch id where it takes a release
+id); it does not read the act word. The act binding is the new tool's own check on the ruling's addendum,
+beside `resolve`, not a property of `resolve`. Re-fetch (`R-CL1409-1-lane-writer.refetch.json`): S1 could not
+be re-read at its AC sections (a 10.4M-character file) and S2-S4 were re-read through a summary only; no source
+was contradicted. Neither changes the recommendation or the gate.
