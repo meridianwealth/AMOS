@@ -3915,6 +3915,9 @@ FAULT_CLASS: Dict[str, str] = {
     # dispatcher re-hands a no-open-row cluster whose close is held; no park
     # possible
     "CL-1448": "K00:measured",
+    # check A unions every hand-off report's PROVISIONALS while check H reads
+    # the newest
+    "CL-1449": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

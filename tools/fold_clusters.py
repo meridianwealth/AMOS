@@ -2661,7 +2661,7 @@ CLUSTERS = (
     Cluster(
         key="F272-FOUR-STEP-ENFORCEMENT-GAP",
         mechanism="a build resting on a self-resolved ruling reading is admitted without a READY four-step note (NOT_OWED rows) or keeps no check after the claim",
-        rows=("1043", "1051", "1083", "1438"),
+        rows=("1043", "1051", "1083", "1438", "1449"),
         founded_on=("1043",),
         files=("adaptive_apex/governance/provisional_build.py", "tools/fold_claim.py", "tools/handoff_check.py"),
         tier=1,
