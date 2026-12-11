@@ -80,8 +80,15 @@ def _observed_now() -> str:
 def _completeness_sidecar(series, *, symbol: str, interval: str,
                           observed_at: Optional[str], source: str,
                           vendor_close_times=None,
-                          timestamp_convention: str = "open") -> dict:
+                          timestamp_convention: str = "open",
+                          data_venue: Optional[str] = None) -> dict:
     """The provenance fields for one freshly fetched series.
+
+    `data_venue` (F281 / CL-1154, PROVISIONAL R-CL1154-1): the venue the bars
+    were FETCHED from, passed EXPLICITLY by the one call site that knows it
+    (the Binance intraday fetch in `get_bars`), never parsed out of `source`.
+    `venue` stays `bar_completeness.venue_for(symbol)`, the pricing and
+    calendar venue. Omitted, no `data_venue` is written.
 
     Returns `{}` and never raises: a sidecar that cannot be enriched is a
     sidecar in its old shape, which `bar_completeness.read_sidecar` reports
@@ -94,10 +101,13 @@ def _completeness_sidecar(series, *, symbol: str, interval: str,
             series, observed_at=moment, symbol=symbol, interval=interval,
             timestamp_convention=timestamp_convention,
             vendor_close_times=vendor_close_times)
-        return _bc.sidecar_fields(
+        fields = _bc.sidecar_fields(
             result, symbol=symbol,
             venue=_bc.venue_for(symbol) or "unregistered",
             source=source, series_id=f"{symbol}@{interval}")
+        if data_venue:
+            fields["data_venue"] = data_venue
+        return fields
     except Exception as exc:                       # noqa: BLE001
         return {"completeness_basis": "UNDECLARED",
                 "completeness_reason": f"not computed: {exc!r}"}
@@ -1546,7 +1556,8 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     }
     completeness = _completeness_sidecar(
         series, symbol=symbol, interval=interval, observed_at=observed_at,
-        source="binance-public-klines", vendor_close_times=closes)
+        source="binance-public-klines", vendor_close_times=closes,
+        data_venue="binance")              # F281 / CL-1154: the bars' origin
     sidecar.update(completeness)
     # F43 / CL-83: the companion holds the SAME klines from the SAME fetch,
     # so it carries the same declaration rather than none.

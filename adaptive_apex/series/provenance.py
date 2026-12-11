@@ -169,6 +169,17 @@ class SeriesProvenance:
     trusted_bars: int
     sidecar_path: Optional[Path] = None
     notes: str = ""
+    #: Where the BARS CAME FROM, when that is not `venue` (F281 / CL-1154,
+    #: PROVISIONAL R-CL1154-1, research/R-CL1154-data-venue.md section 9).
+    #:
+    #: `venue` is the PRICING AND CALENDAR venue: `CSVReplayAdapter` picks the
+    #: replay's cost schedule from it, `bar_completeness.venue_for` closes the
+    #: bar on its calendar. It is deliberately NOT moved for Binance bars
+    #: priced on Kraken's schedule: moving it would move the cost a replay is
+    #: charged. Origin is its own relation (W3C PROV-O), so it is its own field.
+    #: OPTIONAL and read only when a sidecar declares it: None means "not
+    #: declared", never "same as venue". Never inferred from `source` text.
+    data_venue: Optional[str] = None
 
     @property
     def resolution(self) -> str:
@@ -439,6 +450,13 @@ def provenance_from_text(text: str, path) -> SeriesProvenance:
             f"{path} declares bar_interval_seconds {interval!r}; must be a "
             "positive whole number of seconds.")
 
+    data_venue = raw.get("data_venue")
+    if "data_venue" in raw and (not isinstance(data_venue, str) or not data_venue.strip()):
+        raise ProvenanceMalformed(
+            f"{path} declares data_venue {data_venue!r}; when present it must "
+            "name the venue the bars came from. A declared field that names "
+            "nothing reads as a declaration nobody made (F281 / CL-1154).")
+
     return SeriesProvenance(
         series_id=str(raw["series_id"]),
         bar_interval_seconds=interval,
@@ -451,6 +469,7 @@ def provenance_from_text(text: str, path) -> SeriesProvenance:
         trusted_bars=trusted,
         sidecar_path=path,
         notes=str(raw.get("notes", "")),
+        data_venue=data_venue,
     )
 
 

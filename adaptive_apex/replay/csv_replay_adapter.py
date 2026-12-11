@@ -136,6 +136,19 @@ class CSVReplayAdapter:
         self.symbol = symbol or self.provenance.symbol
         self.venue = venue or self.provenance.venue
 
+        # F281 / CL-1154 (PROVISIONAL R-CL1154-1): the choice above is STATED
+        # where the bars came from another venue than the one this replay
+        # prices at. Read from the sidecar's `data_venue` field only, never
+        # inferred from `source` text; None when undeclared or the same venue.
+        # Printed once per adapter, not once per bar. The pricing is unmoved.
+        data_venue = self.provenance.data_venue
+        self.cross_venue = None
+        if data_venue and data_venue != self.venue:
+            self.cross_venue = (
+                f"cross-venue: {self.data_path.name} carries {data_venue} bars, "
+                f"replayed and priced at {self.venue}")
+            print(self.cross_venue)
+
     @property
     def csv_path(self) -> Path:
         """The retained alias, as an attribute. Same file, older name."""

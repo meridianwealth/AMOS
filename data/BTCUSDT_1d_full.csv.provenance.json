@@ -7,7 +7,8 @@
   "interval_declared_by": "VENDOR_DOCUMENTED",
   "symbol": "BTC-USD",
   "venue": "kraken",
-  "source": "Binance daily klines, BTCUSDT, consolidated (adaptive_apex/consolidate_binance_daily.py)",
+  "data_venue": "binance",
+  "source": "Binance daily klines, BTCUSDT, consolidated (legacy/apex_root_runners/consolidate_binance_daily.py)",
   "notes": "Binance klines are documented as open-stamped, one bar per UTC day. 3180 spacings: 3178 at 86400s and one at 2678400s \u2014 a 31-day gap, a whole multiple of the declared interval and therefore a run of missing bars rather than a wrong interval. The rule reports it (multiples_seen carries 31) rather than smoothing it away; whether a 31-day hole is acceptable for a given use is the caller's judgement and not something this check can make for them. R-TB-4 (2026-08-14): trusted_bars = 3180 of 3180 \u2014 ALL BARS TRUSTED. ESTABLISHED by the mtime method: the file was written 9.6 days AFTER its final bar closed, so nothing in it was still forming. The method is sound here because these are 24h crypto bars on a UTC-midnight grid, where the bar boundary is unambiguous. ~~3180 spacings: one 31-day gap~~ Dated note, 2026-12-02 (F70 / CL-784, session A3): the 30 bars of 2025-11 were restored from the same vendor (Binance BTCUSDT 1d klines, fetched 2026-12-02; the bars either side, 2025-10-31 and 2025-12-01, matched the archive byte for byte, and the 30 closes sit within 0.21% of data/cache/BTC-USD_CC_daily.csv). 3210 bars, every spacing 86400s, trusted_bars 3210 (the last bar is still 2026-05-31, so the mtime ground stands). The holed bytes had sha256 90ff1a6361cf2d3b578f2e8fab602043da3180f5f333eb6a7046a8c3499a016a; the 44 trials they fed are named in artifacts/cl784_btc_archive_hole/fed_trials.json.",
   "trusted_bars": 3210
 }

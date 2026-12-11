@@ -9,5 +9,6 @@
   "timestamp_convention": "open",
   "interval_declared_by": "VENDOR_DOCUMENTED",
   "venue": "kraken",
+  "data_venue": "binance",
   "trusted_bars": 1237
 }
