@@ -191,3 +191,38 @@ that reading re-opens Q3. Whether 1712 meant O-A (an immediate cutover that over
 pre-registration) or O-B (the design's gated cutover) is a question about his ruling, not
 something a builder can decide. It goes back to amos-assistant before any build. Separately, the
 consumer's matcher (1.0) is a defect whichever reading stands.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — research at each break, graded, quoted from full text
+
+Fetched 2026-12-11 by a research leg working from this session. How the text was read: each PDF
+was converted to text through a public text proxy, and the quotes are extracts from that full
+text, capped at about 125 characters. They are not hand-checked transcriptions, and are marked
+where cut short. Grades follow addendum 411. No A-grade source covers this exact rule, a selector
+cut over on two point estimates. Every source bears by analogy unless marked direct.
+
+| Grade | # | Source | Seller / standing | Verbatim, with location | Bears on |
+|---|---|---|---|---|---|
+| A | S1 | Nosek, Ebersole, DeHaven, Mellor, "The preregistration revolution", PNAS 2018, pmc.ncbi.nlm.nih.gov/articles/PMC5856500 | Center for Open Science (runs a preregistration registry) | *"Preregistration distinguishes analyses and outcomes that result from predictions from those that result from postdictions."* (abstract); preregistration *"does not eliminate the possibility of poor statistical practices, but it does make them detectable."* (Challenge 2) | O-A breaks (i): cutting over with no comparison turns the cutover into a postdiction. O-B keeps the 2026-09-01 pre-registration a prediction |
+| C (unpublished manuscript; sells nothing) | S2 | Gelman & Loken, "The garden of forking paths", 2013, sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf | academic | *"A multiple comparisons problem does not have to come from 'fishing'"* (section 4.3) | The pre-registration's own clause, *"changing it after the phase starts is a KC4-countable re-ruling"*. Shapes the reading only; not leaned on |
+| A | S3 | Sculley et al., "Hidden Technical Debt in Machine Learning Systems", NeurIPS 2015 | Google | *"CACE principle: Changing Anything Changes Everything."* (section 2); *"hidden feedback loops, in which two systems influence each other indirectly through the world."* (section 4) | O-A breaks (ii) and (iii): a sole-source switch changes what creation spends on, and the table is fed by creation's own outcomes (the fabric ledger's hand-down), a loop a one-quarter comparison may not show |
+| A, direct | S4 | Breck, Cai, Nielsen, Salib, Sculley, "The ML Test Score", IEEE BigData 2017 | Google | *"Models are tested via a canary process before they enter production serving environments"*; *"turn up new models gradually, running old and new models concurrently."* (Infra 6); *"Models can be quickly and safely rolled back to a previous serving version."* (Infra 7) | The design's shadow-first Q3 is this practice. O-B keeps old and new running together, and the `mode` flip keeps a rollback. O-A has no concurrent run |
+| B, ARGUES THE OTHER WAY | S5 | Johari, Pekelis, Walsh, "Always Valid Inference", arXiv:1512.04922v3 | Pekelis and Walsh worked with Optimizely, which sells A/B testing; the method ships on *"a large commercial A/B testing platform"* | *"The incentive to continuously monitor experiments is strong because the opportunity cost of longer experiments is large."* (section 1); *"the user must choose n to trade off power against the opportunity cost of waiting for more samples."* (section 3) | Against O-B: a full quarter carries an opportunity cost, which here is the instruments creation keeps hunting while the table waits. It does NOT support O-A: its remedy is a sequential test designed in advance, never a switch with no test |
+| B, abstract-only, NOT USED | S6 | Scott, "Multi-armed bandit experiments in the online service economy", ASMB 31 (2015) 37-49 | Google | abstract-only: *"the cost of experimenting is dominated by opportunity cost rather than the cost of obtaining experimental units."* | NOT USED: read at abstract depth only. It argues the same way as S5 and is not leaned on |
+| A, direct | S7 | Dmitriev, Gupta, Kim, Vaz, "A Dirty Dozen", KDD 2017 | Microsoft experimentation team | *"we cannot assume that we did not impact the underpowered metric"* and, with low power, *"the observed change of the metric will be exaggerated."* (section 5.4) | The rule's form: a point-estimate comparison with no interval can pass or fail on noise when N is small. The table's share is 10.5% of trials (step 1, 1.1). Step 4 measures this |
+| A | S8 | Crook, Frasca, Kohavi, Longbotham, "Seven Pitfalls", KDD 2009 | Microsoft experimentation platform | *"The confidence interval provides a range of plausible values for the size of the effect."* (section 4) | Same as S7: a bare `>=` reports no range |
+| A | S9 | "Design, data monitoring and analysis of clinical trials with co-primary endpoints: a review", J Biopharm Stat, pmc.ncbi.nlm.nih.gov/articles/PMC6135538 | academic | *"the Type II error rate increases as the number of endpoints being evaluated increases."* (section 1); *"80% × 80% =64%"* for the joint effect, assuming zero correlation (section 3.1) | The rule needs BOTH criteria, so its pass chances multiply. A truly better table can still be held, and, by our own arithmetic (not the source's), a truly equal one passes about a quarter of the time if the two criteria are independent |
+
+**What the research changes against step 1.**
+- **For O-B (the gated cutover):** S1, S4 and S3 support the design's shadow-first, pre-registered
+  cutover with a rollback, which is O-B. Nothing found supports a cutover with no comparison
+  (O-A). The one source that argues the other way (S5) argues for a SHORTER, designed sequential
+  test, not for none.
+- **Against the rule as pre-registered:** S7, S8 and S9 say the 2026-09-01 decision rule (two
+  point estimates, both must hold, ties pass, no interval) may be noisy at our sample sizes. A
+  truly worse table could cut over, and a truly better one could be held. No fetched source gives
+  this rule's error rates, so step 4 measures them at our scale. Changing the rule is a
+  KC4-countable re-ruling (its own words), so a weakness found here goes to Hussain and is not
+  edited.
+- **O-C** (carve-outs) gains nothing from the research: every carve-out is a second source.
