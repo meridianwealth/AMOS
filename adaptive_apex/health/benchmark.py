@@ -3893,6 +3893,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1439": "K00:measured",
     # C-O9 edge life measured nowhere (split from CL-1433)
     "CL-1440": "K09",
+    # a screening lookup falls back to a base, so a bare register key speaks
+    # for every listing of that name
+    "CL-1441": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
