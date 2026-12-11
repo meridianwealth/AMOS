@@ -326,3 +326,23 @@ slice looks to spend; built at c69f5410. The seed (tick ordinal) is built as pre
   counted under KC4. S3 (a corrected bar) stays unoffered: a new number in a decision path.
 - What would change the recommendation: the replication of section 9 failing P1 (S2 at least 3x S1 under the null),
   or the ladder landing (CL-1407), which gives "looks" a lever and makes the 10% answerable as written.
+
+## 9. Step 4c: pre-registration 2, section 4 replicated through a wrapper gate (fixed before the wrapper is written)
+
+**Four-step: step 4 of 4 (pre-registration 2)**
+
+Written 2026-12-11 after section 8 and before `scripts/mc_cl1411_rep_wrapper.py` exists; the wrapper is committed
+ALONE after this section. It runs the gate under test at blob **49b7289b** (`scripts/mc_cl1411_shadow_slice.py` at
+3ad5efa6) and step 1's reader at blob **83ec374c** (c52a71a5), both read from git by blob id, against the live tree's
+stores, once per seed: **1411**, **20261211**, **14351211** (section 4's), plus **17411211** (fresh, never used
+before), 2,000 worlds each. One JSON record per seed under `artifacts/cl1411_shadow_slice_rep/`, each with the gate's
+own `feasibility` block at the top level, plus a summary.
+
+**Predictions (section 4's, unchanged):** P1-P6 hold in every seed. Additionally:
+- **Q1.** In the three seeds of section 4, every Arm N and Arm C figure equals section 5's to the digit (the gate is
+  deterministic given seed and stores; the stores moved by at most a tick since, so a difference in Arm N's inputs is
+  reported, not repaired).
+- **Q2.** In the fresh seed 17411211, S1's null promotion rate is at most 0.05 and S2's at least 0.15.
+
+**What decides.** All held: the recommendation of section 8 stands as replicated. Q1 failing on an input that moved
+is recorded with the input; any P failing withdraws S1 as recommended, as section 4 says.
