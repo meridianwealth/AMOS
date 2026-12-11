@@ -273,3 +273,12 @@ iteration's id can reach a mark). The two plants
 (`test_plant_every_attempt_mark_in_the_loop_writes_its_trial_id`,
 `test_plant_mark_writes_the_trial_id_onto_the_row`) were RED on 0f3aba67. New
 attempts carry `trial_id_basis` "row"; section 11's last limit is closed.
+
+### Break test F333-PRESENCE-ATTEMPT-IDENTITY#1
+- attack the check's own claim :: `tests/test_cl1414_presence_attempt_identity.py::test_plant_the_record_refuses_a_span_its_attempts_do_not_show` (a record handed the recut date with attempts that show another is refused, so the claim is enforced by the type, not by the recut's good behaviour)
+- include files I did not write :: `artifacts/cl1414_presence_attempts/measure_20261211.json` (the live bg_progress.jsonl, 115 MB, and kc4_pool.jsonl, both written by the creation loop)
+- vary the world size :: `research/measure_cl1414_presence_attempts.py` (fixtures of 1 to 3 rows in the plant file; the live store's 22,903 attempts over 8,712 records)
+- try the obvious fix and show it is wrong :: `artifacts/cl1414_presence_attempts/join_probe_20261211.txt` (the obvious joins, by wall date, data date and date part, matched 0 of 6,330; the right key is the cell's own instrument, bar, effect and date)
+- run it where I did not write the tests :: `tools/suite_time.py focused --scanners` (2,874 collected, 2,864 passed; the reds named OWN 1 fixed, PEER 5, ENV 3, ledger addendum 1740's dated note)
+- reproduce on the unchanged code first :: commit 4d6d5780 (15 of 17 RED) and commit 0f3aba67 (the 2 writer plants RED)
+- walk it on the AST, not on a string :: `tests/test_cl1414_presence_attempt_identity.py::test_plant_every_attempt_mark_in_the_loop_writes_its_trial_id` (walks every mark() call in scripts/loop_background.py and classifies its literal outcome prefix)
