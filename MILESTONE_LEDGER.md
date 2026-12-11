@@ -123772,3 +123772,81 @@ LEFTOVERS:
 * whether creation may hunt outside the table: the reading of addendum 1712 is asked of Hussain through amos-assistant. `RULING CL-1416`
 * the screening register's bare-key fallback would screen every listing of a base, 0 resolutions today, compliance, raised for routing. `LIMIT — compliance, not built here`
 * the joins change only on a release that carries 9015c46d. `LIMIT — release cadence, CL-244`
+
+## Addendum 1737 — F310 / CL-1359 BUILT at 29fd3dc1: section 39's T1 scan sees a cost rate named with the plain word `cost`, and reads source, configuration, fixtures and notebooks, not `adaptive_apex/*.py` only (session A1, worktree wt-A1, 2026-12-11)
+
+**The hand.** CL-1359 (K00:design, eng, ruling `no`) was logged by A4 from audit depth R06 (W11.01). amos-assistant handed F310-COST-SCAN-BLIND to A1 from batch B-2026-12-11c. It was claimed at e61c88ae3 on `tests/test_cost_registry_conformance.py`, and the build ran on the tree synced to 84e805e5.
+
+**The row (R4, with file and quote).** `tests/test_cost_registry_conformance.py`, `_COST_STEM` = `(?:commission|fees?|slippage|spread|taker|maker|transaction_tax|round_trip_cost|entry_cost|exit_cost)`. `test_t1b_...` walked `(REPO_ROOT / "adaptive_apex").rglob("*.py")`. Vault `01-architecture/S39-conformance-criteria.md`, T1: *"Static scan for cost literals across source, configuration, fixtures and notebooks | passes when no numeric cost constant exists outside the registry"*. **Answered at step 3 (the provenance and its scope), by clause (a):** two owners of T1's scope disagree, the architecture and the test, and the code changes (G1).
+
+**The gap, named (R3).** What is missing is a T1 scan whose name test and scope match section 39's wording. Today, without it, T1a and T1b pass while a cost rate is declared as `*_cost*` on the decision path, in a script a loop runs, in configuration, in a fixture or in a notebook. That lets a second cost source, R-002's shape, be added green.
+
+**What the mechanism does that the check does not require.** The row's plants need one Python name and one YAML key. The build also:
+- reads JSON configuration and notebook code cells;
+- excludes a pinned set of ratio shapes (`x_to_cost`, `cost_to_x`, `amplification`), so the decision path's edge-to-cost ratios need no allowlist on T1a;
+- freezes every newly seen declaration with its reason, each one read;
+- gives T1's scope one function, `_t1_scope_files`, by tier.
+
+**The build.** 29fd3dc1, `tests/test_cost_registry_conformance.py`.
+- `_COST_STEM` carries `cost`, which subsumes the three `*_cost` stems.
+- `_COST_RATIO_NAME` is the ratio exclusion. `ratio` and `share` are deliberately not excluded, because a cost written as a fraction of notional is a rate.
+- `_declares_cost_rate(line, suffix)` reads Python, YAML (`_COST_RATE_YAML`) and JSON (`_COST_RATE_JSON`). `_lines_of` reads notebook code cells as Python.
+- `_scan_cost_rates(paths, root=REPO_ROOT)` keeps its old call shape, which CL-829's test loads by path.
+- T1's scope by tier: `library` excludes the registry module, and `config` excludes the registry's own schedule file `config/cost_schedules.yaml` (`cost_registry.COST_SCHEDULES_CONFIG`). `legend/`, `meridian-reference/` and caches are not ours and are not read.
+- `_inventory_breaches` is shared by T1b and the new **T1c** (`scripts/`, `tools/`) and **T1d** (configuration, fixtures, notebooks).
+- T1b's inventory gains 14 library files, found by the widened scan rather than added since:
+  - one real rate: `family_convention.COST_ROUND_TRIP = 0.0020`, ruled a priori in addendum 1075 for a revalidation measurement;
+  - 8 zeros;
+  - 2 values named for cost that are not rates: `COST_SHARPE_LIMIT` and `COST_MARGIN`;
+  - 3 design-sim parameters.
+- T1c freezes 62 script files (108 declarations). T1d freezes `config/system.yaml` at 4: three spread gate thresholds, plus the undated `round_trip_cost_bps: 160.0` that CLAUDE.md's Cost section pins.
+
+**Measured on this tree** (`research/measure_cl1359_cost_scan.py`, `artifacts/cl1359_cost_scan/measure_20261211.json`).
+
+| Tier | Old scan | Widened |
+|---|---|---|
+| Library | 30 | 46 |
+| Scripts and tools | 26, never read by T1 | 108 |
+| Config | 0 | 4 |
+| Fixtures | 0 | 0 |
+| Notebooks (none exist) | 0 | 0 |
+
+- The ratio exclusion removes 12 lines, and all 12 are edge-to-cost ratios or `cost_amplification`: 0 false exclusions.
+- 30 of the 62 script files with a hit are inside a standing loop's static import closure, measured with `governance/import_closure.closure_relpaths` over `health/reach.entries`. So loop reach does not separate simulation from run, and scripts are frozen, not exempted.
+
+**Classification.** Engineering, a detector. No money, venue, universe, compliance, amendment, append-only rewrite or external act. There is no new number in a decision path: no rate is added or moved, and `COST_ROUND_TRIP` stays where addendum 1075 put it.
+
+**Research, graded** (`research/R-CL1359-cost-scan-scope.md`, section 6).
+- A, argues the other way: Saavedra & Ferreira (GLITCH, ASE 2022), *"the precision values for the smells Hard-coded secret and Suspicious comment are low due to the use of more keywords."*
+- A: Basak et al. (secret detection tools), on skipped file types as a false-negative cause.
+- A: Rahman et al. (IaC security smells).
+- A, abstract only: Feng et al. (ICSE 2022).
+- B (Wiz, which sells secret scanning): notebooks.
+- E: none measures numeric constants, so precision was measured on our tree.
+- The build widens by one word and reads every new hit by hand, which is the price GLITCH names.
+
+**Proof.**
+- `tests/test_cl1359_cost_scan_scope.py`, 12 collected. On HEAD 84e805e5: 8 failed, 4 passed. With the build: 12 passed.
+- The conformance file with CL-829's test: 35 collected and 35 passed before; 49 collected and 49 passed after.
+- Focused WITH scanners: 404 collected, 404 passed.
+- Live lane: 1 collected, 1 passed.
+- Simulation leg (planted run): the plant file. No figure moves, and the whole-tree census stands in for an MC.
+
+**Break-test, the seven items.**
+- No holdout and no cost difference.
+- The 16 labels gate nothing, since every hit is frozen whatever its label.
+- The scan is a census.
+- Addendum 1075's rate and CLAUDE.md's pinned scalar are inventoried, not moved.
+- Nothing is duplicated: one scanner, loaded by path, and reach measured through the existing walker.
+
+**Consequence, stated.** A new script, configuration key or notebook that writes a cost number now fails T1c or T1d. The fix is to read the registry, or to list the file with its reason.
+
+**Learn (step 23).** The row's plants alone would have been met by widening the stem. Reading the provenance's scope (step 3) found that JSON, notebooks and fixtures were unread too, and measuring loop reach showed that the exemption a reader would reach for first (simulation scripts are not run) is false for 30 of 62.
+
+The shared tree's index was not re-synced at landing, because another process held `index.lock`. It was not touched.
+
+LEFTOVERS: none
+
+FILES. `tests/test_cost_registry_conformance.py`, `tests/test_cl1359_cost_scan_scope.py` (new), `research/R-CL1359-cost-scan-scope.md` (new), `research/measure_cl1359_cost_scan.py` (new), `artifacts/cl1359_cost_scan/measure_20261211.json` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none yet. The row is `eng`, ruling `no`; nothing self-resolved, no provisional.
