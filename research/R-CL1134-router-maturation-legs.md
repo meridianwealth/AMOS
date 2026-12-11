@@ -1,0 +1,168 @@
+# R-CL1134 — the return router's maturation: both legs recorded, a reachable rule, and a reader (F283 / CL-1134, CL-1401, CL-1137, session A13)
+
+Four steps, PROVISIONAL R-CL1134-1. Handed by amos-assistant 2026-12-11 ("NEXT HAND AFTER CLEAR:
+F283-ROUTER-MATURATION-UNREACHABLE, rows CL-1134, CL-1137, CL-1401"; Hussain: "learning loop is already
+there in the design just the way its been built was wrong and restrictive"). Evidence: A6's fabric
+contract, `research/R-FABRIC-CONTRACT-2026-12-10.md` section 4.1 (Q13) and section 5.2 (c).
+
+## 1. Step 1 — route, what exists, the gap, every option broken on our stores (session A13, 2026-12-11)
+
+**Four-step: step 1 of 4**
+
+**The claims.**
+- CL-1134: maturation "63 paper periods AND >= 30 fills, chosen a priori, UNRULED" is unreachable.
+- CL-1401: no store records either maturation leg; the router stubs both with the maturation date.
+- CL-1137: `router_credits.jsonl` has no reader, so a credit would change no decision.
+
+**Route (R4).**
+- **Step 2, the failing thing's own docstring.** `adaptive_apex/prospecting/boundary_learning.py` (P1):
+  "Maturation = 63 distinct paper periods AND >= 30 filled trades (the g3 seam's horizon and T-R3's
+  floor), chosen a priori, UNRULED: the spec's "max(triple-penance horizon, family MinTRL forward
+  count)" has no store carrying either leg, so both legs are set to the maturation date and the basis
+  says so." The module names its own rule as a stand-in for the design's.
+  `adaptive_apex/prospecting/return_router.py`: "The two dates are supplied by the caller from the
+  testing loop's own records (R-CL-16 owns triple-penance; R-CL-15/18 own MinTRL); this module does not
+  recompute them — no fourth copy."
+- **Step 3, the provenance and its scope.** The design, `amos_edge_prospecting_v4.yaml` line 211
+  (`return_router.what`): "Maturation = max(triple-penance horizon, family MinTRL forward count);
+  credits are shrunk, phase-boundary, anti-chasing." The same rule is M-R1 in
+  `amos_health_checker_v10.yaml` (`tester_scoring.maturation`): "a verdict is scored only after
+  max(triple-penance horizon, family MinTRL forward count) — never early (M-R1, preserved verbatim)".
+  The triple-penance rule is R-CL-16, `amos_creation_loop_v21.yaml` line 238: "time under water > 3x the
+  time to accumulate the quantile loss at 95% => falsified, not unlucky".
+- **Step 6, the ledger / the record.** R2 check before any ask: Hussain answered Q13 "yes" on
+  2026-12-10 (`research/R-FABRIC-CONTRACT-2026-12-10.md` section 4.1): "C-L1: maturation stays
+  max(triple-penance horizon, family MinTRL forward count). While either leg is unrecorded the strategy
+  gives NO credit and the row says why, never a zero (R4 clause c)." **The RULE is ruled.** CL-1134's
+  ruling cell ("its definition is an owner ruling") is answered for the rule; what no record fixes is
+  how each LEG is figured (which Sharpe the family MinTRL is taken at, which record the triple-penance
+  horizon is read from, and what a falsified strategy does). Those are R-CL1134-1, below. The 63/30
+  proxy is not the design's and Q13 does not keep it.
+- **Clause (c).** The immature row reads e.g. `"S-BG-0311": "0 periods, 0 fills, 0 returns vs 63/30"`.
+  That names a proxy shortfall and reads as "not yet". Under the design no leg is recorded for any
+  strategy, so the true reading is "cannot mature: leg unrecorded".
+
+**What exists (S3).** `tools/capability_inventory.py --check` for `min_trl`, `triple_penance`,
+`tuw_limit`: no module matches. `--check router_credits`: `prospecting/boundary_learning.py` only. A
+grep for MinTRL / penance over `adaptive_apex/` (31 files) finds:
+- `research/drawdown_limit.py` `calculate` returns `bars_to_loss` and
+  `time_under_water_limit_bars = t_star * (1 + PENANCE_MULTIPLE)` (line 261, PENANCE_MULTIPLE 3.0): the
+  triple-penance horizon, in bars, is COMPUTED.
+- `scripts/loop_background.py` lines 2959-2963 (F09 / CL-49) record it on every judged row as
+  `performance.drawdown_limit.time_under_water_limit_bars`.
+- `testing/stopout_distance.stopout_for_leg` computes the forward re-fit's `tuw_limit_bars` every
+  judge cycle; `testing/forward_judge.py` line 718 keeps only `status, limit, room, dd_now,
+  limit_source, policy, refit, needs_edge, refusal_edge` on the verdict row: the time bound is dropped.
+- `research/holdout_discipline.mintrl_at_target` is Bailey and Lopez de Prado (2012) eq. 13 at a
+  TARGET Sharpe, `RETRY_TARGET_SHARPE_ANNUAL = 1.0`, RATIFIED (R-CL774-1, ledger addendum 1542 item 10)
+  for the retry block. `research/deflated_sharpe.py` `MINTRL_CONFIDENCE = 0.95`.
+- `health/tester_scoring.py` takes both legs as supplied integers (`maturation_tick`); it computes
+  neither.
+- A6's absence finding (CL-1401's evidence) grepped `tuw_limit_bars|min_trl_forward|triple_penance`;
+  the creation record's key is `time_under_water_limit_bars`, which that grep does not match. Corrected
+  here by measurement, below: the leg IS recorded on judged rows, and NOT on any live strategy's.
+
+**Measured on this tree's live stores** (read-only, `Adaptive_Apex_OneClick_Prod/data/`, 2026-12-11;
+scripts `research/data/R-CL1134/m1.py` .. `m4.py`; derived from data):
+- `data/prospecting/router_credits.jsonl`: 1 row, boundary 2026-10-01, matured 0, immature 1,890.
+- Forward registry: 47 live strategies. Paper returns per strategy: min 28, median 28, max 76.
+  Telemetry: 49 strategies with periods, max 73 periods, max 8 fills, 0 at 30 fills.
+- `data/loop_state/bg_passes.jsonl`: 57 rows, run_on 2026-08-28..2026-10-29, **0 carry a `performance`
+  block**. Of the 47 live strategies, 46 have a pass row with no time bound, 1 has no pass row (a
+  re-entrant). `bg_failures.jsonl`: 799 of 7,104 judged rows carry the bound, 2026-10-12..2026-12-10.
+  No pass has been written since 2026-10-29 (no `bg_pending.jsonl`), so the creation leg exists for
+  judged rows and for no live strategy.
+- The bound's size on 1d judged rows, by the row's own dev Sharpe (annualised from the limit's `mean`
+  and `innovation_sd`): SR < 0.5, n 559, median 6,708 bars; 0.5..1, n 115, median 1,740; 1..1.5, n 3,
+  median 380.
+- Family forward moments, pooled paper daily returns (`g3_resolution.paper_daily_returns`), and
+  MinTRL (eq. 13, 95%) at two Sharpes:
+
+| family | members | pooled n | ann SR | skew | raw kurt | MinTRL at 1.0 ann | MinTRL at own SR |
+|---|---|---|---|---|---|---|---|
+| buy_and_hold | 35 | 1,047 | -0.65 | -0.35 | 9.0 | 703 | inf |
+| stretch_reversion | 3 | 203 | 1.32 | 3.34 | 23.3 | 555 | 299 |
+| breakout | 2 | 120 | -0.54 | -0.98 | 10.5 | 731 | inf |
+| ma_cross | 2 | 127 | -0.74 | -0.84 | 7.1 | 723 | inf |
+| macd | 1 | 57 | -1.76 | -2.04 | 12.6 | 778 | inf |
+| rsi_reversion | 1 | 56 | 0.05 | -2.0 | 12.8 | 777 | 300,751 |
+| ma_crossover | 1 | 57 | -0.80 | -0.51 | 3.3 | 706 | inf |
+| stoch_rsi | 1 | 54 | 4.29 | 2.46 | 12.2 | 585 | 21 |
+| divergence | 1 | 57 | zero variance | | | | |
+
+- `data/tester/stage_events.jsonl`: 1 event (a demote); 0 retirements recorded.
+
+**Every option broken alone on these stores.**
+
+Maturation rule:
+- **O1 — status quo, 63 periods AND 30 fills, both legs stubbed.** 0 of 47 at 30 fills (max 8);
+  buy-and-hold (35 of 47) fills once by construction and never matures. And when a leg DID reach 63/30,
+  `MaturedOutcome`'s guard could never refuse, against Q13. Broken twice: unreachable, and not the ruled
+  rule.
+- **O2 — the design's rule, legs read only from records; a strategy that leaves the tester never
+  matures.** 0 of 47 have a recorded triple-penance leg, so 0 credit for the whole live cohort, with
+  the reason on the row (what Q13 asks). Future passes carry the creation leg. Breaks on survivorship:
+  a strategy retired before its horizon (the R-CL-16 stop-out exists to retire the falsified) is never
+  routed, so the router would see only the survivors. 0 retirements today, so not yet measurable here.
+- **O3 — O2, plus a falsification matures.** A strategy the forward judge retires on the R-CL-16
+  stop-out, or on T-R14's ABSENT edge, has shown what the horizon waits for ("falsified, not unlucky");
+  it matures at its retirement with its realised contribution, a debit. No retirement exists today, so
+  this changes no row now; it is the structural answer to O2's break. Untested on stores until a
+  retirement exists.
+- **O4 — legs at the strategy's own forward figures** (re-fit `tuw_limit_bars`, MinTRL at own forward
+  Sharpe). Maturation then depends on the outcome being measured: MinTRL at own SR is infinite for 6 of
+  8 families above (every non-positive one), so losers never mature and every credit is positive. The
+  re-fit refuses on a non-positive mean (CL-199), the same direction. Broken: outcome-dependent
+  stopping, credits biased up.
+
+Family MinTRL forward count:
+- **F1 — MinTRL at the ratified retry target, 1.0 annual, on the family's moments.** 555..778 paper
+  days on every family above (2.2..3.1 years of daily bars). Reachable for any surviving strategy, not
+  outcome-dependent beyond the moments. Breaks: R-CL774-1 ratified 1.0 for the retry block; carrying it
+  here is a scope question (R4 step 3: the provenance AND its scope).
+- **F2 — MinTRL at the family's own forward Sharpe.** That is O4's leg: infinite for 6 of 8. Broken.
+- **F3 — MinTRL at the family's creation-time expectation** (EB_HC, `research/forward_expectation.py`,
+  ruled R-L02-3 (a)). Fixed at hand-off, so no chasing; but an expectation at or below 0 is infinite, and
+  the store's EB_HC values must be read per family first (not done in step 1).
+
+Reader (CL-1137):
+- **Rd1 — no reader** (status quo). A credit changes nothing; the loop stays open at its last link.
+- **Rd2 — the attention index adds the patch's shrunk credit as a term.** A credit is a mean daily
+  return; the index is a find-yield per cost. Adding them needs a conversion weight: a new number in a
+  decision path.
+- **Rd3 — a matured outcome VINDICATES or FALSIFIES the find it came from.** The index's `finds` count
+  a pass as a find; a find whose strategy matured with a contribution at or below zero was not one, and
+  is taken out of the patch's finds. Sign only, null at 0, no new magnitude. Breaks: the router's row
+  stores per-patch sums, not per-outcome signs, so the router row must carry the outcomes.
+
+**Differential.**
+- (A) The legs were never computable, so a proxy was the only possible rule.
+- (B) One leg is computed and dropped twice (passes ledger before 2026-10-12; the forward judge's
+  verdict row today), the other is computable from ruled parts (eq. 13, the 95%, the family's paper
+  moments) and has no owner; the proxy hid both.
+What separates them: `drawdown_limit.calculate` returns `time_under_water_limit_bars` and judged rows
+carry it since 2026-10-12 (799 rows). **(B) is the reading.**
+
+**The gap (R3).**
+- CL-1401: no per-strategy record of the two maturation legs. Today the router stubs both with the
+  maturation date, so `MaturedOutcome`'s guard can never refuse, and an immature row names a proxy.
+- CL-1134: the rule applied is a proxy no buy-and-hold leg can ever meet; the ruled rule (Q13) is not
+  applied.
+- CL-1137: no decision reads a routed credit.
+
+**Classification.** Engineering inside the delegation interval for the recording (CL-1401) and for
+applying the ruled rule (Q13). Two readings are self-resolved and therefore PROVISIONAL, R-CL1134-1:
+which Sharpe the family MinTRL is taken at, and what a falsified strategy does. The reader's form
+(CL-1137) moves a decision path once credits exist; built PROVISIONAL under the same id. No money,
+venue order, universe or compliance act.
+
+**Pre-mortem — assume this failed in a month: why?**
+- The router still credits nothing for a year and the loop reads "dead": true, and the row must say
+  when each strategy matures (a date), not only that it has not.
+- A leg is recorded from the WRONG record (re-fit instead of creation) and maturation chases outcomes.
+- The family MinTRL is computed on too few pooled returns (most families have 1-3 members, 54-203
+  returns) and its kurtosis swings it: the count must carry its n and be recomputed from records, never
+  frozen silently.
+- Survivorship: retirements never route, and the credits read positive. O3 exists for this.
+- The reader changes rankings on one outcome: the router's shrinkage (n/(n+4)) governs the credit, but
+  a sign-only reader bypasses shrinkage; step 3 must simulate it.
