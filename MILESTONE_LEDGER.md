@@ -122215,3 +122215,32 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
 - a design that also absorbs a permanent weekly cadence change `CL-1247` (LIMIT)
+
+## Addendum 1688 — F101 / CL-1183 FIXED at 8ac4ff83 (R-CL1183-1, PROVISIONAL): the T2 runner computes the book-level ES budget once on the paper book, hands it to every budget, and feeds the book ladder's ES arm the budget used (session A4, worktree wt-A4, 2026-12-11)
+
+**Context.** This finishes the two LEFTOVERS of addendum 1683, which waited on A1's F57 claim on `_budget_for` (landed at ba4e7b19, addendum 1684). Same four-step note, `research/R-CL1183-book-es-budget.md`, READY at a24045c1; the source it wires is its E-C (the paper book).
+
+**THE GAP (R3).** After ca3db690, `estimate_budget` could take a book ES budget, but `scripts/t2_live_run.py` `_budget_for` passed none, so every live record said "NO book-level ES budget was supplied: no tail clamp applies". And `main` called `book_tier` without `es_used_fraction`, so the ladder's ES arm ("ES budget used ...: budget halved until inside") read a constant 0.0.
+
+**BUILT (8ac4ff83).**
+- `budget_estimator.paper_book_es(state_rows, trades, strategy_ids, judge_day=)` builds the paper book: the equal-weight mean, by day, of the budgeted strategies' paper bar returns, each the sizer's own path (`paper_rate.restated_bar_path`). It returns `dynamic_envelope.es_budget_fraction` of that book, unchanged and hard zeros included, with a basis that names the book, its length and dates, why a zero is a zero (below the 30-observation floor, a non-positive mean, or path_risk's 100 periods), and that the paper book is a PROXY for the venue book with no measured fit.
+- A path with an order-of-magnitude step, `UNMARKED_RESCALE` = 10.0 either way, is left out and named. Chosen a priori: a rescale is a power of ten (S-BG-7900's x1001 step); the live paths' largest genuine step is 0.23 (`research/R-CL1183-measure-2026-12-10.txt`). **Break-tested and narrowed before landing:** my first cut, 0.5 as a return, would have left a genuine -50% day out of the book and made the book look safer than it is. The twin `test_cl1183_twin_a_genuine_large_loss_stays_in_the_paper_book` pins that.
+- `main` computes the book once over the strategies it budgets (priceable, less the screen-held), on the windowed T1 state and the current-series telemetry, and passes it to every `_budget_for`, which passes it to `estimate_budget`. Each budget records its `venue`, and the runner's output carries `framework.book_es` (fraction and basis).
+- `book_tier` now gets `es_used_fraction`: the previous cycle's recommended points on that venue over that cycle's book ES budget (fraction x the venue's capital). The ladder runs before this cycle's budgets exist, so it reads one cycle late, and its `es_used` basis says so. No budget above zero last cycle reads 0.0, with that reason.
+
+**What the mechanism does that the check does not require:** the book's basis says WHY a zero is a zero, so "UNMEASURED: too short" and "non-positive mean" stay apart in the record. A rescaled path is named rather than silently dropped. And the ES arm now has a feed that becomes live the day the book first funds, without a second wiring.
+
+**LIVE, derived from data (`research/cl1183/live_paper_book_es_2026-12-11.json`, the T1 state and telemetry stores, judge day 2026-12-11):** 46 budgeted strategies, 91 days (2026-09-02 to 2026-12-11), mean -0.000122 a day, no path left out (the same under the first cut), fraction 0.0: the book's mean is non-positive AND 91 days is below path_risk's 100. So no range is recommended today and every budget record says why. Addendum 1683's "starts binding in about 10 book days" holds for length only: the book also needs a positive mean, which is not a length matter.
+
+**PROOF.**
+- `tests/test_cl1183_wiring.py` (new, 5): the three plants (`paper_book_es` exists and names a short book and an unmarked step; `main` passes `book_es` to every `_budget_for` and `es_used_fraction` to every `book_tier`; `_budget_for` passes both book fields to `estimate_budget`) FAILED on HEAD 93d7e6e9; the twin (a calm 150-day book funds) passes on HEAD and after; the break-test twin (a genuine -50% day stays in) runs on the build only, the function being new. With `tests/test_cl1183_book_es_budget.py`: 11 collected, 11 passed.
+- Focused (`tools/suite_time.py focused --scanners --run`, the three changed paths): 1607 collected, 1605 passed, 1 failed and 1 error: `tests/test_f58_live_stores.py::test_daemon_manager_start_is_refused_by_the_guard` and `tests/test_cl907_import_check_blind_spot.py::test_twin_a_module_broken_at_head_for_its_own_reason_stays_inherited`, both git-fixture tests failing on `git-write-tree: error building trees` under `-n` load; both pass alone (2 of 2) and passed in the run before the cut was narrowed (1606 of 1606). Not this build's. Live lane: 6 collected, 6 passed. Record: `research/cl1183/focused_wiring_raw.txt`.
+- The gate `scripts/mc_cl1183_book_es.py` is unchanged; it tests `estimate_budget`'s caps, which this build does not touch.
+
+**Correction of my own (drill step 23).** The 0.5 cut was a new number in a decision path, written without its own break-test; the step skipped was 14 (break-test before adopting) for a figure introduced during the build rather than in the note.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/testing/budget_estimator.py` (`UNMARKED_RESCALE`, `paper_book_es`), `scripts/t2_live_run.py` (`_budget_for`, `main`), `tests/test_cl1183_wiring.py` (new), `research/cl1183/live_paper_book_es.py`, `research/cl1183/live_paper_book_es_2026-12-11.json`, `research/cl1183/focused_wiring_raw.txt`, vault `05-build/open-items.md` (the CL-1183 cell), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: R-CL1183-1 stays self-resolved PROVISIONAL (addendum 1683), now including the wiring and the `UNMARKED_RESCALE` cut, with its break-test in the note's section 6 and above; sent to amos-assistant for Hussain's confirm or overturn. No ruling was given in this build.

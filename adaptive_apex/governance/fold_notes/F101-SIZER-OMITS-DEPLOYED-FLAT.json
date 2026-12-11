@@ -1,8 +1,9 @@
 {
- "addendum": 1669,
+ "addendum": 1688,
  "cluster": "F101-SIZER-OMITS-DEPLOYED-FLAT",
  "dispositions": {
   "1039": "DONE",
+  "1183": "DONE",
   "1384": "DONE"
  },
  "schema": "fold-note-1",
