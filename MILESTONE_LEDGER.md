@@ -123461,3 +123461,25 @@ FILES. `adaptive_apex/research/pit_replay.py`, `tests/test_cl1070_replay_ledger_
 LEFTOVERS:
 * LIMIT — the 263 looks of 2026-11-19 to 12-08 have no timing p anywhere. A reader wanting one must rebuild the positions, as R-CL695-1 did.
 * LIMIT — the 34 looks of 2026-12-09 and 12-10 keep a null ledger row. Their p is on the judged row in bg_failures.jsonl, joined by (strategy_id, window_start, window_end).
+
+## Addendum 1728 — F320 / CL-1397 BUILT at eabce310: the T1 paper engines hold a close on another scale instead of booking it, so a decimal-shifted print can no longer become a permanent step in a leg's path (session A1, worktree wt-A1, 2026-12-11)
+
+**Context.** Handed by amos-assistant from batch B-2026-12-11c. CL-1397 is `eng`, ruling `no`. Note: `research/R-CL1397-t1-scale-break.md` (route, differential, gap, classification, pre-mortem, graded research, reconciliation, own measurement, planted run, break test).
+
+**ROUTE (R4, answered at step 1, our own store).** While held, a leg's equity is close / entry fill, so `data/tester/t1_state.jsonl` gives back the closes S-BG-7900 (MXNZAR.FOREX) was stepped on: 0.91763 (2026-10-08), 0.89799 (10-09), **899.0 (10-10)**. The 10-11 exit records `decision_price` 0.89630001783371 for the same 10-10 bar, and 959.099 x 0.89494 / 0.89630 = 957.649, the stored row exactly (evidence@3aa4f18221eb:data/tester/t1_state.jsonl). So the vendor served 899.0 on one cycle and 0.8963 on the next; the engine booked the first and never revisits a processed bar. Neither an unrecorded rebase (no `series_rebase`; the series reverted) nor an engine unit change (48 other legs, no step at x10). The 899.0 bytes are not on record (vintages start 2026-10-17); a Saturday fx bar with O=H=L=C is the partial-bar class CL-482 now holds back, but a settled bad print would pass CL-482.
+
+**THE GAP (R3).** The four engines in `adaptive_apex/testing/t1_paper.py` mark equity by a ratio of two closes with no check that the two share a scale, and keep no record of a bar they refuse.
+
+**BUILT (eabce310).** `t1_paper._scale_break`: a close at `budget_estimator.UNMARKED_RESCALE` (R-CL1183-1, read from its one owner, not copied) or more of its predecessor, either way, or a non-positive close, stops the step before that bar; the snapshot carries `scale_break` (both dates and closes, ratio, bound, rule) and the next cycle retries the bar, so a corrected print steps exactly as if it had never been wrong. `forward_exposure.classify_leg_step` reads a held leg STUCK with its break, not WAITING or STALE. What it does that the check does not require: it protects every path reader at the source (A4's exclusion covers the paper book only, by dropping the leg); it holds rather than drops, so the leg keeps its path; a persisting change is named every cycle, never booked or silently skipped.
+
+**PROOF.** `tests/test_cl1397_scale_break.py`: 16 collected, 16 passed. On HEAD b2d2b915's engine: 13 failed, 3 passed (`research/cl1397_head_run.txt`): 10 plants fail because the step is booked or the leg reads WAITING, 3 because `_scale_break` is absent; the 3 green twins pass on both. Focused (with scanners): 1,272 collected, 1,272 passed; live lane: 6 collected, 6 passed (`research/cl1397_focused_run.txt`). Measured on the live stores (`artifacts/cl1397_scale_break/measure_20261211.json`): one booked step at x10 or more in 49 T1 legs (S-BG-7900); 23 consecutive-close breaks since 2026-08-01 in 3 of 1,349 daily cache files, all crypto tokens with no T1 leg, so the hold stops no live leg today. S-BG-7900's stored rows are not rewritten (S6).
+
+RULINGS: none. The bound is R-CL1183-1's (PROVISIONAL, A4); it is read, not re-decided.
+
+FILES. `adaptive_apex/testing/t1_paper.py`, `adaptive_apex/testing/forward_exposure.py`, `tests/test_cl1397_scale_break.py` (new), `research/R-CL1397-t1-scale-break.md` (new), `research/measure_cl1397_scale_break.py` (new), `research/cl1397_head_run.txt` (new), `research/cl1397_focused_run.txt` (new), `artifacts/cl1397_scale_break/measure_20261211.json` (new), all at eabce310; `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — a genuine order-of-magnitude close holds the leg, read STUCK and named, until a person reads it
+* LIMIT — a bad print booked before this build and still served holds the bar after it (pinned by test_limit_a_bad_print_already_booked_and_still_served_holds_the_next_bar)
+* LIMIT — the vendor cause of 2026-10-10's 899.0 is not on record (vintages start 2026-10-17)
+* LIMIT — the bound moves with R-CL1183-1, which is PROVISIONAL
