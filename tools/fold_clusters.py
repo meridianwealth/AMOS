@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206", "1255", "1349"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206", "1255"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
@@ -3197,6 +3197,15 @@ CLUSTERS = (
         files=("adaptive_apex/prospecting/targeting_table.py", "adaptive_apex/prospecting/emission.py"),
         tier=3,
         note="fabric contract step 3 (session A6, 2026-12-10); tier 3 by the stated definition, provisional DECLINED PROPOSALS at intake — F07-HUNT-ALLOCATOR-LEARNER: F07 is creation's hunt allocator learner (arm rates, tier budget, spawn priors); this row is the fabric's own output or record, which F07's code neither writes nor fixes; F103-CACHE-PAIR-JOINT-READ: F103 is a torn read of a cache CSV and its sidecar; this row has nothing to do with series cache reads and shares emission.py by file only; F314-UNIVERSE-DEPARTURE-UNWIRED: F314 is the universe writer never deriving a node's listing status (departures); this row is a different fabric mechanism that only shares emission.py / run_prospecting.py; F322-TABLE-CUT-BY-VOLATILITY: that cluster is which patches the table cut keeps (ranking by volatility); this row is the provenance fields every kept row lacks, whatever the ranking; F327-ATTENTION-LADDER-UNWIRED: that cluster is built fabric mechanisms the tick never calls; this row is table rows written without ruled provenance fields 5-7, a writer field gap not an unwired module.",
+    ),
+    Cluster(
+        key="F339-VARIANT-CAP-COUNTS-UNTRIED",
+        mechanism="the MinBTL variant cap counts a cell as a variant TRIED when it passes the data gate (creation_gate._gate_cell -> ctx.note_tried), before any trial runs, so cells park on variant_cap having never been tried; split out of F03 so it builds apart from F03's ruling-held rows",
+        rows=("1349",),
+        founded_on=("1349",),
+        files=("adaptive_apex/research/creation_gate.py", "adaptive_apex/research/required_depth.py", "scripts/loop_background.py"),
+        tier=2,
+        note="split from F03-DATA-GATE-GATES-NOTHING on Hussain's word 2026-12-11 ('yes' to: Move CL-1349 out of F03 into its own cluster so A1 can build it?); A1 builds it",
     ),
     Cluster(
         key="F338-COLD-START-SEED-UNRECORDED",
