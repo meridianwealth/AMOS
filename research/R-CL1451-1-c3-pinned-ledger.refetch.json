@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1451-1-c3-pinned-ledger.md",
+ "rows": [
+  {
+   "key": "8ea6d6f10c5fc067",
+   "url": "https://doi.org/10.1109/TSE.2010.62",
+   "verdict": "UNFETCHABLE",
+   "why": "IEEE page empty; mirror PDF undecodable, no verbatim text read",
+   "run": "8a602a9f-cbd3-4a5d-a420-3c76958ec729"
+  },
+  {
+   "key": "dd0e20a2688140a3",
+   "url": "https://doi.org/10.1109/TSE.2014.2372785",
+   "verdict": "UNFETCHABLE",
+   "why": "IEEE page empty, UCL PDF 403; no verbatim text read",
+   "run": "8a602a9f-cbd3-4a5d-a420-3c76958ec729"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8a602a9f-cbd3-4a5d-a420-3c76958ec729",
+   "cost_usd": 0.1877698,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
