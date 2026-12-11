@@ -1066,6 +1066,41 @@ def _field_changed(path, field: str) -> bool:
     return bool(held) and held != field
 
 
+def _one_series(symbol: str) -> bool:
+    """True where the vendor's `close` and `adjusted_close` are ONE series: a
+    symbol that is not `.US` and carries no corporate actions
+    (`split_records.applies_to` False: FX, crypto, an index, a commodity, a
+    bond or money). F14 / CL-1290, derived from data: on the live cache
+    2026-12-10 the two fields agree on all 178,758 rows of the 57 such
+    `_ohlcv` files (53 CC, 4 FOREX); no other class is cached daily, so the
+    rule's reach beyond FX and crypto is UNMEASURED
+    (research/R-CL1268-CL1290-daily-field.md section 2)."""
+    if not symbol or symbol.upper().endswith(".US"):
+        return False
+    from adaptive_apex.data_vendors import split_records as _sr
+    return not _sr.applies_to(symbol)
+
+
+#: F14 / CL-1268: why a vendor bar's value is refused (named in the sidecar).
+REFUSED_BAR_REASON = ("the asked field is zero, absent or not finite; refused, "
+                      "never replaced by the raw close (CL-1268)")
+
+
+def _daily_value(b, field: str):
+    """The bar's value of `field`, or None when it must be REFUSED: zero,
+    absent, non-numeric or not finite. F14 / CL-1268: before this,
+    `getattr(b, field) or b.close` put the RAW close into an adjusted series
+    under a sidecar saying `adjusted_close`, a zero close vanished with no
+    trace, and a NaN entered the series."""
+    import math as _math
+    v = getattr(b, field, None)
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    return v if (v and _math.isfinite(v)) else None
+
+
 def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
               refresh: bool = False,
               observed_at: Optional[str] = None) -> list:
@@ -1074,10 +1109,23 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     `observed_at` is the fetch MOMENT (ISO UTC) and defaults to now at the
     write. It is the observer's clock and is recorded under that name; the
     bar's own close is derived separately and recorded as `origin_close`.
+
+    F14 / CL-1290: ONE field declaration per daily file, `default_field`. A
+    caller naming `adjusted_close` for a one-series symbol (FX, crypto) is
+    served from, and writes, the declared file, since the two fields are one
+    series there. A caller naming a field that is a DIFFERENT series from the
+    declared one is fetched its own field, never served from or published
+    over the declared file, so no two callers can alternate one file.
+    F14 / CL-1268: a bar whose value is refused (`_daily_value`) is left out
+    and named in the sidecar's `refused_bars`.
     """
     symbol = (spec.get("symbol") or "").strip()
     source = (spec.get("source") or "eodhd").strip().lower()
     field, _how = field_of(dict(spec, symbol=symbol))
+    declared = default_field(symbol) if symbol else field
+    if field != declared and _one_series(symbol):
+        field = declared                     # one series: one file, one field
+    foreign = field != declared              # a different series: never published
     if not symbol:
         raise MarketDataMisuse("a universe entry needs a symbol")
     if source == "kraken":
@@ -1098,7 +1146,13 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     # of a file the other field left behind re-fetches rather than keep the
     # alternation alive from the stale side.
     named = bool(spec.get("field")) or _declared_adjusted(symbol)
-    if path.exists() and not refresh and not (named and _field_changed(path, field)):
+    # F14 / CL-1290: a one-series symbol's file is the same series under
+    # either field, so a field difference there is never a miss (a miss is
+    # what let a named reader rewrite the tester's file, with an older
+    # `fetched_on`, and withdraw its newest bar).
+    stale_field = (named and not _one_series(symbol)
+                   and _field_changed(path, field))
+    if path.exists() and not refresh and not foreign and not stale_field:
         try:
             return _split_adjusted(symbol, _read_cached(
                 path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
@@ -1111,13 +1165,19 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     bars = adapter.fetch_ohlcv(symbol, DEFAULT_START,
                                end or date.fromisoformat(fetched_on),
                                expect_delisting=True)
-    series = []
+    series, refused = [], []
     for b in bars:
-        value = getattr(b, field, None) or b.close
-        if value:
-            series.append((str(b.date), float(value)))
+        value = _daily_value(b, field)
+        if value is None:
+            refused.append(str(b.date))
+        else:
+            series.append((str(b.date), value))
     if not series:
         raise MarketDataMisuse(f"{symbol}: the vendor returned nothing")
+    if foreign:
+        # F14 / CL-1290: another series than the file declares: served to
+        # its caller, never published over the declared file.
+        return _split_adjusted(symbol, series)
     sidecar = {
         "symbol": symbol, "vendor": "EODHD", "field": field,
         "interval": "1d",
@@ -1126,6 +1186,10 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
         "note": "disposable cache of an API fetch (addendum 132); "
                 "delete freely, it refetches on demand",
     }
+    if refused:                              # F14 / CL-1268: named, never hidden
+        sidecar["refused_bars"] = {"count": len(refused), "field": field,
+                                   "dates": refused[:50],
+                                   "reason": REFUSED_BAR_REASON}
     sidecar.update(_completeness_sidecar(
         series, symbol=symbol, interval="1d", observed_at=observed_at,
         source="eodhd"))
