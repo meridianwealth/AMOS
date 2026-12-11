@@ -1,0 +1,5 @@
+PASS [attack the claim / files I did not write] 160692 live rows parsed; compute spend None (was 0.0); data_fetch_cost 903.0 == raw sum 903.0; tokens 0.0
+PASS [dual prices unmoved] prices {'tokens': 0.0, 'data_fetch_cost': 0.0, 'compute': 0.0, 'test_budget_trials': 0.0, 'calendar_time': 0.0, 'pilot_capital': 0.0, 'human_attention': 0.0}
+PASS [obvious fix is wrong] skip-None fold reads compute 0.0 over 160692 rows: the defect survives it
+PASS [vary the world size] (top_n, proposals, shortfalls, all costed): [(1, 2, 1, True), (2, 2, 1, True), (3, 2, 1, True), (4, 2, 1, True), (5, 2, 0, True), (6, 2, 0, True), (50, 2, 0, True)]
+PASS [walk it on the AST] cost_vector= sources built from a zero literal: none

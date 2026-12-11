@@ -242,3 +242,15 @@ build answers that with one declared meaning and one declared set of types, not 
 dropping the null. And today's measurement shows the cut separates little: 207 of 230
 proposals sit in patches at or inside it, because every indexed patch reaches the table.
 So Q9's split mostly labels rather than filters at today's table size.
+
+### Break test F326-UNMETERED-COST-AS-ZERO#1
+
+Claim: an unmetered cost type (compute) is written and folded as UNMETERED, never 0.0; the governor fails closed for an unmetered cost against a ceiling; every acquisition proposal carries its fetch cost and is placed against the daily cut (7b995fcb). Script `research/data/R-CL1406/breaktest.py`, output `research/data/R-CL1406/breaktest.out`.
+
+- attack the check's own claim :: `research/data/R-CL1406/breaktest.py` runs the WHOLE live `fabric_ledger.jsonl` (160,692 rows, read only) through the new folds: compute spend None (was 0.0), `data_fetch_cost` 903.0 equal to the raw sum, tokens 0.0, every dual price unmoved. Survived.
+- include files I did not write :: the same run parses all 160,692 live rows written by every past tick through the new validation, legacy 0.0 compute and null proposal costs included (`research/data/R-CL1406/breaktest.out`). Survived.
+- vary the world size :: `research/data/R-CL1406/breaktest.py` sweeps the real `run_tick` at top_n 1, 2, 3, 4, 5, 6 and 50: 2 proposals every time, all costed; shortfalls 1 down to 0 and never rising as the cut widens; at top_n 5 the crypto node ties the last kept patch and is proposed AT the cut, as designed. Survived.
+- try the obvious fix and show it is wrong :: the obvious fix (write None, fold by skipping None) still reads compute 0.0 over the live store's legacy rows (`research/data/R-CL1406/breaktest.out`, item "obvious fix is wrong"). That is why `UNMETERED_TYPES` is read from every row. Shown wrong.
+- run it where I did not write the tests :: `py -3.14 -m pytest tests/test_budget_governor.py tests/test_fabric_ledger.py tests/test_look_make_attention_handoff.py tests/test_cl1403_table_cut_by_index.py`: 42 passed (`research/data/R-CL1406/others_tests.out`). Survived.
+- reproduce on the unchanged code first :: `research/data/R-CL1406/plants_on_head.out`: 8 plants RED on HEAD a3716893, each for the defect itself. Reproduced.
+- walk it on the AST, not on a string :: `research/data/R-CL1406/breaktest.py` walks every `cost_vector=` keyword in `adaptive_apex/prospecting/*.py` by `ast`; none is built from a zero literal (`pre_screener.py`'s unused `_ZERO_COST` is never passed). Survived.
