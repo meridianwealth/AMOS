@@ -123905,11 +123905,15 @@ LEFTOVERS:
 
 **Environment, reported.** The live tree's `.git/index.lock` still stands (routed to Hussain by amos-assistant earlier today). Each commit's shared-tree index re-sync was refused by it; the files landed.
 
-LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone in ebkt-000), so K7 coverage under the Q4 cut has no reachable untried pair; whether the cut should exclude them is for the 2027-Q1 boundary — `RULING — P-R33 cut over creation-refused instruments`
+~~LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone in ebkt-000), so K7 coverage under the Q4 cut has no reachable untried pair; whether the cut should exclude them is for the 2027-Q1 boundary — `RULING — P-R33 cut over creation-refused instruments`~~ *(struck 2026-12-11, see the dated note below: the line held a "; ", which handoff_check splits on)*
 
 FILES. `adaptive_apex/research/hunt_allocation.py`, `scripts/loop_background.py`, `tests/test_cl1413_family_quota.py` (new), `research/R-CL1413-family-quota.md` (new), `research/data/R-CL1413/` (new: measure.py, measure_2026-12-11.txt, replay.py, replay_2026-12-11.txt, plants_on_head_6916e7b4.out), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none yet. The row is `eng`. P-R37 and CL-39 sub-ruling 2 are applied unchanged; the P-R33 cut question is a LEFTOVER for its boundary, not asked here.
+
+*Dated note, 2026-12-11 (session A9, F332 / CL-1413):* the LEFTOVERS line above is struck because it held a semicolon, which `tools/handoff_check.py` L splits on, so it read as two untagged lines. Checked by running `py -3.14 tools/handoff_check.py F332-FAMILY-QUOTA-UNSPENT --session A9 --no-tests` (L: 2 untagged). The same leftover, restated without a semicolon:
+
+LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone in ebkt-000), so under the Q4 cut K7 coverage has no reachable untried pair, and whether the cut should exclude them is for the 2027-Q1 boundary — `RULING — P-R33 cut over creation-refused instruments`
 
 ## Addendum 1740 — F333 / CL-1414 BUILT at 626e6e32 (record and reader half): a presence record shows when each attempt happened, the data time it read, and which screen KC4 trial asked its question; the recut's own date moves to `recorded_on` and counts do not move (session A1, worktree wt-A1, 2026-12-11)
 
