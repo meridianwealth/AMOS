@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import ast
 import json
+import re
 import os
 import subprocess
 from pathlib import Path
@@ -212,25 +213,92 @@ def is_transient(stderr) -> bool:
     return any(m in text for m in TRANSIENT_MARKS)
 
 
+#: F118 / CL-1446. git's OWN words when it could not remove a lock file it had taken: `unlink_or_warn`
+#: prints "warning: unable to unlink '<path>': <reason>" (git wrapper.c). Measured 2026-12-11, Git for
+#: Windows 2.53.0, 40 of 40 trials (research/R-CL1446-scratch-lock-residue.md section 8): a holder on
+#: `.git/config.lock` or `.git/index.lock` makes git fail with a TRANSIENT_MARKS text AND leave that lock
+#: behind, so every retry then fails "could not lock config file ..: File exists" / "Unable to create
+#: '..index.lock': File exists." until the lock goes. Only a `.lock` path git named this way, in an attempt
+#: of the same `run_scratch` call that failed on a held file, is ever removed: a lock git did not name is
+#: another git's or a crash's (CL-550's differential (b)) and is still refused at once.
+_UNLINK_WARNING = re.compile(r"unable to unlink '([^'\r\n]+\.lock)'")
+
+
+def own_lock_residue(stderr, cwd) -> List[str]:
+    """The lock files git said, in `stderr`, that it could not remove: absolute paths, a relative one read
+    against `cwd` (the directory git ran in)."""
+    text = stderr.decode("utf-8", "replace") if isinstance(stderr, bytes) else (stderr or "")
+    out = []
+    for p in _UNLINK_WARNING.findall(text):
+        q = Path(p)
+        if not q.is_absolute() and cwd is not None:
+            q = Path(cwd) / q
+        out.append(os.fspath(q))
+    return out
+
+
+def _git_cwd(argv: List[str], kw: Mapping) -> Optional[str]:
+    """Where git runs: `-C <dir>` (itself read against `cwd=`), else `cwd=`, else this process's cwd."""
+    base = kw.get("cwd")
+    if "-C" in argv[:-1]:
+        c = Path(argv[argv.index("-C") + 1])
+        return os.fspath(c if c.is_absolute() or base is None else Path(base) / c)
+    return os.fspath(base) if base is not None else None
+
+
+def _names_residue(stderr, residue: Mapping[str, int]) -> bool:
+    """True when a failure names a lock still in `residue` (removal refused: its holder kept it)."""
+    text = (stderr.decode("utf-8", "replace") if isinstance(stderr, bytes) else (stderr or "")).replace("\\", "/")
+    for p in residue:
+        s = p.replace("\\", "/")
+        if s in text or s[:-len(".lock")] + ": File exists" in text:
+            return True
+    return False
+
+
 def run_scratch(argv: List[str], *, check: bool = True, delays=SCRATCH_RETRY_DELAYS_S,
                 sleep=None, log=None, **kw) -> "subprocess.CompletedProcess":
     """`subprocess.run(argv, capture_output=True, **kw)` for a harness's OWN scratch git, retried after each
     of `delays` while it fails with a `TRANSIENT_MARKS` text. Returns the run; raises `ScratchGitError` when
     `check` and it failed, and ALWAYS when the retries were spent on a transient failure (a held file says
     nothing about the repository, so even a caller reading the exit code must not read it). Each retry is
-    written to `log` (default stderr), so a retried run is never silent."""
+    written to `log` (default stderr), so a retried run is never silent.
+
+    CL-1446: a lock file git said it could not remove on a held-file failure (`own_lock_residue`) is this
+    call's own residue, removed before the next attempt; while its holder keeps it, a failure naming it is
+    read as held-file too. A lock git did not name is never touched."""
     import sys
     import time
     sleep = time.sleep if sleep is None else sleep
     kw["capture_output"] = True
+    out = log or sys.stderr
+    where = _git_cwd(argv, kw)
+    residue: Dict[str, int] = {}
     attempts = 0
     while True:
+        for p in list(residue):
+            try:
+                os.remove(p)
+            except FileNotFoundError:
+                pass
+            except OSError as e:
+                print(f"SCRATCH GIT RESIDUE: {p} (left by attempt {residue[p]}) still held: {e}", file=out)
+                continue
+            else:
+                print(f"SCRATCH GIT RESIDUE: removed {p}, the lock git said attempt {residue[p]} could not "
+                      f"unlink", file=out)
+            del residue[p]
         r = subprocess.run(argv, **kw)
         attempts += 1
-        transient = r.returncode != 0 and is_transient(r.stderr)
+        transient = r.returncode != 0 and (is_transient(r.stderr) or _names_residue(r.stderr, residue))
+        if transient:
+            for p in own_lock_residue(r.stderr, where):
+                residue.setdefault(p, attempts)
         if transient and attempts <= len(delays):
+            err = r.stderr.decode("utf-8", "replace") if isinstance(r.stderr, bytes) else (r.stderr or "")
             print(f"SCRATCH GIT RETRY {attempts} of {len(delays)}: {argv[1:]!r} exited {r.returncode} "
-                  f"on a held file; waiting {delays[attempts - 1]} s", file=log or sys.stderr)
+                  f"on a held file; waiting {delays[attempts - 1]} s: {' | '.join(err.strip().splitlines())[-400:]}",
+                  file=out)
             sleep(delays[attempts - 1])
             continue
         if r.returncode != 0 and (check or transient):

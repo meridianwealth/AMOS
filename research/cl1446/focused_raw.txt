@@ -1,0 +1,360 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+................................E..............................E........ [ 91%]
+........F............................................................... [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..........                                                               [100%]
+=================================== ERRORS ====================================
+___ ERROR at setup of test_a_commit_prefix_binds_as_well_as_the_release_id ____
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-t0wtx2nb/ptheo3a8zq/pytest-of-info/pytest-0/popen-gw1/test_a_commit_prefix_binds_as_0')
+
+    @pytest.fixture
+    def estate(tmp_path):
+        """(live, release folder, release id, commit) with the ledger committed at HEAD."""
+        live = tmp_path / "Live_Tree"
+        live.mkdir()
+        _git(live, "init", "-q")
+        _git(live, "config", "user.email", "t@t")
+        _git(live, "config", "user.name", "t")
+        _git(live, "config", "core.autocrlf", "true")
+        (live / "scripts").mkdir()
+        (live / "scripts" / "loop_x.py").write_bytes(b"x = 1\n")
+        (live / "data").mkdir()
+        (live / "data" / "fixture.csv").write_bytes(b"a\n")
+        (live / "artifacts").mkdir()
+        (live / "artifacts" / "r.json").write_bytes(b"{}\n")
+        _git(live, "add", "-A")
+        _git(live, "commit", "-q", "-m", "code")
+        sha = _git(live, "rev-parse", "HEAD").strip()
+        rid = R.release_id_for(sha, ON)
+        dest = live.parent / "releases" / rid
+        R.export(live, sha, dest, on=ON)
+        (live / "MILESTONE_LEDGER.md").write_text(_ledger(rid, "r20261001-0000000"), encoding="utf-8")
+        _git(live, "add", "MILESTONE_LEDGER.md")
+>       _git(live, "commit", "-q", "-m", "ledger")
+
+tests\test_adopt_authority.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_adopt_authority.py:51: in _git
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-t0wtx2nb\\ptheo3a8zq\\pytest-of-info\\pytest-0\\popen-gw1\\test_a_commit_prefix_binds_as_0\\Live_Tree', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/b4/782352b1eddddc30da5155aabb528c5411af28: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-t0wtx2nb\\ptheo3a8zq\\pytest-of-info\\pytest-0\\popen-gw1\\test_a_commit_prefix_binds_as_0\\Live_Tree', 'commit', '-q', '-m', 'ledger']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+_ ERROR at setup of test_plant_a_clean_copy_is_brought_to_head_byte_for_byte __
+[gw4] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-t0wtx2nb/ptheo3a8zq/pytest-of-info/pytest-0/popen-gw4/test_plant_a_clean_copy_is_bro0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        d = str(tmp_path / "r")
+        os.makedirs(d)
+        for a in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"),
+                  ("config", "user.name", "t"), ("config", "core.autocrlf", "false"),
+                  ("config", "commit.gpgsign", "false")):
+>           git(d, *a)
+
+tests\test_cl820_merged_line_endings.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl820_merged_line_endings.py:37: in git
+    return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', 'init', '-q', '-b', 'main'],)
+kwargs = {'cwd': 'C:\\Users\\info\\AppData\\Local\\Temp\\as-t0wtx2nb\\ptheo3a8zq\\pytest-of-info\\pytest-0\\popen-gw4\\test_pla...aude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, ...}
+process = <Popen: returncode: 128 args: ['git', 'init', '-q', '-b', 'main']>
+stdout = ''
+stderr = "warning: unable to access 'C:/Users/info/AppData/Local/Temp/as-t0wtx2nb/ptheo3a8zq/pytest-of-info/pytest-0/popen-gw4/..._copy_is_bro0/r/.git/config': Permission denied\nfatal: unknown error occurred while reading the configuration files\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'main']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+___________________ test_promoting_the_tip_again_is_refused ___________________
+[gw3] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-t0wtx2nb/ptheo3a8zq/pytest-of-info/pytest-0/popen-gw3/test_promoting_the_tip_again_i0/repo')
+
+    def test_promoting_the_tip_again_is_refused(repo):
+        c = _g(repo, "rev-parse", "HEAD")
+>       P.promote(repo, repo, c, _record(repo, c), on="2026-10-28", session="s")
+
+tests\test_promotion.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\governance\promotion.py:621: in promote
+    _git(repo, "tag", "-a", name, full, "-m", tag_body(full, tree, digest, f"chain seq {row['seq']}"))
+adaptive_apex\governance\promotion.py:124: in _git
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-t0wtx2nb\\ptheo3a8zq\\pytest-of-info\\pytest-0\\popen-gw3\\test_promoting_the_tip_again_i0\\repo', 'tag', '-a', 'live/r20261028-f967841', ...],)
+kwargs = {'encoding': 'utf-8', 'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'errors': 'replace', 'stderr': -1, ...}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/9b/e024869c5e3840cc4496277abac1d4f80cd55f: Permission denied\nerror: unable to write tag file\nThe tag message has been left in .git/TAG_EDITMSG\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-t0wtx2nb\\ptheo3a8zq\\pytest-of-info\\pytest-0\\popen-gw3\\test_promoting_the_tip_again_i0\\repo', 'tag', '-a', 'live/r20261028-f967841', 'f967841dd9ccddabe50daa0e639a52f990a1cd27', '-m', 'promotion of f967841dd9ccddabe50daa0e639a52f990a1cd27\n\ntree 02bdfa7bef60afbeb20ae09bb3145e2a4b1cb977\ngate-record-sha256 55ecc75d900fc454dff5ac5a43a987e0057d758fa92496b1deca00ddfdbb7558\nclause ARCH-06 §28.A–28.B (v1.7, ledger addendum 932)\nchain seq 0\n']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+=========================== short test summary info ===========================
+FAILED tests/test_promotion.py::test_promoting_the_tip_again_is_refused - sub...
+ERROR tests/test_adopt_authority.py::test_a_commit_prefix_binds_as_well_as_the_release_id
+ERROR tests/test_cl820_merged_line_endings.py::test_plant_a_clean_copy_is_brought_to_head_byte_for_byte
+1 failed, 2527 passed, 2 errors in 1479.03s (0:24:39)
+focused (test-select-4 direct, with scanners): 152 test file(s) for 2 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/git_env.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/git_env.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 4 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 4 collected, 4 passed (sealed, read-only, snapshot e4d2afac67e0, 20.0 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

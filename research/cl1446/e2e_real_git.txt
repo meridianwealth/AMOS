@@ -1,0 +1,6 @@
+== AFTER (working tree)
+held lock at first attempt, released at the first retry's sleep; N = 40
+40 ('LANDED', 0, 1, 1, True, False)
+== BEFORE (HEAD bcfe8c44)
+held lock at first attempt, released at the first retry's sleep; N = 40
+40 ('RAISED', 2, False)
