@@ -727,3 +727,37 @@ worlds and gate 1's W5 worlds, by date.
 within the step's tolerance, the pooled close where they do not), broken alone on the stores and on
 section 18/19's worlds (stale last bar, after-hours print, C3's small splits) before any
 pre-registration. Seeds already SEEN by design: 20261013, 20261213-20261220; use none of them to score.
+
+## 21. Section 20's first question, measured: the served bytes differ, and C5 named the wrong bar (dated return, 2026-12-11)
+
+**Measured** (`research/cl1114/measure_placements.py` -> `measure_placements.out.json`; HEAD's own
+`apply_at` and `misplaced_prints` in this tree; design seeds already SEEN, 20261213 for W5 and
+20261214 for S7 `early`; nothing scored). Each world carries a post-split print on D-1's last bar;
+the record is applied at A, that print's bar (S7 (b)'s answer, HEAD's full-series placement), and
+at B, D's first bar (gate 1's C5), and the served series is compared BY DATE with the true adjusted
+series (every bar before the print scaled, the print and everything after as printed):
+
+| Worlds | n | A served exact | B served exact | B deletes the print | B serves it wrong by e | A and B equal |
+|---|---|---|---|---|---|---|
+| gate 1 W5 (7 ratios x 4 witness noises x 50) | 1,400 | 1,400 | 0 | 1,162 | 238 | 0 |
+| mc_f70 S7 `early` (4 sigmas x 6 ratios x 6) | 144 | 144 | 0 | 126 | 18 | 0 |
+
+**Answer: not labels.** The two placements serve different bytes in every world, and only A serves
+the true series. B always loses the post-split print: `misplaced_prints` deletes it as a closed round
+trip, or, where the round trip does not clear its guard (small ratios, noisy sessions), the print is
+served scaled down by the split, a wrong price.
+
+**Disposition of the contradiction (R4 (a), routed):** the two owners were gate 1's C5 (this note's
+own pre-registered criterion, section 9, never ruled) and S7 (b) (a ruled scenario). The measurement
+says S7 (b) is right and C5 is wrong: C5 required the event's first bar, which never serves the true
+series when a post-split print precedes it. **So no §46.3 item arises** (the ruled scenario stands
+unchanged); the correction is to this note's own criterion, and any pre-registration 4 replaces C5
+with a served-series test - zero step-applies on W1b, W4 and W5 whose served series differs from the
+true adjusted series anywhere but a print `misplaced_prints` may delete - stating this section as
+why. Sections 9, 13 and 17's C5 stand as written (append-only); this section corrects them going
+forward.
+
+**What it changes in section 19:** round 4's C5 FAIL on W5 was C5's error, not the candidate's (round
+4 placed at the print, A). Round 4 still fails on its own: C3 (the pooled close loses splits of 2%
+to 5%) and the live TECH.US 1h 2022-11-30 corruption. The dual-instrument step (section 20's
+"then") keeps round 4's placement and is the next thing broken alone.
