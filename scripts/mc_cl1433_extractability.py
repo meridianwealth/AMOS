@@ -45,6 +45,9 @@ never a gate seed, research note section 4):
       fixed probe equals 1 - clip(g4 rho); A is None on an independent-tail probe.
 Plants: C must fail J2; B must fail J5. GREEN = A passes J2, J5, J4 on every seed
 and both plants fail as stated.
+ROUND 2 (pre-registration 6e240f7d, note section 6): unchanged scoring; an o4e
+feasibility block is read before any world is drawn. Records
+artifacts/mc_cl1433_extractability_r2_seed<seed>.json.
 Usage: py -3.14 scripts/mc_cl1433_extractability.py --seed 1433 --prereg SHA [--worlds 120] [--out PATH]
 """
 from __future__ import annotations
@@ -141,6 +144,15 @@ def identity():
     return ok
 
 
+def feasibility(worlds):
+    """Round 2 (pre-registration 6e240f7d, o4e): the deciding inputs' counts,
+    read from the design alone BEFORE any world is drawn or scored."""
+    from adaptive_apex.governance import prereg_feasibility as PF
+    return PF.require_inputs({"J2": PF.times_entry(worlds, 30),
+                              "J5": PF.times_entry(worlds, 30),
+                              "J4": PF.times_entry(6, 6)})
+
+
 def run(seed, worlds):
     rng = np.random.default_rng(seed)
     rows = []
@@ -192,12 +204,13 @@ def main(argv=None):
     ap.add_argument("--prereg", required=True)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    feas = feasibility(a.worlds)
     rows, arms, rep = run(a.seed, a.worlds)
     j4 = identity()
     green = (arms["A"]["J2"] and arms["A"]["J5"] and j4
              and not arms["C"]["J2"] and not arms["B"]["J5"])
     rec = {"R24": R24, "seed": a.seed, "worlds": a.worlds, "prereg": a.prereg,
-           "arms": arms, "reported": rep, "J4_identity": j4,
+           "feasibility": feas, "arms": arms, "reported": rep, "J4_identity": j4,
            "verdict": "GREEN" if green else "RED", "rows": rows}
     text = json.dumps(rec, indent=2, sort_keys=True)
     if a.out:
