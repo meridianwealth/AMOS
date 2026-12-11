@@ -114,6 +114,25 @@ def secret_var(name: str) -> bool:
     return name.upper() in NAMED_VARS or bool(_SECRET_NAME.match(name))
 
 
+#: a value shorter than this is not scrubbed from text (`alerts/content.py` MIN_SECRET_LEN, same reason: a
+#: one-character "secret" would rewrite every report); the variable is still withheld whatever its length
+SCRUB_MIN_LEN = 6
+
+
+def withhold(environ) -> List[str]:
+    """F121 / CL-1387: remove every credential-named variable (`secret_var`) from `environ` IN PLACE and return
+    their non-empty VALUES, for in-memory comparison only, never written or logged (S11).
+
+    The test process holds no credential, so no child it starts inherits one and no traceback that prints an
+    `env=` argument can show one (CWE-526: *"remove it entirely"*). Names only are kept by the caller."""
+    vals: List[str] = []
+    for k in [k for k in list(environ) if secret_var(k)]:
+        v = environ.pop(k, None)
+        if v and len(v) >= SCRUB_MIN_LEN:
+            vals.append(v)
+    return vals
+
+
 def _m(form: str, what: str) -> SL.Match:
     """A match that keeps the form and the NAME only, never the segment (S11)."""
     return SL.Match(RULE, f"{form}:{what}"[:SL.SEGMENT_CHARS], what)

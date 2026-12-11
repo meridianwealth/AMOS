@@ -184,6 +184,49 @@ for _k in [k for k in os.environ if k not in _git_env.scrubbed(os.environ)]:
     os.environ.pop(_k, None)
 
 # ============================================================================
+# CL-1387 (F121, 2026-12-11, session A5) — THE SUITE HOLDS NO CREDENTIAL.
+# Research note `research/R-CL1387-suite-credentials.md`.
+#
+# THE GAP, NAMED (R3). The suite inherited the session's environment whole, live
+# keys included, and every child a test started copied it (`env=dict(os.environ)`,
+# `git_env.scrubbed`). pytest's long traceback prints each drawn frame's ARGUMENTS
+# (`_code/code.py` `repr_args`), so a failing `subprocess.run(..., env=...)` printed
+# the environment into the session: the Alpha Vantage key's value reached two
+# transcripts that way (measured 2026-12-10). No command-text rule sees output.
+#
+# What this does that no single test requires: at import, the process drops every
+# credential-named variable (`credential_law.withhold`, the rule's own name test),
+# so no test and no child of any test holds one; and a value that comes back by
+# another road (the live tree's `.env`, re-read by code under test) is replaced by
+# `<secret>` in every report before it is shown (`alerts/content.py` `scrub`).
+# Limit: a credential under a name the rule does not read as one is neither
+# withheld nor scrubbed; processes outside pytest are not covered here.
+from adaptive_apex.governance import credential_law as _cred  # noqa: E402
+
+_WITHHELD = _cred.withhold(os.environ)
+try:
+    from adaptive_apex.alerts import content as _content  # noqa: E402
+    _WITHHELD += [v for v in _content.secret_values() if len(v) >= _cred.SCRUB_MIN_LEN]
+except Exception:                                            # no `.env`, or a tree without it
+    _content = None
+
+
+def _scrub_report(report) -> None:
+    """Replace any withheld value in a report's failure text and captured sections. Never raises."""
+    if not _WITHHELD or _content is None:
+        return
+    try:
+        lr = report.longrepr
+        if lr is not None and not isinstance(lr, tuple):
+            text = str(lr)
+            if any(v in text for v in _WITHHELD):
+                report.longrepr = _content.scrub(text, _WITHHELD)
+        report.sections = [(t, _content.scrub(c, _WITHHELD) if any(v in c for v in _WITHHELD) else c)
+                           for t, c in report.sections]
+    except Exception:
+        pass
+
+# ============================================================================
 # CL-664 (F161, 2026-11-13) — THE SUITE'S SCRATCH HAS ONE OWNER.
 # Research note `research/R-F161-temp-scratch-litter.md`.
 #
@@ -233,7 +276,9 @@ def pytest_sessionstart(session):
                       config=session.config)     # CL-706 part 3: read for `whole_files` at the finish
 
 
+@pytest.hookimpl(tryfirst=True)
 def pytest_runtest_logreport(report):
+    _scrub_report(report)                       # CL-1387: before any reporter keeps the text
     c = _DURATIONS.get("collector")
     if c is not None:
         # CL-706 part 3: the outcome too, so the row is a baseline of its commit
