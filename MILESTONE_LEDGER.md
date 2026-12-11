@@ -123426,3 +123426,38 @@ LEFTOVERS:
 - LIMIT — in a working tree field 5 names HEAD only, the standing loops run from releases, where it is exact.
 - LIMIT — the nightly field wiring (`health/monitors.py` WIRING, components 9, 14 and 17) does not watch the three fields, that belongs with the C-O2 contract checker's observable.
 - LIMIT — the main tree's `.git/index.lock` (dated 14:27) was present when 34158ec9 landed, safe_commit landed past it but did not re-sync the shared tree's index, and the lock was left for amos-assistant, not deleted
+
+## Addendum 1723 — F199 / CL-1070 BUILT at 22cef8eb: the point-in-time replay ledger records the timing permutation its docstring promises, and a relook carries the first look's recorded timing or says UNRECORDED (session A5, worktree wt-A5, 2026-12-11)
+
+Session A5, worktree wt-A5. Cluster F199-PIT-REPLAY-PROOFS, dispatched from batch B-2026-12-11b (Hussain, 2026-12-11: "yes"). Row CL-1070, `eng | no`. Build 22cef8eb on base 396a94dc. Note `research/R-CL1070-replay-ledger-timing.md`.
+
+**The defect, with its file and quote.** `adaptive_apex/research/pit_replay.py`, module docstring part 4: *"strategy, window, admissibility label, paper Sharpe, trips, regimes, permutation p, the candidate basis"*. Its one production caller, `replay_judged`, computed `block["timing"] = timing_report(...)` and then called `record_replay(ledger_path, result, replay_on=run_on, known=...)` with no `timing=`, so `record_replay` wrote *"timing": dict(timing) if timing else None* as null. Route: R4 step 2, clause (a) (two owners disagree).
+
+**Measured on the live stores (derived from data, 2026-12-11; evidence@45057e6f58e8).** `data/trials/pit_replays.jsonl`: 297 rows (replay_on 2026-11-18 to 2026-12-10), timing null on 297 of 297. Every row's key is on a judged `paper_replay` block in `data/loop_state/bg_failures.jsonl`. Of those blocks, 34 (2026-12-09 and 12-10) carry a timing p that the ledger dropped. The other 263 (2026-11-19 to 12-08) carry no timing at all: the running release predated `timing_report` (0b7da178), so those p values were never computed. That is release lag, not this defect.
+
+**The gap (R3).** The ledger is the one store of replays, but it never held the p. A reader could not tell "never computed" from "dropped", and R-CL695-1 had to rebuild every replay's positions to recover it.
+
+**What is built (22cef8eb).**
+- `replay_judged` passes the block's own timing report to `record_replay`: one dict, written once, in the same act.
+- `_relook_block` (CL-977) carries the first look's recorded timing. Where that row holds none (every row written before this build), the block carries `{"state": "UNRECORDED", "reason": ...}` (`TIMING_UNRECORDED`), never a missing key.
+- The late-key fallback relook no longer carries a p recomputed on this look. That matches its own rule: never the recomputed figures.
+
+**What it does that the check does not require.** A relook reports the p of the look it stands on, and a pre-fix row's absence is stated in words (R4 clause (c)).
+
+**Not built.** No backfill of the 297 null rows. The ledger is append-only, and a same-key supplement row would count as a second look.
+
+**Evidence.**
+- Plants, `tests/test_cl1070_replay_ledger_timing.py`: on HEAD 396a94dc, 8 collected, 6 failed (every plant, e.g. `assert None is not None` on the ledger row, `KeyError: 'timing'` on the relook block), 2 passed (both twins). On the build: 8 collected, 8 passed.
+- With the nine existing replay test files: 102 collected, 102 passed.
+- Focused (`tools/suite_time.py focused`, 16 files including the loop and store-write census): 178 collected, 178 passed.
+- Simulation leg: planted run only. No figure, threshold or policy in a decision path moves, and the block stays `decides: False`.
+
+**What it moves.** Nothing in the live ledger until a release carrying 22cef8eb is adopted (Hussain's act, CL-244; not requested by this build). From then on, every new row carries its timing report.
+
+RULINGS: none. Engineering row; no ruling asked, nothing provisional.
+
+FILES. `adaptive_apex/research/pit_replay.py`, `tests/test_cl1070_replay_ledger_timing.py` (new), `research/R-CL1070-replay-ledger-timing.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — the 263 looks of 2026-11-19 to 12-08 have no timing p anywhere. A reader wanting one must rebuild the positions, as R-CL695-1 did.
+* LIMIT — the 34 looks of 2026-12-09 and 12-10 keep a null ledger row. Their p is on the judged row in bg_failures.jsonl, joined by (strategy_id, window_start, window_end).
