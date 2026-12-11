@@ -2,7 +2,7 @@
 
 Session A4, worktree wt-A4, F58-TRACKED-LIVE-STORES / CL-1423, 2026-12-11.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1: what exists, measured (live tree, read-only, 2026-12-11)
 
@@ -100,6 +100,70 @@ Scaled to all 3,695 files (444.6 MB): about 52 MB packed for 9 weeks of history,
 - **The other readers of `on_disk(SNAPSHOT)`.** `scripts/run_health_checker.py` line 222 builds the nightly append-only monitor from it, with one ARCH.append_only receipt per store. `adaptive_apex/health/aimed_plants.py` line 75 also reads it, and `live_stores` lines 484 and 543 read it for drift and the ignore block. Widening `on_disk` itself would add about 4,038 nightly receipts and 4,038 ignore-block lines (the whole of `data/cache/` is already ignored by one line). **So the snapshot's walk must widen, not `on_disk` for everyone.**
 
 The measurement script is Appendix A, run on a copy. Step 4 declares the simulation leg.
+
+## 3. Step 3: the recommendation, R-CL1423-1 (PROVISIONAL, self-resolved)
+
+**Recommendation.** The whole evidence snapshot walks `data/cache/` too, but ONLY for
+the snapshot. A new `live_stores.snapshot_paths(repo)` returns `on_disk(repo, SNAPSHOT)`
+plus every snapshotted (D/E) file under `data/cache/`. `evidence_snapshot.take` uses it
+as its default list and as the set that makes a take WHOLE (CL-1203). `on_disk` keeps its
+prune, so the nightly append-only monitor, the ignore block, drift and the lost-store
+record are unchanged. A cache store already in the manifest that is no longer on disk
+is recorded by the existing CL-1071 route (absent, carried).
+
+**Why this option.**
+- Keeping history means keeping bytes (2.1 rows 7-9, A). A hash-chain-only record is out.
+- The measured cost is small: 0.118 of current size packed for 9 weeks (2.2, D). That is
+  about 52 MB for every vintage ledger, against a branch that already holds 1.4 GB.
+- It is the evidence branch the ruling names ("dated, hashed snapshots on a separate
+  evidence branch"), so no new store or route is built.
+- The backup's own gap is a different mechanism, drafted for F104 and not built here.
+
+**Options considered and not taken.**
+
+| Option | Why not |
+|---|---|
+| O1. Widen `on_disk` for every caller | 4,038 nightly ARCH.append_only receipts and 4,038 ignore-block lines (2.3) for files already ignored by one line. |
+| O2. Reclass `data/cache/*.jsonl` out of E | Contradicts their substance (1.2): they are unrecoverable publication records. The E was a default, but a right one. |
+| O3. A hash chain only (length and sha256 a week) | Not "history kept" under the A sources (2.1 rows 7-9). It detects loss and cannot restore. |
+| O4. Snapshot `vintages/kept/*.csv` too | Those are U-UNCLASSIFIED today, and classing them is its own reading (their size and churn are unmeasured). Named, not built. |
+
+**Break-test (the seven items).**
+1. **Reused holdout, hindsight labels, small N per cell, uncounted trials:** not a
+   statistical build. N/A, said. The pack measurement is one sample of 300 at seed
+   1423, said in 2.2.
+2. **Cost differences:** the first whole take after the build writes about 4,038 new
+   blobs (about 445 MB raw, about 200 MB loose at the measured 0.449). That crosses
+   gc.auto (6,700 loose objects) within two weeks, then packs. Weekly after that: about
+   22 MB loose. It is the evidence export's (CL-1072) concern too: a new `cache` data
+   area in its zips. Measured at step 4, not assumed.
+3. **A settled ruling it re-opens:** none. Addendum 665 rules that E stores' history is
+   kept. This makes the walk meet it for E stores the census never saw.
+4. **An existing module it duplicates:** none. `backup.copy_estate` skips the cache.
+   The export reads the branch.
+5. **Load on the nightly:** a whole take now reads about 445 MB more. The nightly
+   already reads the stores it monitors. A take is weekly.
+6. **CL-1428 (live object writes refused):** a take writing about 4,038 objects meets a
+   transient refusal more often than a one-store take. CL-1428's retry should land
+   first, or with this.
+7. **A file under `data/cache/` that is E by suffix but is not a ledger:** the census
+   rule is `.jsonl` means E. The three single files (`certified_holdings_fetch_log.jsonl`,
+   `fundamentals`, `fx_candles`) and the 340 Binance OHLCV logs (5.5 MB) come along.
+   All three single files are logs of what was fetched, so they are evidence too.
+
+**What the mechanism does that the check does not require (R3).** The snapshot now
+holds the point-in-time vendor record the PIT replay stands on, so a restatement can be
+proven from the branch and not only from the live disk. "Whole" now means every E store
+the class table names, not every one the walker happened to visit.
+
+**Pre-registration for step 4:** the build's plants (RED on HEAD) are written before
+the code:
+(a) a whole take captures a D/E file under `data/cache/`;
+(b) a take that names every `on_disk` store but not the cache store is NOT whole;
+(c) `on_disk(SNAPSHOT)` is unchanged, so the monitor and the ignore block do not grow
+(twin);
+(d) a `cache` U-class file is never captured (twin).
+Pass means all four hold.
 
 ## Appendix A: the measurement script, verbatim (run as `py -3.14 pack_measure.py <scratch dir> 300 8`)
 
