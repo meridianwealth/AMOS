@@ -84,19 +84,23 @@ def launch_harness(seed: int, repo_root: str = ".", python: Optional[str] = None
     py = python or sys.executable
     script = os.path.join(repo_root, "scripts", "plant_strategies.py")
     os.makedirs(log_dir or plants, exist_ok=True)
-    log = open(os.path.join(log_dir or plants, f"run_{seed}.log"), "a", encoding="utf-8")
-    cmd = (f'"{py}" "{script}" generate --seed {seed} && '
-           f'"{py}" "{script}" judge --seed {seed} && '
-           f'"{py}" "{script}" judge --seed {seed} --trap-leak')
+    log_path = os.path.join(log_dir or plants, f"run_{seed}.log")
+    # F20 / CL-1175 (2026-12-10): the detached child opens and writes its OWN log through
+    # plant_launch.py (stdlib only, run by path). A handle redirected by this launcher, or a
+    # redirection inside a `cmd /c` line, receives nothing from a DETACHED_PROCESS child
+    # (measured, research/R-CL1175-plant-harness-silent.md), so every run's log was 0 bytes and
+    # three weeks of an import error were silent.
+    runner = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plant_launch.py")
+    argv = [py, runner, log_path, py, script, str(seed), repo_root]
     try:
         # F20 / CL-1028 (2026-12-02): BREAKAWAY_FROM_JOB as well, as the promotion attempt
-        # (release_promotion._DETACHED) and the ruled-behaviour renewal already launch: without it the
-        # run stays in the nightly task's job, and no run launched on 2026-11-22 or 2026-11-29 left a
-        # manifest. The probable cause, not a proven one: research/R-CL1028-plant-harness-dark.md.
+        # (release_promotion._DETACHED) and the ruled-behaviour renewal already launch. CL-1028 named it
+        # the probable cause of the dark runs; CL-1175 measured the cause: an import error in
+        # scripts/plant_strategies.py from 2026-11-18. The flag stays: the run must outlive the nightly.
         flags = (getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
                  | getattr(subprocess, "CREATE_BREAKAWAY_FROM_JOB", 0))
-        subprocess.Popen(cmd, shell=True, cwd=repo_root, stdout=log, stderr=subprocess.STDOUT,
-                         stdin=subprocess.DEVNULL, creationflags=flags)
+        subprocess.Popen(argv, cwd=repo_root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, creationflags=flags)
     except OSError as exc:
         return f"the harness could not be launched: {exc}"
     return None

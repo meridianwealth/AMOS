@@ -120,9 +120,8 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
     ("adaptive_apex/research/loop_record.py", "event", 'with path.open("ab") as fh:'):
         ("NO_WRITE", "opened only to os.fsync after the row went through append_line"),
     # ---- SINK: a child process's output file, one per run
-    ("adaptive_apex/health/plant_weekly.py", "launch_harness",
-     'log = open(os.path.join(log_dir or plants, f"run_{seed}.log"), "a", encoding="utf-8")'):
-        ("SINK", "stdout of the detached plant run for this seed: run_<seed>.log"),
+    # F20 / CL-1175 (2026-12-11, session A10): launch_harness no longer opens the run's log; the
+    # detached runner adaptive_apex/health/plant_launch.py writes it by exclusive create, not append.
     ("adaptive_apex/health/release_promotion.py", "start_daily_attempt", 'fh = open(log, "a", encoding="utf-8")'):
         ("SINK", "stdout of the day's promotion run: promotion_runs/<day>.log"),
     # F257 / CL-946 (session A9, 2026-12-05): the nightly's detached batched-close shadow run, the same shape

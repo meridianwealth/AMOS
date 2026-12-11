@@ -72,10 +72,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
-from adaptive_apex.governance.locked_append import open_append
 
+# F20 / CL-1175 (2026-12-10): the path FIRST. The two imports below were added above this line on
+# 2026-11-18 and 2026-11-19, so the script, run by path as the weekly harness runs it, raised
+# ModuleNotFoundError before doing anything, and no sealed-plant seed was made after 2026-11-08.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
+from adaptive_apex.governance.locked_append import open_append  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 PLANTS = REPO / "data" / "plants"
