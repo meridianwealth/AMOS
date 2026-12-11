@@ -2,7 +2,7 @@
 
 Session A4, worktree wt-A4, F58-TRACKED-LIVE-STORES / CL-1423, 2026-12-11.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1: what exists, measured (live tree, read-only, 2026-12-11)
 
@@ -60,4 +60,85 @@ vintage ledger cannot be re-fetched: the vendor serves only today's bytes.
   not. `vintages/kept/*.csv` (the superseded bytes) are U-UNCLASSIFIED today and are
   in scope for the reading, not the build.
 
-**Simulation leg:** none yet (step 4 declares the gate or the planted run).
+
+## 2. Step 2: sources, graded, and our own measurement
+
+### 2.1 Sources (research leg, 2026-12-11, read through a summarising fetch tool)
+
+| Grade | # | Source | Quote | Scope |
+|---|---|---|---|---|
+| A | 1 | git-pack-objects, OPTIONS. https://git-scm.com/docs/git-pack-objects | "The default value for --window is 10 and --depth is 50." / "delta compression is not used on objects larger than the `core.bigFileThreshold`" | Our files (about 120 KB) are far under the threshold, so they are delta candidates. No size figures. |
+| A | 2 | Pack heuristics, git technical docs. https://github.com/git/git/blob/master/Documentation/technical/pack-heuristics.adoc | "we prefer to delta against larger objects, so that we have lots of removals" | For a growing file, the newest version is the whole base and older ones are deltas. Informal and old. |
+| A | 3 | Pro Git, Git Internals: Packfiles. https://git-scm.com/book/en/v2/Git-Internals-Packfiles | "although you added only a single line to the end of a 400-line file, Git stored that new content as a completely new object" | Before gc, each version is a whole zlib object. After packing, the older version was a delta of about 20 bytes. One 22 KB file, two versions. |
+| A | 4 | git-gc, CONFIGURATION. https://git-scm.com/docs/git-gc | "When there are approximately more than this many loose objects … The default value is 6700." | At about 3,430 changed files a week, auto-gc packs roughly every second week. |
+| B | 5 | GitHub blog, "Scaling Git's garbage collection" (GitHub sells git hosting). https://blog.github.com/engineering/scaling-gits-garbage-collection/ | "each object in a repository requires around 150 bytes of memory during repacking" | Hosting scale. Our addition is about 3,700 objects a week. |
+| C | 6 | **Argues the other way.** Shcheklein (CTO at Iterative, which sells DVC). https://dev.to/shcheklein/how-to-version-large-files-with-git-2ij1 | "It's not a secret, Git doesn't handle large files well" | About large single files. Ours are small text files. Not leaned on (C). |
+| A | 7 | NIST glossary from SP 800-92, log archival. https://csrc.nist.gov/glossary/term/log_archival | "Retaining logs for an extended period of time, typically on removable media" | Archival keeps the logs, not their hashes. Abstract depth (the PDF did not decode). |
+| A | 8 | NIST glossary from SP 800-92, log file integrity checking. https://csrc.nist.gov/glossary/term/log_file_integrity_checking | "Comparing the current message digest for a log file to the original message digest" | A digest checks kept bytes. It does not replace them. |
+| A | 9 | RFC 6962 sections 3.1 and 8. https://www.rfc-editor.org/rfc/rfc6962 | the log "MUST store the entire chain used for verification" | Only third-party auditors may hold hashes alone. Used by analogy. |
+
+Not fetched: the SP 800-92 PDF text, the Atlassian big-repository article, RFC 3161, and any measured account of many small append-only files in git (none found).
+
+**Decided on A, shaped by B.** Keeping the history means keeping the BYTES (7, 8, 9). A hash chain alone (the cheapest option) does not meet the ruling's "history kept". Git stores growth as whole objects until gc, then as deltas against the newest version (2, 3), so whole-file weekly blobs should pack small. Nothing measured it on files like ours, so we measured it (2.2). The other-way source (6) is about large files, which ours are not.
+
+### 2.2 Measured on our own files (derived from data; the script is Appendix A)
+
+300 vintage ledgers sampled from the live `data/cache/vintages/` (seed 1423, copied read-only into a scratch repository). We built 9 weekly versions of each by dropping 2 rows per week from the end, one commit per week, then ran `git gc`.
+
+| Measure | Bytes | Ratio to current size |
+|---|---|---|
+| Current size of the 300 files | 35,902,692 | 1.000 |
+| Raw bytes of all 9 versions | 303,743,497 | 8.46 |
+| Loose objects before gc | 16,111,867 | 0.449 |
+| **Packed after gc** | **4,225,403** | **0.118** |
+
+Scaled to all 3,695 files (444.6 MB): about 52 MB packed for 9 weeks of history, and about 22 MB of loose objects a week between gcs (0.449 / 9 × 444.6 MB). The scaling assumes the sample is representative. Rows per week is our a priori figure (2), which is low for daily ledgers. More rows a week makes bigger deltas, but they are still append-only. The run needed 1 git retry inside its own scratch repository, the CL-1428 refusal again.
+
+### 2.3 Two more owners, read in step 2
+
+- **The backup.** `adaptive_apex/governance/backup.py` line 138: *"data/ subtrees not copied: the vendor series cache (refetchable, 6.3 GB)"*, so `SKIP_DATA_DIRS = ("data/cache",)`. "Refetchable" is true of the series CSVs and FALSE of the vintage ledgers and their `kept/` copies. So the stated reason does not cover what the exclusion drops: R4 clause (a), the finding itself.
+- **The other readers of `on_disk(SNAPSHOT)`.** `scripts/run_health_checker.py` line 222 builds the nightly append-only monitor from it, with one ARCH.append_only receipt per store. `adaptive_apex/health/aimed_plants.py` line 75 also reads it, and `live_stores` lines 484 and 543 read it for drift and the ignore block. Widening `on_disk` itself would add about 4,038 nightly receipts and 4,038 ignore-block lines (the whole of `data/cache/` is already ignored by one line). **So the snapshot's walk must widen, not `on_disk` for everyone.**
+
+The measurement script is Appendix A, run on a copy. Step 4 declares the simulation leg.
+
+## Appendix A: the measurement script, verbatim (run as `py -3.14 pack_measure.py <scratch dir> 300 8`)
+
+```python
+"""CL-1423 step 2 measurement: pack cost of weekly whole-file blobs of append-only vintage ledgers.
+Copies N files from the live tree (read-only), builds W weekly versions per file by truncating the
+newest rows (each week = the rows observed in that week by observed_at), commits each week into a
+scratch repo, and reports raw bytes, loose bytes, and packed bytes after gc --aggressive=no."""
+import os, sys, json, subprocess, shutil, random
+LIVE = "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/cache/vintages"
+out, n, weeks = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+random.seed(1423)
+files = sorted(f for f in os.listdir(LIVE) if f.endswith(".jsonl"))
+pick = random.sample(files, min(n, len(files)))
+if os.path.exists(out): shutil.rmtree(out)
+os.makedirs(out); import time
+RETRIES = [0]
+def g(*a):
+    for i in range(6):
+        r = subprocess.run(["git", "-C", out, *a], capture_output=True)
+        if r.returncode == 0: return r
+        RETRIES[0] += 1; time.sleep(0.5 * 2 ** i)
+    raise RuntimeError(r.stderr.decode(errors="replace"))
+g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t"); g("config", "gc.auto", "0"); g("config", "core.autocrlf", "false")
+data = {f: open(os.path.join(LIVE, f), "rb").read().splitlines(keepends=True) for f in pick}
+raw = 0
+for w in range(weeks, -1, -1):          # week `weeks` ago ... now
+    for f, rows in data.items():
+        keep = rows[:max(1, len(rows) - 2 * w)]   # ~2 rows a week (210 rows over ~8 weeks of daily fetches is more; conservative-low growth)
+        b = b"".join(keep); raw += len(b)
+        open(os.path.join(out, f), "wb").write(b)
+    g("add", "-A"); g("commit", "-qm", f"week -{w}")
+def du(p):
+    return sum(os.path.getsize(os.path.join(d, x)) for d, _, fs in os.walk(p) for x in fs)
+loose = du(os.path.join(out, ".git", "objects"))
+g("gc", "-q")
+packed = du(os.path.join(out, ".git", "objects"))
+cur = sum(len(b"".join(r)) for r in data.values())
+print(json.dumps({"files": len(pick), "weeks": weeks + 1, "current_bytes": cur, "raw_all_versions": raw,
+                  "loose_objects_bytes": loose, "packed_bytes": packed,
+                  "packed_over_current": round(packed / cur, 3), "loose_over_current": round(loose / cur, 3), "git_retries": RETRIES[0]}))
+```
