@@ -122835,3 +122835,26 @@ LEFTOVERS:
 RULINGS: none. No ruling was needed or given; option (a) was the assistant's routing of an engineering fix.
 
 FILES. Build dd4b6ca8: `tests/test_one_register.py`. This act: `MILESTONE_LEDGER.md` (this addendum), `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`. Vault: `05-build/open-items.md` CL-1430 Status cell.
+
+## Addendum 1708 — F58 / CL-1428 FIXED at 86c31654: the evidence snapshot retries a content-addressed object write into the live repository that a held file refused, and never retries update-ref (2026-12-11, session A4, worktree wt-A4)
+
+**Context.** CL-1428 was logged by A4 on 2026-12-11 (vault 8861416, door lines 50b45cf1), at amos-assistant's routing after CL-550 and CL-1041 were read and found not to cover it. Note: `research/R-CL1428-live-object-write-retry.md`.
+
+**THE GAP (R3).** `evidence_snapshot._git` made one call and raised on any failure. On 2026-12-11 the live whole take for addendum 1700 failed with "git hash-object -w --stdin: error: unable to write file .git/objects/f8/..: Permission denied", and safe_commit failed on write-tree with the same text. Both passed on a re-run. CL-550's `git_env.run_scratch` retries exactly this text, but only for a harness's scratch repositories. Since CL-1203 the nightly takes a whole snapshot weekly, and since CL-1423 that take writes about 4,038 more objects, so it is the writer most exposed to the refusal. The cause (a scanner, an indexer, or a peer git holding the file) is NOT located, said.
+
+**BUILT (86c31654).** In `evidence_snapshot._git`, an `OBJECT_WRITES` call (hash-object, update-index, write-tree, commit-tree, read-tree) refused with a `git_env.TRANSIENT_MARKS` text is retried after each of `git_env.SCRATCH_RETRY_DELAYS_S`. Both are reused, so no new number: 0.5, 1, 2 and 4 s, at most 7.5 s per call. Each retry is printed to stderr with git's own text. `update-ref` is never retried: its compare-and-swap refusal still reads `_Moved`, and the take rebuilds on the new parent as before. Any other failure raises at once.
+
+**What the mechanism does that the check does not require:** each retry is logged with git's own text, so the nightly's log measures how often the live store refuses. That is what CL-1428's unlocated cause needs next.
+
+**Not built, said:** safe_commit's git calls. A commit is attended: the author sees the refusal and re-runs, as this session did twice. The nightly is not attended.
+
+**PROOF.**
+- `tests/test_cl1428_live_object_write_retry.py` (new): 5 collected. On aacea3af the 2 plants fail and the 3 twins pass: spent retries raise, a non-held-file failure is never retried, and update-ref is never retried. After the build, 5/5.
+- With the CL-1423 and CL-1203 plants: 16/16.
+- Focused (`tools/suite_time.py focused --scanners --run`): 1,005 collected, 1,005 passed. Live lane: 4/4.
+
+LEFTOVERS: submit a new F58 close (A4, now) | receipt wording via last_whole after A10 releases run_health_checker.py
+
+FILES. `adaptive_apex/governance/evidence_snapshot.py` (`OBJECT_WRITES`, `WRITE_RETRY_DELAYS_S`, `_git`), `tests/test_cl1428_live_object_write_retry.py` (new), `research/R-CL1428-live-object-write-retry.md` (new), `research/cl1428/focused_raw.txt`, `adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json` (1428 DONE).
+
+RULINGS: none yet. Nothing was self-resolved: the marks and the delays are CL-550's (addendum 1275), reused.
