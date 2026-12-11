@@ -226,3 +226,50 @@ cut over on two point estimates. Every source bears by analogy unless marked dir
   KC4-countable re-ruling (its own words), so a weakness found here goes to Hussain and is not
   edited.
 - **O-C** (carve-outs) gains nothing from the research: every carve-out is a second source.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation
+
+**Refinement.** No option is added. Steps 1 and 2 leave four options: O-A (filter now), O-B (the
+design's gated cutover), O-C (filter now, with carve-outs) and O-D (the baseline). Two things are
+refined, and neither is a new option:
+- **O-B's reader.** `load_targeting_rows` drops `mode` (step 1, O-B). O-B needs the creation
+  consumer to read `mode` and `cutover_ref`, and to filter only on `sole_source` with a reference.
+  That is the contract as already built, and it adds no new number.
+- **O-B's rule is taken as pre-registered.** Step 2 (S7-S9) says the two-point-estimate rule may
+  be noisy. That is NOT refined here, because changing the rule is *"a KC4-countable re-ruling,
+  not an edit"* (the pre-registration's own words). Step 4 measures the rule's error rates at our
+  scale, and the result is reported to Hussain beside this recommendation. It is not acted on.
+
+**Pooling, fixed before any prediction.** Each criterion is pooled over the full phase per
+source, as the pre-registration says (*"each computed over the FULL phase, no partial reads"*).
+It is not computed per class or per cell.
+
+**RECOMMENDATION: O-B — read addendum 1712 as the design's gated cutover.** The fabric's
+targeting table becomes creation's sole instrument source when the pre-registered comparison
+(2026-09-01) shows the table at least the incumbent's equal over one full phase. The cutover is a
+phase-boundary event that flips `mode` to `sole_source` with a `cutover_ref`. Until then the table
+reorders creation's queue (it now matches equity and fx too, CL-1431) and filters nothing.
+
+**The reason, from steps 1 and 2.**
+1. **"Stick to the design" binds to the design's text**, and that text gates the cutover (Q3,
+   addendum 163; the constructor refuses `sole_source` without `cutover_ref`). O-A writes around
+   both and re-opens Q3 by name (step 1, O-A (i)). O-B re-opens nothing.
+2. **The measured cost of O-A is large and lands now.** It keeps 120 of 1,258 instruments
+   (9.5%). It drops every forex, commodity, sukuk, REIT and certified-fund cell. Under the F322
+   cut it drops BTC-USD and every Group A spot-route crypto. And its named cover does not reach
+   creation (step 1, 1.1 and 1.2). O-B moves that cost to a boundary and makes it conditional on
+   evidence.
+3. **The research supports a shadow-first, pre-registered switch with rollback (S1, S3, S4)**, and
+   no source supports a switch with no comparison. The one source that argues the other way (S5)
+   argues for a shorter designed test. That is a possible re-ruling of the rule, which is
+   Hussain's to make, and it is not grounds for O-A.
+4. **O-C is O-A with a second source** and a builder's carve-out list, which is a governance call
+   (S10).
+
+**What would change this recommendation:** Hussain stating that 1712 was meant to override Q3,
+which is O-A, his call. Step 4 cannot change it in O-A's favour. If step 4 finds the pre-registered
+rule uninformative at our N, that is a finding about O-B's gate, carried to him as a separate
+question (§46.3 or a re-ruling of the pre-registration), never as a reason to cut over without a
+gate.
