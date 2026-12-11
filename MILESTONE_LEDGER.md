@@ -123910,3 +123910,52 @@ LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone 
 FILES. `adaptive_apex/research/hunt_allocation.py`, `scripts/loop_background.py`, `tests/test_cl1413_family_quota.py` (new), `research/R-CL1413-family-quota.md` (new), `research/data/R-CL1413/` (new: measure.py, measure_2026-12-11.txt, replay.py, replay_2026-12-11.txt, plants_on_head_6916e7b4.out), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none yet. The row is `eng`. P-R37 and CL-39 sub-ruling 2 are applied unchanged; the P-R33 cut question is a LEFTOVER for its boundary, not asked here.
+
+## Addendum 1740 — F333 / CL-1414 BUILT at 626e6e32 (record and reader half): a presence record shows when each attempt happened, the data time it read, and which screen KC4 trial asked its question; the recut's own date moves to `recorded_on` and counts do not move (session A1, worktree wt-A1, 2026-12-11)
+
+**The hand.** CL-1414 ([FABRIC], C-L8, eng, ruling `no`) was logged by A6 from the fabric contract step 3 (research/R-FABRIC-CONTRACT-2026-12-10.md section 5). F333-PRESENCE-ATTEMPT-IDENTITY was handed to A1 from batch B-2026-12-11c; amos-assistant gave the start. Claimed at 6916e7b4 on the presence files; `scripts/loop_background.py` waited on A9 / F332, so the writer half is a second commit (below). The build ran on the tree synced to 4d6d5780.
+
+**The row (R4, with file and quote).** `adaptive_apex/prospecting/presence_seeding.py`, `recut_from_bg_progress`: `first_attempt_on=recut_on, last_attempt_on=recut_on,` and `trial_ids=(f"kc4-pool:cells {instrument}|{family} (already "` / `"counted at occurrence)",),`. **Answered at step 3, by clause (a):** the record's own docstring says the recut cites *"the ORIGINAL trials the attempts already consumed"*, C-L8 asks *"one KC4 trial id per attempt"* with dates, and the code does neither. Step 5 found the fields on the source rows (`t`, `run_id`, `seq`, `data_as_of` since F09 / CL-69, 2026-10-13) and the screen's trial in the KC4 pool, unread. The pre-registration rules no dates or ids, so no criterion changes.
+
+**The gap, named (R3).** Missing: per-attempt identity on a presence record. Today every record reads as tried on the day the recut ran, and cites one string per cell that is not a trial id; the loop's screen and pilot marks drop `probe`, the screen's registered trial id, although it is in scope.
+
+**What the mechanism does that the check does not require.**
+- records each attempt's DATA time (`data_as_of`), the one a held-out boundary is checked against (C-G17), not only a wall date;
+- says how each trial id was found (`row` or `joined`), and joins an unnamed attempt only to the ONE registered screen row whose instrument, bar size, rule and date are the cell key's own; anything else stays unidentified;
+- writes UNRECORDED for an attempt with no time, never the recut date, and anchors first and last dates by source order;
+- refuses a record whose dates or ids its attempts do not show, so the recut date cannot come back;
+- keeps a judged row's strategy trial beside the screen trial, never in its place;
+- carries the recut date as `recorded_on`, which `health/backfill.py` reads before `first_attempt_on`, so that reader's dating does not move;
+- reads the pool with `strict=False`, so a bad pool line loses a join and never stops the presence refresh (the CL-1155 outage class).
+
+**Measured on the live stores** (`research/measure_cl1414_presence_attempts.py` -> `artifacts/cl1414_presence_attempts/measure_20261211.json`; probes `artifacts/cl1414_presence_attempts/join_probe_20261211.txt`).
+- Census against the recut at 4d6d5780, same bytes: 8,712 records, 0 moved in attempts, hits, passes, presence or snapshot.
+- 22,903 attempts: 7,811 dated; 10,283 carry a screen trial id (every stamped attempt; all joined until the writer half lands); 0 ids shared; 12,620 unidentified, all unstamped.
+- First attempt dated on 1,228 records (UNRECORDED 7,484); last dated on 5,166, 2026-10-13 to 2026-12-11. The old recut dated 8,712 of 8,712 on the recut day.
+- Store 7.1 MB to 12.6 MB; recut 4.2 s to 7.1 s.
+- The join was wrong three times before it was right: wall date, data date and date part matched 0 of 6,330, because the pool spells the instrument with its bar size.
+
+**Research** (`research/R-CL1414-presence-attempt-identity.md` section 6). A: every trial enters the count and the counter never runs back (Bailey & López de Prado 2014). Against: Harvey & Liu 2015 and DSR Appendix A.3 say a judged or effective count suffices and ask no per-trial field. B (FDA 2018, MHRA 2018, regulators): a record carries its time and id, written at the act, never recreated; a correction stays visible. Decided on A, shaped by B. The count is unchanged, past times are never filled in, and past ids are only joined to pool rows written when the screen ran, each marked `joined`.
+
+**Proof.**
+- `tests/test_cl1414_presence_attempt_identity.py`, 17 collected. On HEAD 4d6d5780: 15 failed, 2 passed. With the build: 17 passed.
+- Focused WITH scanners: 1,165 collected, 1,162 passed. 2 failed and 1 error were ENV: a git temp-dir permission and a closure-key race under load. `test_one_closure_key_runs_one_at_a_time`, `test_q12f_twin_a_pin_moved_forward_names_what_arrived_and_left` and `test_the_stager_refuses_and_stages_nothing` pass alone, 3 of 3.
+- Live lane: 6 collected, 6 passed.
+- Simulation leg (planted run): the plant file. No figure moves, and the census stands in for an MC.
+
+**Break-test, the seven items.**
+- No holdout, no look, no cost difference.
+- The join key holds no outcome and is unique-or-nothing.
+- The count is unchanged, and attempts with no trial of their own are named unidentified, never given another's id.
+- The pre-registration's five dated sections and CL-1155's vocabulary contract stand.
+- `cell_prediction.parse_cell_key` is reused, so nothing is duplicated.
+
+**Still owed in this cluster.** The writer half: `mark()` takes `trial_id` and the screen, pilot and judged marks pass `probe`, with two plants. It lands when `scripts/loop_background.py` is free, as a dated note under this addendum.
+
+**Learn (step 23).** The row asked for dates and ids. Step 5 found that the store already held both for every attempt since 2026-10-13, so the gap was mostly a reader gap. The id join only became exact once the pool's own spelling was read, after three keys built from the row's side had failed.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/prospecting/presence.py`, `adaptive_apex/prospecting/presence_seeding.py`, `scripts/loop_fabric.py`, `tests/test_cl1414_presence_attempt_identity.py` (new), `research/R-CL1414-presence-attempt-identity.md` (new), `research/measure_cl1414_presence_attempts.py` (new), `artifacts/cl1414_presence_attempts/` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none yet. The row is `eng`, ruling `no`; nothing self-resolved, no provisional.
