@@ -3877,6 +3877,8 @@ FAULT_CLASS: Dict[str, str] = {
     # ibkr_backfill never says a statement's fills will carry no price unit
     # (F79 leftover)
     "CL-1434": "K05",
+    # C-O9/C-O10 extractability priors with no producer (split from CL-1402)
+    "CL-1433": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
