@@ -60,11 +60,11 @@ def load():
     return g, head, cand
 
 
-def live_replay(g, head, cand):
+def _live_series(g):
+    """Every live intraday series with records and a witness: (sym, iv, raw, witness, records)."""
     from adaptive_apex.data_vendors import market_data as md, split_records as sr
     md.CACHE = g.LIVE / "data" / "cache"
     sr.SPLITS_DIR = md.CACHE / "splits"
-    moved, applied, seam_left, n_series = [], 0, [], 0
     for sp in sorted(sr.SPLITS_DIR.glob("*_splits.csv")):
         safe = sp.name[:-len("_splits.csv")]
         sym = safe[: safe.rfind("_")] + "." + safe[safe.rfind("_") + 1:]
@@ -79,8 +79,31 @@ def live_replay(g, head, cand):
                 continue
             raw = md._read_cached(p, lambda rr: [(x["date"], float(x["value"])) for x in rr])
             w = sr.adjusted_daily_witness(sym, raw)
-            if not raw or not w:
-                continue
+            if raw and w:
+                yield sym, iv, raw, w, recs
+
+
+def feasibility(g, head, cand):
+    """o4e (R-CL951-1, ratified addendum 1542), read BEFORE anything is scored: each declared deciding
+    input's decision count, from the design's own constants or from HEAD's verdicts alone (no
+    candidate reading, no outcome). seeds: the planted worlds this run decides; c6_seeds: the
+    mc_f70 runs; consulted_set: the live records HEAD serves raw or holds (C1's domain); young_hold:
+    the C6 runs whose S7 and S9 read it; guard: the W3g worlds (C4's domain)."""
+    from adaptive_apex.governance import prereg_feasibility as PF
+    fwd = [r for r in g.RATIOS if r >= 1]
+    worlds = (len(g.RATIOS) * 5 + len(fwd) * 2) * len(g.Q_NOISE) * g.N_WORLDS
+    consulted = sum(1 for sym, iv, raw, w, recs in _live_series(g)
+                    for hr in head.adjust(sym, raw, recs, witness=w).readings if cand._consulted(hr))
+    return PF.require_inputs({"seeds": PF.times_entry(worlds),
+                              "c6_seeds": PF.times_entry(len(C6_SEEDS)),
+                              "consulted_set": PF.times_entry(consulted),
+                              "young_hold": PF.times_entry(len(C6_SEEDS)),
+                              "guard": PF.times_entry(len(fwd) * len(g.Q_NOISE) * g.N_WORLDS)})
+
+
+def live_replay(g, head, cand):
+    moved, applied, seam_left, n_series = [], 0, [], 0
+    for sym, iv, raw, w, recs in _live_series(g):
             n_series += 1
             h = head.adjust(sym, raw, recs, witness=w)
             a = cand.adjust(sym, raw, recs, witness=w)
@@ -122,6 +145,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     g, head, cand = load()
+    feas = feasibility(g, head, cand)             # o4e: before anything is scored
     cells = [g.score_cell(a.seed, r, s) for r in g.RATIOS for s in g.Q_NOISE]
     live = live_replay(g, head, cand)
     c6 = run_c6(cand)
@@ -133,7 +157,7 @@ def main(argv=None) -> int:
     c5 = all(c["worlds"][k]["step_wrong_bar"] == 0 for c in cells for k in ("W1b", "W4", "W5"))
     c6_ok = all(v for ok in c6.values() for k, v in ok.items() if k != "S4")
     rec = {"r24": R24, "prereg": PREREG3, "gate1": GATE1, "seed": a.seed, "n_worlds": g.N_WORLDS,
-           "cells": cells, "live": live, "c6": c6,
+           "feasibility": feas, "cells": cells, "live": live, "c6": c6,
            "s4_reported": {s: ok.get("S4") for s, ok in c6.items()},
            "w3_single_record_step_applied": [[c["ratio"], c["s_q"], c["worlds"]["W3"]["step_applied"]]
                                              for c in cells if "W3" in c["worlds"]],
