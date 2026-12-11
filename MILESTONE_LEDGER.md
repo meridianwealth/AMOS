@@ -123003,3 +123003,44 @@ FILES. `adaptive_apex/prospecting/fabric_ledger.py`, `budget_governor.py`, `emis
 LEFTOVERS:
 * LIMIT — a separate event kind for a below-cut shortfall is a governance act (FabricEvent's own docstring), Hussain's if wanted; today it is a proposal row whose reason says SHORTFALL RECORDED
 * LIMIT — compute is recorded UNMETERED, not metered; a deterministic compute meter is not built
+
+## Addendum 1715 — F43 / CL-1115 BUILT at 338b3066: the LSE daily bar is complete at its closing auction's bound, 16:50 London, not at the end of continuous trading (16:30); the bound is read from LSEG's own Business Parameters and covers every published extension (session A11, worktree wt-A11, 2026-12-11)
+
+Session A11, worktree wt-A11. Cluster F43-TRUSTED-PREFIX-UNENFORCED, row CL-1115 (audit V-115). The dispatcher handed it to A11 on 2026-12-11 at A11's F324 close submit. amos-assistant confirmed option (a) the same day: finish CL-1115, and leave CL-1200 parked on R-CL1200-1 by name. Note: `research/R-CL1115-lse-closing-auction.md`.
+
+**The defect, file and quote.** `adaptive_apex/runtime/session_calendar.py`, the LSE `VenueCalendar` at 976394e1: *`open_time=_dt.time(8, 0), close_time=_dt.time(16, 30),`* with no `closing_print_end`. `VenueCalendar.bar_close_utc` reads *`at = self.closing_print_end or self.close_time`*, so an `.LSE` or `.L` daily bar was trusted from 16:30:00 London, the end of continuous trading. The official close is the closing auction's uncross, which comes after it. The R4 routing was answered at step 2: the field's own comment says *"A daily bar is not complete before it"*. HKEX, ASX, TSX and KRX declare it; LSE did not.
+
+**The source (R1: primary source cited).** LSEG, *Millennium Exchange & TRADEcho Business Parameters*, "as at 23 October" 2026. I parsed the xlsx's own XML directly; the rows and the reader are committed under `research/R-CL1115-gate/` (sha256 of the bytes c6779adf...52d2).
+- Trading Cycles, for SETS-L1 and the ETF cycle NE OB CAC: *"Closing Auction Call 16:30:00 / *16:35:00"*, *"Closing Price Crossing Session # *16:35:00 / ~16:40:00"*. Legend: *"* = subject to 30 second random periods and any price or market order extensions"*, *"~ = delayed by 5 minutes if 1 extension or by 10 minutes if more than 1 extension"*. So the closing price is set before 16:50:00.
+- Cross-check from the Trading Service Breakdown for SETS and ETPs: price monitoring extension 5 min, at most 2; market order extension 2 min, at most 1; random period 30 s. The latest uncross is therefore 16:49:00 (derived).
+- Sector Breakdown column BB: at most 2 closing price-monitoring extensions on every SETS sector, ETF sectors included. Only the Private Securities Market carries 5, and that market runs a non-daily auction. This settles the ETF factsheet's "four or five", which is the opening-auction column.
+- Argues the other way, not adopted: Cboe Europe's 6-minute maximum is Cboe's own auction, not LSE's.
+
+**The build (338b3066).**
+- The LSE `closing_print_end` is 16:50 London, built in Europe/London, so BST/GMT move it by construction: 15:50Z in summer, 16:50Z in winter. The `source` text quotes the workbook.
+- `KNOWN_GAPS_UK` names the half-day limit: an Early Close Day auction ends about 12:40, but the bar is withheld until 16:50. That is late, never early.
+- The session state machine still reads `close_time` 16:30, because no continuous-trading order can be entered during the auction.
+- What it does that the check does not require (R3): it covers the published extensions, not only the scheduled uncross the register row quoted (16:35:00-16:35:30). It applies to every `.LSE` and `.L` symbol through `EQUITY_SUFFIX_VENUE`. Its readers (`bar_completeness`, `bar_refresh` due times, `series_clock.anchor_close_utc`) take it with no change of their own.
+
+**A consumer on the live path, surfaced and not decided here.** `scripts/t2_live_run.py` `_decision_bar` times the ISUS decision bar by `series_clock.anchor_close_utc`, which now reads 16:50 London. T2 stops at the order edge: its transport is not wired. The change only withholds, for 20 more minutes, a close the venue has not yet formed. `tests/test_cl1343_held_series.py::test_plant_t2_decision_bar_reads_the_held_route_on_its_own_close` pinned the literal 16:30Z. It now reads the LSE close from the calendar and keeps its stated intent ("the held series' own clock ... not midnight"). The file has 16 tests at HEAD and 16 after the edit. No registered venue closes between 16:30 and 16:50 London, so no cross-venue join changes order.
+
+**Measured (derived from data, note section 8).** The tester bar refresh store has 32 `.LSE` rows (DPLM.LSE, 2026-11-19 to 2026-12-10).
+- On 2 of 16 due days the first fetch fell inside 16:30:00-16:35:30 London (2026-11-20 at 16:34:20, 2026-11-27 at 16:32:56). Both returned NOT_YET.
+- Every GOT was at 17:34:21 London or later.
+- The defect is therefore LATENT: EODHD's own publication lag has hidden it. By R4 clause (c), that lag explains why no bad value was taken; it places no bound on the error if the vendor ever publishes sooner.
+
+**Proof.**
+- `tests/test_cl1115_lse_closing_auction.py`, 7 collected. Against HEAD 976394e1's calendar the 5 plants were RED: fetches at 16:31, at 16:35:10 and at 16:48:59 inside the longest extension, the bound in both zones, and the source naming the auction. The 2 twins (a fetch at 16:50:01 trusted; the session state still closed at 16:30) were GREEN on both. After the build: 7 passed.
+- Focused set (`tools/suite_time.py focused --paths ... --scanners --run`, loop census added): 1131 collected, 1117 passed, 1 skipped, 6 failed and 7 errors. All 13 are git-subprocess tests in pytest temp repositories (*"Command '['git', 'add', '-A']' returned non-zero exit status 128"*) under xdist load. Re-run serially with the change in place: 33 of 33 passed (ENV).
+- Live lane: 4 collected, 4 passed.
+- No Monte Carlo: no figure is chosen from data, and the change can only withhold.
+
+**Drill step skipped (step 23):** none. CL-1115 is not a live fix-loop row (`fix_loop.py take CL-1115`: *"not a live row in the queue"*), so `take`/`diagnose`/`prove`/`record` do not apply. The proof is the plants above and the progress row at step 17. Correction of my own: my first focused run was wrapped in `timeout 590`, which killed the workers at 76%; it was re-run whole.
+
+**CL-1200 stays parked on R-CL1200-1 by name** (addendum 1671). Nothing was built on it.
+
+RULINGS: none yet. Nothing self-resolved and nothing PROVISIONAL: the value is registered under addendum 768 (calendar fields carry their primary source), as CL-62's KRX value was, and a primary source was read. The T2 decision-bar timing above is surfaced to amos-assistant.
+
+FILES. `adaptive_apex/runtime/session_calendar.py`, `tests/test_cl1115_lse_closing_auction.py` (new), `tests/test_cl1343_held_series.py`, `research/R-CL1115-lse-closing-auction.md` (new), `research/R-CL1115-gate/read_business_parameters.py` (new) and `research/R-CL1115-gate/business_parameters_rows.txt` (new) (338b3066); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: CL-1200 consumes provisional daily closes until R-CL1200-1 is answered — `RULING — R-CL1200-1`
