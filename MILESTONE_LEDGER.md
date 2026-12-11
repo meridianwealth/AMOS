@@ -122853,7 +122853,11 @@ FILES. Build dd4b6ca8: `tests/test_one_register.py`. This act: `MILESTONE_LEDGER
 - With the CL-1423 and CL-1203 plants: 16/16.
 - Focused (`tools/suite_time.py focused --scanners --run`): 1,005 collected, 1,005 passed. Live lane: 4/4.
 
-LEFTOVERS: submit a new F58 close (A4, now) | receipt wording via last_whole after A10 releases run_health_checker.py
+~~LEFTOVERS: submit a new F58 close (A4, now) | receipt wording via last_whole after A10 releases run_health_checker.py~~ *(struck 2026-12-11, corrected on the next line: the close reads these items untagged)*
+
+*Dated note, 2026-12-11 (A4):* `tools/handoff_check.py` read the line above as untagged (its items carry no closed-vocabulary tag). The F58 close is the session's own act, not a leftover, so it is dropped. The receipt wording is a LIMIT. Checked with `handoff_check.leftovers_lines` and `_tagged` before writing.
+
+LEFTOVERS: LIMIT — the nightly receipt wording via last_whole waits for A10 to release scripts/run_health_checker.py (F20), the behaviour is right without it
 
 FILES. `adaptive_apex/governance/evidence_snapshot.py` (`OBJECT_WRITES`, `WRITE_RETRY_DELAYS_S`, `_git`), `tests/test_cl1428_live_object_write_retry.py` (new), `research/R-CL1428-live-object-write-retry.md` (new), `research/cl1428/focused_raw.txt`, `adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json` (1428 DONE).
 
