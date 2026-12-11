@@ -364,3 +364,22 @@ of the build, which R3 forbids; each is a question for its own ruling, routed to
 Zhu, Shi). The gate DISAGREES with the step-3 recommendation: the recording selects correctly but not cheaply
 enough at the pre-registered bar. The recommendation is withdrawn for CL-1103, and the three options above go to
 the sitting. CL-1104 (O3) needs no simulation and stands as recommended.
+
+*Dated note under section 9, 2026-12-11 (session A12; carried at amos-assistant's relay of 2026-12-11, checked
+here before writing):* **a second same-day miss of the CL-1390 kind.** A3's F314 / CL-1367 build `d69aa54f`
+edited `adaptive_apex/prospecting/departures.py`; its focused set selected 17 files (72 with `--scanners`, as
+relayed) and did not select the whole-tree cache census `tests/test_cl807_cache_pair_and_staleness.py`, which went
+red on the live tip; the follow-up `c774030d` fixed it ("cache_reader_census flagged departures.py line 250 on the
+live tip after d69aa54f, found by A4"). Its file's recorded duration is 185.6 s (`tools/suite_time.py slow
+--by-file`, read 2026-12-11; 178.3 s as relayed), over every budget the gate tried (10 to 60 s), so a per-test
+budget B would not have run it. It bears on the sitting's choice: it supports R-CL1103-1b (cheaper, incremental
+censuses) over R-CL1103-1a (a lower bar on the same budgets). It is evidence for the sitting, not a re-score: the
+pre-registration 7824fd53 and its RED result stand unchanged.
+
+*Dated note, 2026-12-11 (session A12): CL-1104 BUILT on R-CL1104-1, PROVISIONAL.* `store_write_census.scheduled_scripts`
+reads the three `scripts/*.cmd` (remark lines skipped) and returns `run_backup_nightly`, `run_health_checker_nightly`,
+`run_health_watcher_cycle`; `tests/test_cl1104_scheduled_store_writes.py` runs the census over them. Re-measured on
+1fbc6563 (derived from data, the same census): 89 undeclared sites under 87 distinct (file, function, line) keys,
+recorded as the test's BACKLOG; the 2026-12-10 figures (5, 3, 85) were per process and overlapped. Leftover (1) above
+is logged through the door as **CL-1418** in F98-IN-PLACE-STORE-WRITES (owned by A2), related to CL-1378 (the
+nightly's unguarded read of the same heartbeat). Leftovers (2) and (3) stand unlogged as written in section 7.

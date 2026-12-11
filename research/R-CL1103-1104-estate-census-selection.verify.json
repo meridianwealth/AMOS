@@ -1,0 +1,575 @@
+{
+ "version": 1,
+ "note": "research/R-CL1103-1104-estate-census-selection.md",
+ "claims": [
+  {
+   "key": "0032792eecbef410",
+   "claim": "The gate DISAGREES with the step-3 recommendation: the recording selects correctly but not cheaply enough at the pre-registered bar.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Statement only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "0991ea70a072afbc",
+   "claim": "CL-1104 (O3) needs no simulation and stands as recommended.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "only a research note states it; no ledger or code source",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "15d78465752c149e",
+   "claim": "(2) Whether a .cmd file a task runs is ACTUALLY scheduled is a live-state fact (the task scheduler, not the code); a live-lane check against Get-ScheduledTask is a row of its own.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Leftover stated only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "19a0f6f88e4f36ff",
+   "claim": "Criterion: C4 the four culprits; Result: held: GREEN reached 4 of 4 (all NAMED, because no B was chosen; the selector ran at B=0), RED 0 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Result stated only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "1e6b032e8154bfc5",
+   "claim": "Options for the sitting, carried (not built):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Heading only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "24f8450342e70b01",
+   "claim": "Scheduled task: AMOS Nightly Backup; Script: scripts/run_backup.py; Files reached: 172; Launches: 0; Undeclared IN_PLACE / MULTI_APPEND: 3",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Census figures only in note",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "278fb1a0e1b354d5",
+   "claim": "Break-test before adopting (addendum 411's seven), on O4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Procedural statement; addendum 411 not checked",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "2bcb5db2ebc2f0cb",
+   "claim": "O2, declare all 93 in DECLARED_SITES. Broken: a blanket declaration with no check of each site is the \"blanket pass\" the census docstring forbids.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "DECLARED_SITES exists; the verdict is only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "2c4e710b94156738",
+   "claim": "(3) health/reach.py counts the nightly as \"what runs\" and not the watcher or the backup: the same two-owner disagreement, logged, not built here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "health/reach.py claim not checked; note only",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "2c99ca13211d312e",
+   "claim": "Dated note, 2026-12-11 (session A12): CL-1104 BUILT on R-CL1104-1, PROVISIONAL. store_write_census.scheduled_scripts reads the three scripts/.cmd (remark lines skipped) and returns run_backup_nightly, run_health_checker_nightly, run_health_",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no CL-1104 build entry; test file and function not found",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "2e789b242e76b125",
+   "claim": "Leftovers named now. (1) The backlog: the watcher's two five-minute writes and the nightly's store writes are a door row to fix.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Leftover stated only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "32a6d188721872fe",
+   "claim": "Scheduled task: AMOS Health Checker Nightly; Script: scripts/run_health_checker.py; Files reached: 691; Launches: 55; Undeclared IN_PLACE / MULTI_APPEND: 85",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Census figures only in note",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "35812a8576e78922",
+   "claim": "Budget by the share of the estate a test reads. Broken: test_decline_staleness reads 0 estate files and lists three directories, and it carries 5 of the 66 events.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Measurement exists only in note",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "3a5a4fb5cc9a145e",
+   "claim": "It widens the ruled set, hence PROVISIONAL.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Classification judgement stated only in note",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "3c6db21a5feac54b",
+   "claim": "B is chosen by the gate, not here. The step-1 curve was measured on all 66 events, so choosing B from it reuses the holdout.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Reasoning claim in note only",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "44c3d953fcf6887c",
+   "claim": "Criterion: C3 holdout cost (539 commits); Result: not scored: C1 chose no B",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Result stated only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "462237788a98d8dc",
+   "claim": "Criterion: C2 holdout coverage (27 events); Result: not scored: C1 chose no B",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Result stated only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "47e580fbc53194ea",
+   "claim": "Run every reader, no budget (O3). Broken on cost in step 1: median 7,634 s serial.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Measurement scratch output not committed",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "48689cd122d6678d",
+   "claim": "Verdict: RED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "No gate record or ledger entry found; note only",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "4989a5e4e5fd0a88",
+   "claim": "Disclosed. The commit split is lopsided (127 design, 539 holdout) because git log -n 2000 reached back only to the design window's tail; the design events come from runs back to 2026-11-06.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Disclosure appears only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "4e16bce175872fd2",
+   "claim": "R-CL1103-1c: leave the focused set as ruled and move the catch to the close: a red file-reading test on a close is attributed by the recording to the commit whose paths it read (CL-1380 and CL-1381 were \"cause UNKNOWN\").",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Option text only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "4e196bf179ffdd69",
+   "claim": "Criterion: C1 choice of B (design: 53 events, 127 code commits); Result: FAILED. No candidate met both bars. B=10: cover 0.491, median 137.7 s. B=15: 0.623, 219.2 s. B=30: 0.698, 597.6 s. B=60: 0.792, 997.1 s. Coverage reaches 0.70 only whe",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Figures only in the note; bars match the script",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "5119f0f7f1b951cb",
+   "claim": "178.3 s as relayed), over every budget the gate tried (10 to 60 s), so a per-test budget B would not have run it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "178.3 s and budget range found in no readable source",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "52f05af6edb79714",
+   "claim": "CL-1104, measured for step 3 (derived from data, 200345c1 synced to b923bd93; store_write_census.census run with each scheduled script as its only \"loop\"):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Measurement run not committed or reproducible here",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "54272bbd84168938",
+   "claim": "RECOMMENDATION (CL-1104): O3, PROVISIONAL as R-CL1104-1. It widens a census, which is a change to a check, and the backlog it records is a recorded act rather than a fix.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Recommendation text appears only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "5494ac374f45b5de",
+   "claim": "Its file's recorded duration is 185.6 s (tools/suite_time.py slow --by-file, read 2026-12-11;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "185.6 s duration found in no readable source",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "571570c1fe5265ed",
+   "claim": "What the RED says (R3: where a build does not move the verdict, that is the finding). A recorded read index FINDS the right tests (C4, and the 66 events of step 1), but at the pre-registered bar no per-test budget makes it cheap enough: the",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Interpretation and test timings only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "57e7f6e8e26f1077",
+   "claim": "The ruled scanners-off stands;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "FIX_DRILL.md",
+   "why": "Scanners-off ruling stands at line 253",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "64fcdfa1e55ed2cc",
+   "claim": "B's candidates are fixed in the pre-registration.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1103_1_read_index.py",
+   "why": "B_CANDIDATES [10,15,30,60] fixed in gate script",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "75dd7bcad1b8089b",
+   "claim": "Leftovers (2) and (3) stand unlogged as written in section 7.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "section 7 leftovers not found in the ledger",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "7856e424dc84ed8c",
+   "claim": "RECOMMENDATION (CL-1103, CL-1390): O4 as refined, PROVISIONAL as R-CL1103-1, with B as the gate chooses it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Recommendation in note; gate RED withdrew it same day",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "7a3bbda20d7628e8",
+   "claim": "R-CL1103-1a: adopt O4 at B=15 against a lower bar (0.62 design coverage for about 220 s per build).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Option text only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "7cee9cadf2ca64df",
+   "claim": "Among them are live-store writes on the commonest cadence: adaptive_apex/health/watcher.py:112 persist (with open(self.path, \"w\", encoding=\"utf-8\") as fh:) and scripts/run_health_watcher.py:44 main (the heartbeat, open(..., \"w\")), every fiv",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/watcher.py",
+   "why": "Cited open(...,'w') sites exist at cited lines",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "81cc6d901902ea90",
+   "claim": "Criterion: C5 twin (794 research/.md); Result: FAILED. GREEN added 4,734 test selections. The twin was mis-specified: tests read and list research/ (the citation and verify-record checks), so a research note is not a path no test reads.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Result only in the note; script computes the C5 twin",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "84693c5e324c06af",
+   "claim": "Simulation leg: scripts/mc_r_cl1103_1_read_index.py (gate c385efad, committed alone after 7824fd53), run once, 2026-12-10, on the step-1 recording at 200345c1 and the close record as it stood.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Script exists citing prereg 7824fd53; git unreadable",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "85095e2abfe12276",
+   "claim": "The gap is real and larger than CL-1103 says; this mechanism, at this bar, does not close it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Interpretation only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "885efa311667c483",
+   "claim": "The vault (what was ruled) chose a census trigger over folder scanners (24e394f9) and kept scanners off.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "FIX_DRILL.md",
+   "why": "Line 253: ruled 24e394f9, scanners stay OFF by default",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "8874f4eb382cc5c0",
+   "claim": "Leftover (1) above is logged through the door as CL-1418 in F98-IN-PLACE-STORE-WRITES (owned by A2), related to CL-1378 (the nightly's unguarded read of the same heartbeat).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no CL-1418 ledger entry found; only data hits unread",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "89104ac395001587",
+   "claim": "Re-measured on 1fbc6563 (derived from data, the same census): 89 undeclared sites under 87 distinct (file, function, line) keys, recorded as the test's BACKLOG; the 2026-12-10 figures (5, 3, 85) were per process and overlapped.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "89-site re-measure not found; no CL-1104 build entry",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "8ab1a6a487f2fbfd",
+   "claim": "Agreement: the stores and the sources agree that file-reading tests are missed by code edges (66 events;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Statement only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "8ce9bf0924788fb7",
+   "claim": "A settled ruling it re-opens: scanners stay off (24e394f9).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "FIX_DRILL.md",
+   "why": "Ruling 24e394f9 keeps scanners off by default",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "90148625611789b0",
+   "claim": "CL-1104 options, broken.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Section heading; options analysis only in note",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "9ecc70ef7f6fb3ce",
+   "claim": "Dated note under section 9, 2026-12-11 (session A12; carried at amos-assistant's relay of 2026-12-11, checked here before writing): a second same-day miss of the CL-1390 kind. A3's F314 / CL-1367 build d69aa54f edited adaptive_apex/prospect",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "c774030d half is in the ledger; A12 note, 17/72 figures not found",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "a5aab9dd4309329b",
+   "claim": "Also governance/test_scanners.py (by folder, the ruled-off route), test_select.direct (import edges), STORE_CENSUS (one walker).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tools/suite_time.py",
+   "why": "Scanners route, STORE_CENSUS one walker both present",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "a788b72c04200147",
+   "claim": "Most of the nightly's 85 are scratch worlds inside the scripts/mc_.py gates its launch rule reaches (for example scripts/mc_f21_commit_route.py plants), which are PRIVATE by the census's own classes, not stores.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Classification of 85 findings only in note",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "b54052f67158ef07",
+   "claim": "The three walkers the row names come in through the recording (test_git_env_census at 19.0 s is over B=15 and would be NAMED, not run).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "19.0 s not found in durations store; mechanism unbuilt",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "bb1125b5e33b1131",
+   "claim": "It bears on the sitting's choice: it supports R-CL1103-1b (cheaper, incremental censuses) over R-CL1103-1a (a lower bar on the same budgets).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL1103-1b argument not found in ledger",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  },
+  {
+   "key": "bc1f8567a6d0f152",
+   "claim": "O1, the row's reading: add the nightly to loop_scripts. Broken three ways: it misses the watcher and the backup; loop_scripts also feeds cache_reader_census, store_read_census, suite_time.loop_reach_files and test_cl731_loop_reach, so a \"lo",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Only the note states it; suite_time uses loop_scripts",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "beea0f012caca302",
+   "claim": "Not measured: which of the 93 are torn-store exposures and which are private, one by one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Statement of non-measurement; no primary source",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "c52af8fd8c31af11",
+   "claim": "Nothing is built for CL-1103 on this note. Lowering C1's bar, or redefining the twin, would change the check in the act of the build, which R3 forbids; each is a question for its own ruling, routed to amos-assistant.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Statement only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "c5628318cb27dfa3",
+   "claim": "Hindsight labels: \"red on a close\" is read from the close record as written, not by reading the tests.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Method statement; close records not re-derived",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "cfd143f3c8fae3f5",
+   "claim": "Where they disagree: no source shows a recorded LISTING catching a new file (Rattle re-runs listings rather than trace them), so that leg rests on our own 2-of-2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Source-survey statement appears only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "d0c5d6121c97d0d6",
+   "claim": "O4 refined (CL-1103, CL-1390): a recorded read index, a per-test budget, and the rest named.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Option description only in note; later withdrawn, nothing built",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "dbc0024b3ba2800a",
+   "claim": "Small N per cell: 66 events over 23 tests; the held-out part is smaller still.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "66 events over 23 tests not re-derived",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "df15ee666ce1d26a",
+   "claim": "R-CL1103-1b: make the expensive censuses cheaper instead (a census that checks only the changed files, against a recorded verdict for the rest), so the budget stops excluding them.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Option text at line 358 of the note only",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "df94706d3de43e3f",
+   "claim": "Reused holdout: B is chosen on runs before 2026-11-25 and scored on runs from that date (the gate).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1103_1_read_index.py",
+   "why": "SPLIT 2026-11-25 fixed in gate script",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "e0ba1d9983b96f7e",
+   "claim": "The disagreement is an unbuilt intent: CL-1091 built the safe rule for one census and named the rest as leftovers.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tools/suite_time.py",
+   "why": "STORE_CENSUS holds exactly one census (CL-1091)",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "ecab7a5f5f42a7d1",
+   "claim": "The recommendation is withdrawn for CL-1103, and the three options above go to the sitting.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Statement only in the note",
+   "run": "dde42596-b340-4b37-ba9d-b21700596595"
+  },
+  {
+   "key": "f177fa1852172298",
+   "claim": "Scheduled task: AMOS Health Watcher (every 5 min); Script: scripts/run_health_watcher.py; Files reached: 547; Launches: 25; Undeclared IN_PLACE / MULTI_APPEND: 5",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1103-1104-estate-census-selection.md",
+   "why": "Census figures only in note",
+   "run": "6a2c903f-2640-49cb-ad6a-6a3d103ef383"
+  },
+  {
+   "key": "f1df40640ae8bffd",
+   "claim": "It is evidence for the sitting, not a re-score: the pre-registration 7824fd53 and its RED result stand unchanged.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "7824fd53 pre-registration not found in ledger",
+   "run": "2609435d-99b7-4255-8bbe-00dbb1a4aef4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6a2c903f-2640-49cb-ad6a-6a3d103ef383",
+   "cost_usd": 0.4719761,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "dde42596-b340-4b37-ba9d-b21700596595",
+   "cost_usd": 0.2802997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "2609435d-99b7-4255-8bbe-00dbb1a4aef4",
+   "cost_usd": 0.3269478,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-10"
+  }
+ ]
+}

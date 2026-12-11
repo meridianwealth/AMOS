@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "note": "research/R-CL1103-1104-estate-census-selection.md",
+ "rows": [
+  {
+   "key": "01ce5935a8a19a68",
+   "url": "https://testmon.org/local/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "list item seen only via tool summary",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "0b62a97f99993bfa",
+   "url": "https://research.cs.wisc.edu/adsl/Publications/alice-osdi14.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "both PDF copies returned unreadable compressed binary",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "124e954c67f708fb",
+   "url": "https://arxiv.org/abs/2007.12737",
+   "verdict": "UNFETCHABLE",
+   "why": "abstract page lacks quotes; PDF unreadable binary",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "12810a8da7467305",
+   "url": "https://mir.cs.illinois.edu/~marinov/publications/LegunsenETAL16StaticRTS.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; text unreadable",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "4dbd748b8d3bd7b9",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess",
+   "verdict": "VERIFIED",
+   "why": "Remarks sentence present verbatim",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "aa622d9fb12f2a07",
+   "url": "https://www.sqlite.org/howtocorrupt.html",
+   "verdict": "VERIFIED",
+   "why": "sentence present verbatim in section 7",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "c6289cdc2df91b62",
+   "url": "https://cs.cornell.edu/~legunsen/pubs/ZhuETAL19RTSCheck.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; text unreadable",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "d2cff70b0e59f630",
+   "url": "https://par.nsf.gov/servlets/purl/10175678",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; text unreadable",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  },
+  {
+   "key": "fe5d821185903ffe",
+   "url": "https://docs.python.org/3/library/functions.html",
+   "verdict": "VERIFIED",
+   "why": "both quotes present in open() documentation",
+   "run": "fc20141a-ebe2-406f-8b59-60c4a09580af"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fc20141a-ebe2-406f-8b59-60c4a09580af",
+   "cost_usd": 0.24627650000000004,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 9
+  }
+ ]
+}
