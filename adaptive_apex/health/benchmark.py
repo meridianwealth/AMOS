@@ -3888,6 +3888,9 @@ FAULT_CLASS: Dict[str, str] = {
     # check A joins every hand-off record's PROVISIONALS, so a corrected
     # record cannot retract an id
     "CL-1438": "K00:design",
+    # CL-1035 park writer records register-open rows, reader subtracts
+    # fold-note rows: park born lapsed
+    "CL-1439": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
