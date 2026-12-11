@@ -171,7 +171,7 @@ and is consistent with them; it is cited as our own earlier reading, not as a so
 
 ### NOT USED (not reached in full text)
 
-- Ince, O.S. and Porter, R.B. (2006), J. Financial Research 29(4) - abstract only
+- Ince, O.S. and Porter, R.B. (2006), J. Financial Research 29(4) - abstract only, NOT USED
   (https://ideas.repec.org/a/bla/jfnres/v29y2006i4p463-479.html). Not used for misdated splits.
 - CRSP's own CFACPR guide - the copies reached were binary PDFs that did not extract. **CRSP's spin-off
   factor is not sourced first-hand in this note.**
@@ -608,3 +608,53 @@ None has been run by any design. Both runs scored, both must pass.
 
 **Records.** `artifacts/mc_r_cl1114_1/run5.json` and `run6.json`, in the results commit; the gate
 committed ALONE before either run.
+
+## 18. Step 4 — results against pre-registration 3 (920fd308; gate f8171bf5, fixed f6c29579)
+
+**Departure, stated:** the first runs at f8171bf5 were stopped before either finished - the gate
+lacked the o4e feasibility block (`ask_readiness` F2). No record was written and no outcome seen;
+the fix (f6c29579) was committed alone and the runs below are its only scored runs, seeds unchanged.
+Feasibility read before scoring: FEASIBLE (seeds 37,600 worlds, c6_seeds 2, consulted_set 49 live
+records, young_hold 2, guard 4,800 W3g worlds).
+
+| criterion | run 5 (20261217) | run 6 (20261218) |
+|---|---|---|
+| C1 live | PASS: 738 series, 37 applied, 0 moved, 0 seams left | PASS, identical |
+| C2 adjusted | PASS: 0 | PASS: 0 |
+| C3 raw | PASS: every counted cell at or above 95% | PASS |
+| C4 guard | PASS: 0 | PASS: 0 |
+| C5 wrong bar | PASS: 0 | PASS: 0 |
+| C6 mc_f70 (seeds 20261219, 20261220) | **FAIL: S7 RED on both** | **FAIL**, same |
+| S4 (reported) | RED on both | RED on both |
+
+**Verdict: RED on C6. O2‴ is NOT adopted.** The prediction was wrong on C6.
+
+**Why S7 fails, read from the rows** (seed 20261219, `research/cl1114/read_s4_s7_s9.py`):
+
+- **S7a, 3 rows: an ADJUSTED world APPLIED by `witness_step`** (ratio 1.25, variant `stale`: the
+  event day's LAST bar carries the day before's price, VWDRY.US 2021-05-07 19:30). The step reads
+  q_D from D's last bar; a stale last print moves q_D by the day's move, and on these worlds that
+  move fell within `WITNESS_TOL` of the split (the variant and the deciding reading are read from the rows; this mechanism is inferred from them, the step values were not read). **This is a false apply on a split-adjusted series,
+  the failure the row must never make.** It is the reading's own defect: the last bar is the one
+  print `witness_shift_at_seam`'s provenance says is characteristically stale beside a split, which
+  is why that reading pools a session's bars by the median. O2, O2′, O2″ and O2‴ all share it;
+  section 9's worlds never planted a stale last bar on D, so C2 could not see it.
+- **S7b/S7c, 3 rows: a RAW world read ALREADY_ADJUSTED by `witness_seam`** at young as-of reads
+  (ratio 1.128, sigma 0.02, n 1-3). HEAD's seam reading decides these; O2‴ does not consult
+  ALREADY_ADJUSTED by the seam. On HEAD the full series never applies these worlds, so S7 never read
+  them: domain growth again, but this time HEAD's own young reading is wrong, not merely silent.
+
+**Finding (R3, recorded rather than built again on the same reading):** four rounds of the located
+step each moved the verdict and each exposed a further world. The step's **instrument** - one last
+bar against one official close - is the defect, not its consulted set. A next design would read the
+session's bars pooled (as `witness_shift_at_seam` does) and must be broken on a stale-last-bar world
+on D, in adjusted and raw states, before any pre-registration. HEAD's seam reading deciding a young
+raw record ALREADY_ADJUSTED is a second, pre-existing fault exposed here; it is logged through the
+door, not fixed in this act.
+
+**Reported, deciding nothing:** W3 (single-record hybrid) applies by `witness_step` 78 to 105 of 200
+per forward cell with |e| <= 0.1 where the K test admits, 0 to 10 at 1.2 and 1.25 (records
+`artifacts/mc_r_cl1114_1/run5.json`, `run6.json`).
+
+**State left:** nothing of O2‴ is built. L1 and L2 stand (1374c784). The 37 live records stay served
+raw, as on HEAD.

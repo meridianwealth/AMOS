@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "note": "research/R-CL1114-1-located-witness.md",
+ "rows": [
+  {
+   "key": "01e6f3650bf1894f",
+   "url": "https://help.yahoo.com/kb/SLN28256.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present via summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "4a27fed96ad3e723",
+   "url": "https://eodhd.com/help/methodology",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present via summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "5dd9bbc388c2f173",
+   "url": "https://docs.daloopa.com/docs/adjustment-factors",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present via summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "65d162774e9d19e2",
+   "url": "https://eodhd.com/financial-apis/intraday-historical-data-api",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present via WebFetch summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "6ac0b626e7475735",
+   "url": "https://ar5iv.labs.arxiv.org/html/1105.2956",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present via summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "7048a780a6a50e26",
+   "url": "https://www.quantconnect.com/forum/discussion/14008/goog-split-problem/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Staff quote reported present via summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "789a49f500486ff0",
+   "url": "https://eodhd.com/financial-apis/api-for-historical-data-and-volumes",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All three quotes reported present via summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "78ba97edf9a2a507",
+   "url": "https://databento.com/docs/datasets/adjustment-factors",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Most quotes reported present; 'for all dates before' not found, likely paraphrase",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  },
+  {
+   "key": "f9502eb180f6fa95",
+   "url": "https://iangow.github.io/notes/published/yahoo-returns.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "'unorthodox' and formula reported present via summarizer only",
+   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c05b96a4-e844-46dd-9bd9-480d27e14525",
+   "cost_usd": 0.13102279999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 9
+  }
+ ]
+}
