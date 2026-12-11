@@ -123691,3 +123691,52 @@ LEFTOVERS:
 * LIMIT — `read_world` reads `open_rows_reader` and the tool routes read `live_open_of`; they agree today (pinned by test_twin_the_two_dispatcher_readers_answer_the_same_rows), and an edit to one alone would re-open this
 * LIMIT — a fold note unreadable at the dispatcher's read subtracts nothing there, so a park lifts for that read only, named in the pick's unread list
 * LIMIT — the 8 parks that lapsed before this build are not re-parked by it
+
+## Addendum 1735 — F321 / CL-1433 BUILT PROVISIONAL (R-CL1433-1): the attention index's diversification term (C-O10) has a producer, the slot score's D from g4's own estimator and book; the life-remaining term (C-O9) measures its latency and stays on its prior, because no edge life can be read today; CL-1440 logged for that remainder (2026-12-11)
+
+*Session A8, worktree wt-A8. CL-1433 was split from CL-1402 under addendum 1722 and kept in F321 by amos-assistant.*
+
+**THE GAP (R3).** Two of the index's three ruled extractability terms entered every index value at a 1.0 prior. C-O10 (contract, RULED): *"multiply by 1 minus downside correlation to the live/passed book (the slot score's D)"*. C-O9: *"multiply the index by the fraction of edge life left after the measured pipeline latency for the family"*. On the route: the producers for C-O10 already existed and were not wired (`research/judge.g4_correlation_to_book`, `research/held_book.load_held_book`; `run_prospecting` built each patch's member returns and deleted them). C-O9 needs an edge life that nothing measures, and its fabric-half latency rests on bar-dated hand-off rows (CL-1415, already logged). `prospecting/ledger_folds.py`'s docstring says there are "no hand_off rows yet"; the live ledger holds 9,712.
+
+**BUILT (f05e6bcb).**
+- `adaptive_apex/prospecting/diversification.py` (new). A patch's basket is the equal-weight mean of its members' daily log returns over full cached history. `diversification = d_of(rho)`, where `d_of(rho) = 1 - max(0, min(1, rho))`, the scheduler's slot-score form, pinned equal. `rho` is g4's running-score-weighted lower-tail correlation (q=0.10, R-CL-17/18) to the held book. The result is None, with g4's reason, where g4 measures no pair (thin tails, R-CL-25) or the book is empty. It is never 1.0 and never 0.0.
+- `adaptive_apex/prospecting/life_remaining.py` (new). `creation_latency` measures spawn -> passed days per patch, excluding and counting any spawn dated after its pass (CL-1415). `life_basis` says the edge half-life is UNMEASURED. No `life_remaining` factor is produced.
+- `attention_index.PatchEvidence.factor_basis`. Each producer's own basis is written into the index basis beside its factor, measured or prior.
+- `scripts/run_prospecting.py`. It keeps each member's full series for the basket and loads the held book once per tick (4.2 s measured on the live stores). It passes `diversification=` and both bases, and prints the coverage.
+- What the mechanism does that the check does not require: every index basis now says which book members a patch's D rests on, what share of the book's weight is unmeasured, and the latency that was measured where no factor could be built.
+
+**PROOF.**
+- Four-step note `research/R-CL1433-1-life-and-diversification-four-steps.md`: READY on `tools/ask_readiness.py`.
+  - Steps 1, 2 and 3 are in their own commits: 78bbe653, 5c99994f, 293ae7ff.
+  - The pre-registration of record is 6e240f7d (round 1 was 09a74707). Its gate is f1a1aef6, committed alone, and the results are 84e805e5.
+  - Re-fetch and verify records: 17f8863f. 26 of 26 claims checked. 12 of 12 source rows checked, 8 of them summary-only.
+- Own stores (live tree, read only), by `research/R-CL1433-gate/measure_*.py`:
+  - By the shipped estimator, 44 of 48 patches measure, with mean D 0.656 and minimum 0.498. The 4 crypto patches are unmeasured (thin joint tails).
+  - Pearson would credit 0.179 more diversification on average.
+  - The 49 admitted strategies went from spawn to passed in 0-10 days.
+  - Repeat screens overlap: 6,546 of 6,793 stay present, which measures the overlap, not edge life.
+- Gate `scripts/mc_cl1433_extractability.py`: GREEN on seeds 1433, 20261211 and 14331212 (fresh). Each run is FEASIBLE, and the fixed seeds reproduce round 1 exactly.
+  - Level error 0.078 / 0.090 / 0.100 (bar 0.12, below both plants). Bias -0.029 / -0.011 / -0.007 (bar 0.05). The J4 identity holds against `scheduler.Candidate.score` and g4.
+  - Plant C (carried 1.0) fails J2 at 0.455-0.484. Plant B (Pearson) fails J5 at a bias of -0.348 to -0.352.
+- Tests:
+  - `tests/test_cl1433_diversification.py`: 9 collected, 9 passed. All 9 were RED on a HEAD export before the build (module absent, kwargs absent).
+  - Focused: 319 collected, 319 passed. Live lane: 1 collected, 1 passed.
+
+**Disclosed.**
+- **Rank:**
+  - The factor orders short-history patches weakly: Spearman to the truth is 0.21-0.32 at 3,000 days and 0.52-0.69 at 6,000.
+  - Pearson ranks better at 3,000 days on all four seeds run, and at 6,000 days on three of four, while sitting 0.35 too low in level.
+  - Level decided, because `level_move` compares the index's absolute value with a cost step. The rank bar was made reported, and the level bars were set, after six disclosed feasibility probes on seed 7.
+  - The measured live patches start at 3,305 days.
+- **Truncation bias:** under normality, conditioning both series into the tail pulls rho toward zero (Malevergne & Sornette), so D may over-credit. This is not tested: the gate's truth is the estimator's own large-sample value. Changing the estimator would re-open R-CL-17/18.
+- **Basket vs member:** the basket penalises more than a single member, by +0.04 to +0.06 on every seed (the conservative direction).
+- Two result claims I wrote were WRONG and are corrected in the note by dated lines: the minimum history (2,630 was an unmeasured patch; the measured minimum is 3,305) and "Pearson ranks better at every length". `verify_claims` caught the second.
+
+RULINGS: R-CL1433-1 PROVISIONAL, self-resolved; note READY. For Hussain to confirm: (a) the equal-weight patch basket against the held book, with C-O10's ruled form; (b) building no C-O9 factor while no edge life is measured; (c) the rank disclosure above. No ruling is re-opened: C-O9, C-O10, R-CL-17, R-CL-18 and R-CL-25 are used as ruled. The cluster's provisional claim is refused while R-CL1402-1 (Sharia kind) waits on Hussain (ledger 0766b79b), so F321's close waits on that ruling too.
+
+LEFTOVERS:
+- C-O9's edge life is measured nowhere, so its factor stays on the prior `FAULT CL-1440`
+- hand-off rows dated by bar dates block the fabric half of C-O9's latency `FAULT CL-1415`
+- ledger_folds.pipeline_latency's docstring says no hand_off rows exist when 9,712 do `FAULT CL-1415`
+
+FILES. f05e6bcb: `adaptive_apex/prospecting/diversification.py` (new), `adaptive_apex/prospecting/life_remaining.py` (new), `adaptive_apex/prospecting/attention_index.py`, `scripts/run_prospecting.py`, `tests/test_cl1433_diversification.py` (new), `scripts/mc_cl1433_extractability.py` (new). f1a1aef6: the gate's feasibility block. Records: `artifacts/mc_cl1433_extractability_seed{1433,20261211,14331211}.json`, `artifacts/mc_cl1433_extractability_r2_seed{1433,20261211,14331212}.json`. Research: `research/R-CL1433-1-life-and-diversification-four-steps.md` (with `.refetch.json` and `.verify.json`), `research/R-CL1433-gate/`. Door: CL-1433 dcf51f86; CL-1440 1ed2983e, vault 06fbc7e2.
