@@ -1,0 +1,51 @@
+{
+ "gate": "mc_cl1111_withholding",
+ "n": 500,
+ "per_seed": {
+  "1111": {
+   "adr_fail": 0,
+   "after_ohlcv_untaxed": 502,
+   "econ_gap_max": 0.0062702871892943435,
+   "nondiv_fail": 0,
+   "ok": true,
+   "plant_fail_i": 500,
+   "recovery_fail": 0,
+   "timelines": 500,
+   "twin_fail": 0,
+   "vintage_fail": 0,
+   "with_dividend": 500
+  },
+  "20261211": {
+   "adr_fail": 0,
+   "after_ohlcv_untaxed": 500,
+   "econ_gap_max": 0.0062325801402975944,
+   "nondiv_fail": 0,
+   "ok": true,
+   "plant_fail_i": 500,
+   "recovery_fail": 0,
+   "timelines": 500,
+   "twin_fail": 0,
+   "vintage_fail": 0,
+   "with_dividend": 500
+  },
+  "61111": {
+   "adr_fail": 0,
+   "after_ohlcv_untaxed": 500,
+   "econ_gap_max": 0.005931794612401342,
+   "nondiv_fail": 0,
+   "ok": true,
+   "plant_fail_i": 500,
+   "recovery_fail": 0,
+   "timelines": 500,
+   "twin_fail": 0,
+   "vintage_fail": 0,
+   "with_dividend": 500
+  }
+ },
+ "seeds": [
+  1111,
+  20261211,
+  61111
+ ],
+ "verdict": true
+}
