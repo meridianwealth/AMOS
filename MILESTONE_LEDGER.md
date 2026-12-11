@@ -123850,3 +123850,37 @@ LEFTOVERS: none
 FILES. `tests/test_cost_registry_conformance.py`, `tests/test_cl1359_cost_scan_scope.py` (new), `research/R-CL1359-cost-scan-scope.md` (new), `research/measure_cl1359_cost_scan.py` (new), `artifacts/cl1359_cost_scan/measure_20261211.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none yet. The row is `eng`, ruling `no`; nothing self-resolved, no provisional.
+
+## Addendum 1738 — F90 / CL-1364 BUILT at a2d94eba: an IBKR contract must be on the listing its vendor suffix names, and a stored quote taken on another listing is not the instrument's; latent today, 0 live outputs move (session A12, worktree wt-A12, 2026-12-11)
+
+Session A12, worktree wt-A12. Cluster F90-METAL-CLASS-BY-SUFFIX, handed direct by amos-assistant (batch B-2026-12-11c). Row CL-1364, `eng | no`. Build a2d94eba on base 6916e7b4. Note `research/R-CL1364-ibkr-listing-by-suffix.md`.
+
+**The defect, with its file and quote.** `scripts/ibkr_cost_preview.py` `resolve_conid` strips the suffix (`bare = symbol.split(".")[0]`) and, after CL-352's exact-symbol and secType filter, takes `first = rows[0]` with no comparison of the row's exchange to anything. `adaptive_apex/research/cell_cost.py` `quote_record` keeps a run when `r.get("symbol") == held`; `adaptive_apex/execution/quote_coverage.py` `measured_spreads` keys a row by `spread_key(sym)`; neither reads `conid_source`. Route: R4 step 1, our own store: `data/health/ibkr_quote_spreads.jsonl` row run_on 2026-10-20, `0700.HK`, conid 823072172, `conid_source` `secdef search STK (FWB)`.
+
+**The gap (R3).** No map from a vendor suffix to the IBKR exchange codes of its market, and no listing check at the resolver or at either store reader. Today a multi-listed name resolves to whichever exact-symbol row the venue lists first, and both readers count a quote from that listing as the instrument's own.
+
+**What is built (a2d94eba).**
+- New `adaptive_apex/execution/ibkr_listing.py`: `SUFFIX_LISTINGS`, one map with its basis per row, and one listing reader. The reader takes a row's `description`, else the tail of `companyHeader` (`Name - EXCH` or `Name (EXCH)`). Only a single exchange-code token counts as a listing, so free text names none.
+- `resolve_conid` keeps only exact-symbol rows on the suffix's market. Where the answer names listings and none is the suffix's, it refuses and names them. An unmapped suffix is refused before any search. A name with no suffix (ISUS) and a row set naming no listing keep CL-352's rule.
+- `measured_spreads` and `quote_record` skip a stored IBKR row whose own `conid_source` names another listing. A registered-conid row names none and is kept.
+- `scripts/ibkr_quote_spread.py` calls the same resolver, unchanged.
+
+**What it does that the check does not require.** It refuses a market it cannot check rather than guessing; it reads the exchange when `description` is null; and it removes an already-stored wrong-listing row from both cost reads, not only new ones.
+
+**Measured (derived from data, live stores read-only, 2026-12-11; evidence@3924043f46b0).** `ibkr_quote_spreads.jsonl`: 21 rows, 1 flagged (`0700.HK` FWB, counted 0). `ibkr_cost_previews.jsonl`: 20 rows, 0 flagged. `measured_spreads` on the live root is identical at HEAD and after the fix (BTCUSD, CHFZAR, EURUSD). No number moves today; the fix protects the next multi-listed name sampled.
+
+**Sources (graded, note section 7).** D: the codes our own records carry (NASDAQ, NYSE, ARCA, PINK, OTC, LSEETF, FWB). B: the European codes, from eupersonalfinance.eu and bankeronwheels.com, both IBKR affiliates paid per account opened. E: TSE, SEHK, ASX, KSE, SGX, TSEJ, from an IBKR FAQ seen only as a search snippet (interactivebrokers.com refused automated fetch). Two findings argue the other way. IBKR's sample row has `description: null`, so the header is read as a fallback. VENTURE is `.V`, not `.TO`, so it is kept out of `.TO`. A wrong code fails closed: that market's names are refused by name, and none is priced on another listing.
+
+RULINGS: none. CL-1364 is engineering's (`eng | no`). Refusing an unmapped suffix (the cost registry's no-default rule) and reading free text as naming no listing are engineering's readings, stated in the note and the code, and decide no figure.
+
+FILES. `adaptive_apex/execution/ibkr_listing.py` (new), `scripts/ibkr_cost_preview.py`, `adaptive_apex/execution/quote_coverage.py`, `adaptive_apex/research/cell_cost.py`, `adaptive_apex/scenarios/decline_staleness.py` (the arrival note, HARVEST NIL: 40 declines re-read by word, three hits read in context, G4-1, C3-1 and D5-4, all order-gated), `tests/test_cl1364_ibkr_listing.py` (new), `research/R-CL1364-ibkr-listing-by-suffix.md` (new), all at a2d94eba. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` Status cell of CL-1364.
+
+Tests:
+- `tests/test_cl1364_ibkr_listing.py`: 15 collected. On 6916e7b4, 7 plants and the 2 module unit tests failed and 6 twins passed. The null-description plant, added after the research leg, failed against HEAD's resolver. Built: 15 passed.
+- Neighbours (`test_f90_metal_contract`, `test_ibkr_conid_resolution`, `test_cl331_quote_witness`, `test_decline_staleness`) with this file: 56 collected, 56 passed. One own regression, caught in the build and fixed: a stub row with company text in `description` was read as a listing (`test_ibkr_conid_resolution::test_an_equity_search_queries_the_bare_ticker_unchanged`).
+- Focused (`tools/suite_time.py focused --paths` the five changed paths `--scanners --run`): 1,421 collected, 1,419 passed, 2 failed. `test_decline_staleness::test_the_declines_have_been_verified_against_the_current_surface` was OWN (the new module arrived on the surface) and is fixed in the build. `test_cl907_import_check_blind_spot::test_twin_a_plain_new_break_is_refused` was ENV (git object write Permission denied under xdist) and passes serially. Live lane: 4 collected, 4 passed.
+
+LEFTOVERS:
+- LIMIT — `config` `symbol_to_conid` is still keyed by the bare ticker, so a registered `0700` would answer for any `0700.X`; no such key exists today
+- LIMIT — the grade-E exchange codes are unconfirmed until the first live resolve of each market; no gateway call was made in this build
+- LIMIT — the main tree's `.git/index.lock` was present when a2d94eba landed, so safe_commit did not re-sync the shared tree's index; the lock was left, not deleted
