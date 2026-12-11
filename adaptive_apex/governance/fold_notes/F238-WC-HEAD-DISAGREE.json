@@ -1,9 +1,10 @@
 {
- "addendum": 1389,
+ "addendum": 1695,
  "cluster": "F238-WC-HEAD-DISAGREE",
  "dispositions": {
+  "1222": "DONE",
   "890": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A15"
+ "session": "A13"
 }
