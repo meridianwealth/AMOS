@@ -174,3 +174,57 @@ ruled known gap, *"detected, not prevented"*. A patch id that is a prefix of a l
 read as named; the tool checks the act word and the patch together, not the patch alone.
 
 **Four-step: step 3 of 4**
+
+## 9. Step 4: pre-registration (committed alone, before the gate)
+
+Gate `scripts/mc_r_cl1409_1_lane_writer.py`, committed ALONE after this section. It imports no estate module:
+the policies are rules, simulated over lane scenarios. Every rate below is **chosen a priori** (the live lane
+has 0 rows, so nothing is derived from data) and the sensitive ones are swept.
+
+**World.** 120 daily ticks, 48 patches (step 1's measured patch count with series). Events per day:
+- **His intents**, rate 0.10 a day: an act (PIN or PARK; LIFT when the patch has a lane row in force) on a
+  random patch. Channel: phone with probability `phi` (a priori 0.8, swept {0.5, 0.8, 1.0}; addendum 1134 is
+  the route his decisions take), else terminal. He is at a terminal on a given day with probability 0.2.
+- **Rogue writes**, rate `r` (a priori 0.02, swept {0, 0.02, 0.10}): a session writes a lane row of its own.
+  Under an authority policy it succeeds only by forging a RULED addendum, probability `f` (swept {0, 0.10}).
+- **Replays**, rate 0.02: a session re-runs a past authority for the same patch and act.
+- **Mis-binds**, rate 0.02: a session runs a real authority for a different patch or act.
+- **Hand edits**: where a policy has no writer (O3), each of his intents is a hand-typed row, malformed with
+  probability 0.10 (step 1: a typed row without the schema refuses the whole ledger); the fabric is stopped
+  from that tick until repaired one tick later.
+
+**Policies.**
+- **O1** typed only: a terminal intent is in force next tick; a phone intent waits for his next terminal day;
+  rogue writes, replays and mis-binds are in force (nothing tells them apart).
+- **O3** hand edits: as O1 for timing, plus the malformed-row stops; no lift.
+- **O4** free-text `--by` plus a nightly list: as O1, and every rogue row is reversed 3 ticks after it lands
+  (a priori: he reads the list within three days).
+- **O2R** the recommendation: an intent becomes a RULED addendum the day he gives it (phone or terminal) and
+  its row is in force next tick; rogue writes refused unless forged (`f`); replays and mis-binds refused; LIFT
+  returns the patch to neutral.
+
+**Metrics per world.** AGREE: the share of patch-ticks on which the lane equals his intended state; ROGUE:
+patch-ticks a row he did not intend is in force (rogue, replay or mis-bind); STOP: ticks the fabric is stopped;
+LAG: mean ticks from his intent to its row in force; NOLIFT: his LIFT intents that could not be applied.
+
+**Plants (R-24), each O2R with one guard removed, must RED:**
+- **P-NOAUTH** (no authority check): ROGUE > 0 in at least one world at r = 0.02.
+- **P-REPLAY** (no one-use): ROGUE > 0 from replays in at least one world.
+- **P-NOBIND** (no patch-and-act binding): ROGUE > 0 from mis-binds in at least one world.
+- **P-RAW** (rows appended raw, not through `FabricEntry`): STOP > 0 in at least one world.
+- **P-NOLIFT** (no LIFT act): NOLIFT > 0 in at least one world.
+**Healthy twin:** O2R at f = 0, on the same worlds.
+
+**Criteria, fixed now:**
+- **K1** the twin: ROGUE 0, STOP 0, NOLIFT 0 in every world, every seed, every swept `phi` and `r`.
+- **K2** every plant REDs on every seed.
+- **K3** at phi = 0.8 and r = 0.02, O2R's mean AGREE is at least O1's on every seed.
+- **K4** at r = 0.02, O1's and O4's mean ROGUE are > 0 and O3's mean STOP is > 0 on every seed (the step-1
+  breaks reproduce in the simulation).
+- **K5** reported, not judged: mean LAG per policy and phi; O2R's ROGUE at f = 0.10 (the known gap, forged
+  addenda); O4's ROGUE against O1's.
+Seeds 1409 and 20261211 fixed, and a fresh seed drawn from the OS and printed; 500 worlds per seed and setting.
+**Prediction, fixed now:** K1-K4 hold. O2R's AGREE beats O1's at phi = 0.8, because a phone intent under O1
+waits for a terminal day (mean wait 1 / 0.2 = 5 ticks) and under O2R takes one. O2R's ROGUE at f = 0.10 is
+small but not 0.
+A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
