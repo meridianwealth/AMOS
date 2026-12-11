@@ -36,9 +36,10 @@ R24 = {
     "red": [
         "--plant-carried-price: O7r's renewing price replaced by O3r's carried price; I1 must fail",
         "--plant-lifetime-spend: the phase replay fed lifetime spend, not the phase's; I4 must fail",
-        "--plant-skip-day: the stepped object misses one day's update; I6 must fail",
+        "--plant-skip-day: the stepped object misses one day's update; I6r must fail "
+        "(section 8's amendment: I6 re-registered as I6r and I6s)",
     ],
-    "green": ["no plant: I1, I4, I5, I6 hold on every seed; I7 is reported and is not a bar"],
+    "green": ["no plant: I1, I4, I5, I6r, I6s hold on every seed; I7 is reported and is not a bar"],
     "same_path": "the shipped BudgetGovernor.update_dual_price and phase_calendar over the same "
                  "drawn world (common random numbers) for every arm",
     "seeds": {"fixed": [1142, 20261211], "fresh": "--seed"},
@@ -137,24 +138,34 @@ def replay_phase_price(spend_by_day, t: int, *, lifetime: bool = False) -> float
 
 def run_phase(d, *, lifetime=False, skip_day=None):
     """Steps a phase world day by day. Each day's price is the fresh replay;
-    beside it, ONE object stepped once per completed day (I6)."""
-    spent, prices, stepped_prices = [], [], []
+    beside it, ONE object stepped once per completed day, accumulating spend
+    by += in day order as the replay does (I6r, section 8), and a second
+    stepped with section 6's sum() (I6s: rounding only)."""
+    spent, prices, stepped_prices, summed_prices = [], [], [], []
     g = _gov("pilot_capital", B)
+    g2 = _gov("pilot_capital", B)
     life = 0.0
+    acc = 0.0
     for t, asked in enumerate(d):
         q0, qn = _quarter(t)
         if t == q0:
             g = _gov("pilot_capital", B)            # the phase restarts its price
+            g2 = _gov("pilot_capital", B)
+            if not lifetime:
+                acc = 0.0
         price = replay_phase_price(spent, t, lifetime=lifetime)
         prices.append(price)
         stepped_prices.append(g.dual_prices["pilot_capital"])
+        summed_prices.append(g2.dual_prices["pilot_capital"])
         s = 0.0 if price >= 1.0 else min(asked, max(0.0, B - life))
         spent.append(s)
         life += s
+        acc += s
         if skip_day is None or t != skip_day:
-            cum = sum(spent[:t + 1]) if lifetime else sum(spent[q0:t + 1])
-            g.update_dual_price("pilot_capital", spend=cum, phase_elapsed=(t - q0 + 1) / qn)
-    return spent, prices, stepped_prices
+            g.update_dual_price("pilot_capital", spend=acc, phase_elapsed=(t - q0 + 1) / qn)
+        cum = sum(spent[:t + 1]) if lifetime else sum(spent[q0:t + 1])
+        g2.update_dual_price("pilot_capital", spend=cum, phase_elapsed=(t - q0 + 1) / qn)
+    return spent, prices, stepped_prices, summed_prices
 
 
 def first_over_pace(spent, d):
@@ -199,6 +210,7 @@ def run_seed(seed: int, root, plant: dict) -> dict:
     phase_slack_days = phase_slack_pos = 0
     i5_n = i5_ok = 0
     i6_fail = 0
+    i6s_days = 0
     for w in range(WORLDS):
         if w % 2 == 0:
             regime = renew_regimes[(w // 2) % 3]
@@ -221,9 +233,11 @@ def run_seed(seed: int, root, plant: dict) -> dict:
             regime = phase_regimes[(w // 2) % 2]
             d = draw_world(r, "phase", regime)
             skip = r.randint(1, DAYS - 2) if plant["skip_day"] else None
-            spent, prices, stepped = run_phase(d, lifetime=plant["lifetime_spend"],
-                                               skip_day=skip)
+            spent, prices, stepped, summed = run_phase(d, lifetime=plant["lifetime_spend"],
+                                                       skip_day=skip)
             i6_fail += any(abs(a - b) > 0.0 for a, b in zip(prices, stepped))
+            i6s_days += sum(1 for a, b in zip(prices, summed)
+                            if (a > 0) != (b > 0) or (a >= 1.0) != (b >= 1.0))
             key = f"PHASE-{regime}"
             pos_days[key] = pos_days.get(key, 0) + sum(1 for p in prices if p > 0)
             if regime == "SLACK":
@@ -240,7 +254,8 @@ def run_seed(seed: int, root, plant: dict) -> dict:
         "I1": {"worlds_where_a_carried_arm_served_more": i1_fail, "pass": i1_fail == 0},
         "I4": {"phase_slack_price_positive_share": round(i4, 5), "pass": i4 <= 0.01},
         "I5": {"over_pace_priced_within_3_days": round(i5, 4), "worlds": i5_n, "pass": i5 >= 0.95},
-        "I6": {"worlds_replay_differs_from_stepped": i6_fail, "pass": i6_fail == 0},
+        "I6r": {"worlds_replay_differs_from_stepped": i6_fail, "pass": i6_fail == 0},
+        "I6s": {"days_sum_rounding_changes_sign_or_banking": i6s_days, "pass": i6s_days == 0},
     }
     return {
         "seed": seed, "worlds": WORLDS, "days": DAYS,
