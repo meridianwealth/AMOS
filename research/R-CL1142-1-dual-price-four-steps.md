@@ -573,3 +573,18 @@ Feasibility block (o4e), read before any world was drawn, in every run record: I
 `--plant-skip-day` fails I6r (156 worlds), as in section 9. **Verdict: GREEN on every seed**, with the
 feasibility block on record. Sections 7 and 9 stand as written; this section adds the block and a third
 fresh seed, and changes no figure.
+
+## 12. Step 4a — pre-registration, amended for the record's shape (2026-12-11; committed before the gate is changed)
+
+**Why.** `tools/ask_readiness.py` on section 11: G1, section 10's amendment names no gate path; F2, the
+o4e reader looks for the block at the record's top level (`prereg_feasibility.declared`), and section 11's
+record carries it only inside each run. Nothing about the worlds, bars, plants or predictions changes.
+
+**The gate:** `scripts/mc_cl1142_dual_price.py`. **The change, and only it:** the record written by `--out`
+carries the `feasibility` block (the same `require_inputs` call, read before any world is drawn) at its
+top level, as well as in each run. Committed ALONE after this section.
+
+**Seeds.** Fixed 1142 and 20261211; a NEW fresh seed. **Bars:** section 8's I6r and I6s, unchanged; I8
+reported (every figure must equal section 11's).
+
+Deciding inputs: I6r, I6s
