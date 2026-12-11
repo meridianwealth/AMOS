@@ -3075,7 +3075,7 @@ CLUSTERS = (
     Cluster(
         key="F321-INDEX-EXTRACTABILITY-UNMEASURED",
         mechanism="the attention index's extractability factors (long-leg share, life remaining, diversification) have no producer and default to 1.0, so the index cannot apply the ruled short-leg-only zero",
-        rows=("1402", "1433"),
+        rows=("1402", "1433", "1440"),
         founded_on=("1402",),
         files=("adaptive_apex/prospecting/attention_index.py", "scripts/run_prospecting.py"),
         tier=3,

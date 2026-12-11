@@ -3891,6 +3891,8 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1035 park writer records register-open rows, reader subtracts
     # fold-note rows: park born lapsed
     "CL-1439": "K00:measured",
+    # C-O9 edge life measured nowhere (split from CL-1433)
+    "CL-1440": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
