@@ -25,6 +25,15 @@ AT A BOUNDARY ONLY (phase_calendar.is_boundary; a first-ever tick is not one)
       spec's "max(triple-penance horizon, family MinTRL forward count)"
       has no store carrying either leg, so both legs are set to the
       maturation date and the basis says so.
+      *(Dated correction, 2026-12-11, F283 / CL-1134, CL-1401, PROVISIONAL
+      R-CL1134-1: the proxy above no longer routes anything. Maturation is the
+      design's max(triple-penance horizon, family MinTRL forward count), both
+      legs RECORDED per strategy by `maturation_legs` (written whole to
+      `maturation_legs.json` each boundary), the window fixed at hand-off and
+      credited intention-to-treat; a strategy with a leg unrecorded gives no
+      credit and its row says which leg and why (Q13). `matured_outcomes`
+      still runs, as a SHADOW reported on the router row under
+      `proxy_shadow`: it gates nothing and its outcomes are never routed.)*
   P2  bucket vindication — from the simplicity-gate verdicts the creation
       loop records (`data/loop_state/simplicity_verdicts.jsonl`); an
       open-batch verdict is refused by the mechanism and the refusal is
@@ -58,6 +67,7 @@ from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.prospecting import bucket_admission as ba
+from adaptive_apex.prospecting import maturation_legs as _ml
 from adaptive_apex.prospecting.fabric_ledger import FabricEvent, FabricLedger
 from adaptive_apex.prospecting.phase_calendar import (
     PHASE_BASIS, is_boundary, phase_of)
@@ -188,6 +198,48 @@ def matured_outcomes(*, telemetry: Sequence[Mapping], state: Sequence[Mapping],
             membership={patch: 1.0}))
         rep["matured"] += 1
     return out, rep
+
+
+def recorded_outcomes(repo, *, handoffs: Mapping[str, str],
+                      state: Sequence[Mapping], on: str
+                      ) -> Tuple[List[MaturedOutcome], dict, Dict[str, dict]]:
+    """F283 / CL-1134, CL-1401 (PROVISIONAL R-CL1134-1): one `MaturedOutcome`
+    per handed-off strategy whose RECORDED legs have both passed, built with
+    the legs' own end dates so `MaturedOutcome`'s guard is real. The report
+    counts every state and samples the reasons; an UNRECORDED leg is named,
+    never read as zero (Q13)."""
+    from adaptive_apex.testing.forward_registry import read as _read_registry
+    from adaptive_apex.testing.reentry import creation_rows_at
+    repo = Path(repo)
+    ls = repo / "data" / "loop_state"
+    passes = creation_rows_at(repo)
+    judged = [r for f in ("bg_passes.jsonl", "bg_failures.jsonl")
+              for r in _jsonl(ls / f) if isinstance(r.get("performance"), Mapping)]
+    live = {str(r.get("strategy_id")) for r in _read_registry(repo).live}
+    by_sid: Dict[str, List[Mapping]] = {}       # one pass over the paper store
+    for r in state:
+        by_sid.setdefault(str(r.get("strategy_id")), []).append(r)
+    rows, rep = _ml.record(handoffs=handoffs, pass_rows=passes, judged_rows=judged,
+                           returns_of=lambda sid: (paper_daily_returns(by_sid[sid], sid)
+                                                   if sid in by_sid else []),
+                           live_ids=live, on=on)
+    out: List[MaturedOutcome] = []
+    sample: Dict[str, str] = {}
+    for sid, r in rows.items():
+        if r["state"] == _ml.MATURED:
+            out.append(MaturedOutcome(
+                strategy_id=sid, contribution=r["contribution"],
+                matured_on=r["matured_on"],
+                triple_penance_horizon_end=r["triple_penance_end"],
+                min_trl_forward_end=r["min_trl_forward_end"],
+                membership={r["patch"]: 1.0}))
+        elif r["state"] != _ml.NO_PAPER and len(sample) < 5:
+            sample[sid] = r.get("reason", "")
+    c = rep["counts"]
+    return out, {"matured": c.get(_ml.MATURED, 0), "immature": c.get(_ml.IMMATURE, 0),
+                 "unrecorded": c.get(_ml.UNRECORDED, 0),
+                 "no_paper_record": c.get(_ml.NO_PAPER, 0),
+                 "counts": c, "immature_sample": sample}, rows
 
 
 def route_and_apply(outcomes: Sequence[MaturedOutcome], entries, *,
@@ -402,9 +454,17 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
                 and e.strategy_id and e.patch_id}
     tel = _jsonl(repo / "data" / "tester" / "telemetry.jsonl")
     state = _jsonl(repo / "data" / "tester" / "t1_state.jsonl")
-    outcomes, m_rep = matured_outcomes(telemetry=tel, state=state,
-                                       handoffs=handoffs)
+    # F283 / CL-1134, CL-1401 (PROVISIONAL R-CL1134-1): the 63/30 proxy is a
+    # SHADOW only; what routes is the recorded-leg maturity.
+    _, proxy_rep = matured_outcomes(telemetry=tel, state=state, handoffs=handoffs)
+    outcomes, m_rep, leg_rows = recorded_outcomes(repo, handoffs=handoffs,
+                                                  state=state, on=on)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(out_dir / "maturation_legs.json", json.dumps(
+        {"on": on, "basis": _ml.BASIS, "counts": m_rep["counts"],
+         "strategies": leg_rows}, indent=1, sort_keys=True), encoding="utf-8")
     r_rep, credits = route_and_apply(outcomes, entries, boundary_on=on)
+    m_rep = {**m_rep, "proxy_shadow": proxy_rep}
     rep["router"] = {"handoffs": len(handoffs), **m_rep, **r_rep,
                      "patches_credited": len(credits)}
 
@@ -429,8 +489,12 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
     rep["bucket_vindication_closure"] = closure
     with open_append(out_dir / "router_credits.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps({"boundary_on": on, "credits": credits,
+                             # Hussain 2026-12-11: the stock's own record beside
+                             # the group's (`credits`), never split between them
+                             "stock_credits": _ml.stock_credits(leg_rows),
+                             "credit_basis": _ml.CREDIT_SPLIT_BASIS,
                              "routed": r_rep, "maturity": m_rep,
-                             "basis": MATURITY_BASIS,
+                             "basis": _ml.BASIS,
                              "bucket_vindication": rep["bucket_vindication"],
                              "bucket_vindication_closure": closure},
                             ensure_ascii=False) + "\n")
