@@ -319,3 +319,59 @@ carries both legs.
 - The forward judge's verdict row drops the re-fit's `tuw_limit_bars` (step 1). It is not used by this
   design (O4), so it is left alone.
 - Shortening the window against staleness (S3) is a change to the ruled rule, and it is Hussain's.
+
+## 4. Step 4 — pre-registration, committed alone before the gate and before any code (session A13, 2026-12-11)
+
+**Four-step: step 4 of 4 — pre-registration**
+
+**Gate:** `scripts/mc_r_cl1134_1_maturation.py`, committed ALONE after this section, run once per seed set,
+record under `artifacts/` through `gate_report.write_record`.
+
+**Same path.** The gate calls the shipped pieces the recommendation stands on:
+- `research.drawdown_limit.calculate` on each simulated strategy's creation series (the triple-penance
+  leg, `time_under_water_limit_bars`);
+- `research.holdout_discipline.mintrl_at_target` at `RETRY_TARGET_SHARPE_ANNUAL` (the MinTRL leg);
+- `prospecting.return_router.MaturedOutcome` and `ReturnRouter` for every credit (the Q13 guard, with
+  the legs' real end dates).
+The five maturation rules (O1-O5) are the gate's own policies, as section 1 states them.
+
+**Worlds** (per seed, 8 worlds of 20 patches). Strategies are handed off over 4 years (exponential gaps,
+mean 120 days); each is followed for 7 years.
+- A strategy is REAL with the patch's probability q, with a true annual Sharpe drawn from U(0.5, 1.5).
+  Otherwise it is FALSE, at -0.2 annual (the cost drag).
+- Creation series: 504 bars at the creation Sharpe. The creation Sharpe is the true one floored at 0,
+  plus a selection inflation of 0.8 and N(0, 0.3) noise, floored at 0.3.
+- Daily paper returns: normal, sd 1%.
+- Stop-out: the strategy is retired when its drawdown exceeds the creation `binding_loss`.
+- Half the strategies are buy-and-hold (1 fill); the rest fill every 10 days.
+- Two worlds: **mixed**, with q ~ U(0.1, 0.9) per patch, and **zero-edge**, with q = 0 everywhere.
+- Estimand (truth): the intention-to-treat mean daily contribution over each strategy's
+  max(leg 1, leg 2) window, post-retirement days 0, averaged over every handed-off strategy whose window
+  ends inside the 7 years.
+
+**Seeds:** fixed 1134 and 1401, plus the fresh run day 20261211.
+
+**Criteria, fixed here before the first run:**
+- **(a)** zero-edge world: O5's credited mean is within 0.5 bp/day of the truth at year 5 AND at year 7,
+  every seed.
+- **(b)** mixed world: the same bound for O5, every seed.
+- **(c)** discrimination: O1, O3 and O4 each breach the 0.5 bp/day bound at year 7 in at least one of
+  the two worlds, every seed. O2's matured count is reported.
+- **(d)** Q13: in the mixed world with the triple-penance leg withheld for every 3rd strategy, 0 credits
+  come from a withheld strategy. And an outcome planted with `matured_on` one day before
+  max(leg ends) is REFUSED by the shipped `MaturedOutcome` guard, every seed.
+- **(e)** reader: the multiplier is exactly 1.0 for every patch with no matured outcome. In the mixed
+  world at year 7, the mean over worlds of the Spearman correlation between each patch's multiplier and
+  its q is at least 0.3, every seed. The zero-edge world's mean is reported.
+- **RED (`--plant-proxy`):** with O1 (63 periods and 30 fills) run as the shipped rule, criterion (b)
+  must fail on at least one seed.
+
+**What would make me drop the recommendation:**
+- (a) or (b) fail on any seed: the intention-to-treat credit is not unbiased in our own world.
+- (d) fails: the guard is still stubbed.
+- (e) fails: the reader carries no information about patch quality at Stage-1-plus horizons, and it is
+  dropped to Rd1 with the reason recorded.
+
+The 0.5 bp/day bound is chosen a priori. It is one seventh of O1's exploratory bias (+3.7) and above
+O5's exploratory error (at most 0.17), so it separates the rules without sitting at either. It gates
+this research only, never a decision path.
