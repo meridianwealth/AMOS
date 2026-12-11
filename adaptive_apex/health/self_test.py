@@ -33,6 +33,11 @@ def drill_grounded() -> Tuple[int, int]:
         [Citation("R1", "v", 999, 5)],              # misquoted value
         [Citation("R1", "v", 1, 0)],                # record from the future
     ]
+    # F20 / CL-1213: a plant counts only while the healthy twin on the same path reads GREEN;
+    # a check that reds on every input scores zero, as drill_architecture's do.
+    twin = [Citation("R1", "v", 1, 5)]
+    if check_citations("drill", twin, resolve).outcome != "GREEN":
+        return 0, len(plants)
     caught = sum(
         1 for cites in plants
         if check_citations("drill", cites, resolve).outcome == "RED")
@@ -46,6 +51,13 @@ def drill_alive(tmp_root: str) -> Tuple[int, int]:
         # Varied baseline: XmR limits need OBSERVED dispersion (a
         # zero-mR baseline yields no deadline, by design).
         b.record("drill.stage", 1.0 + 0.1 * (i % 2))
+    # F20 / CL-1213: the healthy twin first, on the same baseline: a store inside its
+    # measured spacing must read GREEN, or a check that ambers everything scores 1/1.
+    twin = StageObservation("drill", "drill.stage", age_ticks=1.0,
+                            queue_len=5, heartbeat_age=0.0)
+    t_receipt, _ = check_alive(twin, b, 50, "Harness itself")
+    if t_receipt.outcome != "GREEN":
+        return 0, 1
     obs = StageObservation("drill", "drill.stage", age_ticks=99.0,
                            queue_len=5, heartbeat_age=0.0)
     receipt, _ = check_alive(obs, b, 50, "Harness itself")
@@ -53,6 +65,11 @@ def drill_alive(tmp_root: str) -> Tuple[int, int]:
 
 
 def drill_productive() -> Tuple[int, int]:
+    """(caught, planted): a point far outside a measured chart must AMBER, while a
+    point at the baseline (the healthy twin, same chart) reads GREEN (F20 / CL-1213)."""
+    ch = ControlChart("drill", "m", baseline=[1.0] * 25)
+    if ch.point("drill", 1.0, 50, "Harness itself").outcome != "GREEN":
+        return 0, 1
     ch = ControlChart("drill", "m", baseline=[1.0] * 25)
     r = ch.point("drill", 50.0, 50, "Harness itself")
     return (1 if r.outcome == "AMBER" else 0), 1
@@ -66,8 +83,23 @@ def drill_correct(seed: int) -> Tuple[int, int]:
              "regime": np.zeros(200)}
     blind = lambda f: (True, "")
     blind_results = mutation_drill(blind, frame, seed=seed)
-    blind_ok = all(not r.caught for r in blind_results)
-    return (1 if blind_ok else 0), 1
+    blind_ok = bool(blind_results) and all(not r.caught for r in blind_results)
+    # F20 / CL-1213: the docstring's second half was never run. The seeing control is an
+    # oracle that passes the clean frame and refuses anything that differs from it, so the
+    # drill must report every planted defect caught; a mutation drill that reports one
+    # answer for every gate fails one of the two controls. Third control: a gate that
+    # refuses the clean frame must be reported as such, never as a catch.
+    keys = set(frame)
+
+    def seeing(f):
+        same = set(f) == keys and all(np.array_equal(f[k], frame[k]) for k in keys)
+        return (True, "") if same else (False, "oracle")
+    seeing_results = mutation_drill(seeing, frame, seed=seed)
+    seeing_ok = (len(seeing_results) == len(PLANTED_DEFECTS)
+                 and all(r.caught and r.attributed_station for r in seeing_results))
+    refused = mutation_drill(lambda f: (False, "all"), frame, seed=seed)
+    refuse_ok = [r.defect for r in refused] == ["CLEAN_FRAME_REFUSED"]
+    return int(blind_ok) + int(seeing_ok) + int(refuse_ok), 3
 
 
 def run_self_test(ladder: AuthorityLadder, tmp_root: str, *,
