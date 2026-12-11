@@ -492,6 +492,12 @@ class OnOff:
     sufficient: bool
     n_on: int
     n_off: int
+    #: F321 / CL-1402: the two legs the difference is made of (mean log return
+    #: per bar while on, while off), None when a side is insufficient. Kept so
+    #: the record says which leg carried an edge (C-O8: a short-leg-only effect
+    #: scores exactly zero; `prospecting/long_leg.py` reads them).
+    mean_on: Optional[float] = None
+    mean_off: Optional[float] = None
 
 
 def on_off(returns: Sequence[float], positions: Sequence[float], *,
@@ -507,7 +513,8 @@ def on_off(returns: Sequence[float], positions: Sequence[float], *,
         return OnOff(difference=0.0, sufficient=False,
                      n_on=len(on), n_off=len(off))
     return OnOff(difference=float(on.mean() - off.mean()), sufficient=True,
-                 n_on=len(on), n_off=len(off))
+                 n_on=len(on), n_off=len(off),
+                 mean_on=float(on.mean()), mean_off=float(off.mean()))
 
 
 def direction_statistic(returns: Sequence[float],
@@ -1142,6 +1149,17 @@ class ScreenOutcome:
     def present(self) -> bool:
         return self.calibration.p_value <= self.level
 
+    def _legs_clause(self) -> str:
+        """F321 / CL-1402: the legs, after the contrast, so a reader of the pool
+        can see which side carried the edge. Words chosen to contain neither
+        'edge present' nor 'edge absent' (`loop_background` reads the verdict
+        by substring)."""
+        oo = self.on_off_reported
+        if not oo.sufficient or oo.mean_on is None or oo.mean_off is None:
+            return ""
+        return (f"; legs: on {oo.mean_on * 1e4:.2f} vs off "
+                f"{oo.mean_off * 1e4:.2f} bps/day (reported, not the verdict)")
+
     def result_summary(self) -> str:
         """The line the trial registry records. Carries the p-value.
 
@@ -1163,6 +1181,7 @@ class ScreenOutcome:
             f"{self.observations} dev observations of {self.dev_bars} bars; "
             f"on-off {self.on_off_reported.difference * 1e4:.2f} bps/day "
             f"(reported, not the verdict)"
+            + self._legs_clause()
             + (f"; {self.phase.summary()}" if self.phase is not None else ""))
 
 

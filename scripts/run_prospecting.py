@@ -354,6 +354,21 @@ def main() -> int:
                         + r["n_hits"]
             except FileNotFoundError:
                 pass  # first phase before any seeding: declared by absence
+            # F321 / CL-1402 (PROVISIONAL R-CL1402-1): each patch's long-leg
+            # share, pooled from its present screens' legs in the KC4 pool
+            # (C-O8, ruled: a short-leg-only effect scores EXACTLY zero). A
+            # patch with no legs on record stays None: the index keeps its
+            # prior and its basis says C-O8 is unenforced there.
+            from adaptive_apex.prospecting.long_leg import (patch_long_leg,
+                                                            read_pool)
+            _legs = patch_long_leg(
+                read_pool(REPO / "data" / "trials" / "kc4_pool.jsonl"),
+                lambda i: inst_patch.get(research_to_inst.get(i)))
+            _measured = sum(1 for v in _legs.values() if v.share is not None)
+            print(f"long-leg share: {_measured} of {len(_legs)} screened "
+                  f"patch(es) measured; "
+                  f"{sum(1 for v in _legs.values() if v.share == 0.0)} "
+                  "exactly zero (C-O8)")
             from adaptive_apex.prospecting.cold_start import seeded
             evidence = seeded([
                 PatchEvidence(
@@ -363,6 +378,7 @@ def main() -> int:
                     spend=float(looks + patch_att.get(p, 0)),
                     trials_in_cluster=patch_att.get(p, 0),
                     capacity=capacity_of.get(p),
+                    long_leg_share=(_legs[p].share if p in _legs else None),
                     passes=patch_pass.get(p, (None, None))[0],
                     pass_attempts=patch_pass.get(p, (None, None))[1])
                 for p, (looks, finds) in sorted(per_patch.items())])

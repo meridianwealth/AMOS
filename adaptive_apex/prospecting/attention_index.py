@@ -96,6 +96,19 @@ class AttentionIndexMisuse(Exception):
     pass
 
 
+#: F321 / CL-1402: what each unmeasured extractability prior COSTS, said where
+#: the prior is applied — a declared gap explains the absence of a measurement,
+#: never the value 1.0 (R4 clause (c)).
+_PRIOR_CONSEQUENCE = {
+    "long_leg_share": (": C-O8 UNENFORCED for this patch — a short-leg-only "
+                       "effect would score in full"),
+    "life_remaining": (": C-O9 unenforced — edge life after pipeline latency "
+                       "is not discounted"),
+    "diversification": (": C-O10 unenforced — downside correlation to the "
+                        "book is not penalised"),
+}
+
+
 def derived_discount(*, breakpoints: Optional[int], horizon: int
                      ) -> Mapping[str, float]:
     """Garivier–Moulines (P-R14, spec formulas verbatim):
@@ -147,7 +160,8 @@ class IndexValue:
 
 def _factor(x: Optional[float], name: str, gaps: list) -> float:
     if x is None:
-        gaps.append(f"{name}=1.0 neutral prior (unmeasured, grade E)")
+        gaps.append(f"{name}=1.0 neutral prior (unmeasured, grade E)"
+                    + _PRIOR_CONSEQUENCE.get(name, ""))
         return 1.0
     if not (0.0 <= x <= 1.0):
         raise AttentionIndexMisuse(f"{name}={x} outside [0,1]")
@@ -207,6 +221,17 @@ def attention_index(evidence: PatchEvidence, *,
         bonus = EXPLORATION_CAP  # an unlooked patch gets the full bonus
         gaps.append("unlooked patch: full exploration bonus")
 
+    # F321 / CL-1402, C-O8 (RULED, Hussain 2026-12-10, Q10): "an effect that
+    # rests on the short leg alone scores EXACTLY ZERO" — the exploration bonus
+    # included, which the sum below would otherwise add back. Only a MEASURED
+    # zero does this; an unmeasured share is None and never reaches here as 0.
+    if evidence.long_leg_share == 0.0:
+        return IndexValue(
+            patch_id=evidence.patch_id, value=0.0,
+            basis=("EXACTLY 0: long_leg_share 0.0 measured — the patch's "
+                   "effects rest on the short leg alone (C-O8, ruled Q10, a "
+                   "hard Sharia rule); exploration bonus not added"
+                   + ("; " + "; ".join(gaps) if gaps else "")))
     value = (shrunk * extract * (1.0 - crowding) ** CROWDING_EXPONENT
              * depletion + bonus)
     basis = (f"shrunk yield {shrunk:.4f} (w={w:.2f} toward pool "
