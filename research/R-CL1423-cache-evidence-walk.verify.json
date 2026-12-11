@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "note": "research/R-CL1423-cache-evidence-walk.md",
+ "claims": [
+  {
+   "key": "0636d1f2bb940f2f",
+   "claim": "CL-1428 (live object writes refused): a take writing about 4,038 objects meets a transient refusal more often than a one-store take.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "CL-1428 refusal behaviour described only in note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "0c457fa5b21633ac",
+   "claim": "The pack measurement is one sample of 300 at seed 1423, said in 2.2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "sample size and seed only in note appendix",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "161fc6583fd378a8",
+   "claim": "The three single files (certified_holdings_fetch_log.jsonl, fundamentals, fx_candles) and the 340 Binance OHLCV logs (5.5 MB) come along.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "counts match ledger; 5.5 MB and file names note-only",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "19393de2ee5fde7f",
+   "claim": "That is about 52 MB for every vintage ledger, against a branch that already holds 1.4 GB.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "52 MB arithmetic fine; 1.4 GB branch size unchecked",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "1abce476818ec2c2",
+   "claim": "Addendum 665 rules that E stores' history is kept.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ruling text keeps record-file history as snapshots",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "1c38e1092d39e0c8",
+   "claim": "That crosses gc.auto (6,700 loose objects) within two weeks, then packs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "gc.auto projection depends on note's weekly-change figures",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "29539a99292ebe39",
+   "claim": "Option: O4. Snapshot vintages/kept/.csv too; Why not: Those are U-UNCLASSIFIED today, and classing them is its own reading (their size and churn are unmeasured). Named, not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "kept/*.csv classification unchecked; note only",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "343c4025a7bec069",
+   "claim": "The first whole take after the release adopts this writes about 4,038 new blobs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "Only the research note states it; not a take record",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "3bfcb2c2e3fd7863",
+   "claim": "The difference is exactly the 4,038 cache E files of section 1.2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/live_stores.py",
+   "why": "4265-227=4038; docstring cites 4,035 of 4,038 D/E",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "443df7cb2e050bef",
+   "claim": "Cost differences: the first whole take after the build writes about 4,038 new blobs (about 445 MB raw, about 200 MB loose at the measured 0.449).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "4,038 files per ledger; sizes and 0.449 from note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "4e51b62091692b90",
+   "claim": "It is the evidence export's (CL-1072) concern too: a new cache data area in its zips.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "export impact asserted only in note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "5a73f11ff6a4f694",
+   "claim": "Weekly after that: about 22 MB loose.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "22 MB is arithmetic on note's measured ratio",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "5bf5be0df99689ca",
+   "claim": "Load on the nightly: a whole take now reads about 445 MB more.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "445 MB read-load figure only in note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "5c566d94e10ca48c",
+   "claim": "That was true of the series CSVs the CL-167 census had in mind and false of the ledgers beside them.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "Historical CL-167 census judgment only in research note",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "6f603b1134611bbb",
+   "claim": "Section 3, item 2 bounds them at about 200 MB loose until gc, then 0.118 of current size packed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "200 MB bound only in note; 445MB x 0.449 arithmetic",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "7c120dc13ff6805f",
+   "claim": "Proof. Focused set, tools/suite_time.py focused --paths <3> --scanners --run: 1,242 collected, 1,242 passed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1423/focused_raw.txt",
+   "why": "Raw output shows 1242 passed; commit says 1,242 collected",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "82c996aff97c0a95",
+   "claim": "They DISAGREE in two places. The walker's prune (5e303035) and the backup's \"refetchable\" (backup.py line 138) both treat the whole of data/cache/ as re-fetchable vendor cache.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "Line 138 says refetchable; live_stores prunes cache; 5e303035 not seen",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "8b4b34a7cef7824a",
+   "claim": "Twins (c) \"on_disk(SNAPSHOT) unchanged\" and (d) \"a U-class cache file is never captured\" passed before and after.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "twin tests exist; before/after pass not re-run",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "8f6c503999f2dce0",
+   "claim": "The backup's own gap is a different mechanism, drafted for F104 and not built here.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark.py",
+   "why": "backup data/cache gap logged separately, not built here",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "98fc722147d0e879",
+   "claim": "The measurement says the cost is small: 0.118 packed over 9 weeks, and 0.3 s to walk.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:7ae0ee21",
+   "why": "Commit message gives 0.118 over 9 weeks, 0.3 s walk",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "9ad91659bd6171f5",
+   "claim": "Live lane: 4 collected, 4 passed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1423/focused_raw.txt",
+   "why": "Live lane 4 collected, 4 passed",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b0704b86dfec15a7",
+   "claim": "The backup is CL-1429 (F104), not built here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "benchmark.py lists CL-1429; F104 ownership only in note",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "b2e1210fbad7cee8",
+   "claim": "Keeping history means keeping bytes (2.1 rows 7-9, A).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "reasoning from external sources, only in research note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "b3a099ec0a2212a5",
+   "claim": "Simulation leg (planted run): tests/test_cl1423_cache_evidence_walk.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1423_cache_evidence_walk.py",
+   "why": "test file exists with plants a,b and twins c,d",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "b8f0a7dc77a8642b",
+   "claim": "Raw output in research/cl1423/focused_raw.txt.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1423/focused_raw.txt",
+   "why": "File exists with the claimed raw output",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ce47776e7c87a7a6",
+   "claim": "It is the evidence branch the ruling names (\"dated, hashed snapshots on a separate evidence branch\"), so no new store or route is built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ruling names evidence branch; take reuses existing route",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "d667129163136a6b",
+   "claim": "Measured on the live tree (read-only, 2026-12-11): on_disk(SNAPSHOT) lists 227 paths in 0.1 s. snapshot_paths lists 4,265 paths in 0.3 s.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:7ae0ee21",
+   "why": "Commit message records 227 and 4,265 paths; not re-run",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "d6a05869a4bb78f0",
+   "claim": "CL-1428's retry should land first, or with this.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "sequencing advice only in note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "d7d80764bcd4dadb",
+   "claim": "The measured cost is small: 0.118 of current size packed for 9 weeks (2.2, D).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "measurement exists only in research note appendix",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "de02d71409409f27",
+   "claim": "What the mechanism does that the check does not require (R3). The snapshot now holds the point-in-time vendor record the PIT replay stands on, so a restatement can be proven from the branch and not only from the live disk.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/live_stores.py",
+   "why": "docstring and code capture vintage ledgers as PIT vendor record",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "e80e974e81c4e510",
+   "claim": "A new live_stores.snapshot_paths(repo) returns on_disk(repo, SNAPSHOT) plus every snapshotted (D/E) file under data/cache/. evidence_snapshot.take uses it as its default list and as the set that makes a take WHOLE (CL-1203). on_disk keeps i",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/live_stores.py",
+   "why": "snapshot_paths = on_disk plus cache D/E; on_disk prune intact",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "e99a038de4c19908",
+   "claim": "Option: O1. Widen on_disk for every caller; Why not: 4,038 nightly ARCH.append_only receipts and 4,038 ignore-block lines (2.3) for files already ignored by one line.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "option rationale only in research note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "ed298e46465eeb41",
+   "claim": "evidence_snapshot.take uses it as its default list and as the whole set (CL-1203).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/evidence_snapshot.py",
+   "why": "take uses snapshot_paths for default and whole set",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "f0305abed7fe3a33",
+   "claim": "Option: O3. A hash chain only (length and sha256 a week); Why not: Not \"history kept\" under the A sources (2.1 rows 7-9). It detects loss and cannot restore.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "option rationale only in research note",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "f21745e284313d91",
+   "claim": "A cache store already in the manifest that is no longer on disk is recorded by the existing CL-1071 route (absent, carried).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/evidence_snapshot.py",
+   "why": "vanished stores recorded absent and carried via CL-1071 code",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  },
+  {
+   "key": "f645cabd5625d2c9",
+   "claim": "The CL-1203 plants pass alongside them: 11/11 together.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:7ae0ee21",
+   "why": "Commit message states 11/11; test counts 7+4 match",
+   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+  },
+  {
+   "key": "fd45c86fb1184117",
+   "claim": "Pre-registration (section 3), scored. Plants (a) \"a whole take captures a cache ledger\" and (b) \"a take skipping it is not whole\" were RED on e4822f50 and pass after the build.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "red-then-green history not re-run; docstring and note only",
+   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b",
+   "cost_usd": 0.42715479999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
+   "cost_usd": 0.2724563,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-11"
+  }
+ ]
+}
