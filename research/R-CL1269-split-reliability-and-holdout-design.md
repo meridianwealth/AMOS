@@ -12,6 +12,8 @@ nine seeds), which is cited here and not re-run.
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## Route (R4, the claim with its FILE and QUOTE)
 
 The claim under test is the record's own: `adaptive_apex/research/holdout_reservation.py` docstring,
@@ -199,3 +201,76 @@ Each cell below is the median (p10 to p90):
 **What step 2 must answer:** whether the literature measures any of these against a single most-recent
 block (false-pass rate, power, non-stationarity); whether ANY source measures a seasonal or
 same-period-last-year holdout; and what it says about bars a vendor rewrites after they were first read.
+
+## 2. Step 2 — every source, graded, at the breaks of step 1
+
+Two research-leg agents ran on 2026-12-11. Their condensed record, with every URL, depth and search string,
+is `research/R-CL1269-gate/sources_legs_2026-12-11.md`. The tool limit is stated once: every journal PDF
+came back undecoded or 403, full text was reached only through ar5iv HTML and vendor pages, and quotes are
+truncated near 125 characters. Rows marked "read 2026-12-10 by A7" are A7's full-text readings in
+`research/R-CL96-1-revisit-boundary-four-steps.md` section 2, cited and not re-fetched.
+
+### Question 2 — holdout design
+
+| Grade | Source | Depth | Verbatim | Scope | Bearing |
+|---|---|---|---|---|---|
+| A (peer review; replication not established) | Cerqueira, Torgo & Mozetič 2020, *Machine Learning* 109:1997-2028, https://ar5iv.labs.arxiv.org/html/1905.11744 | PRIMARY, partial (about 60k characters, plus the tables) | "when non-stationarities are present, they systematically provide worse estimations than the out-of-sample approaches." / "In particular, out-of-sample applied in multiple testing periods (Rep-Holdout) is recommended." / "By using a single origin, one is prone to particular issues related to that origin." | 62 real series (31 non-stationary), forecast RMSE, no false-pass rate | **For D1 against D4 on non-stationary data:** CV estimates were optimistic and ranked among the worst; the last-block holdout and Rep-Holdout were best. Rep-Holdout (10 random origins) is the nearest measured relative of D3 and D5. On stationary synthetic series CV won. |
+| A (read 2026-12-10 by A7, full text) | Hansen & Timmermann 2012, CREATES RP 2012-43, https://repec.econ.au.dk/repec/creates/rp/12/rp12_43.pdf | full | "Spurious rejections are most likely to occur with a short evaluation sample, while conversely the power of forecast evaluation tests is strongest with long out-of-sample periods." / tests "are only valid provided that ρ is predetermined and not selected after observing the data" | linear predictive regressions | **Fix the split ex ante** (D1 and O3' both do). **Power grows with the evaluation length**, which is step 1's MinTRL break. Against D2s's 13 weeks. |
+| A (read 2026-12-10 by A7, full text; Research Affiliates sells investment management) | Arnott, Harvey & Markowitz 2019, *J. Financial Data Science* 1(1):64-74, https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf | full | "The training sample needs to be justified in advance. The sample should never change after the research begins." | prescriptions | **For a fixed boundary** (Q1) and against any design that re-draws its split. |
+| A (read 2026-12-10 by A7, the authors' Feb 2015 full text) | Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting", *J. Computational Finance* 20(4), https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf | full | "If the OOS is taken from the end of a time series, we are losing the most recent observations, which often are the most representative going forward." / "The hold-out method does not take into account the number of trials attempted before selecting a particular strategy configuration" | selection over N configurations; CSCV | **Argues the other way, against D1:** an end block spends the most representative bars on judging. Its remedy, CSCV, scores the selection PROCESS. It supports D4's family, not D2 or D3. |
+| A (read 2026-12-10 by A7, partial) | Dwork et al. 2015, arXiv 1506.02629, https://arxiv.org/abs/1506.02629 | partial (100k of 159k characters) | "Reusing a holdout set adaptively multiple times can easily lead to overfitting to the holdout set itself." | i.i.d., fixed holdout | D4 makes every bar a read holdout bar. Reuse is harmless only while nothing chosen depends on earlier answers. |
+| C (preprint) | Cerqueira, Torgo & Soares, arXiv 2104.00584, https://ar5iv.labs.arxiv.org/html/2104.00584 | PRIMARY, about full | "the accuracy of the estimators for selecting the best solution is low" / "breaking the temporal order of observations during model selection is, in general, not problematic" | choosing 1 forecaster of 50 on 3,111 daily series | **Argues the other way, against D1:** for SELECTION, a single holdout lost 0.58% against 0.28% for blocked CV. That is selection loss, not false-pass rate. |
+| C (one test window) | Gort et al., arXiv 2209.05559, https://ar5iv.labs.arxiv.org/html/2209.05559 | full | "the least overfitting agent PPO (with combinatorial CV method) outperforms the conventional agents" | 10 crypto assets, 5m bars, one window in which every agent lost money | CPCV against walk-forward, with no power to generalise; never leaned on. |
+| E | our own: false-pass rate, power, staleness and regime coverage of D1 to D5 on OUR series | — | — | — | No source measures a trading-strategy holdout's false-pass rate by design on non-stationary price series. **Step 4's simulation.** |
+
+**The seasonal holdout (D2 and D2s): no source.** Three searches (in the sources file) found only a grade-C
+tutorial that uses "same season last year" as a forecasting BASELINE, not as a holdout. No source measures
+a holdout fraction or a shift length either. R4 (b): silence is not an explanation, so D2 stands or falls
+on step 1 and step 4 alone.
+
+### Question 1 — bars rewritten after they were reserved or read
+
+| Grade | Source | Depth | Verbatim | Bearing |
+|---|---|---|---|---|
+| B (Kraken sells trading) | Kraken REST "Get OHLC Data", https://docs.kraken.com/api/docs/rest-api/get-ohlc-data/ | PRIMARY, the section | "The last entry in the OHLC array is for the current, not-yet-committed timeframe" / `last`: "Start time of the last committed entry (the entry before the current one)." | The vendor's own commit marker is a TIMESTAMP, not a count: a boundary is named by its time. |
+| B (Yahoo sells data and advertising) | Yahoo Help SLN28256, https://help.yahoo.com/kb/SLN28256.html | full | "Adjusted close prices are calculated for dates prior to the split and prior to the dividend ex-date." | Every corporate action rewrites all earlier history, so step 1's 47 holdout-year BACK_ADJUSTED restatements are the vendor's method, not an error. |
+| B (Databento sells data) | Databento dataset docs, https://databento.com/docs/datasets.md | partial (100k of about 214k characters) | "The final message is always the most accurate and the one you should use, when available." | Judge on final values: the case against Q1-d's pinned vintage. |
+| C (n = 1) | Alpaca forum, https://forum.alpaca.markets/t/edsa-daily-low-value-changed-after-the-day-ended/16170 | full thread | "The reason for this was one trade that was canceled." | Mechanism only. |
+
+**NOT USED, abstract only (nothing above rests on them):**
+- Bailey et al. 2017 (the journal abstract; A7's full-text reading is used above): "such as hold-out, tend
+  to be unreliable and inaccurate in the context of investment backtests."
+- Inoue & Kilian 2005, *Econometric Reviews* 23(4).
+- Gençay 2026, arXiv 2608.27734: PBO and DSR do not see look-ahead.
+- Stark & Croushore 2002, *J. Macroeconomics* 24(4): "can be deceptively lower when using latest-available
+  data rather than real-time data".
+- Ljungqvist, Malloy & Marston 2009, *J. Finance* 64(4): "we find that between 6,580 (1.6%) and 97,582
+  (21.7%) of matched observations are different from one download to the next."
+- Alexander & Dakos 2020, *Quantitative Finance* 20(2).
+
+**NOT USED, not read:** Bergmeir, Hyndman & Koo 2018; Arian et al. 2024 (snippets only); Bailey & López de
+Prado 2012 (the MinTRL formula is used through the estate's own `mintrl_at_target`, which cites its eq. 13);
+Tashman 2000; Racine 2000; Bergmeir & Benítez 2012; AFML 2018; Croushore & Stark 2001 and 2003; Croushore
+2008 and 2011; Sullivan, Timmermann & White 1999; Schwenkler et al.; Bitwise 2019 (secondary, C).
+
+**Arguing the other way, found:**
+- On question 2: Bailey et al. (A, against the end block) and Cerqueira, Torgo & Soares (C, against a
+  single holdout for selection).
+- On question 1: no primary source argues that revisions do not matter.
+
+### 2.1 What the sources change against step 1
+
+- **Q1: name the boundary by its TIME.** The vendors' own markers are timestamps (Kraken's `last`). The
+  replay shows an index drifting under restatement while the date holds on all 1,282 reservations. That
+  supports Q1-c (locate by date) over Q1-b's index-with-fallback.
+- **Q1: values restate, and the final value is the one to judge on** (Databento, B). Q1-d's pinned vintage
+  is the wrong fix. Restated values are a separate matter (CL-1266), which no boundary rule touches.
+- **Q2: the literature divides on design but not on length.**
+  - Cerqueira 2020 (A) favours an out-of-sample end block over CV on non-stationary series, and finds CV
+    optimistic.
+  - Bailey et al. (A) and Cerqueira, Torgo & Soares (C) favour combinatorial or blocked CV for selection.
+  - Hansen & Timmermann (A) tie power to evaluation length. That is step 1's binding break: on intraday
+    series a 25% block cannot reach MinTRL, wherever it sits.
+- **Q2: the seasonal holdout has no measured support**, and step 1 breaks its literal form on power (0.09
+  of MinTRL) and on regime coverage. D2 at §46.9's size gains nothing measurable over D1 and adds
+  look-ahead.

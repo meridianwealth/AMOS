@@ -1,0 +1,33 @@
+# CL-1269 research legs, 2026-12-11 (two research-leg agents, session A3) — condensed record
+
+Tool limit in both runs: every journal PDF came back undecoded or 403; full text was reached only through
+ar5iv HTML and vendor pages. The fetcher truncates quotes to about 125 characters.
+
+## Leg A — holdout design
+
+| Grade | Source | Depth | Verbatim | Scope / bearing |
+|---|---|---|---|---|
+| A (peer review; replication not established) | Cerqueira, Torgo & Mozetič 2020, "Evaluating time series forecasting models: an empirical study on performance estimation methods", Machine Learning 109:1997-2028, https://ar5iv.labs.arxiv.org/html/1905.11744 | PRIMARY partial (~60k chars + tables) | "when non-stationarities are present, they systematically provide worse estimations than the out-of-sample approaches." / "In particular, out-of-sample applied in multiple testing periods (Rep-Holdout) is recommended." / "By using a single origin, one is prone to particular issues related to that origin." | 62 real series (31 non-stationary) + 3 synthetic; forecast RMSE of a regressor, not strategy Sharpe; no false-positive rate. Non-stationary: last-block holdout and Rep-Holdout best, CV among the worst; CV optimistic, OOS pessimistic. Stationary synthetic: CV beat holdout. Rep-Holdout = 10 random origins, not disjoint blocks. |
+| C (preprint) | Cerqueira, Torgo & Soares, "Model Selection for Time Series Forecasting: An Empirical Analysis of Multiple Estimators", arXiv 2104.00584, https://ar5iv.labs.arxiv.org/html/2104.00584 | PRIMARY ~full | "the accuracy of the estimators for selecting the best solution is low" / "breaking the temporal order of observations during model selection is, in general, not problematic" | choose 1 of 50 forecasters on 3,111 daily series: holdout loss 0.58% vs blocked CV 0.28%; argues against a single holdout FOR SELECTION. |
+| C (one window) | Gort et al., "Deep Reinforcement Learning for Cryptocurrency Trading: Practical Approach to Address Backtest Overfitting", arXiv 2209.05559, https://ar5iv.labs.arxiv.org/html/2209.05559 | PRIMARY full | "the least overfitting agent PPO (with combinatorial CV method) outperforms the conventional agents" | 10 crypto, 5m bars, one test window (every agent lost money); PBO CPCV 8.0% vs walk-forward 17.5%; n = 1. |
+| NOT USED, abstract only | Bailey, Borwein, López de Prado & Zhu 2017, J. Computational Finance (PBO), https://ideas.repec.org/a/rsk/journ0/2471206.html | abstract | "such as hold-out, tend to be unreliable and inaccurate in the context of investment backtests." | basis not read in this run (A7's note read the Feb 2015 full text: "If the OOS is taken from the end of a time series, we are losing the most recent observations, which often are the most representative going forward.") |
+| NOT USED, abstract only | Hansen & Timmermann 2012, https://ideas.repec.org/p/eui/euiwps/eco2012-10.html | abstract | "Spurious rejections are most likely to occur with a short evaluation sample" / "the power of forecast evaluation tests is strongest with long out-of-sample periods" | A7's note read the full text (CREATES RP 2012-43) and graded it A. |
+| NOT USED, abstract only | Inoue & Kilian 2005, Econometric Reviews 23(4) | abstract | in-sample results "will typically be more credible" | power cost of holding out. |
+| NOT USED, abstract only | Gençay 2026, arXiv 2608.27734 | abstract | "a deliberately leaky oracle posting a Sharpe ratio of 35 survives Deflated Sharpe and probability-of-backtest-overfitting" | PBO/DSR do not see look-ahead. |
+| NOT USED | Bergmeir, Hyndman & Koo 2018; Arian, Norouzi Mobarekeh & Seco 2024 (snippets: CPCV lower PBO, walk-forward worst); Bailey & López de Prado 2012; Arnott, Harvey & Markowitz 2019; Tashman 2000; Racine 2000; Bergmeir & Benítez 2012; AFML 2018 | not read | — | — |
+
+Seasonal / same-period-last-year holdout: NONE found. Searches: "financial time series holdout "same period" previous year seasonal out-of-sample validation backtest trading strategy"; "validation period "same season" previous year holdout time series cross-validation evaluation seasonal fold empirical comparison"; ""leave-one-year-out" OR "calendar-year folds" cross-validation trading strategy backtest seasonal holdout finance". Only a grade-C tutorial using "same season last year" as a forecasting baseline. No source measures a holdout fraction or a seasonal shift length.
+
+## Leg B — vendor revisions and holdout validity
+
+| Grade | Source | Depth | Verbatim | Scope / bearing |
+|---|---|---|---|---|
+| B (Kraken sells trading) | Kraken REST "Get OHLC Data", https://docs.kraken.com/api/docs/rest-api/get-ohlc-data/ | PRIMARY, section | "The last entry in the OHLC array is for the current, not-yet-committed timeframe" / `last`: "Start time of the last committed entry (the entry before the current one)." | the newest bar is provisional by specification; the committed marker is a TIMESTAMP. |
+| B (Databento sells data) | Databento dataset docs, https://databento.com/docs/datasets.md | PRIMARY partial (100k of ~214k) | "The final message is always the most accurate and the one you should use, when available." / OHLCV-1d: "This can lead to discrepancies when comparing against other data sources that use the other earlier summaries." | daily statistics preliminary before final; no frequency given. |
+| B (Yahoo sells data/ads) | Yahoo Help SLN28256, https://help.yahoo.com/kb/SLN28256.html | full | "Adjusted close prices are calculated for dates prior to the split and prior to the dividend ex-date." | each corporate action rescales ALL earlier history, inside any holdout already drawn. |
+| C (n = 1) | Alpaca forum, https://forum.alpaca.markets/t/edsa-daily-low-value-changed-after-the-day-ended/16170 | full thread | "The reason for this was one trade that was canceled." | a closed daily bar rewritten by a trade cancel. |
+| NOT USED, abstract only | Stark & Croushore 2002, J. Macroeconomics 24(4) | abstract | "can be deceptively lower when using latest-available data rather than real-time data" | macro vintages. |
+| NOT USED, abstract only | Ljungqvist, Malloy & Marston 2009, "Rewriting History", J. Finance 64(4):1935-60, https://ideas.repec.org/a/bla/jfinan/v64y2009i4p1935-1960.html | abstract | "we find that between 6,580 (1.6%) and 97,582 (21.7%) of matched observations are different from one download to the next." | I/B/E/S recommendations, not prices; backtests altered. |
+| NOT USED | Croushore & Stark 2001/2003; Croushore 2008/2011; Sullivan, Timmermann & White 1999; Alexander & Dakos 2020 (abstract only); Schwenkler et al.; Bitwise 2019 (secondary, C) | not read in full | — | — |
+
+No primary source read argues revisions do not matter (Bitwise 2019 is about volume, secondary, C).
