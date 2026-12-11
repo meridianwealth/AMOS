@@ -218,3 +218,68 @@ Seeds 1408 and 20261211, and a fresh seed from the OS, printed; 200 worlds per s
 detection rate of real jumps is low (one false instant per horizon forces a high λ on coarse shares), so the
 gate will show forgetting can be made honest but not sensitive on this data: the reason nothing is fed now.
 A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
+
+## 10. Step 4: results (against the pre-registration 8f49324c)
+
+Gate `scripts/mc_r_cl1408_1_detector.py` (a447ec8c, committed alone, unedited since; smoke-run on one world per
+ρ for crashes before its commit, no criterion read), run 2026-12-11. Record
+`artifacts/mc_r_cl1408_1/run_2026-12-11.txt` (stdout, with the full JSON). **RED: K2 failed on every seed**
+(P-SUM did not RED); K1, K3 and K4 held on seeds 1408, 20261211 and fresh 2063853445.
+
+| Seed | K1 | K2 | K3 | K4 | CAL alarm instants ρ 0 / .005 / .02 | SHIP alarm density | γ error CAL / SHIP at ρ 0 | CAL detects jumps ≥ 0.3 within 10 ticks, ρ .005 / .02 |
+|---|---|---|---|---|---|---|---|---|
+| 1408 | pass | **fail** | pass | pass | 0.16 / 1.99 / 4.03 | 0.990 | 0.004 / 0.249 | 0.1% / 0.3% |
+| 20261211 | pass | **fail** | pass | pass | 0.18 / 1.88 / 4.29 | 0.990 | 0.003 / 0.249 | 0.5% / 0.4% |
+| 2063853445 | pass | **fail** | pass | pass | 0.30 / 1.81 / 4.13 | 0.990 | 0.004 / 0.249 | 0.2% / 0.3% |
+
+**Why K2 failed (found, not tuned).** P-SUM removes one guard, counting alarm instants instead of their sum.
+At the calibrated λ (median 12.8, maximum 25.6, against the shipped 0.05) each patch alarms at most about once
+in a horizon, so the sum and the instant count nearly coincide (γ error 0.1395 against 0.1414 at ρ 0.02, seed
+20261211): the guard is immaterial once λ is calibrated, and only matters on an uncalibrated detector (step
+1's 741 against 95). The plant tested a guard the recommendation does not need.
+
+**What the gate does show, as predicted:** the shipped detector alarms on 99% of ticks in every world, with or
+without change (P-SHIPPED RED; step 1 reproduced). Calibrated to one false alarm per horizon, it is honest under
+no change (γ within 0.004 of the truth) but nearly blind: it catches 0.1-0.5% of real jumps of 0.3 or more
+within ten ticks, because a coarse share of about three members leaves a high λ. At ρ 0.02 it under-reports
+change (γ error 0.14 against the uncalibrated detector's 0.06, the uncalibrated one right by accident because
+it alarms on every tick). **Forgetting can be made honest or sensitive on these yields, not both.**
+
+**New step 3 (revisiting the recommendation, as the pre-registration requires):** the recommendation stands with
+one change and one reason added. Change: "breakpoints counted as instants" stays as the correct reading of S1
+but is no longer claimed as a guard. Reason: the gate shows the calibrated detector cannot see changes of
+realistic size on yields of this coarseness, so a γ fed from it would be ~1 (no forgetting) whatever happens,
+and an uncalibrated γ forgets on noise. The phase-boundary ruling on feeding γ should therefore also consider a
+detector on a less coarse signal (the patch's recut pass rate or a pooled class yield), which this ask does not
+build. Nothing else moves: record every learner, feed none, calibrate λ.
+
+**Simulation leg:** scripts/mc_r_cl1408_1_detector.py (R24 literal: RED plants P-SHIPPED and P-SUM, P-SUM found
+not to RED; GREEN twin CAL; the same seeded world per draw; fixed seeds 1408 and 20261211 and a fresh seed). It
+covers the scenarios the sources raised: S1's count of instants (P-SUM), S2 and S3's calibration to a false-alarm
+rate (CAL), S5's cost of overstated change (SHIP's γ error under no change), S6's one false alarm in a stationary
+scenario (K1).
+
+**Agreement:** the three legs agree that the shipped detector cannot feed the forgetting rate. On the store it
+alarms on 95 of 102 days; in the gate it alarms on 99% of ticks with or without change. S2, S3 and S6 say a
+threshold must be set by a false-alarm rate, and S5 says overstated change costs exploration. They DISAGREE on
+whether calibration rescues it. S6 reports active detection helping when calibrated, but the gate finds the
+calibrated detector blind to real jumps on three-member shares. S6's setting has richer per-arm signals, which is
+the WHY, and it is why feeding γ is left to a boundary ruling on a less coarse signal.
+
+## 11. Reconciliation (code, vault, research)
+
+- **Code:** the six learners built and unwired; the detector's λ a priori; the ready rate recorded with
+  proposals counted as not-ready; crowding held unmeasured by the tick's own note.
+- **Vault:** the design's `forgetting_rate` (derived, AMBER-only detector, re-ruled at boundaries),
+  `data_gate_feedback`, `screening_gate.loop_property`, `crowding_term`, `grid_with_tier_budget`; contract rows
+  C-L3, C-L4, C-L5, C-L13, C-G4, C-O13, C-D11, C-D14.
+- **Research:** S1 (instants, small density), S2/S3 (calibrate to a false-alarm rate), S4 (shrinkage and its
+  cost), S5/S6 (overstated change costs; calibration needed).
+- **Where they disagreed, and why:** an UNBUILT intent (the learners), and an assumption the measurement
+  overturned: the design treats "derive γ from measured rotations" as available once the detector runs, and on
+  these yields the detector measures noise or nothing.
+
+Own measurement: derived from data, the live `data/prospecting/fabric_ledger.jsonl` and `gate_feedback.json`
+(`research/data/R-CL1408/measure_detector_2026-12-11.txt`, `measure_terms_2026-12-11.txt`).
+
+**Four-step: step 4 of 4**
