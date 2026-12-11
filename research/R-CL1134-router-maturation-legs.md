@@ -166,3 +166,24 @@ venue order, universe or compliance act.
 - Survivorship: retirements never route, and the credits read positive. O3 exists for this.
 - The reader changes rankings on one outcome: the router's shrinkage (n/(n+4)) governs the credit, but
   a sign-only reader bypasses shrinkage; step 3 must simulate it.
+
+### 1.1 Step 1 addition — F3 measured, and a fifth maturation option broken (session A13, 2026-12-11)
+
+**Four-step: step 1 of 4 (addition)**
+
+- **F3 measured** (`research/data/R-CL1134/m5.py`, telemetry `evidence.expectation`, newest row per live
+  strategy): 47 of 47 carry an expectation row and **0 carry a number**; each reads `state: no_figures`,
+  "the row carries no development and holdout Sharpe with their bar counts (the performance block, F09 /
+  CL-49)". F3 is broken on today's cohort by the same missing block as the triple-penance leg.
+- **What the creation record carries for the moments.** A judged row's `performance` block has
+  `development`, `holdout` (each with `skewness` and `kurtosis`, `kurtosis_convention: raw`) and
+  `drawdown_limit`. 799 failure rows across 19 families carry it (top: rsi2_trend 137, stoch_rsi 90,
+  opex_week 84, seasonality 67, stretch_reversion 66). So a family's moments ARE on record at a pass date,
+  from the family's own judged rows, before any forward outcome exists.
+- **O5 — intention to treat: both legs fixed AT HAND-OFF from records, the maturation date fixed with
+  them, and a strategy that leaves the tester keeps its window** (its contribution counts the days it
+  traded and 0 after it was flattened). Broken on our stores: the same 0 of 47 recorded legs as O2, so
+  no credit for today's cohort, with the reason on the row. Unlike O2 a retirement does not drop the
+  strategy, and unlike O3 a retirement does not bring its date forward, so neither survivors nor losers
+  mature first. Cost: a falsified strategy's debit waits as long as a survivor's credit. 0 retirements on
+  the store, so the difference from O2/O3 is not measurable here; step 3 simulates it.
