@@ -1,0 +1,4 @@
+gate_feedback on 2026-12-11: ready rates over 33297 verdict(s); P-R9 proposals count as n...; ready rate on 28 of 43 indexed patches (tick 2026-12-11)
+  exactly 0: 11, exactly 1: 11, between: 6
+  focused patches (8): equity/JP/tech 1.0, equity/HK/unclassified 0.523542600896861, equity/EU/semis 1.0, equity/KR/unclassified 1.0, equity/DK/unclassified 1.0, equity/US/semis 1.0, equity/NL/unclassified 1.0, equity/US/payments 0.0
+  top 8 by index x ready rate (unrated = 1.0) shares 6 of 8 with today's top 8 by index

@@ -1,0 +1,5 @@
+days T=102 (2026-09-01 to 2026-12-11), patches 43, ticks per patch median 102
+breakpoints total B=741; per patch: max 88, zero on 26 patches
+derived_discount: {'gamma': 0.32617204150684065, 'window': 1.5957893768444626, 'basis': 'Garivier-Moulines from measured breakpoints (grade A)'}
+most alarms: [('equity/US/discretionary', 88), ('equity/TW/semis', 85), ('equity/KR/unclassified', 70), ('equity/US/unclassified', 70), ('equity/BR/materials', 68)]
+patches alarming on their last day: 9
