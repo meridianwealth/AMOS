@@ -316,3 +316,25 @@ alternative.
 **Simulation leg:** scripts/mc_r_cl1293_1_j8_drops.py
 
 The plants `tests/test_cl1293_j8_recorded_drops.py` (5 tests, RED on HEAD 976394e1 for the pre-registered reason, 5 passed with the build) land with the build, after the ruling.
+
+## 11. Step 4: pre-registration, replication (committed alone, before the wrapper gate)
+
+Section 10's run was GREEN, but the gate it ran had a harness change (`--live`)
+that landed in the results commit 3ef24940, not alone before the run
+(ask_readiness G1). That run cannot stand as the simulation leg and is not
+cited as results. Section 9's gate is NOT edited again. It is the gate under
+test, pinned by its git blob **580ec960bc05dafade7e12dac16794fdf018dafd**
+(as of 3ef24940).
+
+Gate `scripts/mc_r_cl1293_1_rep.py`, committed ALONE after this section:
+- checks the blob, loads the pinned gate unchanged, and runs its `main` on
+  seeds 1293 and 7 and a fresh seed (the run day as YYYYMMDD), 300 worlds per
+  seed, with the real leg reading the live tree's cache read-only;
+- RED plants, GREEN twin and shared path: section 9's, read from the pinned
+  gate's own output.
+
+**Prediction, fixed now:** section 10 reproduces exactly on seeds 1293 and 7
+(same per-seed counts: 1293 -> 276 with sibling, 1,415 bars dropped; 7 -> 275,
+1,377); K1-K3 hold on every seed; K4 O2 catches 0. The real leg: J8 PASS, the
+not-byte-identical stems each with recorded drops (LRLCY_US and SGLN_LSE if
+the cache still holds them so). Exit 0 only if the pin holds and K1-K3 hold.
