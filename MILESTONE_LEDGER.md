@@ -122414,3 +122414,35 @@ Tests:
 LEFTOVERS:
 - LIMIT — no caller passes `now` to `DataIntegrityGate.evaluate` yet: the live and paper bots and the replay runner hold no threaded decision clock at that call, so a single future stamp on a replayed (non-polled) feed is still admitted there. Polled live events are judged by origin age and are not frozen by it. Threading the clock through `RuntimePipeline.process_market_event` is wiring this build did not do.
 - LIMIT — release and adoption are not this build's act: the order-boundary refusals reach the live path only when a release carrying 5fa948af is adopted.
+
+## Addendum 1695 — F238 / CL-1222 BUILT at faaf0272: the vault's governing text is compared in both copies, working copy against vault HEAD, and a disagreement is named to a session (session A13, worktree wt-A13, 2026-12-11)
+
+**The fault.** CL-1222 (F238, open-items). Vault `01-architecture/S03-purpose-and-scope.md` line 18 reads "self-amendment without accountability" in the working copy and "self-amendment" at vault HEAD, and four ARCH-06 amendments the ledger records as RATIFIED (addenda 245 and 256) are untracked in `03-decisions`. A session reads the one copy, a gate the other (`adaptive_apex/governance/vault_path.py`, `committed_copy`), and nothing compared them: both stood from September until the 2026-12-09 audit (W01.01). **The disposition is not this addendum's:** addenda 1676 and 1678 (amos-assistant) recorded that the committed section 3 text governs and that the four amendments are ratified. Nothing is asked of Hussain here.
+
+**The gap (R3).** No comparison of the governing text between the two copies existed. `tools/fold_clusters.py` `register_copies` (CL-890, the same cluster) compares the fault register's Status cells only.
+
+**Built** (faaf0272):
+- `adaptive_apex/governance/governing_copies.py`, `compare()`: every file under `01-architecture` and `03-decisions` that differs in substance (MODIFIED, UNTRACKED, DELETED). Whitespace-only and line-ending-only differences are set aside; on the live vault `S21-decision-architecture.md` differs only so and is not named. A vault git cannot read is `unread`, never agreement. It never says which copy is right: the ledger does (S13 (b)).
+- `observe()` writes `data/health/governing_copies.json` under the estate root, at most every 15 minutes (a priori: the disk sample's period, F182 / CL-717). `scripts/loop_alerts.py` `cycle` calls it before the rules run.
+- `adaptive_apex/alerts/rules.py` `governing_copies` reads only that record: P2, session-routed, keyed on vault HEAD plus a fingerprint of the items, so one state is one alert. `adaptive_apex/alerts/wording.py` `_governing_copies` gives the plain words.
+
+**What it does that the check does not require.** The check names S03 line 18 and four files. The mechanism reads both governing directories in three kinds, sets formatting aside, and dedups by state. Measured on this tree against the live vault (HEAD 14cf0ccdbf56), it names exactly six items: S03, the four amendments, and `01-architecture/00-ARCH-06-index.md` (+6 -1). The last is already on the row, in its 2026-12-09 dated note (session A7). Nothing new.
+
+**A correction before landing (drill step 23).** The first draft compared the live vault from inside the rule. The first focused run failed three `tests/test_alerts.py` tests that pass on HEAD (`test_green_estate_produces_no_candidate`, `test_tripped_kill_switch_stuck_entry_and_dead_daemon_are_p0`, `test_a_recent_entry_is_not_stuck`): a clean test estate paged on the live vault. The rule now reads the record under `root`, as `disk_space` does. The step skipped was step 3: the inventory was run for the comparison's nouns, not for how a rule takes machine state. Note section 11.
+
+**Plants.** `tests/test_cl1222_governing_copies.py`, 6 tests, RED on HEAD (the module is absent), 6/6 built:
+- plants: an uncommitted architecture edit plus an untracked amendment; the loop's record written and then read by the rule;
+- twins: whitespace, CRLF and non-governing files; an estate with no record, never compared.
+No figure moves, so no Monte Carlo gate is owed; the note declares the planted run.
+
+Note: `research/R-CL1222-governing-copies.md`.
+
+SUITE. Focused (`tools/suite_time.py focused --scanners`, test-select-4, loop and store-write censuses added), after the correction: 1630 collected, 1629 passed, 1 skipped. Live lane 7 collected, 7 passed. Before the correction: 3 failed (above) and 1 setup ERROR in `tests/test_cl397_cl581_citation_reading.py`, a git fixture under load; that file passes 14/14 alone and imports none of the changed files.
+
+RULINGS: none yet. None asked: the disposition stands in addenda 1676 and 1678.
+
+FILES. `adaptive_apex/governance/governing_copies.py` (new); `adaptive_apex/alerts/rules.py` (`governing_copies`, `evaluate`); `adaptive_apex/alerts/wording.py` (`_governing_copies`, `WORDED`); `scripts/loop_alerts.py` (`cycle`); `tests/test_cl1222_governing_copies.py` (new); `research/R-CL1222-governing-copies.md` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- The two clerical vault acts the disposition leaves are not done by this build. Restore S03 line 18 to HEAD's text, and commit the four `ARCH06-Amendment-*` files as they stand. The `00-ARCH-06-index.md` dated correction is to be committed or restored against the ledger — `LIMIT — vault acts reported to amos-assistant under addenda 1676 and 1678`
+- The alert first fires on the live estate once a release carrying faaf0272 is adopted — `LIMIT — the alerts loop runs releases\current, not the working tree`
