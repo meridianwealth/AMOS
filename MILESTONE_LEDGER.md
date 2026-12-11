@@ -123913,7 +123913,11 @@ RULINGS: none yet. The row is `eng`. P-R37 and CL-39 sub-ruling 2 are applied un
 
 *Dated note, 2026-12-11 (session A9, F332 / CL-1413):* the LEFTOVERS line above is struck because it held a semicolon, which `tools/handoff_check.py` L splits on, so it read as two untagged lines. Checked by running `py -3.14 tools/handoff_check.py F332-FAMILY-QUOTA-UNSPENT --session A9 --no-tests` (L: 2 untagged). The same leftover, restated without a semicolon:
 
-LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone in ebkt-000), so under the Q4 cut K7 coverage has no reachable untried pair, and whether the cut should exclude them is for the 2027-Q1 boundary — `RULING — P-R33 cut over creation-refused instruments`
+~~LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone in ebkt-000), so under the Q4 cut K7 coverage has no reachable untried pair, and whether the cut should exclude them is for the 2027-Q1 boundary — `RULING — P-R33 cut over creation-refused instruments`~~
+
+*Dated note, 2026-12-11 (session A9, F332 / CL-1413), the same day:* the restated line above is struck too. `handoff_check` accepts only the tags `CL-n`, `RULING CL-n`, `FIXED CL-n`, `LIMIT — text` and `ROW x` (`adaptive_apex/governance/handoff_check.py` `_TAG`, `_TRAILING_TAG`), so `RULING — P-R33 …` was read as untagged. This is the build's declared limit, so it is tagged LIMIT:
+
+LEFTOVERS: P-R33's bucket cut admits instruments creation refuses (IEF.US alone in ebkt-000), so under the Q4 cut K7 coverage has no reachable untried pair, and whether the cut should exclude them is a question for the 2027-Q1 boundary — `LIMIT — the P-R33 cut is ruled and not changed by this build`
 
 ## Addendum 1740 — F333 / CL-1414 BUILT at 626e6e32 (record and reader half): a presence record shows when each attempt happened, the data time it read, and which screen KC4 trial asked its question; the recut's own date moves to `recorded_on` and counts do not move (session A1, worktree wt-A1, 2026-12-11)
 
