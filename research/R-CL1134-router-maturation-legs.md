@@ -187,3 +187,47 @@ venue order, universe or compliance act.
   strategy, and unlike O3 a retirement does not bring its date forward, so neither survivors nor losers
   mature first. Cost: a falsified strategy's debit waits as long as a survivor's credit. 0 retirements on
   the store, so the difference from O2/O3 is not measurable here; step 3 simulates it.
+
+## 2. Step 2 — graded sources on maturing a realised outcome before crediting it (session A13, 2026-12-11)
+
+**Four-step: step 2 of 4**
+
+Two source legs ran on 2026-12-11. The first read every target as an ABSTRACT or a secondary page: its
+fetch tool could not decode a PDF. The second was blocked outright: PMC served a reCAPTCHA page and BMJ
+answered 403. The full-text quotes below are from the estate's own committed source record,
+`research/R-CL774-gate/sources.md` (R-CL774-1 step 2, a265bc4a, session A10). Those were read in full
+text there and are cited here, not re-read.
+
+| # | Grade | Source | Quote (location), depth | Bears on | Scope | Used |
+|---|---|---|---|---|---|---|
+| S1 | A | Bailey and López de Prado 2012, "The Sharpe Ratio Efficient Frontier", J. of Risk 15(2) | "How long should a track record be in order to have statistical confidence that its Sharpe ratio is above a given threshold?" (s4, p.11); "a 2.73 years track record is required for an annualized Sharpe of 2 to be considered greater than 1 at a 95% confidence level." (s5); eq. 13 as in `holdout_discipline.mintrl_at_target`. FULL TEXT, read under R-CL774 | MinTRL is the leg's formula; SR* is a free input the paper sizes at hypothetical Sharpes | ex post on an observed SR; "infinite when SR <= SR*" (R-CL774's own scope note); never prescribes SR* | USED |
+| S2 | A | Arnott, Harvey and Markowitz 2019, "A Backtesting Protocol in the Era of Machine Learning", JFDS | "the only true out of sample is the live trading experience." (4a); "The sample should never change after the research begins." (3a). FULL TEXT, read under R-CL774 | the window a forward outcome is judged on is fixed before the outcome is seen | research protocol, not attribution; no window size | USED |
+| S3 | A | Garivier and Moulines 2011 (ALT, LNCS 6925; arXiv 0805.3415) | "the distributions of rewards remain constant over epochs and change at unknown time instants" (ar5iv HTML, primary, PARTIAL) | ARGUES THE OTHER WAY: under non-stationarity old rewards are biased evidence about the current one, so a credit that waits two or three years is learned on a stale edge | piecewise-stationary bandit with an assumed number of breakpoints; the sentence stating the bias was cut off by the fetch and is not quoted | USED, for the counter-argument only |
+| S4 | A | Bailey and López de Prado 2015, "Stop-outs under serial correlation and the triple penance rule", J. of Risk 18(2) | abstract-only (risk.net) | the triple-penance horizon | not read in full: what a breach means is not quoted | NOT USED (abstract-only). The rule's owner here is R-CL-16, `amos_creation_loop_v21.yaml` line 238, quoted in step 1 |
+| S5 | A | Brown, Goetzmann, Ibbotson and Ross 1992, "Survivorship bias in performance studies", RFS 5(4) | abstract-only (RePEc) | dropping non-survivors biases measured performance | mutual funds; no size in the abstract | NOT USED (abstract-only) |
+| S6 | A | Bassler et al. 2010, JAMA 303(12) (STOPIT-2) | abstract-only (McMaster) | stopping on a favourable outcome inflates the estimate, worst in small samples | clinical relative risks | NOT USED (abstract-only) |
+| S7 | A-venue letter | Berry, Carlin and Connor 2010, JAMA 304(2) | opening of the letter only | ARGUES THE OTHER WAY on S6's method | disputes S6's size and method, not that outcome-dependent stopping can bias | NOT USED (partial) |
+| S8 | A (second-hand) | McLean and Pontiff 2016, J. Finance 71(1) | CFA digest only (Wiley 403) | edges decay after discovery: the other way, with S3 | US cross-sectional anomalies | NOT USED (secondary) |
+
+**Grading the decision.**
+- **Decide on A.** S1 fixes the leg's formula and says SR* is a chosen threshold, never a measured one.
+  So "which Sharpe" is a choice the record must make: S1 does not make it. S2 says the window is fixed
+  before the outcome is seen. That rules out O4 / F2: maturing on the strategy's own observed Sharpe lets
+  the outcome move the window.
+- **Let B shape.** No B source.
+- **Never lean on C.** None used.
+- **E, pre-registered.** Survivorship (S5) and outcome-dependent stopping (S6) could not be read in
+  full. Their claim, that a window ended by the outcome biases the credit, is therefore NOT taken from
+  the literature here. It is tested on our own simulation (grade D), pre-registered in step 4. The
+  exploratory run (scratch, not a gate; 6 seeds) already reads that way:
+  - In a mixed world with truth +0.37 bp/day, O5 credits +0.28 / +0.46 / +0.37 at years 3 / 5 / 7.
+    O1 reads +3.7, O3 reads -6.5, O4 reads +23, and O2 matures nothing.
+  - In a zero-edge world with truth -0.20, O5 reads -0.03 / -0.17 / -0.20.
+- **The other way (S3, S8).** A two-to-three-year window credits a possibly decayed edge. That is a cost
+  of the RULE, and Q13 ruled the rule. It is recorded, not acted on: shortening the window is a change
+  to max(...), which is Hussain's. What this row CAN do against staleness is make each credit carry its
+  window dates, so the reader can see how old the evidence is.
+
+**Disagreements.** S1/S2 against S3/S8: rigour needs a long window fixed in advance, while
+non-stationarity says a long window learns the past. They are not reconciled by a source. The ruled
+rule settles which side governs here, and the record keeps the cost visible.
