@@ -427,7 +427,7 @@ CLUSTERS = (
         mechanism="estate-wide statistical policy with no owner — MinTRL is "
                   "the binding gate and it is a bar-length problem, and no "
                   "outlier or winsorization policy exists anywhere",
-        rows=("15", "97", "1112", "1128", "1346"),
+        rows=("15", "97", "1112", "1128"),
         founded_on=("15", "97"),
         files=("adaptive_apex/research/deflated_sharpe.py",),
         tier=3,
@@ -3206,6 +3206,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/creation_gate.py", "adaptive_apex/research/required_depth.py", "scripts/loop_background.py"),
         tier=2,
         note="split from F03-DATA-GATE-GATES-NOTHING on Hussain's word 2026-12-11 ('yes' to: Move CL-1349 out of F03 into its own cluster so A1 can build it?); A1 builds it",
+    ),
+    Cluster(
+        key="F340-DOOR-P-TAIL-RECORD",
+        mechanism="the weekly BHY batch reads door_p = 1-PSR, which over-rejects under a true null on fat-tailed daily series (27.7x nominal at 2e-5), and no batch block records that over-rejection or its FDR bound; split out of F18 so it builds apart from F18's unresearched rows",
+        rows=("1346",),
+        founded_on=("1346",),
+        files=("adaptive_apex/research/batch_control.py",),
+        tier=2,
+        note="split from F18-STATISTICAL-POLICY on Hussain's word 2026-12-11 ('yes' to: Move CL-1346 out of F18 into its own cluster so A2 can build it?); A2 builds R-CL1346-1 E3 PROVISIONAL",
     ),
     Cluster(
         key="F338-COLD-START-SEED-UNRECORDED",
