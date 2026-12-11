@@ -8,6 +8,8 @@ on 2026-12-11 ("Build CL-1263, PROVISIONAL if unruled"). The row was logged from
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## 1. Step 1: the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -114,3 +116,45 @@ launches. No fetched source argues that a redirected console should replace a di
   dedup only drops a repeat of the same action on the same fingerprint. O1 adds, at most, one row per real launch.
 - `daemon_code._held_since` re-read on 976394e1: it starts from the loop's newest row and returns None unless that
   row is a hold. A recorded START after a hold is correct there: the held process was replaced.
+
+## 3. Step 3: the options refined, and the recommendation
+
+### 3.1 R-CL1263-1: RECOMMEND O1 with O4 (PROVISIONAL, self-resolved, routed to amos-assistant)
+
+- **(a) Every act is a row.** `deploy_gate.ACTS = (START, START_UNCOMMITTED, RESTART, RESTART_RELEASE)`.
+  `record()` appends an act always. It keeps its dedup (same action and same on-disk fingerprint as the loop's last
+  row) for the standing verdicts only, which is the scope its own docstring gives it (1.0 step 2).
+- **(b) The launch refusal is a row.** `deploy_gate.LAUNCH_REFUSED`, a standing verdict, deduplicated like a
+  deferral. `daemon_manager.start()` records it with the refusal's reason in `note`, and `release` and `root` in the
+  row, before it returns the refusal line. A refusal that cannot be recorded is printed and never raises (the
+  manager's existing fail-open shape for its recorders).
+- **(c) The down page names the cause.** `rules.daemons_down(daemon_alive, root=None)`. For each loop it pages, it
+  adds one line: the loop's newest `deploy_decisions` row when that row is not an act (LAUNCH_REFUSED,
+  REFUSE_TAMPERED, REFUSE_PREFLIGHT, DEFER_UNCOMMITTED or NOT_JUDGED), and the loop's newest guard refusal
+  (`store_floor` REFUSALS) when it is dated on or after the loop's newest recorded act. If neither applies, the line
+  says that no recorded refusal names a cause, so the person knows the record was read. The page key stays
+  `daemon:<name>`, so the queue's repeat and acknowledgement are unchanged. A record that cannot be read gives a
+  diagnostic and never suppresses the page.
+
+**What the mechanism does that the check does not require (R3).** The row asks for the refusal to be kept. This
+also keeps every boot and crash restart, with its release, so "which code did each loop come back on, and when"
+can be answered from a record after the pid file has been overwritten. And it carries the cause to the page that
+already reaches a person, which the row names as the consumer (W08.05) but does not ask to be built.
+
+**What stays open, stated.** The scheduled task still has no redirect, so a line the manager prints and does not
+record (the per-loop "skipped" lines and the not-judged notices, which `guard_not_judged.jsonl` already records)
+is still lost. That is by choice: O3 is Hussain's act, and O2 fails. The guard refusal store lives under git's
+common directory, and a root that is not a git tree cannot resolve it. There, the page says the guard record was
+unreadable.
+
+### 3.2 The seven break-test items, against the recommendation
+
+- **Reused holdout, hindsight labels, small N per cell:** no statistical judgement is made. The replay in step 4 is
+  exact over the real decision record and planted worlds.
+- **Uncounted trials:** none. No figure is tuned.
+- **Cost differences:** none. No cost figure is touched.
+- **A settled ruling it re-opens:** CL-244's ruling (addendum 717) made the deferral one row, *"not 288 a day"*.
+  The recommendation keeps that for every standing verdict. CL-540's DAEMON_PAGE_AFTER_S = 660 is untouched; the
+  page gains a line, not a new trigger. CL-1264 (recovery A0, F203) is a different row and is not touched.
+- **An existing module it duplicates:** none. It extends `deploy_gate.record` and `rules.daemons_down`, and reads
+  `store_floor`'s refusals through `store_floor` (O2's duplication is why O2 fails).
