@@ -3918,6 +3918,9 @@ FAULT_CLASS: Dict[str, str] = {
     # check A unions every hand-off report's PROVISIONALS while check H reads
     # the newest
     "CL-1449": "K00:design",
+    # a refresher target that is listed but never asked: a cache that silently
+    # stops advancing
+    "CL-1450": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
