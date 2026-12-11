@@ -903,3 +903,29 @@ Records `artifacts/mc_r_cl1114_1/run7.json`, `run8.json`.
 **Verdict: GREEN.** Round 5d with L1 and L2 is the recommendation for R-CL1114-1. It lands only after
 both R-CL1114-1 and the S4 §46.3 repair are ruled (section 23). The 34 live records it applies are
 the reach; CL-1442 (TECH.US's stale witness) and CL-1437 stay OPEN in F70 as their own rows.
+
+## 25. Step 3 — the recommendation, restated for round 5d, in its own commit (dated, 2026-12-11)
+
+*Why this section exists:* sections 17 and 23 carried step 3 and a pre-registration in ONE commit,
+which `tools/ask_readiness.py` cannot read as two steps (O3), so neither pre-registration counts and
+pre-registration 4's runs (section 24, GREEN on seeds 20261221 and 20261222) cannot stand as the
+ruled step 4. Those seeds are now SEEN. Step 3 is restated here alone; a pre-registration 5 follows
+in its own commit, then its gate, then fresh runs.
+
+**The options, as broken (sections 8-22):** O2' (one-session step, last bar, placed by date) -
+broken by the young hold and S7/S9 domain growth; O2″ - by S7/S9; O2‴ - by a stale last print
+(S7a) and CL-1437's young seam reading; round 4 (pooled close) - by C3's small splits; round 5d -
+not broken on any design seed (section 22). Not acting (37 live records served raw) stays the
+alternative.
+
+**Recommendation: round 5d with L1 and L2** (`research/cl1114/o5d_candidate_split_adjust.py`; L1, L2
+landed 1374c784). **Reason:** it is the only reading that applies the live records HEAD serves raw
+(34 on the live cache, 0 moved, 0 seams left, no as-of corruption HEAD does not already have), keeps
+the small splits the row exists for (C3), never serves a wrong price where it applies (C5′, the
+served bytes; section 21), holds where a session's close is stale rather than guess, and adds no
+constant (every test is HEAD's: `WITNESS_TOL`, `WITNESS_PLACE_K`, `MATCH_WIN`, `SIGMA_BARS`,
+`MIN_RETURNS`, the `misplaced_prints` identity). **Its costs, carried to the ruling:** S4's ruled
+scope is breached by design (54 exact applications per mc_f70 seed: the §46.3 item); W3's stated
+limit (a split-adjusted, not dividend-adjusted series with one record and a dividend near |e|) is
+step-applied in up to about half of such worlds at 1.02-1.1; five readings of the step have been
+tried. **It lands only after BOTH R-CL1114-1 and the S4 §46.3 repair are ruled.**
