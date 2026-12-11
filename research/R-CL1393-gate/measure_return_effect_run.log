@@ -1,0 +1,14 @@
+  flat series (std 0 after collapse): EUREUR_FOREX_1h.csv 36297 19
+  flat series (std 0 after collapse): GBPGBP_FOREX_1h.csv 34007 15
+  flat series (std 0 after collapse): USDUSD_FOREX_1h.csv 36212 228
+series 63 returns 5088422 returns removed by the collapse 496 (0.00975%)
+largest relative change in return std (series, returns, removed, std before, std after):
+  NVZMY_US_1h.csv              n=   9091 removed=  7 std 0.007562 -> 0.007565  (0.0385%)
+  HLTOY_US_1h.csv              n=   2856 removed=  2 std 0.022774 -> 0.022782  (0.0350%)
+  SNPS_US_15m.csv              n=  39989 removed= 27 std 0.005047 -> 0.005049  (0.0341%)
+  CFRUY_US_1h.csv              n=  10467 removed=  7 std 0.008503 -> 0.008506  (0.0334%)
+  EOG_US_15m.csv               n=  40048 removed= 26 std 0.004533 -> 0.004535  (0.0325%)
+  HON_US_15m.csv               n=  40077 removed= 26 std 0.002857 -> 0.002858  (0.0324%)
+  CANE_US_1h.csv               n=  11145 removed=  7 std 0.005083 -> 0.005084  (0.0314%)
+  CANE_US_15m.csv              n=  31254 removed= 19 std 0.003143 -> 0.003144  (0.0304%)
+median relative change 0.00132%
