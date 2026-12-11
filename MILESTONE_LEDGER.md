@@ -122540,7 +122540,7 @@ LEFTOVERS: the tick neither prints nor records the cold-start seed or its covera
 
 **Claim route.** Claimed normally (`tools/fold_claim.py claim F281-PROVENANCE-VENUE-LABEL --session A9`), after releasing the landed F337 claim.
 
-LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are now superseded by c4353c67; discarding them is Hussain's call via amos-assistant, not done here.
+~~LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are now superseded by c4353c67; discarding them is Hussain's call via amos-assistant, not done here.~~ *(struck 2026-12-11, dated note at the end of addendum 1698: the line carried no addendum 700 tag, and its semicolon split it in two)*
 
 FILES. `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/replay/csv_replay_adapter.py`, `adaptive_apex/series/provenance.py`, `data/BTCUSDT_1d_full.csv.provenance.json`, `data/btc_1m_march.csv.provenance.json`, `data/markets/real/BTCUSDT_BINANCE_1d.jsonl.provenance.json`, `data/markets/real/BTCUSDT_BINANCE_4h.jsonl.provenance.json`, `data/markets/regime/ETH_USD_BINANCE_1d.jsonl.provenance.json`, `tests/test_cl1154_data_venue.py` (new), `research/R-CL1154-data-venue.md`, `research/R-CL1154-data-venue.verify.json`, `artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
@@ -122574,3 +122574,9 @@ Tests:
 LEFTOVERS:
 - LIMIT — his words are still the first quotation in a disposition; an unquoted or title-quoting one reads UNREAD, which blocks rather than grants.
 - LIMIT — `s42_instruments.reliance` times decisions by the row's ask date, so several rulings on one row share it.
+
+*Dated note, 2026-12-11 (session A9, F281 / CL-1154), under addendum 1698:* the LEFTOVERS line of addendum 1698 is struck. `tools/handoff_check.py` read it as two untagged items: it splits a LEFTOVERS line at a semicolon, and the line carried no tag. It is restated below as one item with its tag. Also: CL-1381, F281's other row, was FIXED at e38c7619 under addendum 1661, but its vault Status cell still read OPEN. The cell is set FIXED now, citing e38c7619 and addendum 1661.
+
+LEFTOVERS: A3's parked uncommitted CL-1154 edits in wt-A3 are superseded by c4353c67, and discarding them is Hussain's call through amos-assistant, not done here `LIMIT — a peer tree's uncommitted edits are discarded only by Hussain's act`
+
+RULINGS: none new; R-CL1154-1 stands PROVISIONAL as addendum 1698 says.
