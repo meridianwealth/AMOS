@@ -241,6 +241,38 @@ def test_plant_an_id_without_its_basis_is_refused():
     with pytest.raises(pr.PresenceMisuse, match="basis"):
         pr.PresenceAttempt(trial_id="SCREEN-1", trial_id_basis="guessed")
 
+
+def test_plant_every_attempt_mark_in_the_loop_writes_its_trial_id():
+    """The writer half: every `mark()` whose outcome is a presence ATTEMPT
+    (miss or hit under the pre-registration) passes the screen's KC4 trial
+    id, the id that was in scope and was dropped."""
+    src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    missing = []
+    seen = 0
+    for n in ast.walk(tree):
+        if not (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+                and n.func.id == "mark" and len(n.args) >= 2):
+            continue
+        from adaptive_apex.prospecting.presence_seeding import _literal_prefix
+        prefix = _literal_prefix(n.args[1])
+        if prefix is None or classify(prefix) not in ("miss", "hit"):
+            continue
+        seen += 1
+        if "trial_id" not in {k.arg for k in n.keywords}:
+            missing.append(n.lineno)
+    assert seen >= 3, "the screen, pilot and judged attempt marks"
+    assert missing == [], f"attempt marks without trial_id at lines {missing}"
+
+
+def test_plant_mark_writes_the_trial_id_onto_the_row():
+    src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
+    fn = next(n for n in ast.walk(ast.parse(src))
+              if isinstance(n, ast.FunctionDef) and n.name == "mark")
+    params = {a.arg for a in fn.args.args + fn.args.kwonlyargs}
+    assert "trial_id" in params
+    assert '"trial_id"' in ast.get_source_segment(src, fn)
+
 # ----------------------------------------------------------------- twins
 
 def test_twin_counts_and_presence_do_not_move(tmp_path):

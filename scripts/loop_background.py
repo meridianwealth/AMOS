@@ -2054,7 +2054,7 @@ def _refusal_row(exc, symbol, interval):
 
 
 def mark(cell, outcome, *, tier=None, family=None, judged=None,
-         refusal=None, kind=None):
+         refusal=None, kind=None, trial_id=None):
     """One progress row. `tier`/`family` (item 14 S2, C5): the audit found
     0 of 107,579 rows carried a tier, so the hit-rate per tier — R-CL-14's
     input — could not be computed from this loop's own record. Rows
@@ -2098,6 +2098,11 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
     if judged:
         row["strategy_id"] = judged.get("strategy_id")
         row["batch_id"] = judged.get("batch_id")
+    # F333 / CL-1414: the SCREEN's registered KC4 trial, the trial that asked
+    # this attempt's presence question, written at the act (it was in scope
+    # at every attempt mark and written nowhere on the row).
+    if trial_id is not None:
+        row["trial_id"] = trial_id
     from adaptive_apex.governance.locked_append import open_append
     with open_append(PROGRESS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -5188,7 +5193,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             resolve(POOL, trial.trial_id, result_summary=result,
                     date=use_run_on)
         if not present:
-            mark(cell, "screen: absent", tier=tier, family=family)
+            mark(cell, "screen: absent", tier=tier, family=family,
+                 trial_id=probe)
             continue
 
         sid = f"S-BG-{n_next:04d}"
@@ -5336,7 +5342,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             pool_ids.add(sid2)
             trips = measured
         if outcome != "continue":
-            mark(cell, f"pilot: {outcome}", tier=tier, family=family)
+            mark(cell, f"pilot: {outcome}", tier=tier, family=family,
+                 trial_id=probe)
             continue
 
         # I27 HC-FREEZE (2026-10-03, R-7): the health checker's
@@ -5547,7 +5554,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             row["rejudge_of"] = _rj     # the late batch_id this answers
         mark(cell, f"judged: {row['judgement']}"
                    + (" FINAL PASS" if final else ""),
-             tier=tier, family=family, judged=row)
+             tier=tier, family=family, trial_id=probe, judged=row)
         if not final:
             STATE.mkdir(parents=True, exist_ok=True)
             with open_append(FAILURES, "a", encoding="utf-8") as fh:

@@ -264,3 +264,12 @@ and past ids are only joined to rows written at the time, each marked
 - The writer half (screen trial id written on the row) lands in a second
   commit once `scripts/loop_background.py` is free (held by A9 / F332 at
   build time); until then the join carries every stamped attempt.
+
+*Dated note, 2026-12-11 (session A1):* the writer half landed after A9
+released `scripts/loop_background.py`: `mark()` takes `trial_id` and writes
+it on the row, and the screen, pilot and judged marks pass `probe` (assigned
+unconditionally at loop-body level before all three, so no earlier
+iteration's id can reach a mark). The two plants
+(`test_plant_every_attempt_mark_in_the_loop_writes_its_trial_id`,
+`test_plant_mark_writes_the_trial_id_onto_the_row`) were RED on 0f3aba67. New
+attempts carry `trial_id_basis` "row"; section 11's last limit is closed.
