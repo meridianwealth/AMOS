@@ -178,6 +178,24 @@ def hunt_plan(queues, run_on):
     quota = ha.quota_rows(PROGRESS, bucket_of=bucket_of,
                           effects=[e for e, _ in EFFECTS], odds=odds,
                           spent=spent)
+    # F332 / CL-1413: a quota row is OWED only where a member of its bucket
+    # queued this sweep may be created, by the creation gate's own test.
+    # Guarded: an unreadable register treats every queued member as
+    # creatable (the behaviour before CL-1413) and the plan says so.
+    try:
+        from adaptive_apex.research import screening_stage as _ss
+        _scr_reg = _ss.read_register(str(REPO / _ss.REGISTER))
+        _queued_ok = [(str(s["symbol"]), _ss.resolve(
+            str(s["symbol"]), s, register=_scr_reg).creation_allowed)
+            for q in queues.values() for s in q]
+        _reach_note = ""
+    except Exception as exc:                                # noqa: BLE001
+        _queued_ok = [(str(s["symbol"]), True) for q in queues.values() for s in q]
+        _reach_note = (f"register unreadable ({type(exc).__name__}: {exc}); every "
+                       "queued member treated as creatable, as before CL-1413")[:240]
+    quota = ha.split_quota(quota, bucket_of=bucket_of, queued=_queued_ok)
+    if _reach_note and "error" not in quota[1]:
+        quota[1]["reach_basis"] = _reach_note
     fold = ha.fold_arms(rows)
     try:
         gov = BudgetGovernor(Envelope.load(
@@ -268,9 +286,9 @@ def hunt_plan(queues, run_on):
     try:
         from adaptive_apex.prospecting import presence as _pres
         _recs = _pres.load_records(REPO / "data" / "prospecting" / "presence_records.json")
-        _queued = [str(s["symbol"]) for q in queues.values() for s in q]
         for fam, bkt in sorted(pending):
-            members = [s for s in dict.fromkeys(_queued) if bucket_of.get(s) == bkt]
+            # F332 / CL-1413: creatable members only, keyed as the spend site keys
+            members = ha.quota_members(bkt, bucket_of=bucket_of, queued=_queued_ok)
             if not members:
                 continue
             rows = _pres.member_presence(_recs, family=fam, members=members)
@@ -278,7 +296,9 @@ def hunt_plan(queues, run_on):
             if pick is not None:
                 _QUOTA_MEMBER[(fam, bkt)] = pick
         log(f"quota members (F15 / CL-46, {_pres.QUOTA_POLICY}): "
-            f"{len(_QUOTA_MEMBER)} of {len(pending)} pending row(s) assigned a member")
+            f"{len(_QUOTA_MEMBER)} of {len(pending)} pending row(s) assigned a member; "
+            f"{plan['quota'].get('unreachable_count', 0)} row(s) unreachable "
+            "(no creatable queued member, F332 / CL-1413)")
     except Exception as exc:
         _QUOTA_MEMBER = {}
         log(f"quota members UNAVAILABLE ({type(exc).__name__}: {exc}); the quota "

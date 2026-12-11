@@ -1,0 +1,3 @@
+plan 2026-12-11 rows 16 owed 0 unreachable 16
+first unreachable {"family": "ma_crossover", "bucket": "ebkt-000", "odds": 0.5, "odds_basis": "documented-effect prior 0.5", "why": "every queued member is refused at creation: IEF.US", "refused_members": ["IEF.US"]}
+ebkt-001 creatable members 174 of 184

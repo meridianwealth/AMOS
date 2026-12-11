@@ -478,6 +478,58 @@ def quota_rows(progress_path, *, bucket_of: Mapping[str, str],
                                    "UU has no lane in this loop"}
 
 
+#: F332 / CL-1413: what makes a quota row OWED this sweep.
+QUOTA_REACH_BASIS = (
+    "CL-1413: a quota row is owed only where a member of its bucket queued this "
+    "sweep may be created (screening_stage.resolve(...).creation_allowed: "
+    "creation refuses FAIL only, CL-39 sub-ruling 2); a row with no such member "
+    "is UNREACHABLE this sweep, named with its refused members, never owed, and "
+    "asked again on the next plan")
+
+
+def quota_members(bucket: str, *, bucket_of: Mapping[str, str],
+                  queued: Sequence[Tuple[str, bool]]) -> List[str]:
+    """The queued members of `bucket` that may carry a quota look, in queue
+    order, each once. `queued` is the sweep's (symbol, creation_allowed)
+    pairs. A refused member never carries a look: creation refuses it before
+    any look (F332 / CL-1413). The bucket of a symbol with no cut entry is
+    "unbucketed", the spend site's own default."""
+    out: List[str] = []
+    for sym, ok in queued:
+        if ok and bucket_of.get(sym, "unbucketed") == bucket and sym not in out:
+            out.append(sym)
+    return out
+
+
+def split_quota(quota: Tuple[List[dict], dict], *, bucket_of: Mapping[str, str],
+                queued: Sequence[Tuple[str, bool]]) -> Tuple[List[dict], dict]:
+    """F332 / CL-1413: `quota_rows`' output split into the rows OWED this
+    sweep and the rows no queued member can carry. The owed rows are returned
+    as the quota's rows; the unreachable ones are reported beside them with
+    their reason and refused members. An errored quota passes through."""
+    rows, rep = quota
+    if "error" in rep:
+        return quota
+    refused: Dict[str, List[str]] = {}
+    for sym, ok in queued:
+        b = bucket_of.get(sym, "unbucketed")
+        if not ok and sym not in refused.setdefault(b, []):
+            refused[b].append(sym)
+    owed, unreachable = [], []
+    for r in rows:
+        b = r["bucket"]
+        if quota_members(b, bucket_of=bucket_of, queued=queued):
+            owed.append(dict(r))
+            continue
+        ref = refused.get(b, [])
+        why = (f"every queued member is refused at creation: {', '.join(ref[:5])}"
+               if ref else "no member of the bucket is queued this sweep")
+        unreachable.append(dict(r, why=why, refused_members=ref[:5]))
+    return owed, dict(rep, owed=len(owed), unreachable=unreachable,
+                      unreachable_count=len(unreachable),
+                      reach_basis=QUOTA_REACH_BASIS)
+
+
 # -------------------------------------------------------------------- plan
 
 def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, int],
