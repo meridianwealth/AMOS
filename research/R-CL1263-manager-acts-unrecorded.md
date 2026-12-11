@@ -158,3 +158,58 @@ unreadable.
   page gains a line, not a new trigger. CL-1264 (recovery A0, F203) is a different row and is not touched.
 - **An existing module it duplicates:** none. It extends `deploy_gate.record` and `rules.daemons_down`, and reads
   `store_floor`'s refusals through `store_floor` (O2's duplication is why O2 fails).
+
+## 4. Step 4: pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1263_manager_acts.py
+
+The gate is committed ALONE after this section and before any build code or scored run. Fixed seeds 20261211 and
+1263; one fresh seed at run time, named in the results. Every invariant is exact: one missing act row, one
+duplicated standing verdict, or one page that drops or invents a cause is the defect itself, so no tolerance is
+meaningful.
+
+**The interfaces the build will expose, named now so the gate is written against them:**
+- `deploy_gate.ACTS = (START, START_UNCOMMITTED, RESTART, RESTART_RELEASE)` and `deploy_gate.LAUNCH_REFUSED =
+  "LAUNCH_REFUSED"`. `deploy_gate.record(root, d, ...)` appends when `d.action in ACTS`; otherwise it appends when
+  the loop's last row differs in `action` or `fp_disk`, as today. The row shape is unchanged.
+- `daemon_manager._record_launch_refusal(name, reason)`, called by `start()` before it returns the refusal line;
+  the row carries `note` = the reason, `release` and `root`.
+- `store_floor.refusal_rows(repo, root=None) -> list[dict]`, the reader of `guard_refusals.jsonl`, shaped like
+  `not_judged_rows`.
+- `rules.down_cause(root, name, *, guard_rows=None) -> str`, and `rules.daemons_down(daemon_alive, root=None)`, which
+  adds `down_cause`'s line to each page when `root` is given. The key stays `daemon:<name>`. `rules.evaluate` passes
+  its root.
+
+**The invariants.**
+- **G1, the real record replayed.** The live `data/daemon/deploy_decisions.jsonl` (read-only), replayed row by row
+  in file order through the built `record()` into a throwaway root. PREDICTED: 648 rows in and 648 out, as of
+  2026-12-11 13:15Z. The count at run time is read and reported: every row of the file passed the old dedup, and the
+  new rule keeps every row the old one kept, so in = out at any count.
+- **G2, planted sequences.** 200 worlds per seed: 1 to 15 loops, 5 to 80 events per loop, interleaved. Each event
+  is an act or a standing verdict (DEFER_UNCOMMITTED, REFUSE_PREFLIGHT, REFUSE_TAMPERED, NOT_JUDGED,
+  LAUNCH_REFUSED), drawn on 1 to 4 fingerprints, with repeats. TRUTH: every act is a row, and a standing verdict is
+  a row when it differs in action or `fp_disk` from that loop's previous ROW. The built `record()` equals TRUTH
+  exactly in every world.
+- **G3, the gate's own plants**, each of which must differ from TRUTH in at least one world per seed:
+  - (a) the old rule (acts deduplicated too);
+  - (b) no dedup at all;
+  - (c) LAUNCH_REFUSED treated as an act.
+- **G4, a planted boot.** 15 loops, each with a last row START on fingerprint f, each STARTed again on f: 15 new rows
+  (the old rule: 0).
+- **G5, the page.** In planted roots:
+  - (i) a down loop whose newest row is LAUNCH_REFUSED after a START: the page carries a line with the refusal's
+    reason;
+  - (ii) a down loop whose newest row is a START, with no guard refusal: the line says that no recorded refusal
+    names a cause;
+  - (iii) a guard refusal dated before the loop's newest act is not named, and one dated on or after it is;
+  - (iv) a loop that is up gives no candidate;
+  - (v) an unreadable decisions file still pages, with a diagnostic;
+  - (vi) every key is `daemon:<name>`.
+
+**Plants and twins in the test file** (`tests/test_cl1263_manager_acts_recorded.py`). Each plant is RED on HEAD
+before the build.
+- P1: a second START onto the same fingerprint is a second row. TWIN: a second identical DEFER_UNCOMMITTED is not.
+- P2: `start()` with no launch interpreter records LAUNCH_REFUSED with the reason. TWIN: a repeated LAUNCH_REFUSED on
+  the same fingerprint is one row.
+- P3: `daemons_down` with a root names the LAUNCH_REFUSED reason. TWIN: a loop whose newest row is an act gets the
+  "no recorded refusal" line, and a loop that is up gets no page.
