@@ -380,3 +380,14 @@ lost it. The step skipped was drill step 20 (commit) before step 19's record cla
 parenthetical is struck for this reason.
 
 RULINGS: R-CL1154-1 (option (b2)): PROVISIONAL, self-resolved by A9, awaiting Hussain's confirm via amos-assistant.
+
+## 11. Break test (step 14), registered (session A9, 2026-12-11)
+
+### Break test F281-PROVENANCE-VENUE-LABEL#1
+- attack the check's own claim :: the audit's check is one file's label; `scripts/mc_cl1154_data_venue.py` D1 (400 seeded worlds a seed) and D2 (the writer) test the mechanism beyond that file, and plant P3 (origin inferred from `source` text) reads RED in `artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json`
+- include files I did not write :: the build's code is session A3's rebuild (c4353c67); `tests/test_csv_replay_adapter.py`, `tests/test_series_provenance_and_alignment.py`, `tests/test_trusted_bar_count.py`, `tests/test_binance_series_provenance.py`, `tests/test_single_history_channel.py` (others' tests): 118 collected, 118 passed with the build
+- vary the world size :: section 7's measurement over all 5,317 live sidecars (ffccdf82), and the gate over three seeds (1154, 20261209, fresh 1209), `artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json`
+- try the obvious fix and show it is wrong :: the obvious fix, rewriting `venue` to binance (option (a)), is plant P2 of `scripts/mc_cl1154_data_venue.py`: RED, 165 / 168 / 159 worlds priced at the wrong venue
+- run it where I did not write the tests :: `py -3.14 tools/suite_time.py focused --run` on the build's nine paths: 983 collected, 981 passed, 2 skipped; live lane 5 collected, 5 passed
+- reproduce on the unchanged code first :: `tests/test_cl1154_data_venue.py` 10 failed on bbf70ca2's code (the build's code and data reverse-applied), 10 passed at c4353c67
+- walk it on the AST, not on a string :: NOT PERFORMED (the call-site check, the gate's D2 and the test of `get_bars`, reads the function's source text through `inspect`, not its AST)
