@@ -8,8 +8,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "Plants red every seed; twin zeros at all settings",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "All plants red; twin settings all zero",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "122ffc1df8f81951",
@@ -17,26 +17,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "Seed 1409 figures match line 2",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Seed 1409 line matches every figure",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "1d03752a8fe855c8",
    "claim": "GREEN twin O2R at f=0; shared event stream per world; fixed seeds 1409 and 20261211 and a fresh seed).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_r_cl1409_1_lane_writer.py",
-   "why": "Twin, shared stream, two fixed seeds plus fresh",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
+   "why": "Twin f=0, same_path, fixed seeds 1409/20261211 plus fresh",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "380647ba5a9efb01",
    "claim": "Simulation leg: scripts/mc_r_cl1409_1_lane_writer.py (R24 literal: RED plants P-NOAUTH, P-REPLAY, P-NOBIND, P-RAW and P-NOLIFT;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_r_cl1409_1_lane_writer.py",
-   "why": "R24 lists the five RED plants",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
+   "why": "R24 literal lists the five plants; script exists",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "4d5d5899668361a2",
@@ -44,8 +44,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "Record file exists with stdout and full JSON",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Record exists with stdout and full JSON",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "4dab1a60d76de35f",
@@ -53,8 +53,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "f=.10 rogue 10.46-13.28 vs O1 ~159, O4 ~38-40",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "O2R f=.10 10.5-13.3; O1 159-160; O4 38-40",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "4ddf6b433490b4d3",
@@ -62,8 +62,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "Seed 20261211 figures match line 4",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Seed 20261211 line matches every figure",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "4e48dadc60fa891a",
@@ -71,8 +71,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1409-1-lane-writer.md",
-   "why": "Step label appears only in research note",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Step label only, no primary source",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "6ece73f41e1448a2",
@@ -80,17 +80,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1409-1-lane-writer.md",
-   "why": "Proposed mechanism, unbuilt; only the research note",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
-  },
-  {
-   "key": "714e79c63bf2f595",
-   "claim": "The lane rows already show on the table's manual_lane block with reason and authority (a5c0b858), which is what he reads; a second list is a second thing to read (S5's friction, at abstract depth, points the same way).",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1732 lane block has reason, no authority field",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Design rationale; no primary source beyond the note",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "7d1bc9d4b0fbfca0",
@@ -98,8 +89,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "O2R lag 1.0 at every phi",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "O2R lag 1.0 at every phi on all seeds",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "84cf344bb569bf6e",
@@ -108,7 +99,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
    "why": "O1 lag 2.93-3.02, 4.11-4.14, 4.86-4.91",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "8733a6b3c60bff7b",
@@ -116,8 +107,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1732: no writer, live lane block empty",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Addendum 1732: no writer exists, live lane block empty",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "9c2e5041947a70ab",
@@ -125,8 +116,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "Seed 594139803 figures match line 6",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Seed 594139803 line matches every figure",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
+  },
+  {
+   "key": "9d212534c54d2bd4",
+   "claim": "Authority from the committed record, bound to patch and act. ~~--by is read by adopt_authority.resolve (the reader that already decides who may adopt; no second reader) against the COMMITTED ledger; it is AUTHORISED only if the ruling quote",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1409-1-lane-writer.md",
+   "why": "Proposed design; resolve() binds to release id or commit, not patch id",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "a00291dbd29d3856",
@@ -134,8 +134,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1409-1-lane-writer.md",
-   "why": "Three-legs agreement appears only in research note",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Cross-leg agreement is narrative, no primary source",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "a044c6d173dc120d",
@@ -143,8 +143,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "All three seeds K1-K4 true, verdict GREEN",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Verdict GREEN, K1-K4 true on all three seeds",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "a2d1d1e861153779",
@@ -152,8 +152,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1134 rules relayed word counts; narrower scope",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Addendum 1134 rules relayed word counts, scoped to settings and skills",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "ab19b3b92faf7d06",
@@ -161,8 +161,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/governance/adopt_authority.py",
-   "why": "Docstring names the ruled known gap: detected, not prevented",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "Docstring names ruled known gap: detected, not prevented",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
+  },
+  {
+   "key": "c81bc725b2fecfcb",
+   "claim": "O4's nightly list beside O2: dropped as a separate mechanism. ~~The lane rows already show on the table's manual_lane block with reason and authority (a5c0b858)~~ (struck 2026-12-11, see the dated correction below: the block shows the reaso",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1732: a5c0b858 shows lane reason; the authority is not built yet",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "cffeb9fa422cef9b",
@@ -170,17 +179,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1409-1-lane-writer.md",
-   "why": "14-day RULED addenda claim not checked",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "14-day RULED addenda claim not independently checked",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "d36f1028021814f5",
    "claim": "Break-test of the recommendation (addendum 411's seven items):",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 411 holds the seven-item checklist",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1409-1-lane-writer.md",
+   "why": "Section heading only, no primary source",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "d48fcf984e7d41e5",
@@ -188,26 +197,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1409_1/run_2026-12-11.txt",
-   "why": "All five plants flagged red on every seed",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
-  },
-  {
-   "key": "da71737c367551f9",
-   "claim": "Authority from the committed record, bound to patch and act. --by is read by adopt_authority.resolve (the reader that already decides who may adopt; no second reader) against the COMMITTED ledger; it is AUTHORISED only if the ruling quotes ",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "adaptive_apex/governance/adopt_authority.py",
-   "why": "resolve binds release/commit, not patch id and act",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "All five plants red on every seed",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "e4f9a8884622b1ca",
    "claim": "Gate scripts/mc_r_cl1409_1_lane_writer.py (a5dc7681, committed alone, unedited since; its first commit attempt was refused by the record-writers check and the gate was changed to write no file before it ever landed), run 2026-12-11.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_r_cl1409_1_lane_writer.py",
-   "why": "Gate exists, landed after prereg; refused-commit claim unchecked",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1409-1-lane-writer.md",
+   "why": "Commit a5dc7681 appears only in research; git denied",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   },
   {
    "key": "efb9197c50684711",
@@ -215,14 +215,32 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1409-1-lane-writer.md",
-   "why": "By-construction explanation not confirmed in gate code",
-   "run": "747bd3fa-4afd-4221-a32b-e0a9f3be4323"
+   "why": "AGREE 1.0 verified; the by-construction reason is not",
+   "run": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4"
   }
  ],
  "runs": [
   {
    "session_id": "747bd3fa-4afd-4221-a32b-e0a9f3be4323",
    "cost_usd": 0.3789812,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "8789d1a9-754e-486a-a122-65feee7150d4",
+   "cost_usd": 0.3272689,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "e3ebc7a9-3cf4-4e93-a939-3b485eb2b6c4",
+   "cost_usd": 0.3249414,
    "model_ids": [
     "claude-sonnet-5-5"
    ],

@@ -133,14 +133,18 @@ Refinements tried and kept or dropped:
   lifted patch from the lane. Kept: with no lift, his only reversal of a PARK is a PIN to the top.
 - **O1 with a "terminal" flag** (he types `--by terminal`): dropped. One account; the flag is free text, which
   S1 and `adopt_authority` both say is no authority.
-- **O4's nightly list beside O2**: dropped as a separate mechanism. The lane rows already show on the table's
-  `manual_lane` block with reason and authority (a5c0b858), which is what he reads; a second list is a
+- **O4's nightly list beside O2**: dropped as a separate mechanism. ~~The lane rows already show on the table's
+  `manual_lane` block with reason and authority (a5c0b858)~~ *(struck 2026-12-11, see the dated correction
+  below: the block shows the reason; the build adds the authority)*, which is what he reads; a second list is a
   second thing to read (S5's friction, at abstract depth, points the same way).
 
 **RECOMMENDATION: O2 refined.** `tools/manual_lane.py pin|park|lift PATCH --reason TEXT --by ADD-N|R-...-n --on DATE`:
-1. **Authority from the committed record, bound to patch and act.** `--by` is read by `adopt_authority.resolve`
+1. **Authority from the committed record, bound to patch and act.** ~~`--by` is read by `adopt_authority.resolve`
    (the reader that already decides who may adopt; no second reader) against the COMMITTED ledger; it is
-   AUTHORISED only if the ruling quotes his words and its addendum names the patch id and the act word.
+   AUTHORISED only if the ruling quotes his words and its addendum names the patch id and the act word.~~
+   *(struck 2026-12-11, see the dated correction below)* `--by` is resolved against the COMMITTED ledger by
+   `adopt_authority.resolve` (no second reader), which requires his quoted words and binds to the patch id;
+   the tool itself then requires the act word in the same addendum.
    Free text, an unresolved id, or a ruling about another patch or act is refused, with the reason printed.
 2. **One use.** The tool refuses an authority already carried by a lane row for the same patch and act.
 3. **Through the ledger's own door.** The row is a `FabricEntry` (`PIN`, `PARK`, or the new `LIFT`) appended
