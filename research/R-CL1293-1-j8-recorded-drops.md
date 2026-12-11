@@ -128,3 +128,30 @@ AND catches a fault in the drop rule itself.**
 
 **Simulation leg (planted run):** `research/cl1293/measure_options.py` and
 `research/cl1293/measure_rule_bug.py`, the plants named in the table.
+
+## 7. Step 2: sources, fetched and quoted
+
+**Four-step: step 2 of 4**
+
+Fetched 2026-12-11 by a research-leg reader (external sources only; our own
+stores are step 1's). Full texts of Barr 2015 and Sculley 2015 were NOT read
+(403 or unreadable PDFs): abstracts only, said so per row.
+
+| Grade | Source | Quote (fetched) | Bears on |
+|---|---|---|---|
+| A | Barr, Harman, McMinn, Shahbaz, Yoo, "The Oracle Problem in Software Testing: A Survey", IEEE TSE 41(5):507-525, 2015 (abstract only) | *"Test oracle automation is important to remove a current bottleneck that inhibits greater overall test automation."* | frames the question (what makes the expected output correct); nothing on oracle independence is cited from it |
+| A | Breck, Zinkevich, Polyzotis, Whang, Roy, "Data Validation for Machine Learning", SysML 2019 (abstract; an industrial deployment report, not replicated) | *"the ability of ML pipelines to soldier on in the face of unexpected patterns, schema-free data, or training/serving skew"* | a mismatch between two data paths is an anomaly to DETECT, not suppress: against O1 |
+| A | Vaughan, *The Challenger Launch Decision*, U. Chicago Press 1996 (read secondarily, Columbia Magazine) | *"mistakes themselves are socially organized and systematically produced."* | a check left red becomes the accepted norm: against O0; exemptions grow by the same process: against O1. An analogy, not a measurement of test suites |
+| A | Sculley et al., "Hidden Technical Debt in Machine Learning Systems", NeurIPS 2015 (abstract only) | lists data dependencies and boundary erosion as debt | context only |
+| B | Eagle, "Change-Detector Tests Considered Harmful", Google Testing Blog, 2015-01-27 (Google sells testing and developer tooling) | *"it is a transformation of the same information in the code under test"*; *"Change detectors provide negative value"* | against O2 (an oracle rebuilt from the new rule repeats it) and against O0 (fails on every change, catches nothing). Scope: mock call-order tests, not data golden masters |
+| B | Feathers, "Characterization Testing", blog 2016-08-08 (sells *Working Effectively with Legacy Code*) | *"We need to know when we are changing existing behavior regardless of whether we think it's right or not."* | every behaviour change must show: against O1; each known change named and accounted for: for O3 |
+| B | Zinkevich, "Rules of Machine Learning", Google for Developers (Google sells cloud ML) | Rule 37: *"a discrepancy here probably indicates an engineering error."* Rule 32: *"Re-use code between your training pipeline and your serving pipeline whenever possible."* | Rule 37 for exact comparison (against O1); **Rule 32 argues the other way**: shared code, O2's structure (its aim is two pipelines not drifting, not oracle independence) |
+| C | ApprovalTests project site | *"Re-approve so it continues to work"* | **argues the other way**: re-baseline the golden copy on an intended change rather than carry exceptions |
+| E | (the gap) | — | whether O3 catches a planted bad drop O2 passes: pre-registered below (step 4) |
+
+**What the grades support.** No A source tests O1-O3 directly; the A rows
+frame the question and argue against O0 and O1. The case against O2 and for
+O3 rests on B (Eagle, Feathers) plus our own step-1 measurement (O2 caught 0 of
+12 rule-defect plants, O3 12 of 12), so O3 vs O2 is carried as E and gated.
+The re-approve practice (C) and Rule 32 (B) are the sources arguing the other
+way; section 8 breaks each.
