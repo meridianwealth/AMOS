@@ -105,6 +105,30 @@ def _open_rows(cluster: str):
     return [f"CL-{r}" for r in c.rows if r in live]
 
 
+def _park_rows(cluster: str, open_of=None):
+    """F160 / CL-1439: the open rows a park records, read by the DISPATCHER'S reader, never the register's alone.
+
+    A park stands while the dispatcher's reading of the cluster's open rows equals the rows recorded here
+    (`assignments.parked_reading`). ~~`_open_rows(cluster)`~~ (struck 2026-12-11, session A5): that is the
+    register's reading, and the dispatcher subtracts the rows a committed fold note disposes (CL-1019), so every
+    park of a fold-noted cluster was born lapsed (F43 handed and re-parked five times on 2026-12-11). Read here by
+    `dispatcher.live_open_of` with `handoff_check.noted_reader`: both register copies, less the fold-noted, the
+    reader the hand route already uses (CL-1046). `open_of` is a seam for a test. A reading that cannot be made (an
+    unread register copy or fold note answers None) refuses the park, named, rather than writing one born lapsed."""
+    _open_rows(cluster)                                   # refuses a cluster not on the board, as before
+    if open_of is None:
+        from adaptive_apex.governance import dispatcher as _D
+        from adaptive_apex.governance import handoff_check as _HC
+        open_of = _D.live_open_of(noted=_HC.noted_reader())
+    rows = open_of(cluster)
+    if rows is None:
+        raise AS.AssignmentRefused(
+            f"park refused: {cluster}'s open rows could not be read as the dispatcher reads them (a register copy "
+            "or its fold note is unreadable), and a park recorded on another reading lapses at once (CL-1439). "
+            "Release without --waits-on, or retry once the register and the fold note read")
+    return [f"CL-{r}" for r in rows]
+
+
 def _refuse_shared_tree(tree: str, close_only: bool = False, role: str = "engineering") -> None:
     """CL-580 (F119; Hussain 2026-11-09, "do it"): a new engineering hand or
     rebind names the session's OWN worktree, never the shared tree. A close-only
@@ -338,7 +362,7 @@ def main(argv=None) -> int:
             # F140 / CL-756: a release is its own act, pooled and never reopened onto the releaser
             if a.waits_on:            # F160 / CL-1035: parked, with the open rows the wake is read against
                 AS.release(a.cluster, by=a.by, on=on, why=a.why + suffix, waits_on=a.waits_on,
-                           open_rows=_open_rows(a.cluster))
+                           open_rows=_park_rows(a.cluster))   # CL-1439: the dispatcher's reading
                 print(f"RELEASED {a.cluster} unverified ({a.why}), PARKED on {', '.join(a.waits_on)}: the "
                       "dispatcher hands it again only when the record moves (CL-1035)")
             else:
