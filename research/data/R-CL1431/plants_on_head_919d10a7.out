@@ -1,0 +1,8 @@
+tests\test_cl1431_attention_match.py:100: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1431_attention_match.py::test_plant_equity_row_is_fronted
+FAILED tests/test_cl1431_attention_match.py::test_plant_fx_row_is_fronted - a...
+FAILED tests/test_cl1431_attention_match.py::test_plant_mixed_classes_ranked_by_index_across_them
+FAILED tests/test_cl1431_attention_match.py::test_plant_cross_exchange_namesake_is_not_fronted
+FAILED tests/test_cl1431_attention_match.py::test_plant_the_bridge_and_the_handoff_share_one_spelling
+5 failed, 3 passed in 1.58s

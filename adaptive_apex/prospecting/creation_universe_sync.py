@@ -55,6 +55,22 @@ def lapsed_on(verdict: dict, on: Optional[str]) -> bool:
                 and str(until) < on)
 
 
+def creation_symbol(instrument: str, venue: Optional[str]) -> str:
+    """The creation loop's hunt symbol for a fabric (instrument, venue): the
+    ONE spelling rule between the two loops (F336 / CL-1431, 2026-12-11).
+
+    The fabric names a kraken instrument by its pair ("BTC-USD") and every
+    ibkr instrument by its full vendor spelling ("SONY.US", "EURUSD.FOREX");
+    creation hunts the vendor's symbol, which for crypto is the pair plus
+    ".CC". `build_synced_universe` writes the synced file through this
+    function and `attention_order` matches table rows through it, so the
+    bridge and the hand-off cannot disagree about which instrument a row
+    names. It is an exact map, never a cut to a base: a base would pair
+    "AZN.US" with "AZN.LSE", and seven such namesakes sit in creation's
+    universe (measured 2026-12-11, research/R-CL1431-attention-match.md)."""
+    return f"{instrument}.CC" if venue == "kraken" else instrument
+
+
 def build_synced_universe(buckets_path: str, *,
                           on: Optional[str] = None) -> Dict[str, List[dict]]:
     """Pure derivation: screening register in, class->entries out.
@@ -77,7 +93,7 @@ def build_synced_universe(buckets_path: str, *,
         bucket = v.get("bucket")
         basis = str(v.get("basis", ""))
         if v.get("venue") == "kraken":
-            sym = f"{inst}.CC"
+            sym = creation_symbol(inst, "kraken")
             if bucket == "approved":
                 out["crypto"].append({
                     "symbol": sym, "source": "eodhd",
@@ -94,7 +110,7 @@ def build_synced_universe(buckets_path: str, *,
                     "synced": "fabric universe bridge (addendum 210)"})
         elif v.get("venue") == "ibkr" and bucket == "approved":
             out["equities_singles"].append({
-                "symbol": inst, "source": "eodhd",
+                "symbol": creation_symbol(inst, "ibkr"), "source": "eodhd",
                 "field": "adjusted_close",
                 "screening": basis[:160],
                 "synced": "fabric universe bridge (addendum 210)"})
@@ -186,20 +202,35 @@ def attention_order(cells: List[dict],
     Returns (ordered_cells, n_front) — n_front so the sweep can log how
     many cells the handoff actually moved (an unlogged handoff would be
     unfalsifiable).
+
+    *(F336 / CL-1431, 2026-12-11.)* A row is matched to its cells through
+    `creation_symbol` (instrument, venue), the bridge's own spelling rule,
+    exactly. Before, the CELL was cut to its base before the first "." and
+    the row was not, so "SONY.US" and "EURUSD.FOREX" rows never matched and
+    only crypto was ever fronted: all 461 "attention handoff" lines in the
+    live bg_run.log read "across ['crypto']". A row with no venue (a bare
+    mapping; a stored table row always carries one) matches either spelling
+    the bridge can write for it, the instrument or the instrument plus
+    ".CC", and still never a base.
     """
     rank: Dict[str, float] = {}
     for row in targeting_rows or []:
         inst = row.get("instrument")
-        if inst and inst not in rank:
-            try:
-                rank[inst] = float(row.get("index_value") or 0.0)
-            except (TypeError, ValueError):
-                rank[inst] = 0.0
+        if not inst:
+            continue
+        inst = str(inst)
+        venue = row.get("venue")
+        syms = ([creation_symbol(inst, venue)] if venue
+                else [inst, creation_symbol(inst, "kraken")])
+        try:
+            value = float(row.get("index_value") or 0.0)
+        except (TypeError, ValueError):
+            value = 0.0
+        for sym in syms:
+            rank.setdefault(sym, value)
 
     def symbol_of(cell: dict) -> str:
-        # Hunt specs carry vendor symbols ("KEEP-USD.CC"); the table
-        # carries instruments ("KEEP-USD"). Match on the base.
-        return str(cell.get("symbol", "")).split(".", 1)[0]
+        return str(cell.get("symbol", ""))
 
     if not rank:
         return list(cells), 0

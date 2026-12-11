@@ -1,0 +1,173 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  7%]
+....................F................................................... [ 14%]
+..E..................................................................... [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 43%]
+........................................................................ [ 50%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+..................................................................       [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_twin_cl397_a_bare_name_with_no_file_anywhere_stays_missing _
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-7y6cuui1/pt2d4gajg4/pytest-of-info/pytest-0/popen-gw1/test_twin_cl397_a_bare_name_wi0')
+
+    @pytest.fixture()
+    def repo(tmp_path: Path) -> Path:
+        root = tmp_path / "repo"
+        root.mkdir()
+        _git(root, "init", "-q")
+        _write(root, ".gitignore", "*.local.py\n")
+        _write(root, "conftest.py", "ROOT_FIXTURE_MARKER = 'present at the root'\n")
+        _write(root, "adaptive_apex/research/rule_programme.py",
+               "# A rule counts for a cell only where its candidate entry names that cell\n")
+        _write(root, "tools/rule_programme.py", "x = 2\n")
+        _write(root, "scripts/run_thing.py")
+        _write(root, "scripts/shared_name.py")
+        _write(root, "shared_name.py")                       # collides with scripts/
+>       _git(root, "add", ".gitignore", "conftest.py", "adaptive_apex", "tools",
+             "scripts", "shared_name.py")
+
+tests\test_cl397_cl581_citation_reading.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl397_cl581_citation_reading.py:39: in _git
+    subprocess.run(["git", "-C", str(root), *args], check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-7y6cuui1\\pt2d4gajg4\\pytest-of-info\\pytest-0\\popen-gw1\\test_twin_cl397_a_bare_name_wi0\\repo', 'add', '.gitignore', 'conftest.py', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = b''
+stderr = b"error: unable to write file .git/objects/7d/4290a117a4ddcc11daae7ea675841033830c8f: Permission denied\nerror: script...g.py: failed to insert into database\nerror: unable to index file 'scripts/run_thing.py'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-7y6cuui1\\pt2d4gajg4\\pytest-of-info\\pytest-0\\popen-gw1\\test_twin_cl397_a_bare_name_wi0\\repo', 'add', '.gitignore', 'conftest.py', 'adaptive_apex', 'tools', 'scripts', 'shared_name.py']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+____ test_cl533_a_generated_keyword_the_landed_tree_cannot_take_is_refused ____
+[gw6] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-7y6cuui1/pt2d4gajg4/pytest-of-info/pytest-0/popen-gw6/test_cl533_a_generated_keyword0')
+
+    def test_cl533_a_generated_keyword_the_landed_tree_cannot_take_is_refused(tmp_path):
+        """PLANT, the 0cd79a38 shape: a generator's output carries a keyword the
+        HEAD definition lacks. Pre-fix, nothing on the route imported anything."""
+        repo, head = _land_world(tmp_path, HEAD_FILES)
+        bad = HEAD_FILES["tools/gen.py"].replace("Cluster(name='g')", "Cluster(name='g', founded_on='x')")
+>       rd = LI.check(repo, head, _planned(repo, {"tools/gen.py": bad}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f21_ninth_fold.py:230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\governance\landed_imports.py:435: in check
+    tree = would_be_tree(repo, expected, planned)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+adaptive_apex\governance\landed_imports.py:158: in would_be_tree
+    return _git(repo, "write-tree", env=env).stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-7y6cuui1/pt2d4gajg4/pytest-of-info/pytest-0/popen-gw6/test_cl533_a_generated_keyword0/repo')
+env = {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}
+check = True, args = ('write-tree',)
+r = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-7y6cuui1\\pt2d4gajg4\\pytest-of-info\\p...t/objects/35/101211e3399f5b4d76ab865e9c0c27aa575885: Permission denied\nfatal: git-write-tree: error building trees\n')
+
+    def _git(repo, *args, env=None, check=True) -> subprocess.CompletedProcess:
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace",
+                           env=env if env is not None else git_env.scrubbed())
+        if check and r.returncode != 0:
+>           raise RuntimeError(f"git {args[0]} exited {r.returncode}: {r.stderr.strip()[:200]}")
+E           RuntimeError: git write-tree exited 128: error: unable to write file .git/objects/35/101211e3399f5b4d76ab865e9c0c27aa575885: Permission denied
+E           fatal: git-write-tree: error building trees
+
+adaptive_apex\governance\landed_imports.py:141: RuntimeError
+=========================== short test summary info ===========================
+FAILED tests/test_f21_ninth_fold.py::test_cl533_a_generated_keyword_the_landed_tree_cannot_take_is_refused
+ERROR tests/test_cl397_cl581_citation_reading.py::test_twin_cl397_a_bare_name_with_no_file_anywhere_stays_missing
+1 failed, 1000 passed, 1 error in 637.17s (0:10:37)
+focused (test-select-4 direct, with scanners): 63 test file(s) for 2 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/prospecting/creation_universe_sync.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/prospecting/creation_universe_sync.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 7 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 7 collected, 7 passed (sealed, read-only, snapshot 8e901cc81ef1, 21.4 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

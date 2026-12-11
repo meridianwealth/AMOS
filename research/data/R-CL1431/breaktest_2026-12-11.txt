@@ -1,0 +1,8 @@
+B1 synced universe HEAD == fix: True (1164 entries, 317294 bytes as json)
+B2 universe_u-2026-12-11.json: 1187 rows; HEAD fronts 556 cells {'crypto': 552, 'research_only': 4}
+B2 universe_u-2026-12-11.json: 1187 rows; FIX fronts 1164 cells {'crypto': 552, 'commodities': 17, 'research_only': 4, 'forex': 28, 'equities_singles': 563}
+B2 FIX: snapshot nodes with no creation cell, by class {'equity': 23} (not screened-approved, so not synced: expected)
+B3 obvious fix (base cut both sides): table rows sharing one base {'ASML': ['ASML.AS', 'ASML.US']}
+B3 FIX with ASML.US row only: fronts 1 -> ['ASML.US']
+B4 calls: ['adaptive_apex/prospecting/creation_universe_sync.py:169 build_synced_universe', 'adaptive_apex/prospecting/creation_universe_sync.py:96 creation_symbol', 'adaptive_apex/prospecting/creation_universe_sync.py:223 creation_symbol', 'adaptive_apex/prospecting/creation_universe_sync.py:224 creation_symbol', 'adaptive_apex/prospecting/creation_universe_sync.py:113 creation_symbol', 'scripts/loop_background.py:3742 attention_order', 'scripts/mc_cl1405_lapsed_approvals.py:95 build_synced_universe', 'scripts/mc_cl1405_lapsed_approvals.py:185 build_synced_universe']
+B4 _bare definitions: ['adaptive_apex/governance/addendum_number.py:187', 'adaptive_apex/prospecting/handoff.py:51', 'adaptive_apex/prospecting/vindication_arms.py:68', 'adaptive_apex/research/creation_feedback.py:345']

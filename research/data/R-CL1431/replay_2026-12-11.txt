@@ -1,0 +1,4 @@
+table rows 120 by class {'equity': 47, 'crypto': 73}
+HEAD 919d10a7: instruments fronted 73 (x5 intervals = 365 cells) by class {'crypto': 73}
+FIX: instruments fronted 120 (x5 intervals = 600 cells) by class {'crypto': 73, 'equities_singles': 47}
+FIX: table rows with no creation cell 0 []
