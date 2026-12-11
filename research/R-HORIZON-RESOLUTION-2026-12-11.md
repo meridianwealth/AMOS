@@ -1,6 +1,6 @@
 # R-HORIZON-RESOLUTION-2026-12-11 — trading horizon and data resolution per strategy in the creation loop
 
-**Four-step: step 1 of 4** (steps 2-4 follow, each in its own commit)
+**Four-step: step 2 of 4** (steps 3-4 follow, each in its own commit)
 
 Session live-review, 2026-12-11. Asked by Hussain (verbatim): "what i'm trying to establish here is 1) the frequency we
 trade with for which rules and strategy would be varied. 2) Data depth requirement per strategy. So we want strategies
@@ -88,3 +88,71 @@ scratch scripts kept in the session scratchpad.
 the per-instrument variant cap already binds; and the significance gate counts only a cell's own grid. Any design that
 tests a strategy at more than one resolution spends trials against the cap and must be counted at the gate, or its
 passes are selected and not corrected.
+
+## 2. Step 2 — research at each break (full text, graded)
+
+Read 2026-12-11 by two research legs. Every source was fetched in that run. PDFs were read through a text extractor
+(r.jina.ai), and quotes were pulled from the extracted text; they are verbatim fragments with section or page, NOT yet
+checked character by character against the PDFs. The re-fetch check (`tools/refetch_check.py`) owes that before the
+ask is presented. Grades: A peer-reviewed primary (journal text, or its working paper where the journal copy was not
+read, said in the row); B practitioner or an author with a product, the seller named; E working paper or preprint not
+found in a journal. Where a leg's brief and addendum 411 used different letters, the letter here is A/B/E as defined
+in this paragraph.
+
+| Grade | Source (version read) | Break it bears on | Verbatim, with location | Scope: what it does not cover |
+|---|---|---|---|---|
+| A | Aït-Sahalia & Mykland, NBER WP 9611 (2003), published RFS 18 (2005) with Zhang, https://www.nber.org/papers/w9611.pdf | O2 (d), O3 (a) | Introduction: "if noise is present but unaccounted for, then the optimal sampling frequency is finite"; section 4: "Since AVAR_normal(σ̂²) is increasing in ∆, it is optimal to sample as often as possible" | variance estimation only, never a trading signal |
+| A | Zhang, Mykland & Aït-Sahalia, "A Tale of Two Time Scales" (2003 draft of JASA 2005), https://www.stat.cmu.edu/tr/tr786/tr786.pdf | O2 (d), O3 (a) | section 8: "the usual realized volatility mainly estimates the magnitude of the noise term rather than anything to do with volatility"; section 1: "The usual mechanism for dealing with the problem is to throw away some data" | integrated volatility only |
+| A | Moskowitz, Ooi & Pedersen, "Time Series Momentum", JFE 104 (2012), https://fairmodel.econ.yale.edu/ec439/jpde.pdf | O1 (a), O2 | section 1: "lower frequency data mitigates many of these issues" (a stated design choice); section 2.4: volatility from "exponentially weighted lagged squared daily returns" | signal monthly; no resolution test; no costs |
+| E | Baltas & Kosowski, "Momentum Strategies in Futures Markets and Trend-following Funds" (WP, 2012; first 100k of 134k characters read), https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2012-Barcelona/papers/BK_MOMF_Full.pdf | O1 (a), O8 | section 3: "both J and K are measured in months, weeks or days depending on the rebalancing frequency of interest"; section 4.2: "the effects hold for higher frequencies of rebalancing, without any drop in the mean return or Sharpe ratio levels" (before costs); section 4.3: the daily (1,1) Sharpe falls 2.63 to 0.37 in the second half | horizon and frequency move together, as in our O1 |
+| B | Baltas & Kosowski, "Improving Time-Series Momentum Strategies" (WP, 2013, hosted by CME, which sells futures), https://www.cmegroup.com/content/dam/cmegroup/education/files/improving-time-series-momentum-strategies.pdf | O2 (d) | section 5.2: "the choice of trading signal has a huge effect on turnover"; Table V: a 12-month trend t-statistic on DAILY prices, turnover 54.76% against 162.38% for the sign signal, Sharpe 0.99 against 1.04 (Ledoit-Wolf p 53.31%) | gross Sharpe; monthly rebalancing |
+| A | Roll, "A Simple Implicit Measure of the Effective Bid-Ask Spread", JF 39 (1984), https://www.bauer.uh.edu/rsusmel/phd/roll1984.pdf | O3 (a) | p.1129: "The covariance is minus the square of one-half the bid-ask spread"; p.1127: assumes "an informationally efficient market"; p.1134: "Further work will have to decide whether market inefficiency or nonstationarity, or both, is the problem" | US equities, daily vs weekly |
+| A | Lo & MacKinlay, "When Are Contrarian Profits Due to Stock Market Overreaction?", NBER WP 2977 (1989), published RFS 1990, https://www.nber.org/system/files/working_papers/w2977/w2977.pdf | O3 (a) | section 4: under a bid-ask model "expected profits can be positive only at lag 1"; positive profits at lags 2 and beyond "provide direct evidence against the common component/bid-ask spread model" | weekly cross-sectional contrarian, US equities |
+| A | Nagel, "Evaporating Liquidity", NBER WP 17653 (2011), published RFS 2012, https://www.nber.org/papers/w17653.pdf | O3 (a) | section 3: "the mean returns are only about half as big when quote-midpoints are used"; Table 1: 0.30% a day on trade prices, 0.18% on midquotes | daily 1-5 day reversal, US equities 1998-2010 |
+| E | Kurth, Eisler, Rej & Bouchaud, arXiv 2607.01550 (2026; authors at CFM, a trend-following manager), https://arxiv.org/html/2607.01550v1 | O1 (b), O8 | section 1: decay is "speed-dependent, with fast signals (horizons of days to weeks) most affected whereas slow ones are approximately intact"; abstract: what separates them is "the volatility-normalised tick size" | daily-settlement signals; no resolution comparison |
+| B | NBIM Discussion Note 1-2014, "Momentum in Futures Market" (an asset owner; sells nothing), https://www.nbim.no/globalassets/documents/news/2014/discussionnote_time_series_momentum_latest.pdf | O5 | section 3.4: "diversification benefits from combining traditional monthly strategies with higher frequency weekly strategies" | costs "beyond the scope of this note" |
+| B | Chan, blog, 2016-04-07 (sells books, courses and fund management), http://epchan.blogspot.com/2016/04/mean-reversion-momentum-and-volatility.html | Hussain's weekly mean-reversion example | SPY Hurst intraday 0.494 against daily 0.469: "mean reversion strategies on SPY should work better interday than intraday"; his own reply on daily closes: "they always exaggerate mean reversion, due to noise" | no backtest; undercuts itself |
+| A | White, "A Reality Check for Data Snooping", Econometrica 68 (2000), https://users.ssc.wisc.edu/~bhansen/718/White2000.pdf | O1 (c), O4 | p.1114: "Conducting inference without properly accounting for the specification search can be extremely misleading" | no sampling-frequency specifications |
+| A | Hansen, "A Test for Superior Predictive Ability", JBES 23 (2005), postprint https://cdr.lib.unc.edu/downloads/zp38wf793 | O1 (c), O4 (a) | section 6: "it is necessary to account for the full data exploration before making a legitimate statement about significance"; section 2.4: "the poorly performing alternatives cannot simply be omitted"; section 5: adding the 3,304-model universe moved the SPAc p from 4.8% to 10% | stationarity assumed; one clock for every loss series |
+| A | Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting", J. Computational Finance 20 (2017), revised 2015, https://escholarship.org/content/qt4w1110bb/qt4w1110bb.pdf | O2 (c), O4, O7 | section 2.2: configurations include "alternative sample lengths on which the moving averages are computed" and "holding periods, sampling frequencies, and so on"; the matrix needs "observations ... synchronous for every row across the N trials" | trials on different bar clocks enter only once aligned |
+| A | Bailey, Borwein, López de Prado & Zhu, "Pseudo-Mathematics and Financial Charlatanism" (authors' 2014 version of the Notices AMS paper), https://carmamaths.org/jon/backtest.pdf | O2 (c), O7 | section 2: the researcher evaluates "what are the optimal sample sizes, signal update frequency"; section 3: "if only 5 years of data are available, no more than 45 independent model configurations should be tried"; independence is "a quite conservative estimate" | IID Normal assumed |
+| A | Harvey & Liu, "Backtesting", J. Portfolio Management (2015), https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF | O4 (a) | p.16: "Correlation affects multiple testing, in that it effectively reduces the number of independent tests" | does not define whether frequencies count as tests |
+| A | Rossi & Inoue, "Out-of-Sample Forecast Tests Robust to the Choice of Window Size", JBES 30 (2012), WP https://econ-papers.upf.edu/papers/1404.pdf | O7 (b) | section 4: searching five windows rejects at "more than 0.13" at a nominal 5%; introduction: "a large window is preferable if the data generating process is stationary", "a shorter window may be more robust to structural breaks" | forecast loss, not trading P&L |
+| A | Pesaran & Timmermann, "Selection of Estimation Window in the Presence of Breaks", J. Econometrics 137 (2007), WP https://rady.ucsd.edu/_files/faculty-research/timmermann/estimation-window.pdf | O7 (c) | section 1: "it is often optimal to use pre-break data to estimate forecasting models"; section 5: combination and pooling "work well, particularly when the break is sufficiently small" | MSFE, strict exogeneity |
+| A | Clark & McCracken, "Improving Forecast Accuracy by Combining Recursive and Rolling Forecasts", IER 50 (2009), WP https://www.kansascityfed.org/documents/5375/pdf-RWP04-10.pdf | O7 (c) | section 2.3: "in the absence of a break, the recursive scheme is always best" | macro MSE |
+| E | Ghysels, Santa-Clara & Valkanov, "Predicting Volatility: Getting the Most out of Return Data Sampled at Different Frequencies", NBER WP 10914 (2004), https://www.nber.org/papers/w10914.pdf | O6 | abstract: "Surprisingly, the direct use of high-frequency (5-minute) data does not improve volatility predictions"; "daily realized power (involving 5-minute absolute returns) is the best predictor" | volatility forecasting only |
+
+NOT USED (abstract, summary or bibliographic record only): Bandi & Russell, RES 75 (2008) (only a 2003 draft read);
+Conrad, Gultekin & Kaul, JBES 15 (1997); Kaul & Nimalendran, JFE 28 (1990); Hachemian, Tavernier & Van Royen, SSRN
+2349848 (2013), read only through a CXO Advisory summary; Harvey, Liu & Zhu, RFS (2016); Ghysels, Santa-Clara &
+Valkanov, "The MIDAS Touch" (2004) beyond its abstract and introduction; Moontower, Alpha Architect and Quantpedia
+pieces (snippets).
+
+**What the research adds to step 1's breaks.**
+1. *Hussain's weekly mean-reversion example has no peer-reviewed test.* No source read holds a signal's calendar
+   horizon fixed and varies only the input resolution. The one direct claim is a practitioner's Hurst reading (B),
+   whose author also says daily closes "exaggerate mean reversion". Whether coarser input helps a slow strategy is
+   therefore an open, measurable question on our stores, not a known result: that is the case for O2.
+2. *Why finer data can hurt, and when it cannot.* Finer sampling biases a naive estimator through microstructure
+   noise (Aït-Sahalia & Mykland; Zhang et al.), but once the noise is handled the finest data wins. A
+   fixed-window return depends only on its end prices (reasoning, not a source), so finer bars change a signal through end-price noise, through
+   how the signal is BUILT (Baltas & Kosowski 2013: daily data in a trend t-statistic cut turnover by about two thirds
+   at the same gross Sharpe), and through volatility scaling. O2's break (d), more flips, is where finer data costs;
+   it is a turnover question, so a fixed-horizon test must be judged NET of cost.
+3. *The noise-share rule cannot pick the resolution (O3).* Roll's covariance assumes an efficient market and says it
+   cannot separate inefficiency from nonstationarity; real reversal and bounce are separated in the literature by
+   midquotes (Nagel: about half survives) or by lag structure (Lo & MacKinlay: bounce pays at lag 1 only). Our
+   `rho` uses neither, which explains why it read non-monotone. O3 needs midquotes or a lag test before it can say
+   anything, and we hold no quotes.
+4. *The resolution choice must be counted at the gate (O1 (c), O4).* White and Hansen put every searched
+   specification in the pool; the overfitting paper names "sampling frequencies" and sample lengths as
+   configurations. Correlated variants count for less than independent ones (Harvey & Liu), so a raw multiple
+   over-penalises; the overfitting method needs the trials on one synchronous clock, so fixed-horizon variants must be
+   compared on a common (daily) return grid. That is also what removes O2's two-window confound (break (a)): judge
+   every resolution on the same calendar span and the same daily return grid.
+5. *A history-depth axis is a snooped search (O7).* Five windows inflate a 5% test past 13% (Rossi & Inoue); the
+   longest window wins without breaks and loses with them (Clark & McCracken; Pesaran & Timmermann). Window length is
+   a choice to count or to average over, never to pick freely.
+6. *Mixed resolutions inside one strategy (O6).* The only measured gain is aggregating 5-minute data into a daily
+   volatility measure, not feeding raw intraday bars into the signal (Ghysels et al.). It supports using finer data
+   for the RISK inputs (volatility, sizing) of a slow strategy, not for its signal.
