@@ -415,3 +415,44 @@ responds to a price beyond banking. A horizon other than the calendar quarter (P
 - *Cost differences:* every arm sees the same costs (one call per fetch, failed included per CL-1425).
 - *A settled ruling it re-opens:* none; the ceilings are fixed inputs and are never raised.
 - *An existing module it duplicates:* none; the gate imports the shipped rule.
+
+## 7. Step 4 — results, against the pre-registration eb7e1675, gate ec2da2c2 (2026-12-11)
+
+Gate `scripts/mc_cl1142_dual_price.py` at blob 74a6526763ef, unedited since ec2da2c2. Runs:
+fixed seeds 1142 and 20261211 with the live record (`--root` the live tree), record
+`artifacts/mc_cl1142_dual_price.json`; fresh seed **1164510693** (drawn from the operating system,
+`secrets.randbelow(2**31)`, never run before), record `research/R-CL1142-gate/mc_cl1142_fresh_seed1164510693.json`;
+the three plants on seed 1142, outputs `research/R-CL1142-gate/mc_cl1142_plant_p{1,2,3}.out`.
+
+| | 1142 | 20261211 | fresh 1164510693 | bar |
+|---|---|---|---|---|
+| I1 worlds where a carried arm served more than O7r | 0 | 0 | 0 | 0 — **PASS** |
+| I4 phase SLACK price-positive share | 0.0 | 0.0 | 0.0 | ≤ 0.01 — **PASS** |
+| I5 phase OVER-PACE priced within 3 days | 1.0 | 1.0 | 1.0 | ≥ 0.95 — **PASS** |
+| I6 worlds where the fresh replay ≠ the stepped object | **281** | **270** | **285** | 0 — **FAIL** |
+
+**The gate's verdict is FAIL on every seed, on I6 alone, as registered.**
+
+Plants (seed 1142): `--plant-carried-price` makes I1 fail (264 worlds); `--plant-lifetime-spend` makes
+I4 fail (0.24167 of slack phase days priced positive); `--plant-skip-day` fails I6 (277), but I6 already
+fails unplanted, so **this plant shows nothing: BLIND as a test of I6.**
+
+**Why I6 failed (diagnosed after the run, not before):** the differences are float rounding. The
+stepped object's spend is `sum(spent[q0:t + 1])`, and Python's `sum()` over floats uses compensated
+summation (3.12 and later); the replay accumulates by `+=`. Measured over both fixed seeds
+(`research/R-CL1142-gate/i6_diagnosis.out`): largest absolute difference 1.3e-15, and **on no day did
+the two disagree on the price's sign or on whether a day is banked (0 days)**. I6 as registered —
+exact equality between two paths that sum differently — tested the gate's own arithmetic, not the
+replay. A gate defect, recorded here; the remedy is a re-registration (section 8), never an edit to
+these figures.
+
+**I7, reported (not a bar).** SUSTAINED worlds where O3r served strictly less than O7r: 264/333 and
+255/333; over all SUSTAINED worlds O3r served 748.7 M calls against O7r's 864.6 M (seed 1142) and 783.8 M
+against 896.4 M (seed 20261211), about 13% less — section 4.1's loss, now measured. O2 served exactly
+what O7r served (its price is 0 on every day of every world: G2). O1 served 33.3 M (it compares
+the per-day ceiling to lifetime spend, CL-1424) and showed a positive price on 29,182 and 28,694 SLACK
+world-days. The live record through O7r: 102 days, demand 25,549, served 25,549, price positive on 0 days.
+
+**What the results say.** On the three deciding invariants that tested the recommendation (I1, I4,
+I5), O7r holds on every seed; the plants for I1 and I4 are seen. I6 is unanswered, not refuted: it
+must be re-registered with both paths summing alike, and its plant re-run.
