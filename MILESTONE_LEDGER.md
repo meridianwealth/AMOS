@@ -122384,3 +122384,33 @@ RULINGS: CL-1326 — RULED by Hussain, 2026-12-11: *"yes"* (A15's recommendation
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1694 — F286 FIXED at 5fa948af: ten gates that admitted NaN or inf now refuse a non-finite input by name — economics, data integrity, sizing, the T2 live gate, both correlations and the order boundary (session A7, worktree wt-A7, 2026-12-11)
+
+**Hand.** F286-NONFINITE-GATE-INPUTS, rows CL-1229, CL-1230, CL-1231, CL-1278, CL-1282, CL-1283, CL-1291, CL-1292, CL-1357, CL-1376 (batch B-2026-12-11, Hussain "yes", relayed by amos-assistant). No row carries a ruling; nothing here is provisional. `adaptive_apex/runtime/economics.py` was held by A6 (F74, docstring only); it was claimed and built after A6's 93607baf landed.
+
+**The gap (R3).** Every refusal on these paths was a `<` or `>` comparison, and a comparison with NaN is False (IEEE 754-2019 §5.11), so no gate could refuse an input it could not compare. Measured on base 1fbc6563 by `tests/test_f286_nonfinite_gate_inputs.py`, written before the fix: 59 collected, 45 failed (every NaN or inf case the ten rows name), 14 passed.
+
+**The build (5fa948af).**
+- `EconomicsEngine`: a non-finite gross edge, round-trip cost or confidence reads `pass_trade` False, reason `NON_FINITE_INPUT`; all four thresholds must be finite at construction. The bucket forecast's `_unit` no longer clips a NaN hit rate to confidence 1.0; it stays NaN and the gate refuses it.
+- `DataIntegrityGate`: a present required or price field that is a non-finite number is `FIELD_MALFORMED` and is never learned into the window; a NaN or inf `ts` is unreadable. `evaluate(..., now=)` refuses a `ts` later than the threaded clock as `FUTURE_TIMESTAMP` and does not move the stream position.
+- `SizingStage`: non-finite lot, minimum, FX rate or quantity refused (`NON_FINITE_QUANTITY`); an unreadable FX date reads `FX_RATE_UNDATED`, a rate dated after the decision `FX_RATE_FROM_THE_FUTURE`; no pair is not GBPUSD; a lot without a minimum raises (missing is not zero).
+- `t2_live_gate`: `_require_finite` on every input of `pilot_size` and `net_book_check`, including the current book position; a non-positive price refused.
+- `stats/alignment.pearson` and `series_clock._pearson`: unequal lengths raise; a non-finite value returns None, so `read_period` reads UNMEASURED.
+- `LiveOrderRouter._quantity` (T2 and the bar loop both build through it), the Kraken adapter and the IBKR adapter refuse a non-finite or non-positive size before any payload exists.
+
+**What it does that the check does not require.** Each refusal is named. A refused stamp leaves the stream position alone, so one bad bar cannot freeze a symbol. The book check refuses a non-finite EXISTING position. The producer's NaN-to-full-confidence conversion, which no probe measured, is gone. The order boundary is guarded at the router and again at the adapter.
+
+**Research.** `research/R-F286-nonfinite-gate-inputs.md`: IEEE 754-2019 and the Python reference (A), Saltzer & Schroeder 1975 fail-safe defaults (A); Kahan 1997 (B, sells nothing) argues the other way (NaN should propagate and be decided later), reconciled: arithmetic still propagates, the gate is the later decision point. No figure, threshold or policy moves; the simulation leg is the planted run. One break found and fixed before landing: the first integrity build added entries to `checks_run` and `checks_deferred` on every event, changing every caller's verdict record.
+
+RULINGS: none outstanding. No row needs a ruling and none was self-resolved.
+
+FILES. `adaptive_apex/runtime/economics.py`, `adaptive_apex/alpha/empirical_bucket_forecast.py`, `adaptive_apex/runtime/data_integrity.py`, `adaptive_apex/runtime/sizing.py`, `adaptive_apex/testing/t2_live_gate.py`, `adaptive_apex/stats/alignment.py`, `adaptive_apex/series/series_clock.py`, `adaptive_apex/execution/live_order_router.py`, `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/execution/live_ibkr_adapter.py`, `tests/test_f286_nonfinite_gate_inputs.py` (new), `research/R-F286-nonfinite-gate-inputs.md` (new), all at 5fa948af. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: the ten Status cells.
+
+Tests:
+- `tests/test_f286_nonfinite_gate_inputs.py`: 59 collected; on 1fbc6563, 45 failed and 14 passed; after, 59 passed.
+- Focused (`tools/suite_time.py focused --paths` the eleven changed paths `--run`): 869 collected, 869 passed (49 files).
+
+LEFTOVERS:
+- LIMIT — no caller passes `now` to `DataIntegrityGate.evaluate` yet: the live and paper bots and the replay runner hold no threaded decision clock at that call, so a single future stamp on a replayed (non-polled) feed is still admitted there. Polled live events are judged by origin age and are not frozen by it. Threading the clock through `RuntimePipeline.process_market_event` is wiring this build did not do.
+- LIMIT — release and adoption are not this build's act: the order-boundary refusals reach the live path only when a release carrying 5fa948af is adopted.
