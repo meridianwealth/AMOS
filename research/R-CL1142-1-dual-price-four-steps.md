@@ -347,3 +347,71 @@ a number and holds the price up for weeks.
   PROVISIONAL and surfaced.
 - **An existing module it duplicates:** none; `budget_governor.py` gains the replay and the period
   reader beside the rule it already has; `phase_calendar` supplies the horizon.
+
+## 6. Step 4a — pre-registration (2026-12-11; committed before the gate script exists)
+
+**What is simulated.** O7r (section 5) against the carried-price options it must beat on a renewing
+line — O3r (section 3), O2 (the shipped `update_dual_price` fed today's realised spend, elapsed 1) and
+O1 (the shipped rule fed lifetime realised spend, elapsed over the quarter, with the ceiling compared
+to lifetime spend: today's wiring hazard, CL-1424) — and, on a phase line, the shipped rule replayed
+per completed day (O7r clause 2). Nothing is built yet. The gate imports the SHIPPED
+`BudgetGovernor.update_dual_price`, `DUAL_STEP`, `DUAL_MAX_MOVE` and `phase_calendar`; O7r's replay is a
+thin function in the gate. After the build, a test must show the built replay and the gate's
+reference give the same price on the same planted ledger.
+
+**The gate.** `scripts/mc_cl1142_dual_price.py`, with an `R24` literal, committed ALONE after this
+section and before any scored run. Results are committed separately and cite this section's commit.
+
+**Seeds.** Fixed: 1142 and 20261211. Fresh: one drawn at run time from the operating system, never run
+before, printed with the results; if it equals a fixed seed a second is drawn and that is stated.
+
+**Worlds.** 2,000 a seed, 120 days each, day 0 = 2027-01-01 (a quarter boundary falls on day 90).
+Half RENEWING (ceiling Q = 100,000 a day, the envelope's figure), half PHASE (ceiling B = 1,000 for the
+lifetime, paced over the quarter: ρ = B / days in the quarter). Every look's gain/cost is 1.0 (the
+estate's acquisition, a priori), so a price ≥ 1 banks a whole day. All draws are made before a world's
+days are stepped and are shared by every arm (common random numbers).
+- RENEWING, one third each: **SLACK** — base level b log-uniform in [0.001, 0.5]·Q, each day b times a
+  log-normal factor (σ 0.5), clipped at 0.9·Q; **SUSTAINED** — SLACK plus an episode starting on a day
+  uniform in [10, 80], lasting 5 to 30 days, at m·Q with m uniform in [1.1, 2.0]; **SPIKE** — SLACK plus
+  one day at U[1.2, 3.0]·Q. (Ranges chosen a priori: the record's base is 0.0023·Q and its busiest day
+  0.024·Q, so b spans it; m and the spike span "just over" to "double/triple".)
+- PHASE, one half each: **SLACK** — each day r·ρ with r uniform in [0.05, 0.9] times a log-normal
+  factor (σ 0.3), clipped at 0.9·ρ; **OVER-PACE** — SLACK plus an episode starting on a day uniform in
+  [5, 40], lasting 5 to 30 days, at r uniform in [1.2, 2.5]·ρ.
+- Served on a day = 0 when the arm's price ≥ 1, else min(asked, room); room = Q on a renewing line
+  (O1: Q − lifetime served, its CL-1424 reading); B − lifetime served on a phase line.
+
+**Invariants. Every bar is judged PER SEED, never pooled.**
+
+| | Invariant | Bar | If it fails (materiality) |
+|---|---|---|---|
+| I1 | RENEWING, every regime: calls served under O7r ≥ calls served under O3r, O2 and O1 | every world, every seed | a carried price can beat a zero one on a renewing line: clause 1 of section 5 is withdrawn and the ask says so |
+| I4 | PHASE SLACK: share of world-days on which the replayed price is positive | ≤ 0.01, every seed | the shipped rule shows a false price on a slack phase line: clause 2 is withdrawn |
+| I5 | PHASE OVER-PACE: the replayed price is positive within 3 days after the first day cumulative phase spend exceeds the pace | ≥ 0.95 of worlds, every seed | the shipped rule is too slow: clause 2 is restated as DMD's integrator, re-registered |
+| I6 | Every world: the price a fresh replay gives for day t equals the price of one object stepped day by day, at every t | exact, every world | the replay is not the stepped rule: the build may not ship the replay |
+| I7 | Reported, NOT a bar: served and refused calls and price-positive days by arm and regime; the share of SUSTAINED worlds where O3r serves strictly less than O7r; the live record's demand through O7r | none | none: the measurement |
+
+Deciding inputs: I1, I4, I5, I6
+
+**Plants (each must make the gate FAIL).**
+- `--plant-carried-price`: O7r's renewing price is replaced by O3r's carried price. I1 must fail.
+- `--plant-lifetime-spend`: the phase replay is fed lifetime spend instead of the phase's spend, so the
+  day-90 quarter restart reads 90 days of spend against one day of pace. I4 must fail.
+- `--plant-skip-day`: the stepped object misses one day's update. I6 must fail.
+
+**Predictions, stated now.** I1 holds (O7r serves min(asked, Q) every day, the most any arm can). I4
+holds (r ≤ 0.9 keeps cumulative spend under the pace). I5 holds (the hinge turns positive on the first
+completed day over pace; smoothing moves it by DUAL_STEP times the overshoot, which is > 0). I6 holds.
+I7: O3r serves strictly less than O7r in most SUSTAINED worlds longer than about a week.
+
+**What is not tested.** Unequal acquisition gains (none measured; O7r names the seam). Demand that
+responds to a price beyond banking. A horizon other than the calendar quarter (PROVISIONAL R-CL1142-1).
+
+**Break-test of this pre-registration (drill step 14).**
+- *Reused holdout:* the record enters only as the reported I7 arm; no bar or range is fitted to it.
+- *Hindsight labels:* every draw precedes the world's days; no arm reads a future day.
+- *Small N per cell:* 2,000 worlds a seed; about 333 per renewing regime and 500 per phase regime.
+- *Uncounted trials:* one design; a bar changed after a run is a new trial and is recorded as one.
+- *Cost differences:* every arm sees the same costs (one call per fetch, failed included per CL-1425).
+- *A settled ruling it re-opens:* none; the ceilings are fixed inputs and are never raised.
+- *An existing module it duplicates:* none; the gate imports the shipped rule.
