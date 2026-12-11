@@ -964,3 +964,32 @@ S4 RED on both C6 seeds; C5 (reported) failing only on W5 at small ratios.
 
 **Records.** `artifacts/mc_r_cl1114_1/run9.json` and `run10.json`, in the results commit; the wrapper
 gate committed ALONE before either run.
+
+## 27. Step 4b: results against pre-registration 5 at a4d3480a (wrapper gate a21ddda1; gate under test at blob 0615572c)
+
+Runs 9 (seed 20261225) and 10 (seed 20261226), C6 on 20261227 and 20261228, each run once; the
+wrapper unchanged since a21ddda1 and the gate under test at the pinned blob. Feasibility (o4e)
+FEASIBLE on both, read before anything was scored. Records `artifacts/mc_r_cl1114_1/run9.json`,
+`run10.json` (each carries `prereg` a4d3480a).
+
+| Criterion | Prediction | Run 9 | Run 10 |
+|---|---|---|---|
+| C1 live | PASS: 34 applied, 0 moved, 0 seams | PASS: 34 applied of 738 series, 0 moved, 0 seams left | PASS: same |
+| C2 adjusted (W2) | PASS | PASS: 0 step-applies | PASS: 0 |
+| C3 raw (W1a) | PASS | PASS: no failing cell (4,927 of 5,600 applied) | PASS: none (4,950 of 5,600) |
+| C4 guard (W3g) | PASS | PASS | PASS |
+| C5′ served bytes | PASS: 0 wrong | PASS: W1b 1,098 step-applies, W5 21, W4 0; 0 wrong, 0 gaps | PASS: W1b 1,107, W5 18, W4 0; 0 wrong, 0 gaps |
+| C6 mc_f70 (S4 reported) | PASS, S4 RED | PASS: every scenario but S4 GREEN on both seeds | PASS: same |
+
+**Reported, deciding nothing:**
+- **C5 (bar label):** FAIL as predicted, only on W5 at 1.02 (run 9: 7, 6, 9 worlds at s_q 0, 0.0003,
+  0.0012; run 10: 6, 8, 8), each a placement at the bit-identical post-split print, scored exact by C5′.
+- **S4:** RED on 20261227 and 20261228: 54 of 150 small-split rows each (intraday 1.02 x24, 1.05 x18,
+  1.1 x12), every one APPLIED and exact (`research/cl1114/read_s4_exact_run910.out.txt`). The §46.3 item.
+- **W3** (one record, split-adjusted but not dividend-adjusted, dividend near |e|): up to 106 (run 9)
+  and 111 (run 10) of 200 step-applied at 1.02-1.1, and **up to 8 and 9 at 1.2 and above** - more
+  than runs 7 and 8 showed there (0-1); section 25 understated the reach above 1.1, corrected here.
+  The vendor states intraday is never adjusted and the live cache holds no such series (sections 5, 7).
+
+**Verdict: GREEN**, figures in line with section 24's. Round 5d with L1 and L2 is the recommendation
+for R-CL1114-1; it lands only after both R-CL1114-1 and the S4 §46.3 repair are ruled.

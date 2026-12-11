@@ -1,0 +1,2 @@
+20261227 small 150 applied_or_changed 54 {('intraday', 1.02, 'APPLIED', True): 24, ('intraday', 1.05, 'APPLIED', True): 18, ('intraday', 1.1, 'APPLIED', True): 12}
+20261228 small 150 applied_or_changed 54 {('intraday', 1.02, 'APPLIED', True): 24, ('intraday', 1.05, 'APPLIED', True): 18, ('intraday', 1.1, 'APPLIED', True): 12}
