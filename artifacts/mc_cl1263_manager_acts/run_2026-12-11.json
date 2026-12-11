@@ -1,0 +1,73 @@
+{
+ "r24": {
+  "red": [
+   "a real decision row is lost or duplicated in replay (G1)",
+   "the built record differs from TRUTH in any planted world (G2)",
+   "a plant (acts deduplicated, no dedup, LAUNCH_REFUSED as an act) never differs from TRUTH (G3)",
+   "a boot's restarts onto unchanged code are not 15 rows (G4)",
+   "the down page drops or invents a cause, changes its key, or is suppressed by an unreadable record (G5)"
+  ],
+  "green": [
+   "rows in = rows out on the live record (G1)",
+   "TRUTH reproduced exactly in every planted world (G2), with every plant caught (G3)",
+   "15 boot rows (G4)",
+   "the six page cases (G5)"
+  ],
+  "same_path": "plants and the built record() run on the same seeded event sequences; only the dedup rule differs",
+  "seeds": {
+   "fixed": [
+    20261211,
+    1263
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "g1_fails": [],
+ "g1_in": 648,
+ "g1_out": 648,
+ "g1_predicted": 648,
+ "g1_count_moved": false,
+ "planted": [
+  {
+   "seed": 20261211,
+   "worlds": 200,
+   "g2_fails": [],
+   "g2_fail_count": 0,
+   "g3_plant_worlds_differing": {
+    "old": 193,
+    "none": 192,
+    "launch_act": 151
+   },
+   "g3_fails": []
+  },
+  {
+   "seed": 1263,
+   "worlds": 200,
+   "g2_fails": [],
+   "g2_fail_count": 0,
+   "g3_plant_worlds_differing": {
+    "old": 188,
+    "none": 189,
+    "launch_act": 145
+   },
+   "g3_fails": []
+  },
+  {
+   "seed": 51263,
+   "worlds": 200,
+   "g2_fails": [],
+   "g2_fail_count": 0,
+   "g3_plant_worlds_differing": {
+    "old": 187,
+    "none": 191,
+    "launch_act": 140
+   },
+   "g3_fails": []
+  }
+ ],
+ "g4_added": 15,
+ "g4_fails": [],
+ "g5_fails": [],
+ "verdict": "GREEN",
+ "failures": []
+}

@@ -294,18 +294,87 @@ def _digest(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 
 
-def daemons_down(daemon_alive: Optional[Dict[str, bool]]) -> Tuple[List[Candidate], List[str]]:
+def _decision_rows(root: str) -> List[dict]:
+    from adaptive_apex.governance import deploy_gate as _DG
+    p = os.path.join(root, _DG.DECISIONS)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().splitlines()
+    out = []
+    for l in _jsonl_rows.lines(lines):
+        try:
+            r = json.loads(l)
+        except ValueError:
+            continue
+        if isinstance(r, dict):
+            out.append(r)
+    return out
+
+
+def down_cause(root: str, name: str, *, guard_rows: Optional[List[dict]] = None,
+               decisions: Optional[List[dict]] = None) -> str:
+    """F120 / CL-1263 (R-CL1263-1, PROVISIONAL, session A6, 2026-12-11): the
+    manager's newest RECORDED reason a loop is not running, for the down page.
+
+    Its newest deploy decision when that is not an act (a launch refusal, a
+    tampered release, a hold, a verdict the gate could not judge), and its
+    newest live-store guard refusal when that is dated on or after the loop's
+    newest recorded act (an older one was cleared by the start that followed
+    it). Neither: the line says so, so the person knows the record was read.
+    Raises OSError when the decisions record cannot be read."""
+    from adaptive_apex.governance import deploy_gate as _DG
+    rows = [r for r in (decisions if decisions is not None else _decision_rows(root))
+            if r.get("loop") == name]
+    acts = [r for r in rows if r.get("action") in _DG.ACTS]
+    act_day = str(acts[-1].get("at") or "")[:10] if acts else ""
+    parts, notes = [], []
+    if rows and rows[-1].get("action") not in _DG.ACTS:
+        r = rows[-1]
+        parts.append(f"the manager's newest decision for it: {r.get('action')} at {r.get('at')}"
+                     + (f" ({r.get('release')})" if r.get("release") else "")
+                     + f" — {str(r.get('note') or '')[:240]}")
+    if guard_rows is None:
+        try:
+            from adaptive_apex.governance import store_floor as _SF
+            guard_rows = _SF.refusal_rows(root)
+        except Exception:                           # not a git tree: the guard record unresolvable
+            guard_rows = None
+            notes.append("the live-store guard's refusal record could not be resolved from this root")
+    mine = [g for g in (guard_rows or []) if g.get("loop") == name
+            and str(g.get("on") or "") >= act_day]
+    if mine:
+        g = mine[-1]
+        parts.append(f"the live-store guard refused it ({g.get('action')}, {g.get('on')}): "
+                     f"{str(g.get('reason') or '')[:240]}")
+    if not parts:
+        parts.append("no recorded refusal names a cause (data/daemon/deploy_decisions.jsonl and the "
+                     "guard's refusals read): the loop started and then stopped; read its log")
+    return "; ".join(parts + notes)
+
+
+def daemons_down(daemon_alive: Optional[Dict[str, bool]], root: Optional[str] = None
+                 ) -> Tuple[List[Candidate], List[str]]:
     if daemon_alive is None:
         return [], ["daemon liveness not supplied by the caller"]
-    out = []
+    out, diags = [], []
+    decisions = None
+    if root is not None and any(not v for v in daemon_alive.values()):
+        try:
+            decisions = _decision_rows(root)
+        except OSError as exc:
+            diags.append(f"deploy decisions unreadable, the down page names no cause: "
+                         f"{type(exc).__name__}: {exc}")
     for name in sorted(daemon_alive):
         if not daemon_alive[name]:
+            lines = [f"{name} has no live pid after the manager's ensure cycle",
+                     "the elevated ensure restarts it within five minutes; "
+                     "this page says it did not"]
+            if decisions is not None:
+                lines.append("why: " + down_cause(root, name, decisions=decisions))
             out.append(Candidate(P0, f"daemon:{name}", name, "DAEMON NOT RUNNING",
-                                 (f"{name} has no live pid after the manager's ensure cycle",
-                                  "the elevated ensure restarts it within five minutes; "
-                                  "this page says it did not"),
-                                 "scripts/daemon_manager.py (pid files)", 49))
-    return out, []
+                                 tuple(lines), "scripts/daemon_manager.py (pid files)", 49))
+    return out, diags
 
 
 #: F129 / CL-540. How long a managed loop must read down before it is paged: two of
@@ -1386,7 +1455,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
     ks_cands, ks_diags = kill_switch(root, prior_bad_polls=_KS_BAD_POLLS.get(key, 0))
     bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
     _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
-    for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), live_halted(root), daemons_down(daemon_alive),
+    for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), live_halted(root), daemons_down(daemon_alive, root=root),
                  zero_tolerance(root, day=day), frozen_loops(root, day=day),
                  money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
                  input_tasks(root), t2_verdicts(root),

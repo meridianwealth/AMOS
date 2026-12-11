@@ -366,8 +366,17 @@ def record_not_judged(repo: str, verdict: GuardVerdict, on: str, action: str,
     return row
 
 
+def refusal_rows(repo: str, root: Optional[str] = None) -> List[dict]:
+    """F120 / CL-1263: the guard's refusals, read back (the down page names the
+    newest one for its loop; `alerts/rules.py` `down_cause`)."""
+    return _record_rows(os.path.join(root or LS.home(repo), REFUSALS))
+
+
 def not_judged_rows(repo: str, root: Optional[str] = None) -> List[dict]:
-    p = os.path.join(root or LS.home(repo), NOT_JUDGED)
+    return _record_rows(os.path.join(root or LS.home(repo), NOT_JUDGED))
+
+
+def _record_rows(p: str) -> List[dict]:
     if not os.path.exists(p):
         return []
     out = []

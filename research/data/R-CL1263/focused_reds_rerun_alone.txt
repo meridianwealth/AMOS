@@ -1,0 +1,5 @@
+      1 263 passed, 1 error in 855.14s (0:14:15)
+      1 ERROR tests/test_cl907_import_check_blind_spot.py::test_twin_a_module_broken_at_head_for_its_own_reason_stays_inherited
+      1 stderr = "error: unable to write file .git/objects/af/7fdafc159f2b396b26d01e41d26a6e3392f862: Permission denied\nerror: scripts...ailed to insert into database\nerror: unable to index file 'scripts/gate_reads_store.py'\nfatal: adding files failed\n"
+
+[exited with code 0]

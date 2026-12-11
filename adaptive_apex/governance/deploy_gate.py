@@ -69,6 +69,13 @@ LAUNCH_CODE = os.path.join("data", "daemon", "launch_code")
 
 RESTART, DEFER, REFUSE, NOT_JUDGED = "RESTART", "DEFER_UNCOMMITTED", "REFUSE_PREFLIGHT", "NOT_JUDGED"
 START, START_UNCOMMITTED = "START", "START_UNCOMMITTED"
+#: F120 / CL-1263 (R-CL1263-1, PROVISIONAL, session A6, 2026-12-11): the manager could not
+#: launch a loop (`daemon_manager.start`: no release interpreter). A standing verdict,
+#: repeated every ensure while it holds, so it is deduplicated like a deferral.
+LAUNCH_REFUSED = "LAUNCH_REFUSED"
+#: The decisions that are ACTS: each one is a process started or replaced, so each one is
+#: a row, even onto the code the loop last ran. Every other action is a standing verdict.
+ACTS = (START, START_UNCOMMITTED, RESTART, "RESTART_RELEASE")
 
 _BUILTINS = frozenset(dir(builtins))
 
@@ -252,11 +259,17 @@ def _last_row(path: str, loop: str) -> Optional[dict]:
 def record(root: str, d: Decision, *, head: str, fp_running: Optional[str],
            fp_disk: str, extra: Optional[dict] = None) -> bool:
     """Append the decision when it differs from this loop's last one (action
-    or the on-disk fingerprint), so a deferral is one row, not 288 a day."""
+    or the on-disk fingerprint), so a deferral is one row, not 288 a day.
+
+    F120 / CL-1263 (R-CL1263-1, PROVISIONAL): that dedup is for STANDING
+    verdicts only. An act (`ACTS`) is always a row: before this, every boot
+    or crash restart onto the code a loop last started on was dropped (three
+    boots, 45 loop starts, 0 rows, measured 2026-12-11)."""
     path = os.path.join(root, DECISIONS)
-    last = _last_row(path, d.loop)
-    if last and last.get("action") == d.action and last.get("fp_disk") == fp_disk:
-        return False
+    if d.action not in ACTS:
+        last = _last_row(path, d.loop)
+        if last and last.get("action") == d.action and last.get("fp_disk") == fp_disk:
+            return False
     row = {"loop": d.loop, "action": d.action, "head": head,
            "fp_running": fp_running, "fp_disk": fp_disk,
            "uncommitted": d.uncommitted, "new_findings": d.new_findings,

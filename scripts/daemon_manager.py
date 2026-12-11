@@ -562,6 +562,21 @@ def _record_decision(d, fp_running, fp_disk, extra=None) -> None:
         print(f"  (deploy decision not recorded: {type(exc).__name__}: {exc})")
 
 
+def _record_launch_refusal(name: str, reason: str) -> None:
+    """F120 / CL-1263 (R-CL1263-1, PROVISIONAL): a refused launch is a row in
+    the deploy decisions record, LAUNCH_REFUSED with its reason, deduplicated
+    like a deferral (one row while it holds). Before this it was printed to
+    the scheduled task's console, which nobody keeps, and the down page could
+    not say why. A record that fails is printed, never raised."""
+    try:
+        from adaptive_apex.governance import deploy_gate as _DG
+        d = _DG.Decision(_DG.LAUNCH_REFUSED, name, note=reason)
+        _record_decision(d, None, _source_fingerprint(name),
+                         {"release": _release_id(), "root": ROOT})
+    except Exception as exc:                       # pragma: no cover - fail-open
+        print(f"  (launch refusal not recorded: {type(exc).__name__}: {exc})")
+
+
 def start(name: str, quiet: bool = False) -> str:
     if name not in LOOPS:
         return f"{name}: unknown loop"
@@ -583,7 +598,9 @@ def start(name: str, quiet: bool = False) -> str:
     release = _release_id()
     py = _launch_python()
     if py is None:
-        return f"{name}: REFUSED — {_launch_refusal()}"
+        reason = _launch_refusal()
+        _record_launch_refusal(name, reason)
+        return f"{name}: REFUSED — {reason}"
     env = dict(os.environ)
     if release:
         # a release is FROZEN: the interpreter must not write `__pycache__`

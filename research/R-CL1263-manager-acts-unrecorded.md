@@ -213,3 +213,41 @@ before the build.
   the same fingerprint is one row.
 - P3: `daemons_down` with a root names the LAUNCH_REFUSED reason. TWIN: a loop whose newest row is an act gets the
   "no recorded refusal" line, and a loop that is up gets no page.
+
+## 5. Step 4c: results, against the pre-registration at 63fa5258
+
+The gate `scripts/mc_cl1263_manager_acts.py` was committed ALONE at e8e8ccdb and is unchanged since. It ran on the
+build to its record with the fresh seed 51263: `artifacts/mc_cl1263_manager_acts/run_2026-12-11.json`, **verdict
+GREEN**, seeds [20261211, 1263, 51263], 0 failures.
+
+- **G1.** The live record replayed: 648 rows in, 648 out, in the same order (the predicted 648; the count did not
+  move).
+- **G2.** 200 planted worlds per seed: the built `record()` equals TRUTH in every world (0 mismatches on each seed).
+- **G3.** Each plant differs from TRUTH. Worlds differing per seed (20261211 / 1263 / 51263): acts deduplicated
+  193 / 188 / 187; no dedup 192 / 189 / 191; LAUNCH_REFUSED as an act 151 / 145 / 140.
+- **G4.** A planted boot of 15 loops onto unchanged code adds 15 rows (the old rule: 0).
+- **G5.** All six page cases hold: the LAUNCH_REFUSED reason named; the "no recorded refusal" line; a guard refusal
+  named only on or after the newest act; an up loop not paged; an unreadable record still pages, with a diagnostic;
+  every key `daemon:<name>`.
+
+**Gate run on HEAD before the build: not run to the end.** Its file-backed G2 is slow, and on HEAD G5 would raise
+(`daemons_down` takes no `root` there). The plants were shown RED on HEAD by the test file instead (below).
+
+**Plants and twins** (`tests/test_cl1263_manager_acts_recorded.py`, 9 tests). On an export of HEAD 7248aa83's
+tree (`git archive`), 7 failed, including every plant (P1, P2, P3). The 2 that passed are the deferral twin and
+the page without a root, both of which are correct on HEAD. On the build, 9 passed. With `tests/test_deploy_gate.py`: 21
+collected, 21 passed.
+
+**Focused** (`tools/suite_time.py focused --scanners --run`, 116 files, with the loop and store-write censuses):
+1882 collected, 1864 passed, 2 skipped, 10 failed, 6 errors. All 16 reds came from git harness fixtures. The 11
+files carrying them were rerun alone: 264 collected, 263 passed, 1 error. Every one of the 16 passed alone. The one
+error is a different test in `test_cl907_import_check_blind_spot.py`, where git said *"unable to write file
+.git/objects/...: Permission denied"*, the shared `.git/objects` denial already with Hussain (ENV). The live lane
+did not run, for the same reason: its snapshot's `git add` was refused with Permission denied. Output:
+`research/data/R-CL1263/focused_build.txt` and `focused_reds_rerun_alone.txt`.
+
+**Agreement:** the three legs agree that a supervisor's every start and refusal is an event with its time and
+cause. Code: `record()`'s own docstring scopes the dedup to a deferral. Vault: CL-1263, W08.01 and W08.05.
+Research: S1's what-a-record-carries, S2's start-ups and shut-downs, S3's one line per spawn and exit, and S4 and S5
+against silent collapse. They DISAGREE on one point: S2 warns against logging too much. That binds O2, a row per
+printed line, and not O1, whose rows are bounded by real launches. It is why O2 was rejected and O1 built.
