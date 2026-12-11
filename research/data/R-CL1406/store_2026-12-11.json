@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "LOOK": 104491,
+  "look_unmetered_sentence": 94779,
+  "ACQUISITION_PROPOSAL": 24874,
+  "prop_cost_null": 24874,
+  "INDEX_VALUE": 4774,
+  "FOCUS_DECISION": 976,
+  "SHADOW_CHALLENGE": 123,
+  "BUDGET_REALLOCATION": 2,
+  "SHADOW_PROMOTION": 31,
+  "ACQUISITION_FETCH": 25421,
+  "fetch_dfc_sum": 775.0
+ },
+ "look_stages": {
+  "sentinel": 94779,
+  "hand_off": 9712
+ },
+ "look_zero_by_type": {
+  "calendar_time": 104491,
+  "compute": 104491,
+  "data_fetch_cost": 104491,
+  "human_attention": 104491,
+  "pilot_capital": 104491,
+  "test_budget_trials": 104491,
+  "tokens": 104491
+ },
+ "proposal_days": 102,
+ "proposals_last_5_days": {
+  "2026-12-07": 230,
+  "2026-12-08": 230,
+  "2026-12-09": 230,
+  "2026-12-10": 230,
+  "2026-12-11": 230
+ }
+}

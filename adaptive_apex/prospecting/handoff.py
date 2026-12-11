@@ -41,10 +41,11 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence
 
 from adaptive_apex.prospecting.fabric_ledger import (
-    BUDGET_TYPES, FabricEntry, FabricEvent, FabricLedger)
+    BUDGET_TYPES, FabricEntry, FabricEvent, FabricLedger, LOOK_COST)
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
-_ZERO_COST = {k: 0.0 for k in BUDGET_TYPES}
+#: F326 / CL-1406: a hand_off look's compute is UNMETERED (None), never 0.0.
+_LOOK_COST = dict(LOOK_COST)
 
 
 def _bare(sym: str) -> str:
@@ -145,7 +146,7 @@ def sync(*, ledger: FabricLedger, on: str, tick: str, pool_path,
         ledger.append(FabricEntry(
             entry_id=f"{tick}-handoff-{sid}-{state}", event=FabricEvent.LOOK,
             recorded_on=on, occurred_at=s["date"] or on, patch_id=patch,
-            stage="hand_off", cost_vector=dict(_ZERO_COST),
+            stage="hand_off", cost_vector=dict(_LOOK_COST),
             strategy_id=sid,
             findings=(f"{inst} {s['bar']}: spawned {s['date']} by the "
                       f"creation loop from a table row; {finding}; "

@@ -1,0 +1,181 @@
+F.F.FFFFFF.                                                              [100%]
+================================== FAILURES ===================================
+________ test_plant_a_sentinel_look_writes_compute_unmetered_not_zero _________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ysgx0z10/ptd1powmk9/pytest-of-info/pytest-0/test_plant_a_sentinel_look_wri0')
+
+    def test_plant_a_sentinel_look_writes_compute_unmetered_not_zero(tmp_path):
+        """RED on HEAD: the sentinel row wrote compute 0.0 beside the words
+        'compute UNMETERED this phase ... not a measured zero'."""
+        looks = _by(_tick(tmp_path), FabricEvent.LOOK, "sentinel")
+        assert looks
+>       assert all(e.cost_vector["compute"] is None for e in looks)
+E       assert False
+E        +  where False = all(<generator object test_plant_a_sentinel_look_writes_compute_unmetered_not_zero.<locals>.<genexpr> at 0x0000021362091F20>)
+
+tests\test_cl1406_unmetered_cost.py:163: AssertionError
+____ test_plant_the_spend_fold_reads_compute_unmeasured_over_legacy_zeros _____
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ysgx0z10/ptd1powmk9/pytest-of-info/pytest-0/test_plant_the_spend_fold_read0')
+
+    def test_plant_the_spend_fold_reads_compute_unmeasured_over_legacy_zeros(
+            tmp_path):
+        """RED on HEAD: 104,491 legacy LOOK rows carry compute 0.0 that no
+        writer ever metered; the fold read them as 'nothing spent'."""
+        led = FabricLedger(tmp_path / "l.jsonl")
+        led.append(_look(1, 0.0))            # a legacy row, as written to date
+        led.append(_fetch_row(1, 1.0))
+        spend = BudgetGovernor.spend_from_ledger(led.path)
+>       assert spend["compute"] is None
+E       assert 0.0 is None
+
+tests\test_cl1406_unmetered_cost.py:205: AssertionError
+_________ test_plant_an_unmetered_cost_against_a_ceiling_fails_closed _________
+
+    def test_plant_an_unmetered_cost_against_a_ceiling_fails_closed():
+        """RED on HEAD: a ceilinged line asked an unmetered cost cannot know its
+        room, so it refuses (R4 clause c, fail-closed P-R4)."""
+        gov = BudgetGovernor(_envelope(compute=10.0))
+        cv = {k: 0.0 for k in BUDGET_TYPES}
+        cv["compute"] = None
+        with pytest.raises(EnvelopeBreach, match="UNMETERED"):
+>           gov.authorise_look(cost_vector=cv, expected_gain=1.0,
+                               spend_so_far={"compute": 0.0})
+
+tests\test_cl1406_unmetered_cost.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <adaptive_apex.prospecting.budget_governor.BudgetGovernor object at 0x0000021362077380>
+
+    def authorise_look(self, *, cost_vector: Mapping[str, float],
+                       expected_gain: float,
+                       spend_so_far: Mapping[str, float]
+                       ) -> Tuple[bool, str]:
+        """Fail-closed envelope check, then the reserve-price check.
+        Returns (authorised, reason) — refusal is a routing event for the
+        allocator, so this returns rather than raises for the reserve; only
+        an envelope BREACH raises, because breach halts ALL new looks."""
+        for k, cost in cost_vector.items():
+            line = self.envelope.lines[k]
+>           if line.ceiling is not None and cost > 0:
+                                            ^^^^^^^^
+E           TypeError: '>' not supported between instances of 'NoneType' and 'int'
+
+adaptive_apex\prospecting\budget_governor.py:162: TypeError
+________ test_plant_an_unmetered_cost_on_an_unbound_line_is_authorised ________
+
+    def test_plant_an_unmetered_cost_on_an_unbound_line_is_authorised():
+        """RED on HEAD (None could not be compared); the live envelope's compute line has no ceiling; an
+        unmetered compute cost there decides nothing and passes."""
+        gov = BudgetGovernor(_envelope(data_fetch_cost=100000.0))
+        cv = {k: 0.0 for k in BUDGET_TYPES}
+        cv["compute"] = None
+        cv["data_fetch_cost"] = 1.0
+>       ok, why = gov.authorise_look(cost_vector=cv, expected_gain=1.0,
+                                     spend_so_far={"data_fetch_cost": 0.0,
+                                                   "compute": None})
+
+tests\test_cl1406_unmetered_cost.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <adaptive_apex.prospecting.budget_governor.BudgetGovernor object at 0x000002136246CF50>
+
+    def authorise_look(self, *, cost_vector: Mapping[str, float],
+                       expected_gain: float,
+                       spend_so_far: Mapping[str, float]
+                       ) -> Tuple[bool, str]:
+        """Fail-closed envelope check, then the reserve-price check.
+        Returns (authorised, reason) — refusal is a routing event for the
+        allocator, so this returns rather than raises for the reserve; only
+        an envelope BREACH raises, because breach halts ALL new looks."""
+        for k, cost in cost_vector.items():
+            line = self.envelope.lines[k]
+            if line.ceiling is not None and cost > 0:
+                if spend_so_far.get(k, 0.0) + cost > line.ceiling:
+                    raise EnvelopeBreach(
+                        f"{k}: {spend_so_far.get(k, 0.0)} spent + {cost} "
+                        f"asked > ceiling {line.ceiling} {line.unit}. "
+                        "Fail-closed: new looks halt and this is reported "
+                        "(P-R4). The governor cannot raise its own allowance."
+                    )
+        for k, cost in cost_vector.items():
+>           if cost > 0 and self.dual_prices[k] > 0:
+               ^^^^^^^^
+E           TypeError: '>' not supported between instances of 'NoneType' and 'int'
+
+adaptive_apex\prospecting\budget_governor.py:171: TypeError
+________ test_plant_every_acquisition_proposal_carries_the_fetch_cost _________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ysgx0z10/ptd1powmk9/pytest-of-info/pytest-0/test_plant_every_acquisition_p0')
+
+    def test_plant_every_acquisition_proposal_carries_the_fetch_cost(tmp_path):
+        """RED on HEAD: 24,874 of 24,874 proposals carried cost_vector null."""
+        props = _by(_tick(tmp_path, provider="governed"),
+                    FabricEvent.ACQUISITION_PROPOSAL)
+        assert {e.entry_id.split("-acq-")[1] for e in props} == {
+            "IBM.US@eodhd", "PEPE-USD@kraken"}
+        for e in props:
+>           assert e.cost_vector is not None
+E           AssertionError: assert None is not None
+E            +  where None = FabricEntry(entry_id='2026-09-01-acq-IBM.US@eodhd', event=<FabricEvent.ACQUISITION_PROPOSAL: 'ACQUISITION_PROPOSAL'>, ...ported, not silently skipped.', reason='data absent without a costed fetch', strategy_id=None, displaced_patch_id=None).cost_vector
+
+tests\test_cl1406_unmetered_cost.py:258: AssertionError
+_____ test_plant_a_proposal_inside_the_cut_is_proposed_below_it_recorded ______
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ysgx0z10/ptd1powmk9/pytest-of-info/pytest-0/test_plant_a_proposal_inside_t0')
+
+    def test_plant_a_proposal_inside_the_cut_is_proposed_below_it_recorded(
+            tmp_path):
+        """RED on HEAD: a proposal was the same row whether its patch would
+        rank inside the daily cut or not (Q9: below the cut the shortfall is
+        recorded, not proposed). top_n=4: the focused equity patch and forex
+        fill the table; crypto is below the cut."""
+        props = {e.entry_id.split("-acq-")[1]: e
+                 for e in _by(_tick(tmp_path, provider="governed", top_n=4),
+                              FabricEvent.ACQUISITION_PROPOSAL)}
+>       assert "inside the daily cut" in props["IBM.US@eodhd"].reason
+E       AssertionError: assert 'inside the daily cut' in 'data absent without a costed fetch'
+E        +  where 'data absent without a costed fetch' = FabricEntry(entry_id='2026-09-01-acq-IBM.US@eodhd', event=<FabricEvent.ACQUISITION_PROPOSAL: 'ACQUISITION_PROPOSAL'>, ...ported, not silently skipped.', reason='data absent without a costed fetch', strategy_id=None, displaced_patch_id=None).reason
+
+tests\test_cl1406_unmetered_cost.py:273: AssertionError
+_________ test_plant_with_room_on_the_table_every_proposal_is_inside __________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ysgx0z10/ptd1powmk9/pytest-of-info/pytest-0/test_plant_with_room_on_the_ta0')
+
+    def test_plant_with_room_on_the_table_every_proposal_is_inside(tmp_path):
+        """RED on HEAD (no reason named the cut): a table with room has no cut to fall below."""
+        props = _by(_tick(tmp_path, provider="governed", top_n=50),
+                    FabricEvent.ACQUISITION_PROPOSAL)
+        assert len(props) == 2
+>       assert all("inside the daily cut" in e.reason for e in props)
+E       assert False
+E        +  where False = all(<generator object test_plant_with_room_on_the_table_every_proposal_is_inside.<locals>.<genexpr> at 0x0000021362120930>)
+
+tests\test_cl1406_unmetered_cost.py:283: AssertionError
+___ test_plant_a_provider_without_a_fetch_route_says_the_cost_is_unmetered ____
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ysgx0z10/ptd1powmk9/pytest-of-info/pytest-0/test_plant_a_provider_without_0')
+
+    def test_plant_a_provider_without_a_fetch_route_says_the_cost_is_unmetered(
+            tmp_path):
+        """RED on HEAD (cost null): a cache-only provider has no costed fetch; its proposal
+        says the fetch cost is UNMETERED rather than inventing a figure."""
+        props = _by(_tick(tmp_path), FabricEvent.ACQUISITION_PROPOSAL)
+        assert len(props) == 2
+        for e in props:
+>           assert e.cost_vector is not None
+E           AssertionError: assert None is not None
+E            +  where None = FabricEntry(entry_id='2026-09-01-acq-IBM.US@eodhd', event=<FabricEvent.ACQUISITION_PROPOSAL: 'ACQUISITION_PROPOSAL'>, ...ported, not silently skipped.', reason='data absent without a costed fetch', strategy_id=None, displaced_patch_id=None).cost_vector
+
+tests\test_cl1406_unmetered_cost.py:293: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_a_sentinel_look_writes_compute_unmetered_not_zero
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_the_spend_fold_reads_compute_unmeasured_over_legacy_zeros
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_an_unmetered_cost_against_a_ceiling_fails_closed
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_an_unmetered_cost_on_an_unbound_line_is_authorised
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_every_acquisition_proposal_carries_the_fetch_cost
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_a_proposal_inside_the_cut_is_proposed_below_it_recorded
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_with_room_on_the_table_every_proposal_is_inside
+FAILED tests/test_cl1406_unmetered_cost.py::test_plant_a_provider_without_a_fetch_route_says_the_cost_is_unmetered
+8 failed, 3 passed in 5.49s
+a3716893

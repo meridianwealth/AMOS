@@ -110,6 +110,7 @@ from adaptive_apex.prospecting.fabric_ledger import (
     FabricEntry,
     FabricEvent,
     FabricLedger,
+    LOOK_COST,
 )
 from adaptive_apex.prospecting.frontier import Frontier, FrontierEntry
 
@@ -394,7 +395,8 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
             displaced_note[victim] = (
                 f"; gave its slot to the {src} applied this tick")
 
-    cost = dict(next_level_cost or {k: 0.0 for k in BUDGET_TYPES})
+    # F326 / CL-1406: a next-level look's compute is UNMETERED, never 0.0.
+    cost = dict(next_level_cost or LOOK_COST)
     for ev, iv in focus:
         ok, reason = governor.authorise_look(
             cost_vector=cost, expected_gain=iv.value,

@@ -44,7 +44,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Mapping, Optional, Tuple
 
-from adaptive_apex.prospecting.fabric_ledger import BUDGET_TYPES, FabricLedger
+from adaptive_apex.prospecting.fabric_ledger import BUDGET_TYPES, FabricLedger, metered
 
 ENVELOPE_VERSION = 1
 
@@ -73,6 +73,13 @@ class GovernorMisuse(Exception):
 class EnvelopeBreach(GovernorMisuse):
     """Fail-closed: the look would cross Hussain's outer envelope."""
 
+
+
+def _add(total: Optional[float], v: Optional[float]) -> Optional[float]:
+    """F326 / CL-1406: once a type is UNMETERED anywhere it stays None."""
+    if total is None or v is None:
+        return None
+    return total + float(v)
 
 @dataclass(frozen=True)
 class BudgetLine:
@@ -139,12 +146,17 @@ class BudgetGovernor:
     # -- spend: read from the single source ------------------------------
 
     @staticmethod
-    def spend_from_ledger(ledger_path) -> Mapping[str, float]:
+    def spend_from_ledger(ledger_path) -> Mapping[str, Optional[float]]:
+        """Lifetime spend per type. F326 / CL-1406: a type any row carries
+        UNMETERED (None, or listed in `fabric_ledger.UNMETERED_TYPES`) reads
+        None, never the sum of the rows that did meter it: a partial sum is a
+        value the declared gap does not license (R4 clause c)."""
         totals = {k: 0.0 for k in BUDGET_TYPES}
         for e in FabricLedger.read_all(ledger_path):
-            if e.cost_vector:
-                for k, v in e.cost_vector.items():
-                    totals[k] += float(v)
+            cv = metered(e.cost_vector)
+            if cv:
+                for k, v in cv.items():
+                    totals[k] = _add(totals[k], v)
         return totals
 
     # -- the two gates every look passes ---------------------------------
@@ -159,7 +171,19 @@ class BudgetGovernor:
         an envelope BREACH raises, because breach halts ALL new looks."""
         for k, cost in cost_vector.items():
             line = self.envelope.lines[k]
-            if line.ceiling is not None and cost > 0:
+            if line.ceiling is None:
+                continue
+            # F326 / CL-1406: a ceilinged line cannot know its room from an
+            # UNMETERED cost or an UNMEASURED spend; fail-closed (P-R4).
+            if cost is None or (cost > 0 and spend_so_far.get(k, 0.0) is None):
+                raise EnvelopeBreach(
+                    f"{k}: cost {'UNMETERED' if cost is None else cost} "
+                    f"against spend {spend_so_far.get(k, 0.0)!r} "
+                    "(None = UNMETERED) under ceiling "
+                    f"{line.ceiling} {line.unit}: the room cannot be known. "
+                    "Fail-closed (P-R4; R4 clause c, an unmetered cost is "
+                    "not a zero).")
+            if cost > 0:
                 if spend_so_far.get(k, 0.0) + cost > line.ceiling:
                     raise EnvelopeBreach(
                         f"{k}: {spend_so_far.get(k, 0.0)} spent + {cost} "
@@ -168,7 +192,7 @@ class BudgetGovernor:
                         "(P-R4). The governor cannot raise its own allowance."
                     )
         for k, cost in cost_vector.items():
-            if cost > 0 and self.dual_prices[k] > 0:
+            if cost is not None and cost > 0 and self.dual_prices[k] > 0:
                 if expected_gain / cost <= self.dual_prices[k]:
                     return (False,
                             f"reserve: expected gain {expected_gain} per "
@@ -240,12 +264,13 @@ class BudgetGovernor:
         life = {k: 0.0 for k in BUDGET_TYPES}
         today = {k: 0.0 for k in BUDGET_TYPES}
         for e in FabricLedger.read_all(ledger_path):
-            if e.cost_vector:
+            cv = metered(e.cost_vector)
+            if cv:
                 same_day = str(e.occurred_at or "")[:10] == on
-                for k, v in e.cost_vector.items():
-                    life[k] += float(v)
+                for k, v in cv.items():
+                    life[k] = _add(life[k], v)
                     if same_day:
-                        today[k] += float(v)
+                        today[k] = _add(today[k], v)
         return {k: (today[k] if line_period(envelope.lines[k]) == "day" else life[k])
                 for k in BUDGET_TYPES}
 
@@ -284,15 +309,21 @@ class BudgetGovernor:
         phase_lines = [k for k, ln in envelope.lines.items()
                        if ln.ceiling is not None and line_period(ln) == "phase"]
         by_day = {k: {} for k in phase_lines}
+        unmetered: dict = {}
         if phase_lines:
             for e in FabricLedger.read_all(ledger_path):
-                if not e.cost_vector:
+                cv = metered(e.cost_vector)
+                if not cv:
                     continue
                 d = str(e.occurred_at or "")[:10]
                 if not (q0.isoformat() <= d < on):
                     continue
                 for k in phase_lines:
-                    v = float(e.cost_vector.get(k, 0.0) or 0.0)
+                    if k in cv and cv[k] is None:
+                        # F326 / CL-1406: never priced as a zero.
+                        unmetered[k] = unmetered.get(k, 0) + 1
+                        continue
+                    v = float(cv.get(k, 0.0) or 0.0)
                     if v:
                         by_day[k][d] = by_day[k].get(d, 0.0) + v
         for k, line in envelope.lines.items():
@@ -313,7 +344,10 @@ class BudgetGovernor:
                 f"phase line: shipped P-R18 rule replayed over {n} completed "
                 f"day(s) of {phase_of(on)}, phase spend {cum:g} of ceiling "
                 f"{line.ceiling:g} (horizon = calendar quarter, PROVISIONAL "
-                f"R-CL1142-1)")
+                f"R-CL1142-1)"
+                + (f"; {unmetered[k]} UNMETERED contribution(s) not priced, "
+                   "so the price is a LOWER bound (F326 / CL-1406)"
+                   if unmetered.get(k) else ""))
         return gov
 
     # -- dual-price dynamics ---------------------------------------------

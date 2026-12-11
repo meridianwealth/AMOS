@@ -58,6 +58,7 @@ from adaptive_apex.prospecting.fabric_ledger import (
     FabricEntry,
     FabricEvent,
     FabricLedger,
+    LOOK_COST,
 )
 from adaptive_apex.prospecting.screening_gate import (
     APPROVED,
@@ -75,7 +76,6 @@ from adaptive_apex.prospecting.universe_graph import (
     UniverseSnapshot,
 )
 
-_ZERO_COST = {k: 0.0 for k in BUDGET_TYPES}
 
 
 class PatchOrder:
@@ -240,6 +240,58 @@ def build_universe_v1(*, version: str, taken_on: str,
                             all_nodes=tuple(nodes))
 
 
+def _cut_position(node, verdict, *, lane, kept, eligible, top_n, patch_rank):
+    """Where an unfetched node's patch sits against the daily cut, and
+    whether that makes it a PROPOSAL: returns (reason, is_proposal).
+    F326 / CL-1406; contract Q9, ruled: "high value" means the patch would
+    rank inside the daily table cut but for missing data; each proposal is
+    costed and the spend is Hussain's call; below the cut the shortfall is
+    recorded, not proposed.
+
+    The node has no series, so its own volatility (the cut's tie-break
+    inside a patch) is unknown: a node whose patch ties the last kept row's
+    patch is AT the cut, and is proposed, because only the missing data
+    could place it out."""
+    cut = f"top {top_n}"
+    if verdict.bucket != APPROVED:
+        return (f"SHORTFALL RECORDED, not proposed (Q9): screening "
+                f"{verdict.bucket}, so it cannot reach the table, below or "
+                f"above the daily cut ({cut})", False)
+    entry = lane.get(node.patch_id)
+    if entry is not None and entry.event is FabricEvent.PARK:
+        return ("SHORTFALL RECORDED, not proposed (Q9): its patch is PARKED, "
+                f"so it is below the daily cut ({cut})", False)
+    pinned = entry is not None and entry.event is FabricEvent.PIN
+    proposal = ("PROPOSED (Q9): {}; the fetch is costed in cost_vector and "
+                "the spend is Hussain's call")
+    if pinned:
+        return proposal.format(
+            f"its patch is PINNED, so it ranks inside the daily cut ({cut})"
+        ), True
+    if eligible < top_n or not kept:
+        return proposal.format(
+            f"the table has room ({eligible} eligible rows, {cut}), so it "
+            "ranks inside the daily cut but for missing data"), True
+    if patch_rank is None:
+        return proposal.format(
+            f"at the daily cut ({cut}): with no allocator order the cut is "
+            "by volatility, the missing data itself, so its place is "
+            "UNDECIDABLE"), True
+    last = kept[-1]
+    last_key = (not last[3], patch_rank.get(last[0].patch_id, 10 ** 6))
+    key = (True, patch_rank.get(node.patch_id, 10 ** 6))
+    if key < last_key:
+        return proposal.format(
+            f"its patch ranks inside the daily cut ({cut}) but for missing "
+            "data"), True
+    if key == last_key:
+        return proposal.format(
+            f"its patch sits at the daily cut ({cut}), where its own "
+            "volatility, the missing data, would place it inside or out"), True
+    return (f"SHORTFALL RECORDED, not proposed (Q9): its patch ranks below "
+            f"the daily cut ({cut})", False)
+
+
 def cache_only_series_provider(cache_dir) -> SeriesProvider:
     """Reads `market_data`'s disposable cache and NOTHING else — no network,
     no fetch cost. Absence returns None; the tick routes it to P-R9."""
@@ -316,6 +368,14 @@ def governed_series_provider(cache_dir, *, governor, ledger, on,
                 total += float(e.cost_vector.get("data_fetch_cost", 0.0))
         return total
 
+    def fetch_cost(node: InstrumentNode) -> dict:
+        '''What one governed fetch of `node` spends: one EODHD call
+        (envelope Q1), compute UNMETERED (F326 / CL-1406). Also the cost an
+        ACQUISITION_PROPOSAL for `node` carries.'''
+        cost = dict(LOOK_COST)
+        cost["data_fetch_cost"] = 1.0     # one EODHD call per daily fetch
+        return cost
+
     def _queue(node, entry: FabricEntry) -> None:
         with lock:
             pending.setdefault(f"{node.instrument}@{node.venue}",
@@ -325,8 +385,7 @@ def governed_series_provider(cache_dir, *, governor, ledger, on,
         series = cache_read(node)
         if series is not None:
             return series
-        cost = dict(_ZERO_COST)
-        cost["data_fetch_cost"] = 1.0     # one EODHD call per daily fetch
+        cost = fetch_cost(node)
         with lock:
             if spent_state["today"] is None:
                 spent_state["today"] = _spend_today_base()
@@ -346,7 +405,7 @@ def governed_series_provider(cache_dir, *, governor, ledger, on,
                          f"{node.instrument}@{node.venue}",
                 event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
                 occurred_at=on, patch_id=node.patch_id,
-                cost_vector=dict(_ZERO_COST),
+                cost_vector=dict(LOOK_COST),
                 findings=(f"{node.instrument}: fetch REFUSED — "
                           f"{str(exc)[:200]}")))
             return None
@@ -393,6 +452,7 @@ def governed_series_provider(cache_dir, *, governor, ledger, on,
             return pending.pop(f"{node.instrument}@{node.venue}", [])
 
     provide.drain_pending = drain_pending
+    provide.fetch_cost = fetch_cost
     return provide
 
 
@@ -448,6 +508,7 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     buckets_seen: dict = {}
     readings: list = []
     unfetched: list = []
+    unfetched_nodes: list = []
 
     # PARALLEL COMPUTE, ORDERED COMMIT (operator directive 2026-09-04:
     # the fabric's tasks run simultaneously, not linearly). Screening
@@ -500,19 +561,10 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             for entry in provider.drain_pending(node):
                 ledger.append(entry)
         if series is None:
+            # F326 / CL-1406: the proposal is written AFTER the cut below,
+            # so it can say whether its patch ranks inside the cut (Q9).
             unfetched.append(node.node_id)
-            ledger.append(FabricEntry(
-                entry_id=f"{tick}-acq-{node.instrument}@{node.venue}",
-                event=FabricEvent.ACQUISITION_PROPOSAL,
-                recorded_on=on, occurred_at=on,
-                patch_id=node.patch_id,
-                findings=(f"{node.instrument}: no cached daily series and "
-                          "no governed fetch succeeded this tick — see "
-                          "the acquisition_fetch entries for the refusal "
-                          "or failure (envelope Q1 ruled 2026-09-02, "
-                          "ratified 2026-09-07). P-R9: reported, not "
-                          "silently skipped."),
-                reason="data absent without a costed fetch"))
+            unfetched_nodes.append((node, verdict))
             continue
         readings.append((node, verdict, reading))
         ledger.append(FabricEntry(
@@ -520,7 +572,7 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             event=FabricEvent.LOOK,
             recorded_on=on, occurred_at=on,
             patch_id=node.patch_id, stage="sentinel",
-            cost_vector=dict(_ZERO_COST),
+            cost_vector=dict(LOOK_COST),
             findings=(f"bars={reading.bars_used} "
                       f"vol={reading.daily_vol} "
                       f"quality={'PASS' if reading.quality_passed else reading.quality_reasons} "
@@ -575,8 +627,37 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
         rows.sort(key=lambda r: (not r[3],
                                  patch_rank.get(r[0].patch_id, 10 ** 6),
                                  -(r[2].daily_vol or 0.0)))
+    eligible = len(rows)
     rows = rows[:top_n]
     n = len(rows)
+    # F326 / CL-1406: P-R9's proposals, costed and placed against the cut.
+    _fetch_cost = getattr(provider, "fetch_cost", None)
+    proposed = shortfall = 0
+    for node, verdict in unfetched_nodes:
+        where, is_proposal = _cut_position(
+            node, verdict, lane=lane, kept=rows, eligible=eligible,
+            top_n=top_n, patch_rank=patch_rank)
+        if callable(_fetch_cost):
+            cost = dict(_fetch_cost(node))
+        else:
+            cost = dict(LOOK_COST)
+            cost["data_fetch_cost"] = None   # no costed fetch route here
+        proposed += is_proposal
+        shortfall += not is_proposal
+        ledger.append(FabricEntry(
+            entry_id=f"{tick}-acq-{node.instrument}@{node.venue}",
+            event=FabricEvent.ACQUISITION_PROPOSAL,
+            recorded_on=on, occurred_at=on,
+            patch_id=node.patch_id,
+            cost_vector=cost,
+            findings=(f"{node.instrument}: no cached daily series and "
+                      "no governed fetch succeeded this tick — see "
+                      "the acquisition_fetch entries for the refusal "
+                      "or failure (envelope Q1 ruled 2026-09-02, "
+                      "ratified 2026-09-07). P-R9: reported, not "
+                      "silently skipped. cost_vector is the fetch's own "
+                      "cost (None = UNMETERED; F326 / CL-1406)."),
+            reason=where))
     # P-R38 stamps — computed AFTER the sort and the top_n cut, so they
     # structurally cannot gate or rank anything (the spec's own clause;
     # the strip-stamps mutation test pins it). Universe context comes
@@ -639,6 +720,8 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
         "quality_failed": sum(1 for _, _, r in readings
                               if not r.quality_passed),
         "unfetched_p_r9": len(unfetched),
+        "p_r9_proposed": proposed,
+        "p_r9_shortfall_recorded": shortfall,
         "table_rows": len(table_rows),
         "table_mode": table.mode,
         #: The tick's raw material, for the allocator's evidence fold —

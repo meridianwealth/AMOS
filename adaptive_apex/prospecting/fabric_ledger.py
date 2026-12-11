@@ -102,6 +102,38 @@ BUDGET_TYPES = (
     "human_attention",
 )
 
+#: F326 / CL-1406: UNMETERED is written as None in a cost vector, never 0.0
+#: (R4 clause c: a declared gap explains the ABSENCE of a measurement, never
+#: its value). A type listed here has NO writer that meters it, so every
+#: reader takes it as UNMETERED from every row, including the legacy rows
+#: that stored 0.0 for it (104,491 LOOK rows to 2026-12-11, measured in
+#: research/data/R-CL1406/store_2026-12-11.json). A writer that meters one of
+#: these types removes it from this tuple in the same commit; that commit is
+#: the cutover.
+#:   compute: no writer has metered it (the envelope's own unit is
+#:   "unmetered_units"; a CPU-time reading would break the parallel tick's
+#:   byte-identical-ledger contract and S8).
+#: `tokens` is NOT here: the fabric path makes no model call (grep of
+#: adaptive_apex/prospecting and scripts/run_prospecting.py, 2026-12-11), so a
+#: look's tokens 0.0 is a true zero.
+UNMETERED_TYPES = ("compute",)
+
+#: The cost vector of a look whose only spend is unmetered compute: the six
+#: other types are true zeros for a statistics look.
+LOOK_COST = {k: (None if k in UNMETERED_TYPES else 0.0) for k in BUDGET_TYPES}
+
+
+def metered(cost_vector: Optional[Mapping[str, Optional[float]]]
+            ) -> Optional[dict]:
+    """The cost vector as a reader must take it: each UNMETERED_TYPES entry
+    is None whatever was stored, every other value as written (None stays
+    None). A row with no vector returns None."""
+    if cost_vector is None:
+        return None
+    return {k: (None if k in UNMETERED_TYPES else v)
+            for k, v in cost_vector.items()}
+
+
 #: Q4's per-stage timestamp points: the fabric's own stages. Spawn, batch and
 #: pilot timing live in the creation/testing ledgers and are reached by the
 #: strategy-id join, deliberately not duplicated here (R-002's shape).
@@ -179,6 +211,16 @@ class FabricEntry:
                     f"{self.entry_id}: an ACQUISITION_FETCH cost_vector "
                     f"must carry exactly the seven ruled budget types — a "
                     "missing type would read as a measurement of zero")
+            _check_values(self.entry_id, cv)
+        if (self.event is FabricEvent.ACQUISITION_PROPOSAL
+                and self.cost_vector is not None):
+            # F326 / CL-1406: a costed proposal carries all seven types,
+            # UNMETERED as None; rows before the fix carry null (legacy).
+            if set(self.cost_vector) != set(BUDGET_TYPES):
+                raise FabricLedgerMisuse(
+                    f"{self.entry_id}: an ACQUISITION_PROPOSAL cost_vector "
+                    "must carry exactly the seven ruled budget types")
+            _check_values(self.entry_id, self.cost_vector)
         if self.event in (FabricEvent.PIN, FabricEvent.PARK) and not (self.reason or "").strip():
             raise FabricLedgerMisuse(
                 f"{self.entry_id}: {self.event.value} without a reason — P-R29 "
@@ -200,16 +242,23 @@ class FabricEntry:
                 f"seven ruled budget types {BUDGET_TYPES}; a missing type would "
                 "read as a measurement of zero"
             )
-        for k, v in cv.items():
-            if not isinstance(v, (int, float)) or v < 0:
-                raise FabricLedgerMisuse(
-                    f"{self.entry_id}: cost_vector[{k!r}] = {v!r} is not a "
-                    "non-negative number"
-                )
+        _check_values(self.entry_id, cv)
         if self.stage == "hand_off" and not self.strategy_id:
             raise FabricLedgerMisuse(
                 f"{self.entry_id}: a hand_off LOOK without a strategy_id breaks "
                 "the join Q4's latency ruling depends on"
+            )
+
+
+def _check_values(entry_id: str, cv: Mapping) -> None:
+    """Each value a non-negative number, or None = UNMETERED (F326 / CL-1406)."""
+    for k, v in cv.items():
+        if v is None:
+            continue
+        if not isinstance(v, (int, float)) or v < 0:
+            raise FabricLedgerMisuse(
+                f"{entry_id}: cost_vector[{k!r}] = {v!r} is neither a "
+                "non-negative number nor None (UNMETERED)"
             )
 
 
