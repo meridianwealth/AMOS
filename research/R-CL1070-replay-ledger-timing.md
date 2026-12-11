@@ -172,3 +172,12 @@ written once from the block's own dict (code: an unwired parameter; vault: the l
 record; research: Masters' p as a report, never a proof). They DISAGREE only on whether a derived p
 belongs beside its source (Codd): it does here, because the source is not on the ledger. The 263
 looks whose p was never computed stay unrecorded and are said to be.
+
+### Break test F199-PIT-REPLAY-PROOFS#1
+- attack the check's own claim :: `research/data/R-CL1070/breaktest.out` (item 1: the written row equals the block's report after a JSON round trip, p in [0, 1]; a row the plant only compared before serialising could have hidden a non-JSON value)
+- include files I did not write :: `research/data/R-CL1070/breaktest.out` (2a: a copy of the live data/trials/pit_replays.jsonl, 297 rows written by the creation loop, each as a relook's first look: 297 read UNRECORDED; 2b: a copy of the live cache's 000270_KO_daily.csv, 7,619 bars, replayed: the row carries its p)
+- vary the world size :: `research/data/R-CL1070/breaktest.out` (item 3: series of 300, 900 and 2,500 bars, each replayed with the row's timing equal to the block's)
+- try the obvious fix and show it is wrong :: `tests/test_cl1070_replay_ledger_timing.py` (the obvious fix, passing timing= alone, leaves test_plant_a_relook_carries_the_first_looks_recorded_timing and test_plant_a_relook_of_a_row_written_without_timing_says_so RED: a relook block still carries no timing)
+- run it where I did not write the tests :: `py -3.14 tools/suite_time.py focused --paths adaptive_apex/research/pit_replay.py tests/test_cl1070_replay_ledger_timing.py --run` (16 files with the loop and store-write censuses: 178 collected, 178 passed; addendum 1723)
+- reproduce on the unchanged code first :: `tests/test_cl1070_replay_ledger_timing.py` run on HEAD 396a94dc before the edit: 6 plants failed, 2 twins passed (section "Measured on this tree")
+- walk it on the AST, not on a string :: `research/data/R-CL1070/breaktest.py` (item 7: ast walk of replay_judged finds 1 record_replay call, and it passes timing=)

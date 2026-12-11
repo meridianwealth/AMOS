@@ -1,0 +1,7 @@
+1 claim: row timing == block timing, p in [0,1]: True 0.6253746253746254
+2a live rows 297 relook blocks reading UNRECORDED: 297
+2b real series 000270_KO_daily.csv 7619 bars; state replayed row timing has p: True
+3 n=300 state=replayed rows=1 row timing == block timing: True
+3 n=900 state=replayed rows=1 row timing == block timing: True
+3 n=2500 state=replayed rows=1 row timing == block timing: True
+7 AST: record_replay calls in replay_judged 1 each with timing=: True
