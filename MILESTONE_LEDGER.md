@@ -122654,3 +122654,15 @@ LEFTOVERS:
 - The fault door raises KeyError when a shared-locus draft carries no `related` (carried from addendum 1691). `LIMIT - not logged`
 
 FILES. `adaptive_apex/health/receipt_findings.py`, `adaptive_apex/health/shadow_exit.py`, `adaptive_apex/alerts/rules.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/ruled_behaviour.py`, `tests/test_cl1326_shadow_exit_digest.py` (new), `research/R-F246-capability-inlet-and-same-day-answer.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1701 — R-CL1405-1 RULED: a Sharia PASS past its window is re-screened at the first fabric tick after it, in or out of the snapshot, and the bridge never syncs a lapsed PASS (O1) (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-11. The open items put to him were A3's discard and A5's F325 / CL-1405 (R-CL1405-1, O1); his answer named both: "yes to both the blocked ones".*
+
+RULINGS: CL-1405 — R-CL1405-1 RULED by Hussain, 2026-12-11: *"yes to both the blocked ones"* (O1: every Sharia PASS past its valid_until is re-screened at the first fabric tick after it whether or not the instrument is in the snapshot, and the creation bridge never syncs a lapsed PASS); assigned to A5.
+
+**What it means.** The evidence is A5's note research/R-CL1405-lapsed-approvals.md (READY; prereg 2dedc6e8, gate d5675efb, results 505e4f7e). 74 FOREX approvals lapsed on 2026-09-30. All 74 are reversed spellings of pairs already watched, admitted 2026-09-09 and never re-screened. They are synced to creation and account for 12,300 KC4 trials, 7,882 of them after the window closed, and the testing gate read all 74 as PASS, against Q8. Today O1 moves the 74 to pending_screen, where the screen fails closed with no universe file naming them, and takes them out of creation. Their 74 twins stay hunted and PASS. Gate C1 to C7 all PASS. Stated limits: the quarterly cadence per Q16; a fabric stalled across a window boundary is not covered; crypto and equity re-screens outside the snapshot have 0 live cases to exercise. This is screening operations only; AMOS remains Sharia-screened, not Sharia-compliant (S13).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
