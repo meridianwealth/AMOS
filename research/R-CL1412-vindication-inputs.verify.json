@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "note": "research/R-CL1412-vindication-inputs.md",
+ "claims": [
+  {
+   "key": "00f97b9eed67c79e",
+   "claim": "The raw sign as the shipped rule fails (a) and (b) on every seed: it steps 100% of class-phases in the null world and drops 26.5-31.2% of classes.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/plant_sign_20261211.json",
+   "why": "sign null step/wrong 1.0, drops 0.265-0.3115, a/b false",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "0659290e4220223b",
+   "claim": "P-R40's step size stays CL-1392's.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/boundary_learning.py",
+   "why": "CL-1392 step size not checked",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "067adaf508bf5165",
+   "claim": "The pin tests/test_learning_wires_fabric.py::test_pr40_step_defers_below_floor_and_holds_weights keeps the pooled-yield shape working.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_learning_wires_fabric.py",
+   "why": "Pin test exists; build's effect on it unproven",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "0711663f0cd1a27b",
+   "claim": "Option: (c) a fresh frequentist test (e.g. two-proportion z at 5%); What it is: a new decision rule; Breaks on: a NEW NUMBER in a decision path (α) with no ruling; it duplicates a comparator the estate already ruled for the same two populat",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1412_vindication_step.py",
+   "why": "Option assessment; no primary source settles it",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "12d248b9b48bcdcb",
+   "claim": "Three twins also failed on HEAD.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "twin failures on HEAD only in research note",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "17bb906557606f7e",
+   "claim": "Gate of record (scripts/mc_cl1412_vindication_step.py, committed alone at 04637e1c;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1412_vindication_step.py",
+   "why": "Script exists; commit 04637e1c unreadable, Bash denied",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "21d7cfcbbdf49fd3",
+   "claim": "The live-contribution half is written as ABSENT (X1), never 0.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/boundary_learning.py",
+   "why": "Planned build behaviour not present in tree",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "2a968f6b22206bfe",
+   "claim": "Null world at the measured N: (b) steps 3.0-3.9% of class-phases and drops 0-0.1% of class-worlds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/run_20261211.json",
+   "why": "null step 3.0-3.9%, drop 0-0.1%",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "397ef4684a628e54",
+   "claim": "artifacts/mc_cl1412_vindication_step/run_20261211.json: PASS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/run_20261211.json",
+   "why": "outcome PASS",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "44466e1e1ef13508",
+   "claim": "Null world at 20× the N: 28.9-31.3% wrong steps, drops 2.2-3.6%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/run_20261211.json",
+   "why": "scaled_20x null wrong 0.289-0.313, drop 0.022-0.036",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "492a73272cc5e0d9",
+   "claim": "Open batches are counted beside the arms, never as fails.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/boundary_learning.py",
+   "why": "Planned build behaviour not present in tree",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Process label, no primary source settles it",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "58ad8cd6594f5b22",
+   "claim": "The claim waits on A9's F17, whose hunks are P5 only.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "A9 F17 claim state not found",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "5d4dd15e22c2fab5",
+   "claim": "Planted run (tests/test_cl1412_vindication_inputs.py, 8 tests):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "test file absent from tree; only research note describes it",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "68ec7f7f1d8abaf7",
+   "claim": "At 20× the N, the worse class drops within two phases in 97.8-98.4% of class-worlds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/run_20261211.json",
+   "why": "scaled_20x worse drop 0.978-0.984",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "7233b8ec5100750a",
+   "claim": "Option: (a) raw-yield sign; What it is: the pre-build step: every class steps by sign(class yield - shadow yield), ties step down; Breaks on: small N per cell: on the measured Q4 arms (5 passes in all) it steps 100% of class-phases in a wor",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1412_vindication_step/plant_sign_20261211.json",
+   "why": "Smoke figures unrecorded; gate sign rule roughly consistent",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "7abe97110c143bb8",
+   "claim": "RECOMMENDATION: (b), PROVISIONAL R-CL1412-1. It adds no number.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/focus_allocator.py",
+   "why": "Recommendation; constants reused exist, ruling not found",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "823c9f57aad977c5",
+   "claim": "The ratified slice fields are kept.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/boundary_learning.py",
+   "why": "Planned build behaviour, not in committed code",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "839e6b34f41c310f",
+   "claim": "400 worlds per seed; seeds 1412, 7 and 20261211):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/run_20261211.json",
+   "why": "worlds_per_seed 400; seeds 1412, 7, 20261211",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "84bd4b500ba76042",
+   "claim": "P-R39: simplicity_for_row writes batch_id (BG-<sid>) and no closure. boundary_learning._closed_verdicts reads closure from the KC4 pool, refuses an open or unplaceable row by name, and passes only closed rows to the unchanged bucket_vindica",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/creation_feedback.py",
+   "why": "Committed code lacks batch_id and _closed_verdicts; build uncommitted",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "88ba390ddb56d2a0",
+   "claim": "The ruling — how a class's direction is decided (simulated, scripts/mc_cl1412_vindication_step.py):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1412_vindication_step.py",
+   "why": "Section heading; script exists but ruling unrecorded",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "91f81f9de9ea94fc",
+   "claim": "every boundary record now shows the real attempt and pass counts on both arms, the class provenance, the open batches and the absent live half, so a deferral can be told apart from a missing input;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/boundary_learning.py",
+   "why": "Planned build outcome, not in committed code",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "9504705d5bdb92e0",
+   "claim": "Option: (b) comparator d with a hold; What it is: P(shadow > class) and P(class > shadow) under comparator d's Beta posteriors. Both priors are centred on the two arms' pooled rate, with d's ruled N0 = 500, bar 0.80 and floor 1e-4 (13089836",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/run_20261211.json",
+   "why": "Gate 9.5-10.3% and 2.2-3.6%; constants match code",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "9b16a6bbbb940219",
+   "claim": "Read against the pre-registration 3da54de3 (section 4). The build is as section 4 says, and nothing more.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1412_vindication_step.py",
+   "why": "Commit 3da54de3 unreadable; docstring says pre-registered",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "a7768eba3b1fd0aa",
+   "claim": "The four plants failed for the reasons named: no slice report written; KeyError: 'batch_id'; the whole vindication refused, KeyError: 'b1'; no class on the hand-off.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "failure reasons only in research note; no run record",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "ad0bf7fc57030215",
+   "claim": "The off-boundary twin passed on both, as it should.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "off-boundary twin result only in research note",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "b30c905ebc2cff6f",
+   "claim": "On HEAD's three modules, with only the new vindication_arms.py beside them: 7 failed, 1 passed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "7 failed/1 passed appears only in research note",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "b802ae30f3edb7b6",
+   "claim": "Unmoved: tests/test_learning_wires_fabric.py (its P-R40 pin test_pr40_step_defers_below_floor_and_holds_weights uses the pooled-yield shape, kept) and tests/test_overlay_adoption_2026_09_03.py are in the focused set.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "both files exist; focused-set membership only in note",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "ba68c22655c703c3",
+   "claim": "What is built either way, the same in every option (engineering, not the ruling):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Build plan statement; build not in committed tree",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "c3a896541e0e01e8",
+   "claim": "Their assertions read the new record: MEASURED in the deferral, held, and the slice report.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "assertion description only in research note",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "ccbaa40ed30fcbc6",
+   "claim": "On the build: 8 passed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1412-vindication-inputs.md",
+   "why": "8 passed on build only in note; test file uncommitted",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "e64b429ff46bfd48",
+   "claim": "5×-worse class at the measured N: decided in 9.5-10.3% of class-phases.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/run_20261211.json",
+   "why": "worse shipped step_rate 0.0948-0.1027",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "ec382f816c53a63d",
+   "claim": "P-R40 reads final verdicts that the judge has already ruled (Rule B).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/boundary_learning.py",
+   "why": "Planned build behaviour, not in committed code",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "f7beb2fce09ee84c",
+   "claim": "artifacts/mc_cl1412_vindication_step/plant_sign_20261211.json: RED-AS-EXPECTED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1412_vindication_step/plant_sign_20261211.json",
+   "why": "outcome field is RED-AS-EXPECTED",
+   "run": "5cc372bc-3646-44d3-ad51-75cffbd7f207"
+  },
+  {
+   "key": "f8a7449fff69ee34",
+   "claim": "Every constant is comparator d's, ruled under 13089836 for the shadow challenge, which is the same counterfactual P-R40 names.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/focus_allocator.py",
+   "why": "Constants exist; ruling 13089836 and P-R40 not checked",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  },
+  {
+   "key": "f942a1e6c6160bf8",
+   "claim": "Comparator d is reused as ruled, not changed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/focus_allocator.py",
+   "why": "d_probability constants N0 500, 0.80, 1e-4 present",
+   "run": "a6f517e3-62b9-4d10-a634-c072e86caf3e"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8d5669e0-c20d-48c8-bbfd-83476d2749c8",
+   "cost_usd": 0.32272580000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "9eecfb8e-7529-4c59-8b3a-8d302e4a795e",
+   "cost_usd": 0.264629,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "a6f517e3-62b9-4d10-a634-c072e86caf3e",
+   "cost_usd": 0.3645774,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "5cc372bc-3646-44d3-ad51-75cffbd7f207",
+   "cost_usd": 0.2783224,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-11"
+  }
+ ]
+}
