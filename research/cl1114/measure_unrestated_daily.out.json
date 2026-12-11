@@ -1,0 +1,44 @@
+{
+ "pairs_read": 443,
+ "break": 0.04,
+ "breaks": [
+  {
+   "symbol": "BTC-USD_CC",
+   "date": "2026-12-10",
+   "log_break": -0.0437,
+   "ratio_before": 1.0,
+   "ratio_after": 0.9572,
+   "split_record": null
+  },
+  {
+   "symbol": "PYTH-USD_CC",
+   "date": "2026-12-09",
+   "log_break": 0.0421,
+   "ratio_before": 1.0,
+   "ratio_after": 1.043,
+   "split_record": null
+  },
+  {
+   "symbol": "TECH_US",
+   "date": "2022-11-30",
+   "log_break": -1.3863,
+   "ratio_before": 4.0,
+   "ratio_after": 1.0,
+   "split_record": "4.000000/1.000000"
+  },
+  {
+   "symbol": "TSM_US",
+   "date": "1997-10-09",
+   "log_break": 10.5526,
+   "ratio_before": 0.0,
+   "ratio_after": 1.0031,
+   "split_record": null
+  }
+ ],
+ "symbols_with_break": [
+  "BTC-USD_CC",
+  "PYTH-USD_CC",
+  "TECH_US",
+  "TSM_US"
+ ]
+}

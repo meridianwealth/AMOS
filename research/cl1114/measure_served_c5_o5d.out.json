@@ -1,0 +1,24 @@
+{
+ "seed": 20261213,
+ "candidate": "research/cl1114/o5d_candidate_split_adjust.py",
+ "res": {
+  "W1b": {
+   "n": 1400,
+   "step_applied": 291,
+   "wrong": 0,
+   "gap_only": 0
+  },
+  "W4": {
+   "n": 1400,
+   "step_applied": 0,
+   "wrong": 0,
+   "gap_only": 0
+  },
+  "W5": {
+   "n": 1400,
+   "step_applied": 4,
+   "wrong": 0,
+   "gap_only": 0
+  }
+ }
+}

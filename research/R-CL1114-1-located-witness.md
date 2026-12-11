@@ -761,3 +761,59 @@ forward.
 4 placed at the print, A). Round 4 still fails on its own: C3 (the pooled close loses splits of 2%
 to 5%) and the live TECH.US 1h 2022-11-30 corruption. The dual-instrument step (section 20's
 "then") keeps round 4's placement and is the next thing broken alone.
+
+## 22. Step 1 — round 5d, the last bar with HEAD's stale identity, broken alone (dated return, 2026-12-11)
+
+**Round 5d** (`research/cl1114/make_o5d.py` -> `o5d_candidate_split_adjust.py`, from the O2‴
+candidate; intermediate rounds 5, 5c kept as `make_o5.py`, `make_o5c.py`): (1) q_d reads the
+session's LAST print, skipping trailing prints that repeat to 1e-9 a price of the session before -
+HEAD's own stale-repeat identity (`misplaced_prints`; VWDRY.US 2021-05-07 19:30), no new constant;
+(2) a session whose last print was so skipped has no observed close, and the step is not read across
+it (D or D-1): no verdict, HEAD's hold; (3) placement by DATE at D's first bar, moved to D-1's last
+print only where that print is bit-identical to D's first (it is then already post-split - section
+21's served-bytes answer); round 4's nearer-e placement is DROPPED; (4) a young record HEAD's seam
+reading decides ALREADY_ADJUSTED is consulted (CL-1437), as round 4.
+
+**How each piece was forced, all on SEEN seeds (design, nothing scored):**
+
+| Round | Change | What broke it | Where |
+|---|---|---|---|
+| 5 | last bar, stale repeat skipped; round 4's placement | served-C5: 1 W5 row wrong (1.02: overnight gap beat nearer-e) | measure_served_c5.py, seed 20261213 |
+| 5b | + identical-print placement | mc_f70 S7 RED 3/3 seeds: 66 S7b rows (sigma 0.04, 1.128 `clean`: nearer-e put the split on D-1's last bar); 3 S7a rows; gate-3 C1: 068270.KO 1h 2021-12-29 seam left (a -6% open made D-1's last bar "nearer e") | run_f70_gate_on.py 20261219/20/13; design_gate3_on.py 20261217 |
+| 5c | nearer-e dropped | S7a 3 rows: one `stale` ADJ world (sigma 0.04, 1.128) whose skipped close left the 18:30 bar, 10% off the real close by a fat-tailed last hour, inside the step's tolerance | read_s7a_stale.py, seed 20261219 |
+| 5d | no step across a stale-close session | - | - |
+
+**Round 5d, read:**
+- `scripts/mc_f70_data_acts.py` seeds 20261219, 20261220, 20261013: **S7 GREEN** on all three; S1-S3,
+  S5, S6, S8, S9, P1, P2 GREEN; **S4 RED** on all three, 54 rows each (intraday 1.02 x24, 1.05 x18,
+  1.1 x12), **every one APPLIED and exact** (`read_s4_exact.py`): S4's ruled text covers "where the
+  NOISE RULE alone decides (daily, or a factor too small for the witness)", and the located step is a
+  witness reading of exactly those factors. S4's premise moves under the build; that is the §46.3
+  item, never in the build act (section 19's narrowing to one row no longer holds: the last-bar
+  instrument applies all 54).
+- Gate 3's worlds (design run, seed 20261217, C6 on 20261219): **C1 PASS** (34 live records applied
+  by the step, 0 moved, 0 seams left), **C2, C3, C4, C6 PASS**; C3's small splits are back (the
+  last-bar instrument). C5 FAILs only on W5 at 1.02 (4, 11, 3 worlds at s_q 0, 0.0003, 0.0012), each
+  placed at the identical post-split print - the bar section 21 measured as the only exact one. On
+  section 21's served-series test (`measure_served_c5.py`, seed 20261213): W1b 291 step-applies, 0
+  wrong; W5 4, 0 wrong; W4 0.
+- Live cache (`measure_o5d.py` -> `measure_o5d.out.json`): full series 34 applied by the step, 0
+  moved; UNDISCRIMINATED 38 -> 5; as-of corruptions **identical to HEAD's** (TECH.US 1h 2022-11-30 at
+  lag 1 and 2, on HEAD too).
+
+**Correction to section 19 (dated):** the TECH.US 2022-11-30 "corruption" charged to round 4 is on
+HEAD at the same lags, and is not a candidate defect: the young read APPLIES (right) where the full
+series reads ALREADY_ADJUSTED by witness (wrong). The witness file `TECH_US_daily.csv` (sidecar
+`adjusted_close`, fetched 2026-12-11) reads exactly 4.0x the same vendor's ohlcv `adjusted_close`
+before 2022-11-30 and 1.0x from it: its history was never restated for the 4:1 split, so it moves
+with the raw 1h series. `split_adjustment` never touches a daily `adjusted_close` series ("adjusted
+by definition"), so `get_daily` readers are served the raw -75% day too. One of 443 daily/ohlcv pairs
+(`measure_unrestated_daily.py`). **Logged as CL-1442** (vault bc3681b9, door lines 28ae3653), OPEN in
+F70; its cause (vendor endpoint or our writer) is unrouted. The as-of measure's reference is the full
+series, so it scores this record backwards.
+
+**Where this leaves the row:** round 5d meets every criterion the gates carry except S4 (ruled
+scope, 54 exact applications per seed) and gate 1's C5 (corrected by section 21). Next: step 3 and a
+pre-registration 4 (C5 replaced by section 21's served-series test; S4 reported, its §46.3 item
+raised with the ask; fresh seeds 20261221, 20261222, C6 20261223, 20261224), the gate committed
+alone, then results. Nothing is built.
