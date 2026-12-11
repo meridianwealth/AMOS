@@ -3899,6 +3899,9 @@ FAULT_CLASS: Dict[str, str] = {
     # TECH_US_daily.csv adjusted_close history not restated for the 2022-11-30
     # 4:1 split (4.0x the ohlcv adjusted_close before it)
     "CL-1442": "K04",
+    # stamp_weights.json written each boundary by the P-R40 step; no module
+    # reads it, drop_attention_level never applied
+    "CL-1443": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
