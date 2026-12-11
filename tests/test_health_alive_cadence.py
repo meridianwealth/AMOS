@@ -50,6 +50,8 @@ def test_the_watcher_script_appends_after_the_heartbeat_by_source():
     src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "scripts", "run_health_watcher.py"), encoding="utf-8").read()
     assert "append_cadence(\"data/health\", heartbeat)" in src
-    assert src.index("json.dump(heartbeat, fh)") < src.index("append_cadence(")
+    # F20 / CL-1378 (2026-12-10): the heartbeat is written kill-safe by write_heartbeat; the order
+    # this test pins (heartbeat first, then the cadence row) is unchanged
+    assert src.index("write_heartbeat(\"data/health\", heartbeat)") < src.index("append_cadence(")
     assert e.SECTION_SOURCES["alive"] == ["data/health/watcher_heartbeat.json",
                                           "data/health/watcher_cadence.jsonl"]

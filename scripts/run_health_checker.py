@@ -993,27 +993,17 @@ def main() -> int:
         calendar_cell, is_weekly_boundary, rotation_for_night)
     run_arch_light(run_on, receipts)
     # The watcher watches the estate; the nightly watches the watcher.
-    hb_path = os.path.join(HEALTH_DATA_DIR, "watcher_heartbeat.json")
-    if os.path.exists(hb_path):
-        import json as _json
-        with open(hb_path, encoding="utf-8") as fh:
-            hb = _json.load(fh)
-        hb_age_min = (now - float(hb.get("last_cycle_epoch", 0))) / 60.0
-        receipts.append(CheckReceipt(
-            run_on=run_on, checker="ALIVE", component_no=50,
-            component_label="Harness itself", question_id="WATCH.heartbeat",
-            outcome="GREEN" if hb_age_min <= 15 else "RED", seed=None,
-            inputs_note=f"heartbeat_age_min={hb_age_min:.1f}",
-            detail=(f"watcher heartbeat {hb_age_min:.1f} min old "
-                    f"(cycle cadence 5 min)" if hb_age_min <= 15 else
-                    f"WATCHER DOWN: heartbeat {hb_age_min:.0f} min old — "
-                    "constant monitoring is not running")))
-    else:
-        receipts.append(CheckReceipt(
-            run_on=run_on, checker="ALIVE", component_no=50,
-            component_label="Harness itself", question_id="WATCH.heartbeat",
-            outcome="RED", seed=None, inputs_note="no heartbeat file",
-            detail="WATCHER NEVER RAN: no heartbeat file on disk"))
+    # F20 / CL-1353, CL-1378: the age is measured against a clock read AFTER the file is
+    # read (the start-of-night `now` made 61 of 94 ages negative, a watcher that stopped
+    # after the nightly began read GREEN), and a torn or empty file is a RED receipt, never a
+    # raise out of main(). The clock is passed, not read, inside the reader (S8).
+    from adaptive_apex.health.watcher import (
+        HEARTBEAT_BASENAME as _HB, notifier_heartbeat_receipt, watcher_heartbeat_receipt)
+    receipts.append(watcher_heartbeat_receipt(
+        run_on, os.path.join(HEALTH_DATA_DIR, _HB), time.time))
+    # O1.1's exercise (protocol_reference.yaml): the notifier's liveness, once a night, GREEN
+    # when fresh; the watcher writes this question only on RED, so the item could never pass.
+    receipts.append(notifier_heartbeat_receipt(run_on, ".", time.time))
     iso_week, weekday = calendar_cell(run_on)
     rotated = rotation_for_night(list(range(1, 51)), iso_week, weekday)
     # I15 (2026-10-03, ruling R-13): this read GREEN unconditionally. The

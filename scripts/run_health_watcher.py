@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.health.ledger import HarnessLedger
 from adaptive_apex.health.watcher import (
-    HEARTBEAT_BASENAME, backfill_funnel_history, run_cycle)
+    backfill_funnel_history, run_cycle, write_heartbeat)
 
 
 def main() -> int:
@@ -40,10 +40,9 @@ def main() -> int:
     for r in receipts:
         ledger.append(r)
 
-    os.makedirs("data/health", exist_ok=True)
-    with open(os.path.join("data/health", HEARTBEAT_BASENAME), "w",
-              encoding="utf-8") as fh:
-        json.dump(heartbeat, fh)
+    # F20 / CL-1378: kill-safe (temp then replace). The truncating write left an empty file
+    # when the cycle was killed mid-write, and the nightly's read of it raised out of main().
+    write_heartbeat("data/health", heartbeat)
     # C4 (2026-09-19): the cadence history the alive tile reads — one row
     # per cycle, append-only (the heartbeat above is overwritten).
     try:

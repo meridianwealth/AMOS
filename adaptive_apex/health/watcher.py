@@ -109,8 +109,9 @@ class WatcherState:
 
     def persist(self) -> None:
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump(self.data, fh, sort_keys=True)
+        # F20 / CL-1378: kill-safe, as the heartbeat below; a truncating write left a torn state file
+        from adaptive_apex.runtime import durable_replace as _dr
+        _dr.write_text(self.path, json.dumps(self.data, sort_keys=True), encoding="utf-8")
 
 
 def _read_json(path):
@@ -119,6 +120,125 @@ def _read_json(path):
             return json.load(fh)
     except (OSError, json.JSONDecodeError, UnicodeDecodeError):
         return None
+
+
+# ---------------------------------------------------------------------------
+# F20 / CL-1352, CL-1353, CL-1378 (research/R-CL1352-1353-1378-heartbeat-reads.md):
+# the two heartbeats the estate watches its watchers by. A heartbeat is ABSENT,
+# UNREADABLE (torn, empty, not a JSON object, or no numeric last_cycle_epoch) or
+# READ; the first two are never confused with each other or with a healthy file.
+ABSENT, UNREADABLE, READ = "ABSENT", "UNREADABLE", "READ"
+#: the nightly's bound on the watcher's heartbeat (the watcher cycles every 5 minutes); unchanged
+WATCHER_HEARTBEAT_STALE_MIN = 15
+
+
+def _clock_value(clock) -> float:
+    """A time threaded in from the edge (S8): a float, or the edge's clock function,
+    called HERE, after the file was read, so the age is never measured against a
+    reading taken before the write it is compared with."""
+    return float(clock() if callable(clock) else clock)
+
+
+def read_heartbeat(path: str) -> Tuple[str, Optional[dict], str]:
+    """(state, heartbeat, why). READ only for a JSON object with a numeric
+    `last_cycle_epoch`; never raises."""
+    if not os.path.exists(path):
+        return ABSENT, None, "no file"
+    try:
+        with open(path, encoding="utf-8") as fh:
+            obj = json.load(fh)
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        return UNREADABLE, None, type(exc).__name__
+    if not isinstance(obj, dict):
+        return UNREADABLE, None, f"a JSON {type(obj).__name__}, not an object"
+    e = obj.get("last_cycle_epoch")
+    if isinstance(e, bool) or not isinstance(e, (int, float)):
+        return UNREADABLE, None, f"last_cycle_epoch is {type(e).__name__}"
+    return READ, obj, ""
+
+
+def notifier_has_run(root: str) -> bool:
+    """Has the notifier run on this root? Read from its OWN record: an outbox row
+    that is a send or a digest. A fresh root (a worktree, a test) has none, so an
+    absent heartbeat there is "never ran here", as before."""
+    rows = _read_jsonl(os.path.join(root, "data/alerts/outbox.jsonl")) or []
+    return any(isinstance(r, dict) and r.get("kind") in ("sent", "digest") for r in rows)
+
+
+def notifier_reading(root: str, now) -> Tuple[str, Optional[dict], str, Optional[float]]:
+    """(state, heartbeat, why, age_s) of the notifier's heartbeat, where state is
+    NEVER_RAN (absent on a root where it has no record), ABSENT, UNREADABLE,
+    STALE or FRESH against ALERTS_HEARTBEAT_STALE_S."""
+    state, hb, why = read_heartbeat(os.path.join(root, "data/alerts/heartbeat.json"))
+    if state == ABSENT:
+        return ("ABSENT" if notifier_has_run(root) else "NEVER_RAN"), None, why, None
+    if state == UNREADABLE:
+        return UNREADABLE, None, why, None
+    age = _clock_value(now) - float(hb["last_cycle_epoch"])
+    return ("STALE" if age > ALERTS_HEARTBEAT_STALE_S else "FRESH"), hb, "", age
+
+
+def notifier_heartbeat_receipt(run_on: str, root: str, now: float) -> CheckReceipt:
+    """The nightly's daily reading of the notifier (protocol item O1.1's exercise):
+    GREEN when fresh, RED when stale, absent or unreadable on a root where it has
+    run, SKIPPED (never GREEN) where it never ran. `now` is the clock read when the
+    file is read, passed in from the edge."""
+    state, _hb, why, age = notifier_reading(root, now)
+    note = f"state={state}" + (f" age_min={age / 60.0:.1f}" if age is not None else "")
+    if state == "FRESH":
+        outcome, detail = "GREEN", f"notifier heartbeat {age / 60.0:.1f} min old (bound {ALERTS_HEARTBEAT_STALE_S // 60})"
+    elif state == "NEVER_RAN":
+        outcome, detail = "SKIPPED", "UNMEASURED: the notifier has no record on this root (no heartbeat, no send)"
+    elif state == "STALE":
+        outcome, detail = "RED", f"NOTIFIER DOWN: heartbeat {age / 60.0:.0f} min old — nothing is being sent"
+    else:
+        outcome, detail = "RED", (f"NOTIFIER HEARTBEAT {state} ({why}) on a root where the notifier has "
+                                  "run — nothing shows it is sending")
+    return CheckReceipt(run_on=run_on, checker="ALIVE", component_no=50,
+                        component_label="Harness itself", question_id="WATCH.alerts_notifier",
+                        outcome=outcome, seed=None, inputs_note=note, detail=detail)
+
+
+def watcher_heartbeat_receipt(run_on: str, path: str, read_at: float) -> CheckReceipt:
+    """The nightly's reading of the health watcher (CL-1353, CL-1378). The age is
+    measured against `read_at`, the clock read when this file is read (passed in
+    from the edge), never a clock read hours earlier. Never raises."""
+    state, hb, why = read_heartbeat(path)
+    read_at = _clock_value(read_at)
+    base = dict(run_on=run_on, checker="ALIVE", component_no=50,
+                component_label="Harness itself", question_id="WATCH.heartbeat", seed=None)
+    if state == ABSENT:
+        return CheckReceipt(outcome="RED", inputs_note="no heartbeat file",
+                            detail="WATCHER NEVER RAN: no heartbeat file on disk", **base)
+    if state == UNREADABLE:
+        return CheckReceipt(outcome="RED", inputs_note=f"heartbeat UNREADABLE ({why})",
+                            detail=(f"WATCHER HEARTBEAT UNREADABLE ({why}): torn, empty or not the "
+                                    "watcher's record — constant monitoring cannot be shown to run"), **base)
+    age_s = read_at - float(hb["last_cycle_epoch"])
+    age_min = age_s / 60.0
+    note = f"heartbeat_age_min={age_min:.1f}"
+    # the clock is read AFTER the file, on the machine that stamped it, so a sound clock never gives a
+    # negative age: one is a clock disagreement, read as such (no tolerance is chosen)
+    if age_s < 0:
+        return CheckReceipt(outcome="AMBER", inputs_note=note,
+                            detail=(f"watcher heartbeat stamped {-age_min:.0f} min AFTER the clock that read "
+                                    "it — the two clocks disagree; liveness unmeasured"), **base)
+    if age_min <= WATCHER_HEARTBEAT_STALE_MIN:
+        return CheckReceipt(outcome="GREEN", inputs_note=note,
+                            detail=f"watcher heartbeat {max(age_min, 0.0):.1f} min old (cycle cadence 5 min)", **base)
+    return CheckReceipt(outcome="RED", inputs_note=note,
+                        detail=(f"WATCHER DOWN: heartbeat {age_min:.0f} min old — constant monitoring "
+                                "is not running"), **base)
+
+
+def write_heartbeat(health_root: str, heartbeat: dict) -> str:
+    """CL-1378: the watcher's heartbeat, written kill-safe (temp then replace), so a
+    reader sees the previous file or this one and never a truncated one."""
+    from adaptive_apex.runtime import durable_replace as _dr
+    os.makedirs(health_root, exist_ok=True)
+    path = os.path.join(health_root, HEARTBEAT_BASENAME)
+    _dr.write_text(path, json.dumps(heartbeat), encoding="utf-8")
+    return path
 
 
 def _read_jsonl(path, limit=5000):
@@ -458,23 +578,25 @@ def run_cycle(day: str, now: float, root: str = ".",
     # thirty minutes means nothing is being sent; a configured notifier that
     # has sent no digest by 09:00 is the dead-man's switch firing — a night
     # on which nothing ran must not look like a quiet night (CL-64).
-    ahb = _read_json(os.path.join(root, "data/alerts/heartbeat.json"))
-    if ahb is not None:
-        try:
-            a_age = now - float(ahb.get("last_cycle_epoch") or 0)
-        except (TypeError, ValueError):
-            a_age = None
-        if a_age is None or a_age > ALERTS_HEARTBEAT_STALE_S:
-            alarm("alerts.heartbeat", "RED", 50, "Harness itself",
-                  "WATCH.alerts_notifier",
-                  "alerts loop heartbeat "
-                  + ("unreadable" if a_age is None else f"{a_age/60:.0f} min old")
-                  + " — nothing is being sent; the manager's ensure should "
-                  "have restarted it", "data/alerts/heartbeat.json")
+    # F20 / CL-1352: the reading is notifier_reading's. Absent is "never ran here"
+    # ONLY where the notifier has no record; on a root where it has sent, an absent
+    # or unreadable heartbeat is a finding, and the digest dead-man's switch runs on.
+    a_state, ahb, a_why, a_age = notifier_reading(root, now)
+    if a_state in ("STALE", "ABSENT", UNREADABLE):
+        alarm("alerts.heartbeat", "RED", 50, "Harness itself",
+              "WATCH.alerts_notifier",
+              "alerts loop heartbeat "
+              + (f"{a_age/60:.0f} min old" if a_state == "STALE"
+                 else f"{a_state} ({a_why}) where the notifier has run")
+              + " — nothing is being sent; the manager's ensure should "
+              "have restarted it", "data/alerts/heartbeat.json")
+    if a_state != "NEVER_RAN":
         hour = _dt.datetime.fromtimestamp(now).hour
-        if ahb.get("configured") and hour >= ALERTS_DIGEST_DEADLINE_HOUR:
+        configured = bool(ahb.get("configured")) if ahb is not None else notifier_has_run(root)
+        if configured and hour >= ALERTS_DIGEST_DEADLINE_HOUR:
             obx = _read_jsonl(os.path.join(root, "data/alerts/outbox.jsonl")) or []
-            if not any(r.get("kind") == "digest" and r.get("day") == day for r in obx):
+            if not any(isinstance(r, dict) and r.get("kind") == "digest" and r.get("day") == day
+                       for r in obx):
                 alarm("alerts.digest", "RED", 50, "Harness itself",
                       "WATCH.alerts_digest",
                       f"no digest went out on {day} by {ALERTS_DIGEST_DEADLINE_HOUR}:00 "
