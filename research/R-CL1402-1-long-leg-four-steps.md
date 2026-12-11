@@ -271,3 +271,15 @@ What they settle and do not: section 2.1, unchanged.
 Criteria restated VERBATIM from section 10 (8fbd55ab), nothing moved: gate `scripts/mc_cl1402_long_leg.py` as committed at 667c6b82, UNCHANGED; arm P pooled on 300 patch worlds; **I1** reported, not deciding; **I1b** short-only credit <= 0.05; **I2** <= 0.10; **I3** >= 0.5; **I4** identity. Plants: C must FAIL I1b; B must FAIL I3. GREEN = P passes I1b, I2, I3, I4 on every seed and both plants fail. Feasibility block as section 10 (I1b 100, I2 200, I3 300, I4 6). Seeds 1402, 20261211 and **1402004** (fresh, never run). Records `artifacts/mc_cl1402_long_leg_r4_seed<seed>.json`. Why a fourth round: ask_readiness required each step in its own commit, in order (O1, O3), locators on source rows (R1), and the word in step 3 (Q2); round 3's numbers stand as run.
 
 Deciding inputs: I1b, I2, I3, I4
+
+## 19. Step 4 — results, round 4, against the pre-registration ee4d5aa3, gate 667c6b82 unchanged (2026-12-11)
+
+Records: `artifacts/mc_cl1402_long_leg_r4_seed1402.json`, `artifacts/mc_cl1402_long_leg_r4_seed20261211.json`, `artifacts/mc_cl1402_long_leg_r4_seed1402004.json`; feasibility FEASIBLE in each (the record's `prereg` field names 8fbd55ab because the gate is unchanged since round 3, as section 18 pre-registered). **GREEN on all three seeds.**
+
+| seed | P: I1b credit (<= 0.05) | I2 (<= 0.10) | I3 (>= 0.5) | I1 reported | I4 | plants C/I1b, B/I3 |
+|---|---|---|---|---|---|---|
+| 1402 | 0.0246 | 0.0728 | 0.944 | 0.75 | holds | both fail as planted |
+| 20261211 | 0.0112 | 0.0649 | 0.960 | 0.80 | holds | both fail as planted |
+| 1402004 (fresh) | 0.0193 | 0.0615 | 0.959 | 0.81 | holds | both fail as planted |
+
+**Agreement:** store, gate and contract agree the carried 1.0 over-credits (store mean share 0.85; plant C fails) and that a measured zero scores exactly zero (plant a, `tests/test_cl1402_long_leg.py`); they DISAGREE at the noise floor, where the contract's exact zero holds only for a pooled long leg <= 0 (I1 0.75-0.81) and a near-zero short-only patch is credited 1-2.5%. Disclosed with PROVISIONAL R-CL1402-1 (section 17), not resolved here.
