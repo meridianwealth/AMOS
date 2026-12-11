@@ -87,6 +87,67 @@ SIGMA_LIMIT = 3.0
 #: is the standard dispersion basis for individuals data (grade A).
 XMR_CONSTANT = 2.66
 
+#: F20 / CL-1247, second reading, arm E (PROVISIONAL R-CL1247-2, research/R-CL1247-2-calendar-stores.md;
+#: built on amos-assistant's routing of Hussain's standing instruction, 2026-12-11). A closed spacing
+#: is an OUTAGE, held out of the limit, only when it closed more than ESCALATE days past the limit in
+#: force: past its deadline for more than the three nightly looks whose ambers make a RED
+#: (amos_health_checker_v10.yaml:164, "three consecutive ambers on one metric = red"). Not a new
+#: number: the estate's three-count, one look a night. ADMIT_RUN held out in a row are admitted
+#: together as a change of cadence (the same three-count). A business-day store's weekend (3 d) and
+#: holiday (4 d) spacings sit inside the margin and keep setting the limit, which the reverted A1
+#: rule (66a92c57, addendum 1730) held out for good.
+ESCALATE = 3.0
+ADMIT_RUN = 3
+
+
+def xmr_limit(xs: Sequence[float]) -> Optional[float]:
+    """mean + XMR_CONSTANT x mean moving range; None under PROVISIONAL_FLOOR or with no dispersion
+    (2026-09-07: a zero-width deadline is a hair-trigger, not a measurement)."""
+    if len(xs) < PROVISIONAL_FLOOR:
+        return None
+    mrs = [abs(b - a) for a, b in zip(xs, xs[1:])]
+    mr = statistics.fmean(mrs) if mrs else 0.0
+    return None if mr == 0 else statistics.fmean(xs) + XMR_CONSTANT * mr
+
+
+class EscalationReplay:
+    """Arm E, moved from the gate scripts/mc_cl1247_2_calendar.py (75842ec4, `EscalationReplay` over
+    run 1's `ExclusionReplay`): fed one spacing at a time in the order recorded. Simulated, run 3
+    (run 3, the record named in the research note, seed 91247): hourly detection after outages
+    k=1/k=2 0.995/0.965 (shipped 0.160/0.000), daily 0.565/0.570 (0.010/0.000), no false amber in
+    any cell, the CL-780 panel green. Stated limits, measured there: a weekly store whose cadence
+    halves ambers on 0.226-0.229 of looks against the shipped 0.222-0.224, and daily k=2 detection
+    reads 0.003-0.03 below the shipped rule's on two seeds (the pre-registered verdict was ADOPT
+    NEITHER on those near-ties; this build is the PROVISIONAL recommendation over it)."""
+
+    def __init__(self) -> None:
+        self.keep: List[float] = []
+        self.run: List[float] = []
+        self.excluded: List[float] = []
+
+    def feed(self, x: float) -> None:
+        d = xmr_limit(self.keep)
+        if d is not None and x > d + ESCALATE:
+            self.run.append(x)
+            if len(self.run) >= ADMIT_RUN:
+                self.keep.extend(self.run)
+                self.run = []
+        else:
+            self.excluded.extend(self.run)
+            self.run = []
+            self.keep.append(x)
+
+    def limit(self) -> Optional[float]:
+        return xmr_limit(self.keep)
+
+
+def admitted(xs: Sequence[float]) -> List[float]:
+    """The spacings arm E lets set the limit, replayed from the recorded order (no store rewrite)."""
+    r = EscalationReplay()
+    for x in xs:
+        r.feed(x)
+    return r.keep
+
 
 @dataclass(frozen=True)
 class StageObservation:
@@ -214,16 +275,10 @@ class AliveBaselines:
         xs = self.samples.get(stage, [])
         if len(xs) < PROVISIONAL_FLOOR:
             return None
-        mean = statistics.fmean(xs)
-        mrs = [abs(b - a) for a, b in zip(xs, xs[1:])]
-        mr_bar = statistics.fmean(mrs) if mrs else 0.0
-        if mr_bar == 0:
-            # No dispersion OBSERVED yet (e.g. several same-day probe
-            # runs all reading age ~0): limits need measured variation;
-            # a zero-width deadline is a hair-trigger, not a measurement
-            # (2026-09-07 — the first run's own false ambers).
-            return None
-        return mean + XMR_CONSTANT * mr_bar
+        # F20 / CL-1247 arm E (PROVISIONAL R-CL1247-2): the limit is set by the spacings the
+        # escalation replay admits, so an outage that closed does not widen the next deadline. No
+        # dispersion observed still gives None (2026-09-07: the first run's own false ambers).
+        return xmr_limit(admitted(xs))
 
     def tier(self, stage: str) -> str:
         n = len(self.samples.get(stage, []))

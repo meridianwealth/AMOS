@@ -204,3 +204,59 @@ it while keeping the business-day panel green; the sources split (model the cale
 cause, exclude nothing), and the simulation sides against modelling a calendar read from the store (C failed
 the panel). The verdict is ADOPT NEITHER under bars two of which were near-ties or infeasible; that
 disagreement between the evidence and the verdict is recorded, not resolved, and goes to Hussain.
+
+## PROVISIONAL build of arm E (R-CL1247-2), dated 2026-12-11 ~19:45Z, session A10
+
+*Routing.* amos-assistant, 2026-12-11, relaying Hussain's standing instruction that an open ruling never
+stops a build: "R-CL1247-2: build arm E (hold a spacing out only if it reached RED) provisional, as your
+recommendation, and close." The pre-registered verdict above (ADOPT NEITHER) is NOT changed and is not
+re-scored. This build goes OVER it as a recommendation, and Hussain confirms or reverts it. The revert is
+`alive.AliveBaselines.deadline` reading the plain XmR limit again: one function body.
+
+**Recommendation and its reason.** E. It is the one arm that keeps the CL-780 panel green and restores
+detection after outages: hourly k=1/k=2 0.995/0.965 against the shipped 0.160/0.000, and daily
+0.565/0.570 against 0.010/0.000 (seed 91247). Where it fails the bars, it fails by near-ties: weekly
+change +0.004 to +0.006 of looks, daily k=2 −0.003 and −0.03 on two seeds. Its one other failure is a cell
+that every arm fails because no arm could pass it (bizday detection by look 3).
+
+**Break-test, the seven items, against E:**
+- *Reused holdout.* Run 3's seeds were 1247 and 20261210 (reused from runs 1 and 2) plus fresh 91247; E
+  passes on the fresh seed exactly as on the reused ones (table above). Holds.
+- *Hindsight labels.* E's outage label (x > d + 3) is computed from the limit in force when the spacing
+  closed, replayed in recorded order. It uses no later spacing. Holds.
+- *Small N per cell.* 200 timelines per cell per seed. The bizday k=0 detection base is 1 or 2 timelines
+  in 200, and that cell is declared infeasible, not passed. Holds, with that cell excluded.
+- *Uncounted trials.* This is trial 3 on CL-1247, counted in the pre-registration. Choosing E after an
+  ADOPT NEITHER verdict is a fourth decision on the same evidence, and it is declared here as such. No
+  fourth simulation run.
+- *Cost differences.* None: a health check, no fill or fee.
+- *A settled ruling it re-opens.* Addendum 1687 ("adopt" A1) was superseded by 1730 ("yes to a", revert
+  and redo). E is the redo 1730 asked for. It returns PROVISIONAL to Hussain and does not re-open 1687.
+- *An existing module it duplicates.* `xmr_limit` and the replay live in `alive.py` alone. The gate's
+  copies stay in `scripts/` as the simulation's record. Holds.
+
+**Live replay (derived from data: `data/health/alive_baselines.json` and `alive_last_write.json`, live
+tree, read-only, 2026-12-11 ~19:40Z).** Of 156 stages with a limit, 21 change and every one tightens.
+None loosens. At the wall-clock moment of the replay (not a nightly look):
+- `c11`/`c13` `presence_records.json` move from 4.00 to 1.58 d at age 3.11 d. The store is a daily writer
+  (its last 24 spacings are 0.96 to 1.03 d, apart from one 4.01 d spacing kept inside the margin), so 3.11 d
+  is a stall the shipped rule reads GREEN. That is CL-1247's own case.
+- `harness_runs_sources.jsonl` moves from 10.70 to 4.69 d at age 9.62 d. Its last spacing was a 21.06 d
+  outage.
+- Fourteen nightly-written `data/health/*` stores move from about 1.7 to about 1.3 d. At a nightly look
+  their age is about one day, so they read GREEN unless a nightly is missed, and a missed nightly is now
+  caught one look sooner. Stated as a margin that narrowed, not as a measured false-amber rate.
+
+**Note readiness, stated.** `tools/ask_readiness.py` reads this note NOT READY. Steps 1 to 3 have no
+'Step k' heading, and the sections that carry them landed in the same commit as the pre-registration
+(cd14a403), so they fail O1 and O3. Renaming the headings cannot cure that, because O3 is a fact of the
+commit history. The skipped step is the four-step order (strict, one commit each, memory of 2026-11-18).
+It goes to amos-assistant with the build.
+
+**Simulation leg:** scripts/mc_cl1247_2_calendar.py (record artifacts/mc_cl1247_alive_deadline/run3.json),
+unchanged. No new run.
+
+**Agreement (this build):** the simulation and the live replay agree that E tightens only outage-inflated
+deadlines (21 of 156 live stages, none loosened) and keeps the panel green. They disagree with the
+pre-registered verdict, which the near-ties decided. The build follows the evidence over the verdict, as
+a provisional that Hussain confirms or reverts.
