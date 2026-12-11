@@ -72,3 +72,64 @@ def apply_hysteresis(standing: str, recent_raw: Sequence[str]) -> Tuple[str, str
         return first, (f"flipped after {HYSTERESIS_DAYS} consecutive "
                        f"{first} days (hysteresis, P-R24 pattern)")
     return standing, "standing label holds"
+
+
+# ------------------------------------------- the standing label (F327 / CL-1410)
+#
+# THE GAP (CL-1410, measured 2026-12-10, research/R-FABRIC-CONTRACT-2026-12-10.md
+# section 5): `apply_hysteresis` had no production caller and no store kept
+# a day's label, so every stamped label was one day's raw read and a flip
+# could not be counted. `standing_from_history` is the one place the ruled
+# 5-day rule is applied to a recorded history; the history is the raw reads
+# (`prospecting/timeframe_label_history.py`), and the standing label is
+# DERIVED from them on every read, never stored beside them, so the two can
+# never disagree.
+
+#: The bars creation hunts besides 1d (config/hunt_config.yaml `intervals`,
+#: every class; pinned equal by tests/test_cl1410_timeframe_label_hysteresis.py).
+#: The L0 sentinel reads daily bars only, so these are labelled UNMEASURED
+#: with that basis, never estimated: CL-24 (ledger) declined to extend the
+#: label's coverage, no leg validating range/cost as a selector.
+INTRADAY_BARS = ("8h", "4h", "1h", "15m")
+
+
+def standing_from_history(history: Sequence[Tuple[str, str]]
+                          ) -> Tuple[str, str, Optional[str], int]:
+    """Replay a per-day history of RAW reads, `(day, raw_label)`, into the
+    standing label. Returns `(standing, why, standing_since, flips)`.
+
+    One read per day: a later read of the same day replaces an earlier one
+    (a same-day re-run of the tick). Days replay in date order.
+
+    SEEDING, stated: UNMEASURED is an ABSENCE (P-R34: "never guessed"), not
+    a side, so the first MEASURED read fills it, and that is not a flip. A
+    FLIP is a move between SUITABLE and UNSUITABLE and happens only through
+    `apply_hysteresis` (five consecutive reads on the other side; an
+    UNMEASURED read breaks the run). A standing label is never returned to
+    UNMEASURED by missing data: absence of evidence is not evidence of a
+    flip (the rule's own docstring above); `standing_since` and the raw read
+    ride the stamp so a reader sees how old the standing is."""
+    by_day: dict = {}
+    for day, raw in history:
+        if raw not in (SUITABLE, UNSUITABLE, UNMEASURED):
+            raise TimeframeLabelMisuse(f"unknown raw label {raw!r} on {day}")
+        by_day[str(day)] = raw
+    standing, since, flips = UNMEASURED, None, 0
+    why = "no measured day on record — unmeasured, never guessed (P-R34)"
+    raws: list = []
+    for day in sorted(by_day):
+        raw = by_day[day]
+        raws.append(raw)
+        if standing == UNMEASURED:
+            if raw != UNMEASURED:
+                standing, since = raw, day
+                why = (f"seeded {day} by the first measured read (an "
+                       "absence filled, not a flip)")
+            continue
+        new, w = apply_hysteresis(standing, raws)
+        if new != standing:
+            flips += 1
+            standing, since, why = new, day, w
+        else:
+            why = w
+    return standing, why, since, flips

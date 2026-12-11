@@ -825,6 +825,12 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     # the strip-stamps mutation test pins it). Universe context comes
     # from every quality-passed reading this tick.
     from adaptive_apex.prospecting.condition_stamps import stamps_for
+    # F327 / CL-1410: P-R34's 5-day hysteresis reads the per-day raw-label
+    # history beside the table; today's raw reads are appended after the
+    # table is saved (timeframe_label_history.py).
+    from adaptive_apex.prospecting import timeframe_label_history as _tlh
+    _label_store = _tlh.store_beside(table_path)
+    _label_hist, _label_bad = _tlh.load(_label_store)
     _vols = [r.daily_vol for _, _, r in readings
              if r.quality_passed and r.daily_vol is not None]
     _amihuds = [r.amihud_illiquidity for _, _, r in readings
@@ -869,7 +875,9 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             bucket_weight=(bucket_weight or {}).get(node.instrument),
             stamps=stamps_for(
                 reading, universe_vols=_vols, universe_amihuds=_amihuds,
-                round_trip_cost=_rt_cost.get(node.asset_class, 0.032)),
+                round_trip_cost=_rt_cost.get(node.asset_class, 0.032),
+                label_history=_label_hist.get(
+                    (node.instrument, node.venue, "1d"), ())),
             # F323 / CL-1417: contract Q1's ruled fields 5 to 7.
             code_ref=code,
             data_ref=data_refs[f"{node.instrument}@{node.venue}"],
@@ -879,6 +887,11 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     table = TargetingTable(generated_on=on, ledger_ref=str(ledger.path),
                            rows=table_rows, mode="shadow")
     save_table(table, table_path)
+    _labels_recorded = _tlh.record(_label_store, day=on, rows=(
+        (r.instrument, r.venue, "1d",
+         r.stamps["timeframe_labels"]["1d"]["raw"],
+         r.stamps["timeframe_labels"]["1d"]["basis"])
+        for r in table_rows))
     return {
         "universe": len(snapshot.all_nodes),
         "buckets": {k: len(v) for k, v in sorted(buckets_seen.items())},
@@ -890,6 +903,10 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
         "p_r9_shortfall_recorded": shortfall,
         "table_rows": len(table_rows),
         "table_mode": table.mode,
+        #: F327 / CL-1410: raw 1d label reads appended this tick, and
+        #: history lines that did not parse (counted, never dropped silently).
+        "label_history_recorded": _labels_recorded,
+        "label_history_unparsed": _label_bad,
         #: The tick's raw material, for the allocator's evidence fold —
         #: in-memory hand-off, not a second store.
         "readings": readings,

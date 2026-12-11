@@ -32,10 +32,15 @@ DETERMINISM: pure functions of supplied readings; dates supplied.
 
 from __future__ import annotations
 
-from typing import Mapping, Optional, Sequence
+from typing import Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.prospecting.sentinel import SentinelReading
-from adaptive_apex.prospecting.timeframe_labels import raw_label
+from adaptive_apex.prospecting.timeframe_labels import (
+    INTRADAY_BARS,
+    UNMEASURED as UNMEASURED_LABEL,
+    raw_label,
+    standing_from_history,
+)
 
 UNMEASURED = "unmeasured"
 
@@ -59,10 +64,20 @@ def _quartile_tier(value: float, all_values: Sequence[float]) -> str:
 def stamps_for(reading: SentinelReading, *,
                universe_vols: Sequence[float],
                universe_amihuds: Sequence[float],
-               round_trip_cost: float) -> Mapping[str, object]:
+               round_trip_cost: float,
+               label_history: Optional[Sequence[Tuple[str, str]]] = None
+               ) -> Mapping[str, object]:
     """The P-R38 stamp block for one instrument's daily reading. Reads
     the SAME sentinel outputs the table already carries — no new fetch,
-    no new look, zero KC4."""
+    no new look, zero KC4.
+
+    `label_history` (F327 / CL-1410) is this instrument's recorded 1d RAW
+    reads, `(day, raw_label)`, before today (`timeframe_label_history.load`).
+    Supplied, the 1d label is the STANDING label under P-R34's 5-day
+    hysteresis and today's raw read rides beside it as `raw`; omitted, the
+    label is today's raw read and its basis says hysteresis was not
+    applied. The four intraday bars are labelled UNMEASURED with their
+    basis."""
     vol = reading.daily_vol
     stamps: dict = {
         "vol_regime_label": (_tertile(vol, universe_vols)
@@ -81,11 +96,33 @@ def stamps_for(reading: SentinelReading, *,
                                     "sentinel (gap named)")
     else:
         stamps["movement"] = UNMEASURED
-    label, why = raw_label(
+    raw, why = raw_label(
         median_range_share=reading.median_abs_return,
         round_trip_cost=round_trip_cost,
         vetted_volume=reading.median_dollar_volume is not None)
-    stamps["timeframe_labels"] = {"1d": {"label": label, "basis": why}}
+    if label_history is None:
+        # No history supplied: the raw read, said so (never a silent
+        # standing label).
+        daily = {"label": raw, "raw": raw,
+                 "basis": (f"raw read only, hysteresis NOT applied (no "
+                           f"label history supplied): {why}")}
+    else:
+        standing, hwhy, since, flips = standing_from_history(
+            list(label_history) + [(reading.computed_on, raw)])
+        daily = {"label": standing, "raw": raw,
+                 "basis": (f"standing {standing} since {since} ({hwhy}); "
+                           f"today's raw read {raw}: {why}"),
+                 "standing_since": since, "flips": flips,
+                 "days_on_record": len({str(d) for d, _ in label_history}
+                                       | {reading.computed_on})}
+    labels: dict = {"1d": daily}
+    for bar in INTRADAY_BARS:
+        labels[bar] = {"label": UNMEASURED_LABEL,
+                       "basis": ("no intraday bars at L0 (the sentinel "
+                                 "reads daily closes): unmeasured, never "
+                                 "guessed (P-R34; CL-24 kept coverage at "
+                                 "1d)")}
+    stamps["timeframe_labels"] = labels
     stamps["stamped_on"] = reading.computed_on
     stamps["use"] = ("P-R38: priors and routing hints for the spawner "
                      "(R-CL-30); NEVER gates; the judge has no access")

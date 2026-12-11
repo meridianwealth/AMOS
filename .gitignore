@@ -254,6 +254,7 @@ data/governance/backup/
 /data/prospecting/screen_buckets.json
 /data/prospecting/stamp_weights.json
 /data/prospecting/table_k.json
+/data/prospecting/timeframe_label_history.jsonl
 /data/prospecting/targeting_table.json
 /data/receipts/chain.jsonl
 /data/runs/command_map.json
