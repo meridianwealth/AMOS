@@ -1,0 +1,7 @@
+ledger rows 160692 2026-09-01 -> 2026-12-11
+events {'LOOK': 104491, 'ACQUISITION_PROPOSAL': 24874, 'INDEX_VALUE': 4774, 'FOCUS_DECISION': 976, 'SHADOW_CHALLENGE': 123, 'BUDGET_REALLOCATION': 2, 'SHADOW_PROMOTION': 31, 'ACQUISITION_FETCH': 25421}
+PIN/PARK rows 0
+table on None rows 120 patches 10 pinned 0 manual_lane 0
+rows per patch on the table: max 63 patches with >=3: 6
+universe universe_u-2026-12-11.json nodes 1187 patches 1 median nodes/patch 1187 max 1187
+O3 typed row: WHOLE LEDGER REFUSED: C:\Users\info\AppData\Local\Temp\tmphb_xeuro\fabric_ledger.jsonl:2001: could not read row 'park-hand-1' — KeyError: 'occurred_at'. The whole file is refused rather than this row skipped: a ledger that
