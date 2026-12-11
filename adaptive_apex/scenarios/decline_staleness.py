@@ -1313,7 +1313,20 @@ def surface() -> tuple:
 #: and the "fill" hits (J1-1, D1-4) are order-gated (#54). None is discharged by a reconciler-side cash mirror
 #: no scenario calls. No decline changes.
 #: ~~VERIFIED_ON = "2026-12-04"~~ (struck 2026-12-10 by the note above)
-VERIFIED_ON = "2026-12-10"
+#: **ARRIVAL, 2026-12-11 (F90 / CL-1364, session A12, worktree wt-A12): `execution/ibkr_listing.py` enters the
+#: surface. HARVEST NIL, re-read:** the module maps a vendor suffix to the IBKR exchange codes of its market and
+#: reads a listing out of a secdef search row or a recorded `conid_source`; `scripts/ibkr_cost_preview.resolve_conid`,
+#: `execution/quote_coverage.measured_spreads` and `research/cell_cost.quote_record` use it to keep a contract
+#: and a stored quote on the suffix's own listing. It is pure, places, sizes and sends nothing, and no scenario
+#: module imports it. Every DeclineEvidence of both harnesses (40, read by walking the imported modules' dict,
+#: list and tuple values, as the 2026-12-10 note did) was searched by word, struck text excluded, for listing,
+#: exchange, conid, contract, ibkr, suffix, hkex, sehk, multi-list, quote, spread, symbol, venue, secdef and
+#: preview. Three hits, each read in context: G4-1's "spread" (`g4_1_oracle` sits inside `if e.order_size_gbp
+#: > 0`, order-gated #54), C3-1's "spread" (liquidity_regime classifies a spread; the oracle is order-gated)
+#: and D5-4's "venue" (`venue_availability.py` discharged the venue concept; the oracle needs an order). None
+#: turns on which listing a contract is on. No decline changes.
+#: ~~VERIFIED_ON = "2026-12-10"~~ (struck 2026-12-11 by the note above)
+VERIFIED_ON = "2026-12-11"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1411,6 +1424,7 @@ VERIFIED_SURFACE = (
     "execution/estimator_grades.py",   # arrived 2026-09-26, harvest NIL
     "execution/fee_ladder.py",          # arrived 2026-09-28, harvest NIL
     "execution/fees.py",
+    "execution/ibkr_listing.py",   # arrived 2026-12-11 (F90 / CL-1364), harvest NIL: listing identity; no decline turns on it
     "execution/impact_estimate.py",
     "execution/intraday_spread_profile.py",
     "execution/kappa_estimate.py",  # arrived 2026-10-16 (F10), harvest NIL: D1-4/G4-1 need an ORDER; no LiquidityRegime

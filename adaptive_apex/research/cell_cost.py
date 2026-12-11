@@ -712,6 +712,7 @@ def quote_record(held: str, day: date, quote_ledger: Optional[str] = None,
     None keeps the US regular session, unchanged."""
     from datetime import timedelta
     from adaptive_apex.execution.spread_estimate import quote_rth_window_summary
+    from adaptive_apex.execution.ibkr_listing import stored_row_is_other_listing
     path = quote_ledger or QUOTE_LEDGER
     if not os.path.exists(path):
         return None
@@ -725,7 +726,10 @@ def quote_record(held: str, day: date, quote_ledger: Optional[str] = None,
                 r = json.loads(line)
             except ValueError:
                 continue
-            if isinstance(r, dict) and r.get("symbol") == held:
+            # F90 / CL-1364: a run whose own conid_source names another
+            # listing than the held name's suffix is not the held name's quote.
+            if (isinstance(r, dict) and r.get("symbol") == held
+                    and not stored_row_is_other_listing(r)):
                 rows.append(r)
     if not rows:
         return None

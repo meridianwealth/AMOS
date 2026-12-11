@@ -211,6 +211,7 @@ def measured_spreads(root: str = ".") -> Dict[str, Tuple[str, str, float]]:
     per instrument. An undated row, a row with no median, or an IBKR row with
     no REALTIME sample is not a measurement and is skipped (never a zero)."""
     import os
+    from adaptive_apex.execution import ibkr_listing as _ibkr_listing
     from adaptive_apex.governance import jsonl_rows
     out: Dict[str, Tuple[str, str, float]] = {}
     for parts in SPREAD_STORES:
@@ -225,6 +226,10 @@ def measured_spreads(root: str = ".") -> Dict[str, Tuple[str, str, float]]:
             if not sym or not on or med is None:
                 continue
             if ibkr and int(r.get("counted") or 0) <= 0:
+                continue
+            # F90 / CL-1364: a quote taken on ANOTHER listing (the row's own
+            # conid_source names it) is not this instrument's spread.
+            if ibkr and _ibkr_listing.stored_row_is_other_listing(r):
                 continue
             if not ibkr and not r.get("measured"):
                 continue

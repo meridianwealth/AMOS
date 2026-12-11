@@ -54,6 +54,8 @@ import yaml
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex.execution import ibkr_listing as _L  # noqa: E402  (F90 / CL-1364)
+
 CFG = os.path.join(REPO, "config", "system.yaml")
 OUT = os.path.join(REPO, "data", "health", "ibkr_cost_previews.jsonl")
 
@@ -191,6 +193,13 @@ def resolve_conid(session, base: str, symbol: str, timeout: int,
             f"so it is never searched: register its conid in "
             f"ibkr.symbol_to_conid from an authenticated read. Searched as a "
             f"stock, spot gold resolved to an unrelated OTC stock (CL-352)")
+    if (sec_type == "STK" and _L.is_listing_suffix(symbol)
+            and _L.listings_for(symbol) is None):
+        raise PreviewRefused(
+            f"{symbol}: the suffix {_L.suffix_of(symbol)} names a market with no "
+            f"row in execution/ibkr_listing.SUFFIX_LISTINGS, so the listing a "
+            f"search row is on cannot be checked and nothing is searched. Add "
+            f"the market's IBKR exchange codes there, with their basis (CL-1364)")
     # **A CASH PAIR IS SEARCHED IN ITS DOTTED FORM.** Measured against the live
     # gateway on 2026-09-29: `{"symbol": "CHF.ZAR", "secType": "CASH"}` returns the
     # cross, conid 208558349.
@@ -283,6 +292,28 @@ def resolve_conid(session, base: str, symbol: str, timeout: int,
                 f"{seen}. A near match is a different contract and is never "
                 f"priced (CL-352)")
         rows = named
+
+    # F90 / CL-1364: THE ROW MUST BE ON THE LISTING THE SUFFIX NAMES. CL-352's
+    # filter keeps every exact-symbol row, and a name listed on several markets
+    # comes back as several of them in the venue's order: `0700.HK` was taken
+    # on Frankfurt (FWB), conid 823072172. Only rows on the suffix's own market
+    # (`execution/ibkr_listing.SUFFIX_LISTINGS`) are kept; where the answer
+    # names listings and none is the suffix's, nothing is priced. A row set
+    # that names NO listing at all keeps CL-352's rule (nothing contradicts it).
+    if sec_type == "STK" and _L.is_listing_suffix(symbol):
+        want = _L.listings_for(symbol)
+        seen = [_L.listing_of_row(x) for x in rows]
+        own = [x for x, lst in zip(rows, seen) if lst is not None and lst in want]
+        if own:
+            rows = own
+        elif any(lst is not None for lst in seen):
+            raise PreviewRefused(
+                f"{symbol}: the secdef search for {query!r} returned "
+                f"{len(rows)} row(s) with the symbol, on listing(s) "
+                f"{sorted({s for s in seen if s})}, and none on the market "
+                f"{_L.suffix_of(symbol)} names ({sorted(want)}). Another "
+                f"listing is another currency, fee schedule and book, and is "
+                f"never priced as this instrument (CL-1364)")
 
     first = rows[0]
     conid = first.get("conid") or first.get("conId")
