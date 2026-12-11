@@ -133,3 +133,34 @@ built for CL-1328 on this run.
   20261108, truth 03:40, verdicts 05:03); 6 more NULL symbols add 24 cells.
 
 **Simulation leg:** scripts/mc_cl1328_null_pooled.py (run 1, record artifacts/mc_cl1328_null_pooled/run1.json); NOT ADOPTED.
+
+## Pre-registration, run 2 (committed BEFORE its gate `scripts/mc_cl1328_null_pooled_run2.py` exists)
+
+Counted as the second trial of the NULL leg's redesign (run 1: four arms, none adopted). Run 2 tests the gap run 1
+named: the plant's sample, not the reading.
+
+**What changes from run 1, and only this.**
+
+- **The plant:** 12 NULL symbols a seed, not 6, so 48 NULL cells a week (12 x 4 families).
+- **The clustered in-control world is centred.** The family effects v are drawn as before (s_v = 1.0), then
+  the intercept is solved so that the marginal admission rate, averaged over symbols, families and the effect
+  distribution, is exactly 0.05. This repairs run 1's stated flaw, which read a biased family as "in control".
+  The same centring is applied to every clustered scenario's pre-step weeks.
+- **Arms:**
+  - B0, the shipped `power_receipt` on the newest seed's 48 cells;
+  - B1, B0 plus the last K = 4 seeds pooled (192 cells), exact one-sided binomial at 0.01;
+  - B3, B0 plus a binomial CUSUM, p0 = 0.05, p1 = 0.10, h calibrated as in run 1 on 48-cell weeks (in-control
+    run length at least 52 weeks).
+  - K = 8 is dropped: run 1 showed it adds nothing over K = 4.
+- **Unchanged from run 1:** the scenarios (S10, S20 and SFAM from week 17), the bars (GREEN-1 0.05, GREEN-2
+  0.10, RED-1 0.80 by look 4, RED-2 0.90 by look 2, RED-3 0.80 by look 4), 2,000 timelines, every bar on all
+  three seeds, and the choice rule (fewest GREEN-2 false ambers, then B1 before B3 before B0).
+- **Seeds:** fixed 1328 and 20261211; fresh 71328.
+
+**What adoption would build:** `scripts/plant_strategies.py` PLAN at 12 NULL symbols, and the chosen reading in
+`plant_weekly.power_receipt`.
+
+**Cost:** about 25% more harness time a week (24 more cells on 96; seed 20261108 took about 83 minutes).
+
+**If nothing is adopted:** no third run on this mechanism. The finding goes to the hand-off: the weekly harness
+cannot hold the Judge's NULL rate to a doubling within a month at this cost.
