@@ -1,0 +1,32 @@
+leg family instrument first_paper ex_dates_held gross_yield drag15_bp drag30_bp
+HOLD-AAPL.US-1d buy_and_hold AAPL.US 2026-10-30 1 0.00076 1.14 2.28
+HOLD-ADI.US-1d buy_and_hold ADI.US 2026-10-30 1 0.00314 4.73 9.45
+HOLD-AVGO.US-1d buy_and_hold AVGO.US 2026-10-30 0 0 0.0 0.0
+HOLD-AZO.US-1d buy_and_hold AZO.US 2026-10-30 0 0 0.0 0.0
+HOLD-CAH.US-1d buy_and_hold CAH.US 2026-10-30 0 0 0.0 0.0
+HOLD-CAT.US-1d buy_and_hold CAT.US 2026-10-30 0 0 0.0 0.0
+HOLD-COR.US-1d buy_and_hold COR.US 2026-10-30 1 0.00189 2.84 5.68
+HOLD-COST.US-1d buy_and_hold COST.US 2026-10-30 1 0.02732 42.05 83.92
+HOLD-CTAS.US-1d buy_and_hold CTAS.US 2026-10-30 1 0.00229 3.44 6.87
+HOLD-DE.US-1d buy_and_hold DE.US 2026-10-30 0 0 0.0 0.0
+HOLD-EXPD.US-1d buy_and_hold EXPD.US 2026-10-30 1 0.00407 6.12 12.24
+HOLD-FAST.US-1d buy_and_hold FAST.US 2026-10-30 0 0 0.0 0.0
+HOLD-GWW.US-1d buy_and_hold GWW.US 2026-10-30 1 0.00173 2.6 5.19
+HOLD-LIN.US-1d buy_and_hold LIN.US 2026-10-30 1 0.00306 4.6 9.2
+HOLD-LRCX.US-1d buy_and_hold LRCX.US 2026-10-30 1 0.00159 2.39 4.79
+HOLD-MSFT.US-1d buy_and_hold MSFT.US 2026-10-30 1 0.00193 2.9 5.79
+HOLD-ORLY.US-1d buy_and_hold ORLY.US 2026-10-30 0 0 0.0 0.0
+HOLD-RSG.US-1d buy_and_hold RSG.US 2026-10-30 0 0 0.0 0.0
+HOLD-SCCO.US-1d buy_and_hold SCCO.US 2026-10-30 1 0.00732 11.06 22.11
+HOLD-TJX.US-1d buy_and_hold TJX.US 2026-10-30 1 0.00352 5.29 10.59
+HOLD-TT.US-1d buy_and_hold TT.US 2026-10-30 1 0.00242 3.64 7.28
+HOLD-WM.US-1d buy_and_hold WM.US 2026-10-30 1 0.0039 5.88 11.75
+S-BG-0238 breakout AMD.US 2026-09-01 0 0 0.0 0.0
+S-BG-0239 ma_cross AMD.US 2026-09-01 0 0 0.0 0.0
+S-BG-10696 divergence AIQUY.US 2026-09-21 0 0 0.0 0.0
+S-BG-10924 macd ATEYY.US 2026-09-21 1 0.00094 1.4 2.81
+S-BG-11265 rsi_reversion CHRW.US 2026-09-21 0 0 0.0 0.0
+S-BG-14325 stoch_rsi MCK.US 2026-09-24 1 0.00087 1.31 2.62
+S-BG-15164 stretch_reversion PSO.US 2026-09-28 0 0 0.0 0.0
+w=0.15: legs 29, drag bp median 1.31, max 42.05, zero 13
+w=0.3: legs 29, drag bp median 2.62, max 83.92, zero 13
