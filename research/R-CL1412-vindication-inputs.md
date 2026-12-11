@@ -99,3 +99,22 @@ closure fact was never available at write time, so it has to be read where the v
 - P-R39 stays empty because no multi lane exists (R-CL-27). That is a declared state, not this row's to build. The
   record now says so instead of "no gate outcomes".
 
+## 2. Step 2 — graded sources on deciding a direction from two small binomial samples (session A13, 2026-12-11)
+
+**Four-step: step 2 of 4**
+
+| # | Source | Finding | Scope | Grade |
+|---|---|---|---|---|
+| 1 | Agresti & Caffo, "Simple and effective confidence intervals for proportions and differences of proportions result from adding two successes and two failures", The American Statistician 54(4), 2000 | the naive comparison of two proportions behaves badly at small counts. A shrunk (pseudo-count) comparison has close to nominal coverage | two-sample binomial, small n | A |
+| 2 | Kruschke, "Bayesian estimation supersedes the t test", Journal of Experimental Psychology: General 142(2), 2013 | decide a difference from the posterior of the difference, with a stated region of practical equivalence. "Undecided" is a legitimate outcome, not a forced sign | two-group comparison | A |
+| 3 | Efron & Morris, "Stein's paradox in statistics", Scientific American 236(5), 1977 (popular account of their JASA papers) | shrinking many small-sample rates toward a pooled rate dominates treating each alone | many parallel rates | A (summary of refereed work) |
+| 4 | Russo, Van Roy, Kazerouni, Osband & Wen, "A Tutorial on Thompson Sampling", Foundations and Trends in ML 11(1), 2018 | **arguing the other way:** acting on posterior draws under uncertainty is what makes a bandit learn. A rule that holds until it is sure under-explores and learns slowly | sequential allocation with regret | A |
+
+**What it settles.**
+- Decide on A: rows 1 to 3 agree that a raw-sign comparison of two small binomial samples is the wrong rule. The
+  comparison should be shrunk toward the pooled rate, and "undecided" must be an outcome.
+- Row 4 argues the other way. A hold slows learning, and that cost is real. But P-R40's step is not the bandit's
+  exploration. The shadow slice (P-R5) is the exploration, and it runs every tick whatever the weights do. P-R40 moves a
+  prior weight once a phase. Row 4's cost therefore falls on how fast a weight moves, not on whether anything is
+  explored, and the simulation measures that cost (power at the measured N).
+
