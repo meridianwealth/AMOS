@@ -1,9 +1,10 @@
 {
- "addendum": 1456,
+ "addendum": 1715,
  "cluster": "F43-TRUSTED-PREFIX-UNENFORCED",
  "dispositions": {
+  "1115": "DONE",
   "957": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A8"
+ "session": "A11"
 }
