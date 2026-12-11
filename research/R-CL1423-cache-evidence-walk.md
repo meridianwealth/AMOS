@@ -156,6 +156,8 @@ holds the point-in-time vendor record the PIT replay stands on, so a restatement
 proven from the branch and not only from the live disk. "Whole" now means every E store
 the class table names, not every one the walker happened to visit.
 
+## 3a. Step 4 pre-registration
+
 **Pre-registration for step 4:** the build's plants (RED on HEAD) are written before
 the code:
 (a) a whole take captures a D/E file under `data/cache/`;
