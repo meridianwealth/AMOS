@@ -267,6 +267,13 @@ def classify_leg_step(step: Optional[Mapping], *, as_of: str,
     if step.get("pending_expired"):
         return STUCK, ("a pending order was DROPPED as stale "
                        f"({step['pending_expired'].get('reason', '')[:120]})")
+    if step.get("scale_break"):
+        # F320 / CL-1397: the engine HELD a close on another scale (`t1_paper._scale_break`).
+        # It is not a quiet leg nor a late bar: the vendor served a print the path cannot
+        # book, and the leg waits until it is corrected or a person reads it.
+        sb = step["scale_break"]
+        return STUCK, (f"a close on {sb.get('date')} at x{sb.get('ratio')} of {sb.get('previous_date')}'s "
+                       f"was HELD as a change of scale, not booked (CL-1397)")
     trades = int(step.get("trades_this_step") or 0)
     if trades > 0:
         return ACTIVE, f"{trades} trade(s) on new bars"

@@ -1,0 +1,29 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 39%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 56%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+................................................                         [100%]
+1272 passed in 557.45s (0:09:17)
+focused (test-select-4 direct, with scanners): 77 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/testing/forward_exposure.py, adaptive_apex/testing/t1_paper.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/testing/forward_exposure.py, adaptive_apex/testing/t1_paper.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 6 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 6 collected, 6 passed (sealed, read-only, snapshot 64a210e7239d, 20.8 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

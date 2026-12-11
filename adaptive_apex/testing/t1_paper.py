@@ -320,6 +320,52 @@ def _carried_is_stale(last, closes, prev_in_series) -> bool:
     return last is None or last not in closes or prev_in_series != last
 
 
+#: F320 / CL-1397: what the hold records, so a reader can tell it from a quiet leg.
+SCALE_BREAK_RULE = ("F320 / CL-1397: a close at x{bound:g} or more of the bar before it (or at its "
+                    "inverse or less) is a change of scale, not a market move; the step stops before "
+                    "it and steps it next cycle if the vendor has corrected it")
+
+
+def _scale_break(dates: Sequence[str], closes: Mapping[str, float],
+                 after: str) -> tuple:
+    """F320 / CL-1397: (index, record) of the first bar after `after` whose close is
+    `budget_estimator.UNMARKED_RESCALE` times or more its predecessor's, either way,
+    or a non-positive close; (None, None) where there is none.
+
+    THE GAP. Every engine here marks equity by the ratio of two closes and never asks
+    whether the two are on one scale. On 2026-10-10 S-BG-7900 (MXNZAR.FOREX) was
+    stepped on a close about 1000 times the one before it (equity 0.958 -> 959.1, the
+    cached close since 0.912 -> 0.896); the next window carried the corrected bar, the
+    store had already booked the step, and `step_paper` never revisits a bar it has
+    processed. So one bad print became a permanent x1001 in the leg's path.
+
+    WHAT THE HOLD DOES THAT A READER'S EXCLUSION DOES NOT. The bar is not consumed:
+    the step ends before it, the snapshot names it (`scale_break`), and the next cycle
+    tries again on whatever the vendor then serves. A corrected print steps normally
+    and the path never carries the break; a scale change that persists keeps the leg
+    held and named every cycle, never booked as a return. A real move of that size
+    is not one a daily close makes (A4's measured largest genuine paper step was
+    0.23, research/R-CL1183-measure-2026-12-10.txt). The bound is the one owner's,
+    `budget_estimator.UNMARKED_RESCALE` (R-CL1183-1, chosen a priori: an order of
+    magnitude), read, never copied. No clock, no randomness."""
+    from adaptive_apex.testing.budget_estimator import UNMARKED_RESCALE as bound
+    for i in range(1, len(dates)):
+        d = dates[i]
+        if d <= after:
+            continue
+        p0, p1 = closes.get(dates[i - 1]), closes.get(d)
+        if p0 is None or p1 is None:
+            continue
+        p0, p1 = float(p0), float(p1)
+        broken = p0 <= 0 or p1 <= 0 or p1 / p0 >= bound or p1 / p0 <= 1.0 / bound
+        if broken:
+            return i, {"date": d, "previous_date": dates[i - 1],
+                       "previous_close": p0, "close": p1,
+                       "ratio": (p1 / p0) if p0 > 0 else None,
+                       "bound": bound, "rule": SCALE_BREAK_RULE.format(bound=bound)}
+    return None, None
+
+
 def step_paper(state_path, telemetry_path, *, strategy_id: str,
                family: str, instrument: str, params: Mapping,
                series: Sequence, cost_side: float,
@@ -378,6 +424,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
     hold_px = prior.get("hold_px") if prior else None
     last = prior["last_date"] if prior else None
     pending: Optional[str] = prior.get("pending") if prior else None
+    stop, scale_break = _scale_break(dates, closes, max(start_after, last or ""))  # F320 / CL-1397
 
     #: `G14 CP-PENDING-EXPIRY` (2026-09-26, ledger addendum 439). A decision
     #: CARRIED IN from a previous call is only fresh if the bar about to be
@@ -390,6 +437,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
 
     trades, rets = [], []
     for i, d in enumerate(dates):
+        if stop is not None and i >= stop:
+            break                                  # F320 / CL-1397: held, named below
         if d <= start_after:
             continue
         if last is not None and d <= last:
@@ -517,6 +566,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
         # Recorded, never silent: a dropped order is a decision the engine
         # declined to act on, and a reader of the state must be able to see it.
         snapshot["pending_expired"] = expired
+    if scale_break is not None:                     # F320 / CL-1397
+        snapshot["scale_break"] = scale_break
     if delay is not None:
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
@@ -614,6 +665,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
     equity = float(prior["equity"]) if prior else 1.0
     hold_px = prior.get("hold_px") if prior else None
     last = prior["last_date"] if prior else None
+    stop, scale_break = _scale_break(dates, closes, max(start_after, last or ""))  # F320 / CL-1397
     orders = _load_orders(prior, "side", last, closes, delay)
     carried = bool(orders)
     lost = _conversion_lost(prior, last, closes, delay)     # CL-534's leftover
@@ -622,6 +674,8 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
 
     trades, rets = [], []
     for i, d in enumerate(dates):
+        if stop is not None and i >= stop:
+            break                                  # F320 / CL-1397: held, named below
         if d <= start_after:
             continue
         if last is not None and d <= last:
@@ -719,6 +773,8 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                 "fill_rule": delay.record()}
     if expired is not None:
         snapshot["pending_expired"] = expired
+    if scale_break is not None:                     # F320 / CL-1397
+        snapshot["scale_break"] = scale_break
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
         snapshot[_seam.TAG] = series_tag
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
@@ -794,6 +850,7 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
     booked = (float(prior["target"]) if prior and prior.get("target") is not None
               else (1.0 if holding > 0 else 0.0))
     last = prior["last_date"] if prior else None
+    stop, scale_break = _scale_break(dates, closes, max(start_after, last or ""))  # F320 / CL-1397
     pending = prior.get("pending") if prior else None
     if isinstance(pending, str):
         pending = {"enter": 1.0, "exit": 0.0}.get(pending)
@@ -802,6 +859,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
 
     trades, rets = [], []
     for i, d in enumerate(dates):
+        if stop is not None and i >= stop:
+            break                                  # F320 / CL-1397: held, named below
         if d <= start_after:
             continue
         if last is not None and d <= last:
@@ -882,6 +941,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                 "object": "station"}
     if expired is not None:
         snapshot["pending_expired"] = expired
+    if scale_break is not None:                     # F320 / CL-1397
+        snapshot["scale_break"] = scale_break
     if delay is not None:
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
@@ -916,6 +977,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
     booked = (float(prior["target"]) if prior and prior.get("target") is not None
               else (1.0 if holding > 0 else 0.0))
     last = prior["last_date"] if prior else None
+    stop, scale_break = _scale_break(dates, closes, max(start_after, last or ""))  # F320 / CL-1397
     orders = _load_orders(prior, "target", last, closes, delay)
     carried = bool(orders)
     lost = _conversion_lost(prior, last, closes, delay)     # CL-534's leftover
@@ -924,6 +986,8 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
 
     trades, rets = [], []
     for i, d in enumerate(dates):
+        if stop is not None and i >= stop:
+            break                                  # F320 / CL-1397: held, named below
         if d <= start_after:
             continue
         if last is not None and d <= last:
@@ -1003,6 +1067,8 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                 "object": "station", "fill_rule": delay.record()}
     if expired is not None:
         snapshot["pending_expired"] = expired
+    if scale_break is not None:                     # F320 / CL-1397
+        snapshot["scale_break"] = scale_break
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
         snapshot[_seam.TAG] = series_tag
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
