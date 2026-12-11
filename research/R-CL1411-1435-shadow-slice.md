@@ -203,3 +203,92 @@ run-stamp reading replaced by the shipped one in Arm B: P6 must fail). Healthy r
 **What decides.** P1 holding is the measured reason S1 is recommended over S2; P1 failing withdraws the
 recommendation (S2 is then offered as recommended, and the note says so). P3-P4 decide the seed is built as
 pre-registered. P5-P6 decide P3 of CL-1435 is built. A failed prediction is recorded, never repaired after reading.
+
+## 5. Step 4b: results of the pre-registration (section 4, 54e0e307)
+
+**Four-step: step 4 of 4**
+
+The gate `scripts/mc_cl1411_shadow_slice.py` was committed alone at 3ad5efa6, after 54e0e307, and run once
+afterwards against the live tree's stores (2026-12-11): record `artifacts/cl1411_shadow_slice/gate_run1.json`,
+2,000 worlds a seed for Arm N, 500 for Arm C. Feasibility block FEASIBLE at the top level (19 d-era challenge rows
+carrying both sides' counts; 86 allocating ticks). The plants ran at 300 worlds:
+`artifacts/cl1411_shadow_slice/plant_charsum_run1.txt` and `plant_fallback_run1.txt`. Disclosed: the build's edit to
+`focus_allocator.py` was made while the plant runs were going; the gate imports only `d_probability` and `D_PROB`
+from it, and neither changed.
+
+| prediction | seed 1411 | seed 20261211 | seed 14351211 (fresh) | held |
+|---|---|---|---|---|
+| P1 S2 null rate >= 3x S1's | S1 0.0290, S2 0.1995 | S1 0.0365, S2 0.1935 | S1 0.0280, S2 0.2005 | yes, all three |
+| P2 S1 null rate <= 0.25 | 0.0290 | 0.0365 | 0.0280 | yes |
+| P3 live: O1 leaves 10 never challenged, O2 leaves 0 | 10, 0 | 10, 0 | 10, 0 | yes |
+| P4 plant: O2 within 35 ticks in 100%; O1 never in >= 20% | 1.000; 0.432 | 1.000; 0.468 | 1.000; 0.476 | yes |
+| P5 shipped day count 0, visits a day > 10x | 0 days, 52,517.4 against 3,914.0 | | | yes |
+| P6 run stamp >= 30 days, fraction off 0.0404 by > 2x | 60 days, 0.1975 | | | yes |
+
+**Verdict GREEN.** Plants: `--plant-charsum` turns P4 RED alone (O2's leg reaches the planted patch within 35 ticks
+in 0.52-0.57 of worlds); `--plant-fallback` turns P6 RED alone (0 days, fraction 0.0094). Every other prediction
+held under each plant.
+
+**What it means.** Under the null (no challenger better), one challenger a tick promotes on about 3% of ticks and
+O3's median 19 promote on about 20%: about 7x, all of it noise, since the cap keeps one and the slot changes hands to
+a patch no better than the one it displaces (S1's chosen-winner bias, Chou et al.). S1 stays recommended. The
+character-sum seed misses a planted patch for all 86 ticks in 43-48% of worlds (more than P4's 29% expectation,
+because consecutive date strings share residues); the ordinal reaches it within 35 ticks every time.
+
+**Disclosed limits.** Small N: 19 d-era challenge rows feed Arm N's draws (rates and attempts), so its rates are a
+shape, not a figure to carry. The null is one rate for every patch; a world where challengers differ is not
+simulated, so S2's gain in detecting a truly better patch sooner is unmeasured here (with the ordinal seed, S1 reaches
+every passive patch within 35 ticks). The plant-charsum share reads the real tick ids, so it is this estate's, not
+a general one.
+
+## 6. The drill's sections (FIX_DRILL steps 4-7, 9, 10, 13-15)
+
+**Differential.** CL-1411: (G1) the slice and seed depart from the pre-registration in code only — the mechanism is
+otherwise sound; (G2) the pre-registration's unit has no lever in the running fabric (L0 exhaustive, L1 unwired), so
+no code could conform to the letter without changing what d was ruled for. Separated by step 1: L0 looks are 941 a
+tick on every node regardless of the challenge, LOOK stages hold no L1, and O3's challenger count. Both hold: the
+seed is G1 (built), the size is G2 (asked). CL-1435: (H1) the caller is missing; (H2) the measurement the caller
+would publish is broken; (H3) the value has no consumer. Separated by the probe (52,517 a day from a constant 8
+divisor) and the reader grep: all three hold; H1 and H2 are built, H3 is a leftover.
+
+**Gap.** CL-1411: the rotation that should reach every passive patch reaches 15 of 25, and the slice's size has no
+recorded relation to the unit it was pre-registered in. Today, ten patches can never displace a drained focus however
+good they become, and the record cannot say what share of looks the challenge covered. CL-1435: nothing re-derives
+the slice at a boundary, and the function that would writes a constant-divided figure labelled measured. Today, the
+file says September for good.
+
+**Classification.** The seed: the pre-registered value, no new number. The size: S1 keeps the shipped count (one),
+adds a record; the ruling it does not meet (Q7's letter) is asked, PROVISIONAL, never resolved here. CL-1435: no ruled
+figure moves (N_FLOOR, the cap, 21 days); the consumer half would change what the creation loop spends visits on, so
+it is the sitting's (step 6) and logged, not built.
+
+**Pre-mortem.** Assume it failed in a month. (1) The ordinal counts ticks from a ledger a peer rotates or trims:
+the rotation jumps, coverage holds (any residue sequence that steps by one covers all). (2) A tick re-run under a new
+id: counted as a new tick, one residue skipped, said in the docstring. (3) A boundary rebuild clobbers A13's arms:
+the merge keeps every key it does not own, pinned by a test, A13 asked (msg b5dc7282, agreed). (4) bg_progress rows
+lose `t`: the rate excludes them and says how many; with no `t` at all the rebuild refuses rather than divide by 8.
+
+**Reconciliation.** Section 3.
+
+**Own measurement.** Measured on this tree's code against the live stores: `data/prospecting/fabric_ledger.jsonl`
+and `data/loop_state/bg_progress.jsonl` (step 1, the gate).
+
+**Simulation leg.** `scripts/mc_cl1411_shadow_slice.py`, R24 literal "research/R-CL1411-1435-shadow-slice.md section
+4", plants RED, healthy GREEN, fixed seeds 1411 and 20261211 and the fresh 14351211. Scenario coverage against the
+research: S1/S2 (selection bias across many challengers) is Arm N; S3 (pooling may make a correction unnecessary) is
+also Arm N, since d's prior is in place there and the 7x still shows; S4 (shares are problem-tuned) is why the size is
+asked, not chosen.
+
+**Break-test (step 14).** Reused holdout: Arm N draws from the same 19 rows step 1 read; disclosed, and it decides only
+a direction. Hindsight labels: none, no outcome enters the seed or the rebuild. Small N per cell: 19 rows, disclosed.
+Uncounted trials: S1 adds none; S2 would be a phase re-ruling, KC4-countable, said. Cost differences: none, the
+challenge spends no look. A settled ruling it re-opens: S1 does not meet Q7's letter, so it is a ruling ask, not a
+disposition. An existing module it duplicates: `hunt_allocation`'s `tick_ordinal % n` is the creation loop's own
+rotation, with its own ordinal; the fabric's is read from the fabric ledger, not shared, because the two loops tick
+apart.
+
+**Agreement:** the code, the vault and the research agree on the seed (ordinal; coverage), and on CL-1435's intent
+(re-derive at each boundary from measured inputs). They DISAGREE on the size: the vault's letter is 10% of looks, the
+code's mechanism has no looks to apportion, and the research says multiplying challengers at a fixed bar buys
+noise (A) unless pooling holds it (A, the other way); our Arm N says the pooling in place does not hold it (7x).
+That disagreement is R-CL1411-1.
