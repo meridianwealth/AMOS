@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1407-1-attention-ladder.md",
+ "rows": [
+  {
+   "key": "5ad062f386296e64",
+   "url": "https://arxiv.org/html/2601.13045v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes via summarizer; read stopped at 100000 of 108552",
+   "run": "6e3bb8e1-2531-49fc-804e-c50ae890dc05"
+  },
+  {
+   "key": "ef5153970e425952",
+   "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:97:y:1989:i:3:p:620-38",
+   "verdict": "SUMMARY-ONLY",
+   "why": "abstract quotes seen only via summarizer; full abstract not verbatim",
+   "run": "6e3bb8e1-2531-49fc-804e-c50ae890dc05"
+  },
+  {
+   "key": "f47d9c92fa6711ad",
+   "url": "https://ideas.repec.org/a/eee/ecmode/v151y2025ics0264999325001993.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "abstract quote seen only through summarizer output",
+   "run": "6e3bb8e1-2531-49fc-804e-c50ae890dc05"
+  },
+  {
+   "key": "f8814892d6914a12",
+   "url": "https://ar5iv.arxiv.org/html/1610.09726",
+   "verdict": "SUMMARY-ONLY",
+   "why": "all four quotes seen only via WebFetch summarizer",
+   "run": "6e3bb8e1-2531-49fc-804e-c50ae890dc05"
+  },
+  {
+   "key": "ff81ef96ea9af818",
+   "url": "https://ar5iv.arxiv.org/html/1707.07215",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote via summarizer; only first 100000 of 216942 chars read",
+   "run": "6e3bb8e1-2531-49fc-804e-c50ae890dc05"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6e3bb8e1-2531-49fc-804e-c50ae890dc05",
+   "cost_usd": 0.1681809,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "version": 1,
+ "note": "research/R-CL1407-1-attention-ladder.md",
+ "claims": [
+  {
+   "key": "138788993a5f35cc",
+   "claim": "The gate's P-ONESTEP REDs at about 1,200 flips.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "P-ONESTEP flips 1193-1222, RED all seeds",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "20657f8cb032934a",
+   "claim": "O1 (the letter with the shipped level_move) flips about 2,150 times a world, matching step 1's 1,887 on the real ticks.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1407-1-attention-ladder.md",
+   "why": "2,150 in gate; real-tick 1,887 not in primary store",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "2a1f156c477ae5b5",
+   "claim": "GREEN: K1-K4 held on seeds 1407, 20261211 and fresh 51689399, and the prediction held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "K1-K4 true on all three seeds, verdict GREEN",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "2b169c75e58671a2",
+   "claim": "Gate scripts/mc_r_cl1407_1_ladder.py (e4918e66, committed alone, unedited since; smoke-run on one world for crashes before its commit, no criterion read), run 2026-12-11.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:e4918e66",
+   "why": "gate committed alone; edit history unconfirmed",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "2d47c6573569cadd",
+   "claim": "The store shows the shipped level_move reversing 1,887 of 1,939 moves and the design's 10x never reaching L2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1407-1-attention-ladder.md",
+   "why": "1,887 of 1,939 not found in any primary store",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "2dc8d2856c76462b",
+   "claim": "report the L1/L0 work ratio per class each tick (C-D4), beside the design's a-priori 10x.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "design recommendation; no per-class ratio report exists",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "327ce69c32cb674c",
+   "claim": "The governor authorises each L1 look (authorise_look, compute UNMETERED as F326 / CL-1406 writes it).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/prospecting/budget_governor.py",
+   "why": "authorise_look exists; F326 unmetered claim unchecked",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "step label; no primary source",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "55875c4349ede5fc",
+   "claim": "Cost differences. ~18 scans a tick at ~3 s each, about a minute per tick on the measured series;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "scan time and ticks not in primary source",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "586797e8a688b81a",
+   "claim": "Any ratio is a new number with no basis, the design's 10x reaches L2 never, and the measured compute ratio (~960x) would reach it even less.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "960x compute ratio not in the gate record",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "5b8db3c2a6be757d",
+   "claim": "Held at L1 (G-D;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "fragment; design text only",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "5cd53f5b1816a4ed",
+   "claim": "O1' reaches L2 in 67-70% of simulated worlds, although on the 122 recorded ticks it never did: the simulated index law has a heavier upper tail than the recorded one, so this figure overstates O1''s reach on our data, and O1' is not recomme",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1407-1-attention-ladder.md",
+   "why": "67-70% in gate; 122 recorded ticks only in note",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "5ecd4cdc378c06ee",
+   "claim": "L1: observations x (permutations + 1) x features), and the ladder reports the L1/L0 work ratio per class.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1407_1_ladder.py",
+   "why": "work-ratio formula not checked; the run output has no ratio",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "6b327c02455adc48",
+   "claim": "Seed: 20261211; K1: pass; K2: pass; K3: pass; K4: pass; FLIPS O2c / O5 / O1: 3.61 / 24.77 / 2,146; MISS O2c / O5 (of ~48 good spells): 0.00 / 12.90; LAG O2c / O5: 0.00 / 2.56; LOAD O2c / O5 / O1': 13.9 / 8.0 / 21.4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "all seed 20261211 figures match after rounding",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "6d56277b2c2f0db8",
+   "claim": "Small N per cell. 122 ticks, 43 patches: enough to count flips (3 against 1,887); not enough to say L1 scans find anything, which nothing here claims.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "122 ticks, 43 patches, 1,887 not in record",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "890198c834458d4d",
+   "claim": "All five plants were RED on every seed: P-JUMP (about 123 multi-level moves a world), P-NOHOLD (about 1,640 patch-ticks at L2 or above with no probe), P-NOBAND (about 28.5 flips against the twin's 3.5), P-ONESTEP (about 1,210 flips) and P-S",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "all five plants RED; magnitudes match",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "8d92010d934ca743",
+   "claim": "Kept (R-002's shape is a second store).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "design opinion about R-002's shape; not checked",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "902ca7ff147ad252",
+   "claim": "GREEN twin O2c; every policy on the same seeded world per draw; fixed seeds 1407 and 20261211 and a fresh seed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1407_1_ladder.py",
+   "why": "same seeded world per draw; seeds 1407, 20261211, fresh",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "9239de5db8628bab",
+   "claim": "The scan's finding is a LOOK row at stage L1; the index and the focus cut do not read it (feeding it in is a change to a ruled formula, his, not asked here).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "design assertion, not checked in code",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "9674ecc94a2c1431",
+   "claim": "Kept: per member, a 331-member patch is ~331 scans at ~3 s (pre-mortem iv).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "331 members, 3 s scan not in gate record",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "975b4d94dae009b7",
+   "claim": "With a constant step the two are equal and nothing moves; with a per-level step it removes step 1's 1,887 reversals.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "1,887 step-1 figure absent from any primary store found",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "a90e0b7f0fd6f744",
+   "claim": "A settled ruling it re-opens. None: the hysteresis band stays CL-1392's; the index formula and the top-k cut are not touched; the freeze comment's reading (\"level moves are the focus allocation\") is the row's finding, not a ruling (no adden",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "did not search ledger for a ruling on the freeze comment",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "a91781e2db6f0453",
+   "claim": "O5's 2.4-tick LAG and ~13 missed spells a world come from its top-8 gate: a patch above the fabric mean but outside the top 8 never climbs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1407_1_ladder.py",
+   "why": "O5 gated top-8 descends others; lag 2.4, miss ~13",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "bb99b8bd44ac4972",
+   "claim": "move it with level_move against the step = the tick's fabric mean index, hysteresis HYSTERESIS as it stands (CL-1392's figure), at most one level, descent against the step into its level, never above L1;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "level_move and HYSTERESIS 0.15 exist; recommendation is design",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "c019e7bc5d6a1247",
+   "claim": "Record artifacts/mc_r_cl1407_1/run_2026-12-11.txt (stdout, with the full JSON).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "record exists with stdout and full JSON",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "c2d8b8fed17fdd77",
+   "claim": "What K4 does and does not show. The observed index is the true one in this world (the allocator writes what it computes), and a good spell begins when the index clears the same step O2c climbs on, so O2c's LAG of 0 is close to true by const",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1407_1_ladder.py",
+   "why": "policy and spells use same vals, same mean step; lag 0",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "cde631f31a3cb789",
+   "claim": "Seed: 51689399; K1: pass; K2: pass; K3: pass; K4: pass; FLIPS O2c / O5 / O1: 3.55 / 25.33 / 2,146; MISS O2c / O5 (of ~48 good spells): 0.00 / 13.57; LAG O2c / O5: 0.00 / 2.45; LOAD O2c / O5 / O1': 14.1 / 8.0 / 21.4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "all seed 51689399 figures match after rounding",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "d36f1028021814f5",
+   "claim": "Break-test of the recommendation (addendum 411's seven items):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "heading; addendum 411 items not checked",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "d75be68b47fea713",
+   "claim": "Simulation leg: scripts/mc_r_cl1407_1_ladder.py (R24 literal: RED plants P-JUMP, P-NOHOLD, P-NOBAND, P-ONESTEP and P-SILENT;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "all five named plants RED on all seeds",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "d94f59744b80c89e",
+   "claim": "Seed: 1407; K1: pass; K2: pass; K3: pass; K4: pass; FLIPS O2c / O5 / O1: 3.40 / 25.20 / 2,150; MISS O2c / O5 (of ~48 good spells): 0.00 / 12.52; LAG O2c / O5: 0.00 / 2.43; LOAD O2c / O5 / O1': 13.8 / 8.0 / 21.5",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "all seed 1407 figures match after rounding",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "e2061450fb945c51",
+   "claim": "Its load is lower (8 scans a tick against 18) but its flips are sevenfold (22 against 3) and it copies the top-k cut.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "gate shows O5 flips ~25 vs 3.5, load 8 vs 13.8",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "e2f5201e99a1970d",
+   "claim": "The twin (O2c) had MULTI 0, L2 0 and SILENT 0 in every world.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "O2c multi, l2, silent are 0 on all seeds",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  },
+  {
+   "key": "e44b60f05d070716",
+   "claim": "K5, reported. LOAD (L1 scans a tick, 43 patches): O2c about 14, O5 8, O1' about 21.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1407_1/run_2026-12-11.txt",
+   "why": "loads 13.8-14.1, 8.0, 21.4 match across seeds",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "ef5f13eaf0602643",
+   "claim": "On ratio: the design says ~10x and the store measures ~960x in compute; the recommendation sets that aside for L1 by holding there and records a work-count ratio instead.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1407-1-attention-ladder.md",
+   "why": "960x compute ratio not found in primary source",
+   "run": "d162cff5-9eb6-4fa8-a13d-0560043d93ae"
+  },
+  {
+   "key": "fedd1938d3eea023",
+   "claim": "C-D5): a patch that clears the step at L1 is recorded as \"L2 eligible, held: no availability probe (C-D5) and no L2 machinery\", and nothing runs.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "design wording; no L2-eligible row code found",
+   "run": "8c451ffb-e341-450d-bd51-73732d17d7c0"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8c451ffb-e341-450d-bd51-73732d17d7c0",
+   "cost_usd": 0.2882882,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "d162cff5-9eb6-4fa8-a13d-0560043d93ae",
+   "cost_usd": 0.341286,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

@@ -320,3 +320,15 @@ Own measurement: derived from data, the live `data/prospecting/fabric_ledger.jso
 (step 1, `research/data/R-CL1407-1/measure_ledger_2026-12-11.txt` and `measure_cost_2026-12-11.txt`).
 
 **Four-step: step 4 of 4**
+
+*Dated correction, 2026-12-11 (session A15), from `tools/verify_claims.py` (record
+`research/R-CL1407-1-attention-ladder.verify.json`):* one claim read WRONG. Step 3's *"Its load is lower (8 scans
+a tick against 18) but its flips are sevenfold (22 against 3)"* was checked against the gate record, where O5's
+load is 8 against O2c's ~14 and its flips ~25 against ~3.5. The step-3 figures are step 1's REPLAY on the 122
+recorded ticks (`research/data/R-CL1407-1/measure_ledger_2026-12-11.txt`: O5 load 8, 22 flips; O2c load 18,
+3 flips), not the gate's; both sources give the same direction (O5 about half the load, seven to eight times
+the flips). The step-3 text stands as written; this note names its source. The UNVERIFIABLE rows are design
+statements of the recommendation (not yet built) or step-1 figures held in `research/data/R-CL1407-1/`, not
+in the gate record the checker read. Re-fetch (`R-CL1407-1-attention-ladder.refetch.json`): all five sources
+re-read through a summary only (S2 and S4 abstract-only, as section 7 says); none was contradicted. Neither
+changes the recommendation or the gate.
