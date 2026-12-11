@@ -122978,3 +122978,28 @@ FILES. `adaptive_apex/prospecting/screening_gate.py`, `adaptive_apex/prospecting
 LEFTOVERS:
 * LIMIT — a fabric that stalls across a window boundary leaves the last synced file in place; the testing gate's universe read stays undated
 * LIMIT — the crypto and equity screeners on an out-of-snapshot lapse are not exercised on the real record (0 such verdicts today); the crypto screener files a review request on a miss
+
+## Addendum 1714 — F326 / CL-1406 BUILT: an unmetered cost is written and folded as UNMETERED, never a measured zero, and every acquisition proposal carries its fetch's cost and says whether its patch is inside the daily cut (contract Q9) (session A3, worktree wt-A3, 2026-12-11)
+
+Session A3, worktree wt-A3. Cluster F326-UNMETERED-COST-AS-ZERO, handed by amos-assistant on 2026-12-11 after F217's W6. Row CL-1406, `eng | no`. Build 7b995fcb on base a3716893. Note `research/R-CL1406-unmetered-cost.md`.
+
+**The gap (R3).** The fabric ledger's schema required every cost type to be a non-negative number (`fabric_ledger.FabricEntry._require_look`). So a writer could not say UNMETERED, and the sentinel wrote compute 0.0 beside its own words *"compute UNMETERED this phase ... not a measured zero"*. `BudgetGovernor.spend_from_ledger` summed those zeros, so compute spend read 0 for ever. P-R9 proposals were written before the cut, with no cost. Measured on the live `data/prospecting/fabric_ledger.jsonl` (evidence@bf77ac11ab99:data/prospecting/fabric_ledger.jsonl; derived from data, `research/data/R-CL1406/`): 104,491 LOOK rows all carry compute 0.0, and 24,874 of 24,874 proposals carry `cost_vector` null, 230 a day. Route: R4 step 2 with clause (c).
+
+**What is built.**
+- `fabric_ledger.UNMETERED_TYPES = ("compute",)`, `LOOK_COST` and `metered()`. A cost value is a number or None (= UNMETERED). A type with no metering writer reads UNMETERED from every row, the legacy 0.0 rows included, so the store is untouched. `tokens` stays a true 0.0: the fabric path makes no model call.
+- The governor's folds take a type UNMETERED anywhere to None, never a partial sum. `authorise_look` raises `EnvelopeBreach` when a ceilinged line is asked an UNMETERED cost or carries an UNMEASURED spend. No live line is affected, because compute has no ceiling. `for_tick` does not price an UNMETERED contribution.
+- `emission.run_tick` writes proposals after the cut (`_cut_position`). A proposal is PROPOSED when its patch is pinned, the table has room, or the patch ranks inside or at the cut; it is SHORTFALL RECORDED, not proposed, when the patch is below the cut, PARKED, or screening is PENDING. Each one carries the governed provider's `fetch_cost` (one EODHD call, envelope Q1). The hand_off LOOK and the allocator's next-level look carry compute UNMETERED.
+
+**What it does that the check does not require:** the governor itself becomes honest about unmeasured spend, and Q9's proposal/shortfall split reads the same cut order the table uses.
+
+**Tests.** `tests/test_cl1406_unmetered_cost.py`: 11 collected. 8 plants RED on HEAD a3716893 (`research/data/R-CL1406/plants_on_head.out`) and 3 twins green; 11 passed on the build. Focused with scanners: 1,207 collected, 1,203 passed. The 3 failed and 1 error are all git object writes in pytest temp repos (ENV), and all 4 passed when rerun alone. Live lane: 6 collected, 6 passed.
+
+**Stated limits.** A shortfall stays an ACQUISITION_PROPOSAL row with a SHORTFALL reason. `FabricEvent`'s docstring makes an eighth event kind a governance act, and keeping the kind keeps `gate_feedback`'s not-ready count unchanged. Compute stays unmetered: the build records the gap and does not measure it. On 2026-12-11, 207 of 230 proposals sat in patches at or inside the cut, because every indexed patch reaches the table, so the split mostly labels today.
+
+RULINGS: none yet. Engineering; nothing self-resolved and nothing PROVISIONAL.
+
+FILES. `adaptive_apex/prospecting/fabric_ledger.py`, `budget_governor.py`, `emission.py`, `handoff.py`, `focus_allocator.py`, `tests/test_cl1406_unmetered_cost.py` (new), `research/R-CL1406-unmetered-cost.md` (new), `research/data/R-CL1406/` (new), all at 7b995fcb; `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — a separate event kind for a below-cut shortfall is a governance act (FabricEvent's own docstring), Hussain's if wanted; today it is a proposal row whose reason says SHORTFALL RECORDED
+* LIMIT — compute is recorded UNMETERED, not metered; a deterministic compute meter is not built
