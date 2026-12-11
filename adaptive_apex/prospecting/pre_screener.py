@@ -81,6 +81,16 @@ def pre_screen_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     queue = untouched_queue(snapshot, gate, patch_rank=patch_rank or {})
     screened: list = []
     stopped = "queue drained" if len(queue) <= max_screens else "per-tick cap"
+    if not queue and snapshot.all_nodes:
+        # F327 / CL-1409: an empty queue is not "nothing to screen". When
+        # the tick has already routed every snapshot node through the gate
+        # (screen-on-touch, emission.run_tick), this pass CANNOT screen;
+        # say so, so a record of 0 verdicts is not read as a drained queue.
+        stopped = (f"cannot screen: all {len(snapshot.all_nodes)} snapshot "
+                   "nodes already carry a cached verdict (the tick's "
+                   "screen-on-touch routes every snapshot node before this "
+                   "pass) — P-R36's queue is "
+                   "empty by construction, not drained")
     for node in queue[:max_screens]:
         # The sub-reserve test cannot ride authorise_look: a screen's cost
         # vector is honestly zero, and a zero cost clears any reserve. The

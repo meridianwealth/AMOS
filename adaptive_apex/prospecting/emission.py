@@ -25,6 +25,11 @@ WHAT A TICK DOES, IN ORDER
 4. Fold the manual lane from the ledger (P-R29): the last PIN or PARK per
    patch governs. Parked patches leave the table; pinned patches rank
    first, reason shown.
+   *(Dated note, 2026-12-11, F327 / CL-1409: "leave the table" read as
+   "vanish" contradicted the spec's own manual_lane text, "shown on the
+   targeting table". A parked patch's instruments still leave the ROWS;
+   every PIN and PARK in force is shown in the table's `manual_lane`
+   block with its reason and the count of instruments it held out.)*
 5. Emit the targeting table, mode="shadow" (Q3: the sole-source contract
    needs the pre-registered comparison; this module cannot claim it).
 
@@ -769,11 +774,14 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
         order = None
 
     rows = []
+    held_out: dict = {}
     for node, verdict, reading in readings:
         if verdict.bucket != APPROVED or not reading.quality_passed:
             continue  # Q5 fail-closed and P-R30 both end at the table's edge
         lane_entry = lane.get(node.patch_id)
         if lane_entry is not None and lane_entry.event is FabricEvent.PARK:
+            # Shown in the table's manual_lane block, never dropped silently.
+            held_out[node.patch_id] = held_out.get(node.patch_id, 0) + 1
             continue
         pinned = lane_entry is not None and lane_entry.event is FabricEvent.PIN
         rows.append((node, verdict, reading, pinned,
@@ -884,8 +892,14 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             ledger_record=_ledger_record(node, pinned))
         for i, (node, verdict, reading, pinned, pin_reason) in enumerate(rows))
 
-    table = TargetingTable(generated_on=on, ledger_ref=str(ledger.path),
-                           rows=table_rows, mode="shadow")
+    table = TargetingTable(
+        generated_on=on, ledger_ref=str(ledger.path), rows=table_rows,
+        mode="shadow",
+        manual_lane=tuple(
+            {"patch_id": pid, "event": e.event.value, "reason": e.reason,
+             "recorded_on": e.recorded_on, "entry_id": e.entry_id,
+             "instruments_held_out": held_out.get(pid, 0)}
+            for pid, e in sorted(lane.items())))
     save_table(table, table_path)
     _labels_recorded = _tlh.record(_label_store, day=on, rows=(
         (r.instrument, r.venue, "1d",

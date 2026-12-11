@@ -193,8 +193,20 @@ class TargetingTable:
     #: comparison record the cutover was ruled on (Q3).
     cutover_ref: Optional[str] = None
     spec_version: str = "amos_edge_prospecting_v4"
+    #: P-R29 / C-G12 (F327 / CL-1409, 2026-12-11): every PIN and PARK in
+    #: force, each `{patch_id, event, reason, recorded_on, entry_id,
+    #: instruments_held_out}`, SHOWN on the table ("shown on the targeting
+    #: table", amos_edge_prospecting_v4.yaml manual_lane). A parked patch's
+    #: instruments leave `rows` (creation reads rows) and the park stays
+    #: visible here with its reason, never a silent absence.
+    manual_lane: Tuple[Mapping, ...] = ()
 
     def __post_init__(self):
+        for m in self.manual_lane:
+            if m.get("event") not in ("PIN", "PARK") or                     not str(m.get("reason") or "").strip():
+                raise TargetingTableMisuse(
+                    f"manual lane entry {m.get('patch_id')!r}: a PIN or PARK "
+                    "is shown with its one-line reason (P-R29), never bare")
         if self.mode not in MODES:
             raise TargetingTableMisuse(f"mode {self.mode!r} is not one of {MODES}")
         if self.mode == "sole_source" and not (self.cutover_ref or "").strip():
@@ -253,6 +265,7 @@ def save(table: TargetingTable, path) -> int:
         "cutover_ref": table.cutover_ref,
         "row_count": len(table.rows),
         "rows": [_row_to_json(r) for r in table.rows],
+        "manual_lane": [_plain(m) for m in table.manual_lane],
     }
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -295,6 +308,7 @@ def load(path) -> TargetingTable:
             mode=payload.get("mode", "shadow"),
             cutover_ref=payload.get("cutover_ref"),
             spec_version=payload.get("spec_version", "amos_edge_prospecting_v4"),
+            manual_lane=tuple(payload.get("manual_lane") or ()),
         )
     except (KeyError, TypeError) as exc:
         raise TargetingTableMisuse(
