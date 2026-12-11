@@ -169,7 +169,8 @@ selling something (named) · **C** marketing or anecdote · **E** worth pre-regi
 | S1 | NIST SP 800-34 Rev. 1, *Contingency Planning Guide for Federal Information Systems* (2010), §3.2 BIA, p. 17 (PDF p. 31). https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf | full text, by pypdf extraction this session | **A** (standards body) |
 | S2 | Google, *Site Reliability Engineering*, ch. 26 "Data Integrity: What You Read Is What You Wrote". https://sre.google/sre-book/data-integrity/ | full HTML (research-leg) | **B**: practitioner's own book; Google sells cloud |
 | S3 | Redgate Simple Talk, "Why disaster recovery takes longer than your RTO". https://www.red-gate.com/simple-talk/?p=113401 | through a summarising fetch | **B**: sells Redgate Monitor. **The source arguing the other way on how RTO is measured** |
-| S4 | Veeam, "What is the 3-2-1 backup rule"; Backblaze, "The 3-2-1 backup strategy" | through a summarising fetch | **B**: sell backup software and cloud storage. **The sources arguing the other way on declaring an RPO at all without an off-site copy** |
+| S4 | Veeam, "What is the 3-2-1 backup rule". https://www.veeam.com/blog/what-is-3-2-1-backup-rule.html | through a summarising fetch | **B**: sells backup software. **Argues the other way on declaring an RPO at all without an off-site copy** |
+| S5 | Backblaze, "The 3-2-1 backup strategy". https://www.backblaze.com/blog/the-3-2-1-backup-strategy/ | through a summarising fetch | **B**: sells cloud backup storage. Same counter-reading as S4 |
 
 **S1, quoted.**
 - *"The ISCP Coordinator should next analyze the supported mission/business processes and with the

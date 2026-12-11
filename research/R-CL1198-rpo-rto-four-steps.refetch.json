@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1198-rpo-rto-four-steps.md",
+ "rows": [
+  {
+   "key": "402a98b0ae0cc128",
+   "url": "https://sre.google/sre-book/data-integrity/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Chapter 26 confirmed; passages seen only via summarizer",
+   "run": "255e134f-a131-4a92-9409-76da7280b73b"
+  },
+  {
+   "key": "63cbd835fd2247a8",
+   "url": "https://www.backblaze.com/blog/the-3-2-1-backup-strategy/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer reports no RPO mention; no verbatim text seen",
+   "run": "255e134f-a131-4a92-9409-76da7280b73b"
+  },
+  {
+   "key": "ad8df43f4944d784",
+   "url": "https://www.red-gate.com/simple-talk/?p=113401",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Title and RTO formula seen only via summarizer",
+   "run": "255e134f-a131-4a92-9409-76da7280b73b"
+  },
+  {
+   "key": "ce342f8336df7bfe",
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary; §3.2 never reached",
+   "run": "255e134f-a131-4a92-9409-76da7280b73b"
+  },
+  {
+   "key": "d549b2b68b744ca0",
+   "url": "https://www.veeam.com/blog/what-is-3-2-1-backup-rule.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer reports no RPO mention; no verbatim text seen",
+   "run": "255e134f-a131-4a92-9409-76da7280b73b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "255e134f-a131-4a92-9409-76da7280b73b",
+   "cost_usd": 0.12636799999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}
