@@ -31,6 +31,7 @@ from adaptive_apex.prospecting.budget_governor import (                   # noqa
     DUAL_MAX_MOVE, DUAL_STEP, BudgetGovernor, BudgetLine, Envelope)
 from adaptive_apex.prospecting.fabric_ledger import BUDGET_TYPES            # noqa: E402
 from adaptive_apex.prospecting.phase_calendar import phase_started_on       # noqa: E402
+from adaptive_apex.governance import prereg_feasibility as PF               # noqa: E402
 
 R24 = {
     "red": [
@@ -203,6 +204,11 @@ def record_arm(root):
 # -- one seed -----------------------------------------------------------------
 
 def run_seed(seed: int, root, plant: dict) -> dict:
+    # Section 10 (o4e): the deciding inputs' decision counts, read from the
+    # design alone, BEFORE any world is drawn or scored.
+    n_phase = sum(1 for w in range(WORLDS) if w % 2 == 1)
+    feas = PF.require_inputs({"I6r": PF.times_entry(n_phase),
+                              "I6s": PF.times_entry(n_phase * DAYS)})
     r = random.Random(seed)
     renew_regimes, phase_regimes = ("SLACK", "SUSTAINED", "SPIKE"), ("SLACK", "OVER-PACE")
     i1_fail, served_tot, refused_tot, pos_days = 0, {}, {}, {}
@@ -258,7 +264,8 @@ def run_seed(seed: int, root, plant: dict) -> dict:
         "I6s": {"days_sum_rounding_changes_sign_or_banking": i6s_days, "pass": i6s_days == 0},
     }
     return {
-        "seed": seed, "worlds": WORLDS, "days": DAYS,
+        "seed": seed, "worlds": WORLDS, "days": DAYS, "feasibility": feas,
+        "preregistration": ["eb7e1675", "b5590be4", "2b098ddb"],
         "plant": [k for k, v in plant.items() if v] or None,
         "invariants": inv,
         "I7_reported": {
