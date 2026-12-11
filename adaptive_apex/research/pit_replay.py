@@ -632,11 +632,29 @@ _RECORDED_FIGURES = ("window_start", "window_end", "window_bars", "paper_trades"
                      "paper_net_return", "round_trips_completed", "regimes_spanned")
 
 
+# CL-1070: what a relook's block says when the first look's ledger row holds no timing. Every row
+# written before CL-1070's build has `"timing": null` (297 of 297 on 2026-12-11), and the p of 263 of
+# them was never computed anywhere (the running release predated `timing_report`); the absence is
+# said in words, never read as a missing key.
+TIMING_UNRECORDED = "UNRECORDED"
+TIMING_UNRECORDED_REASON = ("the first look's ledger row records no timing permutation: rows written "
+                            "before CL-1070's build carry null; nothing is recomputed on a relook")
+
+
+def _recorded_timing(first: Mapping) -> dict:
+    t = first.get("timing")
+    if isinstance(t, Mapping) and t:
+        return dict(t)
+    return {"state": TIMING_UNRECORDED, "reason": TIMING_UNRECORDED_REASON}
+
+
 def _relook_block(block: dict, first: Mapping, prior: int) -> dict:
     """A relook's block: no computation, the FIRST look's recorded figures and its
-    admissibility, marked as read from the ledger (CL-977)."""
+    admissibility, marked as read from the ledger (CL-977), and its recorded timing
+    permutation (CL-1070), or UNRECORDED with the reason where the row holds none."""
     adm = first.get("admissibility") or {}
     block.update({f: first.get(f) for f in _RECORDED_FIGURES})
+    block["timing"] = _recorded_timing(first)
     block.update(admissibility=adm.get("state"), admissibility_reason=adm.get("reason"),
                  reserved_on=adm.get("reserved_on"), first_look_on=adm.get("first_look_on"),
                  state="already_replayed", looks_on_record=prior,
@@ -855,13 +873,16 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                 return _relook_block(block, first, prior)
             for f in _RECORDED_FIGURES[2:]:
                 block[f] = None
+            block["timing"] = _recorded_timing({})     # CL-1070: the recomputed p is not the look's
             block.update(state="already_replayed", looks_on_record=prior,
                          reason="one look per window: this window is already on the replay "
                                 "ledger, and a second look is a counted relook, never a re-run")
             return block
         # CL-988: a COPY, so the index counts this look once, when its next refresh folds the
         # appended line; the index's own dict raised here AND by the fold counted it twice
-        row = record_replay(ledger_path, result, replay_on=run_on,
+        # CL-1070: the look's ledger row carries the SAME timing report as this block (part 4 of the
+        # module docstring); before it, every row read null and the p lived on the judged row only
+        row = record_replay(ledger_path, result, replay_on=run_on, timing=block["timing"],
                             known=dict(known) if known is not None else None)
         block.update(state="replayed", look_number=row["look_number"])
         return block
