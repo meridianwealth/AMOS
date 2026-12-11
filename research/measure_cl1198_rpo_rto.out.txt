@@ -1,0 +1,44 @@
+source: C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\data\governance\backup\runs.jsonl  rows 45  now_epoch 1796967002
+
+A. copy cadence (hours between consecutive copy_ok runs)
+  copy_ok runs 45 of 45; first 2026-10-28 last 2026-12-11
+  gaps n=44 median 24.0 max 24.0 over 26h 0 over 48h 0
+  gaps over 26h (ending stamp, hours): []
+  failed copies: []
+
+B. what the stores write (data/, cache excluded)
+  alerts                 files     10 MB       0.9  written<=24h     4 (     0.8 MB)  <=72h     5
+  aux                    files   1388 MB     208.1  written<=24h   661 (    60.9 MB)  <=72h  1385
+  compliance             files     12 MB       1.0  written<=24h     0 (     0.0 MB)  <=72h     2
+  daemon                 files     20 MB       0.4  written<=24h    16 (     0.3 MB)  <=72h    16
+  forward                files     27 MB       4.8  written<=24h     6 (     4.4 MB)  <=72h    14
+  gate                   files      6 MB       0.3  written<=24h     1 (     0.0 MB)  <=72h     1
+  governance             files    616 MB     461.4  written<=24h   212 (   431.8 MB)  <=72h   252
+  health                 files    212 MB     381.4  written<=24h    71 (   371.6 MB)  <=72h    78
+  loop_state             files     56 MB    1019.8  written<=24h    25 (  1019.1 MB)  <=72h    35
+  prospecting            files    128 MB     158.2  written<=24h    10 (   110.5 MB)  <=72h    17
+  receipts               files      2 MB       0.1  written<=24h     1 (     0.1 MB)  <=72h     1
+  research               files      3 MB       0.0  written<=24h     1 (     0.0 MB)  <=72h     1
+  runs                   files      8 MB       0.0  written<=24h     1 (     0.0 MB)  <=72h     1
+  tester                 files     40 MB      93.0  written<=24h    15 (    92.3 MB)  <=72h    21
+  trials                 files     10 MB     188.2  written<=24h     4 (   188.2 MB)  <=72h     5
+  TOTAL files 3083 MB 2571.6; written<=24h 1028 files (2279.9 MB); <=72h 1834
+
+B2. the same 24 h loss by RULED store class (live_stores.classify, CL-167)
+  D-DEDUP+EVIDENCE     files     23 MB     380.2  written<=24h    14 (   378.9 MB)
+  E-EVIDENCE-LEDGER    files    205 MB    1601.2  written<=24h    75 (  1556.3 MB)
+  F-FIXTURE            files    541 MB      53.8  written<=24h     1 (     0.0 MB)
+  K-CONTROL            files      6 MB       0.0  written<=24h     1 (     0.0 MB)
+  L-LOG                files    157 MB      22.8  written<=24h    21 (    13.3 MB)
+  M-MEMORY             files    198 MB     276.7  written<=24h   160 (   265.3 MB)
+  R-RUNTIME            files     30 MB       1.1  written<=24h    22 (     1.1 MB)
+  S-DERIVED            files     28 MB       4.6  written<=24h    22 (     4.0 MB)
+  U-UNCLASSIFIED       files   1272 MB     163.7  written<=24h   663 (    56.5 MB)
+  W-WRITE-ONCE         files    623 MB      67.4  written<=24h    49 (     4.5 MB)
+
+C. restore timings on record (seconds)
+  2026-10-28 drill_s 13.74  (checked 1648)
+  2026-11-18 remote_drill repo 50.12
+  2026-11-18 remote_drill vault 5.32
+  2026-11-27 drill_s 36.41  (checked 2359)
+  2026-12-02 store_drill_s 12.54  (stores 1468)
