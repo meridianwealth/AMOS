@@ -3174,7 +3174,7 @@ CLUSTERS = (
     Cluster(
         key="F336-CREATION-OFF-TABLE-SOURCE",
         mechanism="the creation loop treats the targeting table as a reordering of its own universe while the design makes it the sole instrument source, so the fabric's scope does not bound creation",
-        rows=("1416", "1431"),
+        rows=("1416", "1431", "1432"),
         founded_on=("1416",),
         files=("scripts/loop_background.py",),
         tier=3,

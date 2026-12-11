@@ -3871,6 +3871,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the table names equity/fx by full vendor spelling, the consumer matches
     # on the base only: two owners of one instrument identity disagree
     "CL-1431": "K05",
+    # a table-to-instrument join cut to a base pairs two listings of one name
+    # across exchanges
+    "CL-1432": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
