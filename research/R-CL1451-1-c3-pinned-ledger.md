@@ -5,7 +5,7 @@ F35-SITTING-RULING-ROUTE / CL-1451, session A2, worktree wt-A2, 2026-12-11. Logg
 (ledger 0766b79b; amos-assistant's relay of 2026-12-11, "an open ruling never stops a build"), it is researched by
 the four steps and the recommendation is built PROVISIONAL.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -62,3 +62,38 @@ moment. Retiring it (B) or leaving it failing (D) treats that partial oracle as 
 **A's repair, by Jia and Harman 2011.** A change to a check is honest only if the mutant it was written to kill is
 still killed. Here the mutant is the bare cue. Under A, C3 still reads it re-queueing all three raises on the
 pinned ledger (`research/f35_runs/measure_cl1451_pinned_ledger.txt`, C3 True), so the mutant is still killed.
+
+## 4. Step 3 — refine, and the recommendation
+
+**A' (refined A), recommended.** Each R-CL1007-1 gate reads its ledger from the bytes at its own pre-registration
+commit, through one helper: `git show <commit>:MILESTONE_LEDGER.md`, with c6cbfdb1 for run 1 and e29a4e73 for run 2.
+That replaces `(REPO / "MILESTONE_LEDGER.md").read_text(...)`. Nothing else changes: no arm, plant, criterion
+or print. The gate states the pinned commit in its output, so a reader of its verdict sees which record it judged.
+Two refinements over A:
+1. **Fail closed when the commit is missing.** If git cannot serve the pinned bytes (a shallow clone, a release
+   copy without history), the gate exits with `gate_report`'s harness-error code 70, read as ERROR and never
+   RED or GREEN (`release_gates.HARNESS_ERROR_RC`, CL-449).
+2. **Run 1 becomes a class entry under R-CL958-1.** CL-1007 is FIXED (1646), and run 1's recorded RED is C4 alone,
+   which the pinned gate reproduces. That entry is CL-1152's pattern; it is built with this row only if A' lands.
+
+**What A' does that the check does not require.** The row asks only that C3 stop failing. A' makes each step-4 gate
+judge the record it was registered against, says so in its output, and refuses rather than guesses when that
+record cannot be read.
+
+**Break-test, to pre-register:**
+- pinned, run 1 reproduces its recorded criteria line exactly, and run 2 does too;
+- unpinned (today's live read), C3 reads False on both, so the plant of the defect is RED;
+- a missing commit makes the gate exit 70, not 0 or 1;
+- the bare cue's mutant is still killed: C3 True on the pinned ledger.
+
+**Pre-adoption checklist.**
+- Reused holdout: none.
+- Hindsight labels: none; the pinned bytes predate the build.
+- Small N: three raises, as registered.
+- Uncounted trials: the four options are named here.
+- Cost: none.
+- A settled ruling it re-opens: none. R-CL1007-1's own question is untouched, and R-CL1089-1 RULED the same shape
+  "yes".
+- An existing module it duplicates: none; `git show` is the route R-CL1089-1's re-point used.
+
+**Recommendation: A', built PROVISIONAL.** Overturn = revert the two gates' ledger-read lines.
