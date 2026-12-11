@@ -459,3 +459,35 @@ handed to `prereg_feasibility.require_inputs` with its floor.
 
 **Seeds:** fixed 1269 and 20261211, and fresh the ordinal of `--run-on`, refused if it equals a fixed seed.
 The plants run on 1269. The records go to `artifacts/mc_cl1269_holdout_design_2026-12-11/`.
+
+## 5. Pre-registration 2 — CQ1 corrected before any gate exists (everything else in section 4 kept)
+
+**Why.** Section 4's CQ1 inserts 400 bars before the boundary, then requires the INDEX locator to put
+reserved-dated bars into development. Under an insertion it cannot: the index then points 400 bars EARLIER,
+so the index locator's HOLDOUT takes in development bars and its development stops short. That half of CQ1
+could never be met. It was found by reasoning while the gate was being designed, before any gate code ran
+or was committed, and before any result was seen. Step 1 measured both directions (AUDNZD, NOKSEK and
+EURNOK gained bars; XAUUSD, TSCO and BHP lost them), so both are planted.
+
+**CQ1, replacing section 4's (deciding).** On every daily series in the world, a reservation is taken at
+`boundary_for_dated`'s index b and its date, then two perturbations are made before the boundary:
+- **INSERT:** 400 bars inserted at 50% of the span, each dated with a copy of the bar before it;
+- **REMOVE:** the 400 bars before 50% of the span deleted.
+
+On every series, under each perturbation:
+- the DATE locator (Q1-c') must put no bar dated on or after the reserved date into development, and no
+  bar dated before it into the holdout;
+- the INDEX locator must misplace bars on every series: under REMOVE, development holds bars dated on or
+  after the reserved date (the leak); under INSERT, the holdout holds bars dated before it. This is the
+  hazard reproduced.
+
+**P3, replacing section 4's:** the date locator replaced by the index locator. It must break CQ1.
+
+Worlds, designs, C0, the decision rule, P1, P2 and the seeds are section 4's, unchanged.
+
+**Deciding inputs:** null_cells_1d, null_cells_4h, edge_cells_1d, edge_cells_4h
+
+As section 4: each is counted from the world before any cell is scored.
+
+The gate is `scripts/mc_cl1269_holdout_design.py`, committed alone after this section. The records go to
+`artifacts/mc_cl1269_holdout_design_2026-12-11/`.
