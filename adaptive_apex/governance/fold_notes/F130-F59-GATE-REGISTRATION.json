@@ -1,9 +1,10 @@
 {
- "addendum": 1663,
+ "addendum": 1752,
  "cluster": "F130-F59-GATE-REGISTRATION",
  "dispositions": {
-  "1194": "DONE"
+  "1194": "DONE",
+  "1385": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A4"
+ "session": "A13"
 }

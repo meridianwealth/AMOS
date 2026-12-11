@@ -124387,3 +124387,27 @@ LEFTOVERS:
 - CL-1437
 - CL-1442
 - LIMIT — the step is OFF until R-CL1114-1 and the S4 repair are ruled: the 37 live records stay raw until then
+
+
+## Addendum 1752 — F130 / CL-1385 FIXED: health component 19 reads the retired regime-lag dial through the retirement record, so c19 can read GREEN on the FILTERED-2 accuracy record; Q19's other lenses stop reading the dial as live (session A13, worktree wt-A13, 2026-12-11)
+
+THE GAP (R3). `data/forward/regime_lag_dial.json` was F28's dial, hand-made 2026-08-28 under FILTERED-1. CL-719 (ruled option (A), ledger 37c72257; built 9e5049c7) retired the door it fed and its one code reader, `loop_background._class_dial_measure`. Health component 19 still read it as live: since 853f8023 (addendum 1663) c19 read AMBER on it and no act could clear that; Q19.A1 read GREEN "snapshot store present (age 105.3d)"; Q19.G1 read GREEN on its trial id; Q19.P1 recorded its 0 bars as tonight's lag (measured on the live stores, `research/R-CL1385-c19-retired-lag-dial.md` section 9).
+
+BUILT (728f8853). `adaptive_apex/health/store_liveness.py` `RETIRED` gains the dial (by 9e5049c7, basis CL-719). `adaptive_apex/health/monitors.py`: `_retired_input` reads that record on its own clock (`in_force_from`, 2026-11-19 on the live release record). While it is in force, c19 counts the dial and does not judge it, and reads GREEN on the FILTERED-2 accuracy record. A write to the dial after the in-force day reads AMBER. While it is pending or unreadable, c19 reads exactly as under addendum 1663. `_q19_productive` makes Q19.P1 VACUOUS with CL-719's own reason. `_q19_alive` makes Q19.A1 name `HC.store_liveness` on `data/loop_state/regime_loop_calls.jsonl`. `SNAPSHOT_G[19]` reads the accuracy record's `labeller_version` and `measured_on`. `WIRING[19]` is unchanged. Live stores after: c19 GREEN, Q19.G1 GREEN, Q19.A1 and Q19.P1 SKIPPED with their reasons. The call log as read is held by snapshot evidence@a2fa160f87c8 (taken for this addendum).
+
+WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE. The check needed c19 clearable. This build also records the dial in the one retirement record, so `store_liveness` counts it. It takes force only from the adopted release that stopped the reader, and names a later write as a contradiction. It also moves the other three lenses off the dial.
+
+BREAK-TEST FINDING IN PROOF (drill step 14, a settled ruling it re-opens). The first build wired Q19.A1 to the regime call log. The focused set's live lane went RED on `tests/test_cl123_regime_loop_lifecycle.py::test_the_census_actually_sees_the_moved_store[regime_loop_calls.jsonl]`, which pins Hussain's CL-131 ruling (addendum 633): the call log's freshness belongs to `store_liveness`'s census. The build was narrowed (`WIRING[19]` restored, A1 overridden); the test is unchanged. LEARN (step 23): the settled-ruling check was run against rulings on the dial, not on the store the build moved a reader onto.
+
+RULINGS: none given. One reading self-resolved, carried so it can be overturned: retiring the dial as component 19's input applies CL-719 (A)'s *"record it vacuous with its reason"* to the last reader. It does not change the governing checker (G3): `amos_health_checker_v10.yaml` is unchanged, and its component 19 productive question (*"Live lag vs assumed F28 lag"*) has no assumed F28 lag since CL-719. Addendum 1663's RULINGS line read it as a change to Q19 (note section 5 sets out both readings). Sent to amos-assistant under FOR HUSSAIN — PROVISIONALS.
+
+FILES. `adaptive_apex/health/monitors.py` (`_retired_input`, `c19`, `_q19_alive`, `_q19_productive`, `SNAPSHOT_G[19]`, the registry), `adaptive_apex/health/store_liveness.py` (`RETIRED`), `tests/test_cl1385_c19_retired_dial.py` (new), `research/R-CL1385-c19-retired-lag-dial.md` (new), at 728f8853. `adaptive_apex/governance/fold_notes/F130-F59-GATE-REGISTRATION.json` (CL-1385 DONE). Vault `05-build/open-items.md` (the CL-1385 cell). `MILESTONE_LEDGER.md` (this addendum).
+
+Tests:
+- `tests/test_cl1385_c19_retired_dial.py`: 13 collected; against HEAD c447f199's code 8 RED plants failed, 5 GREEN twins passed; after, 13 passed.
+- Focused (`tools/suite_time.py focused --paths` the three changed paths `--scanners --run`): 1369 collected, 1368 passed, 1 ENV error (`.git/objects` Permission denied; `tests/test_f48_cited_evidence_unstaged.py::test_naming_cannot_excuse_your_own_addendum` passes alone).
+- Live lane: 20 collected, 20 passed.
+
+LEFTOVERS:
+- LIMIT — a future regime-consuming decision carries its own lateness check against its own forward paper P&L (CL-719 (A)); component 19 does not resurrect the dial for it
+- LIMIT — Q8 (is self-agreement with the smoother accuracy) stays with Hussain, untouched
