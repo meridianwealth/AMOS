@@ -2,7 +2,7 @@
 
 Session A8, worktree wt-A8, 2026-12-11. CL-1433 was split from CL-1402 (F321, PROVISIONAL R-CL1402-1, ledger addendum 1722) and kept in F321 by amos-assistant the same day. The two clauses are RULED contract rows (C-O9, C-O10); every new number below is PROVISIONAL R-CL1433-1 with its break test.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Simulation leg:** scripts/mc_cl1433_extractability.py
 
@@ -112,3 +112,30 @@ The negative latencies are hand-offs dated by a BAR date (`S-BG-6843`, `occurred
 - **The scale, not a figure:** every time scale above is years; with L <= 10 days (section 1), any H of years gives a factor near 1. That is arithmetic on an assumed scale and is not used as a measurement.
 - **Downside correlation (C-O10): settled (A) that lower-tail dependence differs from the body** (Longin & Solnik; our own measurement in `tail_correlation.py`, tail 0.45 against full 0.25). **Argued the other way (A, B):** a conditioned correlation is not comparable to an unconditional one without its null benchmark; under a bivariate normal, conditioning BOTH series into the tail pulls rho toward zero (Malevergne & Sornette Eq. 17). Direction for us: the raw tail rho, if anything, UNDERSTATES dependence, so D = 1 - rho under-penalises; the size at q = 0.10 is unsourced (E).
 - **Not settled:** whether an equal-weight basket's tail rho is a fair proxy for one member a strategy would trade (no source found), and whether 1 - rho is the best marginal form (the Euler / marginal-ES contribution is the established alternative, B). The form 1 - rho is not ours to choose: C-O10 rules it ("1 minus downside correlation ... the slot score's D") and `testing/scheduler.Candidate.score` implements it.
+
+## Reconciliation (code, vault, research)
+
+- **Code** has the C-O10 estimator and the book already (`judge.g4_correlation_to_book`, `held_book.load_held_book`) and the slot score's form (`testing/scheduler.Candidate.score`: `d = 1.0 - max(0.0, min(1.0, rho))`), but no caller feeds either into the index; it has no edge-life measure at all, and its latency fold's docstring says the ledger holds no hand-offs when it holds 9,712 (dated by bar dates: CL-1415, already logged).
+- **Vault / contract** rules both clauses and their forms (C-O9 "fraction of edge life left after the measured pipeline latency"; C-O10 "1 minus downside correlation to the live/passed book (the slot score's D)"), and R-CL-17/R-CL-18/R-CL-25 rule the downside estimator and its unmeasured cases.
+- **Research** supports the tail estimator's purpose and argues its raw value understates dependence under normality; it gives no edge half-life.
+- **Why they disagree:** C-O10 is an unbuilt intent (both halves exist, unwired). C-O9 rests on an assumption the literature does not supply in our units (an edge half-life in days for a privately found rule) and a ledger that dates hand-offs by bars (CL-1415).
+
+**Agreement:** code, store, contract and research agree the downside estimator exists, is ruled, and measures 44 of 48 patches below 1.0 (mean 0.656); they DISAGREE on its bias (the research says a two-tail exceedance rho understates dependence; the contract takes it as the object), and on C-O9 every leg disagrees with the contract's premise that an edge life can be read today.
+
+## 3. Step 3 — the recommendation, stated before any pre-registration (2026-12-11)
+
+**Recommendation: D-O3 for C-O10, L-O5 for C-O9, PROVISIONAL R-CL1433-1.**
+
+1. **C-O10, built as a factor.** A new `adaptive_apex/prospecting/diversification.py`: a patch's basket = the equal-weight mean of its members' daily log returns over their full cached history (the series the tick already reads); `diversification = 1 - clip(rho, 0, 1)` with `rho = judge.g4_correlation_to_book(basket, held_book=book).correlation_to_book`, `book = held_book.load_held_book(REPO)` loaded once per tick. **None** where g4 reads unmeasured (thin tails, R-CL-25) or the book is empty (cold start): the index keeps its prior and its basis says C-O10 is unenforced there, with g4's own reason. The basis of a measured value carries measured pairs / book size and the unmeasured weight share. Basis of the form: the contract (C-O10, ruled) and the slot score (`scheduler.Candidate.score`); basis of the basket: chosen a priori (one return per patch, as the index has one value per patch), with its proxy question tested in the gate (arm M).
+2. **C-O9, measured and reported, NOT built as a factor.** `life_remaining` stays None. Its basis changes from a bare "unenforced" to the measured creation-half latency for the patch (median spawn -> passed days over admitted strategies on the patch's instruments, or "none admitted") and "edge half-life UNMEASURED: no source gives one in days (section 2.1) and no store can (section 1, L-O3)". The fabric half of the latency waits on CL-1415. The remainder (an edge-life measurement from forward evidence) is logged as its own row through the door at record time, so C-O9's factor has an owner rather than a prior.
+3. **Disclosed with the PROVISIONAL:** the tail rho may understate dependence (section 2.1), so D may over-credit diversification; changing the estimator would re-open R-CL-17/R-CL-18 and is not taken here.
+
+### 3.1 The seven-item break test
+
+- **Reused holdout:** the basket reads full cached history, held-out spans included; so does g4's held book. D is a dependence measure, not a performance verdict, and no judge reads it. Declared, holds.
+- **Hindsight labels:** none; the basket and book are as recorded at the tick.
+- **Small N per cell:** a thin joint tail reads UNMEASURED under the ruled floor (`MIN_TAIL_OBSERVATIONS = 60`); never imputed. The 4 crypto patches are this case today.
+- **Uncounted trials:** opens no trial.
+- **Cost differences:** book members are NET replays, the basket is gross; a constant cost does not move a correlation, a cost on trading days only can. Declared.
+- **A settled ruling it re-opens:** none. R-CL-17/18/25 are used as ruled; C-O10's form is the slot score's; the truncation bias is disclosed, not acted on (that is the §46.3 / §51 route, never in the same act as a build, R3).
+- **An existing module it duplicates:** none; it calls g4's estimator and the held book rather than copying them, and the slot score's `d` formula is the same one-liner (`scheduler.Candidate.score`), pinned in the gate's identity check.
