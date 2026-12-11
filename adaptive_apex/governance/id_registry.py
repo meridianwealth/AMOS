@@ -3519,6 +3519,11 @@ CL_DISPOSITION: dict = {
     # and batch_close.py set utf8 stdio as main's first two statements (CL-853). Builds 75afd2b3, 457d5f6f
     "1064": FOLDED_DONE,
     "1394": FOLDED_DONE,
+    # F74 / CL-1161, CL-1136 (session A6, 2026-12-11, ledger addendum 1690; vault b9360999): the fee-change watcher
+    # reads the economics engine's own pass/refuse verdict on each date, not a net-edge-only copy of one limb of the
+    # gate; gate scenario E1-3 passes again with its negative control restored. Build 93607baf
+    "1161": FOLDED_DONE,
+    "1136": FOLDED_DONE,
 }
 
 

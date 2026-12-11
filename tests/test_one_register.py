@@ -3049,6 +3049,8 @@ FOLDED_CL_IDS = frozenset({
     "1366",  # FOLDED_DONE - the PIT companion runs a station's averaged position, dates compared by date, intraday unmeasured, PROVISIONAL R-CL1366-1 (F313, f13feac8, addendum 1682)
     "1064",  # FOLDED_DONE - queue_ab_readout.py sets utf8 stdio first (F08, 75afd2b3, addendum 1685)
     "1394",  # FOLDED_DONE - batch_close.py sets utf8 stdio first (F08, 457d5f6f, addendum 1685)
+    "1161",  # FOLDED_DONE - the fee-change watcher reads the engine's own verdict on each date (F74, 93607baf, addendum 1690)
+    "1136",  # FOLDED_DONE - gate scenario E1-3 passes again, its cause CL-1161 fixed (F74, 93607baf, addendum 1690)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
