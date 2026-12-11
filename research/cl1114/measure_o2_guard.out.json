@@ -1,0 +1,15 @@
+{
+ "series_guarded": [
+  [
+   "GSK.US",
+   "15m"
+  ],
+  [
+   "GSK.US",
+   "1h"
+  ]
+ ],
+ "o2_raw": 37,
+ "o2_raw_blocked_by_guard": 0,
+ "blocked": []
+}

@@ -204,3 +204,27 @@ and is consistent with them; it is cited as our own earlier reading, not as a so
    records), so a rescission lands by itself at the next refetch of the record file.
 5. Norton (C, the other way) is the reason the step reading is consulted ONLY where HEAD serves the
    raw jump: it never replaces a reading HEAD already decides.
+
+## 7. Step 1 — the refinement step 2 raised, O2′, broken alone on our stores before step 3
+
+Step 2 §6 item 2 raises one option §5 did not break: **O2′ = O2, refused on any series where another
+record reads ALREADY_ADJUSTED by the witness** (the only evidence a series carries of being
+split-adjusted, read from HEAD's own verdicts; no new number). And §5's break (iii), placement by
+date, is measured here rather than argued.
+
+**Measured** (derived from data, 2026-12-11, the same live cache as §5;
+`research/cl1114/measure_o2_guard.py` -> `measure_o2_guard.out.json`, and
+`research/cl1114/measure_o2_placed.py` -> `measure_o2_placed.out.json`):
+
+- **The guard:** two series qualify, GSK.US 1h and 15m (2022-07-22, the Haleon demerger recorded as a
+  1.226 ratio; the step is -0.0005 on both: the event moved neither the vendor's adjusted close nor
+  the traded price). Neither carries a record O2 reads RAW: **the guard blocks 0 of the 37.** Break:
+  on a series with ONE record it can never fire, so the hybrid world (split-adjusted, not
+  dividend-adjusted, with a dividend of about |e| on D) is NOT covered by it there; it is planted in
+  step 4 and its false-apply rate reported as a stated cost.
+- **Placement by date, at D's first bar, on the series HEAD serves:** on **37 of 37** the q-step at D
+  afterwards is within `WITNESS_TOL` x |e| of zero (largest 0.0159, KAOOY.US, against |e| 0.182); the
+  bar's own log move falls from the size of the split to the market's (AI.PA 1h 2024-06-10: -0.109 to
+  -0.014). The largest step left within +-3 sessions is another event's (KAOOY.US 0.087, ULVR.LSE
+  0.049, both present before the apply). No second seam appeared. The after-hours-print world (§5
+  (iii)) has no instance among the 37 and is planted in step 4.
