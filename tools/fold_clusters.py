@@ -3129,7 +3129,7 @@ CLUSTERS = (
     Cluster(
         key="F330-SHADOW-SLICE-OFF-PREREG",
         mechanism="the shadow challenge's slice size and rotation seed differ from the pre-registered values, so the shadow covers one patch per tick and some passive patches are never challenged",
-        rows=("1411",),
+        rows=("1411", "1435"),
         founded_on=("1411",),
         files=("adaptive_apex/prospecting/focus_allocator.py", "scripts/run_prospecting.py"),
         tier=3,
@@ -3224,6 +3224,15 @@ CLUSTERS = (
         files=("scripts/run_prospecting.py", "adaptive_apex/prospecting/cold_start.py"),
         tier=3,
         note="found closing F324 / CL-1404 (session A11, 2026-12-11); contract step 3 section 5.2 (e) DECLINED PROPOSALS at intake — F142-RULE-BREADTH: that cluster is rule breadth across families; this row is the cold-start seed application left unrecorded; F156-DISCOVERED-BASIS-MISATTRIBUTED: that cluster is a discovered instrument basis misattributed; this row is the unrecorded cold-start seed; F324-COLD-START-CLASS-KEY: that cluster is the seed class key spelling; this row is that no store records the seed being applied, a recording gap.",
+    ),
+    Cluster(
+        key="F341-INDEX-CROWDING-ABSENT",
+        mechanism="the attention index carries no crowding term: the shipped comovement measure was withdrawn as a sector artifact on 2026-09-02 and no measure that reads arbitrage crowding replaced it",
+        rows=("1436",),
+        founded_on=("1436",),
+        files=("scripts/run_prospecting.py", "adaptive_apex/prospecting/crowding.py", "adaptive_apex/prospecting/attention_index.py"),
+        tier=3,
+        note="Hussain 2026-12-11: log it with four-step research into a crowding measure that works (fabric contract C-O13) DECLINED PROPOSALS at intake — F208-ATTENTION-INDEX-SURROGATE: that cluster is the attention index running on a surrogate formula; this row is one named term, crowding, withdrawn and never replaced; F321-INDEX-EXTRACTABILITY-UNMEASURED: that cluster is the extractability terms (long leg, life, diversification); crowding is a separate P-R13 term with its own measure; F327-ATTENTION-LADDER-UNWIRED: that cluster is built learners and levels never called; this row is a term whose measure was withdrawn as an artifact and needs research, not wiring.",
     ),
 )
 

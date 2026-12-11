@@ -3874,6 +3874,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a table-to-instrument join cut to a base pairs two listings of one name
     # across exchanges
     "CL-1432": "K05",
+    # CL-NNNN: exploration slice sized once (2026-09-04), builder never called
+    "CL-1435": "K04",
+    # CL-NNNN: crowding term absent from the index since 2026-09-02
+    "CL-1436": "K00:design",
     # ibkr_backfill never says a statement's fills will carry no price unit
     # (F79 leftover)
     "CL-1434": "K05",
