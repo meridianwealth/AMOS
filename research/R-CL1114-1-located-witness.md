@@ -929,3 +929,38 @@ scope is breached by design (54 exact applications per mc_f70 seed: the §46.3 i
 limit (a split-adjusted, not dividend-adjusted series with one record and a dividend near |e|) is
 step-applied in up to about half of such worlds at 1.02-1.1; five readings of the step have been
 tried. **It lands only after BOTH R-CL1114-1 and the S4 §46.3 repair are ruled.**
+
+## 26. Step 4a: pre-registration 5 (fixed before the wrapper gate `scripts/mc_r_cl1114_1e_located_witness.py` is written)
+
+**What is tested:** round 5d (section 25's recommendation), exactly as gate 4 tests it. The gate
+under test is gate 4, an EXISTING gate committed alone at de6714d3, unchanged since:
+
+The gate under test: `scripts/mc_r_cl1114_1d_located_witness.py` at blob `0615572c2f01edc46019112a965cca2684ff559f`
+
+The test's own gate is a wrapper that runs gate 4 with two constants re-pointed and nothing else:
+gate 4's `PREREG4` (the commit from which the candidate, `series/split_adjust.py` and
+`scripts/mc_f70_data_acts.py` are loaded by git show) set to THIS commit, and `C6_SEEDS` set to the
+C6 seeds below. Gate 3's code is loaded at f6c29579 as gate 4 does.
+
+**Seeds:** **20261225 (run 9) and 20261226 (run 10)**; C6's mc_f70 seeds **20261227 and 20261228**.
+None has been run by any design or gate (SEEN: 20261013, 20261213-20261224). Both runs scored, both
+must pass.
+
+**Criteria:** section 23's, unchanged in text: C1, C2, C3, C4, C6 as section 17 (C6: S4 REPORTED,
+deciding nothing); C5′ the served bytes of every `witness_step` application on W1b, W4, W5 against
+the true adjusted series, no bar off by more than 1e-6 and no missing bar the reading did not drop.
+Reported, deciding nothing: C5 (the bar label), W3 per cell, HEAD's apply rate, S4 per seed.
+
+**Prediction:** C1 PASS (34 applied, 0 moved, 0 seams left); C2-C4 PASS; C5′ PASS (0 wrong); C6 PASS;
+S4 RED on both C6 seeds; C5 (reported) failing only on W5 at small ratios.
+
+**Deciding inputs:**
+- seeds
+- c6_seeds
+- consulted_set
+- young_hold
+- guard
+- served
+
+**Records.** `artifacts/mc_r_cl1114_1/run9.json` and `run10.json`, in the results commit; the wrapper
+gate committed ALONE before either run.
