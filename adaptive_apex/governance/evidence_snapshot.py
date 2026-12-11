@@ -124,10 +124,38 @@ class SnapshotError(RuntimeError):
     pass
 
 
+#: F58 / CL-1428: the git calls that only ADD content-addressed objects (or
+#: write this snapshot's PRIVATE index). Writing the same bytes again yields
+#: the same object name, so retrying one after a transient refusal cannot
+#: record anything the first attempt would not have. `update-ref` is NOT here:
+#: its refusal is the compare-and-swap that tells two writers apart (`_Moved`).
+OBJECT_WRITES = frozenset({"hash-object", "update-index", "write-tree", "commit-tree", "read-tree"})
+#: The waits before each retry: git_env's CL-550 series, reused, so no new
+#: number (0.5, 1, 2, 4 s; 7.5 s at most per call).
+from adaptive_apex.governance.git_env import SCRATCH_RETRY_DELAYS_S as WRITE_RETRY_DELAYS_S  # noqa: E402
+
+
 def _git(repo: str, *args: str, env: Optional[dict] = None, inp: Optional[bytes] = None,
          check: bool = True) -> subprocess.CompletedProcess:
-    p = subprocess.run(["git", "-C", repo, *args], capture_output=True, input=inp,
-                       env={**os.environ, **env} if env else None)
+    """One git call in `repo`. CL-1428: an OBJECT_WRITES call refused with a
+    held-file text (`git_env.TRANSIENT_MARKS`, e.g. "unable to write file
+    .git/objects/..: Permission denied", measured on the live tree on
+    2026-12-11) is retried after each of WRITE_RETRY_DELAYS_S, and each retry
+    is printed to stderr, so it is never silent. Any other failure, and every
+    `update-ref`, is returned or raised at once, as before."""
+    import sys
+    import time
+    from adaptive_apex.governance.git_env import is_transient
+    delays = list(WRITE_RETRY_DELAYS_S) if args and args[0] in OBJECT_WRITES else []
+    while True:
+        p = subprocess.run(["git", "-C", repo, *args], capture_output=True, input=inp,
+                           env={**os.environ, **env} if env else None)
+        if p.returncode == 0 or not delays or not is_transient(p.stderr):
+            break
+        wait = delays.pop(0)
+        print(f"evidence snapshot: git {args[0]} refused on a held file, retrying in {wait}s "
+              f"(CL-1428): {p.stderr.decode('utf-8', 'replace').strip()[-160:]}", file=sys.stderr)
+        time.sleep(wait)
     if check and p.returncode != 0:
         raise SnapshotError(f"git {' '.join(args[:3])}: "
                             f"{p.stderr.decode('utf-8', 'replace').strip()}")
