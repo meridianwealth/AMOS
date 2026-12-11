@@ -224,6 +224,9 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--worlds", type=int, default=600)
     ap.add_argument("--out")
+    # Round 5 (pre-registration e9e3cd34): the record names the
+    # pre-registration it runs under, instead of a hard-coded sha.
+    ap.add_argument("--prereg", required=True)
     a = ap.parse_args(argv)
     feas = feasibility()
     arms, i4 = run(a.seed, a.worlds)
@@ -232,7 +235,7 @@ def main(argv=None):
                and not arms["B_uncond_patch"]["I3"])
     rec = {"R24": R24, "seed": a.seed, "worlds": a.worlds, "arms": arms,
            "I4_identity": i4,
-           "prereg": "8fbd55ab (round 3; criteria of f2f025bf, amending ec9a6adc)",
+           "prereg": a.prereg,
            "feasibility": feas,
            "plants": {"C_prior_fails_I1b": not arms["C_prior_patch"]["I1b"],
                       "B_uncond_fails_I3": not arms["B_uncond_patch"]["I3"]},
