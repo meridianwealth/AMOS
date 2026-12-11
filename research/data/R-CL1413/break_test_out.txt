@@ -1,0 +1,6 @@
+(1) families 25 | as found: rows 11 | obvious fix: rows 2 report keys ['already_spent_this_phase', 'cap', 'charged_to', 'matrix_cells', 'queue'] -> no 'unreachable' key: the dropped pairs leave no trace
+    obvious fix rows: [('abnormal_fall_fx', 'ebkt-001'), ('aux_trend', 'unbucketed')] (produced by the refold: the coverage matrix itself moved)
+    built: owed 0 unreachable 11 reason e.g. every queued member is refused at creation: IEF.US
+    obvious fix refolds 11 refused instrument(s) under 'unbucketed'
+(2) hunt_plan call order: ['quota_rows', 'split_quota', 'build_plan', 'quota_members']
+    list comprehensions over bucket_of.get anywhere in the file: none

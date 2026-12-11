@@ -173,3 +173,21 @@ because the frame is a ruled computation.
 - P-R33's bucket cut admits instruments that creation refuses (IEF.US alone in ebkt-000).
   Whether the cut should exclude them is for the 2027-Q1 boundary — `RULING — P-R33 cut
   over creation-refused instruments`.
+
+## 11. Build and proof (dated 2026-12-11, after the plants)
+
+Built at 9ec5340e, recorded in ledger addendum 1739; vault cell a3226989; fold note
+3640f285. Plants: 7 RED on 6ef63b49, 8 of 8 passed after. Replay on the live 2026-12-11
+plan (`research/data/R-CL1413/replay.py`, output `replay_2026-12-11.txt`): 16 rows, 0 owed,
+16 unreachable. Focused set: 3,062 collected, 3,055 passed, 1 skipped; the 6 failures, all
+in `tests/test_cl1065_readback_census.py`, name only peer files. Live lane: 43 collected,
+41 passed, 2 already red at 6ef63b49.
+
+### Break test F332-FAMILY-QUOTA-UNSPENT#1
+- attack the check's own claim :: `research/data/R-CL1413/replay_2026-12-11.txt` (the claim "a row is owed only where a creatable member is queued" attacked on the live plan: 0 owed, 16 unreachable, each naming IEF.US) and `tests/test_cl1413_family_quota.py::test_plant_a_row_whose_only_member_is_refused_is_not_owed`
+- include files I did not write :: `research/data/R-CL1413/replay.py` and `research/data/R-CL1413/break_test.py` over the release-written `bg_hunt_allocation.jsonl`, `bg_progress.jsonl`, `bucket_cut_v1.json` and the screening register (`break_test_out.txt`)
+- vary the world size :: `tests/test_cl1413_family_quota.py` (one-member refused bucket, mixed bucket, no queued member, unbucketed) and the store replay over the 185-instrument cut (174 of ebkt-001's 184 creatable)
+- try the obvious fix and show it is wrong :: `research/data/R-CL1413/break_test.py` item (1), output `research/data/R-CL1413/break_test_out.txt`: stripping refused instruments from `bucket_of` drops the rows with no `unreachable` record, and moves the coverage matrix itself (11 refused instruments refold under `unbucketed`, producing 2 different rows). The built split leaves the ruled cut and the matrix untouched, and names each unreachable row
+- run it where I did not write the tests :: `tests/test_hunt_allocation_planted_arm.py`, `tests/test_cl475_daily_budget.py` and the focused set over the three changed paths (3,055 of 3,062 passed; ledger addendum 1739)
+- reproduce on the unchanged code first :: commit 6ef63b49 (plants landed before the fix: 7 RED, 1 twin GREEN; `research/data/R-CL1413/plants_on_head_6916e7b4.out`)
+- walk it on the AST, not on a string :: `research/data/R-CL1413/break_test.py` item (2): `hunt_plan` calls `quota_rows`, `split_quota`, `build_plan`, `quota_members` in that order, and no list comprehension over `bucket_of.get` survives anywhere in `scripts/loop_background.py`
