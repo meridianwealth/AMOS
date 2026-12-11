@@ -122265,3 +122265,42 @@ LEFTOVERS:
 * LIMIT — a credential under a name the rule does not read as one is neither withheld nor scrubbed
 * LIMIT — a transformed value (base64, URL-encoded) passes the scrub; removal is what covers it
 * LIMIT — output from processes outside pytest is not covered by this fix
+
+## Addendum 1691 — F246 / CL-1382, CL-1389, CL-1421 BUILT at f7c4de8c: an adopted HC question on the CAPABILITY checker files a finding, a same-day shadow-exit answer is read that day, and a component-keyed H41 escalation no longer drops the night's findings; CL-1326 parked for the sitting (session A15, worktree wt-A15, 2026-12-11)
+
+**Hand.** F246-RULED-BEHAVIOUR-UNPLANTED, rows added to the hand: CL-1326, CL-1382, CL-1389 (amos-assistant, batch B-2026-12-11: "CL-1382 comes first ... It carries A14's CL-1298 and unblocks F119's close"). CL-1421 was logged on the way through the door (K05, vault 1a429105) and joined here, because it lives in the function this build edits.
+
+**The gap (R3).**
+- **CL-1382.** `order_freshness.mechanical_receipt_keeps` dropped every CAPABILITY receipt but the H41 escalations. The 32 `HC.` families on that checker are not gap-class receipts. So an ADOPTED question (`HC.fixloop.untaken`, `HC.field_reach`, `HC.reach`) read AMBER for weeks with no finding, no work order and no fix-loop row, against H34: *"work orders and owner asks only"*.
+- **CL-1389.** `ruled_behaviour.shadow_exit_lines` records a receipt's lines before applying its answers. `shadow_exit.state` read the last receipt's lines, so an answer given today left the line raised all day, and the door took a second answer to the same key.
+- **CL-1421.** `learning_health.escalation_receipts` writes `H41.L3.component:50`. The inlet read `component:50` as a gap class, so `Finding` raised, and the guarded section lost every mechanical finding on 8 run days (2026-10-11..2026-12-06, weekly).
+
+**The build (f7c4de8c).**
+- The inlet keeps an `HC.` CAPABILITY receipt reading RED, AMBER or ERROR. `CAP.` receipts and SKIPPED/shadow stay out.
+- `receipt_findings.HC_CAPABILITY_CLASSES` gives each finding its H35 class and H43 choice. These are chosen a priori from what each writer measures, on the emitter-constant precedent (`spec_scope`, `interface_questions`), and a test pins the table complete. The fix class follows the spec's runbook 19.
+- An unclassed HC question still files, as G11 "escalate", saying the class is owed.
+- An H41 id with no class takes its class from the level: L3 G10, L4 G12.
+- `shadow_exit.state` appends one read point after today's receipts. The ruled rule is unchanged.
+- Note: `research/R-F246-capability-inlet-and-same-day-answer.md` (route, differential, gap, classification, pre-mortem, graded sources, reconciliation, own measurement, planted-run simulation leg, break-test, Agreement).
+
+**What it does that the check does not require.** Every HC family on the checker is classified, not only the three adopted questions reading AMBER today, and P2 pins it. A new writer cannot file silently or file malformed. The day's read point also closes the duplicate same-day answer, and H41 escalations keyed on a component now open their review.
+
+**Measured** on the live root's harness ledger (`shadow_exit.HARNESS_LEDGER`) (77,002 rows, read-only). Old rule against new, replayed day by day over all 97 run days 2026-09-04..2026-12-11:
+- errors 0 (HEAD: 8);
+- findings lost 0;
+- at most 10 added on any day, all `F-MECH-CAPABILITY-HC.*`; tonight 3.
+
+**Tests.**
+- `tests/test_cl1382_capability_inlet.py` (new): 6 collected, 6 passed. P1 and its RED variant failed on 1fbc6563 at the dropped receipt, P2 at the missing classifier, and the CL-1421 plant raised FindingMalformed. The twin passed on HEAD.
+- `tests/test_cl1389_shadow_exit_same_day.py` (new): 7 collected, 7 passed. Its 4 plants failed against 1fbc6563's module and its 3 twins passed.
+- Focused (test-select-4, 13 files, loop and store-write censuses included): 160 collected, 160 passed.
+
+**For A14 (F119 / CL-1298).** `scripts/mc_cl1298_promotion_line.py` arm I pins `capability_kept is False` as the defect. Rerun, it reads True. That is the condition A14's option D waits on, not a regression.
+
+RULINGS: none given in this build, none needed; no reading self-resolved. CL-1326 is parked for the sitting: its fix escalates an unanswered exit line past its one reader (an external send, and an age figure, a new number), drill step 6. It goes to amos-assistant with a recommendation.
+
+LEFTOVERS:
+- CL-1326 open, parked for the sitting (above). `PARKED - sitting, external send`
+- The fault door raises KeyError instead of refusing when a shared-locus draft carries no `related` (`row_relations.relation_text`). `LIMIT - seen while logging CL-1421, not logged`
+
+FILES. `adaptive_apex/health/order_freshness.py`, `adaptive_apex/health/receipt_findings.py`, `adaptive_apex/health/shadow_exit.py`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1421 door lines), `tests/test_cl1382_capability_inlet.py` (new), `tests/test_cl1389_shadow_exit_same_day.py` (new), `research/R-F246-capability-inlet-and-same-day-answer.md` (new), `MILESTONE_LEDGER.md` (this addendum).
