@@ -1,0 +1,6 @@
+day 2026-12-11 floor n=10 per class, top_n 120
+admitted by the floor: {('forex', 'forex/global/majors'): 10, ('commodity', 'commodity/global/spot-metals'): 4, ('commodity', 'commodity/global/physical-etf'): 6}
+  their indexes: [0.059, 0.1142, 0.2192]
+displaced (lowest-ranked unfocused rows): {('crypto', 'crypto/global/lookthrough-admitted'): 15, ('equity', 'equity/IN/tech'): 2, ('equity', 'equity/UK/staples'): 1, ('equity', 'equity/JP/discretionary'): 2}
+  their indexes: [0.3006, 0.3133, 0.3364, 0.3627]
+candidate class shares -> proportional quota of 120 : {'equity': 71.8, 'commodity': 3.2, 'forex': 11.0, 'crypto': 34.0}
