@@ -3555,6 +3555,12 @@ CL_DISPOSITION: dict = {
     "1292": FOLDED_DONE,
     "1357": FOLDED_DONE,
     "1376": FOLDED_DONE,
+    # F272 / CL-1438 (session A1, 2026-12-11, ledger addendum 1748): a hand-off record takes back an earlier one only
+    # by naming it (`corrects`), and the close's check A reads every record of the hand no later record corrects.
+    # CL-1043 was FIXED at 175e710a (addendum 1565) and never recorded here. Build 760edb8c
+    "1043": FOLDED_DONE,
+    "1438": FOLDED_DONE,
+    "1449": FOLDED_DONE,   # DUPLICATE of CL-1438 (A11, F320, vault 1076d67); no build owed
 }
 
 

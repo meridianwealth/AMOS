@@ -124222,3 +124222,51 @@ LEFTOVERS: none
 FILES. `adaptive_apex/governance/git_env.py` (`own_lock_residue`, `_git_cwd`, `_names_residue`, `run_scratch`), `tests/test_cl1446_scratch_lock_residue.py` (new), `research/R-CL1446-scratch-lock-residue.md` (new), `research/cl1446/` (e2e, focused, rerun), `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json` (1446 DONE).
 
 RULINGS: none yet. Nothing was self-resolved: the delays and differential (b) are CL-550's (addendum 1275), reused unchanged.
+
+## Addendum 1748 — F272 / CL-1438 BUILT at 760edb8c: a hand-off record can take back an earlier one by naming it (`corrects`), and the close's check A reads every record of the hand that no later record corrects; the proposed newest-record-wins remedy was measured to drop readings still in force and was not built (session A1, worktree wt-A1, 2026-12-11)
+
+**The vault.** Status cells of CL-1438 and CL-1449 at vault 1cba06b8.
+
+**The hand.** F272-FOUR-STEP-ENFORCEMENT-GAP was handed to A1 by amos-assistant on 2026-12-11 (A15 was busy on F327). The hand asked for CL-1438, plus a reading of CL-1043 and CL-1051 to build or park each by name. The hand proposed the remedy *"Check A should read only the newest hand-off record's PROVISIONALS, as check H does."* Claimed at cb06e7ed; built on the tree synced to bcfe8c44.
+
+**The row (R4, with file and quote).** `adaptive_apex/governance/handoff_check.py`, `provisional_readiness`: `prov = " ".join(str(s.get("provisionals") or "") for s in secs)` over every record of the session since the hand-out. The writer `assignments.record_handoff` is append-only, and no record can say it corrects another. Answered at step 1. Replayed on the live store at bcfe8c44, F320's two records (`none (the x10 bound is A4's R-CL1183-1, provisional)`, then `none`) still read *"R-CL1183-1: its note research/R-CL1397-t1-scale-break.md is NOT READY"*.
+
+**The gap, named (R3).** Missing: a way for one hand-off record to take back another. Today, a re-recorded section cannot retract what the first record said, and the close stays refused on an id the build never declared.
+
+**Why not newest-wins (measured, not argued).** On the live handoffs store (629 records, 790 hands), 156 hands carry more than one record since their hand-out. In 27 of them an earlier record declares an id that the newest record does not repeat. Apart from F320, every one of those is ADDITIVE: one report per landing, a later `none` meaning nothing new. F160 (A5, hand OPEN) reads R-CL911-1 and R-CL897-1, then `none` three times. Newest-wins would drop readings still in force on OPEN hands (R-CL897-1, R-CL911-1/2, R-CL584-1/2), most of them declared in the hand-off alone. Check H asks "was a report received", so the newest record is right for it. Check A asks "what does the build declare", and that question is cumulative.
+
+**What the mechanism does that the check does not require.**
+- It is a general correction act for the hand-off store: `record_handoff(..., corrects=DIGEST)`, where the digest is `handoff_digest` (sha256 of the stored record, 12 hex, chosen a priori).
+- The door refuses a digest that names no STANDING record of the same cluster and session. A typo, another session's record, or an already-corrected record retracts nothing.
+- The corrected record stays in the store; `uncorrected_handoffs` drops it from the reading.
+- Uncorrected reports read exactly as before, so no id in force on any hand drops out.
+- `newest_handoff` is now check H's one selector.
+
+**Research** (`research/R-CL1438-check-a-newest-handoff.md` section 6, read by a research leg): B (W3C PROV-DM; MHRA 2018 and FDA 2018, regulators; Fowler, who sells consulting) says a correction names its target and the original stays visible. A, arguing the other way (Shapiro et al., CRDTs, SSS 2011): last-writer-wins *"at the cost of losing concurrent updates"*, scoped to a register whose every write replaces the whole value. The hand's reports add to each other, so it does not carry over. Decided on the measurement, shaped by B.
+
+**Proof.**
+- `tests/test_cl1438_check_a_newest_handoff.py`, 6 collected. On an export of HEAD bcfe8c44: 4 failed, 2 passed. With the build: 6 passed. The two that passed on HEAD are the twins that need no new API, including the F160 shape (`test_twin_an_uncorrected_later_none_retracts_nothing`).
+- The CL-1043 and CL-1051 suites: 21/21.
+- Focused WITH scanners: 1775 collected, 1774 passed. 1 ENV (`test_q12g_the_pinned_reader_reads_what_the_working_reader_reads_at_rest`, git *"failed to insert into database"* in a temp repo) passes alone 1/1.
+- Simulation leg (planted run): the plant file. No figure moves, so the store census stands in for an MC.
+
+**Break-test, the seven items.** No holdout, no label, no cost and no trial is touched. The census is the whole store. CL-1043's and CL-1051's rules stand and their suites pass. The newest-wins remedy was a routing proposal, not a ruling. `correct_move`'s `corrects` shape (CL-826) is reused, so nothing is duplicated.
+
+**The other rows.**
+- CL-1043: FIXED 2026-12-03 (175e710a, addendum 1565), and its Status cell says so. It read OPEN only because `CL_DISPOSITION` never recorded it. Folded DONE with this build.
+- CL-1051: DONE under addendum 1576 (A15). Nothing to build.
+- CL-1449 (logged by A11 at vault 1076d67 while this build ran): the same defect, measured on the same F320 records (*"a corrected report cannot retract an id that an earlier report named by mistake"*). Cured by `corrects`: the slip it calls permanent is now retracted by naming the record. Its alternative, that the newest report should stand for A as for H, is the measured fail-open above. Folded DONE with CL-1438.
+
+**Still owed, outside this build.**
+- The CLI flag `tools/assignments.py report --corrects DIGEST` waits on A5's claim on that file (F160). Until it lands, a correction is the library call.
+- F320's close clears once a correction record names A1's first F320 record, digest `71f1ecd27a50` (filed by amos-assistant). It is for amos-assistant to file. This build files none.
+
+**Learn (step 23).** The hand's remedy matched check H's code and would have turned F320 green. Step 10's whole-store census is what showed it fails open. A remedy carried from one check to another needs the consumer's question checked first (R4 step 4).
+
+RULINGS: none yet; this build declares no self-resolved reading. The digest width (12 hex) is chosen a priori and sits in no decision path.
+
+LEFTOVERS:
+- LIMIT — the report --corrects flag in tools/assignments.py is not built; it waits on A5's F160 claim on that file
+- LIMIT — F320's close clears only once amos-assistant files the correcting record naming 71f1ecd27a50
+
+FILES. `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/handoff_check.py`, `tests/test_cl1438_check_a_newest_handoff.py` (new), `research/R-CL1438-check-a-newest-handoff.md` (new), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold of CL-1043, CL-1438 and CL-1449), `MILESTONE_LEDGER.md` (this addendum).

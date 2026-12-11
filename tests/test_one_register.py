@@ -1576,7 +1576,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 136~~   # struck 2026-12-11 by the F08 / CL-1064, CL-1394 fold below; was: 2026-12-10 by the F272 / CL-1083 fold (A15, ledger addendum 1670; left since the pin 906d964: CL-1083; arrived: none) MEASURED with tools/ratchet_pin.py at vault 906d964
 #: (the struck line's tail, kept whole:)  2026-12-04 by the F192 / CL-1069 fold (A5, ledger addendum 1638; left since the pin 27f50e8: CL-1069; arrived: CL-1064, CL-1070, CL-1072 to CL-1084) MEASURED with tools/ratchet_pin.py at vault 906d964
 #: Dated note, 2026-12-11 (CL-1430, F140, session A14): the tail line above is the struck "137" line's, written by the F272 fold (7c9b94c9) BETWEEN the live pair below, which made fold_apply.apply_pin refuse every automatic fold. Moved here unchanged; the pair below is again two adjacent lines, and test_the_ratchet_pair_is_the_shape_the_fold_applier_writes holds it so.
-UNFOLDED_CL_BASELINE = 135   # 2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger addendum 1685; left since the pin 906d964: CL-1064; arrived: none; CL-1394 is not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
+#: ~~UNFOLDED_CL_BASELINE = 135~~   # struck 2026-12-11 by the F272 / CL-1043, CL-1438 fold below; was: 2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger ad
+#: (the struck line's tail, kept whole:)  2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger addendum 1685; left since the pin 906d964: CL-1064; arrived: none; CL-1394 is not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
+UNFOLDED_CL_BASELINE = 134   # 2026-12-11 by the F272 / CL-1043, CL-1438 fold (A1, ledger addendum 1748; left since the pin 906d964: CL-1043; arrived: none; CL-1438 and CL-1449 are not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
 UNFOLDED_CL_VAULT = "906d964dcb8da770550e83822288cbb11733dd5e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -3068,6 +3070,9 @@ FOLDED_CL_IDS = frozenset({
     "1292",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
     "1357",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
     "1376",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
+    "1043",  # FOLDED_DONE - check A re-reads a self-resolved reading's four-step note at the close (F272, 175e710a, addendum 1565; recorded with 1746)
+    "1438",  # FOLDED_DONE - a hand-off record takes back an earlier one only by naming it (F272, 760edb8c, addendum 1748)
+    "1449",  # FOLDED_DONE - DUPLICATE of CL-1438, no build owed (A11, F320; F272, 760edb8c, addendum 1748)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
