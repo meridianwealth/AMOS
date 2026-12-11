@@ -283,11 +283,14 @@ fixed at hand-off from records. The contribution is the intention-to-treat mean 
 
 **Reader (CL-1137).** Rd1 is broken: the loop stays open. Rd2 needs a conversion weight, which would be a
 new number. **Recommendation: Rd3 as a shrunk VINDICATION MULTIPLIER on the patch's finds.**
-- Over every boundary row of `router_credits.jsonl`, take each patch's matured outcomes with their signs:
-  n matured, k with contribution > 0.
-- multiplier = (k + 1) / (n + 2) / 0.5. That is the Beta(1,1) posterior mean (the router's own
-  `_VIND_PRIOR`, a priori, P-R39's) over its prior mean.
-- It is exactly 1 with no matured outcome, so the index is unchanged today, byte for byte.
+- ~~Over every boundary row of `router_credits.jsonl`, take each patch's matured outcomes with their signs:
+  n matured, k with contribution > 0.~~
+- ~~multiplier = (k + 1) / (n + 2) / 0.5. That is the Beta(1,1) posterior mean (the router's own
+  `_VIND_PRIOR`, a priori, P-R39's) over its prior mean.~~
+- ~~It is exactly 1 with no matured outcome, so the index is unchanged today, byte for byte.~~
+  *(Dated retraction, 2026-12-11, session A13: the three lines above were the PROPOSED Rd3 and were
+  never built. Rd3 was DROPPED by its pre-registered criterion (e), section 5 and ledger addendum 1733;
+  round 2, sections 6-8, found no reader form that passes.)*
 - The attention index multiplies `finds` by it inside the shrunk-yield term and names it in its basis.
 - What it does that the check does not require: a falsified find LOWERS its patch's yield, and a vindicated
   one RAISES it. The router row therefore now carries per-patch `n_matured` and `n_positive`.
@@ -452,3 +455,190 @@ Criteria:
   attention: at the outcome counts a patch can accrue, they barely do.
 
 **Simulation leg:** scripts/mc_r_cl1134_1b_maturation.py
+
+## 6. Step 1 (round 2, CL-1137) — the readers the design names, measured on our stores (session A13, 2026-12-11)
+
+**Four-step: step 1 of 4 (round 2, CL-1137 only)**
+
+Handed by amos-assistant 2026-12-11 after section 5 dropped Rd3: "a second research round on a credit
+reader that passes its pre-registered bar, by the four steps. A magnitude reader's conversion weight is a
+new number, so it goes PROVISIONAL with its own basis. Use the two-record credits (stock and group)."
+Sections 1-5 stand; nothing in them is re-opened. The bar is section 4's criterion (e) and is NOT
+changed here (R3: nothing about the check may be changed to accommodate a build).
+
+**Route (R4), what round 1 did not read.**
+- **Step 3, the provenance and its scope.** The design names WHERE a matured contribution is read, in the
+  v5 overlay (`amos_edge_prospecting_v5_overlay.yaml`, `anchor_return_router.passing_learning_loop`,
+  P-R40, ratified): "targeting-table vindication = passes + matured shortfall-adjusted live contribution
+  per row handed down, vs the shadow slice counterfactual, per stamp class and per level"; "effect: index
+  and stamp weights move one step per phase at boundaries, shrunk toward initial". And
+  `amos_edge_prospecting_v4.yaml` line 129 (P-R13): the crowding weight is "learned by the return router,
+  never hand-set". Round 1's Rd1-Rd3 read the credit per PATCH; the overlay reads it per STAMP CLASS.
+- **Step 2, the failing thing's own docstring.** `adaptive_apex/prospecting/vindication_arms.py` declares
+  the seam (S5): "the LIVE-CONTRIBUTION half of P-R40's metric is absent: no shortfall-adjusted
+  contribution is attributed to any fabric decision (X1; the router's maturity legs are F283). It is
+  written as absent, never 0." `measure` returns `"live_contribution": None`.
+- **Step 6, the record.** P-R35 (performance-ranking prohibition, in force) was a possible break of any
+  reader. It is answered, not re-asked (R2): fabric contract Q4, Hussain "yes" 2026-12-10
+  (`research/R-FABRIC-CONTRACT-2026-12-10.md` section 4.1): "a pass or contribution figure handed back
+  by the learning loop after the judge ruled may move weights (C-L12) and is not a breach."
+- **Clause (a), a contradiction between two owners.** `boundary_learning.py` docstring: "the credits,
+  rates, weights and flags are records the allocator and the spawner read on their own terms."
+  `grep -rn stamp_weights` over `adaptive_apex/ scripts/ tools/` (2026-12-11): the writer
+  (`boundary_learning.py`) and the live-store lists (`governance/live_stores.py:93`,
+  `scripts/mc_cl167_live_stores.py:496`) only. **No reader.** So P-R40's weights change no decision
+  either: wiring a credit into them alone would move CL-1137's open link one store along, not close it.
+  This is a fault of its own (the weights' reader), logged through the door, not built here.
+
+**Measured on the live tree's stores** (read-only, `Adaptive_Apex_OneClick_Prod/data/`, 2026-12-11;
+`research/data/R-CL1137/m1.py`, `m2.py`, outputs `m1.out`, `m2.out`; derived from data):
+- Fabric ledger: 9,712 hand_off rows, 8,472 strategies, first 2022-02-16, last 2026-12-10, over 18
+  patches. **0** carry a stamp class at hand-down (the CL-1412 marker postdates them).
+- Targeting table: 120 rows in 5 stamp classes; one class ("unmeasured (no vetted volume)|unmeasured (no
+  quote data at L0, declared)") holds 91 of 120.
+- The P-R40 arms have never been measured (`exploration_slice.json` has no `arms`; the last boundary,
+  2026-10-01, predates CL-1412). `stamp_weights.json`: 4 classes, all deferred, 0 stepped.
+- Live forward registry, 47 strategies: 10 handed down, 2 in the shadow arm on their spawn date, 35 on
+  neither arm. **A shadow-arm contribution half would rest on 2 strategies.**
+- **The rate that bounds any reader:** 10 handed-down strategies reached paper, all handed down
+  2026-08-30..2026-10-29 (about 60 days), over 5 of 18 patches (equity/US/semis 4). None since
+  2026-10-29 (no pass written since). Against gate 2's a-priori world (one hand-off per patch every 120
+  days, every one on paper), the estate's record is sparser and more concentrated.
+
+**Every option, broken on the gate world and the stores (exploration, not a gate;
+`research/data/R-CL1137/e1.py`..`e4.py`, outputs `explore_outputs.md`; each imports gate 2's world
+unchanged).** The statistic is criterion (e)'s: the mean over 8 worlds of Spearman(reader, q).
+- **R2-1 — magnitude, per patch: the router's own shrunk credit** (raw sum / (n + ROUTER_K), no new
+  number). Year 7: 0.288 (e1, three seeds pooled). Below 0.3, and not per seed.
+- **R2-2 — magnitude, per patch, as a probability: 2 x P(patch mean > 0)** under an empirical-Bayes
+  normal prior centred on the router's zero prior, its variance derived from the cross-patch spread
+  (the design's own "hierarchical empirical-Bayes shrunk across patches", `focus_allocator`
+  `shrinkage_and_exploration`). Dimensionless and exactly 1 with no outcome, so its conversion is the
+  same form as Rd3's (posterior over prior mean). Per seed, year 7 (e2): 0.322, 0.298, **0.132**, 0.181,
+  0.365. Fails "every seed": the spread across seeds (0.13-0.37) is the finding, not the mean.
+- **R2-3 — soft labels:** each outcome's probability of being real from a two-component mixture fitted
+  over all matured outcomes, in place of Rd3's sign. Worse (e3): 0.02-0.21; EM is unstable at these
+  counts, and in the zero-edge world it reads -0.05..+0.10.
+- **R2-4 — P-R40's contribution half per stamp class vs the shadow arm.** Not simulable honestly: no
+  measured class structure exists to build a world from (0 hand-downs carry a class; 91 of 120 rows in
+  one class), and the shadow side rests on 2 live strategies. And its output has no reader (above).
+- **R2-5 — P-R13, the crowding exponent learned from credits.** Needs a cross-patch regression of
+  credits on crowding: strictly fewer degrees of freedom than R2-2's per-patch ranking, on the same
+  outcomes. Broken by R2-2's own result.
+- **The two-record credits (stock and group).** In the gate world one strategy is one stock in one
+  patch, so the stock record adds no outcome a patch lacks. On the stores, a stock's record is a subset
+  of its group's: it cannot raise the count per group.
+
+**What the horizon scan says (e4).** R2-2's Spearman per seed rises with matured outcomes per patch:
+about 4.5 outcomes (7 years) 0.13-0.37; about 8 (10 years) 0.22-0.52; about 13 (14 years) 0.34-0.54,
+the first horizon where every seed clears 0.3. **The binding quantity is matured outcomes per patch, not
+the reader's form.** Magnitude buys about +0.07 over sign at year 7 (0.29 against 0.21), not the
+distance to the bar on every seed.
+
+**Differential.**
+- (A) The form was wrong: a sign discards the magnitude, and a magnitude reader would pass.
+- (B) The data rate bounds every per-patch reader: at about 4-5 matured outcomes per patch, no
+  statistic carries patch quality reliably enough for the bar on every seed.
+What separates them: e1/e2 (the best magnitude forms reach 0.29 on average and 0.13 on one seed) and e4
+(every seed clears only near 13 outcomes per patch). **(B) is the reading.** (A) is real but small.
+
+**The gap (R3), restated for round 2.** CL-1137's mechanism (a decision that reads a routed credit) is
+not missing a FORM; it is missing enough matured outcomes per decision unit for any form to inform it.
+What the system does today in its absence: no decision reads a credit, and none should yet, because at
+the estate's rate a credit-driven ranking would be mostly noise.
+
+## 7. Step 2 (round 2, CL-1137) — graded sources on ranking units from few outcomes (session A13, 2026-12-11)
+
+**Four-step: step 2 of 4 (round 2)**
+
+One source leg ran on 2026-12-11 (research-leg agent). Efron and Morris 1975 (JASA) came back as an
+undecodable PDF. Its full-text quote is the estate's own earlier read, `research/R-F183-shadow-comparator.md`
+line 191, and is cited there, not re-read. Quotes marked SUMMARISER came through a fetch summariser and
+could not be byte-checked.
+
+| # | Grade | Source | Quote (location), depth | Bears on | Scope | Used |
+|---|---|---|---|---|---|---|
+| T1 | A | Goldstein and Spiegelhalter 1996, "League tables and their limitations", JRSS-A 159(3):385-409, doi:10.2307/2983325 (authors' preprint) | "The multi-level model, in spite of making the individual estimates more accurate, has the effect of making the ranks even more uncertain" (5.2.2, p.20); "about two thirds of all possible comparisons do not allow separation" (4.2.2, p.16); "we can use such rankings as screening instruments, but not as definitive judgements" (p.16). FULL TEXT (preprint) | ARGUES THE OTHER WAY from "shrink and rank": ranks from unit outcomes are wide, and shrinkage widens honest rank intervals | 8-762 outcomes per unit (schools, surgeons), far more than our 4-13; Gaussian random effects | USED |
+| T2 | A (by inheritance from JASA 1975) | Efron and Morris 1977, "Stein's paradox in statistics", Scientific American 236(5):119-127 | "Stein's method is 3.5 times as accurate" (p.121); "The James-Stein estimators are also likely to be preferable for determining the ordering of the true means" (p.124); "it cannot be demonstrated, however, that Stein's method is superior for any particular city" (p.126). FULL TEXT, the authors' popular account | shrinkage buys accuracy of each unit's MEAN; the ranking claim carries no metric | with equal counts one common shrink factor keeps the raw order (the leg's arithmetic on their formula) | USED |
+| T3 | A | Shen and Louis 1998, "Triple-goal estimates in two-stage hierarchical models", JRSS-B 60(2):455-471, doi:10.1111/1467-9868.00135 | posterior means are optimal for squared error but "can perform poorly" for ranks (SUMMARISER, abstract) | ranking needs its own target, not shrunk means | abstract only | NOT USED (abstract) |
+| T4 | A | Lockwood, Louis and McCaffrey 2002, JEBS 27(3):255-270 | "even when using optimal procedures, MSE is large for the commonly encountered variance ratios" (SUMMARISER, abstract) | optimal rank estimators still fail at realistic signal-to-noise | abstract only | NOT USED (abstract) |
+| T5 | A | Hofer et al. 1999, JAMA 281(22):2098-2105 | reliability "is calculated as a function of n and the ICC using the Spearman-Brown prophecy formula"; "more than 100 patients ... for profiles to have a reliability of 0.80" (SUMMARISER, abstract and one methods line) | how many outcomes per unit a reliable ranking needs | ICC <= 0.04 is physicians', not ours | USED for the FORM (Spearman-Brown) only, never its figures |
+| T6 | A (theory) | Joulani, Gyorgy and Szepesvari 2013, ICML, PMLR 28(3):1453-1461 | "delay increases the regret in a multiplicative way in adversarial problems, and in an additive way in stochastic problems" (abstract); an upper bound, "we do not have lower bounds" (5). FULL TEXT (arXiv v2) | the cost of learning only from outcomes years late | i.i.d. rewards for the additive case; no figure carries over | USED, with S3/S8, for the staleness counter-argument |
+| T7 | A | Henderson and Newton 2016, JRSS-B 78(4):781-804 | raw approaches "tend to favor units with high measurement error" (abstract) | with UNEQUAL counts, shrinkage re-orders which units top a list | large-scale inference, many units; abstract only | NOT USED (abstract) |
+
+**Grading the decision.**
+- **Decide on A.** T1 and T2 agree on the mechanism and disagree on its use: shrinkage makes each patch's
+  mean better (T2), and it does not make the ORDER of patches knowable from a handful of outcomes (T1).
+  T5's Spearman-Brown form explains e4 without fitting it: reliability = n rho / (1 + (n - 1) rho) rises
+  with matured outcomes per unit n, for any statistic. Our rho is not measured, and no figure from T5
+  enters anything here.
+- **Let B shape.** No B source.
+- **Never lean on C.** None.
+- **E, pre-registered or measured.** Whether a reader carries patch quality at our counts is our own
+  simulation's question (grade D). Section 6's exploration answers it, and the literature agrees.
+- **The other way.** T1 argues against any reader that ranks patches from 4-13 outcomes. T2 argues for
+  shrinkage, but for means. Both stand; they are not contradictory once rank and mean are separated.
+
+## 8. Step 3 (round 2, CL-1137) — the recommendation (session A13, 2026-12-11)
+
+**Four-step: step 3 of 4 (round 2)**
+
+**No reader is recommended for adoption, and none is built.** Every form tried (R2-1 to R2-5, section 6)
+misses criterion (e) on at least one seed at year 7. The reason is the one the literature gives (T1, T5):
+the number of matured outcomes per patch, not the reader's form. Under section 4's own rule and R3 ("where
+a build does not move the verdict, that is the finding"), the finding is recorded and nothing is built
+again on the same reading.
+
+**What the finding is, in one line each.**
+- The best per-patch form (R2-2, an empirical-Bayes magnitude reader, 2 x P(patch mean > 0)) reaches
+  0.13-0.37 by seed at year 7. It first clears 0.3 on every seed at about 13 matured outcomes per patch
+  (14 years in gate 2's world).
+- The estate's measured rate (section 6) is sparser than that world's: 10 handed-down strategies on paper
+  in about 60 days over 5 of 18 patches, and none since 2026-10-29. At that rate, 13 matured outcomes per
+  patch is roughly a decade away. **(Derived from data and gate 2's world; an order of magnitude, not a
+  forecast.)**
+- The design's own reader of a matured contribution is P-R40, per stamp class. Its weights have no
+  reader (CL-1443, logged today into this cluster), and its shadow side rests on 2 live strategies. So the
+  design's route is also not yet a decision path.
+
+**What would change the finding (for the assistant to route, not for this session to act on).**
+1. **The maturation length**, the max(...) window of 2.2-3 years, already going to Hussain as its own
+   question. It is the larger of the two factors in outcomes per patch per year.
+2. **The hand-off-to-paper rate**: no pass has been written since 2026-10-29. That is a creation-side
+   throughput matter, not this row's.
+3. **Criterion (e) itself.** (e) asks for 0.3 at year 7, a horizon at which gate 2's world cannot
+   supply the information to any reader (e4; T1, T5). If (e) is wrong, that goes by the repair route as
+   its own act, with its own evidence, never in the same act as a build (R3). This note does not change
+   it and does not propose a new bar.
+
+**What the record says today, and keeps saying.** CL-1137 stays OPEN. `router_credits.jsonl` keeps both
+records (group `credits` and `stock_credits`, Hussain 2026-12-11), and the maturation legs keep their
+window dates. Every matured outcome therefore accrues from now on, and a later reader loses none of them.
+The note's section 5 disposition (Rd1) stands, now with the reason that no FORM can fix it.
+
+**Break-test of this recommendation (step 14's seven).**
+- **Reused holdout:** none; nothing reads a holdout.
+- **Hindsight labels:** the exploration chose the forms after seeing Rd3 fail. That is why nothing is
+  adopted on it. A reader proposed from e1-e4 would have to be pre-registered on a fresh seed, and e4 says
+  it would fail at year 7.
+- **Small N per cell:** this IS the finding.
+- **Uncounted trials:** six reader forms were explored (Rd3 in round 1, R2-1, R2-2, R2-3, and R2-4 and
+  R2-5 argued rather than run). They are listed here, so they are counted. None was selected.
+- **Cost differences:** none; paper returns are net.
+- **A settled ruling it re-opens:** none. Q13, Q4 and the stock/group split are kept, and (e) is not
+  touched.
+- **An existing module it duplicates:** none; nothing is built.
+
+**Agreement:**
+- The three legs AGREE that no reader passes now:
+  - the code: P-R40's weights, the design's named reader, have no consumer (CL-1443);
+  - the record: (e) was fixed before round 1 and is unchanged;
+  - the research: T1 and T5 say ranking needs far more outcomes per unit, and our own simulation (e4)
+    puts the need near 13 per patch.
+- They DISAGREE on the design's expectation. The v5 harmony record ("matured learning +6% genuine passes
+  vs none") was a 24-phase simulation with its own outcome rate. At our measured rate, the matured credit
+  arrives too slowly and too sparsely to steer patches. The cause is not reconciled here. It is either a
+  rate assumption in that simulation or the 2.2-3 year window the ruled rule imposes, and both are
+  Hussain's.
+
+**Simulation leg:** research/data/R-CL1137/e4.py

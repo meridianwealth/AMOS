@@ -1,0 +1,7 @@
+hand_off rows 9712 strategies 8472 with class at hand-down 0
+hand-down classes []
+table rows 120 classes [('unmeasured (no vetted volume)|unmeasured (no quote data at L0, declared)', 91), ('tier1|unmeasured (no quote data at L0, declared)', 15), ('tier2|unmeasured (no quote data at L0, declared)', 11), ('tier3|unmeasured (no quote data at L0, declared)', 2), ('tier4|unmeasured (no quote data at L0, declared)', 1)]
+shadow challenge days 101 patch-days 120
+live strategies 47 {'handed down': 10, 'not handed, off both arms': 35, 'not handed, shadow arm': 2}
+slice arms phase None table None shadow None classes 0 measured_on None
+stamp_weights stepped_on 2026-10-01 classes 4 report {"deferred": "exploration slice: table arm 0 attempts < N_FLOOR 384 or yields unmeasured \u2014 the ruled comparison DEFERS; weights hold", "stepped": 0}
