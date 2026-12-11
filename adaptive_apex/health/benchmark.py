@@ -3885,6 +3885,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1433": "K09",
     # a young seam reading decides a raw split already adjusted (simulated)
     "CL-1437": "K00:measured",
+    # check A joins every hand-off record's PROVISIONALS, so a corrected
+    # record cannot retract an id
+    "CL-1438": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
