@@ -103,3 +103,44 @@ index, with no reserved table rows for any class. The reason: it is the only opt
 by merit, as Q20 requires. Its one break, the under-seeded forex index, is cured at the index
 (F324), and Hussain set no hand-off floor. What would change this: Hussain setting a floor on what
 is HANDED to creation, which would make B (S2's constraint) the ruled design.
+
+## 4. Step 4 — pre-registration
+
+Committed before its gate exists. **Simulation leg:** scripts/mc_r_cl1403_1_floor.py
+
+**The question the gate answers.** On planted fabrics where the index is a noisy reading of each
+patch's true value, what does each cut put on the table: the mean true value per tabled row. It
+checks the recommendation's premise (A, the index order, beats a reserved class floor while the
+index is unbiased) and prices the floor's case (how much B helps while one class's index is biased
+low, the F324 situation).
+
+**Worlds** (chosen a priori, stated). 40 patches, 10 in each of four classes (equity, crypto,
+forex, commodity). Each patch has 1 to 8 instruments, uniform. True value v ~ U(0, 1) per patch.
+Index x = v + N(0, 0.15^2) + beta for forex patches, with beta = 0 (unbiased) or beta = -0.3
+(forex read low; reported only). Instrument daily vol is drawn independently of v: crypto
+U(0.04, 0.08), others U(0.002, 0.02). This is the shape that made the shipped cut table crypto.
+The focus is the 8 highest x. The table holds T = 60 rows. The floor is 5 forex and 5 commodity
+rows, which is 10 of 120 scaled to 60. 5,000 worlds per beta per seed.
+
+**Cuts**, each applied to the same world:
+- **A** — the focus in x order, then every other patch by x, vol inside a patch (built);
+- **B** — A, then the lowest-ranked unfocused rows replaced by the highest-x forex and commodity
+  rows not already tabled, up to 5 of each (the floor);
+- **D** — the focus in x order, then every other row by vol (the shipped defect).
+
+**Metric:** V = mean true value v over the tabled rows.
+
+**Criteria**, on each seed:
+- **P0 (the RED plant):** at beta = 0, V_D < V_A in at least 95% of worlds.
+- **P1 (the carrier):** at beta = 0, mean(V_A - V_B) > 0 with its 95% interval (mean +- 1.96 se)
+  wholly above 0.
+- **P2 (reported, not deciding):** at beta = -0.3, mean(V_A - V_B) with its interval, and the share
+  of worlds where B beats A. This is the price of leaving forex's bias to F324.
+
+**Decision.** GREEN iff P0 and P1 hold on both seeds: CONFIRM R-CL1403-1 as step 3 says. RED iff P1
+fails on either seed: the recommendation is withdrawn and the ask goes to Hussain neutral, with A and
+B and P2's price. AMBER iff P1 holds and P0 fails: the plant is wrong, and the recommendation stands
+on steps 1 to 3 alone, said.
+
+**The draws.** Seed 1403, fixed; fresh seed 20261211, declared. One run per seed, no re-runs, no
+amendments. The output is kept verbatim in `research/data/R-CL1403/mc_r_cl1403_1_run.txt`.
