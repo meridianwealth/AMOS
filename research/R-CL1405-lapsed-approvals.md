@@ -397,3 +397,12 @@ the other four failed on the missing sweep). On the build: 7 collected, 7 passed
 testing gate's universe read undated (the bridge then holds the last synced file); the crypto and
 equity screeners on an out-of-snapshot lapse are not exercised on the real record (0 such verdicts
 today), and the crypto screener files a review request on a miss.
+
+### Break test F325-EXPIRED-APPROVAL-TO-CREATION#1
+- attack the check's own claim :: `research/R-CL1405-build-reproduces-gate.out.txt` (C7: the built bridge with NO sweep run still leaves 0 lapsed approvals synced, so the claim does not rest on the sweep running)
+- include files I did not write :: `research/R-CL1405-build-reproduces-gate.out.txt` (copies of the live tree's screen_buckets.json, both universe files and all 102 universe_u snapshots, written by the fabric)
+- vary the world size :: `tests/test_cl1405_lapsed_approvals.py` (2- and 3-verdict worlds) against `research/R-CL1405-build-reproduces-gate.out.txt` (1,234 approvals, 1,164 synced)
+- try the obvious fix and show it is wrong :: research/R-CL1405-lapsed-approvals.md:121 (O2, the bridge alone: the bucket store keeps 74 approvals that answer for nothing and Q16's re-check never runs)
+- run it where I did not write the tests :: `py -3.14 tools/suite_time.py focused --scanners --run` (84 files with the loop and store-write censuses: 1233 collected, 1231 passed, 1 failed, 1 error, see section 6 and addendum 1713; live lane 7 collected, 7 passed)
+- reproduce on the unchanged code first :: `research/R-CL1405-gate.out.txt` (C1: O0 reproduced, lapsed 74, synced 74, testing PASS 74) and the plant RED on HEAD 976394e1
+- walk it on the AST, not on a string :: `tests/test_cl544_nul_tail_readers.py` (store_read_census walks the AST and caught the first draft's json.loads inside a loop in lapsed_asset_class; fixed in ec6ff710 by the loop-free _snapshot_nodes)
