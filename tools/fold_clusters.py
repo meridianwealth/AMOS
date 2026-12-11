@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1268", "1290", "1374", "1383"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1374", "1383"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -3179,6 +3179,15 @@ CLUSTERS = (
         files=("scripts/loop_background.py",),
         tier=3,
         note="fabric contract step 3 (session A6, 2026-12-10); tier 3 by the stated definition, provisional DECLINED PROPOSALS at intake — F03-DATA-GATE-GATES-NOTHING: F03 is the data gate admitting everything (tradeable as a class constant); this row is where the data gate's instruments come from, not what it admits; F07-HUNT-ALLOCATOR-LEARNER: F07 is the hunt allocator's learner and tier budget; this row is which instruments the creation universe draws from (the table or its own universe), a design-against-code question F07 does not touch; F09-LOOP-RECORD-UNTIMED: F09 is the creation loop's own untimed logs and judged-row profile; this row is a fabric record or the creation universe's source, not the loop's log.",
+    ),
+    Cluster(
+        key="F337-DAILY-FIELD-READ",
+        mechanism="the daily cache labels one field and holds another: get_daily fills an absent adjusted close with the raw close under an adjusted_close sidecar, and two writers still alternate raw and adjusted publications of one FX file; split out of F14 so it builds apart from F14's ruling-held and kept-kind rows",
+        rows=("1268", "1290"),
+        founded_on=("1268", "1290"),
+        files=("adaptive_apex/data_vendors/market_data.py",),
+        tier=2,
+        note="split from F14-VENDOR-FETCH-AND-TIME on Hussain's word 2026-12-11 ('yes' to: move CL-1268 and CL-1290 out of F14 into their own cluster so A9 can land them); A9 holds the build in wt-A9, research/R-CL1268-CL1290-daily-field.md",
     ),
     Cluster(
         key="F323-TABLE-ROW-PROVENANCE",
