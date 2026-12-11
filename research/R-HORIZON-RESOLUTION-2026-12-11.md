@@ -1,6 +1,6 @@
 # R-HORIZON-RESOLUTION-2026-12-11 — trading horizon and data resolution per strategy in the creation loop
 
-**Four-step: step 3 of 4** (step 4 follows: pre-registration, gate, results, each in its own commit)
+**Four-step: step 3 of 4** (step 4 pre-registration below; the gate and results follow, each in its own commit)
 
 Session live-review, 2026-12-11. Asked by Hussain (verbatim): "what i'm trying to establish here is 1) the frequency we
 trade with for which rules and strategy would be varied. 2) Data depth requirement per strategy. So we want strategies
@@ -200,3 +200,103 @@ more often than chance; (ii) keeps the false-pass rate at or below the nominal l
 resolution choice counted, where the uncounted form over-rejects; and (iii) loses no more than a stated share of power
 against an oracle told the right resolution. If counting costs more power than it saves in false passes, or the probe
 cannot tell resolutions apart on six years, D1 is withdrawn or narrowed, and the run says so.
+
+## 4. Step 4 — pre-registration (committed before the gate script is written or run)
+
+**Question.** Does D1, the fixed-horizon resolution probe, (i) find the input resolution that truly suits a strategy
+at its own horizon, (ii) keep the false-pass rate at the nominal level when the resolution choice is counted in the
+SPA pool, (iii) need that count (does the loop's uncounted form over-reject), and (iv) keep enough power against an
+oracle told the right resolution?
+
+**Gate:** `scripts/mc_horizon_resolution.py`, written after this section lands and committed alone before any scored
+run. It writes its record to `artifacts/mc_horizon_resolution/run_<run-on>.json`, with a feasibility block from
+`prereg_feasibility.require_inputs` computed before any replicate is scored.
+
+**Model (one world is a parameter set; one replicate is one simulated sample).**
+- Days: 1,512 (6 years of 252), the development window the first 75% of them (1,134 days) and the rest unused here.
+  Each day has F = 8 sub-bars, the finest input.
+- Input resolutions: 1d (1 bar a day), "4h" (2 bars a day) and "1h" (8 bars a day).
+- Efficient log price: each sub-bar's return is mu_t / F + (sigma_d / sqrt(F)) * eps, eps standard normal, sigma_d
+  = 0.015 a day.
+- Planted edge: the daily drift is mu_t = sgn * kappa * x_t, where x_t is the efficient price's deviation from its own
+  H-day mean, divided by sigma_d * sqrt(H). sgn is +1 for a momentum world and -1 for a reversion world. kappa =
+  SR * sigma_d / (0.8 * sqrt(252)), so an oracle sign rule on the efficient price earns about SR a year before noise
+  and cost; the TRUE ranking is measured, never taken from this calibration.
+- Observed price: the efficient price plus independent noise of standard deviation s (bps) at every observation;
+  each resolution reads the observed price at its bars' last sub-bar.
+- The strategy (the family is the hypothesis, its sign known): at each bar close of its resolution,
+  z = (observed price - mean of the observed prices over the last H days of its bars) / (sigma_d * sqrt(H)); the
+  position is sgn * sign(z) where |z| > k, else flat; it is held to the next bar close and trades at the observed
+  price. Grid k in {0, 0.5, 1.0}: three variants per resolution, nine in all. Cost c (bps) per unit of position
+  change. Each variant's net returns are summed into one DAILY return series, the common clock.
+- Selection, as D1: the candidate is the variant with the highest development Sharpe of the nine.
+  - **COUNTED (D1):** SPA on development daily returns, candidate against the other eight.
+  - **UNCOUNTED (today's loop):** the same candidate, against the other two variants at its own resolution only.
+  - **ORACLE:** the candidate restricted to the true best resolution (below), against its other two variants.
+  - A pass is p_consistent <= 0.05.
+- SPA: the shipped algorithm (`adaptive_apex/research/hansen_spa.py` `spa_test`) as a numpy copy, with bootstrap
+  indices drawn from the same `random.Random` sequence. Block length 5 and alpha 0.05 are KC4's. Resamples are 500,
+  not KC4's 10,000 (runtime; the p-value resolution is 0.002). The copy must equal the shipped function on fixed
+  probes (plant I below).
+- Truth, per world, before any replicate: each resolution's best net Sharpe over k, on one fresh 40-year sample of
+  the same world. The world's true best resolution is the top one where it beats the second by at least 0.05 a year;
+  otherwise the world has NO CLEAR BEST and is left out of C1, counted and reported.
+
+**Worlds:** H in {5, 21, 63} days; family in {reversion, momentum}; SR in {0, 0.5, 1.0}; s in {5, 25} bps; c in {5,
+40} bps. 72 worlds: 24 null (SR 0) and 48 with an edge. 30 replicates per world.
+
+**Deciding inputs:** null_reps, clear_edge_reps
+
+null_reps is the replicates on null worlds (24 x 30 = 720). clear_edge_reps is the replicates on edge worlds with a
+clear true best resolution, counted from the truth before scoring. Each must hold at least 100.
+
+Input provenance (R1):
+- 1,512 days: derived from data, the median intraday history of 6.2 years for equities and FX (section 1.1),
+  rounded down to 6.
+- F = 8 sub-bars: chosen a priori, near US equity's 7 hourly bars a session.
+- sigma_d = 0.015: chosen a priori, an equity-like 24% a year.
+- H in {5, 21, 63}: chosen a priori, a week, a month and a quarter (Hussain's weekly example, and the loop's
+  month and quarter grids).
+- SR in {0.5, 1.0}: chosen a priori, a modest and a strong edge.
+- s in {5, 25} bps: chosen a priori, a liquid and an illiquid bounce.
+- c in {5, 40} bps a side: chosen a priori, near the measured IBKR equity interim (5.51) and half the registered
+  Kraken taker (80).
+- k grid: chosen a priori.
+- 75% development: the loop's holdout of 25% by count (`required_depth.HOLDOUT_FRACTION`).
+- alpha 0.05 and block length 5: KC4's ruled constants (`hansen_spa.py`).
+- 500 resamples: chosen a priori for runtime.
+- The 40-year truth sample and its 0.05 clear-best margin: chosen a priori.
+- 30 replicates: chosen a priori; a pooled null rate over 720 replicates has a standard error near 0.008 at 0.05.
+- The floor of 100: chosen a priori.
+
+**Seeds:** fixed 1211 and 7; fresh, the run day's ordinal (S8).
+
+**Criteria, fixed now (pooled over the worlds named; materiality stated in each).**
+- **C1 resolution found:** on clear edge replicates, D1's chosen resolution equals the truth in at least 1/3 + 0.15
+  of them. Chance is 1/3; 0.15 is chosen a priori as the smallest gain worth a probe's cost.
+- **C2 size kept:** on null replicates, COUNTED's false-pass rate is at most 0.05 + 2 SE, SE = sqrt(0.05 x 0.95 /
+  n).
+- **C3 count needed:** on null replicates, UNCOUNTED's false-pass rate exceeds COUNTED's by at least 0.02 absolute
+  AND 25% relative (chosen a priori).
+- **C4 power kept:** on edge replicates, COUNTED's pass rate is at least 0.75 of ORACLE's. A loss up to 25% relative
+  is chosen a priori as the price of not knowing the resolution.
+
+**Decision rule.**
+- D1 STANDS if C1, C2 and C4 hold on every seed.
+- C3 decides the SPA pool change separately. If it holds on every seed, the count is needed. If not, D1 stands
+  without changing the gate's pool, and the result says so.
+- Reported, not decided: C1 and the pass rates by H, family, s and c. In particular, the share of H = 5 reversion
+  worlds whose truth is 1d, Hussain's weekly mean-reversion example on this model. Also the no-clear-best count.
+- Every outcome is recorded whichever way it goes. A failed rule withdraws or narrows the recommendation in the
+  results and is never re-scored.
+
+**Plants (the gate's own RED and GREEN, through the same SPA copy):**
+- **RED P1, uncounted selection:** per null replicate, 30 independent pure-noise daily series (sd sigma_d); the
+  candidate is the best of 30 by Sharpe, tested against 2 of the others. Its false-pass rate MUST exceed
+  0.05 + 2 SE.
+- **GREEN P2, its twin:** the same 30 series and candidate, tested against all 29 others. Its false-pass rate MUST
+  NOT exceed 0.05 + 2 SE.
+- **IDENTITY I:** the numpy SPA equals the shipped `spa_test` (p_consistent, 200 resamples, the same seed) on five
+  fixed probes, within 1e-12.
+- **RED I-x:** the same copy with block length 1 MUST differ from the shipped function on at least one probe.
+- A plant that misbehaves reads the gate RED, and no criterion is read.
