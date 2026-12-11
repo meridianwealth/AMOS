@@ -23,6 +23,11 @@ WHAT THIS DOES.
     before registration is a standing condition the lens was written against, not an unseen instance.
   * `state`: `ruled_behaviour.shadow_exit_lines` (the gate's rule, proved by `--module`) over those receipts
     and the reader's answers, with today's empty receipt appended so an answer given today is read.
+    *(F246 / CL-1389, 2026-12-11: that sentence was not true of the open set. The rule records a receipt's
+    lines before applying its answers, and the empty receipt was appended only when today had none, so an
+    answer given today left its line raised for the rest of the day, measured by A14's gate,
+    artifacts/cl1298_promotion_line/gate_run1.json arm X kind A. `state` now appends one read point after
+    today's receipts, and an answer given today is read on today's open set.)*
   * `answer` (the door, `tools/shadow_exit.py answer`): refuses a key that is not raised now; appends one row
     under its lock to the live store `ANSWERS`.
   * `caught_by_question`: what `detector_changes.gate` reads as the prospective check: a "caught" answer on a
@@ -193,6 +198,13 @@ def state(rows: Sequence[Mapping], answers: Sequence[Mapping], today: str,
             idx = next((i for i, d in enumerate(days) if d >= on), len(days))
             ans.setdefault(_split(q, str(a.get("key") or "")), (idx, a["answer"]))
         alarms = RB.PROOF_ALARMS if q == RB.QUESTION else EPISODE_ALARMS
+        # F246 / CL-1389 (2026-12-11): the rule records a receipt's lines BEFORE it applies the answers read
+        # on that receipt, so the last receipt's lines are today's set before today's answers, and a "false"
+        # (or a "caught") given today kept its line repeating until the next run day. One empty READ POINT
+        # after today's receipts carries the set after them. It opens nothing (no alarms) and closes only
+        # what an answer closed; the answer indices above are computed before it, so none lands on it.
+        receipts = list(receipts) + [{"commit": _ord(today), "alarms": []}]
+        days = list(days) + [today]
         lines, adopted, false_n = RB.shadow_exit_lines(receipts, _ord(reg), ans, alarms=alarms)
         first: Dict[Tuple[str, str], str] = {}
         for d, ks in zip(days, lines):

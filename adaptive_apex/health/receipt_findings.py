@@ -28,7 +28,11 @@ WHAT THIS MODULE DOES THAT NO CHECK REQUIRES
   file at once. Without this rule one night's AMBERs would bury the RED.
 - **CAPABILITY is excluded here** — it has its own inlet with gap classes
   and decisions the record layer demands; routing it through this path
-  would produce malformed findings by construction.
+  would produce malformed findings by construction. *(F246 / CL-1382,
+  2026-12-11: the `CAP.` gap-class receipts stay excluded; an `HC.`
+  question riding the same checker and reading RED/AMBER/ERROR is not a
+  gap-class receipt and files here, with the H35 class and H43 choice
+  registered in `HC_CAPABILITY_CLASSES`.)*
 - **The runbook is cited, not invented.** Runbook entry 11 ("Harness red
   overnight") is the estate's own diagnosis for a mechanical RED; its
   fix classes are the ones written there. Vindication stays unmeasured
@@ -41,7 +45,7 @@ import re
 from collections import defaultdict
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-from .finding import REQUIRED_VERIFICATION, Finding
+from .finding import GAP_CLASSES, REQUIRED_VERIFICATION, Finding
 from .ledger import CheckReceipt
 from .question_bank import COMPONENTS
 
@@ -84,6 +88,82 @@ _RUNBOOK_SHADOW = ("in SHADOW, not unmeasured: the lens measured and would have 
 #: two; a first-night RED still files because RED is not an XmR point.
 _RUNBOOK_11 = ("runbook 11 (Harness red overnight): real break or flaky "
                "suite — vindication unmeasured (H15)")
+
+#: F246 / CL-1382 (2026-12-11, session A15): the H35 gap class and the H43
+#: decision choice of an `HC.` question that rides the CAPABILITY checker,
+#: by question-id prefix (longest match wins). finding.py refuses a
+#: CAPABILITY finding without both, so the inlet cannot file these receipts
+#: without a class, and H35 rules the class is named BEFORE the order is cut.
+#: Every class here is CHOSEN A PRIORI from what the question measures (its
+#: writer module named), on the precedent of the emitters that name their
+#: class at the site (`spec_scope` G11/G2/G8/G12, `interface_questions` G3).
+#: `tests/test_cl1382_capability_inlet.py` P2 holds every HC question a
+#: health module stamps CAPABILITY to an entry here.
+HC_CAPABILITY_CLASSES: Tuple[Tuple[str, str, str, str], ...] = (
+    # prefix, gap class, decision choice, what the question measures
+    ("HC.reach", "G6", "connect",
+     "built code no reached file runs (reach.py): wiring into the run graph is missing"),
+    ("HC.field_reach", "G3", "connect",
+     "a field written and read by nothing (field_reach.py): the consumer side of an interface is missing"),
+    ("HC.fixloop.untaken", "G5", "fix",
+     "a handed engineering row nobody took (fix_loop.py): no owner acted on it"),
+    ("HC.fixloop.", "G11", "fix", "the fix loop's checks on its own judgement (fix_loop.py, fix_judgement.py, "
+                                  "order_retirement.py)"),
+    ("HC.release.environment", "G1", "fix",
+     "the release's interpreter or package pins moved (environment_pins.py)"),
+    ("HC.release.promotion", "G6", "fix", "the nightly promotion chain did not promote (release_promotion.py)"),
+    ("HC.nightly.", "G6", "fix", "the scheduled nightly task's own result (nightly_task.py)"),
+    ("HC.release.", "G11", "fix", "release authority recorded against the record (release_authority.py)"),
+    ("HC.governance.", "G11", "fix", "a governance control checked against its record (commit_route.py, "
+                                     "governance_interval.py, lens_record.py, release_promotion.py)"),
+    ("HC.protocol", "G11", "fix", "the build protocol's steps checked on the record (protocol_lens.py)"),
+    ("HC.components.", "G11", "fix", "component vetting on the record (component_vetting.py)"),
+    ("HC.breadth.", "G11", "fix", "the breadth schedule's record (breadth_schedule.py)"),
+    ("HC.gates.", "G11", "fix", "a gate's run budget (gate_budgets.py)"),
+    ("HC.authority", "G11", "fix", "the authority gate's own pass (authority_gate.py)"),
+    ("HC.section.", "G11", "fix", "a full-assurance section that ran (full_assurance.py)"),
+)
+
+#: The class an HC question with no entry above files under: the finding is
+#: still filed (silence is the defect CL-1382 closes), as G11 with choice
+#: "escalate", and says the H35 class is owed. P2 keeps it unreached.
+_HC_UNCLASSED = ("G11", "escalate", "no H35 class is registered for this question at the inlet; classify it "
+                                    "(receipt_findings.HC_CAPABILITY_CLASSES)")
+
+#: The spec's fix class by gap class (amos_health_checker_v10.yaml, runbook
+#: entry 19: "fix_class: by gap class (G1 R / G2 D / G3-G4 C / G5-G12 G or I)").
+_FIX_CLASS_OF_GAP = {"G1": "R", "G2": "D", "G3": "C", "G4": "C"}
+
+
+def hc_capability_class(question_id: str) -> Optional[Tuple[str, str, str]]:
+    """(gap class, decision choice, what it measures) for an `HC.` question on
+    the CAPABILITY checker, by the longest registered prefix; None if none."""
+    q = str(question_id)
+    best = None
+    for prefix, gap, choice, what in HC_CAPABILITY_CLASSES:
+        if (q == prefix or q.startswith(prefix if prefix.endswith(".") else prefix + ".")
+                or (prefix.endswith(".") and q == prefix[:-1])):
+            if best is None or len(prefix) > len(best[0]):
+                best = (prefix, gap, choice, what)
+    return None if best is None else best[1:]
+
+
+#: F246 / CL-1421 (2026-12-11): the class of an H41 escalation whose id names no H35 class. The writer
+#: (`learning_health.escalation_receipts`) puts the escalation's finding class in the id, and for a component
+#: recurrence that is `component:<n>`; read as a gap class it raised FindingMalformed and the nightly lost
+#: every mechanical finding on 8 run days (2026-10-11..2026-12-06). The class then follows the LEVEL, by the
+#: names the inlet already gives them (order_freshness: "L3 architectural review, L4 meta-capability").
+_H41_LEVEL_CLASS = {"L3": "G10", "L4": "G12"}
+
+
+def _h41_gap_class(question_id: str) -> str:
+    _, level, what = str(question_id).split(".", 2)
+    return what if what in GAP_CLASSES else _H41_LEVEL_CLASS.get(level, "G10")
+
+
+def _is_hc_capability(receipt: CheckReceipt) -> bool:
+    return receipt.checker == "CAPABILITY" and str(receipt.question_id).startswith("HC.")
+
 
 _ID_SAFE = re.compile(r"[^A-Za-z0-9._-]+")
 #: A productive chart detail opens "cNN.<metric>: ..." (monitors.chart_point).
@@ -139,6 +219,20 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
         fix_class = "D"       # the DATA the question waits on is what is owed
         cause = (f"{_RUNBOOK_SKIP}; SKIPPED on {n} run day(s) "
                  f"({days[0]} → {days[-1]}) ≥ {SKIP_PERSISTENCE_DAYS}")
+    hc_gap = hc_decision = None
+    if _is_hc_capability(lead):
+        # F246 / CL-1382: an adopted HC question on the CAPABILITY checker.
+        # finding.py demands a gap class and a decision for this lens (H35,
+        # H43); both come from the inlet's registered class, never invented.
+        gap, choice, what = hc_capability_class(lead.question_id) or _HC_UNCLASSED
+        fix_class = _FIX_CLASS_OF_GAP.get(gap, "G")
+        cause = f"{gap}: {GAP_CLASSES[gap]} - {what}; {worst} on {n} run day(s) ({days[0]} → {days[-1]})"
+        hc_gap = gap
+        hc_decision = {"choice": choice, "what": lead.detail[:200],
+                       "why": (f"adopted question {lead.question_id} read {worst} on {n} run day(s); "
+                               "a CAPABILITY finding is a work order (H34)"),
+                       "how": what,
+                       "next_test": f"{lead.question_id} reads GREEN on the nightly"}
     qids = sorted({r.question_id for r in group})
     evidence = [f"harness_ledger {d} {lead.checker} {'/'.join(qids)}"
                 for d in days]
@@ -173,7 +267,8 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
         # I24: an H41 escalation rides the CAPABILITY lens and names its
         # gap class in the question id (H41.L3.G7) — H35's class, read
         # from the receipt, never defaulted.
-        gap_class=(lead.question_id.split(".")[2]
+        gap_class=(hc_gap if hc_gap is not None else
+                   _h41_gap_class(lead.question_id)
                    if lead.checker == "CAPABILITY"
                    and lead.question_id.startswith("H41.")
                    and lead.question_id.count(".") >= 2 else None),
@@ -186,7 +281,7 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
                    "how": f"open the review the level names ({lead.question_id})",
                    "next_test": "no H41 receipt on this class within the recurrence window"}
                   if lead.checker == "CAPABILITY" and lead.question_id.startswith("H41.")
-                  else None),
+                  else hc_decision),
     )
 
 

@@ -2481,7 +2481,7 @@ CLUSTERS = (
     Cluster(
         key="F246-RULED-BEHAVIOUR-UNPLANTED",
         mechanism="a binding ruling's enforcement is graded by CITATION (its id in a test file), never by a plant on the ruled behaviour: nothing shows the citing test fails when the behaviour is broken",
-        rows=("920", "925", "934", "1054", "1055", "1326", "1382", "1389"),
+        rows=("920", "925", "934", "1054", "1055", "1326", "1382", "1389", "1421"),
         founded_on=("920",),
         files=("adaptive_apex/health/checkers/architecture.py", "adaptive_apex/health/aimed_plants.py"),
         tier=3,

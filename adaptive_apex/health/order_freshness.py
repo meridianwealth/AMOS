@@ -37,6 +37,10 @@ WHAT THIS DOES.
               `H41.` escalation; nothing else about the CAPABILITY exclusion
               moves (the 700-finding disclaimer storm it prevents stays
               prevented).
+  HC ON CAPABILITY  (F246 / CL-1382, 2026-12-11) the inlet also keeps an
+              `HC.` question's CAPABILITY receipt reading RED, AMBER or
+              ERROR; see `mechanical_receipt_keeps`. The `CAP.` gap-class
+              receipts stay excluded.
 
 New rule: none. H28's freshness and cap are the spec's; "unchanged files
 are fresh" is H28's own reason ("predates the code it points to") read
@@ -142,9 +146,30 @@ def locator_files(order_finding_ids: Iterable[str], findings_by_id: Dict[str, di
     return out
 
 
+#: F246 / CL-1382: the outcomes on which an HC.* question riding the
+#: CAPABILITY checker reaches the inlet. A SKIPPED one (unmeasured, or capped
+#: in SHADOW by the detector gate) does not: its exit is the shadow exit.
+HC_CAPABILITY_FILES_ON = ("RED", "AMBER", "ERROR")
+
+
 def mechanical_receipt_keeps(receipt) -> bool:
-    """The inlet's rule for a receipt: every non-CAPABILITY receipt, and the
-    CAPABILITY receipts that are H41 escalations (a review is a work order)."""
+    """The inlet's rule for a receipt: every non-CAPABILITY receipt, the
+    CAPABILITY receipts that are H41 escalations (a review is a work order),
+    and — F246 / CL-1382, 2026-12-11 — the CAPABILITY receipts of an `HC.`
+    question reading RED, AMBER or ERROR.
+
+    Why the third. The exclusion was written against the capability pass's
+    gap-class receipts (`CAP.<class>.<name>`, 83 AMBER on 2026-12-11), which
+    have their own inlet. Thirty-two `HC.` question families stamp the same
+    checker and are not gap-class receipts; nothing read them, so an ADOPTED
+    question (`HC.fixloop.untaken`, `HC.field_reach`, `HC.reach`) read AMBER
+    for weeks with no finding and no order, against H34's "work orders and
+    owner asks only". A detector-gate SHADOW caps such a receipt at SKIPPED,
+    so a RED/AMBER here is an adopted question by construction. The H35 class
+    the finding must carry is `receipt_findings.hc_capability_class`."""
     if receipt.checker != "CAPABILITY":
         return True
-    return str(receipt.question_id).startswith("H41.")
+    q = str(receipt.question_id)
+    if q.startswith("H41."):
+        return True
+    return q.startswith("HC.") and receipt.outcome in HC_CAPABILITY_FILES_ON

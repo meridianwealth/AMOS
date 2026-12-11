@@ -3834,6 +3834,9 @@ FAULT_CLASS: Dict[str, str] = {
     # C-O2 ruled fields 5-7 (code, data, ledger pointer) absent from every
     # table row
     "CL-1417": "K09",
+    # H41 escalation id: the writer puts finding_class where the inlet reads
+    # the gap class
+    "CL-1421": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
