@@ -264,10 +264,17 @@ def draft_text(d: FaultDraft) -> str:
     return " ".join([d.fault or "", d.where or "", d.today or "", (d.evidence or "") + sources_text(d)])
 
 
-def compose_row(number: int, d: FaultDraft, hits: Optional[dict] = None) -> str:
+def compose_row(number: int, d: FaultDraft, hits: Optional[dict] = None, *, preview: bool = False) -> str:
     """The row as it lands. `hits` (CL-1228): the OPEN rows sharing a site, as `row_relations.shared` names
-    them; their relations are appended to the Today cell, and the sources to the Evidence cell (CL-1262)."""
-    today = d.today + (_RR.relation_text(hits, d.related or {}) if hits else "")
+    them; their relations are appended to the Today cell, and the sources to the Evidence cell (CL-1262).
+
+    CL-1420: `preview=True` marks an owed relation in the row; a landing row with one owed is refused by
+    name (`IntakeRefused`), never a KeyError."""
+    try:
+        today = d.today + (_RR.relation_text(hits, d.related or {}, preview=preview) if hits else "")
+    except _RR.RelationOwed as exc:
+        raise IntakeRefused(f"OPEN row(s) {', '.join(exc.rows)} cite a site this draft cites and `related` "
+                            "gives no relation for them; nothing written (CL-1228, CL-1420)") from exc
     cells = [f"**CL-{number}**", encode_cell(d.fault), encode_cell(d.where),
              encode_cell(today), encode_cell(d.evidence + sources_text(d)), encode_cell(d.why),
              encode_cell(d.owner), encode_cell(d.needs_ruling), "—", "OPEN"]

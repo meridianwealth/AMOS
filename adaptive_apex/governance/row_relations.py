@@ -134,11 +134,31 @@ def relation_problems(hits: Mapping[str, List[str]], related: Mapping[str, str])
     return [cl for cl in sorted(hits) if len(str(related.get(cl, "")).strip()) < MIN_RELATION]
 
 
-def relation_text(hits: Mapping[str, List[str]], related: Mapping[str, str]) -> str:
-    """The sentence the door appends to the Today cell, so the cross-reference lands in the row."""
+#: CL-1420: what a PREVIEW row shows where a shared row's relation is still owed.
+RELATION_OWED = "(relation owed: give `related` for this row)"
+
+
+class RelationOwed(ValueError):
+    """A row cannot LAND with a shared row's relation missing (CL-1420); `rows` names them."""
+
+    def __init__(self, rows: List[str]):
+        self.rows = rows
+        super().__init__(f"no relation of {MIN_RELATION}+ chars for {', '.join(rows)}")
+
+
+def relation_text(hits: Mapping[str, List[str]], related: Mapping[str, str], *, preview: bool = False) -> str:
+    """The sentence the door appends to the Today cell, so the cross-reference lands in the row.
+
+    CL-1420: a shared row whose relation is owed (`relation_problems`) is MARKED in a preview, so a refused
+    dry run still prints its row and its REFUSED line; for a landing row it raises `RelationOwed`, never a
+    bare KeyError, because a row must not land without the relation the screen asks for."""
     if not hits:
         return ""
-    parts = [f"{cl} (shares {', '.join(hits[cl])}): {str(related[cl]).strip()}" for cl in sorted(hits)]
+    owed = relation_problems(hits, related)
+    if owed and not preview:
+        raise RelationOwed(owed)
+    parts = [f"{cl} (shares {', '.join(hits[cl])}): "
+             + (RELATION_OWED if cl in owed else str(related[cl]).strip()) for cl in sorted(hits)]
     return " Related OPEN rows at the door: " + "; ".join(parts) + "."
 
 

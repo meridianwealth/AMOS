@@ -192,7 +192,9 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
     if not quiet:
         _print_proposals(d.where, props)
     vtext = vault.read_text(encoding="utf-8")
-    preview = FI.compose_row(FI.next_id(vtext), d, hits=RR.shared(FI.draft_text(d), RR.parse_rows(vtext)))
+    # CL-1420: the preview MARKS an owed relation, so the REFUSED line below always prints
+    preview = FI.compose_row(FI.next_id(vtext), d, hits=RR.shared(FI.draft_text(d), RR.parse_rows(vtext)),
+                             preview=True)
     say(f"ROW (id is provisional until --write takes the lock):\n  {preview}")
     if fatal:
         say(f"REFUSED: {len(fatal)} problem(s); nothing written.")
