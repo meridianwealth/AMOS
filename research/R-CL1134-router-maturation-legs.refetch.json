@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1134-router-maturation-legs.md",
+ "rows": [
+  {
+   "key": "00cf02ba315dfbf2",
+   "url": "https://doi.org/10.21314/JOR.2012.255",
+   "verdict": "UNFETCHABLE",
+   "why": "Paywalled risk.net shows abstract only; SSRN returned 403",
+   "run": "e6aea489-9c86-405d-a024-5c75b53e7a30"
+  },
+  {
+   "key": "409bd51bd5af9cbd",
+   "url": "https://doi.org/10.3905/jfds.2019.1.064",
+   "verdict": "UNFETCHABLE",
+   "why": "Publisher login wall; SSRN returned 403; no full text",
+   "run": "e6aea489-9c86-405d-a024-5c75b53e7a30"
+  },
+  {
+   "key": "75354595c49ece45",
+   "url": "https://arxiv.org/abs/0805.3415",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via WebFetch summarizer, not verbatim page text",
+   "run": "e6aea489-9c86-405d-a024-5c75b53e7a30"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e6aea489-9c86-405d-a024-5c75b53e7a30",
+   "cost_usd": 0.12923150000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
