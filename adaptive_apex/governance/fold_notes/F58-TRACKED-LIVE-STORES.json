@@ -1,11 +1,12 @@
 {
- "addendum": 1700,
+ "addendum": 1704,
  "cluster": "F58-TRACKED-LIVE-STORES",
  "dispositions": {
   "1071": "DONE",
   "1072": "DONE",
   "1074": "DONE",
-  "1203": "DONE"
+  "1203": "DONE",
+  "1423": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A4"

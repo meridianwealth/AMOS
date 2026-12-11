@@ -122694,3 +122694,40 @@ LEFTOVERS: no check scores the learners' predictions against matured truth, not 
 LEFTOVERS: the runtime reach watcher arms in 3 of 15 loops and its comparison has no caller, not yet researched — `CL-1339`
 LEFTOVERS: joined the cluster during this build, not yet read — `CL-1419`
 LEFTOVERS: launching a plant seed before the next Sunday nightly is an act on the live stores, for Hussain's word — `LIMIT — the next nightly launches seed 20261213 through the fixed path`
+
+## Addendum 1704 — F58 / CL-1423 BUILT PROVISIONAL at 7ae0ee21 (R-CL1423-1): the whole evidence snapshot now walks `data/cache/` for its D/E stores, so the 4,038 vintage ledgers and fetch logs whole takes never saw are captured; `on_disk` keeps its prune; CL-1428 logged; CL-1429 found (logged by amos-assistant) (2026-12-11, session A4, worktree wt-A4)
+
+**Context.** CL-1423 was logged by A4 on 2026-12-11 while building CL-1203 (addendum 1700). Four-step note: `research/R-CL1423-cache-evidence-walk.md`. Step 1 is at a8159301, step 2 at b83f6943, step 3 at e4822f50, the pre-registration heading at 45646c55 (a headings-only commit over the text committed in e4822f50), the results at 7ae0ee21, and the re-fetch and verify records at c4c8f43c and 31b0aa17.
+
+**THE GAP (R3).** `live_stores.on_disk` prunes every `cache` directory, while `classify` names 4,038 files under `data/cache/` E-EVIDENCE-LEDGER. That E comes from the census's catch-all rule, any `.jsonl` (`scripts/mc_cl167_live_stores.py` line 518), and the CL-167 census scoped to tracked files, where `data/cache/` never was. So neither owner decided the question. A vintage row is a point-in-time record of one vendor publication: digest, `previous_digest`, BACK_ADJUSTED change, `kept` path. The vendor serves only today's bytes, so these rows cannot be re-fetched. Measured read-only in the live tree: 3,695 vintage ledgers (444.6 MB, 3,430 changed in 7 days) and 340 Binance OHLCV logs. The branch held 3 of the 4,038. The nightly D: backup holds none (CL-1429).
+
+**BUILT (7ae0ee21).**
+- `live_stores.snapshot_paths(repo)` returns `on_disk(repo, SNAPSHOT)` plus every D/E file under `data/cache/`.
+- `evidence_snapshot.take` uses it as the default list and as the whole set of CL-1203.
+- `on_disk` is unchanged. It also feeds the nightly append-only monitor and the ignore block, and widening it would have added about 4,038 receipts and lines for files one `.gitignore` line already covers.
+- Live tree: `on_disk` lists 227 paths in 0.1 s, `snapshot_paths` 4,265 in 0.3 s, and the difference is exactly the 4,038.
+
+**What the mechanism does that the check does not require:** the branch now holds the vendor restatement record that the point-in-time replay stands on, so a restatement can be proven from the evidence branch, not only from the live disk. "Whole" means every E store the class table names, not only those the walker happened to visit.
+
+**Sources and measurement (note, section 2).**
+- A: git's own documentation stores growth as whole objects until gc, then as deltas against the newest version.
+- A: the NIST SP 800-92 glossary and RFC 6962 say keeping history means keeping the bytes, so a hash chain alone was rejected (O3).
+- C, the other way: git handles large files badly. Ours are about 120 KB text.
+- Derived from data: 300 sampled ledgers over 9 weekly versions pack to 0.118 of their current size (loose 0.449 before gc). Scaled to all of them, about 52 MB of history for 9 weeks.
+- The re-fetch corrected one figure, Pro Git's delta: about 20 bytes, struck, is 9 bytes.
+
+**PROOF.**
+- `tests/test_cl1423_cache_evidence_walk.py` (new): 4 collected. Plants (a) and (b) fail on e4822f50; twins (c) and (d) pass before and after. After the build, 4/4, and 11/11 with `tests/test_cl1203_weekly_full_snapshot.py`.
+- Focused (`tools/suite_time.py focused --scanners --run`, the three paths): 1,242 collected, 1,242 passed. Live lane: 4/4.
+
+**Readiness, said plainly.** `tools/ask_readiness.py` on the note reads NOT READY on G1 alone: "the pre-registration (45646c55) names no gate script (scripts/mc_*.py)". The pre-registration named the four plants as its test (a planted run, which R-24 admits where no figure moves). A gate written now would be written after the results, so none is added. Every other item reads checked: the re-fetch read 8 of 8 rows (1 unreadable: NIST log_archival, HTTP 503), and the verify record read 37 of 37 claims (24 rest only on a note).
+
+**Cost, said:** the first whole take after the release adopts this writes about 4,038 new blobs (about 200 MB loose at the measured 0.449) and crosses gc.auto within two weeks. After that, about 22 MB loose a week. The evidence export (CL-1072) gains a `cache` area.
+
+**CL-1428, logged and landed in this hand** (vault 8861416, door lines 50b45cf1): the live `.git/objects` refuses writes intermittently with "Permission denied", and the live writers have no retry. CL-550's `git_env.run_scratch` retry covers scratch repositories only. It met this build's whole takes twice. **CL-1429, found in step 2.3 and logged by amos-assistant** (F104, vault 18bb7482): `backup.py` skips `data/cache` as "refetchable", which is false for the vintage ledgers. F58's queued close -363 was cancelled under the standing rule.
+
+LEFTOVERS: CL-1428 open in F58 (A4 next) | submit a new F58 close after CL-1428 lands | receipt wording via last_whole after A10 releases run_health_checker.py
+
+FILES. `adaptive_apex/governance/live_stores.py` (`snapshot_paths`), `adaptive_apex/governance/evidence_snapshot.py` (`take`), `tests/test_cl1423_cache_evidence_walk.py` (new), `research/R-CL1423-cache-evidence-walk.md` (new, with its `.refetch.json` and `.verify.json`), `research/cl1423/focused_raw.txt`, `adaptive_apex/governance/fold_notes/F58-TRACKED-LIVE-STORES.json` (1423 DONE).
+
+RULINGS: R-CL1423-1 PROVISIONAL, self-resolved. It widens the snapshot's walk only, chosen over reclassing (O2) and a hash chain only (O3), with its seven-item break-test in the note's section 3. Its note is NOT READY on G1 alone, said above. Sent to amos-assistant for Hussain's confirm.
