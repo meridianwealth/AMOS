@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "note": "research/R-CL1293-1-j8-recorded-drops.md",
+ "claims": [
+  {
+   "key": "088b1201a4c34a7f",
+   "claim": "Gate scripts/mc_r_cl1293_1_rep.py (aa5c19e0, committed alone, unedited since) ran the section-9 gate at its pinned blob 580ec960 (pin held), 2026-12-11: py -3.14 -I scripts/mc_r_cl1293_1_rep.py --live C:/dev/AdaptiveApex/Adaptive_Apex_OneCl",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "data/governance/repo_watch.jsonl",
+   "why": "commit aa5c19e0 exists; run record and pin unseen",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "1842ac719a968e12",
+   "claim": "K3 holds: real leg on the live cache (read-only, with the uncommitted build in this tree): J8 PASS, 436 kept stems, no fails; not byte-identical only LRLCY_US (1 recorded drop) and SGLN_LSE (22), each with no J8 reason.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "Live-cache J8 result only in research note",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "276af25bc726fd5b",
+   "claim": "Re-approving it means rewriting old_load_adjusted_series to apply the new rule, which IS O2, and O2 caught 0 of 12 rule-defect plants (step 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "text at line 170 of note; no primary record",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "2ca915945d28748e",
+   "claim": "Seed: 20261211; Worlds (with sibling): 300 (272); Worlds with drops (bars): 242 (1,281); K1 healthy fails: 0; P-RULE caught: 272/272; P-VERSION caught: 272/272; P-GAP caught: 300/300; P-VALUE caught: 300/300; K4 O2 on P-RULE: 0",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/r_cl1293_1/gate_run1.json",
+   "why": "earlier gate shows same drop counts; rep run absent",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "3392d2abb79e3323",
+   "claim": "a declared gap bounds an ABSENCE, never a VALUE :: NOT PERFORMED (no declared gap is read here: CL-1026's record is a measurement of each bar, re-derived, not an \"unmeasured\" declaration)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "NOT PERFORMED line present only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "38f7ae841ff2ab2c",
+   "claim": "If he says no to O3, O0's red stands and the row goes to O4 as a new row against CL-1026, never an allowlist.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "conditional routing stated only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "step 3 heading exists only in research note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "4f361461b40d3148",
+   "claim": "try the obvious fix and show it is wrong :: research/cl1293/measure_options.py",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "cited measure_options.py deleted from working tree",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "55b76a735c964d60",
+   "claim": "The alternative for Hussain: O4 (751 read strictly: a tie must read the old bytes, so CL-1026 must not run on a tie), which is a code change to CL-1026's built rule and puts NOVO-B.CO's 2x holiday bars back on the money path at a tie; not r",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "O4 alternative described only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "61630860d9af112e",
+   "claim": "Agreement: code and our measurement agree that J8's red is exactly CL-1026's recorded drops, and that O3 alone is green on the live cache while catching a defect in the rule itself (O2 0 of 823).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "Agreement statement only in research note",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "68343b938f604e70",
+   "claim": "Seed: 1293; Worlds (with sibling): 300 (276); Worlds with drops (bars): 247 (1,415); K1 healthy fails: 0; P-RULE caught: 276/276; P-VERSION caught: 276/276; P-GAP caught: 300/300; P-VALUE caught: 300/300; K4 O2 on P-RULE: 0",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/r_cl1293_1/gate_run1.json",
+   "why": "earlier gate shows same drop counts; rep run absent",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "72eb0695132a2b10",
+   "claim": "Reproduced: seeds 1293 and 7 match section 10 exactly (the PREDICT literal: 276 / 1,415 and 275 / 1,377).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "PREDICT literal in script; reproduction only in research note",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "7ab1a5e119954a8b",
+   "claim": "Verdict GREEN; the prediction held.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "no replication run record on disk",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "7f261e016caf01d1",
+   "claim": "K4 (reported): O2 caught 0 of 823 rule-defect worlds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "O2 0 of 823 only in research note",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "822d81014b2c26e9",
+   "claim": "walk the seven routing steps in order :: research/R-CL1293-1-j8-recorded-drops.md",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "self-referential citation to the note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "84b1d8a0e1209f4a",
+   "claim": "vary the world size :: research/cl1293/options_run1.json",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "cited options_run1.json deleted from working tree",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "86a374d2e1ccf8d0",
+   "claim": "RECOMMENDATION: O3 with R-a to R-d. J8 reads \"the kept stems read the old loader's series, except exactly the bars CL-1026's rule drops and records, each one re-derived from the bytes\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "recommendation stated only in research note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "883f1355a351a102",
+   "claim": "Simulation leg: scripts/mc_r_cl1293_1_rep.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1293_1_rep.py",
+   "why": "Script exists at the named path with PREDICT gate",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "8a2d63a977fcef42",
+   "claim": "Seed: 7; Worlds (with sibling): 300 (275); Worlds with drops (bars): 257 (1,377); K1 healthy fails: 0; P-RULE caught: 275/275; P-VERSION caught: 275/275; P-GAP caught: 300/300; P-VALUE caught: 300/300; K4 O2 on P-RULE: 0",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/r_cl1293_1/gate_run1.json",
+   "why": "earlier gate shows same drop counts; rep run absent",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "8aa495adbcfe3fd3",
+   "claim": "They DISAGREE on one point the measurement cannot settle: the vault's 751 text (\"a tie reads byte-identically\") against CL-1026's built drop.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "751 versus CL-1026 disagreement only in research note",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "8b1bcadfb5284cbe",
+   "claim": "R-a J8 knows the rule's version it re-derives (vendor_non_trading RULE / RULE_VERSION == 1); a record naming another rule or version is a J8 failure (drop_rule_unknown), so a rule change must bring J8 with it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1293_1_j8_drops.py",
+   "why": "KNOWN_RULE (vendor_non_trading,1) and drop_rule_unknown in code",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "8b315272f37cff09",
+   "claim": "R-b The re-derivation reads the snapshot's own bytes with csv only: _ohlcv volume parsed as exactly 0.0; the date absent from the recorded sibling file, inside that file's span; the recorded original equal to the old loader's value; the dat",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1293_1_j8_drops.py",
+   "why": "csv-only checks of volume, sibling, original, served",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "9acce2e70d6b43c0",
+   "claim": "attack the check's own claim :: research/cl1293/measure_rule_bug.py",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "cited script deleted from working tree",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "9b3977899962a173",
+   "claim": "A settled ruling it re-opens. 751's \"a tie reads byte-identically\" is NARROWED by the bars CL-1026 records: that narrowing is what CL-1026 did on 2026-12-02 without saying so (its section 7 kept only the tie-break); this row names it and ro",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "ruling narrowing argued only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "9fc43c515902ec73",
+   "claim": "That is the ruling R-CL1293-1 asks: O3 recommended, O4 the alternative.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "Ruling ask absent from ledger; only research note",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "ba8d7c4b1085476b",
+   "claim": "Small N per cell. Live leg is a census (436 kept stems, 2 with drops, 23 dropped bars); the rule-defect plant ran on 12 stems: reported as counts, and the gate widens it to 300 synthetic worlds per seed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "census counts only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "beafdac536cbc39c",
+   "claim": "It is the only option green on the live cache that also catches a fault in the rule itself (12 of 12 vs O2's 0 of 12).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "12 of 12 vs 0 of 12 only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "d36f1028021814f5",
+   "claim": "Break-test of the recommendation (addendum 411's seven items):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "break-test heading only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "d4c23a75b32df7dd",
+   "claim": "K1 holds: 0 of 900 healthy worlds fail over 4,073 recorded drops.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "Gate record deleted/unreadable; only research note states it",
+   "run": "7009f6e3-cb77-4a19-a5c5-f64eab693af1"
+  },
+  {
+   "key": "de13e420dfb21b05",
+   "claim": "J8's run time unchanged in order (one CSV re-read per DROPPED stem: 2 today).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "run-time claim only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "e46847273a13216b",
+   "claim": "CL-279's tie-break and CL-1026's rule are unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "unchanged-ness asserted only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "fd39bae24b1d62a1",
+   "claim": "J8's re-derivation checks them and must NOT call it (R-b). tests/ test_cl1026_zero_volume_bars.py tests the rule on fixtures, not the money path's live series against the frozen loader.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "tests/test_cl1026_zero_volume_bars.py",
+   "why": "test file exists; fixtures-only claim from note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  },
+  {
+   "key": "ff692cb40ff2cfc3",
+   "claim": "Reused holdout. No fitted parameter; the step-1 plants chose nothing that the gate then re-scores on the same draw: the gate uses fresh synthetic worlds and seeds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1293-1-j8-recorded-drops.md",
+   "why": "holdout statement only in note",
+   "run": "8074564b-cf43-4d71-915d-a072388e1549"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8074564b-cf43-4d71-915d-a072388e1549",
+   "cost_usd": 0.35705490000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "7009f6e3-cb77-4a19-a5c5-f64eab693af1",
+   "cost_usd": 0.24725999999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

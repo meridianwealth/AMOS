@@ -338,3 +338,37 @@ Gate `scripts/mc_r_cl1293_1_rep.py`, committed ALONE after this section:
 1,377); K1-K3 hold on every seed; K4 O2 catches 0. The real leg: J8 PASS, the
 not-byte-identical stems each with recorded drops (LRLCY_US and SGLN_LSE if
 the cache still holds them so). Exit 0 only if the pin holds and K1-K3 hold.
+
+## 12. Step 4: results (against the pre-registration 03428eaa)
+
+Gate `scripts/mc_r_cl1293_1_rep.py` (aa5c19e0, committed alone, unedited
+since) ran the section-9 gate at its pinned blob 580ec960 (pin held), 2026-12-11:
+`py -3.14 -I scripts/mc_r_cl1293_1_rep.py --live
+C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod --fresh 20261211 --out
+artifacts/r_cl1293_1/rep_run1.json`. **Verdict GREEN; the prediction held.**
+
+| Seed | Worlds (with sibling) | Worlds with drops (bars) | K1 healthy fails | P-RULE caught | P-VERSION caught | P-GAP caught | P-VALUE caught | K4 O2 on P-RULE |
+|---|---|---|---|---|---|---|---|---|
+| 1293 | 300 (276) | 247 (1,415) | 0 | 276/276 | 276/276 | 300/300 | 300/300 | 0 |
+| 7 | 300 (275) | 257 (1,377) | 0 | 275/275 | 275/275 | 300/300 | 300/300 | 0 |
+| 20261211 | 300 (272) | 242 (1,281) | 0 | 272/272 | 272/272 | 300/300 | 300/300 | 0 |
+
+- **Reproduced:** seeds 1293 and 7 match section 10 exactly (the PREDICT
+  literal: 276 / 1,415 and 275 / 1,377).
+- **K1 holds:** 0 of 900 healthy worlds fail over 4,073 recorded drops.
+- **K2 holds:** every plant caught in every world it applies to, on every seed.
+- **K3 holds:** real leg on the live cache (read-only, with the uncommitted
+  build in this tree): J8 PASS, 436 kept stems, no fails; not byte-identical
+  only LRLCY_US (1 recorded drop) and SGLN_LSE (22), each with no J8 reason.
+- **K4 (reported):** O2 caught 0 of 823 rule-defect worlds.
+
+**Agreement:** code and our measurement agree that J8's red is exactly
+CL-1026's recorded drops, and that O3 alone is green on the live cache while
+catching a defect in the rule itself (O2 0 of 823). The B sources agree
+against O0, O1 and O2; the C source and Zinkevich Rule 32 argued the other way
+and were broken in section 8. **They DISAGREE** on one point the measurement
+cannot settle: the vault's 751 text ("a tie reads byte-identically") against
+CL-1026's built drop. That is the ruling R-CL1293-1 asks: O3 recommended, O4
+the alternative.
+
+**Simulation leg:** scripts/mc_r_cl1293_1_rep.py
