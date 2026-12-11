@@ -5,7 +5,7 @@ F35-SITTING-RULING-ROUTE / CL-1451, session A2, worktree wt-A2, 2026-12-11. Logg
 (ledger 0766b79b; amos-assistant's relay of 2026-12-11, "an open ruling never stops a build"), it is researched by
 the four steps and the recommendation is built PROVISIONAL.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -37,3 +37,28 @@ the set. C breaks on the class's own rule.
 
 **D. Leave them.** Both read RED on every promotion and close that selects the rulings reader, with this row as
 the only owner. D is the defect.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+The quotes are those R-CL995-1 read at full text, through a research leg (`research/R-CL995-1-misshaped-at-pin.md`,
+section 3). They are reused here, not re-read.
+
+| Grade | Source | URL | Bears on |
+|---|---|---|---|
+| A | Barr, Harman, McMinn, Shahbaz and Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015 | https://doi.org/10.1109/TSE.2014.2372785 | A: the previous version as the oracle; B and D: a partial oracle stated |
+| A | Jia and Harman, *An Analysis and Survey of the Development of Mutation Testing*, IEEE TSE 37(5), 2011 | https://doi.org/10.1109/TSE.2010.62 | A's repair: a re-pointed check must still kill the mutant it was written for |
+
+**At A.** Barr et al. 2015, s5.3, p.15, **arguing the other way**: *"It rests on the implicit assumption that the
+previous version can serve as an oracle for existing functionality."* Pinning C3 to the ledger at the
+pre-registration makes the previous record the oracle, and that assumption is exactly what A leans on. It holds
+here because the question C3 answers is fixed in time: did the bare cue, on the ledger as it stood, re-queue the
+three answered raises? A later ledger is a different question, and the shipped reader's own tests own it. Barr's
+caution is why A must not be applied to a clause asking about the present.
+
+**At B and D.** Barr et al. 2015, s2.3, p.5: *"While test oracles cannot, in general, be both sound and complete, we
+can, nevertheless, define and use partially correct test oracles."* A step-4 record is a partial oracle for its
+moment. Retiring it (B) or leaving it failing (D) treats that partial oracle as a broken complete one.
+
+**A's repair, by Jia and Harman 2011.** A change to a check is honest only if the mutant it was written to kill is
+still killed. Here the mutant is the bare cue. Under A, C3 still reads it re-queueing all three raises on the
+pinned ledger (`research/f35_runs/measure_cl1451_pinned_ledger.txt`, C3 True), so the mutant is still killed.
