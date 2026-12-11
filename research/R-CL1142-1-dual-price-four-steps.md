@@ -149,7 +149,7 @@ the module's own DUAL_STEP and DUAL_MAX_MOVE; an acquisition's gain/cost is 1.0 
 
 Simulation leg: a Monte Carlo over demand worlds, its gate pre-registered in step 4 and committed alone after the pre-registration.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Agreement:** code and record agree that no price moves and that the line is slack today; the vault's design (P-R11/P-R18) and the code disagree with the envelope's per-day unit, because the rule was written for a lifetime budget; research (step 2) is expected to side with a demand-fed, per-period pace.
 
@@ -195,3 +195,62 @@ a source.
    on this record no price can lead the ceiling on a spike, and with uniform gains no price can rank.
 5. **The source that argues the other way** (Jasin & Kumar; Chen et al.) was read at abstract depth
    only and is NOT USED; recorded so step 3 does not claim the opposing view was answered.
+
+## 3. Step 3 — the recommendation, stated before any pre-registration (2026-12-11)
+
+**RECOMMENDATION: O3 refined (O3r), a demand-fed, per-period dual price, replayed from the fabric
+ledger, with the two input faults fixed under it (CL-1424, CL-1425).** Each clause, with its basis:
+
+1. **Fed by demand, not realised spend** (step 2, DMD, A: the gradient is taken on the chosen action
+   before the budget check). Demand on a line for a day = what was charged that day + what was asked
+   and refused that day. A failed fetch is charged one call (CL-1425; the vendor's page, B). Refused
+   acquisition fetches carry a zero cost vector by design (nothing was spent) and are counted as
+   asked from their own entry (one call each: `emission.py` asks exactly one call per fetch).
+2. **Per period** (DMD, A: *"consume a constant number of resources per period"*): the pace ρ of a
+   line whose unit ends `_per_day` is its ceiling, per day; of any other bound line, its ceiling over
+   the phase's days, the price restarting at the phase's first day (`phase_calendar`, the governor's
+   own phase). Unbound lines (ceiling null) keep price 0, as today.
+3. **The update** μ ← max(0, μ + clip(DUAL_STEP · (d/ρ − 1), ±DUAL_MAX_MOVE)) once per COMPLETED
+   tick day, from 0. **No new number**: the step and the cap are the module's own P-R18 constants,
+   unchanged. The integrator replaces the hinge only on the production path; `update_dual_price`
+   stays for its tests and is marked not to be wired to a per-day line (step 1, O1 and O2).
+4. **Replayed, never stored** (G3, and the module's single-source rule): a governor built for date
+   `on` reads the ledger's days strictly before `on` and sets its prices; three governors in one tick
+   read the same prices. No clock: `on` is the tick's date, already a parameter everywhere.
+5. **Spend per line by the line's unit** (CL-1424): `spend_so_far` for a `_per_day` line is today's
+   spend; for other lines the lifetime sum, as shipped. One reader, used by the allocator, the
+   acquisition lane and the pre-screener.
+6. **Reported**: the tick prints each bound line's price and its day's demand/pace, so a positive price
+   is seen, not inferred.
+
+**What it does that the check does not require (R3):** the row asks that prices move; this makes them
+move on the right input (demand), in the right unit (per day vs per phase), identically for every
+governor a tick builds, and fixes the two spend readings a price or a ceiling depends on. It also
+refuses, by construction, the false price O1 would show today.
+
+**What it will NOT do, stated (from step 1):** it cannot price BEFORE the first refusal on a one-day
+spike, and with every acquisition's gain at 1.0 a positive price ≥ 1 is a switch, not a ranking. The
+ceiling remains the within-day backstop (DMD's void action). Ranking fetches by gain needs a measured
+acquisition gain, which does not exist (`emission.py`: *"Expected gain of an acquisition is
+UNMEASURED"*); that is not this build.
+
+**Refined options, broken again against step 2:** O2 is refuted by the source; O1 is refuted by the
+record; O4 (per-tick knapsack) is exact inside a tick but ranks nothing with uniform gains and leans on
+no fetched source; O5 adds a new number (0.8) and holds the price up for weeks after pressure ends.
+
+### 3.1 The seven-item break test of O3r
+
+- **Reused holdout:** step 1's replay and the gate's live-record arm read the same ledger; the gate's
+  deciding worlds are simulated, seeded, and none is tuned on the record. The record arm is reported,
+  not deciding.
+- **Hindsight labels:** none; the price reads only days strictly before `on`.
+- **Small N per cell:** the record has 0 binding days, so the record cannot decide anything about
+  scarcity; that is why the gate decides on simulated pressure worlds.
+- **Uncounted trials:** none; no strategy trial is spent.
+- **Cost differences:** failed fetches counted as charged (CL-1425) raise measured demand from 903 to
+  25,549 lifetime; still 2.4% of the line on the busiest day. Reported both ways in the gate's record arm.
+- **A settled ruling it re-opens:** none. The envelope's ceilings are untouched and never raised
+  (*"the governor may NEVER raise it"*); P-R11 (reserve = dual price) and P-R18 (smoothed, rate-limited)
+  are implemented, not changed; the constants are reused.
+- **An existing module it duplicates:** none; it lives in `budget_governor.py` beside the rule it
+  supersedes on the production path, and reads the ledger through `FabricLedger.read_all`.
