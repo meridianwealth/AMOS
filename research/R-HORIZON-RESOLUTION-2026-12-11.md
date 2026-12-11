@@ -1,6 +1,6 @@
 # R-HORIZON-RESOLUTION-2026-12-11 — trading horizon and data resolution per strategy in the creation loop
 
-**Four-step: step 2 of 4** (steps 3-4 follow, each in its own commit)
+**Four-step: step 3 of 4** (step 4 follows: pre-registration, gate, results, each in its own commit)
 
 Session live-review, 2026-12-11. Asked by Hussain (verbatim): "what i'm trying to establish here is 1) the frequency we
 trade with for which rules and strategy would be varied. 2) Data depth requirement per strategy. So we want strategies
@@ -156,3 +156,47 @@ pieces (snippets).
 6. *Mixed resolutions inside one strategy (O6).* The only measured gain is aggregating 5-minute data into a daily
    volatility measure, not feeding raw intraday bars into the signal (Ghysels et al.). It supports using finer data
    for the RISK inputs (volatility, sizing) of a slow strategy, not for its signal.
+
+## 3. Step 3 — refine, and the recommendation
+
+The refined designs are COMPOSITIONS of the options step 1 broke; none adds an unbroken component, so each inherits its
+parts' breaks. Hussain's two asks are kept as the designs' purpose: (1) the frequency a strategy trades at is a
+property of the STRATEGY, varied per rule; (2) the data resolution a strategy reads is chosen per strategy by
+evidence, as in his weekly mean-reversion example.
+
+| Design | Parts | What it answers | Inherits |
+|---|---|---|---|
+| **D1 fixed-horizon resolution probe** | O2 + O4: each family's lookback and hold stated in trading days and converted to bars per input resolution; one strategy judged on 1d, 4h and 1h input; all resolutions judged on the SAME calendar span (the intraday overlap) and on ONE daily return grid, net of registry cost; the resolution choice entered in the SPA pool beside the parameter variants | ask (2) directly: which input resolution suits a strategy at its own horizon; ask (1) through the horizon in time | O2 (a)-(e), O4 (a) |
+| **D2 D1 with fine data for risk inputs only** | D1 + O6 in the one form step 2 found measured: the signal on its chosen resolution, the volatility scaling from intraday returns aggregated to a daily measure | whether intraday data helps a slow strategy through sizing rather than signal | D1's, O6 (a)-(c) |
+| **D3 D1 with cross-resolution robustness RECORDED** | D1 + O5 as a recorded property, never a gate: the strategy's net Sharpe at each resolution on the record | which strategies "can trade in multiple timeframes" (ask 1), without penalising a horizon-specific edge (O5 (b)) | D1's, O5 (a)-(c) |
+| **D4 window length** | O7, constrained by step 2: no free search; the expanding window stays the default (Clark & McCracken: best without a break) and a rolling window is recorded beside it as information, counted if ever used to select | history depth per strategy, without a snooped window search | O7 (a)-(c) |
+
+Not carried: **O3** (the noise-share rule) cannot pick a resolution until bounce is separated from reversal by
+midquotes or a lag test (step 2 point 3), and the estate holds no quotes; it is named for later, not built. **O8** (a
+frequency dial) is subsumed by D1, where the horizon in time sets the frequency. **O1** stays as the baseline every
+design is measured against.
+
+**THE RECOMMENDATION: D1, with D3's record, built first as an OFFLINE PROBE beside the loop, not inside it.** Why,
+from steps 1 and 2:
+1. *Only D1 can answer the question asked.* Step 1 showed today's sweep varies horizon and resolution together
+   (table 1.1), and step 2 found no published test of a fixed horizon at different resolutions: the answer has to be
+   measured on our data.
+2. *The comparison is fair only on one span and one clock.* Intraday history is about 6 years against decades of
+   daily (step 1); the overfitting method needs synchronous trials (Bailey et al. 2017). So every resolution is judged
+   on the intraday overlap, on daily returns, net of cost (step 2 point 2: finer data costs through turnover).
+3. *The resolution choice is counted.* White and Hansen put every searched specification in the pool; leaving it out
+   is the snooping step 1 found in O1 (c). Correlated variants count for less than independent ones (Harvey & Liu),
+   which SPA's bootstrap carries without a hand-set haircut.
+4. *D3 is recorded, never gated,* because a horizon-specific edge (Hussain's weekly mean reversion) must not be
+   penalised for being specific (O5 (b)).
+5. *Offline first,* because the variant cap already binds on the live loop (246,611 parked rows) and adding
+   resolutions there spends it; a probe on a bounded set measures whether D1 finds anything before it spends live
+   trials. D2 and D4 wait on D1's result: D2 changes sizing, which T2 reads, and D4 is a second searched axis that
+   should not be opened in the same act.
+
+**What the simulation must show for D1 to stand** (to be pre-registered in step 4): on planted worlds where an edge
+lives at a known horizon and the fine data carries bounce noise, D1 (i) picks the planted best resolution materially
+more often than chance; (ii) keeps the false-pass rate at or below the nominal level on null worlds WITH the
+resolution choice counted, where the uncounted form over-rejects; and (iii) loses no more than a stated share of power
+against an oracle told the right resolution. If counting costs more power than it saves in false passes, or the probe
+cannot tell resolutions apart on six years, D1 is withdrawn or narrowed, and the run says so.
