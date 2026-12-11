@@ -7,9 +7,9 @@
    "claim": "CL-1428 (live object writes refused): a take writing about 4,038 objects meets a transient refusal more often than a one-store take.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "CL-1428 refusal behaviour described only in note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "file": "research/cl1423/gate_run_20261211.txt",
+   "why": "retries seen; frequency comparison unsupported",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "0c457fa5b21633ac",
@@ -17,8 +17,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "sample size and seed only in note appendix",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "sample size statement only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "161fc6583fd378a8",
@@ -26,8 +26,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "counts match ledger; 5.5 MB and file names note-only",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "file counts and 5.5 MB only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "19393de2ee5fde7f",
@@ -35,8 +35,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "52 MB arithmetic fine; 1.4 GB branch size unchecked",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "52 MB and 1.4 GB figures only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "1abce476818ec2c2",
@@ -44,8 +44,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "ruling text keeps record-file history as snapshots",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "CL-167 ruling note lies inside addendum 665 span",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "1c38e1092d39e0c8",
@@ -53,8 +53,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "gc.auto projection depends on note's weekly-change figures",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "gc.auto forecast only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "29539a99292ebe39",
@@ -62,26 +62,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "kept/*.csv classification unchecked; note only",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "option rejection reasoning only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
-   "key": "343c4025a7bec069",
-   "claim": "The first whole take after the release adopts this writes about 4,038 new blobs.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "Only the research note states it; not a take record",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
-  },
-  {
-   "key": "3bfcb2c2e3fd7863",
-   "claim": "The difference is exactly the 4,038 cache E files of section 1.2.",
+   "key": "40100c30b915e825",
+   "claim": "Arm: healthy; Seed: 7; Worlds: 200; (a) fails: 0; (b) fails: 0; (c) fails: 0; (d) fails: 0; Alarmed on (a) or (b): 0",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/governance/live_stores.py",
-   "why": "4265-227=4038; docstring cites 4,035 of 4,038 D/E",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "healthy seed 7: 200 worlds, all fails zero",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a"
   },
   {
    "key": "443df7cb2e050bef",
@@ -89,8 +80,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "4,038 files per ledger; sizes and 0.449 from note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "cost forecast figures only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "4e51b62091692b90",
@@ -98,8 +89,28 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "export impact asserted only in note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "CL-1072 export concern only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
+  },
+  {
+   "key": "5033902be5605d36",
+   "claim": "One run before this one crashed with no verdict, said. The first run of the unchanged gate stopped in the healthy arm on a scratch git init: \"error: could not lock config file C:/... fatal: could not set 'core.repositoryformatversion' to '0",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1423/gate_run_20261211_crash1.txt",
+   "why": "traceback shows healthy arm init, config lock error, non-transient",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "51c7fb81a96dd6f8",
+   "claim": "CL-1428 seen live: the snapshot's new object-write retry fired 48 times in the re-run (16 in the crashed run).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1423/gate_run_20261211.txt",
+   "why": "48 retrying lines in re-run, 16 in crash log",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "5a73f11ff6a4f694",
@@ -107,8 +118,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "22 MB is arithmetic on note's measured ratio",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "weekly size forecast only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "5bf5be0df99689ca",
@@ -116,91 +127,73 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "445 MB read-load figure only in note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "nightly load figure only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
-   "key": "5c566d94e10ca48c",
-   "claim": "That was true of the series CSVs the CL-167 census had in mind and false of the ledgers beside them.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "Historical CL-167 census judgment only in research note",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+   "key": "65458ee38692d8a7",
+   "claim": "Arm: plant; Seed: 20261211; Worlds: 200; (a) fails: 200; (b) fails: 200; (c) fails: 0; (d) fails: 0; Alarmed on (a) or (b): 200",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "planted seed 20261211 matches exactly",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a"
   },
   {
-   "key": "6f603b1134611bbb",
-   "claim": "Section 3, item 2 bounds them at about 200 MB loose until gc, then 0.118 of current size packed.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "200 MB bound only in note; 445MB x 0.449 arithmetic",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+   "key": "6873f248f0114de0",
+   "claim": "Arm: healthy; Seed: 1423; Worlds: 200; (a) fails: 0; (b) fails: 0; (c) fails: 0; (d) fails: 0; Alarmed on (a) or (b): 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "seed 1423, 200 worlds, all fails and alarms zero",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
-   "key": "7c120dc13ff6805f",
-   "claim": "Proof. Focused set, tools/suite_time.py focused --paths <3> --scanners --run: 1,242 collected, 1,242 passed.",
+   "key": "70082aa89e63e1c9",
+   "claim": "The gate was re-run unchanged (blob as committed at 976394e1), and the result above is the re-run's.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl1423/focused_raw.txt",
-   "why": "Raw output shows 1242 passed; commit says 1,242 collected",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
+   "file": "research/cl1423/gate_run_20261211.txt",
+   "why": "re-run output PASS; commit message says gate at 976394e1",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "82c996aff97c0a95",
-   "claim": "They DISAGREE in two places. The walker's prune (5e303035) and the backup's \"refetchable\" (backup.py line 138) both treat the whole of data/cache/ as re-fetchable vendor cache.",
-   "verdict": "VERIFIED",
+   "key": "7a0766943f71849f",
+   "claim": "Log: research/cl1423/gate_run_20261211.txt.",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "adaptive_apex/governance/backup.py",
-   "why": "Line 138 says refetchable; live_stores prunes cache; 5e303035 not seen",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+   "file": "research/cl1423/gate_run_20261211.txt",
+   "why": "log file exists at that path",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "8b4b34a7cef7824a",
-   "claim": "Twins (c) \"on_disk(SNAPSHOT) unchanged\" and (d) \"a U-class cache file is never captured\" passed before and after.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "twin tests exist; before/after pass not re-run",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "key": "7b53134e54d8e5ba",
+   "claim": "Arm: healthy; Seed: 20261211; Worlds: 200; (a) fails: 0; (b) fails: 0; (c) fails: 0; (d) fails: 0; Alarmed on (a) or (b): 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "healthy seed 20261211 matches all fields",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a"
   },
   {
    "key": "8f6c503999f2dce0",
    "claim": "The backup's own gap is a different mechanism, drafted for F104 and not built here.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/health/benchmark.py",
-   "why": "backup data/cache gap logged separately, not built here",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
-  },
-  {
-   "key": "98fc722147d0e879",
-   "claim": "The measurement says the cost is small: 0.118 packed over 9 weeks, and 0.3 s to walk.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:7ae0ee21",
-   "why": "Commit message gives 0.118 over 9 weeks, 0.3 s walk",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
-  },
-  {
-   "key": "9ad91659bd6171f5",
-   "claim": "Live lane: 4 collected, 4 passed.",
-   "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "research/cl1423/focused_raw.txt",
-   "why": "Live lane 4 collected, 4 passed",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
-   "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "b0704b86dfec15a7",
-   "claim": "The backup is CL-1429 (F104), not built here.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "benchmark.py lists CL-1429; F104 ownership only in note",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+   "why": "F104 backup gap statement only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
+  },
+  {
+   "key": "9f70127f2fdd37e8",
+   "claim": "Scored against the pre-registration: all four criteria hold in every one of the 600 healthy worlds (GREEN), and the planted control alarmed in all 600 of its worlds (RED).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "3x200 healthy all pass; planted alarmed every world; green true",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a"
   },
   {
    "key": "b2e1210fbad7cee8",
@@ -208,27 +201,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "reasoning from external sources, only in research note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "only the research note carries it",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
-   "key": "b3a099ec0a2212a5",
-   "claim": "Simulation leg (planted run): tests/test_cl1423_cache_evidence_walk.py",
+   "key": "b846b1f79f34dfae",
+   "claim": "Arm: plant --plant-prune-cache; Seed: 1423; Worlds: 200; (a) fails: 200; (b) fails: 200; (c) fails: 0; (d) fails: 0; Alarmed on (a) or (b): 200",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "tests/test_cl1423_cache_evidence_walk.py",
-   "why": "test file exists with plants a,b and twins c,d",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "planted seed 1423: a,b 200, c,d 0, alarmed 200",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a"
   },
   {
-   "key": "b8f0a7dc77a8642b",
-   "claim": "Raw output in research/cl1423/focused_raw.txt.",
-   "verdict": "LEAD",
+   "key": "bcfd7e99e7475551",
+   "claim": "Arm: plant; Seed: 7; Worlds: 200; (a) fails: 200; (b) fails: 200; (c) fails: 0; (d) fails: 0; Alarmed on (a) or (b): 200",
+   "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/cl1423/focused_raw.txt",
-   "why": "File exists with the claimed raw output",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
-   "override": "the checker read VERIFIED on a note-only source"
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "planted seed 7 matches exactly",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a"
+  },
+  {
+   "key": "c222f15d9fe6d3db",
+   "claim": "Record: artifacts/mc_cl1423_cache_walk/run_20261211.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "record file exists and is committed",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "ce47776e7c87a7a6",
@@ -236,26 +237,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "ruling names evidence branch; take reuses existing route",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
-  },
-  {
-   "key": "d667129163136a6b",
-   "claim": "Measured on the live tree (read-only, 2026-12-11): on_disk(SNAPSHOT) lists 227 paths in 0.1 s. snapshot_paths lists 4,265 paths in 0.3 s.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:7ae0ee21",
-   "why": "Commit message records 227 and 4,265 paths; not re-run",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
+   "why": "CL-167 ruling quote names separate evidence branch",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "d6a05869a4bb78f0",
    "claim": "CL-1428's retry should land first, or with this.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "sequencing advice only in note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "file": "research/cl1423/gate_run_20261211.txt",
+   "why": "recommendation; retries evidenced only in a log",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
+  },
+  {
+   "key": "d764cb195788b68e",
+   "claim": "The \"could not lock config file\" text is not in git_env.TRANSIENT_MARKS, which is CL-550's, and it is reported to amos-assistant for routing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/git_env.py",
+   "why": "TRANSIENT_MARKS lacks the text; CL-550 scratch retry; report unchecked",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a"
   },
   {
    "key": "d7d80764bcd4dadb",
@@ -263,17 +264,36 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "measurement exists only in research note appendix",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "measured ratio appears only in research note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
+  },
+  {
+   "key": "da132ef0c432a7e2",
+   "claim": "That log is kept at research/cl1423/gate_run_20261211_crash1.txt.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1423/gate_run_20261211_crash1.txt",
+   "why": "crash log exists at stated path",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "de02d71409409f27",
    "claim": "What the mechanism does that the check does not require (R3). The snapshot now holds the point-in-time vendor record the PIT replay stands on, so a restatement can be proven from the branch and not only from the live disk.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1423-cache-evidence-walk.md",
+   "why": "R3 rationale appears only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
+  },
+  {
+   "key": "e350fe8a9def9556",
+   "claim": "Run: py -3.14 -I scripts/mc_cl1423_cache_walk.py --worlds 200 --fresh 20261211.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/governance/live_stores.py",
-   "why": "docstring and code capture vintage ledgers as PIT vendor record",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "file": "artifacts/mc_cl1423_cache_walk/run_20261211.json",
+   "why": "record has 200-world seed 20261211 arm; command unseen",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "e80e974e81c4e510",
@@ -281,8 +301,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/governance/live_stores.py",
-   "why": "snapshot_paths = on_disk plus cache D/E; on_disk prune intact",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "snapshot_paths adds cache D/E; take uses it; on_disk prune kept",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "e99a038de4c19908",
@@ -290,17 +310,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "option rationale only in research note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
-  },
-  {
-   "key": "ed298e46465eeb41",
-   "claim": "evidence_snapshot.take uses it as its default list and as the whole set (CL-1203).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/governance/evidence_snapshot.py",
-   "why": "take uses snapshot_paths for default and whole set",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "option rejection with counts only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "f0305abed7fe3a33",
@@ -308,8 +319,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "option rationale only in research note",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "option rejection reasoning only in note",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
    "key": "f21745e284313d91",
@@ -317,26 +328,18 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/governance/evidence_snapshot.py",
-   "why": "vanished stores recorded absent and carried via CL-1071 code",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "why": "CL-1071 absent list records looked-for-not-there stores",
+   "run": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb"
   },
   {
-   "key": "f645cabd5625d2c9",
-   "claim": "The CL-1203 plants pass alongside them: 11/11 together.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:7ae0ee21",
-   "why": "Commit message states 11/11; test counts 7+4 match",
-   "run": "8777f1c6-bf46-4eed-a061-c73cf85f6c74"
-  },
-  {
-   "key": "fd45c86fb1184117",
-   "claim": "Pre-registration (section 3), scored. Plants (a) \"a whole take captures a cache ledger\" and (b) \"a take skipping it is not whole\" were RED on e4822f50 and pass after the build.",
+   "key": "f64cff1f19d56355",
+   "claim": "Every retried write landed.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1423-cache-evidence-walk.md",
-   "why": "red-then-green history not re-run; docstring and note only",
-   "run": "9a8ec6e3-e711-4308-884e-931ae7c2bc0b"
+   "said": "VERIFIED",
+   "file": "research/cl1423/gate_run_20261211.txt",
+   "why": "re-run completed PASS with no retry exhaustion error",
+   "run": "d5283354-f77f-4c83-8362-9273fd0be56a",
+   "override": "the checker read VERIFIED on a note-only source"
   }
  ],
  "runs": [
@@ -352,6 +355,24 @@
   {
    "session_id": "8777f1c6-bf46-4eed-a061-c73cf85f6c74",
    "cost_usd": 0.2724563,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "0c8e81c2-fa9a-4071-b99e-00ce36afa9eb",
+   "cost_usd": 0.34038360000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "d5283354-f77f-4c83-8362-9273fd0be56a",
+   "cost_usd": 0.3103036,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
