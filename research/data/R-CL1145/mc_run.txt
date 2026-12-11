@@ -1,0 +1,39 @@
+# run at 9a47e3ad + uncommitted F79 build, 2026-12-11T14:17:00Z
+## mode: healthy
+{"seed": 1350, "RIGHT": 276, "WRONG": 24, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 11, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": false}
+{"seed": 7, "RIGHT": 276, "WRONG": 24, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 8, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": false}
+{"seed": 20261211, "RIGHT": 280, "WRONG": 20, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 12, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": false}
+GATE FAILS
+exit 1
+## mode: --plant-default-unit
+{"seed": 1350, "RIGHT": 144, "WRONG": 156, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 143, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+{"seed": 7, "RIGHT": 134, "WRONG": 166, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 150, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+{"seed": 20261211, "RIGHT": 130, "WRONG": 170, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 162, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+GATE HOLDS
+exit 0
+## mode: --plant-cash-mismatch
+{"seed": 1350, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+{"seed": 7, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+{"seed": 20261211, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+GATE HOLDS
+exit 0
+
+# RUN 2, after the gate's own oracle fault (equity floored at 0 on losses past the bankroll; run 1 drew notionals up to GBP 400,000), notional capped at GBP 5,000; build code unchanged; 2026-12-11T14:18:48Z
+## mode: healthy
+{"seed": 1350, "RIGHT": 300, "WRONG": 0, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": true}
+{"seed": 7, "RIGHT": 300, "WRONG": 0, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": true}
+{"seed": 20261211, "RIGHT": 300, "WRONG": 0, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(a) WRONG = 0 and (b) REFUSED_GE_1GBP = 0", "held": true}
+GATE HOLDS
+exit 0
+## mode: --plant-default-unit
+{"seed": 1350, "RIGHT": 163, "WRONG": 137, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 137, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+{"seed": 7, "RIGHT": 142, "WRONG": 158, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 158, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+{"seed": 20261211, "RIGHT": 144, "WRONG": 156, "REFUSED": 0, "REFUSED_GE_1GBP": 0, "WRONG_PENCE": 156, "worlds": 300, "criterion": "(c) WRONG > 0", "held": true}
+GATE HOLDS
+exit 0
+## mode: --plant-cash-mismatch
+{"seed": 1350, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+{"seed": 7, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+{"seed": 20261211, "RIGHT": 0, "WRONG": 0, "REFUSED": 300, "REFUSED_GE_1GBP": 300, "WRONG_PENCE": 0, "worlds": 300, "criterion": "(d) MEASURED = 0", "held": true}
+GATE HOLDS
+exit 0

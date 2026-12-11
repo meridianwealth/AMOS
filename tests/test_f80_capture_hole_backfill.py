@@ -127,7 +127,12 @@ def _flex(from_d="20261001", to_d="20261112", trades=None, account=ACCOUNT,
 EXEC = {"accountId": ACCOUNT, "currency": "GBP", "symbol": "ISUS", "conid": "1",
         "dateTime": "20261020;061500", "tradeDate": "20261020", "quantity": "100",
         "tradePrice": "50", "ibCommission": "-3", "buySell": "BUY",
-        "ibExecID": "0000e0d5.6576fd38.01.01", "levelOfDetail": "EXECUTION"}
+        "ibExecID": "0000e0d5.6576fd38.01.01", "levelOfDetail": "EXECUTION",
+        # F79 / CL-1350 (2026-12-11): the cash fields a Flex row states its
+        # price unit by; without them the row states none and the book
+        # refuses it (connectors/fill_backfill.flex_price_unit). Pounds here:
+        # 100 x 50 = proceeds 5000, net of the 3 commission.
+        "proceeds": "-5000", "netCash": "-5003"}
 
 
 def _hole_world():

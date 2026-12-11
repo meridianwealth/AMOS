@@ -97,6 +97,13 @@ class VenueFill:
     #: fee divided by a notional in another unit (an IBKR LSE fill: pounds
     #: over pence, 100x too cheap).
     price_units_per_money_unit: Optional[float] = 1.0
+    #: F79 / CL-1351 (2026-12-11): the liquidity role the VENUE stated for this
+    #: fill: True maker, False taker, None where the venue stated none. Kraken
+    #: TradesHistory carries `maker` (boolean, "true if trade was executed with
+    #: user as the maker, false if taker"; added 2024-02-01 by Kraken's API
+    #: changelog). Never inferred from the fee: on this account 40 bps has been
+    #: both roles (taker June 2026, maker November 2026).
+    maker: Optional[bool] = None
 
     @property
     def fee_bps(self) -> Optional[float]:
@@ -213,12 +220,17 @@ def normalise_kraken(trades: Mapping) -> tuple:
             quantity=_f(t.get("vol")), price=_f(t.get("price")),
             notional=cost, fee=_f(t.get("fee")),
             client_order_ref=(str(t["cl_ord_id"]) if t.get("cl_ord_id")
-                              else None)))
+                              else None),
+            # CL-1351: the venue's own boolean only; anything else is unstated
+            maker=t.get("maker") if isinstance(t.get("maker"), bool) else None))
     return tuple(fills)
 
 
 def normalise_ibkr(trades: Sequence[Mapping]) -> tuple:
     """IBKR's trades list into VenueFills. Commission absent -> None, not 0.
+
+    CL-1351: `maker` stays None: no role field of `/iserver/account/trades`
+    is read, so none is stated.
 
     CL-713: `fee` is the commission as the venue states it, in the LISTING
     currency; `price` is in the venue's price unit (pence on an LSE line). The
@@ -406,6 +418,39 @@ def fill_to_telemetry_row(fill: VenueFill, *, telemetry_id: str,
     }
 
 
+def held_status(fill: VenueFill) -> str:
+    """Why `fill` is held, from what the fill itself carries (F79 / CL-1145).
+
+    ~~"order tagging arrives with the deployment spec"~~ *(struck 2026-12-11,
+    CL-1145: tagging and journal attribution were built by CL-538 on
+    2026-11-13, so that reason no longer held.)* Two causes remain, and the
+    row says which."""
+    if not fill.client_order_ref:
+        return ("HELD: no strategy attribution — the venue echoed no client "
+                "order id, so no order of ours "
+                "can be named; a guessed attribution would be manufactured evidence")
+    return (f"HELD: no strategy attribution — the order journal did not "
+            f"attribute client order ref "
+            f"{fill.client_order_ref} at capture (not journaled, unreadable or "
+            "CONFLICT); fill_capture.reattribute_held retries it every cycle")
+
+
+def held_row_fill(row: Mapping) -> VenueFill:
+    """A held row read back as the VenueFill it was written from (CL-1145).
+    A row written before a field was kept reads that field as the VenueFill
+    default it was written with (unit 1.0, no ref, no role)."""
+    return VenueFill(
+        venue=str(row.get("venue", "")), fill_id=str(row.get("fill_id", "")),
+        symbol=str(row.get("symbol", "")), side=str(row.get("side", "")),
+        executed_at=str(row.get("executed_at", "")),
+        quantity=_f(row.get("quantity")), price=_f(row.get("price")),
+        notional=_f(row.get("notional")), fee=_f(row.get("fee")),
+        client_order_ref=(str(row["client_order_ref"])
+                          if row.get("client_order_ref") else None),
+        price_units_per_money_unit=_f(row.get("price_units_per_money_unit", 1.0)),
+        maker=row.get("maker") if isinstance(row.get("maker"), bool) else None)
+
+
 def hold_unattributed(path, fills: Sequence[VenueFill], *,
                       captured_on: str,
                       extra: Optional[Mapping[str, Mapping]] = None) -> int:
@@ -415,6 +460,14 @@ def hold_unattributed(path, fills: Sequence[VenueFill], *,
     fields the venue stated beside the fill and VenueFill does not carry (a
     statement's `quote_ccy`, its `source`, its `time_basis`); they are added
     to that row and never override a field above.
+
+    F79 (2026-12-11): the row keeps every field the fill carries, each written
+    even when None, so an absent key means only "written before F79":
+    `client_order_ref` (CL-1145: the key a later journal re-attributes by,
+    `fill_capture.reattribute_held`), `price_units_per_money_unit` (CL-1350:
+    units of `price` and `notional` per unit of the money `fee` is in; the
+    venue book divides by it) and `maker` (CL-1351: the role the venue
+    stated). `status` names why this fill is held (`held_status`).
     """
     p = Path(path)
     seen = set()
@@ -434,10 +487,11 @@ def hold_unattributed(path, fills: Sequence[VenueFill], *,
                 "executed_at": fill.executed_at, "quantity": fill.quantity,
                 "price": fill.price, "notional": fill.notional,
                 "fee": fill.fee, "fee_bps": fill.fee_bps,
+                "price_units_per_money_unit": fill.price_units_per_money_unit,
+                "client_order_ref": fill.client_order_ref,
+                "maker": fill.maker,
                 "captured_on": captured_on,
-                "status": ("HELD: no strategy attribution — order tagging "
-                           "arrives with the deployment spec; a guessed "
-                           "attribution would be manufactured evidence"),
+                "status": held_status(fill),
             }
             for k, v in dict((extra or {}).get(fill.fill_id) or {}).items():
                 row.setdefault(k, v)

@@ -155,6 +155,21 @@ _SIDE = {"buy": 1.0, "b": 1.0, "sell": -1.0, "s": -1.0}
 _QUOTES = ("GBP", "USD", "EUR", "CHF", "JPY", "USDT", "USDC")
 
 
+def _price_unit(row: Mapping) -> Optional[float]:
+    """Units of the row's `price` per unit of the money its `fee` is in (F79 /
+    CL-1350), or None where the row states it is not established. A row with
+    no such key was written before F79, on the VenueFill default 1.0, and
+    reads as it always did; every writer since writes the key, None included
+    (`connectors/venue_telemetry.hold_unattributed`)."""
+    if "price_units_per_money_unit" not in row:
+        return 1.0
+    try:
+        unit = float(row["price_units_per_money_unit"])
+    except (TypeError, ValueError):
+        return None
+    return unit if unit > 0 else None
+
+
 def _quote(row: Mapping) -> str:
     """The quote currency, from the row's own field if it carries one, else
     the symbol's suffix (Kraken's XXBTZUSD form). Unknown reads as itself and
@@ -200,7 +215,11 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
     supplied the live stores are read. With `fills` supplied and `runs` not,
     coverage falls back to the fills' own `captured_on` (the floor), as before
     F72. `backfills` (F80 / CL-280) are venue-stated windows that close the
-    part of a hole they cover (`connectors/fill_backfill.py`)."""
+    part of a hole they cover (`connectors/fill_backfill.py`).
+
+    F79 / CL-1350: each fill's `price` is divided by the row's
+    `price_units_per_money_unit` before it is booked, and `marks` are read in
+    the SAME unit as the symbol's fills (a pence mark for a pence line)."""
     cov = None
 
     def none(why: str, n: int = 0, cover: Optional[str] = None) -> BookReading:
@@ -268,17 +287,28 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
         return none(f"fills quoted in {unrated} and no GBP rate supplied: "
                     "the bankroll is GBP and currencies are never mixed",
                     len(post), cover)
+    # F79 / CL-1350: a price in pence is never booked as pounds; a fill whose
+    # unit is not established refuses the reading by name
+    unitless = [str(r.get("fill_id")) for r in post if _price_unit(r) is None]
+    if unitless:
+        return none(f"held fill(s) whose price unit is not established "
+                    f"({', '.join(unitless)}): a pence price read as pounds books "
+                    "100x; a Flex statement states the unit through proceeds and "
+                    "netCash, so the query must carry both (F79 / CL-1350, "
+                    "connectors/fill_backfill.flex_price_unit)", len(post), cover)
     cs = CapitalState()
-    cash, pos, last_px, sym_ccy = 0.0, {}, {}, {}
+    cash, pos, last_px, sym_ccy, sym_unit = 0.0, {}, {}, {}, {}
     cs.observe(equity=lim.capital_gbp, computed_at=grant)
     for r in post:
         sym = str(r.get("symbol"))
         rate = fx[_quote(r)]
         q = float(r.get("quantity") or 0.0)
-        px = float(r.get("price") or 0.0) * rate
+        unit = _price_unit(r)
+        px = float(r.get("price") or 0.0) / unit * rate
         fee = float(r.get("fee") or 0.0) * rate
         sign = _SIDE[str(r.get("side", "")).lower()]
         sym_ccy[sym] = _quote(r)          # CL-712: the mark takes the fill's currency
+        sym_unit[sym] = unit              # CL-1350: and the fill's price unit
         pos[sym] = pos.get(sym, 0.0) + sign * q
         cash += -sign * q * px - fee
         last_px[sym] = px
@@ -290,7 +320,7 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
         return none(f"open at {as_of} with no mark supplied: {sorted(missing)}",
                     len(post), cover)
     eq = lim.capital_gbp + cash + sum(
-        pos[s] * float(marks[s]) * fx[sym_ccy[s]] for s in open_syms)
+        pos[s] * float(marks[s]) / sym_unit[s] * fx[sym_ccy[s]] for s in open_syms)
     cs.observe(equity=max(eq, 0.0), computed_at=as_of)
     dd = cs.drawdown()
     return BookReading(

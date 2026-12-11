@@ -265,6 +265,63 @@ def kraken_start(held: Sequence[Mapping], *, overlap_s: int = KRAKEN_START_OVERL
     return None if newest is None else max(0.0, newest - overlap_s)
 
 
+def _write_telemetry(telemetry_path, rows: Sequence[Mapping], have: set) -> int:
+    """Append each row whose `telemetry_id` is not already in `have` (and
+    add it there): one telemetry row per fill, however many cycles see it
+    (F79 / CL-1145). Kraken re-returns an attributed fill every cycle, since
+    only HELD fills move its window (`kraken_start`)."""
+    fresh = [r for r in rows if r["telemetry_id"] not in have]
+    if not fresh:
+        return 0
+    Path(telemetry_path).parent.mkdir(parents=True, exist_ok=True)
+    n = 0
+    with open_append(Path(telemetry_path), "a", encoding="utf-8") as fh:
+        for r in fresh:
+            if r["telemetry_id"] in have:
+                continue
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+            fh.flush()  # F98 / CL-336: one write call per record
+            have.add(r["telemetry_id"])
+            n += 1
+    return n
+
+
+def reattribute_held(*, holding_path, telemetry_path, attribute: Callable,
+                     to_telemetry_row: Callable, have: Optional[set] = None) -> int:
+    """Held fills the journal NOW attributes, into telemetry (F79 / CL-1145).
+
+    THE GAP: a fill the journal could not attribute at its own cycle (the
+    journal not yet written, unreadable, a CONFLICT) was held, and the held
+    row dropped the venue's ref, so nothing could attribute it later; and once
+    the venue's window moved past it, it was never fetched again. The held
+    row now keeps `client_order_ref`, and every cycle each held row carrying
+    one is offered to `attribute` again. One that attributes becomes ONE
+    telemetry row (`REAL-<venue>-<fill_id>`, the id the capture writes), its
+    `source` saying it came from the holding file. The held row stays: the
+    holding file is append-only evidence. Rows without a ref are never
+    offered: there is nothing to look up, and a guess is manufactured
+    evidence. Returns the number of telemetry rows written."""
+    from adaptive_apex.connectors.venue_telemetry import held_row_fill
+
+    if have is None:
+        have = {str(r.get("telemetry_id")) for r in read_rows(telemetry_path)}
+    rows = []
+    for row in read_rows(holding_path):
+        if not row.get("client_order_ref"):
+            continue
+        tid = f"REAL-{row.get('venue')}-{row.get('fill_id')}"
+        if tid in have:
+            continue
+        fill = attribute(held_row_fill(row))
+        if not fill.strategy_id:
+            continue
+        tel = dict(to_telemetry_row(fill, telemetry_id=tid))
+        tel["source"] = (f"{tel.get('source', '')} (re-attributed from the holding "
+                         f"file, held {row.get('captured_on')}; F79 / CL-1145)")
+        rows.append(tel)
+    return _write_telemetry(telemetry_path, rows, have)
+
+
 def capture_once(*, captured_on: str, captured_at: str,
                  fetchers: Mapping[str, Callable[[Optional[float]], Sequence]],
                  credentials_present: Mapping[str, bool],
@@ -280,6 +337,7 @@ def capture_once(*, captured_on: str, captured_at: str,
     Attributed fills become `kind: REAL` telemetry rows; the rest are HELD,
     idempotently by (venue, fill_id)."""
     held_before = read_rows(holding_path)
+    have = {str(r.get("telemetry_id")) for r in read_rows(telemetry_path)}
     runs = []
     for venue in sorted(fetchers):
         lookback = LOOKBACK_DAYS.get(venue)
@@ -301,20 +359,18 @@ def capture_once(*, captured_on: str, captured_at: str,
             continue
         fills = [attribute(f) for f in fills]
         attributed = [f for f in fills if f.strategy_id]
-        n_tel = 0
-        if attributed:
-            Path(telemetry_path).parent.mkdir(parents=True, exist_ok=True)
-            with open_append(Path(telemetry_path), "a", encoding="utf-8") as fh:
-                for f in attributed:
-                    fh.write(json.dumps(to_telemetry_row(
-                        f, telemetry_id=f"REAL-{f.venue}-{f.fill_id}"),
-                        ensure_ascii=False) + "\n")
-                    fh.flush()  # F98 / CL-336: one write call per record
-                    n_tel += 1
+        # F79 / CL-1145: one telemetry row per fill, not one per cycle
+        n_tel = _write_telemetry(telemetry_path, [
+            to_telemetry_row(f, telemetry_id=f"REAL-{f.venue}-{f.fill_id}")
+            for f in attributed], have)
         n_new = hold(holding_path, fills, captured_on=captured_on)
         run = CaptureRun(venue, captured_on, captured_at, OK, n_read=len(fills),
                          n_held_new=n_new, n_attributed=n_tel,
                          lookback_days=lookback, window_start=start)
         append_run(runs_path, run)
         runs.append(run)
+    # F79 / CL-1145: what the journal could not attribute before, it may now
+    reattribute_held(holding_path=holding_path, telemetry_path=telemetry_path,
+                     attribute=attribute, to_telemetry_row=to_telemetry_row,
+                     have=have)
     return runs

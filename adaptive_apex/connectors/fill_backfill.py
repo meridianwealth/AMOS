@@ -161,6 +161,66 @@ def _num(s) -> Optional[float]:
         return None
 
 
+#: F79 / CL-1350 (2026-12-11, PROVISIONAL R-CL1350-1). The units a Flex
+#: `tradePrice` may be in, per unit of the money the statement's cash fields
+#: are in: the money itself (1.0) or its minor unit (100.0, pence on a GBP
+#: line). R1: chosen a priori from `execution/cost_registry.
+#: PRICE_UNITS_PER_LISTING_UNIT`, whose every measured value is one of these.
+FLEX_PRICE_UNITS = (1.0, 100.0)
+#: How near quantity x tradePrice / |proceeds| must sit to a unit to be read
+#: as it. R1: chosen a priori: proceeds is stated to the cent, so a real
+#: fill's ratio misses its unit by rounding only (0.013% on a GBP 76.81
+#: trade); 1% admits that and refuses anything between the two units.
+FLEX_UNIT_REL_TOL = 0.01
+#: How near netCash must sit to proceeds + ibCommission + taxes, in money,
+#: for proceeds to be read as stated in the commission's money. R1: chosen a
+#: priori: three fields each stated to the cent, so at most 1.5 cents.
+FLEX_CASH_ABS_TOL = 0.015
+
+
+def flex_price_unit(t, qty: float, px: float) -> Optional[float]:
+    """Units of `tradePrice` per unit of the money `ibCommission` is in, as the
+    statement row ITSELF states it, or None (F79 / CL-1350).
+
+    THE GAP: `parse_flex` built every fill on the VenueFill default unit 1.0,
+    so an LSE line priced in pence was held and booked as pounds (100x), and
+    its `fee_bps` read 100x too cheap. IBKR documents no Flex field naming the
+    price unit and states `currency="GBP"` on pence-quoted lines (research
+    R-CL1145 section 2); whether `tradePrice` is pence on Flex was never
+    observed (no real statement on this machine). So the unit is DERIVED from
+    the row, never assumed:
+
+    1. `netCash` = `proceeds` + `ibCommission` + `taxes` (IBKR's own
+       definition) must hold to the cent: then `proceeds` is in the money the
+       commission is in;
+    2. quantity x `tradePrice` / |`proceeds`| must sit within 1% of one of
+       `FLEX_PRICE_UNITS`: that is the unit.
+
+    Anything else is None: the fill is held with no unit, its `fee_bps` is
+    None, and the venue book refuses it by name rather than price it. Also
+    None: a `multiplier` other than 1 (notional here is quantity x price), or
+    an `ibCommissionCurrency` other than the row's `currency`."""
+    proceeds, net = _num(t.get("proceeds")), _num(t.get("netCash"))
+    if not proceeds or net is None or not qty or not px:
+        return None
+    mult = _num(t.get("multiplier"))
+    if mult is not None and mult != 1.0:
+        return None
+    ccy = str(t.get("currency", "") or "").upper()
+    fee_ccy = str(t.get("ibCommissionCurrency", "") or "").upper()
+    if fee_ccy and fee_ccy != ccy:
+        return None
+    comm = _num(t.get("ibCommission")) or 0.0
+    tax = _num(t.get("taxes")) or 0.0
+    if abs(net - (proceeds + comm + tax)) > FLEX_CASH_ABS_TOL:
+        return None
+    ratio = abs(qty * px / proceeds)
+    for unit in FLEX_PRICE_UNITS:
+        if abs(ratio / unit - 1.0) <= FLEX_UNIT_REL_TOL:
+            return unit
+    return None
+
+
 def account_hash(account_id: str) -> str:
     return hashlib.sha256(str(account_id).encode("utf-8")).hexdigest()[:12]
 
@@ -224,7 +284,9 @@ def parse_flex(data: bytes, *, account_id: str, tz: str = STATEMENT_TZ) -> State
             quantity=q, price=px, notional=q * px,
             fee=abs(comm) if comm is not None else None,
             client_order_ref=(str(t.get("orderReference"))
-                              if t.get("orderReference") else None)))
+                              if t.get("orderReference") else None),
+            # F79 / CL-1350: the unit the row itself states, never the default
+            price_units_per_money_unit=flex_price_unit(t, q, px)))
         ccy[fid] = cur
     w_from = datetime(f_day.year, f_day.month, f_day.day, tzinfo=timezone.utc) + DAY_START_CLIP
     nxt = t_day + timedelta(days=1)
