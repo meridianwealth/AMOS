@@ -1,0 +1,101 @@
+{
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "d_era_challenges": 19,
+   "allocating_ticks_since_0918": 86
+  },
+  "minimum": {
+   "d_era_challenges": 1,
+   "allocating_ticks_since_0918": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "d_era_challenges": {
+    "count_from": "decision_times",
+    "count": 19,
+    "minimum": 1
+   },
+   "allocating_ticks_since_0918": {
+    "count_from": "decision_times",
+    "count": 86,
+    "minimum": 1
+   }
+  }
+ },
+ "R24": "research/R-CL1411-1435-shadow-slice.md section 9",
+ "seeds": [
+  14351211
+ ],
+ "worlds": 2000,
+ "plants": {
+  "charsum": false,
+  "fallback": false
+ },
+ "inputs": {
+  "d_era_challenge_pairs": 19,
+  "o3_counts_median": 19
+ },
+ "per_seed": {
+  "14351211": {
+   "N": {
+    "s1_null_promotion_rate": 0.028,
+    "s2_null_promotion_rate": 0.2005,
+    "P1": true,
+    "P2": true
+   },
+   "C": {
+    "live_never_challenged": {
+     "O1": [
+      "equity/IN/tech",
+      "equity/JP/discretionary",
+      "equity/TW/semis",
+      "equity/UK/health",
+      "equity/UK/staples",
+      "equity/UK/unclassified",
+      "equity/US/discretionary",
+      "equity/US/energy",
+      "equity/US/industrials",
+      "equity/US/materials"
+     ],
+     "O2": []
+    },
+    "o2_within_35_share": 1.0,
+    "o1_never_share": 0.476,
+    "P3": true,
+    "P4": true
+   }
+  }
+ },
+ "B": {
+  "shipped": {
+   "days_counted": 0,
+   "visits_per_day": 3915.0,
+   "screen_reach": 0.024,
+   "days": 60.0,
+   "rows_without_stamp": 185299.0
+  },
+  "run_stamp": {
+   "days": 60,
+   "rows_without_t": 185299,
+   "visits_per_day": 3915.0,
+   "screen_reach": 0.0237
+  },
+  "run_stamp_slice_fraction": 0.1975,
+  "P5": false,
+  "P6": true
+ },
+ "predictions": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false,
+  "P6": true
+ },
+ "verdict": "RED",
+ "gate_blob": "49b7289b",
+ "step1_blob": "83ec374c",
+ "gate_rc": 1
+}

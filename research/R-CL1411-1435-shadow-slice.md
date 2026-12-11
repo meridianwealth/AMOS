@@ -346,3 +346,35 @@ own `feasibility` block at the top level, plus a summary.
 
 **What decides.** All held: the recommendation of section 8 stands as replicated. Q1 failing on an input that moved
 is recorded with the input; any P failing withdraws S1 as recommended, as section 4 says.
+
+## 10. Step 4d: results of pre-registration 2 (section 9, 016e5b0f)
+
+**Four-step: step 4 of 4 (results 2)**
+
+The wrapper `scripts/mc_cl1411_rep_wrapper.py` was committed alone at f47b1447, after 016e5b0f, and run once afterwards
+against the live tree's stores (2026-12-11): records `artifacts/cl1411_shadow_slice_rep/` (four seed records, each with
+the gate's feasibility block at the top level, FEASIBLE, and `summary.json`). Verdict as scored: **NOT GREEN**, on P5
+alone.
+
+| prediction | 1411 | 20261211 | 14351211 | 17411211 (fresh) | held |
+|---|---|---|---|---|---|
+| P1 (S2 >= 3x S1, null) | 0.0290 / 0.1995 | 0.0365 / 0.1935 | 0.0280 / 0.2005 | 0.0240 / 0.1815 | yes |
+| P2 (S1 <= 0.25) | yes | yes | yes | yes | yes |
+| P3, P4 (coverage, plant) | 10/0; 1.000, 0.432 | 10/0; 1.000, 0.468 | 10/0; 1.000, 0.476 | 10/0; 1.000, 0.482 | yes |
+| P5 (shipped day count 0, visits > 10x) | 0 days, 3,915.0 | same | same | same | **no** |
+| P6 (run stamp >= 30 days, fraction off by > 2x) | 60 days, 0.1975 | same | same | same | yes |
+| Q1 (identical to section 5) | yes | yes | yes | n/a | yes |
+| Q2 (fresh: S1 <= 0.05, S2 >= 0.15) | | | | 0.0240, 0.1815 | yes |
+
+**P5's miss, recorded and not repaired.** Arm B's "shipped" leg calls `exploration_slice.measured_throughput` as
+IMPORTED, and pre-registration 2 pinned the gate's own blob but not the module it imports. The build c69f5410 (landed
+before this run) replaced that function with the run-stamp reading, so the "shipped" leg now reads 3,915.0 visits a day,
+the build's figure, not the constant-8 divisor's 52,517. The miss is the build taking effect on the leg that measured
+the defect; P5 held on the shipped code in section 5 (50ef85ea). The design error is section 9's: a replication must
+pin every module whose behaviour a prediction reads, not only the gate. Named for the next pre-registration of this
+estate's, not cured here by a re-run.
+
+**What it means for R-CL1411-1.** Everything bearing on the ruling replicated: Arm N and Arm C reproduced section 5 to
+the digit in its three seeds, and the fresh seed agrees (S1 0.024 against S2 0.1815 under the null, a 7.6x ratio).
+Section 8's recommendation (S1, PROVISIONAL) stands. P5 bears on CL-1435's defect, which the build fixed and the
+plants pin (`tests/test_cl1411_1435_shadow_slice.py`), not on the ruling.

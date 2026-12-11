@@ -1,0 +1,111 @@
+{
+ "R24": "research/R-CL1411-1435-shadow-slice.md section 9",
+ "gate_blob": "49b7289b",
+ "step1_blob": "83ec374c",
+ "seeds": [
+  1411,
+  20261211,
+  14351211,
+  17411211
+ ],
+ "worlds": 2000,
+ "per_seed": {
+  "1411": {
+   "P": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": false,
+    "P6": true
+   },
+   "N": {
+    "s1_null_promotion_rate": 0.029,
+    "s2_null_promotion_rate": 0.1995,
+    "P1": true,
+    "P2": true
+   },
+   "C": {
+    "o2_within_35_share": 1.0,
+    "o1_never_share": 0.432,
+    "P3": true,
+    "P4": true
+   }
+  },
+  "20261211": {
+   "P": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": false,
+    "P6": true
+   },
+   "N": {
+    "s1_null_promotion_rate": 0.0365,
+    "s2_null_promotion_rate": 0.1935,
+    "P1": true,
+    "P2": true
+   },
+   "C": {
+    "o2_within_35_share": 1.0,
+    "o1_never_share": 0.468,
+    "P3": true,
+    "P4": true
+   }
+  },
+  "14351211": {
+   "P": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": false,
+    "P6": true
+   },
+   "N": {
+    "s1_null_promotion_rate": 0.028,
+    "s2_null_promotion_rate": 0.2005,
+    "P1": true,
+    "P2": true
+   },
+   "C": {
+    "o2_within_35_share": 1.0,
+    "o1_never_share": 0.476,
+    "P3": true,
+    "P4": true
+   }
+  },
+  "17411211": {
+   "P": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": false,
+    "P6": true
+   },
+   "N": {
+    "s1_null_promotion_rate": 0.024,
+    "s2_null_promotion_rate": 0.1815,
+    "P1": true,
+    "P2": true
+   },
+   "C": {
+    "o2_within_35_share": 1.0,
+    "o1_never_share": 0.482,
+    "P3": true,
+    "P4": true
+   }
+  }
+ },
+ "P_all_seeds": false,
+ "Q1_identical_to_section_5": {
+  "1411": true,
+  "20261211": true,
+  "14351211": true
+ },
+ "Q1": true,
+ "Q2": true,
+ "verdict": "NOT GREEN"
+}
