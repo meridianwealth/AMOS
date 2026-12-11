@@ -123531,3 +123531,25 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
 - the calendar-aware redo of CL-1247 `CL-1247` (RULING)
+
+## Addendum 1731 — F319 / CL-1393 BUILT at 1c1100e7: the EODHD intraday writer keeps an identical repeated bar stamp once and keeps NEITHER row of a stamp served with differing values, on the native rows before the clock cut and before the trusted-prefix declaration, and records both on the sidecar (session A9, worktree wt-A9, 2026-12-11)
+
+**Context.** Handed by amos-assistant, 2026-12-11 (batch B-2026-12-11c; found by A8 building CL-1267, F43). Row `eng`, ruling `no`. Note: `research/R-CL1393-repeated-bar-stamps.md` (16c10f1d: route, differential, gap, classification, pre-mortem, graded research, reconciliation, store measurements, break test, planted run), measurements under `research/R-CL1393-gate/`.
+
+**THE GAP (R3).** No owner on the intraday write path recognised two rows at one stamp. `_eodhd_intraday` published the vendor's rows as served; every reader took both; a fit counted one interval twice (a zero return) or read a jump that never traded; a 5m repeat at a 15m slot's end closed the slot twice; the 13 vendor disagreements were recorded nowhere. The reader-side owner of the shape, `provenance.verify_spacing`, refuses it but is not on the intraday path (clause (a): two owners disagree). Measured on the live cache: 66 files, 483 repeats, ALL `eodhd-intraday`, none on a request-window boundary, still present in files refetched 2026-12-07..11 (the vendor serves them inside one response); all 13 conflicting pairs have both neighbouring slots present (true double prints, not misstamps); the rule removes 496 of 5,088,422 returns (0.0098%).
+
+**BUILT (1c1100e7).** New `adaptive_apex/series/repeated_stamps.py` (`collapse`, `Collapsed.sidecar_fields`, `RULE = "repeated-stamps-v1"`); `market_data._eodhd_intraday` calls it on the native rows. An identical run is kept once; a run with differing values keeps no row (the rule `series/fx_candle.py` applies to the same vendor's minutes under addendum 797, whose `SPLICE_PLANT` makes "keep the last" the defect); both are counted and each conflict listed with its values on the new sidecar field `repeated_stamps`. **Why the write and not the read:** `trusted_reading` keeps `series[:trusted_bars]` with `trusted_bars` counted over the FILE's rows, so a reader that collapsed rows would let the open tail bar through. What the mechanism does that the check does not require: it records the vendor's disagreements with values; it sits before the 15m and 4h/8h cuts so no derived bar inherits a repeat; it names its rule on every file it ran on, so an older file is distinguishable. The Binance writer is untouched (it pages past the last open; 0 repeats on the store). Existing files are cured at their next refetch; no live store was rewritten.
+
+**R1.** One new number, `LISTED_CONFLICTS = 20`: how many conflicts a sidecar LISTS (all are counted), in no decision path; chosen a priori (live maximum 1 per file) to bound a sidecar against a pathological response.
+
+**PROOF.** `tests/test_cl1393_repeated_stamps.py`: 6 collected, 6 passed; on 16c10f1d (writer unwired) 4 plants RED, twin GREEN. With `test_cl963_precut_15m`, `test_market_data_eodhd_intraday`, `test_cl518_clock_bars`, `test_cl1267_prefix_chronology`, `test_vendor_refusal_record`, `test_fetch_memory`: 68 collected, 68 passed. Store replay (`research/R-CL1393-gate/replay_rule_on_store.py`): 1,895 files, 66 changed, 470 identical dropped, 13 conflicting stamps dropped, 0 files left not strictly advancing. Focused (`suite_time.py focused --paths <the four changed paths> --scanners --run`): 1,544 collected, 1,543 passed, 1 error (`test_f45_citation_artifacts_path`, git "Permission denied" writing `.git/objects`: ENV); live lane 9 collected, 9 passed. A first focused run with `--base 3ef37e56` selected 332 files for 101 changed paths (97 of them peers' commits since the claim's base) and read 4 failed, 3,459 passed, 1 skipped, with a worker crash on `test_f27_door_and_views.py::test_twin_status_and_waves_name_the_same_build_waves` that swallowed the failure summary, so those 4 are UNNAMED; the run scoped to this build's paths is the one cited.
+
+**Claim route.** Claimed normally at build start (market_data.py, repeated_stamps.py, the test, the note). Claim released after landing.
+
+**Environment, reported.** The live tree's `.git/index.lock` has stood since 14:27 (not this session's); both commits' shared-tree index re-sync was refused by it. The files landed; the index re-sync did not. Left for amos-assistant.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/series/repeated_stamps.py` (new), `adaptive_apex/data_vendors/market_data.py`, `tests/test_cl1393_repeated_stamps.py` (new), `research/R-CL1393-repeated-bar-stamps.md` (new), `research/R-CL1393-gate/` (new: measure_repeat_sites, measure_repeat_neighbours, measure_return_effect, replay_rule_on_store, each with its run log), `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none yet. The row is `eng`, ruling `no`; the conflicting-repeat rule is addendum 797's, applied unchanged.
