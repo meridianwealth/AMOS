@@ -817,3 +817,56 @@ scope, 54 exact applications per seed) and gate 1's C5 (corrected by section 21)
 pre-registration 4 (C5 replaced by section 21's served-series test; S4 reported, its §46.3 item
 raised with the ask; fresh seeds 20261221, 20261222, C6 20261223, 20261224), the gate committed
 alone, then results. Nothing is built.
+
+## 23. Step 3 and pre-registration 4 (fixed before the gate is written; the gate is `scripts/mc_r_cl1114_1d_located_witness.py`)
+
+**Recommendation: round 5d with L1 and L2** (L1, L2 landed 1374c784; round 5d is
+`research/cl1114/o5d_candidate_split_adjust.py`, section 22). On the live cache it applies 34
+records HEAD serves raw, moves none HEAD decides, and adds no as-of corruption HEAD does not already
+have (TECH.US 2022-11-30 is CL-1442's stale witness, on HEAD). **It lands only after BOTH R-CL1114-1
+and the S4 §46.3 repair are ruled**, as section 17 said of O2‴.
+
+**Design runs, declared (uncounted trials made counted):** rounds 5, 5b, 5c and 5d were run in design
+on mc_f70 seeds 20261013, 20261219, 20261220, on gate 3's worlds at seed 20261217 (C6 20261219), on
+the served-series test at 20261213, and on the live cache (section 22's table). The round-4 runs
+used 20261219, 20261220 and 20261217; section 21 used 20261213 and 20261214. None of those seeds is
+used below. Four candidate rounds were tried after gate 3; this pre-registration scores the fifth
+reading of the step (O2', O2″, O2‴, round 4, round 5d) on fresh seeds, and the count is carried to
+the ruling.
+
+**What is tested:** the candidate module, `series/split_adjust.py` and `scripts/mc_f70_data_acts.py`,
+all loaded from THIS commit (git show); gate 3's code (as fixed at f6c29579, loaded by git show) for
+the worlds, cells, C1-C4 and C6; section 9's worlds and cells (gate 1 at 3844c205), 200 worlds per
+kind per cell.
+
+**Seeds:** **20261221 (run 7) and 20261222 (run 8)**; C6's mc_f70 seeds **20261223 and 20261224**.
+None has been run by any design. Both runs scored, both must pass.
+
+**Criteria:**
+
+- **C1, C2, C3, C4, C6** as section 17, unchanged (C6: S4 REPORTED, deciding nothing).
+- **C5′ (replaces C5, by section 21):** on W1b, W4 and W5, 200 worlds per kind per cell drawn on the
+  served stream (`f"{seed}|{ratio}|{s_q}|served"`), every record the candidate applies by
+  `witness_step` is compared BY DATE with the true adjusted series (W5: every bar before the
+  post-split print scaled, the print and after as printed; W1b, W4: every bar before D's first bar
+  scaled). PASS iff no served bar is off the truth by more than 1e-6. A bar absent from the served
+  series is reported, and is allowed only where the reading's own `dropped` names it. Reason:
+  section 21 measured that C5's bar label names the wrong answer for W5; the served bytes are what
+  any reader receives. Why not keep C5 beside it: C5 would fail exactly the placements section 21
+  measured as the only exact ones.
+- **Reported, deciding nothing:** C5 (the bar label) per cell, so the change is visible; W3 per cell;
+  HEAD's apply rate per cell; S4's verdict per seed, with its applied-and-exact count.
+
+**Prediction:** C1 PASS (34 applied, 0 moved, 0 seams left); C2-C4 PASS; C5′ PASS (0 wrong); C6 PASS;
+S4 RED on both C6 seeds; C5 (reported) failing only on W5 at small ratios.
+
+**Deciding inputs:**
+- seeds
+- c6_seeds
+- consulted_set
+- young_hold
+- guard
+- served
+
+**Records.** `artifacts/mc_r_cl1114_1/run7.json` and `run8.json`, in the results commit; the gate
+committed ALONE before either run.
