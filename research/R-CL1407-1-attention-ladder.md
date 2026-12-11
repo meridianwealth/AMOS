@@ -256,3 +256,67 @@ Seeds 1407 and 20261211 fixed, and a fresh seed drawn from the OS and printed; 3
 **Prediction, fixed now:** K1-K4 hold. O5 flips more than O2c, because the top-8 boundary moves on every
 jump while O2c's mean barely moves; O2c's LOAD is about 40% of patches against O5's 8; O1 flips on most moves.
 A K1-K4 failure is recorded as found, and the recommendation is revisited in a new step 3, not tuned here.
+
+## 10. Step 4: results (against the pre-registration 5045af81)
+
+Gate `scripts/mc_r_cl1407_1_ladder.py` (e4918e66, committed alone, unedited since; smoke-run on one world for
+crashes before its commit, no criterion read), run 2026-12-11. Record `artifacts/mc_r_cl1407_1/run_2026-12-11.txt`
+(stdout, with the full JSON). **GREEN**: K1-K4 held on seeds 1407, 20261211 and fresh 51689399, and the
+prediction held.
+
+| Seed | K1 | K2 | K3 | K4 | FLIPS O2c / O5 / O1 | MISS O2c / O5 (of ~48 good spells) | LAG O2c / O5 | LOAD O2c / O5 / O1' |
+|---|---|---|---|---|---|---|---|---|
+| 1407 | pass | pass | pass | pass | 3.40 / 25.20 / 2,150 | 0.00 / 12.52 | 0.00 / 2.43 | 13.8 / 8.0 / 21.5 |
+| 20261211 | pass | pass | pass | pass | 3.61 / 24.77 / 2,146 | 0.00 / 12.90 | 0.00 / 2.56 | 13.9 / 8.0 / 21.4 |
+| 51689399 | pass | pass | pass | pass | 3.55 / 25.33 / 2,146 | 0.00 / 13.57 | 0.00 / 2.45 | 14.1 / 8.0 / 21.4 |
+
+All five plants were RED on every seed: P-JUMP (about 123 multi-level moves a world), P-NOHOLD (about 1,640
+patch-ticks at L2 or above with no probe), P-NOBAND (about 28.5 flips against the twin's 3.5), P-ONESTEP (about
+1,210 flips) and P-SILENT (about 167 unscannable L1 patch-ticks with no row). The twin (O2c) had MULTI 0, L2 0
+and SILENT 0 in every world.
+
+**K5, reported.** LOAD (L1 scans a tick, 43 patches): O2c about 14, O5 8, O1' about 21. O1 (the letter with the
+shipped `level_move`) flips about 2,150 times a world, matching step 1's 1,887 on the real ticks. O1' reaches
+L2 in 67-70% of simulated worlds, although on the 122 recorded ticks it never did: the simulated index law has a
+heavier upper tail than the recorded one, so this figure overstates O1''s reach on our data, and O1' is not
+recommended either way (its ratio has no basis).
+
+**What K4 does and does not show.** The observed index is the true one in this world (the allocator writes
+what it computes), and a good spell begins when the index clears the same step O2c climbs on, so O2c's LAG of
+0 is close to true by construction. K4 rules out a slower ladder; it does not test detection under noise the
+recorded data does not show. O5's 2.4-tick LAG and ~13 missed spells a world come from its top-8 gate: a
+patch above the fabric mean but outside the top 8 never climbs.
+
+**Simulation leg:** scripts/mc_r_cl1407_1_ladder.py (R24 literal: RED plants P-JUMP, P-NOHOLD, P-NOBAND,
+P-ONESTEP and P-SILENT; GREEN twin O2c; every policy on the same seeded world per draw; fixed seeds 1407 and
+20261211 and a fresh seed). It covers the scenarios the research raised: S1's spending of the costlier level
+on candidates near the best (MISS, LAG), S2's two triggers (P-ONESTEP, P-NOBAND), S4's worse survivors from a
+stage that cuts (O5's MISS against O2c's), and C-D5's no L2 without a probe (P-NOHOLD).
+
+**Agreement:** the three legs agree that the ladder must judge descent against its own trigger, not the next
+level's, and that a per-level ratio in index units is the wrong step. The store shows the shipped
+`level_move` reversing 1,887 of 1,939 moves and the design's 10x never reaching L2. S1 sets its per-level
+threshold from the cost ratio acting on uncertainty, not on the arm's value. S2 gives entry and exit separate
+triggers. The gate's P-ONESTEP REDs at about 1,200 flips. They DISAGREE on two points. On ratio: the design
+says ~10x and the store measures ~960x in compute; the recommendation sets that aside for L1 by holding there
+and records a work-count ratio instead. On optimality: S3 says no index rule over restless patches is optimal,
+so the ladder can be shown stable and complete on our data but not shown to be the best use of L1. That part
+is the router's, later.
+
+## 11. Reconciliation (code, vault, research)
+
+- **Code (what runs):** L0 on every node every tick, then top 8 by index; `level_move` and `light_scan` built,
+  never called; the freeze comment reads "level moves are the focus allocation".
+- **Vault (what was ruled):** the design's `attention_ladder.rule` (one level a tick, only when the index
+  justifies the cost step, cost ratios measured, ~10x a priori, P-R31) and `availability_probe` (before L2);
+  the contract rows C-D3, C-D4, C-D5; CL-1392 holds the hysteresis band (Q14).
+- **Research:** S1 (a costlier level spent near the best, a per-level threshold), S2 (two triggers), S3 (no
+  index rule is optimal), S4 (a cutting stage can worsen survivors).
+- **Where they disagreed, and why:** an UNBUILT intent (the ladder was built in parts and never wired), and an
+  assumption the measurement has overturned: the ~10x placeholder against ~960x measured for L1/L0 compute.
+  The freeze comment is a stale reading of the design, not a ruling.
+
+Own measurement: derived from data, the live `data/prospecting/fabric_ledger.jsonl` and `data/cache/*_daily.csv`
+(step 1, `research/data/R-CL1407-1/measure_ledger_2026-12-11.txt` and `measure_cost_2026-12-11.txt`).
+
+**Four-step: step 4 of 4**
