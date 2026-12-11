@@ -314,3 +314,44 @@ The pre-registration must be able to fail O3′ if, on the real record or a plan
 reads MET when a gap exceeded the declared RPO, (b) reports any drill seconds as an RTO, (c) omits
 the host-loss line, or (d) puts an unclassified store under any group. If (a) fails on the real
 record, the recommendation is wrong as built and is not sent as PROVISIONAL.
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+**Gate:** `scripts/mc_cl1198_recovery_objectives.py`, committed ALONE after this section and before
+any code. It runs `adaptive_apex.governance.recovery_objectives.assess` on the real record and on
+planted records. **There are no random draws.** The gate is deterministic, so the fixed-and-fresh
+seed leg of FIX_DRILL step 13 does not apply, and this says so instead of inventing a seed. No
+figure, threshold or policy moves: the RPO is the existing `STALE_HOURS`.
+
+**Inputs, fixed now.** The real record is `data/governance/backup/runs.jsonl` of the live tree,
+read at the results commit with its row count and sha256 printed. NOW is that record's newest
+`epoch`. The plants are built inside the gate from a 10-row synthetic record at 24.0 h spacing.
+
+**Criteria. Each one is PASS or FAIL, and each says what a FAIL does to R-CL1198-1:**
+
+- **C1, real record.** Every group reads MET both now and worst-on-record against 26 h. Step 1
+  measured max gap 24.0 h and newest age 0. *FAIL means the recommendation is wrong as built (§3.3)
+  and is not sent PROVISIONAL.*
+- **C2, plant RED, one 30 h gap.** Every group's worst-on-record reads EXCEEDED, and the 30 h gap
+  is named. *FAIL means the table can read MET over a breach (§3.3 (a)), so no build.*
+- **C3, plant RED, newest copy 27 h before NOW.** Every group's now reads EXCEEDED. *FAIL as C2.*
+- **C4, GREEN twin of C2, the same record with a 24 h gap.** Every group reads MET on both. *FAIL
+  means the table cries wolf, so no build.*
+- **C5, failed copy.** A row with `copy_ok` false between two good rows is not a recovery point:
+  the gap is read across it (48 h, EXCEEDED). *FAIL means a failed night counts as a copy, so no
+  build.*
+- **C6, RTO.** With drill rows present, every group's RTO state is `UNMEASURED`. The lower bound is
+  the newest `drill_s` or `store_drill_s`, with its stamp, and no output field carrying a number is
+  named as an RTO. *FAIL means a scratch restore is reported as the RTO (§3.3 (b)), so no build.*
+- **C7, host loss.** The output carries a host-loss line reading `UNBOUNDED` and citing `863`.
+  *FAIL means §3.3 (c), so no build.*
+- **C8, unclassified.** Given a census with a path that `live_stores.classify` reads as
+  `U-UNCLASSIFIED`, the output counts it as unclassified and places it under no group. *FAIL means
+  §3.3 (d), so no build.*
+
+**Materiality.** Each criterion is binary and guards one of §3.3's four failure modes, or the real
+record. No tolerance is set because none is needed: every figure compared is an hour count read
+from the record against 26.
+
+**What is NOT tested, and stays a stated limit:** the recovery time to service (UNMEASURED by
+design), a host loss (UNBOUNDED by 863), and whether 26 h is the right value (Hussain's).
