@@ -122332,3 +122332,43 @@ RULINGS: none. A defect repair within the delegation interval; no ruling is open
 FILES. Build 93607baf: `adaptive_apex/runtime/fee_change.py`, `adaptive_apex/runtime/economics.py` (docstring), `adaptive_apex/scenarios/apex_harness.py` (comment), `tests/test_cl1161_fee_change_engine_verdict.py` (new), `tests/test_scenario_results_apex.py`, `tests/test_scenario_no_false_pass.py`, `tests/test_prediction_scoring.py`, `tests/test_gate_review.py`, `research/R-CL1161-fee-change-verdict.md`, `research/data/R-CL1161/`. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (the CL-1161 and CL-1136 cells). `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold).
 LEFTOVERS:
 - CL-1162 stays open on this hand: no production pipeline builds a fee-change watch, and the estate's stations price through the registry without `RuntimePipeline`. It is its own build, with its own note. `CL-1162`
+
+## Addendum 1692 — F140 / CL-1104 BUILT PROVISIONAL on R-CL1104-1: the in-place store-write census now covers the SCHEDULED processes, read from `scripts/*.cmd`, with a recorded backlog that may only shrink; CL-1103 and CL-1390 NOT built (R-CL1103-1 gate RED, three options for the sitting) (session A12, worktree wt-A12, 2026-12-11)
+
+**The gap (R3).** `store_write_census.census` read only `daemon_manager` LOOPS. The three processes the task scheduler starts were outside it: the Health Watcher every five minutes, the nightly health checker and the nightly backup. Any of them could gain a truncate-then-fill write of a store and nothing would name it. Measured 2026-12-10 (note section 7): 5, 3 and 85 undeclared sites per process, among them `adaptive_apex/health/watcher.py:112` `persist` and the heartbeat at `scripts/run_health_watcher.py:44`, both rewritten in place every five minutes.
+
+**Built (4d7bf9fb).**
+- `store_write_census.scheduled_scripts(repo)` reads each `scripts/*.cmd` for the Python script its command line runs. It skips remark lines. Today it returns `run_backup_nightly`, `run_health_checker_nightly` and `run_health_watcher_cycle`. `loop_scripts` and its five consumers are untouched (option O1 broken in the note).
+- `tests/test_cl1104_scheduled_store_writes.py` runs the census over that population.
+  - A finding not in `BACKLOG` fails.
+  - A `BACKLOG` entry that no longer matches fails as stale.
+  - Plants: a `.cmd` names its script, and a remark names nothing. A `.cmd` running two scripts yields both. An in-place write in a scheduled script is a finding. Twin: the temp-then-rename shape in the same script is not.
+- `BACKLOG` holds 89 sites under 87 (file, function, line) keys. These were re-measured on 1fbc6563; the 2026-12-10 per-process counts overlapped.
+
+**What the mechanism does that the check does not require:** the row asks for the nightly. The build reads every scheduled Python process from its `.cmd` file, so a fourth scheduled task joins without anyone listing it. It also names the watcher's five-minute writes, which the row did not know of.
+
+**Four steps (research/R-CL1103-1104-estate-census-selection.md, READY on `tools/ask_readiness.py`).**
+- Step 1 291b2ee1, step 2 66bd51d2, step 3 72912f9f.
+- Pre-registration 7824fd53, gate `scripts/mc_r_cl1103_1_read_index.py` c385efad, results 35d249df: RED for CL-1103 (C1 failed: no budget B in {10,15,30,60} s reaches 0.70 design coverage at <=300 s; C5 failed, twin mis-specified; C4 held 4/4 vs 0/4).
+- Records and two dated notes 96c8d4ec: verify 60/60 checked, refetch 9/9 checked. One dated note carries A3's second same-day CL-1390 miss (`d69aa54f` → `c774030d`, `tests/test_cl807_cache_pair_and_staleness.py` at 185.6 s, over every budget tried). It supports R-CL1103-1b and does not re-score the gate.
+- CL-1104 moves no figure or threshold, so it has no simulation leg (the note says so).
+
+**Logged through the door this build:**
+- **CL-1418** → F98-IN-PLACE-STORE-WRITES (A2): the 89-site backlog itself, related to CL-1378.
+- **CL-1419** → F20-HEALTH-ESTATE (A10): HC-REACH's "what runs" (`health/reach.py:75`) is LOOPS plus the nightly only, so it omits the watcher and the backup. This is a two-owner disagreement with `scheduled_scripts`.
+- **CL-1420** → F27-FAULT-INTAKE (A10): the door's SHARED_LOCUS_UNREASONED refusal raises KeyError in the preview (`row_relations.py:141`). Reproduced three times this build.
+- F98's and F27's closes are QUEUED. By Hussain's standing rule (join by mechanism, the assistant cancels the queued close) both are named to amos-assistant in the hand-off.
+
+RULINGS:
+- R-CL1104-1 PROVISIONAL, self-resolved and routed to amos-assistant: whether the F98 census may widen to the scheduled processes with a recorded backlog. The recommendation is yes, as built. If no, delete `scheduled_scripts` and the new test.
+- R-CL1103-1 RED at its gate. Its options 1a, 1b and 1c are for the sitting. CL-1103 and CL-1390 stay OPEN, and nothing is built for them.
+
+FILES. `adaptive_apex/governance/store_write_census.py`, `tests/test_cl1104_scheduled_store_writes.py` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's lines for CL-1418..1420), all at 4d7bf9fb. `research/R-CL1103-1104-estate-census-selection.md` with its `.verify.json` and `.refetch.json` (96c8d4ec). `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (rows CL-1418..1420 and the Status cells of CL-1103, CL-1104 and CL-1390).
+
+Tests:
+- `tests/test_cl1104_scheduled_store_writes.py`: 7 collected, 7 passed. All 7 call `scheduled_scripts`, which is absent at 1fbc6563. It was not run on the base.
+- Focused (`tools/suite_time.py focused --paths` the four changed code paths `--run`): 1,043 collected, 1,043 passed (on 96c8d4ec; the new test re-run after sync to 49213d54, 7 passed).
+
+LEFTOVERS:
+- LIMIT — a `.cmd` under `scripts/` is read as scheduled. Whether the task scheduler actually registers it is live state. A live-lane check against the registered tasks would need its own row. It is not logged: it is a limit of this census, not a defect found.
+- LIMIT — the backlog is not triaged site by site. Most of the nightly's 84 are scratch inside the `scripts/mc_*.py` gates it launches, which are probably PRIVATE. CL-1418's build owns that triage.
