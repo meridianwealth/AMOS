@@ -122769,3 +122769,43 @@ LEFTOVERS:
 - A level_moves freeze returned 0 and crashed the cut: built in bb3a9cf9. `FIXED CL-1426`
 - The cut fix does not table FX or commodity today (forex row 136, spot metals row 253, by the index). `LIMIT — the index's own value, F324 and R-CL729-1 own it`
 - Within one patch, creation keeps its own catalogue order, since all of a patch's rows share one index_value; reading the table position needs creation_universe_sync.py, held by A5 (F325). `LIMIT — stated in the note, not built`
+
+## Addendum 1705 — F74 / CL-1162 BUILT PROVISIONAL at 0fae9efb: a registry cost-schedule change is now told when an admitted tester strategy's verdict stands on the superseded schedule; nothing re-judges (R-CL1162-1, PROVISIONAL, four-step note READY) (session A6, worktree wt-A6, 2026-12-11)
+
+**The hand.** F74-STANDING-REDS-UNOWNED, row CL-1162, the third of the hand's rows. CL-1161 and CL-1136 were FIXED under addendum 1690. amos-assistant, 2026-12-11: *"Continue F74 / CL-1162 from your step 1 (40fbfc72): steps 2-4, build the recommendation (O2 retrospective schedule-change sweep, report-only) PROVISIONAL, send R-CL1162-1 to me, W6."*
+
+**The fault, routed (R4, answered at step 5).** `adaptive_apex/runtime/pipeline.py`: `fee_change_watch=None,` and no production construction passes one. `upcoming_fee_changes` has 0 readers. Step 5 reframed the row. Of the shipped registry's 11 schedule changes on 7 keys, 1 was announced in advance (ISUS v2, 1 day), 8 were recorded the day they took effect, and 2 were recorded AFTER it (CHFZAR v2, MXNZAR v2). So the forward watch the row asked to wire would have fired on 1 change in 11. 10 of the 11 stranded an admitted tester strategy on the superseded figure, and nothing told anyone (note section 1.3).
+
+**The gap (R3).** No mechanism names a verdict that stands on a superseded cost schedule. New decisions already price at the cycle day's schedule (`testing/cost_dial.py`, addendum 291). In the absence of a mechanism, a changed or restated schedule leaves every admitted strategy's standing verdict on the old figure, untold. That is how four paper strategies carried fx-cross costs five times too wide (CLAUDE.md R4 (c)). **What the build does that the check does not require:** it names the stranded verdicts, not only the change; it reads a RESTATED past, which a forward watch never sees; it covers every registered key; and it needs no alpha or stored edge, which the stores do not carry (note 2.1).
+
+**The build (0fae9efb).**
+- `adaptive_apex/runtime/fee_change.py`: `schedule_changes(registry, *, on, lookback_days)` returns a `ScheduleChangeNotice` for each version with an earlier sibling on its key that was recorded in the window. Its kind, ANNOUNCED, LANDED or RESTATED, is read from the version's own two dates. `verdicts_on_superseded(notice, tester_rows, pass_rows)` returns the admitted tester ids and creation pass ids on that instrument dated before `max(effective_from, recorded_at)`. The module's unused `detect_schedule_change` is left as it was.
+- `adaptive_apex/alerts/rules.py`: `fee_schedule_change` gives one P1 per change with a tester id, keyed `fee_schedule:<instrument>:<venue>:<account>:<version>`. A change touching only creation passes is a diagnostic, not a page. The rule is added to `evaluate()`'s chain beside `cost_drift` and `cost_registration_needs`, with `SCHEDULE_CHANGE_LOOKBACK_DAYS = 14` (named `FEE_CHANGE_LOOKBACK_DAYS` in the pre-registration, renamed so the cost-rate inventory test does not read a day count as a rate).
+
+**R-CL1162-1, PROVISIONAL (self-resolved; the four-step note `research/R-CL1162-fee-change-rejudge.md` reads READY; routed to amos-assistant).** Three choices, each with its basis:
+- (a) **report only, never re-judge.** An automatic re-judgement is a counted trial on a reused window (Harvey, Liu & Zhu 2016; Bailey et al. 2017; CL-802's trial note) and an edge-lifecycle act under §19. The alternative, O3, is routed and not built.
+- (b) **P1 only where an admitted tester strategy stands on the old schedule.** Chosen a priori; this is the tier of the neighbouring cost lines.
+- (c) **a 14-day lookback by `recorded_at`.** Chosen a priori. Each key is told once, so the window only bounds how long an alerts-loop outage can be and still tell. It is also what keeps the 11 historical changes from paging on deploy.
+
+Rejected: wiring the forward watch alone (O1, fires 1 in 11); repricing from a stored edge (O2b, none stored); extending `cost_relook` (O4, re-opens CL-802's ruled pin 3); doing nothing (O5).
+
+**Four steps.** Step 1 40fbfc72 and 1f03c32d, step 2 0dc82f75, step 3 bf5e099b, pre-registration bbf70ca2, gate committed ALONE 98785237. The gate ran on the build GREEN on seeds 20261211, 1162 and the fresh 51211 (`artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json`); every prediction held:
+- M1: the 11 real changes found exactly in their windows; kinds 1/8/2.
+- M2: 0 changes on 2026-12-11.
+- M3: the tester counts of table 1.3.
+- M4: 10 distinct P1 keys, none for BTC-USD v2.
+- M5: exact over 200 planted registries per seed.
+- M6: each of the gate's three wrong sweeps RED.
+- M7: a creation-only change is a diagnostic.
+
+**Tests.** `tests/test_cl1162_schedule_change_told.py`: 7 collected; all 7 RED on 5d8a723b before the build; 7 passed on the build. With `test_cl1161_fee_change_engine_verdict.py` and `test_fee_change.py`: 28 collected, 28 passed. Focused (`tools/suite_time.py focused --scanners --run`): 1735 collected, 1733 passed, 1 skipped, 1 failed. The red was `tests/test_cost_registry_conformance.py` `test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory`, which read `FEE_CHANGE_LOOKBACK_DAYS = 14` as a cost rate; after the rename, that file and the new tests passed 38 of 38. Live lane: 7 collected, 7 passed. Output: `research/data/R-CL1162/focused_build.txt`. The four-step note reads READY on `tools/ask_readiness.py` (re-fetch and verify records ec955828: 0 WRONG; the 5 sources SUMMARY-ONLY to the checker, as the note declares).
+
+**Classification.** Not money, a venue order, the universe or compliance. No §51 or §46.3 amendment. No external send by this build: the rule feeds the existing notifier. Three new choices in a decision path for telling, all PROVISIONAL and routed (R-CL1162-1). No ruling is re-opened: CL-802's pin 3 and addendum 291's cycle-day dial are untouched.
+
+**Limits.** The instrument match drops any `.SUFFIX`, so two listings of one ticker on different exchanges would agree; none exists in the registry today. The rule tells; it does not re-judge, and a told change stays the owner's to act on. The alerts loop runs the adopted release (CL-244), so nothing is told until a release carrying this commit is adopted.
+
+RULINGS: PROVISIONAL R-CL1162-1 (a), (b), (c), self-resolved and routed to amos-assistant for Hussain's confirm. No ruling was given in this session.
+
+FILES. Build 0fae9efb: `adaptive_apex/runtime/fee_change.py`, `adaptive_apex/alerts/rules.py`, `tests/test_cl1162_schedule_change_told.py`, `research/R-CL1162-fee-change-rejudge.md` (section 5, results), `artifacts/mc_cl1162_schedule_sweep/run_2026-12-11.json`. Research commits as listed under Four steps. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (the CL-1162 cell). `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold).
+LEFTOVERS:
+- R-CL1162-1 is PROVISIONAL, awaiting Hussain's confirm through amos-assistant. `RULING CL-1162`

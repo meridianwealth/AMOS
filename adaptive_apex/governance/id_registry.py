@@ -3524,6 +3524,10 @@ CL_DISPOSITION: dict = {
     # gate; gate scenario E1-3 passes again with its negative control restored. Build 93607baf
     "1161": FOLDED_DONE,
     "1136": FOLDED_DONE,
+    # F74 / CL-1162 (session A6, 2026-12-11, ledger addendum 1705; vault 1c22b596): a registry cost-schedule change is
+    # told when an admitted tester strategy's verdict stands on the superseded schedule; report only, PROVISIONAL
+    # R-CL1162-1 (READY four-step note). Build 0fae9efb
+    "1162": FOLDED_DONE,
     # F286 / CL-1229..1376 (session A7, 2026-12-11, ledger addendum 1694; vault 7e95d3b5): ten gates that admitted
     # NaN or inf (economics, data integrity, sizing, the T2 live gate, both pearsons, the order boundary) refuse a
     # non-finite input by name. Build 5fa948af

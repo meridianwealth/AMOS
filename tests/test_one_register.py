@@ -3051,6 +3051,7 @@ FOLDED_CL_IDS = frozenset({
     "1394",  # FOLDED_DONE - batch_close.py sets utf8 stdio first (F08, 457d5f6f, addendum 1685)
     "1161",  # FOLDED_DONE - the fee-change watcher reads the engine's own verdict on each date (F74, 93607baf, addendum 1690)
     "1136",  # FOLDED_DONE - gate scenario E1-3 passes again, its cause CL-1161 fixed (F74, 93607baf, addendum 1690)
+    "1162",  # FOLDED_DONE - a registry schedule change is told when an admitted strategy stands on the old schedule, PROVISIONAL R-CL1162-1 (F74, 0fae9efb, addendum 1705)
     "1229",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
     "1230",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
     "1231",  # FOLDED_DONE - a non-finite gate input refused by name (F286, 5fa948af, addendum 1694)
