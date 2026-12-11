@@ -155,3 +155,76 @@ O3 rests on B (Eagle, Feathers) plus our own step-1 measurement (O2 caught 0 of
 12 rule-defect plants, O3 12 of 12), so O3 vs O2 is carried as E and gated.
 The re-approve practice (C) and Rule 32 (B) are the sources arguing the other
 way; section 8 breaks each.
+
+## 8. Step 3: options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+The two sources arguing the other way, each broken on this case:
+
+- **Re-approve the golden copy (ApprovalTests, C).** J8's golden copy is not a
+  stored file: it is the frozen loader run on today's bytes (the cache is
+  refetched daily, so no stored series could stay a golden copy). Re-approving
+  it means rewriting `old_load_adjusted_series` to apply the new rule, which IS
+  O2, and O2 caught 0 of 12 rule-defect plants (step 1). Broken.
+- **Share code between the two paths (Zinkevich Rule 32, B).** Its aim is two
+  pipelines that cannot drift; J8's aim is an oracle that does not share the
+  reader's faults. Sharing `vendor_non_trading.drop` is exactly what made O2
+  blind. Rule 37 of the same source (*"a discrepancy here probably indicates an
+  engineering error"*) is kept: outside the recorded drops, J8 stays exact.
+
+Refinements of O3 (each found by the pre-mortem, section 5):
+
+- **R-a** J8 knows the rule's version it re-derives (`vendor_non_trading`
+  `RULE` / `RULE_VERSION` == 1); a record naming another rule or version is a
+  J8 failure (`drop_rule_unknown`), so a rule change must bring J8 with it.
+- **R-b** The re-derivation reads the snapshot's own bytes with `csv` only:
+  `_ohlcv` volume parsed as exactly 0.0; the date absent from the recorded
+  `sibling` file, inside that file's span; the recorded original equal to the
+  old loader's value; the date not served. No call into `vendor_non_trading`
+  or `adjusted_source` decides a drop's validity.
+- **R-c** Every other date: old == new exactly, and no date added.
+- **R-d** The leg's per-stem row reports `byte_identical` (unchanged
+  meaning) and `recorded_drops` (count) beside the verdict, so a reader sees
+  that a stem passes on a recorded drop and not on identity.
+
+**RECOMMENDATION: O3 with R-a to R-d.** J8 reads "the kept stems read the old
+loader's series, except exactly the bars CL-1026's rule drops and records, each
+one re-derived from the bytes". It is the only option green on the live cache
+that also catches a fault in the rule itself (12 of 12 vs O2's 0 of 12). The
+alternative for Hussain: **O4** (751 read strictly: a tie must read the old
+bytes, so CL-1026 must not run on a tie), which is a code change to CL-1026's
+built rule and puts NOVO-B.CO's 2x holiday bars back on the money path at a
+tie; not recommended. If he says no to O3, O0's red stands and the row goes to
+O4 as a new row against CL-1026, never an allowlist.
+
+**Break-test of the recommendation (addendum 411's seven items):**
+- *Reused holdout.* No fitted parameter; the step-1 plants chose nothing that
+  the gate then re-scores on the same draw: the gate uses fresh synthetic
+  worlds and seeds.
+- *Hindsight labels.* The truth of a planted drop (traded day, value, gap) is
+  set by the plant before J8 reads it; no outcome leaks.
+- *Small N per cell.* Live leg is a census (436 kept stems, 2 with drops,
+  23 dropped bars); the rule-defect plant ran on 12 stems: reported as
+  counts, and the gate widens it to 300 synthetic worlds per seed.
+- *Uncounted trials.* Five options (O0-O4), two other-way sources, four
+  refinements, all reported.
+- *Cost differences.* No cost read; J8's run time unchanged in order (one CSV
+  re-read per DROPPED stem: 2 today).
+- *A settled ruling it re-opens.* 751's "a tie reads byte-identically" is
+  NARROWED by the bars CL-1026 records: that narrowing is what CL-1026 did on
+  2026-12-02 without saying so (its section 7 kept only the tie-break); this
+  row names it and routes it as R-CL1293-1. CL-279's tie-break and CL-1026's
+  rule are unchanged.
+- *An existing module it duplicates.* `vendor_non_trading.drop` decides drops;
+  J8's re-derivation checks them and must NOT call it (R-b). `tests/
+  test_cl1026_zero_volume_bars.py` tests the rule on fixtures, not the money
+  path's live series against the frozen loader. No duplicate.
+
+### Break test F47-HELD-BOOK-SERIES-KEY#1
+- attack the check's own claim :: `research/cl1293/measure_rule_bug.py`
+- include files I did not write :: `adaptive_apex/series/vendor_non_trading.py`
+- vary the world size :: `research/cl1293/options_run1.json`
+- try the obvious fix and show it is wrong :: `research/cl1293/measure_options.py`
+- walk the seven routing steps in order :: `research/R-CL1293-1-j8-recorded-drops.md`
+- a declared gap bounds an ABSENCE, never a VALUE :: NOT PERFORMED (no declared gap is read here: CL-1026's record is a measurement of each bar, re-derived, not an "unmeasured" declaration)
