@@ -122372,3 +122372,15 @@ Tests:
 LEFTOVERS:
 - LIMIT — a `.cmd` under `scripts/` is read as scheduled. Whether the task scheduler actually registers it is live state. A live-lane check against the registered tasks would need its own row. It is not logged: it is a limit of this census, not a defect found.
 - LIMIT — the backlog is not triaged site by site. Most of the nightly's 84 are scratch inside the `scripts/mc_*.py` gates it launches, which are probably PRIVATE. CL-1418's build owns that triage.
+
+## Addendum 1693 — CL-1326 RULED: a shadow-exit line still unanswered after AMBER_PERSISTENCE_DAYS reaches Hussain as one line in the existing alerts digest (2026-12-11)
+
+*Session amos-assistant, live tree. Hussain's word taken at this terminal on 2026-12-11. The question, put one at a time: "Should unanswered catch lines appear in your daily alerts digest after three days?"*
+
+RULINGS: CL-1326 — RULED by Hussain, 2026-12-11: *"yes"* (A15's recommendation: an exit line unanswered after AMBER_PERSISTENCE_DAYS, 3, an existing figure reused, surfaces as one line in the existing alerts digest; no new channel); assigned to A15.
+
+**What it means.** Today an unanswered shadow-exit line reaches only the session-start hook, with no age and no escalation. The ruled route adds one digest line per exit line that has gone unanswered past the existing persistence figure. It opens no new channel and sends nothing new outside the machine. The build is A15's under F246 (parked on this ruling; release it with this addendum).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
