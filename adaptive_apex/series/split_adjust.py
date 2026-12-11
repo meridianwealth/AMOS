@@ -244,6 +244,17 @@ BY_WITNESS_SEAM = "witness_seam"
 #: CL-261: the witness moved with this series by the split's size while the
 #: primary could not read yet; the record is HELD (never decided on it).
 BY_WITNESS_UNRESCALED = "witness_unrescaled"
+#: CL-1114 (R-CL1114-1, PROVISIONAL): the witness's one-session step at the
+#: record's date decided a record HEAD's readings left raw (`witness_step`).
+BY_WITNESS_STEP = "witness_step"
+#: CL-1114 (R-CL1114-1, PROVISIONAL): whether `adjust` consults `witness_step` by default. OFF until
+#: R-CL1114-1 AND the S4 §46.3 repair are ruled: S4 (`scripts/mc_f70_data_acts.py`) bars an intraday
+#: split under the noise line from being applied, and the located step applies exactly those, every
+#: one exact (research/R-CL1114-1-located-witness.md sections 22-29; results 9c84b49b). Turning it on
+#: is that ruling's act, never a build's (R3). A caller may pass `located_step=True` to read it.
+LOCATED_STEP = False
+#: the readings that decide by default. `BY_WITNESS_STEP` joins them with the ruling that turns
+#: `LOCATED_STEP` on (while it is off the step decides nothing unless a caller asks for it).
 DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM, BY_WITNESS_UNRESCALED)
 
 BASIS = ("F70 split adjustment: the ruled CL-40 match (+-3 bars, 25%), the "
@@ -683,18 +694,185 @@ def _noise_reading(px: Sequence[float], dates: Sequence[str], rec: Record,
     return RecordReading(rec.effective_date, ratio, APPLIED, dates[bj], resid, z), bj
 
 
+#: the verdicts that serve a record's raw jump: what `witness_step` may
+#: re-read (R-CL1114-1, research/R-CL1114-1-located-witness.md section 12 (a):
+#: DISAGREES serves it too - the first design left it out and a 1.02 record
+#: whose bar noise broke the ruled match stayed raw, section 10, C3)
+_SERVED_RAW = (UNDISCRIMINATED, NOT_THE_RATIO, DISAGREES)
+
+
+def _young_seam(r, dates, px, witness) -> bool:
+    return (r.verdict == ALREADY_ADJUSTED and r.by == BY_WITNESS_SEAM
+            and _primary_waits(dates, px, witness, r.effective_date))
+
+
+def _consulted(r) -> bool:
+    return r.verdict in _SERVED_RAW + (PENDING,) or (
+        r.verdict == ALREADY_ADJUSTED and r.by == BY_NOISE)
+
+
+def _series_adjusted(dates: Sequence[str], px: Sequence[float],
+                     witness: Mapping[str, float], records: Sequence[Record]) -> bool:
+    """R-CL1114-1's series guard (section 12 (b)): a record of at least
+    `WITNESS_MIN_LOG` that `witness_step` reads ADJUSTED - an event neither
+    this series nor the witness moved on - and the series may be
+    split-adjusted, so no `witness_step` apply is made on it. Keyed on the
+    step, not on HEAD's verdicts: on a split-adjusted series HEAD reads such a
+    record DISAGREES, never ALREADY_ADJUSTED (section 10, C4). It also fires
+    on a RAW series whose post-split print sits the session before (SMERY.US,
+    VWDRY.US, section 11): those records are served as HEAD serves them."""
+    return any(abs(math.log(r.factor)) >= WITNESS_MIN_LOG
+               and not _primary_waits(dates, px, witness, r.effective_date)
+               and witness_step(dates, px, witness, r.effective_date,
+                                math.log(r.factor))[0] == "ADJUSTED"
+               for r in records)
+
+
+def witness_step(dates: Sequence[str], px: Sequence[float],
+                 witness: Mapping[str, float], effective_date: str, e: float
+                 ) -> Tuple[Optional[str], Optional[int]]:
+    """CL-1114 (R-CL1114-1, PROVISIONAL): the witness's ONE-SESSION step at
+    the record's date - ("RAW", bar), ("ADJUSTED", None) or (None, None).
+
+    q_d = log(this series' last bar of day d / witness close d). Under the
+    backward CRSP adjustment the vendor states, log(raw / adjusted) on day d
+    is the sum of the log factors of every event after d, so the step
+    q_D - q_(D-1) at D, the first witnessed session at or after the record,
+    IS the whole event factor on D when this series is raw, and ~0 when it is
+    adjusted (research/R-CL1114-1-located-witness.md section 6 item 1). It
+    is read only where HEAD's readings serve the raw jump: below
+    `WITNESS_MIN_LOG` the windowed `witness_shift` is not consulted, and a
+    split smaller than `WITNESS_PLACE_K` of the bar's own deviations cannot
+    be placed on a bar.
+
+    RAW when |step - e| <= `WITNESS_TOL` x |e|, |step| stands
+    `WITNESS_PLACE_K` robust deviations of the (up to `SIGMA_BARS`, at least
+    `MIN_RETURNS`) steps before D, and it exceeds every other step within
+    +-`MATCH_WIN` sessions; the record is placed by DATE, at D's first bar,
+    or at D-1's last print where that print is bit-identical to D's first
+    (already post-split: placing it at D would serve that print wrong by the
+    split, section 21). ADJUSTED when |step| <= `WITNESS_TOL` x |e|.
+
+    The session's close is its LAST print, skipping trailing prints that
+    repeat to 1e-9 a price of the session before (`misplaced_prints`'s stale
+    identity, VWDRY.US 2021-05-07 19:30); where one was skipped the close is
+    not observed and no step is read across that session: (None, None), the
+    record served as HEAD serves it (section 22). Every constant is HEAD's.
+
+    Stated limit (R4 (c), carried to the ruling): a series split-adjusted but
+    NOT dividend-adjusted, with a cash dividend of about |e| on D, gives the
+    same step as a raw split. The vendor says its intraday is never adjusted
+    and the live cache holds no such series (section 5, 7); `adjust`'s series
+    guard refuses this reading where another record shows the series
+    adjusted, and the gate reports the single-record rate (section 9, W3)."""
+    by_day: Dict[str, List[float]] = {}
+    for d, p in zip(dates, px):
+        by_day.setdefault(d[:10], []).append(p)
+    # round 5: the session's last print, skipping trailing prints that repeat (to 1e-9) a price of
+    # the session before - HEAD's stale-repeat identity (misplaced_prints)
+    last: Dict[str, float] = {}
+    stale_close: set = set()
+    prev: List[float] = []
+    for d in sorted(by_day):
+        v = by_day[d]
+        k = len(v) - 1
+        while k > 0 and any(abs(v[k] - x) <= 1e-9 * abs(x) for x in prev):
+            k -= 1
+        if k < len(v) - 1:
+            # round 5d: the session's close is not observed (its last print is stale), and the
+            # bar before it is not the close - the step is not read across this session
+            stale_close.add(d)
+        last[d] = v[k]
+        prev = v
+    days = sorted(x for x in last if (witness.get(x) or 0) > 0 and last[x] > 0)
+    i = next((k for k, d in enumerate(days) if d >= effective_date), None)
+    if i is not None and i >= 1 and (days[i] in stale_close or days[i - 1] in stale_close):
+        return None, None
+    if i is None or i < 1:
+        return None, None
+    q = [math.log(last[d] / witness[d]) for d in days]
+    steps = [q[k] - q[k - 1] for k in range(max(1, i - SIGMA_BARS), i)]
+    if len(steps) < MIN_RETURNS:
+        return None, None
+    med = statistics.median(steps)
+    sd = 1.4826 * statistics.median(abs(x - med) for x in steps)
+    st = q[i] - q[i - 1]
+    others = [abs(q[k] - q[k - 1])
+              for k in range(max(1, i - MATCH_WIN), min(len(q), i + MATCH_WIN + 1))
+              if k != i]
+    if (abs(st - e) <= WITNESS_TOL * abs(e) and abs(st) >= WITNESS_PLACE_K * sd
+            and all(abs(st) > o for o in others)):
+        j0 = next(k for k, d in enumerate(dates) if d[:10] == days[i])
+        if j0 >= 2 and px[j0 - 1] > 0 and px[j0 - 2] > 0 and px[j0] > 0:
+            # a print bit-identical to D's first (to 1e-9) is already post-split (round 5b,
+            # R-CL1114-1 section 22: gate 1 W5 at 1.02, seen seed 20261213)
+            if abs(px[j0] - px[j0 - 1]) <= 1e-9 * abs(px[j0]):
+                j0 -= 1
+        return "RAW", j0
+    if abs(st) <= WITNESS_TOL * abs(e):
+        return "ADJUSTED", None
+    return None, None
+
+
 def adjust(symbol: str, dated: Sequence[Tuple[str, float]],
            records: Sequence[Record],
-           witness: Optional[Mapping[str, float]] = None) -> Adjustment:
+           witness: Optional[Mapping[str, float]] = None,
+           located_step: Optional[bool] = None) -> Adjustment:
     """The series with every confirmed record applied, oldest first. A record
     applied at bar j scales every earlier bar, so the jumps an older record
-    is read against keep their log size."""
+    is read against keep their log size.
+
+    CL-1114 (R-CL1114-1, PROVISIONAL): where HEAD's readings serve a record
+    raw (UNDISCRIMINATED, NOT_THE_RATIO, DISAGREES), a witness exists, and
+    `_series_adjusted` does not fire, the series is read once more with
+    `witness_step` consulted on exactly those records. A record HEAD decides
+    cannot move: the step is read only after HEAD's verdict. Consulted only
+    where `located_step` (default `LOCATED_STEP`, OFF until ruled) is true."""
+    first = _adjust_pass(symbol, dated, records, witness, step=False)
+    if not (LOCATED_STEP if located_step is None else located_step):
+        return first
+    _d = [d for d, _ in dated]
+    _p = [float(p) for _, p in dated]
+    if not witness or not any(_consulted(r) or _young_seam(r, _d, _p, witness)
+                              for r in first.readings):
+        return first
+    if _series_adjusted([d for d, _ in dated], [float(p) for _, p in dated],
+                        witness, records):
+        return first
+    return _adjust_pass(symbol, dated, records, witness, step=True)
+
+
+def _adjust_pass(symbol: str, dated: Sequence[Tuple[str, float]],
+                 records: Sequence[Record],
+                 witness: Optional[Mapping[str, float]], *, step: bool
+                 ) -> Adjustment:
+    """One pass of `adjust`: HEAD's loop, with `witness_step` consulted on a
+    record HEAD's readings would serve raw when `step` is set."""
     s = [(d, float(p)) for d, p in dated]
     dates = [d for d, _ in s]
     px = [p for _, p in s]
     out = Adjustment(symbol, s)
     for rec in sorted(records, key=lambda r: r.effective_date):
         reading, bj = read_record(px, dates, rec, witness)
+        if step and bj is None and (_consulted(reading)
+                                    or _young_seam(reading, dates, px, witness)):
+            v, j = witness_step(dates, px, witness, rec.effective_date,
+                                math.log(rec.factor))
+            if v == "RAW":
+                reading, bj = replace(reading, verdict=APPLIED, bar=dates[j],
+                                      by=BY_WITNESS_STEP), j
+            else:
+                d0 = next((k for k, d in enumerate(dates)
+                           if d[:10] >= rec.effective_date), None)
+                young = _primary_waits(dates, px, witness, rec.effective_date)
+                if d0 is not None and (reading.verdict == PENDING or (
+                        young)):
+                    # held: cut before the record's OWN date, never after it
+                    cur = dates.index(reading.bar) if reading.bar in dates else d0
+                    reading = replace(reading, verdict=PENDING,
+                                      bar=dates[min(cur, d0)],
+                                      by=reading.by if reading.verdict == PENDING
+                                      else BY_WITNESS_STEP)
         if bj is not None:
             px = apply_at(px, bj, rec.factor)
             drop = set(misplaced_prints(dates, px, bj, math.log(rec.factor)))
@@ -719,5 +897,6 @@ __all__ = ["adjust", "read_record", "robust_sigma", "Adjustment",
            "MATCH_WIN", "MATCH_TOL", "witness_shift", "witness_shift_at_seam",
            "SEAM_MIN_BARS", "PENDING", "DECIDED_BY", "BY_NOISE", "BY_WITNESS",
            "BY_WITNESS_SEAM", "BY_WITNESS_UNRESCALED", "MISPLACED_SESSIONS",
+           "BY_WITNESS_STEP", "witness_step", "LOCATED_STEP",
            "MISPLACED_TOL",
            "misplaced_prints", "witness_unrescaled"]
