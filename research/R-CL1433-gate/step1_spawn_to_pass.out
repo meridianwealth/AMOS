@@ -1,0 +1,61 @@
+admitted 49 with a spawn row 49
+  (0, 'HOLD-005930.KO-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-1308.HK-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-AAPL.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-ADI.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-AI.PA-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-ASML.AS-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-AVGO.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-AZO.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-BHP.AU-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-BTC-USD.CC-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-CAH.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-CAT.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-COR.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-COST.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-CTAS.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-DE.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-DOL.TO-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-DPLM.LSE-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-EXPD.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-FAST.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-GWW.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-IMO.TO-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-LIN.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-LRCX.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-MSFT.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-ORLY.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-PME.AU-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-RSG.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-SCCO.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-STN.TO-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-TIH.TO-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-TJX.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-TT.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'HOLD-WM.US-1d', 'buy_and_hold', '2026-10-29', '2026-10-29')
+  (0, 'S-BG-0238', 'breakout', '2026-08-30', '2026-08-30')
+  (0, 'S-BG-0239', 'ma_cross', '2026-08-30', '2026-08-30')
+  (0, 'S-BG-10385', 'breakout', '2026-09-18', '2026-09-18')
+  (1, 'S-BG-10696', 'divergence', '2026-09-17', '2026-09-18')
+  (1, 'S-BG-10924', 'macd', '2026-09-17', '2026-09-18')
+  (1, 'S-BG-11265', 'rsi_reversion', '2026-09-18', '2026-09-19')
+  (1, 'S-BG-14325', 'stoch_rsi', '2026-09-22', '2026-09-23')
+  (1, 'S-BG-15164', 'stretch_reversion', '2026-09-24', '2026-09-25')
+  (2, 'BH-ISUS-001', 'buy_and_hold', '2026-08-28', '2026-08-30')
+  (2, 'S-BG-7903', 'stoch_rsi', '2026-09-09', '2026-09-11')
+  (3, 'S-BG-12567', 'ma_crossover', '2026-09-18', '2026-09-21')
+  (10, 'S-BG-7669', 'stretch_reversion', '2026-09-01', '2026-09-11')
+  (10, 'S-BG-7685', 'stretch_reversion', '2026-09-01', '2026-09-11')
+  (10, 'S-BG-7900', 'stretch_reversion', '2026-09-01', '2026-09-11')
+  (10, 'S-BG-8878', 'ma_cross', '2026-09-01', '2026-09-11')
+family breakout n 2 median days 0
+family buy_and_hold n 35 median days 0
+family divergence n 1 median days 1
+family ma_cross n 2 median days 10
+family ma_crossover n 1 median days 3
+family macd n 1 median days 1
+family rsi_reversion n 1 median days 1
+family stoch_rsi n 2 median days 2
+family stretch_reversion n 4 median days 10
+screen keys 12222 repeat pairs 8541 gap days median 5 max 56
+present->present on next repeat 6546 of 6793

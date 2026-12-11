@@ -1,0 +1,12 @@
+events {'LOOK': 104491, 'ACQUISITION_PROPOSAL': 24874, 'INDEX_VALUE': 4774, 'FOCUS_DECISION': 976, 'SHADOW_CHALLENGE': 123, 'BUDGET_REALLOCATION': 2, 'SHADOW_PROMOTION': 31, 'ACQUISITION_FETCH': 25421}
+LOOK stages {'sentinel': 94779, 'hand_off': 9712}
+hand_off rows 9712
+latency days (first L1/sentinel look -> hand_off): n 9712
+min -1665 median 19 max 100
+  (-1665, 'crypto/global/board-admitted', 'S-BG-6843', '2026-09-08', '2022-02-16')
+  (-1665, 'crypto/global/board-admitted', 'S-BG-6845', '2026-09-08', '2022-02-16')
+  (-1665, 'crypto/global/board-admitted', 'S-BG-6847', '2026-09-08', '2022-02-16')
+  (98, 'equity/US/semis', 'S-BG-34715', '2026-09-01', '2026-12-08')
+  (100, 'equity/US/semis', 'S-BG-34791', '2026-09-01', '2026-12-10')
+  (100, 'equity/US/semis', 'S-BG-34792', '2026-09-01', '2026-12-10')
+sample hand_off row: {"cost_vector": {"calendar_time": 0.0, "compute": 0.0, "data_fetch_cost": 0.0, "human_attention": 0.0, "pilot_capital": 0.0, "test_budget_trials": 0.0, "tokens": 0.0}, "displaced_patch_id": null, "entry_id": "2026-12-11-handoff-S-BG-34793-ready", "ev_basis": null, "event": "LOOK", "expected_value": null, "findings": "ASML.US 1d: spawned 2026-12-10 by the creation loop from a table row; gate: ready; waivers ['ohlc_fields']; join on the CURRENT table (no table history kept)", "occurred_at": "2026-12-10", "patch_id": "equity/NL/unclassified", "reason": null, "recorded_on": "2026-12-11", "stage": 
