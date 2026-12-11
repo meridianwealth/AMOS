@@ -35,6 +35,7 @@ def load_gate1():
     mod.__file__ = "mc_r_cl1114_1_at_gate1.py"
     sys.modules[mod.__name__] = mod
     exec(compile(src, mod.__file__, "exec"), mod.__dict__)
+    mod.HERE = HERE                 # its own root came from the stand-in __file__ (run 3's crash)
     mod.PREREG = PREREG2            # split_adjust from THIS pre-registration's commit
     mod.load_shipped()
     return mod
