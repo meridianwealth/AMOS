@@ -124349,3 +124349,41 @@ LEFTOVERS:
 - LIMIT — research/R-CL1247-2-calendar-stores.md is NOT READY on ask_readiness, O1 and O3, steps landed with the prereg `CL-1247`
 
 FILES. `adaptive_apex/health/checkers/alive.py`, `tests/test_cl1247_2_escalation_exclusion.py` (new), `research/R-CL1247-2-calendar-stores.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1751 — F70 / CL-1114 BUILT PROVISIONAL at 6ffc3806 (R-CL1114-1): the located witness step for intraday splits HEAD serves raw, built behind a switch that the ruling turns on; L1 and L2 recorded; CL-1437 and CL-1442 logged (session A7, worktree wt-A7, 2026-12-11)
+
+**Hand.** F70-DATA-GAP-OPEN-ITEMS, row CL-1114 (batch B-2026-12-11, Hussain "yes", relayed by amos-assistant). Research `research/R-CL1114-1-located-witness.md` sections 1-29, started from A3's `research/R-CL1114-reach-measured.md`.
+
+**The gap (R3).** An intraday split record smaller than `WITNESS_MIN_LOG`, or one the ruled match cannot place, is served RAW by `series/split_adjust.adjust`: verdict UNDISCRIMINATED, NOT_THE_RATIO or DISAGREES, the 2% to 18% jump left in the series on the record date. Measured on the live cache: 37 record-series (section 5). Two latent gaps beside it: the series guard keyed on the default field, not the field read, and `adjusted_daily_witness` never checked its file's field.
+
+**Built, earlier in this hand (1374c784, recorded here).** L1: `market_data.split_adjustment` keys its daily guard on the field the series was actually read on (`_split_adjusted_as`). L2: `split_records.adjusted_daily_witness` refuses a daily file whose sidecar names another field. `tests/test_cl1114_field_guards.py` 6/6.
+
+**Built now (6ffc3806), PROVISIONAL R-CL1114-1.** Round 5d's `witness_step` in `adaptive_apex/series/split_adjust.py`. It reads the witness's one-session step at the record's date (q = log(last print / adjusted close)), with the session's close as its last print and a trailing print skipped where it repeats a price of the session before (HEAD's `misplaced_prints` identity). No step is read across a session whose close was so skipped. Placement is by date, at D's first bar, moved to D-1's last print only where that print is bit-identical to D's first. A young record HEAD's seam reading decides ALREADY_ADJUSTED is consulted (CL-1437's case); the series guard refuses the step on a series it reads adjusted. Every constant is HEAD's.
+- **Behind `LOCATED_STEP = False`.** S4 of `scripts/mc_f70_data_acts.py` (a ruled scope, pinned by `tests/test_cl243_split_window.py`) bars an intraday split under the noise line from being applied, and the step applies exactly those: 54 of 150 per seed, every one exact. Building it live would regress a passing test (S1) and changing S4 in the build act is barred (R3), so the step is off by default and `adjust(..., located_step=True)` reads it. Turning it on is the act of R-CL1114-1 together with the S4 §46.3 repair. `DECIDED_BY` is unchanged; `BY_WITNESS_STEP` is declared beside it and joins it with that ruling.
+- **Built equals gated.** `research/cl1114/check_build_equals_5d.py` on all 738 live intraday series: switched on, 0 differences from round 5d's module (readings and served series); switched off, 0 differences from HEAD 8f49324c.
+
+**What it does that the check does not require.** It serves the true series where it applies (C5′, the served bytes, not a bar label); it holds rather than guesses where a session's close is stale; it moves no record HEAD decides; it never applies on a series the step reads adjusted.
+
+**Four steps (READY by `tools/ask_readiness.py`).** Step 1, the options broken alone on the stores and planted worlds, five readings (O2', O2″, O2‴, round 4, round 5d; sections 8-22). Step 3 restated alone (section 25, 2880343f). Pre-registration 6 (section 28, cb39358b), wrapper gate `scripts/mc_r_cl1114_1f_located_witness.py` alone (f2b6abb9), gates under test at blobs 0615572c and 347cf28c, results section 29 (9c84b49b): **GREEN** on fresh seeds 20261229 and 20261230 (C6 20261231, 20270101): C1 34 live records applied, 0 moved, 0 seams left; C2-C4 PASS; C5′ 0 wrong served prices; C6 PASS but S4. Runs 7-10 under pre-registrations 4 and 5, which the readiness reader could not read, agree in every figure. Verify record 359e34c2.
+
+**Findings on the way.**
+- **C5 named the wrong bar (section 21).** Gate 1's own criterion required D's first bar for a post-split print on D-1; served bytes show only the print's own bar is exact (1,400/1,400 and 144/144 worlds), so S7 (b), the ruled scenario, is right and no §46.3 item came from that contradiction. Replaced by C5′ from pre-registration 4.
+- **CL-1437** (logged 5338fc48, vault 49f570bc): HEAD's seam reading decides a young raw split ALREADY_ADJUSTED. OPEN in F70.
+- **CL-1442** (logged 28ae3653, vault bc3681b9): `TECH_US_daily.csv`'s adjusted close is not restated for the 2022-11-30 4:1 split (4.0x the ohlcv adjusted close before it, 1 of 443 pairs); `get_daily` serves TECH.US a raw -75% day, and as the witness it makes HEAD read that record ALREADY_ADJUSTED. Section 19 had charged it to round 4; it is on HEAD (section 22). OPEN in F70; its cause is unrouted.
+
+RULINGS:
+- R-CL1114-1 — PROVISIONAL, self-resolved by the four steps (READY): build round 5d with L1 and L2; built at 6ffc3806 behind `LOCATED_STEP = False`. Recommendation (a): turn it on. (b): park, the records served raw with the gap stated. Its costs: S4's ruled scope; W3's stated limit (a split-adjusted, not dividend-adjusted series with one record and a dividend near |e|: up to about half of such worlds step-applied at 1.02-1.1, under 5% at 1.2 and above; the vendor states intraday is never adjusted and no such live series exists); five readings tried. Break-test: sections 22, 24, 27, 29.
+- S4 §46.3 repair — FOR HUSSAIN, not self-resolvable (a check change, never in a build act, R3): narrow S4's intraday clause from "where the NOISE RULE alone decides" to "where no witness reading decides". Evidence: 54 of 150 small-split rows per seed APPLIED and exact on six seeds, 0 wrong. Both asks were sent to amos-assistant on 2026-12-11.
+
+FILES. `adaptive_apex/series/split_adjust.py`, `tests/test_cl1114_located_step.py` (new), `research/cl1114/check_build_equals_5d.py` and its output, at 6ffc3806; `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/data_vendors/split_records.py`, `tests/test_cl1114_field_guards.py` at 1374c784; `research/R-CL1114-1-located-witness.md` and `research/cl1114/`; gates `scripts/mc_r_cl1114_1_located_witness.py`, `_1b_`, `_1c_`, `_1d_`, `_1e_`, `_1f_`; records `artifacts/mc_r_cl1114_1/run1.json`-`run12.json`. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: CL-1114's Status cell.
+
+Tests:
+- `tests/test_cl1114_located_step.py`: 15 collected; 12 written before the build, all 12 RED on HEAD; after, 15 passed.
+- Focused (`tools/suite_time.py focused --paths` the two changed paths `--run`): 135 collected, 135 passed. The first focused run failed `tests/test_cl243_split_window.py::test_the_verdict_and_reading_names_are_declared` (the build had widened `DECIDED_BY`); cured in the build, not in the test.
+- Live lane: 2 collected, 2 passed.
+
+LEFTOVERS:
+- RULING CL-1114
+- CL-1437
+- CL-1442
+- LIMIT — the step is OFF until R-CL1114-1 and the S4 repair are ruled: the 37 live records stay raw until then
