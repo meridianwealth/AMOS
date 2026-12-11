@@ -128,8 +128,8 @@ pricing.
 
 ## 5. Step 4 results — the build and its planted run (session A9, 2026-12-09)
 
-**Read against the pre-registration b80ee8bd (section 4).** Built as section 4 says, nothing more (in the working
-tree, landed after this note reads READY):
+**Read against the pre-registration b80ee8bd (section 4).** Built as section 4 says, nothing more ~~(in the working
+tree, landed after this note reads READY)~~ *(struck 2026-12-11, section 10: that build never landed; it was lost from the working tree uncommitted)*:
 - `SeriesProvenance.data_venue`;
 - `CSVReplayAdapter.cross_venue`;
 - `"data_venue": "binance"` in the two Binance sidecars;
@@ -325,3 +325,58 @@ and a RED stops the landing.
   `tests/test_trusted_bar_count.py` pass unchanged;
 - the market-data and bar-completeness tests the focused set selects pass;
 - `tests/test_cl1154_data_venue.py` (plant, twin, explicit venue) stays RED on HEAD and GREEN after.
+
+## 10. Step 4 results — (b2) landed, its planted run and its gate of record (session A9, 2026-12-11)
+
+**Read against the pre-registration a03213c4 (section 9) and the gate ecb017c3.** F281 was re-handed to A9 on
+2026-12-11 by amos-assistant, to land the parked build after comparing it with session A3's rebuild.
+
+**The comparison, and what it found.** A9's own build (section 5's, then widened toward section 9) was held
+uncommitted in wt-A9. On 2026-12-11 wt-A9 was clean and no commit on any ref has ever carried `data_venue`
+(`git log --all -S data_venue -- adaptive_apex tests`, empty). That build is lost; there was nothing to compare against.
+Session A3 had rebuilt (b2) to section 9's text in wt-A3 (plant 10/10, gate GREEN). Its patch was read hunk by hunk
+against section 9 and landed unchanged at **c4353c67**, on bbf70ca2:
+- `SeriesProvenance.data_venue`, optional, None when undeclared. A declared value that is not a non-empty string is
+  refused (`ProvenanceMalformed`): a declared field naming nothing would read as a declaration nobody made;
+- `CSVReplayAdapter.cross_venue`: the stated line when `data_venue` differs from the venue the replay prices at,
+  printed once per adapter, None otherwise. `self.venue` is computed exactly as before;
+- `market_data._completeness_sidecar(..., data_venue=None)` writes `data_venue` only when given. The Binance intraday
+  fetch in `get_bars` passes `data_venue="binance"`; `_write_companion` inherits it through the declaration it copies;
+- `"data_venue": "binance"` in the five tracked hand-made Binance sidecars, and the first file's writer path corrected to
+  `legacy/apex_root_runners/consolidate_binance_daily.py`.
+
+`venue` is untouched everywhere. No live cache sidecar is rewritten ((b3) stays rejected). The 762 live cache sidecars
+gain the field on their next refetch. A3's own section 10 text, in wt-A3, is not taken; this section replaces it.
+
+**The planted run.** `tests/test_cl1154_data_venue.py`, 10 tests (plant, twin, explicit venue, never-from-source,
+three refused declarations, the writer, the call site and companion, the five tracked files):
+- on HEAD bbf70ca2's code: **10 failed**;
+- on the build: **10 passed**;
+- with `tests/test_csv_replay_adapter.py`, `tests/test_series_provenance_and_alignment.py`,
+  `tests/test_trusted_bar_count.py`, `tests/test_binance_series_provenance.py` and
+  `tests/test_single_history_channel.py`: **118 collected, 118 passed**.
+
+**The gate of record** (`py -3.14 scripts/mc_cl1154_data_venue.py --seed 1209 --record` on c4353c67; record
+`artifacts/mc_cl1154_data_venue/run_seeds_1154_20261209_1209.json`):
+- D1, 400 worlds per seed: 0 wrong on 1154, 20261209 and the fresh 1209;
+- D2, 20 writer calls per seed: 0 wrong; `get_bars` passes it;
+- D3: 9 tracked sidecars, all load, `data_venue` binance on exactly the five, `venue_moved` empty;
+- plants: P1 RED (268 / 259 / 270 wrong), P2 RED (165 / 168 / 159), P3 RED (184 / 177 / 182), P4 RED (20 / 20 / 20).
+- **VERDICT: GREEN, 4 of 4 plants RED.**
+
+**Scenario coverage against the research (drill step 13).** Row 1 (origin as its own relation): D1 and D2 read the
+field, never `source` (P3 RED). Row 2 (a venue is its own identifier): `venue` never moves (P2 RED, D3 `venue_moved`
+empty). Row 3, arguing the other way (cross-exchange deviation small outside episodes): the build moves no price and no
+schedule; it states the choice, so an episode is visible on the adapter's record and nothing is re-priced on a guess.
+
+**Agreement:** the code leg (section 1's readers take `venue` as the pricing and calendar venue, unmoved by the build),
+the store leg (section 7's 767 cross-venue sidecars: 762 from the one writer that now declares the origin, 5 tracked
+files that now carry it) and the research leg (origin is its own relation; a venue code is its own identifier) agree.
+They disagree only on the cost of the old silence: Makarov and Schoar say usually small, unbounded in episodes. That is
+why the build names the origin and states it, and moves no pricing.
+
+**LEARN (drill step 23):** section 5 recorded a build as done while it lived only in a working tree, and the tree
+lost it. The step skipped was drill step 20 (commit) before step 19's record claimed the build. Section 5's
+parenthetical is struck for this reason.
+
+RULINGS: R-CL1154-1 (option (b2)): PROVISIONAL, self-resolved by A9, awaiting Hussain's confirm via amos-assistant.

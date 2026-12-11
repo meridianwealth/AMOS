@@ -1,0 +1,115 @@
+{
+ "seeds": [
+  1154,
+  20261209,
+  1209
+ ],
+ "n_worlds": 400,
+ "D1": {
+  "1154": {
+   "n": 400,
+   "wrong": 0,
+   "green": true
+  },
+  "20261209": {
+   "n": 400,
+   "wrong": 0,
+   "green": true
+  },
+  "1209": {
+   "n": 400,
+   "wrong": 0,
+   "green": true
+  }
+ },
+ "D2": {
+  "1154": {
+   "n": 20,
+   "wrong": 0,
+   "get_bars_passes_it": true,
+   "why": [],
+   "green": true
+  },
+  "20261209": {
+   "n": 20,
+   "wrong": 0,
+   "get_bars_passes_it": true,
+   "why": [],
+   "green": true
+  },
+  "1209": {
+   "n": 20,
+   "wrong": 0,
+   "get_bars_passes_it": true,
+   "why": [],
+   "green": true
+  }
+ },
+ "plants": {
+  "P1": {
+   "leg": "D1",
+   "red": true,
+   "wrong": {
+    "1154": 268,
+    "20261209": 259,
+    "1209": 270
+   }
+  },
+  "P2": {
+   "leg": "D1",
+   "red": true,
+   "wrong": {
+    "1154": 165,
+    "20261209": 168,
+    "1209": 159
+   }
+  },
+  "P3": {
+   "leg": "D1",
+   "red": true,
+   "wrong": {
+    "1154": 184,
+    "20261209": 177,
+    "1209": 182
+   }
+  },
+  "P4": {
+   "leg": "D2",
+   "red": true,
+   "wrong": {
+    "1154": 20,
+    "20261209": 20,
+    "1209": 20
+   }
+  }
+ },
+ "D3": {
+  "files": 9,
+  "unloadable": [],
+  "declared": [
+   [
+    "data/BTCUSDT_1d_full.csv.provenance.json",
+    "binance"
+   ],
+   [
+    "data/btc_1m_march.csv.provenance.json",
+    "binance"
+   ],
+   [
+    "data/markets/real/BTCUSDT_BINANCE_1d.jsonl.provenance.json",
+    "binance"
+   ],
+   [
+    "data/markets/real/BTCUSDT_BINANCE_4h.jsonl.provenance.json",
+    "binance"
+   ],
+   [
+    "data/markets/regime/ETH_USD_BINANCE_1d.jsonl.provenance.json",
+    "binance"
+   ]
+  ],
+  "venue_moved": [],
+  "green": true
+ },
+ "verdict": "GREEN - 4 of 4 plants RED"
+}
