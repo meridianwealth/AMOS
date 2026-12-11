@@ -3907,6 +3907,8 @@ FAULT_CLASS: Dict[str, str] = {
     # test_scanners sees .glob/.rglob methods only;
     # glob.glob(os.path.join(root, PAT)) census never selected
     "CL-1445": "K12",
+    # run_scratch's transient marks miss git's could-not-lock-config text
+    "CL-1446": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
