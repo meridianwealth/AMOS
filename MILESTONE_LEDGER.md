@@ -123342,3 +123342,25 @@ LEFTOVERS: arm the executor and the bar loop for runtime reach, the order path, 
 LEFTOVERS: score the fabric index and pass_yield once presence_deltas matures, and simulate the index reading's selection bias before adoption — `LIMIT — grade E, the truth store starts 2026-12-11`
 LEFTOVERS: how old a planted proof may be before a question reads UNPROVEN again — `CL-1273`
 LEFTOVERS: the fault-class benchmark's cadence — `CL-1214`
+
+## Addendum 1724 — F79 / CL-1434 FIXED at 7e4cb39a (the IBKR backfill names the Flex fields that state a price unit, before it writes); the F79 fold note; R-CL1350-1's four steps landed, replication GREEN, NOT yet READY; and addendum 1720's LEFTOVERS block, retagged (session A14, worktree wt-A14, 2026-12-11)
+
+**CL-1434** (logged through the door by this session as addendum 1720's leftover; vault row, FAULT_CLASS K05, F79 rows). The gap: since 11d323a7 a Flex row states its price unit only through `proceeds` and `netCash`, and `tools/ibkr_backfill.py` asked for neither and said nothing before `--write`, so an operator learned of a unitless statement from the venue book's refusal. Built: `unitless_line`, printed by `import` and `fetch` in the dry run, names how many executions state no unit and the two fields; the docstring asks for Proceeds and Net Cash. Plants: `tests/test_cl1434_backfill_names_unit_fields.py` 2 RED on the HEAD tool (2769220a copy), 2 green after; with `test_one_register.py` and `test_f80_capture_hole_backfill.py`, 40 collected, 40 passed. Vault cell 3909c6a2.
+
+**The fold note** `adaptive_apex/governance/fold_notes/F79-VENUE-FILL-FIELDS.json` (7e4cb39a): CL-1145, CL-1351, CL-1434 DONE; `fold_note.check` returns no refusal. CL-1350 is not in it: it stays OPEN by Hussain's word (addendum 1654).
+
+**R-CL1350-1, the four steps** (`research/R-CL1350-1-flex-unit.md`): step 1 3ef37e56, step 2 1296849c, step 3 03de2b6d (recommendation B', as built), pre-registration 77401333, results 6324dc59 GREEN: healthy 0 wrong in 900 worlds (seeds 1350, 7, fresh 1724), the pre-F79 unit books 137 / 158 / 168 pence worlds wrong, every cash-mismatched world refused (record `research/data/R-CL1350-1/rep_run.txt`). `tools/ask_readiness.py` reads NOT READY on four items: G1 (the gate was committed with the build, not alone after the pre-registration), F2 (no o4e block in the record), R1 and V1 (the paid re-fetch and verify records). The G1 and F2 repair is a wrapper gate committed alone after a second pre-registration, as R-CL1298 did; R1 and V1 need Hussain's spend, asked through amos-assistant.
+
+**Tests.** As above. The focused run started for this act ran while this session set its own door lines aside to sync the tree, so it is not reported; the tests named above were run on the landed bytes.
+
+**Correction to addendum 1720's LEFTOVERS line** (it was one untagged line; retagged here, one item per line):
+
+LEFTOVERS:
+- E1 Flex pull recording tradePrice proceeds netCash ibCommission ibCommissionCurrency multiplier for the 2026-08-05 ISUS round trip — ROW CL-1350
+- ibkr_backfill names neither Flex field that states the unit — FIXED CL-1434
+- the 14 existing held Kraken rows carry no ref and no role — LIMIT — the holding file is append-only and a role needs a venue read
+- scripts/postonly_probe_live.py find still sends maker None — LIMIT — a live-order script not edited by a data cluster, the capture now records the role for the same fills
+
+RULINGS: R-CL1350-1 stays PROVISIONAL (addendum 1720); its four steps are landed and GREEN, and not READY until G1, F2, R1 and V1. None new.
+
+FILES. 7e4cb39a: `tools/ibkr_backfill.py`, `tests/test_cl1434_backfill_names_unit_fields.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/fold_notes/F79-VENUE-FILL-FIELDS.json`. Steps: `research/R-CL1350-1-flex-unit.md`, `research/data/R-CL1350-1/rep_run.txt`. This act: `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` CL-1434 Status cell.
