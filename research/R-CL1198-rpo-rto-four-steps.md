@@ -145,3 +145,100 @@ clause (c): a staleness alarm and a scratch-restore time, each read as an object
 is the only option that states the cost of a loss per class, and its values are the owner's. O4
 tightens the one loss 863 already bounds. O5 is the only route to a measured RTO, but it must stop
 short of any live act.
+
+### 1.3 Added measurement, same day (before step 2): what E and D actually GROW in a day
+
+`research/measure_cl1198_rpo_rto.py` section B3 compares the two newest D: copies
+(`D:\AMOS-backup\2026-12-10` -> `2026-12-11`) file by file. **E-EVIDENCE-LEDGER grew 29.4 MB across
+75 changed files (1 shrank: rewritten whole, not appended); D-DEDUP+EVIDENCE grew 3.3 MB across 13.**
+So the irreplaceable day is **about 33 MB of new bytes**, out of about 1.9 GB of files touched (§1.0).
+That re-prices O4. An intraday tail-copy of E and D is small. Its breaks (i) to (iv) still stand,
+but its cost is no longer unknown.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources, fetched, quoted from FULL TEXT, and graded
+
+Scale (addendum 411): **A** peer-reviewed or a standards body · **B** practitioner, self-published,
+selling something (named) · **C** marketing or anecdote · **E** worth pre-registering.
+
+### 2.1 Sources read in full text
+
+| # | Source | Read | Grade |
+|---|---|---|---|
+| S1 | NIST SP 800-34 Rev. 1, *Contingency Planning Guide for Federal Information Systems* (2010), §3.2 BIA, p. 17 (PDF p. 31). https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf | full text, by pypdf extraction this session | **A** (standards body) |
+| S2 | Google, *Site Reliability Engineering*, ch. 26 "Data Integrity: What You Read Is What You Wrote". https://sre.google/sre-book/data-integrity/ | full HTML (research-leg) | **B**: practitioner's own book; Google sells cloud |
+| S3 | Redgate Simple Talk, "Why disaster recovery takes longer than your RTO". https://www.red-gate.com/simple-talk/?p=113401 | through a summarising fetch | **B**: sells Redgate Monitor. **The source arguing the other way on how RTO is measured** |
+| S4 | Veeam, "What is the 3-2-1 backup rule"; Backblaze, "The 3-2-1 backup strategy" | through a summarising fetch | **B**: sell backup software and cloud storage. **The sources arguing the other way on declaring an RPO at all without an off-site copy** |
+
+**S1, quoted.**
+- *"The ISCP Coordinator should next analyze the supported mission/business processes and with the
+  process owners, leadership and business managers determine the acceptable downtime if a given
+  process or **specific system data** were disrupted or otherwise unavailable."*
+- *"Maximum Tolerable Downtime (MTD). The MTD represents the total amount of time **the system
+  owner/authorizing official is willing to accept**..."*
+- *"Recovery Time Objective (RTO). RTO defines the maximum amount of time that a system resource can
+  remain unavailable before there is an unacceptable impact on other system resources, supported
+  mission/business processes, and the MTD."*
+- *"Recovery Point Objective (RPO). The RPO represents the point in time, prior to a disruption or
+  system outage, to which mission/business process data can be recovered (**given the most recent
+  backup copy of the data**) after an outage. Unlike RTO, RPO is not considered as part of MTD.
+  Rather, it is a factor of how much data loss the mission/business process can tolerate..."*
+- *"**When it is not feasible to immediately meet the RTO** and the MTD is inflexible, a Plan of
+  Action and Milestone should be initiated to **document the situation** and plan for its
+  mitigation."*
+- *"...because it takes time to reprocess the data, that additional processing time must be added
+  to the RTO..."*
+
+**S2, quoted.** *"No one really wants to make backups; what people really want are restores."* ·
+*"how quickly you need to be able to recover from a problem, and how much recent data you can
+afford to lose"* · *"addressing a broad range of scenarios at reasonable cost demands a tiered
+backup strategy"* · *"you only know that you can recover your recent state if you actually do so"*
+· *"Does the recovery process complete in reasonable wall time?"* · *"Prove that data recovery works
+with regular exercise, or data recovery won't work."* Scope: written for many sites at Google's
+scale; nothing in it addresses a single host.
+
+**S3, quoted (secondary).** *"Real recovery time = detection + response + restore or failover +
+application reconnection + validation"* · *"Most RTOs fail because they only count the restore."*
+
+**S4, quoted (secondary).** Veeam: *"Keep at least one copy off-site"*, to *"isolate backup data
+from any single point of failure"*. Backblaze: the off-site copy should be *"ideally more than a few
+miles away"*. Neither states an RPO figure.
+
+### 2.2 NOT USED
+
+- No source arguing that per-class objectives are overhead for a small system was found. The
+  research-leg searched two queries and returned none, so "tiering is overhead" is UNSOURCED and
+  not leaned on.
+- S3 and S4 were read through a summarising fetch, not as page text. They shape the reading; they
+  decide nothing.
+
+### 2.3 What the full texts change against step 1
+
+1. **Who sets the values is settled by S1 (A), and it agrees with the row.** MTD is what *"the
+   system owner/authorizing official is willing to accept"*; downtime is determined *"with the
+   process owners, leadership"*. The row says *"the owner's calls"*. So a build may carry only
+   PROVISIONAL values with their basis, and Hussain rules the numbers. That confirms O3 break (iii);
+   it is not a defect of O3.
+2. **The granularity is "specific system data" (S1), and S2 says requirements are independent and
+   the strategy tiered.** Neither prescribes per-CLASS values, but S1 sets objectives per process
+   and per data, not per estate. That weakens O1 and O2's single number. No A source requires our
+   ten classes; the CL-167 classes are the existing grain, so using them duplicates nothing.
+3. **S1, S2 and S3 agree that a scratch-restore time is not an RTO.** S1's RTO is unavailability
+   *of a system resource* against the mission. It explicitly adds *"processing time"* to reprocess
+   data. S2 asks whether *"the recovery process"* completes. S3 (B) says counting only the restore
+   is the commonest failure. **O2 break (i) is confirmed by an A source: `drill_s` is one term of
+   the recovery time, a lower bound, and must never be reported as the RTO.**
+4. **S1 says what to do when an objective cannot be met: document the situation.** That is the
+   form for the host-loss line, and for an RTO that is unmeasured. It is not a silent gap and not a
+   default number. It is a declared, dated state with its owner. Against a host loss, S1's RPO is
+   *"given the most recent backup copy"*: no copy survives a host loss, so no recovery point exists.
+   The line reads UNBOUNDED, cites 863, and is the item 863's re-opening would change.
+5. **S4 (B, sellers of off-site storage) argues that a declared RPO without an off-site copy
+   misleads.** That is the counter-reading, and it is the reason the host-loss line must be in the
+   SAME table as the on-machine objectives, not in a footnote. A reader who sees "RPO 24 h" must
+   see "host loss: UNBOUNDED" beside it. **It does not re-open 863**; it decides only where the
+   limit is displayed.
+6. **S2's "prove it by exercise" supports O5, the measured return-to-service drill, as the route to
+   a measured RTO.** The research-leg grades a full return to service on a second machine as **E**,
+   worth pre-registering. That is an off-host act, and it is held with 863.

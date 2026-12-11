@@ -89,6 +89,33 @@ def main(root: str, now: float | None = None) -> None:
     for c, (n, b, w, wb) in sorted(by.items()):
         print(f"  {c:20s} files {n:6d} MB {b / 1e6:9.1f}  written<=24h {w:5d} ({wb / 1e6:8.1f} MB)")
 
+    print("\nB3. bytes the E and D classes actually GREW between the two newest D: copies")
+    okrows = [r for r in rows if r.get("copy_ok")]
+    if len(okrows) >= 2:
+        new, old = okrows[-1]["copy_path"], okrows[-2]["copy_path"]
+        nd, od = os.path.join(new, "stores", "data"), os.path.join(old, "stores", "data")
+        if os.path.isdir(nd) and os.path.isdir(od):
+            grow = {}
+            for d, _, fs in os.walk(nd):
+                for f in fs:
+                    fp = os.path.join(d, f)
+                    rel = "data/" + os.path.relpath(fp, nd).replace("\\", "/")
+                    c = classify(rel)
+                    if c not in ("E-EVIDENCE-LEDGER", "D-DEDUP+EVIDENCE"):
+                        continue
+                    op = os.path.join(od, os.path.relpath(fp, nd))
+                    ns = os.path.getsize(fp)
+                    osz = os.path.getsize(op) if os.path.exists(op) else 0
+                    g = grow.setdefault(c, [0, 0, 0])
+                    g[0] += max(ns - osz, 0)
+                    g[1] += 1 if ns != osz else 0
+                    g[2] += 1 if ns < osz else 0
+            print(f"  {old} -> {new}")
+            for c, (b, n, shrunk) in sorted(grow.items()):
+                print(f"  {c:20s} grew {b / 1e6:8.1f} MB across {n} changed files ({shrunk} shrank: rewritten, not appended)")
+        else:
+            print(f"  copy dirs not readable: {nd} {od}")
+
     print("\nC. restore timings on record (seconds)")
     for r in rows:
         for k in ("drill_s", "store_drill_s"):
