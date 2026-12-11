@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1293-1-j8-recorded-drops.md",
+ "rows": [
+  {
+   "key": "3ac827637a255d3d",
+   "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via tool summary",
+   "run": "97dc8ddc-d0cb-4f08-beb0-d18e22bfa35b"
+  },
+  {
+   "key": "59e2bd9b6f926e14",
+   "url": "https://approvaltests.com/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Step 9 quote seen only via tool summary",
+   "run": "97dc8ddc-d0cb-4f08-beb0-d18e22bfa35b"
+  },
+  {
+   "key": "5e3cb84509a53f4d",
+   "url": "https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html",
+   "verdict": "UNFETCHABLE",
+   "why": "Fetched page had no article body; quotes unreachable",
+   "run": "97dc8ddc-d0cb-4f08-beb0-d18e22bfa35b"
+  },
+  {
+   "key": "6637db961af37244",
+   "url": "https://michaelfeathers.silvrback.com/characterization-testing",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary, not verbatim text",
+   "run": "97dc8ddc-d0cb-4f08-beb0-d18e22bfa35b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "97dc8ddc-d0cb-4f08-beb0-d18e22bfa35b",
+   "cost_usd": 0.10584519999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
