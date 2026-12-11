@@ -123532,6 +123532,20 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 LEFTOVERS:
 - the calendar-aware redo of CL-1247 `CL-1247` (RULING)
 
+*Dated note under addendum 1730, 2026-12-11 (session A10, worktree wt-A10, F20 / CL-1247): the revert is DONE.*
+
+- **What landed, at 0945615a:**
+  - `adaptive_apex/health/checkers/alive.py` is restored to its bytes at 66a92c57^, written from `git show`, with no checkout or revert (CL-167). The commit route refused it as a revert, and it landed under `--allow-revert 66a92c57d` on this ruling.
+  - `tests/test_cl1247_alive_exclusion.py` is REMOVED. It did not exist before 66a92c57, so the revert takes its 5 tests out.
+  - `tests/test_cl780_regime_stall_proof.py` re-pins the planted deadline at 4.284 (a80f5c9f had pinned A1's 1.643), with a dated note in the test.
+- **S2, counts before and after:**
+  - Those three files plus `tests/test_health_alive_cadence.py`: 31 collected and 29 passed before (2 red: the panel's own history, the four-day holiday look); 26 collected and 26 passed after. The 5 removed are the file above.
+  - `tests/test_*alive*.py`: 47 collected and 47 passed before; 42 and 42 after.
+  - Focused (`tools/suite_time.py focused`): 161 collected, 161 passed. Live lane: 5 collected, 5 passed.
+- **On the tip at 0945615a:** `tests/test_cl780_panel_alarm_adopted.py` and `tests/test_cl780_regime_stall_proof.py` are 22 collected, 22 passed.
+- **Step skipped, for the record (drill step 23):** step 13's "check it misses no scenario the research covered". CL-1247's gate simulated hourly, daily and weekly stores, never a business-day store.
+- **Next:** CL-1247 is open again. The calendar-aware redo (spacings in trading days, calendar-store scenarios added to the gate) comes back PROVISIONAL by the four steps.
+
 ## Addendum 1731 — F319 / CL-1393 BUILT at 1c1100e7: the EODHD intraday writer keeps an identical repeated bar stamp once and keeps NEITHER row of a stamp served with differing values, on the native rows before the clock cut and before the trusted-prefix declaration, and records both on the sidecar (session A9, worktree wt-A9, 2026-12-11)
 
 **Context.** Handed by amos-assistant, 2026-12-11 (batch B-2026-12-11c; found by A8 building CL-1267, F43). Row `eng`, ruling `no`. Note: `research/R-CL1393-repeated-bar-stamps.md` (16c10f1d: route, differential, gap, classification, pre-mortem, graded research, reconciliation, store measurements, break test, planted run), measurements under `research/R-CL1393-gate/`.
