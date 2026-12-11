@@ -152,3 +152,12 @@ run together.
 The drill step skipped (step 23): step 3, CHECK WHAT EXISTS. The inventory was run for the comparison's nouns,
 not for how an alert rule takes machine state; `disk_space` was the precedent and was not read before the rule
 was drafted.
+
+### Break test F238-WC-HEAD-DISAGREE#1
+- attack the check's own claim :: `tests/test_cl1222_governing_copies.py` test_twin_whitespace_line_endings_and_non_governing_files_are_not_disagreement and test_a_vault_git_cannot_read_is_named_never_agreement (re-padded table + CRLF and a non-governing file name nothing; an unreadable vault is never agreement)
+- include files I did not write :: `py -3.14 -c "from adaptive_apex.governance import governing_copies as g; print(g.compare())"` on the live vault, HEAD 14cf0ccdbf56: every file under 01-architecture and 03-decisions, none written by this session; six named, S21's formatting-only difference not named (section 9)
+- vary the world size :: `tests/test_cl1222_governing_copies.py` (a four-file throwaway vault) against the live vault in section 9 (both governing directories whole); same verdict shape in both
+- try the obvious fix and show it is wrong :: the obvious fix, the rule comparing the vault itself, was the first draft: it failed `tests/test_alerts.py` test_green_estate_produces_no_candidate, test_tripped_kill_switch_stuck_entry_and_dead_daemon_are_p0, test_a_recent_entry_is_not_stuck (section 11); corrected to the record pattern before landing, faaf0272
+- run it where I did not write the tests :: `tests/test_alerts.py` 30/30 with the build, and `tools/suite_time.py focused --scanners` 1630 collected, 1629 passed, 1 skipped (addendum 1695)
+- reproduce on the unchanged code first :: `git -C "$HOME/Documents/AMOS-vault" diff HEAD -- 01-architecture/S03-purpose-and-scope.md` shows the line 18 difference with no mechanism naming it; the six tests fail on HEAD 1fbc6563 (the module is absent)
+- walk it on the AST, not on a string :: NOT PERFORMED, the comparison is git's line diff of prose files; there is no code AST to walk
