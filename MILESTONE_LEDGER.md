@@ -124005,3 +124005,33 @@ LEFTOVERS:
 RULINGS: R-CL1411-1 PROVISIONAL, self-resolved under the build method (a ruling never parks a build): the shadow slice stays one challenger a tick, its share of the tick's L0 looks recorded against the pre-registered 10%, until the attention ladder (CL-1407) gives the slice looks to spend; break test scripts/mc_cl1411_shadow_slice.py (Arm N); the alternative is S2 (fill to 10% of L0 looks now, a phase re-ruling, KC4-countable). Not yet presented: ask_readiness NOT READY.
 
 FILES. Build c69f5410: `adaptive_apex/prospecting/focus_allocator.py`, `adaptive_apex/prospecting/exploration_slice.py`, `adaptive_apex/prospecting/boundary_learning.py`, `scripts/run_prospecting.py`, `tests/test_cl1411_1435_shadow_slice.py` (new). Research: `research/R-CL1411-1435-shadow-slice.md` (new), `research/measure_cl1411_shadow_slice.py` (new), `scripts/mc_cl1411_shadow_slice.py` (new), `artifacts/cl1411_shadow_slice/` (new). Vault 6a551fe (`05-build/open-items.md`, CL-1411 and CL-1435 cells). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1742 — F327 / CL-1409 part (1) BUILT at 3f0aea2e and 2a1879a4: the fabric tick cuts and records P-R20's dual versioned taxonomy, a version written only on drift, with the strongest measured link beside each cut; measured, the a-priori linkage 0.85 sits above every link, so today's cut is 48 singleton blocs (reported for CL-1408, not changed) (session A15, worktree wt-A15, 2026-12-11)
+
+**Hand.** F327-ATTENTION-LADDER-UNWIRED, row CL-1409 part (1) (vault `05-build/open-items.md`, C-G19). Parts (2) and (3) landed in addendum 1732. The tick wiring waited on A14's F330 release of `scripts/run_prospecting.py` (738b0c3b).
+
+**The gap (R3).** No module imported `prospecting/taxonomy.py`: no taxonomy was cut, none was stored, and no drift was recorded. Its only writer, `save`, overwrote one file, so a history of versions, which P-R20 requires (*"drift is a recorded version change"*), could not exist even with a caller.
+
+**The build.**
+- `taxonomy.record_version` (3f0aea2e) appends one row to `data/prospecting/taxonomy_history.jsonl`, an ignored live store written by locked append (absent until the first tick on this code: evidence@4df5a70b6f93:data/prospecting/taxonomy_history.jsonl), only when the cut differs from the newest row. Each row carries the version, cut, date, linkage, bloc and patch counts, the drift, and the cluster map. Drift is read by co-membership, as patches added, removed or moved. A patch moves when its set of bloc-mates changes, so renumbered bloc labels are not drift.
+- `taxonomy.strongest_link` puts the largest measured tail link and the pair counts beside each cut, with `linkage_above_every_link`, so a cut that groups nothing says so rather than reading as independent patches.
+- `scripts/run_prospecting.py` (2a1879a4) builds each patch basket once. C-O10's diversification and the taxonomy read the same baskets. A misuse is printed and the tick goes on.
+- The loop census found two sites once the module entered the tick's reach, and both are fixed. `history` now reads through the guarded `jsonl_rows.rows` (CL-544). `save` writes through `durable_replace.write_text` (F98).
+
+**What it does that the check does not require.** C-G19 asks that a versioned taxonomy and a drift record exist. This build also records the strongest link beside every cut, so a vacuous cut is visible on the record, and it keeps a positional relabel from being written as drift.
+
+**Finding (R4 clause (c)), reported, not acted on.** `FABRIC_TAIL_LINKAGE = 0.85` is *"a priori 0.85, grade E"*, justified by instrument-level tail correlation running *"roughly double"* the full sample. It was measured on the live universe and cache (`research/data/R-CL1409-p1/measure_2026-12-11.txt`): 48 patch baskets, tail correlation over 936 measured pairs with median 0.359, p99 0.709 and max 0.787. At 0.85 and 0.95 the cut is 48 singletons; at 0.70 it is 39 blocs, the largest of 9. The provenance's scope was instruments, and the use is patch baskets. The linkage feeds P-R15's effective patch count when CL-1408 puts that count in the index, and changing it is a new number in a decision path, so it is CL-1408's question.
+
+**Tests.**
+- `tests/test_cl1409_taxonomy_importer.py` (new): 6 collected, 6 passed. P1-P3 and the two twins were RED on 018ab6d4 (5 failed), and P4, the tick's calls, was RED on 738b0c3b.
+- Module half focused: 467 collected, 467 passed; live lane 3 collected, 3 passed.
+- Wiring focused: a first run read 2 loop-census reds, both fixed. The rerun gave 215 collected, 215 passed.
+
+RULINGS: none given; no reading self-resolved. R-CL1409-1 (who may write a PIN, PARK or LIFT) is READY at 018ab6d4 and asked through amos-assistant; its writer is built in wt-A15 and NOT committed, because the cluster's provisional claim is refused (F272 / CL-1043: kept-kind words on CL-1407 and CL-1408).
+
+LEFTOVERS:
+- The PIN/PARK/LIFT writer (a manual-lane tool and a LIFT event, built in wt-A15 and uncommitted) waits on R-CL1409-1. `OPEN - on the row, asked`
+- The linkage 0.85 cuts nothing on patch baskets. `OPEN - CL-1408`
+- The drift history has no noise baseline (Onnela et al. 2003). `OPEN - stated limit`
+
+FILES. `adaptive_apex/prospecting/taxonomy.py`, `scripts/run_prospecting.py`, `.gitignore`, `tests/test_cl1409_taxonomy_importer.py` (new), `research/R-CL1409-taxonomy-importer.md` (new), `research/data/R-CL1409-p1/` (new), `MILESTONE_LEDGER.md` (this addendum).
