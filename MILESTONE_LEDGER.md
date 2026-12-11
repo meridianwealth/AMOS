@@ -123581,3 +123581,64 @@ LEFTOVERS:
 - No PIN/PARK writer exists; the live table's lane block is empty until one does. `OPEN - on the row, authority question`
 
 FILES. `adaptive_apex/prospecting/targeting_table.py`, `adaptive_apex/prospecting/emission.py`, `adaptive_apex/prospecting/pre_screener.py`, `tests/test_cl1409_lane_shown_and_prescreen_record.py` (new), `research/R-CL1409-lane-shown-and-prescreen-record.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1733 — F283 / CL-1134, CL-1401 BUILT, PROVISIONAL R-CL1134-1: the return router matures on the two RECORDED legs of the ruled max(triple-penance horizon, family MinTRL forward count), never on the 63/30 proxy, and credits the stock and the group in separate records; CL-1137's reader is DROPPED by its pre-registered criterion and the row stays OPEN (session A13, worktree wt-A13, 2026-12-11)
+
+Session A13, worktree wt-A13. Cluster F283-ROUTER-MATURATION-UNREACHABLE, handed by amos-assistant on 2026-12-11. Rows CL-1134 (`eng | YES`, built PROVISIONAL past its ruling under ledger 0766b79b), CL-1401 and CL-1137 (`eng | no`). Build 85ff6479. Four-step note `research/R-CL1134-router-maturation-legs.md`: step 1 f061bee3, step 1 addition 2bb3e0c3, step 2 7dd625a8, step 3 e68448ea; pre-registration 7440e7f4; gate 1 28c3f5de (crashed before any criterion was read, not rerun); pre-registration 2 54613e71; gate 2 2982049a; results 26d84c9d; records ce349160. `tools/ask_readiness.py`: READY.
+
+**Route (R2 before any ask).** Hussain answered Q13 "yes" on 2026-12-10 (`research/R-FABRIC-CONTRACT-2026-12-10.md` section 4.1): "C-L1: maturation stays max(triple-penance horizon, family MinTRL forward count). While either leg is unrecorded the strategy gives NO credit and the row says why, never a zero." So the RULE that CL-1134's ruling cell asks for is already ruled. What stays open, as R-CL1134-1, is how each leg is figured.
+
+**The gap (R3).**
+- `boundary_learning.matured_outcomes` matured a strategy at "63 distinct paper periods AND >= 30 filled trades ... chosen a priori, UNRULED". A buy-and-hold leg fills once and so can never reach that.
+- It then set both legs to the maturation date (`triple_penance_horizon_end=matured_on`, `min_trl_forward_end=matured_on`). That left `MaturedOutcome`'s guard unable to refuse anything.
+- No store recorded either leg. Measured on the live stores:
+  - The triple-penance bound IS computed: `drawdown_limit.py:261`, recorded on judged rows as `performance.drawdown_limit.time_under_water_limit_bars` since F09 (2026-10-12; 799 failure rows).
+  - 0 of 57 pass rows carry it, so all 47 live strategies lack it. EB_HC reads `no_figures` for all 47 for the same reason.
+  - The CL-1401 audit grep missed it because it searched for `tuw_limit_bars`, which does not match the recorded key.
+
+**What is built (85ff6479).**
+- `adaptive_apex/prospecting/maturation_legs.py` (new) records both legs per strategy (R-CL1134-1, PROVISIONAL):
+  - Triple-penance leg: read from the verdict-of-record pass row's recorded R-CL-16 time bound, never from the forward re-fit.
+  - Family MinTRL leg: `holdout_discipline.mintrl_at_target`, eq. 13 at 95%, at the RATIFIED `RETRY_TARGET_SHARPE_ANNUAL` (R-CL774-1, addendum 1542). It uses the median holdout skewness and raw kurtosis of the family's 1d judged rows dated on or before the pass. Reusing that target here is a scope extension; that is the provisional part.
+  - Window: max(legs) paper periods from the first paper period, fixed at hand-off. Credit is intention to treat: a strategy that left the tester keeps its window, and its absent days count 0.
+  - A leg not on record is UNRECORDED, with which leg and why, and gives no credit (Q13).
+- `boundary_learning.recorded_outcomes` builds each `MaturedOutcome` with the legs' own end dates, so the guard is now real. It also groups the paper store by strategy once, instead of re-scanning it per hand-off.
+- `boundary_learning.run` writes `data/prospecting/maturation_legs.json` whole (kill-safe) at each boundary.
+  - The 63/30 reading is kept on the router row as `proxy_shadow`. It routes nothing.
+- The router row gains `stock_credits` beside the group's per-patch `credits`. Hussain, 2026-12-11, relayed by amos-assistant and confirmed "yes" (C-L6 vs C-L10): *"it should give the stock's credit to the stock and group performance's credit to the group performance"*. The two records are separate and nothing is split.
+  - `MaturedOutcome`'s sum-to-1 guard is left in place at amos-assistant's word. It never binds on today's single-patch hand-offs, and it is removed after A6 writes the contract change.
+
+**What it does that the check does not require.** Every strategy has a recorded maturity at every boundary: MATURED, IMMATURE with its projected date, UNRECORDED with which leg and why, or never entered the tester. The credit is unbiased by construction. And the stock's own record is kept apart from its group's, so a learning model can read both.
+
+**The simulation** (gate 2 `scripts/mc_r_cl1134_1b_maturation.py`, R24, seeds 1134, 1401 and 20261211; records `artifacts/R-CL1134-1/gate2_healthy.json` and `gate2_red_proxy.json`):
+- Criteria (a) to (d) PASS on every seed:
+  - The intention-to-treat credit is within 0.054 bp/day of the truth in a mixed world (truth +0.35..+0.42) and in a zero-edge world (-0.09..-0.15).
+  - The proxy is biased +1.8..+3.1, survivor-first -7.7..-8.6, and own-Sharpe +20.6..+22.1.
+  - The shipped guard refused 24 of 24 planted early outcomes per world set.
+- Criterion (e) FAILS on every seed. The Beta(1,1) vindication multiplier on each patch's finds correlates with patch quality at only 0.14-0.21, against the 0.3 fixed in advance.
+- RED: with the proxy as the shipped rule, (a) and (b) fail on all seeds.
+
+**CL-1137, not built.** By the pre-registered rule (note section 4), the reader is DROPPED to none. The finding (R3, "where a build does not move the verdict, that is the finding") is that a patch accrues about four matured outcomes in seven years, and their signs carry too little to steer attention. A magnitude-based reader would need a conversion weight, which is a new number in a decision path. **CL-1137 stays OPEN**, with note section 5 as its evidence.
+
+**Tests.**
+- `tests/test_cl1134_maturation_legs.py`: 9 collected, 9 passed. 4 are RED on a HEAD export with the new module added (1 by assertion, 3 by the missing `recorded_outcomes`).
+- Focused run (this build's paths, `--scanners`): 1,071 collected, 1,070 passed. The 1 red, `tests/test_artifact_records.py::test_shadow_caps_amber_to_skipped_and_says_what_it_would_read`, passes alone on this build and on HEAD (run order).
+- Live lane: 4 collected, 4 passed.
+- Read-only on the live stores: 8,472 hand-offs; 10 with a paper record, all 10 UNRECORDED with both reasons named; 8,462 never entered the tester.
+
+**Stated limits.**
+- Only 1d pass rows convert to paper periods. An intraday row reads UNRECORDED and says why.
+- At the ratified target the MinTRL leg is 555-778 paper days per family, so no strategy matures for 2.2-3 years. Two sources in note step 2 argue that a window that long learns a stale edge (Garivier and Moulines 2011, read in part; McLean and Pontiff 2016, from a secondary summary). Shortening it is a change to the ruled rule, and that is Hussain's.
+- Until a strategy passed after 2026-10-12 reaches the tester, the router credits nothing, and the record says why for each strategy.
+- The forward judge still drops its re-fit's `tuw_limit_bars` from the verdict row. This design does not use that figure.
+
+RULINGS: R-CL1134-1 PROVISIONAL, self-resolved (note step 3: O5 with F1, the legs and window fixed at hand-off from records and credited intention to treat, the family MinTRL at the ratified 1.0 target; O1 the proxy, O2 survivors only, O3 falsification first and O4/F2 own Sharpe were rejected, each on its measured bias). Routed to amos-assistant with its break-test. Q13 (2026-12-10) answers CL-1134's rule and is not re-asked. Hussain's 2026-12-11 C-L6 vs C-L10 ruling is built as given.
+
+FILES. `adaptive_apex/prospecting/maturation_legs.py` (new), `adaptive_apex/prospecting/boundary_learning.py` and `tests/test_cl1134_maturation_legs.py` (new), all at 85ff6479. `research/R-CL1134-router-maturation-legs.md` with `.refetch.json` and `.verify.json`; `research/data/R-CL1134/` (m1.py to m5.py); `scripts/mc_r_cl1134_1_maturation.py` and `scripts/mc_r_cl1134_1b_maturation.py`; `artifacts/R-CL1134-1/gate2_healthy.json` and `gate2_red_proxy.json`.
+
+LEFTOVERS:
+* OPEN — CL-1137 reader not built: the pre-registered criterion (e) failed (Spearman 0.14-0.21 vs 0.3); a magnitude reader needs a conversion weight
+* LIMIT — the router credits nothing for today's cohort, whose pass rows predate F09 and carry no triple-penance bound
+* LIMIT — only 1d pass rows convert to paper periods; intraday rows read UNRECORDED
+* LIMIT — the maturation window is 2.2-3 years at the ratified target; staleness is the ruled rule's cost
+* LIMIT — MaturedOutcome's sum-to-1 guard (C-L6) stays until A6's contract change, by amos-assistant's word

@@ -450,3 +450,5 @@ Criteria:
   Hussain's.
 - On the reader, the simulation disagrees with the design's expectation that matured credits steer
   attention: at the outcome counts a patch can accrue, they barely do.
+
+**Simulation leg:** scripts/mc_r_cl1134_1b_maturation.py
