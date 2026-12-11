@@ -1,0 +1,253 @@
+{
+ "version": 1,
+ "note": "research/R-CL1403-1-index-order-no-floor.md",
+ "claims": [
+  {
+   "key": "0e3066b0a2825a10",
+   "claim": "VERDICT GREEN on both seeds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "VERDICT GREEN: P0 and P1 hold on both seeds",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "12610c73f2551725",
+   "claim": "Seed: 20261211 (fresh); beta: -0.3; share V_D < V_A: 0.9958; mean(V_A - V_B) [95% interval]: -0.00332 [-0.00358, -0.00306]; share B beats A: 0.3470",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Seed 20261211 beta -0.3 figures match line 9",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "26fb7d7bfff81d45",
+   "claim": "One run per seed, output verbatim in research/data/R-CL1403/mc_r_cl1403_1_run.txt.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "File exists with one run per seed",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "300797f5661152b4",
+   "claim": "A is right because forex's under-rating is cured at the index (F324 / CL-1404, landed 2026-12-11).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "F324 landed but forex index not yet shown risen",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "30762031078d10ff",
+   "claim": "That disagreement is why the recommendation rests on F324's cure and names the reading that would reopen it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Rests on the research note; no primary source read",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "35f43f33bd678ea3",
+   "claim": "The cost is SMALL, though: about 0.0004 of mean true value per row, on a U(0, 1) scale.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Mean V_A-V_B +0.00034 and +0.00045, about 0.0004",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "36c90256253118b1",
+   "claim": "Seed: 1403 (fixed); beta: 0.0; share V_D < V_A: 0.9960; mean(V_A - V_B) [95% interval]: +0.00034 [+0.00025, +0.00043]; share B beats A: 0.0392",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Seed 1403 beta 0.0 figures match line 2",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "423eb46a3cf783ce",
+   "claim": "Seed: 1403 (fixed); beta: -0.3; share V_D < V_A: 0.9962; mean(V_A - V_B) [95% interval]: -0.00314 [-0.00339, -0.00288]; share B beats A: 0.3396",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Seed 1403 beta -0.3 figures match line 3",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "48b27a7f124684f2",
+   "claim": "It leaves forex's index to F324 / CL-1404, which landed on 2026-12-11 and changes future ticks.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1697: F324/CL-1404 landed 2026-12-11, future indexes only",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "4e46d0159c78421e",
+   "claim": "Simulation leg: scripts/mc_r_cl1403_1_floor.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1403_1_floor.py",
+   "why": "Script exists at the named path",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "83a1fa6c4e6fe76d",
+   "claim": "Seed: 20261211 (fresh); beta: 0.0; share V_D < V_A: 0.9948; mean(V_A - V_B) [95% interval]: +0.00045 [+0.00035, +0.00054]; share B beats A: 0.0362",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Seed 20261211 beta 0.0 figures match line 8",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "84e845afa979ef4f",
+   "claim": "Its one break, the under-seeded forex index, is cured at the index (F324), and Hussain set no hand-off floor.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "The cure has landed but forex's index hasn't yet risen",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "874bed07ab00b22c",
+   "claim": "Reconciliation (code · vault · research). The code (bb3a9cf9) orders by the index.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum leftovers: cut ordered by index, built in bb3a9cf9",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "89a2a6959101e85c",
+   "claim": "Agreement: the stores (step 1: a floor admits rows at index 0.059-0.219 over rows at 0.30-0.36), the research (S1: rank every arm by its own index;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Rests on the research note and stores I did not read",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "9a81e98c09350ce9",
+   "claim": "What this changes. Nothing in the decision: GREEN, so confirm A.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Verdict GREEN: confirm option A",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9ad219e4b05ead19",
+   "claim": "The reading to watch: whether forex's index rises on the ticks after F324.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Future reading to watch; nothing to verify yet",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "a9e69eee66d851de",
+   "claim": "Had that cure not landed, P2 says a floor would be the better interim.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "P2: biased forex makes floor beat A on average",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "aa13f646270c1648",
+   "claim": "a settled ruling it re-opens: none; it applies Q20 and C-O7 as answered, and B would re-open Q20;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Only the ledger's RULINGS line; the note text itself is not primary",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "b1ef4bc660278982",
+   "claim": "A refined A therefore keeps the index order and names, on every row, the order that placed it (built: the per-row rank_basis).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/emission.py",
+   "why": "PatchOrder keeps index order; rank_basis names the placing order per row",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "c314f1b66cf1eca4",
+   "claim": "But the recommendation is held to its premise.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Editorial framing; no primary source settles it",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "eda40b08610ebc00",
+   "claim": "P0 holds: the shipped vol cut loses to the index cut in about 99.5% of worlds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "V_D<V_A shares 0.9948-0.9962 across seeds, about 99.5%",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ee8217e0b16b3642",
+   "claim": "That is a new mechanism with a new number, and the bias is already fixed at its source, so B is not refined further.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design reasoning; ledger says F324 only affects future ticks",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "f444224b8102f323",
+   "claim": "Recommendation: CONFIRM R-CL1403-1 — option A. The cut orders every patch by the attention index, with no reserved table rows for any class.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger records the recommendation to confirm, no reserved slots",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  },
+  {
+   "key": "f88a675d8ff976ac",
+   "claim": "P2, reported: with forex read 0.3 low, the floor GAINS about 0.003, and B beats A in about 34% of worlds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1403/mc_r_cl1403_1_run.txt",
+   "why": "Beta -0.3: floor gains about 0.003; B wins 34-35%",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fb68cfdc5ac71785",
+   "claim": "What would change this: Hussain setting a floor on what is HANDED to creation, which would make B (S2's constraint) the ruled design.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Conditional hypothetical; no primary source settles it",
+   "run": "c0f21965-01ce-4214-9607-639e163d6b86"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c0f21965-01ce-4214-9607-639e163d6b86",
+   "cost_usd": 0.3105552,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

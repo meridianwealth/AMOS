@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1403-1-index-order-no-floor.md",
+ "rows": [
+  {
+   "key": "8b067545316801f7",
+   "url": "https://arxiv.org/html/1901.04891v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Minimum-selection-fraction wording seen only via summary, not verbatim",
+   "run": "09a57300-085b-41f0-b07a-9b93a67fb724"
+  },
+  {
+   "key": "ac71f9d5ad9f4dfb",
+   "url": "https://ar5iv.labs.arxiv.org/html/1507.08025",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Matching text seen only via tool summary, not verbatim",
+   "run": "09a57300-085b-41f0-b07a-9b93a67fb724"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "09a57300-085b-41f0-b07a-9b93a67fb724",
+   "cost_usd": 0.10183370000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
