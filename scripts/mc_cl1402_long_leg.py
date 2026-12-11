@@ -40,6 +40,8 @@ share (shared `long_leg.pooled_share`); I1 kept and REPORTED, not deciding; I1b
 (deciding) mean share credited to short-only worlds <= 0.05; I2, I3 on P's patch
 worlds; I4 extended to `long_leg.patch_long_leg` on a fixed three-screen probe.
 Plants: C must fail I1b, B must fail I3. Round-1 records keep their own names.
+ROUND 6 (pre-registration 755acaa7, note section 23): unchanged scoring; run with
+--prereg 755acaa7, records artifacts/mc_cl1402_long_leg_r6_seed<seed>.json.
 Usage: py -3.14 scripts/mc_cl1402_long_leg.py --seed 1402 [--worlds 600] [--out PATH]
 """
 from __future__ import annotations
