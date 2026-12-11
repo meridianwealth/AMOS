@@ -1139,6 +1139,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F58 / CL-1423 (2026-12-11, A4): the gate's seeded throwaway repositories. Each world's stores and code.py are
+    # written inside a directory the same function made with tempfile.mkdtemp, removed after scoring; the
+    # record is written only through write_record
+    'scripts/mc_cl1423_cache_walk.py': {
+        'with open(os.path.join(d, rel), "wb") as fh:':
+            "a world's store or cache file, inside its own tempfile.mkdtemp directory, removed after scoring; never under artifacts/",
+        'with open(os.path.join(d, "code.py"), "wb") as fh:':
+            "a world's code.py, inside its own tempfile.mkdtemp directory, removed after scoring; never under artifacts/",
+    },
     # F130 / CL-1194 (2026-12-10, A4): the regime accuracy writer's one snapshot, replaced whole each run through
     # durable_replace; read by health check c19 as the CURRENT score and named by its labeller_version, never a
     # dated record of a run, never under artifacts/
