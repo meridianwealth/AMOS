@@ -3856,6 +3856,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the snapshot walker prunes data/cache while the class table names 4,038
     # files there evidence ledgers
     "CL-1423": "K05",
+    # the live object store refuses writes transiently while only the
+    # scratch-git path retries
+    "CL-1428": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
