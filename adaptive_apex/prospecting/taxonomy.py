@@ -29,7 +29,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping, Tuple
+from typing import Mapping, Optional, Tuple
 
 from adaptive_apex.research.tail_correlation import tail_clusters
 
@@ -84,6 +84,81 @@ def cut_return_taxonomy(patch_returns: Mapping[str, Mapping[str, float]], *,
                f"linkage {linkage} (a priori, grade E, stated because the "
                f"estimator refuses a default); {len(blocs)} bloc(s) over "
                f"{len(cluster_of)} patch(es)"))
+
+
+def strongest_link(patch_returns: Mapping[str, Mapping[str, float]]) -> Tuple[float, int, int]:
+    """(largest |tail correlation| over measured patch pairs, pairs measured,
+    pairs in all). F327 / CL-1409: recorded beside every cut, because a
+    linkage above the strongest link cuts every patch into its own bloc, and
+    the snapshot alone cannot tell that from a universe of independent
+    patches (measured 2026-12-11: 48 patches, max 0.787 < 0.85)."""
+    from adaptive_apex.research.tail_correlation import tail_correlations
+    keys = sorted(patch_returns)
+    pairs = tail_correlations({p: dict(patch_returns[p]) for p in keys})
+    vals = [abs(x.correlation) for x in pairs if x.correlation is not None]
+    return (max(vals) if vals else 0.0, len(vals), len(keys) * (len(keys) - 1) // 2)
+
+
+def _mates(cluster_of: Mapping[str, str]) -> dict:
+    by_bloc: dict = {}
+    for p, b in cluster_of.items():
+        by_bloc.setdefault(b, set()).add(p)
+    return {p: frozenset(by_bloc[b] - {p}) for p, b in cluster_of.items()}
+
+
+def drift(old: Mapping[str, str], new: Mapping[str, str]) -> dict:
+    """What changed between two cuts, by co-membership, never by bloc label
+    (labels are positional and renumber when any bloc changes). A patch has
+    MOVED when its set of bloc-mates changed. Onnela et al. (2003) find tree
+    change between windows is partly noise; this records the change, it does
+    not call it signal."""
+    mo, mn = _mates(old), _mates(new)
+    return {"added": sorted(set(new) - set(old)),
+            "removed": sorted(set(old) - set(new)),
+            "moved": sorted(p for p in set(old) & set(new) if mo[p] != mn[p])}
+
+
+def record_version(snapshot: TaxonomySnapshot, history_path, *,
+                   strongest: Tuple[float, int, int]) -> Optional[dict]:
+    """P-R20's "drift is a recorded version change", F327 / CL-1409 part 1.
+
+    Appends one row to the append-only history (JSONL, locked append, CL-100)
+    when this cut differs from the newest row's: a patch added, removed or
+    moved. An unchanged cut appends nothing and returns None, so the history
+    is the record of versions, not a daily log. The first cut is version 1
+    with every patch "added". Returns the row written."""
+    from adaptive_apex.governance.locked_append import append_line
+    rows = history(history_path)
+    last = rows[-1] if rows else None
+    old = dict(last["cluster_of"]) if last else {}
+    d = drift(old, snapshot.cluster_of)
+    if last is not None and not (d["added"] or d["removed"] or d["moved"]):
+        return None
+    top, measured, total = strongest
+    row = {"store_version": STORE_VERSION,
+           "version": (last["version"] + 1) if last else 1,
+           "cut": snapshot.version, "taken_on": snapshot.taken_on,
+           "linkage": snapshot.linkage, "basis": snapshot.basis,
+           "patch_count": len(snapshot.cluster_of),
+           "bloc_count": effective_patch_count(snapshot),
+           "strongest_link": round(top, 6), "pairs_measured": measured,
+           "pairs": total,
+           "linkage_above_every_link": snapshot.linkage > top,
+           "drift": d, "cluster_of": dict(snapshot.cluster_of)}
+    Path(history_path).parent.mkdir(parents=True, exist_ok=True)
+    append_line(history_path, json.dumps(row, sort_keys=True))
+    return row
+
+
+def history(history_path) -> list:
+    """Every recorded version, oldest first; [] when none is recorded."""
+    p = Path(history_path)
+    if not p.exists():
+        return []
+    from adaptive_apex.governance import jsonl_rows
+    return [json.loads(line) for line in
+            jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines())
+            if line.strip()]
 
 
 def effective_patch_count(snapshot: TaxonomySnapshot) -> int:

@@ -1,0 +1,7 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1409_taxonomy_importer.py::test_plant_p1_first_cut_is_version_one_with_its_strongest_link
+FAILED tests/test_cl1409_taxonomy_importer.py::test_plant_p2_a_moved_patch_is_recorded_and_history_kept
+FAILED tests/test_cl1409_taxonomy_importer.py::test_plant_p3_an_unchanged_cut_appends_nothing
+FAILED tests/test_cl1409_taxonomy_importer.py::test_twin_renumbered_labels_are_not_drift
+FAILED tests/test_cl1409_taxonomy_importer.py::test_twin_strongest_link_reads_the_estimator
+5 failed in 1.90s

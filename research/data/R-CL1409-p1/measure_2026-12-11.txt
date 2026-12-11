@@ -1,0 +1,8 @@
+patches in snapshot 54 with any series 48
+basket days: min 2630 median 9247 max 11256
+linkage 0.7: patches 48 blocs 39; largest [9, 2, 1]; e.g. ['equity/CA/unclassified', 'equity/EU/energy', 'equity/UK/energy', 'equity/US/defense', 'equity/US/discretionary', 'equity/US/energy']
+linkage 0.85: patches 48 blocs 48; largest [1, 1, 1]; e.g. ['commodity/global/physical-etf']
+linkage 0.95: patches 48 blocs 48; largest [1, 1, 1]; e.g. ['commodity/global/physical-etf']
+first-half vs full history at 0.85: blocs 48 -> 48 ; patches whose singleton/grouped status changed 0
+tail corr pairs 936 measured; p50 0.359 p90 0.565 p99 0.709 max 0.787
+full-sample corr pairs 1128 p50 0.234 p90 0.481 p99 0.655 max 0.786
