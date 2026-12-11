@@ -139,3 +139,72 @@ No source sets a numeric climb threshold for an index of our kind, and none sets
 chosen a priori or derived from data.
 
 **Four-step: step 2 of 4**
+
+## 8. Step 3: options refined, and the recommendation
+
+Refinements tried and kept or dropped:
+- **Descent judged against the step INTO the current level** (G-B; S2's two triggers). Kept, as a change to
+  `level_move`: it takes the climb step and, separately, the step that admitted the current level. With a
+  constant step the two are equal and nothing moves; with a per-level step it removes step 1's 1,887 reversals.
+- **The opportunity rate as the step** (O2): the tick's fabric mean index, read from the INDEX_VALUE rows the
+  allocator already writes. The index is per unit cost, so the step is the rate the fabric earns elsewhere,
+  not a cost multiplied in again (G-C; S1 does not multiply an arm's value by the cost ratio either). Kept. It
+  is derived each tick, not a chosen figure.
+- **Held at L1** (G-D; C-D5): a patch that clears the step at L1 is recorded as *"L2 eligible, held: no
+  availability probe (C-D5) and no L2 machinery"*, and nothing runs. Kept: O2 unheld climbs to L3 with no probe.
+- **The L1 look is one light scan of the patch basket** (the basket the tick already builds for C-O10, read
+  once), seeded by the tick ordinal. Kept: per member, a 331-member patch is ~331 scans at ~3 s (pre-mortem iv).
+- **L1 records and does not cut or score** (S4: a stage that discards on noisy evidence can worsen survivors).
+  The scan's finding is a LOOK row at stage `L1`; the index and the focus cut do not read it (feeding it in is a
+  change to a ruled formula, his, not asked here). Kept.
+- **The level lives on the ledger**: a patch is at L1 on this tick if it had an L1 LOOK on the last allocating
+  tick; no second store of level state. Kept (R-002's shape is a second store).
+- **A deterministic work count beside the UNMETERED compute** (C-D4): each L0 and L1 LOOK records its work
+  (L0: bars read; L1: observations x (permutations + 1) x features), and the ladder reports the L1/L0 work ratio
+  per class. Kept: wall time is a clock in a decision path (S8); a work count is not.
+- **The existing freeze `level_moves`** gates the ladder as it gates the allocation. Kept.
+- **The governor authorises each L1 look** (`authorise_look`, compute UNMETERED as F326 / CL-1406 writes it).
+  Kept: no new spend route.
+- **O5 (only focused patches climb)**: dropped as the recommendation, kept as the alternative. Its load is
+  lower (8 scans a tick against 18) but its flips are sevenfold (22 against 3) and it copies the top-k cut.
+- **O1' with a per-level ratio in index units**: dropped. Any ratio is a new number with no basis, the design's
+  10x reaches L2 never, and the measured compute ratio (~960x) would reach it even less.
+
+**RECOMMENDATION: O2c refined.** Each allocating tick, after the allocation:
+1. read each patch's level from the ledger (L1 if it had an L1 LOOK on the last allocating tick, else L0);
+2. move it with `level_move` against the step = the tick's fabric mean index, hysteresis `HYSTERESIS` as it
+   stands (CL-1392's figure), at most one level, descent against the step into its level, never above L1;
+3. for each patch at L1 after the move, run `light_scan` on its basket (seed = tick ordinal), authorised by the
+   governor, and append a LOOK at stage `L1` with its findings, its work count, its move and, where it cleared
+   the step at L1, the L2 hold; a patch that cannot be scanned (short basket) is a LOOK row saying so, never a
+   silent skip;
+4. report the L1/L0 work ratio per class each tick (C-D4), beside the design's a-priori 10x.
+Focus, the shadow challenge and the table are unchanged.
+
+What the mechanism does that the check does not require (R3): it runs the L1 scan and records what it spent
+and found, so the router can later learn whether L1 findings predict L2 value; it measures the level cost ratio
+per class in a deterministic unit; and it holds every L2 climb on the record with its reason. The check (C-D3)
+asks only that no patch moves more than one level per tick.
+
+**Break-test of the recommendation (addendum 411's seven items):**
+- *Reused holdout / hindsight labels.* Nothing is fitted; the step is each tick's own mean index. Step 1's
+  replay used the recorded indices only to measure moves and flips, not to choose a figure.
+- *Small N per cell.* 122 ticks, 43 patches: enough to count flips (3 against 1,887); not enough to say L1
+  scans find anything, which nothing here claims.
+- *Uncounted trials.* Seven options and nine refinements, all above. The light scan is zero KC4 by its own
+  docstring (*"No rule is run"*), so no trial enters the registry.
+- *Cost differences.* ~18 scans a tick at ~3 s each, about a minute per tick on the measured series; O5 halves
+  it. Compute is UNMETERED in the envelope, so the governor will not refuse it; the work count is what shows it.
+- *A settled ruling it re-opens.* None: the hysteresis band stays CL-1392's; the index formula and the top-k
+  cut are not touched; the freeze comment's reading ("level moves are the focus allocation") is the row's
+  finding, not a ruling (no addendum rules it).
+- *An existing module it duplicates.* `level_move`, `light_scan`, the C-O10 basket, `authorise_look`,
+  `tick_ordinal` and the ledger are all reused; nothing new stores state.
+- *The other way (S3).* No index rule over restless patches is optimal; the ladder is graded E like the
+  policy it extends, and the router is what may later grade it.
+
+**Stated limits.** C-D5 is met only vacuously (no L2 look happens). C-D4's ratio is measured in work units,
+not money; the L1/L2 ratio stays unmeasurable until L2 runs. The L1 finding feeds nothing until a separate
+ruling lets the index read it.
+
+**Four-step: step 3 of 4**
