@@ -2,7 +2,7 @@
 
 Cluster F20-HEALTH-ESTATE, engineering row (no ruling). Session A10, worktree wt-A10, 2026-12-11.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -164,3 +164,76 @@ named: the plant's sample, not the reading.
 
 **If nothing is adopted:** no third run on this mechanism. The finding goes to the hand-off: the weekly harness
 cannot hold the Judge's NULL rate to a doubling within a month at this cost.
+
+## Results, run 2, against the pre-registration at e0ec289a (gate committed alone at 4f96a98a)
+
+Run 2026-12-11 by `py -3.14 scripts/mc_cl1328_null_pooled_run2.py --seed 71328 --n 2000 --out
+artifacts/mc_cl1328_null_pooled/run2.json` (sha256 719edcce0e5d10cbec4243cb693df9cc267c1fe2d2fe6704c5841fa80b07625a).
+
+Disclosed: before the gate was committed, a 10-timeline smoke run (fresh seed 5, nothing written) checked that it
+ran. Nothing in the gate changed after it, except the centring's integration, which was made deterministic on 41
+normal quantiles for speed. That change was made BEFORE the smoke run's output was read, and it is in the
+committed gate. CUSUM h = 2.3 on every seed.
+
+| Bar | B0 shipped, 48 cells | B1 +4 pooled | B3 +CUSUM |
+|---|---|---|---|
+| GREEN-1 <= 0.05 | 0.031-0.033 | 0.038-0.039 | **0.059-0.062** |
+| GREEN-2 <= 0.10 | 0.031-0.034 | 0.036-0.039 | 0.057-0.062 |
+| RED-1 S10 by look 4 >= 0.80 | 0.808-0.839 | 0.831-0.861 | 0.866-0.890 |
+| RED-2 S20 by look 2 >= 0.90 | 0.995-0.999 | 0.996-0.999 | 0.996-1.000 |
+| RED-3 SFAM by look 4 >= 0.80 | 0.986-0.989 | 0.990-0.994 | 0.993-0.998 |
+
+**VERDICT by the rule fixed at e0ec289a: B0 and B1 adoptable on every seed; B0 ADOPTED** (fewest GREEN-2 false
+ambers). The reading does not change. The PLANT does: 12 NULL symbols a seed.
+
+- **RED-1 margin is thin:** 0.808 on seed 1328 against 0.80. Stated: it rests on the model's independence of
+  cells under the shift.
+- **What this means:** run 1's finding holds. The plant's sample was the gap, and doubling it is enough without
+  pooling.
+- **Cost:** about 25% more harness time a week. 24 more cells on 96; seed 20261108 took about 83 minutes for 96.
+
+**Built:** `scripts/plant_strategies.py`, `NULL_EXTRA` = 6 NULL symbols, appended after PLAN in `generate` only.
+Every existing class keeps its place in a seed's random stream, and `plant_buckets.py`, which reuses PLAN, is
+unchanged. `power_receipt` is unchanged (B0).
+
+**What it does that the check does not require:** the gate asked for a doubled rate to be caught. The build also
+leaves every other class's planted series bit-identical for a given seed, so the DRIFT, DECAY and TREND power
+readings stay comparable across the change.
+
+**Plants:** `tests/test_cl1328_null_pooled.py`, 4 tests.
+- HEAD export: 1 failed (the plan carries 6 NULL symbols), 3 passed.
+- Build: 4 passed.
+- Stated: two of the three that pass on HEAD pin the shipped receipt on 48 cells, which B0 leaves unchanged.
+  They do not discriminate HEAD from build and are not counted as plants. The discriminating plant is the plan's
+  NULL count.
+
+## Reconciliation
+
+- **Code:** one seed's 24 clustered cells against a Wald band.
+- **Vault:** the row, R-F21-1 (planted faults as the independent reviewer), and dossier R03's calibration
+  across blind sets.
+- **Research:**
+  - Brown, Cai & DasGupta (2001, A): Wald's erratic coverage at small n.
+  - Reynolds & Stoumbos (1999, A): Bernoulli CUSUM is faster.
+  - Woodall & Mahmoud (2005, A, the other way): pooled and CUSUM charts carry inertia.
+  - Mousavi & Reynolds (B): CUSUM is not robust to dependence.
+
+**Agreement:**
+- **The research and the gate disagree on the reading, and the gate decides on our data.** The literature
+  favours a CUSUM or pooled chart. Run 2 found pooling adds 2 to 3 points of power, while the CUSUM pays for
+  its gain in false ambers (GREEN-1 fails). This matches the inertia and dependence cautions.
+- **All three legs agree the sample size was the gap.**
+- **The Wald band's known small-n error is not repaired here.** At 48 cells its measured false amber is 3.1 to
+  3.4% a week, inside the bar, so it is left as shipped. This is stated as a limit.
+
+**Simulation leg:** scripts/mc_cl1328_null_pooled_run2.py (run 2, record artifacts/mc_cl1328_null_pooled/run2.json; run 1 scripts/mc_cl1328_null_pooled.py, artifacts/mc_cl1328_null_pooled/run1.json, NOT ADOPTED); run 2 ADOPTED B0.
+
+## Sources, summary (graded)
+
+| Grade | Source | Bears on |
+|---|---|---|
+| A | Reynolds & Stoumbos (1999), J. Quality Technology 31(1), Bernoulli CUSUM (abstract depth) | for a CUSUM arm (A3/B3) |
+| A | Brown, Cai & DasGupta (2001), Statistical Science 16(2) (abstract depth) | the Wald band's coverage at small n |
+| A | Woodall & Mahmoud (2005), Technometrics 47(4), inertia (argues the other way) | against charts that combine periods |
+| B | Mousavi & Reynolds, VT Tech Report 08-3 (self-published, nothing sold) | CUSUM not robust to dependence |
+| B | Minitab, Laney P' documentation (Minitab sells the chart) | overdispersion correction is for LARGE subgroups, not n = 24 |

@@ -43,6 +43,14 @@ def main() -> int:
     # F20 / CL-1378: kill-safe (temp then replace). The truncating write left an empty file
     # when the cycle was killed mid-write, and the nightly's read of it raised out of main().
     write_heartbeat("data/health", heartbeat)
+    # F20 / CL-1265 (R-CL1265-1 RULED, addendum 1710): the off-machine dead-man. Pinged here, after the
+    # cycle COMPLETED and its heartbeat is written, and only while the notifier is fresh; UNCONFIGURED
+    # (named, nothing sent) until the receiver's URL is in .env. Never breaks the cycle; never logs the URL.
+    try:
+        from adaptive_apex.health.deadman import cycle as _deadman_cycle
+        _deadman_cycle(".", now)
+    except Exception:
+        pass
     # C4 (2026-09-19): the cadence history the alive tile reads — one row
     # per cycle, append-only (the heartbeat above is overwritten).
     try:
@@ -117,4 +125,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # F20 / CL-1339: record what this process runs, for the nightly's runtime reach check. Armed
+    # here and never in main(), so a test driving main() never claims this root; fail-open.
+    try:
+        from adaptive_apex.health.runtime_reach import arm_process
+        arm_process("watcher")
+    except Exception:
+        pass
     sys.exit(main())

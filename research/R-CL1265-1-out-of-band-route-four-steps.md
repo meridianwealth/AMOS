@@ -413,3 +413,35 @@ S2, S4: the alarm on a failed pipeline must sit outside it). They disagree on wh
 route: the sources and the replay support it, the alarm-fatigue source (S6, grade A) argues against
 frequent pages, and our record says the page would have been rare (1 in 83 days at grace 30). The gate did
 not adopt it, for the reason in 7.1, so the disagreement goes to Hussain unresolved, with the figures.
+
+## 8. Built as RULED (Hussain, 2026-12-11, "yes", ledger addendum 1710; session A10)
+
+The ruling takes R-b over the gate's NOT ADOPTED verdict. It names healthchecks.io's free tier and a 30-minute
+grace, and the account and check URL are his act. Built:
+
+- `adaptive_apex/health/deadman.py`:
+  - `cycle` pings a bare GET only while the notifier heartbeat is FRESH (`watcher.notifier_reading`, the
+    watcher's 30-minute bound).
+  - Each attempt is recorded as PINGED, FAILED, WITHHELD or UNCONFIGURED in `data/health/deadman_state.json`,
+    written whole through `durable_replace`. The URL is never written, and exception text is scrubbed.
+  - `deadman_receipt` is the nightly's reading, `HC.deadman.ping`. It reads SKIPPED "UNCONFIGURED" while
+    `DEADMAN_PING_URL` is absent from `.env`, and is never GREEN. It reads AMBER on a failed last ping or on
+    no success within the grace, and GREEN on a success within the grace.
+- `scripts/run_health_watcher.py` calls `cycle` after the heartbeat is written, so only a COMPLETED cycle
+  pings, inside a never-raise guard.
+- `scripts/run_health_checker.py` appends `deadman_receipt` beside the notifier's.
+
+**Still Hussain's act, named and unbuilt:**
+- create the healthchecks.io check: period 5 minutes, grace 30 minutes, his chosen alert route;
+- put its ping URL in `.env` as `DEADMAN_PING_URL`.
+
+Until he does, the switch is UNCONFIGURED on every cycle and on every nightly.
+
+**What it does that the check does not require:** the plants asked for a page on four outages. The state
+file also names a switch that cannot reach its receiver on the machine (AMBER), so a receiver outage or a
+revoked URL is not read as health.
+
+**Plants:** `tests/test_cl1265_deadman.py`
+- 7 on HEAD: 7 failed (the module is absent and the watcher does not call it).
+- 7 on the build: 7 passed.
+- The twin: a recent success reads GREEN.

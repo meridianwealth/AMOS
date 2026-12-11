@@ -41,7 +41,9 @@ THE THREE PHASES ARE BLIND BY CONSTRUCTION
 
 WHAT IS PLANTED (a priori, stated)
 ==================================
-  NULL   ×6  block bootstrap (L=20) of a real demeaned daily series — no edge
+  NULL   ~~×6~~ ×12  block bootstrap (L=20) of a real demeaned daily series — no edge
+             (*dated correction 2026-12-11, F20 / CL-1328: six more appended as NULL_EXTRA after
+             the plan, gate run 2 ADOPTED; the struck ×6 was the plan until then*)
   DRIFT  ×9  the same plus a constant drift for an annualised Sharpe of
              0.25 / 0.5 / 1.0 (three each) — a premium a long holder owns
   DECAY  ×3  drift for Sharpe 0.8 that halves every 300 bars from bar 3,300
@@ -91,6 +93,12 @@ PLAN = ([("NULL", {})] * 6
         + [("DRIFT", {"sharpe": s}) for s in (0.25, 0.5, 1.0) for _ in range(3)]
         + [("DECAY", {"sharpe": 0.8, "half_life": 300, "from_bar": DEV_N})] * 3
         + [("TREND", {"persistence": 120, "sharpe_perfect": 1.0})] * 6)
+#: F20 / CL-1328 (gate run 2, research/R-CL1328-null-band-pooled.md, ADOPTED B0): six more NULL symbols,
+#: 48 NULL cells a seed instead of 24, so the weekly NULL leg catches a doubled false-admission rate by
+#: the 4th look in 0.81-0.84 of timelines (24 cells: 0.61-0.63). APPENDED after PLAN, in `generate` only,
+#: so every existing class keeps its place in a seed's random stream and `plant_buckets` (which reuses
+#: PLAN) is unchanged.
+NULL_EXTRA = [("NULL", {})] * 6
 
 
 def _bases():
@@ -129,7 +137,7 @@ def generate(seed):
     (PLANTS / "series").mkdir(parents=True, exist_ok=True)
     truth, symbols = {}, []
     dates = _bdays(N_BARS, END)
-    for cls, params in PLAN:
+    for cls, params in PLAN + NULL_EXTRA:
         code = _code(rng)
         while code in truth:
             code = _code(rng)

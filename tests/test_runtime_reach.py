@@ -325,8 +325,14 @@ def test_a_malformed_line_is_skipped_rather_than_crashing(tmp_path):
 
 
 def test_the_declared_roots_are_the_three_standing_loops_plus_the_nightly():
-    """If a loop is added, this fails and the roots are extended on purpose."""
-    assert rr.ROOTS == ("creation", "tester", "prospecting", "nightly")
+    """If a loop is added, this fails and the roots are extended on purpose.
+
+    Extended on purpose 2026-12-11 (F20 / CL-1339, session A10): every other standing loop by its
+    daemon_manager.LOOPS key and the two other scheduled processes; the first four are unchanged."""
+    assert rr.ROOTS[:4] == ("creation", "tester", "prospecting", "nightly")
+    assert rr.ROOTS[4:] == ("cost_sensitivity", "venue_fees", "executor", "alerts", "regime",
+                            "cross_asset", "bar_loop", "fill_capture", "kappa_collector", "major_cost",
+                            "probe_weekly", "shared_watch", "watcher", "backup")
 
 
 # ------------------------------------------- the loop-side contract (FAIL-OPEN)

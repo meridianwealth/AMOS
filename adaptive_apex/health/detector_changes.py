@@ -1428,6 +1428,69 @@ CHANGES: Tuple[Registered, ...] = (
                                     "newly declared experiment's exit is "
                                     "raised"),
         can_shadow=True),
+    Registered(
+        _c("CL-1339", "runtime reach compared with static reach",
+           "CL-1339: the runtime reach watcher armed only 3 of 15 loops and "
+           "static_reach_misses had no caller; the 127 MB store was read by "
+           "nothing (audit R06 depth, W11.02)",
+           "HC.reach.runtime: modules the static census calls UNREACHED that "
+           "a standing root executed, read from each root's summary; AMBER "
+           "naming each, with the roots that have and have not recorded"),
+        ("HC.reach.runtime",), (), 0,
+        (True, "tests/test_cl1339_runtime_reach_roots.py: a root summary "
+               "naming a statically unreached module reads AMBER and names it"),
+        (True, "on the live tree of 2026-12-10 the audit's own comparison "
+               "found 0 of 123 static-unreached modules executed by the three "
+               "armed loops; the twin (executed modules all reached) is GREEN"),
+        (True, "one receipt a night, in shadow until adopted"),
+        adjacent_by_hand=(True, "the plants through the shipped reader: a "
+                                "miss, a twin with none, a root never armed"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until a "
+                                    "root records a module static reach "
+                                    "called unreached"),
+        can_shadow=True),
+    Registered(
+        _c("CL-1265", "off-machine dead-man's switch read nightly",
+           "CL-1265: the one whole-machine outage on record (2026-11-05) "
+           "paged no one; every route that reports a dead notifier sits on "
+           "the machine (R-CL1265-1 RULED, addendum 1710)",
+           "HC.deadman.ping: the switch's own state; SKIPPED UNCONFIGURED "
+           "while no URL is set, AMBER on a failed last ping or no success "
+           "within the 30-minute grace, GREEN on a recent success"),
+        ("HC.deadman.ping",), (), 0,
+        (True, "tests/test_cl1265_deadman.py: a failed ping and a success "
+               "older than the grace each read AMBER"),
+        (True, "the twin: a success within the grace reads GREEN; "
+               "unconfigured reads SKIPPED, never AMBER"),
+        (True, "one receipt a night, in shadow until adopted"),
+        adjacent_by_hand=(True, "the plants through the shipped cycle and "
+                                "receipt: a stale notifier withholds, a "
+                                "receiver error is scrubbed and named"),
+        prospective_by_hand=(False, "no unseen instance yet - the switch is "
+                                    "UNCONFIGURED until Hussain sets its URL"),
+        can_shadow=True),
+    Registered(
+        _c("CL-1141", "index accuracy against matured truth",
+           "CL-1141: nothing scored the hunt arms' index, the fabric index "
+           "or pass_yield against what was later realised, though component "
+           "8 asks for index accuracy vs matured truth on its control chart",
+           "HC.learning.index_accuracy: per-plan Spearman of the hunt arm "
+           "index against the next window's realised stage depth on an XmR "
+           "chart (AMBER on the newest point below its lower limit); the "
+           "find level UNMEASURED below 100 events; the exploit share named"),
+        ("HC.learning.index_accuracy",), (), 0,
+        (True, "tests/test_cl1141_index_accuracy.py: an index whose newest "
+               "plan ranks arms against their realised depth, after a history "
+               "of ranking them with it, reads AMBER"),
+        (True, "the twin: the same history with a newest plan in line reads "
+               "SKIPPED (finds below 100), never AMBER; on the live stores of "
+               "2026-12-11 the newest point -0.50 sits inside [-0.66, +0.89]"),
+        (True, "one receipt a night, in shadow until adopted"),
+        adjacent_by_hand=(True, "the plants through the shipped reader on a "
+                                "synthetic plan and progress store"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until a "
+                                    "plan's point falls below its limit"),
+        can_shadow=True),
 )
 
 

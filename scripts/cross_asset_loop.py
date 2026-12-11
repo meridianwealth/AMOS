@@ -956,4 +956,11 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    # F20 / CL-1339: record what this process runs, for the nightly's runtime reach check. Armed
+    # here and never in main(), so a test driving main() never claims this root; fail-open.
+    try:
+        from adaptive_apex.health.runtime_reach import arm_process
+        arm_process("cross_asset")
+    except Exception:
+        pass
     raise SystemExit(main())

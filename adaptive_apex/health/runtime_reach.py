@@ -144,7 +144,20 @@ ROOTS: Tuple[str, ...] = (
     "tester",          # scripts/loop_tester.py
     "prospecting",     # scripts/loop_fabric.py -> scripts/run_prospecting.py
     "nightly",         # scripts/run_health_checker.py
+    # F20 / CL-1339 (2026-12-11, session A10): every other standing loop by its daemon_manager.LOOPS key,
+    # and the two other scheduled processes. Declared here, so a typo still cannot invent a loop; pinned
+    # against LOOPS and the scheduled .cmd files by tests/test_cl1339_runtime_reach_roots.py.
+    "cost_sensitivity", "venue_fees", "executor", "alerts", "regime", "cross_asset", "bar_loop",
+    "fill_capture", "kappa_collector", "major_cost", "probe_weekly", "shared_watch",
+    "watcher",         # scripts/run_health_watcher.py (every five minutes)
+    "backup",          # scripts/run_backup.py (nightly)
 )
+
+#: Declared roots NOT armed by this build: the order path. Arming them is a change inside the loop that
+#: places venue orders, which the fix drill's step 6 parks for the sitting; asked as a provisional
+#: (research/R-CL1339-runtime-reach-coverage.md). Named so the nightly reports them as unarmed by decision,
+#: not as silent.
+UNARMED_BY_DECISION: Tuple[str, ...] = ("executor", "bar_loop")
 
 
 class RuntimeReachMisuse(Exception):
@@ -161,6 +174,8 @@ class _State:
         self.seen: Set[Tuple[str, str]] = set()
         self.lock = threading.Lock()
         self.runs: int = 0
+        #: pairs already flushed by this process (CL-1339's delta flush)
+        self.written: Set[Tuple[str, str]] = set()
 
 
 _S = _State()
@@ -287,6 +302,7 @@ def stop() -> None:
     _S.runs = 0
     with _S.lock:
         _S.seen.clear()
+        _S.written.clear()
 
 
 # --------------------------------------------------------------- the reading
@@ -335,7 +351,16 @@ def cycle_done(run_on: str = "", health_root: str = HEALTH_DATA_DIR) -> bool:
     flush after it would attribute the next cycle's first calls to this one.
     """
     try:
+        root = _S.root
+        pairs = snapshot()
         flush(health_root, run_on=run_on)
+        # F20 / CL-1339: the root's summary, which the nightly's comparison reads (never the whole store)
+        if root is not None and _S.tool_id is not None:
+            sys.monitoring.set_events(_S.tool_id, 0)       # the writer is not the loop's reach
+            try:
+                merge_into_summary(health_root, root, (f"{m}::{q}" for m, q in pairs))
+            finally:
+                sys.monitoring.set_events(_S.tool_id, sys.monitoring.events.PY_START)
         mark_run()
         return True
     except BaseException:
@@ -386,3 +411,205 @@ def static_reach_misses(static_unreached: Iterable[str],
     """
     live = reached_modules(rows)
     return sorted(set(static_unreached) & live)
+
+
+# ------------------------------------------- the process-level arm (F20 / CL-1339)
+#
+# THE GAP (R3). Only three loops called `arm`, each at its own cycle boundary, and the comparison
+# `static_reach_misses` had no caller. Twelve of fifteen standing loops and two of three scheduled
+# processes recorded nothing, and the 127 MB store was read by nothing. Adding `arm` + `cycle_done` to
+# each loop's own cycle would flush the WHOLE seen set every cycle: the shared watch cycles every
+# second and the executor every five, so the store would grow by a full row per second.
+#
+# WHAT THIS DOES. `arm_process(root)` arms once for the life of the process and flushes only pairs
+# this ROOT has never recorded before. A small per-root summary file holds what the root has ever been
+# seen running, so steady state writes nothing. It flushes on a timer thread and at exit. It is called
+# from an entry point's `__main__` block only, never from `main()`, so a test that drives `main()`
+# never arms with a loop's root (the module docstring's integrity rule). It never raises.
+#
+# WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE. The row asked for the comparison to run and the loops
+# to record. The summary also gives each root's last recording time, so the nightly can name a loop
+# whose recorder went quiet, not only one that never armed.
+
+SEEN_DIRNAME = "runtime_reach_seen"
+FLUSH_EVERY_S = 3600.0   # a priori: one look an hour bounds a lost run to an hour, at no store cost
+
+
+def seen_path(health_root: str, root: str) -> str:
+    return os.path.join(health_root, SEEN_DIRNAME, f"{root}.json")
+
+
+def read_seen(health_root: str = HEALTH_DATA_DIR) -> Dict[str, dict]:
+    """root -> {"functions": [...], "modules": [...], "last_flush_at": str}, for every root with a summary."""
+    out: Dict[str, dict] = {}
+    d = os.path.join(health_root, SEEN_DIRNAME)
+    if not os.path.isdir(d):
+        return out
+    for name in sorted(os.listdir(d)):
+        if not name.endswith(".json"):
+            continue
+        try:
+            with io.open(os.path.join(d, name), encoding="utf-8") as fh:
+                obj = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if isinstance(obj, dict):
+            out[name[:-5]] = obj
+    return out
+
+
+def flush_new(health_root: str = HEALTH_DATA_DIR, *, run_on: str = "",
+              stamp: Optional[str] = None) -> int:
+    """Record the pairs this root has NEVER recorded: one delta row in the store and the root's summary
+    updated whole. Returns how many pairs were new (0 writes nothing to the store). Raises on misuse."""
+    if _S.tool_id is None:
+        return 0
+    # The flush's own code (the summary reader, durable_replace) must not be credited to the root: a
+    # recorder instruments its own writer (found by the plant: a second flush of nothing found 20 "new"
+    # pairs, all the first flush's own calls). Events are off for the whole flush.
+    mon = sys.monitoring
+    mon.set_events(_S.tool_id, 0)
+    try:
+        return _flush_new_quiet(health_root, run_on, stamp)
+    finally:
+        if _S.tool_id is not None:
+            mon.set_events(_S.tool_id, mon.events.PY_START)
+
+
+def _flush_new_quiet(health_root: str, run_on: str, stamp: Optional[str]) -> int:
+    root = _S.root
+    with _S.lock:
+        pairs = [p for p in sorted(_S.seen) if p not in _S.written]
+    path = seen_path(health_root, root)
+    try:
+        with io.open(path, encoding="utf-8") as fh:
+            summary = json.load(fh)
+        if not isinstance(summary, dict):
+            summary = {}
+    except (OSError, ValueError):
+        summary = {}
+    known = set(summary.get("functions") or ())
+    new = sorted(f"{m}::{q}" for m, q in pairs if f"{m}::{q}" not in known)
+    _S.written.update(pairs)
+    when = stamp or _now_stamp()
+    if new:
+        os.makedirs(health_root, exist_ok=True)
+        row = {"root": root, "run_id": _S.run_id, "run_on": run_on, "delta": True,
+               "modules": sorted({f.split("::", 1)[0] for f in new}), "functions": new,
+               "basis": "sys.monitoring PY_START + DISABLE, process-level arm; pairs new to this root "
+                        "only (F20 / CL-1339)"}
+        with open_append(os.path.join(health_root, STORE_BASENAME), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+    _write_summary(path, root, known | set(new), when, summary.get("first_flush_at"))
+    return len(new)
+
+
+def _write_summary(path: str, root: str, functions, when: str, first: Optional[str]) -> None:
+    functions = sorted(functions)
+    summary = {"root": root, "functions": functions,
+               "modules": sorted({f.split("::", 1)[0] for f in functions}),
+               "last_flush_at": when, "first_flush_at": first or when}
+    from adaptive_apex.runtime.durable_replace import write_text
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    write_text(path, json.dumps(summary, indent=0, sort_keys=True) + "\n")
+
+
+def merge_into_summary(health_root: str, root: str, functions: Iterable[str],
+                       stamp: Optional[str] = None) -> None:
+    """Fold a cycle's functions into the root's summary (the three cycle-armed loops' path)."""
+    path = seen_path(health_root, root)
+    try:
+        with io.open(path, encoding="utf-8") as fh:
+            summary = json.load(fh)
+        if not isinstance(summary, dict):
+            summary = {}
+    except (OSError, ValueError):
+        summary = {}
+    _write_summary(path, root, set(summary.get("functions") or ()) | set(functions),
+                   stamp or _now_stamp(), summary.get("first_flush_at"))
+
+
+def _now_stamp() -> str:
+    # A RECORDER's stamp, not a decision (S8 governs decision paths): when this root last recorded.
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def arm_process(root: str, *, health_root: str = HEALTH_DATA_DIR,
+                every_s: float = FLUSH_EVERY_S) -> bool:
+    """Arm for the life of this process, flushing new pairs every `every_s` and at exit. Never raises.
+    Call it from an entry point's `if __name__ == "__main__":` block only."""
+    try:
+        # A test that launches an entry point as a SUBPROCESS runs its `__main__` block too; pytest's own
+        # variable is inherited, and such a run must not claim a loop's root (the docstring's integrity rule).
+        if "PYTEST_CURRENT_TEST" in os.environ:
+            return False
+        if root in UNARMED_BY_DECISION or not arm(root, f"{root}-pid{os.getpid()}"):
+            return False
+        import atexit
+
+        def _safe_flush() -> None:
+            try:
+                flush_new(health_root)
+            except BaseException:
+                pass
+
+        atexit.register(_safe_flush)
+        stop_evt = threading.Event()
+
+        def _tick() -> None:
+            while not stop_evt.wait(every_s):
+                _safe_flush()
+
+        threading.Thread(target=_tick, name=f"runtime-reach-{root}", daemon=True).start()
+        return True
+    except BaseException:
+        return False
+
+
+def coverage(health_root: str = HEALTH_DATA_DIR) -> Dict[str, str]:
+    """root -> its state for the nightly: the last recording time, 'unarmed by decision', or 'never'."""
+    seen = read_seen(health_root)
+    out: Dict[str, str] = {}
+    for root in ROOTS:
+        if root in seen:
+            out[root] = str(seen[root].get("last_flush_at") or "recorded")
+        elif root in UNARMED_BY_DECISION:
+            out[root] = "unarmed by decision (order path)"
+        else:
+            out[root] = "never"
+    return out
+
+
+def runtime_reach_receipt(run_on: str, static_unreached: Iterable[str],
+                          health_root: str = HEALTH_DATA_DIR, shadow: bool = False) -> "object":
+    """The comparison, run every night (F20 / CL-1339): modules the static census calls UNREACHED that a
+    standing root actually executed. Each is a proof of a static-reach miss (R-9's trigger), AMBER and
+    named. Coverage is reported beside it: which roots have recorded, and which have not."""
+    from .ledger import CheckReceipt
+    seen = read_seen(health_root)
+    live: Set[str] = set()
+    for obj in seen.values():
+        live.update(obj.get("modules") or ())
+    misses = sorted(set(static_unreached) & live)
+    cov = coverage(health_root)
+    recorded = sorted(r for r, v in cov.items() if v not in ("never",) and not v.startswith("unarmed"))
+    silent = sorted(r for r, v in cov.items() if v == "never")
+    unarmed = sorted(r for r, v in cov.items() if v.startswith("unarmed"))
+    tail = (f"{len(recorded)} of {len(ROOTS)} declared roots have recorded ({', '.join(recorded) or 'none'}); "
+            f"never recorded: {', '.join(silent) or 'none'}; unarmed by decision: {', '.join(unarmed) or 'none'}")
+    if not seen and not live:
+        outcome, detail = "SKIPPED", f"UNMEASURED — no root has recorded what it ran yet; {tail}"
+    elif misses:
+        outcome, detail = "AMBER", (f"STATIC REACH MISSED {len(misses)} module(s) a standing root executed: "
+                                    + ", ".join(misses) + f" || {tail}")
+    else:
+        outcome, detail = "GREEN", (f"every module the recorded roots executed is in the static census's "
+                                    f"reach ({len(live)} modules executed) || {tail}")
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, so not raised; it would "
+                                      "read AMBER: " + detail)
+    return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=50,
+                        component_label="Harness itself", question_id="HC.reach.runtime",
+                        outcome=outcome, seed=None,
+                        inputs_note=f"{SEEN_DIRNAME}/ summaries under {health_root}", detail=detail)

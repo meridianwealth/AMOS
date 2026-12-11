@@ -16,7 +16,8 @@ classes are referenced by no reached file. All five logged faults are among
 them, found without being named.
 
 WHAT THIS DOES. "What runs" is derived: the daemon manager's own table of
-standing loops, plus the nightly. Their import closures are the reached
+standing loops, plus the nightly, plus every scheduled `.cmd`'s script
+(CL-1419). Their import closures are the reached
 files. A module outside every closure is UNREACHED. A public top-level
 function or class in a reached module whose name no reached file uses — as a
 name, an attribute, an import or a dispatch string — is UNCALLED. Both lists
@@ -49,10 +50,21 @@ LIMITS, STATED. Reach is by NAME, not by a call graph: a function reached
 only through `getattr` on a computed string would read uncalled, and a name
 shared by two functions counts for both (grade A basis for the caution:
 Salis et al., PyCG, ICSE 2021 — static Python call graphs reach about 70%
-recall; this rule claims less and says so). A script run by hand or by a
+recall; this rule claims less and says so). ~~A script run by hand or by a
 scheduled task other than the nightly is not "what runs" here, so a module
-only such a script uses reads unreached. The first night raises nothing: it
+only such a script uses reads unreached.~~ The first night raises nothing: it
 records.
+
+*Dated correction, 2026-12-11 (F20 / CL-1419, session A10):* the struck
+sentence held for the Health Watcher (every five minutes) and the nightly
+backup, which are scheduled, not run by hand, while the store-write census
+already read all three scheduled processes from `scripts/*.cmd`: two owners
+of one population disagreed. "What runs" now takes the scheduled processes
+from that one reader, `store_write_census.scheduled_scripts`, so a new
+scheduled `.cmd` joins without an edit here. A script run by hand is still
+not "what runs" (it is HAND-RUN, `hand_run`). Measured on the tree at
+a99daa8a: adding the two moved no entry today (123 unreached, 330 uncalled
+both ways); the gap was latent.
 
 New rule: AMBER only (build-order ruling R-12, self-resolved 2026-10-02).
 """
@@ -76,11 +88,16 @@ NIGHTLY = "scripts/run_health_checker.py"
 
 
 def entries(root: str = ".") -> List[str]:
-    """What runs: the daemon manager's standing loops, and the nightly."""
+    """What runs: the daemon manager's standing loops, the nightly, and every
+    scheduled process (F20 / CL-1419): the script each `scripts/*.cmd` runs,
+    read by the store-write census's own reader so the two censuses cannot
+    disagree about the scheduled population again."""
     from scripts import daemon_manager
+    from ..governance.store_write_census import scheduled_scripts
 
     out = {argv[0] for argv, _log in daemon_manager.LOOPS.values()}
     out.add(NIGHTLY)
+    out.update(scheduled_scripts(root).values())
     return sorted(e for e in out if (Path(root) / e).is_file())
 
 

@@ -93,6 +93,11 @@ REGISTERED_ON: Dict[str, str] = {
     "HC.plants.ex_post": "2026-11-30",               # F243, 892a17c1
     "HC.gates.budget_breach": "2026-12-01",          # F118, ac1a667a
     "HC.governance.experiment_exit": "2026-12-02",   # CL-989, 11f8dc04
+    # F20 (session A10, 2026-12-11): registered in the build commit of that day, not read with git log -S
+    # because the commit is the one carrying these lines; the day is the build's own
+    "HC.reach.runtime": "2026-12-11",                # CL-1339
+    "HC.deadman.ping": "2026-12-11",                 # CL-1265
+    "HC.learning.index_accuracy": "2026-12-11",      # CL-1141
 }
 
 #: A shadowed would-be alarm, as the nightly caps it (`run_health_checker`, `ruled_behaviour.receipt_from`).

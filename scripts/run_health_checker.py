@@ -576,8 +576,32 @@ def main() -> int:
     # 6j. I19 HC-REACH (2026-10-02): a module or a function that has joined
     # what nothing running reaches. The backlog is recorded, not re-alarmed.
     from adaptive_apex.health.reach import reach_receipt
-    receipts.append(reach_receipt(
-        run_on, shadow="HC.reach" in in_shadow)[0])
+    _reach_r, _reach_got = reach_receipt(run_on, shadow="HC.reach" in in_shadow)
+    receipts.append(_reach_r)
+    # F20 / CL-1141: index accuracy against matured truth (component 8), and tonight's dated presence
+    # counts, the truth the fabric index and pass_yield will be scored against. Never breaks the nightly.
+    try:
+        from adaptive_apex.health.index_accuracy import index_accuracy_receipt, record_presence_deltas
+        record_presence_deltas(run_on, ".")
+        receipts.append(index_accuracy_receipt(
+            run_on, ".", shadow="HC.learning.index_accuracy" in in_shadow))
+    except Exception as _ia_exc:
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="PRODUCTIVE", component_no=8, component_label="Attention index",
+            question_id="HC.learning.index_accuracy", outcome="ERROR", seed=None,
+            inputs_note="index_accuracy",
+            detail=f"the index accuracy reading raised: {type(_ia_exc).__name__}: {_ia_exc}"[:300]))
+    # F20 / CL-1339: the runtime cross-check, run every night against tonight's static census: a module
+    # static reach calls unreached that a standing root executed is a proof of a static miss.
+    try:
+        from adaptive_apex.health.runtime_reach import runtime_reach_receipt
+        receipts.append(runtime_reach_receipt(
+            run_on, _reach_got.get("unreached") or (), shadow="HC.reach.runtime" in in_shadow))
+    except Exception as _rr_exc:
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="CAPABILITY", component_no=50, component_label="Harness itself",
+            question_id="HC.reach.runtime", outcome="ERROR", seed=None, inputs_note="runtime_reach",
+            detail=f"the runtime cross-check raised: {type(_rr_exc).__name__}: {_rr_exc}"[:300]))
 
     _steps.mark("6k")
     # 6k. I18 HC-BLANK-FIELD (2026-10-02): a slot every row carries and no
@@ -1004,6 +1028,10 @@ def main() -> int:
     # O1.1's exercise (protocol_reference.yaml): the notifier's liveness, once a night, GREEN
     # when fresh; the watcher writes this question only on RED, so the item could never pass.
     receipts.append(notifier_heartbeat_receipt(run_on, ".", time.time))
+    # F20 / CL-1265: the off-machine dead-man's own state, read once a night; never GREEN while unconfigured.
+    from adaptive_apex.health.deadman import deadman_receipt
+    receipts.append(deadman_receipt(run_on, ".", time.time,
+                                    shadow="HC.deadman.ping" in in_shadow))
     iso_week, weekday = calendar_cell(run_on)
     rotated = rotation_for_night(list(range(1, 51)), iso_week, weekday)
     # I15 (2026-10-03, ruling R-13): this read GREEN unconditionally. The
@@ -1152,4 +1180,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # F20 / CL-1339: record what this process runs, for the nightly's runtime reach check. Armed
+    # here and never in main(), so a test driving main() never claims this root; fail-open.
+    try:
+        from adaptive_apex.health.runtime_reach import arm_process
+        arm_process("nightly")
+    except Exception:
+        pass
     sys.exit(main())
