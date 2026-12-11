@@ -3846,6 +3846,8 @@ FAULT_CLASS: Dict[str, str] = {
     # his quoted word read as a partial qualifier: the ledger rules it, the
     # reader drops it
     "CL-1422": "K05",
+    # a per-day budget line read with a lifetime spend total
+    "CL-1424": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

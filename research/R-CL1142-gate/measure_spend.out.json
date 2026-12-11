@@ -1,0 +1,452 @@
+{
+ "universe_latest": "universe_u-2026-12-11.json",
+ "universe_nodes": 1187,
+ "ledger": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\prospecting\\fabric_ledger.jsonl",
+ "rows": 160692,
+ "lifetime_spend": {
+  "data_fetch_cost": 903.0,
+  "pilot_capital": 0.1512
+ },
+ "per_day_max": {
+  "data_fetch_cost": [
+   "2026-09-18",
+   414.0
+  ],
+  "pilot_capital": [
+   "2026-09-03",
+   0.1512
+  ]
+ },
+ "per_day_days_with_spend": {
+  "data_fetch_cost": 6,
+  "pilot_capital": 1
+ },
+ "spend_by_event": {
+  "BUDGET_REALLOCATION": {
+   "data_fetch_cost": 128.0,
+   "pilot_capital": 0.1512
+  },
+  "ACQUISITION_FETCH": {
+   "data_fetch_cost": 775.0
+  }
+ },
+ "acquisition_by_day": {
+  "2026-09-01": {
+   "proposal_unfetched": 26
+  },
+  "2026-09-02": {
+   "proposal_unfetched": 78
+  },
+  "2026-09-03": {
+   "proposal_unfetched": 13
+  },
+  "2026-09-04": {
+   "proposal_unfetched": 60
+  },
+  "2026-09-05": {
+   "proposal_unfetched": 17
+  },
+  "2026-09-06": {
+   "proposal_unfetched": 17
+  },
+  "2026-09-07": {
+   "proposal_unfetched": 17
+  },
+  "2026-09-08": {
+   "failed": 809,
+   "proposal_unfetched": 809,
+   "metered": 181
+  },
+  "2026-09-09": {
+   "failed": 2238,
+   "proposal_unfetched": 2238,
+   "metered": 178
+  },
+  "2026-09-10": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-11": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-12": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-13": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-14": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-15": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-16": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-17": {
+   "failed": 208,
+   "proposal_unfetched": 208
+  },
+  "2026-09-18": {
+   "failed": 442,
+   "proposal_unfetched": 442,
+   "metered": 414
+  },
+  "2026-09-19": {
+   "failed": 234,
+   "proposal_unfetched": 234
+  },
+  "2026-09-20": {
+   "failed": 234,
+   "proposal_unfetched": 234
+  },
+  "2026-09-21": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-22": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-23": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-24": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-25": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-26": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-27": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-28": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-29": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-09-30": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-01": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-02": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-03": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-04": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-05": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-06": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-07": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-08": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-09": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-10": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-11": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-12": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-13": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-14": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-15": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-16": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-17": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-18": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-19": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-20": {
+   "failed": 233,
+   "proposal_unfetched": 233
+  },
+  "2026-10-21": {
+   "failed": 232,
+   "proposal_unfetched": 232,
+   "metered": 1
+  },
+  "2026-10-22": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-23": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-24": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-25": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-26": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-27": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-28": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-29": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-30": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-10-31": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-01": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-02": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-03": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-04": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-05": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-06": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-07": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-08": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-09": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-10": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-11": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-12": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-13": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-14": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-15": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-16": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-17": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-18": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-19": {
+   "failed": 232,
+   "proposal_unfetched": 232
+  },
+  "2026-11-20": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-21": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-22": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-23": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-24": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-25": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-26": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-27": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-28": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-29": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-11-30": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-12-01": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-12-02": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-12-03": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-12-04": {
+   "failed": 231,
+   "proposal_unfetched": 231
+  },
+  "2026-12-05": {
+   "failed": 230,
+   "proposal_unfetched": 230,
+   "metered": 1
+  },
+  "2026-12-06": {
+   "failed": 230,
+   "proposal_unfetched": 230
+  },
+  "2026-12-07": {
+   "failed": 230,
+   "proposal_unfetched": 230
+  },
+  "2026-12-08": {
+   "failed": 230,
+   "proposal_unfetched": 230
+  },
+  "2026-12-09": {
+   "failed": 230,
+   "proposal_unfetched": 230
+  },
+  "2026-12-10": {
+   "failed": 230,
+   "proposal_unfetched": 230
+  },
+  "2026-12-11": {
+   "failed": 230,
+   "proposal_unfetched": 230
+  }
+ },
+ "acquisition_totals": {
+  "proposal_unfetched": 24874,
+  "failed": 24646,
+  "metered": 775
+ },
+ "reserve_banked_rows": 0,
+ "focus_decisions": {
+  "authorised": 976
+ },
+ "focus_days": 101,
+ "max_allocating_ticks_in_a_day": 11
+}
