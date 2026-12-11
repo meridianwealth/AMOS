@@ -3,8 +3,10 @@
  "cluster": "F43-TRUSTED-PREFIX-UNENFORCED",
  "dispositions": {
   "1115": "DONE",
+  "1266": "DONE",
+  "1267": "DONE",
   "957": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A11"
+ "session": "A13"
 }
