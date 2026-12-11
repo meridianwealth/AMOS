@@ -253,3 +253,14 @@ are recorded in the build's addendum.
 - The gate confirms the break-test: (a) is noise at today's N, and (b) holds without losing the demotion once the
   evidence exists.
 - It also confirms the stated cost: at today's pass rates (b) seldom moves a weight.
+
+## 6. Break test (step 14), registered (session A13, 2026-12-11)
+
+### Break test F331-VINDICATION-INPUTS-UNWRITTEN#1
+- attack the check's own claim :: `artifacts/mc_cl1412_vindication_step/plant_sign_20261211.json` (the raw sign run as the shipped rule fails criteria (a) and (b) on every seed)
+- include files I did not write :: `research/data/R-CL1412/measure_arms_jr.py` run over the live `data/prospecting/fabric_ledger.jsonl` and `data/trials/kc4_pool.jsonl`, both written by the loops, not by this build
+- vary the world size :: `artifacts/mc_cl1412_vindication_step/run_20261211.json` (its `scaled_20x` leg: the worse class drops in 97.8-98.4% at 20x the measured N)
+- try the obvious fix and show it is wrong :: `adaptive_apex/prospecting/exploration_slice.py:85` (wiring `build_slice`'s caller writes no yield: its body has no outcome term); option (a), the raw sign, fails at `artifacts/mc_cl1412_vindication_step/plant_sign_20261211.json`
+- run it where I did not write the tests :: `tests/test_learning_wires_fabric.py` and `tests/test_overlay_adoption_2026_09_03.py` pass on the build inside the focused run (addendum 1716)
+- reproduce on the unchanged code first :: commit 6a56bdd0 (section 5: the plants run on HEAD's three modules, 6 of the 7 tests in that file RED)
+- walk it on the AST, not on a string :: NOT PERFORMED (no check here is a code-walk; the hand-down class is parsed from the finding text by `class_at_handdown`, a stated string marker written by one writer, `handoff.sync`)
