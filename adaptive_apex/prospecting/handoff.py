@@ -117,6 +117,14 @@ def sync(*, ledger: FabricLedger, on: str, tick: str, pool_path,
             existing.setdefault(e.strategy_id, set()).add(state)
     table = {_bare(str(r.get("instrument"))) for r in table_rows
              if r.get("instrument")}
+    # F331 / CL-1412: the row's P-R40 stamp class, written onto the hand_off
+    # finding so the boundary reads the class the row had when it was handed
+    # down (the fabric keeps no table history). The key is
+    # vindication_arms.stamp_class, the one boundary_learning weights by.
+    from adaptive_apex.prospecting.vindication_arms import (
+        CLASS_END, CLASS_MARK, stamp_class)
+    class_of = {_bare(str(r.get("instrument"))): stamp_class(r.get("stamps"))
+                for r in table_rows if r.get("instrument")}
     patch_of: Dict[str, str] = {}
     for n in snapshot_nodes:
         inst = getattr(n, "instrument", None) or (n.get("instrument") if isinstance(n, Mapping) else None)
@@ -150,6 +158,7 @@ def sync(*, ledger: FabricLedger, on: str, tick: str, pool_path,
             strategy_id=sid,
             findings=(f"{inst} {s['bar']}: spawned {s['date']} by the "
                       f"creation loop from a table row; {finding}; "
+                      f"{CLASS_MARK}{class_of[_bare(inst)]}{CLASS_END}; "
                       "join on the CURRENT table (no table history kept)")))
         rep["written"] += 1
         head = finding.split(" (")[0]
