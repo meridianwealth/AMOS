@@ -96,3 +96,29 @@ and in every other shape it refuses rather than books. A and D each book 100x wr
 6. **A settled ruling it re-opens:** none. "Keep it open" (addendum 1654) is honoured: CL-1350 stays OPEN.
 7. **An existing module it duplicates:** none. It reuses `VenueFill.price_units_per_money_unit` (CL-713) and adds
    no second unit table.
+
+## 4. Step 4a: pre-registration of the replication
+
+**Four-step: step 4 of 4 (pre-registration, committed before the replication runs)**
+
+**The gate.** `scripts/mc_cl1350_flex_unit.py`, an EXISTING gate committed with the build at 11d323a7, blob
+`00839608a12545ee42efb26562ee0f22ccf62b4f`, unchanged at the results commit. It was run twice before this note
+(`research/data/R-CL1145/mc_run.txt`); this pre-registration fixes the third run in advance.
+
+**Seeds.** The gate's fixed seeds 1350 and 7, plus the fresh seed 1724 (chosen a priori: the number of the
+addendum this act cites, never run before), passed as `--fresh 1724`.
+
+**Deciding inputs:** W_worlds, M_modes, S_seeds
+
+- W_worlds = 300 per seed (the gate's literal `WORLDS`).
+- M_modes = 3: healthy, `--plant-default-unit`, `--plant-cash-mismatch`.
+- S_seeds = 3: 1350, 7, 1724.
+
+**Predictions, each all-or-nothing.** Materiality: one 100x booking moves a venue's book by its whole notional, so
+one wrong world fails P1.
+- **P1 (healthy, B').** WRONG = 0 and REFUSED_GE_1GBP = 0 in every seed.
+- **P2 (plant, the pre-F79 unit 1.0).** WRONG > 0 in every seed, every WRONG a pence world (WRONG = WRONG_PENCE).
+- **P3 (plant, cash 10p off).** RIGHT + WRONG = 0 in every seed (all refused).
+
+**Verdict rule.** GREEN when P1-P3 hold. Any miss is recorded as it fell, and the gate is not repaired in this act.
+The record is `research/data/R-CL1350-1/rep_run.txt`, written by the three runs' own output.
