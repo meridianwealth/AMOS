@@ -192,3 +192,13 @@ value is on scale, so a real move of that size is never lost, only held and name
 - The cause of 2026-10-10's 899.0 is not on record (vintages start 2026-10-17); CL-482 now holds
   back a partial newest bar, which is the likely class.
 - The bound is R-CL1183-1's, PROVISIONAL; it moves if that ruling moves it.
+
+### Break test F320-T1-EQUITY-UNMARKED-STEP#1
+*(Session A11, worktree wt-A11, 2026-12-11; performed on bcfe8c44 by a session that did not write the build.)*
+- attack the check's own claim :: `research/data/R-CL1397/breaktest_probe.txt` (an inf close is HELD; a NaN close STEPS, since NaN fails both comparisons in `adaptive_apex/testing/t1_paper.py:362`; not live: `adaptive_apex/data_vendors/market_data.py:1129` refuses a non-finite vendor value, CL-1268, so a NaN cannot reach the engine from the vendor path; carried as a LIMIT)
+- include files I did not write :: `research/data/R-CL1397/breaktest_peer_tests.txt` (tests/test_t1_paper.py and tests/test_forward_exposure.py with the plants: 43 passed)
+- vary the world size :: `research/data/R-CL1397/breaktest_probe.txt` (ratios 9.99 and 0.1001 step, 10 and 0.1 hold, 0.5 and 2 step: the bound is inclusive both ways, as budget_estimator.py:425 reads it)
+- try the obvious fix and show it is wrong :: `tests/test_cl1397_scale_break.py:89` (deleting the bar, BNHLS's history rule, would lose a persisting real rescale; the hold keeps it named every cycle, and `tests/test_cl1397_scale_break.py:79` shows a corrected print steps as if never wrong)
+- run it where I did not write the tests :: `research/data/R-CL1397/breaktest_peer_tests.txt` (run in wt-A11 by A11; the build is A1's)
+- reproduce on the unchanged code first :: `research/cl1397_head_run.txt` (13 failed, 3 passed on b2d2b915)
+- walk it on the AST, not on a string :: `research/data/R-CL1397/breaktest_probe.py` (ast.walk finds one _scale_break call in each of the four engines: step_paper, _step_paper_delayed, step_paper_averaged, _step_averaged_delayed)

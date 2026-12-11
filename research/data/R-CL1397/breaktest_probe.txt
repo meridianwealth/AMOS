@@ -1,0 +1,15 @@
+AST: functions calling _scale_break
+  step_paper: 1 call(s), line 427
+  _step_paper_delayed: 1 call(s), line 668
+  step_paper_averaged: 1 call(s), line 853
+  _step_averaged_delayed: 1 call(s), line 980
+BOUNDARY (bound=10.0)
+  ratio 9.99: stepped
+  ratio 10: HELD
+  ratio 0.1001: stepped
+  ratio 0.1: HELD
+  ratio 0.5: stepped
+  ratio 2: stepped
+ATTACK: non-finite closes
+  close nan: stepped
+  close inf: HELD
