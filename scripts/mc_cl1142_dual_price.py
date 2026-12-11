@@ -299,6 +299,7 @@ def main():
     if a.out:
         from adaptive_apex.governance.gate_report import write_record
         text = json.dumps({"gate": "scripts/mc_cl1142_dual_price.py", "R24": R24,
+                           "feasibility": rows[0]["feasibility"],     # section 12: top level
                            "runs": rows, "verdict": verdict}, indent=1, sort_keys=True)
         print("record:", write_record(text + "\n", a.out))
 
