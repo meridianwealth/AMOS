@@ -225,7 +225,7 @@ truncated near 125 characters. Rows marked "read 2026-12-10 by A7" are A7's full
 | A (read 2026-12-10 by A7, partial) | Dwork et al. 2015, arXiv 1506.02629, https://arxiv.org/abs/1506.02629 | partial (100k of 159k characters) | "Reusing a holdout set adaptively multiple times can easily lead to overfitting to the holdout set itself." | i.i.d., fixed holdout | D4 makes every bar a read holdout bar. Reuse is harmless only while nothing chosen depends on earlier answers. |
 | C (preprint) | Cerqueira, Torgo & Soares, arXiv 2104.00584, https://ar5iv.labs.arxiv.org/html/2104.00584 | PRIMARY, about full | "the accuracy of the estimators for selecting the best solution is low" / "breaking the temporal order of observations during model selection is, in general, not problematic" | choosing 1 forecaster of 50 on 3,111 daily series | **Argues the other way, against D1:** for SELECTION, a single holdout lost 0.58% against 0.28% for blocked CV. That is selection loss, not false-pass rate. |
 | C (one test window) | Gort et al., arXiv 2209.05559, https://ar5iv.labs.arxiv.org/html/2209.05559 | full | "the least overfitting agent PPO (with combinatorial CV method) outperforms the conventional agents" | 10 crypto assets, 5m bars, one window in which every agent lost money | CPCV against walk-forward, with no power to generalise; never leaned on. |
-| E | our own: false-pass rate, power, staleness and regime coverage of D1 to D5 on OUR series | — | — | — | No source measures a trading-strategy holdout's false-pass rate by design on non-stationary price series. **Step 4's simulation.** |
+| ~~E~~ NOT USED as a source (our own experiment, no external locator; it is step 4) | our own: false-pass rate, power, staleness and regime coverage of D1 to D5 on OUR series | — | — | — | No source measures a trading-strategy holdout's false-pass rate by design on non-stationary price series. **Step 4's simulation.** |
 
 **The seasonal holdout (D2 and D2s): no source.** Three searches (in the sources file) found only a grade-C
 tutorial that uses "same season last year" as a forecasting BASELINE, not as a holdout. No source measures
@@ -601,3 +601,30 @@ and REMOVE, and the index locator misplaced on 469 of 469.
     seeds, and fell 0.2 points short of the pre-registered bar on the third. Lengthening within §46.9's
     "at least 25%" is the open lever. It would take its own pre-registration with more seeds before any
     build.
+
+## 7. Pre-registration 3 — section 6 reproduced through a wrapper, one record per seed with its feasibility block at top level (fixed before the wrapper is written)
+
+**Why.** The readiness reader's F2 (R-CL951-1 o4e, addendum 1542) reads a record's TOP-LEVEL `feasibility`
+block. Gate 567fcd52 nested it under each seed (`records[i].gate.feasibility`), so section 6's records do
+not carry it where it is read. The gate cannot be edited after its results. The cure on record is A7's
+(R-CL96-1 section 10): a wrapper runs the gate under test on EXACTLY section 6's seeds and plants, so
+nothing is re-mined, and writes one record per seed with the block at top level. Section 6's step-2 table
+row E was also marked NOT USED as a source (it is this note's own experiment and has no external locator).
+No figure, criterion or verdict changes.
+
+The gate under test: `scripts/mc_cl1269_holdout_design.py` at blob `1446099541bce5f4b83f3d0e14a25d9e4cd43a8f`
+
+The wrapper is `scripts/mc_cl1269_rep_wrapper.py`, committed alone after this section. It calls the gate
+under test's own `load_world`, `run_seed`, `cq1` and `decide`, and adds nothing to the scoring.
+
+Sections 4 and 5's worlds, designs, criteria, plants and decision rule are kept unchanged.
+
+**Deciding inputs:** null_cells_1d, null_cells_4h, edge_cells_1d, edge_cells_4h
+
+Each is counted from the world before any cell is scored, by the gate under test's
+`prereg_feasibility.require_inputs` call. The wrapper lifts that block to the record's top level.
+
+**Seeds:** 1269, 20261211 and 739961 (section 6's, the last being the ordinal of 2026-12-11), and the plants
+on 1269. Expected: figures identical to section 6's and the verdict GREEN, with P1, P2 and P3 RED. A
+different figure is itself a finding (non-determinism). The records go to
+`artifacts/mc_cl1269_holdout_design_rep_2026-12-11/`.
