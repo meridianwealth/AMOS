@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "note": "research/R-F14-16-rulings-1111-1217.md",
+ "claims": [
+  {
+   "key": "048e7f2f305a2eb2",
+   "claim": "Whether the company is \"small\" under s931B, or has made an s931R election.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "s931B/s931R status not in any readable source",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "157fc64c6be3f8b2",
+   "claim": "Seed: 61111; (i) recovery fails: 0; (ii) non-dividend fails: 0; (iii) ADR fails: 0; (iv) vintage fails: 0; plant W0 fails (i): 500 of 500; twin fails: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "seed 61111 all zero fails, plant 500/500",
+   "run": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9"
+  },
+  {
+   "key": "232d0cb8c9e6a959",
+   "claim": "The two step-1 breaks, each fixed:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "step-1 breaks claim appears only in note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "278584d5bb25b0f4",
+   "claim": "The only full-text source (Rossi 2011) says errors are found by a second source.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "Rossi 2011 content only quoted in note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "2aa4f4b4ddc220e7",
+   "claim": "Simulation leg: scripts/mc_cl1111_withholding.py (record artifacts/mc_cl1111_withholding/run_20261211.json)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "record exists with gate mc_cl1111_withholding",
+   "run": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9"
+  },
+  {
+   "key": "43ee78e161b4fe27",
+   "claim": "Its overstatement is about 0.15 x yield a year, 0.05% to 0.5% on the measured names.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "overstatement range only stated in the note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "640c2ecc33055a7e",
+   "claim": "(v), untaxed after the ohlcv file's last date. 502, 500 and 500 planted dividends, about one per timeline, fall in the 60 days a stale ohlcv vintage does not cover.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "after_ohlcv_untaxed 502, 500, 500",
+   "run": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9"
+  },
+  {
+   "key": "69b6b507d5d36fe9",
+   "claim": "On the book's measured yields (step 1, at most 2.73%) the gap is under 0.0006.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1111_withholding.py",
+   "why": "2.73% measured yield not found; y-squared scaling only",
+   "run": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9"
+  },
+  {
+   "key": "7519ce03f5545f88",
+   "claim": "Seed: 20261211; (i) recovery fails: 0; (ii) non-dividend fails: 0; (iii) ADR fails: 0; (iv) vintage fails: 0; plant W0 fails (i): 500 of 500; twin fails: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "seed 20261211: all fails 0, plant 500, twin 0",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "759053da1162bb5e",
+   "claim": "No issuer country is cached: data/cache/fundamentals/ holds 61 files, and none for the three ADRs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/cache/fundamentals/fetch_log.jsonl",
+   "why": "61 entries incl. log; no PSO, AIQUY, ATEYY files",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "7615341159e0e314",
+   "claim": "V1, parked. Buying a second equity/fx feed is a spend and a vendor choice: his alone (WO-2026-09-16-BT-G04).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "G04 witness-feeds request recorded as open order",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "78d29557f60e7b48",
+   "claim": "It is stated as still open.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "open status asserted only in note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "7c917cd6bd74f76c",
+   "claim": "VERDICT by the rule fixed at a148cf5b: BUILD W15.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "verdict true on all three seeds",
+   "run": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9"
+  },
+  {
+   "key": "895f2742b4f73b4b",
+   "claim": "What it does. The forward stage (T0 and T1) credits a .US daily leg's dividends net of 15%.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "scripts/mc_cl1111_withholding.py",
+   "why": "transform only in gate script; no forward-stage code wires it",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "8bf69f78e0db60c3",
+   "claim": "Why 15%. It is the treaty rate (A, Art.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "treaty rate sourced only to external treaty via note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "a7692f0c23fdfcbe",
+   "claim": "A NEW .US instrument of a non-US issuer is taxed at 15% until it is added to the exception list.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1111_withholding.py",
+   "why": "only listed ADR symbols are exempt; others taxed at 15%",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "adef2be5151a560c",
+   "claim": "Fresh seed 61111, distinct from 1111 and 20261211;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "seeds 1111, 20261211 fixed; 61111 fresh",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "b6db7eaa52408758",
+   "claim": "What Hussain alone settles. Whether a W-8BEN-E claiming the treaty is on file (if not, the rate is 30%).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "W-8BEN-E filing status not recorded in any source",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "bb0c8dafb5e80c7f",
+   "claim": "No figure, threshold or policy moves in R-CL1217-1, so its step 4 has no simulation.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "no-simulation statement only in note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "bb6e36850a6a6c17",
+   "claim": "The reading of bar (i) (\"which C\") was fixed in the gate's docstring, committed at 19ec5738 before the run, as the vendor's own factor convention.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1111_withholding.py",
+   "why": "docstring fixes vendor factor convention; commit not opened",
+   "run": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9"
+  },
+  {
+   "key": "c2a1482a646e1a08",
+   "claim": "10) for a UK company's portfolio holding.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "treaty article cited only in research note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "c3727d315f01d8ae",
+   "claim": "Seed: 1111; (i) recovery fails: 0; (ii) non-dividend fails: 0; (iii) ADR fails: 0; (iv) vintage fails: 0; plant W0 fails (i): 500 of 500; twin fails: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "seed 1111: all fails 0, plant 500, twin 0",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "c3afe74b5542bbac",
+   "claim": "That is engineering, not his ruling, and it is NOT built in this hand.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/broker_bars.py",
+   "why": "reader raises on DELAYED data, no settled-bar rule",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "c8e404b371006a85",
+   "claim": "V2, next. The broker's own daily history (runtime/broker_bars.py) as the second witness for the IBKR- and Kraken-routed legs (the 29 .US legs, the ISUS/.LSE leg and the .CC leg: 31 or 32 of 49).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "leg counts only in note",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "d744c78e9fd674a0",
+   "claim": "The build puts the same declaration on the Stage 1 paper book's own reading (the S1-1 comparator is built from the same vendor series as the strategy).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F14-16-rulings-1111-1217.md",
+   "why": "build described only in note; no code found",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "da993f582be67ffa",
+   "claim": "Run 2026-12-11 by py -3.14 scripts/mc_cl1111_withholding.py --seed 61111 --out artifacts/mc_cl1111_withholding/run_20261211.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "record exists with seed 61111 per gate",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "dd2e60a86f12108a",
+   "claim": "500 timelines per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "n is 500 in record",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "e8260c1bc405623f",
+   "claim": "It reads each ex-date's gross yield from the leg's own ohlcv cache (1 - f(t-1)/f(t), f = adjusted_close / close) and scales the adjusted series so that each ex-date's return is C_t / (C_{t-1} (1 - 0.85 y)) in place of C_t / (C_{t-1} (1 - y)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1111_withholding.py",
+   "why": "net_of_withholding implements stated factor and scaling",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "f6cef9824d9fc3f7",
+   "claim": "The pre-registration below is R-CL1111-1's.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1111_withholding.py",
+   "why": "docstring states pre-registered at a148cf5b",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "f7073a0f75a3d41c",
+   "claim": "The convention gap. The vendor's factor convention differs from the economic reinvestment convention (1 + 0.85 y) by up to 0.0059 to 0.0063 on one ex-date, at the 9% specials (second order in y).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1111_withholding/run_20261211.json",
+   "why": "econ_gap_max 0.00593 to 0.00627",
+   "run": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9"
+  },
+  {
+   "key": "f8aa972fe8c54eed",
+   "claim": "Share distributions. Any factor step at or above 10%, or on a date split_records names, is not a dividend and is never taxed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1111_withholding.py",
+   "why": "DIVIDEND_CEILING 0.10 and not_dividend_dates exclusion in code",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  },
+  {
+   "key": "fb4e10a58f2303a8",
+   "claim": "V0, built now. witnesses.py already says every equity and fx mark is single-witness.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/data_vendors/witnesses.py",
+   "why": "header says mark is single-witness EODHD",
+   "run": "1a351832-944e-4aae-ba49-af22d17f5df5"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1a351832-944e-4aae-ba49-af22d17f5df5",
+   "cost_usd": 0.37146579999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "b85affb8-e542-4a59-a6ad-6d5429dc9bd9",
+   "cost_usd": 0.2160932,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
+   "as_of": "2026-12-11"
+  }
+ ]
+}
