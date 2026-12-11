@@ -40,7 +40,7 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Mapping, Optional, Tuple
 
 SYNCED_BASENAME = "instrument_universe_synced.yaml"
 
@@ -69,6 +69,38 @@ def creation_symbol(instrument: str, venue: Optional[str]) -> str:
     "AZN.US" with "AZN.LSE", and seven such namesakes sit in creation's
     universe (measured 2026-12-11, research/R-CL1431-attention-match.md)."""
     return f"{instrument}.CC" if venue == "kraken" else instrument
+
+
+def row_symbols(instrument: str, venue: Optional[str]) -> List[str]:
+    """Every creation symbol a fabric (instrument, venue) can be hunted
+    under, for a JOIN keyed on the creation side (F336 / CL-1432,
+    2026-12-11). With a venue it is `creation_symbol`'s one spelling; with
+    none (a bare mapping, or a test row) it is either spelling the bridge
+    can write, the instrument or the instrument plus ".CC". Never a base:
+    "ASML.US" and "ASML.AS" are two keys, not one."""
+    instrument = str(instrument)
+    return ([creation_symbol(instrument, venue)] if venue
+            else [instrument, creation_symbol(instrument, "kraken")])
+
+
+def spawn_symbols(symbol: str) -> List[str]:
+    """The keys a creation-side symbol is looked up under in a
+    `row_symbols`-keyed map (F336 / CL-1432). The symbol itself, and, for a
+    symbol with no "." at all, the same symbol plus ".CC": the pool's early
+    crypto spawns are spelled by the bare pair ("BTC-USD", S-CL-001, before
+    the bridge wrote ".CC"), which names exactly one kraken instrument. A
+    symbol with a suffix is looked up exactly and never cut."""
+    symbol = str(symbol)
+    return [symbol] if "." in symbol else [symbol, f"{symbol}.CC"]
+
+
+def lookup(keyed: Mapping, symbol: str):
+    """`keyed`'s value for a creation-side `symbol` through `spawn_symbols`,
+    or None (F336 / CL-1432)."""
+    for k in spawn_symbols(symbol):
+        if k in keyed:
+            return keyed[k]
+    return None
 
 
 def build_synced_universe(buckets_path: str, *,
@@ -218,10 +250,7 @@ def attention_order(cells: List[dict],
         inst = row.get("instrument")
         if not inst:
             continue
-        inst = str(inst)
-        venue = row.get("venue")
-        syms = ([creation_symbol(inst, venue)] if venue
-                else [inst, creation_symbol(inst, "kraken")])
+        syms = row_symbols(str(inst), row.get("venue"))
         try:
             value = float(row.get("index_value") or 0.0)
         except (TypeError, ValueError):

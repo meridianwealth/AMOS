@@ -48,10 +48,6 @@ from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 _LOOK_COST = dict(LOOK_COST)
 
 
-def _bare(sym: str) -> str:
-    return sym.rsplit(".", 1)[0] if "." in sym else sym
-
-
 def spawned_strategies(pool_path) -> List[dict]:
     """(strategy_id, instrument, date) for every spawned strategy in the
     KC4 pool — REGISTERED rows of type 'episode' with a strategy id."""
@@ -115,31 +111,42 @@ def sync(*, ledger: FabricLedger, on: str, tick: str, pool_path,
             state = ("ready" if "gate: ready" in f else
                      "not-ready" if "gate: not-ready" in f else "unmeasured")
             existing.setdefault(e.strategy_id, set()).add(state)
-    table = {_bare(str(r.get("instrument"))) for r in table_rows
-             if r.get("instrument")}
+    # F336 / CL-1432: every join below keys a fabric row by
+    # creation_universe_sync.row_symbols and looks a spawn up through
+    # spawn_symbols, exactly; a base cut made "ASML.US" and "ASML.AS" one
+    # key, handing one listing down on the other's row, class and patch.
+    from adaptive_apex.prospecting.creation_universe_sync import (
+        lookup, row_symbols)
+    table = {k: True for r in table_rows if r.get("instrument")
+             for k in row_symbols(str(r.get("instrument")), r.get("venue"))}
     # F331 / CL-1412: the row's P-R40 stamp class, written onto the hand_off
     # finding so the boundary reads the class the row had when it was handed
     # down (the fabric keeps no table history). The key is
     # vindication_arms.stamp_class, the one boundary_learning weights by.
     from adaptive_apex.prospecting.vindication_arms import (
         CLASS_END, CLASS_MARK, stamp_class)
-    class_of = {_bare(str(r.get("instrument"))): stamp_class(r.get("stamps"))
-                for r in table_rows if r.get("instrument")}
+    class_of: Dict[str, str] = {}
+    for r in table_rows:
+        if r.get("instrument"):
+            for k in row_symbols(str(r.get("instrument")), r.get("venue")):
+                class_of.setdefault(k, stamp_class(r.get("stamps")))
     patch_of: Dict[str, str] = {}
     for n in snapshot_nodes:
         inst = getattr(n, "instrument", None) or (n.get("instrument") if isinstance(n, Mapping) else None)
         patch = getattr(n, "patch_id", None) or (n.get("patch_id") if isinstance(n, Mapping) else None)
+        venue = getattr(n, "venue", None) or (n.get("venue") if isinstance(n, Mapping) else None)
         if inst and patch:
-            patch_of.setdefault(_bare(str(inst)), str(patch))
+            for k in row_symbols(str(inst), venue):
+                patch_of.setdefault(k, str(patch))
     gate_records = gate_records or {}
     rep = {"written": 0, "already_recorded": 0, "not_on_table": 0,
            "no_patch": 0, "findings": {}}
     for s in spawned_strategies(pool_path):
         sid, inst = s["strategy_id"], s["instrument"]
-        if _bare(inst) not in table:
+        if lookup(table, inst) is None:
             rep["not_on_table"] += 1
             continue
-        patch = patch_of.get(_bare(inst))
+        patch = lookup(patch_of, inst)
         if patch is None:
             rep["no_patch"] += 1
             continue
@@ -158,7 +165,7 @@ def sync(*, ledger: FabricLedger, on: str, tick: str, pool_path,
             strategy_id=sid,
             findings=(f"{inst} {s['bar']}: spawned {s['date']} by the "
                       f"creation loop from a table row; {finding}; "
-                      f"{CLASS_MARK}{class_of[_bare(inst)]}{CLASS_END}; "
+                      f"{CLASS_MARK}{lookup(class_of, inst)}{CLASS_END}; "
                       "join on the CURRENT table (no table history kept)")))
         rep["written"] += 1
         head = finding.split(" (")[0]

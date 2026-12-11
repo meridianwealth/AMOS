@@ -1,0 +1,7 @@
+table rows 120 spawned 35139
+on table: old 3374 new 3374
+join differs (instrument, matched only by): {}
+class differs on both-matched: {}
+snapshot niverse_u-2026-12-11.json patch differs: 0 spawns; distinct 0
+creation universe files []
+symbols 914 prior_order weight/stamp differs: 0

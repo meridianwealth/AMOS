@@ -1,0 +1,8 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1432_namesake_join.py::test_plant_prior_order_namesakes_read_their_own_stamps
+FAILED tests/test_cl1432_namesake_join.py::test_plant_prior_order_off_table_listing_stays_unmeasured
+FAILED tests/test_cl1432_namesake_join.py::test_plant_handoff_off_table_namesake_is_not_handed_down
+FAILED tests/test_cl1432_namesake_join.py::test_plant_handoff_namesake_carries_its_own_class_and_patch
+FAILED tests/test_cl1432_namesake_join.py::test_plant_vindication_patch_is_not_read_across_namesakes
+FAILED tests/test_cl1432_namesake_join.py::test_no_base_cut_left_in_the_three_joins
+6 failed, 4 passed in 6.19s

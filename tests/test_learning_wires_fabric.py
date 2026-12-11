@@ -61,7 +61,10 @@ def test_handoff_joins_on_the_table_needs_a_patch_and_upgrades_unmeasured_once(t
          "instrument_bar_size": "CCC.US 1d", "date": "2026-09-03"},
         {"event": "RESOLVED", "trial_type": "episode", "strategy_id": "S1"}])
     ledger = FabricLedger(tmp_path / "ledger.jsonl")
-    rows = [{"instrument": "AAA"}, {"instrument": "CCC"}]
+    # F336 / CL-1432: rows spelled as the table stores them (suffix and
+    # venue); the bare "AAA" matched only by the base cut.
+    rows = [{"instrument": "AAA.US", "venue": "ibkr"},
+            {"instrument": "CCC.US", "venue": "ibkr"}]
     nodes = [_Node("AAA.US", "p/a")]                      # CCC has no patch
     rep = ho.sync(ledger=ledger, on="2026-09-18", tick="t1", pool_path=pool,
                   table_rows=rows, snapshot_nodes=nodes, gate_records={})

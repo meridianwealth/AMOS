@@ -1,0 +1,393 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  5%]
+............................................................F........... [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+....................................F................................... [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+...................................................................E.... [ 76%]
+........................................................................ [ 82%]
+...........................................................E............ [ 88%]
+........................................................................ [ 94%]
+.....F...........................................................        [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_twin_a_module_broken_at_head_for_its_own_reason_stays_inherited _
+[gw8] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-vq9kbw6b/ptqzxolqv2/pytest-of-info/pytest-0/popen-gw8/test_twin_a_module_broken_at_h0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        d = str(tmp_path / "r")
+        os.makedirs(d)
+        for a in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"),
+                  ("config", "user.name", "t"), ("config", "core.autocrlf", "false"),
+                  ("config", "commit.gpgsign", "false")):
+            git(d, *a)
+        _write(d, "adaptive_apex/__init__.py", "")
+        _write(d, "tests/helper_rows.py", "ROWS = [1, 2]\n")
+        _write(d, "config/knobs.txt", "7\n")
+        _write(d, "scripts/gate_reads_tests.py",
+               "from pathlib import Path\n"
+               "HEALTHY = (Path(__file__).resolve().parents[1] / 'tests' / 'helper_rows.py').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/gate_reads_config.py",
+               "from pathlib import Path\n"
+               "K = (Path(__file__).resolve().parents[1] / 'config' / 'knobs.txt').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/gate_reads_store.py",
+               "from pathlib import Path\n"
+               "S = (Path(__file__).resolve().parents[1] / 'data' / 'cache' / 'series.csv').read_text()\n"
+               + GUARD)
+        _write(d, "scripts/broken_at_head.py", "import a_module_nobody_has\n" + GUARD)
+        _write(d, "scripts/plain.py", "X = 1\n" + GUARD)
+>       git(d, "add", "-A")
+
+tests\test_cl907_import_check_blind_spot.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl907_import_check_blind_spot.py:33: in git
+    return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True, input=inp,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', 'add', '-A'],)
+kwargs = {'cwd': 'C:\\Users\\info\\AppData\\Local\\Temp\\as-vq9kbw6b\\ptqzxolqv2\\pytest-of-info\\pytest-0\\popen-gw8\\test_twi...aude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, ...}
+process = <Popen: returncode: 128 args: ['git', 'add', '-A']>, stdout = ''
+stderr = "error: unable to write file .git/objects/6a/7b3e272c1371f66870cf1b5427c87c985a0472: Permission denied\nerror: scripts... failed to insert into database\nerror: unable to index file 'scripts/broken_at_head.py'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'add', '-A']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+____________ ERROR at setup of test_old_addenda_are_not_re_judged _____________
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-vq9kbw6b/ptqzxolqv2/pytest-of-info/pytest-0/popen-gw1/test_old_addenda_are_not_re_ju0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        root = tmp_path / "r"
+        root.mkdir()
+        _git(root, "init", "-q")
+        _git(root, "config", "user.email", "t@t")
+        _git(root, "config", "user.name", "t")
+        _put(root, ".gitignore", "data/\n*.local.py\n")
+        _put(root, "scripts/old.py")
+        _put(root, "MILESTONE_LEDGER.md", HEAD_LEDGER)
+>       _git(root, "add", ".")
+
+tests\test_f48_cited_evidence_unstaged.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_f48_cited_evidence_unstaged.py:27: in _git
+    return subprocess.run(["git", "-C", str(root), *args], check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-vq9kbw6b\\ptqzxolqv2\\pytest-of-info\\pytest-0\\popen-gw1\\test_old_addenda_are_not_re_ju0\\r', 'add', '.'],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = b''
+stderr = b"error: unable to write file .git/objects/f7/b3a6450bd2a437d56ae6c38b7923e54fcf65fe: Permission denied\nerror: MILEST...ER.md: failed to insert into database\nerror: unable to index file 'MILESTONE_LEDGER.md'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-vq9kbw6b\\ptqzxolqv2\\pytest-of-info\\pytest-0\\popen-gw1\\test_old_addenda_are_not_re_ju0\\r', 'add', '.']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+_____________ test_stamp_prior_reorders_stably_and_never_filters ______________
+[gw11] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_stamp_prior_reorders_stably_and_never_filters():
+        cells = [{"symbol": "AAA.US", "_iv": "1d"}, {"symbol": "BBB.US", "_iv": "1d"},
+                 {"symbol": "CCC.US", "_iv": "1d"}, {"symbol": "BBB.US", "_iv": "1h"}]
+        rows = [{"instrument": "BBB", "stamps": {"timeframe_labels": {"1d": {"label": "SUITABLE"}}}},
+                {"instrument": "CCC", "stamps": {"timeframe_labels": {"1d": {"label": "UNSUITABLE"}}}}]
+        out, moved, labels = cf.prior_order(cells, rows)
+>       assert [c["symbol"] + c["_iv"] for c in out] == ["BBB.US1d", "AAA.US1d", "BBB.US1h", "CCC.US1d"]
+E       AssertionError: assert ['AAA.US1d', ...', 'BBB.US1h'] == ['BBB.US1d', ...', 'CCC.US1d']
+E         
+E         At index 0 diff: 'AAA.US1d' != 'BBB.US1d'
+E         Use -v to get more diff
+
+tests\test_learning_wires_creation.py:99: AssertionError
+_ test_handoff_joins_on_the_table_needs_a_patch_and_upgrades_unmeasured_once __
+[gw11] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-vq9kbw6b/ptqzxolqv2/pytest-of-info/pytest-0/popen-gw11/test_handoff_joins_on_the_tabl0')
+
+    def test_handoff_joins_on_the_table_needs_a_patch_and_upgrades_unmeasured_once(tmp_path):
+        pool = _pool(tmp_path, [
+            {"event": "REGISTERED", "trial_type": "episode", "strategy_id": "S1",
+             "instrument_bar_size": "AAA.US 1d", "date": "2026-09-01"},
+            {"event": "REGISTERED", "trial_type": "episode", "strategy_id": "S2",
+             "instrument_bar_size": "BBB.US 1d", "date": "2026-09-02"},
+            {"event": "REGISTERED", "trial_type": "episode", "strategy_id": "S3",
+             "instrument_bar_size": "CCC.US 1d", "date": "2026-09-03"},
+            {"event": "RESOLVED", "trial_type": "episode", "strategy_id": "S1"}])
+        ledger = FabricLedger(tmp_path / "ledger.jsonl")
+        rows = [{"instrument": "AAA"}, {"instrument": "CCC"}]
+        nodes = [_Node("AAA.US", "p/a")]                      # CCC has no patch
+        rep = ho.sync(ledger=ledger, on="2026-09-18", tick="t1", pool_path=pool,
+                      table_rows=rows, snapshot_nodes=nodes, gate_records={})
+>       assert rep == {"written": 1, "already_recorded": 0, "not_on_table": 1,
+                       "no_patch": 1, "findings": {"gate: unmeasured": 1}}
+E       AssertionError: assert {'already_rec...able': 3, ...} == {'already_rec...able': 1, ...}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'not_on_table': 3} != {'not_on_table': 1}
+E         {'no_patch': 0} != {'no_patch': 1}
+E         {'findings': {}} != {'\x1b[39;4...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\test_learning_wires_fabric.py:68: AssertionError
+____________ test_appends_line_endings_and_list_growth_stay_quiet _____________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-vq9kbw6b/ptqzxolqv2/pytest-of-info/pytest-0/popen-gw2/test_appends_line_endings_and_0')
+
+    def test_appends_line_endings_and_list_growth_stay_quiet(repo):
+>       _commit(repo, {"artifacts/s.jsonl": "a\n", "artifacts/l.json": "[1]", "artifacts/c.json": '{"x":1}\n'})
+
+tests\test_artifact_records.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_artifact_records.py:89: in _commit
+    _git(repo, "add", "-A")
+tests\test_artifact_records.py:68: in _git
+    subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True, env=git_env.scrubbed())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', 'add', '-A'],)
+kwargs = {'cwd': WindowsPath('C:/Users/info/AppData/Local/Temp/as-vq9kbw6b/ptqzxolqv2/pytest-of-info/pytest-0/popen-gw2/test_ap..._2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'add', '-A']>, stdout = b''
+stderr = b"error: unable to write file .git/objects/ba/ce2a0be1726eefc636c304f3af9621039df6fa: Permission denied\nerror: artifacts/l.json: failed to insert into database\nerror: unable to index file 'artifacts/l.json'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'add', '-A']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+=========================== short test summary info ===========================
+FAILED tests/test_learning_wires_creation.py::test_stamp_prior_reorders_stably_and_never_filters
+FAILED tests/test_learning_wires_fabric.py::test_handoff_joins_on_the_table_needs_a_patch_and_upgrades_unmeasured_once
+FAILED tests/test_artifact_records.py::test_appends_line_endings_and_list_growth_stay_quiet
+ERROR tests/test_cl907_import_check_blind_spot.py::test_twin_a_module_broken_at_head_for_its_own_reason_stays_inherited
+ERROR tests/test_f48_cited_evidence_unstaged.py::test_old_addenda_are_not_re_judged
+3 failed, 1212 passed, 2 errors in 547.32s (0:09:07)
+focused (test-select-4 direct, with scanners): 76 test file(s) for 5 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/prospecting/creation_universe_sync.py, adaptive_apex/prospecting/handoff.py, adaptive_apex/prospecting/vindication_arms.py, adaptive_apex/research/creation_feedback.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/prospecting/creation_universe_sync.py, adaptive_apex/prospecting/handoff.py, adaptive_apex/prospecting/vindication_arms.py, adaptive_apex/research/creation_feedback.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 9 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 9 collected, 9 passed (sealed, read-only, snapshot 4ff2602ae325, 17.9 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

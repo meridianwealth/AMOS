@@ -342,10 +342,6 @@ def simplicity_for_row(*, strategy_id: str, instrument, pool_path, on: str,
 
 # ------------------------------------------------------- C13 stamp priors
 
-def _bare(sym: str) -> str:
-    return sym.rsplit(".", 1)[0] if "." in sym else sym
-
-
 def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
                 ) -> Tuple[List[Mapping], int, dict]:
     """R-CL-30: the spawner's try-order weighted by P-R38 stamps. A stable
@@ -353,16 +349,25 @@ def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
     lowers priority, it never zeroes a cell), and never visible to the
     judge. Cells without a stamped bar carry the module's own UNMEASURED
     weight, so an unstamped intraday cell is neither promoted nor demoted
-    against its siblings."""
+    against its siblings.
+
+    *(F336 / CL-1432, 2026-12-11.)* A row's stamps are keyed by
+    `creation_universe_sync.row_symbols` and a cell is looked up through
+    `spawn_symbols`, exactly. Before, both sides were cut to a base at the
+    last ".", so "ASML.US" and "ASML.AS" shared one key and one listing's
+    stamps weighted the other's cells."""
+    from adaptive_apex.prospecting.creation_universe_sync import (
+        lookup, row_symbols)
     stamps = {}
     for r in targeting_rows:
         inst = r.get("instrument")
         if inst and isinstance(r.get("stamps"), Mapping):
-            stamps[_bare(str(inst))] = r["stamps"]
+            for k in row_symbols(str(inst), r.get("venue")):
+                stamps.setdefault(k, r["stamps"])
     weights: List[float] = []
     labels: Dict[str, int] = {}
     for c in cells:
-        st = stamps.get(_bare(str(c.get("symbol", ""))))
+        st = lookup(stamps, str(c.get("symbol", "")))
         bar = str(c.get("_iv", "1d"))
         if st is None:
             w, basis = 0.5, "no stamps for this instrument: UNMEASURED weight"

@@ -93,8 +93,10 @@ def test_pilot_floor_holds_and_its_provenance_names_the_evidence():
 def test_stamp_prior_reorders_stably_and_never_filters():
     cells = [{"symbol": "AAA.US", "_iv": "1d"}, {"symbol": "BBB.US", "_iv": "1d"},
              {"symbol": "CCC.US", "_iv": "1d"}, {"symbol": "BBB.US", "_iv": "1h"}]
-    rows = [{"instrument": "BBB", "stamps": {"timeframe_labels": {"1d": {"label": "SUITABLE"}}}},
-            {"instrument": "CCC", "stamps": {"timeframe_labels": {"1d": {"label": "UNSUITABLE"}}}}]
+    # F336 / CL-1432: rows spelled as the table stores them (instrument with
+    # its suffix, and a venue); the bare "BBB" matched only by the base cut.
+    rows = [{"instrument": "BBB.US", "venue": "ibkr", "stamps": {"timeframe_labels": {"1d": {"label": "SUITABLE"}}}},
+            {"instrument": "CCC.US", "venue": "ibkr", "stamps": {"timeframe_labels": {"1d": {"label": "UNSUITABLE"}}}}]
     out, moved, labels = cf.prior_order(cells, rows)
     assert [c["symbol"] + c["_iv"] for c in out] == ["BBB.US1d", "AAA.US1d", "BBB.US1h", "CCC.US1d"]
     assert moved == 2 and len(out) == len(cells)

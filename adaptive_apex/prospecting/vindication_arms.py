@@ -50,6 +50,7 @@ import json
 from pathlib import Path
 from typing import Dict, Mapping, Optional, Sequence
 
+from adaptive_apex.prospecting.creation_universe_sync import lookup, row_symbols
 from adaptive_apex.prospecting.fabric_ledger import FabricEvent
 
 #: The marker `handoff.sync` writes into a hand_off finding (CL-1412).
@@ -63,10 +64,6 @@ LIVE_ABSENT = ("absent: no matured shortfall-adjusted live contribution is "
 LEVEL_NOTE = ("per level: degenerate — the table carries no attention level "
               "and every row is placed by the L0 sentinel (rank_basis); the "
               "attention ladder is unwired (fabric contract step 3, defect 7)")
-
-
-def _bare(sym: str) -> str:
-    return sym.rsplit(".", 1)[0] if "." in sym else sym
 
 
 def stamp_class(stamps: Optional[Mapping]) -> str:
@@ -109,8 +106,10 @@ class _Patches:
                     p = f"{n['asset_class']}/{n['market']}/{n['segment']}"
                 except (KeyError, TypeError):
                     continue
-                out.setdefault(str(n.get("instrument")), p)
-                out.setdefault(_bare(str(n.get("instrument"))), p)
+                # F336 / CL-1432: keyed by row_symbols, never a base cut,
+                # so "ASML.AS" never reads "ASML.US"'s patch.
+                for k in row_symbols(str(n.get("instrument")), n.get("venue")):
+                    out.setdefault(k, p)
             self._cache[day] = out
         return self._cache[day]
 
@@ -118,8 +117,7 @@ class _Patches:
         earlier = [d for d in self._days if d <= on]
         if not earlier:
             return None
-        m = self._map(earlier[-1])
-        return m.get(instrument) or m.get(_bare(instrument))
+        return lookup(self._map(earlier[-1]), instrument)
 
 
 def _side() -> dict:
@@ -150,8 +148,11 @@ def measure(*, repo, phase_start: str, phase_end: str,
                 handed[e.strategy_id] = c
         elif e.event is FabricEvent.SHADOW_CHALLENGE and e.patch_id:
             shadow_on.setdefault(str(e.occurred_at), set()).add(e.patch_id)
-    table_class = {_bare(str(r.get("instrument"))): stamp_class(r.get("stamps"))
-                   for r in table_rows if r.get("instrument")}
+    table_class: Dict[str, str] = {}
+    for r in table_rows:
+        if r.get("instrument"):
+            for k in row_symbols(str(r.get("instrument")), r.get("venue")):
+                table_class.setdefault(k, stamp_class(r.get("stamps")))
     patches = _Patches(repo / "data" / "prospecting")
 
     table, shadow = _side(), _side()
@@ -180,7 +181,7 @@ def measure(*, repo, phase_start: str, phase_end: str,
             if cls is not None:
                 provenance["at hand-down"] += 1
             else:
-                cls = table_class.get(_bare(s["instrument"]))
+                cls = lookup(table_class, s["instrument"])
                 if cls is not None:
                     provenance["boundary table"] += 1
                 else:
