@@ -201,3 +201,59 @@ that was fetched and read. Anything that was not read in full is listed in 2.2 a
    ~5584: *"keyed on WHAT THE INSTRUMENT IS and not on the universe bucket: 125 fx pairs sit in
    `equities_singles`"*, so creation's cost no longer reads the bucket. It is not drafted as a new
    fault.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 3.1 Refinements, each from a break in step 1 or a finding in step 2
+
+- **R1 (break O1 c).** The sweep re-screens only `approved` verdicts whose `valid_until < on`. A
+  `pending_screen` row with no window is not swept, so the 74 are re-screened ONCE, at the first tick
+  past their window, and not on every tick after.
+- **R2 (break O1 b).** A verdict outside today's snapshot needs an asset class for `route`. It takes
+  the class from the newest snapshot in which the instrument appears. Where it never appeared, the
+  venue and spelling decide: kraken is crypto, `*.FOREX` is forex, a hand-file commodity is commodity,
+  and anything else is equity. That is the same split the gate's screeners are keyed on, so no new
+  classifier is written.
+- **R3 (break O1 d).** One shelf, one gate. The sweep calls the tick's own `ScreenOnTouchGate.route`
+  on the same `ScreeningBuckets`, before `buckets.save`, so the bridge reads the re-screened verdicts
+  from disk on the same tick. `pre_screener` is not changed: it screens snapshot nodes with no
+  verdict, which is a different set.
+- **R4 (step 2 finding 1; route step 4).** The bridge refuses an approval whose window has closed,
+  even if the sweep did not run on that tick (a crashed tick, a hand-run sync). A lapsed PASS then
+  never reaches the synced file, so the testing gate finds no universe row and reads `NO_RECORD`:
+  *"held until screened"* (addendum 665).
+- **Not taken: a date on the testing gate's universe read.** `screening_stage.resolve` takes no date.
+  Making it date-aware changes three runners' call shapes (`t1_paper_run`, `t2_live_run`,
+  `loop_tester`). With R4 it is needed only if the fabric stalls across a window boundary. That limit
+  is stated, and it is bounded by the fabric's own liveness alarm, not by this build.
+
+### 3.2 The recommendation, and its reason
+
+**Recommend O1 with R1 to R4.**
+- It is the only option that makes the bucket record true (step 1 table) and runs Q16's re-check on
+  everything held. S1 §3.1 and S3 §4.3 re-check all holdings, not only what is looked at.
+- It reads an undetermined status as not-PASS, which is S1 §2 and §3.3 and the gate's own fail-closed
+  rule. That keeps Q8: nothing past creation without a current PASS.
+- It loses no economic coverage. Each of the 74 is a mirror of a pair that is hunted and carries a
+  current PASS. It stops 7,882-and-growing trials that duplicate their twins, which is what the mirror
+  guard of 2026-09-09 was written to stop.
+
+**Why not the others.** O0 breaks Q8 and Q16. O2 turns the copy green and leaves the record false;
+by R3 that is a change, not a fix. O3 keeps the duplicate trials, re-opens the mirror guard and makes
+a second universe change.
+
+**Why this is still Hussain's call, not a provisional build.** It removes 74 symbols from creation's
+universe and changes what the Sharia screen's record says. Both are FIX_DRILL step 6 STOP classes,
+and `tools/fold_claim.py` refuses `--provisional` for Sharia rows. The ask is **R-CL1405-1**.
+
+### 3.3 What step 4 must be able to overturn
+
+- (a) O1 moves an in-window verdict, any of the 1,160.
+- (b) O1 drops an instrument whose screen still passes. Planted: a lapsed approval outside the
+  snapshot whose symbol still carries a PASS note in a universe file must re-approve with a new window
+  and stay synced.
+- (c) After O1, the testing gate still reads any of the 74 as PASS.
+- (d) After O1, a twin of any of the 74 loses its PASS (coverage lost).
+- (e) The window boundary is inclusive: a PASS with `valid_until == on` is not swept.
