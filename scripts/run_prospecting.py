@@ -383,7 +383,10 @@ def main() -> int:
                 record_refusal("level_moves", "PROSPECTING LOOP", _why, on,
                                detail=f"allocate_attention skipped for tick {tick}",
                                health_root=str(REPO / "data" / "health"))
-                return 0
+                # F322 / CL-1426: None is run_tick's "no allocation this
+                # tick" (the a-priori order); 0 was read as a rank map and
+                # crashed the cut, so the freeze cost the day's table.
+                return None
             # F208 / CL-729, PROVISIONAL (R-CL729-1 unruled; built under
             # ledger 0766b79b from research/R-CL729-fresh-four-steps.md):
             # the index's yield becomes fh, each patch's judged-pass rate
@@ -424,9 +427,14 @@ def main() -> int:
             if result.promoted:
                 print(f"shadow promotion: {result.promoted} displaced "
                       f"{result.displaced}")
-            ranks = {p: i for i, p in enumerate(result.focus)}
-            focus_ranks.update(ranks)
-            return ranks
+            # F322 / CL-1403: the cut gets every indexed patch's order and
+            # index (focus first, then by index), not the focus alone, so
+            # no unfocused patch is placed by raw volatility. The
+            # pre-screener keeps the focus ranks it always read.
+            from adaptive_apex.prospecting.emission import PatchOrder
+            order = PatchOrder.from_allocation(result)
+            focus_ranks.update(order.focus_ranks)
+            return order
 
     # Envelope Q1 executed (ruled 2026-09-02 addendum 166, ratified
     # verbatim 2026-09-07 addendum 209): acquisition fetches run GOVERNED

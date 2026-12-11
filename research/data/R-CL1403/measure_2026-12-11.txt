@@ -1,0 +1,49 @@
+day 2026-12-11: looks 941, candidates 794, top_n 120, focus 8, index rows 43
+candidates by class {'equity': 475, 'commodity': 21, 'forex': 73, 'crypto': 225}
+
+SHIPPED: by class {'equity': 47, 'crypto': 73}
+  by patch {'equity/JP/tech': 1, 'equity/HK/unclassified': 21, 'equity/EU/semis': 1, 'equity/KR/unclassified': 11, 'equity/DK/unclassified': 2, 'equity/US/semis': 8, 'equity/NL/unclassified': 3, 'crypto/global/board-admitted': 63, 'crypto/global/lookthrough-admitted': 8, 'crypto/global/spot-route': 2}
+  first forex row at position 711
+  first commodity row at position 487
+
+BUILT: by class {'equity': 81, 'crypto': 39}
+  by patch {'equity/JP/tech': 1, 'equity/HK/unclassified': 21, 'equity/EU/semis': 1, 'equity/KR/unclassified': 11, 'equity/DK/unclassified': 2, 'equity/US/semis': 8, 'equity/NL/unclassified': 3, 'equity/FR/unclassified': 2, 'equity/UK/unclassified': 4, 'equity/TW/semis': 1, 'equity/CH/unclassified': 12, 'equity/DE/unclassified': 2, 'equity/US/materials': 2, 'equity/EU/staples': 1, 'crypto/global/commodity-gold': 2, 'equity/UK/health': 1, 'equity/UK/energy': 1, 'equity/EU/health': 2, 'equity/EU/energy': 1, 'crypto/global/lookthrough-admitted': 37, 'equity/IN/tech': 2, 'equity/UK/staples': 1, 'equity/JP/discretionary': 2}
+  first forex row at position 136
+  first commodity row at position 253
+
+unfocused patches by index (index, approved+PASS candidates):
+  1.1150     2  equity/FR/unclassified
+  1.0832     4  equity/UK/unclassified
+  1.0212     1  equity/TW/semis
+  0.9919    12  equity/CH/unclassified
+  0.9323     2  equity/DE/unclassified
+  0.8875     0  equity/BR/materials
+  0.8131     0  equity/CN/tech
+  0.7900     2  equity/US/materials
+  0.7751     1  equity/EU/staples
+  0.7362     2  crypto/global/commodity-gold
+  0.7241     1  equity/UK/health
+  0.6934     1  equity/UK/energy
+  0.5788     2  equity/EU/health
+  0.4041     1  equity/EU/energy
+  0.3627    37  crypto/global/lookthrough-admitted
+  0.3364     2  equity/IN/tech
+  0.3133     1  equity/UK/staples
+  0.3006     2  equity/JP/discretionary
+  0.2966     1  equity/EU/industrials
+  0.2938     1  equity/EU/tech
+  0.2275    10  equity/AU/unclassified
+  0.2202     3  equity/US/industrials
+  0.2192    73  forex/global/majors
+  0.2044     4  equity/US/energy
+  0.1941     5  equity/US/staples
+  0.1667     4  equity/US/discretionary
+  0.1512     7  equity/US/health
+  0.1458    24  equity/CA/unclassified
+  0.1142     4  commodity/global/spot-metals
+  0.1045    10  equity/US/tech
+  0.0862     0  crypto/global/research-only
+  0.0714   143  crypto/global/board-admitted
+  0.0590    17  commodity/global/physical-etf
+  0.0532   325  equity/US/unclassified
+  0.0301    43  crypto/global/spot-route

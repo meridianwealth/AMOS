@@ -97,7 +97,7 @@ The build note is research/R-CL718-comparator-d-build.md.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.prospecting.attention_index import (
@@ -151,6 +151,28 @@ class AllocationResult:
     tier_grid: Mapping[str, Mapping[str, float]]
     #: F170: the patch a previous tick's promotion put into THIS focus.
     applied: Optional[str] = None
+    #: F322 / CL-1403: every patch's attention index THIS tick, focused or
+    #: not (the same value its INDEX_VALUE row carries). The table cut reads
+    #: it through `cut_order`, so a patch outside the focus is placed by its
+    #: own index and never by its instruments' raw volatility.
+    index_values: Mapping[str, float] = field(default_factory=dict)
+
+    def cut_order(self) -> Tuple[str, ...]:
+        """The patch order the targeting table's cut obeys (F322 / CL-1403).
+
+        The focus first, in focus order (a promotion the allocator applied
+        can focus a lower index, and the focus decision stands); then every
+        other indexed patch by its index, highest first, ties broken by
+        patch id so the order never depends on dict order. Nothing here is
+        a new number: the index is the allocator's own, written to the
+        ledger the same tick. A patch with no index is absent, and the cut
+        places it last (`emission.PatchOrder`).
+        """
+        focused = list(self.focus)
+        seen = set(focused)
+        rest = sorted((p for p in self.index_values if p not in seen),
+                      key=lambda p: (-self.index_values[p], p))
+        return tuple(focused + rest)
 
 
 @dataclass(frozen=True)
@@ -456,4 +478,5 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
     return AllocationResult(
         focus=tuple(ev.patch_id for ev, _ in focus),
         shadow=tuple(shadow_ids), promoted=promoted, displaced=displaced,
-        frontier=frontier, tier_grid=tier_grid, applied=applied)
+        frontier=frontier, tier_grid=tier_grid, applied=applied,
+        index_values={ev.patch_id: iv.value for ev, iv in indexed})

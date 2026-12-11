@@ -32,6 +32,10 @@ RANKING, DECLARED (R1): stage 2's attention index does not exist yet. The
 v1 order is pinned-first, then daily volatility descending — chosen a
 priori as the crudest attention proxy, named on every row's rank_basis so
 no reader mistakes it for the index.
+*(F322 / CL-1403, 2026-12-11: with the allocator wired, the cut follows
+`PatchOrder` — the focus, then every other patch by its attention index;
+vol breaks ties inside a patch only, and `index_value` is the patch's
+index, never the vol. The a-priori path above writes `index_value` None.)*
 
 DETERMINISM: no clock; `on` (ISO date) threads through everything.
 """
@@ -72,6 +76,49 @@ from adaptive_apex.prospecting.universe_graph import (
 )
 
 _ZERO_COST = {k: 0.0 for k in BUDGET_TYPES}
+
+
+class PatchOrder:
+    """The patch order the table cut obeys, with each patch's index
+    (F322 / CL-1403).
+
+    THE GAP (R3, named): the allocator indexed every patch each tick and
+    wrote each index to the ledger, but handed the cut a rank for the
+    FOCUSED patches only. Every other patch tied at 10**6, so raw daily
+    volatility decided which unfocused patches filled the rest of the table
+    (2026-12-10: 73 of 120 rows the most volatile crypto, while forex
+    0.2192 and spot metals 0.1142 out-indexed the crypto patches that took
+    66 of them), and each row wrote its volatility as `index_value`.
+
+    This carries the order across EVERY indexed patch (focus first, then
+    by index) and the index itself, so the cut places a patch by the
+    fabric's own measure of it, each row's `index_value` is that measure,
+    and its `rank_basis` says which order placed it. What it does that the
+    check does not require: creation's attention order
+    (`creation_universe_sync`, ranked by the row's `index_value`) now reads
+    the index the fabric computed instead of a volatility labelled as one.
+    """
+
+    __slots__ = ("ranks", "index_values", "focused")
+
+    def __init__(self, ranks: Mapping[str, int],
+                 index_values: Optional[Mapping[str, float]] = None,
+                 focused: Sequence[str] = ()):
+        self.ranks = dict(ranks)
+        self.index_values = dict(index_values or {})
+        self.focused = frozenset(focused)
+
+    @classmethod
+    def from_allocation(cls, result) -> "PatchOrder":
+        """From a `focus_allocator.AllocationResult` (its `cut_order`)."""
+        order = result.cut_order()
+        return cls(ranks={p: i for i, p in enumerate(order)},
+                   index_values=result.index_values, focused=result.focus)
+
+    @property
+    def focus_ranks(self) -> Mapping[str, int]:
+        """The focused patches' ranks alone: the pre-screener's order."""
+        return {p: r for p, r in self.ranks.items() if p in self.focused}
 
 #: A series provider: node -> [(iso_date, close), ...] or None when no data
 #: is available WITHOUT a costed act. The caller owns fetch decisions.
@@ -478,7 +525,25 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
         # focus order the table build below obeys.
         ranked = allocator(readings, ledger)
         if ranked is not None:
+            if not isinstance(ranked, (PatchOrder, Mapping)):
+                # F322 / CL-1426: an allocator skips by returning None; any
+                # other non-order is a caller error, named here rather than
+                # surfacing as an AttributeError inside the sort.
+                raise TypeError(
+                    f"allocator returned {type(ranked).__name__} "
+                    f"({ranked!r}); return None to skip the allocation, or "
+                    "a PatchOrder / patch-rank mapping")
             patch_rank = ranked
+
+    # F322 / CL-1403: a PatchOrder carries every indexed patch's rank and
+    # index; a bare mapping (the pre-F322 shape, or `patch_rank`) carries
+    # ranks only, so its rows claim no index.
+    if isinstance(patch_rank, PatchOrder):
+        order, patch_rank = patch_rank, patch_rank.ranks
+    elif patch_rank is not None:
+        order = PatchOrder(ranks=patch_rank, focused=tuple(patch_rank))
+    else:
+        order = None
 
     rows = []
     for node, verdict, reading in readings:
@@ -494,8 +559,10 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     if patch_rank is None:
         rows.sort(key=lambda r: (not r[3], -(r[2].daily_vol or 0.0)))
     else:
-        # The allocator's focus order governs across patches; volatility
-        # only breaks ties inside one patch. Unfocused patches sort last.
+        # The allocator's order governs across patches: the focus, then
+        # every other indexed patch by its own index (F322 / CL-1403).
+        # Volatility only breaks ties inside one patch. A patch with no
+        # rank (no index this tick) sorts last.
         rows.sort(key=lambda r: (not r[3],
                                  patch_rank.get(r[0].patch_id, 10 ** 6),
                                  -(r[2].daily_vol or 0.0)))
@@ -511,11 +578,24 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     _amihuds = [r.amihud_illiquidity for _, _, r in readings
                 if r.amihud_illiquidity is not None]
     _rt_cost = {"crypto": 2 * 80.0 / 1e4, "equity": 2 * 5.51 / 1e4}
-    ordering_note = (
-        "a-priori vol ordering — the stage-2 index does not exist yet"
-        if patch_rank is None else
-        "allocator focus order across patches (attention index v1, grade E), "
-        "vol tie-break within a patch")
+    def _ordering_note(patch_id: str) -> str:
+        # F322 / CL-1403: each row names the order that placed it, never
+        # one note for every row (R1: the stated basis is the applied one).
+        if order is None:
+            return "a-priori vol ordering — the stage-2 index does not exist yet"
+        iv = order.index_values.get(patch_id)
+        iv_txt = (f"attention index {iv:.4f} (v1, grade E)" if iv is not None
+                  else "no attention index this tick")
+        if patch_id in order.focused:
+            return (f"focused patch, allocator focus rank "
+                    f"{order.ranks[patch_id] + 1}; {iv_txt}; "
+                    "vol tie-break within a patch")
+        if patch_id in order.ranks and iv is not None:
+            return (f"unfocused patch, placed by its {iv_txt}, after the "
+                    "focus; vol tie-break within a patch")
+        return (f"unfocused patch with {iv_txt}: placed after every ranked "
+                "patch, by daily vol")
+
     table_rows = tuple(
         TargetingRow(
             instrument=node.instrument, venue=node.venue,
@@ -523,10 +603,14 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             rank_basis=(f"L0 sentinel v1 rank {i + 1}/{n}: "
                         f"{'PINNED; ' if pinned else ''}daily vol "
                         f"{reading.daily_vol:.5f} over {reading.bars_used} "
-                        f"bars; {ordering_note}"),
+                        f"bars; {_ordering_note(node.patch_id)}"),
             screen_ref=(f"{verdict.bucket}:{verdict.basis} "
                         f"({verdict.screened_on})"),
-            index_value=reading.daily_vol,
+            # F322 / CL-1403: the patch's attention index, or None where
+            # none was computed — never the row's volatility, which
+            # rank_basis already carries.
+            index_value=(order.index_values.get(node.patch_id)
+                         if order is not None else None),
             pinned=pinned, pin_reason=pin_reason,
             recorded_on=on,
             bucket_id=(bucket_of or {}).get(node.instrument),

@@ -189,9 +189,13 @@ class EstateStageProber:
 
         if stage == "detection":
             row = self.targeted.get(asset)
+            # F322 / CL-1403: a row's index_value is None where no attention
+            # index was computed for its patch — said, never formatted as 0.
+            iv = row.get("index_value") if row else None
+            iv_txt = f"{iv:.3f}" if isinstance(iv, (int, float)) else "none"
             return self._st(
                 stage, row is not None,
-                (f"in targeting table (index={row.get('index_value'):.3f}, "
+                (f"in targeting table (index={iv_txt}, "
                  f"screen={row.get('screen_status')})" if row else
                  f"NOT in the current targeting table "
                  f"({len(self.targeted)} rows; historical tables not "

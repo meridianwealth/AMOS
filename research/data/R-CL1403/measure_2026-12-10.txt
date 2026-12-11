@@ -1,0 +1,14 @@
+day 2026-12-10: looks 941, candidates 795, top_n 120, focus 8, index rows 43
+candidates by class {'equity': 475, 'commodity': 21, 'forex': 73, 'crypto': 226}
+
+SHIPPED: by class {'equity': 47, 'crypto': 73}
+  by patch {'equity/JP/tech': 1, 'equity/HK/unclassified': 21, 'equity/EU/semis': 1, 'equity/KR/unclassified': 11, 'equity/DK/unclassified': 2, 'equity/US/semis': 8, 'equity/NL/unclassified': 3, 'crypto/global/board-admitted': 64, 'crypto/global/lookthrough-admitted': 7, 'crypto/global/spot-route': 2}
+  first forex row at position 712
+  first commodity row at position 488
+
+BUILT: by class {'equity': 81, 'crypto': 39}
+  by patch {'equity/JP/tech': 1, 'equity/HK/unclassified': 21, 'equity/EU/semis': 1, 'equity/KR/unclassified': 11, 'equity/DK/unclassified': 2, 'equity/US/semis': 8, 'equity/NL/unclassified': 3, 'equity/FR/unclassified': 2, 'equity/UK/unclassified': 4, 'equity/TW/semis': 1, 'equity/CH/unclassified': 12, 'equity/DE/unclassified': 2, 'equity/US/materials': 2, 'equity/EU/staples': 1, 'crypto/global/commodity-gold': 2, 'equity/UK/health': 1, 'equity/UK/energy': 1, 'equity/EU/health': 2, 'equity/EU/energy': 1, 'crypto/global/lookthrough-admitted': 37, 'equity/IN/tech': 2, 'equity/UK/staples': 1, 'equity/JP/discretionary': 2}
+  first forex row at position 136
+  first commodity row at position 253
+
+unfocused patches by index (index, approved+PASS candidates):

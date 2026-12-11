@@ -1,0 +1,13 @@
+{
+  "fault": "**[FABRIC]** A `level_moves` freeze crashes the prospecting tick's table cut instead of skipping the allocation: the allocator returns 0 on a freeze, and `run_tick` takes any non-None return as the patch rank map, so the cut calls `.get` on an int (shipped) and the tick writes no table that day",
+  "where": "`scripts/run_prospecting.py` (the allocator closure, freeze branch lines 381-386: `return 0`) `adaptive_apex/prospecting/emission.py` (`run_tick`: `if ranked is not None: patch_rank = ranked`)",
+  "today": "The freeze branch records the refusal, then returns 0 from inside `allocator`. `run_tick` reads `ranked = allocator(readings, ledger)` and keeps any non-None value, so `patch_rank` is 0 and the sort key `patch_rank.get(...)` raises AttributeError after every LOOK is written; no targeting table is saved that tick. The comment above the branch promises the opposite: the tick's other work stands.",
+  "evidence": "read 2026-12-11 by A3 at wt-A3 HEAD 1fbc6563 while building F322 / CL-1403: `run_prospecting.py:381` `if _frz:` then :386 `return 0`, inside `def allocator(readings, ledger):` (line 269); the comment at :373-376 `a freeze skips the allocation this tick, recorded, and the tick's other work (looks, index values already appended) stands.`; `emission.py` `if ranked is not None:` / `patch_rank = ranked`, then `patch_rank.get(r[0].patch_id, 10 ** 6)` in the sort. No test drives the freeze branch through `run_tick` (`tests/test_health_freeze_board.py` tests the board only). Whether a `level_moves` freeze has ever fired on a fabric tick was not checked: this row is a code reading.",
+  "why": "A freeze is the health checker's brake on level moves; as written, applying the brake stops the fabric's whole table for the day, so the brake costs creation its attention input rather than only the focus move it was meant to hold.",
+  "owner": "eng",
+  "needs_ruling": "no",
+  "fault_class": "K05",
+  "class_comment": "the allocator's freeze path returns 0 while run_tick reads non-None as a rank map; the two disagree on what 'skip' is",
+  "owner_module": "scripts/run_prospecting.py",
+  "cluster": "F322-TABLE-CUT-BY-VOLATILITY"
+}
