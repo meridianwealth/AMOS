@@ -3073,6 +3073,8 @@ FOLDED_CL_IDS = frozenset({
     "1043",  # FOLDED_DONE - check A re-reads a self-resolved reading's four-step note at the close (F272, 175e710a, addendum 1565; recorded with 1746)
     "1438",  # FOLDED_DONE - a hand-off record takes back an earlier one only by naming it (F272, 760edb8c, addendum 1748)
     "1449",  # FOLDED_DONE - DUPLICATE of CL-1438, no build owed (A11, F320; F272, 760edb8c, addendum 1748)
+    "1402",  # FOLDED_DONE - long-leg share produced, a short-leg-only patch scores exactly zero (C-O8), PROVISIONAL R-CL1402-1 (F321, b5109ae2, addendum 1722)
+    "1433",  # FOLDED_DONE - diversification is the slot score's D from g4 (C-O10); C-O9 latency reported, no factor, PROVISIONAL R-CL1433-1 (F321, f05e6bcb, addendum 1735)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

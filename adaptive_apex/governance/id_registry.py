@@ -3561,6 +3561,12 @@ CL_DISPOSITION: dict = {
     "1043": FOLDED_DONE,
     "1438": FOLDED_DONE,
     "1449": FOLDED_DONE,   # DUPLICATE of CL-1438 (A11, F320, vault 1076d67); no build owed
+    # F321 / CL-1402, CL-1433 (session A8, 2026-12-11; ledger addenda 1722 and 1735; vault e3af2a18, 15346693): the
+    # attention index's long-leg share is produced and a short-leg-only patch scores EXACTLY zero (C-O8), PROVISIONAL
+    # R-CL1402-1; its diversification term is the slot score's D from g4's estimator and book (C-O10), and C-O9's
+    # latency is reported with no factor (edge life unmeasured, CL-1440), PROVISIONAL R-CL1433-1. Builds b5109ae2, f05e6bcb
+    "1402": FOLDED_DONE,
+    "1433": FOLDED_DONE,
 }
 
 

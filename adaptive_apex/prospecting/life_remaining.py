@@ -22,9 +22,17 @@ in the words the index basis carries, that H is unmeasured. ``life_remaining``
 stays None and the index keeps its prior; a factor built on an a-priori H would
 move every patch on no measurement (R4 clause (c), read in reverse).
 
-The spawn date is the pool row's ``date``, which for some strategies is a bar
+~~The spawn date is the pool row's ``date``, which for some strategies is a bar
 date (CL-1415); a spawn after ``verified_on`` is excluded and counted, never
-read as a negative latency.
+read as a negative latency.~~ *(Dated note, 2026-12-11, same day, relayed from
+A12's F335 / CL-1415 build 043a5ff3: the spawn day is now read ONLY through
+``research.trial_registry.registered_day``, the one reader of "when was this
+registered", which never falls back to ``date`` (a bar date in continuous
+mode). Measured on the live pool the same evening: 0 of 133,226 REGISTERED rows
+carry ``registered_on`` yet, so every strategy is excluded and counted and the
+basis says the latency is unmeasured, until rows written after 043a5ff3 carry
+it. The 0-10 days the note's section 1 reported stood on the bar-date field.
+A spawn after ``verified_on`` is still excluded and counted.)*
 
 DETERMINISM: pure functions of the rows supplied; no clock, no randomness.
 """
@@ -45,15 +53,17 @@ def creation_latency(pool_rows: Iterable[Mapping],
                      ) -> Mapping[str, Tuple[Optional[float], int, int]]:
     """Per patch: (median spawn->passed days, strategies measured, excluded).
 
-    spawn = the earliest REGISTERED pool row's ``date`` for a strategy id;
+    spawn = the earliest ``trial_registry.registered_day`` of a strategy id's
+    REGISTERED pool rows (never the row's ``date``: CL-1415);
     passed = the registry row's ``verified_on``; the patch is
     ``patch_of(registry instrument)``. A strategy with no spawn row, no patch
     or a spawn after its pass is excluded and counted."""
+    from adaptive_apex.research.trial_registry import registered_day
     spawn: dict = {}
     for r in pool_rows:
         sid = r.get("strategy_id")
-        d = str(r.get("date") or "")[:10]
-        if r.get("event") == "REGISTERED" and sid and d:
+        d = registered_day(r) if r.get("event") == "REGISTERED" else None
+        if sid and d:
             if sid not in spawn or d < spawn[sid]:
                 spawn[sid] = d
     days: dict = {}

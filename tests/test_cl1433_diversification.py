@@ -158,10 +158,14 @@ def test_creation_latency_median_exclusions_and_unmeasured_half_life():
     from adaptive_apex.prospecting.life_remaining import (
         H_UNMEASURED, creation_latency, life_basis)
     pool = [
-        {"event": "REGISTERED", "strategy_id": "A", "date": "2026-09-01"},
-        {"event": "REGISTERED", "strategy_id": "B", "date": "2026-09-05 10:00"},
-        {"event": "REGISTERED", "strategy_id": "C", "date": "2026-10-01"},
-        {"event": "RESOLVED", "strategy_id": "A", "date": "2026-08-01"},
+        {"event": "REGISTERED", "strategy_id": "A", "date": "2019-01-01",
+         "registered_on": "2026-09-01"},
+        {"event": "REGISTERED", "strategy_id": "B", "date": "2019-01-01",
+         "registered_on": "2026-09-05 10:00"},
+        {"event": "REGISTERED", "strategy_id": "C", "registered_on": "2026-10-01"},
+        {"event": "RESOLVED", "strategy_id": "A", "registered_on": "2026-08-01"},
+        # a bar-dated row with no registered_on (CL-1415): never a spawn day
+        {"event": "REGISTERED", "strategy_id": "D", "date": "2026-09-19"},
     ]
     reg = [
         {"strategy_id": "A", "instrument": "X.US", "verified_on": "2026-09-11"},
