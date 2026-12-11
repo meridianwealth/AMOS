@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1412-vindication-inputs.md",
+ "rows": [
+  {
+   "key": "bd1371d8dc5589f1",
+   "url": "https://arxiv.org/abs/1707.02038",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Citation matches; abstract only paraphrased by tool",
+   "run": "1063456c-880d-47f1-8eee-30d66d1e9f31"
+  },
+  {
+   "key": "eca5b8842fbab5e1",
+   "url": "https://doi.org/10.1080/00031305.2000.10474560",
+   "verdict": "UNFETCHABLE",
+   "why": "DOI 403; PDF scanned image, no verbatim text",
+   "run": "1063456c-880d-47f1-8eee-30d66d1e9f31"
+  },
+  {
+   "key": "edb2e90968a65e31",
+   "url": "https://doi.org/10.1037/a0029146",
+   "verdict": "UNFETCHABLE",
+   "why": "PsycNet empty; PDF unreadable; only search snippets",
+   "run": "1063456c-880d-47f1-8eee-30d66d1e9f31"
+  },
+  {
+   "key": "ef53d8b355640c6f",
+   "url": "https://doi.org/10.1038/scientificamerican0577-119",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Page live; only subtitle via tool summary, claim unseen",
+   "run": "1063456c-880d-47f1-8eee-30d66d1e9f31"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1063456c-880d-47f1-8eee-30d66d1e9f31",
+   "cost_usd": 0.22958490000000004,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
