@@ -1,0 +1,557 @@
+{
+ "series": 738,
+ "full": {
+  "moved": [],
+  "applied_by_step": [
+   [
+    "068270.KO",
+    "1h",
+    "2022-12-28",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-12-28 00:00",
+    "APPLIED",
+    "witness_step",
+    "2022-12-28 00:00"
+   ],
+   [
+    "068270.KO",
+    "1h",
+    "2024-12-27",
+    "UNDISCRIMINATED",
+    "noise",
+    "2024-12-27 00:00",
+    "APPLIED",
+    "witness_step",
+    "2024-12-27 00:00"
+   ],
+   [
+    "068270.KO",
+    "1h",
+    "2025-06-09",
+    "UNDISCRIMINATED",
+    "noise",
+    "2025-06-09 00:00",
+    "APPLIED",
+    "witness_step",
+    "2025-06-09 00:00"
+   ],
+   [
+    "068270.KO",
+    "1h",
+    "2026-06-04",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-04 00:00",
+    "APPLIED",
+    "witness_step",
+    "2026-06-04 00:00"
+   ],
+   [
+    "068270.KO",
+    "15m",
+    "2022-12-28",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-12-28 00:10",
+    "APPLIED",
+    "witness_step",
+    "2022-12-28 00:10"
+   ],
+   [
+    "068270.KO",
+    "15m",
+    "2024-12-27",
+    "UNDISCRIMINATED",
+    "noise",
+    "2024-12-27 00:10",
+    "APPLIED",
+    "witness_step",
+    "2024-12-27 00:10"
+   ],
+   [
+    "068270.KO",
+    "15m",
+    "2025-06-09",
+    "UNDISCRIMINATED",
+    "noise",
+    "2025-06-09 00:10",
+    "APPLIED",
+    "witness_step",
+    "2025-06-09 00:10"
+   ],
+   [
+    "068270.KO",
+    "15m",
+    "2026-06-04",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-04 00:10",
+    "APPLIED",
+    "witness_step",
+    "2026-06-04 00:10"
+   ],
+   [
+    "2359.HK",
+    "1h",
+    "2021-05-28",
+    "NOT_THE_RATIO",
+    "witness",
+    "2021-05-28 01:30",
+    "APPLIED",
+    "witness_step",
+    "2021-05-28 01:30"
+   ],
+   [
+    "AI.PA",
+    "1h",
+    "2022-06-06",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-06 07:00",
+    "APPLIED",
+    "witness_step",
+    "2022-06-06 07:00"
+   ],
+   [
+    "AI.PA",
+    "1h",
+    "2024-06-10",
+    "UNDISCRIMINATED",
+    "noise",
+    "2024-06-10 07:00",
+    "APPLIED",
+    "witness_step",
+    "2024-06-10 07:00"
+   ],
+   [
+    "AI.PA",
+    "1h",
+    "2026-06-08",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-08 07:00",
+    "APPLIED",
+    "witness_step",
+    "2026-06-08 07:00"
+   ],
+   [
+    "AI.PA",
+    "15m",
+    "2022-06-06",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-06 07:10",
+    "APPLIED",
+    "witness_step",
+    "2022-06-06 07:10"
+   ],
+   [
+    "AI.PA",
+    "15m",
+    "2024-06-10",
+    "UNDISCRIMINATED",
+    "noise",
+    "2024-06-10 07:10",
+    "APPLIED",
+    "witness_step",
+    "2024-06-10 07:10"
+   ],
+   [
+    "AI.PA",
+    "15m",
+    "2026-06-08",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-08 07:10",
+    "APPLIED",
+    "witness_step",
+    "2026-06-08 07:10"
+   ],
+   [
+    "AIQUY.US",
+    "1h",
+    "2022-06-10",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-10 13:30",
+    "APPLIED",
+    "witness_step",
+    "2022-06-10 13:30"
+   ],
+   [
+    "AIQUY.US",
+    "1h",
+    "2026-06-09",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-09 13:30",
+    "APPLIED",
+    "witness_step",
+    "2026-06-09 13:30"
+   ],
+   [
+    "AIQUY.US",
+    "15m",
+    "2022-06-10",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-10 13:40",
+    "APPLIED",
+    "witness_step",
+    "2022-06-10 13:40"
+   ],
+   [
+    "AIQUY.US",
+    "15m",
+    "2026-06-09",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-09 13:40",
+    "APPLIED",
+    "witness_step",
+    "2026-06-09 13:40"
+   ],
+   [
+    "BDX.US",
+    "1h",
+    "2022-04-01",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-04-01 13:30",
+    "APPLIED",
+    "witness_step",
+    "2022-04-01 13:30"
+   ],
+   [
+    "BDX.US",
+    "15m",
+    "2022-04-01",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-04-01 13:40",
+    "APPLIED",
+    "witness_step",
+    "2022-04-01 13:40"
+   ],
+   [
+    "CNQ.TO",
+    "1h",
+    "2022-08-22",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-08-22 13:30",
+    "APPLIED",
+    "witness_step",
+    "2022-08-22 13:30"
+   ],
+   [
+    "CNQ.TO",
+    "15m",
+    "2022-08-22",
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-08-22 13:40",
+    "APPLIED",
+    "witness_step",
+    "2022-08-22 13:40"
+   ],
+   [
+    "HON.US",
+    "1h",
+    "2025-10-30",
+    "UNDISCRIMINATED",
+    "noise",
+    "2025-10-30 20:00",
+    "APPLIED",
+    "witness_step",
+    "2025-10-30 20:00"
+   ],
+   [
+    "HON.US",
+    "1h",
+    "2026-06-29",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-29 13:30",
+    "APPLIED",
+    "witness_step",
+    "2026-06-29 13:30"
+   ],
+   [
+    "HON.US",
+    "15m",
+    "2025-10-30",
+    "UNDISCRIMINATED",
+    "noise",
+    "2025-10-30 13:40",
+    "APPLIED",
+    "witness_step",
+    "2025-10-30 13:40"
+   ],
+   [
+    "HON.US",
+    "15m",
+    "2026-06-29",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-29 13:40",
+    "APPLIED",
+    "witness_step",
+    "2026-06-29 13:40"
+   ],
+   [
+    "IBM.US",
+    "1h",
+    "2021-11-04",
+    "UNDISCRIMINATED",
+    "noise",
+    "2021-11-04 13:30",
+    "APPLIED",
+    "witness_step",
+    "2021-11-04 13:30"
+   ],
+   [
+    "IBM.US",
+    "15m",
+    "2021-11-04",
+    "UNDISCRIMINATED",
+    "noise",
+    "2021-11-04 13:40",
+    "APPLIED",
+    "witness_step",
+    "2021-11-04 13:40"
+   ],
+   [
+    "KAOOY.US",
+    "1h",
+    "2026-06-30",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-30 13:30",
+    "APPLIED",
+    "witness_step",
+    "2026-06-30 13:30"
+   ],
+   [
+    "KAOOY.US",
+    "15m",
+    "2026-06-30",
+    "UNDISCRIMINATED",
+    "noise",
+    "2026-06-30 13:40",
+    "APPLIED",
+    "witness_step",
+    "2026-06-30 13:40"
+   ],
+   [
+    "MRK.US",
+    "1h",
+    "2021-06-03",
+    "UNDISCRIMINATED",
+    "noise",
+    "2021-06-03 13:30",
+    "APPLIED",
+    "witness_step",
+    "2021-06-03 13:30"
+   ],
+   [
+    "MRK.US",
+    "15m",
+    "2021-06-03",
+    "UNDISCRIMINATED",
+    "noise",
+    "2021-06-03 13:40",
+    "APPLIED",
+    "witness_step",
+    "2021-06-03 13:40"
+   ],
+   [
+    "ULVR.LSE",
+    "1h",
+    "2025-12-09",
+    "UNDISCRIMINATED",
+    "noise",
+    "2025-12-09 08:00",
+    "APPLIED",
+    "witness_step",
+    "2025-12-09 08:00"
+   ],
+   [
+    "ULVR.LSE",
+    "15m",
+    "2025-12-09",
+    "UNDISCRIMINATED",
+    "noise",
+    "2025-12-09 08:10",
+    "APPLIED",
+    "witness_step",
+    "2025-12-09 08:10"
+   ]
+  ]
+ },
+ "asof": {
+  "head_lag0": {
+   "readings": 252,
+   "final": {
+    "ALREADY_ADJUSTED": 8,
+    "APPLIED": 199,
+    "DISAGREES": 5,
+    "NOT_THE_RATIO": 2,
+    "UNDISCRIMINATED": 38
+   },
+   "final_applied_record_days": {
+    "applied": 2388
+   },
+   "days_before_applied": {
+    "0": 199
+   },
+   "held_days_on_records_never_applied": 24,
+   "corruptions": []
+  },
+  "o3_lag0": {
+   "readings": 252,
+   "final": {
+    "ALREADY_ADJUSTED": 8,
+    "APPLIED": 234,
+    "DISAGREES": 5,
+    "NOT_THE_RATIO": 1,
+    "UNDISCRIMINATED": 4
+   },
+   "final_applied_record_days": {
+    "applied": 2808
+   },
+   "days_before_applied": {
+    "0": 234
+   },
+   "held_days_on_records_never_applied": 64,
+   "corruptions": []
+  },
+  "head_lag1": {
+   "readings": 252,
+   "final": {
+    "ALREADY_ADJUSTED": 8,
+    "APPLIED": 199,
+    "DISAGREES": 5,
+    "NOT_THE_RATIO": 2,
+    "UNDISCRIMINATED": 38
+   },
+   "final_applied_record_days": {
+    "applied": 2341,
+    "held": 47
+   },
+   "days_before_applied": {
+    "0": 152,
+    "1": 47
+   },
+   "held_days_on_records_never_applied": 33,
+   "corruptions": [
+    [
+     "TECH.US",
+     "1h",
+     "2022-11-30",
+     1,
+     "applied, full series reads ALREADY_ADJUSTED"
+    ]
+   ]
+  },
+  "o3_lag1": {
+   "readings": 252,
+   "final": {
+    "ALREADY_ADJUSTED": 8,
+    "APPLIED": 234,
+    "DISAGREES": 5,
+    "NOT_THE_RATIO": 1,
+    "UNDISCRIMINATED": 4
+   },
+   "final_applied_record_days": {
+    "applied": 2726,
+    "held": 82
+   },
+   "days_before_applied": {
+    "0": 152,
+    "1": 82
+   },
+   "held_days_on_records_never_applied": 79,
+   "corruptions": [
+    [
+     "TECH.US",
+     "1h",
+     "2022-11-30",
+     1,
+     "applied, full series reads ALREADY_ADJUSTED"
+    ]
+   ]
+  },
+  "head_lag2": {
+   "readings": 252,
+   "final": {
+    "ALREADY_ADJUSTED": 8,
+    "APPLIED": 199,
+    "DISAGREES": 5,
+    "NOT_THE_RATIO": 2,
+    "UNDISCRIMINATED": 38
+   },
+   "final_applied_record_days": {
+    "applied": 2294,
+    "held": 94
+   },
+   "days_before_applied": {
+    "0": 152,
+    "2": 47
+   },
+   "held_days_on_records_never_applied": 41,
+   "corruptions": [
+    [
+     "TECH.US",
+     "1h",
+     "2022-11-30",
+     1,
+     "applied, full series reads ALREADY_ADJUSTED"
+    ],
+    [
+     "TECH.US",
+     "1h",
+     "2022-11-30",
+     2,
+     "applied, full series reads ALREADY_ADJUSTED"
+    ]
+   ]
+  },
+  "o3_lag2": {
+   "readings": 252,
+   "final": {
+    "ALREADY_ADJUSTED": 8,
+    "APPLIED": 234,
+    "DISAGREES": 5,
+    "NOT_THE_RATIO": 1,
+    "UNDISCRIMINATED": 4
+   },
+   "final_applied_record_days": {
+    "applied": 2644,
+    "held": 164
+   },
+   "days_before_applied": {
+    "0": 152,
+    "2": 82
+   },
+   "held_days_on_records_never_applied": 94,
+   "corruptions": [
+    [
+     "TECH.US",
+     "1h",
+     "2022-11-30",
+     1,
+     "applied, full series reads ALREADY_ADJUSTED"
+    ],
+    [
+     "TECH.US",
+     "1h",
+     "2022-11-30",
+     2,
+     "applied, full series reads ALREADY_ADJUSTED"
+    ]
+   ]
+  }
+ }
+}

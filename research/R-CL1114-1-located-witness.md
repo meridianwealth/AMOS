@@ -658,3 +658,46 @@ per forward cell with |e| <= 0.1 where the K test admits, 0 to 10 at 1.2 and 1.2
 
 **State left:** nothing of O2‴ is built. L1 and L2 stand (1374c784). The 37 live records stay served
 raw, as on HEAD.
+
+## 19. Step 1 — round 4, the instrument section 18 named, broken alone (dated return, 2026-12-11)
+
+**Round 4** = O2‴ with the step's instrument changed and two consequences of it
+(`research/cl1114/make_o4.py` -> `o4_candidate_split_adjust.py`): (1) q_d reads the MEDIAN of the
+session's last `SEAM_MIN_BARS` (3) bars, so one stale last print cannot move it (section 18, S7a);
+(2) RAW places the record at whichever of D-1's last bar and D's first bar moved nearer e (an early
+post-split print, S7's `early` variant, which (1) otherwise misplaced); (3) a YOUNG record HEAD's
+seam reading decides ALREADY_ADJUSTED is consulted too (CL-1437). No new constant.
+
+**Broken, all on SEEN seeds or the live cache (design, nothing scored):**
+
+- `scripts/mc_f70_data_acts.py`, seeds 20261219, 20261220, 20261013: **S7 GREEN** on all three (the
+  stale-bar apply and CL-1437's rows gone); **S4 GREEN on two, RED on 20261220 by one row** (intraday
+  1.1, sigma 0.02, nominal z 1.59, APPLIED by the step, **exact**) - S4's footprint falls from 54 rows
+  to 1, and that one is a correct application S4's ruled scope bars.
+- Gate 3's worlds (design run, seen seed 20261217, C6 on 20261219; scratch, not a record):
+  **C3 FAIL** (W1a applied 1-188 of 200 in nine cells from 1.02 to 1.05 and 0.95, where the last-bar
+  step applied 200) and **C5 FAIL** (W5, the after-hours print: up to 200 of 200 applied at the wrong
+  bar). C1, C2, C4, C6 PASS.
+- Live cache (`research/cl1114/measure_o4.py` -> `measure_o4.out.json`): 35 applied (not 37), 0 moved;
+  but **one corruption at lag 1 and 2: TECH.US 1h 2022-11-30 applied young where the full series
+  reads ALREADY_ADJUSTED**; held price on never-applied records 64/79/94 record-days.
+
+**Why, read from the cells:** (1) the median of three bars is not the official close, so q carries
+the session's last-hour drift and its step noise rises; the `WITNESS_PLACE_K` test then refuses
+splits of 2-5% even at zero witness noise (C3). (2) W5 and S7 `early` are THE SAME DATA - a post-split
+print on D-1's last bar - and the two checks name different right answers: gate 1's C5 requires D's
+first bar (the event's), S7(b) requires the full series' own bar (HEAD's placement, which follows
+the print). **A contradiction between two owners IS the finding (R4 (a)),** not a question for this
+build to settle.
+
+**Finding (R3):** five readings of the located step, each moving the verdict and each opening a
+further world. The last-bar instrument is fooled by a stale last print; the pooled instrument loses
+the small splits the row exists for and misplaces the after-hours print. **The gap is larger than a
+reading of the official close can close** on the evidence of these worlds. Round 4 is not
+pre-registered; nothing is built. The 37 live records stay raw, as on HEAD; L1 and L2 stand.
+
+**What goes to the ruling, in its own ask when its four steps are READY (not now):** whether the row
+continues with a design that carries BOTH instruments (the last bar where the session's last bars
+agree, the pooled close where they do not), with the W5/S7-`early` contradiction routed first; or is
+parked with the 37 records served raw and the gap stated. The S4 §46.3 item is narrowed to one
+row-type (an exact witness-located application under the noise line) and rides with it.
