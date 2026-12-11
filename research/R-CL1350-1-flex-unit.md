@@ -41,3 +41,25 @@ was contacted. CL-1350 stays OPEN by Hussain's "keep it open" (addendum 1654).
   done, and the hole has no other cure (R-CL280): the book stays UNMEASURED by construction.
 - **D is the defect**: the gate's plant `--plant-default-unit` booked 137, 158 and 156 of 300 worlds wrong, all of
   them pence-priced.
+
+## 2. Step 2: the sources, graded and quoted
+
+**Four-step: step 2 of 4**
+
+Two research legs read these on 2026-12-11 (research-leg agents of session A14). Grades by addendum 411's scale.
+The question each source bears on: in what unit does a Flex Trades row state `tradePrice`, and in what money its
+cash fields, on a pence-quoted LSE line?
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| B | S1 IBKR Reporting Reference Guide, Trades (Flex) fields, https://ibkrguides.com/reportingreference/reportguide/tradesfq.htm (IBKR documents its own product, which it sells) | *"Proceeds: Calculated by multiplying the quantity and the transaction price."* and *"Net cash is calculated by adding the proceeds plus tax plus commissions."* | ARGUES AGAINST A pence price with pounds cash: read literally, price and proceeds share a unit. It names no GBX unit and no field stating one. B's first check (netCash = proceeds + commission + tax) is this definition. |
+| B | S2 TWS API ContractDetails, PriceMagnifier, https://interactivebrokers.github.io/tws-api/classIBApi_1_1ContractDetails.html (IBKR's own spec) | *"Allows execution and strike prices to be reported consistently with market data, historical data and the order price, i.e. Z on LIFFE is reported in Index points and not GBP."* | A sub-unit price exists on IBKR's socket API; its only example is a LIFFE future. Silent on Flex. |
+| B | S3 NautilusTrader IB adapter, data/convert.rs, https://nautilustrader.io/docs/rust-api-latest/src/nautilus_interactive_brokers/data/convert.rs.html (open-source integrator selling a hosted platform) | *"IB reports a magnified contract's prices in a sub-unit of its currency (CBOT grains in cents, LSE stocks in pence), so these are divided by the contract's price magnifier."* | LSE prices are pence on the socket API. Silent on Flex. |
+| B | S4 Portfolio Performance, IBFlexStatementExtractor.java, https://raw.githubusercontent.com/portfolio-performance/portfolio/master/name.abuchen.portfolio/src/name/abuchen/portfolio/datatransfer/ibflex/IBFlexStatementExtractor.java (open-source importer, self-published) | `Money.of(asCurrencyCode(element.getAttribute("currency")), asAmount(element.getAttribute("netCash")))` | A working Flex importer books a trade at netCash in the row's currency (GBP): netCash is pounds. Silent on tradePrice. |
+| C | S5 Portfolio Performance forum, https://forum.portfolio-performance.info/t/convert-gbp-gbx-when-importing-from-interactive-brokers/14536 | *"Flex Query gives me the data in GBP back and therefore this throws an error in PP."* | Flex states `currency="GBP"` on GBX lines, never GBX. Anecdote. |
+
+**What the sources settle, and what they do not.** They settle that Flex names GBP, never GBX (S5, with S4's map),
+and that netCash is pounds to a working importer (S4). They do NOT settle the unit of `tradePrice` on Flex: S3 and
+our own M3 say pence on other interfaces, S1 reads same-unit. No source shows a real Flex LSE row. Decide on: none
+is A. Let B shape: S1's own definition is the reconciliation test B applies; S3/S4 make "pence price, pounds cash"
+the expected shape and S1 makes "one unit throughout" possible, so the reading must work in both. Never lean on C.
