@@ -1055,3 +1055,26 @@ FEASIBLE on both, read before anything was scored. Records `artifacts/mc_r_cl111
 **Verdict: GREEN.** The ruled step 4 for R-CL1114-1. Round 5d with L1 and L2 is the recommendation; it
 lands only after both R-CL1114-1 and the S4 §46.3 repair are ruled. Runs 7-10 (sections 24, 27), on
 pre-registrations the readiness reader could not read, agree in every figure and are kept as history.
+
+## 30. The three legs, declared for the drill's reader (dated, 2026-12-11, after the build 6ffc3806)
+
+Section 6's grades restated with the grade alone in its cell (the reader takes a bare A or B; the seller
+stays named), nothing re-graded:
+
+| Grade | Source | What it is selling | Used for |
+|---|---|---|---|
+| B | EODHD, Intraday API documentation | the data | intraday bars are not adjusted |
+| B | EODHD, EOD API documentation and Methodology | the data | the daily adjusted close is CRSP back-adjusted |
+| B | Yahoo Help, "What is the adjusted close?" | data products and advertising | the same convention, a second vendor |
+| B | Databento and Daloopa, adjustment factors | the data | factors per event, a third and fourth vendor |
+| B | Gow (2025) | nothing (measured against CRSP) | the CRSP convention the witness reading rests on |
+| C | QuantConnect forum (2022); Norton (arXiv 1105.2956), argues the other way | a platform; nothing | never leaned on |
+
+**Simulation leg:** scripts/mc_r_cl1114_1f_located_witness.py
+
+**Agreement:** the three legs agree that an intraday series is raw and the daily adjusted close is
+back-adjusted, so the one-session step at the record's date is the split (sources B; the live cache,
+37 record-series served raw; gate GREEN on fresh seeds, section 29). They DISAGREE in two places, each
+carried: the store's TECH.US daily file is not back-adjusted at its 2022 split although every source
+says the adjusted close is (CL-1442, a stale vendor file or our writer); and S4's ruled scope reads a
+small intraday split as noise-decided where the step now reads it (the §46.3 item).
