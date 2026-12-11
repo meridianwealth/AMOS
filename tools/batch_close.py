@@ -151,13 +151,13 @@ def slots_held(live) -> Optional[int]:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853, CL-1394: first, before any import can print
+    utf8_stdio()
     from adaptive_apex.governance import close_queue as CQ
     from adaptive_apex.governance import live_root as LR
     from adaptive_apex.governance import locked_append as LA
     from adaptive_apex.governance import promotion as P
     from adaptive_apex.governance import release_gates as RG
-    from adaptive_apex.governance.console import utf8_stdio
-    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--on", help="the promotion night to read (default: the newest)")
     ap.add_argument("--dry-run", action="store_true")
