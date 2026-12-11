@@ -3843,6 +3843,9 @@ FAULT_CLASS: Dict[str, str] = {
     # H41 escalation id: the writer puts finding_class where the inlet reads
     # the gap class
     "CL-1421": "K05",
+    # his quoted word read as a partial qualifier: the ledger rules it, the
+    # reader drops it
+    "CL-1422": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
