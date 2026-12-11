@@ -49,6 +49,10 @@ AT A BOUNDARY ONLY (phase_calendar.is_boundary; a first-ever tick is not one)
       (`vindication_arms.measure`, written into `exploration_slice.json`,
       which no code wrote), and each class's direction is comparator d's
       (PROVISIONAL R-CL1412-1).
+  P3' the exploration slice re-derived for the next phase (F330 /
+      CL-1435): `exploration_slice.build_slice`, after P3 read the frozen
+      slice of the phase that ended; the arms are kept; a refusal is
+      recorded and the file stands.
   P5' the bucket cut recomputed with the decayed set (P-R33's boundary
       act) from the presence store, and saved.
 
@@ -267,6 +271,25 @@ def stamp_classes(table_rows: Sequence[Mapping]) -> Dict[str, int]:
         key = f"{st.get('liquidity_tier', '?')}|{st.get('spread_tier', '?')}"
         out[key] = out.get(key, 0) + 1
     return out
+
+
+def rederive_slice(repo: Path, out_dir: Path, on: str) -> dict:
+    """The boundary's slice re-derivation (F330 / CL-1435): the ratified
+    `exploration_slice.build_slice` over the live inputs, its working on the
+    record; a refusal (an input missing, no stamped visit) is recorded and
+    leaves the file as it was, never a guessed figure."""
+    from adaptive_apex.prospecting.exploration_slice import build_slice
+    repo, out_dir = Path(repo), Path(out_dir)
+    try:
+        got = build_slice(
+            table_path=out_dir / "targeting_table.json",
+            universe_yaml_path=repo / "config" / "instrument_universe.yaml",
+            bg_progress_path=repo / "data" / "loop_state" / "bg_progress.jsonl",
+            out_path=out_dir / "exploration_slice.json", as_of=on)
+    except Exception as exc:                            # noqa: BLE001
+        return {"refused": f"{type(exc).__name__}: {exc}"[:300]}
+    return {"as_of": got["as_of"], "slice_fraction": got["slice_fraction"],
+            "measured": got["measured"], "consumer": got["consumer"]}
 
 
 def step_weights(weights: dict, *, classes: Mapping[str, int],
@@ -523,6 +546,13 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
     _dr.write_text(wpath, json.dumps({"stepped_on": on, "weights": weights,
                                  "report": w_rep}, indent=1, sort_keys=True), encoding="utf-8")
     rep["stamp_weights"] = w_rep
+
+    # ---- boundary: the exploration slice re-derived for the NEXT phase
+    # (F330 / CL-1435). The ratified formula says "frozen within a phase,
+    # re-derived at each boundary", and nothing called it: the file read
+    # 2026-09-04 for good. Run AFTER the step above read the frozen slice of
+    # the phase that ended; keeps the arms CL-1412 wrote (A13, agreed).
+    rep["exploration_slice"] = rederive_slice(repo, out_dir, on)
 
     # ---- boundary: the cut recomputed with the decayed set (P-R33)
     if cut is not None and records:

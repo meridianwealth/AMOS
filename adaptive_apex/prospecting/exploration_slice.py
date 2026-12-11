@@ -45,6 +45,16 @@ class SliceMisuse(Exception):
     pass
 
 
+#: F330 / CL-1435: what reads the slice, said on the file it writes. Measured
+#: 2026-12-11 (research/R-CL1411-1435-shadow-slice.md, route step 4): no code
+#: reads `slice_fraction` or `instruments`; the boundary step reads `n_floor`
+#: and the P-R40 `arms` (CL-1412). The daemon draws no table sample, which is
+#: a leftover for the sitting, never built here.
+CONSUMER_NOTE = ("no reader of slice_fraction or instruments: the creation "
+                 "daemon draws no table sample (a sitting's leftover, F330); "
+                 "the boundary step reads n_floor and the P-R40 arms")
+
+
 def slice_fraction(*, visits_per_day: float, phase_days: float,
                    screen_reach: float) -> float:
     """The ratified formula. Capped at 0.25 — a slice needing a quarter
@@ -56,30 +66,49 @@ def slice_fraction(*, visits_per_day: float, phase_days: float,
 
 def measured_throughput(bg_progress_path) -> Mapping[str, float]:
     """visits/day and screen reach from the daemon's own 1d cell rows —
-    the formula's only live inputs, both exogenous to yield."""
+    the formula's only live inputs, both exogenous to yield.
+
+    F330 / CL-1435: a visit's DAY is the row's own run stamp `t`. The day
+    was read from the cell key's last token on cells of three pipes or more,
+    but a 1d cell is `INSTRUMENT|family|<data date>` (two pipes, and that
+    date is the data window's, 2022 onwards), and every three-pipe cell is
+    intraday and skipped first: no day was ever counted, and the divisor was
+    the fallback 8 (52,517 visits a day on 2026-12-11 against 3,914 by the
+    stamp; research/R-CL1411-1435-shadow-slice.md section 1). A row with no
+    `t` (written before the stamp existed) is counted and left out of the
+    rate; with no stamped row at all this REFUSES rather than divide by a
+    constant (R4 clause (c): a fallback is not a measurement)."""
     days = set()
-    visits = screened = 0
+    visits = screened = no_stamp = 0
     p = Path(bg_progress_path)
-    for line in p.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
-        cell = row.get("cell", "")
-        if "|@" in cell or not cell:
-            continue
-        visits += 1
-        if row.get("outcome", "").startswith(("screen:", "judged:",
-                                              "pilot:")):
-            screened += 1
-        if "|" in cell and cell.count("|") >= 3:
-            # F10 / CL-802: only a DATE token is a day; a one-shot relook
-            # key ends in `relook-<date>~<date>`, which is not one
-            _d = cell.split("|")[-1][:10]
-            if _d[:4].isdigit():
-                days.add(_d)
-    n_days = max(1, len(days)) if days else 8  # measured span fallback
-    return {"visits_per_day": visits / n_days,
-            "screen_reach": screened / max(1, visits)}
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-544
+    with open(p, encoding="utf-8") as fh:
+        for line in _jsonl_rows.lines(fh, str(p)):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:      # a torn row is no visit (CL-544)
+                continue
+            cell = row.get("cell", "")
+            if "|@" in cell or not cell:
+                continue
+            t = str(row.get("t") or "")
+            if not t[:4].isdigit():
+                no_stamp += 1
+                continue
+            days.add(t[:10])
+            visits += 1
+            if row.get("outcome", "").startswith(("screen:", "judged:",
+                                                  "pilot:")):
+                screened += 1
+    if not days:
+        raise SliceMisuse(
+            f"{p}: no 1d visit carries a run stamp `t` ({no_stamp} without "
+            "one): visits a day are UNMEASURED, and no constant stands in")
+    return {"visits_per_day": visits / len(days),
+            "screen_reach": screened / max(1, visits),
+            "days": float(len(days)), "rows_without_stamp": float(no_stamp)}
 
 
 def build_slice(*, table_path, universe_yaml_path, bg_progress_path,
@@ -115,6 +144,7 @@ def build_slice(*, table_path, universe_yaml_path, bg_progress_path,
                                  / max(1.0, phase_days)))  # per-pass count
     payload = {
         "as_of": as_of, "slice_fraction": round(frac, 4),
+        "consumer": CONSUMER_NOTE,
         "n_floor": N_FLOOR, "phase_days": phase_days,
         "measured": {k: round(v, 3) for k, v in tp.items()},
         "instruments": ranked[:max(n_instruments, 3)],
@@ -125,6 +155,17 @@ def build_slice(*, table_path, universe_yaml_path, bg_progress_path,
         "basis": ("ratified formula 2026-09-04; inputs measured from the "
                   "daemon's own ledger; yield never enters"),
     }
-    Path(out_path).write_text(json.dumps(payload, indent=2),
-                              encoding="utf-8")
-    return payload
+    # F330 / CL-1435: keys this formula does not write are KEPT as they are
+    # (the P-R40 arms CL-1412 writes, `arms` and `arms_measured_on`, read
+    # by the next boundary's step before it measures them again).
+    from adaptive_apex.runtime import durable_replace as _dr
+    out = Path(out_path)
+    try:
+        old = json.loads(out.read_text(encoding="utf-8")) if out.exists()             else {}
+    except ValueError:
+        old = {}
+    merged = {k: v for k, v in old.items() if k not in payload}
+    merged.update(payload)
+    _dr.write_text(out, json.dumps(merged, indent=2, sort_keys=True),
+                   encoding="utf-8")
+    return merged

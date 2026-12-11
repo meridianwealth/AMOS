@@ -120,6 +120,50 @@ from adaptive_apex.prospecting.frontier import Frontier, FrontierEntry
 SHADOW_SLICE = 0.10
 SHADOW_MARGIN = 0.20
 
+#: F330 / CL-1411, PROVISIONAL R-CL1411-1 (research/R-CL1411-1435-shadow-slice.md
+#: section 3, S1): the pre-registration sizes the slice as SHADOW_SLICE "of
+#: L0/L1 looks per tick", but no look is allocated by this module: L0 is
+#: exhaustive (every cached node is looked at before the allocator runs) and
+#: L1 is never called (CL-1407, the attention ladder). Comparator d was ruled
+#: (13089836) for ONE challenger a tick; the gate's Arm N measures what more
+#: would cost. So ONE challenger a tick, and every SHADOW_CHALLENGE row records
+#: the challenger's share of the tick's L0 looks beside SHADOW_SLICE, so the
+#: departure from the letter is on the record every tick. The size moves only
+#: by a ruling (a phase re-ruling, KC4-countable).
+SHADOW_CHALLENGERS = 1
+SLICE_BASIS = ("slice: one challenger a tick (R-CL1411-1, PROVISIONAL), its "
+               "share of the tick's L0 looks recorded against the "
+               "pre-registered 10% of L0/L1 looks, because no look is "
+               "allocated here (L0 exhaustive, L1 unwired, CL-1407)")
+
+
+def tick_ordinal(ledger_path, tick_id: str) -> int:
+    """The pre-registration's rotation seed, "seed = tick ordinal" (F330 /
+    CL-1411): the number of DISTINCT allocating ticks before `tick_id` in the
+    fabric ledger, an allocating tick being one with FOCUS_DECISION rows. A
+    missed calendar day skips no residue; a re-run of a tick keeps its
+    ordinal (its own rows are not counted). The shipped seed was the
+    character sum of the tick string, whose residues left 10 of 25
+    always-passive patches unchallenged in 86 ticks (measured, step 1)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(ledger_path)
+    seen: set = set()
+    if p.exists():
+        from adaptive_apex.governance import jsonl_rows as _jsonl_rows
+        with open(p, encoding="utf-8") as fh:
+            for line in _jsonl_rows.lines(fh, str(p)):  # CL-544 NUL tail
+                if '"FOCUS_DECISION"' not in line:
+                    continue
+                try:
+                    eid = _json.loads(line).get("entry_id", "")
+                except ValueError:  # a torn row names no tick (CL-544)
+                    continue
+                if "-focus-" in eid:
+                    seen.add(eid.split("-focus-")[0])
+    seen.discard(tick_id)
+    return len(seen)
+
 #: R-CL-14's in-force opening split, KK/KU/UU. Read from the ruling, not
 #: chosen here; re-ruled each phase from survival counts, never by this code.
 TIER_SPLIT = {"KK": 0.50, "KU": 0.35, "UU": 0.15}
@@ -253,6 +297,19 @@ def _measured(ev: PatchEvidence) -> bool:
     return ev.passes is not None and ev.pass_attempts is not None
 
 
+def _slice_clause(patch_id: str, looks: Mapping[str, int], total: int,
+                  seed: int, n_rest: int) -> str:
+    """The challenge row's slice clause (F330 / CL-1411): the rotation seed
+    and the challenger's measured share of the tick's L0 looks against the
+    pre-registered SHADOW_SLICE; UNMEASURED when the caller gave no looks."""
+    share = (f"{looks.get(patch_id, 0)} of the tick's {total} L0 looks "
+             f"({looks.get(patch_id, 0) / total:.4f})" if total > 0 else
+             "share of the tick's L0 looks UNMEASURED (no look counts given)")
+    return (f"rotation seed {seed} (tick ordinal) over {n_rest} non-focus "
+            f"patches; {share} against the pre-registered {SHADOW_SLICE:.0%}; "
+            + SLICE_BASIS)
+
+
 def class_pass_rates(evidence: Sequence[PatchEvidence]) -> dict:
     """F183 / CL-718: each class's pooled judged-pass rate per attempt, over
     the MEASURED evidence only (an unmeasured patch is left out, never
@@ -324,6 +381,7 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
                        ledger: FabricLedger,
                        on: str, tick_id: str, top_k: int,
                        rotation_seed: int,
+                       tick_looks: Optional[Mapping[str, int]] = None,
                        next_level_cost: Optional[Mapping[str, float]] = None,
                        depletion_scale: Optional[float] = None,
                        depletion_basis: Optional[str] = None
@@ -420,7 +478,12 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
     shadow_ids: list = []
     promoted = displaced = None
     if rest:
-        n_shadow = max(1, int(SHADOW_SLICE * len(focus)))
+        # F330 / CL-1411: ONE challenger (R-CL1411-1, PROVISIONAL); the
+        # shipped `max(1, int(SHADOW_SLICE * len(focus)))` read the 10% as a
+        # share of the focused PATCHES, which the pre-registration never said.
+        n_shadow = SHADOW_CHALLENGERS
+        _looks = dict(tick_looks or {})
+        _total = sum(_looks.values())
         # Seeded deterministic rotation: stable order, offset by seed.
         rest_sorted = sorted(rest, key=lambda t: t[0].patch_id)
         offset = rotation_seed % len(rest_sorted)
@@ -450,7 +513,9 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
                           f"pre-registered {SHADOW_MARGIN:.0%} margin; "
                           f"{_counts('shadow', ev)}; "
                           f"{_counts('weakest', weakest_ev)} "
-                          f"({weakest_ev.patch_id})")))
+                          f"({weakest_ev.patch_id}); "
+                          + _slice_clause(ev.patch_id, _looks, _total,
+                                          rotation_seed, len(rest_sorted)))))
             if beats and promoted is None:  # at most one per tick
                 promoted, displaced = ev.patch_id, weakest_ev.patch_id
                 ledger.append(FabricEntry(

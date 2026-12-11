@@ -263,7 +263,7 @@ def main() -> int:
         from adaptive_apex.prospecting.budget_governor import (
             BudgetGovernor, Envelope)
         from adaptive_apex.prospecting.focus_allocator import (
-            allocate_attention)
+            allocate_attention, tick_ordinal)
         from adaptive_apex.prospecting.frontier import save as save_frontier
 
         def allocator(readings, ledger):
@@ -472,7 +472,11 @@ def main() -> int:
             result = allocate_attention(
                 evidence=evidence, governor=gov, spend_so_far=spend,
                 ledger=ledger, on=on, tick_id=tick, top_k=args.top_k,
-                rotation_seed=sum(ord(c) for c in tick),
+                # F330 / CL-1411: "seed = tick ordinal", as pre-registered
+                # (shadow_preregistration.md); the character sum of the tick
+                # string left 10 of 25 always-passive patches unchallenged.
+                rotation_seed=tick_ordinal(ledger.path, tick),
+                tick_looks={p: lk for p, (lk, _f) in per_patch.items()},
                 depletion_scale=dscale, depletion_basis=dbasis)
             save_frontier(result.frontier, OUT / "frontier.json")
             print("focus:", list(result.focus))
