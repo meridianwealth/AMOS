@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "note": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+ "rows": [
+  {
+   "key": "351d3dddf28c8674",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:2:p:649-676",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool confirmed sentence only; abstract not seen verbatim.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "35fb1cedbd4de8d5",
+   "url": "https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only a tool-returned fragment of the digest; no full sentence.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "45f5e199c6d0c4d0",
+   "url": "https://ar5iv.labs.arxiv.org/html/cond-mat/0203166",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract sentence seen; Eq. 17 text only paraphrased.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "5e14bdaf9814c86e",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:57:y:2002:i:5:p:2223-2261",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool returned one sentence; abstract not seen verbatim.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "7216af8836c0733a",
+   "url": "https://econpapers.repec.org/RePEc:cup:jfinqa:v:44:y:2009:i:02:p:467-488_09",
+   "verdict": "VERIFIED",
+   "why": "Abstract segments quoted include the exact sentence; claim fits.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "b756d012a75ab50c",
+   "url": "https://econpapers.repec.org/RePEc:eee:jaecon:v:58:y:2014:i:1:p:41-58",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool confirmed phrase present; abstract not seen verbatim.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "bfb461d93448ae56",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:135:y:2020:i:1:p:213-230",
+   "verdict": "VERIFIED",
+   "why": "Multi-segment abstract quote contains the sentence; scope matches.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "da09a2783e02117d",
+   "url": "https://www.federalreserve.gov/econres/ifdp/pitfalls-in-tests-for-changes-in-correlations.htm",
+   "verdict": "VERIFIED",
+   "why": "Full abstract segments quoted; phrase present, stationary claim matches.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "dd648f34a3179e43",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v106y2012i3p473-491.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool confirmed sentence in abstract; no surrounding verbatim text.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "de47e9b9eff5d083",
+   "url": "https://arxiv.org/abs/0708.2542",
+   "verdict": "VERIFIED",
+   "why": "Abstract segments quoted include the phrase; claim fits.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "e58d93df4ed20204",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:19:y:2006:i:4:p:1191-1239",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool confirmed sentence only; abstract not seen verbatim.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  },
+  {
+   "key": "fd08a9fe1cc367e6",
+   "url": "https://ideas.repec.org/a/inm/ormnsc/v68y2022i5p3966-3973.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool confirmed 1.4% sentence; nonstationarity only paraphrased.",
+   "run": "81b49592-a6be-49d6-bc03-3d94a84698ae"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "85f339bc-f775-4033-b9d8-af809e1ec7fb",
+   "cost_usd": 0.158346,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 12
+  },
+  {
+   "session_id": "81b49592-a6be-49d6-bc03-3d94a84698ae",
+   "cost_usd": 0.09515109999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 12
+  }
+ ]
+}

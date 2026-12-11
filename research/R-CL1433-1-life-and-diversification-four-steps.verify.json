@@ -1,0 +1,279 @@
+{
+ "version": 1,
+ "note": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+ "claims": [
+  {
+   "key": "16975494e98bd604",
+   "claim": "Agreement: store, gate and contract agree the carried 1.0 over-credits diversification (live mean D 0.656; plant C's error 0.46-0.48) and that the ruled tail estimator recovers a patch's level within 0.10, unbiased; they DISAGREE on orderin",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+   "why": "Agreement framing in note; 0.656 and 0.46-0.48 match elsewhere",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "1a0acb3970950980",
+   "claim": "The shipped factor's level error is 0.078-0.100 and its bias within 0.03 on every seed;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed14331212.json",
+   "why": "Errors 0.078-0.100, biases within 0.03",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "1aa72497996ea92c",
+   "claim": "R-CL-17/18/25 are used as ruled;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+   "why": "Only research note states ruled use",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "1b2d02b32a929302",
+   "claim": "The fabric half of the latency waits on CL-1415.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/life_remaining.py",
+   "why": "Fabric half deferred to CL-1415 per docstring",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "3470732fbf2c7945",
+   "claim": "C-O10, built as a factor. A new adaptive_apex/prospecting/diversification.py: a patch's basket = the equal-weight mean of its members' daily log returns over their full cached history (the series the tick already reads); diversification = 1",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/prospecting/diversification.py",
+   "why": "Formula matches; per-tick book loading wiring not found",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "38e2cfba6d6ccf1e",
+   "claim": "Disclosed with PROVISIONAL R-CL1433-1, not resolved here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+   "why": "Disclosure only in research note",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "39b270ec7300266a",
+   "claim": "The build is f05e6bcb.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+   "why": "Build sha stated only in note; git unreadable",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "4694e3d45a1ae035",
+   "claim": "Basis of the form: the contract (C-O10, ruled) and the slot score (scheduler.Candidate.score); basis of the basket: chosen a priori (one return per patch, as the index has one value per patch), with its proxy question tested in the gate (ar",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/diversification.py",
+   "why": "Docstring states a priori basket and slot-score form",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "4a25c70061fee40d",
+   "claim": "Disclosed with the PROVISIONAL: the tail rho may understate dependence (section 2.1), so D may over-credit diversification; changing the estimator would re-open R-CL-17/R-CL-18 and is not taken here.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/diversification.py",
+   "why": "Docstring discloses estimator may understate dependence",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "4f952e9df6a89003",
+   "claim": "An existing module it duplicates: none; it calls g4's estimator and the held book rather than copying them, and the slot score's d formula is the same one-liner (scheduler.Candidate.score), pinned in the gate's identity check.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/diversification.py",
+   "why": "Reuses g4 and held book; d_of matches scheduler score",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "6b150379f0dec3ec",
+   "claim": "seed: 20261211; A: J2 (<= 0.12, below B and C): 0.090; A: J5 bias (<= 0.05): -0.011; J4: holds; plant C: J2 (must fail): 0.455, fails as planted; plant B: J5 (must fail): -0.352, fails as planted; A rank all / 3000 / 6000 (reported): 0.52 /",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed20261211.json",
+   "why": "Every quoted figure matches the record",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "6c7c5b2f2836b8bb",
+   "claim": "Small N per cell: a thin joint tail reads UNMEASURED under the ruled floor (MIN_TAIL_OBSERVATIONS = 60); never imputed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/tail_correlation.py",
+   "why": "MIN_TAIL_OBSERVATIONS = 60 confirmed",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6e6991f1b89370bb",
+   "claim": "seed: 1433; A: J2 (<= 0.12, below B and C): 0.078; A: J5 bias (<= 0.05): -0.029; J4: holds; plant C: J2 (must fail): 0.483, fails as planted; plant B: J5 (must fail): -0.348, fails as planted; A rank all / 3000 / 6000 (reported): 0.34 / 0.2",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed1433.json",
+   "why": "Every quoted figure matches the record",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "71c22cdc69b61dfd",
+   "claim": "seed: 14331212 (fresh); A: J2 (<= 0.12, below B and C): 0.100; A: J5 bias (<= 0.05): -0.007; J4: holds; plant C: J2 (must fail): 0.484, fails as planted; plant B: J5 (must fail): -0.348, fails as planted; A rank all / 3000 / 6000 (reported)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed14331212.json",
+   "why": "Every quoted figure matches the record",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "71da8fe3090ff144",
+   "claim": "C-O9, measured and reported, NOT built as a factor. life_remaining stays None.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "life_remaining defaults None; no factor built",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "800244fd8649b5ba",
+   "claim": "Over the four seeds run in rounds 1 and 2, Pearson ranks better than the shipped factor at T=3,000 on all four (0.34-0.67 against 0.21-0.32), and at T=6,000 on three of four (it trails only on 14331211, 0.45 against 0.54).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_seed14331211.json",
+   "why": "Pearson ahead at 3000 on all four, trails 0.45 vs 0.54",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "8874fb32e550823b",
+   "claim": "Its basis changes from a bare \"unenforced\" to the measured creation-half latency for the patch (median spawn -> passed days over admitted strategies on the patch's instruments, or \"none admitted\") and \"edge half-life UNMEASURED: no source g",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/life_remaining.py",
+   "why": "Latency and H_UNMEASURED text present",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "8c25e7da88b28fe8",
+   "claim": "GREEN on all three seeds. The fixed seeds reproduce round 1 exactly, as pre-registered (the block draws nothing).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed1433.json",
+   "why": "GREEN on all three; exact round-1 match not compared",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "a023b65b629c45e1",
+   "claim": "Recommendation: D-O3 for C-O10, L-O5 for C-O9, PROVISIONAL R-CL1433-1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+   "why": "Recommendation appears only in research note",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "bce7e5b1fc558857",
+   "claim": "Pearson's bias is 0.34-0.35.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed20261211.json",
+   "why": "Pearson bias -0.348 to -0.352",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "c1cb61817cf7366c",
+   "claim": "Reused holdout: the basket reads full cached history, held-out spans included; so does g4's held book.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1433-1-life-and-diversification-four-steps.md",
+   "why": "Reused-holdout disclosure only in research note",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "d1e418251548a0e7",
+   "claim": "The 4 crypto patches are this case today.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/diversification.py",
+   "why": "Docstring: crypto patches unmeasured today, 44 of 48 measure",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "dd4b4e1449ca4406",
+   "claim": "For C-O9 every leg agrees no factor can be built honestly today.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/life_remaining.py",
+   "why": "H unmeasurable; module declines to produce factor, stays None",
+   "run": "544fa51e-2eb8-40a6-889e-a0be99cf93db"
+  },
+  {
+   "key": "e4d98ade93dc6dd3",
+   "claim": "Records: artifacts/mc_cl1433_extractability_r2_seed1433.json, artifacts/mc_cl1433_extractability_r2_seed20261211.json, artifacts/mc_cl1433_extractability_r2_seed14331212.json; each FEASIBLE and naming prereg 6e240f7d.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed1433.json",
+   "why": "All three records FEASIBLE, prereg 6e240f7d",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "e6794335f972bfcf",
+   "claim": "The basket penalises more than one member on every seed (M - A +0.04 to +0.06).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1433_extractability_r2_seed14331212.json",
+   "why": "M-A +0.038 to +0.056 across seeds",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  },
+  {
+   "key": "fef13b72d779d7c2",
+   "claim": "None where g4 reads unmeasured (thin tails, R-CL-25) or the book is empty (cold start): the index keeps its prior and its basis says C-O10 is unenforced there, with g4's own reason.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/diversification.py",
+   "why": "Returns None with g4 reason for thin tails or empty book",
+   "run": "2cf7253b-afb9-4fab-8a28-d731f7b548d6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "47d0a6fe-5dea-4164-b9d4-cd4bca0f3096",
+   "cost_usd": 0.35782859999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "55f3bec7-7065-4144-a963-365c0cedd190",
+   "cost_usd": 0.33602980000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "2cf7253b-afb9-4fab-8a28-d731f7b548d6",
+   "cost_usd": 0.3670722999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "544fa51e-2eb8-40a6-889e-a0be99cf93db",
+   "cost_usd": 0.2469936,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-11"
+  }
+ ]
+}
