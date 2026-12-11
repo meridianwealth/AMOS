@@ -124279,3 +124279,34 @@ LEFTOVERS:
 - LIMIT — F320's close clears only once amos-assistant files the correcting record naming 71f1ecd27a50
 
 FILES. `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/handoff_check.py`, `tests/test_cl1438_check_a_newest_handoff.py` (new), `research/R-CL1438-check-a-newest-handoff.md` (new), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold of CL-1043, CL-1438 and CL-1449), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1749 — F160 / CL-1448 BUILT at 9d882a9b: a cluster that owes only its close can be parked on what that close waits for, so the pick stops handing it straight back (session A5, worktree wt-A5, 2026-12-11)
+
+Session A5, worktree wt-A5. Cluster F160-LIVE-DISPATCHER; row CL-1448 (logged by amos-assistant, joined F160), `eng | no`. Build 9d882a9b on 9dd2bd18. Note `research/R-CL1448-close-only-park.md`.
+
+**The defect, with its file and quote.** `adaptive_apex/governance/assignments.py` `release`: *"if not open_rows:"* / *"release refused: a park records the cluster's open rows at the release, so a row joining or folding lifts it (CL-1035)"*. The guard read an EMPTY reading as a MISSING one. A cluster whose rows are all fold-noted reads no open rows under the dispatcher's reader (CL-1439), so it could not park, and a plain release was handed straight back.
+
+**Measured on the live stores (derived from data, 2026-12-11; evidence@863fd07066ef).** `data/governance/assignments/assignments.jsonl` lines 2744 to 2747: F330-SHADOW-SLICE-OFF-PREREG released with its close held on Hussain's R1+V1 spend for R-CL1411-1, re-handed to A14 by A14's own `dispatch.py hand`, then held by amos-assistant because *"a no-open-row cluster cannot be parked"*. From addendum 1734's measurement, 4 more parked clusters (F115, F246, F281, F320) read no open rows and could not be re-parked.
+
+**The gap (R3).** No way to park a cluster whose only owed act is a close that waits on something. Without it the only stop was amos-assistant holding the hand itself.
+
+**What is built (9d882a9b).** `release` refuses a park only when its rows were never read (`open_rows is None`); an empty reading is recorded as `rows: []`. Nothing else changes: `parked_reading`, `fold_parked` and the pick read the park as before.
+
+**What it does that the check does not require.** CL-1035's lifting rules hold for a close-only park whole: a row joining the cluster (empty to not), a waited ruling's row `ruled` or folded by the close runner, a named cluster finishing, any later board event. A caller that passes no rows is still refused.
+
+**Evidence.**
+- Plants, `tests/test_cl1448_close_only_park.py`: on HEAD 22f45334, 8 collected, 6 failed (the 3 plants, and 3 twins that need a close-only park to exist before they can test its lifting), 2 passed. On the build: 8 collected, 8 passed.
+- Landed on 9dd2bd18 after a sync past A1's 760edb8c (same file, other functions): `test_cl1448`, `test_cl1439`, `test_cl1035`, `test_cl1046`: 47 collected, 47 passed.
+- Focused (`tools/suite_time.py focused`, on 22f45334 plus the change): 952 collected, 947 passed, 2 failed and 3 errors, all "Permission denied" on a scratch `.git/objects` write (`test_f91_session_accountability.py::test_q12e_the_rows_logged_since_the_pin_are_named`, `test_f27_door_and_views.py::test_plant_status_packs_no_ruling_blocked_cluster`, three in `test_record_ruling.py`); rerun alone, 5 collected, 5 passed. A Windows file-lock flake, not this build.
+- Simulation leg: the planted run on the shipped path. No figure, threshold or policy moves.
+
+**LEARN (drill step 23).** CL-1035's guard (this session's build) was scoped to clusters with rows waiting on a ruling; CL-1439 made the close-only case reachable. Drill step 7 (pre-mortem) of CL-1439 named the case as a limit instead of building it; a limit that leaves a hand re-handed is a gap.
+
+**What it moves.** The board's release route only; no standing loop imports `release`. amos-assistant may now park F330 (and F115, F246, F281, F320 if still waiting) with `release --waits-on`.
+
+RULINGS: none. Engineering row; no ruling asked, nothing provisional.
+
+FILES. `adaptive_apex/governance/assignments.py`, `tests/test_cl1448_close_only_park.py` (new), `research/R-CL1448-close-only-park.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — a close-only park on an `act:` wait lifts only by the record moving (CL-1035, as ruled); name the ruling as R-CLn-k where one exists so its fold lifts the park
