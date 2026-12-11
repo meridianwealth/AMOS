@@ -165,6 +165,21 @@ def spearman(a, b):
     return 0.0 if va == 0 or vb == 0 else cov / (va * vb)
 
 
+PATCH_WORLDS = 300
+
+
+def feasibility():
+    """Round 3 (pre-registration 8fbd55ab, o4e): the deciding inputs' counts,
+    read from the design alone BEFORE any world is drawn or scored."""
+    from adaptive_apex.governance import prereg_feasibility as PF
+    kinds = [("short_only", "mixed", "long_only")[i % 3] for i in range(PATCH_WORLDS)]
+    n_short = sum(1 for k in kinds if k == "short_only")
+    return PF.require_inputs({"I1b": PF.times_entry(n_short, 30),
+                              "I2": PF.times_entry(PATCH_WORLDS - n_short, 30),
+                              "I3": PF.times_entry(PATCH_WORLDS, 30),
+                              "I4": PF.times_entry(6, 6)})
+
+
 def run(seed, worlds):
     from adaptive_apex.prospecting.long_leg import leg_share, pooled_share, patch_long_leg
     rng = random.Random(seed)
@@ -174,7 +189,7 @@ def run(seed, worlds):
     for name, fn in ARMS.items():
         est = [fn(m_on, m_off, m) for _, _, m_on, m_off, m in ws]
         out[name] = score([(w[0], w[1]) for w in ws], est)
-    pws = [patch_world(rng, kinds[i % 3]) for i in range(300)]
+    pws = [patch_world(rng, kinds[i % 3]) for i in range(PATCH_WORLDS)]
     out["P_pooled_patch"] = score([(w[0], w[1]) for w in pws],
                                   [pooled_share(w[2]) for w in pws])
     for name in ("B_uncond", "C_prior"):   # plants, on the patch worlds too
@@ -210,13 +225,15 @@ def main(argv=None):
     ap.add_argument("--worlds", type=int, default=600)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    feas = feasibility()
     arms, i4 = run(a.seed, a.worlds)
     verdict = (arms["P_pooled_patch"]["pass"] and i4
                and not arms["C_prior_patch"]["I1b"]
                and not arms["B_uncond_patch"]["I3"])
     rec = {"R24": R24, "seed": a.seed, "worlds": a.worlds, "arms": arms,
            "I4_identity": i4,
-           "prereg": "f2f025bf (amending ec9a6adc)",
+           "prereg": "8fbd55ab (round 3; criteria of f2f025bf, amending ec9a6adc)",
+           "feasibility": feas,
            "plants": {"C_prior_fails_I1b": not arms["C_prior_patch"]["I1b"],
                       "B_uncond_fails_I3": not arms["B_uncond_patch"]["I3"]},
            "verdict": "GREEN" if verdict else "RED"}
