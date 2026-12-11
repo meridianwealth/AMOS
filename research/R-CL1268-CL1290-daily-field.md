@@ -151,3 +151,12 @@ Results, measured on this tree (wt-A9, base 1fbc6563):
 
 **Simulation leg (planted run):** tests/test_cl1268_cl1290_daily_field.py (7 plants, 3 twins; no
 figure, threshold or policy moves, so no `mc_` gate is owed, section 7).
+
+### Break test F337-DAILY-FIELD-READ#1
+- attack the check's own claim :: the judge's check is CHFZAR alone; `tests/test_cl1268_cl1290_daily_field.py` plants two writers on a generic one-series symbol (`test_plant_two_writers_leave_one_field_on_the_file`) and a NaN and a zero close, which the check never named
+- include files I did not write :: `tests/test_cl984_field_miss.py`, `tests/test_cl984_c1_adjusted_default.py`, `tests/test_cl984_r2_only_filter.py` (CL-984's own tests, another session's): 49 collected, 49 passed with this build, 2026-12-11
+- vary the world size :: `research/cl1268_cl1290/measure_alternation.py` over all 513 FX/crypto vintage ledgers and `research/cl1268_cl1290/measure_one_series.py` over all 57 such `_ohlcv` files (178,758 rows), not CHFZAR alone
+- try the obvious fix and show it is wrong :: NOT PERFORMED (the obvious fix, making the creation callers name `close`, is argued insufficient in section 4 (b) because any future caller re-opens the alternation; it was not built and run)
+- run it where I did not write the tests :: `tests/test_cl807_cache_pair_and_staleness.py` and `tests/test_market_data_eodhd_intraday.py` (peers' tests over the same module), in the 49 above; live lane 9 collected, 9 passed (2026-12-10)
+- reproduce on the unchanged code first :: the 7 plants of `tests/test_cl1268_cl1290_daily_field.py` RED on HEAD 1fbc6563's `adaptive_apex/data_vendors/market_data.py` before the build (2026-12-10), GREEN at fd4d02ba
+- walk it on the AST, not on a string :: NOT PERFORMED (the build reads no source text; no string matching to walk)
