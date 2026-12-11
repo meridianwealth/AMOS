@@ -122177,10 +122177,10 @@ RULINGS: none given in this build; R-CL1343-1 was RULED 2026-12-10 (addendum 167
 - CL-22 and CL-76: BUILT PROVISIONAL, R-CL22-1 O1 (addendum 1597, 7b1b7ae4). Hussain HELD R-CL22-1 (addendum 1609). The larger leak check it waited on is done: replication GREEN on two seeds and the plant RED (C4, 62 vs 32, p 0.0013), results 7fc20e56. It was asked again through amos-assistant on 2026-12-07 and is unanswered. CL-76's other remainder, `SHAPE_STATISTIC` covering 7 of 11 shapes, is CL-189's owed spec answer.
 - CL-77: components built. The look ledger and BHY are at addendum 1631 (fda7206a, R-CL77-1 RULED "yes", note under 1631). The one open part is wiring the hunt into the creation loop (CL-190, L22.a). That wiring changes what spawns (`shape_hunt` docstring: *"its own act with its own before-and-after"*). Hussain's hold on R-CL22-1 says *"we may need to rearrange certain things for creation to work properly"*. Building it under that hold would outrun the hold, so it is PARKED by name behind R-CL22-1 and not built.
 
-RULINGS: none new. R-CL975-1 PROVISIONAL (addendum 1583) and R-CL22-1 HELD (addendum 1609, asked again 2026-12-07) stand as recorded.
+RULINGS: ~~none new. R-CL975-1 PROVISIONAL (addendum 1583) and R-CL22-1 HELD (addendum 1609, asked again 2026-12-07) stand as recorded.~~ *(corrected 2026-12-11 by A8: the four-step note was not cited; handoff_check read BAD A)* none new. R-CL975-1 PROVISIONAL (addendum 1583; four-step note `research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md`, READY on `tools/ask_readiness.py` 2026-12-11) and R-CL22-1 HELD (addendum 1609, asked again 2026-12-07) stand as recorded.
 
 LEFTOVERS:
-- wiring the hunt into the creation loop, behind Hussain's hold `RULING — R-CL22-1`
+- ~~wiring the hunt into the creation loop, behind Hussain's hold RULING — R-CL22-1~~ *(corrected 2026-12-11 by A8: the tag takes a CL id)* wiring the hunt into the creation loop, behind Hussain's hold on R-CL22-1 `RULING CL-22`
 - SHAPE_STATISTIC covers 7 of 11 shapes `CL-189`
 
 FILES. 457d5f6f: `tools/batch_close.py` (`main`). 75afd2b3: `tools/queue_ab_readout.py` (`main`). This commit: this addendum.
