@@ -85,8 +85,6 @@ BACKLOG = {
      'with open(p, "wb") as fh:            # a private scratch file, removed below: not a store'): 1,
     ('adaptive_apex/health/self_test.py', 'world',
      'with open(_os.path.join(root, "data", "trials", "kc4_pool.jsonl"), "w",'): 1,
-    ('adaptive_apex/health/watcher.py', 'persist',
-     'with open(self.path, "w", encoding="utf-8") as fh:'): 1,
     ('adaptive_apex/runtime/kill_trial.py', '_seed',
      'with open(store + ".side", "w", encoding="utf-8") as fh:'): 1,
     ('adaptive_apex/runtime/kill_trial.py', '_seed',
@@ -211,8 +209,6 @@ BACKLOG = {
      '(PLANTS / f"truth_{seed}.json").write_text(truth_json, encoding="utf-8")'): 1,
     ('scripts/plant_strategies.py', 'score',
      'Path(artifact).write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")'): 1,
-    ('scripts/run_health_watcher.py', 'main',
-     'with open(os.path.join("data/health", HEARTBEAT_BASENAME), "w",'): 1,
 }
 
 EXPECTED = {"scripts/run_health_watcher.py", "scripts/run_health_checker.py", "scripts/run_backup.py"}
