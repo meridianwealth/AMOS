@@ -118,3 +118,55 @@ closure fact was never available at write time, so it has to be read where the v
   prior weight once a phase. Row 4's cost therefore falls on how fast a weight moves, not on whether anything is
   explored, and the simulation measures that cost (power at the measured N).
 
+## 3. Step 3 — the options broken, and the recommendation (session A13, 2026-12-11)
+
+**Four-step: step 3 of 4**
+
+**What is built either way, the same in every option (engineering, not the ruling):**
+- `adaptive_apex/prospecting/vindication_arms.py`, `measure` and `write_arms`. The arms are measured at a boundary for
+  the phase that just ended and written into `exploration_slice.json` (a store in the C-G15 named write set that had no
+  writer). The ratified slice fields are kept.
+- An attempt is an answered timing-judge batch of a strategy spawned in the phase. A pass is its `final_pass` (Rule B,
+  Q4). Open batches are counted beside the arms, never as fails.
+- The table arm is the handed-down strategies.
+- The shadow arm is the strategies not handed down whose patch was in the slice on the spawn date.
+- The live-contribution half is written as ABSENT (X1), never 0. Per level is stated degenerate: the table carries no
+  level, and the ladder is unwired.
+- `handoff.sync` writes `stamp class <c> at hand-down` onto each new hand_off finding.
+- P-R39: `simplicity_for_row` writes `batch_id` (`BG-<sid>`) and no closure. `boundary_learning._closed_verdicts` reads
+  closure from the KC4 pool, refuses an open or unplaceable row by name, and passes only closed rows to the unchanged
+  `bucket_vindication`. The result goes onto the boundary's `router_credits.jsonl` row.
+
+**The ruling — how a class's direction is decided** (simulated, `scripts/mc_cl1412_vindication_step.py`):
+
+| Option | What it is | Breaks on | Carried |
+|---|---|---|---|
+| (a) raw-yield sign | the pre-build step: every class steps by sign(class yield - shadow yield), ties step down | **small N per cell**: on the measured Q4 arms (5 passes in all) it steps 100% of class-phases in a world where the class and the slice are the SAME, and drops 27-30% of classes one attention level within two phases (smoke, 60 worlds × 3 seeds) | **REJECTED** |
+| (b) comparator d with a hold | P(shadow > class) and P(class > shadow) under comparator d's Beta posteriors. Both priors are centred on the two arms' pooled rate, with d's ruled N0 = 500, bar 0.80 and floor 1e-4 (13089836). Step down at P(shadow > class) ≥ 0.80, up at P(class > shadow) ≥ 0.80, otherwise HOLD; the phase counter moves only on a decided call. The pooled table arm must still reach N_FLOOR 384 (the slice's ratified refusal, unchanged) | power: at the measured N a class 5× worse than the slice is decided in only ~12% of class-phases. At 20× the N it drops within two phases in ~97% of class-worlds. In a null world at 20× the N it still makes a wrong step in ~30% of class-phases (bar 0.80 on each side) but drops ≤ 2.4% | **RECOMMENDED** |
+| (c) a fresh frequentist test (e.g. two-proportion z at 5%) | a new decision rule | a NEW NUMBER in a decision path (α) with no ruling; it duplicates a comparator the estate already ruled for the same two populations (the shadow challenge compares shadow patches against focused ones) | **REJECTED** |
+
+**RECOMMENDATION: (b), PROVISIONAL R-CL1412-1.** It adds no number. Every constant is comparator d's, ruled under
+13089836 for the shadow challenge, which is the same counterfactual P-R40 names.
+
+**What it does that the check does not require (R3):**
+- every boundary record now shows the real attempt and pass counts on both arms, the class provenance, the open
+  batches and the absent live half, so a deferral can be told apart from a missing input;
+- the hand-off carries its class for every future boundary;
+- P-R39 names its batch and its refusals instead of being refused wholesale.
+
+**Break-test (the seven items).**
+- **Reused holdout:** P-R39 reads only resolved batches. P-R40 reads final verdicts that the judge has already ruled
+  (Rule B).
+- **Hindsight labels:** the stamp class falls back to the boundary's table for hand-offs written before this build.
+  Stamps are liquidity and spread tiers computed from prices, not from outcomes. The fallback is counted on the record,
+  and new hand-offs carry their own class.
+- **Small N per cell:** this is exactly what (b) answers; (a) fails it.
+- **Uncounted trials:** no strategy is judged here. The step re-weights a prior.
+- **Cost differences:** none. No cost path is read or moved.
+- **A settled ruling it re-opens:**
+  - P-R40's step size stays CL-1392's. N_FLOOR stays the slice's. Comparator d is reused as ruled, not changed.
+  - The pin `tests/test_learning_wires_fabric.py::test_pr40_step_defers_below_floor_and_holds_weights` keeps the
+    pooled-yield shape working. That path still exists for that shape, and no writer produces it.
+- **An existing module it duplicates:** none. The counts come from `judgement_record` (the one judged-count reader),
+  the direction from `focus_allocator.d_probability`, and the spawn join from `handoff.spawned_strategies`.
+
