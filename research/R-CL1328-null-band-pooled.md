@@ -97,3 +97,39 @@ Seeds: fixed 1328 and 20261211, and one fresh seed passed on the command line; 2
 Every bar must hold on all three seeds.
 
 **Counted trials.** This is run 1 of the NULL leg's redesign; arms A0-A3 are its four counted trials.
+
+## Results, run 1, against the pre-registration at a3716893 (gate committed alone at b9906125)
+
+Run 2026-12-11 by `py -3.14 scripts/mc_cl1328_null_pooled.py --seed 61328 --n 2000 --out
+artifacts/mc_cl1328_null_pooled/run1.json` (sha256 45eba058003801522ca8359c86036858686e0fe6e971eca208f45ec2d9c4724e). Disclosed: before the gate was
+committed, a 40-timeline smoke run (seeds 1328, 20261211 and 7, nothing written) checked that it ran; it showed the
+same pattern, and nothing in the gate was changed after it. CUSUM h = 2.1 on every seed (in-control run length
+53.6 to 55.3 weeks).
+
+| Bar | A0 as built | A1 +K4 pooled | A2 +K8 pooled | A3 +CUSUM |
+|---|---|---|---|---|
+| GREEN-1 in control, independent, <= 0.05 | 0.030-0.031 | 0.036-0.037 | 0.036-0.037 | **0.068-0.073** |
+| GREEN-2 in control, clustered, <= 0.10 | **0.142-0.152** | **0.248-0.274** | **0.331-0.367** | **0.456-0.498** |
+| RED-1 S10 by look 4, >= 0.80 | **0.607-0.626** | **0.631-0.655** | **0.624-0.643** | **0.694-0.730** |
+| RED-2 S20 by look 2, >= 0.90 | 0.932-0.936 | 0.935-0.939 | 0.934-0.938 | 0.946-0.947 |
+| RED-3 SFAM by look 4, >= 0.80 | 0.837-0.853 | 0.851-0.868 | 0.867-0.870 | 0.889-0.905 |
+
+(ranges over the three seeds; bold = fails.) **VERDICT by the rule fixed at a3716893: NO ARM ADOPTED.** Nothing is
+built for CL-1328 on this run.
+
+### What the run says (R3: a build that cannot move the verdict is the finding)
+
+- **RED-1 is out of reach of any reading of 24 cells a week.** Pooling four or eight weeks under an exact test at
+  0.01 adds 2 to 3 points over the newest seed alone; the CUSUM adds 9 and pays for it in false ambers. Measured
+  here, not argued: the shortfall is the plant's SAMPLE (6 NULL symbols a seed), not the reading. The row's own
+  "pooled n = 168 detects 0.10 in 70.9%" assumed independent cells and a pool already full of shifted weeks.
+- **GREEN-2 failed for A0 too, and that is a flaw in my scenario, stated:** with a family effect s_v = 1.0 held for
+  a timeline, the clustered "in control" world is not at a marginal 0.05 (a family drawn one sigma up admits
+  nulls at about 0.125 every week), so part of what GREEN-2 counted as false ambers is a real biased family. The
+  bar cannot separate the two. That is a defect of this pre-registration, not of any arm.
+- **What would close the gap** (for a run 2, pre-registered fresh and counted as the second trial): more NULL
+  cells per seed (the plan's 6 NULL symbols, `scripts/plant_strategies.py` PLAN), with the clustered in-control
+  world centred on a marginal 0.05. The harness cost per seed is about 83 minutes for 96 honest cells (seed
+  20261108, truth 03:40, verdicts 05:03); 6 more NULL symbols add 24 cells.
+
+**Simulation leg:** scripts/mc_cl1328_null_pooled.py (run 1, record artifacts/mc_cl1328_null_pooled/run1.json); NOT ADOPTED.

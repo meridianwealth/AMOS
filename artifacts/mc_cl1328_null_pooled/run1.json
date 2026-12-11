@@ -1,0 +1,759 @@
+{
+ "R24": {
+  "green": [
+   "T-INCONTROL: admission 0.05, independent: AMBER on <= 5% of weeks 9-16",
+   "T-INCONTROL-CLUSTERED: admission 0.05, s_u 0.5, s_v 1.0: AMBER on <= 10% of weeks 9-16"
+  ],
+  "plants": [
+   "P-S10",
+   "P-S20",
+   "P-SFAM"
+  ],
+  "red": [
+   "P-S10: Judge's NULL admission doubles to 0.10 at week 17 (independent cells): AMBER by the 4th look in >= 80% of timelines",
+   "P-S20: admission 0.20 from week 17 (independent): AMBER by the 2nd look in >= 90%",
+   "P-SFAM: one family's NULL cells admitted at 0.40 from week 17 (clustered): AMBER by the 4th look in >= 80%"
+  ],
+  "same_path": "every arm reads the same simulated weekly counts; A0 through the shipped power_receipt",
+  "seeds": {
+   "fixed": [
+    1328,
+    20261211
+   ],
+   "fresh": "passed as --seed, distinct from 1328 and 20261211 (pre-registered at a3716893)"
+  },
+  "twin": "T-INCONTROL"
+ },
+ "runs": [
+  {
+   "arms": {
+    "A0": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.0303
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.1422
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6255
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.936
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.837
+      }
+     ]
+    },
+    "A1": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.0359
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.2479
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6475
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.9385
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.851
+      }
+     ]
+    },
+    "A2": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.0366
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.3311
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.639
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.938
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.8545
+      }
+     ]
+    },
+    "A3": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": false,
+       "value": 0.0684
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.4558
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.715
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.946
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.889
+      }
+     ]
+    }
+   },
+   "cusum": {
+    "arl0": 55.325,
+    "h": 2.1
+   },
+   "n": 2000,
+   "scenarios": {
+    "P-S10": {
+     "A0": {
+      "amber_weeks_9_16": 0.029,
+      "by_look_2": 0.3975,
+      "by_look_4": 0.6255
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.036125,
+      "by_look_2": 0.4075,
+      "by_look_4": 0.6475
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.0369375,
+      "by_look_2": 0.4045,
+      "by_look_4": 0.639
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.073875,
+      "by_look_2": 0.46,
+      "by_look_4": 0.715
+     }
+    },
+    "P-S20": {
+     "A0": {
+      "amber_weeks_9_16": 0.0284375,
+      "by_look_2": 0.936,
+      "by_look_4": 0.994
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.034375,
+      "by_look_2": 0.9385,
+      "by_look_4": 0.9955
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.0361875,
+      "by_look_2": 0.938,
+      "by_look_4": 0.9955
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.0696875,
+      "by_look_2": 0.946,
+      "by_look_4": 1.0
+     }
+    },
+    "P-SFAM": {
+     "A0": {
+      "amber_weeks_9_16": 0.1439375,
+      "by_look_2": 0.7125,
+      "by_look_4": 0.837
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.263125,
+      "by_look_2": 0.7375,
+      "by_look_4": 0.851
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.3616875,
+      "by_look_2": 0.7505,
+      "by_look_4": 0.8545
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.47675,
+      "by_look_2": 0.7985,
+      "by_look_4": 0.889
+     }
+    },
+    "T-INCONTROL": {
+     "A0": {
+      "amber_weeks_9_16": 0.0303125,
+      "by_look_2": 0.059,
+      "by_look_4": 0.1155
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.035875,
+      "by_look_2": 0.068,
+      "by_look_4": 0.126
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.036625,
+      "by_look_2": 0.068,
+      "by_look_4": 0.1265
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.0684375,
+      "by_look_2": 0.115,
+      "by_look_4": 0.1785
+     }
+    },
+    "T-INCONTROL-CLUSTERED": {
+     "A0": {
+      "amber_weeks_9_16": 0.14225,
+      "by_look_2": 0.2345,
+      "by_look_4": 0.3665
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.2479375,
+      "by_look_2": 0.332,
+      "by_look_4": 0.433
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.331125,
+      "by_look_2": 0.3965,
+      "by_look_4": 0.476
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.4558125,
+      "by_look_2": 0.5275,
+      "by_look_4": 0.5745
+     }
+    }
+   },
+   "seed": 1328
+  },
+  {
+   "arms": {
+    "A0": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.0302
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.1438
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6065
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.932
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.8525
+      }
+     ]
+    },
+    "A1": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.0367
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.2556
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6305
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.9355
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.8675
+      }
+     ]
+    },
+    "A2": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.0364
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.3455
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6235
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.934
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.8695
+      }
+     ]
+    },
+    "A3": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": false,
+       "value": 0.0727
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.4652
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.694
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.9465
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.905
+      }
+     ]
+    }
+   },
+   "cusum": {
+    "arl0": 54.3775,
+    "h": 2.1
+   },
+   "n": 2000,
+   "scenarios": {
+    "P-S10": {
+     "A0": {
+      "amber_weeks_9_16": 0.0321875,
+      "by_look_2": 0.381,
+      "by_look_4": 0.6065
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.03825,
+      "by_look_2": 0.394,
+      "by_look_4": 0.6305
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.0406875,
+      "by_look_2": 0.391,
+      "by_look_4": 0.6235
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.0809375,
+      "by_look_2": 0.4565,
+      "by_look_4": 0.694
+     }
+    },
+    "P-S20": {
+     "A0": {
+      "amber_weeks_9_16": 0.0293125,
+      "by_look_2": 0.932,
+      "by_look_4": 0.995
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.035,
+      "by_look_2": 0.9355,
+      "by_look_4": 0.997
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.036,
+      "by_look_2": 0.934,
+      "by_look_4": 0.997
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.0751875,
+      "by_look_2": 0.9465,
+      "by_look_4": 0.998
+     }
+    },
+    "P-SFAM": {
+     "A0": {
+      "amber_weeks_9_16": 0.145625,
+      "by_look_2": 0.725,
+      "by_look_4": 0.8525
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.258875,
+      "by_look_2": 0.746,
+      "by_look_4": 0.8675
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.348625,
+      "by_look_2": 0.7625,
+      "by_look_4": 0.8695
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.47575,
+      "by_look_2": 0.8065,
+      "by_look_4": 0.905
+     }
+    },
+    "T-INCONTROL": {
+     "A0": {
+      "amber_weeks_9_16": 0.03025,
+      "by_look_2": 0.0565,
+      "by_look_4": 0.119
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.0366875,
+      "by_look_2": 0.063,
+      "by_look_4": 0.126
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.036375,
+      "by_look_2": 0.0675,
+      "by_look_4": 0.1295
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.07275,
+      "by_look_2": 0.114,
+      "by_look_4": 0.178
+     }
+    },
+    "T-INCONTROL-CLUSTERED": {
+     "A0": {
+      "amber_weeks_9_16": 0.1438125,
+      "by_look_2": 0.2465,
+      "by_look_4": 0.3705
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.255625,
+      "by_look_2": 0.3315,
+      "by_look_4": 0.43
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.3455,
+      "by_look_2": 0.3995,
+      "by_look_4": 0.4745
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.46525,
+      "by_look_2": 0.5325,
+      "by_look_4": 0.5845
+     }
+    }
+   },
+   "seed": 20261211
+  },
+  {
+   "arms": {
+    "A0": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.031
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.1519
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6245
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.932
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.8515
+      }
+     ]
+    },
+    "A1": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.0371
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.2744
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6545
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.9345
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.862
+      }
+     ]
+    },
+    "A2": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": true,
+       "value": 0.037
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.3671
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.6425
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.935
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.867
+      }
+     ]
+    },
+    "A3": {
+     "adoptable": false,
+     "bars": [
+      {
+       "bar": "T-INCONTROL amber_weeks_9_16 <= 0.05",
+       "holds": false,
+       "value": 0.0706
+      },
+      {
+       "bar": "T-INCONTROL-CLUSTERED amber_weeks_9_16 <= 0.1",
+       "holds": false,
+       "value": 0.498
+      },
+      {
+       "bar": "P-S10 by_look_4 >= 0.8",
+       "holds": false,
+       "value": 0.7295
+      },
+      {
+       "bar": "P-S20 by_look_2 >= 0.9",
+       "holds": true,
+       "value": 0.946
+      },
+      {
+       "bar": "P-SFAM by_look_4 >= 0.8",
+       "holds": true,
+       "value": 0.9025
+      }
+     ]
+    }
+   },
+   "cusum": {
+    "arl0": 53.5965,
+    "h": 2.1
+   },
+   "n": 2000,
+   "scenarios": {
+    "P-S10": {
+     "A0": {
+      "amber_weeks_9_16": 0.0315625,
+      "by_look_2": 0.3775,
+      "by_look_4": 0.6245
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.038125,
+      "by_look_2": 0.3945,
+      "by_look_4": 0.6545
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.0375625,
+      "by_look_2": 0.391,
+      "by_look_4": 0.6425
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.0779375,
+      "by_look_2": 0.455,
+      "by_look_4": 0.7295
+     }
+    },
+    "P-S20": {
+     "A0": {
+      "amber_weeks_9_16": 0.0303125,
+      "by_look_2": 0.932,
+      "by_look_4": 0.9955
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.035625,
+      "by_look_2": 0.9345,
+      "by_look_4": 0.997
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.0358125,
+      "by_look_2": 0.935,
+      "by_look_4": 0.996
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.0718125,
+      "by_look_2": 0.946,
+      "by_look_4": 0.998
+     }
+    },
+    "P-SFAM": {
+     "A0": {
+      "amber_weeks_9_16": 0.141875,
+      "by_look_2": 0.721,
+      "by_look_4": 0.8515
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.249625,
+      "by_look_2": 0.745,
+      "by_look_4": 0.862
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.339125,
+      "by_look_2": 0.7615,
+      "by_look_4": 0.867
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.4701875,
+      "by_look_2": 0.804,
+      "by_look_4": 0.9025
+     }
+    },
+    "T-INCONTROL": {
+     "A0": {
+      "amber_weeks_9_16": 0.031,
+      "by_look_2": 0.059,
+      "by_look_4": 0.11
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.037125,
+      "by_look_2": 0.0695,
+      "by_look_4": 0.1215
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.037,
+      "by_look_2": 0.0685,
+      "by_look_4": 0.123
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.0705625,
+      "by_look_2": 0.113,
+      "by_look_4": 0.179
+     }
+    },
+    "T-INCONTROL-CLUSTERED": {
+     "A0": {
+      "amber_weeks_9_16": 0.151875,
+      "by_look_2": 0.2595,
+      "by_look_4": 0.3935
+     },
+     "A1": {
+      "amber_weeks_9_16": 0.274375,
+      "by_look_2": 0.3575,
+      "by_look_4": 0.451
+     },
+     "A2": {
+      "amber_weeks_9_16": 0.3670625,
+      "by_look_2": 0.424,
+      "by_look_4": 0.5025
+     },
+     "A3": {
+      "amber_weeks_9_16": 0.498,
+      "by_look_2": 0.565,
+      "by_look_4": 0.6145
+     }
+    }
+   },
+   "seed": 61328
+  }
+ ],
+ "verdict": {
+  "adopt": null,
+  "adoptable_on_every_seed": []
+ }
+}
