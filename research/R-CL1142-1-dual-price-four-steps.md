@@ -149,7 +149,7 @@ the module's own DUAL_STEP and DUAL_MAX_MOVE; an acquisition's gain/cost is 1.0 
 
 Simulation leg: a Monte Carlo over demand worlds, its gate pre-registered in step 4 and committed alone after the pre-registration.
 
-**Four-step: step 3 of 4**
+**Four-step: step 1 of 4** (re-opened: section 4 breaks step 3's O3r; step 3 is restated in section 5)
 
 **Agreement:** code and record agree that no price moves and that the line is slack today; the vault's design (P-R11/P-R18) and the code disagree with the envelope's per-day unit, because the rule was written for a lifetime budget; research (step 2) is expected to side with a demand-fed, per-period pace.
 
@@ -254,3 +254,39 @@ no fetched source; O5 adds a new number (0.8) and holds the price up for weeks a
   are implemented, not changed; the constants are reused.
 - **An existing module it duplicates:** none; it lives in `budget_governor.py` beside the rule it
   supersedes on the production path, and reads the ledger through `FabricLedger.read_all`.
+
+## 4. Step 1 again — O3r broken alone, and the phase horizon read (2026-12-11)
+
+Found while drafting the pre-registration, before any gate existed. Two breaks of section 3.
+
+**4.1 A per-day line renews: a cross-day price can only waste quota.** The data_fetch_cost line is
+100,000 calls PER DAY (envelope unit `eodhd_api_calls_per_day`; the vendor resets at midnight GMT,
+`fetch_memory.py`: *"Wait for midnight GMT"*). Quota left unused today is lost; it does not pay for
+tomorrow. DMD's justification for a positive price is that spending now takes budget from later
+requests in the SAME horizon (step 2: a horizon total Tρ). Across a midnight there is no later request
+in the same budget, so a price carried from yesterday that banks a look while today's room remains
+gives up a call and buys nothing. With every acquisition's gain at 1.0 (a priori, `emission.py`), any
+price ≥ 1 banks every fetch.
+Replay (`replay_options.py`, now with served totals and two arms: **O3r** = section 3's rule, demand =
+what cleared the price; **O7** = per-day price 0): on the record and its scale-ups O3r never reaches 1
+(the pressure is a one-day spike), so it serves exactly what O7 serves (25,549 / 255,490 / 1,057,706 /
+1,487,980 / 2,413,300 calls at k = 1 / 10 / 41.4 / 60 / 100) and refuses the same. **The record cannot
+show the loss; the rule's arithmetic does:** under a sustained excess d = 1.5Q, O3r rises 0.125 a day,
+passes 1.0 on the eighth day, banks that whole day (Q calls unused), falls, and repeats, so it gives up
+about one day's quota in every six for no gain. O7 serves Q every day. **O3r is broken for a renewing
+line.** O4 (per-tick knapsack) banks on ties at the marginal value (authorise_look refuses on
+`<=`): 8,611 / 12,480 / 20,800 fewer calls served than O7 at k = 41.4 / 60 / 100.
+
+**4.2 A phase line has no horizon to pace against.** ρ = budget per period needs the number of periods
+(step 2, DMD: *"Our model assumes that the number of requests T in the horizon is known in advance"*).
+The envelope's phase is `"fabric-phase-1"`, logged 2026-09-02, with no end date; the calendar_time
+line's ceiling is `1.0` `phases`, which places no date either. The governor's callers already use
+`phase_calendar` for phase-scoped work, whose basis reads *"phase = calendar quarter; chosen a priori,
+UNRULED"*. So a pace for pilot_capital (the only other bound line) is computable only under an UNRULED
+horizon. Its consumer: none — `authorise_pilot_commitment` reads no price, and pilot spend is £0.1512
+of £1,000. A price on it would be read only by the pre-screener's yield, which spends no pilot capital.
+
+**What is left.** For the one line any look spends (data_fetch_cost, per day), the correct cross-day
+dual is 0 and the within-day allocation is the ceiling's cut; a price there is a RANKING device that
+needs unequal gains, which do not exist (acquisition gain is UNMEASURED). For phase lines, a price
+needs a ruled horizon.

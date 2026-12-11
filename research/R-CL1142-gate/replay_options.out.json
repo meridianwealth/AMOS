@@ -14,6 +14,7 @@
     "first_price_positive": "2026-10-01",
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 24617,
     "price_before_first_refusal": true
    },
    "O2_hinge_per_day": {
@@ -21,6 +22,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 25549,
     "price_before_first_refusal": false
    },
    "O3_dmd_demand": {
@@ -28,6 +30,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 25549,
     "price_before_first_refusal": false
    },
    "O4_tick_knapsack": {
@@ -35,6 +38,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 25549,
     "price_before_first_refusal": false
    },
    "O5_threshold_0p8": {
@@ -42,6 +46,23 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 25549,
+    "price_before_first_refusal": false
+   },
+   "O3r_dmd_cleared": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "calls_served": 25549,
+    "price_before_first_refusal": false
+   },
+   "O7_per_day_zero": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "calls_served": 25549,
     "price_before_first_refusal": false
    }
   },
@@ -51,6 +72,7 @@
     "first_price_positive": "2026-10-01",
     "first_ceiling_refusal": "2026-11-19",
     "calls_refused_by_ceiling": 50900,
+    "calls_served": 100000,
     "price_before_first_refusal": true
    },
    "O2_hinge_per_day": {
@@ -58,6 +80,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 255490,
     "price_before_first_refusal": false
    },
    "O3_dmd_demand": {
@@ -65,6 +88,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 255490,
     "price_before_first_refusal": false
    },
    "O4_tick_knapsack": {
@@ -72,6 +96,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 255490,
     "price_before_first_refusal": false
    },
    "O5_threshold_0p8": {
@@ -79,6 +104,23 @@
     "first_price_positive": null,
     "first_ceiling_refusal": null,
     "calls_refused_by_ceiling": 0,
+    "calls_served": 255490,
+    "price_before_first_refusal": false
+   },
+   "O3r_dmd_cleared": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "calls_served": 255490,
+    "price_before_first_refusal": false
+   },
+   "O7_per_day_zero": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": null,
+    "calls_refused_by_ceiling": 0,
+    "calls_served": 255490,
     "price_before_first_refusal": false
    }
   },
@@ -88,6 +130,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 495912,
+    "calls_served": 100000,
     "price_before_first_refusal": false
    },
    "O2_hinge_per_day": {
@@ -95,6 +138,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 22,
+    "calls_served": 1057706,
     "price_before_first_refusal": false
    },
    "O3_dmd_demand": {
@@ -102,6 +146,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 22,
+    "calls_served": 1057706,
     "price_before_first_refusal": false
    },
    "O4_tick_knapsack": {
@@ -109,6 +154,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 22,
+    "calls_served": 1049095,
     "price_before_first_refusal": false
    },
    "O5_threshold_0p8": {
@@ -116,6 +162,23 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 22,
+    "calls_served": 1057706,
+    "price_before_first_refusal": false
+   },
+   "O3r_dmd_cleared": {
+    "days_price_positive": 1,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 22,
+    "calls_served": 1057706,
+    "price_before_first_refusal": false
+   },
+   "O7_per_day_zero": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 22,
+    "calls_served": 1057706,
     "price_before_first_refusal": false
    }
   },
@@ -125,6 +188,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 763640,
+    "calls_served": 100000,
     "price_before_first_refusal": false
    },
    "O2_hinge_per_day": {
@@ -132,6 +196,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 44960,
+    "calls_served": 1487980,
     "price_before_first_refusal": false
    },
    "O3_dmd_demand": {
@@ -139,6 +204,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 44960,
+    "calls_served": 1487980,
     "price_before_first_refusal": false
    },
    "O4_tick_knapsack": {
@@ -146,6 +212,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 44960,
+    "calls_served": 1475500,
     "price_before_first_refusal": false
    },
    "O5_threshold_0p8": {
@@ -153,6 +220,23 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 44960,
+    "calls_served": 1487980,
+    "price_before_first_refusal": false
+   },
+   "O3r_dmd_cleared": {
+    "days_price_positive": 1,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 44960,
+    "calls_served": 1487980,
+    "price_before_first_refusal": false
+   },
+   "O7_per_day_zero": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 44960,
+    "calls_served": 1487980,
     "price_before_first_refusal": false
    }
   },
@@ -162,6 +246,7 @@
     "first_price_positive": "2026-09-08",
     "first_ceiling_refusal": "2026-09-08",
     "calls_refused_by_ceiling": 1339400,
+    "calls_served": 100000,
     "price_before_first_refusal": false
    },
    "O2_hinge_per_day": {
@@ -169,6 +254,7 @@
     "first_price_positive": null,
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 141600,
+    "calls_served": 2413300,
     "price_before_first_refusal": false
    },
    "O3_dmd_demand": {
@@ -176,6 +262,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 141600,
+    "calls_served": 2413300,
     "price_before_first_refusal": false
    },
    "O4_tick_knapsack": {
@@ -183,6 +270,7 @@
     "first_price_positive": "2026-09-09",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 141600,
+    "calls_served": 2392500,
     "price_before_first_refusal": false
    },
    "O5_threshold_0p8": {
@@ -190,7 +278,24 @@
     "first_price_positive": "2026-09-08",
     "first_ceiling_refusal": "2026-09-09",
     "calls_refused_by_ceiling": 141600,
+    "calls_served": 2413300,
     "price_before_first_refusal": true
+   },
+   "O3r_dmd_cleared": {
+    "days_price_positive": 2,
+    "first_price_positive": "2026-09-09",
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 141600,
+    "calls_served": 2413300,
+    "price_before_first_refusal": false
+   },
+   "O7_per_day_zero": {
+    "days_price_positive": 0,
+    "first_price_positive": null,
+    "first_ceiling_refusal": "2026-09-09",
+    "calls_refused_by_ceiling": 141600,
+    "calls_served": 2413300,
+    "price_before_first_refusal": false
    }
   }
  }

@@ -52,8 +52,9 @@ def smooth(cur, raw):
 def run(k):
     out = {}
     for arm in ("O1_hinge_lifetime", "O2_hinge_per_day", "O3_dmd_demand",
-                "O4_tick_knapsack", "O5_threshold_0p8"):
-        price = 0.0; life = 0.0; pos = 0; first_pos = None
+                "O4_tick_knapsack", "O5_threshold_0p8", "O3r_dmd_cleared",
+                "O7_per_day_zero"):
+        price = 0.0; life = 0.0; pos = 0; first_pos = None; served_total = 0.0
         refused = 0.0; first_ref = None; served_gain_days = 0
         for on in days:
             d = attempted.get(on, 0.0) * k
@@ -76,7 +77,7 @@ def run(k):
             if ref > 0 and price < 1.0:
                 refused += ref
                 first_ref = first_ref or on
-            life += served
+            life += served; served_total += served
             if arm == "O1_hinge_lifetime":
                 pe = phase_elapsed(on)
                 util = life / (Q * pe)
@@ -86,6 +87,12 @@ def run(k):
             elif arm == "O3_dmd_demand":
                 price = max(0.0, price + max(-DUAL_MAX_MOVE, min(DUAL_MAX_MOVE,
                             DUAL_STEP * (d / Q - 1.0))))
+            elif arm == "O3r_dmd_cleared":
+                asked = 0.0 if price >= 1.0 else d   # a banked look never asks
+                price = max(0.0, price + max(-DUAL_MAX_MOVE, min(DUAL_MAX_MOVE,
+                            DUAL_STEP * (asked / Q - 1.0))))
+            elif arm == "O7_per_day_zero":
+                price = 0.0
             elif arm == "O4_tick_knapsack":
                 price = p_tick or 0.0
             else:
@@ -95,6 +102,7 @@ def run(k):
         out[arm] = {"days_price_positive": pos, "first_price_positive": first_pos,
                     "first_ceiling_refusal": first_ref,
                     "calls_refused_by_ceiling": round(refused),
+                    "calls_served": round(served_total),
                     "price_before_first_refusal": bool(first_pos and (not first_ref or first_pos < first_ref))}
     return out
 
