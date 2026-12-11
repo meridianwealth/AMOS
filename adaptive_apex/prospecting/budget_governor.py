@@ -59,6 +59,13 @@ DUAL_MAX_MOVE = 0.5     #: hard cap on one update's absolute price move
 GRID_FLOOR_LOOKS_PER_PATCH = 30.0
 
 
+def line_period(line: "BudgetLine") -> str:
+    """'day' for a line whose unit is per day (the envelope's
+    `eodhd_api_calls_per_day`): its quota RENEWS each day. 'phase' for every
+    other line (F245 / CL-1142, CL-1424)."""
+    return "day" if str(line.unit).endswith("_per_day") else "phase"
+
+
 class GovernorMisuse(Exception):
     """The governor was asked to do something the envelope forbids."""
 
@@ -126,6 +133,8 @@ class BudgetGovernor:
         #: nothing binding, the reserve is zero and looks are gated by their
         #: own expected gain — "when finds bind it falls toward zero" (spec).
         self.dual_prices = {k: 0.0 for k in BUDGET_TYPES}
+        #: Why each price is what it is; filled by `for_tick` (CL-1142).
+        self.dual_basis: dict = {}
 
     # -- spend: read from the single source ------------------------------
 
@@ -217,6 +226,96 @@ class BudgetGovernor:
         return (True, f"density {density:.1f} clears the floor "
                       f"{GRID_FLOOR_LOOKS_PER_PATCH}")
 
+    # -- spend and prices by the line's PERIOD (F245 / CL-1142, CL-1424) ---
+
+    @staticmethod
+    def spend_by_period(envelope: "Envelope", ledger_path, on: str
+                        ) -> Mapping[str, float]:
+        """`spend_so_far` as each line's ceiling means it (CL-1424): a
+        per-day line (unit ending `_per_day`) reads the spend ledgered for
+        day `on` (`occurred_at`, as the acquisition lane always has); every
+        other line reads the lifetime sum, exactly as `spend_from_ledger`.
+        Before this, the allocator and pre-screener were handed the lifetime
+        sum for every line, a per-day quota included."""
+        life = {k: 0.0 for k in BUDGET_TYPES}
+        today = {k: 0.0 for k in BUDGET_TYPES}
+        for e in FabricLedger.read_all(ledger_path):
+            if e.cost_vector:
+                same_day = str(e.occurred_at or "")[:10] == on
+                for k, v in e.cost_vector.items():
+                    life[k] += float(v)
+                    if same_day:
+                        today[k] += float(v)
+        return {k: (today[k] if line_period(envelope.lines[k]) == "day" else life[k])
+                for k in BUDGET_TYPES}
+
+    @classmethod
+    def for_tick(cls, envelope: "Envelope", ledger_path, on: str
+                 ) -> "BudgetGovernor":
+        """A governor whose dual prices are REPLAYED from the fabric ledger
+        for tick date `on` (F245 / CL-1142, R-CL1142-1 O7r, PROVISIONAL;
+        research/R-CL1142-1-dual-price-four-steps.md, gate
+        scripts/mc_cl1142_dual_price.py GREEN). Pure function of the ledger
+        and `on`: every governor a tick builds reads the same prices, and no
+        second store holds them. `dual_basis` says why each price is what it is.
+
+        * unbound line (ceiling null): 0, as before.
+        * per-day line: 0 BY CONSTRUCTION. Its quota renews at the reset and
+          unused quota is lost, so a price carried across days can only bank
+          looks while today's room remains (measured: about 13% fewer calls
+          served in sustained-pressure worlds); within the day the ceiling's
+          cut is the allocation. A price here would be a RANKING device,
+          which needs unequal measured gains (acquisition gain is UNMEASURED).
+        * phase line: the shipped P-R18 rule (`update_dual_price`, unchanged
+          constants) replayed once per completed calendar day of `on`'s
+          phase, strictly before `on`, fed by the phase's cumulative spend
+          (accumulated in day order). Horizon = `phase_calendar`'s calendar
+          quarter, an UNRULED a-priori basis: PROVISIONAL R-CL1142-1.
+        """
+        import datetime as _dt
+        from adaptive_apex.prospecting.phase_calendar import (
+            phase_of, phase_started_on)
+        gov = cls(envelope)
+        gov.dual_basis = {}
+        q0 = _dt.date.fromisoformat(phase_started_on(on))
+        y, m = q0.year + (q0.month + 2) // 12, (q0.month + 2) % 12 + 1
+        q_days = (_dt.date(y, m, 1) - q0).days
+        day = _dt.date.fromisoformat(on)
+        phase_lines = [k for k, ln in envelope.lines.items()
+                       if ln.ceiling is not None and line_period(ln) == "phase"]
+        by_day = {k: {} for k in phase_lines}
+        if phase_lines:
+            for e in FabricLedger.read_all(ledger_path):
+                if not e.cost_vector:
+                    continue
+                d = str(e.occurred_at or "")[:10]
+                if not (q0.isoformat() <= d < on):
+                    continue
+                for k in phase_lines:
+                    v = float(e.cost_vector.get(k, 0.0) or 0.0)
+                    if v:
+                        by_day[k][d] = by_day[k].get(d, 0.0) + v
+        for k, line in envelope.lines.items():
+            if line.ceiling is None:
+                gov.dual_basis[k] = "unbound (ceiling null): no shadow price"
+                continue
+            if line_period(line) == "day":
+                gov.dual_basis[k] = (
+                    f"renewing per-day line: price 0 by construction "
+                    f"(R-CL1142-1 O7r; unused quota is lost at the reset)")
+                continue
+            cum, n = 0.0, (day - q0).days
+            for j in range(n):
+                d = (q0 + _dt.timedelta(days=j)).isoformat()
+                cum += by_day[k].get(d, 0.0)
+                gov.update_dual_price(k, spend=cum, phase_elapsed=(j + 1) / q_days)
+            gov.dual_basis[k] = (
+                f"phase line: shipped P-R18 rule replayed over {n} completed "
+                f"day(s) of {phase_of(on)}, phase spend {cum:g} of ceiling "
+                f"{line.ceiling:g} (horizon = calendar quarter, PROVISIONAL "
+                f"R-CL1142-1)")
+        return gov
+
     # -- dual-price dynamics ---------------------------------------------
 
     def update_dual_price(self, budget_type: str, *, spend: float,
@@ -224,7 +323,15 @@ class BudgetGovernor:
         """Anytime-average-cost signal: utilisation of the phase-prorated
         ceiling. Smoothed (DUAL_STEP) and rate-limited (DUAL_MAX_MOVE) per
         P-R18. Unbound budgets keep price zero — with no scarcity there is
-        no shadow price."""
+        no shadow price.
+
+        *F245 / CL-1142 (2026-12-11):* production reads prices through
+        `for_tick`, which calls this only for PHASE lines with the phase's
+        spend. Do not wire this to a per-day line or feed it lifetime spend
+        over a quarter: on the live record the first shows a price on no day
+        whatever the pressure (realised spend never passes the ceiling that
+        truncates it), and the second priced the per-day line on 72 of 102
+        days at 2.4% use (research/R-CL1142-1-dual-price-four-steps.md §1)."""
         if not (0.0 < phase_elapsed <= 1.0):
             raise GovernorMisuse(
                 f"phase_elapsed {phase_elapsed} outside (0, 1] — supplied, "
