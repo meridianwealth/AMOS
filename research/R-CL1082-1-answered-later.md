@@ -79,7 +79,7 @@ step, never to A.
 s IV.C):
 1. **The finder:** `rulings.answered_later(ledger_text)`. For each live ledger raise it returns the raise's question
    ids that a LATER addendum rules in a SENTENCE with an affirmed ruled-by-Hussain verb and no partial or deferral
-   word. It reports only when EVERY question id the raise names is so ruled (step 1's ALL-ids rule, 19 today).
+   word. It reports only when EVERY question id the raise names is so ruled (step 1's ALL-ids rule, ~~19 today~~ *(dated correction, 2026-12-12, A2: 19 was run 1's count on 2026-12-07; the shipped finder reports 24 on the live queue, research/f35_runs/rescore2/queue_membership_final.txt)*).
 2. **The report:** each such sitting item's `waits_on` is prefixed `ANSWERED LATER? <ids> at <addendum>: read both
    records and write the disposition, or say why it stands`. The item **stays on the queue**. Nothing is retired by
    the finder.
@@ -90,7 +90,7 @@ s IV.C):
 bias: ADD-760 is a false match, which the report would surface and a reading must refuse.
 
 **What C' does that the check does not require.** CL-1082 asks only that ADD-1529 stop being re-asked. C' finds
-every such raise (19), tells the reader WHY each is suspected, and leaves the decision with a reading session, so a
+every such raise (~~19~~ *(dated correction, 2026-12-12, A2: 24 on the shipped finder, as above)*), tells the reader WHY each is suspected, and leaves the decision with a reading session, so a
 wrong match costs a line of text, never a hidden owed question.
 
 **Break-test, to pre-register:**

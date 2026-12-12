@@ -8,8 +8,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/alerts/rulings.py",
-   "why": "answered_later docstring matches: every question id ruled later",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "why": "ruled_question_ids and answered_later implement whole-ruling finder",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "0fc033aff4c271ac",
@@ -17,26 +17,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "1754: BUILT PROVISIONAL; overturn = revert the call",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
-  },
-  {
-   "key": "1e35a6a741bf0c23",
-   "claim": "C' finds every such raise (19), tells the reader WHY each is suspected, and leaves the decision with a reading session, so a wrong match costs a line of text, never a hidden owed question.",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "The (19) count superseded; shipped finder reports 24",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "why": "addendum 1754 title says BUILT PROVISIONAL for C'",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "2961725c94c6162a",
    "claim": "What C' does that the check does not require. CL-1082 asks only that ADD-1529 stop being re-asked.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Design rationale; no primary source settles it",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1082-1-answered-later.md",
+   "why": "design rationale appears only in research note",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "30e2625b9b24c6ea",
@@ -44,27 +35,28 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt",
-   "why": "Only P3 deviates from want in today's run",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25",
+   "why": "only P3 mismatches; live line fine",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "3e74cf577d2eadd5",
    "claim": "a raise with ONE id, ruled cleanly later, is reported;",
-   "verdict": "VERIFIED",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "tests/test_cl1082_answered_later.py",
-   "why": "Plant test: whole-ruled raise is reported",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "file": "research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt",
+   "why": "P1 reported True as wanted",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "5e3de1fed3cfa97c",
    "claim": "The gate is scripts/mc_r_cl1082_1_run2_rep.py (849ea0f9), committed alone after section 9 (8bc03fe1).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "849ea0f9 in ledger; commit ordering vs 8bc03fe1 unchecked",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": ".git/logs/refs/heads/m14/kc4-spa-and-library-backtesting",
+   "why": "8bc03fe1 precedes 849ea0f9 in reflog",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "5f117c1712eb3888",
@@ -72,8 +64,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "1754 builds C' provisional on run 2 GREEN",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "why": "addendum 1754 records provisional C' on run 2",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "6d0e02d8b7f033fb",
@@ -81,8 +73,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/governance/accepted_reds.py",
-   "why": "ClassEntry CL-1082 FIXED 1754 for the run-1 gate",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "why": "ClassEntry CL-1082 FIXED 1754 at line 591",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "7203212205ddf5fd",
@@ -90,8 +82,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/governance/accepted_reds.py",
-   "why": "frozenset P3, run.txt, rcl1082_1_print reader",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "why": "frozenset P3, run.txt, reader rcl1082_1_print",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "74221a9c64eafd5c",
@@ -99,8 +91,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1082_1_run2_rep.txt",
-   "why": "Blob match True, 0 differing lines",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25",
+   "why": "blob match True, 0 differing lines",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -108,9 +100,9 @@
    "claim": "The report: each such sitting item's waits_on is prefixed ANSWERED LATER? <ids> at <addendum>: read both records and write the disposition, or say why it stands.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1754 describes the ANSWERED LATER? prefix on waits_on",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "file": "adaptive_apex/alerts/rulings.py",
+   "why": "waits_on prefix text matches exactly at line 1005",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "80b38a871f230009",
@@ -118,8 +110,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1082_1_run2_rep.txt",
-   "why": "Replication reproduced run 2, zero differing lines",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25",
+   "why": "replication reproduces run 2 exactly",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -128,46 +120,55 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1082_1_run2_rep.txt",
-   "why": "Output file reads GREEN",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25",
+   "why": "output ends GREEN, rc 0",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "8fc50f57268bc6dd",
    "claim": "Dated note, 2026-12-11 (session A2, F35 / CL-1152): run 1's gate, scripts/mc_r_cl1082_1_answered_later.py, read RED on P3 on every close that selected it, with no row naming it, because its RED is its own recorded result (section 6).",
-   "verdict": "LEAD",
+   "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt",
-   "why": "Gate output RED, P3 only mismatch",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25",
-   "override": "the checker read VERIFIED on a note-only source"
+   "file": "adaptive_apex/governance/accepted_reds.py",
+   "why": "class entry clauses {P3}; run 1 RED on P3",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
+  },
+  {
+   "key": "a0e853aa3f672f89",
+   "claim": "It reports only when EVERY question id the raise names is so ruled (step 1's ALL-ids rule, ~~19 today~~ (dated correction, 2026-12-12, A2: 19 was run 1's count on 2026-12-07; the shipped finder reports 24 on the live queue, research/f35_run",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/f35_runs/rescore2/queue_membership_final.txt",
+   "why": "24 reported only in research output; gate run listed 20",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
+  },
+  {
+   "key": "a76c497ca70981f8",
+   "claim": "C' finds every such raise (~~19~~ (dated correction, 2026-12-12, A2: 24 on the shipped finder, as above)), tells the reader WHY each is suspected, and leaves the decision with a reading session, so a wrong match costs a line of text, never ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1082-1-answered-later.md",
+   "why": "24 count only in research outputs; gate run listed 20",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "de2c47ae4fc11ee2",
    "claim": "The reading step is required, not optional. It is the measured answer to Parasuraman & Manzey's automation bias: ADD-760 is a false match, which the report would surface and a reading must refuse.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "1754: ADD-760 still known false match a reading refuses",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
-  },
-  {
-   "key": "e2b0b3c7ead139a2",
-   "claim": "It reports only when EVERY question id the raise names is so ruled (step 1's ALL-ids rule, 19 today).",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1754: 19 was run-1 count; shipped finder reports 24",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1082-1-answered-later.md",
+   "why": "only research note asserts the automation-bias rationale",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc"
   },
   {
    "key": "e3e1b73ef7f18bf3",
    "claim": "one with two ids, only one ruled later, is not;",
-   "verdict": "VERIFIED",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "tests/test_cl1082_answered_later.py",
-   "why": "Twin test: one of two ids ruled not reported",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "file": "research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt",
+   "why": "P2 two-id plant reported False as wanted",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "e6c07e07e38182ac",
@@ -175,18 +176,19 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt",
-   "why": "ADD-760 reported live; finder retires nothing",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25",
+   "why": "ADD-760 in live reported list, nothing retired",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "e79f24bd7d00a878",
    "claim": "a later sentence that is partial, deferred, negated or HELD is not a ruling;",
-   "verdict": "VERIFIED",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "tests/test_cl1082_answered_later.py",
-   "why": "Twin tests: partial, negated, held not reported",
-   "run": "1064664b-7903-43c9-8e36-f6845983aa25"
+   "file": "research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt",
+   "why": "P4 and P5 not reported; P3 is the recorded RED",
+   "run": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
+   "override": "the checker read VERIFIED on a note-only source"
   }
  ],
  "runs": [
@@ -202,6 +204,15 @@
   {
    "session_id": "1064664b-7903-43c9-8e36-f6845983aa25",
    "cost_usd": 0.3256519,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 20,
+   "as_of": "2026-12-12"
+  },
+  {
+   "session_id": "f00edbb4-6262-4c67-a5bc-3d3e7b796bcc",
+   "cost_usd": 0.34378259999999994,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
