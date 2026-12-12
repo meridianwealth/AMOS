@@ -73,6 +73,7 @@ def clone(dst: Path) -> Path:
     subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(VAULT), str(dst)], check=True, env=git_env.scrubbed())
     for k, v in (("user.name", "mc_cl307"), ("user.email", "mc@local")):
         subprocess.run(["git", "-C", str(dst), "config", k, v], check=True, env=git_env.scrubbed())
+    top_up_owed(dst)                     # CL-1147: never fewer owed rows than the worlds draw
     return dst
 
 
@@ -85,6 +86,52 @@ def fixture_write(path: Path, text: str) -> None:
 
 def register(vault: Path) -> str:
     return (vault / RR.OPEN_ITEMS_REL).read_bytes().decode("utf-8")
+
+#: CL-1147 (F35, session A2, 2026-12-11; `research/R-CL1147-owed-pool.md`): the worlds draw up to six OWED rows from the
+#: cloned register, and the live register's count of owed rows is how many rulings Hussain still owes (3 to 50,
+#: measured). A clone holding fewer is TOPPED UP with synthetic owed rows shaped like a real open row, committed in
+#: the clone only, so the gate reads the writer and reader it gates and never the queue's length. Live vault untouched.
+MIN_OWED = 6
+
+
+def _owed_count(text: str) -> int:
+    n = 0
+    for line in text.split("\n"):
+        if not line.startswith("| **CL-"):
+            continue
+        c = line.split(" | ")
+        if len(c) == 10 and c[9].strip(" |").upper().startswith("OPEN"):
+            if RL.ruling_cell(c[RR.NEEDS_COL])[0] == RL.OWED and RR._lead_ok(c[RR.NEEDS_COL]):
+                n += 1
+    return n
+
+
+def top_up_owed(vault: Path, need: int = MIN_OWED) -> int:
+    """Synthetic owed rows added to the CLONE's register so it holds `need` owed rows; returns how many were added."""
+    text = register(vault)
+    have = _owed_count(text)
+    if have >= need:
+        return 0
+    lines = text.split("\n")
+    tmpl = next((ln for ln in lines if ln.startswith("| **CL-") and len(ln.split(" | ")) == 10
+                 and ln.split(" | ")[9].strip(" |").upper().startswith("OPEN")), None)
+    cells = (tmpl.split(" | ") if tmpl else
+             ["| **CL-0**", "**[GATES]** x", "`x`", "x", "x", "x", "eng", "x", "-", "OPEN |"])
+    add = []
+    for i in range(need - have):
+        c = list(cells)
+        c[0] = f"| **CL-{99901 + i}**"
+        c[RR.NEEDS_COL] = ("**YES** - a synthetic owed ruling, a gate fixture (CL-1147): the live register held "
+                           f"{have} owed rows, fewer than the {need} these worlds draw")
+        c[9] = "OPEN |"
+        add.append(" | ".join(c))
+    last = max(i for i, ln in enumerate(lines) if ln.startswith("| **CL-"))
+    lines[last + 1:last + 1] = add
+    fixture_write(vault / RR.OPEN_ITEMS_REL, "\n".join(lines))
+    for cmd in (["add", RR.OPEN_ITEMS_GIT], ["commit", "-q", "-m", "gate fixture: synthetic owed rows (CL-1147)"]):
+        subprocess.run(["git", "-C", str(vault)] + cmd, check=True, env=git_env.scrubbed())
+    print(f"owed pool {have} < {need}: topped up with {need - have} synthetic owed rows (CL-1147, clone only)")
+    return need - have
 
 
 def head_blob(vault: Path) -> str:

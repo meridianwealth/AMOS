@@ -137,3 +137,11 @@ R-CL1451-1. Overturn = revert the two gates' ledger-read lines.
 and the unpinned ones read only C3 differently, which is the record moving, not the reader. Barr et al.'s caution
 (step 2) bounds A' to step-4 records of a fixed moment; it would not fit a clause about the present, and none is
 pinned.
+
+*Dated note, 2026-12-11 (session A2, the build):* A' is built in both gates (`PINNED_AT`, `pinned_ledger`, exit 70 when
+unservable). Pinned, run 1 reads RED on C4 alone and run 2 reads GREEN
+(`research/f35_runs/mc_r_cl1007_1_cue_and_dispositions_pinned.txt`, `research/f35_runs/mc_r_cl1007_1_run2_pinned.txt`), and run 1 is a class entry
+under R-CL958-1 on {C4}. This gate's own "unpinned" arm had patched the ledger file read, which the build removed, so
+it would have gone stale on its own build exactly as C3 did. `run_gate` now serves each arm through the built
+gate's `pinned_ledger`, in the same act. Re-run after the build (`research/f35_runs/mc_r_cl1451_1_postbuild.txt`):
+K1 to K5 True, GREEN.

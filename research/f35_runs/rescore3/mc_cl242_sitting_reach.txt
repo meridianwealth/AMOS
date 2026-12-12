@@ -1,0 +1,13 @@
+RED — 11 of 11 plants RED; shipped: L1 0/1200 ledgers misrouted, L2 0/1200 prose worlds misread, L4 0/1200 config worlds misclassified, L3 6/7 live checks
+  L3 live: {'no_item_lost': False, 'held_items_watched': True, 'add_665_queued': True, 'cl242_sentences_owed': True, 'prefilter_equals_full_search': True, 'config_pairs_both_rulings': True, 'haircut_conditional_never_agree': True} gained ['ADD-1018', 'ADD-1034.s2', 'ADD-1143', 'ADD-1143.r2', 'ADD-1185', 'ADD-1216', 'ADD-1221', 'ADD-1334.s2', 'ADD-1338.s2', 'ADD-1338.s3', 'ADD-1360.r2', 'ADD-1372.s2', 'ADD-1378.r4', 'ADD-1544.r2', 'ADD-1544.s2', 'ADD-1544.s3', 'ADD-1625.r3', 'ADD-1636', 'ADD-1636.s2', 'ADD-1647', 'ADD-1672.ii', 'ADD-588.r2', 'ADD-640.s2', 'ADD-640.s3', 'ADD-665', 'ADD-748.s2', 'ADD-769.s2', 'ADD-777.r2', 'ADD-824.r2', 'ADD-835.r2', 'ADD-926.r2', 'ADD-926.r2.s2', 'ADD-926.r2.s3', 'ADD-969.s2']
+  plant first_paragraph_only: RED  L1 633  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant filed_under_retires: RED  L1 343  L2 0  L4 0  L3 failed ['no_item_lost', 'add_665_queued', 'prefilter_equals_full_search']
+  plant restatement_asked_again: RED  L1 714  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant bare_retires_later_note: RED  L1 74  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant prose_in_queue: RED  L1 859  L2 0  L4 0  L3 failed ['no_item_lost']
+  plant quotes_per_sentence: RED  L1 0  L2 161  L4 0  L3 failed ['no_item_lost']
+  plant negation_ignored: RED  L1 0  L2 180  L4 0  L3 failed ['no_item_lost']
+  plant prefilter_addendum_only: RED  L1 400  L2 0  L4 0  L3 failed ['no_item_lost', 'prefilter_equals_full_search']
+  plant conditional_read_as_stating: RED  L1 0  L2 0  L4 959  L3 failed ['no_item_lost', 'haircut_conditional_never_agree']
+  plant yaml_reader_absent: RED  L1 0  L2 0  L4 1200  L3 failed ['no_item_lost', 'config_pairs_both_rulings', 'haircut_conditional_never_agree']
+  plant held_item_unwatched: RED  L1 0  L2 0  L4 0  L3 failed ['no_item_lost', 'held_items_watched']

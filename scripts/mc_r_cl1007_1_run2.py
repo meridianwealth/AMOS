@@ -101,8 +101,25 @@ def sentence_class(text: str, cue) -> str:
         RL.provisional_cued = OLD_CUED
 
 
+
+#: CL-1451 (F35, session A2, PROVISIONAL R-CL1451-1 A'; `research/R-CL1451-1-c3-pinned-ledger.md`, gate
+#: scripts/mc_r_cl1451_1_pinned.py GREEN): C3 asks whether the bare cue re-queued the three answered raises on the
+#: ledger AS REGISTERED; addendum 1646 then disposed them, so the live ledger can never pass it again. The gate reads
+#: the ledger at its own pre-registration commit, and a commit git cannot serve is a harness error (exit 70).
+PINNED_AT = "e29a4e73"
+
+
+def pinned_ledger() -> str:
+    import subprocess
+    r = subprocess.run(["git", "show", f"{PINNED_AT}:MILESTONE_LEDGER.md"], cwd=REPO, capture_output=True)
+    if r.returncode != 0:
+        print(f"HARNESS ERROR: git cannot serve {PINNED_AT}:MILESTONE_LEDGER.md (R-CL1451-1)")
+        raise SystemExit(70)
+    return r.stdout.decode("utf-8")
+
 def main() -> int:
-    led = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
+    led = pinned_ledger()                   # CL-1451 / R-CL1451-1 A': the ledger at this gate's pre-registration
+    print(f"ledger pinned at {PINNED_AT} (this gate's pre-registration; R-CL1451-1)")
     cue = NegationAwareCue()
     T, B = items(led, OLD), items(led, cue)
     carry = "ADD-1562" in B

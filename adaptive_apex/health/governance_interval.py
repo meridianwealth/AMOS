@@ -182,8 +182,20 @@ def _addenda(ledger_text: str) -> List[Tuple[int, str]]:
     return [(int(parts[i]), parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
 
 
+#: CL-1216 (F35, session A2, 2026-12-11; `research/R-CL1216-addendum-own-date.md`): an addendum's OWN date is the one
+#: its title ENDS with, "(session A3, worktree wt-A3, 2026-12-03)". A title quoting an earlier data, ruling or build
+#: date first aged its provisional from that date (ADD-1573 read 2012-03-19, age 5,378). Measured on 1,689 addenda:
+#: 61 re-dated; consecutive-addendum date inversions fall from 59 to 4. A title without a trailing date keeps the
+#: old reading (the first date in the first three lines).
+_TRAILING_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})\)?\**\s*$")
+
+
 def _addendum_date(body: str) -> Optional[str]:
-    head = "\n".join(body.strip().splitlines()[:3])
+    lines = body.strip().splitlines()
+    m = _TRAILING_DATE.search(lines[0]) if lines else None
+    if m:
+        return m.group(1)
+    head = "\n".join(lines[:3])
     m = _ISO.search(head)
     return m.group(0) if m else None
 

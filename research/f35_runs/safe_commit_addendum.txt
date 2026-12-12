@@ -1,0 +1,9 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 06bb12635
+  MILESTONE_LEDGER.md  +45 -0  from worktree
+    bytes 11,455,167 -> 11,460,518, CR 104,816 -> 104,816, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json  +14 -0  from worktree
+    bytes 0 -> 231, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 29d9bce9a3432792aef871e55162386775b971ee on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to 29d9bce9a
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json: CREATED

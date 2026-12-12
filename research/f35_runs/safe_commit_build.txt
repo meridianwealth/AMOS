@@ -1,0 +1,153 @@
+base: ada17cf7f (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 45a6df625
+  adaptive_apex/alerts/rulings.py  +76 -0  from worktree  touches _ledger_items, _report_answered_later, answered_later, module::ANSWERED_LATER, module::_QUESTION_ID, ruled_question_ids  [new: _report_answered_later, answered_later, module::ANSWERED_LATER, module::_QUESTION_ID, ruled_question_ids]
+    bytes 92,635 -> 96,628, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/adopt_authority.py  +1 -1  from worktree  touches addendum_rulings
+    bytes 23,529 -> 23,545, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/ruling_record.py  +42 -4  from worktree  touches ledger_rules, module::_HIS_QUOTES, module::_RULED_OPTION_BY, option_segments, own_words, ruled_rows, whole_reading  [new: module::_HIS_QUOTES, module::_RULED_OPTION_BY, option_segments, own_words]
+    bytes 83,623 -> 86,053, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1391-ruled-parenthesised-option.md  +146 -0  from worktree
+    bytes 0 -> 9,350, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/focused_final.txt  +19 -0  from worktree
+    bytes 0 -> 1,497, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore/diff_readers.py  +20 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::OLD, module::p, module::saved, module::spec, module::src, module::t  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::OLD, module::p, module::saved, module::spec, module::src, module::t]
+    bytes 0 -> 1,440, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore/diff_readers.txt  +2 -0  from worktree
+    bytes 0 -> 155, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore/gates.txt  +28 -0  from worktree
+    bytes 0 -> 964, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore/queue_membership.py  +12 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::orig, module::with_prefix, module::without  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::orig, module::with_prefix, module::without]
+    bytes 0 -> 625, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/_rc.txt  +31 -0  from worktree
+    bytes 0 -> 910, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl105_presentation_route.txt  +7 -0  from worktree
+    bytes 0 -> 612, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl132_sitting_route.txt  +17 -0  from worktree
+    bytes 0 -> 7,852, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl196_ledger_raises.txt  +11 -0  from worktree
+    bytes 0 -> 1,608, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl231_series_scope.txt  +9 -0  from worktree
+    bytes 0 -> 733, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl242_sitting_reach.serial.txt  +13 -0  from worktree
+    bytes 0 -> 1,977, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl242_sitting_reach.txt  +2 -0  from worktree
+    bytes 0 -> 155, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl307_ruling_record.txt  +8 -0  from worktree
+    bytes 0 -> 514, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl313_ruling_anchor.txt  +11 -0  from worktree
+    bytes 0 -> 559, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl382_ruling_quote.txt  +280 -0  from worktree
+    bytes 0 -> 6,093, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl394_ruled_negation.txt  +749 -0  from worktree
+    bytes 0 -> 12,017, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl406_adopt_negation.txt  +475 -0  from worktree
+    bytes 0 -> 6,501, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl413_partial_scope.txt  +1153 -0  from worktree
+    bytes 0 -> 22,616, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl460_label_drift.serial.txt  +34 -0  from worktree
+    bytes 0 -> 5,504, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl460_label_drift.txt  +24 -0  from worktree
+    bytes 0 -> 1,592, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl498_500_record_gaps.txt  +11 -0  from worktree
+    bytes 0 -> 1,534, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl639_cl640_claims.txt  +47 -0  from worktree
+    bytes 0 -> 847, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl703_deferred_to_occasion.txt  +2 -0  from worktree
+    bytes 0 -> 273, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl730_one_hand.txt  +15 -0  from worktree
+    bytes 0 -> 886, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl788_fault_rows_and_loss_page.serial.txt  +10 -0  from worktree
+    bytes 0 -> 549, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl788_fault_rows_and_loss_page.txt  +16 -0  from worktree
+    bytes 0 -> 983, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_cl942_record_claim.txt  +241 -0  from worktree
+    bytes 0 -> 7,296, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_f100_vault_readers.txt  +214 -0  from worktree
+    bytes 0 -> 12,956, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_r_cl1007_1_cue_and_dispositions.txt  +22 -0  from worktree
+    bytes 0 -> 1,386, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_r_cl1007_1_run2.txt  +22 -0  from worktree
+    bytes 0 -> 1,338, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt  +8 -0  from worktree
+    bytes 0 -> 609, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_r_cl1082_1_run2.txt  +34 -0  from worktree
+    bytes 0 -> 2,023, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_r_cl1089_1_repoint.txt  +5 -0  from worktree
+    bytes 0 -> 484, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_r_cl995_1_misshape_excusal.txt  +20 -0  from worktree
+    bytes 0 -> 3,147, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_r_cl995_1_run2.txt  +20 -0  from worktree
+    bytes 0 -> 3,285, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_rulings_queue.txt  +21 -0  from worktree
+    bytes 0 -> 1,134, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/mc_wave_claims.txt  +404 -0  from worktree
+    bytes 0 -> 5,859, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/membership_heads.py  +13 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::built, module::head_like  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::built, module::head_like]
+    bytes 0 -> 735, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/membership_heads.txt  +1 -0  from worktree
+    bytes 0 -> 70, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2/queue_membership_final.txt  +2 -0  from worktree
+    bytes 0 -> 97, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore2_run.sh  +11 -0  from worktree
+    bytes 0 -> 778, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1082_answered_later.py  +61 -0  from worktree  touches <docstring>, <imports>, _items, module::X1, module::X2, test_plant_a_note_head_ruling_later_is_reported, test_plant_a_raise_ruled_whole_later_is_reported, test_plant_none_self_resolved_qualifies_nothing, test_the_finder_retires_nothing, test_twin_an_idless_partial_after_the_ruling_is_not_reported, test_twin_negated_and_held_are_not_reported, test_twin_one_of_two_ids_ruled_is_not_reported  [new: <docstring>, <imports>, _items, module::X1, module::X2, test_plant_a_note_head_ruling_later_is_reported, test_plant_a_raise_ruled_whole_later_is_reported, test_plant_none_self_resolved_qualifies_nothing, test_the_finder_retires_nothing, test_twin_an_idless_partial_after_the_ruling_is_not_reported, test_twin_negated_and_held_are_not_reported, test_twin_one_of_two_ids_ruled_is_not_reported]
+    bytes 0 -> 2,944, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1391_ruled_option_letter.py  +48 -0  from worktree  touches <docstring>, <imports>, _block, test_plant_option_letter_ruling_is_ruled, test_plant_partial_word_only_inside_his_quote_reads_whole, test_twin_in_part_is_not_an_option_letter, test_twin_negated_option_letter_is_not_ruled, test_twin_ruled_segments_contract_unchanged, test_twin_the_records_own_partial_word_still_refuses  [new: <docstring>, <imports>, _block, test_plant_option_letter_ruling_is_ruled, test_plant_partial_word_only_inside_his_quote_reads_whole, test_twin_in_part_is_not_an_option_letter, test_twin_negated_option_letter_is_not_ruled, test_twin_ruled_segments_contract_unchanged, test_twin_the_records_own_partial_word_still_refuses]
+    bytes 0 -> 2,166, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 42 module(s), 24.3 s
+COMMITTED f1429a757172377163a62b50acb1eb5f4678f49f on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to f1429a757
+  shared tree adaptive_apex/alerts/rulings.py: MERGED
+  shared tree adaptive_apex/governance/adopt_authority.py: MERGED
+  shared tree adaptive_apex/governance/ruling_record.py: MERGED
+  shared tree research/R-CL1391-ruled-parenthesised-option.md: CREATED
+  shared tree research/f35_runs/focused_final.txt: CREATED
+  shared tree research/f35_runs/rescore/diff_readers.py: CREATED
+  shared tree research/f35_runs/rescore/diff_readers.txt: CREATED
+  shared tree research/f35_runs/rescore/gates.txt: CREATED
+  shared tree research/f35_runs/rescore/queue_membership.py: CREATED
+  shared tree research/f35_runs/rescore2/_rc.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl105_presentation_route.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl132_sitting_route.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl196_ledger_raises.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl231_series_scope.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl242_sitting_reach.serial.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl242_sitting_reach.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl307_ruling_record.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl313_ruling_anchor.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl382_ruling_quote.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl394_ruled_negation.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl406_adopt_negation.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl413_partial_scope.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl460_label_drift.serial.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl460_label_drift.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl498_500_record_gaps.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl639_cl640_claims.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl703_deferred_to_occasion.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl730_one_hand.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl788_fault_rows_and_loss_page.serial.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl788_fault_rows_and_loss_page.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_cl942_record_claim.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_f100_vault_readers.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_r_cl1007_1_cue_and_dispositions.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_r_cl1007_1_run2.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_r_cl1082_1_run2.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_r_cl1089_1_repoint.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_r_cl995_1_misshape_excusal.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_r_cl995_1_run2.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_rulings_queue.txt: CREATED
+  shared tree research/f35_runs/rescore2/mc_wave_claims.txt: CREATED
+  shared tree research/f35_runs/rescore2/membership_heads.py: CREATED
+  shared tree research/f35_runs/rescore2/membership_heads.txt: CREATED
+  shared tree research/f35_runs/rescore2/queue_membership_final.txt: CREATED
+  shared tree research/f35_runs/rescore2_run.sh: CREATED
+  shared tree tests/test_cl1082_answered_later.py: CREATED
+  shared tree tests/test_cl1391_ruled_option_letter.py: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

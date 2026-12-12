@@ -1,0 +1,7 @@
+mc_cl743_final_read: baseline rc 1 4.4 s, clauses ['VERDICT:RED:', 'rule 1: build_method P-O3', 'rule 1: build_method P-O4', 'rule 1: build_method P-RB', 'rule 1: handoff_check P-RB', 'rule 1: log_fault P-O3']...; plants {'P1': True, 'P2': True, 'twin': True}
+mc_cl910_fresh_step4: baseline rc 1 9.7 s, clauses ['J3_c6_label_carries_information', 'VERDICT:FAIL']; plants {'P1': True, 'P2': True, 'twin': True}
+mc_cl917_reused_symbols: baseline rc 1 10.1 s, clauses ['GATE_SOUND', 'PASS', 'S5_plant_red', 'VERDICT:FAIL']; plants {'P1': True, 'P2': True, 'twin': True}
+mc_cl767: baseline rc 1 17.6 s, clauses ['H1b', 'H2', 'VERDICT:VERDICT:']; plants {'P1': True, 'P2': True, 'twin': True}
+per gate: {"mc_cl743_final_read": {"mutants": 40, "reached": 0, "missed": 0}, "mc_cl910_fresh_step4": {"mutants": 40, "reached": 5, "missed": 0}, "mc_cl917_reused_symbols": {"mutants": 40, "reached": 0, "missed": 0}, "mc_cl767": {"mutants": 40, "reached": 8, "missed": 0}}
+mutants 160, REACHED 13, missed by (e+) 0, MISS 0.0; record sha1 47c638160481
+VERDICT: (e+) stands (MISS 0.0000 vs 0.25, missed 0 vs floor 10)

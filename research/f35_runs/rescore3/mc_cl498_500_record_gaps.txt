@@ -1,0 +1,11 @@
+L2 real (pinned at a4c5979, ledger to 1031), shipped: {'n': 102, 'watch_missed': 0, 'watch_extra': 0, 'standing_missed': 0, 'standing_extra': 0, 'deferred_missed': 0, 'deferred_extra': 0, 'examples': []}
+L1 seed 7, shipped: {'n': 2000, 'watch_missed': 0, 'watch_extra': 0, 'standing_missed': 0, 'standing_extra': 0, 'deferred_missed': 0, 'deferred_extra': 0, 'examples': []}
+L1 seed 11, shipped: {'n': 2000, 'watch_missed': 0, 'watch_extra': 0, 'standing_missed': 0, 'standing_extra': 0, 'deferred_missed': 0, 'deferred_extra': 0, 'examples': []}
+L1 seed 739961, shipped: {'n': 2000, 'watch_missed': 0, 'watch_extra': 0, 'standing_missed': 0, 'standing_extra': 0, 'deferred_missed': 0, 'deferred_extra': 0, 'examples': []}
+PLANT cl499_rule_removed       -> RED   L1[7] ['CL-1003', 'CL-1005', 'CL-1007', 'CL-1008', 'CL-1011', 'CL-1012'] | L2 ['CL-423']
+PLANT negation_guard_removed   -> RED   L1[7] ['CL-1014', 'CL-1032', 'CL-1070', 'CL-1138', 'CL-1139', 'CL-1143'] | L2 []
+PLANT deferral_removed         -> RED   L1[7] ['CL-1000', 'CL-1033', 'CL-1052', 'CL-1053', 'CL-1065', 'CL-1080'] | L2 ['CL-246']
+PLANT standing_removed         -> RED   L1[7] ['CL-1004', 'CL-1022', 'CL-1029', 'CL-1039', 'CL-1044', 'CL-1050'] | L2 ['CL-62']
+PLANT ledger_negation_ignored  -> RED   L1[7] ['CL-1006', 'CL-1020', 'CL-1025', 'CL-1026', 'CL-1031', 'CL-1034'] | L2 []
+PLANT cite_check_dropped       -> RED   L1[7] ['CL-1035', 'CL-1040', 'CL-1041', 'CL-1055', 'CL-1057', 'CL-1062'] | L2 []
+GREEN — 6 of 6 plants RED; shipped readers clean on both legs

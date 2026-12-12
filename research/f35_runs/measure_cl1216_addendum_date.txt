@@ -1,0 +1,3 @@
+addenda 1689 re-dated 61 later 57 earlier 4
+earlier: [(412, '2026-11-30', '2026-09-25'), (737, '2026-11-30', '2026-10-15'), (1411, '2026-11-24', '2026-11-20'), (1633, '2026-12-05', '2026-12-04')]
+date inversions between consecutive addenda: old rule 59 trailing rule 4

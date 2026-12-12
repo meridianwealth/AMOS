@@ -1,0 +1,7 @@
+  present+tested -> ok: ok (ok)
+  missing ref -> absent: absent (ok)
+  present+untested -> watch: watch (ok)
+  comment-only mention not tested -> watch: watch (ok)
+  no refs -> watch: watch (ok)
+
+MC COMPONENT-GRADE GREEN — seed 20260916: present+tested ok, missing absent, untested watch, comment-only not tested

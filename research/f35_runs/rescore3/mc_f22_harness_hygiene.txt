@@ -1,0 +1,11 @@
+2026-12-11T22:02:30.117Z bg-20261211T220201Z-63320 held book: 0 member(s); excluded []
+2026-12-11T22:02:30.119Z bg-20261211T220201Z-63320 held book clocks (CL-409): {}
+2026-12-11T22:02:30.166Z bg-20261211T220201Z-63320 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-12-11T22:02:30.186Z bg-20261211T220201Z-63320 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+FENCE    GREEN    plants 3/3 RED
+SEQ      GREEN    plants 1/1 RED
+FX       RED      plants 3/3 RED
+YAML     GREEN    plants 5/5 RED
+CLOSURE  GREEN    plants 1/1 RED
+RED: 5 arm(s), 13 of 13 plants RED
+wrote C:\Users\info\AppData\Local\Temp\amos_gate_runs\mc_f22_harness_hygiene.json

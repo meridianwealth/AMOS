@@ -1,0 +1,5 @@
+arm1: 3-day spacing -> 72.0h (expect 72.0)
+arm2: 3 distinct dates -> None (expect None/gate)
+arm3: irregular+outlier -> 72.0h (expect 72.0h, outlier ignored by the median)
+
+MC JOINT-CADENCE GREEN — seed 20260916: spacing measured, clustering refused, outlier-robust

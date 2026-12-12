@@ -226,3 +226,10 @@ Overturn = revert that commit.
 be killed) and the run agree. The GFM oracle finds exactly the rows the reader names, and the two mutants are killed.
 Run 1's disagreement (the " | " split could not see a bare pipe) is resolved by the oracle choice, not by moving the
 criteria.
+
+*Dated note, 2026-12-11 (session A2, F35 / CL-1151):* run 1's gate, `scripts/mc_r_cl995_1_misshape_excusal.py`, read RED
+on G1 on every close that selected it, with no row naming it, because its RED is its own recorded result (section 6).
+CL-995 is FIXED in addendum 1646, so under R-CL958-1 (RATIFIED in 1542 item 16) the gate is now a class entry in
+`adaptive_apex/governance/accepted_reds.py`. Its clauses are exactly {G1}, read from `research/f35_runs/mc_r_cl995_1_run.txt` by the
+reader `rcl995_1_print`. Today's run (`research/f35_runs/rescore2/mc_r_cl995_1_misshape_excusal.txt`) reads {G1}.
+Any other red clause still fails and names itself (`tests/test_cl1150_1152_gate_records.py`).

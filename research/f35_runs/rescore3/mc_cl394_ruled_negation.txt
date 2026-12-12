@@ -1,0 +1,750 @@
+{
+ "gate": "mc_cl394_ruled_negation",
+ "seeds": [
+  20261026,
+  394
+ ],
+ "worlds_per_class_per_seed": 300,
+ "plant_old": false,
+ "R24": {
+  "red": [
+   "OLD reads 644, 793 and 799's struck half as rulings (N1)",
+   "--plant-old: the gate run with NEW := OLD reads RED (N1, N2, N5)"
+  ],
+  "green": [
+   "NEW keeps 776's ruling after a negated sentence (N1)",
+   "NEW keeps every content-negation ruling behind a dash (N3, N5)",
+   "no addendum gains an accepted id (N6)",
+   "the sitting retires the same rows (N7)"
+  ],
+  "same_path": "OLD and NEW read the same ledger text through the same functions; only the module differs",
+  "seeds": {
+   "fixed": [
+    20261026,
+    394
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "N1 plants: OLD accepts 644, 793, 799-struck; NEW refuses them and keeps 776": true,
+  "N2 synth: NEW reads RULED for no negative case on T or H": true,
+  "N3 synth: NEW refuses positives only in the named residual class": true,
+  "N4 synth: no other admissible reader has fewer held-out false refusals": true,
+  "N5 ledger: NEW negates exactly the hand-labelled verbs": true,
+  "N6 monotone: no addendum gains an accepted id": true,
+  "N7 sitting: same rows retired; anchors lose exactly ADD-644 and ADD-793": true
+ },
+ "plants": {
+  "644 None ruled": {
+   "old": true,
+   "new": false
+  },
+  "793 None ruled": {
+   "old": true,
+   "new": false
+  },
+  "799 struck half": {
+   "old": true,
+   "new": false
+  },
+  "776 affirmed": {
+   "old": true,
+   "new": true
+  }
+ },
+ "synth": {
+  "T": {
+   "OLD": {
+    "false_ruled": 2400,
+    "false_refused": 0,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      0,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      600,
+      600
+     ],
+     "NEG_AUX": [
+      600,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      600,
+      600
+     ],
+     "STRUCK": [
+      600,
+      600
+     ]
+    }
+   },
+   "F109": {
+    "false_ruled": 1200,
+    "false_refused": 0,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      0,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      0,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      600,
+      600
+     ],
+     "STRUCK": [
+      600,
+      600
+     ]
+    }
+   },
+   "NEGEX6": {
+    "false_ruled": 916,
+    "false_refused": 1800,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      600,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      600,
+      600
+     ],
+     "AFF_NOLONGER": [
+      600,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      0,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      316,
+      600
+     ],
+     "STRUCK": [
+      600,
+      600
+     ]
+    }
+   },
+   "NEW": {
+    "false_ruled": 0,
+    "false_refused": 0,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      0,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      0,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      0,
+      600
+     ],
+     "STRUCK": [
+      0,
+      600
+     ]
+    }
+   },
+   "UNION": {
+    "false_ruled": 0,
+    "false_refused": 0,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      0,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      0,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      0,
+      600
+     ],
+     "STRUCK": [
+      0,
+      600
+     ]
+    }
+   }
+  },
+  "H": {
+   "OLD": {
+    "false_ruled": 2400,
+    "false_refused": 0,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      0,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      600,
+      600
+     ],
+     "NEG_AUX": [
+      600,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      600,
+      600
+     ],
+     "STRUCK": [
+      600,
+      600
+     ]
+    }
+   },
+   "F109": {
+    "false_ruled": 1507,
+    "false_refused": 923,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      323,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      0,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      600,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      307,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      600,
+      600
+     ],
+     "STRUCK": [
+      600,
+      600
+     ]
+    }
+   },
+   "NEGEX6": {
+    "false_ruled": 785,
+    "false_refused": 2400,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      600,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      600,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      600,
+      600
+     ],
+     "AFF_NOLONGER": [
+      600,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      0,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      185,
+      600
+     ],
+     "STRUCK": [
+      600,
+      600
+     ]
+    }
+   },
+   "NEW": {
+    "false_ruled": 0,
+    "false_refused": 600,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      600,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      0,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      0,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      0,
+      600
+     ],
+     "STRUCK": [
+      0,
+      600
+     ]
+    }
+   },
+   "UNION": {
+    "false_ruled": 0,
+    "false_refused": 1523,
+    "by_class": {
+     "AFF": [
+      0,
+      600
+     ],
+     "AFF_NEGCONTENT": [
+      323,
+      600
+     ],
+     "AFF_NEGCONTENT_COMMA": [
+      600,
+      600
+     ],
+     "AFF_AFTER_NEG_SENTENCE": [
+      0,
+      600
+     ],
+     "AFF_NOLONGER": [
+      600,
+      600
+     ],
+     "AFF_CODE": [
+      0,
+      600
+     ],
+     "NEG_SUBJECT": [
+      0,
+      600
+     ],
+     "NEG_AUX": [
+      0,
+      600
+     ],
+     "NEG_OF_LIST": [
+      0,
+      600
+     ],
+     "HYPO": [
+      0,
+      600
+     ],
+     "STRUCK": [
+      0,
+      600
+     ]
+    }
+   }
+  }
+ },
+ "ledger": {
+  "verb_hits": 345,
+  "negated": [
+   {
+    "addendum": 533,
+    "why": "struck",
+    "text": "ive-apex-oneclick-prod-f7, transcription) — CL-74 and CL-75 RATIFIED by Hussain 2026-10-03"
+   },
+   {
+    "addendum": 644,
+    "why": "negated",
+    "text": "ootstrap band (block 21, 400 draws, seeded), robust at 5 and 63. None ruled by Hussain; none re-open"
+   },
+   {
+    "addendum": 793,
+    "why": "negated",
+    "text": "over post-close receipts; a CAPABILITY finding on reappearance). None ruled by Hussain in this act."
+   },
+   {
+    "addendum": 799,
+    "why": "struck",
+    "text": "RULINGS: ~~R-CC-1 RATIFIED by Hussain, \"yes\"; CL"
+   },
+   {
+    "addendum": 832,
+    "why": "negated",
+    "text": "RULINGS: none ruled by Hussain in this act. "
+   },
+   {
+    "addendum": 847,
+    "why": "negated",
+    "text": "RULINGS: none ruled by Hussain in this act. "
+   },
+   {
+    "addendum": 888,
+    "why": "negated",
+    "text": ". The estate's ruled-by reader made one false resolution in 73 (\"None ruled by Hussain\", addendum 64"
+   }
+  ],
+  "addenda": [
+   533,
+   644,
+   793,
+   799,
+   832,
+   847,
+   888
+  ],
+  "since_pre_fold": [
+   {
+    "addendum": 919,
+    "why": "negated",
+    "text": "XED: the ruled-by reader refuses a verb its own clause negates (\"None ruled by Hussain\") and a struc"
+   },
+   {
+    "addendum": 919,
+    "why": "negated",
+    "text": "On the committed ledger at 4ea05819 it accepted 644's and 793's \"None ruled by Hussain\"."
+   },
+   {
+    "addendum": 919,
+    "why": "negated",
+    "text": "ed against the LIVE ledger, and this addendum's own text quotes \"None ruled by Hussain\" twice. The r"
+   },
+   {
+    "addendum": 964,
+    "why": "negated",
+    "text": "as self-resolved, PROVISIONAL and IN FORCE, AWAITING PRESENTATION, is RATIFIED by Hussain, \"yes\", in"
+   },
+   {
+    "addendum": 1017,
+    "why": "negated",
+    "text": "RULINGS: none ruled by Hussain here; three s"
+   },
+   {
+    "addendum": 1035,
+    "why": "struck",
+    "text": "ote, 2026-11-03 (session amos-assistant, same day):* CL-473 RATIFIED by Hussain, *\"yes\"*: "
+   },
+   {
+    "addendum": 1140,
+    "why": "negated",
+    "text": "RULINGS: none ruled by Hussain in this act; "
+   },
+   {
+    "addendum": 1184,
+    "why": "negated",
+    "text": "26-11-13 (session amos-assistant) - WHAT A BUILD OWES BEFORE LANDING, RULED by Hussain in the assist"
+   },
+   {
+    "addendum": 1525,
+    "why": "negated",
+    "text": "- None ruled by Hussain yet."
+   },
+   {
+    "addendum": 1571,
+    "why": "negated",
+    "text": "rm, four parts) and routed to amos-assistant with its break-test; NOT ruled by Hussain. Fallback if "
+   },
+   {
+    "addendum": 1571,
+    "why": "negated",
+    "text": "c2. This addendum's RULINGS line (\"PROVISIONAL, self-resolved ... NOT ruled by Hussain\") is supersed"
+   },
+   {
+    "addendum": 1583,
+    "why": "negated",
+    "text": "- None ruled by Hussain yet."
+   },
+   {
+    "addendum": 1583,
+    "why": "negated",
+    "text": "5-1 PROVISIONAL as built (the split key included); no other ask; none ruled by Hussain yet."
+   },
+   {
+    "addendum": 1597,
+    "why": "negated",
+    "text": "- None ruled by Hussain yet."
+   }
+  ]
+ },
+ "monotone": {
+  "gained": [],
+  "lost": [
+   {
+    "addendum": 644,
+    "ids": [
+     "R-F42-3"
+    ]
+   },
+   {
+    "addendum": 793,
+    "ids": [
+     "R-F86-1",
+     "R-F86-2",
+     "R-F86-3",
+     "R-F86-4",
+     "R-F86-5",
+     "R-F86-6",
+     "R-F86-7",
+     "R-F86-8"
+    ]
+   }
+  ],
+  "since_pin": {
+   "gained": [],
+   "lost": []
+  }
+ },
+ "sitting": {
+  "rows_old": 75,
+  "rows_new": 78,
+  "rows_only_old": [],
+  "rows_only_new": [
+   "CL-02",
+   "CL-03",
+   "CL-26"
+  ],
+  "anchors_only_old": [
+   "ADD-644",
+   "ADD-793"
+  ],
+  "anchors_only_new": [],
+  "since_pin": {
+   "rows_only_old": [
+    "CL-1069",
+    "CL-1209",
+    "CL-1266",
+    "CL-748",
+    "CL-781",
+    "CL-809"
+   ],
+   "rows_only_new": [
+    "CL-1021",
+    "CL-542",
+    "CL-850",
+    "CL-854",
+    "CL-920",
+    "CL-97"
+   ],
+   "anchors_only_old": [
+    "ADD-1184.note7",
+    "ADD-1571"
+   ],
+   "anchors_only_new": []
+  }
+ },
+ "verdict": "GREEN (7 of 7 invariants)"
+}

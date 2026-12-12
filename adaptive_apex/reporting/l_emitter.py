@@ -767,7 +767,7 @@ def _cr_counts() -> tuple:
     return proposed, questions
 
 
-def _tasks(root: Optional[str] = None) -> list:
+def _tasks(root: Optional[str] = None, today: Optional[str] = None) -> list:
     """What waits on Hussain's SIGNATURE or INPUT — not everything open.
     The charter's own unsigned CR drafts and SPEC SILENT questions, read
     from the charter repo, PLUS (F2 / Q1, 2026-09-20) the OPEN work orders
@@ -780,6 +780,8 @@ def _tasks(root: Optional[str] = None) -> list:
     if root is not None:
         from adaptive_apex.reporting import owner_tasks as _ot
         out.extend(_ot.project(root))
+    if root is not None and today is not None:
+        out.append(_rulings_task(root, today))      # CL-1342
     if not proposed and not questions:
         return out
     if proposed:
@@ -796,6 +798,27 @@ def _tasks(root: Optional[str] = None) -> list:
                   "(charter law 5).",
             "t": "1 line"})
     return out
+
+
+def _rulings_task(root: str, today: str) -> dict:
+    """CL-1342 (F35, session A2, 2026-12-11): the rulings queue and the provisionals awaiting his word, as one task.
+    Measured 2026-12-10: L.json's `tasks` showed 2 items while the queue held 244 and the presentation list 91,
+    because no L.json key read them. A queue that cannot be read is said, never dropped (a silent zero)."""
+    try:
+        from adaptive_apex.alerts import rulings as _rl
+        q = _rl.queue(root)
+        pl = _rl.presentation_list(root, run_on=today)
+    except Exception as exc:                                    # noqa: BLE001 - said, never dropped
+        return {"do": f"The rulings queue could not be read ({type(exc).__name__}: {exc}); ask the assistant",
+                "wy": "the record of decisions reserved to you is unreadable, so this list may be short (CL-1342).",
+                "t": "1 line"}
+    old = max(pl, key=lambda r: r.get("age_days") or 0) if pl else None
+    oldest = (f", the oldest {old.get('age_days')} days ({old.get('id')})" if old else "")
+    return {"do": f"Rule or confirm what waits on you: {len(q)} ruling item(s) on the sitting queue and "
+                  f"{len(pl)} provisional(s) awaiting your word{oldest}",
+            "wy": "the rulings queue and the presentation list are the record of decisions reserved to you; "
+                  "the assistant presents them one by one (CL-1342).",
+            "t": "the sitting"}
 
 
 #: CR-007's contract shape (contract 1.7.0): the only fields a published
@@ -3358,7 +3381,7 @@ def build_l(root: str = REPO, now: Optional[float] = None,
         "joints": _joints(root),
         "harmony": _harmony(root),
         "wip": _wip(root),
-        "tasks": _tasks(root),
+        "tasks": _tasks(root, today=today),
         "learned": _learned(root),
         "components": _components(root),
         "drift": _drift(root),

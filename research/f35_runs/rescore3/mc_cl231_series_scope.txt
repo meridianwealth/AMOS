@@ -1,0 +1,9 @@
+GREEN - 5 of 5 plants RED; shipped reader misroutes 0 of 6000 generated paragraphs; the known limit reads a false item on 723 of 723 limit worlds (reported, not gated); row claim HOLDS
+  L2 dev: shipped found 71/87 items 65 unlabelled 6 | pre-CL-231 found 67/87 items 61 unlabelled 6
+  L2 heldout: shipped found 30/61 items 27 unlabelled 4 | pre-CL-231 found 30/61 items 27 unlabelled 4
+  L2 eset: shipped found 19/21 items 14 unlabelled 1 | pre-CL-231 found 18/21 items 13 unlabelled 1
+  plant pre_cl231_no_series: RED  L1 3364/6000
+  plant dash_opens_series: RED  L1 765/6000
+  plant bracketed_semicolon_splits: RED  L1 748/6000
+  plant enumeration_marker_unseen: RED  L1 748/6000
+  plant engineering_clause_owed: RED  L1 723/6000

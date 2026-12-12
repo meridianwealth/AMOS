@@ -1,0 +1,8 @@
+[gate_report] artifacts/mc_cl307_ruling_record/v2_gate_seed20261017.json is a record and this run differs from it: the record is kept and this run is at C:\Users\info\AppData\Local\Temp\amos_gate_runs\v2_gate_seed20261017.json. To keep this run as a NEW record: py -3.14 -m adaptive_apex.governance.gate_report keep v2_gate_seed20261017.json artifacts/<new name> (CL-205)
+W1: GREEN
+W2: GREEN
+W3: GREEN
+W4: GREEN
+W5: GREEN
+L3: GREEN
+record: C:\Users\info\AppData\Local\Temp\amos_gate_runs\v2_gate_seed20261017.json

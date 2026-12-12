@@ -1,0 +1,4 @@
+twin: void=False B-s pass=True guard green=True GREEN=True others_fail={'A': True, 'C': True, 'Cp': True, 'D': True}
+  kc1_risk_gate: worlds 20000 sign 8091 near 4158 diff 8091 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis0 C:cov1.00/dis4158 Cp:cov1.00/dis4158 D:cov1.00/dis3517
+  kc2_return_floor: worlds 20000 sign 7977 near 4014 diff 7977 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis0 C:cov1.00/dis0 Cp:cov1.00/dis0 D:cov1.00/dis1127
+VERDICT PASS

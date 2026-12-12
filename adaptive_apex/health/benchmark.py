@@ -3921,6 +3921,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a refresher target that is listed but never asked: a cache that silently
     # stops advancing
     "CL-1450": "K04",
+    # a step-4 gate's live clause reads the record its own build changed, so
+    # it can never pass again
+    "CL-1451": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

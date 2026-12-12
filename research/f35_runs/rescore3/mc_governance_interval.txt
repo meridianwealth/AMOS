@@ -1,0 +1,4 @@
+seed 20261005; 300 records x 25 provisionals
+  RULE      hidden 0.0  false_waiting 0.0  lists_waiting 1.0
+  SENTENCE  hidden 0.588  false_waiting 0.0
+  SITTING   carries_waiting 0.052

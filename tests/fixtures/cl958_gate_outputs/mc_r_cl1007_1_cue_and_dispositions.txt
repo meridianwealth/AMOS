@@ -1,0 +1,7 @@
+ledger pinned at c6cbfdb1 (this gate's pre-registration; R-CL1451-1)
+T 160  B 166  D' 163  ADD-1562 in B: False
+restored by the cue (B - T): ['ADD-1515', 'ADD-1636', 'ADD-1636.s2', 'ADD-664', 'ADD-766', 'ADD-945']
+lost under D' (T - D'): []
+ADD-612 in T/B/D': False False False
+C1 True  C2 True  C3 True  C4 False (SILENT)  C5 True (new OWED, today PROVISIONAL)
+RED

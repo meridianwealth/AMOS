@@ -1,0 +1,81 @@
+[gate_report] artifacts/mc_f22_third_fold_2026-10-16/result.json is a record and this run differs from it: the record is kept and this run is at C:\Users\info\AppData\Local\Temp\amos_gate_runs\result.json. To keep this run as a NEW record: py -3.14 -m adaptive_apex.governance.gate_report keep result.json artifacts/<new name> (CL-205)
+{
+ "R24": {
+  "green": [
+   "F: a judge writing only its scratch, and one reading the cache through its pair lock, keep their verdicts",
+   "Z: unchanged stores read identically inside the freeze and the tripwire stays empty",
+   "V: the real loop's own rows on the harness day and a stale-dated real loop are never selected",
+   "D: the gated policy over the same seeded worlds"
+  ],
+  "red": [
+   "--plant unfenced: the counterfactual worker's arm is a no-op (HEAD); F reads RED",
+   "--plant three-names: HEAD's store freeze loaded from git; Z reads RED",
+   "--plant general-rule: the void selects by per-task monotonicity on any tick; V reads RED",
+   "--plant tick-only: the void selects every row of the task at the harness tick; V reads RED",
+   "--plant disk-fingerprint: a running loop is replaced on any on-disk change (HEAD); D reads RED",
+   "--plant no-preflight: committed broken code replaces a running loop; D reads RED"
+  ],
+  "same_path": "each plant swaps one component on the path its invariant reads; the twin runs the same path healthy",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's digits (20261016)"
+  }
+ },
+ "gate": "mc_f22_third_fold",
+ "healthy": {
+  "D": {
+   "broken_replacements_visible": 0,
+   "crashes_per_week_new": 11.67,
+   "crashes_per_week_old": 77.01,
+   "holds": true,
+   "hours_behind_head_per_week_new": 25.4,
+   "productive_hours_per_week_new": 119.3,
+   "productive_hours_per_week_old": 76.5,
+   "restarts_per_week_new": 25.4,
+   "restarts_per_week_old": 481.8,
+   "wip_replacements": 0,
+   "worlds": 900,
+   "worlds_less_productive": 0,
+   "worlds_more_crashes": 0,
+   "worlds_more_dead": 0
+  },
+  "F": {
+   "holds": true,
+   "leak_category": "not_hermetic",
+   "leak_written": false,
+   "lock_category": "judged_fail",
+   "scratch_category": "judged_fail"
+  },
+  "V": {
+   "holds": true,
+   "planted_rows": 22170,
+   "planted_unidentifiable": 680,
+   "precision": 1.0,
+   "recall_identifiable": 1.0,
+   "tampered_void_refused": true,
+   "void_applied": true,
+   "worlds": 120
+  },
+  "Z": {
+   "emitter_bypasses": 0,
+   "holds": true,
+   "read_through": [],
+   "styles": 7
+  },
+  "verdict": "GREEN"
+ },
+ "live_lineage": {
+  "graph_unchanged": true,
+  "selected": 0
+ },
+ "run_day": "2026-10-16",
+ "seeds": [
+  7,
+  11,
+  20261016
+ ]
+}
+VERDICT GREEN: healthy GREEN; plants red - of 0 run; sha1 6d1a8050eb79

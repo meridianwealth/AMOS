@@ -1,0 +1,60 @@
+{
+ "seeds": [
+  20261112,
+  381,
+  7
+ ],
+ "n_worlds": 40,
+ "plant": null,
+ "per_seed": {
+  "20261112": {
+   "worlds_failing": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "true_changes": 363,
+   "published": 363
+  },
+  "381": {
+   "worlds_failing": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "true_changes": 375,
+   "published": 375
+  },
+  "7": {
+   "worlds_failing": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "true_changes": 390,
+   "published": 390
+  }
+ },
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ }
+}
+VERDICT GREEN (as built; I1 ok, I2 ok, I3 ok, I4 ok, I5 ok, I6 ok, I7 ok; 3 seeds x 40 worlds ran)

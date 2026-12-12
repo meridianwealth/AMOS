@@ -1261,11 +1261,49 @@ def presentation_list(repo: str = ".", vault: Optional[str] = None, *, run_on: s
              "text": r["text"]} for r in rows]
 
 
+def unjoined_waits(repo: str, items: Sequence[Item], provisional_texts: Sequence[str] = ()) -> List[Item]:
+    """CL-1340 (F35, session A2, 2026-12-11): a session whose LAST declaration is WAITING-HUSSAIN on an ask id that no
+    item of the queue and no ledger provisional carries becomes an item itself (`WAIT-<ask id>`), so the ask reaches
+    him. Measured 2026-12-10: of 37 ask ids builders waited on, R-CL1086-2 and R-CL742-3 were on no surface. A wait
+    naming no ask id joins nothing and adds nothing (the coordinator's deferred-ask tracker reads those)."""
+    from adaptive_apex.governance import live_root as _LR
+    from adaptive_apex.governance import session_state as _SS
+    path = _SS.states_path(_LR.live_root(repo))
+    if not os.path.exists(path):
+        return []
+    last: Dict[str, dict] = {}
+    for row in _jsonl_rows.rows(str(path), strict=False):
+        if row.get("session"):
+            last[row["session"]] = row
+    carried = " ".join([" ".join([it.id, it.title, it.waits_on, it.proposed]) for it in items] + list(provisional_texts))
+    out: List[Item] = []
+    seen: set = set()
+    for sess, row in sorted(last.items()):
+        if row.get("state") != "WAITING-HUSSAIN":
+            continue
+        for ask in sorted(set(re.findall(r"\bR-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-\d+\b", row.get("detail") or ""))):
+            if ask in seen or re.search(rf"(?<![\w-]){re.escape(ask)}\b", carried):
+                continue
+            seen.add(ask)
+            out.append(Item(id=f"WAIT-{ask}", source="session_wait",
+                            title=f"{sess} waits on {ask}, an ask on no surface you are shown",
+                            waits_on=(f"declared {row.get('at', '')}: {row.get('detail', '')}")[:300],
+                            frees=1, tier=5))
+    return out
+
+
 def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: bool = True,
           informed: Optional[list] = None) -> List[Item]:
     vault = vault or DEFAULT_VAULT            # resolved at call time, so a test or a daemon can point it elsewhere
     reg, unblocks = _register_items(vault)
     items = reg + _fault_log_items(vault, unblocks, repo) + _ledger_items(repo, vault) + _input_items(repo)
+    try:                                      # CL-1340: a declared wait whose ask no surface carries is put to him
+        from adaptive_apex.health import governance_interval as _gi
+        _lt = open(os.path.join(repo, "MILESTONE_LEDGER.md"), encoding="utf-8", errors="replace").read()
+        _prov = [p.ruling_text or p.text for p in _gi.ledger_provisionals(_lt)]
+    except OSError:
+        _prov = []
+    items = items + unjoined_waits(repo, items, [str(x) for x in _prov])
     seen = set(); out = []
     for it in items:
         if it.id in seen:

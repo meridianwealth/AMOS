@@ -104,6 +104,9 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         "scripts/mc_cl917_reused_symbols.py": ("R-CL958-1", 1542, ["S5_plant_red"]),
         "scripts/mc_cl917_reused_symbols_v2.py": ("R-CL958-1", 1542, ["S5_plant_red"]),
         "scripts/mc_cl697_fold_refit.py": ("R-CL958-1", 1542, ["G1", "G2"]),
+        "scripts/mc_r_cl995_1_misshape_excusal.py": ("R-CL958-1", 1542, ["G1"]),          # CL-1151 (F35)
+        "scripts/mc_r_cl1082_1_answered_later.py": ("R-CL958-1", 1542, ["P3"]),           # CL-1152 (F35)
+        "scripts/mc_r_cl1007_1_cue_and_dispositions.py": ("R-CL958-1", 1542, ["C4"]),     # CL-1451 (F35)
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 

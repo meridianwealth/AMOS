@@ -1,0 +1,2 @@
+GREEN: shipped green on seeds [7, 11, 739961]; plants red: occasion_form_removed=True, still_open_precedence_removed=True, dispatcher_skip_removed=True, mixed_cluster_held=True, negation_ignored=True
+record: artifacts\mc_cl703_deferred_to_occasion\mc_cl703_2026-12-11.json

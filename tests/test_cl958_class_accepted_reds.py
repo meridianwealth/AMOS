@@ -45,7 +45,7 @@ def test_no_class_entry_is_in_force_until_r_cl958_1_is_ruled():
 
 
 def test_twin_once_ruled_every_class_entry_carries_the_class_ruling_and_its_clauses():
-    assert set(IN_FORCE) == set(AR.CLASS_ENTRIES) and len(IN_FORCE) == 7
+    assert set(IN_FORCE) == set(AR.CLASS_ENTRIES) and len(IN_FORCE) == 10     # + CL-1151, CL-1152, CL-1451 (F35)
     for g, e in IN_FORCE.items():
         assert (e.ruling, e.addendum, e.clauses, e.reader) == \
             ("R-CL958-1", 99999, AR.CLASS_ENTRIES[g].clauses, AR.CLASS_ENTRIES[g].reader)
@@ -72,7 +72,7 @@ def test_plant_a_class_entry_on_an_open_row_is_never_in_force(monkeypatch):
 def _recorded(gate: str, e: AR.ClassEntry) -> set:
     """The clauses the RECORDED results run reads RED, read from the record in its own form."""
     p = REPO / e.record
-    if p.suffix == ".log":
+    if p.suffix in (".log", ".txt"):                   # .txt: F35's printed runs (CL-1151/1152/1451)
         return AR.READERS[e.reader](p.read_text(encoding="utf-8"))
     r = json.loads(p.read_text(encoding="utf-8"))
     if gate.endswith("mc_cl742_disk_watch_redo.py"):
@@ -156,6 +156,10 @@ PLANTS = {
     "scripts/mc_cl762_delay_sweep.py": (lambda o: o.replace("| I3 GREEN", "| I3 RED", 1), "I3"),
     "scripts/mc_cl917_reused_symbols.py": (lambda o: o.replace('"S1": true', '"S1": false', 1), "S1"),
     "scripts/mc_cl917_reused_symbols_v2.py": (lambda o: o.replace('"S3": true', '"S3": false', 1), "S3"),
+    "scripts/mc_r_cl995_1_misshape_excusal.py": (lambda o: o.replace("G3 True", "G3 False", 1), "G3"),
+    "scripts/mc_r_cl1082_1_answered_later.py": (lambda o: o.replace(
+        "P1: items ['ADD-9001'] reported True (want True)", "P1: items ['ADD-9001'] reported False (want True)", 1), "P1"),
+    "scripts/mc_r_cl1007_1_cue_and_dispositions.py": (lambda o: o.replace("C1 True", "C1 False", 1), "C1"),
     "scripts/mc_cl697_fold_refit.py": (lambda o: o.replace('"G1_wfr_in_band": true',
                                                            '"G1_wfr_in_band": true,\n  "G3_new_in_band": false', 1),
                                        "G3"),

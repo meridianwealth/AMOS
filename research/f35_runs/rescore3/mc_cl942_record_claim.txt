@@ -1,0 +1,241 @@
+{
+ "plant": null,
+ "rows": 3922,
+ "claims": 2262,
+ "door_only": 91,
+ "G1": true,
+ "G1_read": 91,
+ "G2_wrong": 0,
+ "G3_rows": 1,
+ "G3": true,
+ "blocked": 32,
+ "G4_grant_missed": [
+  [
+   "F02-GATES-THAT-CANNOT-FAIL",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F03-DATA-GATE-GATES-NOTHING",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F04-SHAPE-MAP-COVERAGE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F109-ADOPT-AUTHORITY",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F121-AGENT-LAW-HOOKS",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F13-BREADTH-AND-THEME",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F131-INTRADAY-HORIZON",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F14-VENDOR-FETCH-AND-TIME",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F149-AGENT-ROLE-REGISTRY",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F16-PAPER-AND-FORWARD-EVIDENCE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F18-STATISTICAL-POLICY",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F193-GATE-MEASUREMENT-UNCALLED",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F203-ARCH-RATIFICATIONS-UNRULED",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F212-KRAKEN-TIER-ROUTE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F268-LIVE-ORDER-PATH-RESIDUE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F280-ACCOUNT-ID-IN-PUBLIC-TREE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F284-EDGE-AGAINST-ZERO",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F285-ALERT-INCIDENT-LIFECYCLE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F293-CREDENTIAL-SCOPE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F297-VENDOR-DATA-RIGHTS",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F316-COST-GUARD-PREMISE-STALE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F318-FABRIC-CLOCKS-UNRATIFIED",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F340-DOOR-P-TAIL-RECORD",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F342-TABLE-SAMPLE-UNDRAWN",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F35-SITTING-RULING-ROUTE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F50-PASS-CANNOT-BE-REVOKED",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F53-MILESTONE-UNSCORED",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F67-LIBRARY-RULE-FIDELITY",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F68-FORWARD-COST-BASIS",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F71-PERMISSION-OWNERS-DISAGREE",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F72-FILL-CAPTURE-UNSCHEDULED",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ],
+  [
+   "F85-US-REALTIME-ENTITLEMENT",
+   1,
+   [
+    "REFUSED under ARCH-06 \u00a728.F (v1.7, ledger addendum 932): this tree (C:/dev/AdaptiveApex/wt-A2) is bound to A2; A9 is bound to C:/dev/AdaptiveApex/wt-A9"
+   ]
+  ]
+ ],
+ "G4_refuse_missed": [],
+ "G4": false,
+ "verdict": "RED"
+}

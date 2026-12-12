@@ -1,0 +1,34 @@
+P1: items ['ADD-9001'] reported True (want True)
+P2: items ['ADD-9001'] reported False (want False)
+P3: items ['ADD-9001'] reported False (want False)
+P4: items ['ADD-9001'] reported False (want False)
+P5: items ['ADD-9001'] reported False (want False)
+P6: items ['ADD-9001'] reported True (want True)
+P7: items ['ADD-9001'] reported True (want True)
+live reported 23 ['ADD-1016', 'ADD-1034', 'ADD-1034.s2', 'ADD-1054', 'ADD-1224', 'ADD-1378.r4', 'ADD-1455', 'ADD-1499', 'ADD-1500', 'ADD-1513', 'ADD-1517', 'ADD-1519', 'ADD-1525', 'ADD-1526', 'ADD-1529', 'ADD-1531', 'ADD-1634', 'ADD-1637', 'ADD-1703', 'ADD-760', 'ADD-867', 'ADD-924', 'ADD-926.r2.s2']
+  ADD-1016: ids ['R-CL479-1'] ruled at [1028]
+  ADD-1034: ids ['R-CL465-1'] ruled at [1039]
+  ADD-1034.s2: ids ['R-CL465-1'] ruled at [1039]
+  ADD-1054: ids ['R-CL203-1'] ruled at [1058]
+  ADD-1224: ids ['R-CL04-1'] ruled at [1235]
+  ADD-1378.r4: ids ['R-CL917-1'] ruled at [1396]
+  ADD-1455: ids ['R-CL1001-1'] ruled at [1459]
+  ADD-1499: ids ['R-CL951-1'] ruled at [1542]
+  ADD-1500: ids ['R-CL1015-1'] ruled at [1527]
+  ADD-1513: ids ['R-CL1015-1'] ruled at [1527]
+  ADD-1517: ids ['R-CL790-1', 'R-CL790-2', 'R-CL794-1', 'R-CL795-1'] ruled at [1542]
+  ADD-1519: ids ['R-CL516-1'] ruled at [1542, 1577]
+  ADD-1525: ids ['R-CL914-1', 'R-CL914-2'] ruled at [1554, 1555]
+  ADD-1526: ids ['R-CL989-1', 'R-CL989-2'] ruled at [1542, 1609]
+  ADD-1529: ids ['R-CL994-1'] ruled at [1542]
+  ADD-1531: ids ['R-CL702-1'] ruled at [1539]
+  ADD-1634: ids ['R-CL1073-1', 'R-CL1073-2'] ruled at [1642]
+  ADD-1637: ids ['R-CL946-5'] ruled at [1642]
+  ADD-1703: ids ['R-CL1265-1'] ruled at [1710]
+  ADD-760: ids ['R-CL224-1'] ruled at [765]
+  ADD-867: ids ['R-CL244-12'] ruled at [869]
+  ADD-924: ids ['R-CL404-2'] ruled at [927]
+  ADD-926.r2.s2: ids ['R-CL409-1'] ruled at [935, 967]
+ADD-760 (known false match, recorded, not a criterion): reported True
+live: must all present, mustnot none reported; membership unchanged by the finder True
+GREEN: the finder reports, and only reports

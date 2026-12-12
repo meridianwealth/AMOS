@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl730_one_hand.py", line 238, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl730_one_hand.py", line 216, in main
+    r = run(a.worlds, seeds)
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl730_one_hand.py", line 161, in run
+    o = _world(seed, i, Path(td), arm == "plant",
+               arm if arm in ("red_blind", "F2", "F3") else "")
+  File "C:\dev\AdaptiveApex\wt-A2\scripts\mc_cl730_one_hand.py", line 111, in _world
+    if len(D.busy_hands(s, AS.load(root), jobs)) > 1:
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A2\adaptive_apex\governance\dispatcher.py", line 369, in busy_hands
+    why = hand_busy(a, hist, jobs, open_of)
+TypeError: _mutate.<locals>.<lambda>() takes 3 positional arguments but 4 were given

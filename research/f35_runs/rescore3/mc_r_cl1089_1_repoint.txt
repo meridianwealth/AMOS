@@ -1,0 +1,5 @@
+K1 delta: {'ids_only_D0': 0, 'ids_only_D1': 55, 'ids_moved': 0, 'addenda_changed': 61} True
+K2 mutant (CL-99999) differs from the re-pointed delta: True
+K3 tokens verified: True unverified: []
+K4 S7 bound to S6: True | adopt gained ['CL-02', 'CL-03', 'CL-26', 'R-CL-15', 'R-ECON-1'] changed ['CL-335'] addenda [619, 620, 622, 623, 820] | sitting gained ['CL-02', 'CL-03', 'CL-26'] moved ['CL-335'] | want_r ['R-CL-15', 'R-ECON-1']
+GREEN: re-point A holds and still kills a wrong gain

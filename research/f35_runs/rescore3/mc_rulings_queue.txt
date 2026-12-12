@@ -1,0 +1,21 @@
+THE RULINGS QUEUE — 108 items, 300 worlds; register rows unblocked by ordering (ratchet batch)
+ordering   after 1 sitting  after 3  sittings to clear  reversals/100
+fifo                  6.88    21.29              16.92           7.66
+tier                  7.01    22.10              17.19           7.70
+frees                28.16    78.35              17.66           7.66
+random                6.93    21.76              17.09           7.79
+
+batch      decisions/sitting  reversals/100  sittings to clear
+ratchet                 6.25           7.87              17.65
+K                       3.77           5.77              28.70
+3                       2.70           5.08              40.06
+10                      9.54           9.81              11.34
+
+PLANT fifo_vs_frees  -> RED   {"fifo": 6.876666666666667, "frees": 28.16}
+PLANT never_down     -> RED   {"fixed10": 9.811728395061728, "ratchet": 7.867283950617284}
+PLANT never_up       -> RED   {"fixed3": 40.06, "ratchet": 17.653333333333332}
+PLANT cycle          -> RED   {"items": []}
+PLANT already_ruled  -> RED   {}
+PLANT agreement      -> RED   {}
+
+ALL PLANTS RED

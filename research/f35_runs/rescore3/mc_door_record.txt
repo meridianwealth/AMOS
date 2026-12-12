@@ -1,0 +1,4 @@
+CLEAN  seed=20261005 worlds=400  breaches=none
+   reach: {'replayable': 2119, 'sign_crossed': 183, 'sign_crossed_positive_ratio': 172, 'kc3_evaluated': 303, 'worlds': 400, 'foreign_kc1_risk_gate': 0, 'structural_kc1_risk_gate': 183, 'foreign_kc2_return_floor': 0, 'structural_kc2_return_floor': 183}
+
+GREEN with every plant RED -> artifacts/mc_door_record.json

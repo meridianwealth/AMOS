@@ -399,7 +399,57 @@ def _f203_print(out: str) -> Set[str]:
     return {UNREADABLE}
 
 
+_RCL995_1_G = re.compile(r"^G1 (True|False)\s+G2 (True|False)\b.*?\bG3 (True|False)\s+G4 (True|False)\s*$", re.M)
+
+
+def _rcl995_1_print(out: str) -> Set[str]:
+    """`scripts/mc_r_cl995_1_misshape_excusal.py` (CL-1151, F35, session A2): one `G1 B  G2 B (...)  G3 B  G4 B`
+    line, then `RED` or `GREEN`. A False criterion is its own name."""
+    m = _RCL995_1_G.search(out)
+    v = re.search(r"^(RED|GREEN)\s*$", out, re.M)
+    if m is None or v is None:
+        return {UNREADABLE}
+    return {f"G{i}" for i, val in enumerate(m.groups(), start=1) if val != "True"}
+
+
+_RCL1082_1_P = re.compile(r"^(P\d): items \[[^\]]*\] reported (True|False) \(want (True|False)\)\s*$", re.M)
+_RCL1082_1_LIVE = re.compile(r"^live: must (.+?) present, mustnot (.+?) reported; membership unchanged by the finder "
+                             r"(True|False)\s*$", re.M)
+
+
+def _rcl1082_1_print(out: str) -> Set[str]:
+    """`scripts/mc_r_cl1082_1_answered_later.py` (CL-1152, F35, session A2): one `Pn: items [...] reported B
+    (want B)` line per plant, one `live: must X present, mustnot Y reported; membership unchanged by the finder B`
+    line, then `RED` or the GREEN sentence. A plant whose reported differs from want is its own name (`P3`); any
+    live miss is `live`."""
+    ps = _RCL1082_1_P.findall(out)
+    lv = _RCL1082_1_LIVE.search(out)
+    v = re.search(r"^(RED|GREEN: .*)\s*$", out, re.M)
+    if len(ps) != 5 or lv is None or v is None:
+        return {UNREADABLE}
+    red = {p for p, got, want in ps if got != want}
+    if lv.group(1) != "all" or lv.group(2) != "none" or lv.group(3) != "True":
+        red.add("live")
+    return red
+
+
+def _rcl1007_1_print(out: str) -> Set[str]:
+    """`scripts/mc_r_cl1007_1_cue_and_dispositions.py` (CL-1451, F35, session A2): one criteria line beginning
+    `C1 B`, each clause `Cn B` with its note after, then `RED` or the GREEN sentence. A False clause is its own name."""
+    lines = [ln for ln in out.splitlines() if ln.startswith("C1 ")]
+    v = re.search(r"^(RED|GREEN: .*)\s*$", out, re.M)
+    if not lines or v is None:
+        return {UNREADABLE}
+    pairs = re.findall(r"\b(C\d'?) (True|False)\b", lines[-1])
+    if not pairs:
+        return {UNREADABLE}
+    return {c for c, val in pairs if val != "True"}
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "rcl1007_1_print": _rcl1007_1_print,
+    "rcl995_1_print": _rcl995_1_print,
+    "rcl1082_1_print": _rcl1082_1_print,
     "f203_print": _f203_print,
     "size_verdict_print": _size_verdict_print,
     "cl697_print": _cl697_print,
@@ -532,6 +582,18 @@ CLASS_ENTRIES: Dict[str, ClassEntry] = {
     # 8e499361 and a9014685^, not a9014685): inside the set, so accepted; the move is reported, not hidden.
     "scripts/mc_cl697_fold_refit.py": ClassEntry(
         "CL-697", "RULED", 1249, "artifacts/mc_cl697_fold_refit.json", frozenset({"G1", "G2"}), "cl697_print"),
+    # CL-1151 (F35, session A2, 2026-12-11): CL-995 FIXED, addendum 1646 (A'' built on run 2's GREEN). Run 1, the
+    # pre-registered step-4 result whose oracle could not see a bare pipe, read RED on G1 alone (fc785e70)
+    "scripts/mc_r_cl995_1_misshape_excusal.py": ClassEntry(
+        "CL-995", "FIXED", 1646, "research/f35_runs/mc_r_cl995_1_run.txt", frozenset({"G1"}), "rcl995_1_print"),
+    # CL-1152 (F35, session A2, 2026-12-11): CL-1082 FIXED, addendum 1754 (C' built on run 2's GREEN). Run 1 read RED
+    # on P3 alone (f8626d70): its own finder missed the id-less partial in the next `;` segment
+    "scripts/mc_r_cl1082_1_answered_later.py": ClassEntry(
+        "CL-1082", "FIXED", 1754, "research/f35_runs/mc_r_cl1082_1_run.txt", frozenset({"P3"}), "rcl1082_1_print"),
+    # CL-1451 (F35, session A2, 2026-12-11): CL-1007 FIXED, addendum 1646 (D' built on run 2's GREEN). Run 1 read RED
+    # on C4 alone (1c092a01, its malformed plant); pinned to its pre-registration ledger (R-CL1451-1 A') it reads C4 again
+    "scripts/mc_r_cl1007_1_cue_and_dispositions.py": ClassEntry(
+        "CL-1007", "FIXED", 1646, "research/f35_runs/mc_r_cl1007_1_run.txt", frozenset({"C4"}), "rcl1007_1_print"),
 }
 
 

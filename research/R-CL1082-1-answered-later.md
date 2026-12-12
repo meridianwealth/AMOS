@@ -262,3 +262,9 @@ Section 8's result and C''s PROVISIONAL adoption stand.
 
 **Agreement:** the replication and run 2 agree line for line. Nothing was learned about the finder; the record
 now carries a pre-registration whose declared inputs parse.
+
+*Dated note, 2026-12-11 (session A2, F35 / CL-1152):* run 1's gate, `scripts/mc_r_cl1082_1_answered_later.py`, read RED
+on P3 on every close that selected it, with no row naming it, because its RED is its own recorded result (section 6).
+CL-1082 is FIXED in addendum 1754 (C' built on run 2), so under R-CL958-1 the gate is now a class entry in
+`adaptive_apex/governance/accepted_reds.py`. Its clauses are exactly {P3}, read from `research/f35_runs/mc_r_cl1082_1_run.txt` by the
+reader `rcl1082_1_print`. Today's run (`research/f35_runs/rescore2/mc_r_cl1082_1_answered_later.txt`) reads {P3}.

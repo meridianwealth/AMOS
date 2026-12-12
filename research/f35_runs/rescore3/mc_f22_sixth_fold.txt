@@ -1,0 +1,117 @@
+{
+ "verdict": "GREEN",
+ "invariant_fails": {
+  "I1": 0,
+  "I2": 0,
+  "I3": 0,
+  "I4": 0,
+  "I5": 0,
+  "I6": 0
+ },
+ "tally": {
+  "546": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 17,
+    "planted": 17
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 22,
+    "planted": 22
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  },
+  "644": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 19,
+    "planted": 19
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 23,
+    "planted": 23
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  },
+  "659": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 21,
+    "planted": 21
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 23,
+    "planted": 23
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  },
+  "661": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 20,
+    "planted": 20
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 19,
+    "planted": 19
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  }
+ }
+}

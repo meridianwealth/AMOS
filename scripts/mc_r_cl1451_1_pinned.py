@@ -51,6 +51,8 @@ def run_gate(mod: str, commit):
     pathlib.Path.read_text = rt
     try:
         g = importlib.reload(importlib.import_module(mod))
+        if hasattr(g, "pinned_ledger"):      # built (R-CL1451-1 A'): serve the arm through the gate's own read
+            g.pinned_ledger = (lambda: text) if text is not None else (lambda: orig(LEDGER, encoding="utf-8"))
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rc = g.main()

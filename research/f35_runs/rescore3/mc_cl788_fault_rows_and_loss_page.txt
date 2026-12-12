@@ -1,0 +1,10 @@
+seeds [788, 789], 300 worlds each; damaged rows 1436
+  REPORTED d1 unpadded: {'yielded right': 482, 'named': 0, 'lost': 0}
+  REPORTED d2 bare ' | ': {'yielded right': 0, 'named': 489, 'lost': 0}
+  REPORTED d3 bare |x|: {'yielded right': 0, 'named': 465, 'lost': 0}
+REF  G1 mis-routes 0, G2 lost 0, G3 undamaged diffs 0, live: 1446 rows, 0 named, 0 diffs
+REF  G4 violations 0, malformed worlds 0, G5 worlds 112, not one page 0
+P-A  mis-routes 0, lost 954
+P-B  G4 violations 95, two pages 72 of 72 not-SOUND loss worlds
+PLANTS RED (as they must)
+PASS

@@ -1,0 +1,44 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 34%]
+......................F................................................. [ 45%]
+........................................................................ [ 57%]
+........................................................................ [ 68%]
+........................................................................ [ 80%]
+........................................................................ [ 91%]
+......................................................                   [100%]
+================================== FAILURES ===================================
+__________ test_the_fix_only_removes_acceptances_on_the_whole_ledger __________
+[gw11] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_the_fix_only_removes_acceptances_on_the_whole_ledger():
+        """Per addendum, the ids the new reader accepts are a SUBSET of what the old reader accepted."""
+        for m in RR._ADDENDUM.finditer(_LEDGER):
+            block = m.group(0)
+            old = set()
+            for line in block.split("\n"):
+                if line.startswith("RULINGS"):
+                    body = line.split(":", 1)[1] if ":" in line else ""
+                    for s in RR.split_top(body):
+                        if _OLD_RULED.search(s) and not RR._NONE_LEAD.match(s):
+                            old |= set(_ID.findall(s))
+            new = {i for s in RR.ruled_segments(block) for i in _ID.findall(s)}
+>           assert new <= old, (m.group(1), sorted(new - old))
+E           AssertionError: ('1345', ['CL-62'])
+E           assert {'CL-62'} <= set()
+E             
+E             Extra items in the left set:
+E             'CL-62'
+
+tests\test_ruled_negation.py:116: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ruled_negation.py::test_the_fix_only_removes_acceptances_on_the_whole_ledger
+1 failed, 629 passed in 859.63s (0:14:19)
+focused (test-select-4 direct): 42 test file(s) for 4 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/alerts/rulings.py, adaptive_apex/governance/ruling_record.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/alerts/rulings.py, adaptive_apex/governance/ruling_record.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+rc 1
