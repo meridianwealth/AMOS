@@ -124506,3 +124506,40 @@ RULINGS: none yet. R-CL1082-1 C' BUILT PROVISIONAL for Hussain's confirm or over
 FILES. `adaptive_apex/alerts/rulings.py`, `adaptive_apex/governance/ruling_record.py`, `adaptive_apex/governance/adopt_authority.py`, `tests/test_cl1082_answered_later.py`, `tests/test_cl1391_ruled_option_letter.py`, `research/R-CL1391-ruled-parenthesised-option.md`, `research/f35_runs/` (build f1429a75); `adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json` and `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: CL-1147, CL-1150, CL-1151, CL-1152, CL-1216, CL-1340 and CL-1342 stay open in F35 and are built next by A2.
+
+## Addendum 1755 — F35 finished: CL-1451 BUILT PROVISIONAL (R-CL1451-1 A', R-CL1007-1's gates judge the ledger they were registered on), and CL-1150, CL-1151, CL-1152, CL-1147, CL-1216, CL-1340 and CL-1342 built (2ac73998, ec7336c0) (session A2, worktree wt-A2, 2026-12-12)
+
+**The claim.** F35 was re-claimed at 3bfdd499 with `--provisional research/R-CL1451-1-c3-pinned-ledger.md` (READY). CL-1451, logged by A2 through the door (vault 24d492f5), needs a ruling, because a re-point of a check is Hussain's (R3). It is built PROVISIONAL under his standing instruction (ledger 0766b79b).
+
+**CL-1150** (`research/R-CL1007-1-negated-provisional-cue.md` section 9; harness 2ac73998). R-CL1007-1's two gates crashed on the shipped `provisional_cued`. Each arm now also swaps that function for its own cue's `search`, the pre-build reading. Both gates now run.
+
+**CL-1451 / R-CL1451-1 A'** (`research/R-CL1451-1-c3-pinned-ledger.md`). C3 read False on the live ledger because addendum 1646 had written the dispositions C3 detects. The gate `scripts/mc_r_cl1451_1_pinned.py` (58232f5f), pre-registered at dfa8a994, read GREEN with K1 to K5 all true (`research/f35_runs/mc_r_cl1451_1_run.txt`). Each gate now reads the ledger at its own pre-registration commit (c6cbfdb1, e29a4e73) and exits 70 when git cannot serve it. Pinned, run 1 reads RED on C4 alone and run 2 reads GREEN, each its recorded result. Run 1 is a class entry under R-CL958-1 on {C4}. The R-CL1451 gate itself serves each arm through the built read, so it does not go stale on its own build (post-build run GREEN, `research/f35_runs/mc_r_cl1451_1_postbuild.txt`).
+
+**CL-1151 and CL-1152.** The run-1 gates of CL-995 (FIXED 1646) and CL-1082 (FIXED 1754) are class entries in `adaptive_apex/governance/accepted_reds.py` on their recorded clauses, {G1} and {P3}, with readers `rcl995_1_print`, `rcl1082_1_print` and `rcl1007_1_print`. Real-output fixtures are under `tests/fixtures/cl958_gate_outputs/`. The class tests' pinned tables were extended by function identity: entry count 7 to 10, `_recorded` reads `.txt` records, one planted clause per new gate, and CL-474's restated list. Test definitions are unchanged at 12, 4 and 37, and the three files collect 107 before and after.
+
+**CL-1147** (`research/R-CL1147-owed-pool.md`). `mc_cl307` and `mc_cl313` drew six owed rows from a clone of the register and crashed whenever Hussain owed fewer. A short clone is now topped up with synthetic owed rows, committed in the clone only. Today's pool is 50, and both gates read GREEN.
+
+**CL-1216** (`research/R-CL1216-addendum-own-date.md`). `governance_interval._addendum_date` reads the title's trailing date and falls back to the old reading only where a title has none. Measured on 1,689 addenda: 61 are re-dated, and date inversions between consecutive addenda fall from 59 to 4. The presentation list now reads 116 provisionals, max age 35 days.
+
+**CL-1340 and CL-1342** (`research/R-CL1340-1342-what-waits-on-hussain.md`).
+- `rulings.unjoined_waits` puts a session's declared wait on an ask that no queue item or ledger provisional carries onto the queue as `WAIT-<id>`.
+- `l_emitter._rulings_task` gives L.json's `tasks` the queue's and the provisionals' counts with the oldest age. `today` is threaded from `build_l` (S8). An unreadable queue is reported as unreadable, never dropped.
+- Known residual: the 1643 sentence "is OPEN with Hussain" is still not a raise, because gates pin that grammar. The join reaches it through the session's wait instead.
+
+**Tests.**
+- Plants RED on HEAD, twins green: `tests/test_cl1451_pinned_gates.py` (4), `tests/test_cl1150_1152_gate_records.py` (4), `tests/test_cl1147_owed_pool.py` (4), `tests/test_cl1216_addendum_date.py` (3), `tests/test_cl1340_unjoined_waits.py` (4), `tests/test_cl1342_l_tasks_rulings.py` (3).
+- Focused set on the 25 changed paths (`research/f35_runs/focused_rest.txt`): 1945 collected, 1945 passed. Its sealed live lane (59 live-state tests) timed out at 1,800 s and is INCOMPLETE, which is no pass; the close runs the full gate.
+
+**Gates re-scored.** The 39 `scripts/mc_` gates that import a changed module were re-run four at a time (`research/f35_runs/rescore3/`).
+- No previously green gate moved.
+- The three run-1 gates read exactly their class clauses.
+- Reds not caused by this build: cl406 and cl413 (CL-1089), cl730, cl942 (this tree's binding), and cl242 (membership unchanged, CL-1084).
+- `mc_size_by_evidence` was already RED at 93d7e6e9.
+- `mc_f22_harness_hygiene`'s FX arm sees no cost blocks in a worktree without `data/` (an environment red; GREEN in the live tree today).
+- Two gates rewrote `artifacts/` in place; both were restored to HEAD's bytes (S6).
+
+RULINGS: none yet. R-CL1451-1 A' BUILT PROVISIONAL for Hussain's confirm or overturn, in the shape of R-CL1089-1, which he RULED "yes". Overturn = revert the two gates' `pinned_ledger` lines and the {C4} class entry. The other rows are eng, with no ruling.
+
+FILES. `scripts/mc_r_cl1007_1_run2.py`, `scripts/mc_r_cl1007_1_cue_and_dispositions.py` (2ac73998, ec7336c0); `adaptive_apex/governance/accepted_reds.py`, `adaptive_apex/alerts/rulings.py`, `adaptive_apex/health/governance_interval.py`, `adaptive_apex/reporting/l_emitter.py`, `scripts/mc_cl307_ruling_record.py`, `scripts/mc_cl313_ruling_anchor.py`, `scripts/mc_r_cl1451_1_pinned.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, the tests and fixtures above, and the research notes and `research/f35_runs/` (ec7336c0); `adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json` and `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none. Every F35 row is dispositioned by this addendum and 1754.

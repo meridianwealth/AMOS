@@ -1,0 +1,266 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 3bfdd4990
+  adaptive_apex/alerts/rulings.py  +38 -0  from worktree  touches queue, unjoined_waits  [new: unjoined_waits]
+    bytes 96,628 -> 98,918, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/accepted_reds.py  +62 -0  from worktree  touches _rcl1007_1_print, _rcl1082_1_print, _rcl995_1_print, module::CLASS_ENTRIES, module::READERS, module::_RCL1082_1_LIVE, module::_RCL1082_1_P, module::_RCL995_1_G  [new: _rcl1007_1_print, _rcl1082_1_print, _rcl995_1_print, module::_RCL1082_1_LIVE, module::_RCL1082_1_P, module::_RCL995_1_G]
+    bytes 32,134 -> 35,718, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/benchmark.py  +3 -0  from worktree  touches module::FAULT_CLASS
+    bytes 263,840 -> 263,969, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/governance_interval.py  +13 -1  from worktree  touches _addendum_date, module::_TRAILING_DATE  [new: module::_TRAILING_DATE]
+    bytes 24,890 -> 25,590, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/reporting/l_emitter.py  +25 -2  from worktree  touches _rulings_task, _tasks, build_l  [new: _rulings_task]
+    bytes 170,973 -> 172,577, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1082-1-answered-later.md  +6 -0  from worktree
+    bytes 17,770 -> 18,364, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1147-owed-pool.md  +55 -0  from worktree
+    bytes 0 -> 2,768, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1216-addendum-own-date.md  +59 -0  from worktree
+    bytes 0 -> 2,836, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1340-1342-what-waits-on-hussain.md  +65 -0  from worktree
+    bytes 0 -> 3,309, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1451-1-c3-pinned-ledger.md  +8 -0  from worktree
+    bytes 9,497 -> 10,201, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL995-1-misshaped-at-pin.md  +7 -0  from worktree
+    bytes 15,868 -> 16,562, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/changed_paths.txt  +25 -0  from worktree
+    bytes 0 -> 999, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/cl1147_gates_rc.txt  +2 -0  from worktree
+    bytes 0 -> 56, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/commit_paths.txt  +85 -0  from worktree
+    bytes 0 -> 3,988, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/focused_1151_1152.txt  +401 -0  from worktree
+    bytes 0 -> 25,633, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/focused_cl1082_1391_1422.txt  +44 -0  from worktree
+    bytes 0 -> 2,751, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/focused_rest.txt  +40 -0  from worktree
+    bytes 0 -> 3,549, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/mc_cl307_ruling_record_cl1147.txt  +8 -0  from worktree
+    bytes 0 -> 514, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/mc_cl313_ruling_anchor_cl1147.txt  +11 -0  from worktree
+    bytes 0 -> 559, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/mc_r_cl1007_1_cue_and_dispositions_pinned.txt  +7 -0  from worktree
+    bytes 0 -> 366, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/mc_r_cl1007_1_run2_pinned.txt  +7 -0  from worktree
+    bytes 0 -> 504, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/mc_r_cl1451_1_postbuild.txt  +14 -0  from worktree
+    bytes 0 -> 1,207, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/measure_cl1216_addendum_date.txt  +3 -0  from worktree
+    bytes 0 -> 269, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/_rc.txt  +39 -0  from worktree
+    bytes 0 -> 1,083, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl105_presentation_route.txt  +7 -0  from worktree
+    bytes 0 -> 612, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl132_sitting_route.txt  +17 -0  from worktree
+    bytes 0 -> 7,530, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl196_ledger_raises.txt  +11 -0  from worktree
+    bytes 0 -> 1,608, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl231_series_scope.txt  +9 -0  from worktree
+    bytes 0 -> 733, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl242_sitting_reach.txt  +13 -0  from worktree
+    bytes 0 -> 1,977, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl307_ruling_record.txt  +8 -0  from worktree
+    bytes 0 -> 514, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl313_ruling_anchor.txt  +11 -0  from worktree
+    bytes 0 -> 559, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl381_learned_gate.txt  +60 -0  from worktree
+    bytes 0 -> 850, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl382_ruling_quote.txt  +294 -0  from worktree
+    bytes 0 -> 6,307, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl394_ruled_negation.txt  +750 -0  from worktree
+    bytes 0 -> 12,032, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl406_adopt_negation.txt  +475 -0  from worktree
+    bytes 0 -> 6,501, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl413_partial_scope.txt  +1153 -0  from worktree
+    bytes 0 -> 22,616, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl460_label_drift.txt  +34 -0  from worktree
+    bytes 0 -> 5,504, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl498_500_record_gaps.txt  +11 -0  from worktree
+    bytes 0 -> 1,534, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl639_cl640_claims.txt  +47 -0  from worktree
+    bytes 0 -> 847, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl703_deferred_to_occasion.txt  +2 -0  from worktree
+    bytes 0 -> 273, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl730_one_hand.txt  +15 -0  from worktree
+    bytes 0 -> 886, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl788_fault_rows_and_loss_page.txt  +10 -0  from worktree
+    bytes 0 -> 549, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl79_l05a_step_basis.txt  +4 -0  from worktree
+    bytes 0 -> 449, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_cl942_record_claim.txt  +241 -0  from worktree
+    bytes 0 -> 7,285, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_component_grade.txt  +7 -0  from worktree
+    bytes 0 -> 315, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_door_record.txt  +4 -0  from worktree
+    bytes 0 -> 361, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_f22_harness_hygiene.txt  +11 -0  from worktree
+    bytes 0 -> 687, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_f22_sixth_fold.txt  +117 -0  from worktree
+    bytes 0 -> 1,710, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_f22_third_fold.txt  +81 -0  from worktree
+    bytes 0 -> 2,715, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_governance_interval.txt  +4 -0  from worktree
+    bytes 0 -> 184, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_joint_cadence.txt  +5 -0  from worktree
+    bytes 0 -> 268, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl1007_1_cue_and_dispositions.txt  +7 -0  from worktree
+    bytes 0 -> 366, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl1007_1_run2.txt  +7 -0  from worktree
+    bytes 0 -> 504, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl1082_1_answered_later.txt  +8 -0  from worktree
+    bytes 0 -> 609, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl1082_1_run2.txt  +34 -0  from worktree
+    bytes 0 -> 2,023, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl1089_1_repoint.txt  +5 -0  from worktree
+    bytes 0 -> 484, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl1451_1_pinned.txt  +13 -0  from worktree
+    bytes 0 -> 1,202, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl995_1_misshape_excusal.txt  +20 -0  from worktree
+    bytes 0 -> 3,147, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_r_cl995_1_run2.txt  +20 -0  from worktree
+    bytes 0 -> 3,285, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_rcl958_1_result_gate_detection.txt  +7 -0  from worktree
+    bytes 0 -> 1,104, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_rulings_queue.txt  +21 -0  from worktree
+    bytes 0 -> 1,134, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_size_by_evidence.txt  +111 -0  from worktree
+    bytes 0 -> 1,957, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3/mc_wave_claims.txt  +404 -0  from worktree
+    bytes 0 -> 5,859, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3_gates.txt  +39 -0  from worktree
+    bytes 0 -> 1,317, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/rescore3_run.sh  +11 -0  from worktree
+    bytes 0 -> 802, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/safe_commit_addendum.txt  +9 -0  from worktree
+    bytes 0 -> 690, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/safe_commit_build.txt  +153 -0  from worktree
+    bytes 0 -> 13,588, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/measure_cl1216_addendum_date.py  +23 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::TRAIL, module::diff, module::earlier, module::inv, module::inv0, module::later, module::seq, module::seq0, module::t, trailing  [new: <docstring>, <imports>, module::<expr>, module::TRAIL, module::diff, module::earlier, module::inv, module::inv0, module::later, module::seq, module::seq0, module::t, trailing]
+    bytes 0 -> 1,461, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl307_ruling_record.py  +47 -0  from worktree  touches _owed_count, clone, module::MIN_OWED, top_up_owed  [new: _owed_count, module::MIN_OWED, top_up_owed]
+    bytes 15,079 -> 17,547, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl313_ruling_anchor.py  +47 -0  from worktree  touches _owed_count, clone, module::MIN_OWED, top_up_owed  [new: _owed_count, module::MIN_OWED, top_up_owed]
+    bytes 23,695 -> 26,163, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_r_cl1007_1_cue_and_dispositions.py  +18 -1  from worktree  touches main, module::PINNED_AT, pinned_ledger  [new: module::PINNED_AT, pinned_ledger]
+    bytes 5,636 -> 6,584, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_r_cl1007_1_run2.py  +18 -1  from worktree  touches main, module::PINNED_AT, pinned_ledger  [new: module::PINNED_AT, pinned_ledger]
+    bytes 6,191 -> 7,139, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_r_cl1451_1_pinned.py  +2 -0  from worktree  touches run_gate
+    bytes 3,952 -> 4,175, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_r_cl1007_1_cue_and_dispositions.txt  +7 -0  from worktree
+    bytes 0 -> 366, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_r_cl1082_1_answered_later.txt  +8 -0  from worktree
+    bytes 0 -> 609, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_r_cl995_1_misshape_excusal.txt  +20 -0  from worktree
+    bytes 0 -> 3,147, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1147_owed_pool.py  +66 -0  from worktree  touches <docstring>, <imports>, _load, _row, _vault, module::GATES, module::REPO, test_plant_a_short_owed_pool_is_topped_up_in_the_clone, test_twin_a_full_pool_is_left_untouched  [new: <docstring>, <imports>, _load, _row, _vault, module::GATES, module::REPO, test_plant_a_short_owed_pool_is_topped_up_in_the_clone, test_twin_a_full_pool_is_left_untouched]
+    bytes 0 -> 2,795, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1150_1152_gate_records.py  +45 -0  from worktree  touches <docstring>, <imports>, module::GATES, module::REPO, test_plant_both_run1_gates_are_class_entries, test_plant_each_recorded_run_reads_exactly_its_clauses, test_twin_a_new_red_clause_is_outside_the_set, test_twin_unreadable_output_is_never_accepted  [new: <docstring>, <imports>, module::GATES, module::REPO, test_plant_both_run1_gates_are_class_entries, test_plant_each_recorded_run_reads_exactly_its_clauses, test_twin_a_new_red_clause_is_outside_the_set, test_twin_unreadable_output_is_never_accepted]
+    bytes 0 -> 2,019, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1216_addendum_date.py  +23 -0  from worktree  touches <docstring>, <imports>, test_plant_a_title_quoting_an_earlier_date_is_dated_by_its_own, test_twin_a_plain_trailing_date_reads_as_before, test_twin_a_title_without_a_trailing_date_keeps_the_old_reading  [new: <docstring>, <imports>, test_plant_a_title_quoting_an_earlier_date_is_dated_by_its_own, test_twin_a_plain_trailing_date_reads_as_before, test_twin_a_title_without_a_trailing_date_keeps_the_old_reading]
+    bytes 0 -> 1,010, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1340_unjoined_waits.py  +46 -0  from worktree  touches <docstring>, <imports>, _row, _states, module::ASK, module::KNOWN, test_plant_a_wait_on_an_ask_no_surface_carries_is_queued, test_twin_a_session_no_longer_waiting_adds_nothing, test_twin_a_wait_the_queue_carries_adds_nothing, test_twin_no_store_reads_nothing  [new: <docstring>, <imports>, _row, _states, module::ASK, module::KNOWN, test_plant_a_wait_on_an_ask_no_surface_carries_is_queued, test_twin_a_session_no_longer_waiting_adds_nothing, test_twin_a_wait_the_queue_carries_adds_nothing, test_twin_no_store_reads_nothing]
+    bytes 0 -> 2,036, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1342_l_tasks_rulings.py  +39 -0  from worktree  touches <docstring>, <imports>, _quiet, test_plant_the_rulings_queue_is_a_task, test_twin_an_unreadable_queue_is_said_never_dropped, test_twin_without_a_date_the_old_tasks_stand  [new: <docstring>, <imports>, _quiet, test_plant_the_rulings_queue_is_a_task, test_twin_an_unreadable_queue_is_said_never_dropped, test_twin_without_a_date_the_old_tasks_stand]
+    bytes 0 -> 1,697, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1451_pinned_gates.py  +30 -0  from worktree  touches <docstring>, <imports>, module::GATES, test_plant_each_gate_reads_the_ledger_at_its_preregistration, test_twin_an_unservable_commit_is_a_harness_error  [new: <docstring>, <imports>, module::GATES, test_plant_each_gate_reads_the_ledger_at_its_preregistration, test_twin_an_unservable_commit_is_a_harness_error]
+    bytes 0 -> 1,163, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl474_accepted_reds.py  +3 -0  from worktree  touches test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept
+    bytes 24,506 -> 24,824, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl958_class_accepted_reds.py  +6 -2  from worktree  touches _recorded, module::PLANTS, test_twin_once_ruled_every_class_entry_carries_the_class_ruling_and_its_clauses
+    bytes 9,457 -> 9,977, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
+    bytes 416,748 -> 416,756, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 48 module(s), 32.4 s
+COMMITTED ec7336c00e5a8954af1541ca74a2e9b7171d2e08 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to ec7336c00
+  shared tree adaptive_apex/alerts/rulings.py: MERGED
+  shared tree adaptive_apex/governance/accepted_reds.py: MERGED
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree adaptive_apex/health/governance_interval.py: MERGED
+  shared tree adaptive_apex/reporting/l_emitter.py: MERGED
+  shared tree research/R-CL1082-1-answered-later.md: MERGED
+  shared tree research/R-CL1147-owed-pool.md: CREATED
+  shared tree research/R-CL1216-addendum-own-date.md: CREATED
+  shared tree research/R-CL1340-1342-what-waits-on-hussain.md: CREATED
+  shared tree research/R-CL1451-1-c3-pinned-ledger.md: MERGED
+  shared tree research/R-CL995-1-misshaped-at-pin.md: MERGED
+  shared tree research/f35_runs/changed_paths.txt: CREATED
+  shared tree research/f35_runs/cl1147_gates_rc.txt: CREATED
+  shared tree research/f35_runs/commit_paths.txt: CREATED
+  shared tree research/f35_runs/focused_1151_1152.txt: CREATED
+  shared tree research/f35_runs/focused_cl1082_1391_1422.txt: CREATED
+  shared tree research/f35_runs/focused_rest.txt: CREATED
+  shared tree research/f35_runs/mc_cl307_ruling_record_cl1147.txt: CREATED
+  shared tree research/f35_runs/mc_cl313_ruling_anchor_cl1147.txt: CREATED
+  shared tree research/f35_runs/mc_r_cl1007_1_cue_and_dispositions_pinned.txt: CREATED
+  shared tree research/f35_runs/mc_r_cl1007_1_run2_pinned.txt: CREATED
+  shared tree research/f35_runs/mc_r_cl1451_1_postbuild.txt: CREATED
+  shared tree research/f35_runs/measure_cl1216_addendum_date.txt: CREATED
+  shared tree research/f35_runs/rescore3/_rc.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl105_presentation_route.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl132_sitting_route.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl196_ledger_raises.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl231_series_scope.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl242_sitting_reach.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl307_ruling_record.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl313_ruling_anchor.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl381_learned_gate.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl382_ruling_quote.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl394_ruled_negation.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl406_adopt_negation.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl413_partial_scope.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl460_label_drift.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl498_500_record_gaps.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl639_cl640_claims.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl703_deferred_to_occasion.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl730_one_hand.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl788_fault_rows_and_loss_page.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl79_l05a_step_basis.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_cl942_record_claim.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_component_grade.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_door_record.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_f22_harness_hygiene.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_f22_sixth_fold.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_f22_third_fold.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_governance_interval.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_joint_cadence.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl1007_1_cue_and_dispositions.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl1007_1_run2.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl1082_1_answered_later.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl1082_1_run2.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl1089_1_repoint.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl1451_1_pinned.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl995_1_misshape_excusal.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_r_cl995_1_run2.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_rcl958_1_result_gate_detection.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_rulings_queue.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_size_by_evidence.txt: CREATED
+  shared tree research/f35_runs/rescore3/mc_wave_claims.txt: CREATED
+  shared tree research/f35_runs/rescore3_gates.txt: CREATED
+  shared tree research/f35_runs/rescore3_run.sh: CREATED
+  shared tree research/f35_runs/safe_commit_addendum.txt: CREATED
+  shared tree research/f35_runs/safe_commit_build.txt: CREATED
+  shared tree research/measure_cl1216_addendum_date.py: CREATED
+  shared tree scripts/mc_cl307_ruling_record.py: MERGED
+  shared tree scripts/mc_cl313_ruling_anchor.py: MERGED
+  shared tree scripts/mc_r_cl1007_1_cue_and_dispositions.py: MERGED
+  shared tree scripts/mc_r_cl1007_1_run2.py: MERGED
+  shared tree scripts/mc_r_cl1451_1_pinned.py: MERGED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_r_cl1007_1_cue_and_dispositions.txt: CREATED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_r_cl1082_1_answered_later.txt: CREATED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_r_cl995_1_misshape_excusal.txt: CREATED
+  shared tree tests/test_cl1147_owed_pool.py: CREATED
+  shared tree tests/test_cl1150_1152_gate_records.py: CREATED
+  shared tree tests/test_cl1216_addendum_date.py: CREATED
+  shared tree tests/test_cl1340_unjoined_waits.py: CREATED
+  shared tree tests/test_cl1342_l_tasks_rulings.py: CREATED
+  shared tree tests/test_cl1451_pinned_gates.py: CREATED
+  shared tree tests/test_cl474_accepted_reds.py: MERGED
+  shared tree tests/test_cl958_class_accepted_reds.py: MERGED
+  shared tree tools/fold_clusters.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)
