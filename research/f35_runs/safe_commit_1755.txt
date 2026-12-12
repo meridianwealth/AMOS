@@ -1,0 +1,19 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ec7336c00
+  MILESTONE_LEDGER.md  +37 -0  from worktree
+    bytes 12,064,443 -> 12,070,133, CR 106,654 -> 106,654, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json  +9 -1  from worktree
+    bytes 320 -> 464, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/f35_runs/safe_commit_rest.txt  +266 -0  from worktree
+    bytes 0 -> 22,534, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 8baa2f29cdefa13f472fca10767adf194ce75cf6 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to 8baa2f29c
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json: MERGED
+  shared tree research/f35_runs/safe_commit_rest.txt: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

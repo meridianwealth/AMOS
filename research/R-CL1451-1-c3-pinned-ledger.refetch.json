@@ -6,15 +6,15 @@
    "key": "8ea6d6f10c5fc067",
    "url": "https://doi.org/10.1109/TSE.2010.62",
    "verdict": "UNFETCHABLE",
-   "why": "IEEE page empty; mirror PDFs 404 or unreadable binary",
-   "run": "85f95e48-408a-4613-85b9-275afd897fea"
+   "why": "IEEE page empty, UNM BibTeX only, PDF undecodable",
+   "run": "df12049d-9f72-4fca-96cc-adbfbe8e5a08"
   },
   {
    "key": "dd0e20a2688140a3",
    "url": "https://doi.org/10.1109/TSE.2014.2372785",
    "verdict": "UNFETCHABLE",
-   "why": "IEEE page empty; mirror PDFs unreadable binary; no verbatim text",
-   "run": "85f95e48-408a-4613-85b9-275afd897fea"
+   "why": "IEEE page empty, UCL 403, PDF undecodable; no verbatim read",
+   "run": "df12049d-9f72-4fca-96cc-adbfbe8e5a08"
   }
  ],
  "runs": [
@@ -30,6 +30,15 @@
   {
    "session_id": "85f95e48-408a-4613-85b9-275afd897fea",
    "cost_usd": 0.11004100000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  },
+  {
+   "session_id": "df12049d-9f72-4fca-96cc-adbfbe8e5a08",
+   "cost_usd": 0.20812839999999996,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"

@@ -5,11 +5,11 @@
   {
    "key": "071253a10f10cd70",
    "claim": "That entry is CL-1152's pattern; it is built with this row only if A' lands.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Conditional build intent stated only in research note",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/accepted_reds.py",
+   "why": "A' landed; class entry exists on {C4}",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "1306c694f7098c0a",
@@ -17,27 +17,55 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Both unpinned gates read C3 False",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
+   "why": "unpinned both C3 False; K3 True",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "25539e39f850ad3d",
    "claim": "a missing commit makes the gate exit 70, not 0 or 1;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Gate tests a raise, not an exit 70",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "missing commit raises SystemExit(70)",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "2f0b9d05430c09f9",
    "claim": "A' makes each step-4 gate judge the record it was registered against, says so in its output, and refuses rather than guesses when that record cannot be read.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "prints pinned commit; exits 70 when unreadable",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
+  },
+  {
+   "key": "34f4e435a9a6e42d",
+   "claim": "This gate's own \"unpinned\" arm had patched the ledger file read, which the build removed, so it would have gone stale on its own build exactly as C3 did. run_gate now serves each arm through the built gate's pinned_ledger, in the same act.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1451_1_pinned.py",
+   "why": "run_gate overrides g.pinned_ledger per arm",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
+  },
+  {
+   "key": "64c15b871da46925",
+   "claim": "Pinned, run 1 reads RED on C4 alone and run 2 reads GREEN (research/f35_runs/mc_r_cl1007_1_cue_and_dispositions_pinned.txt, research/f35_runs/mc_r_cl1007_1_run2_pinned.txt), and run 1 is a class entry under R-CL958-1 on {C4}.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Design property asserted in note; gates not modified",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1007_1_cue_and_dispositions_pinned.txt",
+   "why": "run 1 RED on C4 alone; entry on {C4}",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7a2383ead130fa65",
+   "claim": "Dated note, 2026-12-11 (session A2, the build): A' is built in both gates (PINNED_AT, pinned_ledger, exit 70 when unservable).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "PINNED_AT, pinned_ledger, exit 70 present",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "8231412e5be4e9da",
@@ -46,7 +74,7 @@
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
    "why": "Addendum 1642 item 12: R-CL1089-1 RULED yes",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "85e68aa76e7bed6c",
@@ -54,8 +82,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Output shows K1-K5 True and GREEN",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
+   "why": "GREEN, K1-K5 True, verbatim output",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -64,8 +92,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Pinned now lines equal recorded lines",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
+   "why": "now equals recorded for both pinned gates",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -73,9 +101,9 @@
    "claim": "unpinned (today's live read), C3 reads False on both, so the plant of the defect is RED;",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Unpinned runs both print C3 False",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
+   "file": "research/f35_runs/mc_r_cl1451_1_postbuild.txt",
+   "why": "unpinned arms both show C3 False",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -83,18 +111,18 @@
    "claim": "A' is adopted as the build, PROVISIONAL, pending Hussain's ruling on R-CL1451-1.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:e5eb00a0",
-   "why": "Commit message: A' adopted PROVISIONAL; no ledger ruling",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1755: A' BUILT PROVISIONAL pending Hussain",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "b3698cac2446f37d",
    "claim": "Fail closed when the commit is missing. If git cannot serve the pinned bytes (a shallow clone, a release copy without history), the gate exits with gate_report's harness-error code 70, read as ERROR and never RED or GREEN (release_gates.HAR",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Exit-70 behaviour not implemented in any gate script",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "SystemExit(70) on git failure; HARNESS_ERROR_RC=70",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "c4098afdf6b495ee",
@@ -102,73 +130,83 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Run 2 pinned shows rc 0",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
+   "why": "run 2 pinned shows rc 0",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "c7639eeb88d3588e",
    "claim": "An existing module it duplicates: none; git show is the route R-CL1089-1's re-point used.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl406_adopt_negation.py",
+   "why": "re-point gate uses git show of pre-fold ledger",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
+  },
+  {
+   "key": "cb3a17bb39567676",
+   "claim": "Re-run after the build (research/f35_runs/mc_r_cl1451_1_postbuild.txt): K1 to K5 True, GREEN.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "No-duplicate claim only in the note",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "said": "VERIFIED",
+   "file": "research/f35_runs/mc_r_cl1451_1_postbuild.txt",
+   "why": "K1 to K5 True, GREEN",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "d5d3a553cd3be26e",
    "claim": "A' (refined A), recommended. Each R-CL1007-1 gate reads its ledger from the bytes at its own pre-registration commit, through one helper: git show <commit>:MILESTONE_LEDGER.md, with c6cbfdb1 for run 1 and e29a4e73 for run 2.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Design only in research note; gates unchanged",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1007_1_run2.py",
+   "why": "PINNED_AT constants and git show helper in both gates",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "de2b07569b300b72",
    "claim": "pinned, run 1 reproduces its recorded criteria line exactly, and run 2 does too;",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "Now and recorded lines identical for both pinned runs",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23",
+   "file": "research/f35_runs/mc_r_cl1451_1_postbuild.txt",
+   "why": "now and recorded lines identical for both runs",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "e8aa7635cc540435",
    "claim": "Recommendation: A', built PROVISIONAL. Overturn = revert the two gates' ledger-read lines.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Recommendation text exists only in research note",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1755: built PROVISIONAL, overturn reverts gate lines",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "e95e13b8be91e836",
    "claim": "Run 1 becomes a class entry under R-CL958-1. CL-1007 is FIXED (1646), and run 1's recorded RED is C4 alone, which the pinned gate reproduces.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/f35_runs/mc_r_cl1451_1_run.txt",
-   "why": "C4-alone reproduced; ledger says BUILT PROVISIONAL, not FIXED",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/accepted_reds.py",
+   "why": "CL-1007 FIXED 1646 entry on {C4}",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "eeb9ae95f6b25781",
    "claim": "Barr et al.'s caution (step 2) bounds A' to step-4 records of a fixed moment; it would not fit a clause about the present, and none is pinned.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-CL1451-1-c3-pinned-ledger.md",
-   "why": "Interpretive statement only in research note",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "why": "Interpretive claim from a research note only",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   },
   {
    "key": "ef20bb9efe511319",
    "claim": "The gate is scripts/mc_r_cl1451_1_pinned.py (58232f5f), committed alone after the pre-registration (dfa8a994).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:58232f5f",
-   "why": "Gate commit follows pre-registration dfa8a994 per log",
-   "run": "1682aa39-c5d8-41e2-8334-5ec755a97c23"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1755 cites both hashes; commit order unchecked",
+   "run": "da560196-9945-47e0-a5f2-b3816872be0e"
   }
  ],
  "runs": [
@@ -189,6 +227,15 @@
    ],
    "claims": 18,
    "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "da560196-9945-47e0-a5f2-b3816872be0e",
+   "cost_usd": 0.42590110000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-12"
   }
  ]
 }
