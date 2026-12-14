@@ -31,6 +31,8 @@ R24 = {
         "accepted sets v1 {K5} and v2 {K1,K4,K5}; plus the two real gates run once each on the live store.",
         "leg E: 500 registries per seed, 7 roles, 0-3 qualification rows each from five ids over four prefixes.",
     ],
+    "same_path": "plant and twin run the same leg A and leg E loops and the same invariant reads over the same "
+                 "seeded draws; a plant flag changes only the one rule it names (accept or vendor).",
     "seeds": {"fixed": [20261214, 20261215], "fresh": [881402]},
 }
 

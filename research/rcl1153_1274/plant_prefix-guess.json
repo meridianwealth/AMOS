@@ -1,0 +1,62 @@
+{
+ "plant": "prefix-guess",
+ "seeds": [
+  20261214,
+  20261215
+ ],
+ "runs": {
+  "20261214": {
+   "A": {
+    "J1_false_accepts": 0,
+    "J2_false_fails": 0,
+    "J2_eligible": 276,
+    "J3_disagreeing_accepted": 0
+   },
+   "E": {
+    "E1_mismatches": 259,
+    "E2_unknown_read_known": 995
+   }
+  },
+  "20261215": {
+   "A": {
+    "J1_false_accepts": 0,
+    "J2_false_fails": 0,
+    "J2_eligible": 280,
+    "J3_disagreeing_accepted": 0
+   },
+   "E": {
+    "E1_mismatches": 275,
+    "E2_unknown_read_known": 1093
+   }
+  }
+ },
+ "real": {
+  "v1": {
+   "rc": 1,
+   "verdict": "RED",
+   "red": [
+    "K5"
+   ],
+   "accepted": true
+  },
+  "v2": {
+   "rc": 1,
+   "verdict": "RED",
+   "red": [
+    "K1",
+    "K4",
+    "K5"
+   ],
+   "accepted": true
+  }
+ },
+ "invariants": {
+  "J1": true,
+  "J2": true,
+  "J3": true,
+  "J4": true,
+  "E1": false,
+  "E2": false
+ },
+ "verdict": "RED"
+}

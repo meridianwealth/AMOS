@@ -5,8 +5,6 @@ The claim route refused F149 on 2026-12-14 as "ruling-blocked by CL-1153, CL-127
 2026-11-20 (ledger 0766b79b) each ask is taken through the four steps here and its recommendation built
 PROVISIONAL. Neither row is a kept kind: no Sharia screening, no live order or money, not F203.
 
-**Four-step: step 3 of 4**
-
 Two asks, one note:
 
 - **R-CL1153-1** (CL-1153): the two superseded R-CL616-7 step-4 gates, `scripts/mc_rcl616_7_tracker.py` and
@@ -178,3 +176,45 @@ and each plant turns its own invariant RED and no other; otherwise the recommend
 in the results.
 **Materiality:** one false accept (J1, J3) is a defect read as ruled at a close or a release, so the bar is zero;
 J4 failing means the recorded clauses are not today's and the entry would accept nothing or the wrong thing.
+
+## Results (step 4), against the pre-registration at c34ac560
+
+Gate `scripts/mc_r_cl1153_1274_f149.py` as committed alone at 28ba22df, run 2026-12-14. Its logic is unedited since; after the runs its R24 literal gained one `same_path` line (a
+declaration the R-24 census reads, no code), and every run was repeated on that blob with identical outputs. Simulation
+(grade D, our own); outputs in `research/rcl1153_1274/`.
+
+| run | J1 false accepts | J2 false fails (eligible) | J3 disagreeing accepted | J4 real gates | E1 | E2 | verdict |
+|---|---|---|---|---|---|---|---|
+| fixed 20261214 | 0 | 0 (276) | 0 | v1 RED {K5}, v2 RED {K1,K4,K5}, both accepted | 0 | 0 | GREEN |
+| fixed 20261215 | 0 | 0 (280) | 0 | the same | 0 | 0 | GREEN |
+| fresh 881402 | 0 | 0 (290) | 0 | the same | 0 | 0 | GREEN |
+| --plant-any-red | 994 | 0 | 104 | — | 0 | 0 | J1 and J3 RED |
+| --plant-ignore-verdict | 0 | 0 | 15 | — | 0 | 0 | J3 RED only |
+| --plant-prefix-guess | 0 | 0 | 0 | — | 259 | 995 | E1 and E2 RED |
+
+**Against the decision rule.** J1-J4 and E1-E2 are GREEN on both fixed seeds and the fresh seed, and each plant
+turns its own invariant RED. The rule's last clause, "and no other", is NOT met by two plants: `--plant-any-red`
+also turns J3 (a rule that accepts any RED also accepts a RED verdict printed over passing criteria), and
+`--plant-prefix-guess` also turns E1 (an unknown id read as anthropic merges vendors, so single-vendor counts
+move). Both follow from the plants' own definitions as pre-registered, not from the readings; the clause was
+written too wide. **So, by the rule, the recommendations are RESTATED, not withdrawn:** A' and E' stand as stated
+in step 3, supported by every invariant; the "no other" clause is recorded here as failed and why.
+
+**Simulation leg:** scripts/mc_r_cl1153_1274_f149.py
+
+### Source grades, grade first
+
+| Grade | Source |
+|---|---|
+| A | S3 Chromik et al. 2022 |
+| B | S1 pytest docs |
+| B | S6 Kim et al. 2025 |
+| C | S2 Fowler 2011 |
+
+**Agreement:** the three legs agree that A' carries only the recorded clauses (code: the trackers replay a
+hash-pinned prefix and today's runs read exactly v1 {K5} and v2 {K1,K4,K5}; research: S1's expected failure with a
+strict half; simulation: J1-J4 GREEN) and that E' states the exposure without changing a route (code: `assign`
+already refuses an unqualified model; research: S4 and S5; simulation: E1-E2 GREEN). They DISAGREE in two places:
+S2 and S3 argue that a set-aside failure is forgotten, which no simulation can test (the list's STALE naming is
+the code's answer, unmeasured here); and S6 says a second vendor is no cure for shared blind spots, which E'
+declares but does not reduce, so F stays Hussain's.
