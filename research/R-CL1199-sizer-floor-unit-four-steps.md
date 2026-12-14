@@ -7,7 +7,7 @@ structure (tag `[SIZER]`, Where cell `testing/evidence_sizing`; `adaptive_apex/g
 `KEPT_TAG_PARTS` and `KEPT_LOCI`), so it is NOT built provisionally: this note runs the four steps and the
 ask waits on Hussain. Hand: F16-PAPER-AND-FORWARD-EVIDENCE, batch B-2026-12-11c.
 
-**Four-step: step 3 of 4**
+**Four-step: complete** (results in section 5)
 
 ## The question
 
@@ -297,3 +297,55 @@ worlds, and that is the finding.
 
 **THE PREDICTION, stated now.** M1: K misses about 10 to 20% at tau/s = 0.3. M2: S′ misses 2.5 to 4%,
 nearer 4 at G = 30. M3 and M4 hold by construction. M5: S′'s no-edge sized fraction below K's in W1.
+
+## 5. Step 4 — results, against the pre-registration 007d6676
+
+**Simulation leg:** scripts/mc_r_cl1199_floor_unit.py (gate 5c87e201, committed alone after the
+pre-registration and not edited since). Run 2026-12-14, 2,000 worlds a cell, seeds 1199, 20261214 and the
+fresh 777001; output `research/data/R-CL1199/gate_run.out`. **GATE GREEN on all three seeds.**
+
+Miss share (true mu below the arm's lower bound; nominal 2.5%), range over the three seeds:
+
+| Cell | K (shipped) | S′ | T | H |
+|---|---|---|---|---|
+| W1 tau/s 0.1 | 3.4 to 4.35% | 2.1 to 3.05% | = K | 3.0 to 4.0% |
+| W1 tau/s 0.3 | **11.35 to 13.1%** | **2.6 to 3.65%** | = K | 8.55 to 9.8% |
+| W2 tau 0 | 1.65 to 2.65% | 2.3 to 2.9% | = K | 1.85 to 2.75% |
+| W3 hold n 60 | 2.7 to 3.25% | = K | refuses all | 3.3 to 4.3% |
+| W3 hold n 250 | 2.05 to 2.85% | = K | refuses all | 1.95 to 2.95% |
+
+  * **M1 held:** K misses 11.35 to 13.1% at tau/s = 0.3 (criterion >= 7.5%).
+  * **M2 held:** S′ at most 3.65% in every cell (criterion <= 4.0%).
+  * **M3 held:** R15's 2 x 16 and 3 x 10 are SIZED under K (0.5536, 0.5370) and UNSIZED_BELOW_FLOOR under
+    S′; 29 x 1 is unsized under both (K reads NO_EVIDENCE: the row's alternating returns on one-bar
+    trades are all +0.03, variance 0); 30 x 1 is SIZED 1.0 under both.
+  * **M4 held:** on every hold S′'s record is K's, by construction.
+  * **M5 (reported):** mean sized fraction over no-edge worlds at tau/s = 0.3: K 0.190 to 0.199, S′
+    0.142 to 0.149; at tau = 0 the two are within 0.003.
+
+**The prediction** held: K 11 to 13% (predicted 10 to 20); S′ 2.1 to 3.65% (predicted 2.5 to 4; four
+cells came in under 2.5, which is conservative, not a miss). T equals K on every timing cell, as step 3
+said: the floor alone does not touch the error. H recovers about a quarter of K's excess.
+
+**Disclosed:**
+  * The worlds draw G = 30..60 trades, so every timing world clears both floors: the coverage criteria
+    test the ERROR, not the floor. The floor's effect is M3's (R15's shapes) and step 1's store count (0
+    of 49 paths reach 30 trades).
+  * The worlds are drawn (grade E): normal trade effects and GARCH holds with parameters chosen a priori.
+    How large tau/s is on the estate's own timing paths is not measured (53 runs on 10 timing paths
+    before 2026-11-16 cannot estimate it; the 2026-11-16 cohort is held).
+  * S′ is a candidate in the gate, not a build: a kept kind waits for Hussain.
+
+### The recommendation after the results
+
+**S′, NOT BUILT (kept kind, sizer).** For a timing strategy the ruled 30 counts trades, and the edge's
+error is clustered by trade (CR1, t(G - 1)); for a buy-and-hold it counts held bars, exactly as
+shipped. The 30, the 0.25 fraction and the shrink (R-CL466-1) stand.
+
+**Agreement:** the store (step 1: the only paths sized today rest on one entry each), the sources (step
+2: a hold's bars are close to independent, a trade's are a cluster, 30 clusters is near the honest edge)
+and the simulation (K misses 11 to 13% where trades carry a shared shift, S′ at most 3.65%) agree that a
+timing path's bars should not be counted as independent tests and a hold's may be. They DISAGREE on one
+thing: the sources say 30 clusters over-reject (6.8% two-sided), while the simulation's S′ stays under
+3.65% one-sided, because t(G - 1) and CR1 together correct most of what Cameron & Miller's z-based rates
+show; that is read as agreement in direction, not proof at G below 30.
