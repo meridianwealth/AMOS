@@ -1,0 +1,577 @@
+[
+ {
+  "file": "009540_KO_daily.csv",
+  "bars": 6675,
+  "breaks": [
+   [
+    4325,
+    "2017-05-10",
+    9.5
+   ]
+  ],
+  "O2_bars_lost": 4325,
+  "O2_served_from": "2017-05-10",
+  "O2_frac_lost": 0.648,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "009540_KO_ohlcv.csv",
+  "bars": 6679,
+  "breaks": [
+   [
+    4325,
+    "2017-05-10",
+    9.5
+   ]
+  ],
+  "O2_bars_lost": 4325,
+  "O2_served_from": "2017-05-10",
+  "O2_frac_lost": 0.648,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "1177_HK_daily.csv",
+  "bars": 6121,
+  "breaks": [
+   [
+    596,
+    "2004-04-30",
+    -88.8
+   ],
+   [
+    806,
+    "2005-05-06",
+    -10.4
+   ],
+   [
+    1803,
+    "2009-06-03",
+    -9.3
+   ],
+   [
+    1932,
+    "2009-12-04",
+    -8.4
+   ],
+   [
+    3397,
+    "2015-11-13",
+    -19.7
+   ],
+   [
+    4024,
+    "2018-06-04",
+    -15.7
+   ],
+   [
+    4548,
+    "2020-07-20",
+    -23.1
+   ]
+  ],
+  "O2_bars_lost": 4548,
+  "O2_served_from": "2020-07-20",
+  "O2_frac_lost": 0.743,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "1177_HK_ohlcv.csv",
+  "bars": 6125,
+  "breaks": [
+   [
+    596,
+    "2004-04-30",
+    -88.8
+   ],
+   [
+    806,
+    "2005-05-06",
+    -10.4
+   ],
+   [
+    1803,
+    "2009-06-03",
+    -9.3
+   ],
+   [
+    1932,
+    "2009-12-04",
+    -8.4
+   ],
+   [
+    3397,
+    "2015-11-13",
+    -19.7
+   ],
+   [
+    4024,
+    "2018-06-04",
+    -15.7
+   ],
+   [
+    4548,
+    "2020-07-20",
+    -23.1
+   ]
+  ],
+  "O2_bars_lost": 4548,
+  "O2_served_from": "2020-07-20",
+  "O2_frac_lost": 0.743,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "AES_US_daily.csv",
+  "bars": 8922,
+  "breaks": [
+   [
+    659,
+    "1994-02-01",
+    -36.7
+   ],
+   [
+    1563,
+    "1997-08-29",
+    -49.5
+   ],
+   [
+    2258,
+    "2000-06-02",
+    -64.0
+   ]
+  ],
+  "O2_bars_lost": 2258,
+  "O2_served_from": "2000-06-02",
+  "O2_frac_lost": 0.253,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "AHCHY_US_daily.csv",
+  "bars": 3909,
+  "breaks": [
+   [
+    72,
+    "2011-06-28",
+    8.9
+   ]
+  ],
+  "O2_bars_lost": 72,
+  "O2_served_from": "2011-06-28",
+  "O2_frac_lost": 0.018,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "AJG_US_daily.csv",
+  "bars": 9305,
+  "breaks": [
+   [
+    2579,
+    "2000-03-16",
+    8.7
+   ]
+  ],
+  "O2_bars_lost": 2579,
+  "O2_served_from": "2000-03-16",
+  "O2_frac_lost": 0.277,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "APH_US_daily.csv",
+  "bars": 8833,
+  "breaks": [
+   [
+    5772,
+    "2014-10-10",
+    -9.5
+   ]
+  ],
+  "O2_bars_lost": 5772,
+  "O2_served_from": "2014-10-10",
+  "O2_frac_lost": 0.653,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "BHP_US_daily.csv",
+  "bars": 9301,
+  "breaks": [
+   [
+    1356,
+    "1995-05-12",
+    -8.2
+   ]
+  ],
+  "O2_bars_lost": 1356,
+  "O2_served_from": "1995-05-12",
+  "O2_frac_lost": 0.146,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "BHP_US_ohlcv.csv",
+  "bars": 9305,
+  "breaks": [
+   [
+    1356,
+    "1995-05-12",
+    -8.2
+   ]
+  ],
+  "O2_bars_lost": 1356,
+  "O2_served_from": "1995-05-12",
+  "O2_frac_lost": 0.146,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "CSUAY_US_daily.csv",
+  "bars": 4282,
+  "breaks": [
+   [
+    691,
+    "2012-08-24",
+    15.1
+   ]
+  ],
+  "O2_bars_lost": 691,
+  "O2_served_from": "2012-08-24",
+  "O2_frac_lost": 0.161,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "DD_US_daily.csv",
+  "bars": 9305,
+  "breaks": [
+   [
+    7411,
+    "2019-06-03",
+    11.3
+   ]
+  ],
+  "O2_bars_lost": 7411,
+  "O2_served_from": "2019-06-03",
+  "O2_frac_lost": 0.796,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "DIFTY_US_daily.csv",
+  "bars": 4000,
+  "breaks": [
+   [
+    3703,
+    "2025-10-02",
+    -11.5
+   ]
+  ],
+  "O2_bars_lost": 3703,
+  "O2_served_from": "2025-10-02",
+  "O2_frac_lost": 0.926,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "DPLM_LSE_daily.csv",
+  "bars": 9470,
+  "breaks": [
+   [
+    2686,
+    "2000-04-18",
+    -6131.0
+   ]
+  ],
+  "O2_bars_lost": 2686,
+  "O2_served_from": "2000-04-18",
+  "O2_frac_lost": 0.284,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "ETN_US_daily.csv",
+  "bars": 9305,
+  "breaks": [
+   [
+    2780,
+    "2001-01-02",
+    11.9
+   ]
+  ],
+  "O2_bars_lost": 2780,
+  "O2_served_from": "2001-01-02",
+  "O2_frac_lost": 0.299,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "EXPE_US_daily.csv",
+  "bars": 5384,
+  "breaks": [
+   [
+    1619,
+    "2011-12-21",
+    -32.1
+   ]
+  ],
+  "O2_bars_lost": 1619,
+  "O2_served_from": "2011-12-21",
+  "O2_frac_lost": 0.301,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "EXPE_US_ohlcv.csv",
+  "bars": 5384,
+  "breaks": [
+   [
+    1619,
+    "2011-12-21",
+    -32.1
+   ]
+  ],
+  "O2_bars_lost": 1619,
+  "O2_served_from": "2011-12-21",
+  "O2_frac_lost": 0.301,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "NTOIY_US_daily.csv",
+  "bars": 2675,
+  "breaks": [
+   [
+    753,
+    "2019-04-16",
+    -9.7
+   ]
+  ],
+  "O2_bars_lost": 753,
+  "O2_served_from": "2019-04-16",
+  "O2_frac_lost": 0.281,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "NTOIY_US_ohlcv.csv",
+  "bars": 2679,
+  "breaks": [
+   [
+    753,
+    "2019-04-16",
+    -9.7
+   ]
+  ],
+  "O2_bars_lost": 753,
+  "O2_served_from": "2019-04-16",
+  "O2_frac_lost": 0.281,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "ORG_AU_daily.csv",
+  "bars": 7083,
+  "breaks": [
+   [
+    260,
+    "2000-02-21",
+    19.3
+   ]
+  ],
+  "O2_bars_lost": 260,
+  "O2_served_from": "2000-02-21",
+  "O2_frac_lost": 0.037,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "ORG_AU_ohlcv.csv",
+  "bars": 7083,
+  "breaks": [
+   [
+    260,
+    "2000-02-21",
+    19.3
+   ]
+  ],
+  "O2_bars_lost": 260,
+  "O2_served_from": "2000-02-21",
+  "O2_frac_lost": 0.037,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "PSKY_US_daily.csv",
+  "bars": 9137,
+  "breaks": [
+   [
+    3916,
+    "2006-01-03",
+    65.5
+   ]
+  ],
+  "O2_bars_lost": 3916,
+  "O2_served_from": "2006-01-03",
+  "O2_frac_lost": 0.429,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "SCHP_SW_daily.csv",
+  "bars": 8925,
+  "breaks": [
+   [
+    2770,
+    "2002-06-14",
+    10.0
+   ]
+  ],
+  "O2_bars_lost": 2770,
+  "O2_served_from": "2002-06-14",
+  "O2_frac_lost": 0.31,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "SCHP_SW_ohlcv.csv",
+  "bars": 8929,
+  "breaks": [
+   [
+    2770,
+    "2002-06-14",
+    10.0
+   ]
+  ],
+  "O2_bars_lost": 2770,
+  "O2_served_from": "2002-06-14",
+  "O2_frac_lost": 0.31,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "SIVB_US_daily.csv",
+  "bars": 8306,
+  "breaks": [
+   [
+    2052,
+    "1998-05-04",
+    47.4
+   ],
+   [
+    2566,
+    "2000-05-16",
+    13.9
+   ]
+  ],
+  "O2_bars_lost": 2566,
+  "O2_served_from": "2000-05-16",
+  "O2_frac_lost": 0.309,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "TECH_US_daily.csv",
+  "bars": 9292,
+  "breaks": [
+   [
+    1990,
+    "1997-11-18",
+    -67.7
+   ],
+   [
+    2757,
+    "2000-12-04",
+    -27.8
+   ],
+   [
+    8289,
+    "2022-11-30",
+    -135.0
+   ]
+  ],
+  "O2_bars_lost": 8289,
+  "O2_served_from": "2022-11-30",
+  "O2_frac_lost": 0.892,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "TECH_US_ohlcv.csv",
+  "bars": 9292,
+  "breaks": [
+   [
+    1990,
+    "1997-11-18",
+    -67.7
+   ],
+   [
+    2757,
+    "2000-12-04",
+    -27.8
+   ],
+   [
+    8289,
+    "2022-11-30",
+    -135.0
+   ]
+  ],
+  "O2_bars_lost": 8289,
+  "O2_served_from": "2022-11-30",
+  "O2_frac_lost": 0.892,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "TMUS_US_daily.csv",
+  "bars": 4945,
+  "breaks": [
+   [
+    1519,
+    "2013-05-01",
+    -9.8
+   ]
+  ],
+  "O2_bars_lost": 1519,
+  "O2_served_from": "2013-05-01",
+  "O2_frac_lost": 0.307,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "TYL_US_daily.csv",
+  "bars": 9283,
+  "breaks": [
+   [
+    93,
+    "1990-05-15",
+    -45.5
+   ]
+  ],
+  "O2_bars_lost": 93,
+  "O2_served_from": "1990-05-15",
+  "O2_frac_lost": 0.01,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "TYL_US_ohlcv.csv",
+  "bars": 9283,
+  "breaks": [
+   [
+    93,
+    "1990-05-15",
+    -45.5
+   ]
+  ],
+  "O2_bars_lost": 93,
+  "O2_served_from": "1990-05-15",
+  "O2_frac_lost": 0.01,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "VTR_US_daily.csv",
+  "bars": 9303,
+  "breaks": [
+   [
+    6456,
+    "2015-08-18",
+    -27.9
+   ]
+  ],
+  "O2_bars_lost": 6456,
+  "O2_served_from": "2015-08-18",
+  "O2_frac_lost": 0.694,
+  "O3_clean_vintage": null
+ },
+ {
+  "file": "WFAFY_US_daily.csv",
+  "bars": 4114,
+  "breaks": [
+   [
+    885,
+    "2013-12-05",
+    -9.3
+   ]
+  ],
+  "O2_bars_lost": 885,
+  "O2_served_from": "2013-12-05",
+  "O2_frac_lost": 0.215,
+  "O3_clean_vintage": null
+ }
+]

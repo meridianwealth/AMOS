@@ -1,0 +1,618 @@
+[
+ {
+  "kept": "005930_KO_daily.3b545142caa6ee77.csv",
+  "record": "1996-03-12",
+  "z_kept": -13.8,
+  "z_now": -1.6,
+  "kept_mtime": 1796422922.5560899
+ },
+ {
+  "kept": "005930_KO_daily.3b545142caa6ee77.csv",
+  "record": "2018-05-04",
+  "z_kept": -241.4,
+  "z_now": -1.3,
+  "kept_mtime": 1796422922.5560899
+ },
+ {
+  "kept": "005930_KO_daily.4d92c67436513a7a.csv",
+  "record": "1996-03-12",
+  "z_kept": -13.8,
+  "z_now": -1.6,
+  "kept_mtime": 1796664377.2652082
+ },
+ {
+  "kept": "005930_KO_daily.4d92c67436513a7a.csv",
+  "record": "2018-05-04",
+  "z_kept": -241.4,
+  "z_now": -1.3,
+  "kept_mtime": 1796664377.2652082
+ },
+ {
+  "kept": "005930_KO_daily.7c5010e75fd90e47.csv",
+  "record": "1996-03-12",
+  "z_kept": -13.8,
+  "z_now": -1.6,
+  "kept_mtime": 1796748310.8194723
+ },
+ {
+  "kept": "005930_KO_daily.7c5010e75fd90e47.csv",
+  "record": "2018-05-04",
+  "z_kept": -241.4,
+  "z_now": -1.3,
+  "kept_mtime": 1796748310.8194723
+ },
+ {
+  "kept": "ABBN_SW_daily.17c58f5734e1615b.csv",
+  "record": "2001-05-07",
+  "z_kept": -42.6,
+  "z_now": 0.1,
+  "kept_mtime": 1796701364.0794039
+ },
+ {
+  "kept": "ABBN_SW_daily.356f913af1bf1e42.csv",
+  "record": "2001-05-07",
+  "z_kept": -42.6,
+  "z_now": 0.1,
+  "kept_mtime": 1796422915.1854622
+ },
+ {
+  "kept": "ABBN_SW_daily.b61a411b2319dd43.csv",
+  "record": "2001-05-07",
+  "z_kept": -42.6,
+  "z_now": 0.1,
+  "kept_mtime": 1796336194.4911962
+ },
+ {
+  "kept": "AI_PA_daily.8608a3ffd1b97f1d.csv",
+  "record": "2004-06-14",
+  "z_kept": -8.3,
+  "z_now": -0.8,
+  "kept_mtime": 1796422927.2631392
+ },
+ {
+  "kept": "AI_PA_daily.8608a3ffd1b97f1d.csv",
+  "record": "2007-06-13",
+  "z_kept": -58.1,
+  "z_now": 0.4,
+  "kept_mtime": 1796422927.2631392
+ },
+ {
+  "kept": "AI_PA_daily.8608a3ffd1b97f1d.csv",
+  "record": "2014-06-02",
+  "z_kept": -12.7,
+  "z_now": 0.1,
+  "kept_mtime": 1796422927.2631392
+ },
+ {
+  "kept": "AI_PA_daily.8608a3ffd1b97f1d.csv",
+  "record": "2017-10-02",
+  "z_kept": -10.3,
+  "z_now": 0.8,
+  "kept_mtime": 1796422927.2631392
+ },
+ {
+  "kept": "AI_PA_daily.8608a3ffd1b97f1d.csv",
+  "record": "2024-06-10",
+  "z_kept": -13.9,
+  "z_now": -1.6,
+  "kept_mtime": 1796422927.2631392
+ },
+ {
+  "kept": "AI_PA_daily.8608a3ffd1b97f1d.csv",
+  "record": "2026-06-08",
+  "z_kept": -9.4,
+  "z_now": -0.7,
+  "kept_mtime": 1796422927.2631392
+ },
+ {
+  "kept": "AI_PA_daily.f5a716393231436e.csv",
+  "record": "2004-06-14",
+  "z_kept": -8.3,
+  "z_now": -0.8,
+  "kept_mtime": 1796701372.385717
+ },
+ {
+  "kept": "AI_PA_daily.f5a716393231436e.csv",
+  "record": "2007-06-13",
+  "z_kept": -58.1,
+  "z_now": 0.4,
+  "kept_mtime": 1796701372.385717
+ },
+ {
+  "kept": "AI_PA_daily.f5a716393231436e.csv",
+  "record": "2014-06-02",
+  "z_kept": -12.7,
+  "z_now": 0.1,
+  "kept_mtime": 1796701372.385717
+ },
+ {
+  "kept": "AI_PA_daily.f5a716393231436e.csv",
+  "record": "2017-10-02",
+  "z_kept": -10.3,
+  "z_now": 0.8,
+  "kept_mtime": 1796701372.385717
+ },
+ {
+  "kept": "AI_PA_daily.f5a716393231436e.csv",
+  "record": "2024-06-10",
+  "z_kept": -13.9,
+  "z_now": -1.6,
+  "kept_mtime": 1796701372.385717
+ },
+ {
+  "kept": "AI_PA_daily.f5a716393231436e.csv",
+  "record": "2026-06-08",
+  "z_kept": -9.4,
+  "z_now": -0.7,
+  "kept_mtime": 1796701372.385717
+ },
+ {
+  "kept": "AI_PA_daily.f928afa4add6485c.csv",
+  "record": "2004-06-14",
+  "z_kept": -8.3,
+  "z_now": -0.8,
+  "kept_mtime": 1796336202.6771502
+ },
+ {
+  "kept": "AI_PA_daily.f928afa4add6485c.csv",
+  "record": "2007-06-13",
+  "z_kept": -58.1,
+  "z_now": 0.4,
+  "kept_mtime": 1796336202.6771502
+ },
+ {
+  "kept": "AI_PA_daily.f928afa4add6485c.csv",
+  "record": "2014-06-02",
+  "z_kept": -12.7,
+  "z_now": 0.1,
+  "kept_mtime": 1796336202.6771502
+ },
+ {
+  "kept": "AI_PA_daily.f928afa4add6485c.csv",
+  "record": "2017-10-02",
+  "z_kept": -10.3,
+  "z_now": 0.8,
+  "kept_mtime": 1796336202.6771502
+ },
+ {
+  "kept": "AI_PA_daily.f928afa4add6485c.csv",
+  "record": "2024-06-10",
+  "z_kept": -13.9,
+  "z_now": -1.6,
+  "kept_mtime": 1796336202.6771502
+ },
+ {
+  "kept": "AI_PA_daily.f928afa4add6485c.csv",
+  "record": "2026-06-08",
+  "z_kept": -9.4,
+  "z_now": -0.7,
+  "kept_mtime": 1796336202.6771502
+ },
+ {
+  "kept": "ASML_AS_daily.83d6eb59168283ef.csv",
+  "record": "1997-05-12",
+  "z_kept": -17.7,
+  "z_now": 1.4,
+  "kept_mtime": 1796701374.4597812
+ },
+ {
+  "kept": "ASML_AS_daily.83d6eb59168283ef.csv",
+  "record": "1998-05-08",
+  "z_kept": -35.9,
+  "z_now": -0.8,
+  "kept_mtime": 1796701374.4597812
+ },
+ {
+  "kept": "ASML_AS_daily.83d6eb59168283ef.csv",
+  "record": "2000-04-17",
+  "z_kept": -22.6,
+  "z_now": 0.4,
+  "kept_mtime": 1796701374.4597812
+ },
+ {
+  "kept": "ASML_AS_daily.8ca9c2ce1c5a6fb6.csv",
+  "record": "1997-05-12",
+  "z_kept": -17.7,
+  "z_now": 1.4,
+  "kept_mtime": 1796336204.8480678
+ },
+ {
+  "kept": "ASML_AS_daily.8ca9c2ce1c5a6fb6.csv",
+  "record": "1998-05-08",
+  "z_kept": -35.9,
+  "z_now": -0.8,
+  "kept_mtime": 1796336204.8480678
+ },
+ {
+  "kept": "ASML_AS_daily.8ca9c2ce1c5a6fb6.csv",
+  "record": "2000-04-17",
+  "z_kept": -22.6,
+  "z_now": 0.4,
+  "kept_mtime": 1796336204.8480678
+ },
+ {
+  "kept": "ASML_AS_daily.bfdb173bfc9f4c49.csv",
+  "record": "1997-05-12",
+  "z_kept": -17.7,
+  "z_now": 1.4,
+  "kept_mtime": 1796422929.7882185
+ },
+ {
+  "kept": "ASML_AS_daily.bfdb173bfc9f4c49.csv",
+  "record": "1998-05-08",
+  "z_kept": -35.9,
+  "z_now": -0.8,
+  "kept_mtime": 1796422929.7882185
+ },
+ {
+  "kept": "ASML_AS_daily.bfdb173bfc9f4c49.csv",
+  "record": "2000-04-17",
+  "z_kept": -22.6,
+  "z_now": 0.4,
+  "kept_mtime": 1796422929.7882185
+ },
+ {
+  "kept": "BHP_AU_daily.1a76f3d6cc7e30ad.csv",
+  "record": "1995-05-11",
+  "z_kept": -11.9,
+  "z_now": -3.5,
+  "kept_mtime": 1796664385.1171358
+ },
+ {
+  "kept": "BHP_AU_daily.1a76f3d6cc7e30ad.csv",
+  "record": "2001-06-29",
+  "z_kept": -48.2,
+  "z_now": 0.1,
+  "kept_mtime": 1796664385.1171358
+ },
+ {
+  "kept": "BHP_AU_daily.5924d69b99af4148.csv",
+  "record": "1995-05-11",
+  "z_kept": -11.9,
+  "z_now": -3.5,
+  "kept_mtime": 1796422932.2632885
+ },
+ {
+  "kept": "BHP_AU_daily.5924d69b99af4148.csv",
+  "record": "2001-06-29",
+  "z_kept": -48.3,
+  "z_now": 0.1,
+  "kept_mtime": 1796422932.2632885
+ },
+ {
+  "kept": "BHP_AU_daily.89faf6f69584928e.csv",
+  "record": "1995-05-11",
+  "z_kept": -11.9,
+  "z_now": -3.5,
+  "kept_mtime": 1796748327.730035
+ },
+ {
+  "kept": "BHP_AU_daily.89faf6f69584928e.csv",
+  "record": "2001-06-29",
+  "z_kept": -48.2,
+  "z_now": 0.1,
+  "kept_mtime": 1796748327.730035
+ },
+ {
+  "kept": "BHP_AU_daily.c5ad0b731496aa44.csv",
+  "record": "1995-05-11",
+  "z_kept": -11.9,
+  "z_now": -3.5,
+  "kept_mtime": 1796336207.3239534
+ },
+ {
+  "kept": "BHP_AU_daily.c5ad0b731496aa44.csv",
+  "record": "2001-06-29",
+  "z_kept": -48.3,
+  "z_now": 0.1,
+  "kept_mtime": 1796336207.3239534
+ },
+ {
+  "kept": "DOL_TO_daily.55102c1057a3e046.csv",
+  "record": "2014-11-18",
+  "z_kept": -97.0,
+  "z_now": 1.4,
+  "kept_mtime": 1796422934.1542969
+ },
+ {
+  "kept": "DOL_TO_daily.55102c1057a3e046.csv",
+  "record": "2018-06-20",
+  "z_kept": -123.1,
+  "z_now": 3.8,
+  "kept_mtime": 1796422934.1542969
+ },
+ {
+  "kept": "DOL_TO_daily.be917ed940619a37.csv",
+  "record": "2014-11-18",
+  "z_kept": -97.0,
+  "z_now": 1.4,
+  "kept_mtime": 1796336209.5240498
+ },
+ {
+  "kept": "DOL_TO_daily.be917ed940619a37.csv",
+  "record": "2018-06-20",
+  "z_kept": -123.1,
+  "z_now": 3.8,
+  "kept_mtime": 1796336209.5240498
+ },
+ {
+  "kept": "DPLM_LSE_daily.c197fda041494635.csv",
+  "record": "2008-01-21",
+  "z_kept": -75.8,
+  "z_now": -5.6,
+  "kept_mtime": 1796336197.2350395
+ },
+ {
+  "kept": "DPLM_LSE_daily.c95e08ae1df70bb6.csv",
+  "record": "2008-01-21",
+  "z_kept": -75.8,
+  "z_now": -5.6,
+  "kept_mtime": 1796422919.7791808
+ },
+ {
+  "kept": "IMO_TO_daily.5c800bc9d7767fb5.csv",
+  "record": "1998-05-12",
+  "z_kept": -95.3,
+  "z_now": 2.7,
+  "kept_mtime": 1796422936.607503
+ },
+ {
+  "kept": "IMO_TO_daily.5c800bc9d7767fb5.csv",
+  "record": "2006-05-17",
+  "z_kept": -78.1,
+  "z_now": -1.0,
+  "kept_mtime": 1796422936.607503
+ },
+ {
+  "kept": "IMO_TO_daily.dac0724a20a7bb7f.csv",
+  "record": "1998-05-12",
+  "z_kept": -95.3,
+  "z_now": 2.7,
+  "kept_mtime": 1796336211.8899271
+ },
+ {
+  "kept": "IMO_TO_daily.dac0724a20a7bb7f.csv",
+  "record": "2006-05-17",
+  "z_kept": -78.1,
+  "z_now": -1.0,
+  "kept_mtime": 1796336211.8899271
+ },
+ {
+  "kept": "LDOS_US_daily.2961f3c1ab5bbb4f.csv",
+  "record": "2013-09-30",
+  "z_kept": 17.7,
+  "z_now": 4.4,
+  "kept_mtime": 1797260514.054452
+ },
+ {
+  "kept": "NVDA_US_ohlcv.98143f37023fa2d6.csv",
+  "record": "2000-06-27",
+  "z_kept": 142.7,
+  "z_now": -2.3,
+  "kept_mtime": 1796980141.4856415
+ },
+ {
+  "kept": "NVDA_US_ohlcv.98143f37023fa2d6.csv",
+  "record": "2001-09-12",
+  "z_kept": 142.7,
+  "z_now": -2.8,
+  "kept_mtime": 1796980141.4856415
+ },
+ {
+  "kept": "NVDA_US_ohlcv.98143f37023fa2d6.csv",
+  "record": "2006-04-07",
+  "z_kept": 142.7,
+  "z_now": -0.1,
+  "kept_mtime": 1796980141.4856415
+ },
+ {
+  "kept": "NVDA_US_ohlcv.98143f37023fa2d6.csv",
+  "record": "2007-09-11",
+  "z_kept": 142.7,
+  "z_now": 1.1,
+  "kept_mtime": 1796980141.4856415
+ },
+ {
+  "kept": "NVDA_US_ohlcv.98143f37023fa2d6.csv",
+  "record": "2021-07-20",
+  "z_kept": 142.7,
+  "z_now": -0.5,
+  "kept_mtime": 1796980141.4856415
+ },
+ {
+  "kept": "NVDA_US_ohlcv.98143f37023fa2d6.csv",
+  "record": "2024-06-10",
+  "z_kept": 142.7,
+  "z_now": 0.2,
+  "kept_mtime": 1796980141.4856415
+ },
+ {
+  "kept": "ROST_US_ohlcv.0eb795089ca0b861.csv",
+  "record": "1997-03-06",
+  "z_kept": 341.2,
+  "z_now": 5.1,
+  "kept_mtime": 1797164888.9625297
+ },
+ {
+  "kept": "ROST_US_ohlcv.0eb795089ca0b861.csv",
+  "record": "1999-09-23",
+  "z_kept": 341.2,
+  "z_now": -0.9,
+  "kept_mtime": 1797164888.9625297
+ },
+ {
+  "kept": "ROST_US_ohlcv.0eb795089ca0b861.csv",
+  "record": "2003-12-19",
+  "z_kept": 341.2,
+  "z_now": -1.4,
+  "kept_mtime": 1797164888.9625297
+ },
+ {
+  "kept": "ROST_US_ohlcv.0eb795089ca0b861.csv",
+  "record": "2011-12-16",
+  "z_kept": 341.2,
+  "z_now": 0.8,
+  "kept_mtime": 1797164888.9625297
+ },
+ {
+  "kept": "ROST_US_ohlcv.0eb795089ca0b861.csv",
+  "record": "2015-06-12",
+  "z_kept": 341.2,
+  "z_now": -0.8,
+  "kept_mtime": 1797164888.9625297
+ },
+ {
+  "kept": "ROST_US_ohlcv.7dc062d2c5d72e9f.csv",
+  "record": "1997-03-06",
+  "z_kept": 341.2,
+  "z_now": 5.1,
+  "kept_mtime": 1797125221.78045
+ },
+ {
+  "kept": "ROST_US_ohlcv.7dc062d2c5d72e9f.csv",
+  "record": "1999-09-23",
+  "z_kept": 341.2,
+  "z_now": -0.9,
+  "kept_mtime": 1797125221.78045
+ },
+ {
+  "kept": "ROST_US_ohlcv.7dc062d2c5d72e9f.csv",
+  "record": "2003-12-19",
+  "z_kept": 341.2,
+  "z_now": -1.4,
+  "kept_mtime": 1797125221.78045
+ },
+ {
+  "kept": "ROST_US_ohlcv.7dc062d2c5d72e9f.csv",
+  "record": "2011-12-16",
+  "z_kept": 341.2,
+  "z_now": 0.8,
+  "kept_mtime": 1797125221.78045
+ },
+ {
+  "kept": "ROST_US_ohlcv.7dc062d2c5d72e9f.csv",
+  "record": "2015-06-12",
+  "z_kept": 341.2,
+  "z_now": -0.8,
+  "kept_mtime": 1797125221.78045
+ },
+ {
+  "kept": "STN_TO_daily.0126fd3a65ca6ce1.csv",
+  "record": "2002-05-15",
+  "z_kept": -61.6,
+  "z_now": -2.0,
+  "kept_mtime": 1796336216.47417
+ },
+ {
+  "kept": "STN_TO_daily.0126fd3a65ca6ce1.csv",
+  "record": "2006-05-17",
+  "z_kept": -68.0,
+  "z_now": -0.6,
+  "kept_mtime": 1796336216.47417
+ },
+ {
+  "kept": "STN_TO_daily.0126fd3a65ca6ce1.csv",
+  "record": "2014-11-17",
+  "z_kept": -69.5,
+  "z_now": 0.9,
+  "kept_mtime": 1796336216.47417
+ },
+ {
+  "kept": "STN_TO_daily.17623cd81ea01e30.csv",
+  "record": "2002-05-15",
+  "z_kept": -61.6,
+  "z_now": -2.0,
+  "kept_mtime": 1796422940.851483
+ },
+ {
+  "kept": "STN_TO_daily.17623cd81ea01e30.csv",
+  "record": "2006-05-17",
+  "z_kept": -68.0,
+  "z_now": -0.6,
+  "kept_mtime": 1796422940.851483
+ },
+ {
+  "kept": "STN_TO_daily.17623cd81ea01e30.csv",
+  "record": "2014-11-17",
+  "z_kept": -69.5,
+  "z_now": 0.9,
+  "kept_mtime": 1796422940.851483
+ },
+ {
+  "kept": "STN_TO_daily.ec7c3240a3e42d95.csv",
+  "record": "2002-05-15",
+  "z_kept": -61.6,
+  "z_now": -2.0,
+  "kept_mtime": 1796701376.9812691
+ },
+ {
+  "kept": "STN_TO_daily.ec7c3240a3e42d95.csv",
+  "record": "2006-05-17",
+  "z_kept": -68.0,
+  "z_now": -0.6,
+  "kept_mtime": 1796701376.9812691
+ },
+ {
+  "kept": "STN_TO_daily.ec7c3240a3e42d95.csv",
+  "record": "2014-11-17",
+  "z_kept": -69.5,
+  "z_now": 0.9,
+  "kept_mtime": 1796701376.9812691
+ },
+ {
+  "kept": "TECH_US_daily.697178daddb60aae.csv",
+  "record": "2022-11-30",
+  "z_kept": 1.9,
+  "z_now": -135.0,
+  "kept_mtime": 1797002131.7046444
+ },
+ {
+  "kept": "TECH_US_ohlcv.764837f9df6305d4.csv",
+  "record": "2022-11-30",
+  "z_kept": 1.9,
+  "z_now": -135.0,
+  "kept_mtime": 1797010813.0938241
+ },
+ {
+  "kept": "TIH_TO_daily.5b6f1941d3ccec12.csv",
+  "record": "1998-04-29",
+  "z_kept": -53.1,
+  "z_now": 2.0,
+  "kept_mtime": 1796336218.7425625
+ },
+ {
+  "kept": "TIH_TO_daily.5b6f1941d3ccec12.csv",
+  "record": "2004-04-01",
+  "z_kept": -79.9,
+  "z_now": 3.0,
+  "kept_mtime": 1796336218.7425625
+ },
+ {
+  "kept": "TIH_TO_daily.5c5bd1f7a2c4bb42.csv",
+  "record": "1998-04-29",
+  "z_kept": -53.1,
+  "z_now": 2.0,
+  "kept_mtime": 1796701379.5844748
+ },
+ {
+  "kept": "TIH_TO_daily.5c5bd1f7a2c4bb42.csv",
+  "record": "2004-04-01",
+  "z_kept": -79.9,
+  "z_now": 3.0,
+  "kept_mtime": 1796701379.5844748
+ },
+ {
+  "kept": "TIH_TO_daily.96c3070665af36ce.csv",
+  "record": "1998-04-29",
+  "z_kept": -53.1,
+  "z_now": 2.0,
+  "kept_mtime": 1796422943.1259365
+ },
+ {
+  "kept": "TIH_TO_daily.96c3070665af36ce.csv",
+  "record": "2004-04-01",
+  "z_kept": -79.9,
+  "z_now": 3.0,
+  "kept_mtime": 1796422943.1259365
+ }
+]

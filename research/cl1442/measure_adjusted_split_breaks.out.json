@@ -1,0 +1,464 @@
+{
+ "readings": 2356,
+ "abs_z_ge_8": [
+  {
+   "date": "2017-05-10",
+   "ratio": 0.745598,
+   "log_move": 0.1395,
+   "log_ratio": -0.2936,
+   "sigma": 0.01468,
+   "z": 9.5,
+   "file": "009540_KO_daily.csv"
+  },
+  {
+   "date": "2017-05-10",
+   "ratio": 0.745598,
+   "log_move": 0.1395,
+   "log_ratio": -0.2936,
+   "sigma": 0.01468,
+   "z": 9.5,
+   "file": "009540_KO_ohlcv.csv"
+  },
+  {
+   "date": "2004-04-30",
+   "ratio": 4.0,
+   "log_move": -1.3442,
+   "log_ratio": 1.3863,
+   "sigma": 0.01513,
+   "z": -88.8,
+   "file": "1177_HK_daily.csv"
+  },
+  {
+   "date": "2005-05-06",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.3699,
+   "log_ratio": 0.4055,
+   "sigma": 0.03562,
+   "z": -10.4,
+   "file": "1177_HK_daily.csv"
+  },
+  {
+   "date": "2009-06-03",
+   "ratio": 1.3333333333333333,
+   "log_move": -0.2716,
+   "log_ratio": 0.2877,
+   "sigma": 0.02919,
+   "z": -9.3,
+   "file": "1177_HK_daily.csv"
+  },
+  {
+   "date": "2009-12-04",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.3048,
+   "log_ratio": 0.4055,
+   "sigma": 0.03648,
+   "z": -8.4,
+   "file": "1177_HK_daily.csv"
+  },
+  {
+   "date": "2015-11-13",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.4094,
+   "log_ratio": 0.4055,
+   "sigma": 0.02079,
+   "z": -19.7,
+   "file": "1177_HK_daily.csv"
+  },
+  {
+   "date": "2018-06-04",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.3895,
+   "log_ratio": 0.4055,
+   "sigma": 0.02488,
+   "z": -15.7,
+   "file": "1177_HK_daily.csv"
+  },
+  {
+   "date": "2020-07-20",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.4088,
+   "log_ratio": 0.4055,
+   "sigma": 0.01773,
+   "z": -23.1,
+   "file": "1177_HK_daily.csv"
+  },
+  {
+   "date": "2004-04-30",
+   "ratio": 4.0,
+   "log_move": -1.3442,
+   "log_ratio": 1.3863,
+   "sigma": 0.01513,
+   "z": -88.8,
+   "file": "1177_HK_ohlcv.csv"
+  },
+  {
+   "date": "2005-05-06",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.3699,
+   "log_ratio": 0.4055,
+   "sigma": 0.03562,
+   "z": -10.4,
+   "file": "1177_HK_ohlcv.csv"
+  },
+  {
+   "date": "2009-06-03",
+   "ratio": 1.3333333333333333,
+   "log_move": -0.2716,
+   "log_ratio": 0.2877,
+   "sigma": 0.02919,
+   "z": -9.3,
+   "file": "1177_HK_ohlcv.csv"
+  },
+  {
+   "date": "2009-12-04",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.3048,
+   "log_ratio": 0.4055,
+   "sigma": 0.03648,
+   "z": -8.4,
+   "file": "1177_HK_ohlcv.csv"
+  },
+  {
+   "date": "2015-11-13",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.4094,
+   "log_ratio": 0.4055,
+   "sigma": 0.02079,
+   "z": -19.7,
+   "file": "1177_HK_ohlcv.csv"
+  },
+  {
+   "date": "2018-06-04",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.3895,
+   "log_ratio": 0.4055,
+   "sigma": 0.02488,
+   "z": -15.7,
+   "file": "1177_HK_ohlcv.csv"
+  },
+  {
+   "date": "2020-07-20",
+   "ratio": 1.5000015652538685,
+   "log_move": -0.4088,
+   "log_ratio": 0.4055,
+   "sigma": 0.01773,
+   "z": -23.1,
+   "file": "1177_HK_ohlcv.csv"
+  },
+  {
+   "date": "1994-02-01",
+   "ratio": 1.5,
+   "log_move": -0.4161,
+   "log_ratio": 0.4055,
+   "sigma": 0.01135,
+   "z": -36.7,
+   "file": "AES_US_daily.csv"
+  },
+  {
+   "date": "1997-08-29",
+   "ratio": 2.0,
+   "log_move": -0.7198,
+   "log_ratio": 0.6931,
+   "sigma": 0.01454,
+   "z": -49.5,
+   "file": "AES_US_daily.csv"
+  },
+  {
+   "date": "2000-06-02",
+   "ratio": 2.0,
+   "log_move": -2.0505,
+   "log_ratio": 0.6931,
+   "sigma": 0.03204,
+   "z": -64.0,
+   "file": "AES_US_daily.csv"
+  },
+  {
+   "date": "2011-06-28",
+   "ratio": 1.5,
+   "log_move": 0.3321,
+   "log_ratio": 0.4055,
+   "sigma": 0.03713,
+   "z": 8.9,
+   "file": "AHCHY_US_daily.csv"
+  },
+  {
+   "date": "2000-03-16",
+   "ratio": 2.0,
+   "log_move": 0.1839,
+   "log_ratio": 0.6931,
+   "sigma": 0.02113,
+   "z": 8.7,
+   "file": "AJG_US_daily.csv"
+  },
+  {
+   "date": "2014-10-10",
+   "ratio": 2.0,
+   "log_move": -0.0766,
+   "log_ratio": 0.6931,
+   "sigma": 0.00807,
+   "z": -9.5,
+   "file": "APH_US_daily.csv"
+  },
+  {
+   "date": "1995-05-12",
+   "ratio": 1.1,
+   "log_move": -0.0854,
+   "log_ratio": 0.0953,
+   "sigma": 0.01043,
+   "z": -8.2,
+   "file": "BHP_US_daily.csv"
+  },
+  {
+   "date": "1995-05-12",
+   "ratio": 1.1,
+   "log_move": -0.0854,
+   "log_ratio": 0.0953,
+   "sigma": 0.01043,
+   "z": -8.2,
+   "file": "BHP_US_ohlcv.csv"
+  },
+  {
+   "date": "2012-08-24",
+   "ratio": 2.5,
+   "log_move": 0.2588,
+   "log_ratio": 0.9163,
+   "sigma": 0.01716,
+   "z": 15.1,
+   "file": "CSUAY_US_daily.csv"
+  },
+  {
+   "date": "2019-06-03",
+   "ratio": 0.4725,
+   "log_move": 0.1639,
+   "log_ratio": -0.7497,
+   "sigma": 0.01457,
+   "z": 11.3,
+   "file": "DD_US_daily.csv"
+  },
+  {
+   "date": "2025-10-02",
+   "ratio": 5.0,
+   "log_move": -0.1399,
+   "log_ratio": 1.6094,
+   "sigma": 0.01221,
+   "z": -11.5,
+   "file": "DIFTY_US_daily.csv"
+  },
+  {
+   "date": "2000-04-18",
+   "ratio": 0.5,
+   "log_move": -0.6131,
+   "log_ratio": -0.6931,
+   "sigma": 0.0,
+   "z": -613104046.3,
+   "file": "DPLM_LSE_daily.csv"
+  },
+  {
+   "date": "2001-01-02",
+   "ratio": 1.1524720525527257,
+   "log_move": 0.2061,
+   "log_ratio": 0.1419,
+   "sigma": 0.01738,
+   "z": 11.9,
+   "file": "ETN_US_daily.csv"
+  },
+  {
+   "date": "2011-12-21",
+   "ratio": 0.5,
+   "log_move": -0.7165,
+   "log_ratio": -0.6931,
+   "sigma": 0.02229,
+   "z": -32.1,
+   "file": "EXPE_US_daily.csv"
+  },
+  {
+   "date": "2011-12-21",
+   "ratio": 0.5,
+   "log_move": -0.7165,
+   "log_ratio": -0.6931,
+   "sigma": 0.02229,
+   "z": -32.1,
+   "file": "EXPE_US_ohlcv.csv"
+  },
+  {
+   "date": "2019-04-16",
+   "ratio": 3.0,
+   "log_move": -0.1231,
+   "log_ratio": 1.0986,
+   "sigma": 0.01268,
+   "z": -9.7,
+   "file": "NTOIY_US_daily.csv"
+  },
+  {
+   "date": "2019-04-16",
+   "ratio": 3.0,
+   "log_move": -0.1231,
+   "log_ratio": 1.0986,
+   "sigma": 0.01268,
+   "z": -9.7,
+   "file": "NTOIY_US_ohlcv.csv"
+  },
+  {
+   "date": "2000-02-21",
+   "ratio": 1.6667,
+   "log_move": 0.2346,
+   "log_ratio": 0.5108,
+   "sigma": 0.01217,
+   "z": 19.3,
+   "file": "ORG_AU_daily.csv"
+  },
+  {
+   "date": "2000-02-21",
+   "ratio": 1.6667,
+   "log_move": 0.2346,
+   "log_ratio": 0.5108,
+   "sigma": 0.01217,
+   "z": 19.3,
+   "file": "ORG_AU_ohlcv.csv"
+  },
+  {
+   "date": "2006-01-03",
+   "ratio": 0.5,
+   "log_move": 0.7202,
+   "log_ratio": -0.6931,
+   "sigma": 0.01099,
+   "z": 65.5,
+   "file": "PSKY_US_daily.csv"
+  },
+  {
+   "date": "2002-06-14",
+   "ratio": 10.0,
+   "log_move": 0.0806,
+   "log_ratio": 2.3026,
+   "sigma": 0.00807,
+   "z": 10.0,
+   "file": "SCHP_SW_daily.csv"
+  },
+  {
+   "date": "2002-06-14",
+   "ratio": 10.0,
+   "log_move": 0.0806,
+   "log_ratio": 2.3026,
+   "sigma": 0.00807,
+   "z": 10.0,
+   "file": "SCHP_SW_ohlcv.csv"
+  },
+  {
+   "date": "1998-05-04",
+   "ratio": 2.0,
+   "log_move": 0.7044,
+   "log_ratio": 0.6931,
+   "sigma": 0.01487,
+   "z": 47.4,
+   "file": "SIVB_US_daily.csv"
+  },
+  {
+   "date": "2000-05-16",
+   "ratio": 2.0,
+   "log_move": 0.7289,
+   "log_ratio": 0.6931,
+   "sigma": 0.05245,
+   "z": 13.9,
+   "file": "SIVB_US_daily.csv"
+  },
+  {
+   "date": "1997-11-18",
+   "ratio": 2.0,
+   "log_move": -1.4003,
+   "log_ratio": 0.6931,
+   "sigma": 0.02069,
+   "z": -67.7,
+   "file": "TECH_US_daily.csv"
+  },
+  {
+   "date": "2000-12-04",
+   "ratio": 2.0,
+   "log_move": -1.3486,
+   "log_ratio": 0.6931,
+   "sigma": 0.0485,
+   "z": -27.8,
+   "file": "TECH_US_daily.csv"
+  },
+  {
+   "date": "2022-11-30",
+   "ratio": 4.0,
+   "log_move": -2.7339,
+   "log_ratio": 1.3863,
+   "sigma": 0.02026,
+   "z": -135.0,
+   "file": "TECH_US_daily.csv"
+  },
+  {
+   "date": "1997-11-18",
+   "ratio": 2.0,
+   "log_move": -1.4003,
+   "log_ratio": 0.6931,
+   "sigma": 0.02069,
+   "z": -67.7,
+   "file": "TECH_US_ohlcv.csv"
+  },
+  {
+   "date": "2000-12-04",
+   "ratio": 2.0,
+   "log_move": -1.3486,
+   "log_ratio": 0.6931,
+   "sigma": 0.0485,
+   "z": -27.8,
+   "file": "TECH_US_ohlcv.csv"
+  },
+  {
+   "date": "2022-11-30",
+   "ratio": 4.0,
+   "log_move": -2.7339,
+   "log_ratio": 1.3863,
+   "sigma": 0.02026,
+   "z": -135.0,
+   "file": "TECH_US_ohlcv.csv"
+  },
+  {
+   "date": "2013-05-01",
+   "ratio": 0.5,
+   "log_move": -0.172,
+   "log_ratio": -0.6931,
+   "sigma": 0.01761,
+   "z": -9.8,
+   "file": "TMUS_US_daily.csv"
+  },
+  {
+   "date": "1990-05-15",
+   "ratio": 3.0,
+   "log_move": -0.9445,
+   "log_ratio": 1.0986,
+   "sigma": 0.02074,
+   "z": -45.5,
+   "file": "TYL_US_daily.csv"
+  },
+  {
+   "date": "1990-05-15",
+   "ratio": 3.0,
+   "log_move": -0.9445,
+   "log_ratio": 1.0986,
+   "sigma": 0.02074,
+   "z": -45.5,
+   "file": "TYL_US_ohlcv.csv"
+  },
+  {
+   "date": "2015-08-18",
+   "ratio": 0.8757,
+   "log_move": -0.2689,
+   "log_ratio": -0.1327,
+   "sigma": 0.00964,
+   "z": -27.9,
+   "file": "VTR_US_daily.csv"
+  },
+  {
+   "date": "2013-12-05",
+   "ratio": 0.9876,
+   "log_move": -0.0803,
+   "log_ratio": -0.0125,
+   "sigma": 0.00859,
+   "z": -9.3,
+   "file": "WFAFY_US_daily.csv"
+  }
+ ]
+}

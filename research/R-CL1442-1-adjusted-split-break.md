@@ -1,0 +1,129 @@
+# R-CL1442-1 — a vendor ADJUSTED daily series that breaks at a split record: served as a market move, refused, or cut (four steps)
+
+Session A7, F70-DATA-GAP-OPEN-ITEMS, row CL-1442, 2026-12-14. Read-only on the live cache throughout
+(argv = the live repo's `data/cache`); nothing here writes a store. Scripts and outputs are in
+`research/cl1442/`.
+
+## 1. Route (R4)
+
+**The claim (the row, vault `05-build/open-items.md` CL-1442):** *"a cached `.US` daily
+`adjusted_close` file carries history NOT restated for a later split: TECH_US_daily.csv reads exactly
+4.0x the same vendor's ohlcv `adjusted_close` on every day before 2022-11-30 ... The cause is
+unrouted: why the daily file's adjusted_close (fetched 2026-12-11 15:15) differs from the ohlcv
+file's (09:11 the same day) is not read - the vendor's endpoint or our writer"*. File
+`adaptive_apex/data_vendors/market_data.py`, `split_adjustment`: *"A daily series read on the
+vendor's ADJUSTED close is adjusted by definition: a record applied to it can only write a false
+jump (planted, seed 739539). Never touched."*
+
+- Step 1 (our cached data): the vintage log `data/cache/vintages/TECH_US_daily.jsonl` and
+  `TECH_US_ohlcv.jsonl` and the kept copies under `data/cache/vintages/kept/` read the vendor's
+  history MOVING, not one file lagging the other: 2022-11-29 `adjusted_close` 80.169 (every fetch
+  to 2026-12-11 09:11), 320.6759 (daily 12-11 15:15, ohlcv 12-11 17:40, change kind BACK_ADJUSTED),
+  1282.7038 (ohlcv 12-12 11:07, daily 12-14 15:08, BACK_ADJUSTED again); the RAW `close` moved with
+  it, 327.07 -> 1308.28 -> 5233.12. The row's 4.0x was one frame of a x4-per-step drift; the two
+  files differed on 12-11 only because they were fetched either side of the vendor's change.
+- Step 2 (the docstrings): both writers pass the vendor's response through unchanged -
+  `get_daily` (`market_data.py` 1190-1226) and `get_daily_ohlcv` (1265-1292) fetch the WHOLE
+  history and `_publish` (716-798) writes the text it is given; it reads the replaced file only to
+  keep the vintage. No merge, no rescale: our writer cannot compound.
+- Step 3 (provenance and its scope): "adjusted by definition" is the vendor's contract, planted
+  against OUR records writing a false jump (seed 739539). Its scope is a CORRECT vendor series; it
+  says nothing of a vendor series that is itself wrong at a split. R4 (c): the declaration explains
+  why no record is applied; it places no bound on what the vendor's adjusted series carries.
+- Step 4 (consumers): `get_daily` -> `_split_adjusted` (the loops' daily path, the default field of
+  every `.US` symbol and, since addendum 1542 item 19, every non-US equity), `series/adjusted_source.py`
+  and the readers it names (`research/held_book.py`, `research/family_scope.py`), the intraday split
+  witness `split_records.adjusted_daily_witness` (reads `{safe}_daily.csv`), and 30 further modules
+  and scripts that read the `adjusted_close` column of `_ohlcv.csv` directly (grep, 2026-12-14).
+- Step 5 (the store of what happened): a direct vendor read on 2026-12-14 (`EodhdAdapter.fetch_ohlcv`,
+  TECH.US 2022-11-25..2022-12-02 and 1997-11-14..20) returns 2022-11-29 close 5233.12, adjusted
+  1282.7038, 2022-11-30 close 84.99 adjusted 83.3285; 1997-11-17 close 2304.0 -> 11-18 568.0. **The
+  vendor serves it**; the cache is a faithful copy.
+
+**The step that answered:** 5. The defect claim SURVIVES, with its cause re-routed: not our writer
+and not "not restated" - the vendor's own adjusted (and raw) history is wrong at TECH's splits, and
+moved twice in three days. Our gap is that nothing on our side reads an adjusted series against the
+split records it is supposed to absorb.
+
+## 2. What exists
+
+`tools/capability_inventory.py --check` for `back_adjusted`, `split jump`, `unadjusted`, `raw jump`,
+`adjusted by definition`: the restatement machinery (F29 `series/fingerprint.py` kinds,
+`research/first_print.py`, `testing/holder_restatement.py`) classifies a refetch as BACK_ADJUSTED and
+records it, but treats a back-adjustment as the vendor CORRECTING the past - none asks whether the
+restated past is consistent with the split records. `series/split_adjust.py` reads records only
+against series it may adjust (raw intraday, a raw daily `close`). `series/trusted_series.py` cuts only
+the incomplete TAIL (R-TB-4). Nothing reads a vendor adjusted series at its own split dates.
+
+## 3. Differential
+
+- **G1 - our writer compounds** a rescale onto its previous output: refuted (step 2: no merge; step
+  5: the vendor serves x16 directly).
+- **G2 - the vendor is wrong at split dates, and our read path trusts the field by declaration**:
+  supported. Measured over the whole cache (§5): 2,356 split-record readings on vendor adjusted
+  series; 51 cross the record date beyond 8 sigma; 25 of those move by the record's own log ratio
+  (a raw split left inside an "adjusted" field: 1177.HK six records, AES, TYL, EXPE, BHP, DPLM, SIVB);
+  TECH's 2022-11-30 moves -2.734 against a 4:1 record (x16, NOT the ratio).
+- **G3 - the break is transient vendor noise that heals on its own, so a cache refresh is the
+  remedy**: partly. 86 break-states differ between a kept vintage and today's file and 84 of them
+  HEALED (ROST and NVDA ohlcv among them; most others are the CL-984 field alternation, a `close`
+  vintage) - but TECH's break is NEW (z 1.9 in the kept vintage, -135 today) and 25 split-sized
+  breaks have stood in every vintage we hold. Refresh does not bound it.
+
+The data separate them: G1 by the direct read, G3 by the standing breaks. G2 is the gap.
+
+## 4. Gap (R3), classification, pre-mortem
+
+**Gap:** no reading of a vendor ADJUSTED daily series against the split records it is meant to have
+absorbed. Where the vendor leaves a split (or a wrong factor) inside the adjusted series, the read
+path serves the discontinuity as a market return - TECH.US today: a -93.5% session on 2022-11-30, in
+`get_daily`, in `_ohlcv.csv`'s adjusted column, and in the witness the intraday split reading takes
+as ground truth (CL-1114, R-CL1114-1 §22). The system today records the refetch as BACK_ADJUSTED and
+serves it.
+
+**Classification:** a decision-path change (what a reader is served when the check fires) built on
+reused constants - `split_adjust.NOISE_K` (8 sigma) and `SIGMA_BARS` (60), both ruled under F70 - and
+one floor (sigma >= 1e-4, chosen a priori: a flat stretch, DPLM's 2000 data, has sigma 0 and makes
+every move infinite). Not money, a venue order, the universe or compliance. Four steps, then built
+PROVISIONAL under R-CL1442-1 (Hussain's direction 0766b79b, 2026-12-01: a ruling never parks a
+build).
+
+**Pre-mortem (assume it failed in a month):** (a) a correctly adjusted series moved beyond 8 sigma on
+its split day (earnings on the effective date) and lost its history to a false cut; (b) the vendor
+misdates a record by a session and the break sits a bar away from the date read; (c) the vendor
+rescales the WHOLE history with no record (a wrong factor at a date with no split) - nothing reads
+it; (d) consumers that read `_ohlcv.csv` directly never see the cut, so the gate is green and half
+the estate still reads the break; (e) a cut leaves fewer bars than a consumer's floor and the cell
+silently disappears instead of being named.
+
+**Four-step: step 1 of 4**
+
+## 5. Step 1 — each option, broken alone on our stores
+
+**Measured** (derived from data, 2026-12-14, the live cache `data/cache` and `data/cache/splits`,
+read-only): `research/cl1442/measure_adjusted_split_breaks.py` -> `measure_adjusted_split_breaks.out.json`
+(every reading, z in the series' own robust sd over the 60 bars before); `measure_break_vintages.py`
+-> `measure_break_vintages.out.json` (kept vintage vs today); `measure_options.py` ->
+`measure_options.out.json` (a break = |z| >= 8 at a record's first bar on or after its date, sd
+floored at 1e-4).
+
+- **O0 (HEAD) serve the vendor's series:** 32 adjusted files (`_daily.csv` on `adjusted_close` and
+  `_ohlcv.csv`) carry at least one break; every one is served as a market return. TECH.US: three
+  (1997-11-18, 2000-12-04, 2022-11-30). Breaks it.
+- **O1 refuse the series:** 32 files refused whole, including 11 whose only break is before 2002;
+  a consumer loses a 25-year series for a 1990s vendor error. Breaks on cost: the refusal is wider
+  than the defect.
+- **O2 cut, declared: serve from the newest break's bar:** no false return served; bars lost median
+  30.1% of the series; 10 of 32 keep less than ten years (TECH 89.2%: served from 2022-11-30, 1,003
+  bars; DIFTY 92.6%; 1177.HK 74.3%). The cut is a DECLARATION in the reading, never a silent
+  shortening (R-TB-4's own principle: "the exclusion visible rather than silent").
+- **O3 serve the newest kept vintage with no break:** 0 of 32 have one that reads every broken record
+  - even TECH's correct-at-2022 vintage carries the 1997 and 2000 breaks. Breaks: no vintage to fall
+  back to.
+- **O4 apply the record's ratio where the move matches it** (split_adjust's noise rule on the
+  adjusted series): re-opens the settled "never touched" (planted seed 739539), and cannot correct
+  TECH (x16 against a 4:1 record reads NOT_THE_RATIO). Breaks on the settled ruling and on the case
+  that raised the row.
+
+Step 1 leaves O2 standing alone, with pre-mortem (a), (d) and (e) to be broken in the simulation and
+the consumer census.
