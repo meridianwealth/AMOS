@@ -112,3 +112,49 @@ Read by a research-leg agent on 2026-12-14. Depth is stated for each source, and
 - **What would make it dishonest:** a draft read as an excuse, or an owner guessed from history. Both are excluded by construction, and both are planted below.
 
 **Agreement:** the code (`peer_draft` reaches the register), the ruling (R-F91-7 keeps the excuse exact-node and away from the closer) and the industry sources (one tracked item per failing test, closed after a stable period) agree on the shape. They DISAGREE on the owner: every industry source falls back to file history, and our record refutes that 0 times in 28. The build follows the record and names only declared candidates.
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1457_standing_drafts.py
+
+The gate is committed ALONE, after this section and before any build code or scored run. Fixed seeds 20261215 and 1457, plus one fresh seed at run time, named in the results. Every invariant is exact, and one miss is RED. Materiality: one draft read as an excuse, one owner named from file history, or one node drafted twice is the defect itself, so no tolerance is meaningful.
+
+**What exists, checked at step 4:**
+- `capability_inventory --check draft` names `tools/data_gaps.py` (`draft_for`, door drafts for data gaps), `governance/red_cause.py` (`peer_draft`), `governance/fault_intake.py` (the door) and `health/receipt_findings.py`. The last keys a standing health RED as one finding, the same keying-on-the-defect principle as here.
+- None of them drafts a standing UNOWNED or UNKNOWN red. This build reuses `red_routing.route`, `red_routing.declared_by` and `peer_draft`'s cell shape.
+
+**A scope change against 3.1, stated here before any code:** the drafts are written by a TOOL that amos-assistant runs (`tools/standing_drafts.py`), not by the nightly receipt. Putting a store write in the promotion's standing loop brings in the F98 and CL-544 loop censuses and a release. The receipt line is left to a later row, which this build's addendum will name. Everything else in 3.1 stands.
+
+**The interfaces the build will expose, named now so the gate is written against them:**
+- `adaptive_apex/governance/standing_drafts.py`, PURE: no clock, no git, no store write.
+  - `select(routes, close_unknown) -> list[Draft]`. `routes` is `red_routing.route`'s output for the newest failed promotion. `close_unknown` maps a node to the number of closes that read it UNKNOWN. A node is drafted iff its route key is UNOWNED AND (`close_unknown.get(node, 0) >= 1` or `route.age >= 2`). A `Draft` carries `node`, `path`, `kind`, `age`, `closes` and `candidates`.
+  - `candidates(path, open_rows) -> tuple[str, ...]`: the OPEN rows whose declaring cells name the red's FILE path (`red_routing.declared_by` on the path), sorted. It never derives anything from git.
+  - `door_draft(d) -> dict`: the door's JSON, in `peer_draft`'s cell shape. Its `owner_module`, `where`, `fault_class`, `class_comment`, `cluster` and `why` cells are `<decide...>`. The `today` cell names the candidates, each labelled CANDIDATE, or says that no row names the file.
+  - `current(events) -> dict[node, state]`, where state is DRAFTED or WITHDRAWN.
+  - `advance(events, drafted, seen, *, on) -> list[event]`: the NEW events only. A node in `drafted` that is not currently DRAFTED gets DRAFTED. A node currently DRAFTED that is absent from `seen` gets WITHDRAWN. `seen` is the newest failed promotion's failing set together with every node read red by a close finished since that draft's DRAFTED event. Events are appended and never removed.
+- `tools/standing_drafts.py`: `run --live <tree>` reads the newest failed promotion (`data/governance/promotion_acts.jsonl`), the close record (`data/governance/close_queue.jsonl`) and the open rows. It appends the new events to `data/governance/standing_drafts.jsonl`, writes each DRAFTED node's door JSON to `data/governance/standing_drafts/<slug>.json` (rewritten in place), and prints one line per draft with its `log_fault.py --draft` command. It logs nothing.
+
+**The invariants.**
+- **M1, the live record, read-only.** `select` on the newest failed promotion and the live close record. Exact, with 0 violations:
+  - every drafted node is UNOWNED in that promotion and (UNKNOWN in at least one close, or age >= 2);
+  - no drafted node is named exactly in an OPEN row;
+  - every UNOWNED node meeting the condition is drafted.
+  - The count is REPORTED, not predicted: step 2's 37 was read over 8 promotions, not the newest one.
+- **M2, no owner from history.** In every planted world and on the live record, no `door_draft` cell carries a session name (`A\d+`, `adaptive-apex-oneclick-prod-*`, `amos-assistant`), and every candidate is an OPEN row whose cells name the file.
+- **M3, one per node.** Planted worlds: 1 to 40 nodes, each read by 1 to 15 closes over 1 to 6 promotions. The DRAFTED events per node number at most 1 between any two of its WITHDRAWN events, and `current` holds each node once.
+- **M4, withdrawal.** Planted timelines in which a node reds, goes absent, then reds again:
+  - it is WITHDRAWN only when absent from the newest promotion AND every later close;
+  - it is DRAFTED again when it reds again;
+  - no event is ever removed (the event list only grows).
+- **M5, nothing excuses or logs.** By AST, `standing_drafts.py` and `tools/standing_drafts.py` import neither `fault_intake`'s writer nor `log_fault`, and do not call `handoff_check`. A node with only a draft is still refused by `handoff_check.judge_excuse` (no row, so `NOT_EXACT` on an empty row text).
+- **M6, the gate's own plants.** Each must turn the named invariant RED, or the gate cannot tell the built rule from that error:
+  - (a) an owner filled from the file's last commit session turns M2 RED;
+  - (b) one draft per close turns M3 RED;
+  - (c) withdrawal on the first absent promotion while a later close still reads the node turns M4 RED;
+  - (d) a deleted entry instead of a WITHDRAWN event turns M4 RED.
+
+**Plants and twins in the test file** (`tests/test_cl1457_standing_drafts.py`), each plant RED on HEAD before the build:
+- P1: an UNOWNED node that one close read UNKNOWN is drafted, with door JSON whose owner cells are `<decide...>`. TWIN: an OWNED node (DECLARED) is not drafted.
+- P2: a node read in 5 closes is drafted once. TWIN: an UNOWNED node of age 1 that no close read is not drafted.
+- P3: a DRAFTED node absent from the next promotion and from every later close is WITHDRAWN, and its DRAFTED event remains. TWIN: still read by a later close, so it stays DRAFTED.
+- P4: the candidates are exactly the OPEN rows naming the file. TWIN: with no such row, the draft says so and names no one.
