@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "note": "research/R-CL1457-standing-reds-drafted.md",
+ "claims": [
+  {
+   "key": "04857de94288da17",
+   "claim": "Which reds are drafted: two independent readings. A node is drafted only when it is UNOWNED in the newest failed promotion (red_routing.route) AND either UNKNOWN in at least one close or red in two consecutive failed promotions (red_routing",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "Gate's M1 'want' encodes UNOWNED and (close-unknown or age>=2)",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "0b5ea77cf7312a37",
+   "claim": "The draft's shape is red_cause.peer_draft's (proven: 55 of 59 PEER drafts reached the register).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "peer_draft exists; 55 of 59 only in note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "0b741ef4d039ff11",
+   "claim": "M3 and M4: one DRAFTED per node between withdrawals; withdrawn only when nothing reads the node red; redrafted when it reds again; the event list only grows.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "M3/M4 defined as stated; record fails empty",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "181848e394deff3e",
+   "claim": "The gate scripts/mc_cl1457_standing_drafts.py was committed alone at 2137241f.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "Script exists; commit 2137241f unreadable without git",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "1b0e39d287b35cdf",
+   "claim": "Not on the first green run, as Microsoft, Uber and Atlassian (B) all wait for a stable period.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Industry-source claim; only the note records it",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "315207b8fe0f686c",
+   "claim": "It was run on the build in wt-A6, synced to 1f6bbd56, with adaptive_apex/governance/standing_drafts.py and tools/standing_drafts.py in place.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "wt-A6 and 1f6bbd56 unreadable; build absent here",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "35dd44797b9b00d5",
+   "claim": "The owner cell never names a session from file history. That is wrong 0 times in 28 on our record (2.1, refuting the industry fallback for this estate).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Note's 0 of 28 is closes CLOSED, not owner errors",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "3848c534b6cefad0",
+   "claim": "One draft per standing red, written to one queue, never logged by a closer.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Design statement; build module absent from this tree",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "4828a2633ec7ea00",
+   "claim": "Agreement: the code (peer_draft reaches the register), the ruling (R-F91-7: the excuse is exact-node, and the logger and holder are not the closer) and the research (one item per failing test, closed after a stable period) agree on the buil",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Agreement line exists only in research note",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "4cf9e6cbf080c957",
+   "claim": "Withdrawal, not first-green deletion. A draft is marked WITHDRAWN, never deleted, when its node is absent from the newest failed promotion's failing set AND from every close finished since the draft was written.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "Gate M4 states rule; build absent from tree",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "4de74064c2444813",
+   "claim": "The gate's M2 makes a session name in a draft RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "M2 fails when a draft cell names a session",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "4df89396b08f664c",
+   "claim": "On an export of 2137241f all 8 fail: the 4 plants as intended, and the 4 twins too, because the module they import is absent.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "wt-A6/tests/test_cl1457_standing_drafts.py",
+   "why": "export of 2137241f needs git and pytest",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "613d2dccabf72f57",
+   "claim": "They disagree on the owner: every industry source falls back to file history, and our record refutes that 0 times in 28.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "0 of 28 figure only in research note",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "63d38e38c2a98551",
+   "claim": "M6: all four plants turned their invariant RED on every seed: (a) an owner from history fails M2, (b) one draft per close fails M3, (c) withdrawal on the first absent promotion fails M4, (d) deletion fails M4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "m6_caught a-d true on both recorded seeds",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "66a4367c820409f2",
+   "claim": "Why PROVISIONAL: it changes no verdict and adds no number.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Rationale stated only in note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "679e1da11e3fe768",
+   "claim": "0 of 28 refutes the heuristic, which is what it is used for here; it proves nothing about any other owner rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Interpretation appears only in note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "690db294aea9633f",
+   "claim": "They DISAGREE on the owner: every industry source falls back to file history, and our record refutes that 0 times in 28.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Disagreement line exists only in the note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "7038253d01a43c64",
+   "claim": "This uses the 121-of-258 measurement (2.1); no new number is introduced, and AGE is red_routing's own field.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "121-of-258 figure appears only in the note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "70b3260ba16829ec",
+   "claim": "Plants in tests/test_cl1457_standing_drafts.py: 8 collected, 8 passed on the build.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "wt-A6/tests/test_cl1457_standing_drafts.py",
+   "why": "8 tests exist; pass result not readable without pytest",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "758513bdccb9ce45",
+   "claim": "The tool on the live record (tools/standing_drafts.py run --dry-run --on 2026-12-15T02:00:00Z): 24 drafted, each listed with its door command.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "record shows 24 drafted; tool run and commands unseen",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "79347590aa05df1b",
+   "claim": "CL-1263 reads FIXED, so no OPEN row owns that gate's red, which is correct.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1718 says built provisional, not FIXED status",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "814a0b44c2e4f6e3",
+   "claim": "Who logs: the queue is read out on the nightly receipt as one line (DRAFTED n standing red(s): <path>) and handed to amos-assistant, which routes owners and closes nothing.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Receipt line design only in note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "83d529bd23fd5886",
+   "claim": "A red seen only in one close's environment is not drafted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Only the note states it; build not in tree",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "90209438218f657e",
+   "claim": "What it does change is who is asked to log rows, a routing act that the assistant owns (addendum 1134 places asks with amos-assistant).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Addendum 1134 not confirmed in ledger search",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "9056dc77f082351b",
+   "claim": "It read RED there (\"the build is not landed\").",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "Script has RED 'build is not landed' branch; commit unreadable",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "92db8441f4a0614a",
+   "claim": "All hold in 200 worlds per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "two fixed seeds green; loop is 200 worlds",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "944bcc2e7662ea13",
+   "claim": "M2: no draft cell names a session, on the live record or in 200 worlds per seed, and every candidate is an OPEN row naming the file.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "M2 defined, 200-world loop, record m2_live_fails empty",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "97dd684e4171f8b5",
+   "claim": "Step 2 read 37 over 8 promotions; the count was reported, not predicted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "37 over 8 promotions only in research note",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "a1de609ec97cbe4d",
+   "claim": "Verdict: GREEN on all three seeds, 0 failures.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "GREEN on two seeds; 88123 run not recorded",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "a35b076970706005",
+   "claim": "It names the OPEN rows, and their clusters, whose cells name the red's FILE, as CANDIDATES for triage, labelled as such (a declared-owner analogue, B).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Gate M2 checks candidates are OPEN rows; build absent",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "a3d1170c508cc9df",
+   "claim": "M1 (live): the newest failed promotion has 104 failing nodes, 30 of them UNOWNED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "m1_routes 104, m1_unowned 30",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "c2f214544f7cdf8f",
+   "claim": "R-F91-7 excuses exactly as before, and O3 (the tool logs) was dropped for re-opening it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "R-F91-7 and O3 dropped; only the note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "ca6bc51608975d25",
+   "claim": "Agreement: the code (peer_draft reaches the register), the ruling (R-F91-7 keeps the excuse exact-node and away from the closer) and the industry sources (one tracked item per failing test, closed after a stable period) agree on the shape.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "Agreement line exists only in the note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "cd26180e3ca0f9ae",
+   "claim": "24 are drafted. select's condition holds both ways, and no drafted node is named exactly in an OPEN row.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "m1_drafted 24, m1_fails empty",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "d741cf7160bfc5c1",
+   "claim": "Record: artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json (fixed seeds 20261215 and 1457); a fresh seed of 88123 was run as well.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "Record has the two fixed seeds; 88123 only in note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "dbd8b4fa43749f6a",
+   "claim": "The tool logs nothing. R-F91-7's LOGGER_IS_CLOSER and HOLDER_IS_CLOSER stand untouched, and a draft is evidence, never an excuse.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1457_standing_drafts.py",
+   "why": "Gate M5 AST check asserts it; build unreadable",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  },
+  {
+   "key": "f2c8fe81a2f94406",
+   "claim": "They include scripts/mc_cl242_sitting_reach.py (TIMEOUT, 23 nights, 13 closes), scripts/mc_cl1073_backup_told.py (RED, 9 nights, 2 closes), and this session's own scripts/mc_cl1263_manager_acts.py (TIMEOUT, 3 nights).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json",
+   "why": "no per-node states or night counts on disk",
+   "run": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44"
+  },
+  {
+   "key": "ffc1dc223dc8793a",
+   "claim": "The owner measurement's N is 28, stated beside it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1457-standing-reds-drafted.md",
+   "why": "N=28 stated only in the note",
+   "run": "a5354b17-4d12-44c4-947c-d2c81b33616b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a5354b17-4d12-44c4-947c-d2c81b33616b",
+   "cost_usd": 0.3130233,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "d48c2d6c-5210-4ba2-ba77-49f3f359fd44",
+   "cost_usd": 0.34774030000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-14"
+  }
+ ]
+}
