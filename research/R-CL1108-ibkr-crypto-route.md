@@ -171,3 +171,26 @@ So the Sharia question cannot even be put to a scholar in its exact form yet: th
 - **A settles** only that possession may be constructive, by custom, and that the asset class itself is disputed: Malaysia counts it as mal, Egypt prohibits it.
 - **B shapes the cost:** the USD 1.75 minimum and Paxos/Zero Hash custody.
 - **Nothing graded A or B makes the IBKR route cheaper at our sizes or settles its custody.**
+
+## 3. Step 1 again — the refined options, broken on our records (2026-12-14)
+
+Step 2 changes the options in two ways. The cost comparison turns on order size, which is ours to measure. The Sharia question cannot be asked in its exact form until the IBUK custody facts are known, and those are not ours to fetch: the pages refuse automated reads and the account terms sit behind his login.
+
+- **R0. Kraken stays the only crypto route. No IBKR crypto schedule and no route. CL-1108 is disposed as costed and compared, with dated re-raise conditions.**
+  - Broken on the fills store: every real order (USD 0.94-19.69) is 11-233x cheaper on Kraken.
+  - Broken on `placeholder_notional_usd` 1,000: IBKR's fee (18 bps) is below Kraken's (80, or 38 after the deposit). So R0 is only right while orders stay below the break-even. It must carry the condition that re-opens it: an order at or above **USD 461 a side** once the AoP rung holds, or USD 219 before it (derived, section 1.2).
+  - The UK regime from **2027-10-25** may change IBUK's routing (A, FCA).
+  - What R0 does NOT say: that IBKR is Sharia-unacceptable. The question is not put, because the route does not pay at our sizes.
+  - Survives the seven checks: no settled ruling is re-opened (379 and 1596 stand). No module is duplicated. No new number enters a decision path, because the triggers are re-raise conditions recorded in the LEFTOVERS, not code.
+- **R1. Facts first.**
+  - The act: he reads, in his logged-in IBUK portal, (a) the current crypto commission page (flat 18 bps or tiered; cap), (b) whether coins sit in his name or an omnibus account, and (c) whether on-chain withdrawal exists, for BTC (Paxos) and XRP (Zero Hash).
+  - No order is placed and no conid is requested.
+  - Broken on cost: his time spent on a route that pays nothing at any size we trade.
+  - Survives as the precondition of any later Sharia ask. It is the right first act **if** R0's trigger ever fires.
+- **R2. Put the full Sharia question now** (is the IBKR custody route acceptable?).
+  - Broken on section 2.2: the question has no exact form while the custody facts are unknown. No standard-setter has ruled on the route, so an answer now would be a ruling on a hypothetical.
+  - It also spends a Sharia ruling on a route that is dearer at every real order size. Dropped, because it cannot be made honest yet, not because it lost a comparison.
+- **O1 and O3** (register IBKR and route by cost or size) stay broken as in section 1.3. Both need R1's facts and then R2's ruling first.
+- **O4** (a what-if preview on a crypto conid) is folded into R1: the facts he needs are account terms, not a price, and a preview would be the conid request ledger line 52354 declines.
+
+**The one thing our own records cannot settle:** the order size the estate will trade crypto at once evidence supports a pilot. The fills store says USD 1-20. The config's placeholder says 1,000. These sit on opposite sides of the break-even, and that is the reason R0 carries a size trigger rather than a verdict for all time.
