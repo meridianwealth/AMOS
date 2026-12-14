@@ -8,6 +8,8 @@
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -84,3 +86,29 @@ Read by a research-leg agent on 2026-12-14. Depth is stated for each source, and
 - **Dedup and staleness, measured (D).** `research/data/R-CL1457/step2_overlap.py`: the last 8 failed promotions carried 221 distinct failing nodes, and red_routing reads 93 of them UNOWNED. Of the close's 258 distinct UNKNOWN reds, **121 do not fail in any of those 8 nightlies**: gone since, or red only in a close's environment. 37 are UNOWNED in the promotion AND UNKNOWN in closes, which is the standing set by two independent readings.
 - **The declared-owner analogue we already hold:** red_routing's DECLARED key, an OPEN row naming the node's path. 110 of the 258 have their FILE named in an OPEN row (NOT_EXACT), so a row naming the file is the nearest thing this estate has to a code-ownership record (Atlassian and Meta, B).
 
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1457-1: RECOMMEND O2, refined by step 2 (PROVISIONAL, self-resolved)
+
+**One draft per standing red, written to one queue, never logged by a closer.**
+
+1. **Which reds are drafted: two independent readings.** A node is drafted only when it is UNOWNED in the newest failed promotion (`red_routing.route`) AND either UNKNOWN in at least one close or red in two consecutive failed promotions (red_routing's AGE >= 2). A red seen only in one close's environment is not drafted. This uses the 121-of-258 measurement (2.1); no new number is introduced, and AGE is red_routing's own field.
+2. **One draft per node**, keyed by the node id, rewritten in place when it is read again. It is never one per close, because repeats are what wear alerts out (Ancker, A; Uber's "one ticket per group", B).
+3. **The draft's shape is `red_cause.peer_draft`'s** (proven: 55 of 59 PEER drafts reached the register). The cells the door makes a session decide stay `<decide>`.
+   - **The owner cell never names a session from file history.** That is wrong 0 times in 28 on our record (2.1, refuting the industry fallback for this estate).
+   - It names the OPEN rows, and their clusters, whose cells name the red's FILE, as CANDIDATES for triage, labelled as such (a declared-owner analogue, B).
+   - Where none exist it says `<decide: no row names this file>`.
+4. **Withdrawal, not first-green deletion.** A draft is marked WITHDRAWN, never deleted, when its node is absent from the newest failed promotion's failing set AND from every close finished since the draft was written. It is redrafted if the node reds again. Not on the first green run, as Microsoft, Uber and Atlassian (B) all wait for a stable period. Our stable period is "a full nightly with no reading", the store's own cadence, so no new number.
+5. **Who logs:** the queue is read out on the nightly receipt as one line (`DRAFTED n standing red(s): <path>`) and handed to amos-assistant, which routes owners and closes nothing. It logs through the door with `assign_to`. **The tool logs nothing.** R-F91-7's `LOGGER_IS_CLOSER` and `HOLDER_IS_CLOSER` stand untouched, and a draft is evidence, never an excuse.
+
+**Why PROVISIONAL:** it changes no verdict and adds no number. What it does change is who is asked to log rows, a routing act that the assistant owns (addendum 1134 places asks with amos-assistant). That is self-resolved under Hussain's standing rule that a ruling never parks a build, and routed to amos-assistant with this note.
+
+### 3.2 The seven break-test items, against the recommendation
+
+- **Reused holdout, hindsight labels, small N per cell, uncounted trials:** not applicable; there is no estimator and no trial. The owner measurement's N is 28, stated beside it. 0 of 28 refutes the heuristic, which is what it is used for here; it proves nothing about any other owner rule.
+- **Cost differences:** none.
+- **A settled ruling it re-opens:** none. R-F91-7 excuses exactly as before, and O3 (the tool logs) was dropped for re-opening it.
+- **An existing module it duplicates:** none. It reuses `red_routing.route` and `red_cause.peer_draft`'s shape, and adds the queue and the withdrawal. `capability_inventory --check draft` is to be run at build time and recorded.
+- **What would make it dishonest:** a draft read as an excuse, or an owner guessed from history. Both are excluded by construction, and both are planted below.
+
+**Agreement:** the code (`peer_draft` reaches the register), the ruling (R-F91-7 keeps the excuse exact-node and away from the closer) and the industry sources (one tracked item per failing test, closed after a stable period) agree on the shape. They DISAGREE on the owner: every industry source falls back to file history, and our record refutes that 0 times in 28. The build follows the record and names only declared candidates.
