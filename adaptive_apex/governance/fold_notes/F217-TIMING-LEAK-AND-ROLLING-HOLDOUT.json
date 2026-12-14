@@ -1,11 +1,12 @@
 {
- "addendum": 1621,
+ "addendum": 1761,
  "cluster": "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
  "dispositions": {
   "1030": "DONE",
   "1063": "DONE",
+  "1065": "DONE",
   "774": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A10"
+ "session": "A5"
 }

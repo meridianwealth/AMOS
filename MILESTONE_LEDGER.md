@@ -124641,3 +124641,19 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). Records cited: `research/R-CL1411-
 LEFTOVERS:
 - R-CL1411-1, the READY ask of the slice's size, put to Hussain `CL-1411` (RULING)
 - CL-1435's consumer half, logged as its own row `CL-1444` (LIMIT)
+
+## Addendum 1761 — F217 / CL-1065 FOLDED DONE as ruled, nothing built: R-CL1065-d (keep ARCH-06 §46.9's most-recent 25% held-out cut) was answered by Hussain's Q2 under addendum 1743, R-CL1065-2 was ruled as built (addendum 1625's dated note), and R-3 is owed only when its trigger fires; CL-1063 fold-noted DONE (session A5, worktree wt-A5, 2026-12-14)
+
+**What was open.** F217's hand carried CL-774, CL-1030, CL-1063 and CL-1065. CL-774 and CL-1030 were fold-noted DONE under addendum 1509. CL-1063 was built by A10 at 07a53f4a (addendum 1621) and its register cell reads DONE, but the fold note did not carry it, so the dispatcher still read it open. It is now fold-noted DONE (3f4f4e19). CL-1065 was left open on two LEFTOVERS of addendum 1625: R-3 and R-d.
+
+**R-d is ruled (R2: checked before asking).** On 2026-12-14 I parked F217 on "act: Hussain rules R-CL1065-d". amos-assistant then pointed to the record: addendum 1717 folded R-CL1065-d into CL-1269's Q2 (research/R-CL1269-split-reliability-and-holdout-design.md line 353: *"This also answers A3's R-CL1065-d"*). Hussain answered that Q2 *"yes. thats okay"* under addendum 1743, which keeps §46.9's one contiguous most-recent block of at least 25%. amos-assistant bound the two with a dated note under 1743 (744b3a32), and I read that note on the ledger before writing this. The cut stays, so no code changes. That matches the CL-1065 note's own recommendation (research/R-CL1065-holdout-wear-four-steps.md).
+
+**R-1 and R-2 were already ruled.** R-CL1065-2 (the read-back census adaptive_apex/research/readback_census.py, and hunt_allocation.find_instruments) was ruled *"yes"* as built (addendum 1625's dated note).
+
+**R-3 is not owed today.** Its two triggers (research/R-CL1065-2-readback-audit-four-steps.md section 5.1) were replayed by A3 on data/loop_state/bg_hunt_allocation.jsonl on 2026-12-11 (addendum 1625's dated note): 437 plans, focus unmoved since the first plan, family_prior SHADOW and never ADOPTED. A trigger-gated measurement is a stated limit, not an open build.
+
+LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED; neither has happened (A3's replay, 2026-12-11)
+
+RULINGS: R-CL1065-d RULED by Hussain, *"yes. thats okay"* (Q2 under addendum 1743, keep §46.9's cut; bound at 744b3a32). R-CL1065-2 RULED earlier (*"yes"*). PROVISIONAL: none.
+
+FILES. adaptive_apex/governance/fold_notes/F217-TIMING-LEAK-AND-ROLLING-HOLDOUT.json (CL-1063 DONE at 3f4f4e19; CL-1065 DONE in this landing); vault 05-build/open-items.md (the CL-1065 Status cell, 42391756); `MILESTONE_LEDGER.md` (this addendum). Tests: none run (a ledger, register and fold-note landing; no code changed).
