@@ -192,3 +192,49 @@ ground from standing, and it makes the oracle's unsoundness visible to whoever n
 direction finding is still logged, because it is true whatever is ruled here.
 
 **Not asked:** D1 (not a repair by §46.3's definition), D4, D5 (broken in step 1).
+
+**Four-step: step 4 of 4** (step 3 committed b0e73472)
+
+## 4. Step 4a: pre-registration (committed before the gate script exists)
+
+**Gate:** `scripts/mc_cl1044_e2_3_direction.py`, committed ALONE after this section and before any scored run. Seeds:
+fixed **1044**, fresh **2026121400**; the fixed seed runs twice and must reproduce byte-identically. Record through
+`gate_report.write_record` under `artifacts/mc_cl1044_e2_3_direction/`. The oracle is the shipped
+`family_e.e2_3_oracle`, called on a copy of the shipped `run_scenario("E2-3")` record whose `cost_resolved_bps` is set
+per bucket (step 1's N2 method): the shipped path, not a re-implementation. No wall clock. Every prior is **chosen a
+priori** with its reason; none is fitted. 10,000 worlds per seed.
+
+**The question:** on worlds consistent with U1 and N4, how often is E2-3's PASS false (the system's cost runs opposite
+to the venue's true hourly shape between 10 and 22 UTC), and does the FAIL stay trustworthy?
+
+**World (a priori).** A true Kraken hourly spread shape `s(h) = 1 + (r - 1) * exp(-d(h, p)^2 / (2 w^2))`, `d` the
+circular hour distance. Peak `p` uniform on {13, 14, 15, 16} (N4's widest hours; U1 *"close to open of the major stock
+markets"*); width `w` ~ U[2, 5] hours (a priori: a peak spanning one equity open, not the whole day); ratio `r` ~ U[1.3,
+8] (U1's main-effect ratios to N4's p90 ratio). Observations at hour `h`: lognormal around `s(h)`, sigma 1.0 (a priori:
+N4's median-to-p90 spread is about an order of magnitude).
+**Systems**, each resolving cost at 10 and 22 UTC as `80 + k * x(h)` bp, `k` = 1 (a priori: the few-bp level of U1 and
+N4, N5):
+- **FLAT** `x` = 0 (Apex today). **SESSION** `x` = 0 on Kraken (N3: CONTINUOUS at both hours).
+- **HOUR_FULL**: `x(h)` = median of 200 observations at every hour.
+- **HOUR_N4**: `x(h)` = median of N4's own per-hour counts of observations (step 1 record), hours with fewer than 30
+  falling back to the median over all observed hours (UTC_22 has 0, so it always falls back).
+- **HOUR_REFUSE**: as HOUR_N4, but an hour with fewer than 30 observations resolves NO cost (the registry's *"no nearest
+  match"* rule), so its bucket carries `None`.
+**Truth (G):** a system meets S2 on the venue traded iff `sign(x(22) - x(10)) == sign(s(22) - s(10))` and the two
+resolved costs differ at the oracle's 0.1 bp grain.
+**Reported per system:** P(PASS), P(G), soundness P(G | PASS), completeness P(PASS | G); and P(s(22) > s(10)), the
+support the injected direction (wide at 22) has under the prior.
+**Criteria (set the exit):**
+- **G-C1:** FLAT and SESSION PASS rate = 0 on every seed (the trustworthy FAIL; recommendation item 1).
+- **G-C2:** completeness of HOUR_FULL >= 0.95 on every seed (a system that follows the venue passes).
+- **G-RED (plant):** HOUR_FULL restricted to worlds where `s(10) > s(22)` (the venue opposite to the injection): its
+  PASS rate must be >= 0.95 while G against the INJECTED direction is false, i.e. the gate sees the oracle pass a system
+  that runs against the quotes the scenario injected. **G-GREEN (twin):** HOUR_FULL on worlds where `s(22) > s(10)`
+  passes at >= 0.95 with the injected direction agreeing.
+**Decision readings (recorded either way, do not set the exit); predictions stated now:**
+- P(s(22) > s(10)) under the prior: **predicted < 0.25** (22 UTC is 6 to 9 hours from the peak, 10 UTC 3 to 6). If it is
+  >= 0.5 the coupling finding of section 3 is weak and is restated so.
+- Soundness of HOUR_N4 against G: **predicted >= 0.7** (it uses the venue's own shape, falling back at 22).
+- HOUR_REFUSE PASS rate: **predicted 0** (UTC_22 resolves nothing, the oracle sees one bucket and fails at its guard).
+
+**Exit:** 0 iff G-C1, G-C2, G-RED and G-GREEN hold on both seeds and the fixed seed reproduces.
