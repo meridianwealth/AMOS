@@ -124545,3 +124545,36 @@ RULINGS: none yet. R-CL1451-1 A' BUILT PROVISIONAL for Hussain's confirm or over
 FILES. `scripts/mc_r_cl1007_1_run2.py`, `scripts/mc_r_cl1007_1_cue_and_dispositions.py` (2ac73998, ec7336c0); `adaptive_apex/governance/accepted_reds.py`, `adaptive_apex/alerts/rulings.py`, `adaptive_apex/health/governance_interval.py`, `adaptive_apex/reporting/l_emitter.py`, `scripts/mc_cl307_ruling_record.py`, `scripts/mc_cl313_ruling_anchor.py`, `scripts/mc_r_cl1451_1_pinned.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, the tests and fixtures above, and the research notes and `research/f35_runs/` (ec7336c0); `adaptive_apex/governance/fold_notes/F35-SITTING-RULING-ROUTE.json` and `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none. Every F35 row is dispositioned by this addendum and 1754.
+
+## Addendum 1756 — F340 / CL-1346 BUILT PROVISIONAL at 525ffa4c (R-CL1346-1, E3): the weekly BHY keeps door_p and its decision, and each week record and each promoted block now carries door_p's MEASURED over-rejection at its bar, so the effective FDR is read beside q (session A1, worktree wt-A1, 2026-12-14)
+
+**The hand.** F340-DOOR-P-TAIL-RECORD, row CL-1346, dispatched to A1 from batch B-2026-12-11c (Hussain, 2026-12-11: "yes"), ruling-held: build the recommendation of record PROVISIONAL. Claimed PROVISIONAL at 82441c7a on `research/R-CL1346-1-door-p-tail.md` (READY on `tools/ask_readiness.py`); built on the tree synced to 0d140b5d. Sections 1 to 6 of the note are A2's four steps (F18, prereg eebb71a0, gate `scripts/mc_r_cl1346_1_door_tail.py` 200345c1, results 5e1c47ca: AMBER on both seeds, E3 adopted). Section 7 is this build.
+
+**The row (R4, with file and quote).** `adaptive_apex/research/batch_control.py` `close_week` feeds `door_p` (1 - PSR(SR, 0)) to `look_ledger.phase_end_control`, and the week record carried only *"procedure": PROCEDURE, "q": c.q*. The gate run `research/cl1346_runs/mc_r_cl1346_1_run.txt` reads door_p on the store null at 2e-5 *"27.73 (cb97.5 67.65)"* on daily cells and *"5.51"* intraday. Answered at step 5 (the store that records what happened, through A2's rebuild).
+
+**The gap, named (R3).** Missing: any reading of door_p's measured tail error where the weekly BHY is read. Today a closed week says q 0.05. At m 300, its rank-1 bar is 2.65e-5, where daily door_p rejects a true null about 23 times too often, so the effective level is near 1, not 0.05.
+
+**What is built.** door_p and the decision are untouched.
+- `TAIL_CALIBRATION` holds door_p's ratio and its cell-bootstrap 97.5% upper at 1e-2, 1e-3, 1e-4 and 2e-5, daily and intraday. Each figure is the larger of the two seeds in the run of record (derived from data).
+- `tail_reading` interpolates log-log inside [2e-5, 1e-2]. Outside that range it reads UNMEASURED and names the nearest measured point, never a bound (R4 (c)).
+- `week_tail` reads at the week's rank-1 bar q / (m c(m)). It gives a reading per frequency group present, the look-weighted factor, its upper, and `effective_q` = q x factor (section 3's a-priori scaling, not cited). `effective_q` is None where any group is unmeasured.
+- The week record carries `door_p_tail`, and a PROMOTED row's block carries the reading at its own p. `scripts/loop_background.py` is unchanged: it already writes `WeekClose.record`.
+
+**What it does that the check does not require.** It reads each promoted pass at its own p, so a reader of that pass sees how far its discovery rests on the tail. It weights a mixed week by its looks. It refuses a number outside the measured alphas rather than extrapolate one.
+
+**Measured on the live stores (derived from data, 2026-12-14; evidence@e9a864b7b92a).** `data/loop_state/bg_failures.jsonl` has 311 rows carrying door_p, every one with an interval (1d 172, 4h 63, 8h 48, 1h 24, 15m 4). No pending store and no week record exist, so no week has closed. The build changes no record now; it reads the next close.
+
+**Proof.**
+- `tests/test_cl1346_door_p_tail_record.py`, 7 collected. On HEAD 0d140b5d: 5 failed (the plants), 2 passed (the twins: the decision is BHY on door_p unchanged; door_p is 1 - PSR unchanged). On the build: 7 passed. With `tests/test_cl697_batch_control.py`: 21 collected, 21 passed. One plant pins the table to the run text.
+- Focused WITH scanners (`tools/suite_time.py focused --base 0d140b5d`, 63 files): 1002 collected, 1002 passed. Live lane: 4 collected, 4 passed (sealed, snapshot 0c6407ee6583).
+- Simulation leg: the gate run of record is the calibration. No figure, threshold or policy moves a decision, so no new MC.
+
+**Break-test, the seven items** (note section 7). Holdout, labels, trials and cost: none touched. Small N: the 121 and 136 cells' upper bound is recorded beside every ratio. f5c169cc stands: the decision is BHY on door_p as before. It duplicates nothing; it reuses `look_ledger.bhy_power_floor`.
+
+RULINGS: R-CL1346-1 PROVISIONAL (E3, door_p kept with its measured over-rejection recorded at each week's bar), built on the dispatcher's ruling-held route (ledger 0766b79b) for Hussain's ruling via amos-assistant. Overturn = revert this build. The choice it leaves him, from the note's section 6: E3 (power kept, recorded tail error of 5 to 28 times at the bar) or E1 (batch means capped, valid on daily cells, about a tenth of the power).
+
+LEFTOVERS:
+- LIMIT — the calibration is door_p on the 274 rows judged to 2026-12-10, so a heavier judged population can understate it, and each record names its basis
+- LIMIT — a week whose bar is below 2e-5 (m above about 2000) reads UNMEASURED with no effective level
+
+FILES. `adaptive_apex/research/batch_control.py`, `tests/test_cl1346_door_p_tail_record.py` (new), `research/R-CL1346-1-door-p-tail.md` (section 7), at 525ffa4c. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`, the Status cell of CL-1346.
