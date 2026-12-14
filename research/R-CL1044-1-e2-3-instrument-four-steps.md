@@ -238,3 +238,14 @@ support the injected direction (wide at 22) has under the prior.
 - HOUR_REFUSE PASS rate: **predicted 0** (UTC_22 resolves nothing, the oracle sees one bucket and fails at its guard).
 
 **Exit:** 0 iff G-C1, G-C2, G-RED and G-GREEN hold on both seeds and the fixed seed reproduces.
+
+*Dated amendment to section 4a, 2026-12-14 (session A2), committed BEFORE the gate script exists and before any run,
+reported as U5 asks:* writing the gate showed that under the prior above **`s(22) > s(10)` cannot occur**: with the peak
+at 13 to 16, `d(10, p)` is 3 to 6 and `d(22, p)` is 6 to 9, so 22 is never nearer the peak (at `p` = 16 the two tie
+exactly). G-GREEN as written would run on an empty set and fail by construction. **Amended:** G-GREEN runs on the SAME
+drawn worlds with the peak moved by +8 hours (21 to 24, i.e. 21, 22, 23, 0 UTC), which puts 22 nearer the peak than 10;
+HOUR_FULL must PASS at >= 0.95 and run with the injected direction (`x(22) > x(10)`) at >= 0.95. G-RED's "G against
+the injected direction is false" is made explicit: on worlds with `s(10) > s(22)`, HOUR_FULL's PASS rate >= 0.95 AND
+its share with `x(22) < x(10)` >= 0.95. Exact ties (`s(22) = s(10)`, at `p` = 16) are counted and reported, and G is
+false on them. The prediction P(s(22) > s(10)) < 0.25 is now known to hold by construction (it is 0) and carries no
+evidential weight; it is kept only so the record shows it was made.
