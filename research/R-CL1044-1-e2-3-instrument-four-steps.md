@@ -100,3 +100,45 @@ ARCH-06 §46.3 (vault `01-architecture/S46-probability-and-stress-assessment.md`
 verdict. D2 and D3 survive as §51 candidates, his. D1 is not a repair on §46.3's own definition. D4 and D5 are out.
 The R4 clause (a) contradiction CL-1044 names (the harness against S1 as 491 reads it) resolves as: **S4, the oracle,
 is calendar-agnostic and agrees with the harness; S1's sentence is narrower than S2 and S4; 491 read S1.**
+
+**Four-step: step 2 of 4** (step 1 committed 0eebedbc)
+
+## 2. Step 2: sources, graded, quoted from full text, at each break of step 1
+
+One `research-leg` run, 2026-12-14 ~20:05Z, at the breaks of section 1.3 (D0's weak points, D1/D2's §46.3 scope, the
+hazard on a 24h venue). **Every row marked FULL TEXT was then re-checked by this session**: the three PDFs were fetched,
+their text extracted locally (`pypdf`, whitespace and hyphenation normalised) and each quote searched for; all six
+quotes below were FOUND (Barr's with the PDF's own break, *"partially cor- rect"*). A row read only as an abstract or
+second-hand is listed and **NOT USED**. T1 and T2 of `research/R-F85-four-steps-CL286-3-CL797-1.md` section 2.2 were
+re-checked there by A14 and are cited, not refetched.
+
+| Grade | # | Finding | Verbatim | Source | Depth |
+|---|---|---|---|---|---|
+| A (peer-reviewed; replicated in direction only, by U2 which is unread) | U1 | Hour-of-day effect in BTC-USD SPREADS on a 24h venue (Bitstamp, Jan to Apr 2022, 1.5M trades, hour dummies, chi-squared(23) = 7,029). Widest near the major stock-market opens. Ratios derived by the leg from Table 3 main effects only: about 1.28 between 10 and 22 GMT, 1.89 widest to narrowest, about 4.4 to 7.3 bp | *"the bid-ask spread and trading volume exhibited both the day of the week and the hour of the day effects"*; *"The wider spreads and larger trading volumes were found present close to open of the major stock markets"* | Milobedzki 2023, Ekonomia i Prawo 22(2), apcz.umk.pl/EiP/article/download/40510/35947/114270 | FULL TEXT |
+| A | U2 | Lowest spreads on three US crypto exchanges (GDAX, Gemini, Kraken) in US trading hours | — | Dyhrberg, Foley & Svec 2018, Economics Letters 171 | ABSTRACT / SECOND-HAND, **NOT USED** |
+| A | U3 | Illiquidity peaks 16:00 to 17:00 UTC across 38 exchanges | — | Brauneis, Mestel & Theissen 2025, RQFA 64(1) | ABSTRACT-ONLY, **NOT USED** |
+| A | U4 | **Argues the other way (partial):** Kraken 2019 order-book variation by hour is economically small | *"economical significance is rather small"* | Angerer, Gramlich & Hanke 2025, JRFM 18(3):124 | read through a summariser, not re-checked, **NOT USED** |
+| A (normative; three of four authors at the Center for Open Science, which runs the OSF registry: an interest in preregistration, stated) | U5 | A preregistered plan may be changed if the change is reported, and a change after the data are seen carries bias even when reported | *"Jolene can transparently report changes that were made and why"*; **the other way, same paper:** *"There is certainly increased risk of bias with deviations from analysis plans after observing the data, even when changes are reported transparently"* | Nosek, Ebersole, DeHaven & Mellor 2018, PNAS 115 (preprint text), errorstatistics.com/wp-content/uploads/2017/07/nosek-et-al-preregistration-revolution.pdf | FULL TEXT |
+| A (peer-reviewed survey) | U6 | An oracle D is SOUND iff D(a) implies G(a) (its pass is true), COMPLETE iff G(a) implies D(a); a usable oracle may be only partially correct; a changed requirement does not join the old oracle | *"While test oracles cannot, in general, be both sound and complete, we can, nevertheless, define and use partially cor- rect test oracles"*; *"the new test oracle cannot simply union the new behavior with the old test oracle"* | Barr, Harman, McMinn, Shahbaz & Yoo 2015, IEEE TSE 41(5), discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf | FULL TEXT |
+
+**Searched for and not found:** any source showing BTC spreads with NO hour-of-day variation (three queries, listed in
+the leg's report). The only counter-evidence is U4 (unused) and N5's level bound. No external source measures Kraken by
+hour; N4 is ours and is the only matched-venue figure.
+
+**What step 2 does to each break.**
+- **The hazard on a 24h venue (D0's ground, 491's claim):** U1 (A, full text) adds a SPREAD measure to T1's Amihud one:
+  BTC spreads vary by hour on a 24h venue, widest near the equity-market opens, which is where N4 puts Kraken's widest
+  hours (13 to 16 UTC). Two sources and our own store agree in shape. **They also agree in level: a few bp**, against
+  80 bp/side charged (N5). So the hazard E2-3 names is real on the venue traded and small in cost today; *"materially
+  wider"* (S1) is met in ratio and not in level, and nothing here says which S1 meant.
+- **D0's oracle limit, in U6's terms:** `e2_3_oracle` is COMPLETE and NOT SOUND for S2. Every system that meets S2
+  passes it (completeness), so **its FAIL is trustworthy** (contrapositive: D fails implies G fails); but REVERSED passes
+  it while failing S2 (N2), so **its PASS is not**. Today's verdict is a FAIL, the half that can be trusted. U6 also says
+  a partially correct oracle is a usable oracle, not a defective one: the limit is recorded, not grounds for removal.
+- **D1 and D2 (change the instrument or the words):** U6's second quote is against widening an oracle by union with a
+  new behaviour; U5 permits a reported change but names the bias of a change made after the data are seen. E2-3's FAIL
+  has been seen since 2026-08-08. Both sources read the same way as §46.3's freeze: a change now is a §51 amendment
+  with its own ruling and reported as one, never a repair.
+- **D3 (a sibling on a session venue):** nothing in step 2 breaks it. U1's *"close to open of the major stock markets"*
+  says the equity session shapes crypto spreads too, so a session-venue sibling would test a related hazard, not a
+  duplicate one.
