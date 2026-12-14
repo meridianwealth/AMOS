@@ -1,0 +1,75 @@
+{
+ "seed": 7,
+ "reps": 400,
+ "B": 300,
+ "pass_rates": {
+  "20": {
+   "D": {
+    "null": 0.03,
+    "edge": 0.1825
+   },
+   "D+Wt": {
+    "null": 0.0375,
+    "edge": 0.19,
+    "gain_se": 0.00901735308400442
+   },
+   "D+Dw": {
+    "null": 0.04,
+    "edge": 0.1875,
+    "gain_se": 0.00936251256896406
+   },
+   "uncounted": {
+    "null": 0.1325,
+    "edge": 0.375
+   }
+  },
+  "160": {
+   "D": {
+    "null": 0.0125,
+    "edge": 0.125
+   },
+   "D+Wt": {
+    "null": 0.015,
+    "edge": 0.1575,
+    "gain_se": 0.011893823295368635
+   },
+   "D+Dw": {
+    "null": 0.0175,
+    "edge": 0.1625,
+    "gain_se": 0.011316117323454875
+   },
+   "uncounted": {
+    "null": 0.0975,
+    "edge": 0.3375
+   }
+  },
+  "plant_zero_cost": {
+   "uncounted": 0.1275,
+   "counted": 0.04
+  }
+ },
+ "verdict": {
+  "false_pass_line": 0.08269174207655505,
+  "plants_ran": 1,
+  "plant_red": true,
+  "twin_green": true,
+  "counted_false_pass_ok": true,
+  "gain_Wt": {
+   "20": 0.007500000000000007,
+   "160": 0.0325
+  },
+  "gain_Dw": {
+   "20": 0.0050000000000000044,
+   "160": 0.037500000000000006
+  },
+  "material_Wt": {
+   "20": false,
+   "160": false
+  },
+  "material_Dw": {
+   "20": false,
+   "160": false
+  }
+ }
+}
+R24: 1 plant RAN; plant RED; twin GREEN

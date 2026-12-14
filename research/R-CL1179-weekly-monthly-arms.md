@@ -1,6 +1,6 @@
 # R-CL1179 — weekly and monthly bar sizes in the hunt, by the four steps (F131 / CL-1179)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4** (complete: pre-registration 754e289a amended 1e1218d6, gate abcee393, results below)
 
 Session A11, worktree wt-A11, 2026-12-14. Handed by the dispatcher (batch B-2026-12-11c, Hussain "yes"), RULING-HELD:
 research by the four steps, then build the recommendation PROVISIONAL (R-CL1179-1).
@@ -264,3 +264,37 @@ and no gain was material. Because the model is deterministic per seed, seeds 121
 third seed is a NEW fresh draw, not 323396.
 
 **Everything else in section 4 stands unchanged**: model, pools, replicates, V1-V3, M, and the decision rule.
+
+## 5. Results of the pre-registered gate (pre-registration 754e289a, amended 1e1218d6; gate abcee393)
+
+Run on 2026-12-14 with 400 null and 400 edge worlds per cost per seed, and 300 resamples. Outputs are in
+`research/data/R-CL1179/gate_1215.txt`, `gate_7.txt` and `gate_621779.txt`. Seeds 1215 and 7 reproduce the first
+run (`prereg1_run/`) exactly, as section 4a said they would.
+
+| Seed | Plant (uncounted, zero-cost null) | Twin (counted) | Counted false-pass, max over pools and costs | Gain D+Wt 20 / 160 bps | Gain D+Dw 20 / 160 bps |
+|---|---|---|---|---|---|
+| 1215 | 0.1525 RED | 0.0325 GREEN | 0.045 | 0.0275 / 0.0375 | 0.0175 / 0.0350 |
+| 7 | 0.1275 RED | 0.0400 GREEN | 0.040 | 0.0075 / 0.0325 | 0.0050 / 0.0375 |
+| 621779 | 0.1600 RED | 0.0325 GREEN | 0.050 | 0.0075 / 0.0125 | 0.0125 / 0.0125 |
+
+The false-pass line is 0.0827. The paired SE of every gain is 0.0075 to 0.0124.
+
+- **V1, V2 and V3 hold on every seed.** The gate is valid.
+- **No gain is material on any seed.** Every gain is under 0.05. O4' is NOT added, and O3' does not displace O1'.
+- **THE RECOMMENDATION STANDS AS STATED: O1'.** No weekly or monthly arm is added. The exclusion of both, with this
+  note as its evidence, is recorded where the hunt reads its arms (`config/hunt_config.yaml`).
+- **What the run shows that the rule did not decide.** At 160 bps, both weekly variants gain 0.0125 to 0.0375 on
+  every seed. That is about 1 to 3 paired SE: the sign is consistent, but the size is under the margin fixed before
+  the run. It is the turnover effect that step 1 measured, recorded as an E-grade observation for any later cadence
+  pre-registration on the crypto class. Nothing is built on it.
+
+**Simulation leg:** scripts/mc_cl1179_weekly_arms.py
+
+**Agreement (restated with the results):** all three legs agree that a longer bar size adds no counted power that the
+daily arm lacks.
+- The store shows differences of a fifth of one SE or less, and a monthly arm that cannot be judged.
+- The literature has no matched test, and it counts every arm as a trial.
+- The simulation finds every weekly gain under materiality at both costs.
+
+They disagree only at the margin. The store and the simulation both show a small, consistent turnover gain at high
+cost. The practitioner sources (grade B) recommend acting on it, and the pre-registered rule does not.
