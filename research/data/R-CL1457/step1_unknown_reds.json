@@ -1,0 +1,2582 @@
+[
+ {
+  "red": "scripts/mc_cl242_sitting_reach.py",
+  "readings": 13,
+  "closes": 13,
+  "last_read": "2026-12-08T13:43:56Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "scripts/mc_cl607_heavy_gates.py",
+  "readings": 13,
+  "closes": 13,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-6c"
+ },
+ {
+  "red": "scripts/mc_cl132_sitting_route.py",
+  "readings": 13,
+  "closes": 13,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "scripts/mc_cl460_label_drift.py",
+  "readings": 13,
+  "closes": 13,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-e0"
+ },
+ {
+  "red": "scripts/mc_cl594_cl605_tree_lifecycle.py",
+  "readings": 12,
+  "closes": 12,
+  "last_read": "2026-12-05T05:15:32Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "scripts/mc_f100_vault_readers.py",
+  "readings": 10,
+  "closes": 9,
+  "last_read": "2026-11-29T12:24:48Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_single_history_channel.py::test_no_bar_endpoint_lives_outside_the_single_channel",
+  "readings": 10,
+  "closes": 10,
+  "last_read": "2026-12-10T22:11:56Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_f53_milestone_score.py",
+  "readings": 9,
+  "closes": 9,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A12"
+ },
+ {
+  "red": "tests/test_f199_stepping_view.py::test_census_no_production_engine_steps_a_rule_unviewed",
+  "readings": 9,
+  "closes": 9,
+  "last_read": "2026-11-20T12:51:14Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "scripts/mc_cl307_ruling_record.py",
+  "readings": 8,
+  "closes": 7,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "scripts/mc_s28f_worktree_tool.py",
+  "readings": 8,
+  "closes": 8,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "scripts/mc_f10_cost_input.py",
+  "readings": 8,
+  "closes": 8,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_cl955_turnover_basis.py",
+  "readings": 8,
+  "closes": 8,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f12_station_four_step.py",
+  "readings": 8,
+  "closes": 8,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "scripts/mc_f12_station_refined.py",
+  "readings": 8,
+  "closes": 8,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "scripts/mc_f21_commit_route.py",
+  "readings": 7,
+  "closes": 7,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_r24_proposal_legs.py::test_the_nonconforming_note_count_only_falls_and_no_note_regresses",
+  "readings": 7,
+  "closes": 7,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_f132_station_timing.py::test_without_the_runners_clock_the_row_is_the_row_it_always_was",
+  "readings": 7,
+  "closes": 7,
+  "last_read": "2026-11-19T06:33:49Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_f132_station_timing.py::test_a_frozen_t2_is_absent_from_the_timing_never_a_zero",
+  "readings": 7,
+  "closes": 7,
+  "last_read": "2026-11-19T06:33:49Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl577_rule_programme.py",
+  "readings": 7,
+  "closes": 7,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_f12_station_rejudge.py",
+  "readings": 7,
+  "closes": 7,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "scripts/mc_f86_build_retirement.py",
+  "readings": 6,
+  "closes": 5,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f86_order_retirement.py",
+  "readings": 6,
+  "closes": 5,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "scripts/mc_register_row_shape.py",
+  "readings": 6,
+  "closes": 5,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "scripts/mc_git_promotion.py",
+  "readings": 6,
+  "closes": 6,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "tests/test_f132_station_timing.py::test_what_runs_after_the_row_rides_on_the_next_row_once",
+  "readings": 6,
+  "closes": 6,
+  "last_read": "2026-11-19T06:33:49Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f91_session_accountability.py",
+  "readings": 6,
+  "closes": 6,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_cl730_one_hand.py",
+  "readings": 6,
+  "closes": 6,
+  "last_read": "2026-12-08T13:43:56Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "scripts/mc_cl762_delay_sweep.py",
+  "readings": 6,
+  "closes": 6,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl762_redo.py",
+  "readings": 6,
+  "closes": 6,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f21_ninth_fold.py",
+  "readings": 6,
+  "closes": 6,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_f132_station_timing.py::test_the_first_cycle_was_due_at_no_scheduled_time",
+  "readings": 5,
+  "closes": 5,
+  "last_read": "2026-11-19T06:33:49Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_health_receipt_findings.py::test_no_receipts_reads_not_graded_and_says_nothing_ran",
+  "readings": 5,
+  "closes": 5,
+  "last_read": "2026-11-20T12:51:14Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A13"
+ },
+ {
+  "red": "scripts/mc_f102_averaged_trading.py",
+  "readings": 5,
+  "closes": 5,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_health_benchmark.py::test_the_recorded_history_holds_no_regression",
+  "readings": 5,
+  "closes": 5,
+  "last_read": "2026-12-01T10:39:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "scripts/mc_cl394_ruled_negation.py",
+  "readings": 4,
+  "closes": 3,
+  "last_read": "2026-11-13T19:33:08Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "tests/test_r24_two_way.py::test_a_declared_gate_declares_both_directions_and_the_shared_path",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_r24_two_way.py::test_nothing_recorded_on_the_ratchet_regressed",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_cl490_whole_window.py",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "tests/test_f98_store_writes.py::test_no_standing_loop_rewrites_a_store_in_place",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-17T11:23:09Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "tests/test_f132_station_timing.py::test_each_stations_time_lands_on_its_own_name",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-19T06:33:49Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_f132_station_timing.py::test_the_cycle_says_when_it_was_due_against_when_it_started",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-19T06:33:49Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_cl557_tester_bar_refresh.py::test_the_tester_cycle_refreshes_before_its_stations_and_only_with_an_instant",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-17T20:37:55Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl313_ruling_anchor.py",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "tests/test_register_order_is_derived.py::test_done_ness_is_derived_from_status_and_cannot_disagree",
+  "readings": 4,
+  "closes": 3,
+  "last_read": "2026-12-01T06:45:36Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "tests/test_register_order_is_derived.py::test_a_row_comes_AFTER_every_live_row_it_declares_as_a_blocker",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-20T03:07:46Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "tests/test_register_schema_conformance.py::test_the_status_column_is_a_claim_from_a_declared_vocabulary",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-11-30T23:44:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_hunt_by_shape.py",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_cl409_g4_intraday.py",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-49"
+ },
+ {
+  "red": "scripts/mc_loop_stage_noop.py",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_cl780_regime_stall.py",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-03T13:08:59Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface",
+  "readings": 4,
+  "closes": 4,
+  "last_read": "2026-12-10T18:53:58Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_commit_route.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-29T00:26:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_r24_proposal_legs.py::test_this_sessions_proposal_note_conforms",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_r24_two_way.py::test_the_health_gates_nonconforming_count_only_falls",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_r24_two_way.py::test_the_benchmarks_untwinned_classes_only_fall",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_f98_store_writes.py::test_the_census_reaches_what_the_loops_launch",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-16T22:53:35Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-01T10:39:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "tests/test_register_order_is_derived.py::test_the_written_column_matches_what_the_register_implies",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-01T06:45:36Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "scripts/mc_cl911_897_redo.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-29T00:26:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f12_station.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-27T09:15:28Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_bar_latency_edge.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-f7"
+ },
+ {
+  "red": "scripts/mc_cl226_inflight_poll.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_cl245_weekly_cadence.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-c5"
+ },
+ {
+  "red": "scripts/mc_cl368_nightly_backup.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_cl482_forward_trusted_prefix.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl584_one_point_station.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f03_data_gate.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "scripts/mc_f10_cost_knowledge_and_bounds.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A11"
+ },
+ {
+  "red": "scripts/mc_build_sandbox.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "scripts/mc_cl880_forward_label.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "scripts/mc_cl910_fresh_step4.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "scripts/mc_cl910_registration_options.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "scripts/mc_cl946_slot_trial.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A13"
+ },
+ {
+  "red": "scripts/mc_cl946_verdict_first.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A13"
+ },
+ {
+  "red": "scripts/mc_f14_lookahead_latency.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A11"
+ },
+ {
+  "red": "tests/test_register_schema_conformance.py::test_a_built_claim_names_what_verified_it",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-30T23:44:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_register_schema_conformance.py::test_every_row_built_today_is_one_line",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-11-30T23:44:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_cl874_landing_turn.py::test_a_waiter_lands_after_the_holder_lets_go",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-01T10:39:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A4"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C20]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C2+C11]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C5+C2]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C10+C2]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C6+C5]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C4+C5]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C7]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C8]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C9]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C12]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C13]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C14]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C17]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C19]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C3+C11+C14]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C9+C11]",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_two_faults_in_one_fix_are_each_named_by_their_own_module",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_cl245_shape_a_late_copy_of_one_line_is_held_and_names_no_one_elsewhere",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl981_script_console_utf8.py::test_plant_every_script_that_prints_nonascii_sets_utf8_first",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-02T21:49:27Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl405_receipt_chain_watch.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-7a"
+ },
+ {
+  "red": "scripts/mc_f151_hook_upkeep.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_cl406_adopt_negation.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-e0"
+ },
+ {
+  "red": "scripts/mc_cl413_partial_scope.py",
+  "readings": 3,
+  "closes": 3,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-e0"
+ },
+ {
+  "red": "tests/test_f45_citation_artifacts_path.py::test_the_instance_a_tracked_rulings_sitting_script_resolves",
+  "readings": 2,
+  "closes": 1,
+  "last_read": "2026-11-10T08:35:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_artifact_records.py::test_an_r24_rebaseline_is_a_new_dated_record_and_the_newest_governs",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-10T23:08:08Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "scripts/mc_cl400_live_store_head.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "scripts/mc_f21_governance_tooling.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_health_nightly_smoke.py::test_the_real_nightly_runs_clean_in_an_estate_copy",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-20T12:51:14Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "tests/test_health_benchmark.py::test_every_logged_fault_has_a_class_and_no_class_is_invented",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-30T09:25:00Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "tests/test_addendum_citations_are_quote_verified.py::test_every_code_path_the_newest_addendum_names_resolves",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-01T06:45:36Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_f200_append_census.py::test_the_estate_has_no_bare_store_append",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-05T07:48:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "scripts/mc_cl265_cl270_rung.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-f7"
+ },
+ {
+  "red": "scripts/mc_cl486_forward_aux_replay.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_f66_artifact_records.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_size_verdict.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "scripts/mc_barclose.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "scripts/mc_cl697_basket_r_legs.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl697_basket_selection.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl697_basket_selection_b3.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl697_basket_size_decide.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl697_fold_refit.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_cl697_us_basket_size.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl742_disk_watch_redo.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl743_final_read.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A14"
+ },
+ {
+  "red": "scripts/mc_cl767.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A10"
+ },
+ {
+  "red": "scripts/mc_cl917_reused_symbols.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A11"
+ },
+ {
+  "red": "scripts/mc_cl917_reused_symbols_v2.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A11"
+ },
+ {
+  "red": "scripts/mc_cl351_cache_pair_journal.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl737.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-05T05:15:32Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A10"
+ },
+ {
+  "red": "tests/test_r24_landing_check.py::test_the_real_tree_surveys_without_crashing",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_r24_proposal_legs.py::test_the_notes_standing_on_words_only_fall_and_are_listed_by_name",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-11-30T12:42:29Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_cl874_landing_turn.py::test_twin_two_landers_inside_the_turn_both_land",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-01T06:45:36Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A4"
+ },
+ {
+  "red": "tests/test_stop_hook_rearm.py::test_the_project_allow_rules_are_exactly_the_ruled_seven",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-02T18:55:25Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "tests/test_done_index.py::test_no_live_row_is_graded_on_a_word_it_does_not_declare",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-02T20:29:46Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_done_index.py::test_every_live_verification_says_how_it_was_earned",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-02T20:29:46Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_done_index.py::test_no_live_verification_rests_on_a_file_no_commit_holds",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-02T20:29:46Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_register_order_seq_handles.py::test_LIVE_BYTES_a_row_planted_to_wait_on_a_live_one_digit_handle_is_held",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-02T20:52:08Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_register_order_seq_handles.py::test_LIVE_BYTES_TWIN_the_same_cell_naming_no_row_holds_nothing",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-02T20:52:08Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl1073_backup_told.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "scripts/mc_r_cl1007_1_cue_and_dispositions.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "scripts/mc_r_cl995_1_misshape_excusal.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "scripts/mc_cl1035_parked_release.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-08T13:43:56Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_rcl958_1_result_gate_detection.py",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-08T13:43:56Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C2]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C3]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C4]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C5]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C6]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C6W]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C10]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C11]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C15]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C16]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C18]",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl676_fold_runner.py::test_twin_a_second_fold_of_the_same_note_is_a_noop",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "tests/test_cl676_fold_runner.py::test_two_folds_in_one_pass_both_land_the_second_on_the_firsts_head",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "tests/test_cl676_fold_runner.py::test_a_moved_tip_is_reread_and_the_fold_lands_on_it",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "tests/test_cl676_fold_runner.py::test_a_tip_that_keeps_moving_defers_the_fold_and_never_drops_it",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "tests/test_cl676_fold_runner.py::test_twin_the_pin_written_is_measure_pins_result_over_the_folded_dispositions",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "tests/test_cl676_fold_runner.py::test_the_names_claimed_are_exactly_the_names_the_fold_touches",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "tests/test_cl676_fold_runner.py::test_a_refold_to_another_value_is_deferred_not_landed",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "tests/test_cl878_close_localisation_cost.py::test_plant_an_earlier_close_s_turn_is_tried_first_and_reproved",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A13"
+ },
+ {
+  "red": "tests/test_cl780_panel_alarm_adopted.py::test_the_panels_own_history_raises_no_false_amber",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_cl780_panel_alarm_adopted.py::test_a_four_day_holiday_look_reads_green",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_cl395_void_reach.py::test_the_census_finds_no_reader_that_bypasses_the_void_list",
+  "readings": 2,
+  "closes": 2,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-18"
+ },
+ {
+  "red": "scripts/mc_f56_done_credit.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-10T21:11:55Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl616_role_registry.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-13T03:08:02Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f93_fx_conversion.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-13T03:08:02Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_spawn_provenance.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-13T03:08:02Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "tests/test_volume_spike_exposure.py::test_no_in_tree_caller_normalises_the_position_before_handing_it_back",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-16T21:48:25Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-16T21:48:25Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_cl134_salted_seeds.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_cl464_fence_roots.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f22_harness_hygiene.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "scripts/mc_f65_occasion_size.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-18T07:51:13Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "tests/test_protocol_lens.py::test_k17_is_a_class_twinned_and_the_nine_reference_rows_moved_to_it",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-20T01:05:17Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "scripts/mc_cl487_bar_clock.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-26T04:02:45Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-e0"
+ },
+ {
+  "red": "scripts/mc_f48_cited_evidence.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl496_wilder_seed.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f98_store_writes.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-28T19:45:37Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_s28f_tree_binding.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-01T08:24:48Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_done_index.py::test_the_32a_row_reads_built_and_verified_against_9b0f0a2",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-30T23:44:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_f45_citation_artifacts_path.py::test_no_citation_that_resolved_before_is_refused_now",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-11-30T23:44:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_done_index.py::test_the_index_is_generated_over_the_whole_register",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-01T19:41:30Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-01T19:41:30Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_done_index.py::test_every_built_claim_names_the_commit_that_satisfied_it",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-01T19:41:30Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_done_index.py::test_an_uncommitted_build_is_its_own_state_not_a_false_done",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-01T19:41:30Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_wave_claims.py::test_the_waves_view_prints_both_layers_and_the_legacy_view_survives",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-03T03:59:58Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_f27_door_and_views.py::test_plant_status_packs_no_ruling_blocked_cluster",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-03T03:59:58Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_ruling_register_conformance.py::test_the_register_does_not_claim_to_be_exhaustive",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "tests/test_cl430_daily_join.py::test_the_default_run_reads_neither_the_census_nor_the_live_leg",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-49"
+ },
+ {
+  "red": "tests/test_f58_live_stores.py::test_an_unchanged_store_is_carried_and_a_new_capture_chains",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "tests/test_l_emitter_vault_walk.py::test_live_the_six_b6_sections_read_honestly",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_learner_loop_arg.py::test_one_loop_measures_only_that_loop_and_names_what_it_skipped",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": null
+ },
+ {
+  "red": "tests/test_cl931_copy_scope.py::test_twin_an_uncopied_record_that_reappears_after_the_clone_is_read",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A12"
+ },
+ {
+  "red": "tests/test_cl763_role_write_record.py::test_twin_a_live_review_read_leaves_no_row[dry_run]",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "scripts/mc_cl404_receipt_chain_anchor.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_f06_trial_slots.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A13"
+ },
+ {
+  "red": "scripts/mc_cl1057_subday_basket_cost.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_cl1069_addendum_race.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl106_cited_owners.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "scripts/mc_cl106_cited_owners_r2.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "scripts/mc_cl279_money_path_source.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "scripts/mc_cl472_store_name_resolution.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "scripts/mc_cl530_ibkr_unreadable.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "scripts/mc_cl701_waiting_alone.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_cl741_undeclared_statistic.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A9"
+ },
+ {
+  "red": "scripts/mc_cl778_tier_pass_power.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "scripts/mc_cl77_bhy_reach.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "scripts/mc_cl875_1_gics_vintage.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A11"
+ },
+ {
+  "red": "scripts/mc_cl964_1_tif_fresh_window.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "scripts/mc_cl973_1_extent.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_cl993_reach_two_tiers.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "scripts/mc_cl994_nested_count.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_f174_excess_null.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "scripts/mc_f174_swing_overlay.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A15"
+ },
+ {
+  "red": "scripts/mc_f22_sixth_fold.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A2"
+ },
+ {
+  "red": "scripts/mc_f247_wait_reserves.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "scripts/mc_f85_four_steps.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A14"
+ },
+ {
+  "red": "scripts/mc_r_cl1021_1_s1_break.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A7"
+ },
+ {
+  "red": "scripts/mc_r_cl1091_1_census_trigger.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A12"
+ },
+ {
+  "red": "scripts/mc_r_cl881_1_lens_record.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A12"
+ },
+ {
+  "red": "scripts/mc_rcl616_7_tracker.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_rcl616_7_tracker_v2.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "scripts/mc_rcl978_1_walk_forward_basis.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A6"
+ },
+ {
+  "red": "scripts/mc_rf193_readings.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-09T11:11:23Z",
+  "exists": true,
+  "exact_in_open_row": true,
+  "file_in_open_row": true,
+  "last_commit_session": "A11"
+ },
+ {
+  "red": "tests/test_cl875_gics_vintage.py::test_the_known_name_sets_are_exactly_the_sourced_artifacts",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-03T13:08:59Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A11"
+ },
+ {
+  "red": "scripts/mc_cl788_fault_rows_and_loss_page.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-05T05:15:32Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A4"
+ },
+ {
+  "red": "scripts/mc_cl911_897_pool_and_holds.py",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-05T05:15:32Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_f91_session_accountability.py::test_q6_the_head_worktree_reaches_the_live_store_and_leaves_it_intact",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A3"
+ },
+ {
+  "red": "tests/test_cl1069_addendum_number.py::test_an_unissued_number_lands_with_the_hint",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A5"
+ },
+ {
+  "red": "tests/test_vault_path.py::test_plant_the_close_rerun_reads_a_saved_vault_not_a_peers_unsaved_row",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_cl594_cl605_tree_lifecycle.py::test_a_patch_equivalent_commit_on_the_working_line_counts_as_landed",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:40:03Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-8a"
+ },
+ {
+  "red": "tests/test_worktrees.py::test_a_clean_estate_audits_clean",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-10T12:28:15Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-6c"
+ },
+ {
+  "red": "tests/test_worktrees.py::test_sync_fast_forwards_and_git_names_a_conflicting_edit",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-6c"
+ },
+ {
+  "red": "tests/test_adopt_authority.py::test_plant_a_ruling_in_the_working_copy_only_does_not_resolve_and_the_twin_committed_does",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-c5"
+ },
+ {
+  "red": "tests/test_adopt_authority.py::test_a_commit_prefix_binds_as_well_as_the_release_id",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-c5"
+ },
+ {
+  "red": "tests/test_adopt_authority.py::test_the_receipt_is_born_in_shadow_and_never_takes_the_nightly_down",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-c5"
+ },
+ {
+  "red": "tests/test_adopt_authority.py::test_the_genesis_is_written_once",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "adaptive-apex-oneclick-prod-c5"
+ },
+ {
+  "red": "tests/test_cl878_close_localisation_cost.py::test_twin_close_causes_names_the_peer_turn",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A13"
+ },
+ {
+  "red": "tests/test_release_promotion.py::test_no_attempt_while_one_is_running",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_cl763_role_write_record.py::test_role_rows_move_neither_the_ladder_nor_the_cutover_reader",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T19:24:38Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_shell_law.py::test_a_folder_named_through_a_variable_is_never_the_live_tree",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:10:51Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_shell_law.py::test_cd_is_followed_across_the_command",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:10:51Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_shell_law.py::test_heredoc_and_here_string_bodies_are_data",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:10:51Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_shell_law.py::test_a_shell_handed_a_script_is_judged_inside",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:10:51Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_shell_law.py::test_chained_commands_are_each_judged",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:10:51Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_shell_law.py::test_an_unsplittable_command_is_read_whole_and_named",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:10:51Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-2f"
+ },
+ {
+  "red": "tests/test_cl1088_fix_blast_after_rev.py::test_plant_a_pinned_after_lists_only_the_commits_own_files",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T13:10:51Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A10"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_version_2_makes_no_wrong_automatic_attribution_on_any_challenge",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_plant_version_1_is_wrong_on_the_rename_and_the_incidental_line",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C1]",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": true,
+  "last_commit_session": "A1"
+ },
+ {
+  "red": "tests/test_cl638_partly_ruled_row.py::test_plant_the_writer_closes_the_open_part_end_to_end",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "tests/test_scenario_changes.py::test_the_pin_matches_the_tree_and_every_declared_change_has_landed",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T23:49:10Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A14"
+ },
+ {
+  "red": "tests/test_f48_cited_evidence_unstaged.py::test_ignored_missing_and_outside_files_are_not_this_checks_to_refuse[`scripts/never_written.py`]",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-02T18:55:25Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A8"
+ },
+ {
+  "red": "tests/test_cl351_cache_pair_journal.py::test_no_standing_loop_reads_the_cache_with_a_plain_open",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-02T18:55:25Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "adaptive-apex-oneclick-prod-49"
+ },
+ {
+  "red": "tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/pilot_test.py]",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T20:46:41Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A10"
+ },
+ {
+  "red": "tests/test_cl1065_readback_census.py::test_plant_an_undeclared_reader_is_named",
+  "readings": 1,
+  "closes": 1,
+  "last_read": "2026-12-11T20:46:41Z",
+  "exists": true,
+  "exact_in_open_row": false,
+  "file_in_open_row": false,
+  "last_commit_session": "A10"
+ }
+]

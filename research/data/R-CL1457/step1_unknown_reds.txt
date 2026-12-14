@@ -1,0 +1,7 @@
+distinct UNKNOWN reds 258, readings 711
+  tests 133, gates 125
+  file still exists 258
+  named EXACTLY in an OPEN row now 68; file named in an OPEN row 110
+  read in >=2 closes 164; >=5 closes 35
+  last commit on the file carries Commit-Session 241 ({'A5': 52, 'A1': 40, None: 17, 'A6': 16, 'adaptive-apex-oneclick-prod-2f': 14, 'A7': 14})
+latest read dates: ['2026-12-05', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']
