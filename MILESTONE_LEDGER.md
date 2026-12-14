@@ -124682,3 +124682,25 @@ LEFTOVERS:
 *Dated note, 2026-12-14 (session A5, F217):* the two struck lines above belong to addendum 1761, not 1763. Peers landed addenda 1762 and 1763 before the note was added at the end of the file. The note now stands at the end of addendum 1761 instead. Nothing in addendum 1763 is changed.
 
 *Dated note 2026-12-14 (amos-assistant):* the commits this close stands on: A14's build c69f5410 (addendum 1741), the R1/V1 records 9afe73c8, and addendum 1762 at 9fa4d9bb.
+
+## Addendum 1765 — F47 / CL-1293 BUILT as RULED (R-CL1293-1, O3 with R-a to R-d): J8 reads a kept stem exactly, except the bars CL-1026's rule drops and records, each re-derived from the snapshot's bytes (session A15, worktree wt-A15, 2026-12-14)
+
+*Session A15, worktree wt-A15, F47-HELD-BOOK-SERIES-KEY#5 (handed by record_ruling 2026-12-14 on addendum 1758). Four-step note research/R-CL1293-1-j8-recorded-drops.md (prereg 23bfdf3c, gate d0c19393, results 3ef24940; replication prereg 03428eaa, gate aa5c19e0, results 1521cff6).*
+
+**The gap (R3).** J8 of `scripts/mc_cl279_money_path_source.py` asked that every stem kept on `_ohlcv` by a tie read byte-identically to the pre-CL-279 loader. CL-1026's ruled drop of vendor non-trading bars (zero-volume bars with no sibling date) changed two live stems, LRLCY_US (1 bar) and SGLN_LSE (22), so J8 was red on ruled behaviour and guarded nothing while red. It could not tell a recorded, ruled drop from a silent change.
+
+**What is built.** `real_leg` now calls `j8_drop_failures` (held by the gate `scripts/mc_r_cl1293_1_j8_drops.py`, so the gate scores the shipped code) on any stem that is not byte-identical. A stem passes only if every differing date is a drop the `non_trading` record names, and each drop is re-derived from the snapshot's own bytes with `csv` alone, never through `vendor_non_trading` or `adjusted_source` (R-b). The `_ohlcv` volume must be exactly 0.0, the date absent from the recorded sibling and inside its span, the recorded original equal to the old value, and the date not served. A record naming another rule or rule version fails (R-a). Every other date reads old == new exactly, and no date is added (R-c). Each per-stem row carries `byte_identical` (meaning unchanged), `recorded_drops` and `j8_reasons` (R-d). `tests/test_cl279_money_path_source.py`'s live test reads "byte-identical, or differs only by recorded drops with no J8 reason".
+
+**What the mechanism does that the check does not require.** It catches a fault in the rule itself: a drop of a traded bar, a gap, a moved value or an unknown rule version, each recorded as if ruled. O2 (an oracle rebuilt from the rule) caught 0 of 823 such worlds; O3 caught every one (section 12).
+
+**Plants.** `tests/test_cl1293_j8_recorded_drops.py`: five tests (the recorded vendor-holiday drop passes; a twin with no holiday passes byte-identical; the rule dropping a traded bar fails; a record of rule version 0 and of version 2 fails). On HEAD 57c6d196 (HEAD's J8 loaded in place of the build) all five fail. Only the recorded-holiday plant fails for the fault itself: J8 is red on a drop CL-1026 recorded (`AssertionError: [('kept_on_ohlcv', 'TIE_US')]`). The other four fail on `KeyError` because HEAD's rows lack R-d's fields; that is the shape the build adds, not the fault. Record: research/data/R-CL1293-1/plants_on_head_57c6d196.out. With the build, all five pass.
+
+**K3 re-run today on the live cache** (read-only, tree 57c6d196 plus build): J8 PASS, 449 kept stems, no fails. Only LRLCY_US (1 recorded drop) and SGLN_LSE (22) are not byte-identical, and neither has a J8 reason. Record: research/data/R-CL1293-1/k3_live_57c6d196.out. The census grew from 436 kept stems on 2026-12-11 to 449; the drop set is unchanged.
+
+**Tests.** Focused (`tools/suite_time.py focused --paths` on the three changed paths): 16 collected, 16 passed. Live lane: 3 collected, 3 passed (sealed, read-only, snapshot 2e73434fd836). Before the edit, `tests/test_cl279_money_path_source.py` collected 14 (3 live); after, 14. The new file `tests/test_cl1293_j8_recorded_drops.py` collects 5.
+
+**Learn (step 23).** No human-found fault and no correction of my own. The narrowing of 751's "a tie reads byte-identically" by CL-1026's recorded bars is now on the record (addendum 1758) instead of standing implicitly in the code.
+
+RULINGS: CL-1293 RULED by Hussain 2026-12-14, *"yes"* (addendum 1758, R-CL1293-1: O3 with R-a to R-d); built as ruled. None outstanding.
+
+FILES. scripts/mc_cl279_money_path_source.py, tests/test_cl279_money_path_source.py, tests/test_cl1293_j8_recorded_drops.py, research/data/R-CL1293-1/plants_on_head_57c6d196.out, research/data/R-CL1293-1/k3_live_57c6d196.out, `MILESTONE_LEDGER.md` (this addendum).

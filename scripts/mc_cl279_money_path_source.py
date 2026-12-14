@@ -43,7 +43,10 @@ import tempfile
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+import dataclasses                                          # noqa: E402
+
 import scripts.mc_cl259_adjusted_source as w259             # noqa: E402
+import scripts.mc_r_cl1293_1_j8_drops as j8                 # noqa: E402
 import scripts.measure_cl279_before_after as ba             # noqa: E402
 import scripts.measure_strategy_metrics as msm              # noqa: E402
 from adaptive_apex.governance import gate_report            # noqa: E402
@@ -367,9 +370,18 @@ def real_leg(readers, cache=REPO / "data" / "cache"):
         old = ba.old_load_adjusted_series(sym, snap)
         new = readers["hb"](sym, snap)
         same = _same(old, new)
+        # F47 / CL-1293 (R-CL1293-1, RULED by Hussain 2026-12-14, addendum 1758): a bar CL-1026's rule drops
+        # and records is accounted for only where the snapshot's own bytes
+        # support the record (re-derived without the rule's code); everything
+        # else must still read the old loader's series exactly. The reading is
+        # the gate's (scripts/mc_r_cl1293_1_j8_drops.py), so it is scored there.
+        served = dataclasses.replace(now, rows=list(new))
+        reasons = [] if same else j8.j8_drop_failures(old, served, snap, k["stem"])
         tie_rows[k["stem"]] = {"why": k["why"], "through": now.data_through,
-                               "byte_identical": same, "bars": len(new), "bytes": files}
-        if not same:
+                               "byte_identical": same, "bars": len(new), "bytes": files,
+                               "recorded_drops": len((now.non_trading or {}).get("dropped") or []),
+                               "j8_reasons": reasons}
+        if not same and reasons:
             fails.append(("kept_on_ohlcv", k["stem"]))
     kept_at = snaps.close(keep=bool(fails))
     return {"registry": rows, "kept_on_ohlcv": tie_rows, "moved_during_read": moved,

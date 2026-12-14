@@ -43,7 +43,11 @@ def test_the_live_cache_reads_one_series_per_instrument_and_the_kept_stems_are_b
     real = gate.real_leg(gate.shipped())
     assert real["J8"] == "PASS", real["fails"]
     assert len(real["kept_on_ohlcv"]) >= 1
-    assert all(v["byte_identical"] for v in real["kept_on_ohlcv"].values())
+    # F47 / CL-1293 (R-CL1293-1, RULED by Hussain 2026-12-14, addendum 1758): a kept stem reads byte-identically
+    # to the old loader, or differs ONLY by bars CL-1026's rule records, each
+    # re-derived from the snapshot's bytes (scripts/mc_r_cl1293_1_j8_drops.py).
+    for stem, v in real["kept_on_ohlcv"].items():
+        assert v["byte_identical"] or (v["recorded_drops"] > 0 and v["j8_reasons"] == []), (stem, v)
 
 
 def test_both_readers_return_the_resolvers_rows_for_a_declared_proxy():

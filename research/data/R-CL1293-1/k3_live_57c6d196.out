@@ -1,0 +1,2 @@
+# F47 / CL-1293 K3 real leg with the build, live cache read-only (C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod), tree at 57c6d196 + build, session A15, 2026-12-14T20:39:43Z
+{"J8": "PASS", "fails": [], "kept": 449, "not_byte_identical_with_drops": {"LRLCY_US": 1, "SGLN_LSE": 22}, "K3": true}

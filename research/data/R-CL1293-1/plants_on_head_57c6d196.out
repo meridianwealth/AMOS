@@ -1,0 +1,12 @@
+# F47 / CL-1293 plants on HEAD 57c6d196 (mc_cl279_money_path_source.py loaded from git show HEAD:, the build's test file), session A15, 2026-12-14T20:39:38Z
+E   AssertionError: [('kept_on_ohlcv', 'TIE_US')]
+E   KeyError: 'recorded_drops'
+E   KeyError: 'j8_reasons'
+E   KeyError: 'j8_reasons'
+E   KeyError: 'j8_reasons'
+FAILED tests/test_cl1293_j8_recorded_drops.py::test_plant_a_recorded_vendor_holiday_drop_passes_j8
+FAILED tests/test_cl1293_j8_recorded_drops.py::test_twin_the_same_stem_with_no_holiday_passes_byte_identical
+FAILED tests/test_cl1293_j8_recorded_drops.py::test_plant_the_rule_dropping_a_traded_bar_fails_j8
+FAILED tests/test_cl1293_j8_recorded_drops.py::test_plant_a_record_of_an_unknown_rule_version_fails_j8[2]
+FAILED tests/test_cl1293_j8_recorded_drops.py::test_plant_a_record_of_an_unknown_rule_version_fails_j8[0]
+5 failed in 1.33s
