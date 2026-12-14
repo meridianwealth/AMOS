@@ -5,7 +5,7 @@ The claim route refused F149 on 2026-12-14 as "ruling-blocked by CL-1153, CL-127
 2026-11-20 (ledger 0766b79b) each ask is taken through the four steps here and its recommendation built
 PROVISIONAL. Neither row is a kept kind: no Sharia screening, no live order or money, not F203.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Two asks, one note:
 
@@ -74,3 +74,33 @@ would state the exposure does not exist. Clause (b): silence is not an explanati
   `codex` adapter renders). Broken alone: it is spend, which is Hussain's, and overlaps the open ask in the R10
   report (section 3 item 42); and a second model is not thereby independent (the step-2 leg tests that).
 - **G. Both**, E now and F asked. Broken alone: F's part waits on him whichever way.
+
+## Step 2 — sources, fetched and quoted from full text
+
+Found by a research leg (2026-12-14); every quote below then re-read by this session in the page's raw text
+(curl, tags stripped, `grep -F` on the quote: 9 of 9 found). Grades on addendum 411's scale.
+
+| # | Source | Grade | Quote |
+|---|---|---|---|
+| S1 | pytest-dev, "How to use skip and xfail", https://docs.pytest.org/en/stable/how-to/skipping.html | B (the tool's own specification; open source, nothing sold) | "An xfail means that you expect a test to fail for some reason." and, of `strict=True`: "This will make XPASS ("unexpectedly passing") results from this test to fail the test suite." |
+| S2 | Martin Fowler, "Eradicating Non-Determinism in Tests", 2011, https://martinfowler.com/articles/nonDeterminism.html | C (practitioner opinion, no measurement; a consultancy's chief scientist) | "A danger here is that tests keep getting thrown into quarantine and forgotten, which means your bug detection system is eroding." and "Once you start ignoring a regression test failure, then that test is useless and you might as well throw it away." |
+| S3 | Chromik et al., "Computational approaches to alleviate alarm fatigue in intensive care medicine: A systematic literature review", Frontiers in Digital Health 2022, https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full | A (peer-reviewed systematic review; its own limit: no comparative studies) | "large amounts of technically false or clinically irrelevant alarms provoke alarm fatigue in staff" |
+| S4 | PRA SS2/21 chapter 10, "Business continuity and exit plans" (31-03-2022 version), https://www.prarulebook.co.uk/guidance/supervisory-statements/ss02-21-outsourcing-and-third-party-risk-management/10-business-continuity-and-exit-plans/31-03-2022?p=1 | regulator text (a requirement, not a measurement; does not bind us) | "Firms' exit plans should cover stressed exits and be appropriately documented and tested as far as possible." |
+| S5 | DORA, Regulation (EU) 2022/2554, Article 28(8), reproduced at https://www.springlex.eu/en/packages/dora/dora-regulation/article-28/ | regulator text, secondary reproduction (EUR-Lex returned an empty page) | "Financial entities shall identify alternative solutions and develop transition plans" |
+| S6 | Kim, Garg, Peng and Garg, "Correlated Errors in Large Language Models", ICML 2025, https://arxiv.org/html/2506.07962v1 | B (peer-reviewed once, not replicated; nothing sold) | "models agree 60% of the time when both models err" and "We identify factors driving model correlation, including shared architectures and providers." |
+| S7 | Knight and Leveson 1986, "An Experimental Evaluation of the Assumption of Independence in Multi-Version Programming", IEEE TSE 12(1) | NOT USED (no full text could be fetched: 403 and unreadable PDFs) | — |
+
+### What the sources say to each ask
+
+- **R-CL1153-1, the arguing-the-other-way source is S2 with S3 behind it**: a known failure set aside is
+  forgotten, and a check that always alarms is ignored. S2 argues against quarantine; S3 measures the ignoring
+  (in clinical alarms, an analogy only). Both cut BOTH ways here: B (leave it RED) is exactly the always-alarming
+  check S3 describes (M1: 17 of 17), and A (accept) is the quarantine S2 warns is forgotten. S1 gives the
+  mechanism that answers S2: an expected failure is recorded with its reason, and under `strict` the record
+  itself fails when the failure STOPS (an XPASS). `accepted_reds` already has both halves: a clause outside the
+  set FAILS, and an entry whose gate reads GREEN is named STALE (CL-444).
+- **R-CL1274-1**: S4 and S5 require an exit plan and named alternatives for a critical provider, documented and
+  tested; they bind regulated firms, not us, and are used only for what a declared fallback should contain. S6
+  argues against the obvious cure: errors correlate across models, and more so within one provider, so a second
+  vendor reduces the OUTAGE exposure (a different provider is up when the first is down) far more surely than the
+  BLIND-SPOT exposure (S6 measures agreement in error at 60% across 350+ models, on multiple-choice tasks only).
