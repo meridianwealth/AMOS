@@ -249,3 +249,49 @@ the injected direction is false" is made explicit: on worlds with `s(10) > s(22)
 its share with `x(22) < x(10)` >= 0.95. Exact ties (`s(22) = s(10)`, at `p` = 16) are counted and reported, and G is
 false on them. The prediction P(s(22) > s(10)) < 0.25 is now known to hold by construction (it is 0) and carries no
 evidential weight; it is kept only so the record shows it was made.
+
+## 4. Step 4b: results, as they fell
+
+Pre-registration **4e868036**, amended before any run at **bed363ca**; gate `scripts/mc_cl1044_e2_3_direction.py`
+committed alone at **3873c41e**, unedited since. Record `artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json`.
+Only a 40-world crash smoke to the scratchpad ran before the gate's commit, its figures not read. 10,000 worlds per
+seed. **The fixed seed reproduces. Gate exit 0**: G-C1, G-C2, G-RED and G-GREEN hold on both seeds.
+
+### 4.1 Per system (seed 1044 / fresh 2026121400)
+
+| System | PASS | G (meets S2 on the venue) | Soundness P(G \| PASS) | Completeness P(PASS \| G) |
+|---|---|---|---|---|
+| FLAT (Apex today) | **0 / 0** | 0 / 0 | — | — |
+| SESSION | **0 / 0** | 0 / 0 | — | — |
+| HOUR_FULL (200 obs every hour) | 0.940 / 0.940 | 0.732 / 0.726 | 0.779 / 0.772 | **1.000 / 1.000** |
+| HOUR_N4 (our Kraken record's hours, fallback at 22) | **0.932 / 0.934** | 0.295 / 0.293 | **0.317 / 0.314** | 1.000 / 1.000 |
+| HOUR_REFUSE (no nearest match) | **0 / 0** | 0 / 0 | — | — |
+
+Ties (`s(22) = s(10)`, peak at 16): 2,478 / 2,527 worlds, G false on them by the pre-registration; they are most of
+HOUR_FULL's unsound passes. P(s(22) > s(10)) = 0 / 0 (by construction, amendment).
+**G-RED** (worlds with `s(10) > s(22)`, 7,522 / 7,473): HOUR_FULL PASSES 0.983 / 0.982 and runs AGAINST the injected
+direction 0.984 / 0.982. RED as required: the oracle passes a system that charges more where E2-3 injects the narrower
+quote. **G-GREEN** (peak moved +8 h): PASS 0.999 / 0.999, with the injection 1.000 / 0.999. Green.
+
+**Predictions.** P(s22 > s10) < 0.25: held (by construction, no weight). HOUR_REFUSE never passes: held.
+**HOUR_N4 soundness >= 0.7: WRONG, 0.32.** Recorded so. The cause is in the record, not the gate: N4 has no observation
+at 22, and the fallback pools hours 0 to 17, which are dominated by the 13 to 16 peak; so the fallback is WIDE, the
+system charges more at 22 than at 10, which is the injected direction and opposite to the venue's shape in these
+worlds. The oracle passes it.
+
+### 4.2 What the results do to the recommendation
+
+- **Item 1 (no repair; the FAIL is a true verdict): confirmed.** FLAT and SESSION never pass in 40,000 world-runs. The
+  FAIL is the half of the oracle that can be trusted, on our prior and on the shipped code.
+- **Item 3 (the new row): strengthened, and its text sharpened.** The unsoundness is not hypothetical. A time-of-day
+  cost built the obvious way on our own Kraken record (HOUR_N4) would PASS E2-3 93% of the time, and about two passes in
+  three would be for the wrong reason: a fallback hour whose wide figure happens to match the injected direction. The
+  row states this, with the record.
+- **New, for whoever builds absence 2 of CL-797 (a registry time-of-day dimension):** HOUR_REFUSE, the registry's own
+  "no nearest match" rule applied by hour, never passes, so it can never be credited for the wrong reason. The
+  observation is carried in the new row's text as evidence for the builder, not as a ruling.
+- **Items 2, 4, 5: unchanged.**
+- **Scenario coverage (drill step 13):** step 2 covered hour-of-day variation on a 24h venue (T1, U1) and the oracle's
+  partial correctness (U6). This gate covers the venue's hourly shape, our record's hour coverage, and a session-keyed
+  system. It does NOT cover an equity session (D1, D3), which is §51's and not this ask's; nor the level question (is a
+  few bp "materially wider"?), which no source settles (scope limit 2 of the research leg).

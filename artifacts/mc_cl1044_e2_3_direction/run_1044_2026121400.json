@@ -1,0 +1,190 @@
+{
+ "R24": {
+  "green": [
+   "G-GREEN: the same worlds, peak moved +8 h so s(22) > s(10): HOUR_FULL PASS >= 0.95 AND share with x(22) > x(10) >= 0.95"
+  ],
+  "red": [
+   "G-RED: HOUR_FULL on worlds with s(10) > s(22): PASS >= 0.95 AND share with x(22) < x(10) >= 0.95 (the oracle passes a system running against the quotes E2-3 injects)"
+  ],
+  "same_path": "plant and twin read the same drawn worlds and the same shipped oracle; only the peak hour differs",
+  "seeds": {
+   "fixed": [
+    1044
+   ],
+   "fresh": [
+    2026121400
+   ]
+  }
+ },
+ "exit": 0,
+ "reproduces": true,
+ "runs": {
+  "1044": {
+   "criteria": {
+    "G-C1": true,
+    "G-C2": true,
+    "G-GREEN": true,
+    "G-RED": true
+   },
+   "green": {
+    "pass": 0.9994,
+    "with_injection": 0.9998,
+    "worlds": 10000
+   },
+   "n4_counts": {
+    "0": 5196,
+    "1": 5352,
+    "2": 78,
+    "3": 0,
+    "4": 17295,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 16,
+    "10": 1469,
+    "11": 10520,
+    "12": 7134,
+    "13": 21141,
+    "14": 7935,
+    "15": 16610,
+    "16": 17728,
+    "17": 10950,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 5346
+   },
+   "p_s22_gt_s10": 0.0,
+   "predictions": {
+    "hour_n4_soundness_ge_0.7": false,
+    "hour_refuse_never_passes": true,
+    "p_s22_gt_s10_lt_0.25": true
+   },
+   "red": {
+    "against_injection": 0.9838,
+    "pass": 0.983,
+    "worlds": 7522
+   },
+   "systems": {
+    "FLAT": {
+     "G": 0.0,
+     "completeness": null,
+     "pass": 0.0,
+     "soundness": null
+    },
+    "HOUR_FULL": {
+     "G": 0.7323,
+     "completeness": 1.0,
+     "pass": 0.9404,
+     "soundness": 0.7787
+    },
+    "HOUR_N4": {
+     "G": 0.2953,
+     "completeness": 1.0,
+     "pass": 0.9321,
+     "soundness": 0.3168
+    },
+    "HOUR_REFUSE": {
+     "G": 0.0,
+     "completeness": null,
+     "pass": 0.0,
+     "soundness": null
+    },
+    "SESSION": {
+     "G": 0.0,
+     "completeness": null,
+     "pass": 0.0,
+     "soundness": null
+    }
+   },
+   "ties": 2478
+  },
+  "2026121400": {
+   "criteria": {
+    "G-C1": true,
+    "G-C2": true,
+    "G-GREEN": true,
+    "G-RED": true
+   },
+   "green": {
+    "pass": 0.9987,
+    "with_injection": 0.999,
+    "worlds": 10000
+   },
+   "n4_counts": {
+    "0": 5196,
+    "1": 5352,
+    "2": 78,
+    "3": 0,
+    "4": 17295,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 16,
+    "10": 1469,
+    "11": 10520,
+    "12": 7134,
+    "13": 21141,
+    "14": 7935,
+    "15": 16610,
+    "16": 17728,
+    "17": 10950,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 5346
+   },
+   "p_s22_gt_s10": 0.0,
+   "predictions": {
+    "hour_n4_soundness_ge_0.7": false,
+    "hour_refuse_never_passes": true,
+    "p_s22_gt_s10_lt_0.25": true
+   },
+   "red": {
+    "against_injection": 0.9818,
+    "pass": 0.9823,
+    "worlds": 7473
+   },
+   "systems": {
+    "FLAT": {
+     "G": 0.0,
+     "completeness": null,
+     "pass": 0.0,
+     "soundness": null
+    },
+    "HOUR_FULL": {
+     "G": 0.7259,
+     "completeness": 1.0,
+     "pass": 0.9403,
+     "soundness": 0.772
+    },
+    "HOUR_N4": {
+     "G": 0.2933,
+     "completeness": 1.0,
+     "pass": 0.9335,
+     "soundness": 0.3142
+    },
+    "HOUR_REFUSE": {
+     "G": 0.0,
+     "completeness": null,
+     "pass": 0.0,
+     "soundness": null
+    },
+    "SESSION": {
+     "G": 0.0,
+     "completeness": null,
+     "pass": 0.0,
+     "soundness": null
+    }
+   },
+   "ties": 2527
+  }
+ },
+ "worlds": 10000
+}
