@@ -3924,6 +3924,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a step-4 gate's live clause reads the record its own build changed, so
     # it can never pass again
     "CL-1451": "K05",
+    # estate copy races live atomic writers: a vanished .tmp kills
+    # make_estate_copy (F190 close -317 died 3x)
+    "CL-1452": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
