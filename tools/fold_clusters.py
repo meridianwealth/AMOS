@@ -3243,6 +3243,15 @@ CLUSTERS = (
         tier=3,
         note="leftover of F330 / CL-1435 (A14); a ruling, because the draw changes the daemon's spend DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: shares only loop_background.py; judge validation sets, not a sample draw; F330-SHADOW-SLICE-OFF-PREREG: F330 fixes the slice's derivation and the shadow seed; this row is the missing CONSUMER in the creation daemon, a draw of table instruments, which F330 leaves unbuilt as a ruling; F331-VINDICATION-INPUTS-UNWRITTEN: F331 measures the P-R40 arms from hand_off attribution at a boundary; this row is the daemon never drawing the sample that would feed the table arm.",
     ),
+    Cluster(
+        key="F269-KRAKEN-AOP-RUNG",
+        mechanism="the fee ladder resolves a venue rung from 30-day volume alone, so a rung the venue grants through Assets on Platform (ruled act, addenda 379 and 1596) is off-ladder and refuses every Kraken price",
+        rows=("1454",),
+        founded_on=("1454",),
+        files=("adaptive_apex/execution/fee_ladder.py", "adaptive_apex/execution/cost_registry.py"),
+        tier=1,
+        note="logged by A3 from A15's F212 / CL-778 draft (research/R-CL778-kraken-tier-route.md section 11), re-measured at 0d140b5d; attaches to register row X17 as its engineering precondition; ruled engineering by addendum 369 item 26; Hussain's USD deposit (addendum 1596) waits on this landing DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: its mechanism is the loops' cost input; this is the ladder's rung resolution; F114-STATED-GAPS-SHAPE: its mechanism is the shape of stated gaps; this is a missing rung route; F128-UNPRICED-T2-REGISTRATIONS: its mechanism is unpriced T2 registrations; this is a registered venue whose ruled tier route cannot be priced; F212-KRAKEN-TIER-ROUTE: its mechanism is the operator's route choice and act (money) and the IBKR custody question (Sharia), both ruling-held; this is the registry's inability to price the ruled act, which is engineering and would be wrongly parked behind them.",
+    ),
 )
 
 

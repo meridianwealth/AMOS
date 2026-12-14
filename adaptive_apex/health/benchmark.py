@@ -3927,6 +3927,9 @@ FAULT_CLASS: Dict[str, str] = {
     # estate copy races live atomic writers: a vanished .tmp kills
     # make_estate_copy (F190 close -317 died 3x)
     "CL-1452": "K10",
+    # AoP-conditional Kraken rung ruled (add. 369 item 26) and never built;
+    # the ruled act would make the ladder refuse
+    "CL-1454": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
