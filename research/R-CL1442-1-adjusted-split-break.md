@@ -220,3 +220,10 @@ worlds each. **Records:** artifacts/mc_r_cl1442_1/run1.json (20261214), run2.jso
 (40 exceptions); --plant oldest C3 RED 40/40; --plant any-day C1 RED 31/40.
 **Outcome rule:** all of C1-C4 GREEN on both seeds -> O2' is adopted as the recommendation of
 R-CL1442-1 and built PROVISIONAL; any RED -> not adopted, nothing built, back to step 3 (dated).
+
+*Dated amendment to pre-registration 1, 2026-12-14, before any run on its seeds (session A7):* the
+commit route refused the gate as pinned (blob 1ca84059...) because its `--out` wrote a record
+directly; the record write now goes through `gate_report.write_record`. No criterion, seed, world or
+plant changes. The gate pinned is now
+scripts/mc_r_cl1442_1_adjusted_breaks.py
+at blob 49286d155a5c568f572581cf0806ffbafcb43878
