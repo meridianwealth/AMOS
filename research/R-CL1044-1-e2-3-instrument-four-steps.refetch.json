@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+ "rows": [
+  {
+   "key": "361774f652fdffa4",
+   "url": "https://apcz.umk.pl/EiP/article/download/40510/35947/114270",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as raw binary dump; no verbatim text readable",
+   "run": "af042203-bad3-4a9c-a097-d9e43e308372"
+  },
+  {
+   "key": "72f579a1312ce948",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF streams undecoded and truncated; quotes not readable",
+   "run": "af042203-bad3-4a9c-a097-d9e43e308372"
+  },
+  {
+   "key": "8f09e340a9e7c53f",
+   "url": "https://errorstatistics.com/wp-content/uploads/2017/07/nosek-et-al-preregistration-revolution.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed dump; quotes not readable",
+   "run": "af042203-bad3-4a9c-a097-d9e43e308372"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "af042203-bad3-4a9c-a097-d9e43e308372",
+   "cost_usd": 0.11826259999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
