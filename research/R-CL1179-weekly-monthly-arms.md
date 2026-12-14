@@ -201,3 +201,51 @@ MinBTL charges in full, and no source tests a longer bar arm against daily at a 
 ADDED to the recommendation, for the cost levels where step 4 finds its counted gain material on every seed; O3'
 displaces O1' only if its counted gain is material on every seed AND exceeds O4''s by the materiality margin. The
 rule and its numbers are section 4's.
+
+## 4. Step 4 — pre-registration
+
+Committed BEFORE the gate script. The gate is `scripts/mc_cl1179_weekly_arms.py`, committed alone after this section;
+the results cite this section's commit.
+
+**Disclosure (uncounted trials).** A draft of the gate was run three times while it was written, at 20 and 100
+replicates, seeds 1214 and 99, to check that it runs and that its plant can turn RED. That draft showed counted gains
+of about 0.05 for both weekly variants in the 160 bps worlds and about 0 at 20 bps. Seed 1214 is therefore NOT used
+below, and the materiality margin was fixed in section 3 before that run, as one edge in twenty.
+
+**Model (all a priori, stated in the script's docstring).** Daily log returns over 20 years (5,040 bars), Student-t(5)
+noise. Null worlds: no predictability. Edge worlds: a latent AR(1) drift with a 60-day half-life, scaled so a
+perfect-foresight daily rule has Sharpe 0.9. Cost levels 20 bps round trip (vol 1.5% a day) and 160 bps (vol 4%,
+`loop_background.CLASS_COST`'s crypto figure).
+
+**Pools, each tested as ONE counted family** (studentised max-mean against cash, moving-block bootstrap, block 20,
+300 resamples, Hansen's recentring), level 0.05:
+- **D**: ts_momentum N 63/126/189/252 and ma_cross N 50/100/150/200/250 on daily bars (9 members);
+- **D+Wt** (O3'): D plus the same 9 on weekly closes at N/5 (18 members);
+- **D+Dw** (O4'): D plus the same 9 deciding only at week ends (18 members).
+
+**Replicates and seeds.** 400 null and 400 edge worlds per cost level, per seed; seeds **1215, 7 and one fresh**.
+
+**Criteria.**
+- **V1 (validity, plant):** the uncounted pick (the best of D+Wt chosen in sample, tested alone) on zero-cost null
+  worlds must exceed the false-pass line 0.05 + 3 SE (SE = sqrt(0.05 x 0.95 / 400), line 0.0827): RED.
+- **V2 (validity, twin):** the same choice counted (D+Wt as one family) stays at or under the line: GREEN.
+- **V3 (validity):** every counted pool's false-pass rate on null worlds, at each cost, at or under the line.
+- **M (materiality):** a pool's gain is its counted pass rate on edge worlds minus D's, paired by world; it is material
+  when it is at least 0.05 AND at least 2 paired SE.
+
+**Decision rule (fixed now).**
+- If any of V1-V3 fails on any seed, the gate is INVALID and the recommendation stands as O1' with the gate's failure
+  stated; nothing is added.
+- **O4' is ADDED** to O1', for a cost level, when D+Dw's gain is material at that level on all three seeds.
+- **O3' displaces O1'** only when D+Wt's gain is material at a level on all three seeds AND exceeds D+Dw's gain there
+  by at least 0.05 on all three seeds.
+- Otherwise **O1' stands alone**.
+
+**What this does not test.** Monthly bars (step 1 shows them untestable); the reversion families (excluded from O4' by
+step 1); the loop's real SPA (10,000 resamples) and its real grids; regime change; timing luck (one week-end schedule).
+
+The simulation leg is declared with the results, once the gate exists in the tree.
+
+**Agreement:** before the gate runs, the store (step 1) and the literature (step 2) agree that a longer bar size adds no
+detectable edge and that what lower cadence changes is turnover; they disagree on nothing yet measured, and neither
+covers crypto at 160 bps, which is the simulation leg's to settle. Restated with the results.
