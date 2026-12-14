@@ -116,3 +116,44 @@ as the gap closing until the oracle can tell a right cost from a reversed one.
 by §51, as one act with a direction-aware oracle; never one half without the other (E1 and E2 break alone).
 
 **Not asked:** E0 (leaves the hazard unguarded), E1, E2 (break alone), E5 (out).
+
+**Four-step: step 4 of 4** (step 3 committed a93f23e4)
+
+## 4. Step 4a: pre-registration (committed before the gate script exists)
+
+**Gate:** `scripts/mc_cl1455_hour_stability.py`, committed ALONE after this section and before any scored run. Seeds:
+fixed **1455**, fresh **2026121401**; the fixed seed runs twice and must reproduce byte-identically. Record through
+`gate_report.write_record` under `artifacts/mc_cl1455_hour_stability/`. **Data:** the live tree's
+`data/health/kraken_kappa_samples.jsonl`, BTC-USD rows with `ts` before the literal cutoff **2026-12-14T21:00:00Z**
+(so a growing store cannot move the result); a CELL is one (UTC hour, day) with >= 30 rows, valued at that day's p90 of
+|first_fill_vs_touch_bps|; usable hours have >= 5 cells (step 1's P1, chosen a priori there). B = **2,000** resamples per
+seed. No wall clock. Every threshold below is **chosen a priori**.
+
+**The question:** would OUR matched-venue proxy already meet the stability condition section 3.2 item 3 sets for the
+amendment's hours, and is the direction it would fix (wide 14 over narrow 11, P3) stable within this one regime?
+
+**Arms.**
+- **REAL:** day-block bootstrap (resample DAYS with replacement, each keeping all its cells); per resample, each usable
+  hour's median cell value; record (i) the widest and narrowest usable hour, (ii) whether hour 14 > hour 11.
+- **SPLIT:** days split at the median date into an early and a late half (no resampling); the widest and narrowest
+  hour of each half and the 14-over-11 direction in each.
+- **SHUFFLED (plant):** within each day, the cell values are permuted across that day's hours (seeded), destroying any
+  hourly shape while keeping every day's level; then bootstrapped as REAL.
+- **PLANTED (twin):** every cell replaced by `L_day * m(h) * lognormal(0, 0.5)`, `L_day` the day's median cell value,
+  `m(14)` = 4, `m(11)` = 1, `m` = 2 for every other hour (a known 4× shape on our exact cell layout); bootstrapped as REAL.
+
+**Criteria (set the exit):**
+- **H-RED (plant):** SHUFFLED share with 14 > 11 is between 0.2 and 0.8 on every seed (with no shape, the gate cannot
+  call a direction).
+- **H-GREEN (twin):** PLANTED share with 14 > 11 >= 0.95 on every seed (a real 4× shape on our layout is seen).
+**Decision readings (recorded either way, do not set the exit); predictions stated now:**
+- **S-DIR**, REAL share with 14 > 11: **predicted >= 0.95** (P3's 4× gap on 11 to 12 days each).
+- **S-PAIR**, REAL share picking exactly (14, 11) as (widest, narrowest): **predicted < 0.5** (13 to 16 sit within 0.7 bp
+  of each other, so the WIDEST hour is not stable even if the direction is).
+- **SPLIT** halves agree on 14 > 11: **predicted yes**; agree on the widest hour: **predicted no**.
+**What the readings decide:** S-DIR >= 0.95 with S-PAIR < 0.5 means the proxy supports a DIRECTION (a peak band against
+an off-peak band) but not a choice of HOURS, so the trigger's amendment would specify bands, not single hours, and
+section 3.2 item 3 is restated so. S-DIR < 0.95 means even the direction is not stable within one regime, and E4's
+deferral is reinforced. Neither moves the recommendation from E4 to E3: only a second regime can (U1').
+
+**Exit:** 0 iff H-RED and H-GREEN hold on both seeds and the fixed seed reproduces.
