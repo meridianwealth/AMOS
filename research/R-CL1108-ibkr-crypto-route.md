@@ -223,7 +223,7 @@ Step 2 changes the options in two ways. The cost comparison turns on order size,
   - Kraken taker: 80 and 38, reported separately.
 - **Invariants:**
   - I1: at real sizes, P(IBKR cheaper) = 0 at both Kraken rungs;
-  - I2: with spreads at 0 and the cap off, the simulated crossing equals the analytic 1.75/(k - r) to within 1%.
+  - I2: with spreads at 0 and the cap off, the simulated crossing equals the analytic ~~1.75/(k - r)~~ 1.75e4/k (USD; struck and corrected 2026-12-14, the same correction as section 5's dated note, a80126bc) to within 1%.
 - **Plants:**
   - P1: drop the minimum. I1 must go RED;
   - P2: compute the crossing against 80 while charging 38. I2 must go RED.

@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "note": "research/R-CL1108-ibkr-crypto-route.md",
+ "rows": [
+  {
+   "key": "1209c0bbcf761b68",
+   "url": "https://dar-alifta.org/ar/fatwa/details/14139/",
+   "verdict": "VERIFIED",
+   "why": "gharar, jahala, ghishsh conclusion present, diacritics aside",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "13e210bf54ae0c13",
+   "url": "https://fxnewsgroup.com/forex-news/cryptocurrency/interactive-brokers-launches-crypto-trading-in-the-uk",
+   "verdict": "VERIFIED",
+   "why": "all four quotes returned from fxnewsgroup; Mondo Visione unchecked",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "34949402b25e0ced",
+   "url": "https://iifa-aifi.org/en/32405.html",
+   "verdict": "VERIFIED",
+   "why": "both quotes present in IIFA resolution",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "3bc8ca2047d9513b",
+   "url": "https://iifa-aifi.org/en/5980.html",
+   "verdict": "VERIFIED",
+   "why": "recommendation quote present in Third section",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "4a541e7f5082ef6d",
+   "url": "https://forum.mustachianpost.com/t/crypto-at-paxos-through-ib/7664",
+   "verdict": "VERIFIED",
+   "why": "forum sentence present verbatim",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "548cb2a243ece032",
+   "url": "https://seekersguidance.org/uncategorized/is-the-custodianship-of-shares-permissible-in-the-shafii-school/",
+   "verdict": "VERIFIED",
+   "why": "wakala sentence present on SeekersGuidance",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "807d88b33f2318af",
+   "url": "https://www.sc.com.my/development/icm/shariah/resolutions-of-the-shariah-advisory-council-of-the-sc",
+   "verdict": "VERIFIED",
+   "why": "both SAC quotes present in 2020 resolution",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "81a3a8db055a6ee3",
+   "url": "https://www.gold.org/gold-standards/shariah-gold",
+   "verdict": "VERIFIED",
+   "why": "constructive possession allocated sentence present",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "919246dca768135e",
+   "url": "https://www.theblock.co/news/business/2025-03-27-interactive-brokers-expands-crypto-trading-sol-xrp-ada-doge-348420",
+   "verdict": "VERIFIED",
+   "why": "both Zero Hash and US/UK quotes present",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "92ecf513a40f1089",
+   "url": "https://thefintechtimes.com/interactive-brokers-adds-tokens-and-stablecoin-withdrawals/",
+   "verdict": "VERIFIED",
+   "why": "both quotes present on the Fintech Times page",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "ae2d9fd3575390b6",
+   "url": "https://cis.aaoifi.com/ar/?p=1711",
+   "verdict": "VERIFIED",
+   "why": "scope sentence present; full text is member-only",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "b4841d604bdbbf21",
+   "url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
+   "verdict": "VERIFIED",
+   "why": "25 October 2027 sentence present",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "ba356f5a3d776067",
+   "url": "https://www.dawn.com/news/2014389",
+   "verdict": "VERIFIED",
+   "why": "Dawn sentence present; fatwa text itself not fetched",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "dd83808aed8661cc",
+   "url": "https://ibkr.paxos.com/",
+   "verdict": "VERIFIED",
+   "why": "all three quotes present; 1% cap qualifier omitted but minor",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  },
+  {
+   "key": "f22fd72f92c86d64",
+   "url": "https://www.fca.org.uk/consumers/fca-firm-checker/firm-10821-208159",
+   "verdict": "VERIFIED",
+   "why": "AML registration sentence present on FCA page",
+   "run": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "577b9e0a-d3f6-4fd3-b1ad-7f2bc32ae7eb",
+   "cost_usd": 0.17250040000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 15
+  }
+ ]
+}

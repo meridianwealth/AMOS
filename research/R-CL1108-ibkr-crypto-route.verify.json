@@ -1,0 +1,495 @@
+{
+ "version": 1,
+ "note": "research/R-CL1108-ibkr-crypto-route.md",
+ "claims": [
+  {
+   "key": "03f321af2a0afa1c",
+   "claim": "No standard-setter has ruled on the route, so it would be a ruling on a hypothetical, spent on a route that is dearer at every size we trade.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "Ruling claim appears only in the research note",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "09c7814a57fa449f",
+   "claim": "seed: 1702671158 (fresh); I1: P(IBKR < Kraken) at real sizes, k=80 / 38: 0.0 / 0.0; I2 worst rel. err: 8.0e-06; P1 (no minimum) at real sizes: 1.0 / 1.0 (RED); P2 worst rel. err: 1.105 (RED); pilot sizes, k=80 / 38 (reported): 0.7984 / 0.60",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "seed 1702671158 row matches every figure",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "0c10a23517f735e7",
+   "claim": "Addenda 379 and 1596 (Kraken AoP, USD) stand, and §8's stored venue route stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addenda 379 and 1596 exist with Kraken AoP USD",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "0e7da2e11338ee05",
+   "claim": "A flat 18 bps UK fee (the 403 snippet, not cited) is inside the r range.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "403 snippet claim only in note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "10b085a26f0f2c86",
+   "claim": "R0 stands as written in section 4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "follows from gate pass; only the note says it",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "145655d61265e2a5",
+   "claim": "Kraken taker: 80 and 38, reported separately.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "KRAKEN_BPS (80, 38), reported separately per rung",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "15a906997eab036b",
+   "claim": "Nothing is built on either answer.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "note says builds nothing; no code checked",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "169b9e1930f8e567",
+   "claim": "P2: compute the crossing against 80 while charging 38.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "i2(k_charged_against=80.0) implements P2 plant",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "1914b8a1590952cd",
+   "claim": "RULING R-CL1108-1: R0 (recommended) or R1 now.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "ruling options only in note; unruled in ledger",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "23721665cdcfc825",
+   "claim": "It is dearer than Kraken below USD 218.75 an order at 80 bps and below USD 460.53 at the 38 bps AoP rung.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "Crossings 218.75 at k=80 and 460.53 at k=38",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "2d9d54fbd40f131f",
+   "claim": "I1 must go RED;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "P1 no-minimum plant gives P=1.0, P1_red True",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "2fb17fa6161df289",
+   "claim": "real order sizes: the 14 fills, resampled (derived from data);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "Real sizes resampled from the 14 fills, marked derived from data",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "308704ae432d9918",
+   "claim": "The record is artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "File exists at that path",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "322ee2699a8b2e0b",
+   "claim": "Decision rule: R0 stands if I1 holds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "Decision rule stated only in the research note",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "346b775016f4430e",
+   "claim": "py -3.14 scripts/mc_cl1108_ibkr_breakeven.py --seed 1108 --seed 20261214 --seed 1702671158 (fresh seed drawn by secrets.randbelow), 200,000 draws per scenario per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "Three seeds, 200000 draws each, appear in result",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "four-step status only in note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "41a7dbc7f059ff1c",
+   "claim": "seed: 20261214; I1: P(IBKR < Kraken) at real sizes, k=80 / 38: 0.0 / 0.0; I2 worst rel. err: 8.0e-06; P1 (no minimum) at real sizes: 1.0 / 1.0 (RED); P2 worst rel. err: 1.105 (RED); pilot sizes, k=80 / 38 (reported): 0.7979 / 0.6027",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "Seed 20261214 figures match, pilot 0.797895/0.6027",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "444ca89e34184d1f",
+   "claim": "Simulation leg: scripts/mc_cl1108_ibkr_breakeven.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "Script exists with the described gate",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "55d482ef0d7965d2",
+   "claim": "The 1% cap (US-scoped) is drawn half the time, and it only lowers IBKR's cost below USD 175, where it is still 100 bps.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "175 USD arithmetic fits; half-draw design only in note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "6cf1292b79297f94",
+   "claim": "Small N per cell: 14 fills is small.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "14 fills count unchecked against fills store",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "6e9f45c1893282b2",
+   "claim": "IBKR rate: uniform on {12, 15, 18} bps (the B source's range);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "RATES_BPS (12, 15, 18) drawn uniformly via rng.choice",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "6f024740bec91642",
+   "claim": "CL-1108's premise (\"a venue with a materially lower rate\") against the fills store: true only above the crossing.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "premise comparison only in note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "6f3204a15e5ae7ef",
+   "claim": "CL-1108 disposed as costed and compared;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "no ledger disposition for CL-1108 found",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "7622d70aa0ece104",
+   "claim": "This note builds nothing either way: the cluster is ruling-held on a Sharia row, and R0 needs no code.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "Ruling-held status and R0 needing no code appear only in the note",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "7e2843a0b90d8f98",
+   "claim": "The gate prices IBKR by formula because no estate path exists (cell_cost.py line 1004 routes crypto to kraken only), which is the finding.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/cell_cost.py",
+   "why": "line 1004 routes crypto to kraken, else ibkr",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "806f04c8091ade11",
+   "claim": "IBKR's are B, second-hand, and the 403 limit is stated in section 2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "source grading B and 403 limit only in note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "8501332a7376b41a",
+   "claim": "I1 does not lean on N: the arithmetic bound (cheapest IBKR draw at the largest fill is 100 bps, above Kraken's 80 + 20) holds for any fill below USD 175.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "arithmetic plausible; I1=0.0 supports; note-sourced",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "91926fad81297f36",
+   "claim": "The estate's real orders are USD 0.94-19.69.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "REAL_FILLS spans 0.94-19.69; the fills file has 14 rows",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "932b6aa58f218c12",
+   "claim": "Agreement: the code (no IBKR crypto schedule; cell_cost.py routes crypto to kraken; §8's venue route in crypto_screening.py), the record (ledger line 52354's \"a question the estate should not be asking\"; addenda 379 and 1596) and the resear",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "line 52354-5 quote exists; addenda 379, 1596 exist",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "991b1db152b75f5f",
+   "claim": "Crossings: USD 218.75 at k = 80 and USD 460.53 at k = 38, for every r in {12, 15, 18}.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "crossings 218.75 and 460.53 for all r",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "a00fb06f5a95be68",
+   "claim": "book spread per side: uniform on 0-20 bps at each venue, independently (chosen a priori: both unmeasured, and no source bounds either);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "Independent uniform 0-20 bps spread per venue",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "a145919cd6672211",
+   "claim": "at every size the estate has traded, Kraken is cheaper by 11-233x;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "11-233x from fills store, not re-derived",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "a3da4d692926a3d4",
+   "claim": "I1: at real sizes, P(IBKR cheaper) = 0 at both Kraken rungs;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "I1 is 0.0 at both rungs on every seed",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "a59d76c369153212",
+   "claim": "Kraken's figures are the registry's (80) and the ruled rung (38).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "registry 80 and rung 38 only read from note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "b1ce5b23a1c2eb49",
+   "claim": "the IBKR route pays only above USD 219, or USD 461 on the AoP rung;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "crossings 218.75 and 460.53 match 219/461",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "b5ed2dc2e07a0cec",
+   "claim": "CL-1108 is disposed as costed and compared. IBKR UK costs max(USD 1.75, 0.12-0.18% x N) per order plus an unmeasured book spread.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "Disposition appears only in the research note, no ledger addendum",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "b6a0bbfb2f83c9b8",
+   "claim": "the FCA regime taking effect on 2027-10-25;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "FCA date 2027-10-25 appears only in the note",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "b9a00e5d69be5e43",
+   "claim": "No IBKR crypto schedule and no IBKR crypto route. Kraken stays the only crypto spot route, as §8's stored venue route (crypto_screening.py) and ledger line 52354 have it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Line 52354 says Kraken is the spot route, IBKR crypto deliberately absent",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "bab352efe5ed175f",
+   "claim": "I2 must go RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "P2 worst error 1.105, P2_red True",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "bce0745bebc4e09c",
+   "claim": "RULINGS: R-CL1108-1 to Hussain via amos-assistant.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "no ledger record of R-CL1108-1 sent",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "c7828dd6af7ea83d",
+   "claim": "I2: with spreads at 0 and the cap off, the simulated crossing equals the analytic ~~1.75/(k - r)~~ 1.75e4/k (USD; struck and corrected 2026-12-14, the same correction as section 5's dated note, a80126bc) to within 1%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "I2 worst relative error 8e-06, within 1%",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "c872be82e79616e1",
+   "claim": "pilot sizes: log-uniform on USD 100-5,000 (chosen a priori, bracketing the 1,000 placeholder by about 10x below and 5x above);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "PILOT_LO/HI 100-5000 log-uniform, marked chosen a priori",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "c940f3b0e245e78c",
+   "claim": "re-raise at an order of USD 461 a side or more (USD 219 before the AoP deposit), at 2027-10-25, or on a primary fee read showing a lower minimum.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "re-raise conditions stated only in note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "cedf3cc41e90e8d1",
+   "claim": "What the reported figure says, and its limit. At pilot-like sizes (log-uniform USD 100-5,000, a priori), IBKR's fee plus an unmeasured spread of up to 20 bps undercuts Kraken in about 80% of draws at 80 bps and about 60% at 38.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "pilot P about 0.80 and 0.60 in all seeds",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "d3ab0333e6ca1cae",
+   "claim": "Verdict, by the pre-registered rule: GATE PASS. I1 and I2 hold on every seed, and P1 and P2 are RED on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "all seeds I1/I2 ok, P1/P2 red, GATE GREEN",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "d79eb890dc117e8c",
+   "claim": "Paxos's own page (\"limited to U.S. residents\") against IBKR UK's 2024 release (UK custody \"provided by Paxos Trust Company\").",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "external page quotes only in note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  },
+  {
+   "key": "ec11dc29ed3575cc",
+   "claim": "seed: 1108; I1: P(IBKR < Kraken) at real sizes, k=80 / 38: 0.0 / 0.0; I2 worst rel. err: 8.0e-06; P1 (no minimum) at real sizes: 1.0 / 1.0 (RED); P2 worst rel. err: 1.105 (RED); pilot sizes, k=80 / 38 (reported): 0.7987 / 0.6030",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt",
+   "why": "Seed 1108 figures match; pilot 0.60295 rounds to 0.6030",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "f1be82321494f36d",
+   "claim": "any crypto order sized at or above USD 461 a side (USD 219 if the AoP deposit has not been made);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "Re-raise trigger stated only in the note; thresholds match result",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "f51f8057742ad520",
+   "claim": "the 1% cap: applied in half the draws (US-scoped only, so uncertain);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1108_ibkr_breakeven.py",
+   "why": "cap = rng.random(d) < 0.5, applied in half the draws",
+   "run": "0d57b029-8512-442d-88ea-066e073afecd"
+  },
+  {
+   "key": "f7be478ffeedf66d",
+   "claim": "RE-RAISE CL-1108: a crypto order at or above USD 461 a side (USD 219 before the AoP deposit), or 2027-10-25, or a primary IBUK fee read with a lower minimum.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "Only the research note carries it; no ledger or code source found",
+   "run": "520ec3a6-7073-4a0f-8d9a-2a61c155c890"
+  },
+  {
+   "key": "fea8963cf6bf5870",
+   "claim": "The 2027-10-25 regime is not a cost and is carried as a re-raise condition.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1108-ibkr-crypto-route.md",
+   "why": "re-raise condition stated only in the note",
+   "run": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0d57b029-8512-442d-88ea-066e073afecd",
+   "cost_usd": 0.31600220000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "1b2582c1-c4bd-4ff7-86cd-4d03a5fc7f9a",
+   "cost_usd": 0.32947800000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "520ec3a6-7073-4a0f-8d9a-2a61c155c890",
+   "cost_usd": 0.2393582,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-14"
+  }
+ ]
+}
