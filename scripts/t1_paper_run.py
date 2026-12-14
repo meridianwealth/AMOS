@@ -258,6 +258,10 @@ def main() -> None:
         bucket_of = cut.get("bucket_of", {})
         bucket_version = cut.get("version", "none")
     blocked: dict = {}
+    interval_basis: dict = {}     # CL-1130: every interval NOT declared by its row
+    from adaptive_apex.testing.intake import (UndeclaredInterval, declared_interval,
+                                             spawn_bar_sizes)
+    _spawn_bar = spawn_bar_sizes(REPO / "data" / "trials" / "kc4_pool.jsonl")
     # Learning wires (item 14 S2, 2026-09-18): the F25 ledger gate, the
     # exchange rate the score is weighted by (T-R8, read from T2's
     # measurement), and the composition verdict (T-R19). The ledger is
@@ -285,7 +289,19 @@ def main() -> None:
     _scr_held = _screening_held(strategies, root=str(SCREENING_ROOT))
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
-        interval = s.get("interval") or "1d"
+        # CL-1130: the bar size from its one owner. A row with none, dated on or
+        # after the day the estate first stepped another size, is held BY NAME,
+        # never stepped as daily; a pre-2026-09-01 row resolves to 1d and its
+        # basis is written to this station's snapshot.
+        try:
+            interval, _iv_basis = declared_interval(
+                s, dated_by="verified_on", spawn_bar=_spawn_bar.get(sid))
+        except UndeclaredInterval as exc:
+            blocked[f"{sid}|*|?"] = str(exc)[:300]
+            print(f"{sid:<14} HELD: {str(exc)[:120]}")
+            continue
+        if _iv_basis != "declared":
+            interval_basis[sid] = _iv_basis
         # F115 / CL-401 (R-CL401-1 (3'') strict, RULED, addendum 1588): in a
         # BASKET hold a member whose screening no longer allows testing LEAVES
         # (its leg is not stepped, so its bars stop and the basket path exits
@@ -577,7 +593,7 @@ def main() -> None:
     from adaptive_apex.runtime.durable_replace import write_json as _write_json
     _write_json(str(REPO / "data" / "tester" / "blocked_snapshot_t1.json"),
                 json.loads(json.dumps({"as_of": args.fetched_on, "station": "T1",
-                                       "blocked": blocked}, sort_keys=True)), indent=2)
+                                       "blocked": blocked, "interval_basis": interval_basis}, sort_keys=True)), indent=2)
 
 
 if __name__ == "__main__":

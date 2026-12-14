@@ -104,7 +104,7 @@ def test_twin_intake_admits_an_undeclared_feed_row_on_its_spawn_bar(tmp_path):
 
 
 # ---------------------------------------------------------------- the stations
-@pytest.mark.parametrize("script", ["scripts/t0_parity_run.py"])  # T1 joins when A10 releases it
+@pytest.mark.parametrize("script", ["scripts/t1_paper_run.py", "scripts/t0_parity_run.py"])
 def test_plant_the_stations_read_the_bar_size_from_its_owner(script):
     """PLANT. HEAD's stations read `s.get("interval") or "1d"`; each now reads the owner, holds a
     refused row by name, and writes the resolved basis to its snapshot."""
