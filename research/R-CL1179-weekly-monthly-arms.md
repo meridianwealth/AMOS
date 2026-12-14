@@ -249,3 +249,18 @@ The simulation leg is declared with the results, once the gate exists in the tre
 **Agreement:** before the gate runs, the store (step 1) and the literature (step 2) agree that a longer bar size adds no
 detectable edge and that what lower cadence changes is turnover; they disagree on nothing yet measured, and neither
 covers crypto at 160 bps, which is the simulation leg's to settle. Restated with the results.
+
+## 4a. Step 4 — pre-registration, amended (supersedes section 4's gate commit; criteria unchanged)
+
+Committed 2026-12-14 after a first run of the gate at 82e02049. **Why amended:** that gate carried no module-level
+`R24` declaration, so the commit route (`tools/r24_conformance.py`) refused the results as a simulation leg, and the
+gate may not be edited between its pre-registration and its results. The gate is therefore re-committed alone after
+THIS section, with the `R24` literal added and **no other change** (its diff is that literal and the docstring's
+pre-registration line), and run again.
+
+**Disclosure.** The first run's outputs (seeds 1215, 7 and fresh 323396) are kept, unreported as results, in
+`research/data/R-CL1179/prereg1_run/`; it was seen before this amendment. Its reading: every validity criterion held
+and no gain was material. Because the model is deterministic per seed, seeds 1215 and 7 will reproduce it exactly; the
+third seed is a NEW fresh draw, not 323396.
+
+**Everything else in section 4 stands unchanged**: model, pools, replicates, V1-V3, M, and the decision rule.
