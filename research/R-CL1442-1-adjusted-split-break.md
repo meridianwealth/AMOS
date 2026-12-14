@@ -194,3 +194,29 @@ Steps 1 and 2 leave one option standing, refined against the sources:
 what readers are served (TECH.US daily from 2022-11-30; 32 files in all, median 30.1% of bars
 withheld), which is why it is a ruling and not a fix. (b) the alternative: keep serving the vendor's
 series and only declare the breaks (sidecar and health line), leaving every false return served.
+
+## 8. Step 4a: pre-registration 1 (fixed before the gate runs on its seeds)
+
+**Gate:** scripts/mc_r_cl1442_1_adjusted_breaks.py
+at blob 1ca840599cd007ebbc7c0cddc44742372cc7c2e4
+**Candidate:** research/cl1442/candidate_adjusted_breaks.py
+at blob e3e4b5ba277125cae365a26649ea7c2461f577ee
+**Seeds:** 20261214 and 20261215 (never run before this commit; the design run used seed 1 only), 200
+worlds each. **Records:** artifacts/mc_r_cl1442_1/run1.json (20261214), run2.json (20261215).
+**Deciding inputs:** C1, C2, C3, C4
+**Criteria** (each scored per seed; both seeds must hold):
+- **C1** CORRECT worlds: no cut, 0 of 200. Materiality: a false cut withholds history from a
+  correct series; any one is material because it is decided on a record, not drawn noise.
+- **C2** RAW (ratios 1.5, 2, 4, 10, 0.5), RESCALE (x16 on 4:1), TWO and FLAT worlds: CUT with
+  served_from the record's bar (TWO: the newer record), 0 failures and 0 exceptions of 1,600.
+  Materiality: one miss serves a false return of 40% to 1500%.
+- **C3** every served series reads CLEAN when read again: 0 of 2,600. Materiality: a break left
+  inside is the defect itself.
+- **C4** NEWS worlds (record bar moves 4, 6, 10, 15 sd): CUT exactly when the realised |z| >= 8,
+  0 disagreements of 800. This scores that the cost Kothari et al. name is the stated one and no
+  wider; it does not claim a news day is never cut.
+- **C5** MISDATE worlds: the cut rate is REPORTED, not scored (a stated limit, §7).
+**Plants (design run, seed 1, 40 worlds; each RED on its criterion):** --plant no-floor C2 RED
+(40 exceptions); --plant oldest C3 RED 40/40; --plant any-day C1 RED 31/40.
+**Outcome rule:** all of C1-C4 GREEN on both seeds -> O2' is adopted as the recommendation of
+R-CL1442-1 and built PROVISIONAL; any RED -> not adopted, nothing built, back to step 3 (dated).
