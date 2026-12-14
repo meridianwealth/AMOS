@@ -237,6 +237,6 @@ output is byte-identical to the records in `research/rcl1153_1274/`, so the tabl
 | --plant-ignore-verdict | 0 | 0 | 15 | — | 0 | 0 | J3 RED only |
 | --plant-prefix-guess | 0 | 0 | 0 | — | 259 | 995 | E1 and E2 RED |
 
-Against the decision rule, as above: every invariant GREEN on the fixed and fresh seeds and every plant RED on
+Against the decision rule of the pre-registration at c34ac560, as above: every invariant GREEN on the fixed and fresh seeds and every plant RED on
 its own invariant; the "and no other" clause fails for two plants by their own definitions. **A' and E' are
 RESTATED and stand**, as step 3 states them.
