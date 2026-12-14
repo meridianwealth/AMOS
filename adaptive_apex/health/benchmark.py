@@ -3932,6 +3932,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1454": "K09",
     # a new registry reader bypasses the ruled void list
     "CL-1453": "K09",
+    # E2-3 oracle direction-blind, injected direction unconfirmed on Kraken
+    # (R-CL1044-1)
+    "CL-1455": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
