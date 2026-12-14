@@ -196,3 +196,89 @@ earlier and carried in committed notes; they are cited, not re-fetched here.
   recovered at the next close; a deleted one is not.
 - **No source gives a daily false-positive rate.** Our own: 338 flags in
   369,589 historical bars (0.09%), step 1.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation
+
+**Refinements, each from a break above:**
+
+1. **The flag is the policy's band on the one-bar RETURN, judged on the past
+   only** (step 1: R dominates L and G at every size and class; its 0.09%
+   historical flag rate is the cost). k, the window, min_side and granularity
+   are read from `config/outlier_policy.yaml` through its one reader; no copy.
+2. **A flagged bar is passed only when the instrument's own cached 1h day
+   return CONFIRMS it** (`print_repair.REFUTE`, its one owner, read the other
+   way round). Unread is not confirmation (S1, S3: the asymmetry runs this way
+   forward because a one-day delay is recoverable and a booked print is not:
+   the engine never revisits a processed bar).
+3. **The act is quarantine for ONE bar: the bar is marked at the previous
+   accepted close** ("no new price that day", `outlier_policy.yaml`
+   `live: quarantine_until_judged`). Never a hold (O4: steps a real move later
+   on a series since seen, a hindsight fill) and never a deletion (dates kept,
+   so every count-cut boundary stays, CL-941's precedent).
+4. **The judgement reads the SERVED series, and a bar after a quarantined bar
+   is never quarantined** (the one-bar cap). Without it a real level shift
+   whose 1h file lags flags again every day against the substituted close (O2's
+   break). A persisting bad level of x10 or more stays CL-1397's hold; under
+   x10 it is booked from its second bar and named (a stated limit).
+5. **The guard sits on the paper step's input** (`scripts/t1_paper_run.py`,
+   after `consumable` and after `_record_inputs`/`_record_consumed`, so the
+   stores keep what the vendor SERVED), **for bars after the leg's admission
+   only**, so T0's judged history is untouched. Every quarantined bar is an
+   `outlier_policy.Exclusion` record carrying the original close, the jump and
+   the 1h reading, written to the leg's telemetry; a confirmed or unread flag is
+   recorded too.
+6. **S1-1 (CL-1128): a symmetric screen between `bar_returns` and
+   `book_series`.** For each leg, the dates whose return touches a screened bar
+   (the bar d and d+1) leave BOTH the book and the comparator. A bar is screened
+   when the paper step quarantined it, or when the same rule flags it on the
+   value the paper stage FIRST consumed (`consumed_bars.jsonl`) and the 1h does
+   not confirm it (this reaches bars booked before the build). The reading names
+   how many leg-dates left and why. Not a winsorization: P&L is never trimmed
+   (`evaluation.winsorize_pnl: false` stands, O5 rejected).
+7. **The live path is not touched** (O7, classified STOP: venue orders and
+   money). It is carried as still open for Hussain.
+
+**RECOMMENDATION: O3 + O6 as refined**, PROVISIONAL, built under the standing
+direction (ledger note 0766b79b). It is the only option that stops a sub-x10
+print on the paper path (step 1: +25% caught 75% on equity, 100% fx, 80%
+crypto, -20% 76%) without erasing a real move the record confirms (19 of 19 real
+moves since 2025 were 1h-confirmed). **What it costs:** a real move whose 1h
+file lags is marked one day late; at 0.09% of bars that is about ten bars a
+year over today's 46 series. **What would overturn it:** step 4's gate finding
+that O3's paper mark error is not below O0's where prints are planted, that O3
+alters a 1h-confirmed real move, or that O3+O6 does not reduce S1-1's bound
+error against O0.
+
+### Break-test, the seven items
+
+- **Reused holdout:** none; no strategy is judged here. The S1-1 screen reads
+  the same window; it removes leg-dates by a rule fixed before any window closed
+  (28 of 63 dates exist, no window complete).
+- **Hindsight labels:** the paper guard reads the past and the 1h file as cached
+  at step time only. The S1-1 screen reads today's 1h file for bars consumed
+  earlier: a hindsight reading, used ONLY to remove a leg-date from both sides,
+  never to alter a mark. Stated.
+- **Small N per cell:** step 1's 19 recent real moves is a small N; the gate's
+  worlds carry the size and class grid.
+- **Uncounted trials:** **one draft of the gate ran in the scratchpad before
+  this step** (60 worlds a cell, seed 1112) to check it executes; its output is
+  not used as evidence and its two defects (a print counted as "left" when
+  quarantined; S1-1 scored by flips alone, which a downward bias passes) are
+  repaired in the pre-registered criteria. Counted here.
+- **Cost differences:** the guard changes a mark, not a fee; the registry rate
+  on a quarantined bar is unchanged (no fill is created by it).
+- **A settled ruling it re-opens:** R-CL97-1 (CL-97, creation side) is not
+  touched; R-F18-2's figures are read, not changed; CL-1397's x10 hold keeps
+  precedence (a scale break stops the step before the guard's mark matters);
+  `winsorize_pnl: false` stands; the S1-1 bound's form (334496a8) is unchanged —
+  only its inputs are screened for data errors, which the policy's own
+  `data_errors` section already governs. **One it touches:** CL-39 sub-ruling 6
+  ("watch-only ... it then returns to him before it may fix data") governs the
+  neighbour rule; this build lets a rule alter data a decision reads — HALT
+  class 7 — which is why it is PROVISIONAL and asked.
+- **An existing module it duplicates:** `runtime/data_integrity.py`'s
+  plausibility check (G) is the forward check that exists; step 1 measured it
+  failing the row's own case (-20% caught 0%), so the build adds the return form
+  to `series/print_repair.py`, the print owner, and does not fork G.
