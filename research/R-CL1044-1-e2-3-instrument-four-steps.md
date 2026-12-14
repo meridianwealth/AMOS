@@ -275,7 +275,10 @@ quote. **G-GREEN** (peak moved +8 h): PASS 0.999 / 0.999, with the injection 1.0
 
 **Predictions.** P(s22 > s10) < 0.25: held (by construction, no weight). HOUR_REFUSE never passes: held.
 **HOUR_N4 soundness >= 0.7: WRONG, 0.32.** Recorded so. The cause is in the record, not the gate: N4 has no observation
-at 22, and the fallback pools hours 0 to 17, which are dominated by the 13 to 16 peak; so the fallback is WIDE, the
+at 22, and the fallback pools ~~hours 0 to 17~~ *(corrected 2026-12-14 on V1's WRONG verdict, read against the
+gate's `pooled_hours`: every hour with n >= 30 in N4, i.e. 0, 1, 2, 4, 10 to 17 and 23; hours 3 and 5 to 9 and 18 to 22
+are excluded)*, which are dominated by the 13 to 16 peak (63,414 of the pool's 126,754 N4 observations, a half, with the wide hours
+12 and 17 beside it); so the fallback is WIDE, the
 system charges more at 22 than at 10, which is the injected direction and opposite to the venue's shape in these
 worlds. The oracle passes it.
 

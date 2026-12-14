@@ -1,0 +1,404 @@
+{
+ "version": 1,
+ "note": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+ "claims": [
+  {
+   "key": "05392163cad3e63b",
+   "claim": "System: FLAT (Apex today); PASS: 0 / 0; G (meets S2 on the venue): 0 / 0; Soundness P(G \\: —; PASS): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "FLAT zeros, null soundness",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "0700a62c24800e07",
+   "claim": "What the provisional build is (the hand: build the recommendation PROVISIONAL).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Only the note states this",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "09505914613850d8",
+   "claim": "New, for whoever builds absence 2 of CL-797 (a registry time-of-day dimension): HOUR_REFUSE, the registry's own \"no nearest match\" rule applied by hour, never passes, so it can never be credited for the wrong reason.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "HOUR_REFUSE pass 0.0 on both seeds",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "0cf42cd8a709edb3",
+   "claim": "But it couples to the oracle limit: an oracle made direction-aware would then FAIL a system correctly calibrated to the venue traded, if that venue is wider at 10 than at 22.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Argument stated only in research note",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "104b3c03378d071c",
+   "claim": "Item 1 (no repair; the FAIL is a true verdict): confirmed. FLAT and SESSION never pass in 40,000 world-runs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "FLAT and SESSION pass 0.0; 2 seeds x 10000 x 2 systems",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "118ffab7d4b7736f",
+   "claim": "The build pins it in tests, on the oracle as it stands: a twin (an hour-varying cost on E2-3's own UTC buckets PASSES), a plant (a flat cost FAILS class 3), and the recorded limit (a REVERSED cost also PASSES, the oracle is not sound), whos",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Planned tests described only in note",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "20ab2849798a4d67",
+   "claim": "The fixed seed reproduces.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "reproduces: true",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "236075cdc51b3cc9",
+   "claim": "The cause is in the record, not the gate: N4 has no observation at 22, and the fallback pools ~~hours 0 to 17~~ (corrected 2026-12-14 on V1's WRONG verdict, read against the gate's pooled_hours: every hour with n >= 30 in N4, i.e.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1044_four_steps/step1_run1.json",
+   "why": "N4 hour 22 n=0; pooled_hours is n>=30 per gate script",
+   "run": "44533916-3692-4b14-ba94-a8c48150b0df"
+  },
+  {
+   "key": "27f634bd5675c096",
+   "claim": "System: HOUR_N4 (our Kraken record's hours, fallback at 22); PASS: 0.932 / 0.934; G (meets S2 on the venue): 0.295 / 0.293; Soundness P(G \\: 0.317 / 0.314; PASS): 1.000 / 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "0.932/0.934, 0.295/0.293, 0.317/0.314 match",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "2cc9930d2ece43a6",
+   "claim": "U1 (Bitstamp 2022, main effects) has 10 GMT WIDER than 22 GMT (about 22.9 against 17.9 USD);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Only the research note states U1 figures",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "2dce732d4b3f8a85",
+   "claim": "Fallback (if he declines D0): E2-3 stays as it is with no dated notes and no tests (the status quo), and the direction finding is still logged, because it is true whatever is ruled here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Only the note states this",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "31aa8402723322d4",
+   "claim": "N4 has Kraken's widest hours at 13 to 16 and no observation at 22.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "n=0 at 22 in record; 13-16 only in note",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "34f7d444df46d5a7",
+   "claim": "A time-of-day cost built the obvious way on our own Kraken record (HOUR_N4) would PASS E2-3 93% of the time, and about two passes in three would be for the wrong reason: a fallback hour whose wide figure happens to match the injected direct",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "N4 pass .932/.9335, soundness .317 gives about 2/3 unsound",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "36640c0e947806ce",
+   "claim": "G-RED (worlds with s(10) > s(22), 7,522 / 7,473): HOUR_FULL PASSES 0.983 / 0.982 and runs AGAINST the injected direction 0.984 / 0.982.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "red pass .983/.9823, against .9838/.9818, worlds 7522/7473",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "3c9ec6b57d84cf69",
+   "claim": "P(s(22) > s(10)) = 0 / 0 (by construction, amendment).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "p_s22_gt_s10 is 0.0 both seeds",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "4d5dadddb8ef0525",
+   "claim": "0, 1, 2, 4, 10 to 17 and 23; hours 3 and 5 to 9 and 18 to 22 are excluded), which are dominated by the 13 to 16 peak (63,414 of the pool's 126,754 N4 observations, a half, with the wide hours 12 and 17 beside it); so the fallback is WIDE, t",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1044_four_steps/step1_run1.json",
+   "why": "Hour list, 126,754 pool and 63,414 peak sums recomputed; direction unrun",
+   "run": "44533916-3692-4b14-ba94-a8c48150b0df"
+  },
+  {
+   "key": "4ed34d503c80929c",
+   "claim": "Predictions. P(s22 > s10) < 0.25: held (by construction, no weight).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "prediction p_s22_gt_s10_lt_0.25 true",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "539f81fb6d7608a8",
+   "claim": "Record artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "Record file exists at stated path",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "55279015bda91071",
+   "claim": "Its absence 3 (\"the scenario's instrument against its words\") is answered by this ruling, and that answer is put to him as a dated note on CL-797, not applied by this session (it touches a settled ruling).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Only the note states this",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "61ad4e337cd73e24",
+   "claim": "One new row through the fault door, its own and not built here: E2-3's oracle is not sound (a REVERSED cost passes, N2) and the direction the harness injects is unconfirmed on Kraken and contradicted by U1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Fault-door row proposal only in note",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "65362259e5cc9cde",
+   "claim": "System: HOUR_REFUSE (no nearest match); PASS: 0 / 0; G (meets S2 on the venue): 0 / 0; Soundness P(G \\: —; PASS): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "HOUR_REFUSE zeros, null soundness",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "6b66be01ab73f3c4",
+   "claim": "Items 2, 4, 5: unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "only the research note states items 2,4,5 unchanged",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "6c5ac00845fad742",
+   "claim": "Ties (s(22) = s(10), peak at 16): 2,478 / 2,527 worlds, G false on them by the pre-registration; they are most of HOUR_FULL's unsound passes.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "ties 2478/2527; tie passes dominate HOUR_FULL's unsound passes",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "70dd4ad6d6fb43e5",
+   "claim": "Scenario coverage (drill step 13): step 2 covered hour-of-day variation on a 24h venue (T1, U1) and the oracle's partial correctness (U6).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "coverage of T1, U1, U6 only in research note",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "7351a9e026b481ec",
+   "claim": "HOUR_N4 soundness >= 0.7: WRONG, 0.32. Recorded so.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "soundness 0.3168/0.3142; prediction recorded false",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "823aca04bf211e46",
+   "claim": "System: SESSION; PASS: 0 / 0; G (meets S2 on the venue): 0 / 0; Soundness P(G \\: —; PASS): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "SESSION zeros, null soundness",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "842bc7e72d91c7ea",
+   "claim": "Pre-registration 4e868036, amended before any run at bed363ca; gate scripts/mc_cl1044_e2_3_direction.py committed alone at 3873c41e, unedited since.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Commit hashes unchecked; script exists",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "a095252d04d4fcfd",
+   "claim": "CL-797 unchanged in substance. R-CL797-1 (addendum 1612, \"recommendation taken for 1\") stays as ruled: E2-3 stays OPEN, no build.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Addendum 1612 ruling text not confirmed in ledger",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "a75731207349fdde",
+   "claim": "RED as required: the oracle passes a system that charges more where E2-3 injects the narrower quote.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "G-RED criterion true; red pass 0.98",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "b6e6a7d7fcd3ecdb",
+   "claim": "G-GREEN (peak moved +8 h): PASS 0.999 / 0.999, with the injection 1.000 / 0.999.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "green pass .9994/.9987, injection .9998/.9990",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "b73e6f0f787ea49f",
+   "claim": "HOUR_REFUSE never passes: held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "HOUR_REFUSE pass 0.0, prediction true",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "bfbf52bb618ce5e0",
+   "claim": "The gap: the record carries a claim (491, CL-1044's text) that E2-3 cannot be satisfied on the instrument it runs, which is exactly the claim a §46.3 REMOVAL under case (a) would cite.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Only the note states this",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "c6a730b8a1d30971",
+   "claim": "The injected direction. The harness injects the WIDE quote at 22:00 UTC and the narrow one at 10:00 (E2_3_SPREAD_BPS, chosen from a de-registered venue's p99).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/scenarios/apex_harness.py",
+   "why": "UTC_22=54 wide, UTC_10=6; docstring cites de-registered p99",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "d8a99df08fbd6205",
+   "claim": "Four-step: step 4 of 4 (step 3 committed b0e73472)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Commit b0e73472 not checkable; git denied",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "dd9abaa4e1ea5ed4",
+   "claim": "Two readings corrected by dated note, not by amendment: addendum 491's \"Kraken crypto can never satisfy E2-3, however much is collected\" reads S1 and is false of S4 (N2: a 24h venue passes once its resolved cost differs by hour); and CL-104",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Addendum 491 reading not checked in ledger",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "dfad786378cc08e8",
+   "claim": "System: HOUR_FULL (200 obs every hour); PASS: 0.940 / 0.940; G (meets S2 on the venue): 0.732 / 0.726; Soundness P(G \\: 0.779 / 0.772; PASS): 1.000 / 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "0.940/0.940, 0.732/0.726, 0.779/0.772, 1.0",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "e8c83ff336538012",
+   "claim": "10,000 worlds per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "worlds: 10000 per seed",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "ee7ae19213b284df",
+   "claim": "It does NOT cover an equity session (D1, D3), which is §51's and not this ask's; nor the level question (is a few bp \"materially wider\"?), which no source settles (scope limit 2 of the research leg).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "scope limits stated only in research note",
+   "run": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f"
+  },
+  {
+   "key": "f1eab93b53c331d0",
+   "claim": "Gate exit 0: G-C1, G-C2, G-RED and G-GREEN hold on both seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1044_e2_3_direction/run_1044_2026121400.json",
+   "why": "exit 0; four criteria true both seeds",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "f647074727478c2d",
+   "claim": "Only a 40-world crash smoke to the scratchpad ran before the gate's commit, its figures not read.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "Scratchpad smoke run unverifiable",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  },
+  {
+   "key": "f8a3bd1e5468a7d6",
+   "claim": "N5 bounds what either buys today: the hourly swing on Kraken is under 4% of the charged schedule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "N5 under-4% figure only in note",
+   "run": "9e688b06-142d-421a-b1e2-1e20d14218b2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9e688b06-142d-421a-b1e2-1e20d14218b2",
+   "cost_usd": 0.3308759,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "5a2c0148-a56d-4ec8-bc11-c8d22fb02a6f",
+   "cost_usd": 0.2740089,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "44533916-3692-4b14-ba94-a8c48150b0df",
+   "cost_usd": 0.2674708,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-14"
+  }
+ ]
+}
