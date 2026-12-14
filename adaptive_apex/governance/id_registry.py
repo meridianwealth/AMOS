@@ -3567,6 +3567,10 @@ CL_DISPOSITION: dict = {
     # latency is reported with no factor (edge life unmeasured, CL-1440), PROVISIONAL R-CL1433-1. Builds b5109ae2, f05e6bcb
     "1402": FOLDED_DONE,
     "1433": FOLDED_DONE,
+    # F340 / CL-1346 (session A1, 2026-12-14, ledger addendum 1756): the weekly BHY keeps door_p, and each week
+    # record and each promoted block carries door_p's MEASURED over-rejection at its bar, PROVISIONAL R-CL1346-1 (E3).
+    # Build 525ffa4c
+    "1346": FOLDED_DONE,
 }
 
 

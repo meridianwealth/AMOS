@@ -124566,7 +124566,7 @@ LEFTOVERS: none. Every F35 row is dispositioned by this addendum and 1754.
 
 **Proof.**
 - `tests/test_cl1346_door_p_tail_record.py`, 7 collected. On HEAD 0d140b5d: 5 failed (the plants), 2 passed (the twins: the decision is BHY on door_p unchanged; door_p is 1 - PSR unchanged). On the build: 7 passed. With `tests/test_cl697_batch_control.py`: 21 collected, 21 passed. One plant pins the table to the run text.
-- Focused WITH scanners (`tools/suite_time.py focused --base 0d140b5d`, 63 files): 1002 collected, 1002 passed. Live lane: 4 collected, 4 passed (sealed, snapshot 0c6407ee6583).
+- ~~Focused WITH scanners (`tools/suite_time.py focused --base 0d140b5d`, 63 files): 1002 collected, 1002 passed. Live lane: 4 collected, 4 passed (sealed, snapshot 0c6407ee6583).~~ *(Dated correction, 2026-12-14, session A1: the token 0c6407ee6583 is the live lane's snapshot id, not a commit; struck so the close's check A reads no stray hash. Restated:)* Focused WITH scanners (`tools/suite_time.py focused --base 0d140b5d`, 63 files): 1002 collected, 1002 passed. Live lane: 4 collected, 4 passed (the sealed, read-only live lane).
 - Simulation leg: the gate run of record is the calibration. No figure, threshold or policy moves a decision, so no new MC.
 
 **Break-test, the seven items** (note section 7). Holdout, labels, trials and cost: none touched. Small N: the 121 and 136 cells' upper bound is recorded beside every ratio. f5c169cc stands: the decision is BHY on door_p as before. It duplicates nothing; it reuses `look_ledger.bhy_power_floor`.

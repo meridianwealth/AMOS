@@ -3075,6 +3075,7 @@ FOLDED_CL_IDS = frozenset({
     "1449",  # FOLDED_DONE - DUPLICATE of CL-1438, no build owed (A11, F320; F272, 760edb8c, addendum 1748)
     "1402",  # FOLDED_DONE - long-leg share produced, a short-leg-only patch scores exactly zero (C-O8), PROVISIONAL R-CL1402-1 (F321, b5109ae2, addendum 1722)
     "1433",  # FOLDED_DONE - diversification is the slot score's D from g4 (C-O10); C-O9 latency reported, no factor, PROVISIONAL R-CL1433-1 (F321, f05e6bcb, addendum 1735)
+    "1346",  # FOLDED_DONE - door_p kept, its measured over-rejection recorded at each week's bar, PROVISIONAL R-CL1346-1 E3 (F340, 525ffa4c, addendum 1756)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
