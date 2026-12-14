@@ -1139,6 +1139,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F74 / CL-1457 (2026-12-15, A6): the standing-drafts tool's door JSON, one per drafted node, rewritten in
+    # place under the live tree's data/governance/standing_drafts/ (durable_replace); a draft for the door, never a
+    # record of a run, never under artifacts/. Its events go through locked_append
+    'tools/standing_drafts.py': {
+        'DR.write_text(str(live / DRAFTS_REL / f"{slug(d.node)}.json"),':
+            "data/governance/standing_drafts/<node>.json, a door draft rewritten in place (durable_replace); never under artifacts/",
+    },
     # F58 / CL-1423 (2026-12-11, A4): the gate's seeded throwaway repositories. Each world's stores and code.py are
     # written inside a directory the same function made with tempfile.mkdtemp, removed after scoring; the
     # record is written only through write_record
