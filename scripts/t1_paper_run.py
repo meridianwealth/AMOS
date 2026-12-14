@@ -441,9 +441,21 @@ def main() -> None:
             # its date fills UNPRICED, never zero (`testing/paper_rate`). The
             # class figure still gates admission above (a guessed class is a
             # guessed fee) and is no longer what a fill is charged.
+            # F14 / CL-1111 (R-CL1111-1 W15, PROVISIONAL): a `.US` daily leg on
+            # adjusted_close is stepped on its series with each dividend NET of
+            # the 15% US-UK treaty withholding (`testing/withholding`). Only
+            # the series the step books moves: T0 and the F16 consumed record
+            # above keep the vendor's gross bytes. Never raises; the reading
+            # goes on the leg's record.
+            from adaptive_apex.testing import withholding as _wht
+            from adaptive_apex.data_vendors.market_data import field_of as _field_of
+            _fld_w = _field_of(spec or {"symbol": inst})[0]
+            step_series, _w_reading = _wht.for_step(
+                fs.kept, (spec or {}).get("symbol") or inst, interval, _fld_w)
+            tail_exclusion[key]["withholding"] = _w_reading
             r = _step(STATE, TELEMETRY, strategy_id=key,
                            family=family, instrument=inst, params=params,
-                           series=fs.kept, cost_side=cost_side,
+                           series=step_series, cost_side=cost_side,
                            side_rate=registry_side_rate(inst),
                            series_tag=series_tag,
                            start_after=s["verified_on"], delay=delay)
