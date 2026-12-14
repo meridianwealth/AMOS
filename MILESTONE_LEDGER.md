@@ -124794,3 +124794,76 @@ Tests: tests/test_cl1445_glob_module_scans.py 6 collected, 6 passed (3 plants RE
 RULINGS: none yet. Eng row, no ruling needed; no figure, threshold or policy moved.
 
 FILES. adaptive_apex/governance/test_scanners.py (4ac6752c); research/R-CL1445-glob-module-scans.md, research/data/R-CL1445/measure_rule.py, research/data/R-CL1445/measure_rule.json, tests/test_cl1445_glob_module_scans.py (45548b5e); adaptive_apex/governance/id_registry.py, tests/test_one_register.py and `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1768 — F269 / CL-1454 and CL-1456 BUILT: the Kraken fee ladder prices the Assets-on-Platform rung ruled in addenda 379 and 1596. The venue's own AoP value is now recorded and cross-checks it. Before this build, Hussain's deposit would have made every Kraken cost lookup refuse (session A8, worktree wt-A8; 2026-12-14)
+
+Session A8, worktree wt-A8. Cluster F269-KRAKEN-AOP-RUNG, handed by amos-assistant on 2026-12-14. Rows:
+- CL-1454: logged by A3 from F212 / CL-778 step 1, A15's research;
+- CL-1456: logged by this build through the door, 2c0883ae, vault 1a07bc0a.
+
+Note: `research/R-CL1454-kraken-aop-rung.md`.
+
+**Routed (R4).** CL-1454 quotes `fee_ladder.resolve_rung`: *"the committed ladder puts a 30-day volume of ... on the 80.0 bps rung, and the venue measured 38.0 bps ... R4 clause (a)"*.
+- Step 1: `scripts/measure_f212_kraken_tier_route.py` was re-run on 2026-12-14 against the live fee ledger (BTC-USD rows from 2026-09-26 to 2026-12-13, only 80 ever seen). Arm C still raised. LIVE.
+- Step 6: addendum 379 ruling 4 rules the rung; addendum 1596 rules the currency USD (*"usd"*) and makes the deposit wait on this row; addendum 369 item 26 rules the registration engineering.
+
+**The gap (R3).** The fee ladder keyed every rung on 30-day volume alone, so a rung the venue grants on Assets on Platform could not be expressed. The second gap, CL-1456: the fee writer sent only TradeVolume's legacy `fee-info` and recorded no AoP figure. Kraken added `fee_schedule` on 2026-06-16, and its `inputs.domain_assets_on_platform` carries the account's AoP (Kraken REST reference, grade A, read 2026-12-14).
+
+**Built at cd5e0157.**
+- `adaptive_apex/execution/fee_ladder.py`:
+  - `AopRung` and `FeeLadder.aop_rungs`;
+  - `aop_rung_stated`, which matches on taker AND maker and is gated on the rung's OWN `recorded_at`;
+  - `RungResolution.route` (`ROUTE_AOP`; None on every volume resolution, as before).
+  - `resolve_rung` takes a stated, committed AoP rung that is cheaper than the volume rung. On a stale day the high side is the ladder's ceiling, because AoP is assessed point-in-time (Kraken). Every other off-ladder rate still refuses.
+  - From CL-1456: an AoP rate stated with the venue's own `aop_usd` under the threshold refuses (R4 (a)). An `aop_usd` over the threshold while the venue states the volume rate is priced at the stated, dearer rate, and the note says "R-CL778 D4".
+  - A dated docstring note narrows addendum 360's refutation of the public page to the schedule it was measured against.
+- `adaptive_apex/execution/cost_registry.py` `KRAKEN_SPOT_RETAIL_LADDER` commits ONLY the ruled rung: USD 20,000 AoP at 0.22% maker / 0.38% taker, `recorded_at` 2026-12-14. Sources: kraken.com/pro/fees and the support article, grade A, read 2026-12-02; the ruling, 379 and 1596. Tier 4 and above are not ruled and still refuse.
+- `adaptive_apex/execution/venue_fee_measure.py`: TradeVolume is asked `fee_schedule` as well as `fee-info`, and `aop_usd` is recorded (None when absent, never 0.0).
+- `adaptive_apex/execution/account_fee_state.py`: `FeeRung.aop_usd`.
+- What the mechanism does that the check does not require:
+  - the maker leg of the identification;
+  - the rung's own bitemporal gate;
+  - best-of, never dearer;
+  - the point-in-time high side;
+  - the route named on every resolution;
+  - the venue's own AoP value as a cross-check;
+  - an unsurfaced AoP tier NAMED, never priced.
+
+**Proof.**
+- `tests/test_cl1454_aop_rung.py`: 26 collected, 26 passed. On HEAD 81996f1c: 20 failed and 6 passed (the three volume-route twins and the three refusals).
+- `tests/test_fee_ladder.py` is green and unedited. One draft check (an AoP rung's span refused in the constructor) broke its `replace()`-derived ladder, and was moved to resolution instead.
+- Gate `scripts/mc_cl1454_aop_rung.py`, 7 invariants:
+
+  | | Seed 1454 | Seed 20261214 | Seed 777 (fresh) |
+  |---|---|---|---|
+  | Worlds | 3,000 | 3,000 | 3,000 |
+  | Breaches | 0 | 0 | 0 |
+  | Verdict | GREEN | GREEN | GREEN |
+
+  Every plant is RED on its own invariant:
+
+  | Plant | RED on |
+  |---|---|
+  | no-aop | I3, I7 |
+  | taker-only | I2 |
+  | ignore-recorded | I4 |
+  | one-sided-stale | I3 |
+  | ignore-aop-value | I6, I7 |
+
+  Records: `artifacts/mc_cl1454_aop_rung.json`, `artifacts/mc_cl1454_aop_rung_seed777.json`.
+- Focused: 1,360 collected, 1,359 passed, 1 skipped. Live lane: 42 collected, 40 passed, 2 failed. Both failures were red before this change at 2c0883ae (`tests/test_band_bound_is_declared.py`, `tests/test_cost_coverage.py`), so they are not this build's.
+- Numerically silent today: no live row states 38, so every Kraken price is unchanged (I1; `test_the_build_is_numerically_silent_today` green).
+- This reaches the fee daemon only through a release built from a commit that carries it (CL-244).
+
+**Limits, stated.**
+- Kraken's reference does not say whether TradeVolume's `fee` reflects an AoP-earned tier (R-CL778 D4, grade E). If it does not, the registry over-charges (80 against 38) and never under-charges. The first such row names it in its note, from `aop_usd`.
+- Whether the live response returns `inputs` for this account is unmeasured. No live call was made from this session, and the daemon's first run after a release carries the change.
+- The `active` tier and `schedules` are not recorded.
+
+RULINGS: none asked. CL-1454 and CL-1456 are built as RULED: addendum 379 ruling 4 (the rung), addendum 1596 (USD), addendum 369 item 26 (engineering). No provisional.
+
+FILES. `adaptive_apex/execution/fee_ladder.py`, `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/execution/venue_fee_measure.py`, `adaptive_apex/execution/account_fee_state.py`, `tests/test_cl1454_aop_rung.py`, `scripts/mc_cl1454_aop_rung.py`, `research/R-CL1454-kraken-aop-rung.md`, `artifacts/mc_cl1454_aop_rung.json`, `artifacts/mc_cl1454_aop_rung_seed777.json` (cd5e0157); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (2c0883ae); vault `05-build/open-items.md` (1a07bc0a); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- RULING CL-778 — the Kraken USD deposit is Hussain's act, and the precondition is now met: F269 is built at cd5e0157. It still needs a release that carries cd5e0157 to be adopted before the daemon prices the rung.
+- LIMIT — after the deposit, read the first TradeVolume row (its `fee`, `aop_usd` and the resolution's note) against the next fill's charged fee. This is R-CL778 D4's E measurement, and it needs his act.
