@@ -158,3 +158,41 @@ persisting moves (AMD 2025-10-06 +21%, PME.AU 2026-02-12 -27%, COR, CHRW, MSFT
   Any rule there changes what a real order is sized and sent on: a venue-order
   and money path. Classified STOP for the sitting (FIX_DRILL step 6), not built
   by this hand under any option.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — graded sources, quoted, at each break
+
+The leg run 2026-12-14 (a research-leg agent with web fetch only; its report is
+summarised here, its quotes carried verbatim). Rows marked STORE were read
+earlier and carried in committed notes; they are cited, not re-fetched here.
+
+| # | Source | Read | Grade | Quote | Bears on |
+|---|---|---|---|---|---|
+| S1 | Christensen, Oomen & Podolskij, "Fact or friction: Jumps at ultra high frequency", arXiv:2602.10925 (https://arxiv.org/html/2602.10925) | full text (first ~100k of 168k chars) | A candidate (journal not confirmed this run) | *"the user consequently risks over- or under-cleaning the data"*; *"Over a volatile episode, the trade data appear to lag the quote data significantly and, as a direct consequence, … the BNHLS filter removes most data"* | AGAINST aggressive filtering: a published two-sided rule deleted most real data in a volatile episode. Scope: tick, two-sided |
+| S2 | Barndorff-Nielsen, Hansen, Lunde & Shephard 2009, Econometrics J. 12 | STORE (`research/R-CL1397-t1-scale-break.md` §6a, `research/R-CL243-split-witness-window.md`) | A | *"Delete entries for which the mid-quote deviated by more than 10 mean absolute deviations from a rolling centered median"*; *"the inclusion of poor quality observations can cause more harm than good"* | FOR filtering; the k and MAD form the policy file carries. Scope: tick, CENTRED window (needs future bars) |
+| S3 | Arnott, Harvey & Markowitz 2019, J. Financial Data Science 1(1) | STORE (`research/R-CL1397-t1-scale-break.md` §6a) | A | *"Assuming the observation is based on valid data, the model should explain all data"* | AGAINST touching a valid extreme; the reason a real move must not be erased |
+| S4 | Verousis & ap Gwilym 2010, J. Derivatives & Hedge Funds 15(4) | abstract only | — | — | **NOT USED** (abstract only) |
+| S5 | Brownlees & Gallo 2006, CSDA 51(4) | abstract only this run | — | — | **NOT USED** this run (abstract only; its granularity term is already carried by the policy file from the 2026-10-07 read) |
+| S6 | Ince & Porter 2006, J. Financial Research 29(4) | abstract only | — | — | **NOT USED** (abstract only; the only daily-frequency source found, its screens unread) |
+| S7 | Pearson et al. 2016, "Generalized Hampel filters", EURASIP JASP; Liu, Shah & Jiang 2004; Falkenberry 2002 (Tick Data, a data vendor) | not obtained | — | — | **NOT USED** (unobtainable) |
+
+**At each break of step 1:**
+
+- **Level rule G against return rule R (O1 vs O2/O3).** No source read compares
+  them on daily, one-sided data. S2's rule is a deviation from a robust centre
+  in MAD units; the step-1 store measurement decides the form (R catches -20%
+  prints 76% on equity where G catches 0%). Grade of the decision: D (own
+  measurement), not A.
+- **Quarantine at the previous close against hold or delete (O3 vs O4).** S2
+  and S5 delete, two-sided, after the fact. Nothing read covers a real-time
+  daily mark. **Grade E: pre-registered in step 4** (the gate scores
+  carry-forward against hold on planted worlds).
+- **The cost of erasing a real move (O2, O3).** S1 and S3 argue against
+  aggressive filtering; S1 measured a published filter deleting most of the
+  data in a volatile episode. That is the reason O3 needs a CONFIRMING reading
+  to pass a flagged bar rather than a refuting one to stop it — and the reason
+  quarantine is one bar, never deletion: a real move delayed one day is
+  recovered at the next close; a deleted one is not.
+- **No source gives a daily false-positive rate.** Our own: 338 flags in
+  369,589 historical bars (0.09%), step 1.
