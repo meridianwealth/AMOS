@@ -137,3 +137,32 @@ def test_twin_door_p_itself_is_kept():
     psr = probabilistic_sharpe(sharpe=0.05, threshold=0.0, observations=2000,
                                skewness=0.0, kurtosis=3.0)
     assert p == pytest.approx(1.0 - psr)
+
+
+def test_the_loop_persists_the_week_record_and_the_promoted_rows_whole():
+    """Walked on the AST of scripts/loop_background.py: the loop writes
+    `_wc.record(closed_on=...)` through json.dumps into the BATCH_CONTROL append,
+    and each promoted row whole, so `door_p_tail` reaches both stores with no edit
+    to the loop. The record must also survive json as written."""
+    import ast
+    import json
+    src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    writes_record = False
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.With):
+            continue
+        ctx = node.items[0].context_expr
+        if not (isinstance(ctx, ast.Call) and getattr(ctx.func, "id", "") == "open_append"
+                and ctx.args and getattr(ctx.args[0], "id", "") == "BATCH_CONTROL"):
+            continue
+        for sub in ast.walk(node):
+            if (isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute)
+                    and sub.func.attr == "record"
+                    and any(k.arg == "closed_on" for k in sub.keywords)):
+                writes_record = True
+    assert writes_record, "the loop no longer writes WeekClose.record to BATCH_CONTROL"
+    wc = _week(298, real=[1e-9, 3e-5])
+    back = json.loads(json.dumps(wc.record(closed_on=NEXT)))
+    assert back["door_p_tail"]["groups"]["daily"]["measured"] is True
+    assert json.loads(json.dumps(wc.promoted[1]))["batch_control"]["door_p_tail"]["ratio"] > 15

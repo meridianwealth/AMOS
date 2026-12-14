@@ -319,3 +319,12 @@ record reads unmeasured, which is the honest reading.
 
 **Agreement:** the build records what step 1, the sources and the gate agreed on (door_p's tail error is real and
 heavy-tailed); it decides nothing they disagreed on (E2), and the open choice (E3 against E1) stays Hussain's.
+
+### Break test F340-DOOR-P-TAIL-RECORD#1
+- attack the check's own claim :: `tests/test_cl1346_door_p_tail_record.py::test_twin_the_decision_is_bhy_on_door_p_unchanged` (the claim "records without moving any decision" is attacked directly: promoted and refused sets equal look_ledger's own BHY on the same p, green before and after) and `::test_plant_the_calibration_is_the_gate_run_of_record` (every figure in the table is re-parsed from the run text, so the record cannot carry a number the gate did not print)
+- include files I did not write :: `research/cl1346_runs/mc_r_cl1346_1_run.txt` (A2's gate run, parsed by the plant) and `tests/test_cl697_batch_control.py` (A3's suite, 14 of 14 green with the build)
+- vary the world size :: `tests/test_cl1346_door_p_tail_record.py` (m 300 measured, m 3001 below the measured range read UNMEASURED, a mixed 150/150 week weighted by looks; the calibration itself spans 121 daily and 136 intraday cells)
+- try the obvious fix and show it is wrong :: `research/cl1346_runs/mc_r_cl1346_1_run.txt` (the obvious fixes replace door_p: E2 aggregated reads 32.79 daily at 2e-5 and E1 cuts daily power to 0.044 from 0.443; a validity range C removes 21 of 23 candidates, section 2), so the build records the error and does not swap the p
+- run it where I did not write the tests :: `tools/suite_time.py focused --scanners` (63 files: 1002 collected, 1002 passed; live lane 4 collected, 4 passed)
+- reproduce on the unchanged code first :: commit 0d140b5d (5 plants RED, 2 twins green, before 525ffa4c)
+- walk it on the AST, not on a string :: `tests/test_cl1346_door_p_tail_record.py::test_the_loop_persists_the_week_record_and_the_promoted_rows_whole` (walks scripts/loop_background.py for the open_append(BATCH_CONTROL) block and its record(closed_on=...) call, and round-trips the record through json)
