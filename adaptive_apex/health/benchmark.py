@@ -3935,6 +3935,9 @@ FAULT_CLASS: Dict[str, str] = {
     # E2-3 oracle direction-blind, injected direction unconfirmed on Kraken
     # (R-CL1044-1)
     "CL-1455": "K00:design",
+    # Kraken fee writer uses legacy fee-info, records no AoP input; AoP rung
+    # identified by stated rate only
+    "CL-1456": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

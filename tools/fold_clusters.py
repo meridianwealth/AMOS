@@ -3246,7 +3246,7 @@ CLUSTERS = (
     Cluster(
         key="F269-KRAKEN-AOP-RUNG",
         mechanism="the fee ladder resolves a venue rung from 30-day volume alone, so a rung the venue grants through Assets on Platform (ruled act, addenda 379 and 1596) is off-ladder and refuses every Kraken price",
-        rows=("1454",),
+        rows=("1454", "1456"),
         founded_on=("1454",),
         files=("adaptive_apex/execution/fee_ladder.py", "adaptive_apex/execution/cost_registry.py"),
         tier=1,
