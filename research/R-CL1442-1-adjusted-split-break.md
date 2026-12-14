@@ -156,3 +156,41 @@ accepted response is screening that keeps the security (A, shapes), never droppi
 O1 a second time; vintages are not a quality ranking (A-) - O3 a second time. The detector the
 vendor itself proposes (rebuild from raw close and the splits endpoint, B) fails on our store,
 because the vendor rewrote the raw close too.
+
+**Four-step: step 3 of 4**
+
+## 7. Step 3 — the options refined from steps 1 and 2, and the recommendation
+
+Steps 1 and 2 leave one option standing, refined against the sources:
+
+- **O2′ - a declared cut keyed on the vendor's RECORD, never on a return alone.** For a daily series
+  on the vendor's adjusted close, each split record's first bar on or after its date is read: the
+  log move from the bar before, in the series' own robust sd over `SIGMA_BARS` (60) bars before it,
+  sd floored at 1e-4 (chosen a priori: DPLM's flat 2000 stretch has sd 0). |z| >= `NOISE_K` (8) is a
+  BREAK. The series is served from the NEWEST break's bar, and the reading - every break, its z,
+  the bar served from - is returned beside it, never hidden (R-TB-4's own rule: the exclusion
+  visible rather than silent). Both constants are `split_adjust`'s, ruled under F70; no new number
+  but the floor.
+  - Against Kothari et al. (A, against): the cut is keyed on the record's date, so a large return on
+    any other day is never cut; on a split day the cost of a false cut is history, never a false
+    return (pre-mortem (a), planted in the gate).
+  - Against Ince & Porter / Landis & Skouras (A, shapes): the security is kept; only the history
+    before the vendor's error is withheld.
+  - What it does that the check does not require: it reads EVERY record of EVERY adjusted series
+    (32 files today, not the one TECH file the row names), it also guards the intraday split
+    WITNESS (a broken witness is the reason HEAD's TECH 1h reading decides ALREADY_ADJUSTED), and it
+    states what it withheld.
+- **Placement:** one module, `adaptive_apex/series/adjusted_breaks.py` (`read`, `cut`), applied at
+  `market_data.split_adjustment`'s adjusted-daily branch (the `get_daily` path, today "Never
+  touched"), at `series/adjusted_source.py` (the shared adjusted reader `held_book` and
+  `family_scope` stand on) and at `split_records.adjusted_daily_witness`. The 30 modules and scripts
+  that read the `_ohlcv.csv` adjusted column directly are NOT reached by this build: named as a
+  limit and an owed census (pre-mortem (d)), not claimed covered.
+- **Limits stated now:** a misdated record (pre-mortem (b)) is not read a bar away; a rescale at a
+  date with no record (pre-mortem (c)) is not read; a split whose log ratio is under 8 sd of its
+  series (1.1 at sd 0.02) is not a break by this reading.
+
+**Recommendation (R-CL1442-1):** (a) build O2′ as above, PROVISIONAL until ruled; the cut changes
+what readers are served (TECH.US daily from 2022-11-30; 32 files in all, median 30.1% of bars
+withheld), which is why it is a ruling and not a fix. (b) the alternative: keep serving the vendor's
+series and only declare the breaks (sidecar and health line), leaving every false return served.
