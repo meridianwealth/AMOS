@@ -2566,6 +2566,42 @@ slots to closes, and resumes) is PROVISIONAL, self-resolved here. R-CL946-5 (the
 
 FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/measure_cl1223_close_yield.py`, `research/cl946/cl1223_yield_since_1125.txt`, `research/cl946/cl1223_yield_since_audit.txt`, `research/cl946/cl1223_excuse_reading.txt`.
 
+## 44. Step 2 (cycle 8, CL-1223 D3) — graded sources, and the census of settled cells over an open residual (session A9, F257, 2026-12-14)
+
+**Four-step: step 2 of 4 (cycle 8).** The question is how a partial fix's remaining work is kept where readers will count it as outstanding.
+
+**Census, measured on this tree** (derived from data: the live register through `id_registry.build_index()`, the fault-log site `FAULT_LOG_SITE`, struck text removed as the readers remove it; `research/measure_cl1223_residual_census.py`, output `research/cl946/cl1223_residual_census.txt`, read 2026-12-14):
+- There are 1,450 CL rows. 253 read OPEN, 65 settled cells carry an upper-case OPEN token after the first word, 20 more carry a residual phrase from a fixed list, and 1,112 carry neither.
+- Read by eye, token by token, most of those 85 are history or vocabulary, not residuals. Examples: "Was: OPEN", "Earlier state of this cell, kept: OPEN", the CL-770 dated notes ("the unstruck leading OPEN struck"), "OPEN row" used as a noun in a mechanism description (CL-158, CL-291, CL-730, CL-770, CL-982, CL-1228), "the residual is closed" (CL-360), and pointers to rows that do carry the work (CL-227 to CL-280, CL-290 to CL-289, CL-1114 to CL-1437 and CL-1442, CL-1143 to CL-1398, CL-946 to CL-1223).
+- **About five assert a live residual that no OPEN row carries.** The carrier search read every cell of every OPEN row; the rows it hit (CL-77, CL-1094, CL-1156, CL-1392, CL-1416) mention the words incidentally and do not carry the work.
+  - CL-95: "record BUILT 2026-10-05 (addendum 571); wiring OPEN". The whole cell is that, and no row carries the wiring.
+  - CL-22 and CL-76: "its peek-fold plant did not breach at n = 180 (owed re-run)". No row carries the re-run.
+  - CL-301: "OPEN for the rest: whether the parse should read the universe's own `commodity:` key". This sits inside a dated earlier note, so whether the FOLDED_DONE answer covered it is not decidable from the cell. Ambiguous.
+  - CL-1086: "R-CL1086-2 ... OPEN with Hussain". That is stale: R-CL1086-2 was RULED in addendum 1654, "built when (d) first reads a live sample". The deferred build has no OPEN row. The rulings queue (`alerts/rulings.py` line 482) and the dispatcher read only OPEN rows, so they cannot see it. CL-703's DEFERRED state reads the Needs-a-ruling cell, not Status.
+- **A token or phrase reading would be wrong about 15 times in 16** (about 5 true of 85 flagged), and it would still miss a residual written in other words. This is REG-35e's finding measured again: `done_index.py` records that "a claim cannot be recognised by its words".
+
+**Where the check could sit, read from the code.** `register_schema.violations` reads only `ISSUANCE_SITES[0]`, the live register table, and `safe_commit.plan` calls `register_schema.regressions` on that path under the census rule. **The fault-log table (`FAULT_LOG_SITE`, the CL rows) has no Status-shape guard on the commit route.** Its Status words (FIXED, FOLDED, FOLDED_DONE, DONE) lie outside `STATUS_VOCABULARY`, which belongs to the live register.
+
+**Graded sources** (read by a research leg, 2026-12-14; every source at ABSTRACT depth or less, because PDF text was not readable in that run. Stated so no figure below is read as full-text):
+
+| Source | Finding, with scope | Depth | Grade |
+|---|---|---|---|
+| Yin, Yuan, Zhou, Pasupathy, Bairavasundaram, "How Do Fixes Become Bugs?", ESEC/FSE 2011 | "at least 14.8% to 24.4% of sampled fixes for post-release bugs" are incorrect. Linux, OpenSolaris, FreeBSD and one commercial OS. "Incorrect" means a buggy fix, not a partial one | abstract | A |
+| Park, Kim, Ray, Bae, "An empirical study of supplementary bug fixes", MSR 2012 | 22.5% to 32.8% of bug ids appear in more than one fixing revision. Eclipse JDT, SWT and Mozilla | snippet of the abstract (second-hand figure) | A |
+| Zimmermann, Nagappan, Guo, Murphy, "Characterizing and Predicting Which Bugs Get Reopened", ICSE 2012 SEIP | Reopens read as instability. Windows only, plus a survey of 358 | abstract | A, single case |
+| Tagra, Zhang, Rajbahadur, Hassan, "Revisiting reopened bugs in open source software systems", arXiv 2202.08701 (2022) | About 6.1% of bugs reopened (25,376 of 413,780) across 589 Apache JIRA projects. It also finds a data leak in Shihab et al. 2013's Apache data (the final status field already read "reopened") | primary, partial | A (replication) |
+| Herzig, Just, Zeller, "It's Not a Bug, It's a Feature", ICSE 2013 | 33.8% of 7,000+ reports misclassified. The misclassified field is a CONTROLLED type field | abstract | A |
+| **Against:** Aranda, Venolia, "The Secret Life of Bugs", ICSE 2009 | The tracker record gives "incomplete and often erroneous accounts". Ten Microsoft bug histories | abstract | A |
+| **Against:** Bird et al., "Fair and Balanced? Bias in Bug-Fix Datasets", ESEC/FSE 2009 | "only a fraction of bug fixes are actually labelled", with systematic bias. Explicit links are themselves missing, and not at random | abstract | A |
+| Mozilla Bugzilla bug 653231 | The venue blocks reopening old FIXED bugs and asks for a NEW bug | primary (the venue's own record) | C (practice, not a measurement) |
+| Which leaves fewer items counted finished: reopen, or a new linked row? | No source measures it | none | E |
+
+**What the sources say for this row.** (1) Partial and incorrect fixes are common: 15 to 33% need more work, against about 6% reopened. Most residual work is therefore not recorded as a reopen; that gap is an inference, not a measured figure. (2) Free text is unreliable as machine input, and so are controlled fields: Herzig's 33.8% is a controlled field. A field fails when its WRITER is not made to answer it at the moment it matters (Shihab's leak is a field read at the wrong time). (3) Links are missing systematically (Bird). A mechanism that leaves a link optional inherits that bias, which argues for a REQUIRED declaration at the moment of settling rather than an optional marker. (4) The one practice source favours a new row over a reopen. That matches S6 (never rewrite the settled cell) and this estate's door (`tools/log_fault.py`).
+
+**Reconciliation.** The code reads first words (fold_clusters, red_routing, rulings, dispatcher) and guards Status shape only on the live register. The vault's ruled intent (S6, the door, CL-703's DEFERRED state) is that a cell is corrected by appending and that work lives in an OPEN row. The research says a declaration is only as good as the moment it is forced. They disagree in one place: the code lets a fault-log Status settle with no declaration at all. The cause is an unbuilt intent. CL-1009's guard was scoped to the table its test reads, and the fault log never got its own guard.
+
+FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/measure_cl1223_residual_census.py`, `research/cl946/cl1223_residual_census.txt`.
+
 ## Sources
 
 | Grade | Source | Used for |
