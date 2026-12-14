@@ -195,9 +195,10 @@ def produce_onchain(root: str, now: datetime) -> dict:
 
 
 def _eodhd():
-    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
-    from adaptive_apex.data_vendors.market_data import _api_key
-    return EodhdAdapter(api_key=_api_key(), bypass_verification_gate=True)
+    # F14 / CL-1201 (O3, PROVISIONAL): built on the logged record, never the bypass. The aux scope is
+    # UNVERIFIED (no sample pull covers it); its sidecars do not yet carry the state (a stated LIMIT).
+    from adaptive_apex.data_vendors.market_data import _production_adapter
+    return _production_adapter()
 
 
 def produce_breadth(root: str, now: datetime) -> dict:

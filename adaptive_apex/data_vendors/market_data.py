@@ -1114,6 +1114,22 @@ REFUSED_BAR_REASON = ("the asked field is zero, absent or not finite; refused, "
                       "never replaced by the raw close (CL-1268)")
 
 
+def _verification_for(symbol: str, interval: str) -> dict:
+    """F14 / CL-1201: the read's verification scope and state (`verification_gate.require_scope`), which
+    raises `VendorVerificationAbsent` only for an ENFORCED scope with no logged sample pull."""
+    from adaptive_apex.data_vendors import verification_gate as _vg
+    return _vg.require_scope(_vg.scope_of(symbol, interval))
+
+
+def _production_adapter():
+    """F14 / CL-1201: the EODHD adapter every production library read uses, built with the registry made
+    from the logged verifications (`verification_gate.production_registry`), never the bypass the
+    adapter's contract reserves for the sample-pull script."""
+    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
+    from adaptive_apex.data_vendors.verification_gate import production_registry
+    return EodhdAdapter(api_key=_api_key(), verification_registry=production_registry())
+
+
 def _daily_value(b, field: str):
     """The bar's value of `field`, or None when it must be REFUSED: zero,
     absent, non-numeric or not finite. F14 / CL-1268: before this,
@@ -1187,9 +1203,10 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
         except CachePairMismatch:          # CL-351: a mixed pair is a MISS
             pass
 
-    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
-    adapter = EodhdAdapter(api_key=_api_key(),
-                           bypass_verification_gate=True)
+    # F14 / CL-1201 (O3, PROVISIONAL): the adapter is built on the logged record, never the bypass,
+    # and this read's scope travels on its sidecar; an ENFORCED unverified scope refuses here.
+    _verification = _verification_for(symbol, "1d")
+    adapter = _production_adapter()
     bars = adapter.fetch_ohlcv(symbol, DEFAULT_START,
                                end or date.fromisoformat(fetched_on),
                                expect_delisting=True)
@@ -1208,7 +1225,7 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
         return _split_adjusted_as(symbol, series, field)
     sidecar = {
         "symbol": symbol, "vendor": "EODHD", "field": field,
-        "interval": "1d",
+        "interval": "1d", "verification": _verification,
         "fetched_on": fetched_on, "bars": len(series),
         "first": series[0][0], "last": series[-1][0],
         "note": "disposable cache of an API fetch (addendum 132); "
@@ -1262,9 +1279,9 @@ def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
         except CachePairMismatch:          # CL-351: a mixed pair is a MISS
             pass
 
-    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
-    adapter = EodhdAdapter(api_key=_api_key(),
-                           bypass_verification_gate=True)
+    # F14 / CL-1201 (O3, PROVISIONAL): as `get_daily`.
+    _verification = _verification_for(symbol, "ohlcv")
+    adapter = _production_adapter()
     bars = adapter.fetch_ohlcv(symbol, DEFAULT_START,
                                end or date.fromisoformat(fetched_on),
                                expect_delisting=True)
@@ -1276,7 +1293,7 @@ def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     header = "date,open,high,low,close,adjusted_close,volume\n"
     sidecar = {
         "symbol": symbol, "vendor": "EODHD", "fields": "ohlcv+adj",
-        "interval": "1d",
+        "interval": "1d", "verification": _verification,
         "fetched_on": fetched_on, "bars": len(series),
         "first": series[0][0], "last": series[-1][0],
         "note": "disposable OHLCV cache (stage 8 act 1, addendum 173); "
@@ -1377,6 +1394,9 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
         tzinfo=timezone.utc)
     end = datetime.strptime(fetched_on[:10], "%Y-%m-%d").replace(
         tzinfo=timezone.utc) + timedelta(days=1)
+    # F14 / CL-1201 (O3, PROVISIONAL): this path reaches the vendor by urllib, past any adapter, so the
+    # per-scope gate is asked here; RECORD mode names the scope on the sidecar, ENFORCED refuses.
+    _verification = _verification_for(symbol, interval)
     series = []
     cursor = start
     while cursor < end:
@@ -1443,7 +1463,7 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
             raise IntradayUnavailable(f"{symbol}: no {interval} slot closed in the {native} bars served")
     sidecar = {
         "symbol": symbol, "vendor": "eodhd-intraday",
-        "native_interval": native, "interval": interval,
+        "native_interval": native, "interval": interval, "verification": _verification,
         **({"cut": "clock-v1"} if interval in _EODHD_RESAMPLE else {}),
         "fetched_on": fetched_on, "bars": len(series),
         "first": series[0][0], "last": series[-1][0],
