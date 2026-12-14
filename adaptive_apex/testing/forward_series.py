@@ -88,6 +88,8 @@ class ForwardSeries:
     reading: Optional[object]
     policy: str
     error: Optional[str] = None
+    #: F14 / CL-1113: the dates dropped by `off_session`, oldest first.
+    off_session: tuple = ()
 
     @property
     def enforced(self) -> bool:
@@ -112,7 +114,10 @@ class ForwardSeries:
         out = {"policy": self.policy, "enforced": self.enforced,
                "bars_excluded": self.bars_excluded,
                "bars_kept": len(self.kept),
-               "rule": "R-TB-4 at the forward stage (CL-482)"}
+               "rule": "R-TB-4 at the forward stage (CL-482)",
+               # F14 / CL-1113: bars dated on a day the venue never traded, dropped
+               "off_session_dropped": len(self.off_session),
+               "off_session_last": list(self.off_session[-3:])}
         if r is not None:
             out.update({"state": r.state, "bars_in": r.bars_in,
                         "trusted": r.trusted, "basis": r.basis,
@@ -142,12 +147,65 @@ def consumable(series: Sequence, symbol: str, interval: str = "1d", *,
         reading = tsx.trusted_reading(whole, symbol, interval,
                                       cache_dir=cache_dir)
     except Exception as exc:                                # noqa: BLE001
-        return ForwardSeries(kept=whole, reading=None, policy=pol,
-                             error=f"{type(exc).__name__}: {str(exc)[:200]}")
+        kept, dropped = off_session(whole, symbol, interval)
+        return ForwardSeries(kept=kept, reading=None, policy=pol,
+                             error=f"{type(exc).__name__}: {str(exc)[:200]}",
+                             off_session=dropped)
     if pol == "enforce" and reading.state == "OK":
-        return ForwardSeries(kept=list(reading.kept), reading=reading,
-                             policy=pol)
-    return ForwardSeries(kept=whole, reading=reading, policy=pol)
+        kept, dropped = off_session(list(reading.kept), symbol, interval)
+        return ForwardSeries(kept=kept, reading=reading, policy=pol,
+                             off_session=dropped)
+    kept, dropped = off_session(whole, symbol, interval)
+    return ForwardSeries(kept=kept, reading=reading, policy=pol,
+                         off_session=dropped)
+
+
+def off_session(bars: Sequence, symbol: str, interval: str = "1d"):
+    """`(kept, dropped_dates)`: a DAILY series without the bars dated on a day
+    its venue's session calendar says never traded.
+
+    F14 / CL-1113 (audit V-112; research/R-CL1113-weekend-bar-step.md). The
+    vendor stamps FX daily bars on Saturdays and Sundays (CL-966), and the
+    paper step loop stepped each as a trading bar: a decision on a day the
+    venue was shut, and a weekend quote booked as a close. `series_clock.align`
+    has the ruled rule for a CLOSE on a weekday calendar's weekend: DROP it, the
+    close-to-close return across the gap still carrying the move. This is that
+    rule at the forward stage, asked of the venue's own calendar
+    (`bar_completeness.venue_for`, `session_calendar`), so the creation-side
+    join and the paper step cannot disagree about which days traded.
+
+    A day is off-session when it is not one of the venue's trading weekdays or
+    is one of its calendar holidays. For FX (`opens_previous_day`) the trading
+    day is Monday to Friday, the New York 17:00 roll (addendum 768). A no-op,
+    by design: a sub-day interval; an always-open venue (crypto); a symbol with
+    no registered venue (`venue_for` None: inferring one is what that module
+    refuses); a key that is not an ISO date. Never raises; no clock, no
+    randomness."""
+    bars = list(bars)
+    if interval != "1d" or not bars:
+        return bars, ()
+    try:
+        from adaptive_apex.data_vendors.bar_completeness import venue_for
+        from adaptive_apex.runtime.session_calendar import (
+            build_default_session_calendar)
+        import datetime as _dt
+        venue = venue_for(symbol)
+        if venue is None:
+            return bars, ()
+        cal = build_default_session_calendar().for_venue(venue)
+        if cal.always_open:
+            return bars, ()
+        kept, dropped = [], []
+        for bar in bars:
+            day = _dt.date.fromisoformat(str(bar[0])[:10])
+            if (day.weekday() not in cal.trading_weekdays
+                    or day in cal.holidays(day.year)):
+                dropped.append(str(bar[0]))
+            else:
+                kept.append(bar)
+        return kept, tuple(dropped)
+    except Exception:                                       # noqa: BLE001
+        return bars, ()
 
 
 def record_consumed(path, index, key: str, fs: ForwardSeries, *,
