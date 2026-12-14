@@ -1,6 +1,6 @@
 """MC gate for R-CL1179-1 (F131 / CL-1179): does a weekly arm, or a weekly decision cadence, add counted power?
 
-Pre-registration: research/R-CL1179-weekly-monthly-arms.md, section 4, commit 754e289a.
+Pre-registration: research/R-CL1179-weekly-monthly-arms.md, section 4 (754e289a), amended in section 4a (1e1218d6).
 R24: plants RED, healthy twin GREEN, a fixed seed AND a fresh one, the verdict names how many plants RAN.
 
 WORLDS. Daily log returns over 20 years (5,040 bars), Student-t(5) noise.
@@ -50,6 +50,15 @@ COSTS = {20: 0.015, 160: 0.04}       # round-trip bps -> daily vol
 BLOCK = 20
 LEVEL = 0.05
 MATERIAL = 0.05     # absolute counted pass-rate gain on edge worlds, chosen a priori (one edge in twenty)
+
+
+R24 = {
+    "red": ["uncounted: the best member of D+Wt chosen in sample and tested ALONE on zero-cost null worlds. "
+            "V1 RED - its false-pass rate exceeds 0.05 + 3 SE, which proves the counted test is what holds the rate."],
+    "green": ["counted: the same D+Wt choice tested as ONE family on the same worlds. V2 GREEN - at or under the line."],
+    "same_path": "members() and spa_p() on the same null worlds; only whether the choice is counted differs",
+    "seeds": {"fixed": [1215, 7], "fresh": [621779]},
+}
 
 
 def world(rng, kind, vol):
