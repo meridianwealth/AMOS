@@ -1,6 +1,6 @@
 # R-CL1217-1 V2: the executing broker's own daily history as a second price witness — four steps
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Cluster F14-VENDOR-FETCH-AND-TIME, hand #16, row CL-1217. Session A10, worktree wt-A10, 2026-12-14.
 `research/R-F14-16-rulings-1111-1217.md` §3 recommended V0 now (built, 5bfcb4d1), V2 next and V1 parked for
@@ -83,3 +83,58 @@ data source."* Not peer-reviewed, so not graded A.
   experiment** once the store holds enough leg-days.
 - **V2c** (record only) is the one option no source argues against. It produces the store any later bound
   is fitted on.
+
+## 3. Step 3 — the recommendation, refined from steps 1 and 2
+
+### Recommend V2c, record only, for the Kraken-routed legs now; IBKR stated open. PROVISIONAL
+
+**What it does.**
+1. **A pure cross-check** (new `adaptive_apex/data_vendors/witness_cross.py`). For a leg and a settled UTC
+   day, it takes the vendor's daily close and the executing broker's close of the same day and returns
+   both, the difference in bp, and the sources. It refuses by name a day the broker has not settled: the
+   broker's last, uncommitted candle, or a day not yet past by the caller's `now`. **It flags nothing.**
+2. **An append-only store**, `data/tester/witness_cross.jsonl`: one row per (leg, day), first write wins,
+   so a later vendor restatement is a new fact, never an overwrite.
+3. **A daily step inside the tester's own cycle**, beside `bar_refresh.refresh_due` in
+   `scripts/loop_tester.py`. It runs for the paper book's Kraken-routed `.CC` legs, reading Kraken's public
+   daily OHLC: read-only, no key, no account, one call per leg per day. A failed read is recorded as
+   FAILED with its reason, never as zero. No new loop, no new schedule.
+4. **V0's declaration reads the store.** `witnesses.book_declaration` replaces "0 cross-checks run" with
+   the measured count and spread: *"N leg-days cross-checked against the broker (Kraken: median x bp,
+   max y bp); equity and fx 0"*. That moves V0 from a declaration to a measurement on the legs it covers.
+
+**What it does that the check does not require.** It builds the store any later tolerance (V2b, grade E)
+is fitted on. It keeps both closes, so a vendor restatement is visible against the first sighting. And
+it puts the cross-check on the reading Hussain sees, not only in a file.
+
+**Why not a flag.** Step 2 found no validated daily tolerance. Composite against venue differs
+legitimately, by liquidity, stress and close definition. Any threshold acted on would be a new number in
+a decision path (FIX_DRILL step 6), and our 720 days gave one >100 bp day that a flag would have raised
+on a genuine dislocation.
+
+**Stated limits.**
+- IBKR is NOT covered: the 29 `.US` legs, ISUS/`.LSE` and any IBKR FX. It needs a settled-daily reading
+  rule through the gateway that accepts delayed data for a past close, which `broker_bars` refuses for
+  live use. That is the next engineering step, stated as open.
+- Record only: a vendor fault is visible in the store and the declaration's max, but nothing acts on it.
+- A shared upstream error is not detectable by two sources that share it (unsourced, stated in step 2).
+
+**Rejected options:**
+- V2a: argued against by every step-2 source.
+- V2b: E, pre-registered later on V2c's store.
+
+## 4. Step 4 — no figure moves; the planted run is the simulation leg (pre-registered before the build)
+
+V2c flags nothing and sets no threshold, so it needs no Monte Carlo. The planted run, written before the
+build and run on HEAD first, with Kraken stubbed:
+- **P1.** A settled day writes one row with both closes and the bp difference.
+- **P2.** The broker's last, uncommitted candle, or a day not yet past `now`, writes no row; the read
+  names the reason.
+- **P3.** A second write for the same (leg, day) keeps the first row (first write wins), and a differing
+  vendor close is recorded as a new restatement fact.
+- **P4.** A failed broker read writes FAILED with its reason, never a zero difference.
+- **P5.** `book_declaration` reads the store's count and spread.
+- **Twin T1.** An empty store reads "0 cross-checks run", as V0 does today.
+- **Twin T2.** A non-Kraken leg (`.US`) is skipped and named "IBKR settled-daily reader not built".
+
+**Decision rule (fixed now).** Build V2c if P1-P5 are RED on HEAD and every P and T is GREEN on the build.
