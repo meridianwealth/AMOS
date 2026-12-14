@@ -137,12 +137,119 @@ def unresolved_pending(pending: Iterable[Mapping],
     return [r for r in pending if r.get("batch_id") not in resolved]
 
 
+# ------------------------------------------------- door_p's measured tail error
+#: F340 / CL-1346, session A1, 2026-12-14. R-CL1346-1, E3, PROVISIONAL (built under
+#: the dispatcher's ruling-held route, ledger 0766b79b; for Hussain's ruling via
+#: amos-assistant; overturn = revert). Research, pre-registration and gate:
+#: `research/R-CL1346-1-door-p-tail.md` (session A2; prereg eebb71a0, gate
+#: `scripts/mc_r_cl1346_1_door_tail.py` 200345c1, AMBER: E3 adopted on both seeds).
+#:
+#: THE GAP (R3): BY 2001 needs each null p super-uniform. door_p (1 - PSR, the
+#: normal approximation) was measured on the estate's own door series to reject a
+#: true null 27.7 times too often at 2e-5 on daily cells (5.5 intraday), BHY's
+#: rank-1 bar in this estate's weeks; no measured p was both valid and powerful.
+#: Today a closed week reads "BHY at q 0.05" and nothing says its level is not 0.05.
+#:
+#: THE MECHANISM: door_p and the decision are kept. Each week record carries
+#: `door_p_tail`: the measured over-rejection of each frequency group present at the
+#: week's rank-1 bar q / (m c(m)), the look-weighted factor and `effective_q` =
+#: q x factor (the a-priori scaling of R-CL1346-1 section 3: a factor-c
+#: anti-conservative null p inflates BY's bound by about c; NOT cited). A PROMOTED
+#: row's block carries the same reading at its own p, so a reader of a pass sees how
+#: far its discovery rests on the miscalibrated tail. Outside the measured alphas the
+#: reading is UNMEASURED (R4 clause (c): no bound is implied) and names the nearest
+#: measured point; the effective level is then None, never a number.
+#:
+#: R1 — BASIS: **derived from data**: the kept gate run
+#: `research/cl1346_runs/mc_r_cl1346_1_run.txt`, door_p (row A), store null (CBB L 20,
+#: 50,000 draws per cell; 121 daily and 136 intraday cells of the 274 judged rows of
+#: 2026-11-19 to 2026-12-10). Each figure is the LARGER of the two seeds' readings
+#: (1346 fixed, 20261210 fresh): (alpha, ratio, cell-bootstrap 97.5% upper). Pinned to
+#: the run text by tests/test_cl1346_door_p_tail_record.py. Group: `interval` "1d" is
+#: daily, any other interval intraday, as the gate split them; a row with no interval
+#: is read as daily, the group with the larger measured error.
+TAIL_RULING = "R-CL1346-1"
+TAIL_CALIBRATION_RUN = "research/cl1346_runs/mc_r_cl1346_1_run.txt"
+TAIL_CALIBRATION = {
+    "daily": ((1e-2, 1.19, 1.41), (1e-3, 2.45, 3.93), (1e-4, 8.90, 19.30),
+              (2e-5, 27.73, 68.67)),
+    "intraday": ((1e-2, 0.99, 1.13), (1e-3, 1.54, 1.88), (1e-4, 3.10, 4.06),
+                 (2e-5, 5.61, 7.48)),
+}
+
+
+def tail_group(row: Mapping) -> str:
+    """'daily' or 'intraday', as the gate split its cells."""
+    iv = row.get("interval")
+    return "daily" if iv in (None, "", "1d") else "intraday"
+
+
+def tail_reading(alpha: Optional[float], group: str) -> dict:
+    """door_p's measured over-rejection (observed / nominal) at `alpha`.
+
+    Log-log interpolation between the measured alphas (the measured ratios rise
+    monotonically as alpha falls in every row of the run). Outside [2e-5, 1e-2] the
+    reading is UNMEASURED: ratio and upper are None and the nearest measured point is
+    named, which is not a bound on the error (R4 (c))."""
+    pts = sorted(TAIL_CALIBRATION[group])                  # ascending alpha
+    out = {"group": group, "alpha": alpha, "measured": False, "ratio": None,
+           "upper": None, "ruling": TAIL_RULING, "basis": TAIL_CALIBRATION_RUN}
+    if alpha is None or not alpha > 0:
+        return out
+    lo, hi = pts[0], pts[-1]
+    if alpha < lo[0] or alpha > hi[0]:
+        near = lo if alpha < lo[0] else hi
+        out.update(nearest_alpha=near[0], nearest_ratio=near[1],
+                   nearest_upper=near[2])
+        return out
+    for (a0, r0, u0), (a1, r1, u1) in zip(pts, pts[1:]):
+        if a0 <= alpha <= a1:
+            t = (math.log(alpha) - math.log(a0)) / (math.log(a1) - math.log(a0))
+            lerp = lambda x, y: math.exp(math.log(x) + t * (math.log(y) - math.log(x)))  # noqa: E731
+            out.update(measured=True, ratio=lerp(r0, r1), upper=lerp(u0, u1))
+            return out
+    return out                                             # unreachable
+
+
+def week_tail(c: ll.PhaseControl, looks_by_group: Mapping[str, int]) -> dict:
+    """The week's reading at its rank-1 bar, per group present and combined."""
+    bar = ll.bhy_power_floor(c.m, q=c.q) if c.m else None
+    groups = {}
+    for g in sorted(looks_by_group):
+        if looks_by_group[g]:
+            groups[g] = {**tail_reading(bar, g), "looks": looks_by_group[g]}
+    n = sum(x["looks"] for x in groups.values())
+    measured = bool(groups) and all(x["measured"] for x in groups.values())
+    factor = (sum(x["ratio"] * x["looks"] for x in groups.values()) / n
+              if measured else None)
+    factor_upper = max(x["upper"] for x in groups.values()) if measured else None
+    if measured:
+        reading = (f"door_p over-rejects a true null {factor:.1f}x at this week's rank-1 "
+                   f"bar {bar:.2e} (measured; upper {factor_upper:.1f}x): the effective "
+                   f"level is about {c.q * factor:.2f}, not q {c.q}")
+    else:
+        reading = (f"door_p's tail error at this week's rank-1 bar "
+                   f"{'none' if bar is None else f'{bar:.2e}'} is UNMEASURED (outside "
+                   f"the gate's alphas 2e-5 to 1e-2): no bound on the effective level "
+                   f"is implied")
+    return {"bar": bar, "groups": groups, "factor": factor,
+            "factor_upper": factor_upper,
+            "effective_q": None if factor is None else c.q * factor,
+            "effective_q_upper": None if factor_upper is None else c.q * factor_upper,
+            "scaling": "a priori: BY's bound scales by about the anti-conservative "
+                       "factor (R-CL1346-1 section 3, not cited)",
+            "reading": reading, "ruling": TAIL_RULING, "provisional": True,
+            "basis": TAIL_CALIBRATION_RUN}
+
+
 @dataclass(frozen=True)
 class WeekClose:
     week: str
     control: ll.PhaseControl
     promoted: Tuple[Mapping, ...]
     refused: Tuple[Mapping, ...]
+    #: door_p's measured tail error at the week's rank-1 bar (R-CL1346-1, E3)
+    tail: Optional[dict] = None
 
     def record(self, *, closed_on: str) -> dict:
         c = self.control
@@ -154,6 +261,7 @@ class WeekClose:
                 "refused": [r["batch_id"] for r in self.refused],
                 "bh_reading": list(c.bh_discoveries),
                 "per_look_passes": c.per_look_passes,
+                "door_p_tail": self.tail,
                 "ruling": "f5c169cc", "summary": c.summary()}
 
 
@@ -170,11 +278,14 @@ def close_week(week: str, pending: Sequence[Mapping],
     promoted rows keep `final_pass` True; refused rows get it False."""
     ids = set()
     looks = []
+    by_group: dict = {}
     for r in list(pending) + list(judged):
         bid = r.get("batch_id")
         if not bid or bid in ids:
             continue          # a row without identity cannot be resolved
         ids.add(bid)
+        g = tail_group(r)
+        by_group[g] = by_group.get(g, 0) + 1
         p = r.get("door_p")
         looks.append(ll.Look(trial_id=bid,
                              p_value=(None if p is None else float(p))))
@@ -185,13 +296,17 @@ def close_week(week: str, pending: Sequence[Mapping],
         row = dict(r)
         if r.get("batch_id") in disc:
             row["batch_control"] = _block("PROMOTED", week, c, r.get("door_p"))
+            p = r.get("door_p")
+            row["batch_control"]["door_p_tail"] = tail_reading(
+                None if p is None else float(p), tail_group(r))
             promoted.append(row)
         else:
             row["batch_control"] = _block("REFUSED", week, c, r.get("door_p"))
             row["final_pass_before_batch"] = row.get("final_pass")
             row["final_pass"] = False
             refused.append(row)
-    return WeekClose(week, c, tuple(promoted), tuple(refused))
+    return WeekClose(week, c, tuple(promoted), tuple(refused),
+                     week_tail(c, by_group))
 
 
 @dataclass(frozen=True)

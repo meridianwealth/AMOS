@@ -267,3 +267,55 @@ dependence (the AR(1) control separates them: A 31 times, E1 0.9). They DISAGREE
 aggregation argument predicted it would help, and the store measurement refutes it, which is recorded rather
 than rebuilt (R3). E1's daily validity agrees with step 1's D at 1.83 once the cap removes the kurtosis-600
 cells.
+
+## 7. The build of E3 (F340 / CL-1346, session A1, worktree wt-A1, 2026-12-14), PROVISIONAL
+
+Handed to A1 as F340-DOOR-P-TAIL-RECORD (batch B-2026-12-11c, Hussain "yes"), ruling-held: build the recommendation
+of record PROVISIONAL. Sections 1 to 6 are A2's and are not re-researched; this section adds the build only.
+
+**The gap (R3).** Missing: any reading of door_p's measured tail error where the weekly BHY is read. Today a closed
+week's record says `procedure` "BHY ... q 0.05" and `q` 0.05 and nothing else. At a week of m 300 its rank-1 bar is
+2.65e-5, where daily door_p rejects a true null about 23 times too often (section 6), so the level is near 1, not 0.05.
+
+**What is built** (`adaptive_apex/research/batch_control.py`). door_p and the decision are untouched.
+- `TAIL_CALIBRATION`: door_p's (row A) ratio and cell-bootstrap 97.5% upper at 1e-2, 1e-3, 1e-4 and 2e-5, daily and
+  intraday, each the larger of the two seeds in `research/cl1346_runs/mc_r_cl1346_1_run.txt` (derived from data).
+- `tail_reading(alpha, group)`: log-log interpolation inside [2e-5, 1e-2]. Outside it the reading is UNMEASURED,
+  with ratio None, and names the nearest measured point; that is not a bound (R4 clause (c)).
+- `week_tail`: at the week's rank-1 bar q / (m c(m)), a reading per frequency group present (group by `interval`, as
+  the gate split cells: "1d" daily, else intraday; no interval read as daily, the larger error), the look-weighted
+  factor, its upper (the largest group upper), and `effective_q` = q x factor. The scaling is section 3's a-priori
+  one, not cited. Where any group present is unmeasured, the factor and `effective_q` are None.
+- The week record (`WeekClose.record`, written to `bg_batch_control.jsonl` by the loop unchanged) carries it as
+  `door_p_tail`. A PROMOTED row's block carries `tail_reading` at its own p.
+
+**What it does that the check does not require.** The row asks for the error at the rank-1 bar. The build also
+reads each promoted pass at its own p, so a reader of that pass (paper intake, the reports) sees how far its
+discovery rests on the tail. It weights a mixed week by its looks, and it refuses a number outside the measured
+alphas instead of extrapolating one.
+
+**Measured on the stores (derived from data, the live `data/loop_state/bg_failures.jsonl`, 2026-12-14).** 311 judged
+rows carry door_p, every one with an interval (1d 172, 4h 63, 8h 48, 1h 24, 15m 4). No pending store and no week
+record exist yet, so no week has closed: the build changes no record now and reads the next close.
+
+**Proof.** `tests/test_cl1346_door_p_tail_record.py`, 7 collected. On HEAD 0d140b5d, 5 failed (the plants) and 2 passed
+(the twins: the decision is BHY on door_p unchanged, and door_p is 1 - PSR unchanged). On the build, 7 passed; with
+`tests/test_cl697_batch_control.py`, 21 passed. One plant pins the table to the run text, so it cannot drift.
+Simulation leg: the gate run of record (section 6) is the calibration; no new figure, threshold or policy moves a
+decision, so no new MC.
+
+**Break-test, the seven items.** Reused holdout: none, the record reads the gate's store null. Hindsight labels: none.
+Small N per cell: the calibration is per frequency group over 121 and 136 cells, and its cell-bootstrap upper is
+recorded beside each ratio, never dropped. Uncounted trials: none; no candidate is tried here. Cost differences:
+none. A settled ruling it re-opens: f5c169cc (BHY at q 0.05) stands, the decision is BHY on door_p as before. An
+existing module it duplicates: none (`capability_inventory --check` on "over-rejection", "tail error", "effective
+fdr": no reader of door_p's calibration exists); it reuses `look_ledger.bhy_power_floor`.
+
+**Pre-mortem.** If this fails in a month: (1) the door changes (E1 or another p ruled) and the table describes a p no
+longer stamped. Read: the ruling that changes the p reverts this build with it, and the table names its run. (2) The
+judged population moves to heavier cells and the table understates. Read: the reading is "measured on 274 rows to
+2026-12-10", and its basis is named on every record. (3) A week's bar falls below 2e-5 (m above about 2,000) and the
+record reads unmeasured, which is the honest reading.
+
+**Agreement:** the build records what step 1, the sources and the gate agreed on (door_p's tail error is real and
+heavy-tailed); it decides nothing they disagreed on (E2), and the open choice (E3 against E1) stays Hussain's.
