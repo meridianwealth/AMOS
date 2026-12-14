@@ -1,0 +1,131 @@
+# R-CL1108 — the IBKR UK crypto route: what it would cost us, and whose question it is
+
+Session A3, worktree wt-A3, F212-KRAKEN-TIER-ROUTE (rows CL-778, CL-1108, CL-1110),
+dispatched 2026-12-11 (batch B-2026-12-11c, Hussain "yes"). Four steps for the ask
+R-CL1108-1. Synced tree 0d140b5d. Written 2026-12-14.
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — the finding, and each option broken alone on our own records (2026-12-14)
+
+### 1.1 The row, re-verified (R4 steps 1-6)
+
+CL-1108 (vault `05-build/open-items.md`, the row as logged 2026-12-09 from audit
+V-104): *"Crypto routes only to Kraken at Tier 1 (160 bps taker round trip); the IBKR
+UK crypto route has never been costed or compared"*, and its consequence cell: *"a
+venue with a materially lower rate was never evaluated, so crypto strategies may be
+judged against a cost the estate need not pay."* Ruling cell: *"YES — whether the IBKR
+crypto custody route (Paxos / Zero Hash) is acceptable under Sharia screening is an
+owner ruling"*.
+
+- **Step 1, our cached data.** Re-read at 0d140b5d: `build_default_registry()`'s
+  Kraken crypto schedules are BTC-USD v1 (to 2026-07-31), BTC-USD v2 (open) and
+  XRP-USD v1 (open from 2026-09-26), each with `spread_bps` 0.0 and `slippage_bps` 0.0.
+  None is on `ibkr`. The row's claim stands as measured.
+- **Step 2, the owner's docstring.** `adaptive_apex/compliance/crypto_screening.py`
+  lines 24-36: §8's Group A is *"Eligible for S3 CONDITIONAL spot-route registration
+  where the recognised national ruling and exact venue route are"* stored, and
+  *"membership of Group A does not confer S3"*. `assess(..., venue_route_ref=...)`
+  (line 319) takes the venue route as one of §8's two conditions. **So a crypto venue
+  route is a §8 compliance input by construction, not a cost detail.**
+- **Step 3, the provenance and its scope.** The audit's IBKR figure (0.12-0.18%, USD
+  1.75 minimum) was not re-fetched by the row's logger. It is taken up in step 2 (a
+  research leg is running on it).
+- **Step 4, who consumes the value.** Every Kraken crypto cost lookup, through
+  `CostModel` and the registry. There is no IBKR crypto consumer:
+  `testing/asset_access.asset_class_of` declares no crypto secType. The ledger records
+  why, at line 52354: *"crypto is deliberately absent, because Kraken is the spot
+  route under §8 and asking IBKR for a crypto conid is a question the estate should
+  not be asking."*
+- **Step 6, the ledger.** No disposition exists. `grep -i "paxos|zero ?hash"` over
+  `MILESTONE_LEDGER.md` and `STRATEGY_HISTORY.md` returns 0 lines. There is no IBKR
+  crypto ruling, so R2 does not bar the ask.
+
+### 1.2 What our own records say the comparison IS (measured, derived from data)
+
+**The store.** `data/forward/fills_unattributed.jsonl` (live tree) holds every real
+crypto fill the estate has: 14 Kraken fills, 2026-08-28 to 2026-11-20. Their notional
+ranges from **USD 0.94 to USD 19.69**, and 13 of the 14 are at or below USD 13.48.
+The fee is 20-80 bps, as Kraken charged it on each fill.
+
+**The formula, from the audit's figures pending step 2.** IBKR per side is
+`max(1.75, r x N) / N`, with r from 0.12% to 0.18%. Kraken per side is a flat 80 bps
+today, and 38 bps on the AoP rung after the ruled USD deposit (addendum 1596; the
+deposit needs CL-1454 to land first).
+
+| notional per order (USD) | IBKR bps/side (r 0.18% / 0.12%) | Kraken today | Kraken after the deposit |
+|---|---|---|---|
+| 0.94 (smallest real fill) | 18,617 | 80 | 38 |
+| 10.00 (the modal real fill) | 1,750 | 80 | 38 |
+| 19.69 (largest real fill) | 889 | 80 | 38 |
+| 100 | 175 | 80 | 38 |
+| 250 | 70 | 80 | 38 |
+| 500 | 35 | 80 | 38 |
+| 1,000 (`placeholder_notional_usd`, config/system.yaml:168) | 18.0 / 17.5 | 80 | 38 |
+| 5,000 | 18.0 / 12.0 | 80 | 38 |
+
+**Break-even** (derived): IBKR is cheaper above **USD 218.75 per order** against 80
+bps, and above **USD 460.53** against 38 bps. At every size the estate has actually
+traded, IBKR would cost **11 to 233 times** what Kraken charged. **The row's premise,
+"a materially lower rate", is true only above about USD 219 an order, and the estate
+has never placed one that large.** Neither venue's spread is in the comparison: both
+are registered at 0.0, unmeasured (R4 clause (c): that is the absence of a
+measurement, not a bound).
+
+### 1.3 The options, each broken alone
+
+- **O0. Keep Kraken as the only crypto route (today).**
+  - Breaks on: above USD 219 per order the estate would pay up to about 62 bps a side
+    more than it needs to (80 against 18). That is the row's consequence, real only at
+    that size.
+  - Survives on: every real fill to date, and the 1596 deposit takes Kraken to 38 bps.
+- **O1. Register an IBKR crypto schedule and route crypto by cost.**
+  - Breaks on §8: the venue route is a compliance input (`crypto_screening.py`
+    lines 24-36), and the Paxos / Zero Hash custody question is the row's own
+    ruling. It breaks on the ledger's ruled stance at line 52354. It breaks on
+    `asset_access`: there is no crypto secType, and adding one is the act that
+    line forbids.
+  - Kept kinds: Sharia, venue and universe. The claim tool refused even a provisional
+    build (fold_claim, 2026-12-14: *"Sharia, live-order-or-money and F203 rows still
+    wait for him"*).
+- **O2. Register an IBKR schedule as a NON-routable comparison only.**
+  - Breaks on: the registry has no routable/non-routable flag. `grep -i
+    "routable|research_only"` over `cost_registry.py` returns 0 lines.
+  - A registered schedule is a NEW NUMBER that any consumer can resolve, so it is a
+    decision-path number by the drill's step 6. It would also be built on an
+    unmeasured fee page.
+- **O3. Route by size: Kraken below the break-even, IBKR above.**
+  - Breaks on: everything O1 breaks on, because it needs O1's route.
+  - Adds: a sizing-dependent venue choice, so two venues' fills would land in one
+    strategy's record. That brings in the proxy-fidelity question
+    (`adaptive_apex/testing/proxy_fidelity.py`): which series is the account holding?
+- **O4. Measure first: cost IBKR crypto on the broker's own what-if preview
+  (`scripts/ibkr_cost_preview.py`), with no order placed.**
+  - Breaks on: it needs a crypto conid, which is the act ledger line 52354 says the
+    estate should not take.
+  - It is not an order, but it is still a question the estate decided not to ask.
+    Whether a preview counts as "asking" is his to say.
+
+### 1.4 Classification (drill step 6)
+
+Every option except O0 touches a venue route and Sharia custody (§8, `crypto_screening.py`),
+and O1-O3 add a new number to a decision path. **Hussain's.** Nothing is built
+provisionally: the claim is refused by `provisional_build` for a Sharia row, and this
+note is the ask's research only. CL-778 (money) shares the cluster. Its engineering
+precondition was split out on 2026-12-14 as CL-1454 / F269-KRAKEN-AOP-RUNG (owner A8,
+vault dd442434, door lines 56c06c72).
+
+### 1.5 Pre-mortem: "assume this was decided wrongly, and a month on we know why"
+
+1. IBKR was adopted for its headline 0.18%, and every pilot-size order paid the USD
+   1.75 minimum: 1,750 bps a side at USD 10, which is twenty-two times Kraken.
+2. The custody route was assumed equivalent to Kraken's. Coins held in the
+   custodian's omnibus name, with no withdrawal, failed a possession condition that
+   the Kraken route meets.
+3. The comparison left out spread. IBKR's crypto price includes a spread that its
+   commission page does not state, while Kraken's book spread is visible.
+4. The decision was taken before the 1596 deposit, against Kraken's 80, when the
+   like-for-like after the deposit is 38. That moves the break-even from USD 219 to
+   USD 461.
+
+RULINGS: none yet. This note will carry the ask R-CL1108-1.
