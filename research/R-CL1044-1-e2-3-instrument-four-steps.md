@@ -39,7 +39,7 @@ Three things N1 to N5 settle before any option is weighed.
   that records nothing false, because Apex is FLAT and fails. It would record something false the day a time-of-day cost
   is built the wrong way round. That is a §46.3 case (b) *"its oracle would record something false about the system"*
   candidate, latent, and **outside CL-1044's question**: it goes through the fault door as its own row (section 3).
-- **The hazard is present, in ratio, on the venue traded.** N4 is our own matched-venue record and shows an 8× hourly
+- ~~**The hazard is present, in ratio, on the venue traded.**~~ *(Dated correction, 2026-12-14, session A2, from R-CL1455-1's gate, `research/R-CL1455-1-e2-3-oracle-direction-four-steps.md` section 4b: on the store cut at 2026-12-14T21:00Z no day holds a cell at both 11 and 14 UTC, and the days carrying 14 sit at a median cell level of 4.03 bp against 1.28 bp for the days carrying 11; a within-day shuffle that destroys any hourly shape still reads 14 over 11 at 0.89 to 0.95. So N4's hourly ratios below cannot be told from which days the collector ran which hours, and our store does NOT show an hourly shape. The hazard on a 24h venue rests on T1 and U1 alone. Recommendation D0 rests on N2 and is unchanged.)* N4 is our own matched-venue record and shows an 8× hourly
   swing in the tail, peaking at 13 to 16 UTC. N5 bounds what it costs today: under 4% of the charged schedule. And the
   harness's UTC_22 bucket has no matched-venue observation at all: its hours were chosen from a de-registered venue's
   p99 (`apex_harness.py` E2-3 docstring), and our Kraken record neither confirms nor refutes 22:00.

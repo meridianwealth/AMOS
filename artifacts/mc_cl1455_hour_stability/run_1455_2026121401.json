@@ -1,0 +1,227 @@
+{
+ "R24": {
+  "green": [
+   "H-GREEN: every cell set to L_day * m(h) * lognormal(0, 0.5), m(14) = 4, m(11) = 1, else 2, on the same cell layout; share with 14 > 11 >= 0.95"
+  ],
+  "red": [
+   "H-RED: cell values permuted across each day's hours (no hourly shape); share with 14 > 11 must lie in [0.2, 0.8]"
+  ],
+  "same_path": "plant, twin and REAL share the same cells, days, bootstrap and hour statistic; only the values differ",
+  "seeds": {
+   "fixed": [
+    1455
+   ],
+   "fresh": [
+    2026121401
+   ]
+  }
+ },
+ "b": 2000,
+ "cutoff": "2026-12-14T21:00:00Z",
+ "exit": 1,
+ "reproduces": true,
+ "runs": {
+  "1455": {
+   "cells": 119,
+   "criteria": {
+    "H-GREEN": true,
+    "H-RED": false
+   },
+   "days": 60,
+   "planted": {
+    "full_narrowest": 11,
+    "full_stat": {
+     "0": 4.4618,
+     "1": 2.5736,
+     "11": 1.2104,
+     "12": 2.7573,
+     "13": 7.2859,
+     "14": 17.3861,
+     "15": 6.5282,
+     "16": 3.9341,
+     "17": 4.4945,
+     "23": 5.1593,
+     "4": 3.6818
+    },
+    "full_widest": 14,
+    "resamples_scored": 2000,
+    "share_pair_is_14_11": 0.6265,
+    "share_wide_gt_narrow": 0.9995
+   },
+   "predictions": {
+    "S-DIR >= 0.95": true,
+    "S-PAIR < 0.5": true,
+    "halves agree on direction": true,
+    "halves agree on widest": false
+   },
+   "real": {
+    "full_narrowest": 11,
+    "full_stat": {
+     "0": 1.4763,
+     "1": 2.0725,
+     "11": 1.0417,
+     "12": 1.6318,
+     "13": 3.4889,
+     "14": 4.2023,
+     "15": 3.5011,
+     "16": 3.7202,
+     "17": 2.3023,
+     "23": 1.8483,
+     "4": 2.296
+    },
+    "full_widest": 14,
+    "resamples_scored": 2000,
+    "share_pair_is_14_11": 0.451,
+    "share_wide_gt_narrow": 0.96
+   },
+   "shuffled": {
+    "full_narrowest": 11,
+    "full_stat": {
+     "0": 1.8079,
+     "1": 1.1835,
+     "11": 1.1199,
+     "12": 1.8332,
+     "13": 3.132,
+     "14": 3.9395,
+     "15": 3.5011,
+     "16": 2.7546,
+     "17": 2.6079,
+     "23": 3.8649,
+     "4": 2.1802
+    },
+    "full_widest": 14,
+    "resamples_scored": 2000,
+    "share_pair_is_14_11": 0.139,
+    "share_wide_gt_narrow": 0.8925
+   },
+   "split": {
+    "early": {
+     "days": 30,
+     "narrowest": 11,
+     "wide_gt_narrow": true,
+     "widest": 15
+    },
+    "late": {
+     "days": 30,
+     "narrowest": 11,
+     "wide_gt_narrow": true,
+     "widest": 14
+    }
+   },
+   "usable_hours": [
+    0,
+    1,
+    4,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    23
+   ]
+  },
+  "2026121401": {
+   "cells": 119,
+   "criteria": {
+    "H-GREEN": true,
+    "H-RED": false
+   },
+   "days": 60,
+   "planted": {
+    "full_narrowest": 11,
+    "full_stat": {
+     "0": 3.1138,
+     "1": 2.6088,
+     "11": 1.0933,
+     "12": 3.1416,
+     "13": 6.4385,
+     "14": 12.0038,
+     "15": 6.4245,
+     "16": 4.6651,
+     "17": 3.9067,
+     "23": 7.084,
+     "4": 3.6592
+    },
+    "full_widest": 14,
+    "resamples_scored": 2000,
+    "share_pair_is_14_11": 0.7445,
+    "share_wide_gt_narrow": 0.998
+   },
+   "predictions": {
+    "S-DIR >= 0.95": true,
+    "S-PAIR < 0.5": true,
+    "halves agree on direction": true,
+    "halves agree on widest": false
+   },
+   "real": {
+    "full_narrowest": 11,
+    "full_stat": {
+     "0": 1.4763,
+     "1": 2.0725,
+     "11": 1.0417,
+     "12": 1.6318,
+     "13": 3.4889,
+     "14": 4.2023,
+     "15": 3.5011,
+     "16": 3.7202,
+     "17": 2.3023,
+     "23": 1.8483,
+     "4": 2.296
+    },
+    "full_widest": 14,
+    "resamples_scored": 2000,
+    "share_pair_is_14_11": 0.4335,
+    "share_wide_gt_narrow": 0.9555
+   },
+   "shuffled": {
+    "full_narrowest": 11,
+    "full_stat": {
+     "0": 1.714,
+     "1": 1.3165,
+     "11": 1.3158,
+     "12": 1.7226,
+     "13": 3.0338,
+     "14": 4.7921,
+     "15": 2.7947,
+     "16": 3.5011,
+     "17": 2.2737,
+     "23": 3.8182,
+     "4": 2.296
+    },
+    "full_widest": 14,
+    "resamples_scored": 2000,
+    "share_pair_is_14_11": 0.1375,
+    "share_wide_gt_narrow": 0.952
+   },
+   "split": {
+    "early": {
+     "days": 30,
+     "narrowest": 11,
+     "wide_gt_narrow": true,
+     "widest": 15
+    },
+    "late": {
+     "days": 30,
+     "narrowest": 11,
+     "wide_gt_narrow": true,
+     "widest": 14
+    }
+   },
+   "usable_hours": [
+    0,
+    1,
+    4,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    23
+   ]
+  }
+ }
+}

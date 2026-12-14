@@ -157,3 +157,44 @@ section 3.2 item 3 is restated so. S-DIR < 0.95 means even the direction is not 
 deferral is reinforced. Neither moves the recommendation from E4 to E3: only a second regime can (U1').
 
 **Exit:** 0 iff H-RED and H-GREEN hold on both seeds and the fixed seed reproduces.
+
+## 4. Step 4b: results, as they fell
+
+Pre-registration **71c5c102**; gate `scripts/mc_cl1455_hour_stability.py` committed alone at **1593a32c**, unedited
+since. Record `artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json`. Only a 20-resample crash smoke to the
+scratchpad ran before the gate's commit (its exit, 1, was seen; its figures were not read). 60 days, 119 cells, usable
+hours 0, 1, 4, 11 to 17, 23. **The fixed seed reproduces. Gate exit 1: H-RED FAILS on both seeds.**
+
+| Arm (seed 1455 / fresh) | share 14 > 11 | share (widest, narrowest) = (14, 11) |
+|---|---|---|
+| REAL | 0.960 / 0.956 | 0.451 / 0.434 |
+| SHUFFLED (plant: no hourly shape) | **0.893 / 0.952** | 0.139 / 0.138 |
+| PLANTED (twin: a known 4× shape) | 0.9995 / 0.998 | 0.627 / 0.745 |
+| SPLIT, early 30 days / late 30 days | 14 > 11 in both | widest 15 / 14; narrowest 11 in both |
+
+**H-GREEN holds; H-RED FAILS:** with every hourly shape destroyed by permuting values across each day's own hours, the
+gate still reads 14 over 11 at 0.89 to 0.95, nearly what it reads on the real record. **Why, measured after the result
+(post-hoc, labelled so):** on the cut store, **no day holds a cell at both 11 and 14** (11 days carry 14, 12 carry 11,
+0 carry both), and the median cell level of the days that carry 14 is **4.03 bp** against **1.28 bp** for the days that
+carry 11. A within-day shuffle cannot move a value between those two sets of days, so the 14-over-11 contrast survives
+it: **on our record the contrast is between DAYS, and an hour-of-day shape cannot be told from which days the collector
+happened to run which hours.** The plant was designed on the assumption that hours share days; they do not, and the
+plant's failure is the finding. Nothing in the gate or the criteria is changed after the result (R3).
+
+**Predictions:** S-DIR >= 0.95 held (0.96 / 0.956), and **carries no weight**, since the shape-free plant nearly
+matches it. S-PAIR < 0.5 held. The halves agree on direction (held) and not on the widest hour (held: 15, then 14).
+
+### 4.1 What the results do to the recommendation
+
+- **E4 strengthened, and section 3.2 item 3 restated.** Our matched-venue record does not show an hourly shape at all: its
+  hour contrast is confounded with day selection (0 shared days between 11 and 14). E3's fallback hours (P3: 14 over 11)
+  have no support from our store, so the fallback is withdrawn as data-grounded: it would rest only on U1 (Bitstamp
+  2022). Item 3's data condition gains a clause, set now: **the record the amendment's hours rest on must observe the
+  compared hours on the SAME days** (a within-day contrast), as well as being a quoted spread across more than one regime.
+- **A correction owed elsewhere, made by dated note:** R-CL1044-1's N4 bullet *"The hazard is present, in ratio, on the
+  venue traded"* reads our store as showing an hourly shape; this gate shows our store cannot. That note is corrected
+  in place (S6) in the same commit as these results. Its recommendation (D0) rests on the oracle's structure (N2) and
+  the external sources (T1, U1), not on N4, and is unchanged.
+- **Scenario coverage (drill step 13):** step 2 covered hour effects that drift across regimes (U1'); the gate covers
+  within-regime stability and, by its failed plant, day-selection confounding. A second regime is not covered: our
+  record holds one.
