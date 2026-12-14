@@ -172,3 +172,21 @@ floor(4*(n/100)**(2/9))"*, with LLSW 2018's `ceil(1.3*sqrt(n))` carried as the d
     than a third of a median run; H corrects for short dependence, not for a trade. LLSW's rule (8 at n =
     30, 10 at n = 53) reaches about one median run, still short of the longer ones. And H keeps K's floor
     on bars, so R15's two trades x 16 bars still clear it.
+
+## 2b. Step 2, added — the sources at the break of H
+
+No new source is needed; the step-2 sources already read in full say where H's correction does and does
+not apply.
+
+  * For H on a HOLD: Cont (via arXiv 2311.07738v2 §2.1) finds the dependence in daily returns is in
+    volatility, not in the mean: *"(Linear) autocorrelations of asset returns are often insignificant,
+    except for very small intraday timescales"*. With uncorrelated returns the IID error of the mean is
+    already right in expectation, so H's short window changes little on a hold; the variance-clustering
+    point argues for H only as a robustness check there.
+  * For H on a TIMING path: the dependence CL-1199 names is a shared shift within a trade, which is the
+    within-cluster correlation Cameron & Miller's §VI treats by clustering, with the stated cost: *"This
+    leads to a downwards-biased cluster-robust variance matrix estimate."* at few clusters. A Bartlett
+    window shorter than the cluster does not capture it (section 2a's measured bandwidths).
+
+**By option, H added:** H is neither the hold's remedy (nothing to correct in the mean) nor the timing
+path's (too short a window, floor on bars). It is dropped at step 3 unless the simulation says otherwise.
