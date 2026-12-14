@@ -565,12 +565,20 @@ def _copy_artifacts(live: Path, copy: Path, cap: int = ARTIFACT_COPY_CAP) -> lis
         dirs[:] = [x for x in dirs if x not in ("__pycache__",)]
         for f in files:
             sp = Path(d) / f
-            if sp.stat().st_size > cap:
-                skipped.append((rel / f).as_posix())
+            try:
+                if sp.stat().st_size > cap:
+                    skipped.append((rel / f).as_posix())
+                    continue
+                dp = copy / "artifacts" / rel / f
+                dp.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(sp, dp)
+            except FileNotFoundError:
+                # F118 / CL-1452: listed, then renamed or deleted by a live writer (an atomic writer's
+                # <name>.<pid>.tmp) before it was copied. Only the source can be missing here: the stat is
+                # of the source and the destination folder was made just before copy2. Gone from the source,
+                # so gone from the copy. Judged at the failure, never by looking again (a writer under one
+                # pid brings the same .tmp name straight back). Every other error propagates as before.
                 continue
-            dp = copy / "artifacts" / rel / f
-            dp.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(sp, dp)
     return skipped
 
 

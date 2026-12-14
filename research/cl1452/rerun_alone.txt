@@ -1,0 +1,2 @@
+FAILED tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done
+1 failed, 74 passed in 588.01s (0:09:48)

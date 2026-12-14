@@ -1,0 +1,12 @@
+F178-20261117T005107Z-219-run1.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache\AUDMXN_FOREX_1h.csv.pending.28072.tmp
+F178-20261117T005107Z-219-run2.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache\IDXX_US_1h.csv.pending
+F178-20261117T005107Z-219-run2.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache\IDXX_US_1h.provenance.json.pending
+F190-20261120T113450Z-317-run1.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\loop_state\bg_data_gate.json.15780.tmp
+F190-20261120T113450Z-317-run3.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\governance\shared_watch\heartbeat.json.11620.tmp
+F38-20261117T005215Z-226-run1.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache\CRM_US_1h.csv.pending.28072.tmp
+F48-20261120T113539Z-320-run1.txt | \dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\tests\_handoff_head__47452_0__test_cl1420_door_refusal_prints.py
+F48-20261120T113539Z-320-run1.txt | v\AdaptiveApex\Adaptive_Apex_OneClick_Prod\tests\_handoff_head__47452_0__test_cl1438_check_a_newest_handoff.py
+F48-20261120T113539Z-320-run1.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\tests\_handoff_head__47452_0__test_cl1439_park_open_rows.py
+F48-20261120T113539Z-320-run1.txt | C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\tests\_handoff_head__47452_0__test_cl1448_close_only_park.py
+runs: 6 {'F178-20261117T005107Z-219-run1.txt': 1, 'F178-20261117T005107Z-219-run2.txt': 2, 'F190-20261120T113450Z-317-run1.txt': 1, 'F190-20261120T113450Z-317-run3.txt': 1, 'F38-20261117T005215Z-226-run1.txt': 1, 'F48-20261120T113539Z-320-run1.txt': 4}
+kinds: {'pid.tmp': 4, '.pending': 2, '_handoff_head__': 4}

@@ -556,9 +556,10 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
      'with open(msg, "w", encoding="utf-8", newline="\\n") as fh:'):
         ('NOT_RUN', 'the commit message file of tools/safe_commit.py'),
     ('adaptive_apex/health/benchmark.py',
-     'make_estate_copy',
-     'shutil.copy2(p, os.path.join(dest, n))'):
-        ('COPY', 'copies the estate INTO a fresh benchmark copy folder; the live stores are only read'),
+     'copy',
+     'return shutil.copy2(src, dst, follow_symlinks=follow_symlinks)'):
+        ('COPY', 'copies the estate INTO a fresh benchmark copy folder; the live stores are only read '
+                 '(F118 / CL-1452: make_estate_copy\'s one copy function, `_vanish_tolerant_copy`)'),
     ('adaptive_apex/health/benchmark.py',
      '_write_keeping_time',
      'with open(path, "wb") as fh:'):

@@ -1,0 +1,4 @@
+seed 1452 head  died 4/10
+seed 1452 fixed died 0/10
+seed 9371 head  died 3/10
+seed 9371 fixed died 1/10

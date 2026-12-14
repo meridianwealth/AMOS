@@ -4095,6 +4095,48 @@ def ratchet_previous(history: Sequence[dict]) -> List[dict]:
     return out
 
 
+#: F118 / CL-1452: the not-found texts an OSError carries into a ``shutil.Error`` entry (copytree keeps only
+#: ``str(why)``): ENOENT, and Windows' ERROR_FILE_NOT_FOUND (2) and ERROR_PATH_NOT_FOUND (3).
+_NOT_FOUND = re.compile(r"^\[(?:Errno 2|WinError [23])\]")
+
+
+def _vanish_tolerant_copy(base: str, gone: List[str]) -> Callable[..., str]:
+    """F118 / CL-1452 (session A4, 2026-12-14; research/R-CL1452-estate-copy-vanish.md): ``copytree``'s copy
+    function for a LIVE tree. A file the walk listed and a live writer then renamed or deleted (an atomic
+    writer's ``<name>.<pid>.tmp``, a cache pair's ``.pending``, another close's ``tests/_handoff_head__*``)
+    fails ``copy2`` with FileNotFoundError. The destination folder exists (copytree made it before copying
+    any entry), so the missing file is the SOURCE: it is recorded in ``gone`` (relative to ``base``) and
+    skipped. Judged AT the failure, never by looking again: a loop that rewrites one file under one pid
+    brings the same ``.tmp`` name straight back (the E2E's seed 9371). Every other error propagates."""
+    def copy(src, dst, *, follow_symlinks=True):
+        try:
+            return shutil.copy2(src, dst, follow_symlinks=follow_symlinks)
+        except FileNotFoundError:
+            if not os.path.isdir(os.path.dirname(os.path.abspath(dst))):
+                raise
+            gone.append(os.path.relpath(os.path.abspath(src), base).replace(os.sep, "/"))
+            return dst
+    return copy
+
+
+def _only_vanished(err: "shutil.Error", base: str) -> List[str]:
+    """CL-1452: what is left in a copytree ``shutil.Error`` once files are handled by `_vanish_tolerant_copy`:
+    a FOLDER listed and then removed (its own listing fails not-found, before its copy is made). Each such
+    entry is returned relative to ``base``; if any entry is anything else, the error is raised again naming
+    only those: a vanish is tolerated, nothing else is (R4 clause (b))."""
+    gone: List[str] = []
+    kept = []
+    for e in err.args[0] if err.args and isinstance(err.args[0], list) else [err]:
+        if (isinstance(e, tuple) and len(e) == 3 and isinstance(e[0], str) and _NOT_FOUND.match(str(e[2]))
+                and not os.path.lexists(e[1])):
+            gone.append(os.path.relpath(e[0], base).replace(os.sep, "/"))
+        else:
+            kept.append(e)
+    if kept:
+        raise shutil.Error(kept)
+    return gone
+
+
 def make_estate_copy(live: str, dest: str, stores: Optional[str] = None) -> None:
     """Code, config, specs and stores into ``dest``. Reads ``live`` (the code root) and ``stores`` only.
 
@@ -4110,22 +4152,30 @@ def make_estate_copy(live: str, dest: str, stores: Optional[str] = None) -> None
             raise ValueError("the copy must sit outside the estate it copies")
     seed_tamper_baseline = _seed_tamper_baseline(stores)   # CL-896: read BEFORE the stores are copied
     os.makedirs(dest)
-    took_dirs, took_files = [], []
+    took_dirs, took_files, vanished = [], [], []
     for d in COPY_DIRS + EXTRA_DIRS:
-        src = os.path.join(stores if d in STORE_DIRS else live, d)
+        base = stores if d in STORE_DIRS else live
+        src = os.path.join(base, d)
         if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(dest, d), ignore=_ignore)
+            try:
+                shutil.copytree(src, os.path.join(dest, d), ignore=_ignore,
+                                copy_function=_vanish_tolerant_copy(base, vanished))
+            except shutil.Error as err:
+                vanished.extend(_only_vanished(err, base))
             took_dirs.append(d)
     for n in os.listdir(live):
         p = os.path.join(live, n)
         if (os.path.isfile(p) and n.lower().endswith(ROOT_SUFFIXES)
                 and not n.startswith(("~$", ".env"))):
-            shutil.copy2(p, os.path.join(dest, n))
-            took_files.append(n)
+            before = len(vanished)
+            _vanish_tolerant_copy(live, vanished)(p, os.path.join(dest, n))
+            if len(vanished) == before:
+                took_files.append(n)
     # F251 / CL-931: declare what was taken, so the copy's own repository (`git_env.private_clone`) reads a
-    # tracked path the copier never took as absent BY DESIGN, not as deleted
+    # tracked path the copier never took as absent BY DESIGN, not as deleted. CL-1452: and what it LOST to a
+    # live writer between listing a folder and copying it (inside the scope, so still read as deleted).
     from adaptive_apex.governance import git_env as _GE
-    _GE.write_copy_scope(dest, took_dirs, took_files)
+    _GE.write_copy_scope(dest, took_dirs, took_files, vanished=vanished)
     # F105 (CL-375): a copy never inherits authority — the arm files and the
     # lock-holder records go (`runtime/money_path.py` `scrub_copy`); the copy
     # cannot send an order anyway, because its root is not the registered one.

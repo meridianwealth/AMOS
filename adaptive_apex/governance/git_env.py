@@ -401,10 +401,14 @@ def private_clone(source, work) -> Path:
 COPY_SCOPE = ".estate_scope.json"
 
 
-def write_copy_scope(work, folders: Iterable[str], root_files: Iterable[str]) -> None:
-    """Declare, at `work`'s root, the folders (repo-relative, `/`-separated) and the root files a copier took."""
+def write_copy_scope(work, folders: Iterable[str], root_files: Iterable[str],
+                     vanished: Iterable[str] = ()) -> None:
+    """Declare, at `work`'s root, the folders (repo-relative, `/`-separated) and the root files a copier took,
+    and (F118 / CL-1452) the paths it listed but lost to a live writer before copying them. A vanished path is
+    NOT marked anywhere: inside the scope it still reads as deleted, as the source itself had deleted it."""
     from adaptive_apex.runtime import durable_replace
-    body = {"folders": sorted(set(folders)), "root_files": sorted(set(root_files)), "cl": "CL-931"}
+    body = {"folders": sorted(set(folders)), "root_files": sorted(set(root_files)),
+            "vanished": sorted(set(vanished)), "cl": "CL-931"}
     durable_replace.write_bytes(Path(work) / COPY_SCOPE, (json.dumps(body, indent=1) + "\n").encode("utf-8"))
 
 
