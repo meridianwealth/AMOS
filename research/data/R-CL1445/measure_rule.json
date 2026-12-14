@@ -1,0 +1,16 @@
+{
+ "changed_files": 2002,
+ "pairs_before": 95032,
+ "pairs_after": 97195,
+ "pairs_added": 2163,
+ "pairs_lost": 0,
+ "tests_before": 72,
+ "tests_after": 76,
+ "tests_gaining": {
+  "tests/test_cl1065_readback_census.py": 194,
+  "tests/test_cl1083_kept_kind_reading.py": 898,
+  "tests/test_cl1175_plant_launch.py": 935,
+  "tests/test_f21_governance_tooling.py": 136
+ },
+ "lost": []
+}
