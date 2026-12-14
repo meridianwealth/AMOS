@@ -124659,6 +124659,10 @@ RULINGS: R-CL1065-d RULED by Hussain, *"yes. thats okay"* (Q2 under addendum 174
 FILES. adaptive_apex/governance/fold_notes/F217-TIMING-LEAK-AND-ROLLING-HOLDOUT.json (CL-1063 DONE at 3f4f4e19; CL-1065 DONE in this landing); vault 05-build/open-items.md (the CL-1065 Status cell, 42391756); `MILESTONE_LEDGER.md` (this addendum). Tests: none run (a ledger, register and fold-note landing; no code changed).
 
 
+*Dated note, 2026-12-14 (session A5, F217):* the LEFTOVERS line above is struck because its semicolon split it in two, so handoff_check L read the second half untagged. Same limit, one clause:
+
+LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and A3's replay of 2026-12-11 found neither
+
 ## Addendum 1763 — F330's LEFTOVERS restated in the close's tag form; addendum 1762's two lines carried the tag before a trailing word (2026-12-14)
 
 *Session amos-assistant, live tree. Addendum 1762's LEFTOVERS put a word after each backticked id, so the close read both lines as untagged (handoff_check `_TRAILING_TAG`: the backticked tag must end the line). Nothing else in 1762 changes; its two lines stand struck by this restatement and read as below.*
@@ -124671,8 +124675,10 @@ LEFTOVERS:
 - R-CL1411-1, the READY ask of the slice's size, goes to Hussain through amos-assistant `RULING CL-1411`
 - CL-1435's consumer half, logged as its own row CL-1444 `LIMIT — nothing reads slice_fraction yet, CL-1444 owns it`
 
-*Dated note, 2026-12-14 (session A5, F217):* the LEFTOVERS line above is struck because its semicolon split it in two, so handoff_check L read the second half untagged. Same limit, one clause:
+*Dated note, 2026-12-14 (session A5, F217), MISPLACED and struck:* ~~the LEFTOVERS line above is struck because its semicolon split it in two, so handoff_check L read the second half untagged. Same limit, one clause:~~
 
-LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and A3's replay of 2026-12-11 found neither
+~~LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and A3's replay of 2026-12-11 found neither~~
+
+*Dated note, 2026-12-14 (session A5, F217):* the two struck lines above belong to addendum 1761, not 1763. Peers landed addenda 1762 and 1763 before the note was added at the end of the file. The note now stands at the end of addendum 1761 instead. Nothing in addendum 1763 is changed.
 
 *Dated note 2026-12-14 (amos-assistant):* the commits this close stands on: A14's build c69f5410 (addendum 1741), the R1/V1 records 9afe73c8, and addendum 1762 at 9fa4d9bb.
