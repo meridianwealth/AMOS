@@ -2529,6 +2529,43 @@ RULINGS: R-CL946-6 (the batch runs only in the promotion's free window, stops on
 slots to closes, and resumes) is PROVISIONAL, self-resolved here. R-CL946-5 (the batched close itself; touches 937,
 990, 1110, 773) stays unruled, and is asked with the shadow result.
 
+## 43. Step 1 (cycle 8, CL-1223) — routed, what exists, measured, and the differential (session A9, F257, 2026-12-14)
+
+**Four-step: step 1 of 4 (cycle 8).** The row: the close route almost never closes, and CL-946's Status word FIXED hides the open throughput gap from every open-row reader.
+
+**Route (R4).** Defect claim, with its file and quote: `adaptive_apex/governance/handoff_check.py` `_check_tests` returns False with "failing test(s) of this cluster's selection" for every red at HEAD that `_judge_reds` does not excuse, and `_judge_reds` says of itself "R-F91-7 (RATIFIED, E0-E6): each red is excused only by an OPEN fault row that passes `judge_excuse`". Step 1, our own data, answered: `data/governance/close_queue.jsonl` in the live tree, read by `research/measure_cl1223_close_yield.py`. Step 6, the ledger, bounds the remedy: R-F91-7 was RATIFIED 2026-10-19 (under addendum 785), and CL-706's per-commit record was built on the terms that "the close is unchanged" (`research/R-CL706-per-commit-baseline.md`, break test).
+
+**What exists.**
+- `adaptive_apex/governance/red_routing.py` (F74 / CL-958, owner A6): it routes each standing promotion red to an owner (CARRIED, ACCEPTED, DECLARED, OWN ROW or UNOWNED) and names UNOWNED ones. It excuses nothing.
+- `red_cause` in the close runner labels each red OWN, PEER, ENV or UNKNOWN. No label changes a verdict.
+- G (CL-421, RULED at addendum 937) reads a gate at the fold's base and head; RED on both never blocks. T has no base reading.
+- A run starts at the working-line tip as of its start (CL-861, the record's `repinned` events), not at the head its session submitted.
+
+**Measured on this tree** (derived from data: the live `close_queue.jsonl`, 2,068 rows, and `promotion_acts.jsonl`, read 2026-12-14 ~20:30Z; outputs in `research/cl946/cl1223_*.txt`):
+- Since 2026-11-25, 74 finished: CLOSED 2, NOT_CLOSED 57, DIED 14, REFUSED 1. 2 of 57 NOT_CLOSED name an OWN red.
+- Since the audit (2026-12-09 17:30Z), 28 finished: CLOSED 0, NOT_CLOSED 20, DIED 8. 0 of 20 name an OWN red.
+- Submit to finish: median 14.0 days (n = 74) since 11-25; median 21.1 days (n = 28) since the audit. 130 submitted closes have no finished or canceled event.
+- The failing checks of the 57 NOT_CLOSED: T alone in 32, T with others in 7, G alone in 9, A in 6, R and B in 3. Of the 57, 31 fail on T alone with no OWN cause located: an upper bound on what any T change could clear, since G did not run on them.
+- Each night's promotion carries 11 to 48 new TEST failures against the release anchor (2026-12-08 to 12-13, `promotion_acts.jsonl`). A close at the tip reads whichever of them its selection holds.
+- **The excuse reading.** There were 138 unowned T red readings in 38 NOT_CLOSED closes (65 distinct nodes). By the close's own printed refusals: **99 had no OPEN row naming the test's file at all**, 35 had a row that names it but fails the exact-node rule (NOT_EXACT), 2 NO_HOLDER, 2 HOLDER_IS_CLOSER. The most repeated: `tests/test_single_history_channel.py::test_no_bar_endpoint_lives_outside_the_single_channel`, red in 10 closes.
+
+**Differential** (at least two candidate gaps; the evidence that separates them):
+- **D1. T lacks G's base reading.** This is true, and it would clear reds that stood before the fold. But it excuses a red that no row owns, which is exactly what R-F91-7 (RATIFIED) refuses, and it changes the close, which CL-706's terms rule out. It can only be ASKED as a ruling; it cannot be self-resolved.
+- **D2. Standing reds never reach an exact-node OPEN row**, so the ratified excuse route has nothing to excuse with. In 99 of 138 readings no row names the file, and in 35 a row names the file but not the node. This is the route working as ratified, starved of input. The input is F74's mechanism (`red_routing`, CL-958, A6): it NAMES unowned standing reds and stops, with no route to the door. Building it here would duplicate F74's module (break-test item 7).
+- **D3. The open-row readers read only the Status cell's first word** (`tools/fold_clusters.py` `status_reads_open`, `red_routing.row_reads_open`: `.upper().startswith("OPEN")`). A settled word over an open residual (CL-946: "FIXED PROVISIONAL ... Still OPEN: the throughput gap") reads finished to the dispatcher, red routing and the nightly. CL-1223, now OPEN, carries the residual, so today's instance is answered. Nothing stops the next one.
+- **D4. The wait is the yield's multiplier.** At 14 to 21 days from submit to verdict, the tip a close runs on carries the reds of every landing in between. This is CL-946's own throughput gap: the windowed batch is in its trial, 0 nights counted, and no OPEN row besides CL-1223 now carries it.
+
+**Gap (R3), named.** CL-1223's own mechanism gap is D3: nothing keeps a partial fix's residual in an OPEN row. Today, a session writes FIXED over a cell that says "Still OPEN", and every reader counts the row finished. D2 is real, and it is F74's (A6); this note hands it there with the measurement. D1 is a ruling ask, not a build. D4 stays on CL-946's trial.
+
+**Classification.** Engineering. D3 touches register-reading code and adds no number to a decision path. D1, if ever taken, re-opens a RATIFIED ruling: STOP for the sitting, asked through amos-assistant with this measurement, never built here.
+
+**Pre-mortem** (assume the D3 fix failed in a month: why?):
+1. It parsed prose. A residual written as "remains open", "not yet built" or "the rest waits" slips past a phrase list. *Answer:* do not parse prose into a verdict. Make the residual declarative, and give the shape check one marker to read.
+2. It flipped settled rows back to OPEN and flooded the dispatcher. *Answer:* the readers stay first-word. Only the shape check reads the marker, and its remedy is a new OPEN row through the door, never a rewrite of the old cell (S6).
+3. It went RED on the historical register on day one. *Answer:* census first. Measure how many settled cells assert an open residual today, and route each before the check gates anything.
+
+FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/measure_cl1223_close_yield.py`, `research/cl946/cl1223_yield_since_1125.txt`, `research/cl946/cl1223_yield_since_audit.txt`, `research/cl946/cl1223_excuse_reading.txt`.
+
 ## Sources
 
 | Grade | Source | Used for |

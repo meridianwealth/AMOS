@@ -1,0 +1,8 @@
+record C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\governance\close_queue.jsonl: 2068 rows; finished since 2026-11-25: 74
+outcomes: {'CLOSED': 2, 'NOT_CLOSED': 57, 'DIED': 14, 'REFUSED': 1}
+NOT_CLOSED n=57; failing-check sets: {'T': 32, 'B,R': 3, 'G': 9, 'A,L,T': 1, 'A': 6, 'A,T': 5, 'R,T': 1}
+NOT_CLOSED cause label sets: {'ENV': 4, '(no causes)': 7, 'ENV+UNKNOWN': 27, 'ENV+OWN+UNKNOWN': 2, 'ENV+PEER+UNKNOWN': 1, 'PEER+UNKNOWN': 4, 'UNKNOWN': 9, 'ENV+PEER': 2, 'PEER': 1}
+NOT_CLOSED naming an OWN red: 2 of 57
+NOT_CLOSED whose ONLY failing check is T and whose located causes carry no OWN: 31 of 57  (an upper bound on what an OWN-only T would clear; G was NOT RUN on these and could still fail)
+submit-to-finish days n=74: median 14.0, p90 21.7, max 24.3
+submitted with no finished/canceled event: 130

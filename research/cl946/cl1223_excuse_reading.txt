@@ -1,0 +1,12 @@
+unowned T red readings in NOT_CLOSED since 2026-11-25, by the close's own excuse refusal: {'(no row named)': 99, 'NOT_EXACT': 35, 'HOLDER_IS_CLOSER': 2, 'NO_HOLDER': 2}
+distinct nodes 65 readings 138 closes 38
+10 tests/test_single_history_channel.py::test_no_bar_endpoint_lives_outside_the_single_channel
+5 tests/test_health_benchmark.py::test_the_recorded_history_holds_no_regression
+5 tests/test_scenario_changes.py::test_the_pin_matches_the_tree_and_every_declared_change_has_landed
+5 tests/test_cl395_void_reach.py::test_the_census_finds_no_reader_that_bypasses_the_void_list
+4 tests/test_cl874_landing_turn.py::test_a_waiter_lands_after_the_holder_lets_go
+4 tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print
+4 tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface
+3 tests/test_register_schema_conformance.py::test_a_built_claim_names_what_verified_it
+3 tests/test_register_schema_conformance.py::test_every_row_built_today_is_one_line
+3 tests/test_register_schema_conformance.py::test_the_status_column_is_a_claim_from_a_declared_vocabulary
