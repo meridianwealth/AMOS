@@ -1,0 +1,55 @@
+bars before 2026-11-16; strategies with a path: 49; with >= 1 run: 47
+total steps 957, held bars 686, runs 53, trade rows 67
+held bars per run: median 10.0, max 53.0, pooled 12.94; longest run 53
+floor 30 met on HELD BARS (K, as shipped): 3
+floor 30 met on RUNS (T/C/A): 0
+held bars >= 30 with runs < 30: 3
+runs vs trade rows (an entry and an exit are two rows; an open trade one): runs*2 - trade_rows in [-1, 1] for 46 of 47
+sid steps held runs trade_rows max_run
+BH-ISUS-001 53 53 1 2 53
+S-BG-0239 47 47 1 3 47
+S-BG-12567 38 38 1 1 38
+S-BG-11265 38 27 2 1 24
+S-BG-7669 54 27 2 3 26
+S-BG-8878 44 26 1 2 26
+S-BG-0238 47 25 2 3 24
+S-BG-10924 39 24 2 4 18
+S-BG-14325 36 21 2 4 13
+HOLD-BTC-USD.CC-1d 16 16 1 1 16
+S-BG-7900 26 16 1 2 16
+S-BG-7903 26 15 1 2 15
+S-BG-10385 35 12 1 2 12
+HOLD-005930.KO-1d 10 10 1 1 10
+HOLD-1308.HK-1d 10 10 1 1 10
+HOLD-AAPL.US-1d 10 10 1 1 10
+HOLD-ADI.US-1d 10 10 1 1 10
+HOLD-AI.PA-1d 10 10 1 1 10
+HOLD-ASML.AS-1d 10 10 1 1 10
+HOLD-AVGO.US-1d 10 10 1 1 10
+HOLD-AZO.US-1d 10 10 1 1 10
+HOLD-BHP.AU-1d 10 10 1 1 10
+HOLD-CAH.US-1d 10 10 1 1 10
+HOLD-CAT.US-1d 10 10 1 1 10
+HOLD-COR.US-1d 10 10 1 1 10
+HOLD-COST.US-1d 10 10 1 1 10
+HOLD-CTAS.US-1d 10 10 1 1 10
+HOLD-DE.US-1d 10 10 1 1 10
+HOLD-DOL.TO-1d 10 10 1 1 10
+HOLD-DPLM.LSE-1d 10 10 1 1 10
+HOLD-EXPD.US-1d 10 10 1 1 10
+HOLD-FAST.US-1d 10 10 1 1 10
+HOLD-GWW.US-1d 10 10 1 1 10
+HOLD-IMO.TO-1d 10 10 1 1 10
+HOLD-LIN.US-1d 10 10 1 1 10
+HOLD-LRCX.US-1d 10 10 1 1 10
+HOLD-MSFT.US-1d 10 10 1 1 10
+HOLD-ORLY.US-1d 10 10 1 1 10
+HOLD-PME.AU-1d 10 10 1 1 10
+HOLD-RSG.US-1d 10 10 1 1 10
+HOLD-SCCO.US-1d 10 10 1 1 10
+HOLD-STN.TO-1d 10 10 1 1 10
+HOLD-TIH.TO-1d 10 10 1 1 10
+HOLD-TJX.US-1d 10 10 1 1 10
+HOLD-TT.US-1d 10 10 1 1 10
+HOLD-WM.US-1d 10 10 1 1 10
+S-BG-7685 55 9 2 4 5
