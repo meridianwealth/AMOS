@@ -124920,3 +124920,46 @@ LEFTOVERS:
 * the readers of `bg_passes` rows under `adaptive_apex/research/` still read `interval or "1d"`; they read creation records, not the tester registry, and the intake door now stops an undeclared row. `LIMIT — creation-side readers, not the stations`
 * the pool's bar-size index is read once per T0 run and once per intake verify, about 6 s each. `LIMIT — read cost, measured`
 * the change reaches the standing loops only on a release that carries 88e2111a. `LIMIT — release cadence, CL-244`
+
+## Addendum 1770 — F14 / CL-1201 built PROVISIONAL (O3): the vendor verification gate stands on the logged record, per scope, on every EODHD path; one scope VERIFIED, the rest named UNVERIFIED (2026-12-14)
+
+*Session A10, worktree wt-A10. Cluster F14-VENDOR-FETCH-AND-TIME, hand #16; engineering row. Four steps in `research/R-CL1201-verification-gate.md`: step 1 at 223e5d76, step 2 at 0c580a50, step 3 and the step-4 pre-registration at 2b6ac9b2, results at 8f39503f.*
+
+**The gap (R3).** Every production EODHD read passed `bypass_verification_gate=True`, although the adapter reserves the bypass for the sample-pull script, *"never as a silent default"*. So the gate checked nothing. The record it would check existed only in a document: `STRATEGY_HISTORY.md` §19 and the 2026-08-21 log. That record covers US end-of-day equity alone (LEH, JCP, AAPL). The loops also read crypto, forex, US intraday, non-US and aux (measured on the cache's file names). The intraday path reaches the vendor by raw urllib (`market_data.py` `_eodhd_intraday`), which no adapter flag can gate.
+
+**Built at e9145acd, PROVISIONAL.**
+- **`verification_gate.py`.**
+  - `RECORDED` holds the logged verifications per (vendor, scope); only EODHD `us_eod` is in it.
+  - `scope_of` and `require_scope` read a fetch's scope and check it against `RECORDED`.
+  - `production_registry` builds the adapter's registry from `RECORDED`.
+  - `ENFORCED_SCOPES` is empty: RECORD mode, so no read changes.
+- **`market_data.get_daily` and `get_daily_ohlcv`** build the adapter through `_production_adapter`, never the bypass. **`aux_feeds._eodhd`** uses the same adapter.
+- **Sidecars.** Those two paths and `_eodhd_intraday` write `verification` on every EODHD sidecar: the scope, then VERIFIED with its log, or UNVERIFIED.
+- **Enforcement.** A scope placed in `ENFORCED_SCOPES` refuses its fetch when no sample pull covers it.
+
+**What it does that the check does not require.** It makes the record durable, per scope. It names the unsampled scopes instead of letting one US end-of-day sample certify them, which is the row's own cure, O1, broken at step 1. It reaches the intraday path. And a future sample pull moves a scope to VERIFIED, then to ENFORCED, one line each.
+
+**Research (step 2, graded; every peer-reviewed row read at abstract depth, stated).** EODHD's own page (B) names a different upstream source per scope. Ince and Porter (2006), Alexander and Dakos (2020) and Brownlees and Gallo (2006) (A, abstracts) treat data quality as per-market, per-asset or per-frequency. No source measures EODHD outside the logged scope. The contrary row (OCC 2023-17, C) is not leaned on.
+
+**Tests (S2).**
+- `tests/test_cl1201_verification_scope.py`: 8 collected. On 2b6ac9b2, 8 failed: P1 to P5 by `KeyError: 'verification'`, the bypass at `market_data.py` 1192 and 1267 and `aux_feeds.py` 200, and the missing `ENFORCED_SCOPES`. On the build, 8 passed.
+- Focused: 764 collected, 764 passed.
+- Live lane: 5 collected, 5 passed.
+
+**Also in this hand since addendum 1767.** `scripts/t1_paper_run.py` was released from the claim for A11's F131 close, at amos-assistant's ask.
+
+**Still open in this cluster:**
+- CL-1156: the discovery catalogues are never refreshed. Fixing it changes the universe, so its four steps are owed.
+- The R-CL1217-1 V2 build.
+- The board's older rows.
+
+RULINGS:
+- R-CL1201 O3: none for Hussain to rule in RECORD mode.
+- Which scopes to ENFORCE, and when, is his. Each needs a logged sample pull first.
+
+LEFTOVERS:
+- PROVISIONAL — CL-1201 O3 RECORD mode, nothing enforced, unverified scopes named `CL-1201`
+- LIMIT — aux feed sidecars do not yet carry the verification state `CL-1201`
+- LIMIT — four one-off fetch scripts still pass the bypass `CL-1201`
+
+FILES. `adaptive_apex/data_vendors/verification_gate.py`, `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `tests/test_cl1201_verification_scope.py` (new) (e9145acd), `research/R-CL1201-verification-gate.md` (223e5d76, 0c580a50, 2b6ac9b2, 8f39503f), `MILESTONE_LEDGER.md` (this addendum).
