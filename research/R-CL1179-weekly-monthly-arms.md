@@ -1,6 +1,6 @@
 # R-CL1179 — weekly and monthly bar sizes in the hunt, by the four steps (F131 / CL-1179)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session A11, worktree wt-A11, 2026-12-14. Handed by the dispatcher (batch B-2026-12-11c, Hussain "yes"), RULING-HELD:
 research by the four steps, then build the recommendation PROVISIONAL (R-CL1179-1).
@@ -136,3 +136,41 @@ halve the trips of the trend families, and that is where their net gain comes fr
 - The gain that exists is turnover on the trend families, and it is reachable without a new bar size.
 - Limits: candidates only (not the grids), one cost a priori for non-crypto non-forex equities, median readings across
   series rather than the hunt's SPA verdict, and the dev span only.
+
+## 2. Step 2 — research at each break, graded, quoted
+
+Fetched 2026-12-14 by a research leg. Practitioner HTML and arXiv HTML were read in full. Every journal PDF came back
+undecodable and several publishers refused (403), so the journal papers were reached at ABSTRACT depth only: each is
+listed, marked **abstract only, NOT USED**, and nothing below rests on it. Sources already read in full text by
+`research/R-HORIZON-RESOLUTION-2026-12-11.md` (its table, lines 102-123) are carried from there, named as such.
+
+| Grade | Depth | Source | Verbatim, with location | Bears on | Scope |
+|---|---|---|---|---|---|
+| B (Sepp at LGT Bank, Lucic at Marex; both sell products) | full text (arXiv HTML) | Sepp & Lucic, "The Science and Practice of Trend-Following Systems", arXiv 2607.19497 (2026), https://arxiv.org/html/2607.19497 | s.3.2: the TSMOM rebalancing frequency *"is typically monthly in the cited literature"*; *"in practice we recommend weekly to monthly rebalancing"*. s.7.1: *"Fast TF with a small long span leads to high turnover and realized costs."* s.7.2: *"it is beneficial to introduce some discretization rules"* | O4 (a), O1 (a) | 84 futures 1997-2026, daily data; preprint |
+| B (CFM, a trend manager) | full text (arXiv HTML) | Kurth, Eisler, Rej & Bouchaud, arXiv 2607.01550 (2026), https://arxiv.org/html/2607.01550v1 | abstract: *"since approximately 2009, short-term trends have ceased to deliver reliable returns"*; s.1: *"fast signals (horizons of days to weeks) most affected whereas slow ones are approximately intact"* | O2 (a): horizon, not bar size | ~100 futures 1995-2025, daily settlement |
+| B (Machina Capital, a fund manager) | full text (arXiv HTML, first part) | Valeyre, "Breaking the Trend", arXiv 2504.10914v9, https://arxiv.org/html/2504.10914v9 | s.6: shorter time scales *"have no significant impact on a medium-frequency strategy"* | O3 (a) | 70 futures 1990-2023, daily returns, no multiple-testing correction |
+| B (FTSE Russell sells indices) | full text | FTSE Russell, "Momentum factor: does it pay to rebalance more frequently?", https://www.lseg.com/en/insights/ftse-russell/momentum-factor-does-it-pay-to-rebalance-more-frequently | Table 1: quarterly 0.51% gross, 0.27% net; semi-annual 0.66% gross, 0.50% net; annual 0.52% gross, 0.41% net; assumes *"a 20 basis point cost for each transaction"* | O4: lower cadence wins net | cross-sectional equity factor; nothing faster than quarterly |
+| B (Newfound Research, an asset manager) — **argues the other way** | full text | Newfound, "The Dumb (Timing) Luck of Smart Beta", 2019-11-18, https://blog.thinknewfound.com/2019/11/the-dumb-timing-luck-of-smart-beta/ | *"less frequent rebalancing leads to increasing levels of realized timing luck"*; *"Faster-moving signals (e.g. momentum) tend to exhibit more timing luck than more stable, slower-moving signals"* | O2, O4 (against coarse cadence): one calendar schedule is one draw | US equity style portfolios, semi-annual/annual |
+| A, carried | full text in R-HORIZON-RESOLUTION | Bailey, Borwein, Lopez de Prado & Zhu (2014), MinBTL | *"if only 5 years of data are available, no more than 45 independent model configurations should be tried"*; PBO (2017): configurations include *"holding periods, sampling frequencies"* | O2 (d), O3 (a): a bar size is a counted configuration | — |
+| A, carried | full text in R-HORIZON-RESOLUTION | Harvey & Liu (2015) | *"Correlation affects multiple testing, in that it effectively reduces the number of independent tests"* | O3 (a): a 90%-agreeing arm is not an independent test, but a nominal count charges it as one | — |
+| A, carried | full text in R-HORIZON-RESOLUTION | Hansen (2005), SPA | the SPA p-value moved from 4.8% to 10% when the model universe grew | O2 (d), O3 (a): arms cost power | — |
+| B, carried — **argues the other way** | full text in R-HORIZON-RESOLUTION | NBIM Discussion Note 1-2014 (an asset owner; sells nothing) | *"diversification benefits from combining traditional monthly strategies with higher frequency weekly strategies"* | for a weekly component | costs *"beyond the scope"* |
+| A | abstract only, **NOT USED** | Jegadeesh (1990) J. Finance; Moskowitz, Ooi & Pedersen (2012) JFE; Levine & Pedersen (2016) FAJ; Garleanu & Pedersen (2013) J. Finance; Novy-Marx & Velikov (2016) RFS; Lo (2002) FAJ | — | — | — |
+| B | abstract only, **NOT USED** | Zakamulin & Giner, "Optimal Trading Frequency for Trend-Following Strategies", Springer 2025 | — | — | — |
+| C | secondary, paywalled, **NOT USED** | CXO Advisory summaries of Hachemian et al. (2013) and SACEMS | — | — | never leaned on (C) |
+
+**What the sources say at each break.**
+- **O2 (a), the horizon jump:** Kurth et al. show that what moves results is the signal HORIZON (fast trends decayed
+  after 2009, slow ones held). A same-bars weekly or monthly arm changes the horizon five- or twenty-fold, so a verdict
+  on it would be a horizon verdict filed under a bar size: the confound R-HORIZON-RESOLUTION recorded in the other
+  direction.
+- **O2 (d), O3 (a), trial cost:** MinBTL and PBO name sampling frequency as a counted configuration; Hansen shows a
+  larger universe weakens SPA; Harvey & Liu say correlated tests are worth less than independent ones. A weekly arm
+  that agrees with daily at 80-99% of week-ends (step 1) is charged in full and contributes little that is new.
+- **O4 (a), cadence:** Sepp & Lucic recommend weekly-to-monthly rebalancing and discretisation for trend systems on
+  daily data, for turnover; FTSE Russell's net figures favour a lower cadence at 20 bps a transaction. Both are
+  practitioner B, both selling; neither tested crypto at 160 bps.
+- **Against:** Newfound — a coarse cadence fixed to one calendar day carries timing luck, more for momentum; NBIM
+  reports a diversification gain from a weekly component (costs not counted).
+- **Not found:** no source tests a weekly or monthly BAR arm against a daily arm at a matched horizon net of costs, and
+  none tests crypto or FX at our costs. That is the reason step 4 measures it on planted worlds rather than citing it.
