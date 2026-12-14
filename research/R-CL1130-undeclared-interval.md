@@ -120,3 +120,12 @@ The row asks only that T1 stop defaulting silently. The build also does five thi
 **Agreement:** the code, the record and the row agree that the three undeclared rows were judged on 1d, from their
 spawn records and their dates. They disagree on the mechanism, and that disagreement is the defect: the code applies
 the docstring's claim to every date, and the spawn record, which states the size, was never read.
+
+### Break test F131-INTRADAY-HORIZON#1
+- attack the check's own claim :: `tests/test_cl1130_undeclared_interval.py::test_plant_a_row_whose_interval_contradicts_its_spawn_record_is_refused` (a row whose declared size disagrees with its own spawn record is refused, not trusted)
+- include files I did not write :: `tests/test_tester_intake.py` (the 53 test files touching intake, re-entry, T0 and T1: 976 collected; the first, date-only design failed 14 fixtures there, which built post-cutover rows with no interval, and that is why the spawn record became the second owner)
+- vary the world size :: `research/R-CL1130-undeclared-interval.md` Measurement (the live registry, 49 rows, against the full pool of about 270,000 spawn rows: 46 declared, 3 resolved, 0 refused) and `scripts/mc_cl1179_weekly_arms.py` on three seeds at 400 worlds each
+- try the obvious fix and show it is wrong :: `adaptive_apex/testing/intake.py` (the obvious fix, a date-only rule, refused 14 fixture rows whose spawn records state 1d; it was replaced by the spawn record read before the date rule, `spawn_bar_sizes`)
+- run it where I did not write the tests :: `tools/suite_time.py` (focused with its sealed live lane: 43 collected, 41 passed, and the 2 failures were red at a8082da2 too; then 1 collected, 1 passed for T1)
+- reproduce on the unchanged code first :: `a8082da2` (all 10 nodes of test_cl1130 and all 6 of test_cl1179 fail on that commit's code, where the owner and the reader are absent)
+- walk it on the AST, not on a string :: NOT PERFORMED (the station plants read source text; a renamed call would read as missing, which fails loudly rather than passing)
