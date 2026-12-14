@@ -124610,3 +124610,21 @@ LEFTOVERS:
 RULINGS: none (two spends approved, each *"yes"*: R-CL1411-1 R1/V1 to A14, R-CL1044-1 R1/V1 to A2).
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1760 — F74: the two S1 reds that failed six closes are cured at f0af9bb9, the CL-395 void reach (three readers through the void list) and the E1-3 builder pin (a comment-only drift declared and re-pinned) (session A6, worktree wt-A6, 2026-12-14)
+
+Two standing reds sat in every close's T leg (amos-assistant: F62, F161, F24, F80, F84, F150 failing on them).
+
+1. tests/test_cl395_void_reach.py::test_the_census_finds_no_reader_that_bypasses_the_void_list named adaptive_apex/alerts/rules.py and adaptive_apex/runtime/fee_change.py (mine, CL-1162, 0fae9efb) and scripts/run_prospecting.py (A8's f05e6bcb, F321 / CL-1433). rules._fee_change_rows now reads tester rows through forward_registry.read(root).live: a voided strategy is no standing verdict for fee_schedule_change, and every void id left out is named in a diagnostic. fee_change.verdicts_on_superseded's docstring no longer names the registry file (its caller supplies the void-filtered rows). run_prospecting's creation-latency read takes forward_registry.read(REPO).live, so a voided strategy is no latency sample (claimed after A15 released F327, at the assistant's request). The census was not touched.
+
+2. tests/test_scenario_changes.py::test_the_pin_matches_the_tree_and_every_declared_change_has_landed: apex_harness:e1_3 pinned 37af4e8f, actual e408f130. Routed (R4 step 5, the commit): 93607baf (CL-1161, addendum 1690) added four comment lines inside e1_3 and changed no executable line; symbol_source hashes the body as written. Declared ScenarioChange 2026-12-11-e1-3-dated-comment, kind HARNESS_CHANGE_OUTSIDE_REPAIR, and re-pinned builder_pin.py in the same commit, as check_pending's own message directs. The pin was not edited to match without the declaration. The oracle is untouched.
+
+Lesson (drill step 23): a comment inside a pinned builder is a builder change to the pin and needs its declaration in the same commit. Which step of 93607baf's proof let it through is not established here; it is not claimed.
+
+Tests: tests/test_cl1162_schedule_change_told.py 10 collected, 10 passed (3 new: two plants and a twin, all 3 RED on 0d140b5d); test_cl395_void_reach 17 collected, 17 passed; test_scenario_changes green. Focused (--scanners): 1836 collected, 1834 passed, 2 skipped; live lane: 7 collected, 7 passed.
+
+Next on F74 (amos-assistant relaying A9's F257 / CL-1223 step 1, 7d9fb5c0): red_routing (CL-958) names unowned standing reds and stops with no route to the door; that is F74's next gap, then CL-1445.
+
+RULINGS: none yet. Two declared, recorded acts, no figure, threshold or policy moved.
+
+FILES. adaptive_apex/alerts/rules.py, adaptive_apex/runtime/fee_change.py, scripts/run_prospecting.py, adaptive_apex/scenarios/scenario_changes.py, adaptive_apex/scenarios/builder_pin.py, tests/test_cl1162_schedule_change_told.py (all f0af9bb9); `MILESTONE_LEDGER.md` (this addendum).
