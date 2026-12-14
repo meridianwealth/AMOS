@@ -124972,3 +124972,33 @@ LEFTOVERS:
 - LIMIT — four one-off fetch scripts still pass the bypass `CL-1201`
 
 FILES. `adaptive_apex/data_vendors/verification_gate.py`, `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `tests/test_cl1201_verification_scope.py` (new) (e9145acd), `research/R-CL1201-verification-gate.md` (223e5d76, 0c580a50, 2b6ac9b2, 8f39503f), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1771 — F118 / CL-1452 FIXED at c01588f3: the estate copy survives a file a live writer renames away mid-walk; the row's `.tmp` name skip is NOT built, because the vanishes are not only `.tmp` and the copy's checks read residue (2026-12-14, session A4, worktree wt-A4)
+
+**Context.** CL-1452 was logged by amos-assistant (K10, F118; vault f888b6b0, door 0d140b5d), owner A4, from close F190-20261120T113450Z-317, which DIED in 3 runs. Note: `research/R-CL1452-estate-copy-vanish.md`.
+
+**THE GAP (R3), with a correction to the row.** `benchmark.make_estate_copy` copied the LIVE code and stores with `shutil.copytree` and no vanish path. A file the walk listed and a writer then renamed away made copytree raise `shutil.Error` [WinError 2] at the end of the walk, so every close whose gate builds a hermetic release could die with no verdict. The row asked `_ignore` to skip `.tmp`. Measured over all 285 close records (`research/cl1452/measure_vanish_out.txt`): 10 vanished paths in 6 runs of 4 closes (F178 -219, F38 -226, F190 -317, F48 -320). By kind: `<name>.<pid>.tmp` 4, `.pending` 2, `tests/_handoff_head__*.py` 4 (the CODE tree; amos-assistant relayed the same F48 finding). A `.tmp` skip covers 4 of 10. It would also hide stable crash residue from the copy's checks, which read `.tmp`/`.pending` names.
+
+**BUILT (c01588f3).**
+- `benchmark._vanish_tolerant_copy` is the copy function. A listed file that `copy2` finds gone (destination folder present) is recorded and skipped. The vanish is judged AT the failure, not by looking again: a loop rewriting one file under one pid brings the same `.tmp` name straight back. The first build looked again, and the E2E killed it 1 in 10.
+- `benchmark._only_vanished` filters a folder removed after listing out of copytree's `shutil.Error`. Any other failure is raised as before (guard: a real share-mode-0 hold).
+- The copy declares what it lost: `.estate_scope.json` gains `vanished` (`git_env.write_copy_scope`). Inside the scope it still reads as deleted; nothing is marked.
+- `tools/release.py` `_copy_artifacts`, the other live walk on `_hermetic_release`'s path, gets the same rule.
+- `store_write_census.DECLARED_SITES`: the benchmark COPY declaration follows the copy into its new function (same class, same reason).
+- No new number.
+
+**What the mechanism does that the check does not require:** it covers every vanish in the code tree and the stores, a removed folder, a reused `.tmp` name, and the release tool's own artifacts walk, and it records each loss rather than dropping it.
+
+**PROOF.**
+- `tests/test_cl1452_estate_copy_tmp_race.py` (new): 11 collected, 11 passed. On 0d140b5d 6 plants fail (5 `shutil.Error`, 1 FileNotFoundError in `_copy_artifacts`) and the twins and guards pass. The name-reuse plant fails on the first build.
+- Real writer thread against the copy, 10 trials per cell, seeds 1452 and 9371 (`research/cl1452/e2e_race_out2.txt`): HEAD behaviour died 4/10 and 5/10; the build 0/10 and 0/10.
+- With the copy's neighbours and the store-write census, on the synced tree a9f85bcb: 77/77.
+- Focused (`tools/suite_time.py focused --scanners --run`, on 0d140b5d): 3,180 collected, 3,170 passed, 4 failed, 6 errors. The 2 `test_f98_store_writes` failures were this build's census declaration, fixed before landing. Re-run alone, 74 of 75 pass (`research/cl1452/rerun_alone.txt`). The one left is `test_done_index` on CL-1346, A2's live register row marked BUILT 2026-12-14: PEER.
+- Live lane: 4 collected, 4 passed.
+- The landing's re-sync of the shared tree's index failed on an `index.lock` that safe_commit did not take; reported, not removed.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/health/benchmark.py` (`_vanish_tolerant_copy`, `_only_vanished`, `make_estate_copy`), `adaptive_apex/governance/git_env.py` (`write_copy_scope`), `tools/release.py` (`_copy_artifacts`), `adaptive_apex/governance/store_write_census.py` (one declaration), `tests/test_cl1452_estate_copy_tmp_race.py` (new), `research/R-CL1452-estate-copy-vanish.md` (new), `research/cl1452/`, `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json` (1452 DONE).
+
+RULINGS: none yet. Nothing was self-resolved: no number, threshold or policy moved; CL-931's scope rule is unchanged.
