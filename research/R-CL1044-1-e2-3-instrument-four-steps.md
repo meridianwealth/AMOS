@@ -142,3 +142,53 @@ hour; N4 is ours and is the only matched-venue figure.
 - **D3 (a sibling on a session venue):** nothing in step 2 breaks it. U1's *"close to open of the major stock markets"*
   says the equity session shapes crypto spreads too, so a session-venue sibling would test a related hazard, not a
   duplicate one.
+
+**Four-step: step 3 of 4** (step 2 committed 06c8bd0f)
+
+## 3. Step 3: the options refined, and the recommendation
+
+No option is added that step 1 did not break. One finding of step 2 refines D0, and it is stated first.
+
+**The injected direction.** The harness injects the WIDE quote at 22:00 UTC and the narrow one at 10:00
+(`E2_3_SPREAD_BPS`, chosen from a de-registered venue's p99). U1 (Bitstamp 2022, main effects) has 10 GMT WIDER than
+22 GMT (about 22.9 against 17.9 USD); N4 has Kraken's widest hours at 13 to 16 and no observation at 22. So the
+direction E2-3 injects is unconfirmed on the venue traded and contradicted on the one full-text source. Today this
+changes nothing: the oracle is direction-blind (N2), and FLAT Apex fails either way. **But it couples to the oracle
+limit:** an oracle made direction-aware would then FAIL a system correctly calibrated to the venue traded, if that venue
+is wider at 10 than at 22. The two cannot be mended one at a time, and neither is engineering's (§46.3: the oracle is
+never altered, the builder is pinned). Step 4 measures how often that coupling bites.
+
+### 3.1 R-CL1044-1 — recommendation: D0. E2-3 is NOT repaired under §46.3; it stays registered and run as it is, and its FAIL stands as a true verdict
+
+**RECOMMENDATION.**
+1. **No §46.3 repair, no removal.** E2-3 is not defective: both oracle branches fire on the instrument as run (not
+   case (a)); the verdict rests on `cost_resolved_bps`, which the system produces (not case (c)); and its FAIL is the
+   trustworthy half of a complete, unsound oracle (U6). REPAIR is not available to it on §46.3's own scope (D1).
+2. **Two readings corrected by dated note, not by amendment:** addendum 491's *"Kraken crypto can never satisfy E2-3,
+   however much is collected"* reads S1 and is false of S4 (N2: a 24h venue passes once its resolved cost differs by
+   hour); and CL-1044's own *"No observation on any venue can make it pass as worded and as run"* is false as run. The
+   R4 clause (a) contradiction is recorded as resolved: S4 and the harness agree; S1's sentence is narrower than both.
+3. **One new row through the fault door**, its own and not built here: E2-3's oracle is not sound (a REVERSED cost
+   passes, N2) and the direction the harness injects is unconfirmed on Kraken and contradicted by U1. Needs a ruling:
+   both halves are §51 (the oracle and the pinned builder), and they go together (above).
+4. **D2 and D3 named, not recommended now.** Rewording S1 toward the venue traded (D2) is well-grounded (T1, U1, N4) but
+   is a §51 amendment of a frozen field after its FAIL was seen (U5's bias); registering a session-venue sibling (D3) is
+   a REGISTER SIZE act. N5 bounds what either buys today: the hourly swing on Kraken is under 4% of the charged
+   schedule. Either is his to raise by §51's route; this ask does not raise them.
+5. **CL-797 unchanged in substance.** R-CL797-1 (addendum 1612, *"recommendation taken for 1"*) stays as ruled: E2-3
+   stays OPEN, no build. Its absence 3 (*"the scenario's instrument against its words"*) is answered by this ruling, and
+   that answer is put to him as a dated note on CL-797, not applied by this session (it touches a settled ruling).
+
+**What the provisional build is** (the hand: build the recommendation PROVISIONAL). The gap: the record carries a claim
+(491, CL-1044's text) that E2-3 cannot be satisfied on the instrument it runs, which is exactly the claim a §46.3
+REMOVAL under case (a) would cite. Nothing pins the opposite. The build pins it in tests, on the oracle as it stands:
+a twin (an hour-varying cost on E2-3's own UTC buckets PASSES), a plant (a flat cost FAILS class 3), and the recorded
+limit (a REVERSED cost also PASSES, the oracle is not sound), whose docstring says it should start failing, and be
+retired deliberately, if the oracle is ever made direction-aware under §51. No scenario, oracle, builder or threshold
+is changed (R3). **What it does that the check does not require:** it stops a removal claim on the "unsatisfiable"
+ground from standing, and it makes the oracle's unsoundness visible to whoever next builds a time-of-day cost.
+
+**Fallback** (if he declines D0): E2-3 stays as it is with no dated notes and no tests (the status quo), and the
+direction finding is still logged, because it is true whatever is ruled here.
+
+**Not asked:** D1 (not a repair by §46.3's definition), D4, D5 (broken in step 1).
