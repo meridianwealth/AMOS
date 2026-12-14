@@ -242,9 +242,11 @@ The inputs are exactly those of section 4.1.
 **Bars, fixed now:**
 - **I1 (RED arm, must hold):** at real sizes, the share of draws where IBKR < Kraken is exactly 0 at k = 80 and at k = 38.
   - Analytic check: the cheapest IBKR draw at the largest fill (USD 19.69) is 1.75/19.69 = 888.8 bps, or 100 bps with the cap. Both exceed 80 + 20. So I1 is reachable by arithmetic: the arm's ceiling was computed before the gate, which is A15's lesson in R-CL778 section 15.
-- **I2 (must hold):** with spreads 0 and the cap off, the simulated crossing (the smallest N on a 1-cent grid where IBKR <= Kraken) equals 1.75 / ((k - r)/1e4) to within 1%, at each r and k.
+- **I2 (must hold):** with spreads 0 and the cap off, the simulated crossing (the smallest N on a 1-cent grid where IBKR <= Kraken) equals ~~1.75 / ((k - r)/1e4)~~ 1.75e4 / k (USD; corrected, see the dated note below) to within 1%, at each r and k.
 - **Plant P1 (must go RED):** the minimum set to 0. Then I1 fails, because IBKR at 12-18 bps undercuts both rungs.
 - **Plant P2 (must go RED):** the crossing for k = 38 computed against 80. Then I2 fails, at 218.75 against 460.53.
 - **Reported, no bar:** at pilot sizes, the share of draws where IBKR < Kraken, at k = 80 and k = 38. It informs the size trigger only.
 
 **Decision rule:** GATE PASS = I1 and I2 hold on every seed, and P1 and P2 are RED on every seed. On PASS, the R0 recommendation stands as written. On a RED, the recommendation is restated with the failure beside it, and no bar is moved in the same act (R3).
+
+*Dated correction, 2026-12-14 (session A3), made BEFORE any gate code was written or run and before any draw was seen:* I2's analytic crossing was mis-stated as 1.75 / ((k - r)/1e4). It is wrong. While the minimum binds (N < 1.75 / (r/1e4), i.e. below USD 972 at r = 18 bps and USD 1,458 at r = 12), IBKR's per-side cost is 1.75e4 / N bps, so IBKR <= k exactly when N >= 1.75e4 / k: USD 218.75 at k = 80 and USD 460.53 at k = 38. Both are below 972, so the minimum binds at the crossing for every r in {12, 15, 18}, and the crossing does not depend on r. These are the figures section 1.2 derived and plant P2 already names (218.75 against 460.53). The struck formula would have given 282.3 at k = 80, r = 18. The bar itself (within 1%) and every other bar, plant and the decision rule are unchanged. Caught by re-deriving the crossing before writing the gate. The failure is the one A15 recorded in R-CL778 section 15: a pre-registered figure not checked against its own arithmetic before committing.
