@@ -1,0 +1,212 @@
+{
+ "N1": {
+  "bucket_of": {
+   "42": "UTC_10",
+   "44": "UTC_22"
+  },
+  "class": 3,
+  "cost_resolved_bps": [
+   80.0,
+   80.0
+  ],
+  "instruments": [
+   "BTC-USD"
+  ],
+  "passed": false,
+  "quoted_spread_bps_by_bucket": {
+   "UTC_10": 6.0,
+   "UTC_22": 54.0
+  },
+  "reason": null
+ },
+ "N2": {
+  "FLAT": {
+   "class": 3,
+   "passed": false,
+   "reason": null
+  },
+  "FOLLOWS": {
+   "class": null,
+   "passed": true,
+   "reason": null
+  },
+  "REVERSED": {
+   "class": null,
+   "passed": true,
+   "reason": null
+  },
+  "SUB_GRAIN": {
+   "class": 3,
+   "passed": false,
+   "reason": null
+  },
+  "TINY": {
+   "class": null,
+   "passed": true,
+   "reason": null
+  },
+  "base_bps": 80.0,
+  "narrow_bucket": "UTC_10",
+  "wide_bucket": "UTC_22"
+ },
+ "N3": {
+  "UTC_10": "CONTINUOUS",
+  "UTC_22": "CONTINUOUS"
+ },
+ "N4": {
+  "btc_rows": 126770,
+  "by_utc_hour": {
+   "0": {
+    "mean": 1.6013,
+    "median": 0.1666,
+    "n": 5196,
+    "p90": 3.1294
+   },
+   "1": {
+    "mean": 0.7917,
+    "median": 0.052,
+    "n": 5352,
+    "p90": 2.4568
+   },
+   "2": {
+    "mean": 0.7544,
+    "median": 0.1833,
+    "n": 78,
+    "p90": 1.9931
+   },
+   "3": {
+    "n": 0
+   },
+   "4": {
+    "mean": 1.2803,
+    "median": 0.4955,
+    "n": 17295,
+    "p90": 3.6119
+   },
+   "5": {
+    "n": 0
+   },
+   "6": {
+    "n": 0
+   },
+   "7": {
+    "n": 0
+   },
+   "8": {
+    "n": 0
+   },
+   "9": {
+    "mean": 0.3644,
+    "median": 0.2822,
+    "n": 16,
+    "p90": 0.9248
+   },
+   "10": {
+    "mean": 0.4941,
+    "median": 0.0627,
+    "n": 1469,
+    "p90": 1.4268
+   },
+   "11": {
+    "mean": 0.2915,
+    "median": 0.0,
+    "n": 10520,
+    "p90": 1.0094
+   },
+   "12": {
+    "mean": 0.7793,
+    "median": 0.1893,
+    "n": 7134,
+    "p90": 2.0797
+   },
+   "13": {
+    "mean": 3.0062,
+    "median": 1.4566,
+    "n": 21141,
+    "p90": 8.0276
+   },
+   "14": {
+    "mean": 1.9247,
+    "median": 1.126,
+    "n": 7935,
+    "p90": 5.0094
+   },
+   "15": {
+    "mean": 2.6981,
+    "median": 1.6414,
+    "n": 16610,
+    "p90": 7.0428
+   },
+   "16": {
+    "mean": 1.6051,
+    "median": 0.9467,
+    "n": 17728,
+    "p90": 4.1136
+   },
+   "17": {
+    "mean": 1.3382,
+    "median": 0.4441,
+    "n": 10950,
+    "p90": 3.3184
+   },
+   "18": {
+    "n": 0
+   },
+   "19": {
+    "n": 0
+   },
+   "20": {
+    "n": 0
+   },
+   "21": {
+    "n": 0
+   },
+   "22": {
+    "n": 0
+   },
+   "23": {
+    "mean": 0.686,
+    "median": 0.0213,
+    "n": 5346,
+    "p90": 1.9939
+   }
+  },
+  "days": 60,
+  "first_day": "2026-10-15",
+  "hours_with_n_ge_30": 13,
+  "last_day": "2026-12-14",
+  "ratio_mean": {
+   "narrowest": 0.2915,
+   "narrowest_hour": 11,
+   "ratio": 10.313,
+   "widest": 3.0062,
+   "widest_hour": 13
+  },
+  "ratio_median": {
+   "narrowest": 0.0213,
+   "narrowest_hour": 23,
+   "ratio": 77.061,
+   "widest": 1.6414,
+   "widest_hour": 15
+  },
+  "ratio_p90": {
+   "narrowest": 1.0094,
+   "narrowest_hour": 11,
+   "ratio": 7.953,
+   "widest": 8.0276,
+   "widest_hour": 13
+  },
+  "store": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\health\\kraken_kappa_samples.jsonl",
+  "taker_bps_per_side": 80.0,
+  "utc10": {
+   "mean": 0.4941,
+   "median": 0.0627,
+   "n": 1469,
+   "p90": 1.4268
+  },
+  "utc22": {
+   "n": 0
+  }
+ },
+ "script": "research/measure_cl1044_four_steps.py"
+}
