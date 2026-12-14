@@ -5,7 +5,7 @@ The claim route refused F149 on 2026-12-14 as "ruling-blocked by CL-1153, CL-127
 2026-11-20 (ledger 0766b79b) each ask is taken through the four steps here and its recommendation built
 PROVISIONAL. Neither row is a kept kind: no Sharia screening, no live order or money, not F203.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Two asks, one note:
 
@@ -104,3 +104,45 @@ Found by a research leg (2026-12-14); every quote below then re-read by this ses
   argues against the obvious cure: errors correlate across models, and more so within one provider, so a second
   vendor reduces the OUTAGE exposure (a different provider is up when the first is down) far more surely than the
   BLIND-SPOT exposure (S6 measures agreement in error at 60% across 350+ models, on multiple-choice tasks only).
+
+## Step 3 — refined options and the recommendation
+
+### R-CL1153-1
+
+- **A' (A refined by S1 and S2).** Two hand entries in `accepted_reds.ACCEPTED` under R-CL616-7 (addendum 1630):
+  `scripts/mc_rcl616_7_tracker.py` accepts exactly `{K5}` and `scripts/mc_rcl616_7_tracker_v2.py` exactly
+  `{K1, K4, K5}`, each read by ONE new reader of the trackers' own JSON (every criterion object carrying
+  `"pass"`; a verdict that disagrees with the criteria, or any criterion it cannot read, is UNREADABLE and
+  FAILS). S2's danger (the set-aside is forgotten) is met by what the list already does: a criterion outside
+  the set still FAILS (both gates replay a hash-pinned store prefix, so a new RED clause means the replay
+  moved), and an entry whose gate reads GREEN is named STALE at the close (CL-444), which is S1's `strict`.
+  The entry is PROVISIONAL: addendum 1630 ruled R-CL616-7's switch, not these clauses, and the list's rule is
+  that a ruling names its clauses; it stands as built until Hussain says otherwise (addendum 718).
+- **C stays a separate question, not built.** Keying R-CL958-1's class on an ask's OWN ruling would carry
+  every superseded gate of a ruled sub-ask on an open row, but R-CL958-1 is RATIFIED (addendum 1542 item 16) and
+  its reach is unmeasured (M2: 57 unaccepted RED gates, 2 of them these). It re-opens a settled ruling, so it is
+  raised as its own question with its own four steps, never inside this build.
+- **D is CL-1218's**, its own cluster. **B is refused** on M1 and S3: a check RED on every selection for a
+  known, recorded reason is the alarm S3 says staff learn to dismiss.
+
+**The recommendation: A'.** Break-test: a v1 run reading any criterion RED other than K5, or a v2 run reading
+one outside K1, K4 and K5, still FAILS; a run whose verdict field disagrees with its criteria FAILS.
+
+### R-CL1274-1
+
+- **E' (E refined by S4, S5 and S6).** A computed declaration in `agent_roles`: `vendor_of(model_id)` maps a
+  qualified model id to its vendor by its exact-id prefix (an id it does not know reads `unknown`, never a
+  guess); `vendor_exposure()` returns, per role in `ROLES`, the vendors it is qualified on from
+  `QUALIFICATIONS`, whether it is single-vendor, and its declared fallback. The declared fallback for every role
+  is HALT AND NAME: on a provider outage the role stops and says so; it is never re-routed to a model it is not
+  qualified on (which `assign` already refuses, so this declares the behaviour that runs). S4 and S5 say an exit
+  plan names alternatives and is documented; S6 says a second vendor buys outage cover more surely than
+  independent judgement, so the declaration states the two exposures apart: OUTAGE (every role, one provider)
+  and BLIND SPOT (no role has a reader on another vendor).
+- **F is Hussain's and asked, not built**: whether a second vendor is qualified for any role, which role, and
+  at what spend. It is put to him together with the R10 report's section 3 item 42 (a different-vendor or human
+  reader for closures carrying money or Stage 1 risk), as the register cell asks, not twice.
+
+**The recommendation: G = E' built now, F asked.** E' changes no route and no model; it states the exposure from
+the record, so it moves by itself the day a second vendor qualifies. Break-test: a role qualified on two vendors
+reads not single-vendor; an unknown model id reads `unknown`, never `anthropic`.
