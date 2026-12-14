@@ -1,6 +1,6 @@
 # R-CL1217-1 V2: the executing broker's own daily history as a second price witness — four steps
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Cluster F14-VENDOR-FETCH-AND-TIME, hand #16, row CL-1217. Session A10, worktree wt-A10, 2026-12-14.
 `research/R-F14-16-rulings-1111-1217.md` §3 recommended V0 now (built, 5bfcb4d1), V2 next and V1 parked for
@@ -55,3 +55,31 @@ pair, with no key and no account, and nothing was written.
 
 **Next (step 2):** research on composite-against-venue price differences and on vendor-error detection by
 a second source (Rossi 2011 is already graded in R-F14-16). Then the IBKR settled-daily reading rule.
+
+## 2. Step 2 — research at each break, graded
+
+Run 2026-12-14 by a research leg. **Peer-reviewed rows were read at ABSTRACT depth**, or abstract plus
+the authors' own summary; every full text returned 403 or 405, or would not extract. That is stated, and
+no figure below is leaned on beyond its quote.
+
+| Grade | Source (what it sells) | Quote (read) | Bears on |
+|---|---|---|---|
+| A | Makarov and Schoar (2020), "Trading and arbitrage in cryptocurrency markets", JFE 135(2):293-319 (dspace.mit.edu/handle/1721.1/130495; authors' summary at corpgov.law.harvard.edu, 2019-09-21) | *"the price deviations between exchanges in the same country typically do not exceed 1%, on average."* and *"Price deviations across countries co-move and open up in times of large bitcoin appreciation."* | legitimate cross-venue gaps are far wider than our measured 1.6-4.6 bp medians, and they widen under stress (cf. LTC 2025-10-10). Scope: BTC, 2017-2018, venue against venue |
+| A | Schwenkler, Shah and Yang, "Aggregate Confusion in Crypto Market Data", Management Science, DOI 10.1287/mnsc.2025.00611. Abstract via an indexer | *"We document pervasive mislabeling, identifier instability, and large cross-provider discrepancies"* | composite vendors disagree among themselves, so a fixed tolerance would read legitimate composite differences as faults |
+| A | Ince and Porter (2006), J. Financial Research 29(4):463-479. Abstract | *"naive use of TDS data can have a large impact on economic inferences."* | vendor errors are found by a second database. No tolerance given |
+| B | NYSE, "NYSE Arca official closing price calculation" (nyse.com/data-insights/...). NYSE sells market data | without closing trades, *"the consolidated last sale value will not reflect current market pricing"*; thin ETP close-to-NAV gap *"from 60 basis points to 10.6"* | for equities and ETPs, the official close and the last trade differ BY DESIGN, most on thin names. A vendor close and a broker close can disagree legitimately. Scope: US Arca; LSE not covered |
+| B | CF Benchmarks, "Implementation change to the Potentially Erroneous Data Parameter" (2020-09-07). CF sells benchmark indices | an excluded exchange *"must exhibit an orderbook mid-price that is deviated by less than 50% of the Potentially Erroneous Data Parameter"* from *"the median of the other valid constituent exchanges"* | practice flags deviation from a cross-venue MEDIAN with hysteresis. The parameter's value was not published on the page |
+| C | **Contrary.** CoinAPI, "Why CoinAPI OHLCV data looks different from exchanges". CoinAPI sells crypto data | differences are *"slight"*, *"especially"* in *"fast-moving or low-liquidity markets"* | not leaned on |
+
+**Unsourced, stated:** a second source sharing the first's upstream errors. No opened source measures it.
+Working paper: Rossi (2011), MPRA 38303 (abstract), *"We show the benefits and need for a supplementary
+data source."* Not peer-reviewed, so not graded A.
+
+**At each step-1 break:**
+- **V2a** (a flat tolerance) is argued against by Makarov and Schoar, Schwenkler et al. and NYSE: a
+  legitimate gap varies by venue, liquidity, stress and close definition.
+- **V2b** (a per-leg statistical bound) is shaped by practice (CF Benchmarks, against a median). But no
+  source gives a validated daily bound, so a bound fitted on our 720 days is **E: pre-register it as an
+  experiment** once the store holds enough leg-days.
+- **V2c** (record only) is the one option no source argues against. It produces the store any later bound
+  is fitted on.
