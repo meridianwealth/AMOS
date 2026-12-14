@@ -687,3 +687,70 @@ CL-1367, F314) · 10 → CL-1411 (F330-SHADOW-SLICE-OFF-PREREG) ·
 ruling). The five questions for Hussain (5.5 and section 5's W6 report) are queued with
 amos-assistant. Per amos-assistant, no step 4 is owed for this document task: this
 four-step note ends at step 3 by design.
+
+### 5.6 Dated addition, 2026-12-14 (session A6): the three step-3 follow-ups, ruled, and what each changes
+
+Hussain answered the three step-3 follow-ups on 2026-12-11. Each answer below is verbatim from
+amos-assistant's record of the sitting, copied whole into
+`research/data/R-FABRIC-CONTRACT-2026-12-10/fabric_contract_answers_2026-12-11.txt` because
+the scratch original could be cleaned away. Each changes the contract by this dated
+addition. Nothing above is rewritten (S6).
+
+**S3-1. C-G15's named write set is corrected to what the code writes. RULED "yes".**
+4.2.2's list was drawn from a directory listing, and 5.2 (g) showed that was the wrong
+basis. The list now follows the code's writers:
+- **Added (8, written by the fabric's reach):** `data/cache` daily CSVs from governed
+  fetches; `data/cache/kraken_asset_pairs.json`; `data/compliance/kraken_listing_queue.jsonl`;
+  `data/compliance/review_queue.jsonl`; `data/health/lineage.jsonl`,
+  `data/health/activity_stamps.jsonl` and `data/health/runtime_reach.jsonl`; and the
+  freeze refusals.
+- **Dropped (4, not written by fabric code when step 3 ran):** `crowding_gate.json`,
+  `exploration_slice.json`, `envelope_phase1.json` and `fabric_run.log` (the daemon
+  manager's stdout redirect).
+- **Logged separately, as the ruling says:** a READ of a file that has no writer.
+- **Since then:** A14's c69f5410 (F330 / CL-1435, addendum 1741) gave `exploration_slice.json`
+  a writer: `boundary_learning.rederive_slice` through `exploration_slice.build_slice`, at
+  each boundary, in the learning loop and not the fabric tick. So it stays off the
+  fabric's list. C-G15 now passes when the fabric's reach writes exactly the corrected
+  set, and never the scorecard.
+
+**S3-2. The two frozen files.**
+- `crowding_gate.json` is a one-off switch-on gate record, correct as written once.
+  Crowding has been deliberately UNMEASURED in the index since 2026-09-02. Step 3's
+  earlier reading of it as a stale read was wrong, and that was corrected to Hussain at
+  the sitting.
+- `exploration_slice.build_slice` had no caller. That was logged as CL-1435 (F330) on
+  his "yes", and it is now FIXED (above).
+- Crowding's absence from the index was logged as CL-1436 (new cluster F341) on his
+  "yes", with four-step research into a crowding measure that works. CL-1436 reads OPEN
+  on 2026-12-14.
+
+**S3-3. C-L6 against C-L10: two separate records, no split. RULED** (A6's
+recommendation, to normalise only when credit is split, was NOT taken): *"it should
+give the stock's credit to the stock and group performance's credit to the group
+performance. we'll have data for both this way and that's why we want machine learning
+models to use it to learn effectively"*. The agreed reading, confirmed "yes":
+- No split of a stock's profit.
+- Record 1: each stock's own performance is credited to the stock.
+- Record 2: each group's own group-level performance, measured across its members, is
+  credited to the group.
+- **C-L6's [AP] pass condition "the weights sum to 1 per instrument" is withdrawn.**
+- C-L10's k/(k+2) stays, as membership STRENGTH and not as a share of credit.
+- Both records exist so learning models train on stock-level and group-level data. This
+  ties to F283 and F327.
+
+**Owed by S3-3, stated and not built here.** `adaptive_apex/prospecting/return_router.py`
+`MaturedOutcome.__post_init__` still refuses an outcome whose membership weights do not
+sum to 1 (*"membership weights sum to {total}, not 1 — double credit is refused, not
+averaged away (P-R16)"*). It also has one router-credit stream, not the two records. That
+is code that contradicts a ruled contract clause. It goes through the fault door as its
+own row, a build with plants, not an edit made in this note. Its row id will be added
+below this addition when logged.
+
+The count after this addition: C-L6 changes its pass condition and keeps its ID. C-G15
+keeps its ID with the corrected list. No clause is added or removed.
+
+*Dated note, 2026-12-14 (session A6), the row id of 5.6's owed change:* the S3-3 router
+change is logged through the fault door as **CL-1458** (K02, cluster
+F283-ROUTER-MATURATION-UNREACHABLE, owner A15 as amos-assistant assigned it), from A6's
+draft.

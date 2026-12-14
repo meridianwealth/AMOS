@@ -3938,6 +3938,12 @@ FAULT_CLASS: Dict[str, str] = {
     # Kraken fee writer uses legacy fee-info, records no AoP input; AoP rung
     # identified by stated rate only
     "CL-1456": "K09",
+    # standing unowned reds are named, never drafted, so the exact-node excuse
+    # route has no input and closes never close
+    "CL-1457": "K12",
+    # router refuses or splits credit by sum-to-1 weights; the ruled contract
+    # keeps separate stock and group records
+    "CL-1458": "K02",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1126,7 +1126,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136", "1161", "1162", "1380", "1445", "1453"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136", "1161", "1162", "1380", "1445", "1453", "1457"),
         founded_on=("239",),
         files=("tools/known_failures.py",),
         tier=3,
@@ -2715,7 +2715,7 @@ CLUSTERS = (
     Cluster(
         key="F283-ROUTER-MATURATION-UNREACHABLE",
         mechanism="the FABRIC return router credits only matured legs, and its maturation rule (63 paper periods AND >= 30 fills) is unreachable for one-fill hold legs and years away for the rest, so scope receives no outcome feedback",
-        rows=("1134", "1137", "1401", "1443"),
+        rows=("1134", "1137", "1401", "1443", "1458"),
         founded_on=("1134",),
         files=("adaptive_apex/prospecting/boundary_learning.py",),
         tier=3,

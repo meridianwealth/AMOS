@@ -1,0 +1,7 @@
+PEER drafts written: 59; whose red's file any register row names (any state): 55
+UNKNOWN cause readings: 711 over 258 distinct reds; no draft is written for any
+  13  scripts/mc_cl242_sitting_reach.py
+  13  scripts/mc_cl607_heavy_gates.py
+  13  scripts/mc_cl132_sitting_route.py
+  13  scripts/mc_cl460_label_drift.py
+  12  scripts/mc_cl594_cl605_tree_lifecycle.py
