@@ -1,0 +1,4 @@
+promotion attempts with new_failures: 36
+last 8 failed promotions: 221 distinct failing nodes, 93 UNOWNED (source_of empty: OWN ROW by docstring not read)
+close UNKNOWN distinct 258; promotion UNOWNED 93; in both 37
+UNKNOWN reds NOT among the last 8 promotions' failing nodes (by node): 121 of 258

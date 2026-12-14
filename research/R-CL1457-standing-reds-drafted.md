@@ -6,6 +6,8 @@
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -59,3 +61,26 @@ Derived from data: `data/governance/close_queue.jsonl` in the live tree, through
 - *Breaks:* it has been tried. `red_routing`'s UNOWNED findings reach the receipt nightly, and 0 of 28 closes CLOSED since the audit. A name with no draft has not become a row.
 
 **Step-1 reading:** O2 is the only option that survives all breaks, with two repairs stated in its own breaks: the owner field is a declared candidate, and a stale draft is withdrawn. O1's proven shape (`peer_draft`) is reused for the draft itself. O3 is dropped. Steps 2 and 3 grade the sources at the breaks (flaky or stale-red handling, owner assignment for unattributed failures) and settle the recommendation.
+
+## 2. Step 2 — the sources at each break, graded, and the stores re-read
+
+Read by a research-leg agent on 2026-12-14. Depth is stated for each source, and figures read second-hand are flagged. Micco 2016, Lam et al. ISSTA 2019 and Memon et al. 2017 could not be read in that run, so they are not used.
+
+| Grade | Source | Finding, with scope | Depth | Break |
+|---|---|---|---|---|
+| B | Microsoft 1ES, "Improving developer productivity via flaky test management" (2022; original now 404, read through a mirror). Microsoft sells Azure DevOps flaky-test features | "If no owner is explicitly specified for the test, we use a heuristic of identifying the owner as the developer who made recent frequent changes to the test"; bugs close "if they are not flaky over a certain period". No error rate for the heuristic. Flaky tests only | full, second-hand | owner, staleness |
+| B | GitHub engineering, "Reducing flaky builds by 18x". GitHub sells Actions/CI | issues "automatically opened and assigned to the people who most recently modified either the test files or associated code". No accuracy figure, and the 18x is confounded with added retries | full | owner |
+| B | Uber, "Flaky tests overhaul". Uber sells no CI product | files "to the owning team"; "When FSM enters a stable or deleted state, the associated JIRA ticket is closed"; "One ticket per group of similar tests to reduce noise"; ownership across repositories unresolved | full | owner, dedup, staleness |
+| B | Atlassian engineering, flaky-test tool. Atlassian sells Jira/Bitbucket | "the code ownership system identifies its owners"; out of quarantine after "a configured period" healthy | full | owner, staleness |
+| B | Meta engineering, "Probabilistic flakiness" (2020) | "we create a ticket for the declared owner of the test" | full | owner |
+| A | Anvik, Hiew & Murphy 2006, "Who should fix this bug?", ICSE | recommending a fixer from report text: 57% to 64% precision on Eclipse and Firefox, about 6% on gcc | snippet, second-hand | owner |
+| B | GitLab quality epic 259 (**argues the other way**). GitLab sells CI/CD | "Quarantine MRs are being created automatically, but not being followed up on"; "it is unclear who is the owner"; quarantined tests more than doubled in a year | full | dedup, follow-up |
+| A | Ancker et al. 2017, BMC Med Inform Decis Mak 17:36 (**argues the other way**) | acceptance falls as alerts repeat, "particularly more repeated alerts". Clinical, so the transfer to software is unproven | abstract | dedup |
+| E | none found | no source reports how accurate last-author or most-frequent-modifier ownership is for a red whose cause is unknown | — | owner |
+
+### 2.1 The stores, re-read at the breaks (2026-12-14, live tree, read-only)
+
+- **Owner, measured (D), answering the E row.** `research/data/R-CL1457/step2_owner_candidate.py` uses the 28 distinct PEER reds whose culprit commit and session the close located. **The last commit on the red's file names the culprit's session 0 times in 28, and the most frequent session over the file's last 10 commits also 0 in 28.** Spot-checked: the session formats match the trailers, and none of the culprit commits touches the red file. The reds are census-type tests (`test_f98_store_writes`, `test_r24_proposal_legs`, `test_protocol_lens`) turned red by commits elsewhere. **On our record, the industry fallback (B) is wrong every time. File history may not even be offered as a candidate owner.**
+- **Dedup and staleness, measured (D).** `research/data/R-CL1457/step2_overlap.py`: the last 8 failed promotions carried 221 distinct failing nodes, and red_routing reads 93 of them UNOWNED. Of the close's 258 distinct UNKNOWN reds, **121 do not fail in any of those 8 nightlies**: gone since, or red only in a close's environment. 37 are UNOWNED in the promotion AND UNKNOWN in closes, which is the standing set by two independent readings.
+- **The declared-owner analogue we already hold:** red_routing's DECLARED key, an OPEN row naming the node's path. 110 of the 258 have their FILE named in an OPEN row (NOT_EXACT), so a row naming the file is the nearest thing this estate has to a code-ownership record (Atlassian and Meta, B).
+

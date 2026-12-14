@@ -1,0 +1,3 @@
+distinct located PEER reds (file exists): 28
+  last commit on the red's file, up to the culprit commit, is the culprit's session: 0 of 28
+  most frequent session over the file's last 10 commits is the culprit's: 0 of 28
