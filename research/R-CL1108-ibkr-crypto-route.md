@@ -194,3 +194,37 @@ Step 2 changes the options in two ways. The cost comparison turns on order size,
 - **O4** (a what-if preview on a crypto conid) is folded into R1: the facts he needs are account terms, not a price, and a preview would be the conid request ledger line 52354 declines.
 
 **The one thing our own records cannot settle:** the order size the estate will trade crypto at once evidence supports a pilot. The fills store says USD 1-20. The config's placeholder says 1,000. These sit on opposite sides of the break-even, and that is the reason R0 carries a size trigger rather than a verdict for all time.
+
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-12-14)
+
+**Recommend R0, with R1 as the act that follows a re-raise:**
+
+1. **No IBKR crypto schedule and no IBKR crypto route.** Kraken stays the only crypto spot route, as §8's stored venue route (`crypto_screening.py`) and ledger line 52354 have it.
+2. **CL-1108 is disposed as costed and compared.** IBKR UK costs `max(USD 1.75, 0.12-0.18% x N)` per order plus an unmeasured book spread. It is dearer than Kraken below USD 218.75 an order at 80 bps and below USD 460.53 at the 38 bps AoP rung. The estate's real orders are USD 0.94-19.69.
+3. **The Sharia question is NOT put now.** Its exact form needs the IBUK custody facts (own name or omnibus; on-chain withdrawal; BTC at Paxos, XRP at Zero Hash), which are unknown (section 2.2). No standard-setter has ruled on the route, so it would be a ruling on a hypothetical, spent on a route that is dearer at every size we trade.
+4. **Re-raise conditions, recorded as LEFTOVERS and not as code:**
+   - any crypto order sized at or above USD 461 a side (USD 219 if the AoP deposit has not been made);
+   - the FCA regime taking effect on 2027-10-25;
+   - IBKR's UK fee page, read at primary depth, showing a lower minimum.
+
+   On a re-raise the first act is R1: his portal read of the IBUK crypto terms, with no order placed. Only after that comes the Sharia question, in its exact form.
+
+**What his ruling decides:** R0 as stated, or R1 now (the facts read regardless of size), or something else. This note builds nothing either way: the cluster is ruling-held on a Sharia row, and R0 needs no code.
+
+### 4.1 What step 4 will pre-register (fixed here, before any code or run)
+
+- **Question:** under the stated uncertainties, is IBKR ever cheaper per side than Kraken at the estate's real order sizes? And how often at pilot-like sizes?
+- **Inputs, each with its basis:**
+  - real order sizes: the 14 fills, resampled (derived from data);
+  - pilot sizes: log-uniform on USD 100-5,000 (chosen a priori, bracketing the 1,000 placeholder by about 10x below and 5x above);
+  - IBKR rate: uniform on {12, 15, 18} bps (the B source's range);
+  - the 1% cap: applied in half the draws (US-scoped only, so uncertain);
+  - book spread per side: uniform on 0-20 bps at each venue, independently (chosen a priori: both unmeasured, and no source bounds either);
+  - Kraken taker: 80 and 38, reported separately.
+- **Invariants:**
+  - I1: at real sizes, P(IBKR cheaper) = 0 at both Kraken rungs;
+  - I2: with spreads at 0 and the cap off, the simulated crossing equals the analytic 1.75/(k - r) to within 1%.
+- **Plants:**
+  - P1: drop the minimum. I1 must go RED;
+  - P2: compute the crossing against 80 while charging 38. I2 must go RED.
+- **Decision rule:** R0 stands if I1 holds. The pilot-size probability informs the size trigger only and never reverses R0.
