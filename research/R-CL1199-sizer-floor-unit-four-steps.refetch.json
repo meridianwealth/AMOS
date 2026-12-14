@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+ "rows": [
+  {
+   "key": "194511d0e180ca63",
+   "url": "https://en.wikipedia.org/wiki/Design_effect",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Kish Deff formula seen only via summary; tail unread",
+   "run": "1e5d2e77-2c45-432b-909a-e9751394fb2f"
+  },
+  {
+   "key": "71bf230f4f476b47",
+   "url": "https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; no readable text obtained",
+   "run": "1e5d2e77-2c45-432b-909a-e9751394fb2f"
+  },
+  {
+   "key": "8b04e6032cc85eef",
+   "url": "https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; no readable text obtained",
+   "run": "1e5d2e77-2c45-432b-909a-e9751394fb2f"
+  },
+  {
+   "key": "a4002e55bc7bb0a1",
+   "url": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; no readable text obtained",
+   "run": "1e5d2e77-2c45-432b-909a-e9751394fb2f"
+  },
+  {
+   "key": "ac1436be634c4665",
+   "url": "https://arxiv.org/html/2311.07738v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Right paper; passages seen only via tool summary, tail unread",
+   "run": "1e5d2e77-2c45-432b-909a-e9751394fb2f"
+  },
+  {
+   "key": "cd7d7be359eaa03a",
+   "url": "https://www.mql5.com/en/blogs/post/781999",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Trade-count quotes seen only via summary; no Sharpe mention",
+   "run": "1e5d2e77-2c45-432b-909a-e9751394fb2f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1e5d2e77-2c45-432b-909a-e9751394fb2f",
+   "cost_usd": 0.18006299999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}

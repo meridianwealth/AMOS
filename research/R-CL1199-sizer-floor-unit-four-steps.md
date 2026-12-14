@@ -7,7 +7,7 @@ structure (tag `[SIZER]`, Where cell `testing/evidence_sizing`; `adaptive_apex/g
 `KEPT_TAG_PARTS` and `KEPT_LOCI`), so it is NOT built provisionally: this note runs the four steps and the
 ask waits on Hussain. Hand: F16-PAPER-AND-FORWARD-EVIDENCE, batch B-2026-12-11c.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## The question
 
@@ -84,3 +84,76 @@ consequence cell). Kept kind (sizer); FIX_DRILL step 6 parks it for Hussain. Not
 (1) Is a cluster-robust error on 30 clusters honest, and below that? (2) Are daily returns within one
 holding period close enough to independent that a hold's bars are observations? (3) Does the literature
 on trading-rule evaluation count trades or periods?
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Fetched 2026-12-14 by a research leg (full text through the r.jina.ai text proxy where the PDF came back
+binary). Quotes are as the fetch returned them; sections, not pages, are given.
+
+| Grade | Source | Fetched | Bears on |
+|---|---|---|---|
+| A | Cameron & Miller (2015), "A Practitioner's Guide to Cluster-Robust Inference", J. Human Resources | https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf | C, D: few clusters |
+| A | Lo (2002), "The Statistics of Sharpe Ratios", Financial Analysts Journal 58(4) | https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf | K, S: are held bars observations |
+| B | arXiv 2311.07738v2 (2023), "Revisiting Cont's Stylized Facts for Modern Stock Markets" (preprint, not peer-reviewed; nothing sold) | https://arxiv.org/html/2311.07738v2 | K, S: the other way, in part |
+| A | Bailey & López de Prado (2014), "The Deflated Sharpe Ratio", J. Portfolio Management | https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf | T: periods, not trades |
+| B | F. Jouillerot, MQL5 blog post 781999 (sells the "Titan Breakout" expert advisor, Pipmaster France) | https://www.mql5.com/en/blogs/post/781999 | T: trades, not periods |
+| C | Wikipedia, "Design effect" (stands in for Kish 1965, not read) | https://en.wikipedia.org/wiki/Design_effect | D: the formula only |
+| — | Lo & MacKinlay (1988), RFS: abstract only, NOT USED | https://web.mit.edu/Alo/www/Papers/lo-mackinlay-88.html | — |
+| — | Cameron, Gelbach & Miller (2008); Liang & Zeger (1986); Kish (1965): not fetched, NOT USED (CGM's figures reach us through Cameron & Miller only) | — | — |
+| — | "30 trades" forum and blog snippets (nexusfi, Medium): snippets only, NOT USED | — | — |
+
+### At the breaks of C and D: is a cluster-robust error on about 30 trades honest?
+
+Cameron & Miller §VI.A, reporting CGM 2008: a nominal 5% test *"had rejection rates of .068, .081, .118,
+and .208 for G equal to, respectively, 30, 20, 10 and 5."* §VI: *"Current consensus appears to be that G
+= 50 is enough for state-year panel data."* §VI.A: *"To repeat a key message, there is no clear-cut
+definition of "few"."* and *"This leads to a downwards-biased cluster-robust variance matrix
+estimate."* §VI: *"One should at a minimum use T(G − 1) critical values"*. Unbalanced clusters are worse
+(their G = 10 figure .183 against .115 to .126 balanced, reported by the leg); our runs are unbalanced (1
+to 53 bars, step 1). Scope: regression and panel designs; a mean is the simplest case of that design.
+
+**Reading:** C at a floor of 30 trades is close to honest (6.8% against 5%) and should use t(G - 1),
+not z; below 30 it is not. D's design effect is the same quantity through an ICC that, at a few runs,
+the same bias makes too small.
+
+### At the breaks of K and S: are a held asset's bars observations?
+
+Lo (2002): *"Under the assumption that returns are IID and have finite mean μ and variance σ2,"* the
+standard error is the plain one; *"the IID assumption is extremely restrictive and often violated by
+financial data"*; but *"Table 4 shows that the 10 mutual funds have little serial correlation in
+returns"* (Vanguard 500's first-order autocorrelation -4.0%), while *"the first-order autocorrelation
+coefficient ranges from –20.2 percent to 49.0 percent among the 12 hedge funds"*, *"implying an
+overstatement of 65 percent"*. Scope: MONTHLY returns.
+
+The other way, in part (arXiv 2311.07738v2 §2.1, quoting Cont 2001): *"(Linear) autocorrelations of
+asset returns are often insignificant, except for very small intraday timescales"*, but *"Different
+measures of volatility display a positive autocorrelation over several days, which quantifies the fact
+that high-volatility events tend to cluster in time."* Scope: the quoted text is Cont's; the paper's
+own tests are intraday.
+
+**Reading:** for a long-only hold the mean's IID error is close (little autocorrelation); volatility
+clustering makes the variance estimate over a short window unreliable, which argues for HAC on a hold,
+not for counting it as one observation.
+
+### At the break of T: trades or periods?
+
+Bailey & López de Prado (2014) count periods: *"T is the sample length"*, *"non-annualized (with 250
+observations per year)"*. The practitioner counts trades (B, MQL5): *"The smaller the edge, the larger
+the sample: the required number of trades grows with the square of (volatility / edge)."* The "30
+trades" rule itself was found only as anecdote (C, NOT USED), matching addendum 99's own grade of it
+(*"the 30-trade CLT rule of thumb (grade B/C)"*).
+
+**Reading:** the two literatures answer different questions. Periods are the unit for the HOLDING
+return; trades are the unit for the ENTRY rule. Neither source treats a strategy whose bars share an
+entry.
+
+### By option
+
+  * K: supported for holds (Lo, long-only), not for timing paths (no source treats within-trade
+    dependence as absent).
+  * T: supported in unit for timing paths (B only); unsupported for holds.
+  * C: honest at 30 clusters within about 2 points of size, with t(G - 1) (A); the floor of 30 is what
+    keeps it there.
+  * D: no A source reached; the formula is C-grade here.
+  * S: each half has its source; no source treats the split itself (grade E: the within-run ICC on
+    our own bars is the experiment).
