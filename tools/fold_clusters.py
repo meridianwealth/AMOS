@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979", "984", "1111", "1113", "1156", "1201", "1217", "1374", "1383", "1450"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "984", "1111", "1113", "1156", "1201", "1217", "1374"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -3251,6 +3251,15 @@ CLUSTERS = (
         files=("adaptive_apex/execution/fee_ladder.py", "adaptive_apex/execution/cost_registry.py"),
         tier=1,
         note="logged by A3 from A15's F212 / CL-778 draft (research/R-CL778-kraken-tier-route.md section 11), re-measured at 0d140b5d; attaches to register row X17 as its engineering precondition; ruled engineering by addendum 369 item 26; Hussain's USD deposit (addendum 1596) waits on this landing DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: its mechanism is the loops' cost input; this is the ladder's rung resolution; F114-STATED-GAPS-SHAPE: its mechanism is the shape of stated gaps; this is a missing rung route; F128-UNPRICED-T2-REGISTRATIONS: its mechanism is unpriced T2 registrations; this is a registered venue whose ruled tier route cannot be priced; F212-KRAKEN-TIER-ROUTE: its mechanism is the operator's route choice and act (money) and the IBKR custody question (Sharia), both ruling-held; this is the registry's inability to price the ruled act, which is engineering and would be wrongly parked behind them.",
+    ),
+    Cluster(
+        key="F343-VENDOR-KEPT-KINDS",
+        mechanism="the three rows of F14-VENDOR-FETCH-AND-TIME that are kinds Hussain kept (ledger 0766b79b): the capital framework's cross-venue pair correlation read on non-overlapping closes (CL-1383, capital and allocation), T2's FX decision price stamped at a close the price is not from (CL-979, the live path), and the tester's bar refresher never asking for ISUS.LSE, the scoring series nearest a first live order (CL-1450); split out so F14's other rows can build PROVISIONAL apart from them",
+        rows=("979", "1383", "1450"),
+        founded_on=("979", "1383", "1450"),
+        files=("adaptive_apex/testing/capital_framework.py", "scripts/t2_live_run.py", "adaptive_apex/testing/bar_refresh.py"),
+        tier=2,
+        note="split from F14-VENDOR-FETCH-AND-TIME on Hussain's word 2026-12-14 at A10's terminal ('yes for the split question': Split CL-1383, CL-979 and CL-1450 out of F14?); each row is a kept kind and waits for his ruling after its four steps",
     ),
 )
 
