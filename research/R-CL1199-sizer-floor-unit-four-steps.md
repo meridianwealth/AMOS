@@ -7,7 +7,7 @@ structure (tag `[SIZER]`, Where cell `testing/evidence_sizing`; `adaptive_apex/g
 `KEPT_TAG_PARTS` and `KEPT_LOCI`), so it is NOT built provisionally: this note runs the four steps and the
 ask waits on Hussain. Hand: F16-PAPER-AND-FORWARD-EVIDENCE, batch B-2026-12-11c.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## The question
 
@@ -70,7 +70,7 @@ it); counts only, no mean, variance, t or size computed. Output `research/data/R
     two to five runs the ICC estimate is noise. D needs a rule for one run, which is K or T again.
   * **S.** Needs the kind from the caller: `evidence_sizing` reads returns only, and of its three
     consumers `budget_estimator` and `trading_headline` hold the strategy row, while
-    `dynamic_envelope.envelope_from_candidates` reads `forward_returns` from a candidate dict. For the
+    `dynamic_envelope.compute_envelope` reads `forward_returns` from a candidate dict. For the
     hold half, S keeps K's question open: are a held asset's daily returns close enough to independent
     for the IID error (step 2).
 
@@ -190,3 +190,65 @@ not apply.
 
 **By option, H added:** H is neither the hold's remedy (nothing to correct in the mean) nor the timing
 path's (too short a window, floor on bars). It is dropped at step 3 unless the simulation says otherwise.
+
+
+## 3. Step 3 — refine, and the recommendation
+
+### Dropped, with the step that dropped them
+
+  * **T** (floor on trades, IID error): C has T's floor and an honest error as well; T keeps the error
+    that overstates t^2 (step 1). Dominated.
+  * **D** (design effect): no A source reached (step 2: the formula is C-grade here); the ICC is not
+    estimable on 37 of 47 paths (one run) and is biased low at a few runs (Cameron & Miller, step 2).
+  * **H** (HAC on bars): too short a window for a trade, floor on bars (sections 2a, 2b).
+  * **K for a timing path**: within-trade bars share one entry; no source treats them as independent.
+
+### Refining S
+
+**S′ — the unit follows what the path tests.** In `evidence_sizing.evidence_sizing`, a new keyword
+`unit`, declared by the caller from the strategy's family:
+
+  * `unit="trades"` (every family but `buy_and_hold`, and the DEFAULT): a trade is a run of consecutive
+    non-zero returns. The ruled 30 counts runs; t^2 = mean^2 / V_CR, where V_CR is the cluster-robust
+    variance of the per-bar mean with each run a cluster and the CR1 factor G/(G-1); the edge's lower
+    bound uses the t(G - 1) critical value, not z (Cameron & Miller §VI: *"One should at a minimum use
+    T(G − 1) critical values"*). Kelly's mean / variance stays per bar: the growth estimand is per
+    period, unchanged.
+  * `unit="bars"` (the `buy_and_hold` family only): K exactly, as shipped. One entry, held; its bars
+    are the asset's held returns, whose linear autocorrelation is small (Lo 2002; Cont, step 2).
+  * The default is `trades`, so a caller that cannot say its family fails CLOSED (a hold mis-declared
+    is unsized, never a timing path sized on bars). `dynamic_envelope.compute_envelope` reads a
+    candidate dict with no family; it takes the default until its producer adds the family.
+
+**What S′ does that the check does not require.** The row asks what the 30 counts. S′ also (a) moves
+the error behind t^2 and the lower bound to the unit of independence, so the shrink (R-CL466-1) reads
+the evidence it was ruled on; (b) records `n_trades` beside `n_informative` on every record; (c) fails
+closed on an undeclared kind.
+
+### The recommendation
+
+**S′, NOT BUILT (kept kind, sizer).** The 30 is not moved (addendum 99, T-R3 stand); its unit becomes
+the trade for a timing path, as the sizer's own docstring already says it is, and stays the bar for a
+buy-and-hold, whose evidence is its held return. The 0.25 fraction and the shrink stand. The step-4
+simulation tests S′ against K, T and H on coverage of the lower bound and the false-size rate.
+
+### Break-test before adopting (addendum 411's seven), on S′
+
+  * **Reused holdout:** none is read; the sizer reads forward paths.
+  * **Hindsight labels:** a run is read from the path as it happened; an open trade is a run so far, and
+    closes nothing it has not reached.
+  * **Small N per cell:** C at 30 clusters over-rejects (6.8% at nominal 5%, step 2); the floor stays
+    at 30 and the critical value is t(G - 1). Disclosed, not hidden.
+  * **Uncounted trials:** no figure is tuned; the arms are compared on a pre-registered simulation.
+  * **Cost differences:** the fixed fee is netted per step before any statistic, as now (F101); a fill
+    step lies inside its run, so the fee stays in its trade's cluster.
+  * **A settled ruling it re-opens:** addendum 99's 30, T-R3's floor and R-CL466-1's shrink stand. The
+    unit is the question CL-1199 asks; nothing else is re-asked.
+  * **An existing module it duplicates:** `screen_core.hac_t_mean` was found and broken (H); no
+    cluster-robust mean exists in `adaptive_apex/` (`capability_inventory --check cluster`: 199 modules
+    match the word, none a CR variance). S′ adds one function beside `_moments`.
+
+### The criteria's form, fixed now, before any prediction
+
+Coverage of the edge's one-sided 97.5% lower bound (the share of worlds where the true mean is below
+it), and the share of no-edge worlds sized, per arm, per world family.
