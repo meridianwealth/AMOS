@@ -1,0 +1,167 @@
+{
+ "by_utc_hour": {
+  "0": {
+   "days": 12,
+   "days_with_30_rows": 12,
+   "median_daily_p90": 1.4763,
+   "rows": 5196
+  },
+  "1": {
+   "days": 6,
+   "days_with_30_rows": 6,
+   "median_daily_p90": 2.0725,
+   "rows": 5352
+  },
+  "2": {
+   "days": 1,
+   "days_with_30_rows": 1,
+   "median_daily_p90": 1.9931,
+   "rows": 78
+  },
+  "3": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "4": {
+   "days": 13,
+   "days_with_30_rows": 13,
+   "median_daily_p90": 2.296,
+   "rows": 17295
+  },
+  "5": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "6": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "7": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "8": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "9": {
+   "days": 1,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 16
+  },
+  "10": {
+   "days": 1,
+   "days_with_30_rows": 1,
+   "median_daily_p90": 1.4268,
+   "rows": 1469
+  },
+  "11": {
+   "days": 12,
+   "days_with_30_rows": 12,
+   "median_daily_p90": 1.0417,
+   "rows": 10520
+  },
+  "12": {
+   "days": 17,
+   "days_with_30_rows": 17,
+   "median_daily_p90": 1.6318,
+   "rows": 7134
+  },
+  "13": {
+   "days": 12,
+   "days_with_30_rows": 12,
+   "median_daily_p90": 3.4889,
+   "rows": 21141
+  },
+  "14": {
+   "days": 11,
+   "days_with_30_rows": 11,
+   "median_daily_p90": 4.2023,
+   "rows": 7935
+  },
+  "15": {
+   "days": 9,
+   "days_with_30_rows": 9,
+   "median_daily_p90": 3.5011,
+   "rows": 16610
+  },
+  "16": {
+   "days": 11,
+   "days_with_30_rows": 11,
+   "median_daily_p90": 3.7202,
+   "rows": 17728
+  },
+  "17": {
+   "days": 8,
+   "days_with_30_rows": 8,
+   "median_daily_p90": 2.3023,
+   "rows": 10950
+  },
+  "18": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "19": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "20": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "21": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "22": {
+   "days": 0,
+   "days_with_30_rows": 0,
+   "median_daily_p90": null,
+   "rows": 0
+  },
+  "23": {
+   "days": 6,
+   "days_with_30_rows": 6,
+   "median_daily_p90": 1.8483,
+   "rows": 5346
+  }
+ },
+ "hours_usable": [
+  0,
+  1,
+  4,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  23
+ ],
+ "min_day_rows": 30,
+ "min_days": 5,
+ "narrowest": 11,
+ "script": "research/measure_cl1455_four_steps.py",
+ "store": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\health\\kraken_kappa_samples.jsonl",
+ "widest": 14
+}
