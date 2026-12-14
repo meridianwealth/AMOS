@@ -1,0 +1,494 @@
+{
+ "version": 1,
+ "note": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+ "claims": [
+  {
+   "key": "02089a113d01102f",
+   "claim": "They DISAGREE on one thing: the sources say 30 clusters over-reject (6.8% two-sided), while the simulation's S′ stays under 3.65% one-sided, because t(G - 1) and CR1 together correct most of what Cameron & Miller's z-based rates show; that ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "6.8% literature figure only in research note",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "11291e777a08d54b",
+   "claim": "Cell: W3 hold n 250; K (shipped): 2.05 to 2.85%; S′: = K; T: refuses all; H: 1.95 to 2.95%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "hold n=250 ranges match across seeds",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "116726aa2fa41938",
+   "claim": "Coverage of the edge's one-sided 97.5% lower bound (the share of worlds where the true mean is below it), and the share of no-edge worlds sized, per arm, per world family.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "Output reports miss share and no-edge sized per arm",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "11968621bd6a268a",
+   "claim": "S′ also (a) moves the error behind t^2 and the lower bound to the unit of independence, so the shrink (R-CL466-1) reads the evidence it was ruled on;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Design claim for unbuilt S-prime",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "1b1422d05284fcf1",
+   "claim": "The 30, the 0.25 fraction and the shrink (R-CL466-1) stand.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "ruling reference found only in research note",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "1e4e65b1c78e8fd3",
+   "claim": "Cell: W1 tau/s 0.3; K (shipped): 11.35 to 13.1%; S′: 2.6 to 3.65%; T: = K; H: 8.55 to 9.8%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "K 11.35-13.1, S' 2.6-3.65, H 8.55-9.8 recomputed",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1fb8bd38ca0939f7",
+   "claim": "An existing module it duplicates: screen_core.hac_t_mean was found and broken (H); no cluster-robust mean exists in adaptive_apex/ (capability_inventory --check cluster: 199 modules match the word, none a CR variance).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/screen_core.py",
+   "why": "hac_t_mean exists; no cluster-robust variance found",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "262b9e78a60dcf3f",
+   "claim": "Cell: W3 hold n 60; K (shipped): 2.7 to 3.25%; S′: = K; T: refuses all; H: 3.3 to 4.3%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "hold n=60 ranges match; T has zero worlds",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2901bc8aca98d199",
+   "claim": "S′, NOT BUILT (kept kind, sizer). The 30 is not moved (addendum 99, T-R3 stand); its unit becomes the trade for a timing path, as the sizer's own docstring already says it is, and stays the bar for a buy-and-hold, whose evidence is its held",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/evidence_sizing.py",
+   "why": "Docstring says floor unit is trades/fills; 0.25 kept",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "2d1a6a1fbc036e19",
+   "claim": "Simulation leg: scripts/mc_r_cl1199_floor_unit.py (gate 5c87e201, committed alone after the pre-registration and not edited since).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Commit hash and no-edit claim need git, unreadable",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "2e6d5b3e9480b2b0",
+   "claim": "One entry, held; its bars are the asset's held returns, whose linear autocorrelation is small (Lo 2002;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Literature-based; only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "2ed79d4ff9f9edec",
+   "claim": "The step-4 simulation tests S′ against K, T and H on coverage of the lower bound and the false-size rate.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1199_floor_unit.py",
+   "why": "Script runs arms K, S-prime, T, H on coverage",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "327f727022e20ed9",
+   "claim": "The unit is the question CL-1199 asks; nothing else is re-asked.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Scope statement, only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "33ba50816b697d05",
+   "claim": "Agreement: the store (step 1: the only paths sized today rest on one entry each), the sources (step 2: a hold's bars are close to independent, a trade's are a cluster, 30 clusters is near the honest edge) and the simulation (K misses 11 to ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "agreement synthesis appears only in research note",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "405789c4312c3206",
+   "claim": "T keeps the error that overstates t^2 (step 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Only the research note states it",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "4c67a2a1574be47c",
+   "claim": "D (design effect): no A source reached (step 2: the formula is C-grade here); the ICC is not estimable on 37 of 47 paths (one run) and is biased low at a few runs (Cameron & Miller, step 2).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Literature-based claim, only in research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "5ce32b2f77cf597b",
+   "claim": "Miss share (true mu below the arm's lower bound; nominal 2.5%), range over the three seeds:",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "Miss shares match ranges across seeds",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5d36e981bbf28d6f",
+   "claim": "A settled ruling it re-opens: addendum 99's 30, T-R3's floor and R-CL466-1's shrink stand.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Scope statement, only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "610e363faecdd057",
+   "claim": "(c) fails closed on an undeclared kind.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Unbuilt design; only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "73a6694cbbd07641",
+   "claim": "GATE GREEN on all three seeds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "Output ends GATE GREEN; all seeds criteria True",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "78345fa58c5a536f",
+   "claim": "How large tau/s is on the estate's own timing paths is not measured (~~53 runs on 10 timing paths~~ 16 runs on the 10 timing paths, 53 being all 47 paths: corrected 2026-12-14 on verify_claims, step 1 table summed; before 2026-11-16 cannot ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/data/R-CL1199/step1_structure.out",
+   "why": "53 runs/47 paths hold; 16 on 10 not reproducible",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "794bc6b4751ee453",
+   "claim": "M4 held: on every hold S′'s record is K's, by construction.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "hold cells S' equals K; M4 True all seeds",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7a0458e73bf8de51",
+   "claim": "Cell: W2 tau 0; K (shipped): 1.65 to 2.65%; S′: 2.3 to 2.9%; T: = K; H: 1.85 to 2.75%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "min/max over three seeds and two mu match",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7e07b8230f6dd13e",
+   "claim": "The default is trades, so a caller that cannot say its family fails CLOSED (a hold mis-declared is unsized, never a timing path sized on bars). dynamic_envelope.compute_envelope reads a candidate dict with no family; it takes the default un",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Default is design of unbuilt S-prime; code half consistent",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "7f8562b528c2ae05",
+   "claim": "Small N per cell: C at 30 clusters over-rejects (6.8% at nominal 5%, step 2); the floor stays at 30 and the critical value is t(G - 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "6.8% figure from literature, only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "863498ba7803aaff",
+   "claim": "Cost differences: the fixed fee is netted per step before any statistic, as now (F101); a fill step lies inside its run, so the fee stays in its trade's cluster.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Design statement, only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "8c012a933569db83",
+   "claim": "H (HAC on bars): too short a window for a trade, floor on bars (sections 2a, 2b).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Only the research note states it",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "91865ac25d2a2c93",
+   "claim": "Run 2026-12-14, 2,000 worlds a cell, seeds 1199, 20261214 and the fresh 777001; output research/data/R-CL1199/gate_run.out.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "Three seeds, 2000 worlds per cell shown",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9b2a87a29edc0ce3",
+   "claim": "The prediction held: K 11 to 13% (predicted 10 to 20);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "measured 11-13% matches; the prediction is only in note",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "9f77dc90b5466bf3",
+   "claim": "The 0.25 fraction and the shrink stand.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/evidence_sizing.py",
+   "why": "Ruled 0.25 fraction and shrink still in code",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "a2cbc1f5550260c4",
+   "claim": "M5 (reported): mean sized fraction over no-edge worlds at tau/s = 0.3: K 0.190 to 0.199, S′ 0.142 to 0.149; at tau = 0 the two are within 0.003.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "sized fractions and tau=0 gaps under 0.003 match",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a4b2d3a498e7df34",
+   "claim": "M2 held: S′ at most 3.65% in every cell (criterion <= 4.0%).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "S' max 3.65%; script M2_MAX 0.040",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "abca7dcc0c03dfab",
+   "claim": "30 x 1 is SIZED 1.0 under both.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "30x1 SIZED 1.0 under both",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b12435af02092ad7",
+   "claim": "M3 held: R15's 2 x 16 and 3 x 10 are SIZED under K (0.5536, 0.5370) and UNSIZED_BELOW_FLOOR under S′;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "2x16 and 3x10 K sized, S' unsized",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c3aa09adf3af69f0",
+   "claim": "What S′ does that the check does not require. The row asks what the 30 counts.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Argument text, only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "cbf7f5e2ef50404c",
+   "claim": "The floor's effect is M3's (R15's shapes) and step 1's store count (0 of 49 paths reach 30 trades).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/step1_structure.out",
+   "why": "floor 30 met on runs: 0; 49 paths",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d31bcc313d1dd7e3",
+   "claim": "S′, NOT BUILT (kept kind, sizer). For a timing strategy the ruled 30 counts trades, and the edge's error is clustered by trade (CR1, t(G - 1)); for a buy-and-hold it counts held bars, exactly as shipped.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "design proposal; only the research note carries it",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "e7313126b1b3cce2",
+   "claim": "S′ 2.1 to 3.65% (predicted 2.5 to 4; four cells came in under 2.5, which is conservative, not a miss).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "measured range matches; predicted 2.5-4 only in note",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "e992e1e8121b7b7f",
+   "claim": "The ruled 30 counts runs; t^2 = mean^2 / V_CR, where V_CR is the cluster-robust variance of the per-bar mean with each run a cluster and the CR1 factor G/(G-1); the edge's lower bound uses the t(G - 1) critical value, not z (Cameron & Mille",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Design statement; only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "ea11d82f2a692d02",
+   "claim": "Hindsight labels: a run is read from the path as it happened; an open trade is a run so far, and closes nothing it has not reached.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1199-sizer-floor-unit-four-steps.md",
+   "why": "Design rationale, only research note",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44"
+  },
+  {
+   "key": "ec8a6f8090c251e6",
+   "claim": "The worlds draw G = 30..60 trades, so every timing world clears both floors: the coverage criteria test the ERROR, not the floor.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1199_floor_unit.py",
+   "why": "timing() draws G=integers(30,61)",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8"
+  },
+  {
+   "key": "f07c0c6a5c206c05",
+   "claim": "29 x 1 is unsized under both (K reads NO_EVIDENCE: the row's alternating returns on one-bar trades are all +0.03, variance 0);",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "29x1 K NO_EVIDENCE, S' unsized; all +0.03 in script",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f5e6c554ca1dbe30",
+   "claim": "M1 held: K misses 11.35 to 13.1% at tau/s = 0.3 (criterion >= 7.5%).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "K miss 11.35-13.1%; script M1_RED 0.075",
+   "run": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fea2fe71e95d09ac",
+   "claim": "Cell: W1 tau/s 0.1; K (shipped): 3.4 to 4.35%; S′: 2.1 to 3.05%; T: = K; H: 3.0 to 4.0%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1199/gate_run.out",
+   "why": "K 3.4-4.35, S' 2.1-3.05, H 3.0-4.0 recomputed",
+   "run": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "override": "the checker read VERIFIED on a note-only source"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "22116bfa-3162-4f7d-a765-77d476ac2830",
+   "cost_usd": 0.3334063,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "962e4c14-5437-41c4-9784-380e87d99144",
+   "cost_usd": 0.37200500000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 19,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "1036652c-1760-4866-87e4-a4c979caad08",
+   "cost_usd": 0.3534147999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "13c7baca-57ea-4ff7-abeb-7fc8d3a3ffd0",
+   "cost_usd": 0.3488477,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 19,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "34d36e30-8998-4672-ad99-910c1e37a1c8",
+   "cost_usd": 0.4005226,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "ed55371a-81e7-4d98-b402-6bf5196ea191",
+   "cost_usd": 0.3147732999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 19,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "892dff7a-4b77-47c7-8eaa-e754db81ba44",
+   "cost_usd": 0.29871610000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "ec71fbdd-93ff-4eaf-8fac-232a67b91ee8",
+   "cost_usd": 0.34203410000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 19,
+   "as_of": "2026-12-14"
+  }
+ ]
+}

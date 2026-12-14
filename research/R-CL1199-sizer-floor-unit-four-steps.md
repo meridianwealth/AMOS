@@ -332,7 +332,7 @@ said: the floor alone does not touch the error. H recovers about a quarter of K'
     test the ERROR, not the floor. The floor's effect is M3's (R15's shapes) and step 1's store count (0
     of 49 paths reach 30 trades).
   * The worlds are drawn (grade E): normal trade effects and GARCH holds with parameters chosen a priori.
-    How large tau/s is on the estate's own timing paths is not measured (53 runs on 10 timing paths
+    How large tau/s is on the estate's own timing paths is not measured (~~53 runs on 10 timing paths~~ 16 runs on the 10 timing paths, 53 being all 47 paths: corrected 2026-12-14 on verify_claims, step 1 table summed;
     before 2026-11-16 cannot estimate it; the 2026-11-16 cohort is held).
   * S′ is a candidate in the gate, not a build: a kept kind waits for Hussain.
 

@@ -38,6 +38,13 @@
    "run": "1e5d2e77-2c45-432b-909a-e9751394fb2f"
   },
   {
+   "key": "bfcea28204ebb849",
+   "url": "https://arxiv.org/abs/2311.07738v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Row truncated, no quote; page seen only via tool summary",
+   "run": "437593cd-40c4-4811-973c-912d63d13e2f"
+  },
+  {
    "key": "cd7d7be359eaa03a",
    "url": "https://www.mql5.com/en/blogs/post/781999",
    "verdict": "SUMMARY-ONLY",
@@ -54,6 +61,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 6
+  },
+  {
+   "session_id": "437593cd-40c4-4811-973c-912d63d13e2f",
+   "cost_usd": 0.10279239999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
   }
  ]
 }
