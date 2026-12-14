@@ -124657,3 +124657,16 @@ LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only w
 RULINGS: R-CL1065-d RULED by Hussain, *"yes. thats okay"* (Q2 under addendum 1743, keep §46.9's cut; bound at 744b3a32). R-CL1065-2 RULED earlier (*"yes"*). PROVISIONAL: none.
 
 FILES. adaptive_apex/governance/fold_notes/F217-TIMING-LEAK-AND-ROLLING-HOLDOUT.json (CL-1063 DONE at 3f4f4e19; CL-1065 DONE in this landing); vault 05-build/open-items.md (the CL-1065 Status cell, 42391756); `MILESTONE_LEDGER.md` (this addendum). Tests: none run (a ledger, register and fold-note landing; no code changed).
+
+
+## Addendum 1763 — F330's LEFTOVERS restated in the close's tag form; addendum 1762's two lines carried the tag before a trailing word (2026-12-14)
+
+*Session amos-assistant, live tree. Addendum 1762's LEFTOVERS put a word after each backticked id, so the close read both lines as untagged (handoff_check `_TRAILING_TAG`: the backticked tag must end the line). Nothing else in 1762 changes; its two lines stand struck by this restatement and read as below.*
+
+RULINGS: none yet. R-CL1411-1 stays PROVISIONAL as addendum 1762 records.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL1411-1, the READY ask of the slice's size, goes to Hussain through amos-assistant `RULING CL-1411`
+- CL-1435's consumer half, logged as its own row CL-1444 `LIMIT — nothing reads slice_fraction yet, CL-1444 owns it`
