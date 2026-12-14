@@ -124628,3 +124628,16 @@ Next on F74 (amos-assistant relaying A9's F257 / CL-1223 step 1, 7d9fb5c0): red_
 RULINGS: none yet. Two declared, recorded acts, no figure, threshold or policy moved.
 
 FILES. adaptive_apex/alerts/rules.py, adaptive_apex/runtime/fee_change.py, scripts/run_prospecting.py, adaptive_apex/scenarios/scenario_changes.py, adaptive_apex/scenarios/builder_pin.py, tests/test_cl1162_schedule_change_told.py (all f0af9bb9); `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 1762 — F330 closes: R-CL1411-1's note reads READY after the R1/V1 checks Hussain paid for (addendum 1759) (2026-12-14)
+
+*Session amos-assistant, live tree. F330-SHADOW-SLICE-OFF-PREREG was built by A14 (c69f5410, addendum 1741) and parked only on R-CL1411-1's readiness, which owed the paid re-fetch and verify runs. Hussain approved the spend on 2026-12-14 (addendum 1759). A14 ran both and committed the records at 9afe73c8: R1 6 of 6 source rows checked (all summary-only, listed in the ask), V1 23 of 23 claims checked (11 rest only on the note). `tools/ask_readiness.py` reads research/R-CL1411-1435-shadow-slice.md READY. The hand was re-opened to amos-assistant only to submit the close, since A14 holds F18. Nothing is built here.*
+
+RULINGS: none yet. R-CL1411-1 stays PROVISIONAL as built (one challenger a tick, its share of the tick's L0 looks recorded against the pre-registered 10%, until the attention ladder gives the slice looks); its READY ask goes to Hussain through amos-assistant.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Records cited: `research/R-CL1411-1435-shadow-slice.refetch.json`, `research/R-CL1411-1435-shadow-slice.verify.json` (9afe73c8).
+
+LEFTOVERS:
+- R-CL1411-1, the READY ask of the slice's size, put to Hussain `CL-1411` (RULING)
+- CL-1435's consumer half, logged as its own row `CL-1444` (LIMIT)
