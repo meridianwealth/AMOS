@@ -151,10 +151,10 @@ listed, marked **abstract only, NOT USED**, and nothing below rests on it. Sourc
 | B (Machina Capital, a fund manager) | full text (arXiv HTML, first part) | Valeyre, "Breaking the Trend", arXiv 2504.10914v9, https://arxiv.org/html/2504.10914v9 | s.6: shorter time scales *"have no significant impact on a medium-frequency strategy"* | O3 (a) | 70 futures 1990-2023, daily returns, no multiple-testing correction |
 | B (FTSE Russell sells indices) | full text | FTSE Russell, "Momentum factor: does it pay to rebalance more frequently?", https://www.lseg.com/en/insights/ftse-russell/momentum-factor-does-it-pay-to-rebalance-more-frequently | Table 1: quarterly 0.51% gross, 0.27% net; semi-annual 0.66% gross, 0.50% net; annual 0.52% gross, 0.41% net; assumes *"a 20 basis point cost for each transaction"* | O4: lower cadence wins net | cross-sectional equity factor; nothing faster than quarterly |
 | B (Newfound Research, an asset manager) — **argues the other way** | full text | Newfound, "The Dumb (Timing) Luck of Smart Beta", 2019-11-18, https://blog.thinknewfound.com/2019/11/the-dumb-timing-luck-of-smart-beta/ | *"less frequent rebalancing leads to increasing levels of realized timing luck"*; *"Faster-moving signals (e.g. momentum) tend to exhibit more timing luck than more stable, slower-moving signals"* | O2, O4 (against coarse cadence): one calendar schedule is one draw | US equity style portfolios, semi-annual/annual |
-| A, carried | full text in R-HORIZON-RESOLUTION | Bailey, Borwein, Lopez de Prado & Zhu (2014), MinBTL | *"if only 5 years of data are available, no more than 45 independent model configurations should be tried"*; PBO (2017): configurations include *"holding periods, sampling frequencies"* | O2 (d), O3 (a): a bar size is a counted configuration | — |
-| A, carried | full text in R-HORIZON-RESOLUTION | Harvey & Liu (2015) | *"Correlation affects multiple testing, in that it effectively reduces the number of independent tests"* | O3 (a): a 90%-agreeing arm is not an independent test, but a nominal count charges it as one | — |
-| A, carried | full text in R-HORIZON-RESOLUTION | Hansen (2005), SPA | the SPA p-value moved from 4.8% to 10% when the model universe grew | O2 (d), O3 (a): arms cost power | — |
-| B, carried — **argues the other way** | full text in R-HORIZON-RESOLUTION | NBIM Discussion Note 1-2014 (an asset owner; sells nothing) | *"diversification benefits from combining traditional monthly strategies with higher frequency weekly strategies"* | for a weekly component | costs *"beyond the scope"* |
+| A, carried | full text in R-HORIZON-RESOLUTION | Bailey, Borwein, Lopez de Prado & Zhu, "Pseudo-Mathematics and Financial Charlatanism" (2014), https://carmamaths.org/jon/backtest.pdf; PBO (2017), https://escholarship.org/content/qt4w1110bb/qt4w1110bb.pdf | *"if only 5 years of data are available, no more than 45 independent model configurations should be tried"*; PBO (2017): configurations include *"holding periods, sampling frequencies"* | O2 (d), O3 (a): a bar size is a counted configuration | — |
+| A, carried | full text in R-HORIZON-RESOLUTION | Harvey & Liu, "Backtesting", JPM (2015), https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF | *"Correlation affects multiple testing, in that it effectively reduces the number of independent tests"* | O3 (a): a 90%-agreeing arm is not an independent test, but a nominal count charges it as one | — |
+| A, carried | full text in R-HORIZON-RESOLUTION | Hansen, "A Test for Superior Predictive Ability", JBES 23 (2005), https://cdr.lib.unc.edu/downloads/zp38wf793 | the SPA p-value moved from 4.8% to 10% when the model universe grew | O2 (d), O3 (a): arms cost power | — |
+| B, carried — **argues the other way** | full text in R-HORIZON-RESOLUTION | NBIM Discussion Note 1-2014 (an asset owner; sells nothing), https://www.nbim.no/globalassets/documents/news/2014/discussionnote_time_series_momentum_latest.pdf | *"diversification benefits from combining traditional monthly strategies with higher frequency weekly strategies"* | for a weekly component | costs *"beyond the scope"* |
 | A | abstract only, **NOT USED** | Jegadeesh (1990) J. Finance; Moskowitz, Ooi & Pedersen (2012) JFE; Levine & Pedersen (2016) FAJ; Garleanu & Pedersen (2013) J. Finance; Novy-Marx & Velikov (2016) RFS; Lo (2002) FAJ | — | — | — |
 | B | abstract only, **NOT USED** | Zakamulin & Giner, "Optimal Trading Frequency for Trend-Following Strategies", Springer 2025 | — | — | — |
 | C | secondary, paywalled, **NOT USED** | CXO Advisory summaries of Hachemian et al. (2013) and SACEMS | — | — | never leaned on (C) |
@@ -265,6 +265,9 @@ third seed is a NEW fresh draw, not 323396.
 
 **Everything else in section 4 stands unchanged**: model, pools, replicates, V1-V3, M, and the decision rule.
 
+*(Dated note, 2026-12-14, after the results: the gate this section re-commits is `scripts/mc_cl1179_weekly_arms.py`,
+the one section 4 names. This line adds its path for the readiness reader and changes nothing else.)*
+
 ## 5. Results of the pre-registered gate (pre-registration 754e289a, amended 1e1218d6; gate abcee393)
 
 Run on 2026-12-14 with 400 null and 400 edge worlds per cost per seed, and 300 resamples. Outputs are in
@@ -284,7 +287,7 @@ The false-pass line is 0.0827. The paired SE of every gain is 0.0075 to 0.0124.
 - **THE RECOMMENDATION STANDS AS STATED: O1'.** No weekly or monthly arm is added. The exclusion of both, with this
   note as its evidence, is recorded where the hunt reads its arms (`config/hunt_config.yaml`).
 - **What the run shows that the rule did not decide.** At 160 bps, both weekly variants gain 0.0125 to 0.0375 on
-  every seed. That is about 1 to 3 paired SE: the sign is consistent, but the size is under the margin fixed before
+  every seed. That is ~~about 1 to 3~~ about 1.3 to 4.1 paired SE *(corrected 2026-12-14 by the verify run: 0.0125/0.0097 to 0.0375/0.0092)*: the sign is consistent, but the size is under the margin fixed before
   the run. It is the turnover effect that step 1 measured, recorded as an E-grade observation for any later cadence
   pre-registration on the crypto class. Nothing is built on it.
 

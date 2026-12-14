@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "note": "research/R-CL1179-weekly-monthly-arms.md",
+ "rows": [
+  {
+   "key": "13b1aa88edfa62dc",
+   "url": "https://cdr.lib.unc.edu/downloads/zp38wf793",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; text unreadable",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "73196539e29ec927",
+   "url": "https://www.nbim.no/globalassets/documents/news/2014/discussionnote_time_series_momentum_latest.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; text unreadable",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "758459681087deb9",
+   "url": "https://arxiv.org/html/2607.01550v1",
+   "verdict": "VERIFIED",
+   "why": "Abstract and intro quotes found exactly",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "88bafef62ee92a09",
+   "url": "https://arxiv.org/html/2607.19497",
+   "verdict": "VERIFIED",
+   "why": "All four quotes found; s.3 is Definition 3.1, not 3.2",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "b6a8a9c4703c781f",
+   "url": "https://arxiv.org/html/2504.10914v9",
+   "verdict": "VERIFIED",
+   "why": "Conclusion quote fragment found; scope matches row claim",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "bceade4332297e3a",
+   "url": "https://carmamaths.org/jon/backtest.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDFs returned compressed streams; text unreadable",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "d35e60a14a341401",
+   "url": "https://blog.thinknewfound.com/2019/11/the-dumb-timing-luck-of-smart-beta/",
+   "verdict": "VERIFIED",
+   "why": "Both quotes found; first drops 'higher concentration and'",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "f30930854f14d1bf",
+   "url": "https://www.lseg.com/en/insights/ftse-russell/momentum-factor-does-it-pay-to-rebalance-more-frequently",
+   "verdict": "VERIFIED",
+   "why": "Table 1 figures and 20bp cost sentence match",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  },
+  {
+   "key": "f38580dcd48fa847",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed streams; text unreadable",
+   "run": "5bf0364a-2e5e-409e-ae2b-2bec54358152"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "5bf0364a-2e5e-409e-ae2b-2bec54358152",
+   "cost_usd": 0.2092032,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 9
+  }
+ ]
+}
