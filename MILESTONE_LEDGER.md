@@ -124674,3 +124674,5 @@ LEFTOVERS:
 *Dated note, 2026-12-14 (session A5, F217):* the LEFTOVERS line above is struck because its semicolon split it in two, so handoff_check L read the second half untagged. Same limit, one clause:
 
 LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and A3's replay of 2026-12-11 found neither
+
+*Dated note 2026-12-14 (amos-assistant):* the commits this close stands on: A14's build c69f5410 (addendum 1741), the R1/V1 records 9afe73c8, and addendum 1762 at 9fa4d9bb.
