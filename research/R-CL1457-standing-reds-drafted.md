@@ -158,3 +158,27 @@ The gate is committed ALONE, after this section and before any build code or sco
 - P2: a node read in 5 closes is drafted once. TWIN: an UNOWNED node of age 1 that no close read is not drafted.
 - P3: a DRAFTED node absent from the next promotion and from every later close is WITHDRAWN, and its DRAFTED event remains. TWIN: still read by a later close, so it stays DRAFTED.
 - P4: the candidates are exactly the OPEN rows naming the file. TWIN: with no such row, the draft says so and names no one.
+
+## 5. Step 4c — results, against the pre-registration at 5c591db7
+
+The gate `scripts/mc_cl1457_standing_drafts.py` was committed alone at 2137241f. It read RED there ("the build is not landed"). It was run on the build in wt-A6, synced to 1f6bbd56, with `adaptive_apex/governance/standing_drafts.py` and `tools/standing_drafts.py` in place. Record: `artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json` (fixed seeds 20261215 and 1457); a fresh seed of 88123 was run as well.
+
+- **Verdict: GREEN on all three seeds, 0 failures.**
+- **M1 (live):** the newest failed promotion has 104 failing nodes, 30 of them UNOWNED. **24 are drafted.** `select`'s condition holds both ways, and no drafted node is named exactly in an OPEN row. Step 2 read 37 over 8 promotions; the count was reported, not predicted.
+- **M2:** no draft cell names a session, on the live record or in 200 worlds per seed, and every candidate is an OPEN row naming the file.
+- **M3 and M4:** one DRAFTED per node between withdrawals; withdrawn only when nothing reads the node red; redrafted when it reds again; the event list only grows. All hold in 200 worlds per seed.
+- **M5:** neither the module nor the tool imports the door's writer, `log_fault` or `handoff_check`. `judge_excuse` refuses a node that only a draft names.
+- **M6:** all four plants turned their invariant RED on every seed: (a) an owner from history fails M2, (b) one draft per close fails M3, (c) withdrawal on the first absent promotion fails M4, (d) deletion fails M4.
+
+**Scenario coverage against the research:**
+- one tracked item per failing test (Uber, B) is M3;
+- closure only after a stable period (Microsoft, Uber, Atlassian, B) is M4, with our period being a full nightly plus the closes since;
+- a declared owner first (Meta, Atlassian, B) is `candidates`;
+- the follow-up gap GitLab names (B, against) is answered by the logger being a named session (amos-assistant), with the door's `assign_to` required.
+- Not covered, and stated: grouping similar tests into one ticket (Uber). Each node is drafted on its own.
+
+**The tool on the live record** (`tools/standing_drafts.py run --dry-run --on 2026-12-15T02:00:00Z`): 24 drafted, each listed with its door command. They include `scripts/mc_cl242_sitting_reach.py` (TIMEOUT, 23 nights, 13 closes), `scripts/mc_cl1073_backup_told.py` (RED, 9 nights, 2 closes), and this session's own `scripts/mc_cl1263_manager_acts.py` (TIMEOUT, 3 nights). CL-1263 reads FIXED, so no OPEN row owns that gate's red, which is correct.
+
+**Plants in `tests/test_cl1457_standing_drafts.py`:** 8 collected, 8 passed on the build. On an export of 2137241f all 8 fail: the 4 plants as intended, and the 4 twins too, because the module they import is absent.
+
+**Agreement:** the code (`peer_draft` reaches the register), the ruling (R-F91-7: the excuse is exact-node, and the logger and holder are not the closer) and the research (one item per failing test, closed after a stable period) agree on the built shape. They disagree on the owner: every industry source falls back to file history, and our record refutes that 0 times in 28. The build names declared candidates only. The gate's M2 makes a session name in a draft RED.

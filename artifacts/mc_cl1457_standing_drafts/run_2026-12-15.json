@@ -1,0 +1,56 @@
+{
+ "r24": {
+  "red": [
+   "a drafted node fails select's condition, or a qualifying UNOWNED node is not drafted (M1)",
+   "a draft cell names a session, or a candidate row does not name the file (M2)",
+   "a node is drafted twice without a withdrawal between (M3)",
+   "a withdrawal while a later close still reads the node, or an event removed (M4)",
+   "any of the four gate plants passes the invariant it targets (M6)"
+  ],
+  "green": [
+   "select's condition holds both ways on the live record (M1)",
+   "owner cells are <decide> or OPEN rows naming the file (M2)",
+   "one draft per node between withdrawals (M3)",
+   "withdrawn only when unread, redrafted on a new red, events append-only (M4)",
+   "nothing in the build logs a row or excuses a red (M5)"
+  ],
+  "same_path": "plants and the built module run on the same seeded worlds and timelines; only the owner source, the per-close drafting, the withdrawal test or the deletion differs",
+  "seeds": {
+   "fixed": [
+    20261215,
+    1457
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "m1_drafted": 24,
+ "m1_unowned": 30,
+ "m1_routes": 104,
+ "m1_fails": [],
+ "m2_live_fails": [],
+ "m5_fails": [],
+ "planted": [
+  {
+   "seed": 20261215,
+   "fails": [],
+   "m6_caught": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true
+   }
+  },
+  {
+   "seed": 1457,
+   "fails": [],
+   "m6_caught": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true
+   }
+  }
+ ],
+ "verdict": "GREEN",
+ "failures": []
+}
