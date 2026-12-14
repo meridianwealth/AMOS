@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1457-standing-reds-drafted.md",
+ "rows": [
+  {
+   "key": "007a89ea60f35b35",
+   "url": "https://doi.org/10.1145/1134285.1134457",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Search summary matched figures; ACM page returned 403",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  },
+  {
+   "key": "3745ae7255dae116",
+   "url": "https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary quoted the sentence; no verbatim page text",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  },
+  {
+   "key": "5dfce16491cb8cb4",
+   "url": "https://gitlab.com/groups/gitlab-org/quality/-/epics/259",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary quoted all three claims; no verbatim page text",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  },
+  {
+   "key": "6099b0ae8d2ebf43",
+   "url": "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool summary quoted the phrase; no verbatim page text",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  },
+  {
+   "key": "767718399f41ea6c",
+   "url": "https://www.atlassian.com/blog/atlassian-engineering/taming-test-flakiness-how-we-built-a-scalable-tool-to-detect-and-manage-flaky-tests",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary said both phrases present; no verbatim page text",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  },
+  {
+   "key": "98faa3aa316ba15c",
+   "url": "https://doi.org/10.1186/s12911-017-0430-8",
+   "verdict": "UNFETCHABLE",
+   "why": "DOI redirect chain ended at Springer authentication wall",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  },
+  {
+   "key": "e56ec104e399aab9",
+   "url": "https://devblogs.microsoft.com/engineering-at-microsoft/improving-developer-productivity-via-flaky-test-management/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Mirror summary reported both quotes present; no verbatim text seen",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  },
+  {
+   "key": "f311fe8437009e50",
+   "url": "https://www.uber.com/gb/en/blog/flaky-tests-overhaul/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary reported all three quotes present; no verbatim text",
+   "run": "51f61dc4-414a-403b-a97d-2abce85fc360"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "51f61dc4-414a-403b-a97d-2abce85fc360",
+   "cost_usd": 0.15711329999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
