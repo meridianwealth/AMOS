@@ -78,3 +78,41 @@ found every quote). One NEW quote from U1 was found the same way on 2026-12-14 ~
   its FAIL is the half that holds (P4). Nothing in step 2 says the unsoundness must be mended before it can bite.
 - **E4's weak point (a precondition can be missed):** no source addresses it; it is a question of mechanism, which step
   3 answers from the code.
+
+**Four-step: step 3 of 4** (step 2 committed d59c87ab)
+
+## 3. Step 3: the options refined, and the recommendation
+
+### 3.1 How E4's precondition can bite: read from the code
+
+`tests/test_scenario_results_apex.py::test_e2_3_reaches_its_substantive_branch_not_its_guard_rail` already asserts that
+both E2-3 hours resolve the same figure: *"the registry has no intraday dimension, so both hours resolve the same
+schedule — this is the behavioural gap E2-3 exists to record"* (`assert costs == {80.0}`). So the first build of a
+time-of-day cost ALREADY turns a test red. That is the trigger E4 needs. What it lacks is the message: a builder who
+reads it learns that the gap is closed, not that E2-3's coming PASS is unsound and that CL-1455's amendment comes first.
+
+### 3.2 R-CL1455-1 — recommendation: E4. Amend nothing now; make CL-1455's §51 amendment a precondition of any time-of-day cost, at a tripwire the build cannot miss
+
+**RECOMMENDATION.**
+1. **No §51 amendment of E2-3 now.** Its oracle and builder stay as registered. Nothing false is recorded today (P4:
+   FLAT never passes), U6 says a complete, unsound oracle is usable while its FAIL holds, and the data an amendment would
+   rest on is one regime of an effective-cost proxy on 6 to 17 days an hour (P1 to P3), which U1' says drifts across
+   regimes and U5 says carries post-data bias.
+2. **A tripwire, built PROVISIONAL with R-CL1044-1's D0 tests** (same draft file, one more test, no existing test
+   edited): a test asserting that E2-3's two hours resolve the SAME cost, whose failure message says *a time-of-day cost
+   now exists; E2-3's PASS is not evidence of S2 until CL-1455's §51 amendment (oracle direction AND injected hours from
+   the venue's own matched record) is ruled; retire this test in that act*. It fails exactly when the existing
+   assertion does, and carries the reason.
+3. **What the amendment must stand on when the trigger fires** (stated now, so it is not chosen after the fact): hours
+   chosen from a matched-venue QUOTED spread record (not the fill-vs-touch proxy), spanning more than one volatility
+   regime, with the direction between the chosen hours stable under a day-block bootstrap. Step 4 measures whether OUR
+   proxy would already meet the stability part; that bounds how far off the trigger's data is.
+
+**What the tripwire does that the check does not require:** the existing assertion stops a time-of-day build; it does
+not stop that build from citing E2-3's PASS as evidence. The tripwire's message ties the two, so the PASS cannot be read
+as the gap closing until the oracle can tell a right cost from a reversed one.
+
+**Fallback** (if he prefers to amend now): E3 with the hours of P3 (wide 14, narrow 11), on step 4's stability result,
+by §51, as one act with a direction-aware oracle; never one half without the other (E1 and E2 break alone).
+
+**Not asked:** E0 (leaves the hazard unguarded), E1, E2 (break alone), E5 (out).
