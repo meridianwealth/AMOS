@@ -3930,6 +3930,8 @@ FAULT_CLASS: Dict[str, str] = {
     # AoP-conditional Kraken rung ruled (add. 369 item 26) and never built;
     # the ruled act would make the ladder refuse
     "CL-1454": "K09",
+    # a new registry reader bypasses the ruled void list
+    "CL-1453": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
