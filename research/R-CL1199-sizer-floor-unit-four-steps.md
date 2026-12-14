@@ -252,3 +252,48 @@ simulation tests S′ against K, T and H on coverage of the lower bound and the 
 
 Coverage of the edge's one-sided 97.5% lower bound (the share of worlds where the true mean is below
 it), and the share of no-edge worlds sized, per arm, per world family.
+
+## 4. Step 4 — pre-registration
+
+Committed before any gate code. The gate is `scripts/mc_r_cl1199_floor_unit.py`, committed alone after
+this section.
+
+**THE PATH.** Arm K calls the shipped `adaptive_apex.testing.evidence_sizing.evidence_sizing` on the drawn
+return series, unchanged. Arm S′ is the recommendation, written in the gate as a candidate (it is NOT
+built, the row is a kept kind): `unit="bars"` worlds (holds) call the same shipped function; `unit=
+"trades"` worlds count runs of non-zero returns, refuse below 30 runs, and take t^2 = mean^2 / V_CR with
+V_CR = G/(G-1) * sum_g (sum_{i in g} (x_i - mean))^2 / n^2 over the non-zero returns, and the lower bound
+mean - t_{0.975, G-1} * sqrt(V_CR); Kelly, the shrink and the cap are the shipped formulas. Arms T (runs
+floor, IID error) and H (`screen_core.hac_t_mean` on the non-zero returns, floor on bars) are REPORTED,
+with no criterion.
+
+**THE WORLDS (grade E: drawn, not the estate's).** Per-bar sd s = 0.02. Each world draws a strategy and
+reads it once:
+  * W1, timing with a trade effect: G trades, G uniform on 30..60; run length geometric with mean 13
+    (step 1's pooled 12.94), clipped to 1..60; flat gaps geometric with mean 5 steps; per bar r = mu +
+    u_g + e, u_g ~ N(0, tau^2) shared by the run, e ~ N(0, s^2); tau/s in {0.1, 0.3}; mu in {0, 0.002}.
+  * W2, timing with no trade effect: W1 with tau = 0.
+  * W3, holds: one run of n bars, n in {60, 250}; e is GARCH(1,1) (omega chosen so the unconditional sd
+    is s, alpha 0.08, beta 0.90, chosen a priori as typical daily equity values); mu in {0, 0.002}.
+  * R15 shapes, deterministic: 2 trades x 16 bars, 3 x 10, 29 x 1, and 30 x 1, with the row's
+    alternating +0.03 / -0.02 per held bar and 5 flat steps between trades.
+2,000 worlds per cell.
+
+**SEEDS.** Fixed 1199 and 20261214; one fresh seed per run from `--seed N`.
+
+**CRITERIA, fixed now** (a "miss" is a world whose TRUE mu is below the arm's lower bound; nominal 2.5%;
+counted over worlds the arm did not refuse):
+  * M1 (RED is K): on W1 at tau/s = 0.3, K's miss share is at least 7.5%.
+  * M2 (GREEN, S′ covers): S′'s miss share is at most 4.0% in every W1, W2 and W3 cell.
+  * M3 (GREEN, S′ does not size on bars of one entry): on the R15 shapes, S′ is UNSIZED_BELOW_FLOOR on
+    2 x 16, 3 x 10 and 29 x 1, and on 30 x 1 returns K's status and sized fraction exactly.
+  * M4 (GREEN, no cost to holds): on W3, S′'s records equal K's field for field.
+  * M5 (reported, no criterion): mean sized fraction over mu = 0 worlds, per arm, per cell.
+
+**THE DECISION RULE.** M1 to M4 hold on all three seeds: S′ stands as the recommendation. M2 fails in any
+cell: S′ is not honest there; the section says where and the recommendation is restated, never the
+criterion moved. M1 fails: the overstatement CL-1199 names is not large enough to measure at these
+worlds, and that is the finding.
+
+**THE PREDICTION, stated now.** M1: K misses about 10 to 20% at tau/s = 0.3. M2: S′ misses 2.5 to 4%,
+nearer 4 at G = 30. M3 and M4 hold by construction. M5: S′'s no-edge sized fraction below K's in W1.
