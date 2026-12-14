@@ -124921,6 +124921,15 @@ LEFTOVERS:
 * the pool's bar-size index is read once per T0 run and once per intake verify, about 6 s each. `LIMIT — read cost, measured`
 * the change reaches the standing loops only on a release that carries 88e2111a. `LIMIT — release cadence, CL-244`
 
+*Dated note under addendum 1769, 2026-12-14 (session A11, worktree wt-A11, F131 / CL-1130):* A10 released `scripts/t1_paper_run.py` from its F14 claim, after CL-1111 W15 landed at 41fe3db2. CL-1130's T1 site landed at 5f13c26f. T1 now reads the bar size from `intake.declared_interval` with the spawn-record index, holds a refused row by name, and writes `interval_basis` to `blocked_snapshot_t1.json`, as T0 does. `tests/test_cl1130_undeclared_interval.py`: 10 collected, 10 passed (T1 node restored). Focused (`--paths` the two files): 411 collected, 411 passed. Live lane: 1 collected, 1 passed. Addendum 1769's second LEFTOVERS line, *"the same default at T1 ... lands when that claim is released"*, is done, and CL-1130 is FIXED in full. The LEFTOVERS block below supersedes 1769's.
+
+LEFTOVERS:
+* a strategy row with no declared interval was stepped as daily on a guess: built at intake, re-entry and T0 in 88e2111a and at T1 in 5f13c26f. `FIXED CL-1130`
+* the hunt had no evidenced record of the bar sizes longer than a day: built PROVISIONAL in 88e2111a. `RULING CL-1179`
+* the readers of `bg_passes` rows under `adaptive_apex/research/` still read `interval or "1d"`; they read creation records, not the tester registry, and the intake door now stops an undeclared row. `LIMIT — creation-side readers, not the stations`
+* the pool's bar-size index is read once per T0 or T1 run and once per intake verify, about 6 s each. `LIMIT — read cost, measured`
+* the change reaches the standing loops only on a release that carries 88e2111a and 5f13c26f. `LIMIT — release cadence, CL-244`
+
 ## Addendum 1770 — F14 / CL-1201 built PROVISIONAL (O3): the vendor verification gate stands on the logged record, per scope, on every EODHD path; one scope VERIFIED, the rest named UNVERIFIED (2026-12-14)
 
 *Session A10, worktree wt-A10. Cluster F14-VENDOR-FETCH-AND-TIME, hand #16; engineering row. Four steps in `research/R-CL1201-verification-gate.md`: step 1 at 223e5d76, step 2 at 0c580a50, step 3 and the step-4 pre-registration at 2b6ac9b2, results at 8f39503f.*
