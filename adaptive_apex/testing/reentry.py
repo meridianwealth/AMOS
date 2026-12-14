@@ -160,12 +160,19 @@ def verify(adm: Mapping, *, passes: Sequence[Mapping], failures: Sequence[Mappin
     except it.IntakeHalted as exc:
         no(f"the re-run is not a registered (counted) spawn: {exc}")
     obj = r.get("judged_object")
+    # CL-1130: a re-run row's bar size from its one owner; an undeclared one
+    # is refused here, never stepped as daily.
+    try:
+        _iv, _ = it.declared_interval(r, dated_by="run_on",
+                                      spawn_bar=it.spawn_bar_sizes(pool_path).get(sid))
+    except it.UndeclaredInterval as exc:
+        no(str(exc))
     return it.VerifiedStrategy(
         strategy_id=sid, family=str(r.get("family") or ""),
         instrument=str(r.get("instrument") or ""), spec_hash=spec,
         scorecard_status=REENTRY_STATUS, verified_on=verified_on,
         source_batch=str(r.get("batch_id") or ""),
-        interval=str(r.get("interval") or "1d"),
+        interval=_iv,
         instruments=tuple(r.get("instruments") or ()),
         judged_object=(dict(obj) if is_station_object(obj) else None))
 

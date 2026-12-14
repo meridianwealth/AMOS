@@ -3775,9 +3775,16 @@ def main() -> None:
     # every (instrument, interval) pair is its own round-robin cell —
     # the walk interleaves timeframes the same way it interleaves
     # classes (operator directive 2026-09-01: hunt ALL timeframes)
+    # F131 / CL-1179 (R-CL1179-1 O1', PROVISIONAL): each class's bar sizes from their one
+    # reader, which refuses BY NAME a size the config excludes (1w, 1mo, with their evidence)
+    # or `get_bars` does not serve; every refusal is logged, never dropped silently.
+    from adaptive_apex.research.hunt_intervals import class_intervals as _class_ivs
+    _ivs = {c: _class_ivs(hunt, c) for c in classes}
+    for _why in sorted({w for _, ws in _ivs.values() for w in ws}):
+        log(f"hunt interval {_why}")
     queues = {c: [dict(spec, _iv=iv)
                   for spec in universe[c]
-                  for iv in hunt_ivs.get(c, ["1d"])]
+                  for iv in _ivs[c][0]]
               for c in classes}
     # The ATTENTION half of Look->Make (addendum 225): cells whose
     # instrument sits in the fabric's CURRENT targeting table move to

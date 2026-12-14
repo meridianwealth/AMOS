@@ -78,6 +78,76 @@ class IntakeHalted(Exception):
     """The feed and the authority disagree. The strategy does not enter."""
 
 
+#: F131 / CL-1130: the day the estate first stepped a bar size other than 1d.
+#: Commit 86073a8c (2026-09-01, ledger addendum 162, "The pipeline hunts all
+#: timeframes") added `market_data.get_bars` and the hunt's interval list;
+#: before it the hunter built every cell as "<symbol> 1d" and no station could
+#: fetch another bar size. So a row dated before this day that carries no
+#: interval was judged on daily bars, and that is a fact of its date, not a
+#: default. A row dated on or after it carries its interval or is refused.
+FIRST_NON_DAILY_ON = "2026-09-01"
+
+
+class UndeclaredInterval(ValueError):
+    """A row dated on or after FIRST_NON_DAILY_ON carries no interval, so the
+    bar size its evidence was judged on cannot be known (CL-1130)."""
+
+
+def spawn_bar_sizes(pool_path) -> dict:
+    """{trial_id: bar size} from the pool's spawn records, read once (CL-1130).
+
+    The spawn record's `instrument_bar_size` ("AMD.US 1d") is the frozen
+    specification's own statement of the bar size; only a last token that is
+    an interval the estate serves counts. An absent or unreadable pool gives
+    {} and the caller falls back to the date rule."""
+    from adaptive_apex.data_vendors.market_data import INTERVALS
+    try:
+        from adaptive_apex.research.trial_registry import read
+        rows = read(pool_path)
+    except (OSError, ValueError):
+        return {}
+    out: dict = {}
+    for t in rows:
+        tok = str(t.instrument_bar_size or "").rsplit(" ", 1)[-1]
+        if tok in INTERVALS and t.trial_id not in out:
+            out[t.trial_id] = tok
+    return out
+
+
+def declared_interval(row: dict, *, dated_by: str, spawn_bar=None) -> tuple:
+    """The bar size `row` was judged on, and the basis for it (CL-1130).
+
+    Returns `(interval, basis)`, read in this order:
+      1. the row's own `interval` ("declared"); where the spawn record states
+         another size, the two owners contradict and the row is refused (R4 (a));
+      2. the spawn record's bar size, `spawn_bar` ("spawn record");
+      3. "1d", ONLY when the row's `dated_by` date is before FIRST_NON_DAILY_ON,
+         with a basis saying so.
+    Otherwise `UndeclaredInterval` is raised. Every station that steps a
+    registry or feed row reads its bar size here, so a missing declaration
+    stops at the station instead of being stepped as daily with nothing said
+    (the `interval or "1d"` this replaces)."""
+    iv = row.get("interval")
+    sid = row.get("strategy_id") or "?"
+    if iv:
+        if spawn_bar and str(iv) != str(spawn_bar):
+            raise UndeclaredInterval(
+                f"{sid} declares interval {iv} but its spawn record states {spawn_bar}; "
+                "two owners of one bar size disagree, so it is not stepped (CL-1130)")
+        return str(iv), "declared"
+    if spawn_bar:
+        return str(spawn_bar), f"undeclared on the row; the spawn record states {spawn_bar}"
+    on = str(row.get(dated_by) or "")[:10]
+    if len(on) == 10 and on < FIRST_NON_DAILY_ON:
+        return "1d", (f"undeclared; {dated_by} {on} is before {FIRST_NON_DAILY_ON}, "
+                      "when the estate first stepped a bar size other than 1d "
+                      "(addendum 162), so 1d is the size it was judged on")
+    raise UndeclaredInterval(
+        f"{sid} carries no interval, its spawn record states none, and its {dated_by} "
+        f"({on or 'absent'}) is not before {FIRST_NON_DAILY_ON}, so the bar size it was "
+        "judged on is unknown; it is not stepped on a guessed size (CL-1130)")
+
+
 class IntakeParked(IntakeHalted):
     """The authority's answer is a SETTLED park, not a defect: the
     scorecard row carries the park's recorded reason. Subclasses
@@ -101,6 +171,10 @@ class VerifiedStrategy:
     #: 181): the bar size the strategy was judged on — a pass stepped on
     #: any other series would be a different strategy. Older feed rows
     #: carry no interval; "1d" records what was already true of them.
+    #: *(CL-1130, 2026-12-14: true only of rows dated before 2026-09-01;
+    #: `verify` and `reentry.verify_reentry` now pass the interval resolved by
+    #: `declared_interval`, which refuses an undeclared later row. This default
+    #: remains for direct constructions in tests.)*
     interval: str = "1d"
     #: Multi-asset strategies: every leg, order preserved. Empty tuple =
     #: single-instrument (the `instrument` field), which every current
@@ -356,6 +430,15 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
     # `forward_holds.hold_reason` HOLDS one whose members do not re-derive
     # (AVERAGED_HOLD), lifting when they do — a second, harsher refusal here
     # would duplicate that module (the break test's last item).
+    # CL-1130: the bar size the pass was judged on, read once from its owner, after
+    # the spawn record is known to exist (its absence keeps its own halt, above all).
+    spec_hash = spec_hash_from_pool(pool_path, sid)
+    try:
+        interval, _iv_basis = declared_interval(
+            feed_row, dated_by="run_on",
+            spawn_bar=spawn_bar_sizes(pool_path).get(sid))
+    except UndeclaredInterval as exc:
+        _halt(str(exc))
     judged_params, judged_on = None, None
     if isinstance(led_obj, dict) and led_obj.get("kind") == "candidate":
         judged_params = dict(led_obj.get("params") or {})
@@ -364,7 +447,7 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
         cell = {"family": str(feed_row.get("family") or ledger_row.get("family") or ""),
                 "instrument": str(feed_row.get("instrument")
                                   or ledger_row.get("instrument") or ""),
-                "interval": str(feed_row.get("interval") or "1d")}
+                "interval": interval}
         try:
             derived = derived_params(cell, on=judged_on or verified_on)
         except Exception as exc:                        # noqa: BLE001
@@ -379,14 +462,13 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
                   "strategy admitted on params it was not judged on, or "
                   "judged on params the estate cannot re-derive, does not "
                   "enter (R-CL486-1)")
-    spec_hash = spec_hash_from_pool(pool_path, sid)
     return VerifiedStrategy(
         strategy_id=sid, family=str(feed_row.get("family") or ""),
         instrument=str(feed_row.get("instrument") or ""),
         spec_hash=spec_hash, scorecard_status=str(status),
         verified_on=verified_on,
         source_batch=str(feed_row.get("batch_id") or ""),
-        interval=str(feed_row.get("interval") or "1d"),
+        interval=interval,
         instruments=tuple(feed_row.get("instruments") or ()),
         judged_object=(dict(led_obj) if is_station_object(led_obj) else None),
         judged_params=judged_params, judged_on=judged_on)

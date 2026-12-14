@@ -66,9 +66,25 @@ def main() -> None:
     strategies = [s for s in strategies
                   if s.get("strategy_id") not in _void]
     blocked: dict = {}
+    interval_basis: dict = {}     # CL-1130: every interval NOT declared by its row
+    from adaptive_apex.testing.intake import (UndeclaredInterval, declared_interval,
+                                             spawn_bar_sizes)
+    _spawn_bar = spawn_bar_sizes(REPO / "data" / "trials" / "kc4_pool.jsonl")
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
-        interval = s.get("interval") or "1d"
+        # CL-1130: the bar size from its one owner. A row with none, dated on or
+        # after the day the estate first stepped another size, is held BY NAME,
+        # never stepped as daily; a pre-2026-09-01 row resolves to 1d and its
+        # basis is written to this station's snapshot.
+        try:
+            interval, _iv_basis = declared_interval(
+                s, dated_by="verified_on", spawn_bar=_spawn_bar.get(sid))
+        except UndeclaredInterval as exc:
+            blocked[f"{sid}|*|?"] = str(exc)[:300]
+            print(f"{sid:<14} HELD: {str(exc)[:120]}")
+            continue
+        if _iv_basis != "declared":
+            interval_basis[sid] = _iv_basis
         # F102 (CL-348): a station pass runs its judged object — the member
         # set, bets and weighting creation judged — and every other strategy
         # the cited grid point it always ran (`averaged_position.forward_params`).
@@ -159,7 +175,7 @@ def main() -> None:
     # one, never a torn one. The sorted round-trip keeps the bytes identical.
     from adaptive_apex.runtime.durable_replace import write_json as _write_json
     _write_json(str(BLOCKED), json.loads(json.dumps(
-        {"as_of": args.fetched_on, "station": "T0", "blocked": blocked}, sort_keys=True)),
+        {"as_of": args.fetched_on, "station": "T0", "blocked": blocked, "interval_basis": interval_basis}, sort_keys=True)),
         indent=2)
 
 

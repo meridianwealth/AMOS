@@ -47,6 +47,20 @@ intervals:
   fixed_income: ["1d", "8h", "4h", "1h", "15m"]
   real_estate: ["1d", "8h", "4h", "1h", "15m"]
 
+# Bar sizes LONGER than a day, considered and EXCLUDED with their evidence (F131 / CL-1179,
+# R-CL1179-1 O1', PROVISIONAL until Hussain rules, 2026-12-14). The hunt never listed them, and
+# nothing recorded why. They were measured in research/R-CL1179-weekly-monthly-arms.md:
+# 238 cached series, dev span only, plus a pre-registered gate (754e289a, amended 1e1218d6;
+# gate abcee393; results 239d6b5c). An excluded size listed above is refused by name
+# (adaptive_apex/research/hunt_intervals.py). Removing an entry here is the act that re-admits it.
+excluded_intervals:
+  1w:
+    basis: "a weekly arm agrees with the daily arm at 80-99% of week-ends and adds no counted power (gate gains under 0.05 on every seed); MinBTL charges it as new trials"
+    evidence: research/R-CL1179-weekly-monthly-arms.md
+  1mo:
+    basis: "untestable: 0.02-0.26 round trips a year on today's grids; long families evaluable on 0 of 55-57 crypto series"
+    evidence: research/R-CL1179-weekly-monthly-arms.md
+
 # ---- future UI knobs (non-technical inputs), consumed today ----
 
 # "How frequently are we planning to trade?" — cells whose measured
