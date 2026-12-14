@@ -29,6 +29,17 @@ own close: the red landed in the next session's suite with no owner (CL-980; the
 at least eight times). Measured on the 25 package folders: 10 tests added, none lost. `PACKAGE_FOLDER_RULE = False`
 reverts it in one word. Still not read: `os.walk`, `os.listdir`, and folders computed from data.
 
+*(Dated addition, 2026-12-14, F74 / CL-1445, session A6; research/R-CL1445-glob-module-scans.md:)* a scan written as
+the `glob` MODULE's function is now read too: `glob.glob(...)` / `glob.iglob(...)` (any alias, or the function
+imported from `glob`). Its pattern is the literal path pieces of the argument joined by `/` (`os.path.join(root,
+"data", "cache", "*.csv")` reads as `data/cache/*.csv`); where they name no top-level folder, as in
+`readback_census.load`'s `glob.glob(os.path.join(root, pat))` for `pat in SCOPE`, each string of the statement or of
+a module constant it reads that is itself a path under a top-level folder counts. A wildcard in a FOLDER segment
+reads any depth below the part before it. Before this, the method form alone was read, the limits above did not
+name the module form, and `tests/test_cl1065_readback_census.py` was never selected for a change in the folders it
+reads (CL-1445, measured by A13 on 0f3aba67). `GLOB_MODULE_RULE = False` reverts it in one word. Still not read:
+`os.walk`, `os.listdir`, `git ls-files`, and patterns built from data.
+
 Pure apart from reading source files; no clock, no git.
 """
 from __future__ import annotations
@@ -46,6 +57,8 @@ MODULE = "<module>"
 PACKAGE = "adaptive_apex"
 #: F74 / CL-980: read a package subfolder named in a scan's enclosing function; False reverts it in one word.
 PACKAGE_FOLDER_RULE = True
+#: F74 / CL-1445: read a scan written as the `glob` module's function; False reverts it in one word.
+GLOB_MODULE_RULE = True
 
 
 def package_folders(root) -> frozenset:
@@ -86,6 +99,79 @@ def _strings(node: ast.AST, consts: Dict[str, Set[str]]) -> Set[str]:
     return out
 
 
+def _glob_aliases(tree: ast.AST) -> Tuple[Set[str], Set[str]]:
+    """CL-1445: (names bound to the `glob` module, names bound to its `glob` / `iglob` functions)."""
+    mods: Set[str] = set()
+    fns: Set[str] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            mods |= {a.asname or a.name for a in n.names if a.name == "glob"}
+        elif isinstance(n, ast.ImportFrom) and n.module == "glob":
+            fns |= {a.asname or a.name for a in n.names if a.name in ("glob", "iglob")}
+    return mods, fns
+
+
+def _is_module_glob(c: ast.Call, mods: Set[str], fns: Set[str]) -> bool:
+    f = c.func
+    if isinstance(f, ast.Attribute) and f.attr in ("glob", "iglob"):
+        return isinstance(f.value, ast.Name) and f.value.id in mods
+    return isinstance(f, ast.Name) and f.id in fns
+
+
+def _path_parts(node: ast.AST, consts: Dict[str, Set[str]]) -> List[str]:
+    """The literal path pieces of a pattern expression, in source order: string constants, a module constant with
+    ONE string value, the arguments of `os.path.join` / `Path(...)` / `str(...)`, and both sides of `/` or `+`.
+    Anything else (a root, a loop variable, an f-string) contributes nothing."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [node.value]
+    if isinstance(node, ast.Name) and len(consts.get(node.id, ())) == 1:
+        return [next(iter(consts[node.id]))]
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Div, ast.Add)):
+        return _path_parts(node.left, consts) + _path_parts(node.right, consts)
+    if isinstance(node, ast.Call):
+        return [p for a in node.args for p in _path_parts(a, consts)]
+    return []
+
+
+def _spec_of(path: str, recursive: bool, tops: Set[str]):
+    """A path pattern `folder/.../pattern` as a Spec, or None when its first segment is no top-level folder. A
+    folder segment holding a wildcard (`**`, `*`) cuts the folder there and reads any depth (a wider selection,
+    never a narrower one)."""
+    segs = [s for s in path.replace("\\", "/").split("/") if s and s != "."]
+    if len(segs) < 2 or segs[0] not in tops:
+        return None
+    folder = segs[:-1]
+    for i, s in enumerate(folder):
+        if any(ch in s for ch in "*?["):
+            folder, recursive = folder[:i], True
+            break
+    if not folder:
+        return None
+    return (("/".join(folder),), segs[-1], bool(recursive))
+
+
+def _module_glob_specs(c: ast.Call, st: ast.AST, consts: Dict[str, Set[str]], tops: Set[str]) -> Set[Spec]:
+    """CL-1445: the scans of one `glob.glob(...)` / `glob.iglob(...)` call. The pattern's literal pieces joined by
+    `/`; when they name no top-level folder (the pattern is a loop variable, `os.path.join(root, pat)` over a
+    module constant), every string of the statement, and of the module constants it reads, that is itself a path
+    under a top-level folder."""
+    if not c.args:
+        return set()
+    rec = any(k.arg == "recursive" and isinstance(k.value, ast.Constant) and k.value.value is True
+              for k in c.keywords)
+    out: Set[Spec] = set()
+    joined = "/".join(p.strip("/") for p in _path_parts(c.args[0], consts) if p.strip("/"))
+    spec = _spec_of(joined, rec, tops) if joined else None
+    if spec is not None:
+        return {spec}
+    for s in _strings(st, consts):
+        if "/" in s:
+            spec = _spec_of(s, rec, tops)
+            if spec is not None:
+                out.add(spec)
+    return out
+
+
 def function_scans(src: str, tops: Set[str], subs: frozenset = frozenset()) -> Dict[str, Set[Spec]]:
     """{top-level function name, or MODULE: the scans it makes}, same-module calls followed to a fixed point.
 
@@ -96,6 +182,7 @@ def function_scans(src: str, tops: Set[str], subs: frozenset = frozenset()) -> D
     except SyntaxError:
         return {}
     consts = _module_constants(tree)
+    mods, fns = _glob_aliases(tree)
     out: Dict[str, Set[Spec]] = {}
 
     def visit(body, owner: str, scope) -> None:
@@ -108,6 +195,10 @@ def function_scans(src: str, tops: Set[str], subs: frozenset = frozenset()) -> D
                 visit(st.body, owner, scope)
                 continue
             for c in ast.walk(st):
+                if GLOB_MODULE_RULE and isinstance(c, ast.Call) and _is_module_glob(c, mods, fns):
+                    for spec in _module_glob_specs(c, st, consts, tops):
+                        out.setdefault(owner, set()).add(spec)
+                    continue
                 if (isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr in ("glob", "rglob")
                         and c.args and isinstance(c.args[0], ast.Constant) and isinstance(c.args[0].value, str)):
                     folders = {s.strip("/").split("/")[0] for s in _strings(st, consts)} & tops
