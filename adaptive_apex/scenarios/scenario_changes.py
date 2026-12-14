@@ -546,6 +546,32 @@ SCENARIO_CHANGES: tuple = (
             "Events keep tick ONSET+3 for the two-leg record. The oracle is "
             "not touched."),
     ),
+    # ══════════ 2026-12-11 — E1-3 carries a dated comment (F74 / CL-1161)
+    #
+    # NOT A §46.3 REPAIR and not a behaviour change: four comment lines only.
+    ScenarioChange(
+        change_id="2026-12-11-e1-3-dated-comment",
+        symbols=("apex_harness:e1_3",),
+        sha_before=(
+            ("apex_harness:e1_3",
+             "37af4e8f5854a33ffa0da68e258e260115ffa9410224161a62233f5b2b6ac344"),
+        ),
+        kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+        scenario_id="E1-3",
+        why=(
+            "93607baf (F74 / CL-1161, session A6) added a four-line dated "
+            "comment inside e1_3 saying that fee_change.newly_viable now reads "
+            "the economics engine's own verdict, and that this builder is "
+            "unchanged by that repair. No executable line of e1_3 changed "
+            "(git show 93607baf -- adaptive_apex/scenarios/apex_harness.py: "
+            "four '+' comment lines, nothing removed), but symbol_source hashes "
+            "the body as written, so the pin drifted 37af4e8f -> e408f130 with "
+            "no declaration, and test_scenario_changes went red for every "
+            "close. Declared here and re-pinned in the same commit, as "
+            "check_pending's own message directs. The verdict change of E1-3 "
+            "(it passes again) came from fee_change.py, recorded under "
+            "addendum 1690, not from this builder. The oracle is not touched."),
+    ),
 )
 
 

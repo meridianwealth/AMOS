@@ -36,7 +36,7 @@ BUILDER_PIN = {
     # The builder now passes `alpha_model=TrendBreakoutForecastModel()`
     # explicitly instead of inheriting `strategy.active`. Verdict unchanged,
     # (True, None) before and after — §46.3 forces that and it holds.
-    "apex_harness:e1_3":                         "37af4e8f5854a33ffa0da68e258e260115ffa9410224161a62233f5b2b6ac344",
+    "apex_harness:e1_3":                         "e408f1303408aa24054038d8a741af2fd28c00d20983cd1e7c422b017d6e49f1",
     "apex_harness:e1_4":                         "96216d3de6b4e23c7dd803aa93b1ded69729ca4b57c1e2cc84b88e6ca19590a1",
     "apex_harness:e2_1":                         "c520fc0bc1e931313c919db1caf9ec9b45d36fa0f920c98ee42b0bd10ae7cb53",
     "apex_harness:e2_2":                         "0cc40d94faf066418008fb92f4818aa5729a97cf3451529d0172f842af8f91f8",

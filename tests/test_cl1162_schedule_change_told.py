@@ -93,3 +93,47 @@ def test_plant_evaluate_carries_the_rule():
     import inspect
     from adaptive_apex.alerts import rules
     assert "fee_schedule_change(" in inspect.getsource(rules.evaluate)
+
+
+# ---- F74 S1 (cl395 void reach): the rule's tester rows come through the void
+# list (forward_registry), never the registry file directly. Plant RED on
+# 0d140b5d: a voided id was read as a standing verdict and paged.
+
+def _void_root(tmp_path, void_ids):
+    import json
+    (tmp_path / "data" / "tester").mkdir(parents=True)
+    (tmp_path / "config").mkdir()
+    rows = [{"strategy_id": s, "instrument": "TESTED.US", "verified_on": "2026-03-10"}
+            for s in ("S-VOID", "S-LIVE")]
+    (tmp_path / "data" / "tester" / "registry.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    (tmp_path / "config" / "void_evidence.yaml").write_text(
+        "voided:\n  - ruling: test ruling\n    ruled_on: 2026-03-20\n"
+        "    strategy_ids: [" + ", ".join(void_ids) + "]\n", encoding="utf-8")
+    return str(tmp_path)
+
+
+def test_plant_a_voided_strategy_is_not_a_standing_verdict(tmp_path):
+    from adaptive_apex.alerts import rules
+    root = _void_root(tmp_path, ["S-VOID"])
+    tester, _, diags = rules._fee_change_rows(root)
+    assert [r["strategy_id"] for r in tester] == ["S-LIVE"]
+    assert any("S-VOID" in d for d in diags), "a void id left out is named"
+
+
+def test_plant_only_a_voided_strategy_on_the_old_schedule_pages_nothing(tmp_path):
+    from adaptive_apex.alerts import rules
+    root = _void_root(tmp_path, ["S-VOID", "S-LIVE"])
+    cands, diags = rules.fee_schedule_change(
+        root, day="2026-04-01", registry=_registry(date(2026, 4, 1)))
+    assert cands == []
+    assert any("S-VOID" in d for d in diags)
+
+
+def test_twin_a_live_strategy_read_through_the_void_list_still_pages(tmp_path):
+    from adaptive_apex.alerts import rules
+    root = _void_root(tmp_path, ["S-VOID"])
+    cands, _ = rules.fee_schedule_change(
+        root, day="2026-04-01", registry=_registry(date(2026, 4, 1)))
+    assert len(cands) == 1 and any("S-LIVE" in l for l in cands[0].lines)
+    assert not any("S-VOID" in l for l in cands[0].lines)

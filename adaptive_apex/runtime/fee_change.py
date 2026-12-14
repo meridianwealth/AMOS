@@ -444,8 +444,9 @@ def verdicts_on_superseded(notice: ScheduleChangeNotice, tester_rows,
                            pass_rows) -> tuple:
     """(tester ids, creation pass ids) on the notice's instrument dated before
     `notice.stood_until`: the verdicts that stood on the superseded schedule.
-    Rows are the stores' own (`data/tester/registry.jsonl` `verified_on`,
-    `data/loop_state/bg_passes.jsonl` `run_on`); an undated row is left out."""
+    The caller supplies the rows: tester rows with `verified_on` (already
+    read through the void list, `forward_registry`) and creation pass rows
+    with `run_on`; an undated row is left out."""
     base = _instrument_base(notice.instrument_id)
     cut = notice.stood_until.isoformat()
 

@@ -1372,24 +1372,35 @@ SCHEDULE_CHANGE_LOOKBACK_DAYS = 14
 
 
 def _fee_change_rows(root: str):
-    """(tester rows, creation pass rows, diagnostics) for `fee_schedule_change`."""
+    """(tester rows, creation pass rows, diagnostics) for `fee_schedule_change`.
+
+    Tester rows come through the void list (`forward_registry.read`, CL-395):
+    a voided strategy has no standing verdict to be told about, and each void
+    id left out is named in a diagnostic, never dropped silently."""
+    from adaptive_apex.testing import forward_registry as _FR
     diags: List[str] = []
-    out = []
-    for rel in (os.path.join("data", "tester", "registry.jsonl"),
-                os.path.join("data", "loop_state", "bg_passes.jsonl")):
-        path = os.path.join(root, rel)
-        if not os.path.exists(path):
-            out.append([])
-            continue
+    tester: list = []
+    try:
+        view = _FR.read(root)
+        tester = list(view.live)
+        void_seen = sorted({str(r.get("strategy_id") or "?") for r in view.void})
+        if void_seen:
+            diags.append(("fee schedule: voided strategies left out of the "
+                          "standing verdicts: " + ", ".join(void_seen[:8]))[:300])
+    except Exception as e:                                  # noqa: BLE001
+        diags.append(f"data/tester/registry.jsonl via the void list unreadable: {e!r}"[:200])
+    passes: list = []
+    rel = os.path.join("data", "loop_state", "bg_passes.jsonl")
+    path = os.path.join(root, rel)
+    if os.path.exists(path):
         try:
             got = _jsonl_rows.read_rows(path)
             if got.unreadable:
                 diags.append(f"{rel}: {got.describe()}"[:200])
-            out.append(list(got.rows))
+            passes = list(got.rows)
         except Exception as e:                              # noqa: BLE001
             diags.append(f"{rel} unreadable: {e!r}"[:200])
-            out.append([])
-    return out[0], out[1], diags
+    return tester, passes, diags
 
 
 def fee_schedule_change(root: str, *, day: str, registry=None

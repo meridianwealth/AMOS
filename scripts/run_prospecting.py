@@ -421,7 +421,10 @@ def main() -> int:
                          f"moved {len(_row['drift']['moved'])})"
                          if _row else "unchanged, no version recorded"))
             del _baskets, _tx_in
-            _registry = read_pool(REPO / "data" / "tester" / "registry.jsonl")
+            # CL-395 (F74): tester rows through the void list; a voided
+            # strategy never passed, so it is no latency sample.
+            from adaptive_apex.testing import forward_registry as _FR
+            _registry = _FR.read(REPO).live
             _lat = creation_latency(
                 read_pool(REPO / "data" / "trials" / "kc4_pool.jsonl"),
                 _registry, lambda i: inst_patch.get(research_to_inst.get(i)))
