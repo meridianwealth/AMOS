@@ -3,13 +3,13 @@
  "note": "research/R-CL1153-1274-f149-held-asks.md",
  "claims": [
   {
-   "key": "044129ea54f0c30c",
-   "claim": "A' (A refined by S1 and S2). Two hand entries in accepted_reds.ACCEPTED under R-CL616-7 (addendum 1630): scripts/mc_rcl616_7_tracker.py accepts exactly {K5} and scripts/mc_rcl616_7_tracker_v2.py exactly {K1, K4, K5}, each read by ONE new re",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "adaptive_apex/governance/accepted_reds.py",
-   "why": "No R-CL616-7 tracker entries in ACCEPTED; only a proposed design",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "key": "0bd9fd410e4af0c8",
+   "claim": "A' (A refined by S1 and S2), proposed, not yet built at this step. It would add two hand entries to accepted_reds.ACCEPTED under R-CL616-7 (addendum 1630): scripts/mc_rcl616_7_tracker.py accepting exactly {K5} and scripts/mc_rcl616_7_tracke",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1153-1274-f149-held-asks.md",
+   "why": "Proposal; accepted_reds has no entries yet, consistent with unbuilt",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "0c6d5802601bfe39",
@@ -17,8 +17,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/rcl1153_1274/plant_any-red.json",
-   "why": "J1 994, J3 104, verdict RED on J1 and J3",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "J1 994, J3 104, E 0, verdict RED",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "11ab5f424dbd3c6d",
@@ -26,17 +26,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/rcl1153_1274/plant_ignore-verdict.json",
-   "why": "J3 15 only RED, others zero",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "J3 15, others 0, J3 only RED",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "167d4214c60b3c44",
    "claim": "The gate was then committed alone (173ee408, its docstring only; logic unchanged since 28ba22df) and all six pre-registered runs were repeated on that blob.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "scripts/mc_r_cl1153_1274_f149.py",
-   "why": "Docstring says alone-commit; 173ee408 unconfirmable without git",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "file": "research/R-CL1153-1274-f149-held-asks.md",
+   "why": "Commit 173ee408 unreadable without git; note says so",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "1b10fcee31fc198d",
@@ -44,8 +44,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "Recommendation and break-test only in research note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Recommendation and break-test appear only in the note",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "279d2bc51a0f2fa9",
@@ -53,17 +53,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "1630 ruled the switch; provisional entry exists only in note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Provisional status claim; addendum 1630 only rules the switch",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "330972b405005a6e",
    "claim": "C stays a separate question, not built. Keying R-CL958-1's class on an ask's OWN ruling would carry every superseded gate of a ruled sub-ask on an open row, but R-CL958-1 is RATIFIED (addendum 1542 item 16) and its reach is unmeasured (M2: ",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "57-gate figure and item 16 only in research note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL958-1 ratified in 1542 item 16; M2 figures only in research",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "4edded227ad491de",
@@ -71,8 +71,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "Refusal reasoning appears only in research note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Option refusal reasoning exists only in the note",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "574e9553750b0633",
@@ -80,8 +80,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/rcl1153_1274/healthy_20261215.json",
-   "why": "J2 eligible 280, all zero, GREEN",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Zeros, eligible 280, same real gates, GREEN",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "6165cb6f14b776da",
@@ -89,8 +89,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "Restatement stated only in research note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Restatement of proposals; only the note states it",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "7e7d8e0e3e05141a",
@@ -98,8 +98,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/rcl1153_1274/healthy_20261214.json",
-   "why": "All values and GREEN verdict match the record",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Record matches: zeros, 276, v1 {K5}, v2 {K1,K4,K5}, GREEN",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "8605084b51fcff73",
@@ -107,8 +107,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "Ask F text found only in research note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Asked-not-built status only in the note",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "92f16e36c8eef298",
@@ -116,17 +116,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "CL-1218 ownership stated only in the note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Cluster assignment stated only in a research note",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "9d28d5e0995deb5c",
    "claim": "Every output is byte-identical to the records in research/rcl1153_1274/, so the table stands as read:",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/rcl1153_1274/healthy_20261214.json",
-   "why": "Record files exist and match the table values",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1153-1274-f149-held-asks.md",
+   "why": "Byte-identity not checkable without running gate or git",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "a17c369eeba664e3",
@@ -134,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/rcl1153_1274/healthy_881402.json",
-   "why": "J2 eligible 290, all zero, GREEN",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Zeros, eligible 290, same real gates, GREEN",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "c6eee354b37250e4",
@@ -143,8 +143,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "Item 42 pairing only in research note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "R10 item 42 pairing only in the note",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "ca3997075f10fcd2",
@@ -152,17 +152,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "Only the research note states this; entries not built",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Design argument; only the research note states it",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "d4b0da2c64895080",
    "claim": "The results above were first scored on the gate as committed in cbc7874b, a commit that also carried this note and the records, which the four-step order does not allow.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "scripts/mc_r_cl1153_1274_f149.py",
-   "why": "Docstring names cbc7874b results commit; git unreadable here",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "file": "research/R-CL1153-1274-f149-held-asks.md",
+   "why": "Commit cbc7874b unreadable without git; note says so",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "debf20a963b33bc4",
@@ -170,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/rcl1153_1274/plant_any-red.json",
-   "why": "Plants RED on own invariant; two trip extra invariants",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Healthy GREEN; any-red hits J1+J3, prefix-guess E1+E2",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "e305a4cf75b88816",
@@ -179,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/rcl1153_1274/plant_prefix-guess.json",
-   "why": "E1 259, E2 995, RED on E1 and E2",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "E1 259, E2 995, others 0, RED",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   },
   {
    "key": "faeafadc94a1a8b9",
@@ -188,14 +188,23 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1153-1274-f149-held-asks.md",
-   "why": "Recommendation G stated only in research note",
-   "run": "23336c10-be88-4b6d-927a-8996455c237e"
+   "why": "Recommendation G stated only in the research note",
+   "run": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa"
   }
  ],
  "runs": [
   {
    "session_id": "23336c10-be88-4b6d-927a-8996455c237e",
    "cost_usd": 0.4453456,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "0b1e37ee-c5d2-41ba-b133-8f3ac09257aa",
+   "cost_usd": 0.3482823000000001,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
