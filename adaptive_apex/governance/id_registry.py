@@ -3574,6 +3574,10 @@ CL_DISPOSITION: dict = {
     # F74 / CL-1445 (session A6, 2026-12-14, ledger addendum 1764; vault 915d8e03): the focused-set scanner finder
     # reads a scan written as the glob MODULE function (readback_census.load), 2163 pairs added, 0 lost. Build 4ac6752c
     "1445": FOLDED_DONE,
+    # F74 / CL-1457 (session A6, 2026-12-15, ledger addendum 1772; vault b86ce117): each standing red no row owns is
+    # drafted once for the door (standing_drafts), owner cells <decide>, never from file history; PROVISIONAL
+    # R-CL1457-1 (READY four-step note). Build 6e604f05
+    "1457": FOLDED_DONE,
     # F269 / CL-1454, CL-1456 (session A8, 2026-12-14, ledger addendum 1768; vault 29ae6188): the Kraken fee ladder
     # prices the ruled Assets-on-Platform rung (USD 20K, 0.22/0.38, addenda 379 and 1596) through a committed AopRung,
     # and the fee writer records the venue's own AoP value (aop_usd) that cross-checks it. Build cd5e0157

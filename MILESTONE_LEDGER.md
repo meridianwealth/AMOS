@@ -125002,3 +125002,32 @@ LEFTOVERS: none
 FILES. `adaptive_apex/health/benchmark.py` (`_vanish_tolerant_copy`, `_only_vanished`, `make_estate_copy`), `adaptive_apex/governance/git_env.py` (`write_copy_scope`), `tools/release.py` (`_copy_artifacts`), `adaptive_apex/governance/store_write_census.py` (one declaration), `tests/test_cl1452_estate_copy_tmp_race.py` (new), `research/R-CL1452-estate-copy-vanish.md` (new), `research/cl1452/`, `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json` (1452 DONE).
 
 RULINGS: none yet. Nothing was self-resolved: no number, threshold or policy moved; CL-931's scope rule is unchanged.
+
+## Addendum 1772 — F74 / CL-1457 BUILT PROVISIONAL at 6e604f05 (R-CL1457-1): each standing red that no row owns is DRAFTED once for the door, for amos-assistant to log, with an owner cell no file history fills (session A6, worktree wt-A6, 2026-12-15)
+
+**The gap (R3).** `red_routing` (CL-958) named a promotion red that nothing owns, and stopped there. The close drafted only PEER reds. A red already standing when a close started read UNKNOWN and got nothing. On the live record: 711 UNKNOWN readings over 258 distinct reds, none drafted, 190 with no exact OPEN row. R-F91-7 (RATIFIED) excuses a red only through an exact-node OPEN row that someone other than the closer logged and holds, so its route had no input, and 0 of 28 closes CLOSED since the audit (A9's F257 / CL-1223 step 1, 7d9fb5c0, handed to F74).
+
+**The build.** `adaptive_apex/governance/standing_drafts.py` (pure) and `tools/standing_drafts.py`.
+- A node is drafted when it is UNOWNED in the newest failed promotion AND (read UNKNOWN by a close, or red_routing's AGE >= 2): two independent readings. 121 of the 258 close-only reds failed in none of the last 8 nightlies.
+- One draft per node. The door JSON is in `peer_draft`'s shape, and every owner cell is `<decide>`. The draft names as CANDIDATES only the OPEN rows that name the red's file.
+- **Never a session from file history.** The industry fallback (last or most frequent modifier: Microsoft, GitHub, grade B) named the session that turned the red red 0 times in 28 on our located PEER reds.
+- A draft is WITHDRAWN, by an appended event and never a deletion, once neither the newest promotion nor any later close reads it red. It is redrafted if the node reds again.
+- The tool writes drafts for amos-assistant to log through the door. **It logs nothing and excuses nothing**: `judge_excuse` still refuses a red that only a draft names.
+- **What it does that the check does not require:** it covers promotion reds as well as close reds, withdraws stale drafts, and keys on the node, so a red read by 13 closes is one draft.
+
+**Four steps** in `research/R-CL1457-standing-reds-drafted.md`:
+- step 1 fafc8e4d; step 2 2f553633 (graded sources with locators; Ancker 2017 and GitLab epic 259 arguing the other way); step 3 5882e48b (O3, a tool that logs and excuses, dropped for re-opening R-F91-7); pre-registration 5c591db7.
+- Gate `scripts/mc_cl1457_standing_drafts.py` committed ALONE at 2137241f. Results 3c1436cc. READY at a9f85bcb.
+- Gate GREEN on seeds 20261215, 1457 and 88123, with all four plants caught (owner from history, one draft per close, withdrawal on the first absent promotion, deletion). Live: 104 failing, 30 UNOWNED, 24 drafted.
+- Scope change stated at pre-registration: a tool amos-assistant runs, not a nightly receipt line. The receipt line is left to a later row.
+- `gate_report.NON_RECORD_SITES` declares the tool's one door-JSON write.
+
+**On the live record today** the tool drafts 24 reds. These include `scripts/mc_cl242_sitting_reach.py` (TIMEOUT, 23 nights, 13 closes) and this session's own `scripts/mc_cl1263_manager_acts.py` (TIMEOUT, 3 nights; CL-1263 reads FIXED, so no OPEN row owns it).
+
+Vault b86ce117 (the CL-1457 Status cell only). Fold: id_registry "1457" FOLDED_DONE, test_one_register FOLDED_CL_IDS.
+
+Tests: tests/test_cl1457_standing_drafts.py 8 collected, 8 passed (all 8 fail on an export of 2137241f: the 4 plants as intended, and the 4 twins on the absent module). Focused (--scanners): 1058 collected, 1057 passed, 1 failed (test_cl853_tool_console_utf8: the new tool lacked `utf8_stdio`, fixed before landing; rerun with test_f200_append_census and the plants: 25 collected, 25 passed). Live lane: 4 collected, 4 passed. tests/test_one_register.py 20 passed.
+
+RULINGS: PROVISIONAL R-CL1457-1 (self-resolved under the standing rule that a ruling never parks a build; routed to amos-assistant): one draft per standing unowned red, candidates only from OPEN rows naming the file, withdrawn when unread, logged only by amos-assistant. No figure moved. STANDING_AGE = 2 is red_routing's own two-night AGE, named, not a new threshold in a decision path.
+
+FILES. adaptive_apex/governance/standing_drafts.py, tools/standing_drafts.py, tests/test_cl1457_standing_drafts.py, adaptive_apex/governance/gate_report.py (6e604f05); scripts/mc_cl1457_standing_drafts.py (2137241f); research/R-CL1457-standing-reds-drafted.md and its records, research/data/R-CL1457/, artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json; adaptive_apex/governance/id_registry.py, tests/test_one_register.py and `MILESTONE_LEDGER.md` (this addendum).
