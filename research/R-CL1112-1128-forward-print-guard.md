@@ -342,3 +342,75 @@ reading was unread (the common mode, a stated limit).
 
 **Seeds:** 1112 (fixed; the draft's seed) and 20261214 (fresh, never run).
 Two runs on one seed must print the same.
+
+## 5. Step 4 — results (of the pre-registration in section 4, 0d3a098f)
+
+Gate `scripts/mc_cl1112_forward_print_guard.py`, committed alone at 4196017c
+after the pre-registration and not edited since. Records:
+`artifacts/mc_cl1112/run_2026-12-14_seed1112.txt`, `artifacts/mc_cl1112/run_2026-12-14_seed20261214.txt`.
+
+**VERDICT AS PRE-REGISTERED: NOT GREEN, on one plant only.** On both seeds:
+
+| | seed 1112 | seed 20261214 (fresh) |
+|---|---|---|
+| K1 O3 mark error < O0 at abs(m) >= 0.25, every class | GREEN | GREEN |
+| K2 O3 alters 0 real moves with a 1h reading | GREEN | GREEN |
+| K3 O3 books fewer prints than O0 at abs(m) >= 0.25 | GREEN | GREEN |
+| K4 S1-1 mean abs(lower - clean), O3+O6 <= half O0 at m >= 0.25 | GREEN | GREEN |
+| K5 O3 quarantine run 1 bar, 0 bars stepped late | GREEN | GREEN |
+| P-NO1H (O2) RED on K2 | RED | RED |
+| P-NOCAP RED on K5 | RED | RED |
+| P-HOLD (O4) RED on K5 | RED | RED |
+| P-ONEDATE RED on K4 | RED | RED |
+| **P-LEVELG (G) RED on K3** | **not caught** | **not caught** |
+
+**Why P-LEVELG is not caught, and what it means (R3: the finding is recorded,
+the check is not changed in this act).** K3 asks only that a policy book FEWER
+prints than nothing. The ingest gate's level rule does, at every scored size
+(equity +25%: G books 335 of 400 against O0's 400; O3 books 0). Its total
+failure is at -20% (crypto: 400 of 400 booked, as O0), a size the pre-registered
+floor leaves unscored. So the plant was mis-specified: K3 is too weak to
+separate G from O3, not evidence that O3 is wrong. Read beside it, G's mark
+error is above O3's in every scored cell (equity +25%: 181.9 against 111.5).
+
+**The figures the recommendation rests on (seed 1112; the fresh seed agrees
+in every sign):**
+
+- Paper mark error, O0 against O3: equity +25% 202.7 against 111.5; fx -20%
+  203.7 against 101.5; crypto -20% 205.3 against 178.8. O3 books 0 of 400
+  planted prints at equity +25% and fx -20%, and 242 of 400 at crypto -20%
+  (the band's power on a 3.5% vol series).
+- **The stated cost, measured:** O3 marks a real move a day late wherever the
+  1h reading was unread: 2,547 of 7,200 real moves across all cells (2,587 on
+  the fresh seed), 0 where the 1h reading was read (K2). In the worlds half the
+  1h days are unread by design; on the live record since 2025 all 19 flags were
+  read and confirmed (step 1).
+- **The LEVEL (common mode) is caught only where its 1h day was unread** (equity
+  +25%: 22 of 46): a stated limit, as predicted.
+- **S1-1:** mean abs(lower - clean) at +25%: O0 0.000025, O3 alone 0.000082, O3+O6
+  0.000006 (fresh: 0.000022, 0.000077, 0.000007). **O3 without O6 makes the
+  bound WORSE than doing nothing** (the book is marked at the previous close
+  while the comparator reads the raw print): O6 is a required companion, not
+  an option. Sign flips at +25%: O0 46, O3+O6 11 (fresh: 36, 9); at +100% 376
+  against 9 (fresh 354 against 12). The residual 8-17 flips at every size are
+  from removing two dates of one leg, about the same as O0's at +10%.
+
+**One difference between the gate's O3 and the build, found after the results
+by the build's own twin test, and stated:** with a print booked BEFORE the
+leg's admission (or any flagged bar the guard did not quarantine), the next
+bar's return to the true level is itself flagged, and O3 as pre-registered
+would quarantine it at the bad level. The build widens the one-bar cap: a bar
+after ANY flagged bar is never quarantined
+(`tests/test_cl1112_1128_forward_print_guard.py`
+`test_bars_on_or_before_admission_are_never_touched`). In the gate's worlds this
+changes only a bar following a 1h-confirmed real move; it was not re-run, and
+is carried as a stated limit of the gate's coverage.
+
+**Agreement:** the store (step 1: zero false flags on 1,863 forward bars, 19 of
+19 recent real moves confirmed by the 1h file), the sources (S1, S3: do not
+erase valid extremes; S2: poor data does harm) and the gate (K1-K5 on two
+seeds) agree on O3 + O6. They DISAGREE on one point: the gate's real-move cost
+(about a third of real moves a day late) is far above the store's (none since
+2025), because the worlds leave half the 1h days unread; the live cost depends
+on how current the 1h files are, which step 1 measured at about half lagging.
+The recommendation stands: O3 + O6, PROVISIONAL.

@@ -1,0 +1,144 @@
+R-CL1112-1 gate, seed 20261214, 200 worlds a cell, 1500 S1-1 books a size
+[equity m=+0.10]
+   O0       err    96.713  booked 400/400  real altered read 0 unread 0 of 400  level 0/39  late 0  run 0  q 0
+   O3       err   144.042  booked 227/400  real altered read 0 unread 186 of 400  level 25/39  late 0  run 1  q 447
+   G        err   102.608  booked 399/400  real altered read 0 unread 11 of 400  level 4/39  late 0  run 1  q 31
+   O2       err   226.677  booked 227/400  real altered read 197 unread 186 of 400  level 39/39  late 0  run 1  q 685
+   O4       err    83.457  booked 319/400  real altered read 0 unread 0 of 400  level 0/39  late 349  run 1  q 106
+   P-NOCAP  err   177.813  booked 231/400  real altered read 0 unread 185 of 400  level 25/39  late 0  run 25  q 5153
+[equity m=+0.25]
+   O0       err   206.850  booked 400/400  real altered read 0 unread 0 of 400  level 0/54  late 0  run 0  q 0
+   O3       err   114.303  booked 0/400  real altered read 0 unread 183 of 400  level 22/54  late 0  run 1  q 692
+   G        err   189.996  booked 349/400  real altered read 0 unread 12 of 400  level 5/54  late 0  run 1  q 79
+   O2       err   194.965  booked 1/400  real altered read 189 unread 183 of 400  level 54/54  late 0  run 1  q 937
+   O4       err   129.460  booked 214/400  real altered read 0 unread 0 of 400  level 0/54  late 587  run 1  q 288
+   P-NOCAP  err   155.854  booked 5/400  real altered read 2 unread 178 of 400  level 22/54  late 0  run 25  q 5790
+[equity m=+0.50]
+   O0       err   352.707  booked 400/400  real altered read 0 unread 0 of 400  level 0/54  late 0  run 0  q 0
+   O3       err   120.931  booked 0/400  real altered read 0 unread 198 of 400  level 26/54  late 0  run 1  q 703
+   G        err   199.866  booked 198/400  real altered read 0 unread 16 of 400  level 3/54  late 0  run 1  q 232
+   O2       err   198.985  booked 0/400  real altered read 186 unread 198 of 400  level 54/54  late 0  run 1  q 939
+   O4       err   184.455  booked 186/400  real altered read 0 unread 0 of 400  level 0/54  late 571  run 1  q 318
+   P-NOCAP  err   162.302  booked 0/400  real altered read 0 unread 198 of 400  level 26/54  late 0  run 25  q 6040
+[equity m=+1.00]
+   O0       err   580.229  booked 400/400  real altered read 0 unread 0 of 400  level 0/49  late 0  run 0  q 0
+   O3       err   107.569  booked 0/400  real altered read 0 unread 177 of 400  level 24/49  late 0  run 1  q 668
+   G        err   145.451  booked 74/400  real altered read 0 unread 20 of 400  level 9/49  late 0  run 1  q 371
+   O2       err   187.869  booked 0/400  real altered read 201 unread 176 of 400  level 49/49  late 0  run 1  q 908
+   O4       err   315.853  booked 205/400  real altered read 0 unread 0 of 400  level 0/49  late 544  run 1  q 329
+   P-NOCAP  err   142.580  booked 0/400  real altered read 0 unread 175 of 400  level 24/49  late 0  run 25  q 5332
+[equity m=-0.20]
+   O0       err   202.128  booked 400/400  real altered read 0 unread 0 of 400  level 0/45  late 0  run 0  q 0
+   O3       err   105.091  booked 1/400  real altered read 0 unread 172 of 400  level 24/45  late 0  run 1  q 666
+   G        err   201.661  booked 386/400  real altered read 0 unread 11 of 400  level 1/45  late 0  run 1  q 38
+   O2       err   189.020  booked 1/400  real altered read 207 unread 172 of 400  level 45/45  late 0  run 1  q 920
+   O4       err   122.431  booked 209/400  real altered read 0 unread 0 of 400  level 0/45  late 544  run 1  q 315
+   P-NOCAP  err   139.115  booked 1/400  real altered read 0 unread 172 of 400  level 24/45  late 0  run 25  q 5274
+[equity m=-0.50]
+   O0       err   579.180  booked 400/400  real altered read 0 unread 0 of 400  level 0/47  late 0  run 0  q 0
+   O3       err   112.158  booked 1/400  real altered read 0 unread 192 of 400  level 25/47  late 0  run 1  q 689
+   G        err   346.313  booked 224/400  real altered read 0 unread 15 of 400  level 4/47  late 0  run 1  q 213
+   O2       err   194.031  booked 1/400  real altered read 196 unread 192 of 400  level 47/47  late 0  run 1  q 931
+   O4       err   274.609  booked 176/400  real altered read 0 unread 0 of 400  level 0/47  late 522  run 1  q 343
+   P-NOCAP  err   149.738  booked 0/400  real altered read 0 unread 190 of 400  level 25/47  late 0  run 25  q 5619
+[fx m=+0.10]
+   O0       err   106.158  booked 400/400  real altered read 0 unread 0 of 400  level 0/57  late 0  run 0  q 0
+   O3       err   111.371  booked 0/400  real altered read 0 unread 199 of 400  level 24/57  late 0  run 1  q 703
+   G        err   134.406  booked 342/400  real altered read 0 unread 95 of 400  level 9/57  late 0  run 1  q 296
+   O2       err   188.177  booked 1/400  real altered read 201 unread 199 of 400  level 57/57  late 0  run 1  q 959
+   O4       err    67.517  booked 187/400  real altered read 0 unread 0 of 400  level 0/57  late 564  run 1  q 326
+   P-NOCAP  err   120.098  booked 24/400  real altered read 0 unread 198 of 400  level 24/57  late 0  run 25  q 6477
+[fx m=+0.25]
+   O0       err   206.850  booked 400/400  real altered read 0 unread 0 of 400  level 0/54  late 0  run 0  q 0
+   O3       err   113.141  booked 0/400  real altered read 0 unread 206 of 400  level 32/54  late 0  run 1  q 715
+   G        err   174.859  booked 255/400  real altered read 0 unread 78 of 400  level 17/54  late 0  run 1  q 361
+   O2       err   188.561  booked 0/400  real altered read 194 unread 206 of 400  level 54/54  late 0  run 1  q 964
+   O4       err   120.076  booked 201/400  real altered read 0 unread 0 of 400  level 0/54  late 583  run 1  q 333
+   P-NOCAP  err   113.927  booked 0/400  real altered read 0 unread 206 of 400  level 32/54  late 0  run 25  q 6498
+[fx m=+0.50]
+   O0       err   350.084  booked 400/400  real altered read 0 unread 0 of 400  level 0/49  late 0  run 0  q 0
+   O3       err   103.326  booked 0/400  real altered read 0 unread 195 of 400  level 25/49  late 0  run 1  q 702
+   G        err   158.555  booked 124/400  real altered read 0 unread 76 of 400  level 11/49  late 0  run 1  q 491
+   O2       err   181.682  booked 0/400  real altered read 205 unread 194 of 400  level 49/49  late 0  run 1  q 952
+   O4       err   180.079  booked 188/400  real altered read 0 unread 0 of 400  level 0/49  late 560  run 1  q 330
+   P-NOCAP  err   106.511  booked 0/400  real altered read 0 unread 195 of 400  level 25/49  late 0  run 25  q 6200
+[fx m=+1.00]
+   O0       err   584.952  booked 400/400  real altered read 0 unread 0 of 400  level 0/58  late 0  run 0  q 0
+   O3       err   113.030  booked 0/400  real altered read 0 unread 205 of 400  level 36/58  late 0  run 1  q 719
+   G        err   112.028  booked 30/400  real altered read 0 unread 90 of 400  level 19/58  late 0  run 1  q 629
+   O2       err   189.598  booked 0/400  real altered read 195 unread 205 of 400  level 58/58  late 0  run 1  q 965
+   O4       err   292.724  booked 188/400  real altered read 0 unread 0 of 400  level 0/58  late 581  run 1  q 326
+   P-NOCAP  err   111.875  booked 0/400  real altered read 0 unread 205 of 400  level 36/58  late 0  run 25  q 6351
+[fx m=-0.20]
+   O0       err   205.801  booked 400/400  real altered read 0 unread 0 of 400  level 0/52  late 0  run 0  q 0
+   O3       err   109.177  booked 1/400  real altered read 0 unread 200 of 400  level 27/52  late 0  run 1  q 707
+   G        err   183.571  booked 272/400  real altered read 0 unread 81 of 400  level 14/52  late 0  run 1  q 350
+   O2       err   185.237  booked 2/400  real altered read 200 unread 200 of 400  level 52/52  late 0  run 1  q 957
+   O4       err   119.263  booked 202/400  real altered read 0 unread 0 of 400  level 0/52  late 588  run 1  q 321
+   P-NOCAP  err   111.497  booked 0/400  real altered read 0 unread 199 of 400  level 27/52  late 0  run 25  q 6335
+[fx m=-0.50]
+   O0       err   577.606  booked 400/400  real altered read 0 unread 0 of 400  level 0/44  late 0  run 0  q 0
+   O3       err   108.552  booked 0/400  real altered read 0 unread 214 of 400  level 20/44  late 0  run 1  q 697
+   G        err   261.580  booked 144/400  real altered read 0 unread 92 of 400  level 10/44  late 0  run 1  q 504
+   O2       err   180.532  booked 0/400  real altered read 186 unread 214 of 400  level 44/44  late 0  run 1  q 924
+   O4       err   309.084  booked 205/400  real altered read 0 unread 0 of 400  level 0/44  late 585  run 1  q 317
+   P-NOCAP  err   116.526  booked 0/400  real altered read 0 unread 214 of 400  level 20/44  late 0  run 25  q 6704
+[crypto m=+0.10]
+   O0       err   105.633  booked 400/400  real altered read 0 unread 0 of 400  level 0/56  late 0  run 0  q 0
+   O3       err   144.575  booked 398/400  real altered read 0 unread 42 of 400  level 27/56  late 0  run 1  q 99
+   G        err   112.731  booked 400/400  real altered read 0 unread 3 of 400  level 2/56  late 0  run 1  q 12
+   O2       err   180.688  booked 398/400  real altered read 47 unread 42 of 400  level 43/56  late 0  run 1  q 184
+   O4       err   105.603  booked 399/400  real altered read 0 unread 0 of 400  level 0/56  late 95  run 1  q 4
+   P-NOCAP  err   158.060  booked 397/400  real altered read 2 unread 43 of 400  level 27/56  late 0  run 25  q 1080
+[crypto m=+0.25]
+   O0       err   201.078  booked 400/400  real altered read 0 unread 0 of 400  level 0/43  late 0  run 0  q 0
+   O3       err   178.834  booked 255/400  real altered read 0 unread 43 of 400  level 12/43  late 0  run 1  q 240
+   G        err   201.425  booked 390/400  real altered read 0 unread 1 of 400  level 1/43  late 0  run 1  q 22
+   O2       err   213.583  booked 255/400  real altered read 46 unread 43 of 400  level 30/43  late 0  run 1  q 323
+   O4       err   173.958  booked 331/400  real altered read 0 unread 0 of 400  level 0/43  late 172  run 1  q 76
+   P-NOCAP  err   203.246  booked 256/400  real altered read 0 unread 45 of 400  level 12/43  late 0  run 25  q 1389
+[crypto m=+0.50]
+   O0       err   348.510  booked 400/400  real altered read 0 unread 0 of 400  level 0/46  late 0  run 0  q 0
+   O3       err    87.646  booked 4/400  real altered read 0 unread 42 of 400  level 14/46  late 0  run 1  q 485
+   G        err   314.432  booked 347/400  real altered read 0 unread 0 of 400  level 1/46  late 0  run 1  q 60
+   O2       err   122.716  booked 4/400  real altered read 40 unread 42 of 400  level 27/46  late 0  run 1  q 563
+   O4       err   214.314  booked 221/400  real altered read 0 unread 0 of 400  level 0/46  late 371  run 1  q 234
+   P-NOCAP  err   111.961  booked 4/400  real altered read 2 unread 42 of 400  level 14/46  late 0  run 25  q 1714
+[crypto m=+1.00]
+   O0       err   586.001  booked 400/400  real altered read 0 unread 0 of 400  level 0/60  late 0  run 0  q 0
+   O3       err    89.717  booked 1/400  real altered read 0 unread 44 of 400  level 14/60  late 0  run 1  q 488
+   G        err   295.292  booked 182/400  real altered read 0 unread 0 of 400  level 1/60  late 0  run 1  q 221
+   O2       err   126.645  booked 1/400  real altered read 45 unread 44 of 400  level 35/60  late 0  run 1  q 581
+   O4       err   329.607  booked 204/400  real altered read 0 unread 0 of 400  level 0/60  late 384  run 1  q 308
+   P-NOCAP  err   113.847  booked 0/400  real altered read 3 unread 45 of 400  level 14/60  late 0  run 25  q 1424
+[crypto m=-0.20]
+   O0       err   207.375  booked 400/400  real altered read 0 unread 0 of 400  level 0/55  late 0  run 0  q 0
+   O3       err   191.949  booked 248/400  real altered read 0 unread 49 of 400  level 16/55  late 0  run 1  q 259
+   G        err   208.876  booked 399/400  real altered read 0 unread 0 of 400  level 0/55  late 0  run 1  q 6
+   O2       err   233.255  booked 248/400  real altered read 50 unread 49 of 400  level 37/55  late 0  run 1  q 357
+   O4       err   176.681  booked 322/400  real altered read 0 unread 0 of 400  level 0/55  late 177  run 1  q 85
+   P-NOCAP  err   217.838  booked 243/400  real altered read 1 unread 51 of 400  level 18/55  late 0  run 25  q 1630
+[crypto m=-0.50]
+   O0       err   583.903  booked 400/400  real altered read 0 unread 0 of 400  level 0/56  late 0  run 0  q 0
+   O3       err    86.838  booked 0/400  real altered read 0 unread 40 of 400  level 13/56  late 0  run 1  q 491
+   G        err   540.253  booked 365/400  real altered read 0 unread 1 of 400  level 1/56  late 0  run 1  q 43
+   O2       err   133.042  booked 1/400  real altered read 51 unread 40 of 400  level 35/56  late 0  run 1  q 595
+   O4       err   320.528  booked 201/400  real altered read 0 unread 0 of 400  level 0/56  late 381  run 1  q 309
+   P-NOCAP  err   100.609  booked 0/400  real altered read 1 unread 40 of 400  level 13/56  late 0  run 25  q 1392
+S1-1 (marginal books, clean lower in (-4bps, 0]): mean |lower - clean| and sign flips
+   m=+0.10: books 1500, err O0 0.000007, err O3 only 0.000018, err O3+O6 0.000006, err P-ONEDATE 0.000034, flips O0 13, flips O3 only 10, flips O3+O6 9, flips P-ONEDATE 0
+   m=+0.25: books 1500, err O0 0.000022, err O3 only 0.000077, err O3+O6 0.000007, err P-ONEDATE 0.000094, flips O0 36, flips O3 only 23, flips O3+O6 9, flips P-ONEDATE 0
+   m=+0.50: books 1500, err O0 0.000072, err O3 only 0.000185, err O3+O6 0.000009, err P-ONEDATE 0.000152, flips O0 143, flips O3 only 33, flips O3+O6 17, flips P-ONEDATE 1
+   m=+1.00: books 1500, err O0 0.000160, err O3 only 0.000498, err O3+O6 0.000008, err P-ONEDATE 0.000261, flips O0 354, flips O3 only 0, flips O3+O6 12, flips P-ONEDATE 0
+GREEN K1 O3 mark error < O0 at |m|>=0.25
+GREEN K2 O3 alters 0 real moves with a 1h reading
+GREEN K3 O3 books fewer prints than O0 at |m|>=0.25
+GREEN K4 S1-1 |error| O3+O6 <= half O0 at m>=0.25
+GREEN K5 O3 quarantine run 1, 0 bars late
+RED (as required) P-NO1H (O2) RED on K2
+RED (as required) P-NOCAP RED on K5
+RED (as required) P-HOLD (O4) RED on K5
+RED (as required) P-ONEDATE RED on K4
+GREEN (PLANT NOT CAUGHT) P-LEVELG (G) RED on K3
+VERDICT: NOT GREEN
+exit 1
