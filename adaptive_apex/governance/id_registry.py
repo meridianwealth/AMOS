@@ -3571,6 +3571,9 @@ CL_DISPOSITION: dict = {
     # record and each promoted block carries door_p's MEASURED over-rejection at its bar, PROVISIONAL R-CL1346-1 (E3).
     # Build 525ffa4c
     "1346": FOLDED_DONE,
+    # F74 / CL-1445 (session A6, 2026-12-14, ledger addendum 1764; vault 915d8e03): the focused-set scanner finder
+    # reads a scan written as the glob MODULE function (readback_census.load), 2163 pairs added, 0 lost. Build 4ac6752c
+    "1445": FOLDED_DONE,
 }
 
 
