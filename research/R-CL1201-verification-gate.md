@@ -1,6 +1,6 @@
 # CL-1201: every production EODHD read bypasses the vendor verification gate — four steps
 
-**Four-step: step 3 of 4**
+
 
 Cluster F14-VENDOR-FETCH-AND-TIME, hand #16. Session A10, worktree wt-A10, 2026-12-14. The row is
 engineering (`eng`), and the fix's default is self-resolved and built PROVISIONAL under the hand's routing.
@@ -165,3 +165,86 @@ R-CL1217-1, there is no Monte Carlo. The planted run, written before the build a
 - **Twin T2.** A VERIFIED scope in `ENFORCED_SCOPES` proceeds.
 
 **Decision rule (fixed now).** Build O3 if P1-P5 are RED on HEAD and every P and T is GREEN on the build.
+
+## 5. Step 4 — results, against the pre-registration at 2b6ac9b2
+
+`tests/test_cl1201_verification_scope.py`, written after the pre-registration and before the build:
+
+| Node | On HEAD 2b6ac9b2 | On the build |
+|---|---|---|
+| P1 `.US` daily names `us_eod` VERIFIED with the 2026-08-21 log | RED (`KeyError: 'verification'`) | GREEN |
+| P2 `.CC` daily names `crypto` UNVERIFIED | RED | GREEN |
+| P3 intraday (`_eodhd_intraday`, urlopen stubbed) names `us_intraday` UNVERIFIED | RED (`KeyError`) | GREEN |
+| P4 no production library call site passes the bypass | RED (`market_data.py` 1192 and 1267, `aux_feeds.py` 200) | GREEN |
+| P5 an ENFORCED unverified scope refuses its fetch, and no file is written | RED (no `ENFORCED_SCOPES`) | GREEN |
+| T1 nothing enforced: `.US`, `.CC`, `.FOREX` and `.LSE` all fetch, each adapter built with a registry | RED (no `ENFORCED_SCOPES`) | GREEN |
+| T2 an ENFORCED VERIFIED scope still fetches | RED | GREEN |
+| `scope_of` reads each scope | RED | GREEN |
+
+**VERDICT by the rule fixed at 2b6ac9b2: BUILD O3.** P1-P5 were red on HEAD, and every node is green on
+the build. The twins were also red on HEAD; they need the new names, which the rule did not require them
+to have.
+
+**Simulation leg (planted run):** tests/test_cl1201_verification_scope.py
+
+## Differential
+
+- **K1, the gate is unwired** (the row's reading). This predicts that the record exists and the callers
+  pass the bypass. Confirmed: a record exists (§19), and seven call sites bypass.
+- **K2, the gate was never meant for production reads.** This predicts that the adapter's contract
+  permits a default bypass. Refuted by its own docstring: *"never as a silent default."*
+- **K3, the record does not cover what the loops read.** This predicts that the record's scope is narrower
+  than the reads. Confirmed (step 1): US end-of-day equity alone. **K1 and K3 are both true.** Wiring the
+  gate on the record as it stands (O1) would certify unsampled scopes. That is why the build records scope,
+  not just the vendor.
+
+## Gap (R3)
+
+**Missing:** a durable, per-scope record of which vendor data has been verified, consulted on every EODHD
+read path. **What the system does in its absence:** every read bypasses the gate. Nothing says which
+scopes were never sampled. The intraday path cannot be gated at all.
+
+## Classification
+
+Not a kept kind (no Sharia, live-order or money row, and not F203). RECORD mode changes no read. Moving a
+scope to ENFORCED is a change to what the loops can read, which is Hussain's, and it is not done here. No
+new number enters a decision path.
+
+## Pre-mortem
+
+Assume this failed in a month. Why?
+- **A scope string drifts.** For example, a `.US` symbol read at `"daily"` is called intraday. `scope_of`
+  takes the interval spellings the paths use: `1d`, `daily`, `ohlcv`, `d`, `eod`. The test pins each scope.
+- **A caller catches `VendorVerificationAbsent` as a generic fetch error once a scope is enforced.** That
+  is acceptable: an enforced refusal is a refused fetch, and nothing is enforced today.
+- **Someone adds a RECORDED row without a logged sample pull.** The row cites a `log_ref`, and the
+  comment above `RECORDED` says it is a human's verdict.
+- **The aux sidecars still do not carry the state.** That is a stated LIMIT, below.
+
+## Own measurement
+
+Derived from data: the live cache's file names by scope (step 1, measured 2026-12-14). Of the files the
+loops keep current, only the `us_eod` scope (741 daily and 340 ohlcv) is in the logged sample's scope.
+
+## Reconciliation
+
+- **Code.** The adapter contract and seven callers contradicted each other (clause (a)). The intraday path
+  sat outside the adapter.
+- **Vault.** CL-1201 says the gate "checks nothing".
+- **Record.** §19 logged one scope and its own verdict line limits itself to the wave-1 rows.
+- **Research.** The vendor sources each scope differently, and the scope studies treat quality as
+  per-scope.
+- **Where they disagree, and why.** The row's cure (drop the bypass) assumes one vendor-level record means
+  verified. That is an assumption the vendor's own page and the scope studies overturn.
+
+**Stated LIMITS.**
+- RECORD mode refuses nothing.
+- The aux sidecars carry no state yet.
+- Four one-off fetch scripts keep the bypass (`fetch_and_screen_named_instruments.py`,
+  `fetch_constituent_volume.py`, `fetch_crypto_universe.py`, `fetch_extended_panel.py`).
+- Binance paths are another vendor and are out of scope.
+
+**Agreement:** the code reading, the store measurement, the research and the planted run agree that
+EODHD's verification covers one scope of the several the loops read, and that the honest state is that
+scope VERIFIED and the rest UNVERIFIED and named. They disagree with the row's own cure, which would have
+certified every scope from the one sample.
