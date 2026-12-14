@@ -124578,3 +124578,35 @@ LEFTOVERS:
 - LIMIT — a week whose bar is below 2e-5 (m above about 2000) reads UNMEASURED with no effective level
 
 FILES. `adaptive_apex/research/batch_control.py`, `tests/test_cl1346_door_p_tail_record.py` (new), `research/R-CL1346-1-door-p-tail.md` (section 7), at 525ffa4c. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`, the Status cell of CL-1346.
+
+
+## Addendum 1757 — CL-1416 RULED in part: addendum 1712's "stick to the design" reads as the design's GATED cutover (R-CL1416-1 Q1, option B) (2026-12-14)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-14, one question at a time, on A11's READY note research/R-CL1416-creation-sole-source.md (prereg 6081706c, gate d4d10c95, results 043e6f40). Asked: (A) cut over now, the fabric's targeting table creation's sole instrument source today (keeps 120 of 1,258 instruments, drops every forex, commodity, sukuk, REIT and certified-fund cell, re-opens Q3 of addendum 163), or (B) the design's gated cutover: until the 2027-01-01 phase boundary the table only reorders creation's queue and filters nothing, and at the boundary it becomes the sole source only if the pre-registered comparison (2026-09-01) shows it at least the incumbent's equal over the full phase; recommendation B. He asked first: "for A336, you're recommending the queue should be what the fabric passes down but creation would still have the whole universe to check ? yes or no"; answered yes (until the boundary creation still checks the whole universe; the table moves its targets to the front). He then answered "yes", read as B.*
+
+RULINGS: CL-1416 — RULED by Hussain, 2026-12-14: *"yes"* (R-CL1416-1 Q1: option B, the gated cutover at the 2027-01-01 phase boundary under the 2026-09-01 pre-registration; until then the table reorders and filters nothing); assigned to A11. Still open: Q2, whether the cutover pre-registration is re-ruled (the gate failed power criterion C2: a table 20% better cuts over only 0.53-0.55 of the time), which comes to him only with its own four-step note.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the O-B reader (creation consumer reads `mode` and `cutover_ref`, filters only on `sole_source` with a reference) `CL-1416` (BUILD)
+- Q2's four steps (re-rule the cutover pre-registration for power on (b)?) `CL-1416` (RESEARCH)
+
+## Addendum 1758 — CL-1293 RULED: J8 reads exactly, except the bars CL-1026's rule drops and records, each re-derived from the bytes (R-CL1293-1, O3) (2026-12-14)
+
+*Session amos-assistant, live tree. Hussain's word taken at this terminal on 2026-12-14 on A15's READY note research/R-CL1293-1-j8-recorded-drops.md (prereg 23bfdf3c, replication prereg 03428eaa, gate aa5c19e0, GREEN). Put to him in plain terms: option 1 (O3 with R-a to R-d), J8 lets through only the recorded deleted days, each checked genuine, and stays exact on every other day (live cache: 436 kept stems pass; caught every plant, the rule-defect plant 823 of 823, where O2 caught 0); option 2 (O4), stop CL-1026 dropping bars on a tie, which puts NOVO-B.CO's holiday bars (48 at 2x) back on the money path. He asked "plain terms", then answered "yes", read as option 1. This narrows 751's "a tie reads byte-identically" by the bars CL-1026 records, which CL-1026 already did in practice.*
+
+RULINGS: CL-1293 — RULED by Hussain, 2026-12-14: *"yes"* (R-CL1293-1: O3 with R-a to R-d); assigned to A15.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the O3 J8 reading, built uncommitted in wt-A15 `CL-1293` (BUILD)
+
+## Addendum 1759 — two research spends approved: R-CL1411-1's R1/V1 (about USD 1) and R-CL1044-1's R1/V1 (under USD 6) (2026-12-14)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-14, one question at a time. F330's close owed only R-CL1411-1's two paid checker runs (refetch_check, verify_claims) on research/R-CL1411-1435-shadow-slice.md, about USD 1: "yes". A2's F85 asked the same for R-CL1044-1 on research/R-CL1044-1-e2-3-instrument-four-steps.md, estimated under USD 6 (A14's V1 for F85 cost USD 0.90): "yes". Spends only; no row is ruled.*
+
+RULINGS: none (two spends approved, each *"yes"*: R-CL1411-1 R1/V1 to A14, R-CL1044-1 R1/V1 to A2).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
