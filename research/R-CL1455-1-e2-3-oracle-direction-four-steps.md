@@ -52,3 +52,29 @@ limits and they carry here).
 
 **What step 1 leaves standing:** E3 (if its hours are stable) and E4 (if its precondition can be made to bite). E1 and
 E2 are each half of E3 and break alone; E0 leaves the hazard unguarded; E5 is out.
+
+**Four-step: step 2 of 4** (step 1 committed eb97906a)
+
+## 2. Step 2: sources, graded, quoted from full text, at each break of step 1
+
+No new research leg: the sources at these breaks are the ones R-CL1044-1 step 2 graded, each re-checked by this session
+from the full text extracted locally from the fetched PDF (`pypdf`, whitespace and hyphenation normalised; R-CL1044-1's
+re-fetch record 268a8545 lists the same three URLs as unreadable to the checker's fetch, and this session's extraction
+found every quote). One NEW quote from U1 was found the same way on 2026-12-14 ~21:00Z and is marked so.
+
+| Grade | # | Finding | Verbatim | Source | Depth |
+|---|---|---|---|---|---|
+| A | U1 | Hour-of-day effects in BTC spreads on a 24h venue are real and strongly significant | *"the bid-ask spread and trading volume exhibited both the day of the week and the hour of the day effects"* | Milobedzki 2023, Ekonomia i Prawo 22(2), apcz.umk.pl/EiP/article/download/40510/35947/114270 | FULL TEXT |
+| A | U1' (NEW) | **Argues against fixing hours from one period:** the hour effects change size with the regime | *"the effects differ in the magnitude across the peace and war periods in the Ukraine being mostly smaller in the latter one"* | same | FULL TEXT |
+| A (COS interest stated in R-CL1044-1) | U5 | A post-data change carries bias even when reported | *"There is certainly increased risk of bias with deviations from analysis plans after observing the data, even when changes are reported transparently"* | Nosek et al. 2018, errorstatistics.com/wp-content/uploads/2017/07/nosek-et-al-preregistration-revolution.pdf | FULL TEXT |
+| A | U6 | A partially correct oracle is usable; an oracle is not widened by union | *"While test oracles cannot, in general, be both sound and complete, we can, nevertheless, define and use partially cor- rect test oracles"* | Barr et al. 2015, IEEE TSE 41(5), discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf | FULL TEXT |
+
+**What step 2 does to each break.**
+- **E3 now (hours from P3):** U1 supports the existence of an hourly shape; **U1' argues the other way on its
+  stability**: the same paper finds the hour effects change size across two regimes four months apart. Our record is 60
+  days in one regime (P1: 6 to 17 days an hour). A direction fixed now from P3 is exposed to exactly the drift U1'
+  describes, and U5 adds the bias of choosing it after the FAIL was seen.
+- **E0 and E4 (amend nothing now):** U6 says an oracle that is complete and not sound is a usable oracle; with Apex FLAT
+  its FAIL is the half that holds (P4). Nothing in step 2 says the unsoundness must be mended before it can bite.
+- **E4's weak point (a precondition can be missed):** no source addresses it; it is a question of mechanism, which step
+  3 answers from the code.
