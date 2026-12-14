@@ -65,3 +65,21 @@ def witness_status(asset_class: str) -> str:
     return (f"{asset_class}: {n} of {REQUIRED} witnesses available "
             f"({names}) — marks stay [SIM]; VERIFIED only from the "
             "venue (MX-10); cross-check engine not yet wired")
+
+
+#: F14 / CL-1217, R-CL1217-1 V0 (PROVISIONAL; research/R-F14-16-rulings-1111-1217.md section 3): the one
+#: vendor the Stage 1 paper book's legs AND its buy-and-hold comparator are both read from. T1 steps each leg
+#: on the cache `market_data` writes, and S1-1's comparator is `milestone_score._closes` over the same cache.
+CROSS_CHECKS_RUN = 0
+
+
+def book_declaration() -> str:
+    """The sentence a Stage 1 measure carries so its value cannot read as more than it is (V0). It declares
+    the common mode: the strategy series and the comparator come from one vendor, and no second witness
+    cross-checks either, so a vendor fault and a strategy result cannot be told apart. It detects nothing.
+    The next step is V2, the executing broker's own daily history (`runtime/broker_bars.py`) as a second
+    witness for the IBKR- and Kraken-routed legs. That is engineering, and it is NOT built. V1, a bought
+    second feed, is a spend that is Hussain's alone (WO-2026-09-16-BT-G04)."""
+    per = "; ".join(f"{c} {witness_count(c)} of {REQUIRED}" for c in ("equity", "fx", "crypto"))
+    return (f"single witness: legs and comparator both read EODHD, {CROSS_CHECKS_RUN} cross-checks run "
+            f"({per} available), so a vendor fault and a strategy result cannot be told apart (CL-1217 V0)")

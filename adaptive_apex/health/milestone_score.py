@@ -406,7 +406,8 @@ def read_value_proposition(root: str, run_on: str, measure: str) -> Reading:
     note = f"; left out: {', '.join(left)}" if left else ""
     detail = (f"window {w.start}..{w.end} ({w.n} periods): book {w.book_mean:+.5f}, "
               f"buy-and-hold {w.hold_mean:+.5f}, cash 0 a period; excess over "
-              f"{w.better} {w.excess_mean:+.5f}, lower 95% {w.lower:+.5f}{note}")
+              f"{w.better} {w.excess_mean:+.5f}, lower 95% {w.lower:+.5f}{note}; "
+              f"{_witness_note()}")
     return Reading(measure, MET if w.met else NOT_MET, MET if w.met else "FAILED",
                    "PAPER", w.end, (T1_STATE_REL, REGISTRY_REL, "data/cache"),
                    _S11, detail)
@@ -464,7 +465,14 @@ def read_continuation(root: str, run_on: str, measure: str) -> Reading:
     c = S.continuation(w, equity_gbp=equity, cost=S.cost_on(S.read_costs(root), w.end))
     reason = "FAILED" if c.state == NOT_MET else (MET if c.state == MET else "NO_RECORD")
     return Reading(measure, c.state, reason, "PAPER" if c.state != UNMEASURED else None,
-                   w.end, (T1_STATE_REL, T2_STATUS_REL, S.COST_REL), _S16, c.detail)
+                   w.end, (T1_STATE_REL, T2_STATUS_REL, S.COST_REL), _S16,
+                   f"{c.detail}; {_witness_note()}")
+
+
+def _witness_note() -> str:
+    """F14 / CL-1217 V0 (PROVISIONAL): the common-mode declaration a reading of S1-1's window carries."""
+    from adaptive_apex.data_vendors.witnesses import book_declaration
+    return book_declaration()
 
 
 def read_prl_trail(root: str, run_on: str, measure: str) -> Reading:
