@@ -250,3 +250,63 @@ The inputs are exactly those of section 4.1.
 **Decision rule:** GATE PASS = I1 and I2 hold on every seed, and P1 and P2 are RED on every seed. On PASS, the R0 recommendation stands as written. On a RED, the recommendation is restated with the failure beside it, and no bar is moved in the same act (R3).
 
 *Dated correction, 2026-12-14 (session A3), made BEFORE any gate code was written or run and before any draw was seen:* I2's analytic crossing was mis-stated as 1.75 / ((k - r)/1e4). It is wrong. While the minimum binds (N < 1.75 / (r/1e4), i.e. below USD 972 at r = 18 bps and USD 1,458 at r = 12), IBKR's per-side cost is 1.75e4 / N bps, so IBKR <= k exactly when N >= 1.75e4 / k: USD 218.75 at k = 80 and USD 460.53 at k = 38. Both are below 972, so the minimum binds at the crossing for every r in {12, 15, 18}, and the crossing does not depend on r. These are the figures section 1.2 derived and plant P2 already names (218.75 against 460.53). The struck formula would have given 282.3 at k = 80, r = 18. The bar itself (within 1%) and every other bar, plant and the decision rule are unchanged. Caught by re-deriving the crossing before writing the gate. The failure is the one A15 recorded in R-CL778 section 15: a pre-registered figure not checked against its own arithmetic before committing.
+
+## 6. Step 4 results (2026-12-14; these answer the pre-registration committed at b6d18d08, corrected at a80126bc before any code, gate alone at 4d77e9cf)
+
+**Simulation leg:** scripts/mc_cl1108_ibkr_breakeven.py
+
+`py -3.14 scripts/mc_cl1108_ibkr_breakeven.py --seed 1108 --seed 20261214 --seed 1702671158` (fresh seed drawn by `secrets.randbelow`), 200,000 draws per scenario per seed. The record is `artifacts/cl1108_ibkr_breakeven_2026-12-14/result.txt`.
+
+| seed | I1: P(IBKR < Kraken) at real sizes, k=80 / 38 | I2 worst rel. err | P1 (no minimum) at real sizes | P2 worst rel. err | pilot sizes, k=80 / 38 (reported) |
+|---|---|---|---|---|---|
+| 1108 | 0.0 / 0.0 | 8.0e-06 | 1.0 / 1.0 (RED) | 1.105 (RED) | 0.7987 / 0.6030 |
+| 20261214 | 0.0 / 0.0 | 8.0e-06 | 1.0 / 1.0 (RED) | 1.105 (RED) | 0.7979 / 0.6027 |
+| 1702671158 (fresh) | 0.0 / 0.0 | 8.0e-06 | 1.0 / 1.0 (RED) | 1.105 (RED) | 0.7984 / 0.6032 |
+
+Crossings: USD 218.75 at k = 80 and USD 460.53 at k = 38, for every r in {12, 15, 18}.
+
+**Verdict, by the pre-registered rule: GATE PASS.** I1 and I2 hold on every seed, and P1 and P2 are RED on every seed. R0 stands as written in section 4.
+
+**What the reported figure says, and its limit.** At pilot-like sizes (log-uniform USD 100-5,000, a priori), IBKR's fee plus an unmeasured spread of up to 20 bps undercuts Kraken in about 80% of draws at 80 bps and about 60% at 38. That is the size trigger's reason, measured. It is NOT a finding that IBKR is cheaper for the estate. The share is set by the a priori size range, and no strategy has evidence for an order that size. Both spreads are unmeasured (R4 (c)).
+
+**Did it miss a scenario the research covered?**
+- The 1% cap (US-scoped) is drawn half the time, and it only lowers IBKR's cost below USD 175, where it is still 100 bps.
+- A flat 18 bps UK fee (the 403 snippet, not cited) is inside the r range.
+- A monthly custody fee (USD 0.15, C, US) is not modelled. It only raises IBKR's cost, so it cannot reverse I1.
+- The 2027-10-25 regime is not a cost and is carried as a re-raise condition.
+- Withdrawal and omnibus holding are not costs. They are the Sharia facts R1 reads.
+
+### 6.1 Break test before adopting (the seven checks)
+
+1. **Reused holdout:** none. No strategy data is judged; the fills are cost observations.
+2. **Hindsight labels:** none. The sizes are what was traded, and no outcome is labelled.
+3. **Small N per cell:** 14 fills is small. I1 does not lean on N: the arithmetic bound (cheapest IBKR draw at the largest fill is 100 bps, above Kraken's 80 + 20) holds for any fill below USD 175. The fills fix only that the estate trades there.
+4. **Uncounted trials:** none. No creation or judge trial was opened.
+5. **Cost differences:** this IS the cost comparison. Kraken's figures are the registry's (80) and the ruled rung (38). IBKR's are B, second-hand, and the 403 limit is stated in section 2.
+6. **A settled ruling it re-opens:** none. Addenda 379 and 1596 (Kraken AoP, USD) stand, and §8's stored venue route stands. R0 keeps both.
+7. **An existing module it duplicates:** none. R0 builds nothing. The gate prices IBKR by formula because no estate path exists (`cell_cost.py` line 1004 routes crypto to kraken only), which is the finding.
+
+**Agreement:** the code (no IBKR crypto schedule; `cell_cost.py` routes crypto to kraken; §8's venue route in `crypto_screening.py`), the record (ledger line 52354's "a question the estate should not be asking"; addenda 379 and 1596) and the research agree on every point below:
+- at every size the estate has traded, Kraken is cheaper by 11-233x;
+- the IBKR route pays only above USD 219, or USD 461 on the AoP rung;
+- no standard-setter rules on the custody route.
+
+They **disagree** in two places, both recorded rather than resolved (R4 (a)):
+- CL-1108's premise ("a venue with a materially lower rate") against the fills store: true only above the crossing.
+- Paxos's own page ("limited to U.S. residents") against IBKR UK's 2024 release (UK custody "provided by Paxos Trust Company").
+
+**Four-step: step 4 of 4**
+
+RULINGS: R-CL1108-1 to Hussain via amos-assistant. The recommendation is R0:
+- no IBKR crypto schedule or route;
+- CL-1108 disposed as costed and compared;
+- the Sharia question on the IBKR custody route NOT put now;
+- re-raise at an order of USD 461 a side or more (USD 219 before the AoP deposit), at 2027-10-25, or on a primary fee read showing a lower minimum. A re-raise starts with R1, his portal read of the IBUK custody facts.
+
+The alternative is R1 now. Nothing is built on either answer.
+
+### 6.2 LEFTOVERS
+
+- RULING R-CL1108-1: R0 (recommended) or R1 now.
+- RE-RAISE CL-1108: a crypto order at or above USD 461 a side (USD 219 before the AoP deposit), or 2027-10-25, or a primary IBUK fee read with a lower minimum.
+- UNMEASURED: the book spread at Kraken and at Paxos / Zero Hash (grade E, a quote capture worth pre-registering); the IBUK custody form and withdrawal right (his portal, R1).
