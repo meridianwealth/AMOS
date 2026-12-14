@@ -1,6 +1,6 @@
 # R-CL1179 — weekly and monthly bar sizes in the hunt, by the four steps (F131 / CL-1179)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session A11, worktree wt-A11, 2026-12-14. Handed by the dispatcher (batch B-2026-12-11c, Hussain "yes"), RULING-HELD:
 research by the four steps, then build the recommendation PROVISIONAL (R-CL1179-1).
@@ -174,3 +174,30 @@ listed, marked **abstract only, NOT USED**, and nothing below rests on it. Sourc
   reports a diversification gain from a weekly component (costs not counted).
 - **Not found:** no source tests a weekly or monthly BAR arm against a daily arm at a matched horizon net of costs, and
   none tests crypto or FX at our costs. That is the reason step 4 measures it on planted worlds rather than citing it.
+
+## 3. Step 3 — refine, and the recommendation
+
+**Refinements, each from a break above.**
+- **O2 is dropped.** Its weekly arm moves the horizon five-fold (Kurth et al.: horizon is what moves results) and its
+  monthly arm cannot be judged: 0.02 to 0.26 trips a year (step 1, 1.2 O2 (b)). No refinement makes a monthly arm on
+  20-30 years of data testable at a trade count a verdict can stand on.
+- **O3 refined to O3' (weekly arm, time-faithful grids, counted in its own pool):** the only honest form of a weekly
+  arm. It is charged as new trials (MinBTL, PBO) for a series that agrees with the daily arm at 80-99% of week-ends.
+  Step 4 measures whether the counted pool gains power anyway.
+- **O4 refined to O4' (a weekly decision cadence, trend families only, inside the 1d arm's counted pool):** reversion
+  families are excluded because step 1 shows they lose (US stretch net>D 0.25). Newfound's timing-luck objection is
+  carried as a limit: one fixed week-end is one schedule.
+- **O1 refined to O1' (no new arm; the exclusion recorded with its evidence):** the row's own gap is that the longer
+  bar sizes are *"excluded by a config list rather than by any evidence"*. O1' keeps the five arms and writes the
+  exclusion of 1w and 1mo, with this note as its basis, into `config/hunt_config.yaml`, and the hunt plan carries it,
+  so a reader of the plan sees that the longer sizes were measured and why they are not hunted.
+
+**THE RECOMMENDATION (R-CL1179-1): O1'.** Add no weekly or monthly arm; record the exclusion and its evidence where the
+hunt reads its arms. Reason: on our stores a longer bar size finds nothing the daily arm lacks at a detectable size
+(differences a fifth of one SE or less), the monthly arm is untestable, a weekly arm is mostly a correlated copy that
+MinBTL charges in full, and no source tests a longer bar arm against daily at a matched horizon net of cost.
+
+**What would change it, fixed now so step 4 cannot be read to suit:** O4' (cadence) replaces nothing in O1' but is
+ADDED to the recommendation, for the cost levels where step 4 finds its counted gain material on every seed; O3'
+displaces O1' only if its counted gain is material on every seed AND exceeds O4''s by the materiality margin. The
+rule and its numbers are section 4's.
