@@ -124715,3 +124715,64 @@ LEFTOVERS:
 - J8's re-derivation knows CL-1026's rule at version 1 only, so a change to that rule fails J8 until J8 is brought with it `LIMIT — by design, R-a of the ruled R-CL1293-1 (addendum 1758)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1767 — F14 hand #16: three kept-kind rows split out to F343 on Hussain's word; CL-1113 and CL-1374 built; CL-1111 W15 and CL-1217 V0 built PROVISIONAL (2026-12-14)
+
+*Session A10, worktree wt-A10. Cluster F14-VENDOR-FETCH-AND-TIME, hand #16 (batch B-2026-12-11c, Hussain "yes"). The claim was refused on 2026-12-11 and again today on three kept kinds (ledger 0766b79b), so the split was asked of him through amos-assistant.*
+
+**The split, at d36c1c8f.** Hussain at A10's terminal, 2026-12-14, verbatim: *"yes for the split question."* CL-979 ([LIVE PATH], T2's FX decision stamp), CL-1383 ([CAPITAL / ALLOCATION], the cross-venue pair correlation) and CL-1450 (the bar refresher never asks for ISUS.LSE, the leg nearest a first live order) moved out of F14 into a new cluster, F343-VENDOR-KEPT-KINDS, in `tools/fold_clusters.py`. No row is lost. Each waits for his ruling after its four steps. F343 has no owner and is not built here. The claim was then granted PROVISIONAL at 297a8cbc on `research/R-F14-16-rulings-1111-1217.md` (READY), past CL-1111 and CL-1217.
+
+**CL-1113, built at be488b7d (engineering, no ruling).** The paper step stepped FX bars dated on a weekend. Live caches carry 18, 16 and 17 weekend bars since 2026-09-01 on three FX legs, with real moves, and 2 of 10 Saturday leg-bars moved equity. `forward_series.off_session` drops a close the venue's own session calendar calls closed, before T0 and T1 consume the series. That is `series_clock`'s ruled rule for a close on a weekday calendar's weekend; the return across the gap still carries the move. The record names the dropped dates. **Limit:** creation's backtest still reads weekend bars, so a forward FX signal can differ from the backtest's by exactly the dropped dates, and the record names them. Note: `research/R-CL1113-weekend-bar-step.md`.
+
+**CL-1374, built at be488b7d (engineering, no ruling).** `HC.freshness` graded every series against its own last fetch day, so a frozen cache read fresh, and the refresher's FAILED asks were read by nothing. `freshness_wire.paper_book_reading` grades the paper book's own files (the refresher's `bar_refresh.targets`) at the RUN day and reads the run day's FAILED asks. Either turns component 50 AMBER, with the series named. Grading the whole cache at the run day instead was measured and rejected: it flags 1,393 of 3,705 sidecars. Measured live 2026-12-11: 46 targets, 1 stale (ISUS.LSE, 4 bars behind), which is CL-1450. Note: `research/R-CL1374-paper-book-freshness.md`.
+
+**CL-1111, R-CL1111-1 W15, built PROVISIONAL at 41fe3db2.** What it fixes: T1 credited every `.US` dividend gross, but the account is a UK company's and pays US withholding at source. Four steps READY (gate 19ec5738, verdict BUILD W15, results 29178e97).
+- **What it does.** New `adaptive_apex/testing/withholding.py`. T1 steps a `.US` daily leg on adjusted_close with each dividend credited net of 15%. The rate is the US-UK treaty, Art. 10 (grade A). It is 30% without a W-8BEN-E on file, which is Hussain's fact to confirm.
+- **Where the dividend comes from.** The leg's own ohlcv cache. A split or share-distribution date, or a factor step of 10% or more, is never taxed.
+- **ADRs.** The book's three ADRs of non-US issuers (PSO.US, AIQUY.US, ATEYY.US) stay gross and are NAMED: issuer-country rate UNMODELLED.
+- **Where it applies.** Only the series handed to the step. T0 and the F16 consumed record keep the vendor's gross bytes, so the tax never reads as a parity break or a restatement.
+- **Revert.** `WITHHOLDING = False`.
+- **Found at the build, and fixed.** The vendor prints close and adjusted_close to 4 decimals, so adjusted_close/close moves by rounding every day. The gate's arm taxed every positive rounding step: AAPL 2026 counted 108 "ex-dates" against 4 real.
+- **The fix.** A floor derived from the file's own printed decimals (half a unit on each of the four prints). Measured over 340 `.US` ohlcv files from 2016: 373,761 rounding steps (the largest 7.6e-4, on low-priced names) against 9,726 real ex-dates; 62 real steps lie within 3x the floor.
+- **The gate's verdict still covers the arm.** With `printed_decimals` None the arm is the gate's. The gate re-run with the module's arm holds on seeds 1111, 20261211 and 61111, with plant W0 failing (i) on 500 of 500 each. A test pins the equality.
+- **Limits** (all in the module's docstring):
+  - T1's signals read the net series; creation and T0 read gross.
+  - A dividend on a bar booked before the ohlcv file holds its ex-date stays gross.
+  - A new `.US` ADR is taxed at 15% until it is listed.
+- **What the mechanism does that the check does not require.** It reads the dividend from the same file and vendor as the stepped series. It names what it cannot model rather than zeroing it. It refuses to tax rounding.
+
+**CL-1217, R-CL1217-1 V0, built PROVISIONAL at 5bfcb4d1.** What it fixes: the legs and the S1-1 comparator both come from one vendor, and no reading said so.
+- `witnesses.book_declaration` puts the common mode on the Stage 1 readings over S1-1's window (`milestone_score.read_value_proposition` and `read_continuation`): legs and comparator both read EODHD, 0 cross-checks run, so a vendor fault and a strategy result cannot be told apart.
+- It detects nothing and moves no figure. An AWAITING reading, which measures nothing, carries no declaration.
+- **V2 is NOT built** and stays open: the broker's own daily history (`runtime/broker_bars.py`) as a second witness for the IBKR- and Kraken-routed legs, needing a settled-bar reading rule.
+- **V1 is a spend**, Hussain's alone (WO-2026-09-16-BT-G04).
+
+**Tests (S2):**
+- `tests/test_cl1113_weekend_bar_step.py` and `tests/test_cl1374_paper_book_freshness.py`, run together on the build's parent eac10f32: the 3 CL-1113 plants and 2 CL-1374 plants red, 6 twins green (11 collected).
+- CL-1113 and CL-1374 focused: 111 collected, 111 passed.
+- `tests/test_cl1111_withholding.py`: 7 collected; on HEAD db2aae99, 7 failed (module absent); 7 passed after.
+- W15 focused: 401 collected, 401 passed; live lane: 1 collected, 1 passed.
+- `tests/test_cl1217_single_witness.py`: 5 collected; on HEAD db2aae99, 4 failed (3 plants, plus 1 twin needing the new function); 5 passed after; with `tests/test_cl746_s42_instruments.py`: 29 collected, 29 passed.
+- V0 focused: 174 collected, 174 passed.
+- `tests/test_fold_clusters_open_work.py` (split): 9 collected, 9 passed.
+
+**Still open in this cluster:**
+- CL-1201: every production EODHD read bypasses the vendor verification gate. Turning the gate on is fail-closed on every loop read, so it needs its own four steps before a build.
+- CL-1156: the discovery catalogues are never refreshed. It changes the universe (FIX_DRILL step 6), so four steps come first, then a PROVISIONAL build or the sitting.
+- The R-CL1217-1 V2 build.
+- Hand #16's older rows: CL-856, CL-984 and the rest per the board.
+
+RULINGS:
+- R-CL1111-1 — PROVISIONAL W15 (15% treaty rate, exception list, rounding floor), built over the self-resolved recommendation in `research/R-F14-16-rulings-1111-1217.md`; Hussain confirms or reverts. His facts: whether a W-8BEN-E is on file (else 30%), and s931B or s931R.
+- R-CL1217-1 — PROVISIONAL V0 (declaration only); V2 open engineering; V1 his spend.
+- The F14 split — RULED by Hussain 2026-12-14, "yes for the split question" (d36c1c8f).
+
+LEFTOVERS:
+- PROVISIONAL — R-CL1111-1 W15 built at 15 percent, Hussain confirms the W-8BEN-E or sets 30 `CL-1111`
+- PROVISIONAL — R-CL1217-1 V0 declaration built, V2 broker-history witness not built `CL-1217`
+- LIMIT — T1 signals read the net series while creation and T0 read gross `CL-1111`
+- LIMIT — creation backtest still reads weekend FX bars the forward stage drops `CL-1113`
+- OPEN — vendor verification gate bypassed on every production read, four steps owed `CL-1201`
+- OPEN — discovery catalogues never refreshed, universe change, four steps owed `CL-1156`
+
+FILES. `tools/fold_clusters.py` (d36c1c8f), `adaptive_apex/testing/forward_series.py`, `adaptive_apex/health/freshness_wire.py`, `tests/test_cl1113_weekend_bar_step.py`, `tests/test_cl1374_paper_book_freshness.py` (be488b7d), `research/R-CL1113-weekend-bar-step.md`, `research/R-CL1374-paper-book-freshness.md` (db2aae99), `adaptive_apex/testing/withholding.py` (new), `scripts/t1_paper_run.py`, `tests/test_cl1111_withholding.py` (41fe3db2), `adaptive_apex/data_vendors/witnesses.py`, `adaptive_apex/health/milestone_score.py`, `tests/test_cl1217_single_witness.py` (5bfcb4d1), `MILESTONE_LEDGER.md` (this addendum).
