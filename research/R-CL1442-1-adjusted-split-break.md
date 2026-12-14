@@ -127,3 +127,32 @@ floored at 1e-4).
 
 Step 1 leaves O2 standing alone, with pre-mortem (a), (d) and (e) to be broken in the simulation and
 the consumer census.
+
+**Four-step: step 2 of 4**
+
+## 6. Step 2 — the sources, graded
+
+Gathered by a research leg on 2026-12-14 (one question: how common vendor adjusted-series errors at
+split dates are, how they are detected, and what is done with them). Its access limits are carried:
+no peer-reviewed FULL text was fetched; the academic rows are abstract depth, and a row read at
+abstract depth or below decides nothing here.
+
+| Grade | Source | What it says (quote) | Scope | Used |
+|---|---|---|---|---|
+| B (EODHD sells the data API) | EODHD methodology, https://eodhd.com/help/methodology | *"adjusted_close is recalculated across the whole history every time a new split or dividend is added, so past adjusted values change over time by design"*; *"We provide only the current version of the data"*; *"raw OHLC is not rewritten for corporate actions"* | EODHD daily EOD, all symbols | yes: history moves and the vendor keeps no vintage, so our kept vintages are the only record; its raw-close claim is CONTRADICTED by our store (§1 step 5: TECH raw close 327.07 -> 1308.28 -> 5233.12) |
+| B (same seller) | EODHD FAQ, https://eodhd.com/financial-academy/financial-faq/adjusted-close-and-close-whats-the-difference | adjustment by the Chicago Booth method, 4 decimals (the methodology page says CRSP) | EODHD | no: two descriptions of one method, neither bears on the break |
+| A (abstract only) | Ince & Porter 2006, J. Financial Research 29(4), https://ideas.repec.org/a/bla/jfnres/v29y2006i4p463-479.html | unscreened vendor return data can change conclusions materially; screened data resemble CRSP | Datastream vs CRSP, US and four European markets | shapes only: errors in a commercial return database are material and screening is the accepted response; abstract depth, no threshold taken from it |
+| A (abstract only) | Landis & Skouras 2021, J. Banking & Finance 130, https://ideas.repec.org/a/eee/jbfina/v130y2021ics0378426621000868.html | guidelines and code that filter problematic data and keep the security | Datastream international, daily and monthly | shapes only: screen and keep the security, do not drop it |
+| A-/B (abstract) | Francis, Mubako & Olsen 2018, Accounting Research Journal 31(3), https://ideas.repec.org/a/eme/arjpps/arj-06-2016-0065.html | *"stand-alone share prices adjusted with CRSP adjustment factors are inaccurate"* with spin-offs and rights | CRSP | shapes only: non-split actions (DD 2019, WFAFY 2013 in §5) are a known error class |
+| B (Alpaca sells brokerage and data) | Alpaca forum 2025-09-20, https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839 | *"there is a systemic bug mixing up the split ratio whenever it was converted from a spin-off"*; 12 symbols | one vendor's split table | shapes: vendor split errors are systemic, not single |
+| C (QuantConnect sells a platform; anecdote) | QuantConnect forum, https://www.quantconnect.com/forum/discussion/2096/splits-missing-from-data/p1 | *"this was fixed & was caused by some out of date data"* | undated | NOT USED (C) |
+| A- (against; first pages read) | Akey, Robertson & Simutin, "Noisy Factors?", https://www.ecgi.global/sites/default/files/2026-08/5693_noisy_factors.pdf | *"factor returns differ substantially depending on when the data were downloaded"*; *"more recent vintages do not perform better"* | Fama-French factor files | yes, AGAINST O3: a newer or older vintage is not evidence of being right - our O3 found none clean anyway |
+| A (against; snippet only) | Kothari, Sabino & Zach 2005, J. Accounting & Economics 39(1), https://ideas.repec.org/a/eee/jaecon/v39y2005i1p129-161.html | truncating extreme observations creates spurious predictability | long-horizon event returns | yes, AGAINST a return-outlier screen: a cut keyed on any large return would remove genuine returns. O2 keys on a vendor RECORD's date only, never on a return alone - pre-mortem (a) is this source's case and the gate plants it |
+| - | Rosenberg & Houglet 1974; Bennin 1980; Courtenay & Keller 1994 | figures second-hand from search snippets | CRSP/Compustat, monthly | NOT USED (not fetched) |
+
+**What the sources settle:** none measures an error rate for EODHD or any retail vendor's daily
+split adjustment (unsourced); the error class is established (A, abstract depth; B systemic); the
+accepted response is screening that keeps the security (A, shapes), never dropping it - which breaks
+O1 a second time; vintages are not a quality ranking (A-) - O3 a second time. The detector the
+vendor itself proposes (rebuild from raw close and the splits endpoint, B) fails on our store,
+because the vendor rewrote the raw close too.
