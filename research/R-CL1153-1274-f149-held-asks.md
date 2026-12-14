@@ -220,3 +220,23 @@ already refuses an unqualified model; research: S4 and S5; simulation: E1-E2 GRE
 S2 and S3 argue that a set-aside failure is forgotten, which no simulation can test (the list's STALE naming is
 the code's answer, unmeasured here); and S6 says a second vendor is no cure for shared blind spots, which E'
 declares but does not reduce, so F stays Hussain's.
+
+## Results (step 4), restated on the gate as committed alone at 173ee408
+
+The results above were first scored on the gate as committed in cbc7874b, a commit that also carried this note
+and the records, which the four-step order does not allow. The gate was then committed alone (173ee408, its
+docstring only; logic unchanged since 28ba22df) and all six pre-registered runs were repeated on that blob. Every
+output is byte-identical to the records in `research/rcl1153_1274/`, so the table stands as read:
+
+| run | J1 | J2 false fails (eligible) | J3 | J4 real gates | E1 | E2 | verdict |
+|---|---|---|---|---|---|---|---|
+| fixed 20261214 | 0 | 0 (276) | 0 | v1 RED {K5}, v2 RED {K1,K4,K5}, both accepted | 0 | 0 | GREEN |
+| fixed 20261215 | 0 | 0 (280) | 0 | the same | 0 | 0 | GREEN |
+| fresh 881402 | 0 | 0 (290) | 0 | the same | 0 | 0 | GREEN |
+| --plant-any-red | 994 | 0 | 104 | — | 0 | 0 | J1 and J3 RED |
+| --plant-ignore-verdict | 0 | 0 | 15 | — | 0 | 0 | J3 RED only |
+| --plant-prefix-guess | 0 | 0 | 0 | — | 259 | 995 | E1 and E2 RED |
+
+Against the decision rule, as above: every invariant GREEN on the fixed and fresh seeds and every plant RED on
+its own invariant; the "and no other" clause fails for two plants by their own definitions. **A' and E' are
+RESTATED and stand**, as step 3 states them.
