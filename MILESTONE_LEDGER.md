@@ -124867,3 +124867,56 @@ FILES. `adaptive_apex/execution/fee_ladder.py`, `adaptive_apex/execution/cost_re
 LEFTOVERS:
 - RULING CL-778 — the Kraken USD deposit is Hussain's act, and the precondition is now met: F269 is built at cd5e0157. It still needs a release that carries cd5e0157 to be adopted before the daemon prices the rung.
 - LIMIT — after the deposit, read the first TradeVolume row (its `fee`, `aop_usd` and the resolution's note) against the next fill's charged fee. This is R-CL778 D4's E measurement, and it needs his act.
+
+## Addendum 1769 — F131 / CL-1130 and CL-1179 BUILT at 88e2111a: one owner of a strategy's bar size, refusing an undeclared or contradicted row; one reader of the hunt's bar sizes, with 1w and 1mo excluded on evidence (CL-1179 PROVISIONAL, R-CL1179-1 O1') (session A11, worktree wt-A11, 2026-12-14)
+
+Session A11, worktree wt-A11. Cluster F131-INTRADAY-HORIZON (hand #8, dispatched from batch B-2026-12-11c, Hussain "yes"). CL-1130 is engineering, with no ruling. CL-1179 is ruling-held. It was researched by the four steps and built PROVISIONAL on a note that reads READY (ledger 0766b79b).
+
+**CL-1130: the defect, with its file and quote.** `scripts/t1_paper_run.py:288` read `interval = s.get("interval") or "1d"`. The same default sat in `scripts/t0_parity_run.py:71`, `adaptive_apex/testing/intake.py:367` and `:389`, and `adaptive_apex/testing/reentry.py:168`. `VerifiedStrategy`'s own comment is *"Older feed rows carry no interval; '1d' records what was already true of them"*. That is true only of rows dated before 2026-09-01: commit 86073a8c (addendum 162) is the first that could build or fetch another bar size. The default carried no date scope and wrote no record, and it never read the pool's spawn record, which states every strategy's bar size.
+
+**CL-1130: the build.** `intake.declared_interval(row, dated_by=, spawn_bar=)` is the one owner. It reads, in order:
+1. the row's `interval`; it refuses a row whose interval contradicts its spawn record (R4 (a));
+2. the spawn record's bar size (`intake.spawn_bar_sizes(pool)`);
+3. "1d", only for a row dated before 2026-09-01, with that date as the stated basis.
+
+Anything else is refused with `UndeclaredInterval`. The owner is wired at the intake door (after the spawn record's own halt), at re-entry and at T0. A refused row is held by name. Every basis that was resolved rather than declared is written to the station snapshot (`interval_basis`).
+
+**CL-1130: what it does that the check does not require.** It reads the frozen spawn record as an owner of the bar size, and refuses when the two owners disagree. It scopes the legacy default to the date it is true of. It closes the same default at the intake and re-entry doors. It records the basis.
+
+**CL-1179: the four steps** (`research/R-CL1179-weekly-monthly-arms.md`, READY at a8082da2).
+- Step 1 (273b49be), on our stores: the 2026-12-14 hunt plan has 23 finds from 39,873 1d looks and 0 from 120,571 sub-daily looks. Over 238 cached series, on the dev span only, with the five families mirrored bar for bar:
+  - a weekly or monthly arm on today's grids is a horizon jump;
+  - a monthly arm is untestable (0.02 to 0.26 trips a year);
+  - a time-faithful weekly arm agrees with daily at 80-99% of week-ends;
+  - the one gain is turnover on the trend families.
+- Step 2 (d39b998b): graded sources. No source tests a longer bar arm against daily at a matched horizon, net of costs.
+- Step 3 (cea4e9e0): recommendation O1'.
+- Step 4: pre-registration 754e289a, amended 1e1218d6 because the first gate lacked its R24 literal; the first run was disclosed and kept. Gate abcee393. Results 239d6b5c on seeds 1215, 7 and 621779: plant RED, twin GREEN, counted false-pass at most 0.05 under the 0.0827 line, and no weekly gain material (every gain under 0.05).
+
+**CL-1179: the build.** `adaptive_apex/research/hunt_intervals.class_intervals` is the hunt's one reader of its bar sizes. The loop's main reads it, and it refuses three things by name:
+- a size the config excludes;
+- a size `get_bars` does not serve;
+- an exclusion entry carrying no basis and research/ evidence.
+
+`config/hunt_config.yaml` gains `excluded_intervals` 1w and 1mo, each with the four-step note as its evidence. Live: 9 classes keep their five sizes, with 0 refusals.
+
+**Evidence.**
+- Live registry, read only: 49 strategies. 46 are declared, 3 resolve to 1d from their spawn records (S-BG-0238, S-BG-0239, BH-ISUS-001, verified 2026-08-30), 0 are refused and 0 contradict.
+- `tests/test_cl1130_undeclared_interval.py`: 9 collected, 9 passed.
+- `tests/test_cl1179_hunt_interval_exclusion.py`: 6 collected, 6 passed. Every node of both files fails on the HEAD code, where the owner and the reader are absent.
+- The 53 test files touching intake, re-entry, T0 and T1, run on the build: 976 collected; 1 failed on the halt order, which was fixed by resolving after the spawn record's own halt. Then 52 of 52 in the intake files.
+- Focused (`tools/suite_time.py focused --paths` the eight changed paths `--run`, before landing): 2,550 collected, 2,549 passed, 1 skipped.
+- Live lane: 43 collected, 41 passed. The 2 failures were red at a8082da2, before this change too: `test_band_bound_is_declared` and `test_cost_coverage::...DISJOINT`.
+- Notes: `research/R-CL1130-undeclared-interval.md`, `research/R-CL1179-build.md`.
+
+RULINGS: R-CL1179-1 is PROVISIONAL. Its recommendation is O1': add no weekly or monthly arm, and record the exclusion with its evidence where the hunt reads its arms. It is built on the READY note `research/R-CL1179-weekly-monthly-arms.md`. Its break-test is the pre-registered gate (abcee393) and its results (239d6b5c). Hussain may instead rule O3' (a time-faithful weekly arm in its own pool) or O4' (a weekly decision cadence for the trend families on the 1d arm). The gate found each one's counted gain under materiality, but positive at 160 bps on every seed (0.0125 to 0.0375). It is carried as an E-grade observation, and nothing is built on it. CL-1130 is engineering, with nothing self-resolved.
+
+FILES. `adaptive_apex/testing/intake.py`, `adaptive_apex/testing/reentry.py`, `scripts/t0_parity_run.py`, `scripts/loop_background.py` (main), `config/hunt_config.yaml`, `adaptive_apex/research/hunt_intervals.py`, `tests/test_cl1130_undeclared_interval.py`, `tests/test_cl1179_hunt_interval_exclusion.py`, `research/R-CL1130-undeclared-interval.md`, `research/R-CL1179-build.md`, `research/R-CL1179-weekly-monthly-arms.md` with its records, `scripts/mc_cl1179_weekly_arms.py`, `research/data/R-CL1179/`.
+
+LEFTOVERS:
+* a strategy row with no declared interval was stepped as daily on a guess: built at intake, re-entry and T0 in 88e2111a; the row stays open until T1 lands. `ROW CL-1130`
+* the same default at T1 (`scripts/t1_paper_run.py:288`), which A10's F14 claim holds; the edit is ready and lands when that claim is released. `ROW CL-1130`
+* the hunt had no evidenced record of the bar sizes longer than a day: built PROVISIONAL in 88e2111a. `RULING CL-1179`
+* the readers of `bg_passes` rows under `adaptive_apex/research/` still read `interval or "1d"`; they read creation records, not the tester registry, and the intake door now stops an undeclared row. `LIMIT — creation-side readers, not the stations`
+* the pool's bar-size index is read once per T0 run and once per intake verify, about 6 s each. `LIMIT — read cost, measured`
+* the change reaches the standing loops only on a release that carries 88e2111a. `LIMIT — release cadence, CL-244`
