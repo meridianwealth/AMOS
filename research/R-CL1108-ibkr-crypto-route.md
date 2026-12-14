@@ -228,3 +228,23 @@ Step 2 changes the options in two ways. The cost comparison turns on order size,
   - P1: drop the minimum. I1 must go RED;
   - P2: compute the crossing against 80 while charging 38. I2 must go RED.
 - **Decision rule:** R0 stands if I1 holds. The pilot-size probability informs the size trigger only and never reverses R0.
+
+## 5. Step 4 — pre-registration (2026-12-14; committed before any gate code is written or run)
+
+**Gate:** `scripts/mc_cl1108_ibkr_breakeven.py`, committed alone after this section. **Draws:** 200,000 per scenario per seed. **Seeds:** fixed 1108 and 20261214, plus one fresh seed from `--seed`.
+
+**Per-side cost of a draw** (bps), with N the notional, r the IBKR rate, c the cap switch, and s_ib, s_k the book spreads:
+- IBKR = `min(max(1.75, r/1e4 x N), 0.01 x N if c else inf) / N x 1e4 + s_ib`
+- Kraken = `k + s_k`, with k in {80, 38}
+
+The inputs are exactly those of section 4.1.
+
+**Bars, fixed now:**
+- **I1 (RED arm, must hold):** at real sizes, the share of draws where IBKR < Kraken is exactly 0 at k = 80 and at k = 38.
+  - Analytic check: the cheapest IBKR draw at the largest fill (USD 19.69) is 1.75/19.69 = 888.8 bps, or 100 bps with the cap. Both exceed 80 + 20. So I1 is reachable by arithmetic: the arm's ceiling was computed before the gate, which is A15's lesson in R-CL778 section 15.
+- **I2 (must hold):** with spreads 0 and the cap off, the simulated crossing (the smallest N on a 1-cent grid where IBKR <= Kraken) equals 1.75 / ((k - r)/1e4) to within 1%, at each r and k.
+- **Plant P1 (must go RED):** the minimum set to 0. Then I1 fails, because IBKR at 12-18 bps undercuts both rungs.
+- **Plant P2 (must go RED):** the crossing for k = 38 computed against 80. Then I2 fails, at 218.75 against 460.53.
+- **Reported, no bar:** at pilot sizes, the share of draws where IBKR < Kraken, at k = 80 and k = 38. It informs the size trigger only.
+
+**Decision rule:** GATE PASS = I1 and I2 hold on every seed, and P1 and P2 are RED on every seed. On PASS, the R0 recommendation stands as written. On a RED, the recommendation is restated with the failure beside it, and no bar is moved in the same act (R3).
