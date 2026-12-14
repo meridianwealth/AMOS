@@ -8,8 +8,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_1215.txt",
-   "why": "All figures match: 0.1525, 0.0325, 0.045, gains",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "All row figures match gate output",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -18,8 +18,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "O3' text found only in the research note",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Refinement text only in note; 80-99% not rechecked",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "12dda5bc2f3a39c7",
@@ -27,8 +27,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_7.txt",
-   "why": "160bps gains range 0.0125 to 0.0375 across seeds",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "160bps gains range 0.0125 to 0.0375 each seed",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -37,8 +37,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/prereg1_run/gate_1215.txt",
-   "why": "Seeds 1215 and 7 outputs identical to prereg1_run",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "Seeds 1215 and 7 files identical to prereg1_run",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -47,8 +47,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_1215.txt",
-   "why": "material false everywhere; max gain 0.0375 under 0.05",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "Max gain 0.0375; material flags all false",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -57,8 +57,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_621779.txt",
-   "why": "All figures match: 0.16, 0.0325, 0.05, gains",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "All row figures match gate output",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -67,8 +67,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Only the research note states O2 dropped, with step-1 trips",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Only the note states it; step1_out.json range not confirmed",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "53f0e4baa1b768c6",
@@ -76,18 +76,19 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_1215.txt",
-   "why": "reps 400, B 300 in all three gate outputs; date unchecked",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "reps 400, B 300 in all three gate files",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "5b5b7e259c00a9a2",
    "claim": "THE RECOMMENDATION STANDS AS STATED: O1'. No weekly or monthly arm is added.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Recommendation text; gate verdicts consistent but note only",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1179/gate_1215.txt",
+   "why": "No material gain, so rule leaves O1' standing",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "5f606bab73edf10d",
@@ -96,18 +97,8 @@
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_621779.txt",
    "why": "gain_se spans 0.00748 to 0.01244 across seeds",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "7205a6d2bd3c45bb",
-   "claim": "That is about 1 to 3 paired SE: the sign is consistent, but the size is under the margin fixed before the run.",
-   "verdict": "LEAD",
-   "said": "WRONG",
-   "file": "research/data/R-CL1179/gate_1215.txt",
-   "why": "Gain/SE ratios run about 1.3 to 3.9, not 1 to 3",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
-   "override": "the checker read WRONG on a note-only source"
   },
   {
    "key": "7ac6c13f697de839",
@@ -115,8 +106,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Decision rule in note; consistent with gate verdicts",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Decision rule stated only in the note",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "7de2bb8b93d857bc",
@@ -124,8 +115,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Nothing-built statement only in note",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Note-only; config search too narrow to confirm",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "84c0c3f86762d0e5",
@@ -133,8 +124,18 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Recommendation text; config/hunt_config.yaml has no exclusion entry",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Proposed config write; hunt_config.yaml shows no exclusion",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
+  },
+  {
+   "key": "90e60f31ee223fee",
+   "claim": "That is ~~about 1 to 3~~ about 1.3 to 4.1 paired SE (corrected 2026-12-14 by the verify run: 0.0125/0.0097 to 0.0375/0.0092): the sign is consistent, but the size is under the margin fixed before the run.",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/data/R-CL1179/gate_1215.txt",
+   "why": "Max ratio about 3.9, not 4.1; mispaired gain and SE",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
+   "override": "the checker read WRONG on a note-only source"
   },
   {
    "key": "99c4fd39456cec93",
@@ -142,8 +143,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Judgement in the note only; no primary source",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Judgement stated only in the research note",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "9cdd95eee1068794",
@@ -151,8 +152,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_1215.txt",
-   "why": "All three gate files exist at stated paths",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "All three named output files exist in the directory",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -161,8 +162,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Newfound limit stated only in the note",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Limit carried only in the research note",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "a7d4ba9eda569864",
@@ -170,8 +171,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Recommendation O1' appears only in the note",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Recommendation exists only in the note",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "b7a0df3c10264228",
@@ -179,17 +180,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "Three-leg agreement stated only in the note",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Agreement conclusion stated only in the note",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "d86ad51964fd47c4",
    "claim": "The false-pass line is 0.0827.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1179/gate_1215.txt",
-   "why": "false_pass_line 0.0827 in all three gate files",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "file": "research/data/R-CL1179/gate_7.txt",
+   "why": "false_pass_line 0.0827 in every gate file",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -198,8 +199,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1179_weekly_arms.py",
-   "why": "Script exists at stated path",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Script exists at the stated path",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "dd228da0d7119d63",
@@ -207,8 +208,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1179-weekly-monthly-arms.md",
-   "why": "O4' and US stretch 0.25 appear only in the note",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f"
+   "why": "Note-only; 0.25 appears in note table, not confirmed in store",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb"
   },
   {
    "key": "ea357cd93d1544d3",
@@ -216,8 +217,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/data/R-CL1179/gate_7.txt",
-   "why": "All figures match: 0.1275, 0.04, 0.040, gains",
-   "run": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
+   "why": "All row figures match gate output",
+   "run": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
    "override": "the checker read VERIFIED on a note-only source"
   }
  ],
@@ -225,6 +226,15 @@
   {
    "session_id": "2dca12b7-b266-4fc3-8529-c5b3f76b539f",
    "cost_usd": 0.2999964,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "d378b9fe-2e8b-4138-b495-16d8ac602fdb",
+   "cost_usd": 0.36169270000000003,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
