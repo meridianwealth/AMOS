@@ -179,8 +179,10 @@ J4 failing means the recorded clauses are not today's and the entry would accept
 
 ## Results (step 4), against the pre-registration at c34ac560
 
-Gate `scripts/mc_r_cl1153_1274_f149.py` as committed alone at 28ba22df, run 2026-12-14. Its logic is unedited since; after the runs its R24 literal gained one `same_path` line (a
-declaration the R-24 census reads, no code), and every run was repeated on that blob with identical outputs. Simulation
+Gate `scripts/mc_r_cl1153_1274_f149.py` as committed alone at 173ee408, run 2026-12-14. Its logic is unedited
+since 28ba22df (committed alone); in between, its R24 literal gained one `same_path` line and its docstring one
+history note, neither code. Every run below was made first on 28ba22df's logic and repeated on 173ee408's blob
+with byte-identical outputs. Simulation
 (grade D, our own); outputs in `research/rcl1153_1274/`.
 
 | run | J1 false accepts | J2 false fails (eligible) | J3 disagreeing accepted | J4 real gates | E1 | E2 | verdict |
