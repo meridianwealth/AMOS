@@ -157,3 +157,18 @@ entry.
   * D: no A source reached; the formula is C-grade here.
   * S: each half has its source; no source treats the split itself (grade E: the within-run ICC on
     our own bars is the experiment).
+
+## 2a. Step 1, added — option H, an existing module, broken alone
+
+Found at the break-test's *"an existing module it duplicates"* check (`tools/capability_inventory.py
+--check hac`): `adaptive_apex/research/screen_core.py` `hac_t_mean` is the estate's one HAC (Newey-West,
+Bartlett) t of a mean, bandwidth `HAC_BANDWIDTH_RULE` = *"wooldridge-2012-textbook:
+floor(4*(n/100)**(2/9))"*, with LLSW 2018's `ceil(1.3*sqrt(n))` carried as the declared alternative.
+
+  * **H — HAC on held bars.** Floor on held bars (as K); t^2 = hac_t_mean(held bars).t ^ 2.
+  * **Broken on the store's sizes** (step 1's counts): the textbook bandwidth is 3 lags at n = 30 and n =
+    53, 4 at n = 100, 6 at n = 686, against runs of median 10.0 held bars (pooled 12.94, longest 53). A
+    trade's shared shift is a correlation at every lag inside the run, so a 3-lag window reaches less
+    than a third of a median run; H corrects for short dependence, not for a trade. LLSW's rule (8 at n =
+    30, 10 at n = 53) reaches about one median run, still short of the longer ones. And H keeps K's floor
+    on bars, so R15's two trades x 16 bars still clear it.
