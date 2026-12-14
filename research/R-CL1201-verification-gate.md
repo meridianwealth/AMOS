@@ -1,6 +1,6 @@
 # CL-1201: every production EODHD read bypasses the vendor verification gate — four steps
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Cluster F14-VENDOR-FETCH-AND-TIME, hand #16. Session A10, worktree wt-A10, 2026-12-14. The row is
 engineering (`eng`), and the fix's default is self-resolved and built PROVISIONAL under the hand's routing.
@@ -67,3 +67,29 @@ The options, each broken alone:
 **What no option does by itself:** produce a verification for the unsampled scopes. That is a data act
 (`scripts/eodhd_sample_pull_verification.py` extended per scope) whose verdict, by the script's own rule,
 *"belongs to a human reviewing the actual returned data"*. It is not this build's to tick.
+
+## 2. Step 2 — research at each break, graded
+
+Run 2026-12-14 by a research leg (WebSearch and WebFetch). **Every peer-reviewed row was read at ABSTRACT
+depth only:** the full texts returned 403 or no readable text. No row's replication was checked, so the
+A rows are A on their peer review alone, and that is stated. **No source measures EODHD outside the scope
+already logged.**
+
+| Grade | Source (what it sells) | Quote (read) | Bears on |
+|---|---|---|---|
+| A | Ince and Porter (2006), "Individual Equity Return Data From Thomson Datastream: Handle With Care!", J. Financial Research 29(4):463-479 (ideas.repec.org/a/bla/jfnres/v29y2006i4p463-479.html). Abstract only | *"naive use of TDS data can have a large impact on economic inferences"*; after screening, *"inferences drawn from TDS data are similar to those drawn from CRSP."* | the screens carried from the US to four European markets, but the benchmark check was possible only in the US, and screening still mattered in Europe. A vendor's data quality is a per-market question. Scope: Datastream, not EODHD |
+| A | Alexander and Dakos (2020), "A critical investigation of cryptocurrency data and analysis", Quantitative Finance 20(2):173-188 (econpapers.repec.org/RePEc:taf:quantf:v:20:y:2020:i:2:p:173-188). One abstract sentence | *"Less than half the crytocurrency papers published since January 2017 employ correct data"* | crypto data quality depends on source and venue, so it is its own scope. Scope: crypto, about 2017-2019 |
+| B | Schwenkler, Shah and Yang, "Aggregate Confusion in Crypto Market Data", Management Science, DOI 10.1287/mnsc.2025.00611. Abstract via an indexer; peer-reviewed but recent and not replicated, so graded below A (no seller) | *"We present one of the first systematic audits of cryptocurrency market data quality across leading vendors."* | large differences between crypto vendors (the abstract's summary). Whether EODHD is among them is unchecked |
+| A | Brownlees and Gallo (2006), "Financial econometric analysis at ultra-high frequency: Data handling concerns", CSDA 51(4):2232-2245 (ideas.repec.org/p/fir/econom/wp2006_03.html). Abstract only | *"we examine the impact of data handling on statistical modeling"* | intraday data needs cleaning that daily data does not: a separate scope. Scope: NYSE TAQ ticks, not vendor bars |
+| A | **Contrary, mildly.** Barndorff-Nielsen, Hansen, Lunde and Shephard (2009), "Realised kernels in practice: trades and quotes", Econometrics Journal 12:C1-C32. Abstract only | *"We compare the estimates based on trade and quote data for the same stock and find a remarkable level of agreement."* | two data kinds agreed once cleaned, but only inside one intraday scope. It does not carry across scopes |
+| B | EODHD, "Our Data Sources and Data Partners" (eodhd.com/financial-apis/our-data-sources-and-data-partners/), fetched 2026-12-14. EODHD sells the data | *"All CFDs (stocks, indices, mutual funds, ETFs), and Forex are not provided by exchanges but rather by market makers"*; *"The data for companies with large and mid capitalizations for major exchanges we re-check manually by our team"* | **the vendor's own sources differ by scope**: US equities Nasdaq Cloud API, Europe Cboe Europe, Australia ASX, Canada Quotemedia, forex market makers. Its own manual re-check covers only large and mid caps on major exchanges. Crypto and intraday sources are not stated |
+| C | **Contrary.** OCC Bulletin 2023-17, interagency third-party risk guidance (occ.gov/news-issuances/bulletins/2023/bulletin-2023-17.html). Regulator guidance; graded C here because it is not about market data | *"commensurate with the bank's risk profile and complexity"* | sizes due diligence by risk, not per data set, which allows a lighter vendor-level check. Not leaned on |
+
+**Could not open:** BCBS 239's full text (no Principle 3 quote); the full texts of the A rows.
+
+**What the research says at each step-1 break:**
+- **O1** (a vendor-level record certifies every scope) is contradicted by the vendor itself: each scope has a different upstream source. Every scope-specific study finds quality is a per-scope question.
+- **O2** (enforce per scope) is what the sources would support in principle. But no source measures the size of the error in an unsampled EODHD scope. Refusing a scope is therefore a cost with no measured benefit, and the contrary row (risk-proportionate checks) argues against paying it blind.
+- **O3** (record per scope) states exactly what is known: one scope sampled, the rest not. It turns into O2 one scope at a time, as each scope's sample pull is logged.
+
+**E, worth pre-registering:** compare each unsampled scope with a second independent source we already hold (the broker's own history, `runtime/broker_bars.py`, for IBKR- and Kraken-routed legs). This is R-CL1217-1's V2, and it would give the first measured error per scope.
