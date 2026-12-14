@@ -124704,3 +124704,14 @@ LEFTOVERS:
 RULINGS: CL-1293 RULED by Hussain 2026-12-14, *"yes"* (addendum 1758, R-CL1293-1: O3 with R-a to R-d); built as ruled. None outstanding.
 
 FILES. scripts/mc_cl279_money_path_source.py, tests/test_cl279_money_path_source.py, tests/test_cl1293_j8_recorded_drops.py, research/data/R-CL1293-1/plants_on_head_57c6d196.out, research/data/R-CL1293-1/k3_live_57c6d196.out, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1766 — F47 / CL-1293 close-out: the commits the close stands on, and the LEFTOVERS block (session A15, worktree wt-A15, 2026-12-14)
+
+*Session A15, worktree wt-A15, F47-HELD-BOOK-SERIES-KEY#5.* The build is addendum 1765, landed at ff729f88. The fold note is 3759a008 (CL-1293 DONE). The register cell was set FIXED in the vault at baf7d6bc, a vault commit and not one of this repository. The figure 1765 calls the "live lane snapshot" is the sealed runner's id for the snapshot it exported, not a commit. Check A read it as a commit citation, and this addendum is the one the hand-off names.
+
+RULINGS: none outstanding. CL-1293 RULED by Hussain 2026-12-14 (addendum 1758), built as ruled in addendum 1765.
+
+LEFTOVERS:
+- J8's re-derivation knows CL-1026's rule at version 1 only, so a change to that rule fails J8 until J8 is brought with it `LIMIT — by design, R-a of the ruled R-CL1293-1 (addendum 1758)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
