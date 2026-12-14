@@ -107,8 +107,8 @@ Found by a research leg (2026-12-14); every quote below then re-read by this ses
 
 ### R-CL1153-1
 
-- **A' (A refined by S1 and S2).** Two hand entries in `accepted_reds.ACCEPTED` under R-CL616-7 (addendum 1630):
-  `scripts/mc_rcl616_7_tracker.py` accepts exactly `{K5}` and `scripts/mc_rcl616_7_tracker_v2.py` exactly
+- **A' (A refined by S1 and S2), proposed, not yet built at this step.** It would add two hand entries to
+  `accepted_reds.ACCEPTED` under R-CL616-7 (addendum 1630): `scripts/mc_rcl616_7_tracker.py` accepting exactly `{K5}` and `scripts/mc_rcl616_7_tracker_v2.py` exactly
   `{K1, K4, K5}`, each read by ONE new reader of the trackers' own JSON (every criterion object carrying
   `"pass"`; a verdict that disagrees with the criteria, or any criterion it cannot read, is UNREADABLE and
   FAILS). S2's danger (the set-aside is forgotten) is met by what the list already does: a criterion outside

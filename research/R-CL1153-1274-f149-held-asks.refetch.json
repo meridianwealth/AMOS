@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1153-1274-f149-held-asks.md",
+ "rows": [
+  {
+   "key": "20efd8ad7107ef90",
+   "url": "https://martinfowler.com/articles/nonDeterminism.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "second quote via summary; first only partially returned",
+   "run": "9c414848-05f1-48a3-a305-9a05a8dc72e2"
+  },
+  {
+   "key": "2e51d920d4c7718e",
+   "url": "https://www.springlex.eu/en/packages/dora/dora-regulation/article-28/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "phrase in Art 28(8) seen only via summary tool",
+   "run": "9c414848-05f1-48a3-a305-9a05a8dc72e2"
+  },
+  {
+   "key": "b2c71954be29b036",
+   "url": "https://www.prarulebook.co.uk/guidance/supervisory-statements/ss02-21-outsourcing-and-third-party-risk-management/10-business-continuity-and-exit-plans/31-03-2022?p=1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote at para 10.10, only via summary tool",
+   "run": "9c414848-05f1-48a3-a305-9a05a8dc72e2"
+  },
+  {
+   "key": "b5d31e30feb47b2d",
+   "url": "https://docs.pytest.org/en/stable/how-to/skipping.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes seen only via WebFetch model answer",
+   "run": "9c414848-05f1-48a3-a305-9a05a8dc72e2"
+  },
+  {
+   "key": "c20a5a987f5bf4cc",
+   "url": "https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full",
+   "verdict": "SUMMARY-ONLY",
+   "why": "abstract sentence seen only via WebFetch summary",
+   "run": "9c414848-05f1-48a3-a305-9a05a8dc72e2"
+  },
+  {
+   "key": "c94329d4e364c59a",
+   "url": "https://arxiv.org/html/2506.07962v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "abstract quotes seen only via WebFetch summary",
+   "run": "9c414848-05f1-48a3-a305-9a05a8dc72e2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9c414848-05f1-48a3-a305-9a05a8dc72e2",
+   "cost_usd": 0.12266819999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
