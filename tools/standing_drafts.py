@@ -117,7 +117,7 @@ def main(argv=None) -> int:
         from adaptive_apex.runtime import durable_replace as DR
         (live / DRAFTS_REL).mkdir(parents=True, exist_ok=True)
         for e in new:
-            LA.append_line(str(live / EVENTS_REL), json.dumps(e, sort_keys=True) + "\n")
+            LA.append_line(str(live / EVENTS_REL), json.dumps(e, sort_keys=True))    # one row; it adds the newline
         for d in drafts:
             if state.get(SD.norm(d.node)) == SD.DRAFTED:
                 DR.write_text(str(live / DRAFTS_REL / f"{slug(d.node)}.json"),

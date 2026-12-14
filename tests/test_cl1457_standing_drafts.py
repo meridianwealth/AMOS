@@ -77,3 +77,54 @@ def test_twin_with_no_row_naming_the_file_the_draft_says_so_and_names_no_one():
     d = SD.select([_route("tests/test_x.py::test_y", age=2)], {}, {"CL-12": "nothing"})[0]
     assert d.candidates == ()
     assert "no OPEN row names this file" in SD.door_draft(d)["today"]
+
+
+# ---- the WRITE path (amos-assistant, 2026-12-15: `run` without --dry-run crashed on its first append, because
+# locked_append.append_line refuses a row carrying its own newline). Plant RED on 6e604f05: run the tool for real
+# against a temporary live root, twice, and read back what it wrote.
+
+def _tool():
+    import importlib.util
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "tools" / "standing_drafts.py"
+    spec = importlib.util.spec_from_file_location("standing_drafts_tool", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def _promotions(root, failing_per_attempt):
+    import json
+    d = root / "data" / "governance"
+    d.mkdir(parents=True, exist_ok=True)
+    rows = [{"event": {"new_failures": f, "record": {}}} for f in failing_per_attempt]
+    (d / "promotion_acts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+
+
+def test_plant_run_writes_one_event_row_per_line_and_the_door_json(tmp_path, monkeypatch):
+    import json
+    from adaptive_apex.governance import id_registry
+    monkeypatch.setattr(id_registry, "build_index", lambda: None)
+    monkeypatch.setattr(RR, "open_rows_from_index", lambda index: {})
+    t = _tool()
+    node = "tests/test_x.py::test_y"
+    _promotions(tmp_path, [[node], [node]])                     # age 2: standing without a close
+    assert t.main(["run", "--live", str(tmp_path), "--on", "2026-12-15T10:00:00Z"]) == 0
+    ev = (tmp_path / t.EVENTS_REL).read_text(encoding="utf-8").splitlines()
+    assert [json.loads(x)["state"] for x in ev] == ["DRAFTED"]
+    drafts = list((tmp_path / t.DRAFTS_REL).glob("*.json"))
+    assert len(drafts) == 1 and json.loads(drafts[0].read_text(encoding="utf-8"))["cluster"].startswith("<decide")
+    _promotions(tmp_path, [[node], [node], ["tests/test_other.py::test_z"]])
+    assert t.main(["run", "--live", str(tmp_path), "--on", "2026-12-16T10:00:00Z"]) == 0
+    ev = (tmp_path / t.EVENTS_REL).read_text(encoding="utf-8").splitlines()
+    assert [json.loads(x)["state"] for x in ev] == ["DRAFTED", "WITHDRAWN"]
+
+
+def test_twin_dry_run_writes_nothing(tmp_path, monkeypatch):
+    from adaptive_apex.governance import id_registry
+    monkeypatch.setattr(id_registry, "build_index", lambda: None)
+    monkeypatch.setattr(RR, "open_rows_from_index", lambda index: {})
+    t = _tool()
+    _promotions(tmp_path, [["tests/test_x.py::test_y"]] * 2)
+    assert t.main(["run", "--live", str(tmp_path), "--on", "2026-12-15T10:00:00Z", "--dry-run"]) == 0
+    assert not (tmp_path / t.EVENTS_REL).exists()
