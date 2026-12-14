@@ -146,3 +146,35 @@ one outside K1, K4 and K5, still FAILS; a run whose verdict field disagrees with
 **The recommendation: G = E' built now, F asked.** E' changes no route and no model; it states the exposure from
 the record, so it moves by itself the day a second vendor qualifies. Break-test: a role qualified on two vendors
 reads not single-vendor; an unknown model id reads `unknown`, never `anthropic`.
+
+## Pre-registration (step 4), committed before the gate exists
+
+**Gate:** `scripts/mc_r_cl1153_1274_f149.py` (written after this commit and committed alone). **What it tests:**
+the two READINGS recommended in step 3, A' and E', not the build; it imports no module of the build.
+
+**World (chosen a priori).** Leg A: 2,000 tracker outputs per seed, six criteria K1-K6, each RED with
+probability 0.15, and the printed verdict field set to disagree with the criteria with probability 0.05; the
+accepted sets are v1 `{K5}` and v2 `{K1, K4, K5}`, each output assigned one gate at random. Leg A also runs the
+two real gates once each, unmodified, on the live store. Leg E: 500 registries per seed, 7 roles, each role
+given 0-3 qualification rows drawn from the ids `claude-haiku-5-5`, `claude-opus-5-5`, `gpt-5-codex`,
+`gemini-3-pro` and `local-llama-4`; the vendor table is fixed now: `claude-` anthropic, `gpt-` openai,
+`gemini-` google, anything else unknown.
+
+**Invariants and pass criteria, fixed now:**
+- J1: no output with a RED criterion outside its gate's set is ACCEPTED (0 of N).
+- J2: every output whose RED set is a non-empty subset of its set, with an agreeing verdict, is ACCEPTED.
+- J3: no output whose verdict field disagrees with its criteria is ACCEPTED (0 of N).
+- J4: the two real gates, run now on the live store, each read RED on exactly their recorded clauses (v1 `{K5}`,
+  v2 `{K1, K4, K5}`), so A' accepts them.
+- E1: a role reads single-vendor exactly when its qualified vendor set has one member (0 mismatches).
+- E2: no id outside the table's prefixes reads as a known vendor (0 of N).
+
+**Plants, each must turn its invariant RED:** `--plant-any-red` (the rule accepts any RED: J1),
+`--plant-ignore-verdict` (the rule skips the verdict check: J3), `--plant-prefix-guess` (an unknown id maps to
+anthropic: E2).
+**Seeds:** fixed 20261214 and 20261215; fresh 881402 (chosen now).
+**Decision rule:** A' and E' are SUPPORTED if J1-J4 and E1-E2 are GREEN on both fixed seeds and the fresh seed
+and each plant turns its own invariant RED and no other; otherwise the recommendation is restated or withdrawn
+in the results.
+**Materiality:** one false accept (J1, J3) is a defect read as ruled at a close or a release, so the bar is zero;
+J4 failing means the recorded clauses are not today's and the entry would accept nothing or the wrong thing.
