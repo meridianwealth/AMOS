@@ -129,3 +129,45 @@ vault dd442434, door lines 56c06c72).
    USD 461.
 
 RULINGS: none yet. This note will carry the ask R-CL1108-1.
+
+## 2. Step 2 — research at each break, graded (2026-12-14)
+
+Two research legs were run, one on cost and one on custody, each told to quote primary text and to read one source that argues the other way. All pages were read 2026-12-14. **Limit, stated first:** every IBKR-owned page (interactivebrokers.co.uk commission page, UK FAQs, UK cost example PDF, .com pages, businesswire releases) returned HTTP 403 to this run. No IBKR UK commission schedule or client agreement was read at primary depth. AAOIFI SS 18's operative clauses are members-only and were not read.
+
+### 2.1 Cost and availability (breaks O1, O3, O4)
+
+| grade | source | verbatim | scope |
+|---|---|---|---|
+| B | IBKR UK launch release (sells brokerage), reprinted: fxnewsgroup 2024-05-15, https://fxnewsgroup.com/forex-news/cryptocurrency/interactive-brokers-launches-crypto-trading-in-the-uk ; Mondo Visione 2024-05-16 | "Cryptocurrency commissions for IBUK clients are a low 0.12% – 0.18% of trade value"; "with a USD 1.75 minimum per order"; "clients are not charged any added spreads, markups, or custody fees"; "All exchange and custody services for clients of IBUK ... are provided by Paxos Trust Company" | IBUK, 2024; second-hand |
+| C | The Fintech Times 2026-07-24, https://thefintechtimes.com/interactive-brokers-adds-tokens-and-stablecoin-withdrawals/ | "commissions starting at 0.12% to 0.18% of trade value with a USD 1.75 minimum"; "UK and EU clients therefore receive a materially narrower version of this expansion" | newest dated fee statement; article says it could not verify |
+| B | Paxos's IBKR page (sells execution and custody), https://ibkr.paxos.com/ | "USD 1.75 minimum commission per order"; "held in an account in your name outside of IB"; "Digital asset trading with Paxos is limited to U.S. residents with individual or joint accounts." | US (IB LLC) by its own words; contradicts IBUK-via-Paxos on its face (R4 (a): recorded, not resolved) |
+| C | The Block 2025-03-27, https://www.theblock.co/news/business/2025-03-27-interactive-brokers-expands-crypto-trading-sol-xrp-ada-doge-348420 | "SOL, ADA, XRP and DOGE are available to its clients with an account at Zero Hash"; "Eligible clients of Interactive Brokers' U.S. and UK entities can now trade these cryptocurrencies 24/7" | XRP is a Zero Hash route, not Paxos |
+| A | FCA register, IBUK FRN 208159, https://www.fca.org.uk/consumers/fca-firm-checker/firm-10821-208159 | "this crypto firm is registered with us for anti-money laundering purposes." | registration only; no conduct regime |
+| A | FCA cryptoasset regime overview (2026-06-30), https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime | "The full scope of regulated activities under the regime will expand from 25 October 2027." | PS26/11, PS26/13 not read |
+| C (other way) | Mustachian Post forum 2022, https://forum.mustachianpost.com/t/crypto-at-paxos-through-ib/7664 | "they have 1.75 USD minimum per trade, which means you have to trade more than 1000 USD to get the 0.12/0.18% fee." | Swiss residents, 2022 |
+
+**What it settles for the breaks.** The minimum is corroborated by every source that states a fee (B and C, none primary), so section 1.2's break-even stands on it. The 1% cap is US-scoped only, and it binds only below USD 175 (1.75 / 0.01). Below that it would LOWER IBKR's cost, so the table in 1.2 is an upper bound under 175. That changes no conclusion, because IBKR at the cap is 100 bps against Kraken's 80 and 38. "No added spread" is the vendor's statement, not a measurement: the book spread on Paxos's or Zero Hash's venue is still paid and is UNMEASURED (grade E, a quote capture worth pre-registering). Under R4 (c) that places no bound on it.
+
+### 2.2 Custody and possession (breaks O1; the row's own ruling)
+
+| grade | source | verbatim | scope |
+|---|---|---|---|
+| A | IIFA Res. 53 (4/6), Qabd, 1990, https://iifa-aifi.org/en/32405.html | possession "may also be an implied or constructive possession which takes place by leaving the commodity at one's disposal"; "it may vary from commodity to commodity, according to its nature and pursuant to the different customs prevalent" | commodities, currencies, bank credit; not crypto |
+| A (scope line only) | AAOIFI SS 18 Possession, https://cis.aaoifi.com/ar/?p=1711 | "This standard covers possession in contracts and what acts as a constructive substitute for it (constructive possession)." | operative clauses NOT READ |
+| A via B | AAOIFI SS 57 Gold, through the World Gold Council (promotes gold), https://www.gold.org/gold-standards/shariah-gold | "In the case of constructive possession, the gold has to be fully allocated;" | gold, a ribawi item; carrying it to pooled crypto is analogy only |
+| A | SC Malaysia SAC, 233rd/234th meetings 2020, https://www.sc.com.my/development/icm/shariah/resolutions-of-the-shariah-advisory-council-of-the-sc | "Digital currency is recognised as mal from Shariah perspective."; "This resolution is not applicable to any Digital Assets which are outside the jurisdiction of SC." | Malaysia; possession and custody appear nowhere |
+| A | IIFA Res. 237 (8/24), 2019, https://iifa-aifi.org/en/5980.html | "the Council of the Academy recommends pursuing research and studies on issues affecting its ruling" | defers on crypto |
+| A (other way) | Dar al-Ifta Egypt, fatwa 4205, 2017, https://dar-alifta.org/ar/fatwa/details/14139/ | trading bitcoin is not permitted, for "الغررِ والجهالةِ والغشِّ" (gharar, jahala, deception) | prohibits on every route |
+| C (other way) | Darul Uloom Karachi fatwa, 2026-06-10, as reported by Dawn, https://www.dawn.com/news/2014389 | "cryptocurrency is not considered 'maal' (wealth) in Sharia" | press report; fatwa text not fetched |
+| C (other way on route) | SeekersGuidance, 2025-10-08, https://seekersguidance.org/uncategorized/is-the-custodianship-of-shares-permissible-in-the-shafii-school/ | "Broker custodianship is permissible and is a type of agency (wakala)." | shares, one scholar |
+
+**What it settles.** Nothing rules on the route. No standard-setter text, national ruling or peer-reviewed paper reached by this run addresses pooled or custodial crypto as against withdrawable exchange crypto. The general test is IIFA 53's "at one's disposal", judged by custom. The nearest analogy (SS 57's "fully allocated") cuts against an unallocated pool, but it is an analogy. The custody FACTS for IBUK are themselves UNKNOWN:
+- whether IBUK clients hold in their own name or in an omnibus account;
+- whether IBUK clients can withdraw coins on-chain. A 2023 report (C) says US Paxos clients can, capped at USD 5,000 a transaction.
+
+So the Sharia question cannot even be put to a scholar in its exact form yet: the route's facts come first. **This is a finding about the ask's order, not a ruling.**
+
+**Graded verdict for the decision:** decide on A, let B shape, never lean on C.
+- **A settles** only that possession may be constructive, by custom, and that the asset class itself is disputed: Malaysia counts it as mal, Egypt prohibits it.
+- **B shapes the cost:** the USD 1.75 minimum and Paxos/Zero Hash custody.
+- **Nothing graded A or B makes the IBKR route cheaper at our sizes or settles its custody.**
