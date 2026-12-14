@@ -1,0 +1,26 @@
+{
+ "seed": 20261215,
+ "worlds": 200,
+ "plant": null,
+ "counts": {
+  "C1": 200,
+  "C2": 1600,
+  "C3": 2600,
+  "C4": 800
+ },
+ "fails": {
+  "C1": 1,
+  "C2": 0,
+  "C3": 0,
+  "C4": 0
+ },
+ "verdict": {
+  "C1": "RED",
+  "C2": "GREEN",
+  "C3": "GREEN",
+  "C4": "GREEN"
+ },
+ "errors": 0,
+ "C5_misdate_cut": "0/200",
+ "overall": "RED"
+}

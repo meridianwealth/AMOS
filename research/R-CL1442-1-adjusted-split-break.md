@@ -227,3 +227,30 @@ directly; the record write now goes through `gate_report.write_record`. No crite
 plant changes. The gate pinned is now
 scripts/mc_r_cl1442_1_adjusted_breaks.py
 at blob 49286d155a5c568f572581cf0806ffbafcb43878
+
+## 9. Step 4b: results against pre-registration 1 at 43af6b04 (amended 3a18a373)
+
+Gate scripts/mc_r_cl1442_1_adjusted_breaks.py at blob 49286d15 (commit 635323b8), 200 worlds per seed.
+Records: artifacts/mc_r_cl1442_1/run1.json, artifacts/mc_r_cl1442_1/run2.json.
+
+| Seed | C1 (correct, no cut) | C2 (breaks cut at the record) | C3 (served reads clean) | C4 (news: cut iff z >= 8) | C5 misdate cut (reported) | Verdict |
+|---|---|---|---|---|---|---|
+| 20261214 | 0 / 200 | 0 / 1600 | 0 / 2600 | 0 / 800 | 0 / 200 | GREEN |
+| 20261215 | **1 / 200** | 0 / 1600 | 0 / 2600 | 0 / 800 | 0 / 200 | **RED** |
+
+**Outcome (by the pre-registered rule): RED. O2′ is NOT adopted and nothing is built.** One correct
+world on seed 20261215 carried a Student-t (3 df) move beyond 8 robust sd on the record's own bar
+and was cut. That is Kothari et al.'s objection (§6) arriving at the record date itself: the design
+run's `--plant any-day` showed 31 of 40 correct 600-bar series carry such a day somewhere, so about
+one record in two hundred lands on one. The cost of that cut is withheld history, never a false
+return, but C1 was pre-registered at zero and is not changed here (R3: nothing about the check is
+changed to accommodate the build).
+
+**What the result says about the gap (R3, a build that would not move the verdict is the finding):**
+one adjusted series alone cannot tell a vendor break from a genuine move on the record's bar - TECH's
+x16 is, byte for byte, "a correct 4:1 split plus a -93% session". A reading that separates them needs
+a SECOND reference for the record day. Candidates for the dated return to step 3: (i) the cached
+intraday series (raw 1h across 2022-11-30 moved 327.07 -> 82.09, the record's ratio and no more,
+R-CL1114-1 §22), (ii) the kept vintages where they READ the record (§5: TECH's 2022 vintage did),
+(iii) stating the false-cut rate as the option's cost and asking it as part of R-CL1442-1.
+CL-1442 stays OPEN; no ask is raised until the note reads READY.
