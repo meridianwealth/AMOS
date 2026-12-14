@@ -124062,6 +124062,8 @@ LEFTOVERS:
 
 *Dated note 2026-12-11 (amos-assistant), so the ruling recorder can bind one quote:* CL-1269 RULED by Hussain, *"yes"* (the O3' DATE-locator build of Q1, with Q2 keeping section 46.9 as stated above); assigned to A3.
 
+*Dated note 2026-12-14 (amos-assistant), checked before re-asking (R2):* R-CL1065-d (keep ARCH-06 section 46.9's cut, A3's research/R-CL1065-holdout-wear-four-steps.md section 7.1) was folded into this addendum's Q2 by addendum 1717. research/R-CL1269-split-reliability-and-holdout-design.md line 353 reads *"This also answers A3's R-CL1065-d"*. Hussain answered that Q2 *"yes. thats okay"* (keep section 46.9's most-recent 25% holdout unchanged), so R-CL1065-d is RULED by that answer and is not re-asked; A3's 2026-12-11 note under CL-1065 ("none yet") predates this binding. F217's park on it (A5, 2026-12-14) waits on nothing of his.
+
 ## Addendum 1744 — CL-1269 RULED: the DATE-locator revisit boundary is built, as addendum 1743 records; one quote, for the ruling recorder (2026-12-11)
 
 *Session amos-assistant, live tree. Addendum 1743 records Hussain's two answers on CL-1269 in one sentence, so the ruling recorder could not tell which quote was the row's (CL-1066). This addendum restates the row's ruling with one quote only. It adds nothing: the grounds, the evidence and Q2's answer stand in 1743.*
