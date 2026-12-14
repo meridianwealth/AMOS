@@ -1,0 +1,160 @@
+# R-CL1112-1 — a bad print on the forward path: what the paper step and the S1-1 bound do with a bar the data cannot vouch for
+
+*Cluster `F18-STATISTICAL-POLICY`, rows **CL-1112** and **CL-1128**. Session A14,
+worktree wt-A14, 2026-12-14, dispatched from batch B-2026-12-11c (Hussain,
+2026-12-11: "yes"). Builds on `research/R-F18-statistical-policy.md`
+(2026-10-07) and `research/R-CL97-1-bad-print-alter.md` (2026-12-02), whose
+rulings this note does not re-open. Measuring script:
+`research/measure_cl1112_1128_print_guard.py` (read-only; run against the live
+tree's stores, `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`).*
+
+## Route (R4)
+
+**CL-1112, the claim with its file and quote.** Vault `05-build/open-items.md`
+row CL-1112: *"the paper runner reads the raw vendor series
+(`scripts/t1_paper_run.py` line 360) and neither it, `adaptive_apex/testing/`,
+`scripts/t2_live_run.py` nor `adaptive_apex/runtime/bar_orders.py` applies the
+repair or the outlier policy, so a bad print moves paper equity, trades and
+scores."*
+
+- Step 1, our own store, answered most of it. `data/tester/t1_state.jsonl`
+  carries S-BG-7900's path 0.958 (2026-10-09) to 959.10 (2026-10-10); today's
+  `data/cache/MXNZAR_FOREX_daily.csv` carries 0.8963 for 2026-10-10. The vendor
+  served 899.0 on one cycle and corrected it the next (ledger addendum 1728,
+  A1's route). **Since the audit, F320 / CL-1397 (eabce310, addendum 1728)
+  built `t1_paper._scale_break`**: a close at `budget_estimator.UNMARKED_RESCALE`
+  (x10) or more of its predecessor, either way, is held and retried next cycle.
+  So the realised case is now covered; the row's other sentence is not: *"a
+  20-40% artefact would move a paper score with nobody noticing"*.
+- Step 2, the failing thing's own docstring: `config/outlier_policy.yaml`
+  says of its neighbour rule *"it is a HISTORY rule. A live feed has no
+  right-hand neighbours yet: live ingest may QUARANTINE a bar ... and this rule
+  decides once the bar is half_window bars old"* (`live: quarantine_until_judged`).
+  The policy states a forward rule; nothing on the paper path implements it.
+- Step 3, provenance and scope: `series/print_repair.py` (CL-97, R-CL97-1,
+  PROVISIONAL) is scoped to *"daily series the creation loop judges, at its
+  series preparation, once"*; the paper path is outside its scope by
+  construction, so its absence there is not a defect of CL-97.
+- Step 4, who consumes: the paper step (`t1_paper.step_paper` via
+  `scripts/t1_paper_run.py`, `fs.kept`), and through `t1_state.jsonl` the
+  running score, g3, the T2 budget and S1-1.
+- An existing forward check was found at step 3 and is not wired here:
+  `adaptive_apex/runtime/data_integrity.py` `DataIntegrityGate._check_plausibility`
+  (open item #47, ruled 2026-08-06): *"`outlier_sigma`, against the symbol's
+  own recent history"* — a z on the price LEVEL against the trailing mean and
+  pstdev of up to `WINDOW` = 200 closes, at `config/system.yaml`
+  `gates.data_integrity.outlier_sigma: 6.0`. Its callers are the runtime
+  pipeline, replay and scenarios; `scripts/t2_live_run.py` and
+  `runtime/bar_orders.py` import neither it nor the pipeline (grep, this tree).
+
+**CL-1128, the claim with its file and quote.** Row CL-1128: *"S1-1 reads leg
+returns as plain `e1 / e0 - 1` (`adaptive_apex/testing/forward_exposure.py`
+`bar_returns`), builds the book (`book_series`) and computes the bound in
+`windows` ... the only exclusion is the human VOID list."* Step 1 confirms on
+this tree: `health/milestone_score.py` `s1_1_windows` passes `bar_returns`
+straight to `book_series`, and the comparator reads raw cache closes
+(`_closes`). Step 5, the store of what happened: 28 book dates since
+2026-11-16, no complete window (M5 below), so the bound is not yet read by
+anything; the defect is latent and the first window closes in about 35 book
+dates.
+
+**The claim survives** for both rows, narrowed: since CL-1397 the x10 class is
+held on the paper path; a print under x10 reaches the paper step and the S1-1
+book unguarded, and the live path has neither guard.
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — each option broken alone on our stores
+
+**Measured on the live tree, 2026-12-14** (derived from data:
+`data/tester/consumed_bars.jsonl`, every forward daily bar as the paper stage
+FIRST consumed it, with its previous bar of the same vintage, 1,863 bars in 46
+series; `data/cache/*_daily.csv` and `*_1h.csv` for the same instruments;
+`data/tester/registry.jsonl`; `config/outlier_policy.yaml` and
+`config/system.yaml` read for every figure, none copied). Full output of the run
+is reproduced by `py -3.14 research/measure_cl1112_1128_print_guard.py <root>`.
+
+**What there is to protect, today.**
+
+- M1: of the 1,863 consumed forward bars, the policy's neighbour band judged on
+  its LEFT side only flags **0**. M4: the two-sided rule (`print_repair.repair`)
+  on today's cache over every T1 leg's paper life flags **0**. No sub-x10 print
+  is on the paper record today.
+- M3: 20 consumed returns differ by more than 0.01 of log return from today's
+  cache: 18 are BTC-USD.CC and one each 1308.HK and CHFZAR. That is the
+  provisional-close class **CL-1200** already owns (R-TB-4 declares a bar
+  complete while the vendor still writes it), not a print; routed there, not
+  taken here.
+- 1h coverage: 44 of the 45 non-void T1 instruments have a 1h cache file; ISUS
+  has none. About half are current to 2026-12-11..14; the rest stop at
+  2026-12-07 or 12-08, so a 1h reading for the newest bar is often missing at
+  step time.
+- M5: S1-1 has 28 book dates after 2026-11-16 and no complete 63-date window.
+
+**The candidate forward rules, each measured alone.** Planted power: every one
+of the 1,863 consumed forward bars has its value multiplied by (1 + m) and is
+judged on its own past only. Real-move cost: the rule run over the WHOLE cached
+daily history of the same 46 series (about 369,000 bars).
+
+| Rule (all figures read from their owners) | +10% | +25% | +50% | x2 | -20% | -50% | flags over full history |
+|---|---|---|---|---|---|---|---|
+| L: neighbour band on log PRICE, left side only (policy k 10, window 25, min_side 12, granularity 2) | eq 6%, fx 92%, cc 0% | eq 36%, fx 100%, cc 9% | eq 69%, cc 29% | eq 86%, cc 44% | eq 34%, cc 29% | eq 90%, cc 80% | not run (L is dominated by R) |
+| **R: the same band on the one-bar log RETURN, left side only** | eq 18%, fx 100%, cc 2% | **eq 75%, fx 100%, cc 80%** | eq 93%, cc 100% | eq 99%, cc 100% | eq 76%, cc 78% | eq 99%, cc 100% | **338 of 369,589 (0.09%)** |
+| G: the ingest gate's rule, z on price LEVEL vs 200 trailing closes > 6.0 | eq 1%, fx 2%, cc 0% | eq 18%, fx 100%, cc 0% | eq 55%, cc 0% | eq 84%, cc 51% | eq 0%, cc 0% | eq 37%, cc 0% | 39 of 369,267 |
+
+(eq = 1,655 equity bars, fx = 163, cc = 45 crypto bars; fx is 100% from +25%
+for all three.) **Unplanted, on the 1,863 real forward bars, all three flag 0.**
+
+R's 338 historical flags: 332 are levels that persist (the next bar undoes
+less than `print_repair.SHAPE` of the move: earnings gaps and real repricings),
+6 revert, and none of the 6 has a 1h day. The 19 flags since 2025-01-01 are all
+persisting moves (AMD 2025-10-06 +21%, PME.AU 2026-02-12 -27%, COR, CHRW, MSFT
+...), and **all 19 are CONFIRMED by the instrument's own 1h day return**
+(`print_repair.REFUTE`, its one owner).
+
+### The options, each broken alone
+
+- **O0 — today: the x10 hold (CL-1397) and the human VOID.** Breaks: a +25%
+  print passes on every class; the audit's planted test (CL-1128, V-413) moved
+  a marginal S1-1 bound across zero in 9 of 3,603 books at +25% reverting and
+  13 at +100%. Nothing on the record has been hurt yet (M1, M4), which is luck
+  of a short paper life, not a mechanism.
+- **O1 — wire the ruled ingest gate's rule (G) into the paper step.** Breaks:
+  it catches -20% prints on equity and crypto **0%** of the time and +25% on
+  equity 18%; a level z over 200 closes is dominated by the series' own trend.
+  It is the existing module, so reusing it is the duplication item's answer,
+  but it does not close the gap the row names.
+- **O2 — quarantine on R alone: a flagged bar is stepped at the previous close
+  ("no new price that day", the policy's `quarantine_until_judged`).** Breaks:
+  on history, 332 of 338 flags are real moves; each would be marked a day late.
+  About 10 flags a year across the book at today's 46 series. If the next bar
+  is judged against the substituted close, a real level shift flags again every
+  day (a quarantine that never ends): the rule must judge a bar on the SERVED
+  series, or cap quarantine at one bar.
+- **O3 — quarantine on R unless the instrument's 1h day return confirms the
+  move.** Breaks: since 2025 every R flag was a real move and every one was
+  1h-confirmed, so O3 alters none of them **when the 1h file is current**; at
+  step time about half the 1h files lag by up to a week, so a real move on a
+  lagging file is quarantined for a day. The 1h file is the same vendor's other
+  product (CL-1217's single-witness common mode): a vendor fault in both reads as
+  confirmed.
+- **O4 — HOLD a flagged bar (retry next cycle, CL-1397's mechanism) instead
+  of stepping it at the previous close.** Breaks: a held real move is stepped
+  later on a series that has since been seen, with fills at closes the live
+  book could not have had: a hindsight fill. And a hold on a lagging 1h file
+  lasts until the file catches up (up to a week on today's record).
+- **O5 — S1-1 alone: winsorize the per-date excess or the book returns.**
+  Breaks a settled ruling: `config/outlier_policy.yaml` `evaluation.winsorize_pnl`
+  is false (R-F18-2, form ratified addendum 1095; AHM 2019 3(d)), and the S1-1
+  bound's form is RULED (334496a8). A screen that removes DATA ERRORS is inside
+  the policy; one that trims P&L is not.
+- **O6 — S1-1 alone: drop from BOTH sides of the book every (leg, date) whose
+  return touches a bar the forward rule quarantined or would have quarantined
+  on the bar as first consumed.** Breaks: on today's record it drops nothing
+  (M1); it depends on `consumed_bars.jsonl`, which starts 2026-11-11, so a book
+  date before a leg's first consumed bar cannot be screened; dropping both d
+  and d+1 for one leg changes that date's equal weight across the other legs.
+- **O7 — the live path (`scripts/t2_live_run.py`, `runtime/bar_orders.py`).**
+  Any rule there changes what a real order is sized and sent on: a venue-order
+  and money path. Classified STOP for the sitting (FIX_DRILL step 6), not built
+  by this hand under any option.

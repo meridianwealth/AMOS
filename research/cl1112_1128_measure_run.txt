@@ -1,0 +1,78 @@
+M1 forward bars consumed (1d): {'bars': 1863, 'judged': 1863} series 46
+M1 left-band flags: 0
+M2 by 1h verdict: {}
+M3 restated consumed returns (|diff|>0.01): 20
+    {'sym': '1308.HK', 'date': '2026-12-04', 'consumed_jump': -0.05629, 'today_jump': -0.0336}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-10', 'consumed_jump': -0.0066, 'today_jump': -0.02018}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-13', 'consumed_jump': -0.02537, 'today_jump': -0.04433}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-19', 'consumed_jump': -0.00697, 'today_jump': -0.01738}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-20', 'consumed_jump': 0.00425, 'today_jump': -0.05143}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-21', 'consumed_jump': -0.00992, 'today_jump': 0.02179}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-22', 'consumed_jump': -0.01509, 'today_jump': 0.01761}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-25', 'consumed_jump': -0.00507, 'today_jump': 0.0105}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-27', 'consumed_jump': 0.01619, 'today_jump': -0.01044}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-29', 'consumed_jump': -8e-05, 'today_jump': 0.0107}
+    {'sym': 'BTC-USD.CC', 'date': '2026-11-30', 'consumed_jump': 0.00692, 'today_jump': -0.00709}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-02', 'consumed_jump': 0.00124, 'today_jump': -0.01272}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-03', 'consumed_jump': 0.00762, 'today_jump': -0.10953}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-04', 'consumed_jump': -0.01247, 'today_jump': -0.15118}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-05', 'consumed_jump': -0.02901, 'today_jump': -0.05297}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-06', 'consumed_jump': 0.02434, 'today_jump': 0.07587}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-08', 'consumed_jump': -0.01318, 'today_jump': -0.00224}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-09', 'consumed_jump': -0.0057, 'today_jump': 0.06393}
+    {'sym': 'BTC-USD.CC', 'date': '2026-12-10', 'consumed_jump': -0.02916, 'today_jump': -0.07287}
+    {'sym': 'CHFZAR.FOREX', 'date': '2026-11-24', 'consumed_jump': 0.00927, 'today_jump': -0.00615}
+M4 two-sided rule on today's cache, paper life: {}
+M5 S1-1 run_on 2026-12-14 book dates 28 complete windows 0 left out []
+M6 left-band detection of a planted print, by class (hit / n):
+   m=+0.05: equity 7/1655 (0%), fx 69/163 (42%), crypto 0/45 (0%)
+   m=+0.10: equity 96/1655 (6%), fx 150/163 (92%), crypto 0/45 (0%)
+   m=+0.25: equity 600/1655 (36%), fx 163/163 (100%), crypto 4/45 (9%)
+   m=+0.50: equity 1146/1655 (69%), fx 163/163 (100%), crypto 13/45 (29%)
+   m=+1.00: equity 1419/1655 (86%), fx 163/163 (100%), crypto 20/45 (44%)
+   m=-0.20: equity 564/1655 (34%), fx 163/163 (100%), crypto 13/45 (29%)
+   m=-0.50: equity 1484/1655 (90%), fx 163/163 (100%), crypto 36/45 (80%)
+M7 return-form left band, unplanted flags: 0 {}
+   m=+0.00: equity 0/1655 (0%), fx 0/163 (0%), crypto 0/45 (0%)
+   m=+0.05: equity 31/1655 (2%), fx 149/163 (91%), crypto 0/45 (0%)
+   m=+0.10: equity 294/1655 (18%), fx 163/163 (100%), crypto 1/45 (2%)
+   m=+0.25: equity 1234/1655 (75%), fx 163/163 (100%), crypto 36/45 (80%)
+   m=+0.50: equity 1532/1655 (93%), fx 163/163 (100%), crypto 45/45 (100%)
+   m=+1.00: equity 1644/1655 (99%), fx 163/163 (100%), crypto 45/45 (100%)
+   m=-0.20: equity 1256/1655 (76%), fx 163/163 (100%), crypto 35/45 (78%)
+   m=-0.50: equity 1643/1655 (99%), fx 163/163 (100%), crypto 45/45 (100%)
+M8 return-form band over full cached history: 369589 bars judged
+    ('flag', 'persists', 'confirms') 53
+    ('flag', 'persists', 'unread') 279
+    ('flag', 'reverts', 'unread') 6
+   flags by series: {'DPLM.LSE': 50, 'PME.AU': 21, 'BTC-USD.CC': 18, 'CAH.US': 18, 'WM.US': 14, 'CHRW.US': 13, 'MCK.US': 13, 'CTAS.US': 12, 'AMD.US': 10, 'COR.US': 10, 'GWW.US': 10, 'STN.TO': 10}
+   flags since 2025-01-01: 19
+      ('AMD.US', '2025-10-06', 0.2128, 'persists', 'confirms')
+      ('AVGO.US', '2025-01-27', -0.1911, 'persists', 'confirms')
+      ('CAH.US', '2025-10-30', 0.1435, 'persists', 'confirms')
+      ('CHRW.US', '2025-07-31', 0.1663, 'persists', 'confirms')
+      ('CHRW.US', '2025-10-30', 0.1799, 'persists', 'confirms')
+      ('CHRW.US', '2026-02-12', -0.1571, 'persists', 'confirms')
+      ('COR.US', '2026-02-04', -0.092, 'persists', 'confirms')
+      ('COR.US', '2026-05-06', -0.1909, 'persists', 'confirms')
+      ('DOL.TO', '2025-06-11', 0.0935, 'persists', 'confirms')
+      ('DPLM.LSE', '2025-05-20', 0.1407, 'persists', 'confirms')
+      ('DPLM.LSE', '2026-03-18', 0.1638, 'persists', 'confirms')
+      ('EXPD.US', '2026-02-12', -0.1413, 'persists', 'confirms')
+      ('GWW.US', '2025-08-01', -0.1087, 'persists', 'confirms')
+      ('MCK.US', '2026-02-05', 0.1529, 'persists', 'confirms')
+      ('MSFT.US', '2026-01-29', -0.1053, 'persists', 'confirms')
+      ('PME.AU', '2026-02-12', -0.2729, 'persists', 'confirms')
+      ('PSO.US', '2026-01-14', -0.1024, 'persists', 'confirms')
+      ('STN.TO', '2026-02-12', -0.1206, 'persists', 'confirms')
+      ('TT.US', '2025-07-30', -0.0877, 'persists', 'confirms')
+M9 ingest gate's level rule (sigma 6.0, window 200): planted power
+   m=+0.00: equity 0/1655 (0%), fx 0/163 (0%), crypto 0/45 (0%)
+   m=+0.05: equity 0/1655 (0%), fx 0/163 (0%), crypto 0/45 (0%)
+   m=+0.10: equity 11/1655 (1%), fx 4/163 (2%), crypto 0/45 (0%)
+   m=+0.25: equity 298/1655 (18%), fx 163/163 (100%), crypto 0/45 (0%)
+   m=+0.50: equity 913/1655 (55%), fx 163/163 (100%), crypto 0/45 (0%)
+   m=+1.00: equity 1394/1655 (84%), fx 163/163 (100%), crypto 23/45 (51%)
+   m=-0.20: equity 1/1655 (0%), fx 163/163 (100%), crypto 0/45 (0%)
+   m=-0.50: equity 610/1655 (37%), fx 163/163 (100%), crypto 0/45 (0%)
+M9 level rule over full cached history: {'judged': 369267, 'flag': 39}
