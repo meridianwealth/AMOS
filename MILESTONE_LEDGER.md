@@ -124652,7 +124652,7 @@ LEFTOVERS:
 
 **R-3 is not owed today.** Its two triggers (research/R-CL1065-2-readback-audit-four-steps.md section 5.1) were replayed by A3 on data/loop_state/bg_hunt_allocation.jsonl on 2026-12-11 (addendum 1625's dated note): 437 plans, focus unmoved since the first plan, family_prior SHADOW and never ADOPTED. A trigger-gated measurement is a stated limit, not an open build.
 
-LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED; neither has happened (A3's replay, 2026-12-11)
+~~LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED; neither has happened (A3's replay, 2026-12-11)~~
 
 RULINGS: R-CL1065-d RULED by Hussain, *"yes. thats okay"* (Q2 under addendum 1743, keep §46.9's cut; bound at 744b3a32). R-CL1065-2 RULED earlier (*"yes"*). PROVISIONAL: none.
 
@@ -124670,3 +124670,7 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 LEFTOVERS:
 - R-CL1411-1, the READY ask of the slice's size, goes to Hussain through amos-assistant `RULING CL-1411`
 - CL-1435's consumer half, logged as its own row CL-1444 `LIMIT — nothing reads slice_fraction yet, CL-1444 owns it`
+
+*Dated note, 2026-12-14 (session A5, F217):* the LEFTOVERS line above is struck because its semicolon split it in two, so handoff_check L read the second half untagged. Same limit, one clause:
+
+LEFTOVERS: LIMIT — R-3, a per-arm pooled held-out wear reading, is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and A3's replay of 2026-12-11 found neither
