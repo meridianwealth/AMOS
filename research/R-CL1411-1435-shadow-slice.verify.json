@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "note": "research/R-CL1411-1435-shadow-slice.md",
+ "claims": [
+  {
+   "key": "0e0299d084785567",
+   "claim": "prediction: P1 (S2 >= 3x S1, null); 1411: 0.0290 / 0.1995; 20261211: 0.0365 / 0.1935; 14351211: 0.0280 / 0.2005; 17411211 (fresh): 0.0240 / 0.1815; held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/summary.json",
+   "why": "All four seed rates match",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "1b12467ab2843c79",
+   "claim": "Section 8's recommendation (S1, PROVISIONAL) stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Conclusion only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "248eeb1feb6660b5",
+   "claim": "The seed (tick ordinal) is built as pre-registered and is not part of the ask.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Seed statement only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "3c0ca35e8db25719",
+   "claim": "The wrapper scripts/mc_cl1411_rep_wrapper.py was committed alone at f47b1447, after 016e5b0f, and run once afterwards against the live tree's stores (2026-12-11): records artifacts/cl1411_shadow_slice_rep/ (four seed records, each with the ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Artifacts exist; commit order unchecked, git unavailable",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "49e3ce5552ca8e58",
+   "claim": "Verdict as scored: NOT GREEN, on P5 alone.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/summary.json",
+   "why": "verdict NOT GREEN, only P5 false",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "4fbf74b86ff9cdf5",
+   "claim": "What it means for R-CL1411-1. Everything bearing on the ruling replicated: Arm N and Arm C reproduced section 5 to the digit in its three seeds, and the fresh seed agrees (S1 0.024 against S2 0.1815 under the null, a 7.6x ratio).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/summary.json",
+   "why": "Q1 true; fresh 0.024 vs 0.1815",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "50981ab69d98b09e",
+   "claim": "P5 bears on CL-1435's defect, which the build fixed and the plants pin (tests/test_cl1411_1435_shadow_slice.py), not on the ruling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Interpretation only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "5174ac426b6d0a39",
+   "claim": "P5 held on the shipped code in section 5 (50ef85ea).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1741: 50ef85ea GREEN P1-P6",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "52843843fc6ad4e7",
+   "claim": "prediction: P2 (S1 <= 0.25); 1411: yes; 20261211: yes; 14351211: yes; 17411211 (fresh): yes; held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/summary.json",
+   "why": "P2 true in all seeds",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "57e49e95fb4ce4ec",
+   "claim": "S2 stays the alternative offered: fill to 10% of the tick's L0 looks now, d's bar unchanged, a phase re-ruling counted under KC4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "S2 alternative description only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "5c9b843a15577171",
+   "claim": "Why, on the results (50ef85ea): under the null, S1 promotes on 0.028-0.037 of ticks and S2 (O3, a median 19 challengers) on 0.19-0.20; the cap holds S2 at one promotion, so the extra challengers buy noise, not evidence (the L0 looks they wo",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1741 gives 0.028-0.037 vs 0.19-0.20, median 19",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "66553614e46673f9",
+   "claim": "Four-step: step 4 of 4 (results 2)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Heading only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "94d4a45a3436e7c3",
+   "claim": "P5's miss, recorded and not repaired. Arm B's \"shipped\" leg calls exploration_slice.measured_throughput as IMPORTED, and pre-registration 2 pinned the gate's own blob but not the module it imports.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Cause of P5 miss only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "9fa8998bd936d64e",
+   "claim": "Four-step: step 3 of 4 (restated)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Heading only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "a504b1777696fbdb",
+   "claim": "What would change the recommendation: the replication of section 9 failing P1 (S2 at least 3x S1 under the null), or the ladder landing (CL-1407), which gives \"looks\" a lever and makes the 10% answerable as written.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Change conditions only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "a71ae8457244233e",
+   "claim": "prediction: P6 (run stamp >= 30 days, fraction off by > 2x); 1411: 60 days, 0.1975; 20261211: same; 14351211: same; 17411211 (fresh): same; held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/seed1411.json",
+   "why": "60 days, fraction 0.1975, P6 true",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "a93c3b1ab311b560",
+   "claim": "prediction: Q1 (identical to section 5); 1411: yes; 20261211: yes; 14351211: yes; 17411211 (fresh): n/a; held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/summary.json",
+   "why": "Q1 identical true for three seeds",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "ab65b756a3c7b959",
+   "claim": "prediction: P3, P4 (coverage, plant); 1411: 10/0; 1.000, 0.432; 20261211: 10/0; 1.000, 0.468; 14351211: 10/0; 1.000, 0.476; 17411211 (fresh): 10/0; 1.000, 0.482; held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/summary.json",
+   "why": "Coverage 1.0 and never-shares match",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "ca50aa42918faad9",
+   "claim": "What S1 gives up: the letter of Q7 (10% of looks), and S2's faster first look at a truly better passive patch, which the gate did not measure; with the ordinal seed S1 reaches every passive patch within 35 ticks.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "Trade-off narrative only in research note",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "ca57a11b4519c3d3",
+   "claim": "Recommendation unchanged: S1, PROVISIONAL R-CL1411-1. One challenger a tick, its share of the tick's L0 looks recorded against the pre-registered 10% on every SHADOW_CHALLENGE row, until the attention ladder (CL-1407) gives the slice looks ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1741 states S1 PROVISIONAL, built c69f5410",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "f2a0a82de7279b29",
+   "claim": "The build c69f5410 (landed before this run) replaced that function with the run-stamp reading, so the \"shipped\" leg now reads 3,915.0 visits a day, the build's figure, not the constant-8 divisor's 52,517.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1411-1435-shadow-slice.md",
+   "why": "3915.0 confirmed; 52,517 and cause note-only",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "f736fa7c51ea7c0e",
+   "claim": "prediction: P5 (shipped day count 0, visits > 10x); 1411: 0 days, 3,915.0; 20261211: same; 14351211: same; 17411211 (fresh): same; held: no",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/seed1411.json",
+   "why": "days_counted 0, visits 3915.0, P5 false",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  },
+  {
+   "key": "f84d6a5678967a28",
+   "claim": "prediction: Q2 (fresh: S1 <= 0.05, S2 >= 0.15); 17411211 (fresh): 0.0240, 0.1815; held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1411_shadow_slice_rep/summary.json",
+   "why": "Fresh seed 0.024 and 0.1815, Q2 true",
+   "run": "04d84a6e-df14-4e80-9224-c32a4d97f4db"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "04d84a6e-df14-4e80-9224-c32a4d97f4db",
+   "cost_usd": 0.3157454,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
+   "as_of": "2026-12-11"
+  }
+ ]
+}

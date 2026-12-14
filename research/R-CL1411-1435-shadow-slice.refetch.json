@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1411-1435-shadow-slice.md",
+ "rows": [
+  {
+   "key": "04a0d0419b1497ba",
+   "url": "https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote appeared only in the tool's summary",
+   "run": "8dc796b5-5610-4649-870a-7bf6ab127d5e"
+  },
+  {
+   "key": "13f9359c24ac9fd4",
+   "url": "https://en.wikipedia.org/wiki/Multi-armed_bandit",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote appeared only in the tool's summary",
+   "run": "8dc796b5-5610-4649-870a-7bf6ab127d5e"
+  },
+  {
+   "key": "8b5cfa4d392f69ec",
+   "url": "https://en.wikipedia.org/wiki/Dunnett%27s_test",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote appeared only in the tool's summary",
+   "run": "8dc796b5-5610-4649-870a-7bf6ab127d5e"
+  },
+  {
+   "key": "bb0dba3a18958c53",
+   "url": "https://arxiv.org/html/2502.08763v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool summary gave a broken partial quote only",
+   "run": "8dc796b5-5610-4649-870a-7bf6ab127d5e"
+  },
+  {
+   "key": "f07265d56c599614",
+   "url": "https://arxiv.org/abs/0907.2478",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract quote appeared only in the tool's summary",
+   "run": "8dc796b5-5610-4649-870a-7bf6ab127d5e"
+  },
+  {
+   "key": "f7ab9134b4c55fef",
+   "url": "https://arxiv.org/abs/1402.6028",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract quote appeared only in the tool's summary",
+   "run": "8dc796b5-5610-4649-870a-7bf6ab127d5e"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8dc796b5-5610-4649-870a-7bf6ab127d5e",
+   "cost_usd": 0.11935020000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
