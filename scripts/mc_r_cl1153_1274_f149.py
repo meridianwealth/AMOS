@@ -7,6 +7,9 @@ before this file existed. Tests the two READINGS of step 3 (A' and E'), not the 
                                                 | --plant-prefix-guess]
 
 Exit 0 when every invariant is GREEN, 1 otherwise. Prints one JSON object.
+
+History: committed alone at 28ba22df; its R24 literal gained a `same_path` line in the results commit cbc7874b
+(a declaration, no code), and this note is committed alone so the scored runs stand on a gate-only commit.
 """
 from __future__ import annotations
 
