@@ -112,6 +112,11 @@ class FeeRung:
     next_volume: Optional[float]
     venue_pair: Optional[str]
     basis: str
+    #: F269 / CL-1456: the account's Assets on Platform in USD as the venue
+    #: stated it on this row (`inputs.domain_assets_on_platform`), or None where
+    #: the row carries none — every row written before 2026-12-14. Not part of
+    #: `rate_key`: AoP moves daily without the rung moving, as volume does.
+    aop_usd: Optional[float] = None
 
     @property
     def rate_key(self) -> tuple:
@@ -200,6 +205,8 @@ def rungs(venue: str, instrument: str, *,
                          else float(r["next_volume"])),
             venue_pair=r.get("venue_pair"),
             basis=r.get("basis", ""),
+            aop_usd=(None if r.get("aop_usd") is None
+                     else float(r["aop_usd"])),
         ))
     # stable sort on the date alone, so equal dates keep ledger order
     return sorted(out, key=lambda x: x.measured_on)

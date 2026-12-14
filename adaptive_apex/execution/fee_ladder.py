@@ -75,6 +75,25 @@ rung and the global floor and ceiling, and nothing about the rungs beyond next.
 `complete=False` is a declared gap, not an oversight, and `resolve` never invents a
 rung it was not told.
 
+*Dated note, 2026-12-14 (F269 / CL-1454, session A8; research/R-CL1454-kraken-aop-rung.md):*
+**a second ROUTE, the Assets-on-Platform rung.** Kraken sets the tier by the best
+of the account's measures, and AoP is one of them (assessed point-in-time). The act
+ruled in addenda 379 and 1596 (USD 20,000 of plain fiat, tier 3, 0.38% taker) would
+have made every Kraken lookup raise, because the stated 38 sits on no VOLUME rung.
+`FeeLadder.aop_rungs` now holds committed `AopRung`s. `resolve_rung` accepts a
+stated rate that is one of them (taker and maker), known by the lookup's date and
+cheaper than the volume rung, and names it `route=ROUTE_AOP`. Every other
+off-ladder rate still refuses. Addendum 360's refutation of the public page is
+NARROWED, not reversed: it was measured against an older schedule, and the page
+read 2026-12-02 matches this account's own response at tiers 1-2, so it sources the
+ruled AoP rung. The volume rungs keep the account's response as their only source.
+The venue's stated rates (taker and maker) identify the rung. From 2026-12-14 the
+writer also records the venue's own AoP value (`aop_usd`, CL-1456), which
+cross-checks them: an AoP rate stated under the threshold refuses, and an AoP value
+above the threshold while the venue still states the volume rate is priced at the
+stated, dearer rate, with a NOTE. Kraken's reference does not say whether `fee`
+reflects an AoP tier (R-CL778 D4), so that note is the measurement.
+
 WHAT THE LITERATURE DOES AND DOES NOT SUPPORT, GRADED
 ======================================================
   * **Grade A, and it is why this matters at all:** Novy-Marx & Velikov, *"A
@@ -202,6 +221,12 @@ MAX_STALENESS_DAYS = 30
 BASIS_MEASURED = "measured"      # a volume from the ledger picked the rung
 BASIS_DECLARED = "declared"      # no usable volume; the ladder's declared rung
 
+#: F269 / CL-1454: the ROUTE a measured rung was reached by, where it was not the
+#: volume ladder. `RungResolution.route` is None on every resolution the volume
+#: ladder made, exactly as before this build, and `ROUTE_AOP` where the venue
+#: stated a committed Assets-on-Platform rung cheaper than the volume rung.
+ROUTE_AOP = "assets_on_platform"
+
 
 class LadderContradiction(Exception):
     """The committed ladder and the measured fee disagree about the rate.
@@ -244,6 +269,47 @@ class LadderRung:
 
 
 @dataclass(frozen=True)
+class AopRung:
+    """A rung the venue grants on the account's Assets on Platform, not its volume.
+
+    F269 / CL-1454. Kraken Pro sets the tier by *"the best of three measures"*
+    (its blog, 2026-07-09); in this account's region the two that count are 30-day
+    spot volume and AoP, the *"current USD value of eligible holdings ... including
+    fiat"*, assessed point-in-time. `from_aop_usd` is that USD value at which the
+    rung starts (inclusive).
+
+    **`recorded_at` is the rung's own commit date, and it gates like the ladder's**:
+    a lookup known before it could not have known the rung, so a stated rate equal
+    to it then is the contradiction it always was. Its own date and not the
+    ladder's, because the volume rungs (2026-09-26) and an AoP rung are committed
+    by different acts, and stamping the new rung with the old date would apply it
+    to decisions taken before anyone committed it.
+    """
+
+    from_aop_usd: float
+    taker_bps: float
+    maker_bps: Optional[float]
+    basis: str
+    recorded_at: date
+
+    def __post_init__(self):
+        if not self.from_aop_usd > 0:
+            raise LadderMisuse(
+                f"an AoP rung must start above zero USD: {self.from_aop_usd}. A "
+                "rung at zero would be every account's rung, which is the volume "
+                "ladder's bottom rung, not an AoP route")
+        if self.taker_bps < 0:
+            raise LadderMisuse(f"a negative taker rate is not a rebate this "
+                               f"estate models: {self.taker_bps}")
+        if not self.basis:
+            raise LadderMisuse(
+                "R1: an AoP rung carries its provenance in the same breath as its "
+                "rate. A blank basis is the failure R1 exists to prevent.")
+        if not isinstance(self.recorded_at, date):
+            raise LadderMisuse("an AoP rung needs the date it was committed")
+
+
+@dataclass(frozen=True)
 class FeeLadder:
     """The rates this account may be charged, and the rule for which applies.
 
@@ -268,6 +334,9 @@ class FeeLadder:
     recorded_at: date
     basis: str
     max_staleness_days: int = MAX_STALENESS_DAYS
+    #: F269 / CL-1454: the committed rungs reached through Assets on Platform.
+    #: Empty means the ladder is keyed on volume alone, exactly as before.
+    aop_rungs: Tuple[AopRung, ...] = ()
 
     def __post_init__(self):
         if not self.rungs:
@@ -296,8 +365,52 @@ class FeeLadder:
                     f"{self.ceiling_taker_bps}] — a rung off its own ladder")
         if not self.basis:
             raise LadderMisuse("R1: a ladder carries its provenance. Never blank.")
+        # F269 / CL-1454. **The venue's stated rate is what identifies an AoP
+        # rung**: TradeVolume reports a fee and a 30-day volume and no AoP figure
+        # (research/R-CL1454-kraken-aop-rung.md), so two committed AoP rungs at
+        # one taker rate could not be told apart, and that is refused here rather
+        # than broken as a tie at resolution.
+        aop_usd = [g.from_aop_usd for g in self.aop_rungs]
+        if aop_usd != sorted(aop_usd) or len(set(aop_usd)) != len(aop_usd):
+            raise LadderMisuse(f"AoP rungs must strictly ascend by from_aop_usd: "
+                               f"{aop_usd}")
+        aop_taker = [g.taker_bps for g in self.aop_rungs]
+        if len(set(aop_taker)) != len(aop_taker):
+            raise LadderMisuse(
+                f"two AoP rungs at one taker rate {aop_taker}: the stated rate is "
+                "the only thing that identifies an AoP rung, so they could not be "
+                "told apart")
+        # **No span check on the AoP rungs here, deliberately.** The first draft
+        # refused an AoP rung outside [floor, ceiling] and broke
+        # `test_a_contradiction_propagates_out_of_the_surface_rather_than_becoming_a_note`,
+        # which derives a hypothetical ladder (ceiling 30) by `replace()` and
+        # carries the committed 38 bps rung with it. Resolution already refuses
+        # any stated rate outside [floor, ceiling] BEFORE it asks about AoP, so
+        # an off-span AoP rung can never be matched; the committed rung's own
+        # shape is pinned by `tests/test_cl1454_aop_rung.py`.
 
     # ------------------------------------------------------------------ reading
+    def aop_rung_stated(self, taker_bps: float, maker_bps: Optional[float], *,
+                        known_by: date) -> Optional[AopRung]:
+        """The committed AoP rung the venue's stated rates name, as known by then.
+
+        F269 / CL-1454. Matched on the TAKER rate and, where both sides carry
+        one, the MAKER rate too: Kraken's tier 3 is 0.22% maker / 0.38% taker,
+        and a stated pair that matches on one leg only is not that rung. A rung
+        committed after `known_by` is not known then and is not matched. None
+        means the stated rates name no committed AoP rung.
+        """
+        for g in self.aop_rungs:
+            if g.recorded_at > known_by:
+                continue
+            if abs(g.taker_bps - taker_bps) > 1e-9:
+                continue
+            if (g.maker_bps is not None and maker_bps is not None
+                    and abs(g.maker_bps - maker_bps) > 1e-9):
+                continue
+            return g
+        return None
+
     def rung_for_volume(self, volume: float) -> LadderRung:
         """The highest KNOWN rung whose `from_volume` does not exceed `volume`."""
         if volume < 0:
@@ -345,6 +458,9 @@ class RungResolution:
     volume_30d: Optional[float]
     ladder_span_bps: float
     note: str
+    #: F269 / CL-1454: None where the volume ladder made the resolution (every
+    #: resolution before this build), `ROUTE_AOP` where a committed AoP rung did.
+    route: Optional[str] = None
 
     @property
     def is_point(self) -> bool:
@@ -466,6 +582,7 @@ def resolve_rung(ladder: FeeLadder, *, venue: str, instrument: str,
             "this one is not authorised and is not substituted.")
 
     picked = ladder.rung_for_volume(rung.volume_30d)
+    route = None
 
     # **R4 CLAUSE (a) RUNS BEFORE EVERY RESOLUTION BRANCH.** Both owners have
     # stated a rate; disagreement is the finding, not a question about which is
@@ -474,15 +591,74 @@ def resolve_rung(ladder: FeeLadder, *, venue: str, instrument: str,
     # important case, and addendum 360's exact shape — was silently accepted.
     # `test_a_ladder_disagreeing_with_a_measured_fee_raises_addendum_360s_shape`
     # found it by running.
+    #
+    # F269 / CL-1454: **the ladder now has a second route, and the check asks
+    # both before it raises.** Kraken sets the tier by the best of the account's
+    # measures (its blog, 2026-07-09), so a stated rate below the volume rung is
+    # NOT a contradiction when it is a committed AoP rung (taker AND maker),
+    # known by this date, and cheaper than the volume rung (best-of, never
+    # dearer). Anything else still raises: a rate on neither route is the finding
+    # it always was. **Where the row carries the venue's own AoP value** (F269 /
+    # CL-1456: the writer asks `fee_schedule` from 2026-12-14 and records
+    # `inputs.domain_assets_on_platform` as `aop_usd`), an AoP rate stated with an
+    # AoP value under the rung's threshold is a contradiction too. Rows written
+    # before that carry None, and the stated rates alone identify the rung.
     if abs(picked.taker_bps - rung.taker_bps) > 1e-9 \
             and not ladder.beyond_last_known(rung.volume_30d):
-        raise LadderContradiction(
-            f"{venue}/{instrument}: the committed ladder puts a 30-day volume of "
-            f"{rung.volume_30d} on the {picked.taker_bps} bps rung, and the venue "
-            f"measured {rung.taker_bps} bps on {rung.measured_on}. R4 clause (a) "
-            "— this is the finding, not a question about which owner is right. "
-            "Addendum 360 found exactly this shape by hand: a schedule that does "
-            "not apply to this account.")
+        aop = ladder.aop_rung_stated(rung.taker_bps, rung.maker_bps,
+                                     known_by=known_by)
+        aop_seen = rung.aop_usd
+        if aop is not None and aop.taker_bps < picked.taker_bps \
+                and (aop_seen is None or aop_seen >= aop.from_aop_usd):
+            picked = LadderRung(from_volume=picked.from_volume,
+                                taker_bps=aop.taker_bps,
+                                maker_bps=aop.maker_bps, basis=aop.basis)
+            route = ROUTE_AOP
+        else:
+            why_not = ""
+            if aop is not None and aop_seen is not None \
+                    and aop_seen < aop.from_aop_usd:
+                # F269 / CL-1456: two of the venue's own fields disagree. Its
+                # stated rate is the AoP rung's, and its stated AoP is under
+                # that rung's threshold. R4 (a): the finding, not a choice.
+                why_not = (f" The rate is the committed AoP rung's, but the same "
+                           f"row states Assets on Platform of USD {aop_seen}, "
+                           f"under that rung's USD {aop.from_aop_usd}.")
+            elif ladder.aop_rungs:
+                why_not = (" Nor is it a committed Assets-on-Platform rung known "
+                           f"by {known_by} (taker and maker both checked).")
+            raise LadderContradiction(
+                f"{venue}/{instrument}: the committed ladder puts a 30-day volume "
+                f"of {rung.volume_30d} on the {picked.taker_bps} bps rung, and the "
+                f"venue measured {rung.taker_bps} bps on {rung.measured_on}."
+                f"{why_not} R4 clause (a) "
+                "— this is the finding, not a question about which owner is right. "
+                "Addendum 360 found exactly this shape by hand: a schedule that does "
+                "not apply to this account.")
+    aop_words = (
+        f" through Assets on Platform: the venue's stated {picked.taker_bps} bps "
+        f"is the committed AoP rung ({picked.basis[:120]}), cheaper than the "
+        f"volume rung, which is the venue's best-of-the-measures rule"
+        if route == ROUTE_AOP else "")
+    # F269 / CL-1456: the venue's fee may not reflect an AoP tier (R-CL778 D4,
+    # unanswered by Kraken's reference). Where the row's own AoP is at or above a
+    # committed AoP rung cheaper than the rate stated, the stated, DEARER rate is
+    # priced (an over-charge, never an under-charge) and the note says so, so the
+    # first such row is the measurement R-CL778 D4 asked for. Not a raise: halting
+    # every Kraken price on the venue's reporting would be the failure F269 fixed.
+    if route is None and rung.aop_usd is not None:
+        unsurfaced = [g for g in ladder.aop_rungs
+                      if g.recorded_at <= known_by
+                      and rung.aop_usd >= g.from_aop_usd
+                      and g.taker_bps < rung.taker_bps]
+        if unsurfaced:
+            g = unsurfaced[-1]
+            aop_words = (
+                f". NOTE (R-CL778 D4): the same row states Assets on Platform of "
+                f"USD {rung.aop_usd}, at or above the committed USD "
+                f"{g.from_aop_usd} rung ({g.taker_bps} bps), and the venue still "
+                f"states {rung.taker_bps} bps: its stated fee does not reflect the "
+                f"AoP tier, so the stated, dearer rate is priced")
 
     # **STALE == 0 IS THE VENUE'S OWN WORD AND IT COMES FIRST.** The first draft
     # tested `beyond_last_known` before this, so a response saying TODAY that the
@@ -503,11 +679,12 @@ def resolve_rung(ladder: FeeLadder, *, venue: str, instrument: str,
                   f"{rung.taker_bps} bps at a 30-day volume of "
                   f"{rung.volume_30d} {ladder.volume_currency}"
                   + (f", and the committed ladder's {picked.taker_bps} bps rung "
-                     f"agrees" if agrees else
+                     f"agrees{aop_words}" if agrees else
                      f" (above the last rung the ladder names, so the ladder does "
                      f"not speak; the rate is within its declared span and the "
                      f"venue's own word stands)")
-                  + ". No staleness window, so this is a point."))
+                  + ". No staleness window, so this is a point."),
+            route=route)
 
     if ladder.beyond_last_known(rung.volume_30d):
         # The response named no rung above this one, so the rate is this rung's
@@ -536,9 +713,15 @@ def resolve_rung(ladder: FeeLadder, *, venue: str, instrument: str,
         basis=BASIS_MEASURED, measured_on=rung.measured_on,
         staleness_days=stale, volume_30d=rung.volume_30d,
         ladder_span_bps=ladder.span_bps,
+        route=route,
         note=(f"30-day volume {rung.volume_30d} {ladder.volume_currency} measured "
-              f"{rung.measured_on} puts this on the {picked.taker_bps} bps rung; "
-              f"{stale} day(s) stale, inside the venue's "
+              f"{rung.measured_on} puts this on the {picked.taker_bps} bps rung"
+              f"{aop_words}; "
+              + ("an AoP tier is assessed point-in-time and lapses the moment the "
+                 "balance's USD value falls under its threshold (Kraken), so the "
+                 "high side is the ladder's ceiling, not this rung; "
+                 if route == ROUTE_AOP else "")
+              + f"{stale} day(s) stale, inside the venue's "
               f"{ladder.max_staleness_days}-day window. The volume traded in "
               f"those days is not in this ledger, so the decay of that overlap is "
               f"NOT modelled — the bound is the ladder's own "

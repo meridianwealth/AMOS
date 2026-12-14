@@ -118,8 +118,15 @@ def kraken_trade_volume(*, api_key: str, api_secret: str, instruments: Sequence[
                              "values are never printed")
     pairs = [KRAKEN_PAIRS.get(i, i.replace("-", "")) for i in instruments]
     path = "/0/private/TradeVolume"
+    # F269 / CL-1456 (2026-12-14): `fee_schedule` as well as `fee-info`. Kraken's
+    # reference calls `fee-info` a "legacy parameter, accepted for backwards
+    # compatibility" and added `fee_schedule` on 2026-06-16; only under it does
+    # the response carry `inputs`, whose `domain_assets_on_platform` is the
+    # account's Assets-on-Platform value the tier is assessed on. `fee-info` is
+    # kept, so the fields every reader already parses are asked for exactly as
+    # before.
     payload = {"nonce": str(nonce if nonce is not None else int(time.time() * 1000)),
-               "pair": ",".join(pairs), "fee-info": "true"}
+               "pair": ",".join(pairs), "fee-info": "true", "fee_schedule": "true"}
     headers = {"API-Key": api_key, "API-Sign": _kraken_sign(path, payload, api_secret)}
     if post is None:
         import requests
@@ -129,6 +136,7 @@ def kraken_trade_volume(*, api_key: str, api_secret: str, instruments: Sequence[
         raise VenueFeeMisuse(f"Kraken TradeVolume error: {data['error']} (credentials not printed)")
     res = data.get("result") or {}
     fees, makers = res.get("fees") or {}, res.get("fees_maker") or {}
+    aop_usd = _aop_usd(res)
     rows = []
     for inst, pair in zip(instruments, pairs):
         f = fees.get(pair) or {}
@@ -147,11 +155,37 @@ def kraken_trade_volume(*, api_key: str, api_secret: str, instruments: Sequence[
             "tier_volume": (float(f["tiervolume"]) if f.get("tiervolume") is not None else None),
             "next_fee_bps": (float(f["nextfee"]) * 100.0 if f.get("nextfee") not in (None, "") else None),
             "next_volume": (float(f["nextvolume"]) if f.get("nextvolume") not in (None, "") else None),
+            # F269 / CL-1456: the account's Assets on Platform in USD, as the
+            # venue states it, or None where the response carries no `inputs`
+            # (never 0.0: an absent figure is not a zero balance).
+            "aop_usd": aop_usd,
             "basis": "Kraken private TradeVolume: the account's own current fee per pair "
                      "(percent x 100 = bps); a query, nothing traded",
             "raw": {"fees": f, "fees_maker": m, "volume": res.get("volume"),
-                    "currency": res.get("currency")}})
+                    "currency": res.get("currency"), "inputs": res.get("inputs")}})
     return rows
+
+
+def _aop_usd(res: dict) -> Optional[float]:
+    """`inputs.domain_assets_on_platform` as a float, or None.
+
+    F269 / CL-1456. Kraken's TradeVolume reference: `inputs` is
+    *"Domain-aggregated input values evaluated against fee-schedule tier
+    conditions"* and `domain_assets_on_platform` is *"Assets on platform."* The
+    response's numbers are strings elsewhere (`fee`, `volume`), so a string is
+    parsed. Anything absent or unparseable is None and never zero: the no-silent-
+    zero rule, because a zero would read as "no AoP held".
+    """
+    inputs = res.get("inputs")
+    if not isinstance(inputs, dict):
+        return None
+    v = inputs.get("domain_assets_on_platform")
+    if v in (None, ""):
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
 
 
 def kraken_public_spread(*, instruments: Sequence[str], run_on: str, samples: int,

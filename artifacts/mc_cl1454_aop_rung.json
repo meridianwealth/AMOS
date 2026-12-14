@@ -1,0 +1,72 @@
+{
+ "R24": {
+  "green": [
+   "the shipped resolve_rung on the shipped committed ladder (cost_registry.KRAKEN_SPOT_RETAIL_LADDER), 3,000 worlds per seed over 30-day volume, stated rates, staleness 0-40 days and the rung's commit date; five invariants against an oracle written from the rule."
+  ],
+  "red": [
+   "--plant-no-aop: the committed ladder carries no AoP rung (HEAD's behaviour). I3 RED - every AoP-stated world raises, which proves the price comes from the committed rung and not from the harness.",
+   "--plant-taker-only: an AoP rung is matched on its taker rate alone. I2 RED - the AoP taker with a foreign maker prices, which proves the maker leg of the identification is load-bearing.",
+   "--plant-ignore-recorded: the AoP rung's commit date is not read. I4 RED - a decision known before the rung was committed prices at it, which proves the bitemporal gate is the rung's own.",
+   "--plant-one-sided-stale: a stale AoP resolution keeps high == point. I3 RED - the point-in-time lapse risk disappears from the worst case, which proves the high side is read.",
+   "--plant-ignore-aop-value: the rows' aop_usd is dropped before resolution. I6 and I7 RED - an AoP rate under its threshold prices and an unsurfaced tier goes unnamed, which proves the CL-1456 value is read."
+  ],
+  "same_path": "Every world, healthy or planted, is one planted TradeVolume row in a temporary ledger resolved by fee_ladder.resolve_rung; a plant changes the ladder or patches one method, never the world.",
+  "seeds": {
+   "fixed": [
+    1454,
+    20261214
+   ],
+   "fresh": "--seed, any value; figures reproduce exactly on a repeat"
+  }
+ },
+ "gate": "mc_cl1454_aop_rung",
+ "results": [
+  {
+   "breaches": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "counts": {
+    "AOP_point": 107,
+    "AOP_stale": 60,
+    "OLD": 1712,
+    "OLD_NAMED": 56,
+    "RAISE": 1065
+   },
+   "first_breach": {},
+   "plant": null,
+   "seed": 1454,
+   "verdict": "GREEN",
+   "worlds": 3000
+  },
+  {
+   "breaches": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "counts": {
+    "AOP_point": 114,
+    "AOP_stale": 73,
+    "OLD": 1694,
+    "OLD_NAMED": 49,
+    "RAISE": 1070
+   },
+   "first_breach": {},
+   "plant": null,
+   "seed": 20261214,
+   "verdict": "GREEN",
+   "worlds": 3000
+  }
+ ],
+ "verdict": "GREEN"
+}

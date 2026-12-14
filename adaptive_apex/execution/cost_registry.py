@@ -666,6 +666,28 @@ KRAKEN_SPOT_RETAIL_LADDER = fee_ladder.FeeLadder(
     basis="Kraken private TradeVolume response, 2026-09-26, this account's own "
           "fees block. The PUBLIC retail schedule is refuted for this account by "
           "addendum 360. INCOMPLETE above 2,500 by declaration.",
+    # F269 / CL-1454 (2026-12-14): THE RULED ASSETS-ON-PLATFORM RUNG. Addendum 379
+    # ruling 4 parks USD 20,000 of plain fiat on Kraken for tier 3 (taker 0.80% ->
+    # 0.38%); addendum 1596 rules the currency USD; addendum 369 item 26 rules this
+    # registration engineering. Grade A sources, read 2026-12-02 (R-CL778 section
+    # 7, S1/S2): kraken.com/pro/fees, tier 3 "USD 10K or USD 20K AoP", 0.22% maker
+    # / 0.38% taker; AoP is N/A at tiers 1-2. Addendum 360's "public schedule does
+    # not apply" was measured against an OLDER public schedule; the page read
+    # 2026-12-02 matches this account's own TradeVolume at tiers 1-2 exactly
+    # (R-CL778 section 8), so it is a usable source for the rung the response
+    # does not name. ONLY the ruled rung is registered: tier 4 and above are not
+    # ruled, and a stated rate there still refuses (R-CL1454 section 4).
+    aop_rungs=(
+        fee_ladder.AopRung(
+            from_aop_usd=20_000.0, taker_bps=38.0, maker_bps=22.0,
+            basis="Kraken Pro tier 3 by Assets on Platform: USD 20K AoP, 0.22% "
+                  "maker / 0.38% taker (https://www.kraken.com/pro/fees and "
+                  "support article cross-platform-fee-tier-changes, read "
+                  "2026-12-02); ruled addendum 379 ruling 4, currency USD by "
+                  "addendum 1596; registered as engineering under addendum 369 "
+                  "item 26 (F269 / CL-1454)",
+            recorded_at=date(2026, 12, 14)),
+    ),
 )
 
 #: Which (venue, account_class) has a committed ladder. Absent means the
