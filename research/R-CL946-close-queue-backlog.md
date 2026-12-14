@@ -2602,6 +2602,39 @@ FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/measu
 
 FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/measure_cl1223_residual_census.py`, `research/cl946/cl1223_residual_census.txt`.
 
+## 45. Step 3 (cycle 8, CL-1223 D3) — the options broken, and the recommendation (session A9, F257, 2026-12-14)
+
+**Four-step: step 3 of 4 (cycle 8).** Read from the code before choosing: no tool writes a settled fault-log Status. Every settling is a session's hand edit, landed in the vault through `tools/safe_commit.py --repo <vault>`, whose `plan` already calls `register_schema.regressions` on `05-build/open-items.md`. **That call is the one place every settling write passes.**
+
+| Option | What it is | Breaks on | Carried |
+|---|---|---|---|
+| O1 a word reader | readers or a check search a settled cell for OPEN tokens or residual phrases | wrong about 15 times in 16 on our register (section 44), misses other wordings, and reads quoted history; REG-35e already measured the same failure | **dropped** |
+| O2 a marker that reads OPEN | a settled row carrying a residual marker reads OPEN to every reader | the row then never settles; the first-word readers are pinned as agreeing (`tests/test_cl958_red_routing.py`), and the dispatcher would hand finished work again | **dropped** |
+| O3 a declaration forced at settling | on the vault commit route: a fault-log row whose Status reads OPEN at HEAD and settled in the commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, and each named row must read OPEN in the committed text | the declaration can be false (`Residual: none` over real work). Herzig: a controlled field is wrong about a third of the time. The guard forces the question to be answered, not answered truly | **recommended** |
+| O4 a convention in FIX_DRILL | write the residual as a new row by hand | links left optional go missing systematically (Bird 2009); CL-946 was settled with its residual in prose by this session | **dropped** |
+| O5 the same check at the close only | `handoff_check` refuses a cluster whose rows settled without a declaration | settling happens mid-build, in any vault commit; the close sees only its own cluster's rows, weeks later (section 43: median 21 days) | **folded into O3**: the commit route is earlier and covers every settling |
+
+**RECOMMENDATION: O3, PROVISIONAL R-CL1223-1** (engineering by classification; self-resolved and routed to amos-assistant under addendum 718 with its break test).
+1. **Where.** `adaptive_apex/governance/register_schema.py` gains a check `settled-residual-undeclared`, read over `id_registry.FAULT_LOG_SITE`. `regressions(head, new)` already runs on the register path; the new check joins it there. It refuses only a row whose Status is OPEN-first at HEAD and settled in the commit (a TRANSITION), so the history of 1,451 rows is never read and nothing inherited can refuse.
+2. **The grammar is one token, not prose.** `Residual: none`, or `Residual: CL-n` with one or more CL ids. Each id must name a fault-log row that reads OPEN (`red_routing.row_reads_open`, the readers' own reading) in the committed text. Any other text in the cell is free. A residual not yet logged is logged through the door first (`tools/log_fault.py`), so its row exists and reads OPEN when the settling commit lands.
+3. **Struck text is not read**, as every reader ignores it. A row re-settled after a reopen declares again.
+4. **The escape is the route's existing one:** `--allow-register-schema CL-n`, named in the commit message, as for every other schema check. No new bypass is added.
+5. **The five census residuals are routed, not grandfathered silently.** CL-95's wiring, the CL-22/CL-76 re-run, and the CL-1086 deferred build each get an OPEN carrier through the door, owner from the record, if the code shows the work still undone. CL-301's parse question goes to the assistant as a question, since its cell cannot say whether it was answered. Each is checked against code first (R4); none is a rewrite of the old cell (S6).
+
+**What it does that the check does not require (R3):** the residual becomes a row the first-word readers already see: the dispatcher, red routing, the rulings queue and the nightly. No reader changes. The rulings queue, blind today to a ruled-but-deferred build under a settled row (CL-1086), sees the carrier.
+
+**Break-test (the seven items).**
+- Reused holdout: none fitted. The gate replays the vault's own git history of settling transitions; that set is read once, and the plants are separate.
+- Hindsight labels: the by-eye residual labels of section 44 are mine. Step 4 fixes the replay's expected labels in writing before the gate runs, and the gate scores the guard against them, never the reverse.
+- Small N per cell: about 5 real residuals in the census. The guard is a deterministic rule, not an estimate, so N bounds what the replay can show, not the rule. Stated.
+- Uncounted trials: five options counted here; this is the first build cycle on D3.
+- Cost differences: one clause per settling commit, and one door entry when there is real residual work. Step 4 measures settlings per day from vault history and fixes a ceiling.
+- A settled ruling it re-opens: none. REG-37c's vocabulary and CL-1009's census rule are kept and extended to a second table. R-F91-7 and CL-706 are untouched. S6 is honoured: no old cell is rewritten.
+- An existing module it duplicates: none. It extends `register_schema` (the route's one schema check), reuses `row_reads_open`, and leaves `done_index` (BUILT claims against commits) and CL-703's DEFERRED (the ruling cell) to their own questions.
+- What would overturn it: settling commits refused more than the ceiling a day, or `Residual: none` written over a census-shaped residual in the first weeks (read by the same census script, re-run).
+
+FILES. `research/R-CL946-close-queue-backlog.md` (this section).
+
 ## Sources
 
 | Grade | Source | Used for |
