@@ -3078,6 +3078,7 @@ FOLDED_CL_IDS = frozenset({
     "1346",  # FOLDED_DONE - door_p kept, its measured over-rejection recorded at each week's bar, PROVISIONAL R-CL1346-1 E3 (F340, 525ffa4c, addendum 1756)
     "1445",  # FOLDED_DONE - the scanner finder reads the glob module form, so the readback census meets its folders (F74, 4ac6752c, addendum 1764)
     "1457",  # FOLDED_DONE - each standing red no row owns is drafted once for the door, never logged or excused by the tool, PROVISIONAL R-CL1457-1 (F74, 6e604f05, addendum 1772)
+    "1453",  # FOLDED_DONE - the three registry readers go through the void list (F74, f0af9bb9, addendum 1760, note under 1772)
     "1454",  # FOLDED_DONE - the Kraken fee ladder prices the ruled Assets-on-Platform rung through a committed AopRung (F269, cd5e0157, addendum 1768)
     "1456",  # FOLDED_DONE - the fee writer records the venue's own AoP value (aop_usd), which cross-checks the AoP rung (F269, cd5e0157, addendum 1768)
 })

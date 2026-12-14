@@ -125031,3 +125031,19 @@ Tests: tests/test_cl1457_standing_drafts.py 8 collected, 8 passed (all 8 fail on
 RULINGS: PROVISIONAL R-CL1457-1 (self-resolved under the standing rule that a ruling never parks a build; routed to amos-assistant): one draft per standing unowned red, candidates only from OPEN rows naming the file, withdrawn when unread, logged only by amos-assistant. No figure moved. STANDING_AGE = 2 is red_routing's own two-night AGE, named, not a new threshold in a decision path.
 
 FILES. adaptive_apex/governance/standing_drafts.py, tools/standing_drafts.py, tests/test_cl1457_standing_drafts.py, adaptive_apex/governance/gate_report.py (6e604f05); scripts/mc_cl1457_standing_drafts.py (2137241f); research/R-CL1457-standing-reds-drafted.md and its records, research/data/R-CL1457/, artifacts/mc_cl1457_standing_drafts/run_2026-12-15.json; adaptive_apex/governance/id_registry.py, tests/test_one_register.py and `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-15 (session A6, F74, written for the close):*
+
+- **CL-1453 FIXED.** It was logged by A9 after the fix landed, and it is the same red that addendum 1760 cured at f0af9bb9: `tests/test_cl395_void_reach.py` 17 collected, 17 passed, through the void list in all three readers. Vault 626689f2 (Status cell only). Folded with this note.
+- **The cluster's earlier self-resolved readings, with their four-step notes, each READY when built:**
+  - R-CL769-1: `research/R-CL769-ask-readiness.md` (F197's red-back check, READY at 26532f9c).
+  - R-CL1162-1: `research/R-CL1162-fee-change-rejudge.md` (CL-1162, addendum 1705, READY at ec955828).
+  - R-CL1457-1: `research/R-CL1457-standing-reds-drafted.md` (this addendum, READY at a9f85bcb).
+
+LEFTOVERS:
+* the three registry readers went red against the void-list census, and the E1-3 builder pin drifted on a comment: both cured in f0af9bb9. `FIXED CL-1453`
+* the focused-set finder could not see a glob-module scan: built in 4ac6752c. `FIXED CL-1445`
+* each standing red no row owns is drafted for the door: built PROVISIONAL in 6e604f05. `RULING CL-1457`
+* a fee schedule change is told when an admitted verdict stands on the old one: built PROVISIONAL in 0fae9efb. `RULING CL-1162`
+* the standing drafts are written when amos-assistant runs the tool, not on the nightly receipt. `LIMIT — the receipt line is a later row`
+* the drafting tool and the registry readers reach the standing loops only on a release that carries them. `LIMIT — release cadence, CL-244`
