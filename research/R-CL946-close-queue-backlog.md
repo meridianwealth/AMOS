@@ -2721,6 +2721,35 @@ FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/sampl
 
 FILES. `research/R-CL946-close-queue-backlog.md` (this section, and the dated note under section 44), `research/sample_cl1223_settlings.py`, `research/cl946/cl1223_settling_sample.txt`, `research/cl946/cl1223_settling_labels.tsv`.
 
+## 48. Step 4 results (cycle 8, CL-1223 D3) — the settling declaration built, and its gate (session A9, F257, 2026-12-18)
+
+**Read against the pre-registration 68220be6 (section 46), the labels d6d26d91 (section 47) and the gate 61d9f4f4 (committed alone; RED on HEAD before the build). Built as section 46 says, nothing more.**
+- `register_schema.py` adds `residual_declaration`, `settling_breaches` and the check `settled-residual-undeclared`, joined to `regressions`.
+- The refusal names the grammar, the door and the route's existing escape. No reader changes and no other check moves.
+- The docstring states the three limits of section 46.
+
+**Proved.**
+- **Plants:** `tests/test_cl1223_settling_residual.py`, 19 collected. On HEAD's `register_schema.py` bytes, 9 failed: every plant, which is the fault. The 10 twins passed. With the build, 19 of 19 pass.
+- **Existing route and schema tests** (`test_cl1009`, `test_cl1014`, `test_cl599`, `test_register_schema_conformance`, `test_cl958`): 80 collected, 80 passed.
+- **Focused** (`tools/suite_time.py focused --paths` on the 3 changed paths, `--scanners`): 1,126 collected, 1,125 passed, 1 ERROR. The error is ENV: `tests/test_vault_path.py`'s fixture `git add` hit "unable to write file .git/objects/...: Permission denied", the live `.git/objects` transient. Live lane: 4 collected, 4 passed. Record: `research/data/R-CL1223/focused_build.txt`.
+
+**The gate:** `scripts/mc_cl1223_settling_residual.py`, run after its commit, on the build. Seeds 1223 and 20261218 (fixed) and 20261219 (fresh: the run day is itself a fixed seed, so the fresh one is the day after). **GREEN.**
+- **Plants and twins:** on every seed, all 6 plants were refused naming their row, and all 6 twins drew no line of the check.
+- **Replay** of 811 transitions in 525 commits:
+  - R-a: 811 of 811 refused, 0 missed, 0 extra. 0 already carried a valid declaration.
+  - R-b: 0 refused with `Residual: none` appended.
+  - R-c: 0 of 50 non-settling commits refused.
+  - R-d: on all 575 pairs, the other checks' lines are identical to the pre-build module's.
+- Record: `artifacts/cl1223_settling_residual/gate_20261218_seeds_1223_20261218_fresh_20261219.json`.
+
+**The trial** of section 46 starts at the first vault commit after this build reaches the route a session commits through. 0 days so far.
+
+**Routing.** The backlog of section 47 is logged as CL-1459, a new cluster F345-SETTLED-RESIDUAL-BACKLOG (vault c6ca610, door lines 3b73a923). Its Today cell names the 10 instances: the 5 of the census and the 5 sampled RU. Each is checked and carried there, not here. That narrows section 45 item 5 from per-row routing in this build to one carrier row, because each instance needs its own code or record check, which is CL-1459's work. CL-301's question goes to amos-assistant with the hand-off report.
+
+RULINGS: R-CL1223-1 (O3, the settling declaration on the vault route) is PROVISIONAL, self-resolved under addendum 718, with the break test of section 45. Its kept-kind flag ("live orders or money", from words only) was cleared by amos-assistant on 2026-12-18 (cells b7736e964035).
+
+FILES. `research/R-CL946-close-queue-backlog.md` (this section), `adaptive_apex/governance/register_schema.py`, `tests/test_cl1223_settling_residual.py`, `artifacts/cl1223_settling_residual/gate_20261218_seeds_1223_20261218_fresh_20261219.json`, `research/data/R-CL1223/focused_build.txt`.
+
 ## Sources
 
 | Grade | Source | Used for |

@@ -1,0 +1,272 @@
+{
+ "R24": {
+  "PREREG": "68220be6",
+  "LABELS": "d6d26d91",
+  "VAULT_BASE": "626689f2b279144a43e222077dba81c8f7ca0905",
+  "BASE_MODULE": "d6d26d91"
+ },
+ "seeds": [
+  {
+   "seed": 1223,
+   "x": "CL-1443",
+   "y": "CL-1325",
+   "z": "CL-912",
+   "cases": {
+    "P1": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1443 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1443"
+     ]
+    },
+    "P2": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1443 is settled by this commit and breaks the register schema (settled-residual-undeclared: its residual names CL-912, which does not read OPEN in this commit). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1443"
+     ]
+    },
+    "P3": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1443 is settled by this commit and breaks the register schema (settled-residual-undeclared: its residual names CL-9999999, which does not read OPEN in this commit). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1443"
+     ]
+    },
+    "P4": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1443 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1443"
+     ]
+    },
+    "P5a": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1443 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1443"
+     ]
+    },
+    "P5b": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1443 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1443"
+     ]
+    },
+    "T1": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T2a": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T2b": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T3": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T4": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T5": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    }
+   },
+   "ok": true
+  },
+  {
+   "seed": 20261218,
+   "x": "CL-1208",
+   "y": "CL-286",
+   "z": "CL-1421",
+   "cases": {
+    "P1": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1208 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1208"
+     ]
+    },
+    "P2": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1208 is settled by this commit and breaks the register schema (settled-residual-undeclared: its residual names CL-1421, which does not read OPEN in this commit). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1208"
+     ]
+    },
+    "P3": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1208 is settled by this commit and breaks the register schema (settled-residual-undeclared: its residual names CL-9999999, which does not read OPEN in this commit). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1208"
+     ]
+    },
+    "P4": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1208 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1208"
+     ]
+    },
+    "P5a": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1208 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1208"
+     ]
+    },
+    "P5b": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1208 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1208"
+     ]
+    },
+    "T1": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T2a": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T2b": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T3": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T4": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T5": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    }
+   },
+   "ok": true
+  },
+  {
+   "seed": 20261219,
+   "x": "CL-1279",
+   "y": "CL-1196",
+   "z": "CL-1136",
+   "cases": {
+    "P1": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1279 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1279"
+     ]
+    },
+    "P2": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1279 is settled by this commit and breaks the register schema (settled-residual-undeclared: its residual names CL-1136, which does not read OPEN in this commit). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1279"
+     ]
+    },
+    "P3": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1279 is settled by this commit and breaks the register schema (settled-residual-undeclared: its residual names CL-9999999, which does not read OPEN in this commit). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1279"
+     ]
+    },
+    "P4": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1279 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1279"
+     ]
+    },
+    "P5a": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1279 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1279"
+     ]
+    },
+    "P5b": {
+     "ok": true,
+     "refused": true,
+     "lines": [
+      "05-build/open-items.md: row CL-1279 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1279"
+     ]
+    },
+    "T1": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T2a": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T2b": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T3": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T4": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    },
+    "T5": {
+     "ok": true,
+     "refused": false,
+     "lines": []
+    }
+   },
+   "ok": true
+  }
+ ],
+ "fresh": 20261219,
+ "replay": {
+  "commits": 525,
+  "transitions": 811,
+  "Ra_missed": [],
+  "Ra_extra": [],
+  "Ra_exempt": 0,
+  "Rb_refused": [],
+  "Rd_diff": [],
+  "Rc_refused": [],
+  "Rc_n": 50,
+  "ok": true,
+  "Ra_missed_n": 0,
+  "Ra_extra_n": 0,
+  "Rb_refused_n": 0,
+  "Rc_refused_n": 0,
+  "Rd_diff_n": 0
+ },
+ "verdict": "GREEN"
+}

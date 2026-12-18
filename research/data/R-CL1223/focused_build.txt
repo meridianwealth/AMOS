@@ -1,0 +1,65 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 19%]
+........................................................................ [ 25%]
+....................................................E................... [ 31%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+........................................................................ [ 51%]
+........................................................................ [ 57%]
+........................................................................ [ 63%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 95%]
+..............................................                           [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_plant_the_close_rerun_reads_a_saved_vault_not_a_peers_unsaved_row _
+[gw11] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-k1j7nyn_/pt6u8qb_i9/pytest-of-info/pytest-0/popen-gw11/test_plant_the_close_rerun_rea0')
+
+    @pytest.fixture
+    def vault_repo(tmp_path):
+        """A small vault repository: one committed register, nothing else."""
+        v = tmp_path / "src" / "AMOS-vault"
+        (v / "05-build").mkdir(parents=True)
+        (v / "05-build" / "open-items.md").write_bytes(b"| **CL-1** | a |\n| **CL-2** | b |\n")
+        _git("init", "-q", cwd=v)
+>       _git("-c", "user.email=t@example.invalid", "-c", "user.name=t", "add", "-A", cwd=v)
+
+tests\test_vault_path.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cwd = WindowsPath('C:/Users/info/AppData/Local/Temp/as-k1j7nyn_/pt6u8qb_i9/pytest-of-info/pytest-0/popen-gw11/test_plant_the_close_rerun_rea0/src/AMOS-vault')
+a = ('-c', 'user.email=t@example.invalid', '-c', 'user.name=t', 'add', '-A')
+r = CompletedProcess(args=['git', '-c', 'user.email=t@example.invalid', '-c', 'user.name=t', 'add', '-A'], returncode=128,...d: failed to insert into database\nerror: unable to index file '05-build/open-items.md'\nfatal: adding files failed\n")
+@py_assert1 = 128
+
+    def _git(*a, cwd):
+        r = subprocess.run(["git", *a], cwd=str(cwd), capture_output=True, text=True, env=git_env.scrubbed())
+>       assert r.returncode == 0, r.stderr
+E       AssertionError: warning: in the working copy of '05-build/open-items.md', LF will be replaced by CRLF the next time Git touches it
+E         error: unable to write file .git/objects/f9/b6feac259a96bab9c4fcebdf43d753019ab7ae: Permission denied
+E         error: 05-build/open-items.md: failed to insert into database
+E         error: unable to index file '05-build/open-items.md'
+E         fatal: adding files failed
+E         
+E       assert 128 == 0
+E        +  where 128 = CompletedProcess(args=['git', '-c', 'user.email=t@example.invalid', '-c', 'user.name=t', 'add', '-A'], returncode=128,...d: failed to insert into database\nerror: unable to index file '05-build/open-items.md'\nfatal: adding files failed\n").returncode
+
+tests\test_vault_path.py:34: AssertionError
+=========================== short test summary info ===========================
+ERROR tests/test_vault_path.py::test_plant_the_close_rerun_reads_a_saved_vault_not_a_peers_unsaved_row
+1125 passed, 1 error in 528.76s (0:08:48)
+focused (test-select-4 direct, with scanners): 70 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/register_schema.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/register_schema.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 4 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 4 collected, 4 passed (sealed, read-only, snapshot 2aaa41ff4e7d, 11.0 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it
