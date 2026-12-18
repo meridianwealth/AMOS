@@ -466,3 +466,35 @@ the no-reference worlds (N-NOREF 106, X-NOREF 40, F 39, T 11, A-NOREF 2) and R-N
 GREEN; M 0/40; arm (b) served 201; K1 35/40.
 **Outcome rule:** C1, C2, C3, C4 and C6 GREEN on both seeds: O2''(a) is adopted as R-CL1442-1's
 recommendation and built PROVISIONAL. Any RED: not adopted, nothing built, back to step 3 (dated).
+
+## 15. Step 4f: results against pre-registration 3 at a26e9223
+
+Gate scripts/mc_r_cl1442_3_adjusted_breaks.py at blob 5f39b17c (commit 8d6f1333), 200 worlds per seed.
+Records: artifacts/mc_r_cl1442_3/run1.json, artifacts/mc_r_cl1442_3/run2.json.
+
+| Seed | C1 | C2 | C3 | C4 | C6 | M cut (reported) | arm (b) served (reported) | K1 on R-NOREF | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| 20261218 | 0 / 1000 | 0 / 1600 | 0 / 3800 | 0 / 1200 | 0 / 4000 | 0 / 200 | 1,060 | 176 / 200 | GREEN |
+| 20261219 | 0 / 1000 | 0 / 1600 | 0 / 3800 | 0 / 1200 | 0 / 4000 | 0 / 200 | 1,040 | 182 / 200 | GREEN |
+
+C6 scored 4,000 readings per seed, not the 3,800 section 14 wrote: the gate scores C6 on M's 200 worlds
+too ("every world kind"), and section 14's count left M out. The clause is the one registered. The 200
+extra readings only add coverage, and no M world failed.
+
+**Outcome (by the pre-registered rule): GREEN. O2''(a) is adopted as R-CL1442-1's recommendation and
+is built PROVISIONAL.** What the gate shows: every genuine move a second reference refutes is served
+(C1, 2,000 worlds); every vendor break is cut at its record, whatever reference does or does not exist
+(C2, 3,200); an unreferenced record is cut exactly when its reading crosses 8 sd, and never otherwise
+(C4, 2,400); no reference is ever named that the world does not carry (C6, 8,000). Arm (b) would have
+served about 1,050 unreferenced vendor breaks per seed on the same worlds. The misdated raw split is
+never cut (0 of 400): that limit stands, as stated in section 7.
+
+**Agreement:** the three legs agree that a cut keyed on the vendor's record, and judged against a
+second reference for the session, removes the vendor's breaks without cutting what a reference
+refutes. Code: HEAD serves 51 breaks on 32 files. Stores: 12 breaks confirmed, 1 refuted, 38 with no
+reference. Research: screen and keep the security (Ince & Porter; Landis & Skouras), and never cut on
+a return alone (Kothari et al.). They DISAGREE on one point, which is carried as the ruling's cost:
+the research's objection to truncation applies, in a narrower form, to the 38 breaks no reference
+reads. Arm (a) cuts those, and at most about 9 of them are genuine by the 0.42% base rate.
+
+**Four-step: READY**

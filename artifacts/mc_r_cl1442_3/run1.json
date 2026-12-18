@@ -1,0 +1,32 @@
+{
+ "seed": 20261218,
+ "worlds": 200,
+ "plant": null,
+ "counts": {
+  "C1": 1000,
+  "C2": 1600,
+  "C3": 3800,
+  "C4": 1200,
+  "C6": 4000
+ },
+ "fails": {
+  "C1": 0,
+  "C2": 0,
+  "C3": 0,
+  "C4": 0,
+  "C6": 0
+ },
+ "fail_kinds": {},
+ "verdict": {
+  "C1": "GREEN",
+  "C2": "GREEN",
+  "C3": "GREEN",
+  "C4": "GREEN",
+  "C6": "GREEN"
+ },
+ "errors": 0,
+ "C5_misdate_cut": "0/200",
+ "arm_b_unreferenced_breaks_served": 1060,
+ "K1_confirms_R_NOREF": "176/200",
+ "overall": "GREEN"
+}
