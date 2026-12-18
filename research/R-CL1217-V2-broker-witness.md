@@ -208,3 +208,48 @@ without the entry a cycle test would have read Kraken over the network. The stat
 the census test was not changed.
 
 **Focused set, recorded (S2).** First run on the build: 731 collected, 729 passed, 2 failed (the two CL-831 census nodes above). After the STATIONS entry, the full focused rerun was killed by the host for low memory on 2026-12-14 (not a test result) and was not restarted. The delta set over the changed test surface was run on 2026-12-18 instead: the two CL-1217 test files and every test importing tests/tester_cycle_stubs.py (test_cl557_tester_bar_refresh, test_cl831_cycle_stations_stubbed, test_f132_station_timing): 39 collected, 39 passed. The nightly promotion carries the full-suite proof.
+
+## 6. Step 4 — pre-registration, round 2: flag arms against record-only on the crossed history (2026-12-18)
+
+**Why a round 2.** The round-1 pre-registration (22a8a6e8) landed in the same commit as step 3 and named no
+gate: `tools/ask_readiness.py` reads it NOT READY (O1, G1). The build it scored stands at 4f1eff47. Round 2
+tests the one claim of step 3 the planted run did not test, *"Why not a flag"*: that no flat or
+history-derived tolerance separates a vendor fault from a legitimate composite-against-venue gap on our
+own crossed history. It is pre-registered here, before its gate exists.
+
+**Gate:** `scripts/mc_cl1217_v2_flag.py`, committed alone after this section. Record:
+`artifacts/gate/mc_cl1217_v2_flag/run1.json`, with the inputs it read (each vendor cache's sha256 and the
+Kraken pull as fetched) so it can be re-run from the record.
+
+**Inputs (derived from data).** The five EODHD `<SYM>_CC_daily.csv` caches step 1 measured (BTC, ETH,
+SOL, XRP, LTC), read-only from the live root, crossed against one public Kraken daily pull per pair by
+`witness_cross.kraken_settled` and `witness_cross.cross`, the shipped path. The last 720 crossed days per
+leg; days 1-365 are history only, days 366-720 are the evaluation days (about 355 per leg).
+
+**Arms.**
+- **C (built):** record only. Flags nothing.
+- **A25, A50, A100:** flag a leg-day with |diff| above 25, 50 or 100 bp. Chosen a priori: 25 bp is about
+  the highest step-1 p95 (LTC 21.5 bp), 100 bp is the lower edge of Makarov and Schoar's 1% legitimate
+  cross-venue gap, 50 bp lies between.
+- **B:** flag a leg-day whose |diff| exceeds the largest |diff| of that leg's previous 365 crossed days
+  (derived from data; the 365-day window chosen a priori, one year, as step 1's V2b).
+
+**Plants.** Per seed, 400 vendor faults: a uniformly drawn (leg, evaluation day), its vendor close
+multiplied by 1 + s·e, s = ±1 at random, e in {50, 100, 200, 500} bp, 100 plants per size. Sizes chosen a
+priori to span the largest legitimate gap step 1 measured (135 bp, LTC 2025-10-10). A plant replaces the
+day's close; the B arm's history uses the unplanted series.
+
+**Measured per arm:** false flags = flags on the unplanted evaluation leg-days; detection = share of plants
+flagged, per size.
+
+**Decision rule (fixed now).**
+- **KEEP V2c record-only** unless some flag arm has ZERO false flags over every evaluation leg-day AND
+  detects at least 95% of the 200 bp plants, in BOTH seeds.
+- If such an arm exists, it is REPORTED as a candidate tolerance for a separate ruling: a flag acted on
+  is a new number in a decision path (FIX_DRILL step 6), so it is never built in this hand. V2c stands
+  either way; the verdict decides whether a candidate goes to Hussain.
+- **Seeds:** 1217 and 91217, chosen a priori; the verdict must agree across them, else it reads
+  INCONCLUSIVE and V2c stands with that stated.
+- **Scenario coverage, checked after:** step 2's scenarios are stress widening (in the history:
+  LTC 2025-10-10) and composite disagreement (every leg). Restatement and a shared upstream error are not
+  simulated, which is stated.
