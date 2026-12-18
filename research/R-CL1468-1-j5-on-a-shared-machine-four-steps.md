@@ -168,3 +168,35 @@ measurement (candidate 0.20).
 **Agreement:** the quiet record, the sources (5: measure quiet and wait; 7: quiet may not come) and the ruling (bar and
 "solo" kept) agree on O5's shape. They disagree on the ceiling: the store has no J5 reading between 0.09 and 0.38, so the
 number is step 4's to measure, not this step's to choose.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**What is measured:** J5's ratio against the machine's busy share at injected loads, so that the ceiling of section
+3.4 is set by measurement.
+
+- **Gate:** `scripts/mc_rcl1468_1_quiet_ceiling.py`, written after this commit, committed alone, run once as committed.
+- **Arms:** the shipped gate's own functions, unchanged: `kill_trial.arm_contend_journal(d, 15.0, "defer")` (CONTEND
+  build) and `mc_cl351_cache_pair_journal.arm_shared(d, 15.0)` (SHARED). J5's ratio R = SHARED publishes / max(1,
+  CONTEND build publishes); deferred must be 0.
+- **Busy share:** `psutil.cpu_percent` from just before the CONTEND arm to just after the SHARED arm, /100, as
+  `j5_reading` reads it.
+- **Load levels:** L burners in {0, 4, 8, 12, 16, 32}, each burner `python -c "while True: pass"`, started before the
+  pair and killed by its own PID after it; none left running (checked).
+- **Order:** three passes, ascending, descending, ascending (ABBA across levels against drift): 18 runs.
+- **Per level:** the 3 ratios, the median busy share, deferred counts.
+- **Decision rule, fixed now:**
+  - A level PASSES if all 3 runs read R >= 10 and deferred 0.
+  - CEILING = the median busy share of the highest level such that it and every lower level PASS.
+  - If level 0 does not PASS: **ADOPT NEITHER.** No ceiling makes J5 readable on this machine, and that goes to
+    Hussain as a finding about CL-351's fix, not a build.
+  - If the ceiling is below 0.10, the wait bound of 600 s is re-read against section 3.1's p90 at 0.10 (430 s) and
+    stated; the bound does not move in this step.
+- **Validity:** VOID if level 32's median busy share is not at least 0.15 above level 0's (load not visibly
+  injected), or if any burner survives the run.
+- **R24 plant (must read RED):** level 32, the highest load: at least 2 of 3 runs read R < 10, so the measurement can
+  see J5 fail. If level 32 passes, the plant has failed: the ceiling is reported, but the load sensitivity of section
+  1.2 is not reproduced and the result is stated as such.
+- **R24 twin (must read GREEN):** level 0 PASSES, as 1015's solo runs and the 2026-10-22 record did.
+- **No seeds:** the arms are timed runs with no randomness. The order is fixed above. Nothing is compared for identity.
+- **Materiality:** the ceiling is adopted as measured, rounded DOWN to the nearest 0.05. A ceiling under 0.10 is
+  reported with the wait it implies.
