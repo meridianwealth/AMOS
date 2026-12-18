@@ -1,0 +1,9 @@
+{"fault": "**[CREATION]** `mc_f06_trial_slots`' E twin, run on the REAL loop, finds F06 regime labels on 46 of 48 registered trials with 2 hold nominations among them, after CL-738 (FIXED 2026-11-17, 3f252a88) gave every hold screen and nomination its label and removed the by-name exclusions: either a hold registration lost its label again or the twin counts a target CL-738 never labels; the gate reads RED nightly since 2026-12-02 and no row carries it",
+ "where": "`adaptive_apex/research/trial_registry.py` (hold registration labels, to be confirmed at step 2); `scripts/mc_f06_trial_slots.py` (E twin)",
+ "today": "E twin RED: labelled 46 of 48 label targets; every other check of the gate holds",
+ "evidence": "measured 2026-12-18 (session A4, F118 / CL-1095): mc_f06_trial_slots run alone on b9d6feca, 20 checks, only 'E twin: labels on 46/48 registered trials; clusters on 24/24 resolved judge trials (hold nominations among them 2)' false (research/cl1095/f06_alone.txt); old gate on old code also RED from 2026-12-02 (research/R-CL1095-red-gates-routed.md section 2.9)",
+ "why": "an unlabelled registered trial is deflated under no regime bookkeeping, which is the defect CL-738 closed; unrouted, a regression in the creation loop hides behind a gate that is always red",
+ "owner": "eng", "needs_ruling": "no",
+ "fault_class": "K12", "class_comment": "CL-1095 residual: f06 E twin 46/48 labels after CL-738",
+ "owner_module": "adaptive_apex/research/trial_registry.py",
+ "cluster": "F06-TRIAL-REGISTRY-BLANK-SLOTS"}

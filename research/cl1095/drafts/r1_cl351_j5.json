@@ -1,0 +1,9 @@
+{"fault": "**[GATES]** `mc_cl351_cache_pair_journal` reads RED on J5 alone, not on code: CL-469 reads J5's 10x bar SOLO within a promotion batch (`release_gates.SOLO_GATES`), but the machine is never quiet, so the shared arm lands 6.71x on a 38% busy machine and the gate fails every promotion with no row carrying it",
+ "where": "`scripts/mc_cl351_cache_pair_journal.py` (`J5`, `j5_reading`); `adaptive_apex/governance/release_gates.py` (`SOLO_GATES`)",
+ "today": "J5 = shared publishes >= 10 x build publishes; read solo within the batch only; RED nightly since 2026-12-02 on unchanged gate and code",
+ "evidence": "measured 2026-12-18 (session A4, F118 / CL-1095): run alone on b9d6feca, RED 6 of 7, J5 false, ratio 6.71, busy_share 0.382 (research/cl1095/cl351_alone.txt); the old gate on old code also reads RED from 2026-12-02 as base (research/R-CL1095-red-gates-routed.md section 2.7); addendum 1015 measured 13.18x solo and 7.57x under 64 burners",
+ "why": "a bar that the machine's own load decides is a measurement of the machine; changing the bar or its reading is a 46.3 repair, never part of a build",
+ "owner": "eng", "needs_ruling": "**YES** — 46.3: J5 bar or its solo reading (CL-469 ruling)",
+ "fault_class": "K12", "class_comment": "CL-1095 residual: cl351 J5 read under machine load",
+ "owner_module": "scripts/mc_cl351_cache_pair_journal.py",
+ "cluster": "F118-RELEASE-GATE-CLEARING"}

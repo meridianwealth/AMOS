@@ -1,0 +1,9 @@
+r: VOID; discrimination {'o0': False, 'o1': True, 'o2': True}; record C:\Users\info\AppData\Local\Temp\amos_gate_runs\mc_cl875_1_gics_vintage.json
+875 void {'o0': ['K3|U1', 'K3|U2', 'K3|U3'], 'o1': ['K2|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o2': ['K3|U1', 'K3|U2', 'K3|U3'], 'r': []}
+1875 void {'o0': ['K3|U1', 'K3|U2', 'K3|U3'], 'o1': ['K2|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o2': ['K3|U1', 'K3|U2', 'K3|U3'], 'r': []}
+20261202 void {'o0': ['K3|U1', 'K3|U2', 'K3|U3'], 'o1': ['K2|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o2': ['K3|U1', 'K3|U2', 'K3|U3'], 'r': []}
+
+real	0m1.193s
+user	0m0.016s
+sys	0m0.031s
+EXIT 1

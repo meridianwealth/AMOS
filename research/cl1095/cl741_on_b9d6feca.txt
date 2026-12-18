@@ -1,0 +1,96 @@
+{
+ "verdict": "NOT GREEN",
+ "plant_red": false,
+ "per_seed": {
+  "7": {
+   "C1_c_wrong_by_kind": {
+    "MEDIAN": 0.0096,
+    "P90": 0.0013,
+    "MEAN": 0.0017
+   },
+   "C2_wrong_pooled": {
+    "c": 0.0042,
+    "a": 0.0042
+   },
+   "C3_c_silent_healthy_by_kind": {
+    "MEDIAN": 0.165,
+    "P90": 0.0117,
+    "MEAN": 0.0917
+   },
+   "C4_c_caught_gross_by_kind": {
+    "MEDIAN": 0.9158,
+    "P90": 0.97,
+    "MEAN": 0.9475
+   },
+   "plant_a_wrong_P90_T": 0.005,
+   "clauses": {
+    "C1": true,
+    "C2": false,
+    "C3": true,
+    "C4": true
+   }
+  },
+  "11": {
+   "C1_c_wrong_by_kind": {
+    "MEDIAN": 0.0088,
+    "P90": 0.0037,
+    "MEAN": 0.0008
+   },
+   "C2_wrong_pooled": {
+    "c": 0.0044,
+    "a": 0.0044
+   },
+   "C3_c_silent_healthy_by_kind": {
+    "MEDIAN": 0.1367,
+    "P90": 0.02,
+    "MEAN": 0.1083
+   },
+   "C4_c_caught_gross_by_kind": {
+    "MEDIAN": 0.9258,
+    "P90": 0.9575,
+    "MEAN": 0.9458
+   },
+   "plant_a_wrong_P90_T": 0.015,
+   "clauses": {
+    "C1": true,
+    "C2": false,
+    "C3": true,
+    "C4": true
+   }
+  },
+  "739968": {
+   "C1_c_wrong_by_kind": {
+    "MEDIAN": 0.0075,
+    "P90": 0.0033,
+    "MEAN": 0.0021
+   },
+   "C2_wrong_pooled": {
+    "c": 0.0043,
+    "a": 0.0043
+   },
+   "C3_c_silent_healthy_by_kind": {
+    "MEDIAN": 0.145,
+    "P90": 0.0083,
+    "MEAN": 0.095
+   },
+   "C4_c_caught_gross_by_kind": {
+    "MEDIAN": 0.92,
+    "P90": 0.9717,
+    "MEAN": 0.9317
+   },
+   "plant_a_wrong_P90_T": 0.0133,
+   "clauses": {
+    "C1": true,
+    "C2": false,
+    "C3": true,
+    "C4": true
+   }
+  }
+ }
+}
+wrote artifacts/mc_cl741_undeclared_statistic/mc_cl741_2026-12-18.json
+
+real	0m9.921s
+user	0m0.047s
+sys	0m0.000s
+EXIT 1

@@ -37,6 +37,7 @@ r"""MC gate for CL-140's holdout discipline and CL-141's dominance.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import math
 import os
@@ -111,8 +112,25 @@ R24 = {
 
 
 # --------------------------------------------------------------------- worlds
-def _row(run_on, passed, obs=None, mintrl=None, hold=None, decision=None):
+#: F118 / CL-1095 (session A4, 2026-12-18): R-CL774-1 (d) Rd-1, RATIFIED in ledger addendum 1542 item 10, sizes
+#: a failed cell's retry block as MinTRL at an annual Sharpe of 1.0 from the read's OWN holdout moments, no longer
+#: the read's own MinTRL; a read with no moments is UNDECIDABLE. 907e1dab carried it into
+#: tests/test_cl140_holdout_discipline.py and not into this gate, which then read RED on every promotion from
+#: 1eb1feb7. These moments are the test's own fixture, derived the same way (skew 0, raw kurtosis 3, so the block
+#: is 1 + z^2 * bars_per_year + z^2 / 2 = 99.5 bars) from the module's own `MINTRL_Z`, so a change to z moves both.
+#: Basis: chosen a priori, a fixture, not a figure from the stores. With a hold of 10 the bar is 109.5: 109 refuses
+#: and 110 allows, the boundary this gate always walked.
+TARGET_BLOCK = 99.5
+MOMENTS = {"bars_per_year": (TARGET_BLOCK - 1 - hd.MINTRL_Z ** 2 / 2) / hd.MINTRL_Z ** 2,
+           "skewness": 0.0, "kurtosis": 3.0}
+
+
+def _row(run_on, passed, obs=None, mintrl=None, hold=None, decision=None, moments=MOMENTS):
+    """A judged row in the live stores' shape. A row stating a MinTRL carries `performance.holdout` moments, as the
+    loop's slim reducer keeps them (F217 4b018cf7); `moments=None` removes them (Rd-1's UNDECIDABLE case)."""
     r = {"run_on": run_on, "final_pass": passed}
+    if mintrl is not None and moments is not None:
+        r["performance"] = {"holdout": dict(moments)}
     if obs is not None or mintrl is not None:
         door = {"value": obs}
         if mintrl == math.inf:
@@ -139,16 +157,23 @@ def discipline_worlds(seed):
     for extra in (0, 5, 1000, 10 ** 9):
         w.append(([_row("2026-01-01", True, 800, 100.0, 10)], 800 + extra,
                   hd.PASS_STANDS, "643 (1) is unconditional"))
-    # a fail of record, walked across the bar (MinTRL 100 + hold 10)
+    # a fail of record, walked across the bar (the Rd-1 target block 99.5 + hold 10; the row's own MinTRL 100 is
+    # inert since addendum 1542 item 10, and the boundary is where it always was)
     for extra in (0, 1, 99, 100, 109):
         w.append(([_row("2026-01-01", False, 800, 100.0, 10)], 800 + extra,
                   hd.FAIL_OF_RECORD_STANDS, "under MinTRL + embargo"))
     for extra in (110, 111, 400):
         w.append(([_row("2026-01-01", False, 800, 100.0, 10)], 800 + extra,
                   hd.RETRY_ALLOWED, "at or past MinTRL + embargo"))
-    # an infinite MinTRL: never
-    w.append(([_row("2026-01-01", False, 800, math.inf, 10)], 10 ** 9,
-              hd.FAIL_OF_RECORD_STANDS, "MinTRL inf"))
+    # ~~an infinite MinTRL: never~~ (struck 2026-12-18, session A4, CL-1095: Rd-1, RATIFIED in addendum 1542
+    # item 10, sizes the block by the target, so an own MinTRL of inf no longer bars a retry; the target does)
+    w.append(([_row("2026-01-01", False, 800, math.inf, 10)], 800 + 109,
+              hd.FAIL_OF_RECORD_STANDS, "own MinTRL inf: under the target block + embargo"))
+    w.append(([_row("2026-01-01", False, 800, math.inf, 10)], 800 + 110,
+              hd.RETRY_ALLOWED, "own MinTRL inf: at the target block + embargo (Rd-1)"))
+    # Rd-1: a read stating its own MinTRL but no moments is UNDECIDABLE, never its own figure
+    w.append(([_row("2026-01-01", False, 800, 100.0, 10, moments=None)], 10 ** 9,
+              hd.UNDECIDABLE, "no holdout moments (Rd-1)"))
     # unknowns, one missing input each
     w.append(([_row("2026-01-01", False, 800, 100.0, 10)], None,
               hd.UNDECIDABLE, "this read's count unknown"))
@@ -194,7 +219,7 @@ def discipline_worlds(seed):
         if passed_first:
             want = hd.PASS_STANDS
         elif new - rows[-1]["g1_door_values"]["sample_sufficiency"]["value"] \
-                >= mintrl + hold:
+                >= TARGET_BLOCK + hold:     # Rd-1: the target block; the row's own mintrl is inert
             want = hd.RETRY_ALLOWED
         else:
             want = hd.FAIL_OF_RECORD_STANDS
@@ -257,10 +282,7 @@ def leg1(worlds):
     def decide_pass_retryable(prior, *, new_observations):
         prior = list(prior)
         if prior and prior[0].passed and new_observations is not None:
-            flipped = [hd.PriorRead(
-                run_on=p.run_on, passed=False, observations=p.observations,
-                required=p.required, max_hold_bars=p.max_hold_bars,
-                counted_retry=p.counted_retry) for p in prior]
+            flipped = [dataclasses.replace(p, passed=False) for p in prior]
             d = hd.decide(flipped, new_observations=new_observations)
             if d.decision == hd.RETRY_ALLOWED:
                 return d
@@ -271,23 +293,20 @@ def leg1(worlds):
     def read_prior_unknown_zero(rows):
         out = []
         for p in hd.read_prior(rows):
-            out.append(hd.PriorRead(
+            out.append(dataclasses.replace(
+                p,
                 run_on=p.run_on or "2026-01-01",
                 passed=False if p.passed is None else p.passed,
                 observations=0.0 if p.observations is None else p.observations,
                 required=0.0 if p.required is None else p.required,
                 max_hold_bars=(0.0 if p.max_hold_bars is None
-                               else p.max_hold_bars),
-                counted_retry=p.counted_retry))
+                               else p.max_hold_bars)))
         return out
     _patched("--plant-unknown-is-zero", read_prior=read_prior_unknown_zero)
 
     # the embargo dropped from the seam
     def read_prior_no_embargo(rows):
-        return [hd.PriorRead(run_on=p.run_on, passed=p.passed,
-                             observations=p.observations, required=p.required,
-                             max_hold_bars=0.0,
-                             counted_retry=p.counted_retry)
+        return [dataclasses.replace(p, max_hold_bars=0.0)
                 for p in hd.read_prior(rows)]
     _patched("--plant-embargo-dropped", read_prior=read_prior_no_embargo)
 

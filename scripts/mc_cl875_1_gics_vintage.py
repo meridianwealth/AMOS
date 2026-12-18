@@ -119,14 +119,31 @@ def cache_rows(live_root):
     return out
 
 
+def pre_build_exclusions():
+    """F118 / CL-1095 (session A4, 2026-12-18): o0's map, the one the screen carried before 1c9c9874 (F218 / CL-875,
+    option r RULED in addendum 1536). That build ADDED exactly the three O2 keys to GIC_EXCLUSIONS and nothing else
+    (its diff), so the pre-build map is the shipped one less those keys, read, never modified. The assert fails the
+    gate loudly if the shipped map ever stops carrying them, rather than letting o0 drift into r unseen."""
+    from adaptive_apex.compliance.ratio_screen import GIC_EXCLUSIONS
+    assert set(O2_KEYS) <= set(GIC_EXCLUSIONS), "the shipped map no longer carries the three ruled keys"
+    return {k: v for k, v in GIC_EXCLUSIONS.items() if k not in O2_KEYS}
+
+
 def run_seed(seed, known, names, cache, base_map, shipped):
     rng = np.random.default_rng([seed, 875])
     unknown = planted(rng, known, names)
     readers = {o: reader(o, base_map, names) for o in ("o0", "o1", "o2", "r")}
     plants = {
+        # ~~o0 must equal the SHIPPED gic_exclusion on every known row~~ - struck 2026-12-18 (F118 / CL-1095,
+        # session A4): 1c9c9874 shipped option r (RULED, addendum 1536), so the shipped screen IS r now. o0 is the
+        # pre-build map; on every known row it must equal the shipped screen, or differ only as the ruled change
+        # does: a row on one of the three ruled keys that the shipped screen excludes and o0 reads clean (the
+        # CL-875 defect; a pre-2023 row the industry key already excluded reads the same under both).
         "G1_o0_reproduces_shipped": all(
-            readers["o0"](r["sector"], r["industry"], r["sub"]) ==
-            shipped({"GicSector": r["sector"], "GicIndustry": r["industry"], "GicSubIndustry": r["sub"]})["excluded"]
+            (lambda o, s, k: o == s or (k in O2_KEYS and o is False and s is True))(
+                readers["o0"](r["sector"], r["industry"], r["sub"]),
+                shipped({"GicSector": r["sector"], "GicIndustry": r["industry"], "GicSubIndustry": r["sub"]})["excluded"],
+                r["sub"])
             for r in known),
         "G2_defect_reproduces": all(readers["o0"](FIN, "Financial Services", s) is False for s in CL875_MISSES)
             and readers["o0"](FIN, "Financial Services", "Diversified Financial Services") is True,
@@ -162,11 +179,12 @@ def main(argv=None) -> int:
     ap.add_argument("--record", help="a NEW record under artifacts/ (gate_report.write_record)")
     ap.add_argument("--live-root", default=str(REPO.parent / "Adaptive_Apex_OneClick_Prod"))
     a = ap.parse_args(argv)
-    from adaptive_apex.compliance.ratio_screen import GIC_EXCLUSIONS, gic_exclusion
+    from adaptive_apex.compliance.ratio_screen import gic_exclusion
+    pre_build_map = pre_build_exclusions()
     known, names = load_names()
     cache = cache_rows(a.live_root)
     seeds = a.seed or (R24["seeds"]["fixed"] + R24["seeds"]["fresh"])
-    runs = [run_seed(s, known, names, cache, GIC_EXCLUSIONS, gic_exclusion) for s in seeds]
+    runs = [run_seed(s, known, names, cache, pre_build_map, gic_exclusion) for s in seeds]
     expected_fail = {"o0": {"K1|2023"}, "o1": {"K2|2023"}, "o2": set()}
     discrimination = {
         o: all(exp <= set(r["options"][o]["failing"]) and

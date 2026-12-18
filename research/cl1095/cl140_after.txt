@@ -1,0 +1,6 @@
+GREEN: 36 of 36 plants RED across 3 seeds, 9 of 9 twins GREEN
+  seed 7: SD1 power 0.53 at size 0.02; judge shape noise False / planted True; RETRY_ALLOWED reachable: True
+  seed 11: SD1 power 0.53 at size 0.00; judge shape noise False / planted True; RETRY_ALLOWED reachable: True
+  seed 61218: SD1 power 0.43 at size 0.00; judge shape noise False / planted True; RETRY_ALLOWED reachable: True
+  artifact: C:\dev\AdaptiveApex\wt-A4\artifacts\mc_cl140_holdout_discipline.json
+EXIT 0

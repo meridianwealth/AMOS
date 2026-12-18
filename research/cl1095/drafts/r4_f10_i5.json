@@ -1,0 +1,9 @@
+{"fault": "**[GATES]** `mc_f10_cost_knowledge_and_bounds` reads RED nightly on I5 alone, the declared STATE of ratified R-CL1006-1 (the vendor's ATEYY and AIQUY bytes moved; 'STATE is never a hold'), and CL-1006 is FIXED, so no OPEN row carries the red and every promotion counts it as an unowned failure until Hussain's quote-sampling day re-pins the v1 calibration",
+ "where": "`scripts/mc_f10_cost_knowledge_and_bounds.py` (I5); `adaptive_apex/governance/red_routing.py` (an owner for an accepted STATE red)",
+ "today": "RED: 9 of 10 invariants hold; I5 reads STATE (ATEYY.US@v1 derives THIN_ROLL 47.36, registered 56.0)",
+ "evidence": "measured 2026-12-18 (session A4, F118 / CL-1095): the live tree's invariants called alone, I1-I4, I6, I9, I10 hold, I5 STATE (research/R-CL1095-red-gates-routed.md section 2.4); CL-1006 FIXED 2026-12-01 (b7a0daec, addendum 1484), R-CL1006-1 ratified in addendum 1542 item 15: 'The ATEYY/AIQUY quote-sampling day stays Hussain's act.'",
+ "why": "a ruled, declared STATE red with no carrier reads as an unowned failure in every promotion; the carrier is registration, the cure is his act on a cost figure",
+ "owner": "eng", "needs_ruling": "no",
+ "fault_class": "K12", "class_comment": "CL-1095 residual: f10 I5 STATE red uncarried, waits on quote-sampling day",
+ "owner_module": "scripts/mc_f10_cost_knowledge_and_bounds.py",
+ "cluster": "F118-RELEASE-GATE-CLEARING"}

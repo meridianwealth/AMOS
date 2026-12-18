@@ -1,0 +1,9 @@
+{"fault": "**[GATES]** `mc_cl409_g4_intraday` reads RED on every commit from 4f6d0408 (2026-11-19) and GREEN on every commit up to bd2750b6 (2026-11-17), with its gate file unchanged: a code change in that 417-commit window moved a g4 per-seed invariant or plant, and the promotion record's 300-character tail does not name the clause, so no row carries the red",
+ "where": "`scripts/mc_cl409_g4_intraday.py` (per-seed invariants and plants, A0 compiled through `git show 6f199556`); `adaptive_apex/governance/git_env.py` (436f987f, suspect); `adaptive_apex/series/trusted_series.py` (992ed23d, suspect)",
+ "today": "RED nightly; 'VERDICT RED: 3 seed(s), adopted A3, shipped A3m' with build_matches_decision true; clause unknown",
+ "evidence": "measured 2026-12-18 (session A4, F118 / CL-1095) from data/governance/gate_verdicts.jsonl: gate digest 581a144b87 throughout; last GREEN bd2750b6, first RED 4f6d0408; judge.py and g4_clock.py unchanged in the window (research/R-CL1095-red-gates-routed.md section 2.8). Bisect (about 9 solo runs of about 2,800 s) cleared as an engineering call by amos-assistant 2026-12-18",
+ "why": "commit-dependent means code, not ENV: a g4 judgement gate that is always red cannot show a regression in the judge's path",
+ "owner": "eng", "needs_ruling": "no",
+ "fault_class": "K12", "class_comment": "CL-1095 residual: cl409 commit-dependent red, bisect owed",
+ "owner_module": "scripts/mc_cl409_g4_intraday.py",
+ "cluster": "F118-RELEASE-GATE-CLEARING"}

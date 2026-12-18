@@ -1,0 +1,13 @@
+RED: 36 of 36 plants RED across 3 seeds, 3 of 9 twins GREEN
+  seed 7: the TWIN found 44 — the shipped module disagrees with a ruled clause
+  seed 11: the TWIN found 41 — the shipped module disagrees with a ruled clause
+  seed 61218: the TWIN found 46 — the shipped module disagrees with a ruled clause
+  seed 7: SD1 power 0.53 at size 0.02; judge shape noise False / planted True; RETRY_ALLOWED reachable: False
+  seed 11: SD1 power 0.53 at size 0.00; judge shape noise False / planted True; RETRY_ALLOWED reachable: False
+  seed 61218: SD1 power 0.43 at size 0.00; judge shape noise False / planted True; RETRY_ALLOWED reachable: False
+  artifact: C:\dev\AdaptiveApex\wt-A4\artifacts\mc_cl140_holdout_discipline.json
+
+real	0m4.298s
+user	0m0.031s
+sys	0m0.015s
+EXIT 1

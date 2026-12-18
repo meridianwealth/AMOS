@@ -1,0 +1,313 @@
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 run record (F09): run bg-20260930T120000Z-44468; prior run None; 0 abandoned judge(s) recovered into bg_events.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_p37q6amr\v0\one\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 0 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 F04 UNAVAILABLE (LibraryLooksLost: C:\Users\info\AppData\Local\Temp\mc_f06_p37q6amr\v0\one\data\specifications\library_looks_frozen_2026-11-06.json: FileNotFoundError. CL-11 counts every earlier look, so a lost record stops the F04 families; it never reads as no looks.); theme cap OFF, F04 families withheld -- the pre-F04 behaviour
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book: 0 member(s); excluded []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book clocks (CL-409): {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep complete: 23 cells run this pass, no further pass found
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 run record (F09): run bg-20260930T120000Z-44468; prior run None; 0 abandoned judge(s) recovered into bg_events.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_p37q6amr\v1\one\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 0 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 F04 UNAVAILABLE (LibraryLooksLost: C:\Users\info\AppData\Local\Temp\mc_f06_p37q6amr\v1\one\data\specifications\library_looks_frozen_2026-11-06.json: FileNotFoundError. CL-11 counts every earlier look, so a lost record stops the F04 families; it never reads as no looks.); theme cap OFF, F04 families withheld -- the pre-F04 behaviour
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book: 0 member(s); excluded []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book clocks (CL-409): {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep complete: 23 cells run this pass, no further pass found
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_p37q6amr\v0\con\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 12 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep pass complete: 23 cells run; sleeping, then sweeping again on whatever new data days have arrived
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_p37q6amr\v1\con\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 12 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep pass complete: 23 cells run; sleeping, then sweeping again on whatever new data days have arrived
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 run record (F09): run bg-20260930T120000Z-44468; prior run None; 0 abandoned judge(s) recovered into bg_events.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_1v_e1hjr\v0\one\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 0 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 F04 UNAVAILABLE (LibraryLooksLost: C:\Users\info\AppData\Local\Temp\mc_f06_1v_e1hjr\v0\one\data\specifications\library_looks_frozen_2026-11-06.json: FileNotFoundError. CL-11 counts every earlier look, so a lost record stops the F04 families; it never reads as no looks.); theme cap OFF, F04 families withheld -- the pre-F04 behaviour
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book: 0 member(s); excluded []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book clocks (CL-409): {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep complete: 23 cells run this pass, no further pass found
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 run record (F09): run bg-20260930T120000Z-44468; prior run None; 0 abandoned judge(s) recovered into bg_events.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_1v_e1hjr\v1\one\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 0 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 F04 UNAVAILABLE (LibraryLooksLost: C:\Users\info\AppData\Local\Temp\mc_f06_1v_e1hjr\v1\one\data\specifications\library_looks_frozen_2026-11-06.json: FileNotFoundError. CL-11 counts every earlier look, so a lost record stops the F04 families; it never reads as no looks.); theme cap OFF, F04 families withheld -- the pre-F04 behaviour
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book: 0 member(s); excluded []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 held book clocks (CL-409): {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep complete: 23 cells run this pass, no further pass found
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_1v_e1hjr\v0\con\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 12 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep pass complete: 23 cells run; sleeping, then sweeping again on whatever new data days have arrived
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_f06_1v_e1hjr\v1\con\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 23}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 gate records (R-CL475-1): 12 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 0 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 hunt allocation sweep end: run {'crypto@1d': 23}; deferred {'crypto@1d': 63}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'BETTER_THAN_EXPECTED': 14, 'AS_EXPECTED': 8, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-44468 sweep pass complete: 23 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  ok  D1 twin COMPOSITION seed 7 fwer 0.070 <= 0.05+2se
+  ok  P1 plant AS-OF seed 7 fwer 0.190 > 0.05+2se
+  ok  D1 reader size seed 7: 47378 slice p-values, 0.05 -> 0.04975, 0.01 -> 0.01045, 0.001 -> 0.00106 (exact binomial, gate 0.001)
+  ok  D1 twin COMPOSITION seed 11 fwer 0.040 <= 0.05+2se
+  ok  P1 plant AS-OF seed 11 fwer 0.187 > 0.05+2se
+  ok  D1 reader size seed 11: 47283 slice p-values, 0.05 -> 0.05031, 0.01 -> 0.01049, 0.001 -> 0.00099 (exact binomial, gate 0.001)
+  ok  C twin seed 7: exact 24/24, deterministic 24/24, partitioned by ONC 24/24 (a fallback world would make 'exact' vacuous)
+  ok  P2 plant seed 7: family writer caught 24/24
+  ok  C twin seed 11: exact 24/24, deterministic 24/24, partitioned by ONC 24/24 (a fallback world would make 'exact' vacuous)
+  ok  P2 plant seed 11: family writer caught 24/24
+  ok  P3 cluster id at registration refused
+  ok  P4 requested 'ONC' vs ran 'NOMINAL'
+  ok  P5 hindsight label refused
+  ok  J missing label refused
+  ok  J canonical round trip, order-free
+  ok  E twin: the REAL loop vs HEAD on 58 ledgers — unintended differences none
+  XX  E twin: labels on 46/48 registered trials; clusters on 24/24 resolved judge trials (hold nominations among them 2); scopes consistent True; 4 judged row(s) consistent True
+  ok  P6 plant: variants resolved without their cluster — unclustered 20, scopes consistent False
+  ok  P7 plant: naive pooled member-day reader, shared date factor rho 0.5 (mean pair corr 0.50): READER leg names it oversized True
+  ok  D1 reader twin per-date on P7's world: sized True
+{
+ "real": {
+  "cells": 0
+ },
+ "d1": {
+  "7": {
+   "worlds": 300,
+   "fwer": {
+    "AS-OF": 0.19,
+    "DOMINANT": 0.7533333333333333,
+    "COMPOSITION": 0.07
+   },
+   "mc_se_at_nominal": 0.012583057392117916,
+   "looks_per_counted_look_median": {
+    "AS-OF": 4.666666666666667,
+    "DOMINANT": 43.0
+   },
+   "reader_size": {
+    "n": 47378,
+    "gate": 0.001,
+    "levels": {
+     "0.05": {
+      "rejected": 2357,
+      "share": 0.04974882857022247,
+      "tail_p": 0.6019662628296835,
+      "holds": true
+     },
+     "0.01": {
+      "rejected": 495,
+      "share": 0.010447887205031871,
+      "tail_p": 0.16917608561074957,
+      "holds": true
+     },
+     "0.001": {
+      "rejected": 50,
+      "share": 0.0010553421419224112,
+      "tail_p": 0.3706088083701864,
+      "holds": true
+     }
+    },
+    "ok": true
+   }
+  },
+  "11": {
+   "worlds": 300,
+   "fwer": {
+    "AS-OF": 0.18666666666666668,
+    "DOMINANT": 0.7833333333333333,
+    "COMPOSITION": 0.04
+   },
+   "mc_se_at_nominal": 0.012583057392117916,
+   "looks_per_counted_look_median": {
+    "AS-OF": 4.5,
+    "DOMINANT": 42.0
+   },
+   "reader_size": {
+    "n": 47283,
+    "gate": 0.001,
+    "levels": {
+     "0.05": {
+      "rejected": 2379,
+      "share": 0.05031406636634731,
+      "tail_p": 0.379927962534802,
+      "holds": true
+     },
+     "0.01": {
+      "rejected": 496,
+      "share": 0.010490028128502844,
+      "tail_p": 0.14751027711629056,
+      "holds": true
+     },
+     "0.001": {
+      "rejected": 47,
+      "share": 0.0009940147621766808,
+      "tail_p": 0.5358216079733932,
+      "holds": true
+     }
+    },
+    "ok": true
+   }
+  }
+ },
+ "c": {
+  "7": {
+   "worlds": 24,
+   "partitioned_by_onc": 24,
+   "exact": 24,
+   "deterministic": 24,
+   "ari_median": 0.7533632286995515,
+   "ari_min": 0.25806451612903225,
+   "P2_family_writer_caught": 24
+  },
+  "11": {
+   "worlds": 24,
+   "partitioned_by_onc": 24,
+   "exact": 24,
+   "deterministic": 24,
+   "ari_median": 0.7436006825938566,
+   "ari_min": 0.26666666666666666,
+   "P2_family_writer_caught": 24
+  }
+ }
+}
+RED: 20 checks, 9 plant checks ran, seeds [7, 11]
+
+real	7m20.324s
+user	0m0.062s
+sys	0m0.000s
+EXIT 1

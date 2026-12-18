@@ -133,8 +133,16 @@ def row_of(venue, instrument, source, sp, on):
 
 
 def read_arms(row, on, reg):
-    """arm a and arm c, both through the shipped reader."""
-    a = VF.drift_vs_registry([row], on=on, registry=reg)[0]
+    """arm a and arm c, both through the shipped reader.
+
+    *Dated note, 2026-12-18 (F118 / CL-1095, session A4):* ~~arm a is the shipped reader on the row as
+    written~~ - struck. 9a0f7d2c (F85 / CL-741, R-CL741-1 option (c'), as ruled) moved arm c INTO the shipped
+    reader, so the row as written now reads c' and the plant arm vanished: the gate read RED on C2 on every
+    promotion from 88437fee. The arms keep their pre-registered meaning on the same path: the shipped reader
+    gives an undeclared schedule one verdict where the median and the p90 agree, so a row whose p90 is set to
+    its own median reads exactly the median alone (arm a, the pre-build reader), and one whose median is set to
+    its p90 reads the p90 alone. No old source is compiled and no git is run."""
+    a = VF.drift_vs_registry([dict(row, p90_spread_bps=row["median_spread_bps"])], on=on, registry=reg)[0]
     assert a.get("statistic") == "UNDECLARED", f"the target is not read as undeclared: {a}"
     swapped = dict(row, median_spread_bps=row["p90_spread_bps"])
     p = VF.drift_vs_registry([swapped], on=on, registry=reg)[0]

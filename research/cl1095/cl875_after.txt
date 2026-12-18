@@ -1,0 +1,5 @@
+r: PASS; discrimination {'o0': True, 'o1': True, 'o2': True}; record C:\Users\info\AppData\Local\Temp\amos_gate_runs\mc_cl875_1_gics_vintage.json
+875 ok {'o0': ['K1|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o1': ['K2|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o2': ['K3|U1', 'K3|U2', 'K3|U3'], 'r': []}
+1875 ok {'o0': ['K1|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o1': ['K2|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o2': ['K3|U1', 'K3|U2', 'K3|U3'], 'r': []}
+20261202 ok {'o0': ['K1|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o1': ['K2|2023', 'K3|U1', 'K3|U2', 'K3|U3'], 'o2': ['K3|U1', 'K3|U2', 'K3|U3'], 'r': []}
+EXIT 0
