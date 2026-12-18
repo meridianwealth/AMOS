@@ -95,9 +95,37 @@ def creation_latency(pool_rows: Iterable[Mapping],
     return out
 
 
+#: F321 / CL-1440 (PROVISIONAL R-CL1440-1): why the forward fold's bound is
+#: reported and never applied as the factor.
+NOT_APPLIED = ("NOT APPLIED as the factor: R-CL1440-1's gate "
+               "(scripts/mc_cl1440_edge_life.py) found the bound narrow only where "
+               "the loss is below its own error, so the index keeps its prior")
+
+
 def life_basis(patch_id: str,
-               latency: Mapping[str, Tuple[Optional[float], int, int]]) -> str:
-    """The C-O9 text the index basis carries for one patch."""
+               latency: Mapping[str, Tuple[Optional[float], int, int]],
+               forward=None, forward_why: Optional[str] = None) -> str:
+    """The C-O9 text the index basis carries for one patch.
+
+    *(Dated note, 2026-12-18, F321 / CL-1440, session A5:)* `H_UNMEASURED`
+    says no store can measure edge life; that was scoped to the KC4 pool's
+    repeat screens, and the forward store can
+    (research/R-CL1440-1-edge-life-four-steps.md). Where the caller passes the
+    forward fold (`edge_life.fit`, as `forward`), the text is that fit and its
+    bound at this patch's latency, followed by `NOT_APPLIED`; where the fold
+    could not be read, `forward_why` says why. Without either the text is the
+    2026-12-11 form, unchanged."""
+    if forward is not None or forward_why is not None:
+        med, n, ex = latency.get(patch_id, (None, 0, 0))
+        lat = (f"creation-half latency measured: median {med:g} day(s) spawn "
+               f"-> passed over {n} admitted strateg{'y' if n == 1 else 'ies'}"
+               + (f" ({ex} excluded)" if ex else "")) if n else (
+               "creation-half latency: no admitted strategy on this patch"
+               + (f" ({ex} excluded)" if ex else ""))
+        if forward is None:
+            return f"{lat}; edge life: forward fold unread ({forward_why}); {NOT_APPLIED}"
+        from adaptive_apex.prospecting.edge_life import life
+        return f"{lat}; edge life: {life(forward, med if n else None).basis}; {NOT_APPLIED}"
     med, n, ex = latency.get(patch_id, (None, 0, 0))
     if n:
         lat = (f"creation-half latency measured: median {med:g} day(s) spawn "
