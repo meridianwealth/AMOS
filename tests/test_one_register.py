@@ -1578,7 +1578,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: Dated note, 2026-12-11 (CL-1430, F140, session A14): the tail line above is the struck "137" line's, written by the F272 fold (7c9b94c9) BETWEEN the live pair below, which made fold_apply.apply_pin refuse every automatic fold. Moved here unchanged; the pair below is again two adjacent lines, and test_the_ratchet_pair_is_the_shape_the_fold_applier_writes holds it so.
 #: ~~UNFOLDED_CL_BASELINE = 135~~   # struck 2026-12-11 by the F272 / CL-1043, CL-1438 fold below; was: 2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger ad
 #: (the struck line's tail, kept whole:)  2026-12-11 by the F08 / CL-1064, CL-1394 fold (A8, ledger addendum 1685; left since the pin 906d964: CL-1064; arrived: none; CL-1394 is not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
-UNFOLDED_CL_BASELINE = 134   # 2026-12-11 by the F272 / CL-1043, CL-1438 fold (A1, ledger addendum 1748; left since the pin 906d964: CL-1043; arrived: none; CL-1438 and CL-1449 are not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
+#: ~~UNFOLDED_CL_BASELINE = 134~~   # struck 2026-12-18 by the F174 / CL-695 fold below; was: 2026-12-11 by the F272 / CL-1043, CL-1438 fold (A1, ledger a ...
+#: (the struck line's tail, kept whole:)  2026-12-11 by the F272 / CL-1043, CL-1438 fold (A1, ledger addendum 1748; left since the pin 906d964: CL-1043; arrived: none; CL-1438 and CL-1449 are not in the pinned index) MEASURED with tools/ratchet_pin.py at vault 906d964
+UNFOLDED_CL_BASELINE = 133   # 2026-12-18 by the F174 / CL-695 fold (A12, ledger addendum 1777; left since the pin 906d964: CL-695; arrived: none) MEASURED with tools/ratchet_pin.py at vault 906d964
 UNFOLDED_CL_VAULT = "906d964dcb8da770550e83822288cbb11733dd5e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -3081,6 +3083,7 @@ FOLDED_CL_IDS = frozenset({
     "1453",  # FOLDED_DONE - the three registry readers go through the void list (F74, f0af9bb9, addendum 1760, note under 1772)
     "1454",  # FOLDED_DONE - the Kraken fee ladder prices the ruled Assets-on-Platform rung through a committed AopRung (F269, cd5e0157, addendum 1768)
     "1456",  # FOLDED_DONE - the fee writer records the venue's own AoP value (aop_usd), which cross-checks the AoP rung (F269, cd5e0157, addendum 1768)
+    "695",  # FOLDED_DONE - CLOSED as studied, as ruled: R-CL695-1 no overlay form, R-CL695-3 (A) the per-strategy no; nothing built (F174, addendum 1777)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
