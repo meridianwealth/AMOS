@@ -125155,3 +125155,41 @@ FILES. `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL
 
 LEFTOVERS:
 - LIMIT — the replay ledger has no timing p on any row until a release carrying 22cef8eb is adopted (Hussain's act, CL-244), so a repaired pooled test could not be read on the ledger alone before then; this re-opens nothing, and pre-registering that test is a research act no one owes under (A)
+
+## Addendum 1778 — F212 / CL-1108 R0 BUILT PROVISIONAL and CL-1110 FIXED at 3c869d23: Kraken stays the only crypto route, pinned with its re-raise route; the public Kraken schedule's "refuted" is dated; CL-778 split to F344 for Hussain's acts (session A3, worktree wt-A3; 2026-12-18)
+
+Session A3, worktree wt-A3. Cluster F212-KRAKEN-TIER-ROUTE, dispatched 2026-12-11 from batch B-2026-12-11c (Hussain, *"yes"*). Built on Hussain's direction of 2026-12-18, relayed by amos-assistant: *"can we make sure all the rulings are solved provisionally using the four step method and no build blocks on a ruling and the closes get submitted"*.
+
+**How the claim was freed.**
+- CL-1108's keep was on words only (structure_of empty: tag [COST], and its Where cell names no kept locus). amos-assistant CLEARED it on 2026-12-18 (cells bef2a1266729), under R-CL1083-1. A3 did not clear its own row.
+- CL-778 (RULED in addendum 1596, *"usd"*; precondition F269 built at cd5e0157, addendum 1768) needs only Hussain's acts: adopting a release that carries cd5e0157, then the USD deposit. It moved to F344-KRAKEN-AOP-DEPOSIT, pooled, under the standing split rule (2e335c1a, which names CL-778), at 036f1eaf, with a board row_moved event.
+- `tools/fold_claim.py claim F212 --provisional research/R-CL1108-ibkr-crypto-route.md` was GRANTED at 036f1eaf.
+
+**CL-1108 — R0, PROVISIONAL (R-CL1108-1, rec R0).** The four steps were done and READY before this build: prereg b6d18d08, I2 corrected a80126bc, gate alone 4d77e9cf (`scripts/mc_cl1108_ibkr_breakeven.py`, PASS on seeds 1108, 20261214 and fresh 1702671158), results 0d530919, records 91603178.
+- IBKR UK is dearer than Kraken below USD 218.75 an order at 80 bps, and below USD 460.53 at the 38 bps AoP rung. The estate's crypto orders are USD 0.94-19.69.
+- Built: `tests/test_cl1108_crypto_route_disposition.py` pins that `build_default_registry()` routes no §8-screened crypto base through IBKR. A planted IBKR BTC-USD row is caught.
+- What the build does beyond the check (R3): the failure message names the whole re-raise route. That is an order of USD 461 a side or more (USD 219 before the deposit), the FCA regime on 2027-10-25, or a primary IBUK fee read; then R1 (his portal read of the custody facts); then the Sharia question to him (S13). A later IBKR crypto schedule therefore meets the route, not a bare red.
+- No production code and no rate moves. The Sharia question on the custody route is NOT put.
+
+**CL-1110 — FIXED (no ruling).** `cost_registry.py`'s ladder comment and `basis`, and `fee_ladder.py`'s docstring, said Kraken's PUBLIC schedule is "refuted for this account" by addendum 360.
+- 360's refutation is of its date: on 2026-09-23 it refuted a guessed 26 bps public rung.
+- Kraken's page https://www.kraken.com/pro/fees, read 2026-12-09 (audit V-110) and again 2026-12-18, lists spot Tier 1 0.40/0.80, Tier 2 (USD 2.5K+) 0.30/0.60, and Tier 3 0.22/0.38 (AoP USD 20K+). These agree with the account's measured rungs and with addendum 379.
+- The text now dates the refutation and states the agreement. The account's TradeVolume response stays the source, because the page carries no effective date. Text only.
+
+**Proof.**
+- Plants on HEAD 1b271d29: the CL-1110 test RED; the R0 plant caught; the twin GREEN. After the fix: 3 passed.
+- Focused (`tools/suite_time.py focused --run`, 65 files with the loop census): 1245 collected, 1244 passed, 1 skipped.
+- Live lane: 40 collected, 38 passed. The 2 reds also fail at 1b271d29, before this change: `tests/test_band_bound_is_declared.py::test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE` and `tests/test_cost_coverage.py::test_the_targeted_and_registered_universes_are_DISJOINT`. Neither is this build's.
+- Note: research/R-CL1108-ibkr-crypto-route.md section 7 (route, differential, gap, classification, pre-mortem, measurement, plants, break-test, Agreement).
+
+**Learn (step 23).** No human-found fault. The note first cited a wrong gate name, written from memory, and an inventory check not yet run. Both were corrected before the commit, by `ls scripts/mc_cl1108*` and `capability_inventory --check`. A cited name is checked at the moment it is written (R1).
+
+RULINGS: R-CL1108-1 is PROVISIONAL (R0 built, recommended; the alternative is R1 now). It stays with Hussain via amos-assistant, and the build is reversed by deleting the test if he rules otherwise. CL-1110 needs no ruling. CL-778 is RULED (addendum 1596) and now sits in F344.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); `tools/fold_clusters.py` (036f1eaf); `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/execution/fee_ladder.py`, `tests/test_cl1108_crypto_route_disposition.py`, `research/R-CL1108-ibkr-crypto-route.md` (3c869d23); vault `05-build/open-items.md` (CL-1108 and CL-1110 Status cells).
+
+LEFTOVERS:
+- RULING CL-1108 — R-CL1108-1: R0 PROVISIONAL (built 3c869d23) or R1 now, Hussain's word via amos-assistant
+- LIMIT — CL-1108 re-raise: a crypto order at or above USD 461 a side (USD 219 before the AoP deposit), or 2027-10-25, or a primary IBUK fee read with a lower minimum
+- RULING CL-778 — now F344-KRAKEN-AOP-DEPOSIT: adopt a release carrying cd5e0157, then the USD deposit, both Hussain's acts
+- FIXED CL-1110 — the public Kraken schedule's refutation dated in cost_registry.py and fee_ladder.py (3c869d23)
