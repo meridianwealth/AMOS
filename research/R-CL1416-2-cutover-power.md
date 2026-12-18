@@ -155,3 +155,46 @@ are cited where they bear.
 
 **Nothing found supports Q-1 or Q-3.** No source here bears on them beyond step 1's measurements, which break
 both.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation
+
+**Refinement.** No option is added. Q-1 and Q-3 break on our stores (step 1), and Q-2 adds a new number that step
+1 shows (b) does not need under its words. Q-0 and Q-4 remain. Q-4 is Q-0 with one stated clarification, so the
+choice is whether the clarification is needed. Step 4's C4 measures that.
+
+**Pooling, fixed before any prediction.** Each criterion is computed over the full phase per source, as the
+pre-registration says. For Q-4, the weights are the incumbent's own version counts over the phase, applied to
+both sources. No other stratum is added: not class, not interval, not tier.
+
+**RECOMMENDATION: Q-4. Do not re-rule the cutover pre-registration for power.**
+1. Measure (b) by its 2026-09-01 words: RESOLVED edge-screen episodes, present over run, from the trial registry.
+   Gate d4d10c95's judge reading is withdrawn as an undeclared departure, corrected in place in
+   `research/R-CL1416-creation-sole-source.md` by a dated note (S6).
+2. Because the screen changed mid-phase (CL-22, R-CL22-1), each source's (b) is standardised to the incumbent's
+   screen-version mix. This is a KC4-counted clarification of "divided by episodes run", put to Hussain as such.
+   It is not a change to the rule, the criteria or the tie policy.
+
+Reasons, each from steps 1 and 2:
+- Under its words, (b) is powered at our N: about 109 per source is needed and the table has 1,184 in the window
+  (step 1, 1.0). Under the judge reading, no window rescues it (Q-1 (i)).
+- It re-opens nothing. Q3 (addendum 163), Q1 = B (addendum 1757) and the pre-registered rule stand.
+- It is the reporting T1 (A) scores as correct: the departure and the return are both declared.
+- The stratification removes a version-mix effect that would otherwise favour the table (step 1, 1.0), with no
+  new number.
+
+**Stated limits, carried into the ask:**
+- **Hindsight** (Q-0 (i)): the reading was chosen after the look. The look and the switch are both on the record
+  with their order.
+- **Surrogate** (T2, A, argues the other way): a table that wins on screen passes is not shown to win on final
+  passes. That is a property of the ruled (b), not of Q2. It is named, not solved.
+- **What the proxy read says now:** under the words, the table is above the incumbent on (b) (0.790 against
+  0.702 pooled, step 1). It was below on (a) at 2026-12-11 (0.565 against 0.738). If (a) holds, the rule holds
+  the table in shadow at the 2027-01-01 boundary whatever Q2's answer. Q2 changes what a future boundary can
+  detect. On today's proxy, it does not change the first boundary's outcome.
+
+**What would be built PROVISIONAL on this recommendation (no build before step 4 reads):** the comparison's (b)
+reader, which counts screen episodes, classifies them by the verdict each version records, and standardises to
+the incumbent's mix. It lives beside the O-B reader, so the boundary comparison (G3 of
+`research/R-CL1416-ob-reader.md`) has a ruled-shape input when it is built.
