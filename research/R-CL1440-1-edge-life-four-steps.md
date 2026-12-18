@@ -1,0 +1,69 @@
+# R-CL1440-1 — the attention index's life-remaining term (C-O9) has no edge life to take the pipeline latency from: what can be measured, and what is built (F321-INDEX-EXTRACTABILITY-UNMEASURED, CL-1440): four steps
+
+Session A5, worktree wt-A5, 2026-12-18. Handed by amos-assistant the same day; A8's research for CL-1433 (`research/R-CL1433-1-life-and-diversification-four-steps.md`, addendum 1735) is read and not repeated. C-O9 is a RULED contract row; every new number below is PROVISIONAL R-CL1440-1 with its break test.
+
+**Four-step: step 1 of 4**
+
+**Simulation leg:** scripts/mc_cl1440_edge_life.py
+
+## Route (R4, in order; the claim with its FILE and QUOTE)
+
+**The claim.** `adaptive_apex/prospecting/life_remaining.py` `H_UNMEASURED`: *"edge half-life UNMEASURED: no source gives one in days for a daily single-asset rule and no store can yet (repeat screens overlap)"*; `scripts/run_prospecting.py` passes no `life_remaining=` to `PatchEvidence`, so `attention_index` applies 1.0. Contract `research/R-FABRIC-CONTRACT-2026-12-10.md` C-O9: *"multiply the index by the fraction of edge life left after the measured pipeline latency for the family"*.
+
+1. **Our own cached data.** Section 1 (live stores, read only).
+2. **The failing thing's own docstring.** `life_remaining.py`: *"So this module does NOT produce the factor. It measures L per patch and says ... that H is unmeasured."* It names the absence; R4 clause (c): that explains the absence of a measurement, never the value 1.0.
+3. **The provenance and its scope.** A8's "no store can" was scoped to the KC4 pool's repeat screens (overlapping development spans). It did not read the FORWARD stores: `research/forward_edge_check.py` (T-R14's edge lab) already replays each admitted strategy's frozen rule GROSS on bars strictly after its verdict of record, purging the straddling trade. That is forward evidence of edge after discovery, and nothing folds it by age. The claim survives, narrowed: the store exists, its fold does not.
+4. **Who consumes the value.** `attention_index` multiplies extractability by it; `focus_allocator` and `level_move` read the index level.
+5. **The store that records what happened.** `data/tester/t0_frozen.jsonl` (49 frozen rules), `data/loop_state/bg_passes.jsonl` + `bg_failures.jsonl` (verdict of record, `forward_edge_check.verdict_dates`), the research series cache; `data/tester/telemetry.jsonl` carries each day's T-R14 reading (`evidence.edge_check`) but only its summary, not per-bar ages.
+6. **The ledger.** C-O9 ruled; CL-1433 FIXED PROVISIONAL (addendum 1735, R-CL1433-1) with C-O9 left on its prior; CL-1440 OPEN, no disposition.
+7. External research: section 2.
+
+## Differential
+
+- **G1 — edge life is unmeasurable on any store** (A8's reading, `H_UNMEASURED`). For: repeat screens overlap (A8, section 1 L-O3).
+- **G2 — forward evidence exists and is not folded by age.** For: `forward_edge_check.check` already yields fresh gross returns after each verdict; `capability_inventory --check edge_decay` finds `research/edge_decay.py` (sub-period `trend()` and McLean-Pontiff `three_plateau()`, both over ONE strategy's own history, neither by age since discovery, neither read by the index).
+- **G3 — the forward evidence exists but cannot resolve a HALF-LIFE in any horizon the estate has; it can resolve a BOUND on the loss over a short latency.** For: section 1's power arithmetic.
+- **G4 — the latency L itself is missing.** For: section 1, 0 of 134,735 REGISTERED pool rows carry `registered_on`.
+
+**What separates them:** section 1. G1 is wrong as scoped (the forward store exists); G2 holds for the fold; G3 decides the FORM the fold can take; G4 is a separate input the factor also needs (CL-1415's field, written in code at `scripts/loop_background.py` 5318 and 5386, absent from every live row read today).
+
+## Gap (R3)
+
+**Missing:** a fold of the forward evidence by age since discovery into a measured loss of edge per day of delay, with its uncertainty, and a rule that turns it into C-O9's factor only where the uncertainty is small enough to move the index honestly.
+**What the system does today:** `life_remaining` is None on every patch; the index applies 1.0; the basis says the half-life is unmeasured and no store can measure it, which section 1 shows is not true of the forward store.
+**What the mechanism does that the check does not require:** it states, per tick, how much forward evidence it holds and the interval it reaches at each patch's latency, so a reader sees how far the factor is from being measured; and it enforces C-O9 automatically, without a rebuild, the day the latency and the interval allow.
+
+## Classification (drill step 6)
+
+Not money, not a venue order, not the universe, not compliance. New numbers in a decision path: the interval width at which the factor is emitted and the cluster floor — **PROVISIONAL R-CL1440-1**, self-resolved under "a ruling never parks a build", routed to amos-assistant with this note and its break test.
+
+## Pre-mortem — "this was built and failed within a month: why?"
+
+1. A dozen strategies' forward returns, heavy-tailed and serially dependent, give a slope whose interval is too narrow; the factor fires on noise. The gate must test coverage at a dozen clusters with dependence.
+2. The fresh LEVEL falls below the dev level because the backtest was overfitted (McLean & Pontiff's out-of-sample drop) and is read as time decay. The estimator must use the slope in age, not the level ratio; a level-ratio plant must fail.
+3. A strategy whose dev edge is near zero normalises to huge values and dominates the pooled slope. Exclusions must be counted.
+4. The replay of 49 frozen rules makes the fabric tick slow. Measure in the gate; compute once per tick.
+5. A linear slope is extrapolated past the ages observed. Refuse an L beyond the oldest age read.
+
+## 1. Step 1 — each option broken alone, on the live record (2026-12-18)
+
+Measured on this tree's code against the live stores of `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod` by `research/R-CL1440-gate/measure_forward_life.py` (derived from data; output `research/R-CL1440-gate/step1_forward_life.out`). Each frozen rule is replayed gross through `forward_edge_check`'s own `positions`, `fresh_window` and `verdict_dates`; "in-market" bars are those the rule holds a position over.
+
+    admitted with frozen params 49, read 49
+    fresh in-market bars: median 0 per strategy, max 40, total 284
+    verdict days 2026-08-28 .. 2026-10-29; series last 2026-12-17 .. 2026-12-18
+    buy_and_hold 35 strategies, 0 fresh bars (always in market: the straddle purge never closes)
+    dev in-market sd/|mean| per bar: median 23.3 (IQR 17.0..25.3)
+    in-market bars per age bucket for a +/-0.12 interval on the normalised edge (iid): 145,195
+    O4 pooled slope: 284 bars, 12 strategies, sd(age) 28.4 days;
+      beta -0.0431/day of the dev edge, cluster se 0.0250
+      L=1: life 0.957, 95% half-width 0.049;  L=2: 0.914, 0.098
+      L=5: 0.784, 0.245;                       L=10: 0.569, 0.490
+    REGISTERED pool rows carrying registered_on: 0 of 134,735
+
+- **O1 carried 1.0 (today):** no measurement. Breaks C-O9's acceptance (*"its latency is measured ... not assumed"*) and R4 (c).
+- **O2 2^(-L/H), H a priori from literature (years):** with H >= 2 years and L <= 10 days the factor is >= 0.99 — it moves nothing and rests on no measurement; and L is unmeasured on every patch today (0 of 134,735 rows carry `registered_on`). Breaks on the store and on R4 (c) in reverse.
+- **O3 fit a half-life H on the forward evidence:** a level per age bucket to +/-0.12 needs ~145,000 in-market bars per bucket (iid, median cv 23.3); the store holds 284 in all, accrued over ~50-110 days of fresh data. At that rate a single bucket takes on the order of a century. Breaks on small N, permanently at this estate's scale.
+- **O4 a BOUND on loss over the latency:** the slope beta of the normalised fresh edge on age since the verdict, life(L) = clip(1 + beta L, 0, 1), emitted only where the interval on beta L is narrow. The interval scales with L, so a short latency is measurable on little data: today +/-0.049 at L = 1 and +/-0.098 at L = 2, on 12 clusters. Holds on the store — but its interval is a cluster-robust SE on 12 clusters (pre-mortem 1) and its reference is the dev edge (pre-mortem 2); both are the gate's to test. Today it emits nothing live, because L is unmeasured (G4).
+- **O5 historical pseudo-discovery on the screened pool** (select a rule on a trailing window at date t, read its returns at age a after t, over decades): plenty of bars, but the rules were admitted on their full history, which contains every pseudo-forward window (hindsight), and a trailing-window screen is not the pipeline's discovery act. Breaks on hindsight labels and on measuring a different object. Grade E: worth pre-registering on the unadmitted screened rules.
+- **O6 report and keep None (today's L-O5):** honest, and leaves C-O9 inert where section 1 shows a bound is available. Breaks the row (CL-1440: *"nothing collects it in the form C-O9 needs"*).
