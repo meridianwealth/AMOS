@@ -353,6 +353,45 @@ def _closes(root: str, symbol: str, run_on: str) -> Optional[Dict[str, float]]:
     return out
 
 
+def consumed_index(root: str) -> Dict[str, list]:
+    """The consumed-bar store's rows by series key, read once per S1-1 read."""
+    from adaptive_apex.testing.holder_restatement import STORE_CONSUMED
+    idx: Dict[str, list] = {}
+    for r in _jsonl(os.path.join(root, STORE_CONSUMED)):
+        idx.setdefault(str(r.get("series", "")), []).append(r)
+    return idx
+
+
+def _screened_bars(root: str, symbols, run_on: str, idx: Mapping[str, list]) -> set:
+    """F18 / CL-1128, R-CL1112-1: the dates of `symbols`' first-consumed daily bars that the forward
+    print rule (`series/print_repair.screened_dates`) screens, read from the consumed-bar store, the
+    cached daily history and the CACHED 1h file only (never fetched). An unreadable input screens
+    nothing and the leg is read as before: the screen never invents a data error."""
+    from adaptive_apex.research.outlier_policy import load_policy
+    from adaptive_apex.series import print_repair as PR
+    out = set()
+    try:
+        policy = load_policy(root)
+    except Exception:                                   # noqa: BLE001
+        return out
+    for sym in symbols:
+        rows = [r for r in idx.get(f"{sym}|1d", []) if str(r.get("date", ""))[:10] <= run_on[:10]]
+        if not rows:
+            continue
+        hist = _closes(root, sym, run_on) or {}
+        h1 = {}
+        try:
+            from adaptive_apex.data_vendors.market_data import cache_path, read_pair
+            p = os.path.join(root, "data", "cache", cache_path(sym, "1h").name)
+            if os.path.exists(p):
+                h1 = PR.day_returns([tuple(ln.split(",")[:2]) for ln in
+                                     read_pair(p).text.splitlines()[1:] if "," in ln])
+        except Exception:                               # noqa: BLE001
+            h1 = {}
+        out |= set(PR.screened_dates(rows, sorted(hist.items()), policy, h1))
+    return out
+
+
 def s1_1_windows(root: str, run_on: str):
     """(complete windows, book dates counted, legs left out with why). Points
     dated after `run_on` are not seen."""
@@ -370,6 +409,7 @@ def s1_1_windows(root: str, run_on: str):
             continue
         state.append(r)
     void = voided(root)
+    consumed = consumed_index(root)
     legs, comps, out = {}, {}, []
     for reg in _jsonl(os.path.join(root, REGISTRY_REL)):
         sid = str(reg.get("strategy_id", ""))
@@ -384,8 +424,17 @@ def s1_1_windows(root: str, run_on: str):
         if not series or any(c is None for c in series):
             out.append(f"{sid} (no cached series)")
             continue
+        comp = S.leg_comparator_returns([d for d, _ in bar_path(state, sid)], series)
+        # F18 / CL-1128, R-CL1112-1 (PROVISIONAL, ledger note 0766b79b): a bar the forward print
+        # rule flags on the value the paper stage first consumed, unconfirmed by the 1h record,
+        # leaves BOTH sides of the book with the leg's next date; the count is named.
+        bad = _screened_bars(root, [research_symbol(str(x))[0] for x in syms if x], run_on, consumed)
+        rets, comp, dropped = S.screen_leg(rets, comp, bad)
+        if dropped:
+            out.append(f"{sid} ({len(dropped)} leg-date(s) screened as a print, R-CL1112-1: "
+                       f"{', '.join(dropped[:4])})")
         legs[sid] = rets
-        comps[sid] = S.leg_comparator_returns([d for d, _ in bar_path(state, sid)], series)
+        comps[sid] = comp
     ser = S.book_series(legs, comps)
     return S.windows(ser), len(ser), out
 

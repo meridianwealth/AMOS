@@ -155,6 +155,29 @@ def book_series(legs: Mapping[str, Sequence[Tuple[str, float]]],
             for d, v in sorted(by_date.items())]
 
 
+def screen_leg(rets: Sequence[Tuple[str, float]], comp: Mapping[str, float],
+               bad_dates) -> Tuple[List[Tuple[str, float]], Dict[str, float], List[str]]:
+    """F18 / CL-1128, R-CL1112-1 (BUILT PROVISIONALLY under ledger note 0766b79b, Hussain reviews
+    after): the leg's returns and comparator returns with every date whose return touches a screened
+    bar removed from BOTH, and the dates removed. A bar d is touched by the return dated d and by the
+    leg's NEXT return (which starts from d), so both leave; the comparator loses exactly the same dates,
+    so the two sides always hold the same legs (P3). This removes data errors the policy's own
+    `data_errors` section governs; it never trims P&L (`evaluation.winsorize_pnl` stays false) and the
+    bound's ruled form is unchanged. `bad_dates` comes from `series/print_repair.screened_dates`."""
+    bad = {str(d)[:10] for d in (bad_dates or ())}
+    if not bad:
+        return list(rets), dict(comp), []
+    drop = set()
+    dates = [d for d, _ in rets]
+    for i, d in enumerate(dates):
+        if d[:10] in bad:
+            drop.add(d)
+            if i + 1 < len(dates):
+                drop.add(dates[i + 1])
+    kept = [(d, r) for d, r in rets if d not in drop]
+    return kept, {d: v for d, v in comp.items() if d not in drop}, sorted(drop)
+
+
 def windows(series: Sequence[Tuple[str, float, float]], *, size: int = WINDOW) -> List[Window]:
     """Every COMPLETE window, oldest first (P1). A partial tail is not a window."""
     out = []

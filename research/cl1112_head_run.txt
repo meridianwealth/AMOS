@@ -1,0 +1,31 @@
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_paper_runner_steps_the_guarded_series
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_screen_leg_drops_the_bar_and_the_next_date_from_both_sides
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_twin_screen_leg_with_nothing_screened_is_identity
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_plant_screened_dates_finds_a_print_the_paper_stage_consumed
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_twin_screened_dates_keeps_a_confirmed_move
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_s1_1_reader_names_the_screened_leg_dates
+12 failed, 1 passed in 3.24s
+Exception ignored in atexit callback <function cleanup_numbered_dir at 0x000002308BA18930>:
+Traceback (most recent call last):
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\_pytest\pathlib.py", line 374, in cleanup_numbered_dir
+    cleanup_dead_symlinks(root)
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\_pytest\pathlib.py", line 360, in cleanup_dead_symlinks
+    left_dir.unlink()
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1042, in unlink
+    os.unlink(self)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\info\\AppData\\Local\\Temp\\pytest-of-info\\pytest-current'
+
+## Re-run 2026-12-18 on HEAD a26e9223 (archive of adaptive_apex, scripts, config), after the re-port
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_plant_a_refuted_print_on_the_newest_bar_is_stepped_at_the_previous_close
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_plant_an_unread_print_is_quarantined_not_booked
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_twin_a_real_move_the_1h_record_confirms_is_stepped_as_served
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_twin_a_clean_series_is_untouched
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_one_bar_cap_a_level_shift_is_booked_from_its_second_bar
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_bars_on_or_before_admission_are_never_touched
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_paper_runner_steps_the_guarded_series
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_screen_leg_drops_the_bar_and_the_next_date_from_both_sides
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_twin_screen_leg_with_nothing_screened_is_identity
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_plant_screened_dates_finds_a_print_the_paper_stage_consumed
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_twin_screened_dates_keeps_a_confirmed_move
+FAILED tests/test_cl1112_1128_forward_print_guard.py::test_s1_1_reader_names_the_screened_leg_dates
+12 failed, 1 passed in 2.69s

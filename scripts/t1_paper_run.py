@@ -177,6 +177,43 @@ from adaptive_apex.research import basket_hold as _bh                # noqa: E40
 _HOLD_FAMILY = "buy_and_hold"
 
 
+def _hourly_day_returns(symbol: str) -> dict:
+    """F18 / CL-1112 (R-CL1112-1): the instrument's 1h day returns from its CACHED 1h file only, read
+    as one pair (CL-359); {} where there is no file or it cannot be read. Never fetched: a second
+    opinion must not spend a vendor request."""
+    from adaptive_apex.data_vendors.market_data import cache_path, read_pair
+    from adaptive_apex.series.print_repair import day_returns
+    p = cache_path(symbol, "1h")
+    if not p.exists():
+        return {}
+    try:
+        text = read_pair(p).text
+    except Exception:                                   # noqa: BLE001
+        return {}
+    rows = []
+    for line in text.splitlines()[1:]:
+        a = line.strip().split(",")
+        if len(a) >= 2:
+            rows.append((a[0], a[1]))
+    return day_returns(rows)
+
+
+def forward_print_guard(symbol: str, kept, after: str):
+    """F18 / CL-1112, R-CL1112-1 (BUILT PROVISIONALLY under ledger note 0766b79b, Hussain reviews
+    after): (series the step consumes, reading). A daily bar after the leg's admission that the
+    forward rule (`series/print_repair.quarantine_forward`) quarantines is marked at the previous
+    accepted close; the stores keep what the vendor SERVED (the inputs are recorded before this).
+    A failure leaves the series as served and says why: the guard never stops a step."""
+    try:
+        from adaptive_apex.research.outlier_policy import load_policy
+        from adaptive_apex.series.print_repair import quarantine_forward
+        return quarantine_forward(list(kept), load_policy(str(REPO)),
+                                  _hourly_day_returns(symbol), after)
+    except Exception as exc:                            # noqa: BLE001
+        return list(kept), {"rule": "forward_quarantine", "state": "NOT_JUDGED",
+                            "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
+
+
 def is_basket_hold(row) -> bool:
     """F115 / CL-401: a registry row the basket conventions govern."""
     return row.get("family") == _HOLD_FAMILY and len(legs_of(row)) > 1
@@ -433,6 +470,16 @@ def main() -> None:
             # (`_record_consumed` above; guarded, never stops the step).
             _record_consumed(inst, interval, spec, fs, s["verified_on"],
                              args.fetched_on)
+            # F18 / CL-1112, R-CL1112-1 (PROVISIONAL, ledger note 0766b79b): a daily
+            # print the forward rule quarantines is stepped at the previous close;
+            # the reading rides on the period row beside the tail exclusion. It
+            # judges the SERVED closes, so it runs before the CL-1111 withholding
+            # below, which then nets the guarded series (ratios only).
+            kept = fs.kept
+            if interval == "1d":
+                kept, _pg = forward_print_guard((spec or {}).get("symbol") or inst,
+                                                fs.kept, s["verified_on"])
+                tail_exclusion[key]["print_guard"] = _pg
             # paper life begins at ADMISSION (verified_on) — history is
             # the backtest, already judged; replaying it here would write
             # reconstructed trades into a decision-time store (addendum
@@ -443,7 +490,7 @@ def main() -> None:
             # close a live order an hour late could not get. Daily: None.
             try:
                 delay = sub_day_delay((spec or {}).get("symbol") or inst,
-                                      interval, fs.kept)
+                                      interval, kept)
             except Exception as exc:                    # noqa: BLE001
                 blocked[f"{sid}|{inst}|{interval}"] = (
                     f"sub-day fill delay unreadable: {type(exc).__name__}: {exc}"[:300])
@@ -467,7 +514,7 @@ def main() -> None:
             from adaptive_apex.data_vendors.market_data import field_of as _field_of
             _fld_w = _field_of(spec or {"symbol": inst})[0]
             step_series, _w_reading = _wht.for_step(
-                fs.kept, (spec or {}).get("symbol") or inst, interval, _fld_w)
+                kept, (spec or {}).get("symbol") or inst, interval, _fld_w)
             tail_exclusion[key]["withholding"] = _w_reading
             r = _step(STATE, TELEMETRY, strategy_id=key,
                            family=family, instrument=inst, params=params,

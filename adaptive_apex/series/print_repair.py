@@ -131,3 +131,169 @@ def repair(series: Sequence[Tuple[str, float]], policy: Mapping,
     state = REPAIRED if repaired else (WATCHED if watched else CLEAN)
     return s, {**reading, "state": state, "flagged": len(scan.exclusions),
                "repaired": repaired, "watched": watched}
+
+
+# =====================================================================================================
+# F18 / CL-1112, CL-1128, R-CL1112-1 (session A14, 2026-12-14; BUILT PROVISIONALLY under ledger note
+# 0766b79b, Hussain reviews after): the FORWARD guard. The rule above is a HISTORY rule (it needs bars
+# on both sides); a paper step judges its newest bar with no right-hand neighbour. Research and gate:
+# research/R-CL1112-1128-forward-print-guard.md, scripts/mc_cl1112_forward_print_guard.py.
+#
+# THE GAP (R3). Since CL-1397 a close at x10 or more of its predecessor is held on the paper path; a
+# print under x10 is stepped and booked for good (the engine never revisits a processed bar), and the
+# S1-1 bound reads it on both its book and its comparator. `outlier_policy.yaml` states the live rule
+# (`live: quarantine_until_judged`) and nothing on the forward path implemented it.
+#
+# WHAT IT DOES. A bar after `after` is QUARANTINED, marked at the previous accepted close ("no new
+# price that day"), when ALL hold:
+#   1. the policy's neighbour band, applied to the bar's one-bar log RETURN against the previous
+#      half_window one-bar log returns of the SERVED series (left side only), flags it, at the policy
+#      file's own k, half_window, min_side and granularity (no copy here);
+#   2. the bar before it was not FLAGGED (one bar at most: a level that persists is not a print, a
+#      level shift must not be re-flagged against a substituted close every day, and the bar that
+#      returns from a print booked earlier must not be held at the bad level);
+#   3. the instrument's own cached 1h day return does NOT confirm the move (REFUTE, read the other way
+#      round). Unread is not confirmation: a real move is then marked one day late, never erased.
+# Every flag is recorded (quarantined, or passed with why); a quarantined bar is an
+# `outlier_policy.Exclusion` carrying the original close, the jump and the 1h reading.
+#
+# STATED LIMITS. The 1h file is the same vendor's other product (CL-1217): a bad level both files carry
+# reads as confirmed. A real move on a lagging 1h file is marked a day late (about 0.09% of bars,
+# measured). A persisting bad level under x10 is booked from its second bar. Deterministic: no clock.
+# =====================================================================================================
+
+FORWARD_RULE = "forward_quarantine"
+FORWARD_RULE_VERSION = 1
+QUARANTINED = "QUARANTINED"
+FORWARD_PROVISIONAL = ("built provisionally under ledger note 0766b79b (R-CL1112-1, CL-1112, CL-1128); "
+                       "Hussain reviews after")
+
+
+def _band(policy: Mapping) -> Tuple[float, int, int, float]:
+    rule = policy["data_errors"]["rule"]
+    return (float(rule["k"]), int(rule["half_window"]), int(rule["min_side"]),
+            float(rule["granularity_ticks"]))
+
+
+def return_flag(prev_logs: Sequence[float], x: float, policy: Mapping) -> Optional[Tuple[bool, float]]:
+    """(flagged, deviation in MAD units) for log price `x` judged on its LEFT neighbours' one-bar log
+    returns; None where the band cannot judge (fewer than min_side returns, or no dispersion)."""
+    k, hw, ms, gt = _band(policy)
+    logs = list(prev_logs)[-(hw + 1):]
+    rets = [b - a for a, b in zip(logs, logs[1:])]
+    if len(rets) < ms or not logs:
+        return None
+    ordered = sorted(rets)
+    n = len(ordered)
+    med = ordered[n // 2] if n % 2 else 0.5 * (ordered[n // 2 - 1] + ordered[n // 2])
+    scale = sum(abs(r - med) for r in rets) / n
+    if scale <= 0.0:
+        return None
+    steps = [abs(b - a) for a, b in zip(logs, logs[1:]) if b != a]
+    allowance = gt * min(steps) if steps else 0.0
+    dev = abs((x - logs[-1]) - med)
+    return dev > k * scale + allowance, dev / scale
+
+
+def confirms(h1_day_return: Optional[float], jump: float) -> Optional[bool]:
+    """True where the 1h day return shows the move (at least REFUTE of it, same sign); False where it
+    refutes it; None where there is no reading."""
+    if h1_day_return is None:
+        return None
+    return not (abs(h1_day_return) < REFUTE * abs(jump) or h1_day_return * jump < 0)
+
+
+def quarantine_forward(series: Sequence[Tuple[str, float]], policy: Mapping,
+                       h1_day_returns: Optional[Mapping[str, float]],
+                       after: str) -> Tuple[List[Tuple[str, float]], dict]:
+    """(series, reading): bars dated after `after` that the forward rule quarantines set to the
+    previous accepted close (same length, same dates); every flag recorded by name."""
+    s = list(series)
+    reading = {"rule": FORWARD_RULE, "rule_version": FORWARD_RULE_VERSION,
+               "provisional": FORWARD_PROVISIONAL, "after": str(after)[:10],
+               "h1_days": len(h1_day_returns or {})}
+    try:
+        px = [float(p) for _, p in s]
+    except (TypeError, ValueError):
+        return s, {**reading, "state": NOT_JUDGED, "why": "a non-numeric close"}
+    logs = [math.log(p) if p > 0 else None for p in px]
+    quarantined, passed = [], []
+    hw = _band(policy)[1]
+
+    def flagged(j: int) -> bool:
+        if j < 1 or logs[j] is None:
+            return False
+        got_j = return_flag([x for x in logs[max(0, j - hw - 1):j] if x is not None], logs[j], policy)
+        return bool(got_j and got_j[0])
+    for i in range(1, len(s)):
+        d = str(s[i][0])[:10]
+        if d <= str(after)[:10] or logs[i] is None:
+            continue
+        prev = [x for x in logs[max(0, i - hw - 1):i] if x is not None]
+        got = return_flag(prev, logs[i], policy)
+        if not got or not got[0]:
+            continue
+        if flagged(i - 1):
+            # the one-bar cap, widened by the twin test: a bar after ANY flagged bar (quarantined,
+            # confirmed, or booked before admission) is a return to or from a level, not a print;
+            # quarantining it would hold the earlier bad level
+            passed.append({"index": i, "date": d, "why": "the bar before it was flagged"})
+            continue
+        base = s[i - 1][1]
+        jump = math.log(px[i] / float(base)) if float(base) > 0 else None
+        if jump is None:
+            continue
+        x = (h1_day_returns or {}).get(d)
+        c = confirms(x, jump)
+        if c:
+            passed.append({"index": i, "date": d, "why": "the 1h record shows the move",
+                           "h1_day_return": x, "jump": jump})
+            continue
+        rec = Exclusion(index=i, rule=FORWARD_RULE, rule_version=FORWARD_RULE_VERSION,
+                        statistic=got[1], band=_band(policy)[0]).as_record()
+        rec.update({"date": d, "original": px[i], "set_to": float(base), "jump": jump,
+                    "h1_day_return": x, "why": ("no 1h reading that day" if c is None
+                                                else "the 1h record refutes the move")})
+        quarantined.append(rec)
+        s[i] = (s[i][0], float(base))
+    state = QUARANTINED if quarantined else (WATCHED if passed else CLEAN)
+    return s, {**reading, "state": state, "quarantined": quarantined, "passed": passed}
+
+
+def screened_dates(consumed: Sequence[Mapping], history: Sequence[Tuple[str, float]], policy: Mapping,
+                   h1_day_returns: Optional[Mapping[str, float]]) -> Dict[str, dict]:
+    """S1-1 (CL-1128): {date: why} of the bars a leg's returns must NOT be read across — every bar the
+    paper stage FIRST consumed (`holder_restatement.STORE_CONSUMED` rows: date, value, prev_date,
+    prev_value) that the forward rule flags on that consumed vintage and the 1h record does not
+    confirm. Judged as the paper step would have judged it: the cached history before the bar, its
+    previous bar replaced by the consumed vintage's. The caller drops the bar's date AND the next date
+    of the leg from BOTH sides of the book."""
+    hist = sorted((str(d)[:10], float(v)) for d, v in history if v and float(v) > 0)
+    out: Dict[str, dict] = {}
+    seen = set()
+    hw = _band(policy)[1]
+    for r in sorted(consumed, key=lambda r: str(r.get("date", ""))):
+        d = str(r.get("date", ""))[:10]
+        if not d or d in seen:
+            continue
+        seen.add(d)
+        try:
+            v, pv = float(r.get("value")), float(r.get("prev_value"))
+        except (TypeError, ValueError):
+            continue
+        if v <= 0 or pv <= 0:
+            continue
+        prev = [math.log(x) for dd, x in hist if dd < d][-(hw + 1):]
+        if prev:
+            prev[-1] = math.log(pv)
+        got = return_flag(prev, math.log(v), policy)
+        if not got or not got[0]:
+            continue
+        if str(r.get("prev_date", ""))[:10] in out:
+            continue                    # the return from a screened print, already dropped with it
+        jump = math.log(v / pv)
+        if confirms((h1_day_returns or {}).get(d), jump):
+            continue
+        out[d] = {"rule": FORWARD_RULE, "jump": jump, "statistic": got[1],
+                  "h1_day_return": (h1_day_returns or {}).get(d)}
+    return out
