@@ -2635,6 +2635,64 @@ FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/measu
 
 FILES. `research/R-CL946-close-queue-backlog.md` (this section).
 
+## 46. Step 4 (cycle 8, CL-1223 D3) — pre-registration of the settling declaration (committed alone, before any label, gate or build code) (session A9, F257, 2026-12-18)
+
+**Four-step: step 4 of 4 (cycle 8), the pre-registration.** It fixes section 45's O3 before anything is scored. Nothing here changes O3's WHAT.
+
+**The cost leg, measured** (derived from data: `research/cl946/cl1223_settlings.txt`, ddd0f110, the vault's first-parent history of `05-build/open-items.md` since 2026-11-01):
+- 811 settling transitions in 525 commits, on 27 days. Commits with a settling: median 15 a day, max 59 (2026-12-11). Transitions: median 23 a day, max 96.
+- **0 of the 811 carry `Residual:` today**, in the first 200 characters the file prints. The gate reads full cells.
+- So, once built, every settling commit must carry one clause per settled row. That is the friction the trial below watches.
+
+**What is built, and no more:**
+- `register_schema.py`: a check `settled-residual-undeclared`, read over `id_registry.FAULT_LOG_SITE`, joined to `regressions(head, new, allow)`. A TRANSITION is a CL row that reads OPEN at HEAD (`red_routing.row_reads_open`) and settled in the commit. A transition is refused unless its Status, struck text removed, carries `Residual: none` or `Residual: CL-n[, CL-m ...]`, and every named id is a fault-log row that reads OPEN in the committed text.
+- The refusal text names the grammar and the door (`tools/log_fault.py`).
+- No reader changes. No other check moves. No new bypass: the escape is the existing `--allow-register-schema CL-n`.
+- **Stated limits, carried into the build's docstring:**
+  - A row ABSENT at HEAD and settled in the commit is not a transition. The door logs rows OPEN, so a row born settled is a hand write. This is not read.
+  - The guard forces an answer, not a true one (Herzig 2013; section 44).
+  - `safe_commit` records no refusals anywhere (read 2026-12-18: `tools/safe_commit.py` writes no refusal store), so refusals a day cannot be read. The trial reads what the vault history does record.
+
+**The hand labels, fixed before they are read.** `research/sample_cl1223_settlings.py` draws 80 of the 811 with `random.Random(1223)`. It prints each sampled row's FULL Status at its settling commit to `research/cl946/cl1223_settling_sample.txt`. n = 80 is chosen a priori: about a tenth of the set, and at a rate near section 44's (about 5 in 85) a 95% Wilson interval spans roughly 2% to 14% (4 of 80: 2.0% to 12.2%; 5 of 80: 2.7% to 13.8%), which is enough to size the door cost to within a factor of a few.
+- Each row gets one label in `research/cl946/cl1223_settling_labels.tsv`, committed BEFORE any gate code exists:
+  - **N**: no work in the row's own scope is stated as still to do;
+  - **RC**: the cell states remaining work AND names a row that carries it;
+  - **RU**: the cell states remaining work and names no carrier;
+  - **A**: undecidable from the cell.
+  - History quoted inside a dated note ("Was: OPEN") and the word OPEN used as a noun are N, as in section 44.
+- **What the labels are for:** the base rate of real residuals, and so the expected door entries a day (the RU share times 23 transitions a day). They are NOT the guard's score. The guard is a rule on syntax, and the labels cannot grade it.
+
+**Simulation leg: `scripts/mc_cl1223_settling_residual.py`** (committed alone after the labels; it carries an `R24` literal naming this section). It drives the SHIPPED `register_schema.regressions` on register texts read from the vault at a pinned commit, with rows picked by seed.
+- **Plants** (each must be refused with `settled-residual-undeclared`; on HEAD before the build each reads NOT refused, which is the fault):
+  - **P1:** an OPEN row settled with no declaration.
+  - **P2:** `Residual: CL-n` where CL-n reads settled in the committed text.
+  - **P3:** `Residual: CL-n` where no row CL-n exists.
+  - **P4:** the declaration only inside struck text.
+  - **P5:** a malformed declaration (`Residual: see CL-n`, `Residual: TBD`).
+- **Twins** (each must NOT be refused by this check):
+  - **T1:** `Residual: none` on a settling.
+  - **T2:** `Residual: CL-n` naming an OPEN row, including one the same commit logs new and OPEN.
+  - **T3:** a row settled at HEAD, edited with no declaration.
+  - **T4:** an OPEN row edited and still OPEN.
+  - **T5:** a P1 commit carrying `allow=[CL-n]`.
+- **Replay** of all 811 historical transitions, each as (parent register, commit register):
+  - **R-a:** as written, every one is refused by this check. 811 of 811, less any whose full cell already carries a valid declaration, which is counted and printed.
+  - **R-b:** with `Residual: none` appended to each settled row's Status, 0 are refused by this check.
+  - **R-c:** for a seeded 50 non-settling commits, this check adds 0 refusals.
+  - **R-d:** the existing checks' refusals on every replayed pair are identical before and after the build.
+- **Seeds:** 1223 and 20261218 (fixed), and one fresh seed that is neither, recorded with the run.
+- **VOID** if any plant reads wrong, any twin is refused, or R-a to R-d miss. A repair goes under a new pre-registration, never in place.
+
+**The trial: 14 calendar days from the first vault commit after the build lands.** Read from vault history and the census script. Every threshold is chosen a priori, with the reasoning given.
+- **HARM STOP 1, the escape replaces the answer:** settling commits whose message names `--allow-register-schema` for this check exceed 10% of settling commits in the window. Reasoning: the answer costs one clause, so a session reaching for the escape more than 1 time in 10 says the grammar does not fit how rows settle.
+- **HARM STOP 2, a false `none`:** `research/measure_cl1223_residual_census.py`, re-run over rows settled in the window under `Residual: none`, finds 3 or more cells that assert remaining work, each confirmed by reading. Reasoning: at the labels' expected RU rate the window holds a handful of real residuals, and 3 written as none means the question is being answered by reflex.
+- **Either one stops the guard back to step 3.** The guard stays in force while it is re-read; the stop is a review, not a revert. An unwired guard would restore the gap.
+- **Floor:** at least 30 settling commits in the window, or the trial extends until there are 30. Reasoning: below that, 10% is three commits.
+
+**After the gate:** the five census residuals are routed as section 45 item 5 says (CL-95, CL-22/CL-76, CL-1086 through the door after a code check; CL-301 to the assistant as a question). The build and the routing land through `tools/safe_commit.py` under a claim on `register_schema.py`.
+
+FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/sample_cl1223_settlings.py` (the sampler; NOT yet run).
+
 ## Sources
 
 | Grade | Source | Used for |
