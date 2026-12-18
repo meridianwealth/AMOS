@@ -125372,3 +125372,57 @@ LEFTOVERS:
 - R-CL1416-2 R1 and V1 checker runs, then the Q2 ask to Hussain `CL-1416` (RESEARCH)
 - Q-4's (b) reader, PROVISIONAL once the Q2 note reads READY `CL-1416` (BUILD)
 - the boundary comparison that writes the flip (G3 of research/R-CL1416-ob-reader.md), after Q2 `CL-1416` (BUILD)
+
+## Addendum 1782 — F257 / CL-1223 D3 BUILT PROVISIONAL (R-CL1223-1): a fault-log row settled on the vault commit route must declare its residual, `Residual: none` or `Residual: CL-n` naming a row that reads OPEN (session A9, worktree wt-A9, 2026-12-18)
+
+*Session A9, worktree wt-A9, F257-CLOSE-QUEUE-BACKLOG#10. Four-step note `research/R-CL946-close-queue-backlog.md` sections 43 to 48 (READY on `tools/ask_readiness.py`). Claim PROVISIONAL at 08d71bc4. CL-1223's kept kind ("live orders or money", read from words only: `structure_of` empty) was cleared by amos-assistant on 2026-12-18 (cells b7736e964035).*
+
+**The gap (R3).** Every open-row reader (`tools/fold_clusters.py` `status_reads_open`, `red_routing.row_reads_open`, the rulings queue, the dispatcher) reads a Status cell's first word. A settled word written over remaining work reads finished, and the work then sits in no row any reader counts. CL-946 is the instance: "FIXED PROVISIONAL ... Still OPEN: the throughput gap". The vault commit route guarded the live register's shape (CL-1009) and never read the fault log.
+
+**Measured, before the build** (derived from data: the vault's first-parent history of `05-build/open-items.md` since 2026-11-01):
+- 811 settlings in 525 commits; transitions median 23 a day, max 96.
+- A fixed sample of 80 (seed 1223, labelled by hand before any gate, d6d26d91): 12 state remaining work (15%, 95% Wilson 8.8 to 24.4%). 5 name no carrier (6.3%, 2.7 to 13.8%), which puts about 51 (22 to 112) among the 811.
+- The earlier token census (section 44: "about five") was a floor; a dated note under it says so.
+
+**What is built, at 32e07730** (pre-registration 68220be6, gate 61d9f4f4 committed alone before the build):
+- `register_schema.settling_breaches` reads the fault-log table (`FAULT_LOG_SITE`) at HEAD and in the commit. A row that reads OPEN at HEAD and settled in the commit must carry `Residual: none` or `Residual: CL-n[, CL-m]` outside struck text, and each named row must read OPEN in the committed text.
+- It is the breach `settled-residual-undeclared` of `regressions`, which `safe_commit.plan` already calls on the register. The route's one escape (`--allow-register-schema CL-n`) applies, and no new bypass exists. Only transitions are read, so nothing inherited refuses.
+
+**What it does that the check does not require.** The remaining work becomes a row the first-word readers already count: the dispatcher, red routing, the rulings queue and the nightly. No reader changes. A ruled-but-deferred build, or an asked ruling, under a settled word (CL-1086, CL-994) can no longer land without one.
+
+**Proof.**
+- Plants `tests/test_cl1223_settling_residual.py`: 19 collected. On HEAD's `register_schema.py` bytes, 9 failed (every plant) and 10 twins passed. With the build, 19 collected, 19 passed.
+- Existing route and schema tests: 80 collected, 80 passed.
+- Focused (`tools/suite_time.py focused --paths` on the 3 changed paths, `--scanners`): 1,126 collected, 1,125 passed, 1 ERROR. The error is ENV: `tests/test_vault_path.py`'s fixture hit `.git/objects` "Permission denied", the live store's known transient. Live lane: 4 collected, 4 passed. Record: `research/data/R-CL1223/focused_build.txt`.
+- **Gate** `scripts/mc_cl1223_settling_residual.py`: GREEN on seeds 1223 and 20261218 (fixed) and 20261219 (fresh).
+  - On every seed, 6 of 6 plants refused naming their row, and 6 of 6 twins landed.
+  - Replay of all 811 transitions: 811 refused as written, 0 refused with `Residual: none` appended, 0 of 50 non-settling commits refused, and the other checks identical to the pre-build module on all 575 pairs.
+  - Record: `artifacts/cl1223_settling_residual/gate_20261218_seeds_1223_20261218_fresh_20261219.json`.
+
+**Stated limits, in the module's docstring:**
+- The declaration is forced, not proven true. A `Residual: none` over real work is watched by section 46's 14-day trial, not refused. Harm stops: the escape used on more than 10% of settling commits, or 3 or more false `none`; floor 30 settling commits.
+- A row born settled is not a transition.
+- The check cannot tell a Hussain act from engineering work.
+- `safe_commit` records no refusals, so refusals a day are not read.
+
+**Routing.**
+- The historical backlog is CL-1459, new cluster F345-SETTLED-RESIDUAL-BACKLOG (vault c6ca610, door lines 3b73a923, placeholder owner amos-assistant). It names the 10 known instances, each to be checked and carried there.
+- That narrows section 45 item 5 from per-row routing here to one carrier row, because each instance needs its own code or record check.
+- CL-301's ambiguous cell is asked of amos-assistant.
+
+**CL-1223's own residuals.**
+- D2 (standing reds without an exact-node row) is carried and built in F74 (CL-1457, addendum 1772).
+- D4 is CL-946's own trial.
+- D1 (T has no base reading) re-opens R-F91-7 (RATIFIED) and CL-706, so it stays ask-only (amos-assistant, 2026-12-18). Its carrier row is drafted (new cluster F346-CLOSE-T-BASE-READING). The door refused it OWNER_BUSY for both A9 and amos-assistant; an owner is asked of amos-assistant.
+- CL-1223's Status settles, under the guard built here, as `Residual: CL-<that row>` once the row exists.
+
+**Learn (step 23).** No human-found fault. One correction of my own: section 44's census claim ("about five") was a count of what a phrase list could see, presented as the count. Section 44 had itself shown that the list misses other wordings. Step 10, measure on our stores, was run by the list and not read by hand; a hand-read sample was the right instrument. Corrected by dated note, not rewritten.
+
+RULINGS: R-CL1223-1 (O3, the settling declaration on the vault route) is PROVISIONAL, self-resolved under addendum 718 and Hussain's 2026-12-18 direction ("can we make sure all the rulings are solved provisionally using the four step method and no build blocks on a ruling", relayed by amos-assistant). Break test: section 45 and the gate above. D1 (T-base) is ask-only: it re-opens R-F91-7 (RATIFIED); four steps owed, then the ask.
+
+FILES. `adaptive_apex/governance/register_schema.py`, `tests/test_cl1223_settling_residual.py`, `scripts/mc_cl1223_settling_residual.py`, `research/R-CL946-close-queue-backlog.md` (sections 46 to 48, and a dated note in 44), `research/sample_cl1223_settlings.py`, `research/cl946/cl1223_settling_sample.txt`, `research/cl946/cl1223_settling_labels.tsv`, `research/data/R-CL1223/focused_build.txt`, `artifacts/cl1223_settling_residual/gate_20261218_seeds_1223_20261218_fresh_20261219.json`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1459's door lines), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- RULING CL-1223 — R-CL1223-1 is PROVISIONAL and waits on Hussain's confirm; its 14-day trial (section 46) starts at the first vault commit after the build reaches the route.
+- RULING CL-1223 — D1, T's base reading, re-opens R-F91-7 (RATIFIED) and CL-706: ask only, four steps owed by A9 once the carrier row (F346-CLOSE-T-BASE-READING) has an owner.
+- CL-1459 — about 51 historical settled rows with an uncarried residual; 10 named instances to check and carry.
