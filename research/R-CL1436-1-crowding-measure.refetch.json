@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1436-1-crowding-measure.md",
+ "rows": [
+  {
+   "key": "82c74f895cd84133",
+   "url": "https://researchonline.lse.ac.uk/id/eprint/109318/1/Comomentum.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "d2062743-6be0-46e7-bfb1-699a5a69b06b"
+  },
+  {
+   "key": "ae856fdc191b803b",
+   "url": "https://www.amf-france.org/fr/sites/institutionnel/files/private/2022-04/1_paul_karehnke_article.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary, truncated; no readable article text obtained",
+   "run": "d2062743-6be0-46e7-bfb1-699a5a69b06b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d2062743-6be0-46e7-bfb1-699a5a69b06b",
+   "cost_usd": 0.1052189,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
