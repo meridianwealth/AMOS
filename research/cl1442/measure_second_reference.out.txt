@@ -1,0 +1,57 @@
+51 breaks; 12 confirmed by a second reference; 39 unconfirmed
+K1 confirms 10 | readable 51
+K2 confirms 2 | readable 3
+K3 confirms 2 | readable 7
+K2 readable but not confirming: [('DIFTY_US_daily.csv', '2025-10-02', -1.7017, -0.1399, -1.6094)]
+files: 32 | with >=1 confirmed: 5 | all breaks confirmed: 0
+009540_KO_daily.csv 2017-05-10 9.5 0.745598 m 0.1395 e 0.2936 resid_sd 10.49 K2 None None K3 None [] -> UNCONFIRMED
+009540_KO_ohlcv.csv 2017-05-10 9.5 0.745598 m 0.1395 e 0.2936 resid_sd 10.49 K2 None None K3 None [] -> UNCONFIRMED
+1177_HK_daily.csv 2004-04-30 -88.8 4.0 m -1.3442 e -1.3863 resid_sd 2.78 K2 None None K3 None [] -> UNCONFIRMED
+1177_HK_daily.csv 2005-05-06 -10.4 1.5000015652538685 m -0.3699 e -0.4055 resid_sd 1.0 K2 None None K3 None [] -> ['K1']
+1177_HK_daily.csv 2009-06-03 -9.3 1.3333333333333333 m -0.2716 e -0.2877 resid_sd 0.55 K2 None None K3 None [] -> UNCONFIRMED
+1177_HK_daily.csv 2009-12-04 -8.4 1.5000015652538685 m -0.3048 e -0.4055 resid_sd 2.76 K2 None None K3 None [] -> UNCONFIRMED
+1177_HK_daily.csv 2015-11-13 -19.7 1.5000015652538685 m -0.4094 e -0.4055 resid_sd 0.19 K2 None None K3 None [] -> ['K1']
+1177_HK_daily.csv 2018-06-04 -15.7 1.5000015652538685 m -0.3895 e -0.4055 resid_sd 0.64 K2 None None K3 None [] -> ['K1']
+1177_HK_daily.csv 2020-07-20 -23.1 1.5000015652538685 m -0.4088 e -0.4055 resid_sd 0.19 K2 None None K3 None [] -> ['K1']
+1177_HK_ohlcv.csv 2004-04-30 -88.8 4.0 m -1.3442 e -1.3863 resid_sd 2.78 K2 None None K3 None [] -> UNCONFIRMED
+1177_HK_ohlcv.csv 2005-05-06 -10.4 1.5000015652538685 m -0.3699 e -0.4055 resid_sd 1.0 K2 None None K3 None [] -> ['K1']
+1177_HK_ohlcv.csv 2009-06-03 -9.3 1.3333333333333333 m -0.2716 e -0.2877 resid_sd 0.55 K2 None None K3 None [] -> UNCONFIRMED
+1177_HK_ohlcv.csv 2009-12-04 -8.4 1.5000015652538685 m -0.3048 e -0.4055 resid_sd 2.76 K2 None None K3 None [] -> UNCONFIRMED
+1177_HK_ohlcv.csv 2015-11-13 -19.7 1.5000015652538685 m -0.4094 e -0.4055 resid_sd 0.19 K2 None None K3 None [] -> ['K1']
+1177_HK_ohlcv.csv 2018-06-04 -15.7 1.5000015652538685 m -0.3895 e -0.4055 resid_sd 0.64 K2 None None K3 None [] -> ['K1']
+1177_HK_ohlcv.csv 2020-07-20 -23.1 1.5000015652538685 m -0.4088 e -0.4055 resid_sd 0.19 K2 None None K3 None [] -> ['K1']
+AES_US_daily.csv 1994-02-01 -36.7 1.5 m -0.4161 e -0.4055 resid_sd 0.93 K2 None None K3 None [] -> ['K1']
+AES_US_daily.csv 1997-08-29 -49.5 2.0 m -0.7198 e -0.6931 resid_sd 1.83 K2 None None K3 None [] -> ['K1']
+AES_US_daily.csv 2000-06-02 -64.0 2.0 m -2.0505 e -0.6931 resid_sd 42.36 K2 None None K3 None [] -> UNCONFIRMED
+AHCHY_US_daily.csv 2011-06-28 8.9 1.5 m 0.3321 e -0.4055 resid_sd 19.86 K2 None None K3 None [] -> UNCONFIRMED
+AJG_US_daily.csv 2000-03-16 8.7 2.0 m 0.1839 e -0.6931 resid_sd 41.51 K2 None None K3 None [] -> UNCONFIRMED
+APH_US_daily.csv 2014-10-10 -9.5 2.0 m -0.0766 e -0.6931 resid_sd 76.38 K2 None None K3 None [] -> UNCONFIRMED
+BHP_US_daily.csv 1995-05-12 -8.2 1.1 m -0.0854 e -0.0953 resid_sd 0.95 K2 None None K3 None [] -> UNCONFIRMED
+BHP_US_ohlcv.csv 1995-05-12 -8.2 1.1 m -0.0854 e -0.0953 resid_sd 0.95 K2 None None K3 None [] -> UNCONFIRMED
+CSUAY_US_daily.csv 2012-08-24 15.1 2.5 m 0.2588 e -0.9163 resid_sd 68.47 K2 None None K3 None [] -> UNCONFIRMED
+DD_US_daily.csv 2019-06-03 11.3 0.4725 m 0.1639 e 0.7497 resid_sd 40.21 K2 None None K3 None [] -> UNCONFIRMED
+DIFTY_US_daily.csv 2025-10-02 -11.5 5.0 m -0.1399 e -1.6094 resid_sd 120.37 K2 False -1.7017 K3 None [] -> UNCONFIRMED
+DPLM_LSE_daily.csv 2000-04-18 -6131.0 0.5 m -0.6131 e 0.6931 resid_sd 13062.51 K2 None None K3 False [800.4, 800.4] -> UNCONFIRMED
+ETN_US_daily.csv 2001-01-02 11.9 1.1524720525527257 m 0.2061 e -0.1419 resid_sd 20.02 K2 None None K3 None [] -> UNCONFIRMED
+EXPE_US_daily.csv 2011-12-21 -32.1 0.5 m -0.7165 e 0.6931 resid_sd 63.24 K2 None None K3 None [] -> UNCONFIRMED
+EXPE_US_ohlcv.csv 2011-12-21 -32.1 0.5 m -0.7165 e 0.6931 resid_sd 63.24 K2 None None K3 None [] -> UNCONFIRMED
+NTOIY_US_daily.csv 2019-04-16 -9.7 3.0 m -0.1231 e -1.0986 resid_sd 76.96 K2 None None K3 None [] -> UNCONFIRMED
+NTOIY_US_ohlcv.csv 2019-04-16 -9.7 3.0 m -0.1231 e -1.0986 resid_sd 76.96 K2 None None K3 None [] -> UNCONFIRMED
+ORG_AU_daily.csv 2000-02-21 19.3 1.6667 m 0.2346 e -0.5108 resid_sd 61.27 K2 None None K3 None [] -> UNCONFIRMED
+ORG_AU_ohlcv.csv 2000-02-21 19.3 1.6667 m 0.2346 e -0.5108 resid_sd 61.27 K2 None None K3 None [] -> UNCONFIRMED
+PSKY_US_daily.csv 2006-01-03 65.5 0.5 m 0.7202 e 0.6931 resid_sd 2.46 K2 None None K3 None [] -> UNCONFIRMED
+SCHP_SW_daily.csv 2002-06-14 10.0 10.0 m 0.0806 e -2.3026 resid_sd 295.49 K2 None None K3 None [] -> UNCONFIRMED
+SCHP_SW_ohlcv.csv 2002-06-14 10.0 10.0 m 0.0806 e -2.3026 resid_sd 295.49 K2 None None K3 None [] -> UNCONFIRMED
+SIVB_US_daily.csv 1998-05-04 47.4 2.0 m 0.7044 e -0.6931 resid_sd 93.97 K2 None None K3 None [] -> UNCONFIRMED
+SIVB_US_daily.csv 2000-05-16 13.9 2.0 m 0.7289 e -0.6931 resid_sd 27.11 K2 None None K3 None [] -> UNCONFIRMED
+TECH_US_daily.csv 1997-11-18 -67.7 2.0 m -1.4003 e -0.6931 resid_sd 34.18 K2 None None K3 False [-34.2, -34.2] -> UNCONFIRMED
+TECH_US_daily.csv 2000-12-04 -27.8 2.0 m -1.3486 e -0.6931 resid_sd 13.51 K2 None None K3 False [-13.5, -13.5] -> UNCONFIRMED
+TECH_US_daily.csv 2022-11-30 -135.0 4.0 m -2.7339 e -1.3863 resid_sd 66.53 K2 True -1.3476 K3 True [-66.5, 1.9] -> ['K2', 'K3']
+TECH_US_ohlcv.csv 1997-11-18 -67.7 2.0 m -1.4003 e -0.6931 resid_sd 34.18 K2 None None K3 False [-34.2, -34.2] -> UNCONFIRMED
+TECH_US_ohlcv.csv 2000-12-04 -27.8 2.0 m -1.3486 e -0.6931 resid_sd 13.51 K2 None None K3 False [-13.5, -13.5] -> UNCONFIRMED
+TECH_US_ohlcv.csv 2022-11-30 -135.0 4.0 m -2.7339 e -1.3863 resid_sd 66.53 K2 True -1.3476 K3 True [1.9, -66.5] -> ['K2', 'K3']
+TMUS_US_daily.csv 2013-05-01 -9.8 0.5 m -0.172 e 0.6931 resid_sd 49.13 K2 None None K3 None [] -> UNCONFIRMED
+TYL_US_daily.csv 1990-05-15 -45.5 3.0 m -0.9445 e -1.0986 resid_sd 7.43 K2 None None K3 None [] -> UNCONFIRMED
+TYL_US_ohlcv.csv 1990-05-15 -45.5 3.0 m -0.9445 e -1.0986 resid_sd 7.43 K2 None None K3 None [] -> UNCONFIRMED
+VTR_US_daily.csv 2015-08-18 -27.9 0.8757 m -0.2689 e 0.1327 resid_sd 41.65 K2 None None K3 None [] -> UNCONFIRMED
+WFAFY_US_daily.csv 2013-12-05 -9.3 0.9876 m -0.0803 e 0.0125 resid_sd 10.8 K2 None None K3 None [] -> UNCONFIRMED

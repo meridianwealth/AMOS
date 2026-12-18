@@ -254,3 +254,99 @@ intraday series (raw 1h across 2022-11-30 moved 327.07 -> 82.09, the record's ra
 R-CL1114-1 §22), (ii) the kept vintages where they READ the record (§5: TECH's 2022 vintage did),
 (iii) stating the false-cut rate as the option's cost and asking it as part of R-CL1442-1.
 CL-1442 stays OPEN; no ask is raised until the note reads READY.
+
+**Four-step: step 3 of 4, again (dated)**
+
+## 10. Step 3 again: a second reference for the record's session, and the cost of the breaks none can read
+
+*Dated return to step 3, 2026-12-18 (session A7), by section 8's outcome rule after section 9's RED.
+Section 9 found the gap the first option did not close: one adjusted series cannot tell a vendor
+break from a genuine move on the record's own bar. This section measures what a SECOND reference
+for that session can separate on our stores, and prices what it cannot.*
+
+**Measured** (derived from data, 2026-12-18, the live cache `data/cache`, `data/cache/splits`,
+`data/cache/vintages/kept` and the cached `_1h` / `_15m` intraday files, read-only):
+`research/cl1442/measure_second_reference.py` -> `measure_second_reference.out.json` / `.out.txt`
+(every one of section 5's 51 breaks against three references), `measure_base_rate.py` ->
+`measure_base_rate.out.json` / `.out.txt` (how often a non-record bar reads |z| >= 8), and
+`measure_options_2.py` -> `measure_options_2.out.json` / `.out.txt` (the refined option, both arms,
+on the 32 files). The refined reading is `research/cl1442/candidate_adjusted_breaks_2.py`.
+
+**Three second references, each reusing a constant already ruled under F70** (e = -log(ratio), the
+raw jump the record writes; m = the adjusted series' move on the record bar; sd = its robust sd):
+
+- **K2 intraday** (the cached intraday series' last bar of each session; read only where |e| >=
+  `WITNESS_MIN_LOG`, the witness's own floor): a correct adjusted daily agrees with one of the
+  intraday's two states. `|m - (m_int - e)| <= WITNESS_TOL * |e|` (the ruled 25% share): the intraday
+  is raw and the daily's move IS the session's move net of the split - **REFUTED**, a genuine return,
+  served. `|m - m_int| <= WITNESS_TOL * |e|`: no decision, because "the intraday adjusted and the
+  daily correct" and "both raw" are the same numbers. Neither: **CONFIRMED**.
+- **K1 ratio**: `|e| >= NOISE_MIN_LOG` and `|m - e| <= RESID_K * sd` - split_adjust's noise rule,
+  conditions 3-4, the raw split left inside. Planted on adjusted worlds under F70 (0 of 1,680
+  touched, R-F70-1 RATIFIED, addendum 722); it decides here only where K2 did not.
+- **K3 vintage**: a kept vintage holding the record bar and the bar before reads |z| < 8 there - the
+  vendor's own earlier print of the session disagrees: **CONFIRMED**. A vintage that AGREES is not
+  evidence of a genuine move: TECH's 1997 and 2000 breaks and DPLM's 2000 break stand in every
+  vintage we hold (section 3, G3).
+- Otherwise **UNREFERENCED**.
+
+**What the references read on our stores** (51 breaks, 32 files): K1 confirms 10; K2 is readable on
+3 (intraday starts in October 2020 for most symbols) and confirms 2 (TECH 2022-11-30, daily and ohlcv:
+intraday raw -1.348 = the 4:1 plus +3.9%, daily -2.734) and REFUTES 1 (DIFTY 2025-10-02: intraday
+raw -1.702 on a 5:1 is a -8.8% session, daily -13.1%, inside the 0.40 tolerance); K3 is readable on 7
+and confirms 2 (TECH 2022 again). **12 CONFIRMED, 1 REFUTED, 38 UNREFERENCED.** Every file but TECH
+carries at least one break no reference reads.
+
+**The base rate that prices an unreferenced break.** Over 9,279,048 non-record bars of 1,409 adjusted
+files, 38,713 read |z| >= 8: **0.42%** (1990s 0.71%, 2000s 0.34%, 2010s 0.35%, 2020s 0.40%). That is
+an UPPER bound on the genuine rate (the non-record bars carry vendor errors no record names). At it,
+section 5's 2,356 record readings would show at most about 9.8 genuine |z| >= 8 moves; 51 were
+read. So at least about 41 of the 51 are vendor errors, and of the 38 UNREFERENCED at most about 9
+are genuine. The unreferenced set is also visibly vendor-shaped: TECH 1997/2000 move 2e, AES 2000 3e,
+SIVB 1998/2000 and EXPE 2011 move -e (a split applied backwards or twice); 1177.HK 2004/2009, PSKY
+2006 and TYL 1990 sit 2.5-7 sd from e; VTR 2015 and DD 2019 are spin-off dates (Francis et al.'s
+non-split class, section 6).
+
+**The option refined: O2''**, the declared cut of O2', with each break judged against K2, K1, K3 in
+that order (K2 first: a session-level reading outranks a shape coincidence). A REFUTED break is never
+cut. Two arms for the UNREFERENCED:
+
+- **O2''(a) cut CONFIRMED and UNREFERENCED, serve REFUTED.** On the stores: 31 of 32 files cut,
+  median 29.95% of bars withheld, 0 breaks left in any served series; DIFTY is SPARED (O2' withheld
+  92.6% of it for a genuine session). Its cost, stated: on a record bar with no reference, a genuine
+  move of 8 robust sd is cut - at most about 9 of the 38 on our stores, and about 0.4% of correctly
+  adjusted records with no reference (section 9's C1 RED is this cost, measured). The cost is history
+  withheld and declared, never a return.
+- **O2''(b) cut CONFIRMED only, serve the UNREFERENCED declared.** On the stores: 5 files cut, 28
+  breaks served as market returns (AES 2000 -87%, SIVB 1998 +102% and 2000 +107%, EXPE 2011 -51%, TYL
+  1990 -61%, ...), at least about 19 of them vendor errors by the base rate. Breaks on the case that
+  raised the row: a false return is what the gap is.
+
+**Pre-adoption break-test (the seven items):**
+- *Reused holdout:* the gate for O2'' runs on seeds no design has seen (20261216, 20261217); seeds 1,
+  20261214 and 20261215 are spent.
+- *Hindsight labels:* every reference reads the record's own session (the intraday's last bar of that
+  date and the one before; a vintage's print of the same two dates); the 0.42% base rate is a
+  population figure used to PRICE the arms, never inside the reading.
+- *Small N per cell:* K2 is readable on 3 of 51 breaks and K3 on 7. Their store evidence is thin, so
+  their behaviour is pinned by planted worlds in the gate, not inferred from three cases.
+- *Uncounted trials:* O2' (trial 1, RED) and O2''(a)/(b) (trial 2) are both on the record here.
+- *Cost differences:* none in money; the cost is withheld history (a) or served false returns (b),
+  both counted above.
+- *A settled ruling it re-opens:* none. No ratio is applied to an adjusted series ("never touched",
+  planted seed 739539, stands); the constants are split_adjust's, ruled under F70, and the build
+  imports them rather than copying them.
+- *An existing module it duplicates:* `split_adjust.read_record`'s witness reads the ADJUSTED daily
+  against the intraday to decide the INTRADAY's state; K2 reads the same pair the other way round,
+  deciding the DAILY's. One pair, two readings: the build reuses `WITNESS_TOL` and `WITNESS_MIN_LOG`
+  and names the relation.
+
+**Limits stated now:** a misdated record (pre-mortem (b)); a rescale at a date with no record
+(pre-mortem (c)); a split under 8 sd of its series; K2 only where an intraday series holds both
+sessions (from October 2020 for most `.US` symbols); the 30 direct readers of `_ohlcv.csv`'s adjusted
+column are not reached by this build (pre-mortem (d), an owed census).
+
+**Recommendation (R-CL1442-1, restated):** (a) build O2''(a), PROVISIONAL until ruled: a declared cut
+at the newest break no second reference refutes. TECH.US is served from 2022-11-30 (confirmed by the
+intraday and a kept vintage); 31 of 32 files are cut; DIFTY is served whole. (b) the alternative:
+O2''(b), cutting only confirmed breaks and serving the 28 unreferenced as returns, declared.
