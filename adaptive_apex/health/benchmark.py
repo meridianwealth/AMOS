@@ -3946,6 +3946,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1458": "K02",
     # remaining work written into a settled cell is read by no open-row reader
     "CL-1459": "K07",
+    # live-state tripwire: spread samples now take three distinct tick states
+    # on 48 of 248 kraken rows since r20261207 (2026-12-08)
+    "CL-1460": "K00:measured",
+    # the DISJOINT pin's ruled meeting set omits R-CL694-1's 32 registrations,
+    # which now enter the fabric's focus (7 on 2026-12-18)
+    "CL-1461": "K05",
     # G reads a base and T does not, so the two close checks disagree on a red
     # standing before the fold
     "CL-1463": "K05",

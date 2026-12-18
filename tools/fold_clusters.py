@@ -288,7 +288,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531", "553", "561", "802", "839", "845", "913", "1005", "1006", "1061", "1080", "1155"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531", "553", "561", "802", "839", "845", "913", "1005", "1006", "1061", "1080", "1155", "1460"),
         founded_on=("06", "09", "14", "17"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
@@ -1626,7 +1626,7 @@ CLUSTERS = (
     Cluster(
         key="F128-UNPRICED-T2-REGISTRATIONS",
         mechanism="creation strategies held at T2 stand on instruments with no registered cost schedule; the unblock is a dated registration per instrument, which puts a new number in T2's decision path, so each waits on Hussain's ruling",
-        rows=("504", "694", "823", "1020"),
+        rows=("504", "694", "823", "1020", "1461"),
         founded_on=("504",),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,
