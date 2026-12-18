@@ -1,0 +1,23 @@
+cells 190 measured at 2026Q4 : 187 patches 15
+O-C scored cells (>=10 prior quarterly values): 186 patches 15
+  quintile dist [(0.0, 58), (0.25, 30), (0.5, 18), (0.75, 35), (1.0, 45)] null 20% each
+  history lengths [(10, 3), (11, 1), (12, 1), (14, 2), (15, 179)]
+current values: mean -0.005 median -0.001 sd 0.097 min -0.407 max 0.365; >0: 90 of 187
+historical values: mean 0.008 sd 0.106 n 2787; >0 frac 0.54
+  commodity/global/physical-etf            cells  9  wmean 0.49  max 1.00  term(1-wmean) 0.51
+  crypto/global/board-admitted             cells 17  wmean 0.27  max 1.00  term(1-wmean) 0.73
+  crypto/global/lookthrough-admitted       cells 14  wmean 0.43  max 1.00  term(1-wmean) 0.57
+  crypto/global/spot-route                 cells 18  wmean 0.51  max 0.75  term(1-wmean) 0.49
+  equity/AU/unclassified                   cells 14  wmean 0.38  max 1.00  term(1-wmean) 0.62
+  equity/CA/unclassified                   cells 16  wmean 0.48  max 1.00  term(1-wmean) 0.52
+  equity/CH/unclassified                   cells  9  wmean 0.78  max 1.00  term(1-wmean) 0.22
+  equity/HK/unclassified                   cells 13  wmean 0.59  max 1.00  term(1-wmean) 0.41
+  equity/KR/unclassified                   cells 13  wmean 0.52  max 1.00  term(1-wmean) 0.48
+  equity/US/discretionary                  cells  5  wmean 0.80  max 1.00  term(1-wmean) 0.20
+  equity/US/health                         cells  6  wmean 0.39  max 1.00  term(1-wmean) 0.61
+  equity/US/semis                          cells  6  wmean 0.81  max 1.00  term(1-wmean) 0.19
+  equity/US/tech                           cells 10  wmean 0.15  max 0.50  term(1-wmean) 0.85
+  equity/US/unclassified                   cells 19  wmean 0.52  max 1.00  term(1-wmean) 0.48
+  forex/global/majors                      cells 17  wmean 0.51  max 0.75  term(1-wmean) 0.49
+O-D top cross-section quintile by class: {'equity': 20, 'crypto': 9, 'forex': 4, 'commodity': 5} of {'equity': 112, 'commodity': 9, 'crypto': 49, 'forex': 17}
+adjacent-quarter corr of cell values: 0.91 over 2785 pairs

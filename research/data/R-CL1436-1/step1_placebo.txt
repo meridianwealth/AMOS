@@ -1,0 +1,2 @@
+O-F cells 187 patches 15
+placebo quintile dist (1..5): [27, 27, 37, 34, 62] null 20% each = 37.4
