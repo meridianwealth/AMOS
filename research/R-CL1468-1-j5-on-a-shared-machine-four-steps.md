@@ -278,7 +278,7 @@ amos-assistant chose a third, form-only re-registration and a re-run (2026-12-18
 - Round 3 is reported beside rounds 1 and 2. The rule is read on each round and on the pooled nine runs per level.
   Where they differ, the difference is stated, never averaged away.
 
-### 5.1 Round 3, against the pre-registration as re-registered at c8de5d45 (dated addition, 2026-12-18, session A4)
+## 6. Step 4 results, round 3, against the pre-registration as re-registered at c8de5d45 (dated addition, 2026-12-18, session A4)
 
 Gate bfce56c7, the same gate with only its `prereg` field naming c8de5d45, run once as committed
 (`research/cl1468/gate_run_2026-12-18_r3.txt`, record `artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json`).
