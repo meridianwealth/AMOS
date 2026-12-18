@@ -200,3 +200,15 @@ number is step 4's to measure, not this step's to choose.
 - **No seeds:** the arms are timed runs with no randomness. The order is fixed above. Nothing is compared for identity.
 - **Materiality:** the ceiling is adopted as measured, rounded DOWN to the nearest 0.05. A ceiling under 0.10 is
   reported with the wait it implies.
+
+## 4b. Step 4a (round 2) — pre-registration, re-registered for the gate's R24 literal form only (committed before the round-2 gate exists)
+
+Round 1 ran as committed (83593239). Its record cannot land: the gate's R24 literal declares no fixed seed, which R-24
+(c) requires (`tools/r24_conformance.py`, "no fixed seed (no ratchet)"). As in R-CL990-1 round 2 (ddec74fd), ONLY the
+literal's form changes:
+- `seeds.fixed` becomes `[1468]`. It is a run label: the arms have no randomness and the ABBA order is fixed, so a
+  fixed run must reproduce the VERDICTS, not the figures.
+- The levels, the order, the arms, the decision rule, the plant, the twin, the validity and the materiality of section
+  4 are unchanged, word for word.
+- Round 2 is run once as committed. Both rounds are reported. The decision rule is read on EACH round separately and
+  on the pooled six runs per level. Where they differ, the difference is stated, never averaged away.
