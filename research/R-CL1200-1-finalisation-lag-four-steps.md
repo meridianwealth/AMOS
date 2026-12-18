@@ -423,3 +423,41 @@ input (`settle_lag_fit_half`) read before scoring. The recommended route (b) is 
 of O4, and it will carry that block from its first run. This ask therefore goes to amos-assistant
 marked NOT READY on F2, with the BLIND verdict, which stands either way, because a BLIND gate builds
 nothing.
+
+## 6. Step 4 — pre-registration of O4 against R0, route (b) (2026-12-18)
+
+*Session A8, worktree wt-A8. F43 was handed back to A8 by amos-assistant on 2026-12-18 under Hussain's direction of that day, verbatim: "can we make sure all the rulings are solved provisionally using the four step method and no build blocks on a ruling and the closes get submitted". This section takes step 3's standing recommendation for the ask, (b) of section 5, and builds it PROVISIONAL: a NEW pre-registration of O4, committed ALONE before its gate. The gate, `scripts/mc_cl1200_o4_two_fetch.py`, is committed ALONE after this section and before any run. It carries the `o4e` block that section 5.1 said only a new pre-registration could carry (F2).*
+
+**Why a new pre-registration and not O4 built now (option (a)).** Gate 03a26699 scored R4 on bars closing up to 2026-12-10. Adopting O4 on those readings would select a rule on the data that scored it, which is the reused-holdout break of addendum 411. This pre-registration scores R4 only on bars that gate never saw.
+
+**What the record holds (derived from data, measured 2026-12-18 on the live vintage ledgers `data/cache/vintages/*_daily.jsonl` and their kept blocks, read-only, with gate 03a26699's walk; script `count1200.py` in the session scratchpad, its figures copied here):** the record ends at 2026-12-18 16:49Z. Newborn bars closing on or after 2026-12-11 00:00Z, with at least two post-close sightings: crypto 317 of 360, fx 484 of 551, US equity 716 of 716, other equity 48 of 48, LSE 10 of 10.
+
+**The rule under test, R4 (O4, unchanged from section 4):** a bar is consumable at the first post-close vintage whose value equals the previous post-close vintage's within 1 bp. **R0** (today's rule) is the comparator: the first vintage at or after the close. R4 has no fitted parameter, so there is no fit half.
+
+**The walk.** The gate imports `walk`, `bars_of`, `consumed`, `score` and `klass` from `scripts/mc_cl1200_settle_lag.py` (gate 03a26699), unchanged. A bar's CONSUMED value is its value in the chosen vintage. The bar is REVISED if that value differs from the live value by more than 1 bp.
+
+**Held out.** The SCORE set is every newborn bar closing on or after **2026-12-11 00:00Z**, the day after the last bar gate 03a26699 scored. **Fresh split (direction check):** the same score set, divided into odd and even UTC days of the month.
+
+**Admission (chosen a priori, the reason given).** The score set is scored only when the record's last `observed_at` is on or after **2026-12-31 00:00Z**. That date is 28 days after the first kept block (2026-12-03), the "at least 4 weeks" of ask (b). On that date the score set spans 20 days, which is at least 14 trading days for every weekday class. **Before admission, the gate writes the `o4e` block and the C1 plants, gives the verdict WAITING, and scores no real bar.** The run of record is the first run on or after 2026-12-31, read-only on the live store, written to `artifacts/mc_cl1200_o4_two_fetch.json`.
+
+**Deciding inputs:** o4_score_bars
+
+`o4_score_bars` is the smallest, over crypto, fx and US equity, of the score-set bars with at least two post-close sightings. These are the decision times R4 can act on, counted with no outcome read. **Minimum 50, chosen a priori:** at n = 50 the 95% half-width on a revised share near 0.30 is about 0.13. That is the smallest n at which "R4 at most half of R0" (0.15 against 0.30) is separable from sampling noise. Today's count is 317 (crypto).
+
+**Plants** (built inside the gate on copies of the score-set crypto bars, keeping their real sighting times; nothing is written to the store):
+* P3, an unstable vendor: every post-close sighting before close + 40 h is perturbed by alternately +50 bp and -50 bp, so no two consecutive sightings agree. The value is final from close + 40 h.
+* P2, no rewrites: every post-close sighting carries the final value.
+* P1, stale then corrected (a LIMIT, reported, not a criterion): every post-close sighting before close + 40 h carries final x 1.005, and the final value after that. R4 is expected to be blind to P1, because two stale sightings agree. A stale-then-corrected bar is the case CL-1266's flag covers (built, addendum 1674).
+
+**Criteria** (materiality chosen a priori, the reason given):
+* **C1, R4 sees (scored at every run, admission or not).** On P3, R4 consumes no bar earlier than close + 40 h, and its revised share is 0. On P2, R4's revised share is 0. Anything else means R4 cannot read the record, which is BLIND.
+* **C2, it pays on held-out bars.** For crypto and fx, R4's revised share is at most HALF of R0's on the score set. On the fresh split, R4's share is at most R0's on both the odd half and the even half, for each of crypto and fx. Half is section 4's C2 materiality, for the same reason: a rule that defers consumption must remove most of the provisional consumption, or flagging alone (O3, CL-1266) is the cheaper answer.
+* **C3, its cost is bounded.** For crypto and fx, R4's median deferral against R0 is at most 24 h. 24 h is one T1 run day (`data/tester/consumed_bars.jsonl`'s consumed_on cadence is daily). A rule that defers past one run day costs a full step on every bar.
+
+**US equity, other equity and LSE are reported, never decided.** The 2026-12-10 readings showed R4 near R0 for US equity (section 5, finding 4). No claim is made for those classes, and no rule is built for them.
+
+**Verdict.** WAITING before admission. BLIND if C1 fails. GREEN if C1, C2 and C3 all hold. RED otherwise.
+* **On GREEN:** O4 is proposed for crypto and fx as the finalisation rule in `bar_completeness`. That proposal comes back to the record with these results. It is a rule in a decision path, so it is not built by this pre-registration.
+* **On RED:** O3 stands. That is CL-1266's flag, already built, with no finalisation rule, and the measured cost is reported.
+
+**Deciding inputs:** o4_score_bars
