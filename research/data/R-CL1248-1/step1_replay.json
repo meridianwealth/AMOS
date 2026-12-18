@@ -1,0 +1,225 @@
+{
+ "N": 3,
+ "fabric": {
+  "O1_pages_grammar": [
+   {
+    "field": "tick_rc",
+    "length": 11,
+    "onset_day": "2026-09-08",
+    "onset_row": 108,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 849,
+    "onset_day": "2026-10-08",
+    "onset_row": 896,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 52,
+    "onset_day": "2026-12-08",
+    "onset_row": 2404,
+    "open": true
+   }
+  ],
+  "O4_pages_hand": [
+   {
+    "field": "tick_rc",
+    "length": 11,
+    "onset_day": "2026-09-08",
+    "onset_row": 108,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 849,
+    "onset_day": "2026-10-08",
+    "onset_row": 896,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 52,
+    "onset_day": "2026-12-08",
+    "onset_row": 2404,
+    "open": true
+   }
+  ],
+  "fields_matched_by_grammar": [
+   "presence_refresh_error",
+   "tick_rc"
+  ],
+  "grammar_runs": [
+   {
+    "field": "tick_rc",
+    "length": 1,
+    "onset_day": "2026-09-03",
+    "onset_row": 1,
+    "open": false
+   },
+   {
+    "field": "tick_rc",
+    "length": 11,
+    "onset_day": "2026-09-08",
+    "onset_row": 108,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 849,
+    "onset_day": "2026-10-08",
+    "onset_row": 896,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 1,
+    "onset_day": "2026-11-11",
+    "onset_row": 1746,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 1,
+    "onset_day": "2026-11-18",
+    "onset_row": 1918,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 52,
+    "onset_day": "2026-12-08",
+    "onset_row": 2404,
+    "open": true
+   }
+  ],
+  "rows": 2455,
+  "short_runs_not_paged": [
+   {
+    "field": "tick_rc",
+    "length": 1,
+    "onset_day": "2026-09-03",
+    "onset_row": 1,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 1,
+    "onset_day": "2026-11-11",
+    "onset_row": 1746,
+    "open": false
+   },
+   {
+    "field": "presence_refresh_error",
+    "length": 1,
+    "onset_day": "2026-11-18",
+    "onset_row": 1918,
+    "open": false
+   }
+  ],
+  "top_level_keys_seen": [
+   "cycle_on",
+   "full_tick",
+   "presence_records",
+   "presence_refresh_error",
+   "release",
+   "tick_rc",
+   "tick_tail"
+  ]
+ },
+ "tester": {
+  "O1_pages_grammar": [],
+  "O4_pages_hand": [],
+  "fields_matched_by_grammar": [
+   "t0_rc",
+   "t1_rc",
+   "t2_rc"
+  ],
+  "grammar_runs": [
+   {
+    "field": "t1_rc",
+    "length": 1,
+    "onset_day": "2026-09-26",
+    "onset_row": 613,
+    "open": false
+   },
+   {
+    "field": "t1_rc",
+    "length": 139,
+    "onset_day": "2026-10-14",
+    "onset_row": 1125,
+    "open": false
+   },
+   {
+    "field": "t0_rc",
+    "length": 1,
+    "onset_day": "2026-11-02",
+    "onset_row": 1592,
+    "open": false
+   },
+   {
+    "field": "t2_rc",
+    "length": 1,
+    "onset_day": "2026-11-10",
+    "onset_row": 1780,
+    "open": false
+   },
+   {
+    "field": "t1_rc",
+    "length": 1,
+    "onset_day": "2026-11-20",
+    "onset_row": 2037,
+    "open": false
+   }
+  ],
+  "rows": 2503,
+  "short_runs_not_paged": [
+   {
+    "field": "t1_rc",
+    "length": 1,
+    "onset_day": "2026-09-26",
+    "onset_row": 613,
+    "open": false
+   },
+   {
+    "field": "t0_rc",
+    "length": 1,
+    "onset_day": "2026-11-02",
+    "onset_row": 1592,
+    "open": false
+   },
+   {
+    "field": "t2_rc",
+    "length": 1,
+    "onset_day": "2026-11-10",
+    "onset_row": 1780,
+    "open": false
+   },
+   {
+    "field": "t1_rc",
+    "length": 1,
+    "onset_day": "2026-11-20",
+    "onset_row": 2037,
+    "open": false
+   }
+  ],
+  "top_level_keys_seen": [
+   "bar_refresh",
+   "cycle_on",
+   "forward_learning",
+   "holder_restatement",
+   "intake",
+   "lesson_resolution",
+   "proxy_fidelity",
+   "regime_sizing_shadow",
+   "release",
+   "station_tails",
+   "t0_rc",
+   "t1_rc",
+   "t2_rc",
+   "timing"
+  ]
+ }
+}

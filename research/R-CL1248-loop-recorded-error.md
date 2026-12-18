@@ -1,0 +1,66 @@
+# R-CL1248: a standing loop that records its own failure on every cycle is graded GREEN and alerted by nothing (F211-REGIME-STALL-UNGRADED)
+
+- **Session:** A6, worktree wt-A6, 2026-12-18.
+- **Row:** CL-1248 (K12, F211). It joined F211's hand after close F211-20261203T135532Z-458 was submitted. amos-assistant, 2026-12-18: *"yes, take F211 / CL-1248 now ... Run the four steps to READY, build PROVISIONAL, then send W6 ... Keep the row on F211."* Hussain, 2026-12-18, relayed verbatim by amos-assistant: *"can we make sure all the rulings are solved provisionally using the four step method and no build blocks on a ruling and the closes get submitted"*.
+- **Read at:** HEAD 3bd21c50. Live tree read-only, loops on release r20261207-0ba5bb7.
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — the claim routed, then every option broken alone on our stores
+
+### 1.0 Route (R4)
+
+**The claim:** a loop that writes its own failure onto its progress row, cycle after cycle, is graded GREEN by the loop-stage census and reaches no page.
+
+**File and quote:**
+- `scripts/loop_fabric.py`, at the presence refresh: *"except Exception as exc:  # refresh failure is loud, never fatal"*, then `row["presence_refresh_error"] = ...`. It is written to the row and nowhere else. "Loud" names a reader that does not exist.
+- `scripts/loop_tester.py` and `scripts/loop_fabric.py`, at `stamp_error`: *"F14: stamped before the row is written, so a stamp failure can be carried ON the row rather than discovered nowhere."* A repo-wide grep finds no reader of `stamp_error` in `adaptive_apex/`, `tools/` or `scripts/`.
+- `adaptive_apex/health/loop_stages.py`, its grade table: *"stage5_cross GREEN learning code in the closure reads a store of EACH other loop, and those stores have rows"*. The grade reads path literals and row counts. It never reads whether the read worked.
+
+**Step 1 (our own data):** the claim survives, measured below.
+
+**Step 2 (the failing things' own docstrings):** `adaptive_apex/health/repeat_failure.py` DECLARES the gap: *"A failure that is not recorded as a return code — an exception swallowed into a prose log line, a lesson re-filed every day — is not seen."* Under clause (c), a declared gap explains the absence of a measurement, never the value of one. The declaration says no reader exists. It does not say ten days of a frozen presence map is acceptable.
+
+**Step 3 (the provenance and its scope):** A13's `H32.fabric.presence_fresh` (`adaptive_apex/health/learning_health.py`, F10 / CL-1155, build 1973bd47) reads exactly one of these fields, `presence_refresh_error`, and grades it RED. Its scope is that one field of one loop. The tester's seven error fields (1.1) are outside it.
+
+**Step 4 (who consumes the value):** the nightly receipt, and nothing that pages. `presence_fresh` has ONE row in `data/health/harness_ledger.jsonl` (run_on 2026-12-13, RED, 107 cycles). The 2026-12-18 nightly wrote 1,683 receipts and none for `presence_fresh`: the standing loops and the nightly run release r20261207-0ba5bb7, which predates 1973bd47. On 2026-12-13, `HC.authority` listed it as *"RED downgraded to AMBER by authority"*. Neither colour reaches `data/alerts/outbox.jsonl`.
+
+**Step 5 (the store of what happened):** the outbox, read below. **Step 6 (the ledger):** R-12 is RATIFIED (*"Authority of every new rule | AMBER-only; files after three run days"*, vault `05-build/health-checker-closure-build-order.md`, ratified in the ledger's closure-order list). It binds any new HEALTH rule. A page rule in `adaptive_apex/alerts/rules.py` is a separate route with P1 precedents: `tester_station_failing` (a station rc run of `STATION_FAILING_N`) and `fee_schedule_change` (CL-1162).
+
+**The step that answered:** step 1. The writers, the census and the outbox together show the gap. Step 2's declaration names it without excusing it.
+
+### 1.1 Measured on this tree (live, read-only, 2026-12-18 ~17:40Z)
+
+Derived from data. The scripts are `research/data/R-CL1248-1/step1_replay_2026-12-18.py`, `step1_error_fields_2026-12-18.py` and `step1_page_replay_2026-12-18.py`, each with its `.json` beside it. The 2026-12-10 first pass (`step1_replay.py`, `step1_stage_grades.*`) is kept as it was.
+
+- **The fabric's run is still open.** `presence_refresh_error` was non-empty on the newest **176** of 2,579 cycles, from 2026-12-08 to 2026-12-18. Its newest text: *"SeedingMisuse: unrecognised outcome 'no completed round trip in the development span ...'"* (CL-1155, fixed in code at 1973bd47, unreleased). The field has been non-empty on 1,027 cycles in all. An earlier run of **849** cycles from 2026-10-08 ended before CL-459 and CL-839 were found by audit.
+- **The census still reads GREEN.** `data/health/loop_stages.json` run_on 2026-12-18: *"fabric AMBER/GREEN/GREEN (filling/self/cross)"*. Stage 5 is GREEN while the loop's one cross read, presence recut from creation's `bg_progress`, raises on every cycle. 2026-12-10 pass: stage4/stage5 GREEN on 39 of 39 nights that fell inside an outage.
+- **No page.** `data/alerts/outbox.jsonl` has 100 rows of kind `sent` since 2026-12-08. None names fabric, presence, SeedingMisuse or `stamp_error`. By key family: `clear_submit` 55, `ibkr` 14, `clear_refused` 10, `addendum` 9, `tester_station` 3, others ≤2.
+- **The gap is wider than the fabric.** The tester carries **seven** error-named fields nested in its rows, each written and read by nothing that pages. Since 2026-12-14 each has been non-empty on 10 to 57 cycles, all with `MemoryError`: `forward_learning.g3_error` 57, `judge_error` 57, `monitor_error` 56, `proxy_fidelity.error` 48, `stamp_error` 40, `holder_restatement.errors` 15, `regime_sizing_shadow.error` 10. The memory faults themselves are the CL-1099 and CL-1321 class. What is new is that the loop's own record of them has no reader. No run is open at the tester's newest row.
+- **Creation:** 546,951 rows and no error-named field. Creation writes per-cell rows and has no per-cycle error field to read. That is stated as scope, not as health.
+- **`HC.repeat_failure` is not a place to add this.** On 2026-12-18 it is a standing AMBER naming **126** stations, nearly all `promotion_acts.jsonl` gate return codes. It reads `rc` fields only.
+
+### 1.2 R-CL1248-1, the options, each broken alone
+
+**Unit of a page (measured, `step1_page_replay`).** Replayed over the whole history, paging once per **loop episode** (a maximal run of cycles with any error field non-empty) sends **3 pages in 3.5 months**: fabric 2 (2026-10-08, 2026-12-08), tester 1 (2026-12-14). That count is the same for every N from 2 to 5. Paging per **field** sends 16 at N=3 and 25 at N=2, nearly all from one tester memory episode. The tester episode of 2026-12-14 overlaps its own `t1_rc` and `t2_rc` runs, which `tester_station_failing` already paged three times, so the net new pages over history are the fabric's 2.
+
+**O1. Extend `HC.repeat_failure`** to error-named fields in the three progress ledgers (nightly, AMBER by R-12).
+- *Breaks:* it lands inside a standing AMBER of 126 stations, where nobody acts on one more line. That is the drowning Ancker 2017 measures (step 2).
+- *Breaks:* it is nightly, and under R-12 it files after three run days, so the fabric outage is filed on about day 4 at the earliest.
+- *Holds:* it is the module whose docstring declares this gap.
+
+**O2. The loop-stage census stops grading GREEN over a recorded failure.** A loop whose progress ledger ends in an open error run of N or more is graded at most AMBER on stage 4 and stage 5, with the field named.
+- *Breaks:* the census cannot say which stage a field belongs to. No field-to-stage map exists, and declaring one is a list that goes stale. Capping both stages is honest only if the receipt says *"capped by a recorded failure, stage not located"*.
+- *Holds:* this is the exact GREEN the register row names. It changes no grade when no failure is recorded.
+
+**O3. A page rule** in `alerts/rules.py`. P1 once per loop episode, when an open run of in-error cycles reaches N (`STATION_FAILING_N`, borrowed, no new number). Keyed `loop_error:<loop>:<onset day>:<onset row>`. Runs already paged by `tester_station_failing` are excluded.
+- *Breaks:* fatigue, if done per field (16 at N=3). Done per episode it is 3 over history, which the measurement above bounds.
+- *Breaks:* the SRE school says page on symptoms, not causes (step 2). A recorded error is a symptom of the loop's own stated function failing, not an internal cause. Step 2 settles this.
+
+**O4. Only release A13's field-specific check** (`presence_fresh`, already built).
+- *Breaks:* it covers one field of one loop. The tester's seven fields stay unread. It pages nothing even once released, because it is a nightly colour that `HC.authority` downgraded on 2026-12-13. It closes CL-1155's watch, not this row.
+
+**O5. Make the writers fatal**, so the daemon's down alarm sees them.
+- *Breaks:* `loop_fabric.py` makes it never fatal by design (*"loud, never fatal"*), because a peripheral refresh must not stop the tick. It would turn a frozen map into a dead fabric. **Dropped.**
+
+**Step-1 reading:** no option survives alone. O2 and O3 are complementary: O2 removes the false GREEN and O3 is the only route to a human. O1 adds nothing O2 does not, and it lands in the drowned receipt. O4 is A13's and stands beside this. Step 2 grades the sources at the breaks: paging on a recorded error, alert fatigue and its unit, and run-length thresholds.

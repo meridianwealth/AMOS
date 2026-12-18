@@ -1,0 +1,88 @@
+{
+ "creation": {
+  "fields": {},
+  "rows": 546951
+ },
+ "fabric": {
+  "fields": {
+   "presence_refresh_error": {
+    "last": [
+     "2026-12-18",
+     "SeedingMisuse: unrecognised outcome 'no completed round trip in the development span: no pilot window can count one (F198)' \u2014 the pre-registration enumerates th"
+    ],
+    "nonempty": 1027,
+    "open_run_at_end": 176,
+    "seen": 1027
+   }
+  },
+  "rows": 2579
+ },
+ "tester": {
+  "fields": {
+   "forward_learning.g3_error": {
+    "last": [
+     "2026-12-17",
+     "MemoryError: "
+    ],
+    "nonempty": 57,
+    "open_run_at_end": 0,
+    "seen": 57
+   },
+   "forward_learning.judge_error": {
+    "last": [
+     "2026-12-17",
+     "MemoryError: "
+    ],
+    "nonempty": 57,
+    "open_run_at_end": 0,
+    "seen": 57
+   },
+   "forward_learning.monitor_error": {
+    "last": [
+     "2026-12-17",
+     "MemoryError: "
+    ],
+    "nonempty": 56,
+    "open_run_at_end": 0,
+    "seen": 56
+   },
+   "holder_restatement.errors": {
+    "last": [
+     "2026-12-17",
+     "['HOLD-005930.KO-1d: MemoryError: ']"
+    ],
+    "nonempty": 15,
+    "open_run_at_end": 0,
+    "seen": 871
+   },
+   "proxy_fidelity.error": {
+    "last": [
+     "2026-12-17",
+     "MemoryError: "
+    ],
+    "nonempty": 48,
+    "open_run_at_end": 0,
+    "seen": 48
+   },
+   "regime_sizing_shadow.error": {
+    "last": [
+     "2026-12-17",
+     "MemoryError: "
+    ],
+    "nonempty": 10,
+    "open_run_at_end": 0,
+    "seen": 10
+   },
+   "stamp_error": {
+    "last": [
+     "2026-12-17",
+     "MemoryError: "
+    ],
+    "nonempty": 40,
+    "open_run_at_end": 0,
+    "seen": 40
+   }
+  },
+  "rows": 2677
+ }
+}

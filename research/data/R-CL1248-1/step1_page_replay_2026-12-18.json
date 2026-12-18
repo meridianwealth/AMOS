@@ -1,0 +1,82 @@
+{
+ "creation": {
+  "loop_episodes": [],
+  "pages_by_N_field": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  },
+  "pages_by_N_loop": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  },
+  "rows": 546951
+ },
+ "fabric": {
+  "loop_episodes": [
+   {
+    "length": 849,
+    "onset_day": "2026-10-08",
+    "onset_row": 896,
+    "open": false
+   },
+   {
+    "length": 1,
+    "onset_day": "2026-11-11",
+    "onset_row": 1746,
+    "open": false
+   },
+   {
+    "length": 1,
+    "onset_day": "2026-11-18",
+    "onset_row": 1918,
+    "open": false
+   },
+   {
+    "length": 176,
+    "onset_day": "2026-12-08",
+    "onset_row": 2404,
+    "open": true
+   }
+  ],
+  "pages_by_N_field": {
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2
+  },
+  "pages_by_N_loop": {
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2
+  },
+  "rows": 2579
+ },
+ "tester": {
+  "loop_episodes": [
+   {
+    "length": 57,
+    "onset_day": "2026-12-14",
+    "onset_row": 2596,
+    "open": false
+   }
+  ],
+  "pages_by_N_field": {
+   "2": 25,
+   "3": 16,
+   "4": 11,
+   "5": 9
+  },
+  "pages_by_N_loop": {
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1
+  },
+  "rows": 2677
+ }
+}

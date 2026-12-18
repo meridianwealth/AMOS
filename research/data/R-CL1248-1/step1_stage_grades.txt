@@ -1,0 +1,5 @@
+H32.fabric.stage4_self GREEN inside_outage=False: 39
+H32.fabric.stage4_self GREEN inside_outage=True: 39
+H32.fabric.stage4_self SKIPPED inside_outage=False: 2
+H32.fabric.stage5_cross GREEN inside_outage=False: 41
+H32.fabric.stage5_cross GREEN inside_outage=True: 39
