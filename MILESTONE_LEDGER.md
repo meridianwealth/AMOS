@@ -125292,3 +125292,27 @@ Tests:
 RULINGS: PROVISIONAL R-CL1153-1 (A') and R-CL1274-1 (G: E' built, F asked), each self-resolved under Hussain's 2026-12-18 direction and the standing rule that a ruling never parks a build, routed to amos-assistant. They stand as built until he says otherwise. CL-1327 and CL-1373 are engineering rows that need no ruling. The CL-1327 kept-kind clear (amos-assistant, R-CL1083-1 PROVISIONAL) is listed for his review.
 
 FILES. `adaptive_apex/governance/accepted_reds.py`, `adaptive_apex/governance/agent_roles.py`, `adaptive_apex/governance/ask_readiness.py`, `adaptive_apex/governance/refetch_record.py`, `adaptive_apex/governance/verify_record.py`, `tests/test_cl474_accepted_reds.py`, `tests/test_cl1153_1274_f149.py` (new), `tests/test_cl1373_verify_record_honesty.py` (new), `research/R-CL1327-1373-verify-record-honesty.md` (new), all ca336d84; `adaptive_apex/governance/fold_notes/F149-AGENT-ROLE-REGISTRY.json` and `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1781 — F338 / CL-1427 BUILT: the P-R28 cold-start seed is declared in every patch's index basis, so C-D13 can be graded from fabric_ledger.jsonl and a class entering unseeded leaves a trace (session A2, worktree wt-A2, 2026-12-18)
+
+*Session A2, worktree wt-A2, F338-COLD-START-SEED-UNRECORDED#2 (CL-1427; dispatched from batch B-2026-12-18, Hussain 2026-12-18: "approved"). Build c3b9fec8. Note research/R-CL1427-cold-start-seed-recorded.md.*
+
+**The gap (R3).** `scripts/run_prospecting.py` merged P-R28's pseudo-evidence into each patch's evidence with `cold_start.seeded` and handed it to the allocator. The INDEX_VALUE and FOCUS_DECISION rows that followed carried the merged looks, finds and spend with no mark of the seed. `cold_start.seed_note` ("One line for ledger bases") and `seed_coverage` (CL-1404) had no caller. Measured on the live `data/prospecting/fabric_ledger.jsonl` on 2026-12-18 (evidence@db7fd7d7216e ): 0 of 4,989 INDEX_VALUE rows (106 index days) carry any seed mark, and commodity and forex entered the index on 2026-09-09 (a Q18 re-arm event for C-D13) with no trace. C-D13's evidence column, "first-phase rows of fabric_ledger.jsonl", had nothing in it to grade.
+
+**What is built, at c3b9fec8.** `cold_start.seed_basis(class)` gives one patch's seed as a clause. Seeded: the exact `+N finds, +10 looks, +10 spend` added, the effects that fed the class with their grades, and `seed_note`'s provenance. Deliberately unseeded: a known class no effect maps to. Or NOT SEEDED because the class is outside `universe_graph.ASSET_CLASSES`, named as the C-D13 / Q18 re-arm. The two unseeded cases are never written alike. `seeded_and_declared` is `seeded` plus a `("cold_start", clause)` entry in every patch's `factor_basis`, which `attention_index` already writes into the index basis, so every INDEX_VALUE and FOCUS_DECISION row carries it. No new FabricEvent kind (an eighth kind is a governance act). `run_prospecting.py` merges through `seeded_and_declared` and prints `seed_coverage` each tick. `seeded` itself is unchanged.
+
+**What the mechanism does that the check does not require.** It declares the seed on every allocating tick, not only the first phase, so every later re-arm is gradable. It writes the exact additions, so the measured figures are recoverable from any row by subtraction (looks and spend exactly; finds before the fh300 transform, which the clause states). And it separates a deliberate non-seed from an unknown class in the row itself.
+
+**No new number.** P-R28's figures (1.0, 10.0, 0.5, a priori grade E) are unchanged. The allocator's numeric input is identical; only `factor_basis`, a text field no index term reads, grows. No index value, focus or promotion moves. Each clause is 169 to 437 characters, about 22 KB a day on the ledger.
+
+**Plants.** `tests/test_cl1427_cold_start_seed_recorded.py`: on HEAD 57b25495, 6 plants RED and 2 twins GREEN (research/data/R-CL1427/plants_on_head_57b25495.out). After the build, 8/8 pass.
+
+**Tests.** New file: 8 collected, 8 passed. Focused (`tools/suite_time.py focused --base 57b25495 --paths` on the three changed paths, `-n 8`): 258 collected, 258 passed (research/data/R-CL1427/focused_build.txt). `tests/test_cl1404_cold_start_class_key.py` is in that set and passes unchanged.
+
+**Left open, stated.** C-D13 says "seed the first phase", while `seeded` applies the seed on every allocating tick by design (its decay argument). Whether a phase-bounded seed is wanted is a reading of P-R28 against C-D13, not decided here. Rows written before c3b9fec8 stay unmarked (append-only). The shared tree's index was not re-synced at landing because another process held `.git/index.lock`. It was left alone, not removed.
+
+**Learn (step 23).** No human-found fault, and no correction of my own.
+
+RULINGS: none yet. None needed: the build records a ruled figure and moves no number.
+
+FILES. adaptive_apex/prospecting/cold_start.py, scripts/run_prospecting.py, tests/test_cl1427_cold_start_seed_recorded.py, research/R-CL1427-cold-start-seed-recorded.md, research/data/R-CL1427/plants_on_head_57b25495.out, research/data/R-CL1427/focused_build.txt (all at c3b9fec8), `MILESTONE_LEDGER.md` (this addendum).
