@@ -125316,3 +125316,10 @@ FILES. `adaptive_apex/governance/accepted_reds.py`, `adaptive_apex/governance/ag
 RULINGS: none yet. None needed: the build records a ruled figure and moves no number.
 
 FILES. adaptive_apex/prospecting/cold_start.py, scripts/run_prospecting.py, tests/test_cl1427_cold_start_seed_recorded.py, research/R-CL1427-cold-start-seed-recorded.md, research/data/R-CL1427/plants_on_head_57b25495.out, research/data/R-CL1427/focused_build.txt (all at c3b9fec8), `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 1781, 2026-12-18 (session A2): the LEFTOVERS block the close reads.*
+
+LEFTOVERS:
+- FIXED CL-1427 — the seed is declared in every INDEX_VALUE and FOCUS_DECISION basis (c3b9fec8).
+- LIMIT — C-D13 says "seed the first phase" while cold_start.seeded applies the seed on every allocating tick by design (its decay argument); whether a phase-bounded seed is wanted is a reading of P-R28 against C-D13, left open and not logged as a fault, because no defect is shown.
+- LIMIT — rows written before c3b9fec8 stay unmarked (append-only); the seed for 2026-09-02 to 2026-12-18 is reconstructed from cold_start.py at each date's commit.
