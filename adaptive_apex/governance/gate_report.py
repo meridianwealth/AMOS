@@ -1139,6 +1139,17 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F211 / CL-1248 (2026-12-18, A6): the gate's planted progress ledgers. Each world's ledger, the empty
+    # ledgers of a planted root, the 50 MB tail-read ledger and the alternating-tail ledger are written inside the
+    # run's own tempfile.TemporaryDirectory and removed with it; the record is written only through write_record
+    'scripts/mc_cl1248_loop_error.py': {
+        'p.write_bytes(_ledger_bytes(rng, rng.randint(1, 400), rng.choice([.05, .3, .7, .95])))':
+            "a planted world's progress ledger inside the run's TemporaryDirectory, unlinked after scoring; never under artifacts/",
+        '(root / spec["progress"]).write_bytes(b"")':
+            "a planted root's empty progress ledger inside the run's TemporaryDirectory; never under artifacts/",
+        'with open(p, "wb") as fh:':
+            "the planted 50 MB ledger (M5) and the alternating-tail ledger (M7), inside the run's TemporaryDirectory; never under artifacts/",
+    },
     # F74 / CL-1457 (2026-12-15, A6): the standing-drafts tool's door JSON, one per drafted node, rewritten in
     # place under the live tree's data/governance/standing_drafts/ (durable_replace); a draft for the door, never a
     # record of a run, never under artifacts/. Its events go through locked_append
