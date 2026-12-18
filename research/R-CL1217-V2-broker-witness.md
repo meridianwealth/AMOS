@@ -1,6 +1,6 @@
 # R-CL1217-1 V2: the executing broker's own daily history as a second price witness — four steps
 
-**Four-step: step 3 of 4**
+
 
 Cluster F14-VENDOR-FETCH-AND-TIME, hand #16, row CL-1217. Session A10, worktree wt-A10, 2026-12-14.
 `research/R-F14-16-rulings-1111-1217.md` §3 recommended V0 now (built, 5bfcb4d1), V2 next and V1 parked for
@@ -138,3 +138,73 @@ build and run on HEAD first, with Kraken stubbed:
 - **Twin T2.** A non-Kraken leg (`.US`) is skipped and named "IBKR settled-daily reader not built".
 
 **Decision rule (fixed now).** Build V2c if P1-P5 are RED on HEAD and every P and T is GREEN on the build.
+
+## 5. Step 4 — results, against the pre-registration at 22a8a6e8
+
+`tests/test_cl1217_v2_witness_cross.py` was written after the pre-registration and before the build. A
+wiring plant was added once the build placed the step: the tester cycle runs the cross-check, guarded,
+before the stations.
+
+| Node | On HEAD 22a8a6e8 | On the build |
+|---|---|---|
+| P1 a settled day writes both closes and the bp difference | RED (no module) | GREEN |
+| P2 the uncommitted candle and an unpassed day write no row | RED | GREEN |
+| P3 first write wins, and a differing vendor close is `VENDOR_RESTATED` | RED | GREEN |
+| P4 a failed read is `FAILED` with its reason, with no difference | RED | GREEN |
+| P5 the declaration reads the store's count and spread | RED | GREEN |
+| T1 an empty store reads "0 cross-checks run" | RED (no `root` argument) | GREEN |
+| T2 a `.US` leg is `SKIPPED`, "IBKR settled-daily reader not built" | RED | GREEN |
+| wiring: `loop_tester.one_cycle` runs it before the stations | RED | GREEN |
+
+**One fixture was corrected before the build was accepted, and it is stated.** P5's world first left out
+the current-day candle, so the module dropped 2026-12-13 as Kraken's uncommitted last entry and counted
+2 leg-days, not 3. That is the module's rule working. The fixture gained the current candle, which a real
+answer always carries. No assertion, criterion or count was changed (R3).
+
+**VERDICT by the rule fixed at 22a8a6e8: BUILD V2c.**
+
+**Live smoke, read-only** (2026-12-14, nothing written): the book's 46 daily legs hold one Kraken-routed
+leg, BTC-USD.CC. It has 720 days crossed, and the latest settled day, 2026-12-13, differs by 3.2 bp. So the
+first tester cycle after adoption records 720 first sightings for that leg.
+
+**Simulation leg (planted run):** tests/test_cl1217_v2_witness_cross.py
+
+## Gap (R3), Differential, Classification, Pre-mortem
+
+- **Gap.** Missing: any second witness on a paper-book price. Today the declaration can only say
+  "0 cross-checks", and no broker close is stored anywhere.
+- **Differential.**
+  - K1 is "no second source exists". It is refuted: Kraken's public OHLC is a second source we already
+    use for live decisions.
+  - K2 is "a source exists but nothing reads it for daily". It is confirmed: `broker_bars` serves sub-day
+    live bars only, and its tick store is empty.
+- **Classification.** Not a kept kind. It records only and changes no decision, no order and no number.
+  It adds one public read-only call per Kraken leg per tester cycle.
+- **Pre-mortem.** Assume this failed in a month. Why?
+  - Kraken changes its OHLC shape: the read then fails as FAILED, named, never zero.
+  - The store grows by one row per leg per day: small.
+  - Someone reads the max as a fault flag: the declaration says "recorded only, nothing flagged".
+  - The book's only Kraken leg leaves: the declaration falls back to V0's sentence.
+
+## Reconciliation
+
+- **Code.** `broker_bars` is the live reader. It refuses delayed data, so it serves no settled daily
+  close, and nothing stored one.
+- **Vault.** CL-1217 asks for a second witness, with V1 as his spend.
+- **Research.** Composite and venue closes differ legitimately (Makarov and Schoar 2020; Schwenkler et
+  al.; NYSE), and no validated daily tolerance exists.
+- **Where they disagree.** The row reads one vendor as an unmitigated fault. The research says a second
+  witness's difference is not, by itself, a fault. So this build records and does not flag.
+
+**Agreement:** the store measurement (720 days at 1.6-4.6 bp medians), the research and the planted run
+agree that a broker close is a usable second witness for the Kraken legs, and that its difference must
+be recorded rather than read as a fault without a fitted bound. They disagree on coverage: the run covers
+one book leg of 46, and the IBKR legs remain uncovered.
+
+**Found by the focused set (S1), fixed before landing.** `tests/test_cl831_cycle_stations_stubbed.py` went
+red on two nodes: the new timed station `witness_cross` had no entry in `tests/tester_cycle_stubs.py`
+`STATIONS`. That table is the mechanism by which every test that drives `one_cycle` stubs each station, so
+without the entry a cycle test would have read Kraken over the network. The station was registered there;
+the census test was not changed.
+
+**Focused set, recorded (S2).** First run on the build: 731 collected, 729 passed, 2 failed (the two CL-831 census nodes above). After the STATIONS entry, the full focused rerun was killed by the host for low memory on 2026-12-14 (not a test result) and was not restarted. The delta set over the changed test surface was run on 2026-12-18 instead: the two CL-1217 test files and every test importing tests/tester_cycle_stubs.py (test_cl557_tester_bar_refresh, test_cl831_cycle_stations_stubbed, test_f132_station_timing): 39 collected, 39 passed. The nightly promotion carries the full-suite proof.
