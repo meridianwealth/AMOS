@@ -235,3 +235,25 @@ These results stand on the gate's bytes as committed alone at 83636347. Run ther
 Section 5's account of the first run (RED on M8 (a) only, the gate's world too narrow; amended at 0da82a6e) stands as written. Nothing in the build changed between the runs. The plants, `tests/test_cl1248_loop_recorded_error.py` (15), fail on HEAD 7601cfde without the build and pass with it.
 
 **Agreement:** as in section 5. The code, the ruling (R-12) and the research (Yuan, Huang) agree on the built shape. SRE ch. 6 disagrees on paging a recorded sub-task error. That disagreement is the provisional half of R-CL1248-1.
+
+## 7. Step 4c — results on the landed build, against the gate as committed alone at 55e645b0 (pre-registration 67cf5c77)
+
+**A deviation from section 4, stated:** the reader's functions (`ERROR_FIELD`, `error_fields`, `LoopErrorRun`, `open_error_run`, `loop_error_runs`, `RUN_FLOOR`) live in a new module, `adaptive_apex/health/loop_error.py`. `repeat_failure.py` RE-EXPORTS every name section 4 placed there.
+- **Why:** the first focused run (`tools/suite_time.py focused --scanners`) read `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded` red. Importing `repeat_failure` from `alerts/rules.py` puts the whole module, and `row_integrity`, which it imports, in the alerts loop's reach. Three raw `json.loads` line readers then became loop readers: `repeat_failure.open_runs`, the first cut's `_pieces`, and `row_integrity.scan_store`.
+- **The fix:** the new module imports neither of those, and its per-line parse goes through `jsonl_rows.lines`, which the census counts as GUARDED.
+- **The same run's other red,** `tests/test_cl539_alert_wording.py::test_every_rule_in_rules_py_has_a_wording`, was a missing `"loop_error:"` wording, now added in `alerts/wording.py`.
+- **The gate:** amended alone at 55e645b0 to patch `open` and `ERROR_FIELD` on the module that OWNS the reader. Otherwise M5 would count 0 bytes and M8 (e) would miss.
+- **Unchanged:** no invariant, threshold or interface name.
+
+**Results on build 6732bd96:**
+- **The gate at 55e645b0 is GREEN, 0 failures,** on seeds 20261218, 1248 and fresh 31248. Record `artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json`.
+  - M1: the reader equals the reference on all three live ledgers. The fabric run is now **177** cycles, onset offset 423711.
+  - M2: 0 disagreements in 900 worlds.
+  - M3 to M7 hold.
+  - M8: all five plants caught on every seed.
+- **Plants:** `tests/test_cl1248_loop_recorded_error.py` collects 15, and all 15 pass. All 15 failed on 7601cfde without the build.
+- **Focused, `--scanners`, after the fix:** 1,889 collected, 1,888 passed, 1 skipped.
+  - The live lane: 8 collected, 7 passed. Its failure, `tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`, was red before this change too (at e00db91c).
+  - A sync (to 0ed75c92) landed peers' commits while that run was in flight; none of them touched a file of this build.
+
+**Agreement:** as in section 5. The code, the ruling (R-12) and the research (Yuan, Huang) agree on the built shape. SRE ch. 6 disagrees on paging a recorded sub-task error, and that disagreement is the provisional half of R-CL1248-1. The census (store_read_census) found a defect in the first placement that neither the gate nor the plants could see. Moving the reader answers the census; the gate and the plants still pass.
