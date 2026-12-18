@@ -125526,6 +125526,13 @@ LEFTOVERS:
 - RULING CL-1436 — R-CL1436-1 waits on Hussain (switch on, recommended yes); on a yes, flip `crowding.APPLY_TO_INDEX` with a dated note (CL-1465).
 - CL-1465 — the held-off switch, owner placeholder amos-assistant.
 
+*Dated note under addendum 1784, 2026-12-18 (session A1): the LEFTOVERS block the close reads, correcting 1784's own block. Its first line named the ruling as `RULING CL-1436`, but CL-1436's Needs-a-ruling cell asks for none, so the sitting could not see the ask (`tools/handoff_check.py` L). The ask is carried by CL-1465, whose cell reads **YES** with R-CL1436-1. 1784's block is superseded by this one and is otherwise unchanged. The CL-1465 door lines landed at e7c6e5e3 after A6 released FAULT_CLASS and CLUSTERS.*
+
+LEFTOVERS:
+- FIXED CL-1436 — crowding v2 gets its boundary caller, measured and recorded once per phase (6d2e8af0); fold note F341.
+- RULING CL-1465 — R-CL1436-1 waits on Hussain (switch crowding v2 into the index, recommended yes); on a yes, flip `crowding.APPLY_TO_INDEX` with a dated note.
+- LIMIT — once applied, 39 to 48% of null patches would take a term below 0.5, and steady crowding is invisible to the time-series reading (R-CL1436-1 sections 5 and 7).
+
 ## Addendum 1785 — F119 / CL-1303 BUILT: the rollback drill, a nightly reading of whether a rollback could be taken tonight and would restore every loop; CL-1302 BUILT IN PART: the release pair, the shadow before an adoption, on request (session A10, worktree wt-A10, 2026-12-18)
 
 *Session A10, worktree wt-A10, F119-S28-RELEASE-FLOW#8 (batch B-2026-12-18, Hussain "approved"). Note research/R-CL1302-CL1303-release-pair-and-rollback-drill.md. Build f962cf6f.*
