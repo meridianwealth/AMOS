@@ -2,7 +2,7 @@
 
 Session A5, worktree wt-A5, 2026-12-18. Handed by amos-assistant the same day; A8's research for CL-1433 (`research/R-CL1433-1-life-and-diversification-four-steps.md`, addendum 1735) is read and not repeated. C-O9 is a RULED contract row; every new number below is PROVISIONAL R-CL1440-1 with its break test.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Simulation leg:** scripts/mc_cl1440_edge_life.py
 
@@ -67,3 +67,23 @@ Measured on this tree's code against the live stores of `C:/dev/AdaptiveApex/Ada
 - **O4 a BOUND on loss over the latency:** the slope beta of the normalised fresh edge on age since the verdict, life(L) = clip(1 + beta L, 0, 1), emitted only where the interval on beta L is narrow. The interval scales with L, so a short latency is measurable on little data: today +/-0.049 at L = 1 and +/-0.098 at L = 2, on 12 clusters. Holds on the store — but its interval is a cluster-robust SE on 12 clusters (pre-mortem 1) and its reference is the dev edge (pre-mortem 2); both are the gate's to test. Today it emits nothing live, because L is unmeasured (G4).
 - **O5 historical pseudo-discovery on the screened pool** (select a rule on a trailing window at date t, read its returns at age a after t, over decades): plenty of bars, but the rules were admitted on their full history, which contains every pseudo-forward window (hindsight), and a trailing-window screen is not the pipeline's discovery act. Breaks on hindsight labels and on measuring a different object. Grade E: worth pre-registering on the unadmitted screened rules.
 - **O6 report and keep None (today's L-O5):** honest, and leaves C-O9 inert where section 1 shows a bound is available. Breaks the row (CL-1440: *"nothing collects it in the form C-O9 needs"*).
+
+## 2. Step 2 — the sources, graded (2026-12-18; one research leg, plus A8's six decay sources of 2026-12-11, cited and not repeated)
+
+A8's table (`research/R-CL1433-1-life-and-diversification-four-steps.md` section 2: Neely, Weller & Ulrich 2009; McLean & Pontiff 2016; Chordia, Subrahmanyam & Tong 2014; Penasse 2022; Jacobs & Müller 2020; Bajgrowicz & Scaillet 2012) stands: every decay figure there is over years, from publication or a market-structure break. New here:
+
+| Grade | Source | Locator | Depth | Quoted (verbatim) | Scope, as the source states it |
+|---|---|---|---|---|---|
+| A | Falck, Rej & Thesmar 2022, "When do systematic strategies decay?", Quantitative Finance 22(11):1955-1969 | https://arxiv.org/abs/2105.01380 | ABSTRACT | "Every year, the Sharpe decay of newly-published factors increases by 5ppt." | 72 published stock anomalies; decay = in-sample vs out-of-sample Sharpe, not a curve in event time |
+| B | Wiecki, Campbell, Lent & Stauth 2016, "All that glitters is not gold", SSRN 2745220 (Quantopian: sold a crowdsourced algorithm platform and allocated capital to it); argues the other way | https://quantopian-archive.netlify.app/forum/threads/q-paper-all-that-glitters-is-not-gold-comparing-backtest-and-out-of-sample-performance-on-a-large-cohort-of-trading-algorithms | ABSTRACT | "commonly reported backtest evaluation metrics like the Sharpe ratio offer little value in predicting out of sample performance (R² < 0.025)" | 888 algorithms, >= 6 months out of sample, US equities |
+| B | Rej, Seager & Bouchaud 2019, "How should you discount your backtest PnL?", arXiv 1902.01802 (Capital Fund Management: sells systematic funds); argues the other way | https://ar5iv.arxiv.org/html/1902.01802 | FULL TEXT | "we have defined the overfitting factor which should be used to discount in-sample P&Ls" | overfitting as a fixed in-sample/out-of-sample discount (typically about 2), not a decay in time; "for a SR=0.5 P&L one needs 43 years of backtest data in order to be 99.9% confident" |
+| A | Bailey & López de Prado 2012, "The Sharpe ratio efficient frontier", Journal of Risk 15(2) | https://www.risk.net/journal-risk/2223785/sharpe-ratio-efficient-frontier | ABSTRACT | "it allows us to establish the track-record length needed for rejecting the hypothesis that a measured Sharpe ratio is below a certain threshold" | minimum track-record length for one Sharpe level; not a slope |
+| B | Di Mascio, Lines & Naik 2017, "Alpha decay", SSRN 2580551 (Inalytics: sells trade-level performance analytics to managers) | https://jhfinance.web.unc.edu/wp-content/uploads/sites/12369/2016/02/Alpha-Decay.pdf | SECONDARY, NOT USED (the PDF did not decode) | none | institutional stock picks, decay over months |
+| C | Lee 2025, "Not all factors crowd equally", arXiv 2512.11913 (WITHDRAWN by its author) | https://arxiv.org/abs/2512.11913v2 | ABSTRACT, NOT USED | "hyperbolic decay alpha(t) = K/(1+lambda*t)" | Fama-French factors, years; withdrawn because its empirics "do not support the global applicability claims" |
+
+### 2.1 What the sources settle, and what they do not
+
+- **No source gives a decay rate in days for a privately found daily rule** (the leg's searches for persistence of selected technical rules over days to months, and for hazard models of strategy death, returned nothing at that horizon). Any H in days is unsourced: O2 has no A basis.
+- **The level drop after selection is settled as the larger effect (A, B):** Falck et al. attribute part of decay to overfitting; Wiecki et al. and Rej et al. find the out-of-sample shortfall is a level discount driven by search, not a slow decay. **This is the argument the other way, and it bears directly on the design:** a forward-vs-dev LEVEL ratio would read that discount as edge life lost to latency. Only a slope in age since discovery separates the two; pre-mortem 2 and a level-ratio plant carry it.
+- **Identifiability is weak (B, A):** a Sharpe level needs decades to pin (Rej et al.; Bailey & López de Prado's minimum track record); a slope is harder. Consistent with section 1's ~145,000 bars per bucket for a level. No source states a sample size for a pooled decay curve; the gate measures coverage instead.
+- **Form:** Penasse (A, via A8) says a constant exponential is the wrong form; the only sourced alternative here is withdrawn (C, not used). A local linear slope over the ages observed, never extrapolated beyond them, assumes no global form.
