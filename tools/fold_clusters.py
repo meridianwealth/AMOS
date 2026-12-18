@@ -3297,6 +3297,15 @@ CLUSTERS = (
         tier=2,
         note="Logged by A9 2026-12-18 as CL-1223's D1 carrier (R-CL946 note section 43), so CL-1223 can settle with its residual declared. Ask-only: it re-opens R-F91-7 (RATIFIED) and CL-706; amos-assistant 2026-12-18: 'His word today covers solving PENDING rulings provisionally. It does not cover overriding a RATIFIED one'. A9 (after F257's close) writes the four steps (mirror of G's addendum 937) to READY and sends the ask. DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 is what one close costs and holds; this is what T's verdict excuses; F233-CLOSE-LOCALISATION-COST: F233 is what it costs to localise which commit made a red; this is whether a red standing at the base fails T at all, which no localisation cost answers; F257-CLOSE-QUEUE-BACKLOG: F257 is the queue's service rate and what blocks its yield by mechanism; this is one ruling ask whose remedy re-opens a RATIFIED rule, and an OPEN row there would hold F257's close on a decision that is Hussain's; F74-STANDING-REDS-UNOWNED: F74 owns giving each standing red an owner row (CL-1457 drafts them); this is whether T should read a base at all, which owning every red would not answer.",
     ),
+    Cluster(
+        key="F348-CROWDING-SWITCH-RULING",
+        mechanism="crowding v2 measured per phase but held off the index pending R-CL1436-1",
+        rows=("1465",),
+        founded_on=("1465",),
+        files=("adaptive_apex/prospecting/crowding.py",),
+        tier=3,
+        note="residual of F341 / CL-1436; flip APPLY_TO_INDEX on the ruling DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: shares only run_prospecting.py; its mechanism is basis attribution of discovered instruments, not crowding; F170-SHADOW-PROMOTION-NOT-APPLIED: shares only run_prospecting.py; its mechanism is shadow promotion in the allocator, not crowding; F341-INDEX-CROWDING-ABSENT: F341's mechanism (the missing boundary caller) is built and closes; this row is a ruled-off switch waiting on a ruling, a different act.",
+    ),
 )
 
 

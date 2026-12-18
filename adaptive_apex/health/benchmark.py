@@ -3958,6 +3958,8 @@ FAULT_CLASS: Dict[str, str] = {
     # ghost sweep fails open on a failed descendants read and kills managed
     # loops; kill recorded without read-back
     "CL-1462": "K09",
+    # design: a ruled-off switch, the residual of CL-1436
+    "CL-1465": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
