@@ -2265,7 +2265,7 @@ CLUSTERS = (
     Cluster(
         key="F212-KRAKEN-TIER-ROUTE",
         mechanism="Kraken's 60 bps taker tier is not reached: the operator act and the choice between the assets-on-platform and volume routes are undecided, so the registry charges 80 (register row X17, CP-KRAKEN-TIER)",
-        rows=("778", "1108", "1110"),
+        rows=("1108", "1110"),
         founded_on=("778",),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,
@@ -3260,6 +3260,15 @@ CLUSTERS = (
         files=("adaptive_apex/testing/capital_framework.py", "scripts/t2_live_run.py", "adaptive_apex/testing/bar_refresh.py"),
         tier=2,
         note="split from F14-VENDOR-FETCH-AND-TIME on Hussain's word 2026-12-14 at A10's terminal ('yes for the split question': Split CL-1383, CL-979 and CL-1450 out of F14?); each row is a kept kind and waits for his ruling after its four steps",
+    ),
+    Cluster(
+        key="F344-KRAKEN-AOP-DEPOSIT",
+        mechanism="the ruled Kraken assets-on-platform rung (addenda 379 and 1596: USD 20,000 of plain fiat, taker 0.80% to 0.38%) waits on Hussain's acts, adopting a release that carries F269's fee ladder (cd5e0157) and then the USD deposit; until both, the registry charges 80 bps (register row X17, CP-KRAKEN-TIER)",
+        rows=("778",),
+        founded_on=("778",),
+        files=("adaptive_apex/execution/cost_registry.py", "adaptive_apex/execution/fee_ladder.py"),
+        tier=2,
+        note="split on 2026-12-18 by session A3 out of F212-KRAKEN-TIER-ROUTE under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a, which names CL-778); amos-assistant's word to A3, 2026-12-18: CL-778 is RULED (addendum 1596, usd) and its precondition F269 is built (cd5e0157, addendum 1768); what remains is Hussain's own acts (adopt a release carrying cd5e0157, then the USD deposit), a money kind no provisional build may cover, so it held F212's claim while CL-1108 (R-CL1108-1, READY) and CL-1110 (no ruling) waited; re-cluster only, no row, cell or ruling changes; left unheld (pooled)",
     ),
 )
 
