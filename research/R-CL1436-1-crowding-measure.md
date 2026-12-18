@@ -11,6 +11,8 @@ only until the build section; the build is PROVISIONAL on this note (ledger 0766
 
 **Four-step: step 3 of 4**
 
+**Simulation leg:** scripts/mc_r_cl1436_1_crowding_wiring.py
+
 ## Route (R4)
 
 **The claim** (CL-1436, vault `05-build/open-items.md`): *"`scripts/run_prospecting.py` leaves
@@ -253,3 +255,54 @@ kind (not per seed):** detection AUC (a crowded-onset patch's term below a null 
 [0.35, 0.65]. Chosen a priori: 0.75 is the conventional "acceptable" discrimination floor
 (Hosmer-Lemeshow's 0.7-0.8 band, upper half), and +-0.15 around chance is the tolerance for an
 artifact that must not read as crowding. Both grade E.
+
+## 4. Step 4a — pre-registration (committed before any gate code is written)
+
+**Gate:** `scripts/mc_r_cl1436_1_crowding_wiring.py`, committed ALONE after this section and
+before any scored run. It calls the SHIPPED `crowding.rolling_residuals`, `comomentum`,
+`mean_pairwise_correlation`, `quintile_score` and `crowding_index_term` (no copy of any).
+
+**Seeds:** 1436 and 91436, each a separate run; 50 universes per seed.
+
+**A universe:** 16 patches, 4 of each world kind below, each patch 25 instruments over T = 320
+weekly returns; instruments 0-9 are the family's SELECTED set, 10-24 its benchmark (except kind
+S, below). Each instrument: r = b_m m + b_s s + e, m ~ N(0, 0.02), s ~ N(0, 0.015) per patch,
+e ~ N(0, 0.02), b_m and b_s ~ U(0.5, 1.5) fixed per instrument (the harness's SIG_MARKET,
+SIG_SECTOR, SIG_IDIO). Factors handed to the residualiser: the universe's equal-weight market
+return and the patch's equal-weight return (as measured on our stores, step 1). Boundaries:
+week T and the 15 prior weeks T - 13k (k = 1..15), each >= 104 weeks in.
+
+World kinds:
+- **N** null: no crowding, selection arbitrary (instruments 0-9).
+- **S** selection only: an UNMODELLED factor h with loadings U(0, 1.5) on all 25 instruments,
+  h ~ N(0, 0.015) before week T - 52 and N(+0.005, 0.015) over the last 52 weeks (a trend);
+  the selected set = the 10 instruments with the highest cumulative return over the last 52
+  weeks (today's selection by a past-return rule, applied to every past window as O-C does).
+- **C** crowded onset: N plus a crowding factor c ~ N(0, 0.6 x 0.02) loaded (1.0) on the
+  selected set only over the last 52 weeks (the harness's SIG_CROWD; onset at T - 52).
+- **K** crowded throughout: as C but from week 0. Diagnostic only, scores no criterion.
+
+Arms (each scores a patch's term = `crowding_index_term(score)`; one cell per patch, so the
+fold P1 is the identity here — a stated limit):
+- **OC** (recommended): v2 comomentum at each boundary, score = `quintile_score(current,
+  15 prior)`.
+- **A0** red plant: today's index, crowding None (term 1.0 everywhere). Must FAIL D1.
+- **P** red plant: OC without the benchmark (the selected set's mean pairwise residual
+  correlation alone). Predicted to FAIL D2 (the harness's world F: no benchmark fails on an
+  unmodelled common factor).
+- **OF** comparator: placebo percentile of the selected set against 200 random same-size
+  subsets at week T. Reported, scores no criterion; predicted to read S as crowded.
+
+**Criteria, pooled over all universes of a seed (fixed in step 3):**
+- **D1** detection: AUC of (term of a C patch < term of an N patch), ties half, >= 0.75.
+- **D2** selection: AUC of (term of an S patch < term of an N patch) within [0.35, 0.65].
+
+**GREEN** for a seed: OC holds D1 and D2, A0 fails D1, P fails D2. **The build adopts OC only if
+both seeds are GREEN.** A RED seed: OC is not adopted, the term stays None, and the boundary
+record is still written (step 3).
+
+Deciding inputs: D1, D2
+
+**Reported, not bars:** each arm's mean term per world kind; OF's D2; OC's AUC of K vs N
+(predicted near 0.5: a time-series reading cannot see crowding that never changed — Lou-Polk's
+own reading, and a limit to record); the share of N patches whose OC term is below 0.5.
