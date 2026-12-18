@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "note": "research/R-CL1217-V2-broker-witness.md",
+ "claims": [
+  {
+   "key": "0b663a9cb12bde54",
+   "claim": "VERDICT by the rule fixed at af5a77b4: KEEP V2c;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "Verdict string begins KEEP V2c",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "1e577015c61566d5",
+   "claim": "The one step-2 stress scenario on our history, LTC 2025-10-10 at 135 bp, sits in the 365-day history window, so neither candidate was scored on it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "LTC 135bp history-window placement only in note",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "2abf1f0ff03e4b5b",
+   "claim": "Agreement (round 2): the gate agrees with step 2 that a fixed bound breaks under stress.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "Agreement statement only in research note",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "2be6ac58926a3553",
+   "claim": "CANDIDATE for a ruling: A50 and A100 (zero false flags and 200 bp detection of 1.00, in both seeds; the seeds agree).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "A50 and A100 pass in both seeds",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "38628068e257cdab",
+   "claim": "That is the next engineering step, stated as open.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/data_vendors/witness_cross.py",
+   "why": "Docstring: settled-daily rule is next engineering step",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "440eb623559d541b",
+   "claim": "A failed read is recorded as FAILED with its reason, never as zero.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/data_vendors/witness_cross.py",
+   "why": "Docstring and code record FAILED with reason, not zero",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "572cf07ea3bd550c",
+   "claim": "On a calm year a flat 50 or 100 bp bound separates a 200 bp vendor fault from every legitimate gap.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "Interpretation; gate data supports but note is source",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "607698ac485dc7e0",
+   "claim": "Arm: A50; False flags (both seeds): 0; Detect 50 bp: 0.49 / 0.49; 100 bp: 1.00; 200 bp: 1.00; 500 bp: 1.00",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "A50: 0 false flags; 0.49 at 50bp, 1.00 above",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "62b067ae2c75f1f9",
+   "claim": "V2a: argued against by every step-2 source.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "Step-2 sources only characterised in research note",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "696cd415398499c5",
+   "claim": "V0's declaration reads the store. witnesses.book_declaration replaces \"0 cross-checks run\" with the measured count and spread: \"N leg-days cross-checked against the broker (Kraken: median x bp, max y bp); equity and fx 0\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/data_vendors/witnesses.py",
+   "why": "book_declaration reads summary; text matches claim format",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "79e2f61dfce80744",
+   "claim": "Run once on the live caches with seeds 1217 and 91217; record artifacts/gate/mc_cl1217_v2_flag/run1.json, which holds each cache's sha256 and the Kraken pull as read.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "Seeds 1217/91217, cache sha256s and Kraken pulls recorded",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "801db69a10fd29f7",
+   "claim": "Any threshold acted on would be a new number in a decision path (FIX_DRILL step 6), and our 720 days gave one >100 bp day that a flag would have raised on a genuine dislocation.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "Only research note states 720-day 135bp LTC day",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "803f223df4577c2d",
+   "claim": "Scenario coverage, checked after as pre-registered. The evaluation year (2025-12-24 to 2026-12-13) holds no stress day.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "No-stress-day claim only in research note",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "9917e3d20821cfe1",
+   "claim": "It goes to him as a candidate with this caveat, alongside V2b's E grade, and is not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "Routing to Hussain stated only in research note",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "99d69bef18e1648b",
+   "claim": "Read against step 1's full 720 days: A100 would have flagged that legitimate day (135 bp), and A50 would also have flagged the SOL and XRP maxima (65 bp each).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "Counterfactual flagging stated only in note",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "b57549f3f470c645",
+   "claim": "Gate scripts/mc_cl1217_v2_flag.py, committed alone at 64440298 and not edited after.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1217-V2-broker-witness.md",
+   "why": "Git history unreadable here; only note asserts commit",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "bc98e036abb34448",
+   "claim": "5 legs, 355 evaluation days each: 1,775 legitimate leg-days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "5 legs, 355 eval days, 1775 legit leg-days",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "bd3f5b0a3b4ecee3",
+   "claim": "Arm: A100; False flags (both seeds): 0; Detect 50 bp: 0.00; 100 bp: 0.41 / 0.45; 200 bp: 1.00; 500 bp: 1.00",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "A100: 0 false; 0.41/0.45 at 100bp",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "c28884919dca8ac0",
+   "claim": "Arm: C, record only (built); False flags (both seeds): 0; Detect 50 bp: 0; 100 bp: 0; 200 bp: 0; 500 bp: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "Arm C: 0 false flags, 0 detection all sizes",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "d0e1153b682b5b5d",
+   "claim": "IBKR is NOT covered: the 29 .US legs, ISUS/.LSE and any IBKR FX.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/data_vendors/witness_cross.py",
+   "why": "IBKR legs SKIPPED; 29 count not independently checked",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "d4e99b90b9d86429",
+   "claim": "Arm: A25; False flags (both seeds): 9; Detect 50 bp: 1.00 / 0.99; 100 bp: 1.00; 200 bp: 1.00; 500 bp: 1.00",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "A25: 9 false flags; detection 1.00/0.99 at 50bp",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  },
+  {
+   "key": "eaea9185dd5bf121",
+   "claim": "Arm: B, trailing 365-day max; False flags (both seeds): 4; Detect 50 bp: 0.67; 100 bp: 0.89 / 0.85; 200 bp: 1.00; 500 bp: 1.00",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1217_v2_flag/run1.json",
+   "why": "B: 4 false flags; 0.67, 0.89/0.85, 1.00",
+   "run": "0e7dc850-73ac-4fee-b403-4c30539fc435"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "56d3b80f-ad60-43bd-8433-01c08eebf2ba",
+   "cost_usd": 0.3927887,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "0e7dc850-73ac-4fee-b403-4c30539fc435",
+   "cost_usd": 0.34612970000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-18"
+  }
+ ]
+}
