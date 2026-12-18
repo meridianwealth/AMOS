@@ -33,7 +33,9 @@ R24 = {
     "same_path": ("every level runs the SAME two shipped arms (kill_trial.arm_contend_journal 'defer' and "
                   "mc_cl351_cache_pair_journal.arm_shared), 15 s each; levels differ only by the number of "
                   "burner processes running beside them"),
-    "seeds": {"fixed": [], "fresh": "none: timed arms with no randomness; the order is fixed (ABBA passes)"},
+    # Round 2 (pre-registration 9026d50b): the R24 literal's form only. 1468 is a run label: the arms have no
+    # randomness and the ABBA order is fixed, so a fixed run must reproduce the VERDICTS, not the figures.
+    "seeds": {"fixed": [1468], "fresh": "none: timed arms with no randomness; the order is fixed (ABBA passes)"},
 }
 
 LEVELS = (0, 4, 8, 12, 16, 32)
@@ -113,7 +115,7 @@ def main(argv=None) -> int:
         r = one_run(m, K, lv)
         runs.append(r)
         print(json.dumps(r), flush=True)
-    out = {"gate": "mc_rcl1468_1_quiet_ceiling", "R24": R24, "prereg": "bcb04197", "runs": runs, **decide(runs)}
+    out = {"gate": "mc_rcl1468_1_quiet_ceiling", "R24": R24, "prereg": "bcb04197 as re-registered at 9026d50b", "runs": runs, **decide(runs)}
     text = json.dumps(out, indent=1) + "\n"
     if a.record:
         from adaptive_apex.governance.gate_report import write_record
