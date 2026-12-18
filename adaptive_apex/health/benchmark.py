@@ -3955,6 +3955,9 @@ FAULT_CLASS: Dict[str, str] = {
     # G reads a base and T does not, so the two close checks disagree on a red
     # standing before the fold
     "CL-1463": "K05",
+    # ghost sweep fails open on a failed descendants read and kills managed
+    # loops; kill recorded without read-back
+    "CL-1462": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

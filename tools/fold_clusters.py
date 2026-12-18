@@ -3280,6 +3280,15 @@ CLUSTERS = (
         note="Logged by A9 2026-12-18 from F257 / CL-1223 D3 (R-CL946 note sections 44 to 47). The forward guard is CL-1223's; this is the backlog. Route each named instance after a code check (carrier via the door, or a recorded done reading); the rest of the ~51 needs the 811 cells read whole, or a sampled sweep with a stated stop. Placeholder owner amos-assistant, pooled. DECLINED PROPOSALS at intake — F46-REGISTER-SHAPE-UNWATCHED: F46 owns whether the register's SHAPE is sound (a wholesale re-render, row width, schema words); this is work stated in well-shaped settled cells that no reader counts.",
     ),
     Cluster(
+        key="F346-GHOST-SWEEP-FAILS-OPEN",
+        mechanism="the Loop Manager's ghost sweep treats a process-tree read it could not make as proof a loop is unowned, kills it, and records the kill without checking it took",
+        rows=("1462",),
+        founded_on=("1462",),
+        files=("scripts/daemon_manager.py", "adaptive_apex/runtime/process_identity.py"),
+        tier=2,
+        note="found routing the 2026-12-15..17 dark estate for amos-assistant (A6, 2026-12-18); CL-540's recorded fields locate the cause it left open DECLINED PROPOSALS at intake — F07-HUNT-ALLOCATOR-LEARNER: the creation loop's cell budget, shares daemon_manager.py only by file; F08-HUNT-BY-SHAPE: creation hunting by shape, shares daemon_manager.py only by file; F107-CODE-IDENTITY: its mechanism is records that cannot name the code that wrote them; this is a kill decided on a failed read, not an identity record; F129-TELEGRAM-ACTIVITY-FEED: CL-540's cluster is the alert feed's paging (persistence of the daemon page); this is the manager's kill decision and its record, a different mechanism in a different module.",
+    ),
+    Cluster(
         key="F347-CLOSE-T-BASE-READING",
         mechanism="the close's test check fails on a red standing at the fold's base as well as its head, where the gate check reads a base and does not, and the excuse route that could cover such reds is starved of exact-node rows",
         rows=("1463",),
