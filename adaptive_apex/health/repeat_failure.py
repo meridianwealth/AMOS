@@ -27,6 +27,28 @@ not seen. A run that ended before tonight is history and is not raised: on
 2026-10-02 no run was open, and the eleven-cycle one above was not.
 
 New rule: AMBER only (build-order ruling R-12, self-resolved 2026-10-02).
+
+*Dated addition, 2026-12-18 (F211 / CL-1248, session A6; R-CL1248-1
+PROVISIONAL, note research/R-CL1248-loop-recorded-error.md):* the first gap
+in WHAT IT DOES NOT DO is now READ for the standing loops. A loop that catches
+a failure and writes it onto its progress row ("loud, never fatal" in
+scripts/loop_fabric.py) wrote it where nothing looked: the fabric's
+`presence_refresh_error` stood on 176 cycles from 2026-12-08 while the
+loop-stage census read the fabric GREEN, and no page named it; the tester's
+seven nested `*_error` fields carried MemoryError on up to 57 cycles.
+`loop_error.error_fields` (re-exported here) names a row's non-empty fields called `error`, `errors`,
+`*_error` or `*_errors`, at any depth (the grammar the writers use; no list,
+so a field added tomorrow is read). `loop_error.open_error_run` reads a progress ledger
+BACKWARD from its end and stops at the first clean row, so an alert poll on
+creation's 117 MB ledger reads one block. Its consumers: loop_stages caps a
+GREEN stage4/stage5 to AMBER over an open run of RUN_FLOOR or more, and
+alerts.rules.loop_recorded_error pages once per loop episode. The receipt
+below is unchanged: it still reads return codes only.
+
+DECLARED, NOT DETECTED: a loop alternating one clean cycle with one failing
+cycle never forms a run, so it is never capped or paged (the duration-reset
+objection, SRE Workbook ch. 5; on the record no such pattern exists, and the
+gate scripts/mc_cl1248_loop_error.py M7 pins it as stated).
 """
 
 from __future__ import annotations
@@ -39,7 +61,10 @@ from .ledger import CheckReceipt
 from .row_integrity import row_stores
 
 QUESTION_ID = "HC.repeat_failure"
-RUN_FLOOR = 3
+# CL-1248: RUN_FLOOR (3) lives with the loop-error reader, one value for both;
+# the reader's names are re-exported here, where the gap was declared.
+from .loop_error import (ERROR_FIELD, RUN_FLOOR, LoopErrorRun,  # noqa: E402,F401
+                         error_fields, loop_error_runs, open_error_run)
 
 
 def _codes(obj, path: str = "") -> Iterator[Tuple[str, int]]:

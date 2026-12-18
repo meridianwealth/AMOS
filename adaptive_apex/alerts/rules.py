@@ -494,6 +494,40 @@ def tester_station_failing(root: str, *, n: int = STATION_FAILING_N
     return out, []
 
 
+def loop_recorded_error(root: str, *, n: int = STATION_FAILING_N
+                        ) -> Tuple[List[Candidate], List[str]]:
+    """F211 / CL-1248 (session A6, 2026-12-18; R-CL1248-1 PROVISIONAL, note
+    research/R-CL1248-loop-recorded-error.md): one P1 per standing loop whose
+    progress ledger ENDS in `n` or more cycles on which the loop wrote its own
+    failure into an error-named field (`loop_error.error_fields`: `error`,
+    `errors`, `*_error`, `*_errors`, at any depth). Before this nothing paged
+    it: the fabric's `presence_refresh_error` ("loud, never fatal") stood on
+    176 cycles from 2026-12-08, and of 100 pages sent since, none named it.
+
+    The unit is the LOOP episode, never the field: replayed on every cycle on
+    record, that is 3 pages where one per field would be 16. `n` is the
+    sibling station rule's STATION_FAILING_N, borrowed. The ledger is read
+    from its tail (creation's is 117 MB), and the key names the onset row's
+    day and byte offset, which an append never moves, so one episode is one
+    alert for the queue's repeat and ack, and a new episode is a new alert.
+    Return codes are not read here (tester_station_failing pages them)."""
+    from adaptive_apex.health import loop_stages as _LS
+    from adaptive_apex.health import loop_error as _RF
+    out: List[Candidate] = []
+    for r in _RF.loop_error_runs(root, n=n):
+        more = f" (+{len(r.fields) - 6} more)" if len(r.fields) > 6 else ""
+        out.append(Candidate(
+            P1, f"loop_error:{r.loop}:{r.onset_day}:{r.onset_offset}", r.loop,
+            "LOOP RECORDING ITS OWN FAILURE",
+            (f"the {r.loop} loop wrote an error onto each of its newest {r.length} "
+             f"cycles (since the cycle of {r.onset_day})",
+             f"fields: {', '.join(r.fields[:6])}{more}",
+             f"newest error: {r.newest_error}",
+             f"the loop's own record: {r.ledger}"),
+            r.ledger, _LS.LOOPS[r.loop]["component"][0]))
+    return out, []
+
+
 #: CL-726 RULED by Hussain, "yes" (ledger note e7e288b4, 2026-11-16, "CL-726 RULED"):
 #: the nightly's page fires after ONE failed or missing night, not R-F97-1's run of 3.
 #: A once-a-day task loses a full day of health readings per failed night; replayed
@@ -1469,6 +1503,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
     for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), live_halted(root), daemons_down(daemon_alive, root=root),
                  zero_tolerance(root, day=day), frozen_loops(root, day=day),
                  money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
+                 loop_recorded_error(root),  # F211 / CL-1248, R-CL1248-1 provisional
                  input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  fee_schedule_change(root, day=day),  # F74 / CL-1162, R-CL1162-1 provisional

@@ -82,6 +82,15 @@ def _station(c):
             ASK_SESSION)
 
 
+def _loop_error(c):
+    """F211 / CL-1248: a standing loop is writing its own failure onto every cycle."""
+    return (f"The {c.source_id} loop has recorded its own failure on every cycle for a while now. "
+            + _line(c, 0),
+            "It is still running, so nothing looks down, but the part of its work that fails is not "
+            "happening: what it learns or records there is standing still.",
+            ASK_SESSION)
+
+
 def _input(c):
     return ("A decision is waiting for your input: " + _line(c, 0), "Only your answer closes this.",
             "Yours: answer it with /rulings, or in session.")
@@ -261,7 +270,7 @@ WORDED: Dict[str, Callable] = {
     "clear_recorded:": _clear_recorded,
     "kill_switch_unreadable:": _kill_unreadable, "kill_switch:": _kill, "stuck_entry:": _stuck,
     "live_halt:": _live_halt,
-    "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "input:": _input, "t2:": _t2,
+    "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "loop_error:": _loop_error, "input:": _input, "t2:": _t2,
     "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,
     "addendum:": _ruling, "executor_fault:": _executor, "register_shape:": _register_shape,
     "shared_file:": _shared_file, "governing_copies:": _governing_copies,

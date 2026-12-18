@@ -537,6 +537,25 @@ def quiet_run_files(history: Sequence[bool], quiet_run: int) -> Optional[bool]:
 
 # ------------------------------------------------------------------ grade
 
+def cap_for_recorded_failure(outcome: str, detail: str, run) -> Tuple[str, str]:
+    """F211 / CL-1248 (2026-12-18, R-CL1248-1 PROVISIONAL): a GREEN stage4 or
+    stage5 is read as AMBER while the loop's own progress ledger ends in a run
+    of recorded failures (`loop_error.open_error_run`, RUN_FLOOR or more).
+    Those grades read path literals and store row counts, so on 2026-12-18 the
+    fabric read GREEN/GREEN with its presence refresh, its one read of
+    creation's record, failing on 176 cycles. Which stage a field belongs to is
+    not derivable, so the detail says so. Any outcome other than GREEN, and
+    GREEN with no run, is returned unchanged; RED is never produced (R-12)."""
+    if outcome != "GREEN" or run is None:
+        return outcome, detail
+    return "AMBER", (
+        f"the {run.loop} loop recorded its own failure on each of its newest "
+        f"{run.length} cycles (since the cycle of {run.onset_day}; "
+        f"{', '.join(run.fields[:6])}) in {run.ledger}: capped by a recorded "
+        f"failure; the stage it belongs to is not located. Read before the "
+        f"cap: {detail}")
+
+
 def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
           report_path: Optional[str] = None
           ) -> Tuple[List[CheckReceipt], Dict[str, object]]:
@@ -598,7 +617,23 @@ def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
                     "(ambiguous basename, listed in the report)"
                     if d["ambiguous"] else "")
 
+        # CL-1248: the loop's own record of failure, read from its tail
+        from . import loop_error as _RF   # here: row_integrity imports this module
+        try:
+            _err_run = _RF.open_error_run(
+                os.path.join(repo, LOOPS[loop]["progress"]), loop=loop,
+                ledger=LOOPS[loop]["progress"])
+        except OSError:
+            _err_run = None
+        if _err_run is not None and _err_run.length < _RF.RUN_FLOOR:
+            _err_run = None
+        entry["recorded_failure"] = None if _err_run is None else {
+            "length": _err_run.length, "onset_day": _err_run.onset_day,
+            "fields": list(_err_run.fields)}
+
         def rc(q: str, outcome: str, detail: str, note: str) -> None:
+            if q in ("stage4_self", "stage5_cross"):
+                outcome, detail = cap_for_recorded_failure(outcome, detail, _err_run)
             receipts.append(CheckReceipt(
                 run_on=run_on, checker="DOUBLE_LOOP", component_no=no,
                 component_label=label, question_id=f"H32.{loop}.{q}",
