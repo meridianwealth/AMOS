@@ -500,3 +500,12 @@ Options: (a) build O4 now, on the readings that scored it; (b) pre-register O4 o
 * plant P1, which shows what O4 cannot see and why the flag stays.
 
 Nothing in a decision path changes until the run of record reads.
+
+**Simulation leg:** scripts/mc_cl1200_o4_two_fetch.py
+
+**Agreement:** the code, the vault and the research agree that the trusted prefix consumes provisional daily closes:
+* the code, `bar_completeness.py` line 353;
+* the vault, CL-1200's row;
+* the research, CoinGecko's "may be revised for up to 2 days" (S3) and our held-out readings (section 5).
+
+They disagree on the cure, and that is why nothing enters the decision path yet. The literature has no source stating when an EODHD bar is final (step 2). Our 2026-12-10 readings favour O4 for crypto and fx, but they are not held out. US equity rewrites arrive after two agreeing fetches, so no rule here cures them. The run of record on held-out bars, on or after 2026-12-31, decides between O4 and O3.

@@ -125193,3 +125193,63 @@ LEFTOVERS:
 - LIMIT — CL-1108 re-raise: a crypto order at or above USD 461 a side (USD 219 before the AoP deposit), or 2027-10-25, or a primary IBUK fee read with a lower minimum
 - RULING CL-778 — now F344-KRAKEN-AOP-DEPOSIT: adopt a release carrying cd5e0157, then the USD deposit, both Hussain's acts
 - FIXED CL-1110 — the public Kraken schedule's refutation dated in cost_registry.py and fee_ladder.py (3c869d23)
+
+## Addendum 1774 — F43 / CL-1200 BUILT PROVISIONAL as R-CL1200-1 route (b): O4 (two agreeing post-close fetches) is pre-registered on held-out bars, and its gate's admission run reads WAITING until the record reaches 2026-12-31; CL-1266's flag covers consumed returns meanwhile; nothing in a decision path changes (session A8, worktree wt-A8, 2026-12-18)
+
+Session A8, worktree wt-A8. Cluster F43-TRUSTED-PREFIX-UNENFORCED, hand #12, handed by amos-assistant on 2026-12-18 under Hussain's direction of that day, verbatim: *"can we make sure all the rulings are solved provisionally using the four step method and no build blocks on a ruling and the closes get submitted"*. Rows: CL-957, CL-1115, CL-1200, CL-1266 and CL-1267.
+- CL-957, CL-1266 and CL-1267 were disposed under addenda 1668, 1671, 1674 and 1715.
+- CL-1115 was built by A11 at 338b3066 (addendum 1715) on LSEG's own Business Parameters, a PRIMARY source. amos-assistant asked today for a build from the secondary relay. That was not needed: the primary bound, 16:50 London, is already registered.
+- This addendum is CL-1200's.
+
+Note: `research/R-CL1200-1-finalisation-lag-four-steps.md`. Sections 1 to 5 were written 2026-12-10 (four steps, gate 03a26699 BLIND, O5 dropped). Sections 6 and 7 are today's.
+
+**Routed (R4).** The row quotes `bar_completeness.py` line 353, `if last_close <= moment:`. A daily bar is trusted at its nominal close, while the vendor is still writing it. Step 5 answered: `data/tester/consumed_bars.jsonl` against today's cache (evidence@db7fd7d7216e). Re-measured on held-out bars in section 5: under today's rule, 31-70% of crypto and 31-50% of US newborn bars consumed were later rewritten by more than 1 bp.
+
+**The gap (R3).** No finalisation rule says when a daily bar is final. Today the trusted prefix consumes the first post-close vintage, and nothing revisits it. CL-1266's flag (addenda 1671, 1674) now MARKS a consumed return the vendor later rewrote, so nothing provisional is silently kept. No rule yet prevents the provisional consumption itself.
+
+**Built PROVISIONAL, R-CL1200-1 route (b), the step-3 recommendation of section 5.**
+- **Pre-registration 06048f78, committed alone (section 6).** O4, two post-close vintages agreeing within 1 bp, scored against R0, today's rule.
+  - The score set is the newborn bars closing on or after 2026-12-11. Gate 03a26699 never scored those, so this is not the reused holdout that rules out option (a).
+  - Admission: the record's own last `observed_at` must be on or after 2026-12-31, which is 28 days of kept blocks. The date is a literal compared with the record; no wall clock is read.
+  - Deciding input `o4_score_bars`, minimum 50 (a priori: the smallest n at which 0.15 is separable from 0.30).
+  - C1: plants P3 (an unstable vendor up to 40 h) and P2 (no rewrites) must be seen. P1 (stale then corrected) is reported as O4's known blind spot.
+  - C2: for crypto and fx, R4's revised share is at most half of R0's, with the fresh odd/even split agreeing in direction.
+  - C3: median deferral is at most 24 h (one T1 run day).
+- **Gate 7d906e6a, committed alone** (`scripts/mc_cl1200_o4_two_fetch.py`). It imports gate 03a26699's walk unchanged, and writes the o4e block before it scores anything.
+- **Admission run, results 08d71bc4 (section 7)**, record `artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json`:
+  - verdict WAITING, as pre-registered; the record ends 2026-12-18 16:49Z, and no real bar was scored;
+  - o4e FEASIBLE: `o4_score_bars` 317 (crypto 317, fx 484, US 716), read before scoring;
+  - C1 HOLDS: on P3, R4 consumes 0 bars before 40 h and revises 0 of 269, where R0 revises 0.753; on P2, R4 revises 0;
+  - on P1, R4 revises 0.622 against R0's 0.753. That is the stale-then-corrected case CL-1266's flag covers.
+- **What the mechanism does that the check does not require:**
+  - it scores the candidate rule only on bars no earlier gate saw;
+  - it states, in a plant, the vendor behaviour the rule cannot see, and names the mechanism that covers it;
+  - it refuses to score before the record is long enough, against a date fixed in advance rather than chosen once the data was seen.
+
+**Not built, stated.** No finalisation rule enters `bar_completeness`. T1 still consumes the first post-close vintage. CL-1266's flag marks each consumed return the vendor rewrote. On GREEN at the run of record, O4 for crypto and fx comes back as a PROPOSAL. It is a rule in a decision path, so it is not built by this addendum.
+
+**Break-test (addendum 411's seven):**
+- Reused holdout: cured by the 2026-12-11 score start.
+- Hindsight labels: none; R4 has no fitted parameter.
+- Small N per cell: the minimum of 50, met at 317.
+- Uncounted trials: O5 (BLIND) and the 2026-12-10 R4 readings are both on the record in section 5.
+- Cost differences: none; no cost path is touched.
+- A settled ruling it re-opens: none; R-CL1200-1 is unruled, and (b) is its recommendation.
+- An existing module it duplicates: none. `series.kept_blocks` is the recorder; it already keeps every replaced year block, and no pruning code was found (searched `adaptive_apex` for prune and unlink on the vintages tree). `research.first_print` classifies window bars; it sets no finalisation rule.
+
+**ask_readiness on the note, 2026-12-18: NOT READY.** F2 is now met: the o4e block is read before scoring. Three findings remain:
+- R1 and Q1 are on step-2 source rows S5 and S8. Dated correction 2.1 (d361159c) gives their locators and marks S8 NOT USED. The reader does not read corrections, and the committed rows are not edited (S6).
+- V1: 19 of 35 internal claims have no verdict for their current text. A `tools/verify_claims.py` re-run is a paid checker run, which needs Hussain's word; it is asked through amos-assistant.
+
+The build proceeds on Hussain's 2026-12-18 direction. The open readiness findings are carried here, not hidden.
+
+**Proof.** Research and a gate only: no code under `adaptive_apex/` changed, so no tests were run. The gate's exit code is 3 (WAITING), and its record is committed with the results.
+
+RULINGS: R-CL1200-1 PROVISIONAL, route (b), self-resolved under Hussain's 2026-12-18 direction and routed to amos-assistant. Break-test: gate 03a26699 BLIND (section 5); the held-out score start; plant P1. NOT READY on R1, Q1 and V1, stated above.
+
+FILES. `research/R-CL1200-1-finalisation-lag-four-steps.md` (sections 6 and 7), `scripts/mc_cl1200_o4_two_fetch.py`, `artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json`, `adaptive_apex/governance/fold_notes/F43-TRUSTED-PREFIX-UNENFORCED.json` (CL-1200 DONE, provisional), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- RULING CL-1200 — R-CL1200-1 is PROVISIONAL route (b), waiting on Hussain's confirm. The paid V1 checker re-run is also asked.
+- OWED — CL-1200: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 against the live store, with `--out artifacts/mc_cl1200_o4_two_fetch.json`. On GREEN, O4 for crypto and fx returns as a proposal. On RED, O3 (CL-1266's flag) stands.
+- LIMIT — O4 is blind to a vendor that serves the same stale value twice and then corrects it (plant P1). CL-1266's flag is the cover.
