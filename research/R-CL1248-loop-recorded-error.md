@@ -10,6 +10,8 @@
 
 **Four-step: step 3 of 4**
 
+**Four-step: step 4 of 4**
+
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -130,3 +132,51 @@ Script `research/data/R-CL1248-1/step2_reset_2026-12-18.py`, output `.json` besi
 - **What would make it dishonest:** a page per field or per cycle (fatigue), a whole-file read on every poll, or a census RED (R-12). Each is excluded by construction and planted in the gate.
 
 **Agreement:** the code (the writers carry the failure on the row, by design), the ruling (R-12 AMBER only, a sibling P1 page with a run of 3) and the research (Yuan: a log-only handler ignores the error; Huang: a liveness grade reads healthy over it) agree that the census must not read GREEN over it and that someone must be told. They DISAGREE on whether a recorded error may page: SRE ch. 6 says page on symptoms, not causes. Our reading (2.1) is that the failed sub-task IS the loop's own learning function, so it is a symptom here. That is the provisional half of R-CL1248-1.
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1248_loop_error.py
+
+The gate is committed ALONE, after this section and before any build code or scored run. Fixed seeds 20261218 and 1248, plus one fresh seed at run time, named in the results. Every invariant is exact, and one miss is RED. Materiality: a second page for one episode, a whole-file read on an alert poll, a census RED, or a reader that disagrees with the forward replay is the defect itself, so no tolerance is meaningful.
+
+**What exists, checked at step 4** (`tools/capability_inventory.py --check`):
+- `recorded_error`, `loop_error` and `error_field` match no module.
+- `tail_read` names `governance/jsonl_rows.py` (`parse_lines`: NUL and torn-tail aware). The reader REUSES it for the bytes it reads.
+- `repeat_failure` names `health/repeat_failure.py` (extended here) and `health/forward_lane.py` (forward lanes, unrelated).
+- `progress ledger` names `spec_requirements`, `checkers/productive`, `hunt_allocation` and others. None reads an error field.
+- `learning_health.presence_refresh_receipt` reads one field forward over the whole fabric ledger, and stays as it is.
+
+**The interfaces the build will expose, named now so the gate is written against them:**
+- In `adaptive_apex/health/repeat_failure.py` (PURE: no clock, no store write):
+  - `ERROR_FIELD`: the compiled grammar `(^error$|^errors$|_error$|_errors$)` on a key.
+  - `error_fields(row) -> tuple[str, ...]`: the dotted paths, at any depth (lists as `[]`), whose key matches and whose value is not empty (`None`, `""`, `[]`, `{}`, `0`, `False` are empty). Sorted.
+  - `LoopErrorRun`, frozen: `loop`, `ledger` (the relative path), `length`, `onset_day` (the onset row's `cycle_on`), `onset_offset` (the byte offset where the onset row begins), `fields` (the union over the run, sorted), `newest_error` (the newest row's first error value, as text, 200 chars), `bytes_read`.
+  - `open_error_run(path, *, loop, ledger) -> LoopErrorRun | None` reads BACKWARD from the end in 64 KiB blocks and stops at the first row that parses clean, or at the start of the file. It returns the run at the tail when its length is >= 1, else None. A NUL run or torn tail is skipped (by `jsonl_rows.parse_lines`), never counted as a clean row and never as an error row.
+  - `loop_error_runs(root, *, n) -> list[LoopErrorRun]`, one per loop in `loop_stages.LOOPS` whose tail run has length >= n, in `LOOPS` order.
+- In `adaptive_apex/health/loop_stages.py`:
+  - `cap_for_recorded_failure(outcome, detail, run) -> (outcome, detail)`. GREEN with a run gives AMBER, and the detail is prefixed with the run's fields, length and onset, plus *"capped by a recorded failure; the stage it belongs to is not located"*. Every other input is returned unchanged.
+  - The stage4_self and stage5_cross receipts pass through it with `repeat_failure.open_error_run(...)` at `n = repeat_failure.RUN_FLOOR`.
+- In `adaptive_apex/alerts/rules.py`:
+  - `loop_recorded_error(root, *, n=STATION_FAILING_N) -> (candidates, notes)`, wired into `evaluate`. One P1 Candidate per run, with key `loop_error:<loop>:<onset_day>:<onset_offset>`, title `LOOP RECORDING ITS OWN FAILURE`, body (fields and length, onset, newest error, ledger path), source the ledger.
+
+**The invariants.**
+- **M1, the live record, read-only.** On each of the three live progress ledgers, `open_error_run` equals a forward whole-file reference replay (step 2's walker) EXACTLY on `length`, `onset_offset` and `fields`. The fabric's run is REPORTED (176 on 2026-12-18; it may since have changed), not predicted.
+- **M2, planted ledgers.** 300 worlds per seed: 1 to 400 rows; error fields at depth 0 to 3 under matching and non-matching names (`error_count`, `errored`, `t0_rc`, `rc`); empty values of every kind; some ledgers ending in a NUL run or a torn tail. The backward reader equals the forward reference on every world, with the block size forced as low as 64 bytes so rows straddle block edges.
+- **M3, one page per episode.** A ledger grows row by row, and `loop_recorded_error` is polled after each append. Per episode of length >= N there is exactly ONE distinct key, and it is stable while the episode grows. An episode of length < N produces no key. A new episode after a clean row produces a new key.
+- **M4, the census never reds and only lowers GREEN.** Over every (outcome in GREEN/AMBER/RED/SKIPPED) x (run None / length < N / length >= N): the result is AMBER exactly when the outcome is GREEN and the run is >= N; otherwise the outcome is unchanged; RED is never produced.
+- **M5, the poll reads the tail only.** On the live creation ledger (about 117 MB, no error field) `bytes_read` is <= 64 KiB. On a planted 50 MB ledger with a 3-row tail run it is <= 128 KiB.
+- **M6, N agrees.** `rules.STATION_FAILING_N == repeat_failure.RUN_FLOOR`, so the census and the page turn together.
+- **M7, the declared residue.** An alternating clean/failing tail pages nothing and caps nothing. That is asserted as the STATED non-detection (3.1 item 3), so a later change that silently closes or widens it is seen.
+- **M8, the gate's own plants.** Each must turn its invariant RED:
+  - (a) a key per field turns M3 RED (more than one key per episode);
+  - (b) a key on the run's length or a row count from the tail turns M3 RED (the key slides);
+  - (c) a forward whole-file reader turns M5 RED;
+  - (d) a census cap that returns RED turns M4 RED;
+  - (e) a grammar that also matches `rc` turns M2 RED (the forward reference uses the stated grammar).
+
+**Plants and twins in the test file** (`tests/test_cl1248_loop_recorded_error.py`), each plant RED on HEAD before the build:
+- P1: a fabric ledger ending in 3 rows carrying `presence_refresh_error` gives one P1 `loop_error:fabric:...`. TWIN: 2 such rows give none.
+- P2: a tester row with only `forward_learning.g3_error` set counts as in error. TWIN: `error_count: 5` and `t1_rc: 1` alone do not.
+- P3: `cap_for_recorded_failure("GREEN", ..., run of 3)` gives AMBER, naming the field. TWIN: no run leaves GREEN unchanged, and RED is never returned.
+- P4: the key is the same at run lengths 3 and 5, and a new episode after a clean row gives a new key.
+- P5: on a 20 MB planted ledger with a clean tail, `bytes_read` <= 64 KiB.
