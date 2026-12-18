@@ -492,3 +492,56 @@ Two ranges fall inside the live 0.09-0.34: **15-39** and **16-40**. The gate run
 Every criterion, (F) included, must hold in each. A verdict that holds in one calibration only is not a verdict.
 The gate is a new file, `scripts/mc_r_cl1443_2b_persistent_queue.py`, committed alone after this section. The
 criteria, seeds and decision rule are section 15's, unchanged.
+
+## 17. Step 4 (round 2): results of record, gate 4 (against the pre-registration f8f12391, section 16.1, over 72331a09)
+
+Gate `scripts/mc_r_cl1443_2b_persistent_queue.py` (0355ba19). It runs gate 3 (c4264524) unchanged in W15 and W16.
+Record: `research/data/R-CL1443/gate4_2b.txt`.
+
+| world | (F) OFF deferred/run | O2r (a,b,c,d) | O2p (a,b,c,d) | RED P-GATE | outcome |
+|---|---|---|---|---|---|
+| W15 (cap 15-39) | 0.226 FEASIBLE | pass, pass, pass, pass | pass, **FAIL**, pass, pass | caught | ADOPT O2r |
+| W16 (cap 16-40) | 0.133 FEASIBLE | pass, pass, pass, pass | pass, **FAIL**, pass, pass | caught | ADOPT O2r |
+
+MIXED passes, OFF / O2r / O2p:
+- W15: 217/219/213, 213/210/204, 203/207/195.
+- W16: 200/200/194, 189/190/189, 210/213/214.
+tier3 tries under O2r equal OFF's on every seed and in both worlds (347, 369, 335; 373, 364, 375).
+
+**Disposition, by the rule fixed in section 15: ADOPT O2r, the alternative,** built PROVISIONAL after this
+session's clear (CL-692: CL-1458 was built in this window). O2p, the step-3 recommendation, failed (b) in both
+calibrated worlds. Under the rule its failure hands the adoption to O2r, and the recommendation is restated here
+as O2r.
+
+**The finding, which the build carries in its own words (R3).**
+- In a queue that drains, as the live one does, a try-order reader changes WHEN a cell is tried within the cap,
+  not WHETHER it is tried. tier3's try count is identical to OFF's.
+- The pass differences are within a few passes either way (O2r: -3 to +4 against OFF).
+- So O2r closes CL-1443's missing link (the weight now has a consumer, and a demoted class is deferred, never
+  excluded, while the queue drains), and its effect on what PASSES is near zero at these sizes.
+- Together with P-R40's own near-stillness (0 to 4 steps in 24 phases), the passing learning loop is wired by
+  this build but carries little information. That is CL-1137's finding again (too few outcomes per unit), and it
+  is stated, not hidden.
+- O2r is preferred over O2p in a draining queue because O2p's seeded draw moves cells across the whole tier,
+  with front-loaded table cells included, for no gain.
+- Round 1's fresh-queue world, where O2r excluded a class, remains the case to watch. If a capped arm ever stops
+  draining, a 0.9 class is deferred until it drains. The build logs the deferral per class so that case can be
+  seen.
+
+**Simulation leg:** scripts/mc_r_cl1443_2b_persistent_queue.py (R24 literal: RED plant P-GATE, healthy O2r and
+O2p, worlds W15 and W16, seeds 1443, 20261218, 7; runs scripts/mc_r_cl1443_2_persistent_queue.py unchanged)
+
+**Agreement:**
+- The legs AGREE on the site:
+  - the record (R-CL-30, P-R38's pin) and the sources (S4: the learned quantity is the prior on what is tried;
+    S6: the shadow stays outside) put the reader at the try order;
+  - the calibrated simulation shows that it neither starves a class nor costs passes there.
+- They DISAGREE on the form:
+  - S8-S10 favour a proportional draw over greedy;
+  - in our draining queue, greedy O2r passes (b) and O2p does not. S10's own clause explains it: greedy is
+    rate-optimal given enough randomness in the contexts, and a queue that refills and drains every sweep
+    supplies it.
+- The live deferral (9-34%) is what reconciles them. Where the queue stops draining, the sources' warning
+  returns, which is round 1's result.
+
+**Four-step: step 4 of 4 (round 2)**

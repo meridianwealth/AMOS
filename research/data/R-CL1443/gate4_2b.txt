@@ -1,0 +1,40 @@
+===== W15 (cap 15-39) =====
+ZERO seed 1443: OFF passes 185 tier3 347 steps 0 | O2r passes 185 tier3 347 steps 0 | O2p passes 185 tier3 347 steps 0 | P-GATE passes 186 tier3 0 steps 0
+    OFF deferred/run 0.194 backlog 0; tries OFF {'unmeasured|u': 8456, 'tier1|u': 1952, 'tier2|u': 1341, 'tier3|u': 347}
+ZERO seed 20261218: OFF passes 184 tier3 369 steps 3 | O2r passes 184 tier3 369 steps 3 | O2p passes 184 tier3 369 steps 3 | P-GATE passes 181 tier3 0 steps 0
+    OFF deferred/run 0.196 backlog 0; tries OFF {'unmeasured|u': 8427, 'tier1|u': 1964, 'tier2|u': 1336, 'tier3|u': 369}
+ZERO seed 7: OFF passes 172 tier3 335 steps 0 | O2r passes 172 tier3 335 steps 0 | O2p passes 172 tier3 335 steps 0 | P-GATE passes 186 tier3 0 steps 0
+    OFF deferred/run 0.289 backlog 5; tries OFF {'unmeasured|u': 8490, 'tier1|u': 1908, 'tier2|u': 1358, 'tier3|u': 335}
+MIXED seed 1443: OFF passes 217 tier3 347 steps 1 | O2r passes 219 tier3 347 steps 3 | O2p passes 213 tier3 347 steps 2 | P-GATE passes 219 tier3 0 steps 1
+    OFF deferred/run 0.194 backlog 0; tries OFF {'unmeasured|u': 8456, 'tier1|u': 1952, 'tier2|u': 1341, 'tier3|u': 347}
+MIXED seed 20261218: OFF passes 213 tier3 369 steps 3 | O2r passes 210 tier3 369 steps 3 | O2p passes 204 tier3 369 steps 3 | P-GATE passes 216 tier3 0 steps 1
+    OFF deferred/run 0.196 backlog 0; tries OFF {'unmeasured|u': 8427, 'tier1|u': 1964, 'tier2|u': 1336, 'tier3|u': 369}
+MIXED seed 7: OFF passes 203 tier3 335 steps 0 | O2r passes 207 tier3 335 steps 1 | O2p passes 195 tier3 335 steps 1 | P-GATE passes 221 tier3 0 steps 1
+    OFF deferred/run 0.289 backlog 5; tries OFF {'unmeasured|u': 8490, 'tier1|u': 1908, 'tier2|u': 1358, 'tier3|u': 335}
+(F) OFF mean deferred/run 0.226, live range (0.09, 0.34): FEASIBLE
+criteria O2r: {'a': True, 'b': True, 'c': True, 'd': True}
+criteria O2p: {'a': True, 'b': False, 'c': True, 'd': True}
+criteria P-GATE: {'a': True, 'b': True, 'c': False, 'd': False}
+RED P-GATE (d): RED-AS-EXPECTED
+OUTCOME: ADOPT O2r (the alternative)
+===== W16 (cap 16-40) =====
+ZERO seed 1443: OFF passes 173 tier3 373 steps 0 | O2r passes 173 tier3 373 steps 2 | O2p passes 173 tier3 372 steps 1 | P-GATE passes 176 tier3 0 steps 0
+    OFF deferred/run 0.106 backlog 13; tries OFF {'unmeasured|u': 8566, 'tier1|u': 1869, 'tier2|u': 1275, 'tier3|u': 373}
+ZERO seed 20261218: OFF passes 167 tier3 364 steps 1 | O2r passes 167 tier3 364 steps 2 | O2p passes 167 tier3 364 steps 0 | P-GATE passes 176 tier3 0 steps 0
+    OFF deferred/run 0.139 backlog 0; tries OFF {'unmeasured|u': 8489, 'tier1|u': 1936, 'tier2|u': 1307, 'tier3|u': 364}
+ZERO seed 7: OFF passes 188 tier3 375 steps 4 | O2r passes 188 tier3 375 steps 3 | O2p passes 188 tier3 375 steps 4 | P-GATE passes 156 tier3 0 steps 0
+    OFF deferred/run 0.153 backlog 0; tries OFF {'unmeasured|u': 8575, 'tier1|u': 1880, 'tier2|u': 1266, 'tier3|u': 375}
+MIXED seed 1443: OFF passes 200 tier3 373 steps 3 | O2r passes 200 tier3 373 steps 2 | O2p passes 194 tier3 372 steps 1 | P-GATE passes 199 tier3 0 steps 0
+    OFF deferred/run 0.106 backlog 13; tries OFF {'unmeasured|u': 8566, 'tier1|u': 1869, 'tier2|u': 1275, 'tier3|u': 373}
+MIXED seed 20261218: OFF passes 189 tier3 364 steps 2 | O2r passes 190 tier3 364 steps 4 | O2p passes 189 tier3 364 steps 1 | P-GATE passes 116 tier3 0 steps 1
+    OFF deferred/run 0.139 backlog 0; tries OFF {'unmeasured|u': 8489, 'tier1|u': 1936, 'tier2|u': 1307, 'tier3|u': 364}
+MIXED seed 7: OFF passes 210 tier3 375 steps 4 | O2r passes 213 tier3 375 steps 2 | O2p passes 214 tier3 375 steps 4 | P-GATE passes 178 tier3 0 steps 0
+    OFF deferred/run 0.153 backlog 0; tries OFF {'unmeasured|u': 8575, 'tier1|u': 1880, 'tier2|u': 1266, 'tier3|u': 375}
+(F) OFF mean deferred/run 0.133, live range (0.09, 0.34): FEASIBLE
+criteria O2r: {'a': True, 'b': True, 'c': True, 'd': True}
+criteria O2p: {'a': True, 'b': False, 'c': True, 'd': True}
+criteria P-GATE: {'a': True, 'b': False, 'c': False, 'd': False}
+RED P-GATE (d): RED-AS-EXPECTED
+OUTCOME: ADOPT O2r (the alternative)
+OUTCOMES: {'W15': 'OUTCOME: ADOPT O2r (the alternative)', 'W16': 'OUTCOME: ADOPT O2r (the alternative)'}
+OUTCOME OF RECORD: ADOPT O2r (the alternative)
