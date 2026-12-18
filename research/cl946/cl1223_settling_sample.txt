@@ -1,0 +1,241 @@
+source cl1223_settlings.txt: 811 transitions; sample seed 1223, n 80; register 05-build/open-items.md
+
+#3	2026-11-02T11:15	c9a575ec	CL-53
+FIXED 2026-11-02 (addendum 1017), folded onto L95 `CR-HUNT-ALLOCATOR-LEARNER`: R-CL-14's split is spent as per-arm tier caps through `hunt_allocation.tier_admit`; the UU share is released while no UU lane runs (R-F07-1, provisional)
+
+#14	2026-11-03T11:11	e7c66042	CL-472
+FIXED 2026-11-03 (F104, addendum 1032, 60c0688f): the loop-stage parser folds a module name bound ONCE to a string into its path chains, matches by whole path component, reads a one-part join as a bare name and resolves a chain only on a unique store, so the projection's data/runs resolves and the backup record is told apart; any ambiguity left is named on every DOUBLE_LOOP receipt and the report line; gate scripts/mc_cl472_store_name_resolution.py GREEN (2,000 worlds, 0 wrong against 292 pre-fold)
+
+#27	2026-11-03T16:34	7d7784e8	CL-501
+FOLDED 2026-11-03 as `CR-FORWARD-EXPOSURE` (row L12; ledger addendum 1051, session prod-c5, F16#3). `holder_restatement.anchor_for` names a judgement day's distinct vintages as `candidates` with `ambiguous`. `history_change` locates today's file against every candidate: where they agree, the change and the verdict are the status quo's; where they disagree, the change reads `AMBIGUOUS_ANCHOR` and the reading reads UNMEASURED for the history, naming each candidate's kind. A forward divergence still reads DIVERGED. Gate `scripts/mc_cl501_anchor_ambiguity.py` GREEN: 3 seeds, 3 plants RED, the new reading never wrong against the vintage the judge read, the status quo wrong in 78 to 95 of 400 worlds. Live: 24 of 34 VINTAGE_AT_JUDGEMENT anchors are ambiguous, and 3 readings move INTACT to UNMEASURED (HOLD-TJX.US-1d, HOLD-ASML.AS-1d, HOLD-005930.KO-1d)
+
+#28	2026-11-03T17:22	2218283c	CL-490
+FOLDED 2026-11-03 as `CR-FORWARD-EXPOSURE` (row L12; ledger addendum 1053, session prod-c5, F16#3), as R-CL490-2 was ruled (addendum 1052). `t0_parity.VERDICT_SCOPE` reads "every_recorded": T0's verdict covers every recorded signal. `VERDICT_DOMAIN_MAX_TICK_BP` (5 bp of price) is declared beside it with 1052 as its basis, and every parity row carries its `domain`, naming a leg whose print is coarser. All 47 live legs are in domain (coarsest 1.88 bp). S-BG-7669 and S-BG-7685 hold T2 promotion until the operator rebase. *Before it:* *Dated note 2026-11-03 (session prod-c5, F16#3, ledger addendum 1050):* the whole-record verdict landed DORMANT and is NOT ADOPTED (`t0_parity.VERDICT_SCOPE` ships at "window"; adoption is that one word). CL-482 landed first as 2abd1139 (item ii). The pre-registered false-alarm measurement of item (iii), `scripts/mc_cl490_whole_window.py`, read 0.015 (3 of 200) on one of three seeds against the F16 gate's 0.01 bar, so by item (iii) it RETURNS AS A FINDING. All three false alarms are prompt-dividend worlds printed at 2 decimals, a tick of 9.5 to 88 bp of price, where re-rounding moves a threshold. The live estate's coarsest print is 1.88 bp, and the shipped verdict on the 47 live legs adds 0 alarms. RECOMMENDED, for Hussain: adopt with a declared domain of prints no coarser than 5 bp of price. Confirmed GREEN on three fresh seeds under a rule written first (0 of 489 in-domain false alarms). Research note `research/R-CL490-whole-window-parity.md`
+
+#31	2026-11-03T18:14	a098700a	CL-496
+FIXED 2026-11-03, disposed FOLDED_DONE (no register row; ledger addendum 1055, session prod-c5, F124#2). `_wilder_rsi` counts its 50 x n seed in bars that MOVE an average and still steps every bar, so a flat run longer than the seed can no longer start the window inside it. `WILDER_SEED_BARS`'s "exact for any n" is struck in place. Gate `scripts/mc_cl496_wilder_seed.py` GREEN: full-history Wilder matched with worst difference 0 on 600 planted worlds and 213 live caches; the status quo reproduced 41.88 / 29.13 points on AUDZAR / CADZAR; 0 rsi2_trend positions moved; plants RED. The gate's proof check refuted the note's first argument (that zero bars can be deleted), and the argument was corrected, not the check
+
+#34	2026-11-04T15:45	793d9483	CL-502
+FOLDED 2026-11-04 onto `CR-LOOP-RECORD` (row L56; session prod-2f, addendum 1062): a hold judgement is journaled write-ahead through `loop_record.Judgement`, the seam `journaled_judge` now shares, with the intent before the pool registration, so a kill reads OPEN_ABANDONED and a raise OPEN_RAISED; a hold row carries `batch_id` and `record`, and `data_as_of` is the held window's last date. `tools/judgement_record.py`, which raised KeyError on these rows from 2026-10-29, reads again and splits the count by judge. Gate `scripts/mc_cl502_hold_run_record.py` GREEN on 600 worlds, 5 of 5 plants RED. The 204 rows of 2026-10-29 stay without a record and are counted in `rows_without_run_record`; the hold screen is a look and is not journaled
+
+#50	2026-11-04T21:48	9a196444	CL-423
+FIXED 2026-11-04 (F118, addendum 1080, 172f9f00, 911d81a8, dff146e4, a869b956, d08ef993)
+
+#56	2026-11-04T21:48	9a196444	CL-470
+FIXED 2026-11-04 (F118, addendum 1080, fd298522)
+
+#64	2026-11-04T21:48	9a196444	CL-543
+FIXED 2026-11-04 (F118, addendum 1080, dff146e4)
+
+#87	2026-11-09T22:57	9a5b6f1d	CL-592
+FIXED 2026-11-09 (addendum 1103, commit 9b48c0b8): a GREEN is read on any commit whose closure digest (git blob ids of the gate, its import-and-string closure and the config and pin inputs) is equal; clock-reading and live-store gates are keyed by run date (R-CL592-1); the release gate, the nightly promotion and the attribution write keyed rows and never read them; one closure key runs one at a time across sessions; a base RED is read back on the same base commit only (R-CL592-2); G is skipped once another check failed (R-CL592-3); verify without tests reads T's static half, so the queue's submit refuses it; gate `scripts/mc_cl591_cl592_close_cost.py` GREEN on two seeds with six plants RED; all three rulings self-resolved, provisional
+
+#96	2026-11-10T11:17	c8285e85	CL-610
+FIXED 2026-11-10 (ledger addendum 1112, commit dbb92a0d): a head that reads red in the close's linked tree is run once in an unlinked clean tree (`HeadWorktree(link=False)`), and green there reads ENV naming the layout; simulated 1.000 ENV on layout worlds at flake 0 against 0.000 before
+
+#120	2026-11-11T12:16	83ccdca7	CL-624
+FIXED 2026-11-10 (4130af0e; ledger addendum 1134): the two PreToolUse handlers for Write and Edit drop their `if` filter, so the hook judges a `.py` file wherever it is written; the hook's own `decide()` still returns at once for a non-`.py` path (measured cost ~63 extra hook starts and ~13 s a day across all sessions); Hussain's yes at prod-db's terminal. The managed fold `C:/t/f121/managed/managed-settings.F150.json` carries the same change, not installed. Verified 2026-11-11 by a probe from a session started after 4130af0e (prod-a1, refusal row d437a9f2f942-0): a Write of a trap `.py` to `C:/t/probe_f150b` was refused with the write_before_read clause and no file was created, and an ordinary `.md` outside the project was written normally
+
+#134	2026-11-11T15:29	a6857e50	CL-557
+FIXED 2026-11-11 (session A2, ledger addendum 1145, build commit 50873ba9): `adaptive_apex/testing/bar_refresh.py`, called by `scripts/loop_tester.py` `one_cycle` before T0, T1 and T2, asks the vendor once per leg whose newest closed bar the trusted prefix does not hold, timed by the later of the venue clock's close and R-TB-4's, through `fetch_memory.shared`; gate `scripts/mc_cl557_tester_bar_refresh.py` stale steps 0.1% against 27.6% before; FX close disagreement in `bar_scheduler` logged as CL-654; disposed FOLDED_DONE
+
+#137	2026-11-11T15:58	e927fbca	CL-541
+FIXED 2026-11-11 (session A6, ledger addendum of this date, commit 86775ac6): a fine fill is carried onto the judged series' own level by the fine feed's return over the delay window, fill = close[j-1] * fine(t) / fine(close j-1), so no leg is priced at the other feed's level; a fine feed with no close at that instant falls back as NO_ANCHOR (`adaptive_apex/research/fill_convention.py` `FINE_ANCHOR_POLICY`, "level" reverts). Pinned by `tests/test_f153_broker_bars.py` (plant and twin); gate `scripts/mc_f153_broker_bars.py` I1, I2 and P1 GREEN on four seeds
+
+#172	2026-11-12T14:14	da3800f6	CL-675
+FIXED 2026-11-12 (session A10, ledger addendum 1170, 86a323c8): submit pins the working-line tip when the submitting tree is behind it and says so, and refuses a tree holding commits the tip lacks, naming the sync; an explicit --at stands. Verified by `tests/test_cl673_rerun_pin_and_env.py` (the plant RED, its twin GREEN); the close runner restarted onto 86a323c8 at 13:49Z (its deploy decision)
+
+#175	2026-11-12T15:03	075a59b1	CL-637
+FIXED 2026-11-12 (session A4, ledger addendum 1175, 98c9ca89): `live_stores.outside_block` takes one CR LF or LF after the end marker as the block's own, and the block is written in the copy's line ending (`_newline_of`), so a CRLF regeneration adds no line and rewrites no ending; `tools/evidence_snapshot.py gitignore --write` now refuses any change to the bytes outside the block, which its line-membership check could not see. Verified by the same test file (the CRLF plants RED on HEAD, the LF twin GREEN) and the gate's K3, 200 of 200 random texts per seed
+
+#177	2026-11-12T15:05	dbd46110	CL-678
+FIXED 2026-11-12 (session A10, ledger addendum of this date, ab4d5f66): `tools/safe_commit.py` refuses an estate commit that adds a FAULT_CLASS key whose vault row the vault has not committed (`adaptive_apex/governance/fault_order.py`, keys read by the dict's AST), naming the rows and the act: commit the vault row first. Vault-row-first is always green for the census; class-first was the red. Fails open, said. Verified by `tests/test_cl678_fault_class_order.py` (the plant RED, its twin GREEN)
+
+#201	2026-11-13T16:06	a1117b9a	CL-686
+FIXED 2026-11-13 (session A2, ledger addendum 1189, build commit 8ed902d0; R-CL686-1 as ruled): `config/vintage_residue.jsonl` lists 831 residue rows in 85 ledgers (754 store vendor, 77 presample) by ledger, row as recorded, digest and observation stamp, written by `tools/vintage_residue.py` from the residue's own signature; `market_data.read_vintages` leaves them out and `as_recorded=True` returns every row as written. No ledger row is edited; the 16 orphan ledgers and the 155 derived rows are not listed. Through the door no root ledger ends on residue, and holder anchors and judged lookups are unchanged (research/R-CL686-vintage-ledger-residue.md section 7)
+
+#207	2026-11-13T16:47	2dd84521	CL-708
+FIXED 2026-11-13 (session A2, ledger addendum 1196, build commit b3ba5815): `adaptive_apex/governance/write_trap.py` `_environments` resolves the names the text determines (one binding site in the whole source, bound to a pure path expression; tuple assignments; a `for` over a literal sequence of pairs, inline or named, resolved per element so a loop's names stay paired), and `scan_tree` refuses a trap found under any resolution; the incident loop and the alias, tuple and one-constant forms are refused, and a two-file loop, crossed pairs and names bound to calls are not. Replay over 56,921 transcript calls: one new refusal, the incident itself; no new false refusal. Stated limit: names bound twice, function parameters, `zip` and comprehensions, mutated lists are still not read; `shared_watch` stays their backstop (research/R-CL708-write-trap-alias.md)
+
+#208	2026-11-13T17:02	7da9be69	CL-494
+FIXED 2026-11-13 (session A4, ledger addendum 1198, 35ef28e0): `creation_route.pass_kind` is the one owner of hunt vs nomination (`NOMINATION_ROUTES` = hold-premium, bucket-verdict; a row without a route predates route-v1 and is the hunt); the funnel measures the hunt on BOTH ledgers (the failures ledger held 170 hold rows too), prints nominations beside it, counts routes outside route-v1, and bounds its last-pass date to the day measured (HEAD named 2026-10-29 replaying 2026-10-15). Replay of the record 2026-10-02 to 2026-11-13: HEAD read FLOWING on 7 days (2026-10-29 to 11-04) with 0 hunt passes, the fix STARVING, none the other way. 10 plants RED on HEAD 4f4e1d6c, 3 twins GREEN. Found beside it: CL-709 (the funnel's 4 MB tail cuts its own window). `research/R-F127-hold-route-in-pass-readers.md`.
+
+#212	2026-11-13T18:14	a5b3ec58	CL-714
+FIXED 2026-11-13 in 7c543daa (F87, session A8): the raised row carries `labeller_version`, so scoring and the arm re-derive under the labeller that made the row
+
+#215	2026-11-13T18:24	d98f5a8b	CL-713
+FIXED 2026-11-13 (F79, session A5, build d682950f) - VenueFill carries price_units_per_money_unit (1.0 where fee and price share a currency); normalise_ibkr sets it from cost_registry.PRICE_UNITS_PER_LISTING_UNIT for a stock and None otherwise, and fee_bps is None rather than a fee over a notional in another unit. Plant and twins in tests/test_cl713_telemetry_fee_unit.py
+
+#217	2026-11-13T18:34	6e559846	CL-247
+FIXED 2026-11-13 (F76, session A6, build 50c73c6f, ledger addendum 1205): the coverage map carries addendum 1005's ruled exclusion (theme_coverage.VOCABULARY_DECISIONS) and re-asks the vocabulary act only when its premise fails, read from the fundamentals files' IsDelisted (60 point-in-time names, none delisted); the vocabulary is unchanged. Plant and twin in tests/test_cl247_vocabulary_decision.py
+
+#229	2026-11-13T20:26	7b13511b	CL-696
+CLOSED 2026-11-13 (addendum 1217)
+
+#232	2026-11-13T20:54	fdd7e8ee	CL-692
+FIXED 2026-11-13 (session A10, ledger addendum of this date, bd42c7ad), as RULED by Hussain ("A10's recommendation is accepted", ledger note dba4b93c under addendum 1182): `tools/fold_claim.py` writes the caller's observed session id on each claim and refuses a second BUILD claim in one context window (`adaptive_apex/governance/clear_rule.py` `decide`; record-only claims never refused; a returned red, an unobserved caller and the assistant role exempt); the refusal row is written before its words, relayed and acked by amos-assistant, paged P1 after an hour; the switch is ON unless a committed ruling naming CLEAR-SWITCH-<state> flips it, re-checked on every read; a submitted session waiting for a clear is told to his phone (P1 `clear_submit`), resolved by the clear. Verified by `tests/test_cl692_clear_rule.py` (plants RED, twins GREEN) and the replay gate `scripts/mc_cl692_clear_rule.py` (5 engineering contexts refused, 0 record-only, plants RED)
+
+#252	2026-11-16T18:25	14d259e8	CL-586
+FIXED 2026-11-16 (F118, session A7, build 084b0b47, ledger addendum 1250): the crash was in i2 (`_ibkr` priced every registry instrument as of the pin), not in `_book` alone. Both live inputs are pinned: I2 and I4 price schedules in force and recorded by KNOWN (ibkr_after_pin lists 5), the decision prices the book frozen from the r928 record (live book listed), and GBPUSD is read through live_root, with UNMEASURED on an empty window. The verdict it now reaches named CL-735. Research `research/R-CL585-586-pinned-oracles.md`.
+
+#259	2026-11-16T19:29	3f67dc29	CL-596
+FIXED 2026-11-16 (F118, session A7, build bd26702e, ledger addendum 1255): the test subtracts what a bare child of its own environment loads before any loop is imported, measured each run. In the sealed lane that is the guard modules the lane's sitecustomize injects; elsewhere it is empty. A plant sitecustomize turns HEAD's test RED, and the repair passes. Research `research/R-CL596-import-closure-lane-baseline.md`.
+
+#279	2026-11-17T11:30	7220412d	CL-550
+FIXED 2026-11-17 (F118, session A7, build a7f181ff, ledger addendum 1275): git_env.run_scratch retries the harness's own scratch git on four held-file texts (0.5/1/2/4 s, every retry printed; index.lock File exists never retried), and mc_cl368 and mc_f66 map a spent ScratchGitError to HARNESS_ERROR_RC (read ERROR, labelled ENV); test_backup and test_commit_guard use it in their helpers. tests/test_cl550_scratch_git.py, a real held .git/index: 13 of 13 RED on ebd07830, GREEN with the build; both gates GREEN under side-by-side load. The cause of the holds stays NOT LOCATED; the carried entries retire at the fold after a promotion under load reads them GREEN.
+
+#290	2026-11-17T15:42	35fcfd41	CL-36
+FIXED (Status written 2026-11-17 by CL-770, session A2, Hussain's "yes", ledger note f33d2db7; verified against the code at f33d2db7): `research/robustness_gate.py` no longer writes "KC1 not evaluated" on an evaluated door (the fallback is struck at its `_door` site and the reason comes from the owner's record, `kc1_record=kc.kc1_door.as_record()` in `scripts/loop_background.py`); legacy rows stay as written, by L05 (b)
+
+#322	2026-11-18T14:39	ea1a7964	CL-823
+FIXED 2026-11-18 (session A4, commit c4767934): the count pin moved 18 -> 50 by dated note, measured on the live targeting table (50 registered, 120 targeted, intersection empty; the meeting set by name unchanged); the pin RED on HEAD and GREEN after on a copy of the table. Cell 5's wider gap (live-lane pins deselected before landing) is NOT closed here: logged as CL-837 (F140, A9); disposed FOLDED_DONE
+
+#329	2026-11-18T16:36	eabcf284	CL-773
+FIXED 2026-11-18 (session A2, ledger addendum 1306, build 0fb27406). `assignment_health` names LEFTOVER_LOST, every addendum from 700 on whose LEFTOVERS block holds an untagged line or an id not active, with its session, in shadow, reopening nothing (59 addenda on the live ledger). Plants tests/test_cl773_leftover_nightly.py RED on eb1510a2, GREEN after
+
+#355	2026-11-18T20:01	7adbbd19	CL-836
+FIXED 2026-11-18 (F119, session A10, build 0851b28b, ledger addendum 1324): the build-start re-verify reads a behind worktree's surface files up to the LIVE head (safe_commit.changes_since upto=, fold_claim._reverify_end through live_root); its header says where it read; a live head it cannot read is said; uncommitted names stay against the tree's own HEAD
+
+#356	2026-11-18T21:29	4633b4b2	CL-57
+FIXED 2026-11-18 (F199, session A1, ledger addendum 1325): the four open items named at hand-off are closed by the F199 build: timing_skill has its caller (0b7da178), candidate_basis is derived (1e98583d), admissibility is given the family's last fix (63191c33), the universe's departures are read by the point-in-time companion (27151a7e); record-only kept (CL-721 a). *(2026-11-17, CL-770, session A2: still OPEN against the code at f33d2db7 and in no cluster; re-clustered by mechanism to F199-PIT-REPLAY-PROOFS under Hussain's "yes", ledger note f33d2db7, which covers this re-cluster. Open: the replay is wired record-only (CL-721); the universe half has no caller (`prospecting/departures.py`), so a replay trades survivors only)*
+
+#373	2026-11-19T13:55	5d906fc5	CL-860
+FIXED 2026-11-19 (F118, session A7, build 784e31aa, ledger addendum 1340): the release gate's compared suite (suite_compare.run_compared, deadline=True) and release.run_suite run every test of BOTH sides under F140's per-test deadline (3,600 s, reused), supplied from the plugin's own folder so the older base side carries it; a cut test reads failed or the side INCOMPLETE, never PASS, and its stack is kept in runs[side]["deadline_dump"]; the plugin now dumps past pytest's fd capture (a serial cut printed no stack before, the close path too); plants RED on HEAD, twin GREEN, focused 169/169
+
+#381	2026-11-19T14:38	03552ffe	CL-850
+FIXED 2026-11-19 (A2, F03): RULED by Hussain, "A for 850" (R-CL850-1, option A; ledger note 4332386b; addendum 1339). ISUS moved to CERTIFIED and a ratification ISUS -> PASS appended through ratify (60976f11); the eligibility registry is unchanged (CONDITIONAL, DR02) —
+
+#383	2026-11-19T14:53	7e6549c5	CL-877
+FIXED 2026-11-19 (F118, session A7, build d61b24c4, door 26dff8ec, ledger addendum 1346): sealed_suite.BASE_ARGV loads -p amos_test_deadline (both lane_argv and serial_argv), environment() appends the plugin folder after the guard and KEEP_ENV carries AMOS_TEST_DEADLINE_S, _pytest keeps run["deadline_dump"]; a looping test is cut at F140 per-test deadline (3,600 s, reused) and named instead of holding the lane to its 7,200 s bound; plants 3 of 3 RED on HEAD, focused 134/134, sealed live lane on d61b24c4 186/186
+
+#399	2026-11-19T16:11	2cf08385	CL-62
+FOLDED 2026-11-19 as `CR-BARCLOSE-OWNER` (row L04; ledger addendum 1345, session A1, F43#3): the KRX VenueCalendar (close 15:20, closing print end 15:30:30 Asia/Seoul) in session_calendar.py and .KO mapped to krx in bar_completeness.EQUITY_SUFFIX_VENUE (acc626a2), RULED (a) by Hussain (ledger note fe8a297e); .SW .AS .PA .CO .XETRA keep addendum 768's UNDETERMINED withhold. Was: *(2026-11-17, CL-770, session A2: still OPEN against the code at f33d2db7 and in no cluster; re-clustered by mechanism to F43-TRUSTED-PREFIX-UNENFORCED under Hussain's "yes", ledger note f33d2db7, which covers this re-cluster. Open: `.KO` and other suffixes stay UNDETERMINED (CL-182), and legacy caches without the record (134 of 146) exclude nothing (CL-183))*
+
+#404	2026-11-19T16:25	5a49a5a8	CL-847
+FIXED 2026-11-19 (A2, F03): screening is read after admission as well as at the intake, so an instrument (or basket member) whose screening does not allow testing HOLDS by name at T1 paper (887931dc, ff3c4d5d; ledger addendum 1339) and at T2 (81b88df9, recorded in the CL-814 addendum to follow); its fills stay in its pool —
+
+#413	2026-11-19T16:57	c81c3389	CL-827
+FIXED 2026-11-19 (F09, session A10, build 77b5772d, ledger addendum 1360): a judged row now carries an inputs manifest (every door-moving judge input by identity, an absent input named as absent; adaptive_apex/research/judged_replay.py), its code is joined per run (record.run_id -> journal run_start.code -> release), and scripts/replay_judged_row.py replays a row on its recorded code and attributes a disagreement (DATA, CODE or INPUT). AZN.US S-BG-22042 reproduces exactly on release r20261028-c10a975 and flips only with the CL-476 fill plan: cause INPUT. The claim was narrowed: the code WAS joinable through the journal, unperformed
+
+#426	2026-11-20T11:04	059ed252	CL-804
+FIXED 2026-11-20 (F156, session A6, build 31bddadd; ledger addendum 1369 580885ea; research/R-CL804-gate-normalise.md): crypto_screener_v1 calls crypto_screening.normalise, the one declared normaliser, and holds no strip of its own. ETH-EUR, ETH-BTC, BTC-USDT, ETH.US and UNI-EUR read PENDING under their own spelling, not APPROVED. Measured before the swap on the live stores: 1,112 crypto spellings, all -USD, the HEAD screener and the fixed one give the same verdict on 1,112 of 1,112. Register row G35's done criteria are met; admitting another quote is a ruling on SECTION8_QUOTE_CURRENCIES
+
+#434	2026-11-20T11:31	5488ab8a	CL-900
+FIXED 2026-11-20 (F241, session A13, build a1fc1929, ledger addendum 1375). The file's five assurance runs take an empty estate root of their own; `tests/test_cl900_assurance_own_estate.py` carries the plant (an estate holding a proposals record reads CORRECT `fine`) and the twin (run from inside such a tree with an own root: `not graded`, page says NOTHING RAN). 12 collected, 12 passed before and after. The product is unchanged: grading a linked tree's live records under CORRECT is R-4's ruled behaviour
+
+#443	2026-11-20T12:06	3eeb7d5a	CL-919
+FIXED 2026-11-20 (F206, session A7, fix 328a7494; the dated note of 2026-11-20 under ledger addendum 1372): `main` requires the registered live root and holds the venue account's anchored lock before `_probe` builds the adapter; `tests/test_f105_money_path_root.py` 17 collected, 17 passed at the tip, and the script's own tests 11 collected, 11 passed
+
+#448	2026-11-20T13:12	01b6f5b6	CL-800
+FIXED 2026-11-20 (F205, session A4, ledger addendum 1386, build 5609de93): `adaptive_apex/runtime/pipeline.py` `RuntimePipeline._venue_identity_halt` is asked right after COMPONENTS and before the first stage that reads a venue; unless the instrument's venue and the event's are the same non-empty string (exact, never case-folded) the call is SKIPPED at stage VENUE_IDENTITY, NO_TRADE, reason `VENUE_IDENTITY:spec=<a>:event=<b>`, nothing judged or priced; no flag or collaborator reaches it. Plants `tests/test_cl800_venue_identity.py` (9 RED before, 11 passed after); gate `scripts/mc_cl800_venue_identity.py` GREEN on seeds 800, 4472 and 20261120, three plants RED. Register row H2 marked BUILT.
+
+#453	2026-11-20T13:36	ffb7e3a6	CL-894
+FIXED 2026-11-20 (F239, session A3, build 3d7fcd36, ledger addendum 1391): the caller was the sweep-end regime-proposal stage (`regime_proposals.sweep_once` -> `market_data.get_daily`), which in a worktree FETCHED ten series from the vendor before the refused publish; the gate's world now plants the regime universe's daily cache, re-points `market_data.CACHE` into the world and refuses and names a network reach as an I5 leak. Gate GREEN on seed 20261007 (228 calls, 62 ledgers, 6 of 6 plants caught, digest stable) and fresh seed 131936; `tests/test_cl894_noop_gate_data_layer.py` 8/8 (the plant RED on a319bb65 first). The planted world inputs are R-CL894-1, PROVISIONAL with amos-assistant
+
+#456	2026-11-20T13:56	ce9c58de	CL-883
+FIXED 2026-11-20 (F119, session A10, build 113de914, ledger addendum 1392): the hook and the route read ONE counting rule, session_identity.counted_namesakes (CL-767's rule moved out of reading() unchanged); the hook prints NAME COLLISION only for what the route counts and a NAME VIEWER line naming each parked viewer and its job (nothing to close). 25 new tests, 8 RED on HEAD, all 16 hook-against-route cells green; focused 375/375. Shares CL-767's open world-K exposure (note section 7)
+
+#478	2026-11-20T15:42	980952e5	CL-947
+FIXED 2026-11-20 (F247, session A4, ledger addendum 1408, build 8f43de27): `adaptive_apex/governance/provisional_build.py` `admit` (every blocking row cited by a note READY on ask_readiness, none of the three kinds Hussain kept: Sharia, live orders or money, F203); `tools/fold_claim.py --provisional NOTE` records it on the claim row; `dispatcher.pick_next` hands an admitted researched cluster for a PROVISIONAL build. Plants `tests/test_f247_claim_route.py` (test_cl947_*)
+
+#487	2026-11-20T16:41	e8e3aefa	CL-938
+FIXED 2026-11-20 (F249, session A6, build b0bf728c, ledger addendum 1416): a note with no results reads IN PROGRESS (the steps read so far, each with its commit) or UNREADABLE: no heading opens any step, naming each heading that names a step but is not read as one; of 465 notes that read only no results heading, 369 now read no step read and 96 IN PROGRESS. Tests as CL-922.
+
+#490	2026-11-20T16:49	afb16f1a	CL-942
+FIXED 2026-11-20 (A9, F27): a claim of ONLY the door's own two lines (`benchmark.py` FAULT_CLASS, `fold_clusters.py` CLUSTERS) is a RECORD claim in `tools/fold_claim.py` (`door_record_claim`), granted past an open or deferred ruling and marked `ruling_check: record`; any other unit is a build claim, refused as before. Build 9c6c6d8b, ledger addendum 1420; replay gate `scripts/mc_cl942_record_claim.py` GREEN (32 of 32 live blocked clusters), `tests/test_cl942_record_claim.py` 25 passed.
+
+#495	2026-11-20T17:29	cd4f3fa3	CL-959
+FIXED 2026-11-20 (F256, session A1, build 245af6d6, ledger addendum 1422)
+
+#525	2026-11-30T18:58	abbefc78	CL-982
+FIXED 2026-11-30 (F91, session A14, build c499d622, ledger addendum 1461): `handoff_check.open_fault_rows` returns every undisposed row, padded or not, at any width, and `misshaped_open_rows` names the unreadable ones. Corrected consequence: check R reads the id index, not this reader, so it was not bypassed; `_judge_reds`, `tools/promote.py` and the fold gates read a dropped OPEN row as CLOSED. Pinned by `tests/test_cl982_misshaped_open_rows.py`. Was: OPEN
+
+#533	2026-12-01T05:16	16bbdfb4	CL-1012
+FIXED 2026-12-01 (F236, session A6, build 02b1e619, ledger addendum 1467): `tools/r24_conformance.conforms` names 'seeds is not a dict' through `r24_seeds.seeds_of`, and `survey` reads a seedless replay's stated reason as one entry, never its characters. Plants RED on 9c743bb5, 8 of 8 after
+
+#546	2026-12-01T14:50	6a85605e	CL-1001
+BUILT 2026-12-01, PROVISIONAL (R-CL1001-1 option A, with Hussain; built on the standing rule "a ruling never parks a build", relayed by amos-assistant). Session A2, F265: 967b1dfe the runner skips a stale close and the dispatcher reads each hand against its own closes (addendum 1455); 977f0182 a hand whose close went stale stays its owner's work, a stale-cancelled close's successor keeps its queue place, and no stale close is cancelled while the register's two copies disagree (addendum 1483). tests/test_cl1001_stale_close.py 23 passed.
+
+#555	2026-12-02T12:28	97f79b2b	CL-784
+FIXED 2026-12-02 (A3, F70): `series/provenance.require_continuous` refuses a holed 24/7 series at load and names each run; `loop_first_pass._load_btc` (all six readers, not three) goes through it; 2025-11 restored from the archive's own vendor (Binance, the bars either side byte-identical; 3,210 bars); the 44 trials the hole fed are named in `artifacts/cl784_btc_archive_hole/fed_trials.json` (the one held-out read FAILED). ledger addendum 1496, build f3db4d16, research/R-F70-CL784-CL816-data-gap-rows.md.
+
+#565	2026-12-02T17:11	fad68c7d	CL-15
+BUILT 2026-10-07, PROVISIONAL (R-F18-1, addendum 614; re-measured 2026-12-02 in addendum 1507: NEVER 1,590 / SHORT 1,892 / SUFFICIENT 241 of 3,723 recorded; no new build)
+
+#566	2026-12-02T17:11	fad68c7d	CL-97
+BUILT 2026-12-02, PROVISIONAL (R-CL97-1 option A, d955ce73, addendum 1507: a daily print is set to the previous close only where the instrument's own cached 1h record refutes it; research/R-CL97-1-bad-print-alter.md)
+
+#569	2026-12-02T17:20	0aa46d4f	CL-1032
+FIXED 2026-12-02 (F25, session A1, build 8ccc9431, ledger addendum 1508): a dated note in the H37 text of amos_health_checker_v10.yaml corrects the stale clause; the derived MD is unchanged
+
+#579	2026-12-02T17:58	32ea8180	CL-792
+DONE 2026-12-02 — closed ON THE RECORD (ledger addendum 1517, session A15, F203): ARCH-06 §28 already states it, *"[AMENDED v1.3] D6. RECOVERY is an environment reachable from every stage, not a stage in its own right."*, and the code conforms (`adaptive_apex/governance/authority.py`); no ask raised (R2); amos-assistant's direction 2026-12-02
+
+#587	2026-12-02T19:02	6c41cdc9	CL-994
+FIXED 2026-12-02 PROVISIONAL (session A3, F266): R-CL994-1 option R2 built at 9c64a5a5 — pool_deflation.read_pool counts a -NESTED look in its own cell (a look-only cell counts UNMEASURED_CELL_K, a non-flat or unknown w adds one) and names nested_looks on every reading; run_nested_test records w_form; ledger addendum 1529 (8fd20611); the count itself, R-CL994-1 (R2 or C1), asked through amos-assistant
+
+#603	2026-12-03T02:01	16a9a8c7	CL-793
+FIXED 2026-12-03 (F203, session A2, build 934635d0, ledger addendum 1564; closed with CL-794 as addendum 1542 item 3 ratified, GOV-Q2 and GOV-G5 together): G4-3 is APPLICABLE and declined BLOCKED on an order; the Milestone 8 register declines nothing. `tests/test_cl794_order_only_blocked.py`
+
+#615	2026-12-03T11:26	5da8686f	CL-1040
+FIXED *(2026-12-03, session A5: built f793e504, ledger addendum 1574; a git call that did not answer (a timeout, or git could not run, or a non-zero exit of the graded tree or history read) makes a row that would be refused read GIT-UNANSWERED, and no failed answer is cached; verified by tests/test_cl1040_cl1050_git_silence.py)*
+
+#635	2026-12-04T12:40	a49b95c5	CL-1056
+FIXED 2026-12-04 (F120, session A6, fix dd3b2724; ledger addendum 1608 52d4738a): tools/nightly_phases.py calls utf8_stdio() first in main, the CL-853 form. At d14956c1 the census tests/test_cl853_tool_console_utf8.py no longer names it; its remaining red is tools/queue_ab_readout.py, CL-1064.
+
+#651	2026-12-04T18:38	02f21e78	CL-1074
+FIXED 2026-12-04 (F58, session A4, build 567f5098, ledger addendum 1628): a reserved-name component is stored as `_rn_<name>` (recorded per entry as `tree`); every snapshot proves its tree before the ref moves; `holds` reads the tree; an unkept carried entry is re-captured at the next take. The aux history before the build stays lost
+
+#663	2026-12-04T20:36	e3648573	CL-971
+FIXED 2026-12-04: BUILT f6fbd2ca (F35, ledger addendum 1636, research/R-CL971-by-reference.md, session A2). ruling_record.reference_segments reads "RULED/RATIFIED on the same words" as the ruled segment before it, with its one quote (1095's CL-59/76/97, 1116's CL-560); kept apart from ruled_segments (CL-394's invariant); the adopt authority does not read references.
+
+#665	2026-12-04T20:36	e3648573	CL-1066
+FIXED 2026-12-04: BUILT bc581667 (F35, ledger addendum 1636, research/R-CL1066-clause-quote-pairing.md, session A2). ruling_record.row_clause pairs each row of a many-row RULINGS line with its OWN ruled sentence's quote and refuses two quotes in one sentence; a same-addendum note supplies a refused reading; "in part"/"stay open" in a note body make it partial. No register cell was wrong (1609's wrong quotes were dry runs only).
+
+#670	2026-12-04T22:41	c5415ead	CL-1084
+CLOSED 2026-12-04, measured, not a gate defect (F118, session A7; agreed by amos-assistant): the whole-ledger split alone is 22 MB in 0.1 s; the whole gate under a per-leg memory harness peaks at 233 MB with RSS 64-72 MB at all 12 leg ends, no MemoryError; the commit limit is 138.2 GB and no code sets a job or process memory limit, so the MemoryError was a machine-wide commit exhaustion, cause UNREAD (A9's run, about 15:15-16:05Z, predates the 18:13Z audit suite runs). The gate stays RED on its own check, which is CL-1007. Reading a MemoryError death as a non-verdict in release_gates.read_run is taken only if such reds recur. research/R-CL1084-cl242-memory.md (a869559a, efdfc477)
+
+#680	2026-12-07T11:40	4f3ac271	CL-1087
+FIXED PROVISIONAL 2026-12-07 (F257, session A9, build ab20a3b3, gate fc355cc1 GREEN, ledger addendum 1648, R-CL1087-1 PROVISIONAL): a nightly two-part (CPU, FILE) machine probe with its load, recorded to data/health/machine_probe.jsonl; HC.gates.budget_breach carries a MACHINE/GATE vote per breach, never a divisor; the 14-night trial starts at the first nightly
+
+#695	2026-12-10T21:13	1a7058aa	CL-1083
+FIXED 2026-12-10: BUILT 3c1f1da1 PROVISIONAL (F272, ledger addendum 1670, research/R-CL1083-1-kept-kind-reading.md, R-CL1083-1 READY, session A15): the words stay wide; a tag component or kept code in the Where cell keeps and is never cleared; a word-only keep is lifted only by ANOTHER session's recorded reading (fold_claim.py clear-kind), bound to the row's cells hash and listed for Hussain's review;
+
+#696	2026-12-10T21:22	51f8df3f	CL-1144
+FIXED 2026-12-10 (F13, session A10, build 086fab27, ledger addendum 1672): `shortlist.pair_coverage` names the pairs a rho-bar rests on and the members short of a full set; `universe_state.assess` reports rho-bar and effective breadth only on complete coverage, else None with that reason (paper book 2026-12-10: 15 of 1,176 pairs, formerly read as breadth 4.003 over 49), and carries `pairs_measured` / `pairs_total`; `shortlist.evaluate`'s text carries the pair count, its §46 verdict unchanged (whether a partial set should fail §46 is with Hussain via amos-assistant). Proof: tests/test_cl1143_cl1144_exposure_and_coverage.py 10 collected, 10 passed (RED plant on HEAD: breadth 1.204 from 1 of 6 pairs); scenarios B2-1..G4-4 unchanged. Limit: `cross_asset_validation`, `deflated_sharpe` and `phase1_measurements` still average a partial set.
+
+#699	2026-12-10T21:25	559524fb	CL-1143
+FIXED 2026-12-10 for every case this row names (same instrument, any family or spelling: AMD.US, DPLM.LSE, MXNZAR.FOREX); the cross-instrument half is carried OPEN by CL-1398, and the s46 question of CL-1144's build by CL-1399. *(dated note 2026-12-10, F13, session A10, build 086fab27, ledger addendum 1672: BUILT IN PART. The (family, instrument) surfacing keyed on the very key `intake.verify` parks on (addendum 141), so it could not fire; it is replaced by `exposure_overlap.instrument_overlaps` at intake, any family. A behavioural reading across instruments is NOT wired: two pre-registered rules were NOT ADOPTED (Pearson bound cries wolf under a common shock; rank bound catches a rho-0.95 copy at n 26-29 only 79-82%), research/R-CL1143-CL1144-exposure-and-coverage.md sections 13-16. Whether the criterion is feasible at n 26 is with Hussain via amos-assistant.)*
+
+#700	2026-12-10T21:27	213ba4bf	CL-1266
+FIXED PROVISIONAL 2026-12-11 (F43, session A8, reader 3f79c763 ledger addendum 1671, shown 5922291a ledger addendum 1674): holder_restatement.restated_returns reads every consumed return the vendor has since restated (68 of 1,771 live), and the activity message carries it (PROVISIONAL Q-CL1266 (a), queued for Hussain); booked returns unchanged, re-marking waits on Q1
+
+#717	2026-12-11T11:10	28d59c93	CL-1389
+FIXED 2026-12-11: BUILT f7c4de8c (F246, ledger addendum 1691, research/R-F246-capability-inlet-and-same-day-answer.md, session A15): shadow_exit.state appends one read point after today's receipts, so a 'false' or 'caught' given today clears today's line and the door refuses a second answer that day; the ruled rule (ruled_behaviour.shadow_exit_lines) is unchanged; the second clause (a cleared key beside a restart's) stays stated design;
+
+#730	2026-12-11T11:28	3f439b87	CL-1222
+FIXED 2026-12-11 (F238, session A13, build faaf0272, ledger addendum 1695, note research/R-CL1222-governing-copies.md): adaptive_apex/governance/governing_copies.py compares vault 01-architecture and 03-decisions in both copies (MODIFIED, UNTRACKED, DELETED; formatting set aside); the alerts loop writes data/health/governing_copies.json and alerts/rules.py governing_copies raises one P2 per state to a session. Live vault today: the six items this row and its 2026-12-09 note carry, nothing more. Disposition stands in addenda 1676 and 1678; the vault acts it leaves (restore S03 line 18, commit the four amendments, settle the 00-ARCH-06-index correction) are amos-assistant's. Pages on an adopted release
+
+#739	2026-12-11T12:47	602f44fd	CL-1213
+FIXED 2026-12-11 (F20, session A10, build b639df3a, ledger addendum 1703): `drill_grounded`, `drill_alive` and `drill_productive` count a plant only while their healthy twin reads GREEN; `drill_correct` runs the seeing and refuse-all controls, (k, 3). Proof `tests/test_cl1213_self_test_twins.py` (degenerate checks scored 4/4 and 1/1 on HEAD).
+
+#762	2026-12-11T15:22	dc1f7682	CL-1349
+FIXED 2026-12-11 (F339, session A1, build c85c26e4, ledger addendum 1721): the variant cap counts a variant when loop_background.mark writes a trial outcome (creation_gate.note_outcome, one predicate required_depth.is_trial, which no longer counts 'screen refused before the look'), never at gate pass; _gate_cell reads the cap at the live count. No park unparked: 0 of 34,720 standing variant_cap parks are admitted at today's store count (artifacts/cl1349_variant_count/measure_20261211.json). Plants tests/test_cl1349_variant_count.py, 8 RED on HEAD, 11 of 11 green.
+
+#765	2026-12-11T15:27	e3af2a18	CL-1402
+FIXED 2026-12-11 PROVISIONAL (F321, session A8, ledger addendum 1722, build b5109ae2 with 4866f0b0): R-CL1402-1 self-resolved and built: `prospecting/long_leg.py` pools each patch's present screens' legs against FLAT (share 0 if on <= 0, 1 if off >= 0, else on/(on-off); None when no leg is on record); `run_prospecting` feeds `long_leg_share` to every PatchEvidence; `attention_index` scores EXACTLY 0.0, bonus included, on a measured 0 (C-O8) and states each unmeasured prior's consequence; `screen_core` keeps both legs on the screen line again. Note research/R-CL1402-1-long-leg-four-steps.md READY; gate scripts/mc_cl1402_long_leg.py GREEN (round 6, a453baa8). Disclosed: a short-only effect whose long leg is within noise of zero is credited ~1-2.6%. The life-remaining and diversification terms are split to CL-1433.
+
+#766	2026-12-11T15:35	dc0a8498	CL-1070
+FIXED 2026-12-11 (F199, session A5, build 22cef8eb, ledger addendum 1723, research/R-CL1070-replay-ledger-timing.md): `replay_judged` passes the block's timing report to `record_replay`, so every new ledger row carries its permutation p; a relook's block carries the first look's recorded timing, or UNRECORDED with its reason for a row written before the build. The 297 null rows are not backfilled (append-only; a same-key row would count as a look). Plants tests/test_cl1070_replay_ledger_timing.py 6 RED on HEAD 396a94dc, 8/8 on the build. Reaches the live ledger at the next release adoption
+
+#767	2026-12-11T15:42	2df68a78	CL-1141
+FIXED 2026-12-11 (F20, session A10, build b2d2b915, ledger addendum 1725): `HC.learning.index_accuracy` (SHADOW) charts the hunt index against the next window's stage depth (XmR), names the exploit share (live: 99.7% exploration bonus) and reads the find level UNMEASURED below 100 events (live: 0 in 37,151 looks); the nightly now keeps `data/health/presence_deltas.jsonl`, the dated truth the fabric index and pass_yield lacked. Proof `tests/test_cl1141_index_accuracy.py`.
+
+#772	2026-12-11T15:42	3909c6a2	CL-1434
+FIXED 2026-12-11 (F79, session A14, build 7e4cb39a, ledger addendum 1724): tools/ibkr_backfill.py prints, in the dry run and before --write, how many executions state no price unit and names Proceeds and Net Cash; its docstring asks for both. Plants 2 RED on the HEAD tool, green after (tests/test_cl1434_backfill_names_unit_fields.py)
+
+#786	2026-12-11T17:51	6a551fe3	CL-1411
+FIXED 2026-12-11, PROVISIONAL on R-CL1411-1 for the slice size (F330, session A14, build c69f5410, ledger addendum 1741; research/R-CL1411-1435-shadow-slice.md, gate 3ad5efa6 after pre-registration 54e0e307, results 50ef85ea GREEN): the rotation seed is the tick ordinal as pre-registered (`focus_allocator.tick_ordinal`; the character sum left 10 of 25 always-passive patches unchallenged, the ordinal reaches every one within 35 ticks); the slice stays ONE challenger a tick (L0 looks are exhaustive and L1 is unwired, CL-1407, so '10% of L0/L1 looks' has no lever; 19 challengers raise the null promotion rate from ~3% to ~20%) and every SHADOW_CHALLENGE row records the challenger's share of the tick's L0 looks against the pre-registered 10%. The size moves only by Hussain's ruling (KC4-countable).
+
+#790	2026-12-11T19:21	4220b59f	CL-1415
+FIXED 2026-12-11 (F335, session A12, build 043a5ff3, ledger addendum 1745, research/R-CL1415-handoff-spawn-day.md): the trial row records `registered_on`, the day a spawn was written (record V4, `trial_registry.registered_day`), and the creation loop passes its pass day; `handoff.sync` dates a hand-off by it and marks how the date was found; `pipeline_latency` reads a hand-off without a recorded spawn day by `recorded_on` (an upper bound) and counts it. Live, read-only: patches with a hand-off before their first sentinel 14 -> 0. LIMIT: the 9,712 hand-offs already written keep the trial date and are read as upper bounds; `life_remaining.creation_latency` (F321 / CL-1433) still reads the pool date

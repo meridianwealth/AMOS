@@ -1,0 +1,84 @@
+# CL-1223 D3 step 4 hand labels (session A9, F257, 2026-12-18), written BEFORE any gate code, under note section 46 (68220be6).
+# Labels: N none; RC remaining work stated AND a carrier row named; RU remaining work stated, no carrier named; A undecidable from the cell.
+# Read from research/cl946/cl1223_settling_sample.txt (seed 1223, n 80). One labeller (A9): the labels are mine, read once, not blind.
+idx	row	commit	label	reason
+3	CL-53	c9a575ec	N	
+14	CL-472	e7c66042	N	
+27	CL-501	7d7784e8	N	
+28	CL-490	2218283c	A	FOLDED; S-BG-7669/7685 hold T2 promotion until the operator rebase: a pending operator act, named nowhere else in the cell; whether it is this row's scope is undecidable
+31	CL-496	a098700a	N	
+34	CL-502	793d9483	N	
+50	CL-423	9a196444	N	
+56	CL-470	9a196444	N	
+64	CL-543	9a196444	N	
+87	CL-592	9a5b6f1d	N	
+96	CL-610	c8285e85	N	
+120	CL-624	83ccdca7	A	the managed fold carries the same change, not installed: an install that is Hussain's act; whether it is this row's remaining work is undecidable
+134	CL-557	a6857e50	N	FX close disagreement logged as CL-654 is a found-beside fault, not this row's remainder
+137	CL-541	e927fbca	N	
+172	CL-675	da3800f6	N	
+175	CL-637	075a59b1	N	
+177	CL-678	dbd46110	N	
+201	CL-686	a1117b9a	N	
+207	CL-708	2dd84521	N	
+208	CL-494	7da9be69	N	CL-709 found beside, not this row's remainder
+212	CL-714	a5b3ec58	N	
+215	CL-713	d98f5a8b	N	
+217	CL-247	6e559846	N	
+229	CL-696	7b13511b	N	
+232	CL-692	fdd7e8ee	N	
+252	CL-586	14d259e8	N	CL-735 is a verdict the fixed gate reached, not a remainder
+259	CL-596	3f67dc29	N	
+279	CL-550	7220412d	RU	the cause of the holds stays NOT LOCATED; carried entries retire later: remaining investigation, no carrier named
+290	CL-36	35fcfd41	N	
+322	CL-823	ea1a7964	RC	cell 5's wider gap NOT closed here: logged as CL-837
+329	CL-773	eabcf284	N	
+355	CL-836	7adbbd19	N	
+356	CL-57	4633b4b2	N	the parenthesised OPEN note is history the FIXED cell answers
+373	CL-860	5d906fc5	N	
+381	CL-850	03552ffe	N	
+383	CL-877	7e6549c5	N	
+399	CL-62	2cf08385	N	Was: history
+404	CL-847	5a49a5a8	N	
+413	CL-827	c81c3389	N	
+426	CL-804	059ed252	N	admitting another quote would be a new ruling, not a remainder
+434	CL-900	5488ab8a	N	
+443	CL-919	3eeb7d5a	N	
+448	CL-800	01b6f5b6	N	
+453	CL-894	ffb7e3a6	N	R-CL894-1 PROVISIONAL with amos-assistant: a self-resolved ruling already built
+456	CL-883	ce9c58de	RC	shares CL-767's open world-K exposure
+478	CL-947	980952e5	N	
+487	CL-938	e8e3aefa	N	
+490	CL-942	afb16f1a	N	
+495	CL-959	cd4f3fa3	N	
+525	CL-982	abbefc78	N	Was: OPEN history
+533	CL-1012	16bbdfb4	N	
+546	CL-1001	6a85605e	N	
+555	CL-784	97f79b2b	N	
+565	CL-15	fad68c7d	N	
+566	CL-97	fad68c7d	N	
+569	CL-1032	0aa46d4f	N	
+579	CL-792	32ea8180	N	
+587	CL-994	6c41cdc9	RU	the count itself, R-CL994-1 (R2 or C1), asked through amos-assistant: an open ruling under a settled word, no OPEN row
+603	CL-793	16a9a8c7	N	
+615	CL-1040	5da8686f	N	
+635	CL-1056	a49b95c5	RC	its remaining red is tools/queue_ab_readout.py, CL-1064
+651	CL-1074	02f21e78	N	
+663	CL-971	e3648573	N	
+665	CL-1066	e3648573	N	
+670	CL-1084	c5415ead	RC	the gate stays RED on its own check, which is CL-1007
+680	CL-1087	4f3ac271	N	a 14-night trial is the mechanism's own evaluation
+695	CL-1083	1a7058aa	N	
+696	CL-1144	51f8df3f	RU	whether a partial set should fail s46 is with Hussain; Limit: three modules still average a partial set; no carrier named in this cell (CL-1143's cell names CL-1399 for the s46 question, a different row's cell)
+699	CL-1143	559524fb	RC	the cross-instrument half carried OPEN by CL-1398, the s46 question by CL-1399
+700	CL-1266	213ba4bf	RU	re-marking waits on Q1, PROVISIONAL Q-CL1266 (a) queued for Hussain; no carrier row
+717	CL-1389	28d59c93	N	the second clause stays stated design
+730	CL-1222	3f439b87	RU	the vault acts it leaves (restore S03 line 18, commit four amendments, settle the index correction) are amos-assistant's; no carrier row
+739	CL-1213	602f44fd	N	
+762	CL-1349	dc1f7682	N	
+765	CL-1402	e3af2a18	RC	the life-remaining and diversification terms are split to CL-1433
+766	CL-1070	dc0a8498	N	
+767	CL-1141	2df68a78	N	
+772	CL-1434	3909c6a2	N	
+786	CL-1411	6a551fe3	N	the size moves only by a ruling: stated design
+790	CL-1415	4220b59f	RC	LIMIT: life_remaining.creation_latency (F321 / CL-1433) still reads the pool date

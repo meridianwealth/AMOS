@@ -2574,6 +2574,7 @@ FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/measu
 - There are 1,451 CL rows (one more than at the first run that day: a peer logged a row). 254 read OPEN, 65 settled cells carry an upper-case OPEN token after the first word, 20 more carry a residual phrase from a fixed list, and 1,112 carry neither.
 - Read by eye, token by token, most of those 85 are history or vocabulary, not residuals. Examples: "Was: OPEN", "Earlier state of this cell, kept: OPEN", the CL-770 dated notes ("the unstruck leading OPEN struck"), "OPEN row" used as a noun in a mechanism description (CL-158, CL-291, CL-730, CL-770, CL-982, CL-1228), "the residual is closed" (CL-360), and pointers to rows that do carry the work (CL-227 to CL-280, CL-290 to CL-289, CL-1114 to CL-1437 and CL-1442, CL-1143 to CL-1398, CL-946 to CL-1223).
 - **About five assert a live residual that no OPEN row carries.** The carrier search read every cell of every OPEN row; the rows it hit (CL-77, CL-1094, CL-1156, CL-1392, CL-1416) mention the words incidentally and do not carry the work.
+  *(Dated note, 2026-12-18, session A9: "about five" counts only what the token and phrase list flagged, so it is a floor, not the count. The hand labels of section 47 put about 51 uncarried residuals (95% interval 22 to 112) among the 811 settlings since 2026-11-01 alone. The list missed wordings like "NOT LOCATED", "asked through amos-assistant", "waits on" and "are amos-assistant's". This bullet's own last line predicted that miss. Checked by reading the 80 sampled cells whole.)*
   - CL-95: "record BUILT 2026-10-05 (addendum 571); wiring OPEN". The whole cell is that, and no row carries the wiring.
   - CL-22 and CL-76: "its peek-fold plant did not breach at n = 180 (owed re-run)". No row carries the re-run.
   - CL-301: "OPEN for the rest: whether the parse should read the universe's own `commodity:` key". This sits inside a dated earlier note, so whether the FOLDED_DONE answer covered it is not decidable from the cell. Ambiguous.
@@ -2692,6 +2693,33 @@ FILES. `research/R-CL946-close-queue-backlog.md` (this section).
 **After the gate:** the five census residuals are routed as section 45 item 5 says (CL-95, CL-22/CL-76, CL-1086 through the door after a code check; CL-301 to the assistant as a question). The build and the routing land through `tools/safe_commit.py` under a claim on `register_schema.py`.
 
 FILES. `research/R-CL946-close-queue-backlog.md` (this section), `research/sample_cl1223_settlings.py` (the sampler; NOT yet run).
+
+## 47. Step 4 labels (cycle 8, CL-1223 D3) — the fixed sample, labelled before any gate code (session A9, F257, 2026-12-18)
+
+**Read against the pre-registration 68220be6 (section 46).**
+- The sampler drew seed 1223, n 80, as fixed there. Its one change since 68220be6: it now writes UTF-8 stdout (`console.utf8_stdio`). A first draw in the console codepage mangled dashes. The re-draw picked the same 80 rows.
+- Labels: `research/cl946/cl1223_settling_labels.tsv`. Cells: `research/cl946/cl1223_settling_sample.txt`. One labeller (A9), read once, not blind.
+
+**Result** (derived from data: the 80 cells, read whole; intervals are 95% Wilson):
+
+| Label | n of 80 | Share | Among the 811 settlings | Per day, at the median 23 |
+|---|---|---|---|---|
+| N none | 66 | 82.5% | | |
+| RC remaining work, carrier named | 7 | 8.8% (4.3 to 17.0) | about 71 (35 to 138) | 2.0 (1.0 to 3.9) |
+| RU remaining work, no carrier | 5 | 6.3% (2.7 to 13.8) | about 51 (22 to 112) | 1.4 (0.6 to 3.2) |
+| A undecidable | 2 | 2.5% | | |
+
+- **RU:** CL-550 (the cause of the holds NOT LOCATED), CL-994 (R-CL994-1 asked, no row), CL-1144 (the §46 question with Hussain, and a limit on three modules), CL-1266 (re-marking waits on Q1), CL-1222 (vault acts left to amos-assistant).
+- **RC:** CL-823 to CL-837, CL-883 to CL-767, CL-1056 to CL-1064, CL-1084 to CL-1007, CL-1143 to CL-1398 and CL-1399, CL-1402 to CL-1433, CL-1415 to CL-1433.
+- **A:** CL-490 (an operator rebase holds T2 promotion), CL-624 (a managed-settings fold not installed).
+
+**What it says.**
+1. **Remaining work at settling is common: 15% (12 of 80; 8.8% to 24.4%).** That sits at the bottom of the 15 to 33% partial-fix range the A sources give (section 44). In 7 of those 12, the cell names a carrier. So the estate's sessions already write the RC form unprompted most of the time, and O3's grammar asks for what they mostly do.
+2. **Section 44's "about five" was a floor** (dated note added there). A forward guard does not reach the backlog of about 51 uncarried residuals since 11-01. Routing all of them means reading all 811 cells, which is outside D3's mechanism. That backlog is logged through the door as its own row, with this sample and estimate, rather than routed here. The 5 sampled RU are routed with section 45's five after a code check, and none of their cells is rewritten (S6).
+3. **Cost.** The declaration a settling needs is `Residual: none` about 85% of the time. A door entry first is needed about 1.4 times a day (0.6 to 3.2), and a named carrier about 2 times a day. Both sit well under the trial's floor and its stops. Neither threshold of section 46 moves.
+4. **The two A cells are operator acts** (a rebase, a settings install). Under O3 the session writes `Residual: none` or names a row. The guard cannot tell a Hussain act from engineering work. Stated, not built: CL-703's DEFERRED and the rulings queue own that reading.
+
+FILES. `research/R-CL946-close-queue-backlog.md` (this section, and the dated note under section 44), `research/sample_cl1223_settlings.py`, `research/cl946/cl1223_settling_sample.txt`, `research/cl946/cl1223_settling_labels.tsv`.
 
 ## Sources
 

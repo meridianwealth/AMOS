@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "research"))
 
 from measure_cl1223_settlings import REG, _rows, _show  # noqa: E402
+from adaptive_apex.governance.console import utf8_stdio  # noqa: E402
 from adaptive_apex.governance.red_routing import _STRUCK_SPAN  # noqa: E402
 from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
 
@@ -41,6 +42,7 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=1223)
     ap.add_argument("--n", type=int, default=80)
     a = ap.parse_args()
+    utf8_stdio()
     allt = transitions()
     pick = sorted(random.Random(a.seed).sample(range(len(allt)), a.n))
     vault = Path(vault_root())
