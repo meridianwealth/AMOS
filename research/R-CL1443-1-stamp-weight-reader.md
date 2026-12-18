@@ -462,3 +462,33 @@ below 0.95 dropped).
 - O2p fails and O2r passes: ADOPT O2r, the alternative.
 - Both fail: DROP both. CL-1443 stays OPEN with the reason, and nothing is built.
 - (F) fails or RED is not caught: VOID.
+
+## 16. Step 4 (round 2): results of gate 3, VOID (against the pre-registration 72331a09)
+
+Gate `scripts/mc_r_cl1443_2_persistent_queue.py` (c4264524). Record: `research/data/R-CL1443/gate3_c4264524.txt`.
+**(F) FAILED.** OFF's mean deferred/run was 1.459 (seeds 1.178, 1.001, 2.200) against the live 0.09-0.34. A cap
+mean equal to the arrivals makes a critical queue whose backlog random-walks, which is not the live queue. **By
+the rule fixed in section 15, the run is VOID.**
+
+For the record only, and not a verdict:
+- RED was caught (P-GATE gave tier3 0 tries).
+- O2p passed (a) to (d), with tier3 at 358-374 tries against OFF's 360-375.
+- O2r failed (b) (MIXED -10, +12, -12) and kept tier3 at 314-353.
+
+### 16.1 Pre-registration 4 — the world calibrated to the live queue (session A15, 2026-12-18)
+
+Everything in section 15 stands, with one correction made because (F) failed, not because of any arm's figure.
+**The cap range is calibrated on the OFF arm ALONE**, run in the ZERO world before this section; no O2r, O2p or
+P-GATE output was read for the choice:
+
+| cap range | OFF deferred/run (3 seeds) |
+|---|---|
+| 14-38 | 0.462 |
+| 15-39 | 0.226 |
+| 16-40 | 0.133 |
+| 17-41 | 0.080 |
+
+Two ranges fall inside the live 0.09-0.34: **15-39** and **16-40**. The gate runs BOTH as two worlds (W15, W16).
+Every criterion, (F) included, must hold in each. A verdict that holds in one calibration only is not a verdict.
+The gate is a new file, `scripts/mc_r_cl1443_2b_persistent_queue.py`, committed alone after this section. The
+criteria, seeds and decision rule are section 15's, unchanged.

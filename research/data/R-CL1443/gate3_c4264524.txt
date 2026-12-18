@@ -1,0 +1,18 @@
+ZERO seed 1443: OFF passes 213 tier3 375 steps 0 | O2r passes 213 tier3 343 steps 0 | O2p passes 213 tier3 374 steps 0 | P-GATE passes 170 tier3 0 steps 0
+    OFF deferred/run 1.178 backlog 71; tries OFF {'unmeasured|u': 8444, 'tier1|u': 1908, 'tier2|u': 1298, 'tier3|u': 375}
+ZERO seed 20261218: OFF passes 203 tier3 370 steps 0 | O2r passes 203 tier3 353 steps 0 | O2p passes 203 tier3 370 steps 0 | P-GATE passes 178 tier3 0 steps 0
+    OFF deferred/run 1.001 backlog 48; tries OFF {'unmeasured|u': 8472, 'tier1|u': 1942, 'tier2|u': 1264, 'tier3|u': 370}
+ZERO seed 7: OFF passes 188 tier3 360 steps 0 | O2r passes 188 tier3 314 steps 0 | O2p passes 188 tier3 358 steps 0 | P-GATE passes 124 tier3 0 steps 1
+    OFF deferred/run 2.200 backlog 78; tries OFF {'unmeasured|u': 8476, 'tier1|u': 1832, 'tier2|u': 1350, 'tier3|u': 360}
+MIXED seed 1443: OFF passes 247 tier3 375 steps 0 | O2r passes 237 tier3 343 steps 0 | O2p passes 230 tier3 374 steps 0 | P-GATE passes 168 tier3 0 steps 1
+    OFF deferred/run 1.178 backlog 71; tries OFF {'unmeasured|u': 8444, 'tier1|u': 1908, 'tier2|u': 1298, 'tier3|u': 375}
+MIXED seed 20261218: OFF passes 229 tier3 370 steps 1 | O2r passes 241 tier3 353 steps 3 | O2p passes 244 tier3 369 steps 2 | P-GATE passes 199 tier3 0 steps 0
+    OFF deferred/run 1.001 backlog 48; tries OFF {'unmeasured|u': 8472, 'tier1|u': 1942, 'tier2|u': 1264, 'tier3|u': 370}
+MIXED seed 7: OFF passes 226 tier3 360 steps 2 | O2r passes 214 tier3 314 steps 2 | O2p passes 231 tier3 358 steps 1 | P-GATE passes 148 tier3 0 steps 1
+    OFF deferred/run 2.200 backlog 78; tries OFF {'unmeasured|u': 8476, 'tier1|u': 1832, 'tier2|u': 1350, 'tier3|u': 360}
+(F) OFF mean deferred/run 1.459, live range (0.09, 0.34): NOT FEASIBLE
+criteria O2r: {'a': True, 'b': False, 'c': True, 'd': True}
+criteria O2p: {'a': True, 'b': True, 'c': True, 'd': True}
+criteria P-GATE: {'a': True, 'b': False, 'c': False, 'd': False}
+RED P-GATE (d): RED-AS-EXPECTED
+OUTCOME: VOID
