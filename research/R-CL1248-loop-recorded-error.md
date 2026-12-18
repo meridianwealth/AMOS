@@ -180,3 +180,43 @@ The gate is committed ALONE, after this section and before any build code or sco
 - P3: `cap_for_recorded_failure("GREEN", ..., run of 3)` gives AMBER, naming the field. TWIN: no run leaves GREEN unchanged, and RED is never returned.
 - P4: the key is the same at run lengths 3 and 5, and a new episode after a clean row gives a new key.
 - P5: on a 20 MB planted ledger with a clean tail, `bytes_read` <= 64 KiB.
+
+## 5. Step 4c — results, against the pre-registration at 67cf5c77
+
+The gate `scripts/mc_cl1248_loop_error.py` was committed alone at 7601cfde, together with its temp-world write sites declared in `gate_report.NON_RECORD_SITES`, which the commit route requires. It read RED there ("the build is not landed"). It was run on the uncommitted build in wt-A6 at HEAD 7601cfde. The build is `repeat_failure.error_fields` / `open_error_run` / `loop_error_runs`, `loop_stages.cap_for_recorded_failure` wired into `grade`, and `rules.loop_recorded_error` wired into `evaluate`.
+
+**Interface note:** `open_error_run` takes a `block` keyword (default 64 KiB). Section 4's M2 forces it as low as 64 bytes; the keyword is how it does so.
+
+**First scored run: RED on M8 (a) only.** Record `artifacts/mc_cl1248_loop_error/run_2026-12-18.json`, seeds 20261218 and 1248 plus fresh 71248, kept as written.
+- Every invariant was GREEN.
+- Plant (a), a key per field, PASSED M3 on all three seeds. M3's planted episodes carried ONE field, so a key per field was one key per episode, and M3 could not tell the plant from the build.
+- That is a defect of the gate's world, found by the gate's own M8 check. It is not a defect of the build.
+
+**Amendment:** committed alone at 0da82a6e, together with the RED record. M3's rows now carry one or two of three error fields, as the tester's real episodes do. No invariant, threshold or line of build code changed.
+
+**Second scored run: GREEN, 0 failures.** Record `artifacts/mc_cl1248_loop_error/run_2026-12-18_amended.json`, seeds 20261218 and 1248 plus fresh 91248.
+- **M1 (live):** the backward reader equals the forward streaming reference exactly on all three ledgers.
+  - Fabric: run **176**, onset offset 423711, onset day 2026-12-08, field `presence_refresh_error`. Reported, as pre-registered.
+  - Tester and creation: no open run at the tail (`None` on both sides).
+- **M2:** 0 disagreements in 300 worlds per seed, at block sizes of 64 bytes, a random size and 64 KiB, across NUL runs, torn tails and unterminated last rows.
+- **M3:** one stable key per episode of length >= N; no key below N; a new key for each new episode.
+- **M4:** GREEN becomes AMBER exactly when a run >= N; every other outcome is unchanged; never RED.
+- **M5:** 65,536 bytes read on each live ledger, creation's 117 MB included; the planted 50 MB ledger is within 128 KiB.
+- **M6:** `STATION_FAILING_N == RUN_FLOOR == 3`.
+- **M7:** the alternating tail pages nothing and caps nothing, as declared.
+- **M8:** all five plants turned their invariant RED on every seed: (a) key per field (M3), (b) key on length (M3), (c) forward whole-file read (M5), (d) a RED cap (M4), (e) a grammar matching `rc` (M2).
+
+**The page on the live tree today** (read-only, `rules.loop_recorded_error`): ONE P1, `loop_error:fabric:2026-12-08:423711`, "LOOP RECORDING ITS OWN FAILURE".
+- It reads: the fabric wrote an error onto each of its newest 176 cycles since 2026-12-08; field `presence_refresh_error`; the newest SeedingMisuse text; the ledger path.
+- The tester has no page, because its MemoryError episode closed on 2026-12-17.
+
+**Plants:** `tests/test_cl1248_loop_recorded_error.py` collects 15; all 15 pass on the build. On HEAD 7601cfde (no build) all 15 fail: the plants as intended, and the twins too, because the names they import are absent.
+
+**Scenario coverage against the research:**
+- Yuan's log-only handler (A): the reader reads exactly the field such a handler writes.
+- Huang's differential observability (A): M4 and the wiring in `grade`.
+- Ancker's repeat fatigue (A, by analogy) and SRE ch. 6's actionability (C): one page per loop episode, M3.
+- The Workbook's duration reset (C, against): answered at the loop unit by the step-2 measurement, with the alternating residue declared and pinned (M7).
+- Not covered, and stated: an error recorded only in prose (a log line, a tail), and creation's per-cell rows, which carry no per-cycle error field.
+
+**Agreement:** the code (the writers put the failure on the row and the census read path literals), the ruling (R-12 holds: AMBER only, never RED; the page follows the sibling P1 with a run of 3) and the research (Yuan and Huang) agree on the built shape. They DISAGREE on whether a recorded sub-task error may page: SRE ch. 6 says page on symptoms. The build pages, on the reading that the failed sub-task is the loop's own learning function, and that reading is the provisional half of R-CL1248-1. The live replay is where they meet: one page, for the one loop whose learning has been frozen for 10 days.

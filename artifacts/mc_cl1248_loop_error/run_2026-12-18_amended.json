@@ -1,0 +1,99 @@
+{
+ "r24": {
+  "red": [
+   "the backward reader disagrees with the forward reference on a live ledger (M1) or a planted one (M2)",
+   "an episode pages twice, its key slides, a short run pages, or a new episode reuses a key (M3)",
+   "the census cap returns RED, lowers anything but GREEN, or misses a run >= N (M4)",
+   "an alert poll reads past the tail (M5), or the census and the page disagree on N (M6)",
+   "any of the five gate plants passes the invariant it targets (M8)"
+  ],
+  "green": [
+   "reader == reference on the three live ledgers and 300 planted worlds per seed (M1, M2)",
+   "one stable key per episode of length >= N (M3)",
+   "GREEN -> AMBER only, never RED (M4)",
+   "the tail alone is read (M5); N agrees (M6); the declared residue holds as stated (M7)"
+  ],
+  "same_path": "plants and the built reader, cap and rule run on the same seeded ledgers and the same polls; only the key, the read direction, the cap's colour or the grammar differs",
+  "seeds": {
+   "fixed": [
+    20261218,
+    1248
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "m1_live": {
+  "creation": {
+   "reader": null,
+   "reference": null,
+   "bytes_read_counted": 65536,
+   "onset_day": null,
+   "newest_error": null
+  },
+  "tester": {
+   "reader": null,
+   "reference": null,
+   "bytes_read_counted": 65536,
+   "onset_day": null,
+   "newest_error": null
+  },
+  "fabric": {
+   "reader": [
+    176,
+    423711,
+    [
+     "presence_refresh_error"
+    ]
+   ],
+   "reference": [
+    176,
+    423711,
+    [
+     "presence_refresh_error"
+    ]
+   ],
+   "bytes_read_counted": 65536,
+   "onset_day": "2026-12-08",
+   "newest_error": "SeedingMisuse: unrecognised outcome 'no completed round trip in the development span: no pilot window can count one (F198)' \u2014 the pre-registration enumerates the vocabulary; a new outcome kind is a re"
+  }
+ },
+ "m1_fails": [],
+ "m5_live_fails": [],
+ "m4_fails": [],
+ "m5_planted_fails": [],
+ "m6_fails": [],
+ "m7_fails": [],
+ "plant_c_caught": true,
+ "plant_d_caught": true,
+ "planted": [
+  {
+   "seed": 20261218,
+   "m2_fails": 0,
+   "m3_fails": 0,
+   "plant_a_caught": true,
+   "plant_b_caught": true,
+   "plant_e_caught": true,
+   "fails": []
+  },
+  {
+   "seed": 1248,
+   "m2_fails": 0,
+   "m3_fails": 0,
+   "plant_a_caught": true,
+   "plant_b_caught": true,
+   "plant_e_caught": true,
+   "fails": []
+  },
+  {
+   "seed": 91248,
+   "m2_fails": 0,
+   "m3_fails": 0,
+   "plant_a_caught": true,
+   "plant_b_caught": true,
+   "plant_e_caught": true,
+   "fails": []
+  }
+ ],
+ "verdict": "GREEN",
+ "failures": []
+}
