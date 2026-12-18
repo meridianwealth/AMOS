@@ -3966,6 +3966,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design gap beside CL-701 and CL-930: an extending claim's wait reserves
     # nothing, so a later extender is granted ahead of it
     "CL-1466": "K00:design",
+    # process count and commit charge read by nothing; a 50/h process leak
+    # exhausted commit unseen for days
+    "CL-1467": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

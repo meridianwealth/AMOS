@@ -2058,7 +2058,7 @@ CLUSTERS = (
     Cluster(
         key="F182-LIVE-DISK-UNWATCHED",
         mechanism="nothing reads the live disk's free space, so its filling is told to nobody",
-        rows=("717", "742"),
+        rows=("717", "742", "1467"),
         founded_on=("717",),
         files=("adaptive_apex/alerts/rules.py",),
         tier=2,
