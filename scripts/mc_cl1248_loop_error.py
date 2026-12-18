@@ -22,7 +22,8 @@ before any build code.
 
 AMENDED 2026-12-18, after the first scored run (record artifacts/mc_cl1248_loop_error/run_2026-12-18.json, RED on
 M8 (a) only, every other invariant GREEN): M3's planted rows carry one or two of three error fields instead of one,
-so a key per field is no longer one key per episode. No invariant, threshold or build code changed.
+so a key per field is no longer one key per episode. No invariant, threshold or build code changed. This file was
+committed alone again after that (comment only), because the amendment's commit also carried the first record.
 
 Reads the live tree read-only. Writes nothing but temporary planted ledgers and, under --record, its own record.
 """
