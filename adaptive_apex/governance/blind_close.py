@@ -57,6 +57,10 @@ DAILY_USD_CAP = 5.00
 #: The perspective a close's read takes: the one RP-BLIND-2 qualified under, so a forward read is the same
 #: task the qualification measured.
 PERSPECTIVE = "consumer"
+#: F149 / CL-1215, FIX_DRILL step 16: "a disagreement takes a second reader; two disagreements send the row to the
+#: sitting". The second reader reads from another of step 16's perspectives, so it is a different read of the row,
+#: not the same task run twice.
+SECOND_PERSPECTIVE = "store"
 
 READABLE, EXCLUDED, NOT_A_CASE, UNKNOWN_COMMIT = "READABLE", "EXCLUDED", "NOT_A_CASE", "UNKNOWN_COMMIT"
 OUTCOMES_READ = ("CLOSED", "NOT_CLOSED")
@@ -186,6 +190,8 @@ def tally(rows: Sequence[dict]) -> Dict[str, Tuple[int, int]]:
     """model -> (passes, reads) over each row's NEWEST fix commit read by that model: a reopened row's older
     fix is not a label any more (research section 5, pre-mortem 3). Recorded, never an assignment."""
     newest_fix: Dict[str, str] = {}
+    # F149 / CL-1215: a second reader's read (step 16) is never a label of the qualified first-perspective task
+    rows = [r for r in rows if not r.get("second")]
     for r in rows:
         if r.get("event") == "read":
             newest_fix[r["cl"]] = r.get("fix_commit")
@@ -205,12 +211,13 @@ def tally(rows: Sequence[dict]) -> Dict[str, Tuple[int, int]]:
 # one close
 # ---------------------------------------------------------------------------------------------------------
 
-def read_case(entry: dict, *, model: str, repo: str, run, export=export_tree, tmp_root=None) -> dict:
+def read_case(entry: dict, *, model: str, repo: str, run, export=export_tree, tmp_root=None,
+              perspective: str = PERSPECTIVE) -> dict:
     """Run one blind read of a READABLE entry and grade it. `run` is `blind_read_runner.run_role`-shaped."""
     from adaptive_apex.governance import agent_roles as AR
     from adaptive_apex.governance import blind_read_runner as BR
     case: RC.HistoryCase = entry["case"]
-    prompt = BR.blind_prompt({"row": case.cl, "symptom": case.pack}, PERSPECTIVE)
+    prompt = BR.blind_prompt({"row": case.cl, "symptom": case.pack}, perspective)
     where = tempfile.mkdtemp(prefix="blind_", dir=tmp_root)
     try:
         tree = export(case.parent, os.path.join(where, "t"), repo=repo)
@@ -278,6 +285,38 @@ def run_close(job: dict, entries: List[dict], *, record, t: str, model: Optional
         event = "read" if got.pop("completed", True) else "not_run"
         written.append(write(record, {**base, "event": event, "cl": e["cl"], "model": model,
                                       "fix_commit": e["fix_commit"], "advisory": True, **got}))
+        # F149 / CL-1215, FIX_DRILL step 16: a completed read that DISAGREES takes a second reader from another
+        # perspective, inside the same caps; two disagreements refer the row to the sitting. A second read the
+        # caps stop is recorded OWED, never dropped. Advisory, as the first read is: no model holds the role.
+        if event != "read" or got.get("pass"):
+            continue
+        stop = None
+        if started >= max_reads:
+            stop = f"second reader owed (step 16): the close's cap of {max_reads} reads is reached"
+        elif spent_on(read_record(record), t[:10]) + per_read > daily_cap:
+            stop = f"second reader owed (step 16): the day's cap of USD {daily_cap:.2f} would be exceeded"
+        if stop:
+            written.append(write(record, {**base, "event": "not_run", "cl": e["cl"], "model": model, "second": True,
+                                          "fix_commit": e["fix_commit"], "why": stop}))
+            continue
+        written.append(write(record, {**base, "event": "intent", "cl": e["cl"], "model": model, "second": True,
+                                      "fix_commit": e["fix_commit"], "parent": e["parent"],
+                                      "perspective": SECOND_PERSPECTIVE}))
+        started += 1
+        try:
+            got2 = read_case(e, model=model, repo=repo, run=run or BR.run_role, export=export,
+                             perspective=SECOND_PERSPECTIVE)
+        except Exception as exc:                                # noqa: BLE001 - recorded, never raised
+            got2 = {"completed": False, "error": f"{type(exc).__name__}: {exc}", "cost_usd": None,
+                    "why": f"the run did not complete: {type(exc).__name__}"}
+        event2 = "read" if got2.pop("completed", True) else "not_run"
+        written.append(write(record, {**base, "event": event2, "cl": e["cl"], "model": model, "second": True,
+                                      "perspective": SECOND_PERSPECTIVE, "fix_commit": e["fix_commit"],
+                                      "advisory": True, **got2}))
+        if event2 == "read" and not got2.get("pass"):
+            written.append(write(record, {**base, "event": "referred", "cl": e["cl"], "to": "sitting",
+                                          "fix_commit": e["fix_commit"], "advisory": True,
+                                          "why": "two readers disagree with the fix's locus (FIX_DRILL step 16)"}))
     return written
 
 
@@ -287,8 +326,11 @@ def report_lines(rows: Sequence[dict], job_id: str) -> List[str]:
     if not mine:
         return []
     out = ["BLIND READ (advisory, CL-619; no model holds the role, so no verdict moves):"]
-    reads = {r["cl"]: r for r in mine if r.get("event") == "read"}
-    skips = {r["cl"]: r for r in mine if r.get("event") == "not_run"}
+    reads = {r["cl"]: r for r in mine if r.get("event") == "read" and not r.get("second")}
+    skips = {r["cl"]: r for r in mine if r.get("event") == "not_run" and not r.get("second")}
+    # F149 / CL-1215: step 16's second reader and referral, printed under the row they belong to
+    seconds = {r["cl"]: r for r in mine if r.get("second") and r.get("event") in ("read", "not_run")}
+    referred = {r["cl"] for r in mine if r.get("event") == "referred"}
     intents = {r["cl"] for r in mine if r.get("event") == "intent"}
     for p in (r for r in mine if r.get("event") == "planned"):
         cl = p["cl"]
@@ -299,6 +341,16 @@ def report_lines(rows: Sequence[dict], job_id: str) -> List[str]:
             out.append(f"  {cl}: {word} ({r.get('model')}, read {got}"
                        + (f", USD {r['cost_usd']:.2f}" if isinstance(r.get("cost_usd"), (int, float)) else "")
                        + (f"; {r['error']}" if r.get("error") else "") + ")")
+            s2 = seconds.get(cl)
+            if s2 is not None and s2.get("event") == "read":
+                out.append(f"    second reader ({s2.get('perspective')}) "
+                           + ("AGREES on the file" if s2.get("pass") else "DISAGREES")
+                           + f", read {(s2.get('read') or {}).get('locus') or '-'}")
+            elif s2 is not None:
+                out.append(f"    second reader NOT RUN - {s2.get('why')}")
+            if cl in referred:
+                out.append(f"    {cl} goes TO THE SITTING: two readers disagree with the fix's locus (step 16; "
+                           "advisory while no model holds the role, CL-616)")
         elif cl in skips:
             out.append(f"  {cl}: NOT RUN - {skips[cl].get('why')}")
         elif cl in intents:

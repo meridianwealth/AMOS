@@ -133,7 +133,8 @@ def test_shipped_policy_is_the_ruled_model():
 def test_p3_a_read_naming_another_file_disagrees(tmp_path):
     run = _runner("KLASS: K03\nLOCUS: adaptive_apex/governance/elsewhere.py\nGAP: wrong")
     rec, rows, _ = _close(tmp_path, _readable_entry(), model="claude-opus-5-5", runner=run)
-    [read] = [r for r in rows if r["event"] == "read"]
+    # F149 / CL-1215: the disagreement now also takes step 16's second reader; this test reads the FIRST read
+    [read] = [r for r in rows if r["event"] == "read" and not r.get("second")]
     assert read["pass"] is False and read["fix_commit"] == FIX[:8]
 
 

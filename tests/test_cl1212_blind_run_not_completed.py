@@ -47,7 +47,7 @@ def test_plant_a_run_that_exits_0_with_no_text_is_not_run(tmp_path):
 def test_twin_a_completed_run_that_names_the_wrong_file_is_still_a_failed_read(tmp_path):
     run = _runner("KLASS: K03\nLOCUS: adaptive_apex/governance/other.py\nGAP: x")
     rec, rows, _ = _close(tmp_path, _readable_entry(), model=MODEL, runner=run)
-    [rd] = [r for r in rows if r["event"] == "read"]
+    [rd] = [r for r in rows if r["event"] == "read" and not r.get("second")]
     assert rd["pass"] is False
 
 
