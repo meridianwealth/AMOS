@@ -1,0 +1,70 @@
+{
+ "fabric": {
+  "consec_N2_field_pages": 2,
+  "consec_N2_loop": [
+   "2026-10-08",
+   "2026-12-08"
+  ],
+  "consec_N3_field_pages": 2,
+  "consec_N3_loop": [
+   "2026-10-08",
+   "2026-12-08"
+  ],
+  "consec_N5_field_pages": 2,
+  "consec_N5_loop": [
+   "2026-10-08",
+   "2026-12-08"
+  ],
+  "fields_runs_since_2026_12_14": {
+   "presence_refresh_error": 49
+  },
+  "in_error_rows": 1027,
+  "k3_of_m10_loop": [
+   "2026-10-08",
+   "2026-12-08"
+  ],
+  "k3_of_m5_loop": [
+   "2026-10-08",
+   "2026-12-08"
+  ],
+  "k5_of_m10_loop": [
+   "2026-10-08",
+   "2026-12-08"
+  ],
+  "rows": 2579
+ },
+ "tester": {
+  "consec_N2_field_pages": 25,
+  "consec_N2_loop": [
+   "2026-12-14"
+  ],
+  "consec_N3_field_pages": 16,
+  "consec_N3_loop": [
+   "2026-12-14"
+  ],
+  "consec_N5_field_pages": 9,
+  "consec_N5_loop": [
+   "2026-12-14"
+  ],
+  "fields_runs_since_2026_12_14": {
+   "forward_learning.g3_error": 57,
+   "forward_learning.judge_error": 57,
+   "forward_learning.monitor_error": 55,
+   "holder_restatement.errors": 4,
+   "proxy_fidelity.error": 22,
+   "regime_sizing_shadow.error": 2,
+   "stamp_error": 10
+  },
+  "in_error_rows": 57,
+  "k3_of_m10_loop": [
+   "2026-12-15"
+  ],
+  "k3_of_m5_loop": [
+   "2026-12-15"
+  ],
+  "k5_of_m10_loop": [
+   "2026-12-15"
+  ],
+  "rows": 2677
+ }
+}
