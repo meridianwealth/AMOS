@@ -1,11 +1,15 @@
 {
- "addendum": 1606,
+ "addendum": 1779,
  "cluster": "F149-AGENT-ROLE-REGISTRY",
  "dispositions": {
   "1062": "DONE",
+  "1153": "DONE",
+  "1274": "DONE",
+  "1327": "DONE",
+  "1373": "DONE",
   "690": "DONE",
   "763": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A5"
+ "session": "A13"
 }
