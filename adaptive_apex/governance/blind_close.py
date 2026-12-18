@@ -164,8 +164,9 @@ def forward_read_cls(rows: Sequence[dict]) -> set:
 
 
 def spent_on(rows: Sequence[dict], day: str) -> float:
+    # F149 / CL-1212: a run that did not complete is recorded NOT RUN and may still have spent
     return sum(float(r.get("cost_usd") or 0.0) for r in rows
-               if r.get("event") == "read" and str(r.get("t") or "").startswith(day))
+               if r.get("event") in ("read", "not_run") and str(r.get("t") or "").startswith(day))
 
 
 def already_read(rows: Sequence[dict], cl: str, fix_commit: str, model: str) -> bool:
@@ -175,7 +176,8 @@ def already_read(rows: Sequence[dict], cl: str, fix_commit: str, model: str) -> 
 
 def died(rows: Sequence[dict]) -> List[dict]:
     """Intents with no read after them for the same job, row and model."""
-    done = {(r.get("job"), r.get("cl"), r.get("model")) for r in rows if r.get("event") == "read"}
+    # F149 / CL-1212: an intent ended by a NOT RUN (the run did not complete) is ended, not DIED
+    done = {(r.get("job"), r.get("cl"), r.get("model")) for r in rows if r.get("event") in ("read", "not_run")}
     return [r for r in rows if r.get("event") == "intent"
             and (r.get("job"), r.get("cl"), r.get("model")) not in done]
 
@@ -215,8 +217,16 @@ def read_case(entry: dict, *, model: str, repo: str, run, export=export_tree, tm
         res = run(AR.role("blind_reader"), prompt, model=model, cwd=tree)
     finally:
         shutil.rmtree(where, ignore_errors=True)
+    # F149 / CL-1212: a run that did not complete (a non-zero return code, or no text at all) is not a read the
+    # reader failed: it is returned ungraded, `completed` False, and `run_close` records it NOT RUN
+    if res.returncode != 0 or not str(res.text or "").strip():
+        return {"completed": False, "cost_usd": res.cost_usd, "model_ids": list(res.model_ids),
+                "returncode": res.returncode, "session_id": res.session_id,
+                "why": f"the run did not complete: rc {res.returncode}, "
+                       + ("no output" if not str(res.text or "").strip() else "output not graded")}
     ok, detail = AR.grade_blind_read(res.text, truth(case))
-    return {"pass": bool(ok), "read": detail.get("read"), "class_agrees": bool(detail.get("class_agrees")),
+    return {"completed": True, "pass": bool(ok), "read": detail.get("read"),
+            "class_agrees": bool(detail.get("class_agrees")),
             "why": detail.get("why", ""), "cost_usd": res.cost_usd, "model_ids": list(res.model_ids),
             "returncode": res.returncode, "session_id": res.session_id}
 
@@ -261,8 +271,12 @@ def run_close(job: dict, entries: List[dict], *, record, t: str, model: Optional
         try:
             got = read_case(e, model=model, repo=repo, run=run or BR.run_role, export=export)
         except Exception as exc:                                # noqa: BLE001 - recorded, never raised
-            got = {"pass": False, "error": f"{type(exc).__name__}: {exc}", "cost_usd": None}
-        written.append(write(record, {**base, "event": "read", "cl": e["cl"], "model": model,
+            got = {"completed": False, "error": f"{type(exc).__name__}: {exc}", "cost_usd": None,
+                   "why": f"the run did not complete: {type(exc).__name__}"}
+        # F149 / CL-1212: only a completed run is a `read` (graded, counted in the block and the tally, and
+        # never read again); one that did not complete is NOT RUN with its reason and spend, retried later
+        event = "read" if got.pop("completed", True) else "not_run"
+        written.append(write(record, {**base, "event": event, "cl": e["cl"], "model": model,
                                       "fix_commit": e["fix_commit"], "advisory": True, **got}))
     return written
 

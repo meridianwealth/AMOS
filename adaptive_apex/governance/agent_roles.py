@@ -985,7 +985,7 @@ def forward_block(reads: Sequence[dict], model_id: str,
     The QUICK READ beside it is informational only and decides nothing: the history replay RP-BLIND-2 for
     this model, and the first `QUICK_READ_N` forward reads once they exist."""
     from adaptive_apex.governance.role_cases import wilson_lower
-    seen, block = set(), []
+    seen, block, failed_runs = set(), [], []
     for r in reads:
         if r.get("event") != "read" or str(r.get("model") or "").lower() != str(model_id).lower():
             continue
@@ -993,12 +993,19 @@ def forward_block(reads: Sequence[dict], model_id: str,
             continue
         seen.add(r.get("cl"))
         block.append(bool(r.get("pass")))
+        # F149 / CL-1212: a member recorded as a read before runs that did not complete were recorded NOT RUN
+        # (a non-zero return code) is NAMED, never moved: setting it aside re-opens the pre-registered block
+        # and is Hussain's (R-CL619-2)
+        rc = r.get("returncode")
+        if rc not in (None, 0):
+            failed_runs.append(r.get("cl"))
         if len(block) == FORWARD_BLOCK_N:
             break
     n, k = len(block), sum(block)
     bar = REPLAYS["RP-BLIND-3"].bar
     out = {"model": model_id, "n": n, "of": FORWARD_BLOCK_N, "bar": bar,
-           "status": "COMPLETE" if n == FORWARD_BLOCK_N else "FILLING"}
+           "status": "COMPLETE" if n == FORWARD_BLOCK_N else "FILLING",
+           "runner_failures": {"n": len(failed_runs), "rows": failed_runs, "informational": True}}
     if n == FORWARD_BLOCK_N:
         lo = wilson_lower(k, n)
         out.update(k=k, lower=round(lo, 4),

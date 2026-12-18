@@ -199,8 +199,10 @@ def test_the_intent_is_written_before_the_model_and_a_crash_is_recorded(tmp_path
         raise RuntimeError("the model process died")
     rec, rows, _ = _close(tmp_path, _readable_entry(), model="claude-opus-5-5", runner=(run, []))
     assert any(r["event"] == "intent" for r in seen["rows"])
-    [read] = [r for r in rows if r["event"] == "read"]
-    assert read["pass"] is False and "died" in read["error"]
+    # F149 / CL-1212: ~~recorded as a `read` with pass False~~ - a crash is recorded NOT RUN with its error,
+    # never graded as a read the reader failed
+    [nr] = [r for r in rows if r["event"] == "not_run"]
+    assert "died" in nr["error"] and not [r for r in rows if r["event"] == "read"]
 
 
 def test_an_intent_with_no_read_is_reported_died(tmp_path):
