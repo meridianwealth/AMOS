@@ -253,22 +253,50 @@ def parse_verdicts(text: str, n: int) -> Dict[str, Tuple[str, str, str]]:
 
 
 # ---------------------------------------------------------------------- the source rule, in code
+#: Before CL-1373 a `research` segment ANYWHERE made a note, so a gate's own output filed under
+#: `research/<dir>/`, a `data/research/*.jsonl` store and `adaptive_apex/research/*.py` code all read as notes,
+#: and an honest WRONG or STALE against them was recorded LEAD (8 on the committed record, 2026-12-14). Kept as
+#: the reader of a note begun before HONEST_FROM, so no verdict moves under a note already in flight.
 _NOTE_SOURCE = re.compile(r"(^|[\\/])research[\\/]|(^|[\\/])memory[\\/]|\.claude[\\/]projects[\\/]", re.I)
+#: F149 / CL-1373: a NOTE is a session memory file, or a research note in its ROOT form `research/<name>.md`
+#: (relative, or absolute under a checkout); `research` under a package, store or gate folder is not a note.
+_MEMORY_SOURCE = re.compile(r"(^|[\\/])memory[\\/]|\.claude[\\/]projects[\\/]", re.I)
+#: Package, store and gate folders whose own `research/` child holds no notes. The records folder is not listed: no
+#: note is tracked under it (2026-12-18), so a path there reads as a note, the ruled LEAD side, never a false VERIFIED
+_NOT_A_CHECKOUT = frozenset({"adaptive_apex", "data", "scripts", "tests", "tools", "research"})
+#: a line or anchor a checker appends to a path (`research/R-X.md:12`, `#section`); a drive colon is kept
+_LOCATOR_TAIL = re.compile(r"(?::\d[\d\-]*|#.*)$")
+#: Chosen a priori, as OBLIGATION_FROM was: the day after the CL-1373 / CL-1327 build LANDS (drafted 2026-12-14,
+#: landed 2026-12-18; a date before the landing would move verdicts under notes begun in between). A note begun on
+#: or after it is read by the root-form class and the read-time record checks and HELD by them; a note begun
+#: earlier keeps the reader it was begun under, and what the new reader would hold is shown as a fact
+#: (`verify_not_held`).
+HONEST_FROM = "2026-12-19"
 
 
-def source_class(path: str) -> str:
-    """'note' for a research/ note or a session memory file; 'none' for no file; else 'primary'."""
+def _is_root_note(path: str) -> bool:
+    segs = [s for s in re.split(r"[\\/]+", _LOCATOR_TAIL.sub("", path)) if s and s != "."]
+    if len(segs) < 2 or segs[-2].lower() != "research" or not segs[-1].lower().endswith(".md"):
+        return False
+    return len(segs) == 2 or segs[-3].lower() not in _NOT_A_CHECKOUT
+
+
+def source_class(path: str, legacy: bool = False) -> str:
+    """'note' for a research note in its root form (`research/<name>.md`) or a session memory file; 'none' for
+    no file; else 'primary'. `legacy` is the class before CL-1373 (any `research` segment made a note)."""
     p = (path or "").strip()
     if not p:
         return "none"
-    return "note" if _NOTE_SOURCE.search(p) else "primary"
+    if legacy:
+        return "note" if _NOTE_SOURCE.search(p) else "primary"
+    return "note" if (_MEMORY_SOURCE.search(p) or _is_root_note(p)) else "primary"
 
 
-def apply_source_rule(verdict: str, path: str) -> Tuple[str, str]:
+def apply_source_rule(verdict: str, path: str, legacy: bool = False) -> Tuple[str, str]:
     """(recorded verdict, reason). The checker's word on a note-only or file-less source is overridden by code:
     a verdict resting on a research/ note or a memory file is LEAD whatever it said (part (a)); a VERIFIED with
-    no file is LEAD. UNVERIFIABLE stays UNVERIFIABLE."""
-    cls = source_class(path)
+    no file is LEAD. UNVERIFIABLE stays UNVERIFIABLE. `legacy` classes the file as before CL-1373."""
+    cls = source_class(path, legacy)
     if verdict == "UNVERIFIABLE":
         return verdict, ""
     if cls == "note" and verdict != "LEAD":
@@ -313,17 +341,61 @@ def write_record(path, rec: dict) -> None:
     p.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def owed(ask_text: str, record: Optional[dict]) -> Tuple[List[str], Dict[str, object]]:
+def record_faults(record: dict) -> List[str]:
+    """F149 / CL-1327: what a READ of a verify record finds wrong with the record itself, before any verdict is
+    trusted. A row whose `run` is not one of the record's checker `runs` was written by no checker run this
+    record carries (hand-written or spliced); a row whose recorded `verdict` is not what the source rule makes
+    of the checker's own `said` on its `file` was edited after the checker spoke (or never spoken by one). Each
+    is a finding: the record cannot stand for that claim."""
+    runs = {r.get("session_id") for r in record.get("runs", []) if isinstance(r, dict) and r.get("session_id")}
+    out: List[str] = []
+    for r in record.get("claims", []):
+        if not isinstance(r, dict):
+            continue
+        what = repr(str(r.get("claim") or r.get("key"))[:70])
+        if not r.get("run") or r.get("run") not in runs:
+            out.append(f"V1: a verdict's run {r.get('run')!r} is none of the record's checker runs: {what}")
+            continue
+        said = r.get("said")
+        if said not in VERDICTS:
+            out.append(f"V1: a verdict carries no checker word ('said' {said!r}): {what}")
+            continue
+        want, _ = apply_source_rule(said, str(r.get("file") or ""))
+        if r.get("verdict") != want:
+            out.append(f"V1: the record reads {r.get('verdict')} where the checker said {said} on "
+                       f"{r.get('file') or 'no file'}, which the source rule makes {want}: {what}")
+    return out
+
+
+def rederive(record: dict) -> dict:
+    """The record with every verdict re-derived from the checker's own `said` and `file` under the current
+    source rule (CL-1373), so a verdict a superseded class rewrote is read as the checker gave it."""
+    claims_out = []
+    for r in record.get("claims", []):
+        if isinstance(r, dict) and r.get("said") in VERDICTS:
+            r = dict(r, verdict=apply_source_rule(r["said"], str(r.get("file") or ""))[0])
+        claims_out.append(r)
+    return dict(record, claims=claims_out)
+
+
+def owed(ask_text: str, record: Optional[dict], strict: bool = False) -> Tuple[List[str], Dict[str, object]]:
     """(findings, facts) for obligation V1 over the text the ask carries (its newest step 3 and results).
-    Findings hold the ask; facts are shown with the verdict."""
+    Findings hold the ask; facts are shown with the verdict. `strict` (a note begun on or after HONEST_FROM)
+    reads the record's own faults first (`record_faults`, CL-1327) and the verdicts as re-derived (CL-1373)."""
     items = claims(ask_text)
     if not items:
         return [], {"verify": "no internal claims"}
     if record is None:
         return [f"V1: no verify record for the {len(items)} internal claim(s) of step 3 and the results; run "
                 f"py -3.14 tools/verify_claims.py run <note> and commit its record"], {}
-    held = {r.get("key"): r for r in record.get("claims", []) if isinstance(r, dict)}
     findings: List[str] = []
+    if strict:
+        faults = record_faults(record)
+        findings.extend(faults[:6])
+        if len(faults) > 6:
+            findings.append(f"V1: {len(faults) - 6} more record fault(s)")
+        record = rederive(record)
+    held = {r.get("key"): r for r in record.get("claims", []) if isinstance(r, dict)}
     missing = [c for c in items if c["key"] not in held]
     if missing:
         findings.append(f"V1: {len(missing)} of {len(items)} internal claim(s) have no verdict for their current "

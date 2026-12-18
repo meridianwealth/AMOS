@@ -446,7 +446,30 @@ def _rcl1007_1_print(out: str) -> Set[str]:
     return {c for c, val in pairs if val != "True"}
 
 
+def _rcl616_7_tracker_json(out: str) -> Set[str]:
+    """`scripts/mc_rcl616_7_tracker.py` and `_v2.py` (F149 / CL-1153, session A13): one JSON object whose criteria
+    K1..K6 are each an object carrying `"pass"`, and a top-level `"verdict"`. A criterion with `"pass": false` is
+    its own name; a `"pass"` that is not a bool, no criterion at all, or a verdict that disagrees is unreadable."""
+    rep = _json_body(out)
+    if rep is None:
+        return {UNREADABLE}
+    crit: Dict[str, object] = {}
+
+    def walk(o: object) -> None:
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if re.fullmatch(r"K\d+", str(k)) and isinstance(v, dict) and "pass" in v:
+                    crit[str(k)] = v["pass"]
+                else:
+                    walk(v)
+    walk(rep)
+    if not crit or any(not isinstance(v, bool) for v in crit.values()) or rep.get("verdict") not in ("RED", "GREEN"):
+        return {UNREADABLE}
+    return _verdict_agrees(rep["verdict"] == "GREEN", {k for k, v in crit.items() if v is False})
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "rcl616_7_tracker_json": _rcl616_7_tracker_json,
     "rcl1007_1_print": _rcl1007_1_print,
     "rcl995_1_print": _rcl995_1_print,
     "rcl1082_1_print": _rcl1082_1_print,
@@ -514,6 +537,15 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # either plant going RED still FAILS
     "scripts/mc_f203_arch_readings.py": AcceptedRed("R-CL790-1", 1542, "2026-12-03",
                                                     frozenset({"E1"}), "f203_print"),
+    # R-CL1153-1, F149 / CL-1153 (session A13, 2026-12-14): PROVISIONAL, self-resolved under addendum 718 on the
+    # READY note research/R-CL1153-1274-f149-held-asks.md (option A'). R-CL616-7 is RULED (addendum 1630, the
+    # tracker kept and "mode changed to block"), its build standing on v3's GREEN; v1 and v2 are its superseded
+    # step-4 results, replaying a hash-pinned store prefix, and read exactly these clauses RED. CL-616 stays OPEN
+    # on its other sub-asks, so R-CL958-1's class cannot carry them. Any other criterion RED still FAILS
+    "scripts/mc_rcl616_7_tracker.py": AcceptedRed("R-CL616-7", 1630, "2026-12-14",
+                                                  frozenset({"K5"}), "rcl616_7_tracker_json"),
+    "scripts/mc_rcl616_7_tracker_v2.py": AcceptedRed("R-CL616-7", 1630, "2026-12-14",
+                                                     frozenset({"K1", "K4", "K5"}), "rcl616_7_tracker_json"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the

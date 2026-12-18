@@ -239,12 +239,23 @@ def write_record(path, rec: dict) -> None:
     p.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def owed(step2_text: str, record: Optional[dict], http_only: bool = False) -> Tuple[List[str], Dict[str, object]]:
+def run_faults(record: dict) -> List[str]:
+    """F149 / CL-1327: a row whose `run` is none of the record's checker `runs` was written by no checker run the
+    record carries (hand-written or spliced in), so its verdict cannot stand; one finding per such row."""
+    runs = {r.get("session_id") for r in record.get("runs", []) if isinstance(r, dict) and r.get("session_id")}
+    return [f"R1: a re-fetch verdict's run {r.get('run')!r} is none of the record's checker runs: "
+            f"{str(r.get('url') or r.get('key'))[:80]!r}"
+            for r in record.get("rows", []) if isinstance(r, dict) and (not r.get("run") or r.get("run") not in runs)]
+
+
+def owed(step2_text: str, record: Optional[dict], http_only: bool = False,
+         strict: bool = False) -> Tuple[List[str], Dict[str, object]]:
     """(findings, facts) for obligation R1. Findings hold the ask; facts are shown with the verdict.
 
     CL-1077: a graded source row with no locator is owed one, and a step 2 that quotes a source (Q1's own
     test) yet yields no source row at all reads as owed, never as "no external source rows". `http_only`
-    is the reader before CL-1077, without either rule."""
+    is the reader before CL-1077, without either rule. `strict` (a note begun on or after
+    `verify_record.HONEST_FROM`, CL-1327) also holds any row no checker run of the record wrote."""
     rows = source_rows(step2_text, http_only)
     pre: List[str] = []
     if not http_only:
@@ -265,6 +276,8 @@ def owed(step2_text: str, record: Optional[dict], http_only: bool = False) -> Tu
                 f"py -3.14 tools/refetch_check.py run <note> and commit its record"] + pre, {}
     held = {r.get("key"): r for r in record.get("rows", []) if isinstance(r, dict)}
     findings: List[str] = list(pre)
+    if strict:
+        findings.extend(run_faults(record))
     missing = [line for k, _, line in rows if k not in held]
     if missing:
         findings.append(f"R1: {len(missing)} of {len(rows)} external source row(s) have no re-fetch verdict for "

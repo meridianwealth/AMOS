@@ -459,7 +459,8 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
             # with no locator. It HOLDS a note begun on or after RR.WIDEN_FROM; a note begun earlier keeps the
             # reader it was begun under, and what the CL-1077 reader would hold is shown as a fact.
             if begun >= RR.WIDEN_FROM:
-                found, facts = RR.owed(body, rec)
+                from adaptive_apex.governance import verify_record as _VR
+                found, facts = RR.owed(body, rec, strict=begun >= _VR.HONEST_FROM)
             else:
                 found, facts = RR.owed("\n".join(section(head_text, named[S2][-1]).splitlines()), rec,
                                        http_only=True)
@@ -482,7 +483,18 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
             v.findings.append("Q2: step 3 states no recommendation")
     from adaptive_apex.governance import verify_record as VR
     if (commits[0].date or "")[:10] >= VR.OBLIGATION_FROM:
-        found, facts = VR.owed(VR.ask_text(head_text), verify() if verify else None)
+        # F149 / CL-1373, CL-1327: a note begun on or after VR.HONEST_FROM is read STRICT (the record's own
+        # faults, and verdicts re-derived under the root-form source rule); a note begun earlier keeps its
+        # reader, and what the strict reader would hold is shown as a fact, never held
+        strict = (commits[0].date or "")[:10] >= VR.HONEST_FROM
+        vrec = verify() if verify else None
+        found, facts = VR.owed(VR.ask_text(head_text), vrec, strict=strict)
+        if not strict and vrec is not None:
+            extra = [f for f in VR.owed(VR.ask_text(head_text), vrec, strict=True)[0] if f not in found]
+            if extra:
+                facts = dict(facts)
+                facts["verify_not_held"] = (f"{len(extra)} finding(s) the CL-1373/CL-1327 reader holds from "
+                                            f"{VR.HONEST_FROM}, shown not held: {extra[0][:200]}")
         v.findings.extend(found)
         v.facts.update(facts)
 

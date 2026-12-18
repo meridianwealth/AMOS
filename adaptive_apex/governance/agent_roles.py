@@ -829,6 +829,61 @@ def standing(agent_role: str, quals: Sequence[Qualification] = QUALIFICATIONS) -
     return ("QUALIFIED: " + ", ".join(held)) if held else "ADVISORY ONLY"
 
 
+# ------------------------------------------------------------------ vendor exposure (F149 / CL-1274)
+#: F149 / CL-1274, session A13, 2026-12-14: PROVISIONAL R-CL1274-1 option G (E' built, F asked), on the READY note
+#: research/R-CL1153-1274-f149-held-asks.md. The registry is vendor-neutral by design, so nothing stated that every
+#: role is qualified on one provider. This states it FROM THE RECORD: it moves by itself the day a model of another
+#: vendor qualifies. The vendor of an exact id is read by its prefix only (chosen a priori: the prefixes of the
+#: vendors whose adapters `role_adapters` renders, plus google); an id it does not know reads "unknown", never a
+#: guess. Whether a second vendor is qualified, for which role and at what spend is Hussain's (R-CL1274-1 F).
+VENDOR_PREFIXES: Tuple[Tuple[str, str], ...] = (("claude-", "anthropic"), ("gpt-", "openai"), ("o3", "openai"),
+                                                ("o4", "openai"), ("codex-", "openai"), ("gemini-", "google"))
+#: The declared fallback of every role on a provider outage: the role STOPS and names the provider; it is never
+#: re-routed to a model it is not qualified on (`assign` refuses that already; this declares what runs). S4 and
+#: S5 of the note: an exit plan names its alternatives; today there is none to name, and this says so.
+OUTAGE_FALLBACK = "HALT AND NAME: the role stops and names the provider; never re-routed to an unqualified model"
+
+
+def vendor_of(model_id: str) -> str:
+    """The vendor of an exact model id by its prefix (VENDOR_PREFIXES), else "unknown"."""
+    m = (model_id or "").strip().lower()
+    for pre, vendor in VENDOR_PREFIXES:
+        if m.startswith(pre):
+            return vendor
+    return "unknown"
+
+
+def vendor_exposure(roles: Optional[Dict[str, AgentRole]] = None,
+                    quals: Sequence[Qualification] = QUALIFICATIONS) -> Dict[str, Dict[str, object]]:
+    """{role: {"vendors": [...], "models": [...], "single_vendor": bool, "tried_vendors": [...], "fallback": str}}.
+    `vendors` and `models` are the models that HOLD each role today (`assign` passes); a role held by none reads
+    vendors [] and single_vendor False (it is ADVISORY ONLY already). `tried_vendors` is every vendor any
+    qualification row of the role names, passed or failed: where a second vendor was even tried.
+    Two exposures are read apart (S6 of the note): OUTAGE, a role whose every holder shares one provider, and
+    BLIND SPOT, no role with a holder of a second vendor (`blind_spot_shared`)."""
+    out: Dict[str, Dict[str, object]] = {}
+    for name in sorted(roles if roles is not None else ROLES):
+        held = []
+        for m in sorted({q.model_id for q in quals if q.agent_role == name}):
+            try:
+                assign(name, m, quals)
+                held.append(m)
+            except RoleRefused:
+                continue
+        vendors = sorted({vendor_of(m) for m in held})
+        out[name] = {"vendors": vendors, "models": held, "single_vendor": len(vendors) == 1,
+                     "tried_vendors": sorted({vendor_of(q.model_id) for q in quals if q.agent_role == name}),
+                     "fallback": OUTAGE_FALLBACK}
+    return out
+
+
+def blind_spot_shared(exposure: Dict[str, Dict[str, object]]) -> bool:
+    """True when every vendor any role was qualified or tried on, taken together, is one: no reader anywhere on
+    another vendor, held or tried."""
+    vendors = {v for e in exposure.values() for v in list(e["vendors"]) + list(e["tried_vendors"])}  # type: ignore
+    return len(vendors) <= 1
+
+
 def describe(q: Qualification) -> str:
     """A qualification in words that never claim a rate it does not have."""
     k = sum(q.passed)

@@ -85,7 +85,8 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     2026-12-03, session A6: sixteen since F120, the seven class entries of R-CL958-1 (e+), RATIFIED in
     addendum 1542 item 16, each on exactly the clauses its recorded results run read RED; dated 2026-12-03,
     session A4: fifteen, F59's gate LEFT under R-CL516-1, RATIFIED in addendum 1542 item 8, re-registered
-    GREEN at 4abfcd5d)"""
+    GREEN at 4abfcd5d; dated 2026-12-14, session A13: two more by hand, F149 / CL-1153, the superseded
+    R-CL616-7 trackers under R-CL616-7 of addendum 1630, v1 on K5 and v2 on K1, K4 and K5, PROVISIONAL R-CL1153-1)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
@@ -107,6 +108,8 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         "scripts/mc_r_cl995_1_misshape_excusal.py": ("R-CL958-1", 1542, ["G1"]),          # CL-1151 (F35)
         "scripts/mc_r_cl1082_1_answered_later.py": ("R-CL958-1", 1542, ["P3"]),           # CL-1152 (F35)
         "scripts/mc_r_cl1007_1_cue_and_dispositions.py": ("R-CL958-1", 1542, ["C4"]),     # CL-1451 (F35)
+        "scripts/mc_rcl616_7_tracker.py": ("R-CL616-7", 1630, ["K5"]),                    # CL-1153 (F149)
+        "scripts/mc_rcl616_7_tracker_v2.py": ("R-CL616-7", 1630, ["K1", "K4", "K5"]),     # CL-1153 (F149)
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
