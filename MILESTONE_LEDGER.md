@@ -125251,7 +125251,13 @@ FILES. `research/R-CL1200-1-finalisation-lag-four-steps.md` (sections 6 and 7), 
 
 LEFTOVERS:
 - RULING CL-1200 — R-CL1200-1 is PROVISIONAL route (b), waiting on Hussain's confirm. The paid V1 checker re-run is also asked.
-- OWED — CL-1200: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 against the live store, with `--out artifacts/mc_cl1200_o4_two_fetch.json`. On GREEN, O4 for crypto and fx returns as a proposal. On RED, O3 (CL-1266's flag) stands.
+- ~~OWED — CL-1200: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 against the live store, with `--out artifacts/mc_cl1200_o4_two_fetch.json`. On GREEN, O4 for crypto and fx returns as a proposal. On RED, O3 (CL-1266's flag) stands.~~ (struck 2026-12-18 by A8: the OWED tag is not in addendum 700's vocabulary, which handoff_check L read as untagged; retagged in the dated note below)
+
+*Dated note, 2026-12-18 (A8): the struck LEFTOVERS line above, retagged with nothing else changed.*
+
+LEFTOVERS:
+- RULING CL-1200 — R-CL1200-1 is PROVISIONAL route (b), waiting on Hussain's confirm. The paid V1 checker re-run is also asked.
+- CL-1200 — OWED: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 against the live store, with `--out artifacts/mc_cl1200_o4_two_fetch.json`. On GREEN, O4 for crypto and fx returns as a proposal. On RED, O3 (CL-1266's flag) stands.
 - LIMIT — O4 is blind to a vendor that serves the same stale value twice and then corrects it (plant P1). CL-1266's flag is the cover.
 
 ## Addendum 1779 — F149 / CL-1153, CL-1274 BUILT PROVISIONAL and CL-1327, CL-1373 FIXED at ca336d84: the two superseded R-CL616-7 tracker gates' recorded REDs accepted by clause, the one-vendor exposure stated from the record, and V1 reads the record it trusts, with a note class that means a note (session A13, worktree wt-A13, 2026-12-18)
