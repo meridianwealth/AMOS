@@ -923,6 +923,15 @@ def main() -> int:
     except Exception as _exc:                     # never takes the nightly down
         print(f"PROMOTION ATTEMPT ({run_on}): could not be started — {type(_exc).__name__}: {_exc}")
 
+    _steps.mark("6zi2")
+    # 6zi2. F119 / CL-1303, CL-1302 (2026-12-18): could a rollback be taken tonight, and would it restore
+    # every loop? The previous release and its interpreter verified, the swap rehearsed on a COPY of the
+    # state and chain (no junction made), and the newest one-pass runs of the pair compared loop by loop.
+    # About 7 s. Born in shadow (H68).
+    from adaptive_apex.health.release_promotion import rollback_receipt
+    receipts.append(rollback_receipt(
+        run_on, ".", shadow="HC.release.rollback" in in_shadow))
+
     _steps.mark("6zj")
     # 6zj. F119 / CL-429 (ARCH-06 §28.F(iii) v1.7, addendum 932): the board's
     # bound trees against the trees git knows — a bound tree removed or moved

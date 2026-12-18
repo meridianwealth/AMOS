@@ -98,6 +98,8 @@ REGISTERED_ON: Dict[str, str] = {
     "HC.reach.runtime": "2026-12-11",                # CL-1339
     "HC.deadman.ping": "2026-12-11",                 # CL-1265
     "HC.learning.index_accuracy": "2026-12-11",      # CL-1141
+    # F119 (session A10, 2026-12-18): registered in the build commit of that day, as F20 above
+    "HC.release.rollback": "2026-12-18",             # CL-1303, CL-1302
 }
 
 #: A shadowed would-be alarm, as the nightly caps it (`run_health_checker`, `ruled_behaviour.receipt_from`).

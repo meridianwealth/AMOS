@@ -1170,6 +1170,27 @@ CHANGES: Tuple[Registered, ...] = (
                                     "read on its night"),
         can_shadow=True),
     Registered(
+        _c("F119d", "whether a rollback could be taken tonight, and whether it would restore every loop",
+           "CL-1303 and CL-1302: rollback had never been drilled (the one on record, 2026-11-19, was an accident) "
+           "and every adoption moves all loops at once with nothing reading two releases' loops against each "
+           "other; the previous release's only loop run was 2026-11-19, none on the stores since",
+           "HC.release.rollback (RED when a rollback could not be taken: no previous, the previous fails "
+           "verification, its interpreter would not launch, or the swap fails rehearsed on a copy; AMBER when "
+           "the previous release has no one-pass run since the current was adopted, or the pair differs on a loop)"),
+        ("HC.release.rollback",), (), 25,
+        (True, "the live reading of 2026-12-18: the previous r20261118-9af1181 verifies, its interpreter "
+               "verifies, the swap rehearsed on a copy chained as row 15 with the live chain still 15 rows; "
+               "AMBER UNDRILLED, no run of 9af1181 since 0ba5bb7 was adopted on 2026-12-08"),
+        (True, "tests/test_cl1303_rollback_drill.py: a healthy pair, a loop failing under both releases and a "
+               "record from before the adoption each stay quiet; each RED and AMBER plant reads as planted"),
+        (True, "one receipt a night, about 7 s measured (verify 1.6 s, interpreter 5.6 s, the rehearsal on a "
+               "copy of two small files); the loop runs are on request only"),
+        adjacent_by_hand=(True, "tests/test_cl1303_rollback_drill.py: an absent interpreter, a refused swap "
+                                "and a missing loop, none of them the event that inspired it"),
+        prospective_by_hand=(False, "no rollback has been read live since the question was registered - "
+                                    "shadow until the shadow exit's reader names a caught instance"),
+        can_shadow=True),
+    Registered(
         _c("F119b", "whether the board's bound trees are the trees git knows",
            "CL-429 (ARCH-06 28.F(iii)-(iv) v1.7, addendum 932): the only way to "
            "remove a worktree was git's own command, which deletes the store "

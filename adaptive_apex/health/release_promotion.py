@@ -487,3 +487,43 @@ def identity_receipt(run_on: str, repo: str = ".", shadow: bool = False,
         return rec("SKIPPED", "SHADOW — not adopted by the detector gate, so not raised; it would read AMBER: "
                    + detail)
     return rec("AMBER", detail)
+
+
+# ------------------------------------------------- the rollback drill (F119 / CL-1303, CL-1302)
+QUESTION_ROLLBACK = "HC.release.rollback"
+
+
+def rollback_receipt(run_on: str, repo: str = ".", shadow: bool = False, scratch_base=None,
+                     verify=None, env_check=None) -> CheckReceipt:
+    """`HC.release.rollback` (F119 / CL-1303, CL-1302): could a rollback be taken tonight, and would it restore
+    every loop? RED when it could not (no previous, the previous fails verification, its interpreter would not
+    launch, or the swap fails when rehearsed on a COPY of the state and chain); AMBER when it could but the
+    previous release has no one-pass run on the stores since the current was adopted, or the pair differs on a
+    loop (either way: a loop the previous fails is a rollback that does not restore it, a loop the current
+    fails is a defect that reached every loop at once). GREEN otherwise. About 7 s (two verifies and the
+    rehearsal). Born in SHADOW (H68). It rolls back, adopts and refuses nothing.
+    `adaptive_apex/governance/rollback_drill.py` carries the rules."""
+    from adaptive_apex.governance import live_root as LR
+    from adaptive_apex.governance import rollback_drill as D
+    note = "release state, previous folder and interpreter verified, swap rehearsed on a copy, newest one-pass runs"
+    try:
+        r = D.reading(LR.live_root(os.path.abspath(repo)), on=run_on, scratch_base=scratch_base,
+                      verify=verify, env_check=env_check)
+    except Exception as exc:                     # a question never takes the nightly down
+        return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
+                            component_label=COMPONENT[1], question_id=QUESTION_ROLLBACK, outcome="ERROR",
+                            seed=None, inputs_note=note, detail=f"{type(exc).__name__}: {str(exc)[:200]}")
+    reds = [f.text for f in r["findings"] if f.level == D.RED]
+    ambers = [f.text for f in r["findings"] if f.level == D.AMBER]
+    body = " | ".join(r["legs"] + [f.text for f in r["findings"] if f.level == D.NOTE])
+    if reds or ambers:
+        outcome = "RED" if reds else "AMBER"
+        detail = f"{len(reds) + len(ambers)} finding(s): " + "; ".join(reds + ambers) + " || " + body
+    else:
+        outcome, detail = "GREEN", body or "no release is current"
+    if shadow and outcome in ("RED", "AMBER"):
+        outcome, detail = "SKIPPED", (f"SHADOW — not adopted by the detector gate, so not raised; "
+                                      f"it would read {outcome}: " + detail)
+    return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
+                        component_label=COMPONENT[1], question_id=QUESTION_ROLLBACK, outcome=outcome,
+                        seed=None, inputs_note=note, detail=detail)

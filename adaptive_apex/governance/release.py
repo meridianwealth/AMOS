@@ -421,7 +421,8 @@ def adopt(live, release_root, *, on: _dt.date, by: str, why: str = "",
 
 
 def rollback(live, *, on: _dt.date, by: str, why: str,
-             authority: Optional[dict] = None, session: Optional[str] = None) -> dict:
+             authority: Optional[dict] = None, session: Optional[str] = None,
+             point=None, verify=None) -> dict:
     """Swap current and previous. A rollback with no previous is refused.
 
     F109 (CL-367): BREAK-GLASS. A rollback restores a release that was
@@ -430,14 +431,18 @@ def rollback(live, *, on: _dt.date, by: str, why: str,
     provisional): it is recorded on the release-acts chain with whatever
     authority it carried, and `HC.release.authority` names one that had none.
     A chain that does not verify does not stop it either — the history row
-    then says so, and the nightly names it."""
+    then says so, and the nightly names it.
+
+    F119 / CL-1303: `point` replaces the junction step and `verify` the folder check, for the rollback DRILL's
+    rehearsal on a copy of the state and chain (`rollback_drill.rehearse_swap`), which must never make a
+    junction. Both default to the live behaviour."""
     live = Path(os.path.abspath(str(live)))
     state = LR.release_state(live)
     prev = state.get("previous")
     if not prev:
         raise ReleaseRefused("no previous release to roll back to")
     rd = LR.releases_dir(live)
-    v = verify(rd / prev)
+    v = (verify or globals()["verify"])(rd / prev)
     if not v.ok:
         raise ReleaseRefused(f"previous release {prev} fails verification: " + "; ".join(v.reasons))
     from adaptive_apex.governance import adopt_authority as AA
@@ -456,7 +461,7 @@ def rollback(live, *, on: _dt.date, by: str, why: str,
     state["history"].append(act)
     state["current"], state["previous"] = prev, state.get("current")
     LR.write_release_state(live, state)
-    _point_current(rd, rd / prev)
+    (point or _point_current)(rd, rd / prev)
     return state
 
 
