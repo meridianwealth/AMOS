@@ -343,3 +343,36 @@ agree that a cross-section reads selection as crowding and that the own-history 
 noisy. They DISAGREE on nothing measured, but the simulation could not test the benchmark,
 which the harness's world F did (2026-09-02). Round 2 below carries that world into the wired
 form.
+
+## 6. Step 4c — pre-registration, round 2 (a world that exercises the benchmark)
+
+**Why a round 2, and what it may not do.** Round 1's red plant P was not seen red, so its D2
+could not test the benchmark step. Round 2 adds ONE world kind that the benchmark exists for
+(the harness's world F, *"hidden factor on everyone, no crowd"*, which the 2026-09-02 gate ran
+at the level and not on a backfilled history), on FRESH seeds. Nothing else changes: the same
+arms, the same D1 floor and D2 band, and OC is still adopted only if a seed is GREEN on BOTH
+seeds. Round 1 stays on the record as RED. **Trials counted: this is the second scored trial of
+R-CL1436-1** (round 1: one gate, two seeds; round 2: one gate, two seeds).
+
+**Gate:** `scripts/mc_r_cl1436_1b_crowding_wiring.py`, committed ALONE after this section. It
+imports round 1's gate (blob 6901c186eea1de99e57b10275199f7ec56e90779, unchanged) for every
+world, arm and AUC, and adds world kind F2.
+
+**Seeds:** 21436 and 121436; 50 universes per seed, 4 patches of each kind N, S, C, K, F2.
+
+**World kind F2** (common shock, no crowding): N plus an unmodelled factor h with loadings
+U(0, 1.5) on ALL 25 instruments, h = 0 before week T - 52 and h ~ N(0, 0.015) over the last 52
+weeks (the harness's SIG_HIDDEN); selection arbitrary (instruments 0-9).
+
+**Criteria, pooled per seed:**
+- **D1** detection: AUC (C term < N term) >= 0.75 (unchanged).
+- **D2** selection-and-common-shock: AUC (F2 term < N term) within [0.35, 0.65]; round 1's
+  S-vs-N AUC is reported beside it.
+
+**GREEN** for a seed: OC holds D1 and D2, A0 fails D1, P fails D2.
+
+Deciding inputs: D1, D2
+
+**Prediction, stated before the run:** P fails D2 (the onset of a common factor raises the
+selected set's residual correlation against its own history; only the benchmark nets it), OC
+holds it.
