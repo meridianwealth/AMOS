@@ -20,6 +20,10 @@ before any build code.
   M8  the gate's own plants: (a) a key per field and (b) a key on the run's length turn M3 RED; (c) a forward
       whole-file reader turns M5 RED; (d) a cap returning RED turns M4 RED; (e) a grammar matching rc turns M2 RED.
 
+AMENDED 2026-12-18, after the first scored run (record artifacts/mc_cl1248_loop_error/run_2026-12-18.json, RED on
+M8 (a) only, every other invariant GREEN): M3's planted rows carry one or two of three error fields instead of one,
+so a key per field is no longer one key per episode. No invariant, threshold or build code changed.
+
 Reads the live tree read-only. Writes nothing but temporary planted ledgers and, under --record, its own record.
 """
 from __future__ import annotations
@@ -262,8 +266,15 @@ def m3(seed, tmp, keyfn):
     keys_by_episode, ep, cur = {}, -1, False
     for err in pattern:
         with open(p, "ab") as fh:
-            row = {"cycle_on": "2026-12-18", "presence_refresh_error": "SeedingMisuse: x"} if err \
-                else {"cycle_on": "2026-12-18", "presence_records": 1}
+            # 2026-12-18 amendment (after the first scored run, which read RED on M8 (a) only): an episode's rows
+            # carry one or two of three error fields, as the tester's real episodes do; with one field a key per
+            # field is one key per episode and M3 could not tell plant (a) from the build
+            row = {"cycle_on": "2026-12-18"}
+            if err:
+                for f in rng.sample(("presence_refresh_error", "stamp_error", "g3_error"), rng.randint(1, 2)):
+                    row[f] = "SeedingMisuse: x"
+            else:
+                row["presence_records"] = 1
             fh.write(json.dumps(row).encode() + b"\n")
         if err and not cur:
             ep += 1
