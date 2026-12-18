@@ -125131,3 +125131,27 @@ FILES. adaptive_apex/prospecting/return_router.py, adaptive_apex/prospecting/bou
 RULINGS: none (three spends approved, *"approved for all 3"*: R-CL1455-1 R1/V1 to A2, R-CL1112-1 R1/V1 to A14, R-CL1442-1 R1/V1 to A7).
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1777 — F174 / CL-695 CLOSED as studied, as ruled: R-CL695-3 (A) carried to the register, nothing built; the re-open trigger read today and NOT met (session A12, worktree wt-A12; 2026-12-18)
+
+Session A12, worktree wt-A12. Cluster F174-SWING-OVERLAY-SIZING, re-handed from batch B-2026-12-18 (Hussain, 2026-12-18: "approved"). Row CL-695, the only row. The previous hand (A15, wt-A15) stopped after its results and ask; the row's two rulings were then recorded by amos-assistant, but its Status cell was never moved. This addendum moves it.
+
+**The rulings this close carries (R2: a disposition exists, so nothing is re-asked).**
+- R-CL695-1, addendum 1609 item 5: no core-plus-overlay sizing form. Hussain, *"dont adopt it, so your recommendation basically"*.
+- R-CL695-3, addendum 1630 item 4: option (A), close CL-695 as studied on the per-strategy "no" (addendum 1624: 0 of 115 ADMISSIBLE held-out strategies time the market under BH, BY or Romano-Wolf; pooled not detected, p 0.054/0.055, on a test that failed its own gate). It re-opens when CL-1070 is fixed AND a repaired pooled test is pre-registered. Hussain, *"yes"*.
+
+**The re-open trigger, read 2026-12-18 (derived from data and the record, read-only).**
+- CL-1070 half: FIXED in code at 22cef8eb (addendum 1723), an ancestor of this tree's HEAD 08a9955e. It is NOT in the running release r20261207-0ba5bb7 (`git merge-base --is-ancestor 22cef8eb 0ba5bb7e` exits 1). The live `data/trials/pit_replays.jsonl` holds 333 rows, newest replay_on 2026-12-17 20:30, and `timing` is non-null on 0 of 333 (evidence@879d34966120:data/trials/pit_replays.jsonl).
+- Repaired-test half: NOT met. No commit since 2026-12-04 cites CL-695 or F174 apart from CL-1158's reader fix (78946f79), and no note under `research/` pre-registers the repaired pooled test (shared bar offsets per instrument, a cross-instrument dependence plant, the skill plant calibrated to +0.0065). (B), which would have owed it, was not ruled.
+- So CL-695 closes. It does not re-open.
+
+**Nothing built.** The ruled disposition is a close; `testing/capital_framework.py` and `research/spawn.py` are untouched, and no claim was taken (`tools/fold_claim.py` refuses a claim with no file, and this close edits none). No test runs are owed: no code or test file changed.
+
+**Learn (step 23).** No human-found fault and no correction of my own. A ruled close is written by a builder, so the row coming back as a hand is the route working, not a defect.
+
+RULINGS: none asked. CL-695 carries R-CL695-1 (addendum 1609) and R-CL695-3 (A) (addendum 1630), both RULED by Hussain; this closes the row as they rule.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-695 Status cell).
+
+LEFTOVERS:
+- LIMIT — the replay ledger has no timing p on any row until a release carrying 22cef8eb is adopted (Hussain's act, CL-244), so a repaired pooled test could not be read on the ledger alone before then; this re-opens nothing, and pre-registering that test is a research act no one owes under (A)
