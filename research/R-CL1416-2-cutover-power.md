@@ -250,3 +250,51 @@ draws:
 - **Neither passes:** (b) under its words is also underpowered. Q2 goes to him as a genuine re-ruling question,
   with Q-2 (an interval) as the live option and its margin as a new number to rule.
 - **The RED plant passes C2:** the harness is wrong. Fix it before any read.
+
+## 5. Results of the pre-registered gate (pre-registration fca84d24, gate 41e118d1)
+
+Run 2026-12-18. Commands: `py -3.14 scripts/mc_r_cl1416_2_b_reading.py --live <live root> --fresh 20261218`,
+and the same with `--plant-judge`. Records: `artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json` and
+`artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json`. Window 2026-10-01 to 2026-12-18, 79 days.
+
+**Measured inputs (derived from data, the live stores, 2026-12-18):**
+- (a): incumbent 0.709 of 4,540 cells, table 0.639 of 360.
+- (b), sign-rule screen: incumbent 8,643 of 11,461 (0.754), table 918 of 1,099 (0.835).
+- (b), calibrated screen: incumbent 284 of 1,256 (0.226), table 17 of 85 (0.200).
+
+**Outcome: R-pooled PASS, R-std PASS. RED plant RED-AS-EXPECTED.**
+
+| Seed | Read | P(cut), d = -0.20 (C1 ≤ 0.05) | P(cut), d = 0 (C3, reported) | P(cut), d = +0.20 (C2 ≥ 0.80) | C4: (b) leg passes at equal |
+|---|---|---|---|---|---|
+| 1416 | R-pooled | 0.000 | 0.468 | 1.000 | 0.910 |
+| 1416 | R-std | 0.000 | 0.266 | 1.000 | 0.519 |
+| 1712 | R-pooled | 0.000 | 0.458 | 1.000 | 0.895 |
+| 1712 | R-std | 0.000 | 0.261 | 1.000 | 0.508 |
+| 20261218 | R-pooled | 0.000 | 0.470 | 1.000 | 0.908 |
+| 20261218 | R-std | 0.000 | 0.263 | 1.000 | 0.494 |
+
+**RED plant (b read as the judge's final_pass):** P(cut | +0.20) is 0.532, 0.526 and 0.535, failing C2 on every
+seed. That reproduces gate d4d10c95 (0.53-0.55), so the harness is the one that failed.
+
+**What this does to the recommendation, as section 4 said before the run.** Both reads pass, so the
+pre-registration needs no power re-ruling. Under its words, (b) tells a 20%-better table from a 20%-worse one on
+every seed. **C4 decides the clarification.** Pooled, an EQUAL table passes the (b) leg about 0.90 of the time,
+because its episodes ran less under the stricter calibrated screen. That is a version-mix effect, not the table
+being better. Standardised, it passes 0.49-0.52, the tie policy's own value. The clarification is therefore
+needed in substance, not just tidy: without it, the screen change hands the table its (b) leg.
+**RECOMMENDATION Q-4 stands.**
+
+**The proxy read today, stated because it was measured (NOT the cutover read):** the table is below on (a)
+(0.639 against 0.709) and, standardised, about level on (b). On this proxy the 2027-01-01 boundary holds the table
+in shadow under either read.
+
+**The ask (R-CL1416-1 Q2), for Hussain through amos-assistant:** should the 2026-09-01 cutover pre-registration be
+re-ruled for power? Recommendation: no. Measure (b) by its words, edge-screen episodes present over run.
+Standardise each source's (b) to the incumbent's screen-version mix, a KC4-counted clarification of "divided by
+episodes run". Stated limits: hindsight, since the reading was chosen after the look (section 1, Q-0 (i)); and
+the surrogate objection (T2), since a screen-pass win is not a final-pass win.
+
+Deciding inputs:
+- research/data/R-CL1416/q2_step1_2026-12-18.txt
+- artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json
+- artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json

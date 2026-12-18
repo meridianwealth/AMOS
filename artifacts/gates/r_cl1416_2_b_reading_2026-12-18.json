@@ -1,0 +1,174 @@
+{
+ "deltas": [
+  -0.2,
+  -0.1,
+  0.0,
+  0.1,
+  0.2
+ ],
+ "gate": "mc_r_cl1416_2_b_reading",
+ "measured": {
+  "a": {
+   "inc_n": 4540,
+   "inc_rate": 0.7092511013215859,
+   "tab_n": 360,
+   "tab_rate": 0.6388888888888888
+  },
+  "b": {
+   "calibrated": {
+    "inc_k": 284,
+    "inc_n": 1256,
+    "inc_rate": 0.22611464968152867,
+    "tab_k": 17,
+    "tab_n": 85,
+    "tab_rate": 0.2
+   },
+   "sign": {
+    "inc_k": 8643,
+    "inc_n": 11461,
+    "inc_rate": 0.7541226769042841,
+    "tab_k": 918,
+    "tab_n": 1099,
+    "tab_rate": 0.835304822565969
+   }
+  },
+  "table_rows": 101,
+  "window": [
+   "2026-10-01",
+   "2026-12-18"
+  ]
+ },
+ "outcome": {
+  "R-pooled": "PASS",
+  "R-std": "PASS"
+ },
+ "per_seed": [
+  {
+   "c4_b_leg_pass_at_equal": {
+    "R-pooled": 0.91,
+    "R-std": 0.519
+   },
+   "criteria": {
+    "R-pooled": {
+     "C1": true,
+     "C2": true
+    },
+    "R-std": {
+     "C1": true,
+     "C2": true,
+     "C4": true
+    }
+   },
+   "p_cutover": {
+    "R-pooled": {
+     "+0.00": 0.4675,
+     "+0.10": 0.999,
+     "+0.20": 1.0,
+     "-0.10": 0.0,
+     "-0.20": 0.0
+    },
+    "R-std": {
+     "+0.00": 0.266,
+     "+0.10": 0.999,
+     "+0.20": 1.0,
+     "-0.10": 0.0,
+     "-0.20": 0.0
+    }
+   },
+   "seed": 1416
+  },
+  {
+   "c4_b_leg_pass_at_equal": {
+    "R-pooled": 0.895,
+    "R-std": 0.508
+   },
+   "criteria": {
+    "R-pooled": {
+     "C1": true,
+     "C2": true
+    },
+    "R-std": {
+     "C1": true,
+     "C2": true,
+     "C4": true
+    }
+   },
+   "p_cutover": {
+    "R-pooled": {
+     "+0.00": 0.458,
+     "+0.10": 0.997,
+     "+0.20": 1.0,
+     "-0.10": 0.0,
+     "-0.20": 0.0
+    },
+    "R-std": {
+     "+0.00": 0.2605,
+     "+0.10": 0.997,
+     "+0.20": 1.0,
+     "-0.10": 0.0,
+     "-0.20": 0.0
+    }
+   },
+   "seed": 1712
+  },
+  {
+   "c4_b_leg_pass_at_equal": {
+    "R-pooled": 0.9075,
+    "R-std": 0.494
+   },
+   "criteria": {
+    "R-pooled": {
+     "C1": true,
+     "C2": true
+    },
+    "R-std": {
+     "C1": true,
+     "C2": true,
+     "C4": true
+    }
+   },
+   "p_cutover": {
+    "R-pooled": {
+     "+0.00": 0.4695,
+     "+0.10": 0.9985,
+     "+0.20": 1.0,
+     "-0.10": 0.0,
+     "-0.20": 0.0
+    },
+    "R-std": {
+     "+0.00": 0.2625,
+     "+0.10": 0.9985,
+     "+0.20": 1.0,
+     "-0.10": 0.0,
+     "-0.20": 0.0
+    }
+   },
+   "seed": 20261218
+  }
+ ],
+ "phase_days": 92,
+ "phases": 2000,
+ "r24": {
+  "green": [
+   "(b) by the pre-registration's words, R-pooled and R-std, scored on C1-C4"
+  ],
+  "red": [
+   "--plant-judge: (b) read as the timing judge's final_pass, gate d4d10c95's reading; C2 must fail"
+  ],
+  "same_path": "data/prospecting/cutover_preregistration.md decision rule, verbatim; creation_universe_sync.row_symbols / lookup; kc4_pool RESOLVED SCREEN- trials",
+  "seeds": {
+   "fixed": [
+    1416,
+    1712
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "run_on": "2026-12-18",
+ "seeds": [
+  1416,
+  1712,
+  20261218
+ ],
+ "window_days": 79
+}

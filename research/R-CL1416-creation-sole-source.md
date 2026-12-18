@@ -362,3 +362,13 @@ rule is underpowered on (b) at our N. A better table would be held about half th
 cost of delay rather than a bad cutover. Whether the pre-registration should be re-ruled (for
 example a longer phase for (b), or an interval in place of a bare `>=`) is his to decide,
 KC4-counted. Nothing here edits it.
+
+*Dated note, 2026-12-18 (session A11, F336 / CL-1416, R-CL1416-1 Q2):* section 5's C2 FAIL is true of the reading
+of (b) that gate d4d10c95 used, the timing judge's `final_pass`. That reading is NOT the pre-registration's. The
+2026-09-01 file words (b) as *"Edge-screen episodes ... that found edge concentration meeting the screen's own
+recorded threshold, divided by episodes run"*. Section 4 above called today's table a stated proxy. It did not
+flag the (b) reading as a departure from the words, and that was a miss. Measured by its words, (b) is powered:
+gate 41e118d1 PASSES C1 and C2 on every seed, and its RED plant, the judge reading, reproduces this section's 0.53.
+Section 5 and its records stand as a measurement of the judge reading. The "underpowered on (b)" conclusion, and
+the Q2 framing that rested on it, are superseded by `research/R-CL1416-2-cutover-power.md` sections 1 and 5. Checked by re-measuring
+both readings on the same stores and the same harness.
