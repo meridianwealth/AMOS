@@ -72,6 +72,13 @@ public schedule does not apply to this account."* So the ladder here is built fr
 the account's own response and the public page is not consulted — which is why the
 ladder is **INCOMPLETE** and says so: the response names the current rung, the next
 rung and the global floor and ceiling, and nothing about the rungs beyond next.
+*Dated note, 2026-12-18 (F212 / CL-1110, session A3):* the refutation above is of
+its date. Addendum 360 (2026-09-23) refuted a GUESSED public rung (26 bps). The
+public page read 2026-12-09 (audit V-110) and 2026-12-18 lists Tier 1 0.40/0.80 and
+Tier 2 (USD 2.5K+) 0.30/0.60, which agree with the account's rungs, and Tier 3
+0.22/0.38, the rung addendum 379 ruled. So the page now corroborates the ladder. It
+is still not the source, because it carries no effective date and is not this
+account's own response, and every rate here stays the committed, measured one.
 `complete=False` is a declared gap, not an oversight, and `resolve` never invents a
 rung it was not told.
 

@@ -638,8 +638,12 @@ class CostSchedule:
 # of 2026-09-26, rows in `data/health/venue_fee_measurements.jsonl`:
 #   fee 0.8000% at tiervolume 0 · nextfee 0.6000% at nextvolume 2500 ·
 #   minfee 0.0500% · maxfee 0.8000% (maker 0.4000 / 0.3000 / 0.0000 / 0.4000)
-# Kraken's PUBLIC retail schedule is refuted for this account by addendum 360 and
-# is deliberately not a source. INCOMPLETE above 2,500 by declaration: the
+# Kraken's PUBLIC retail schedule is not a source here. Addendum 360 (2026-09-23)
+# refuted the public rung it had guessed (26 bps) against this response. The
+# public page read 2026-12-09 (audit V-110) and 2026-12-18 (F212 / CL-1110) lists
+# Tier 1 0.40/0.80 and Tier 2 (USD 2.5K+) 0.30/0.60, which AGREE with these rungs,
+# so it now corroborates them. It is still not the source, because it carries no
+# effective date and is not this account's own response. INCOMPLETE above 2,500 by declaration: the
 # response names no rung there, and `resolve_rung` returns an interval rather than
 # inventing one.
 KRAKEN_SPOT_LADDER_RECORDED = date(2026, 9, 26)
@@ -664,8 +668,11 @@ KRAKEN_SPOT_RETAIL_LADDER = fee_ladder.FeeLadder(
     complete=False,
     recorded_at=KRAKEN_SPOT_LADDER_RECORDED,
     basis="Kraken private TradeVolume response, 2026-09-26, this account's own "
-          "fees block. The PUBLIC retail schedule is refuted for this account by "
-          "addendum 360. INCOMPLETE above 2,500 by declaration.",
+          "fees block. The PUBLIC retail schedule is not a source: addendum 360 "
+          "refuted a guessed public rung on 2026-09-23, and the public page read "
+          "2026-12-09 and 2026-12-18 agrees with these rungs (Tier 1 0.40/0.80, "
+          "Tier 2 USD 2.5K+ 0.30/0.60; F212 / CL-1110). INCOMPLETE above 2,500 by "
+          "declaration.",
     # F269 / CL-1454 (2026-12-14): THE RULED ASSETS-ON-PLATFORM RUNG. Addendum 379
     # ruling 4 parks USD 20,000 of plain fiat on Kraken for tier 3 (taker 0.80% ->
     # 0.38%); addendum 1596 rules the currency USD; addendum 369 item 26 rules this

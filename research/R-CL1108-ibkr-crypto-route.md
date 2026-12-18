@@ -310,3 +310,48 @@ The alternative is R1 now. Nothing is built on either answer.
 - RULING R-CL1108-1: R0 (recommended) or R1 now.
 - RE-RAISE CL-1108: a crypto order at or above USD 461 a side (USD 219 before the AoP deposit), or 2027-10-25, or a primary IBUK fee read with a lower minimum.
 - UNMEASURED: the book spread at Kraken and at Paxos / Zero Hash (grade E, a quote capture worth pre-registering); the IBUK custody form and withdrawal right (his portal, R1).
+
+## 7. The provisional build: R0, with CL-1110 in the same hand (2026-12-18, session A3)
+
+**Direction.** On 2026-12-18 Hussain, relayed by amos-assistant, said *"can we make sure all the rulings are solved provisionally using the four step method and no build blocks on a ruling and the closes get submitted"*. amos-assistant added, to A3: *"R-CL1108-1 is READY with rec R0. Build R0 PROVISIONAL now"*. R-CL1108-1 stays his to rule. This build is PROVISIONAL under ledger 0766b79b.
+
+**The claim.** CL-1108's keep was on words only ("sharia, screening, compliance", from its ruling cell; structure_of empty: tag [COST], and the Where cell names no kept locus). amos-assistant CLEARED it on 2026-12-18 (cells bef2a1266729), under R-CL1083-1. CL-778, a genuine money row, is RULED (addendum 1596) and needs only Hussain's acts. It moved to F344-KRAKEN-AOP-DEPOSIT under the standing split rule (2e335c1a) at 036f1eaf. The claim F212 --provisional on this note was GRANTED at 036f1eaf.
+
+**Route (R4).** The claim, with its file and quote:
+- CL-1108: `cost_registry.build_default_registry()` holds no IBKR crypto schedule. The row says *"a venue with a materially lower rate was never evaluated"*. Answered at step 1, our own data: sections 1-6 cost and compare the route.
+- CL-1110: `adaptive_apex/execution/cost_registry.py` line 641 says *"Kraken's PUBLIC retail schedule is refuted for this account by addendum 360"*. The same claim is in the ladder's `basis` string and in `fee_ladder.py`'s docstring (*"a public source that is refuted for this account"*). Answered at step 3, the provenance AND ITS SCOPE: addendum 360 (2026-09-23) refuted a *guessed* public rung (*"the generally published retail schedule at 26 bps a side. It is 60."*). The scope was that date, and the text dropped it.
+
+**Differential.**
+- CL-1110, (a) the public schedule changed after 2026-09-23, so the comment is stale. (b) The comment was wrong at its date. 360's own text separates them: on 2026-09-23 the public figure it read was 26 bps, and the account read 60. So (a) holds.
+- CL-1108, (a) the route was never priced (the row's reading). (b) The route was priced and lost. Sections 1 and 6 separate them: it is priced now and loses at every size the estate has traded.
+
+**Gap (R3).**
+- CL-1108: nothing pinned the disposition. An IBKR crypto schedule could have been registered with no re-raise, and with the Sharia question unput, and nothing would have said so.
+- CL-1110: a reader corroborating a Kraken figure was steered away from a public page that now agrees.
+
+What the build does that the check does not require: the R0 test names the whole re-raise route in its failure message. That is the size trigger, the FCA date and a primary fee read, then R1, then the Sharia ask to Hussain. A future IBKR crypto schedule therefore meets the route rather than a bare red.
+
+**Classification.** No money, no venue order, no universe or compliance change, no amendment, no append-only rewrite, no external send, and no new number in a decision path. The R0 test reads the registry and changes nothing it prices. CL-1110 changes comment and basis text only. No rate moves.
+
+**Pre-mortem.** If this failed in a month, the likely reasons:
+- (1) A session registers an IBKR crypto schedule and retires the test without the re-raise. The test's docstring says to retire it by dated note, on a ruled re-raise.
+- (2) Kraken changes its public page, and the CL-1110 text goes stale again. The text now carries its read dates, so the staleness is visible.
+- (3) Hussain rules R1 instead of R0. The test then stays true, because R1 places no order and registers no schedule, until a later ruling routes crypto through IBKR.
+
+**Own measurement (derived from data).**
+- Kraken's public page, https://www.kraken.com/pro/fees, read 2026-12-18 through WebFetch. It shows Tier 1 *"$0+ ... 0.40% | 0.80%"*, Tier 2 *"$2.5K+ ... 0.30% | 0.60%"*, and Tier 3 *"$10K+ ... $20K+ | 0.22% | 0.38%"*. No effective date is shown for spot.
+- This agrees with `data/health/venue_fee_measurements.jsonl` (80/40, next 60/30 at 2,500) and with addendum 379's 38 bps AoP rung.
+- `build_default_registry()` on 1b271d29: 70 rows, 67 ibkr and 3 kraken. The kraken rows are BTC-USD and XRP-USD. No ibkr row is a screened crypto base.
+
+**Plants (step 12), run on HEAD 1b271d29 before the fix.** The tests are in `tests/test_cl1108_crypto_route_disposition.py`:
+- `test_cl1110_public_schedule_status_is_dated_not_refuted_for_all_time`: RED (*"The PUBLIC retail schedule is refuted for this account by addendum 360"*);
+- `test_r0_plant_an_ibkr_btc_schedule_is_caught`: the planted IBKR BTC-USD row is found;
+- `test_r0_no_ibkr_crypto_schedule_in_the_default_registry`: GREEN twin.
+
+After the fix: 3 passed.
+
+**Simulation leg.** The gate for R0 is `scripts/mc_cl1108_ibkr_breakeven.py`, which is sections 5-6's (PASS, seeds 1108, 20261214 and fresh 1702671158). Nothing here moves a figure, threshold or policy, so no new gate is owed.
+
+**Break-test (step 14).** Reused holdout, hindsight labels, small N and uncounted trials: none, since nothing is judged. Cost differences: none, since no rate moves. A settled ruling re-opened: none. Addenda 360, 379 and 1596 stand, and 360 is scoped to its date, not struck. A duplicated module: none. `capability_inventory --check` on "crypto route" and "ibkr_crypto" matches no module, and a Grep of adaptive_apex/ for an IBKR crypto venue check found `cell_cost.py`'s kraken mappings (lines 1004 and 1374) and `order_session.py` line 96 (*"crypto through IBKR trades 24/7, like Kraken"*: a session-hours rule, not a route or a schedule), and no guard. The reader lives in the test, with no new production code.
+
+**Agreement:** the code (the default registry routes crypto to kraken only, and the `cell_cost.py` conversion routes crypto to kraken), the record (addenda 360, 379, 1596) and the venue's own page (2026-12-18) agree on the rungs. They disagreed only in the CL-1110 text, which is the defect corrected here. R0 stays PROVISIONAL until Hussain rules R-CL1108-1.
