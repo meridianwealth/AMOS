@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1217-V2-broker-witness.md",
+ "rows": [
+  {
+   "key": "0c104085939bd9e4",
+   "url": "https://blog.cfbenchmarks.com/implementation-change-to-the-potentially-erroneous-data-parameter-for-all-cme-cf-real-time-indices/",
+   "verdict": "UNFETCHABLE",
+   "why": "redirected cfbenchmarks.com URL returned 404",
+   "run": "5b6bf5c0-1950-42ab-8649-c1402ec81ed1"
+  },
+  {
+   "key": "2092aa7c09b0bb7b",
+   "url": "https://nyse.com/data-insights/product-innovation-nyse-arca-official-closing-price-calculation",
+   "verdict": "SUMMARY-ONLY",
+   "why": "page wording differs: 'previously to 10.6', and it is a median; summary only",
+   "run": "5b6bf5c0-1950-42ab-8649-c1402ec81ed1"
+  },
+  {
+   "key": "26cf6871f75afd0b",
+   "url": "https://doi.org/10.1287/mnsc.2025.00611",
+   "verdict": "UNFETCHABLE",
+   "why": "DOI redirect to INFORMS returned 403",
+   "run": "5b6bf5c0-1950-42ab-8649-c1402ec81ed1"
+  },
+  {
+   "key": "7edc4bf1b34490fe",
+   "url": "https://doi.org/10.1111/j.1475-6803.2006.00189.x",
+   "verdict": "SUMMARY-ONLY",
+   "why": "abstract quote seen only in tool summary",
+   "run": "5b6bf5c0-1950-42ab-8649-c1402ec81ed1"
+  },
+  {
+   "key": "c943566280ede610",
+   "url": "https://dspace.mit.edu/handle/1721.1/130495",
+   "verdict": "SUMMARY-ONLY",
+   "why": "first quote via summary; second reported absent by tool only; DSpace 405",
+   "run": "5b6bf5c0-1950-42ab-8649-c1402ec81ed1"
+  },
+  {
+   "key": "d87acffeac447d1f",
+   "url": "https://www.coinapi.io/learn/academy/tutorials/why-coinapi-ohlcv-data-looks-different-from-exchanges",
+   "verdict": "SUMMARY-ONLY",
+   "why": "sentence seen only in tool summary",
+   "run": "5b6bf5c0-1950-42ab-8649-c1402ec81ed1"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "5b6bf5c0-1950-42ab-8649-c1402ec81ed1",
+   "cost_usd": 0.16436989999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
