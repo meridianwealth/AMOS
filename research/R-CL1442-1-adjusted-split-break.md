@@ -534,3 +534,23 @@ nothing: M's cut rate, arm (b)'s unreferenced breaks served, K1's share of R-NOR
 **Deciding inputs:** C1, C2, C3, C4, C6
 **Outcome rule:** all five GREEN on both seeds and the block FEASIBLE: O2''(a) is adopted as R-CL1442-1's
 recommendation and built PROVISIONAL. Any RED: not adopted, nothing built, back to step 3 (dated).
+
+## 17. Step 4h: results against pre-registration 4 at 858d19dc
+
+Wrapper scripts/mc_r_cl1442_4_adjusted_breaks.py at blob 27fee821 (commit 2f5236d7) over gate 3 at blob
+5f39b17c, 200 worlds per seed. Records: artifacts/mc_r_cl1442_4/run1.json, artifacts/mc_r_cl1442_4/run2.json.
+The feasibility block is FEASIBLE on both and was read before scoring. The scored counts equal the
+declared ones (no count_mismatch).
+
+| Seed | C1 | C2 | C3 | C4 | C6 | M cut (reported) | arm (b) served (reported) | K1 on R-NOREF | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| 20261220 | 0 / 1000 | 0 / 1600 | 0 / 3800 | 0 / 1200 | 0 / 4000 | 0 / 200 | 1,060 | 178 / 200 | GREEN |
+| 20261221 | 0 / 1000 | 0 / 1600 | 0 / 3800 | 0 / 1200 | 0 / 4000 | 1 / 200 | 1,057 | 176 / 200 | GREEN |
+
+**Outcome (by the pre-registered rule): GREEN. O2''(a) is adopted as R-CL1442-1's recommendation
+and built PROVISIONAL.** The prediction held except on M: 1 of 200 misdated worlds was cut on seed
+20261221 where 0 was predicted. M is reported and decides nothing. A raw split one bar after the
+record's date is still a stated miss (section 7), and the one cut is the record's own bar crossing 8
+sd by its genuine move. The agreement line of section 15 stands with its dated correction.
+
+**Four-step: READY**
