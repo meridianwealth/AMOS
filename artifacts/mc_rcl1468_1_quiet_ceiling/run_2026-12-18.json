@@ -1,0 +1,242 @@
+{
+ "gate": "mc_rcl1468_1_quiet_ceiling",
+ "R24": {
+  "red": [
+   "level 32 (the highest injected load): at least 2 of 3 runs read J5's ratio below 10, so the measurement can see J5 fail under load"
+  ],
+  "green": [
+   "level 0: all 3 runs read J5's ratio at least 10 with nothing deferred, as addendum 1015's solo runs and the 2026-10-22 record did"
+  ],
+  "same_path": "every level runs the SAME two shipped arms (kill_trial.arm_contend_journal 'defer' and mc_cl351_cache_pair_journal.arm_shared), 15 s each; levels differ only by the number of burner processes running beside them",
+  "seeds": {
+   "fixed": [],
+   "fresh": "none: timed arms with no randomness; the order is fixed (ABBA passes)"
+  }
+ },
+ "prereg": "bcb04197",
+ "runs": [
+  {
+   "level": 0,
+   "busy_share": 0.213,
+   "shared": 158,
+   "build": 12,
+   "deferred": 0,
+   "ratio": 13.17,
+   "burners_left": []
+  },
+  {
+   "level": 4,
+   "busy_share": 0.267,
+   "shared": 157,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 15.7,
+   "burners_left": []
+  },
+  {
+   "level": 8,
+   "busy_share": 0.346,
+   "shared": 153,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 15.3,
+   "burners_left": []
+  },
+  {
+   "level": 12,
+   "busy_share": 0.404,
+   "shared": 152,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 15.2,
+   "burners_left": []
+  },
+  {
+   "level": 16,
+   "busy_share": 0.482,
+   "shared": 152,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 15.2,
+   "burners_left": []
+  },
+  {
+   "level": 32,
+   "busy_share": 0.712,
+   "shared": 118,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 11.8,
+   "burners_left": []
+  },
+  {
+   "level": 32,
+   "busy_share": 0.737,
+   "shared": 114,
+   "build": 12,
+   "deferred": 0,
+   "ratio": 9.5,
+   "burners_left": []
+  },
+  {
+   "level": 16,
+   "busy_share": 0.472,
+   "shared": 151,
+   "build": 11,
+   "deferred": 0,
+   "ratio": 13.73,
+   "burners_left": []
+  },
+  {
+   "level": 12,
+   "busy_share": 0.399,
+   "shared": 158,
+   "build": 12,
+   "deferred": 0,
+   "ratio": 13.17,
+   "burners_left": []
+  },
+  {
+   "level": 8,
+   "busy_share": 0.333,
+   "shared": 159,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 15.9,
+   "burners_left": []
+  },
+  {
+   "level": 4,
+   "busy_share": 0.295,
+   "shared": 115,
+   "build": 14,
+   "deferred": 0,
+   "ratio": 8.21,
+   "burners_left": []
+  },
+  {
+   "level": 0,
+   "busy_share": 0.199,
+   "shared": 143,
+   "build": 13,
+   "deferred": 0,
+   "ratio": 11.0,
+   "burners_left": []
+  },
+  {
+   "level": 0,
+   "busy_share": 0.236,
+   "shared": 158,
+   "build": 13,
+   "deferred": 0,
+   "ratio": 12.15,
+   "burners_left": []
+  },
+  {
+   "level": 4,
+   "busy_share": 0.312,
+   "shared": 151,
+   "build": 11,
+   "deferred": 0,
+   "ratio": 13.73,
+   "burners_left": []
+  },
+  {
+   "level": 8,
+   "busy_share": 0.353,
+   "shared": 155,
+   "build": 11,
+   "deferred": 0,
+   "ratio": 14.09,
+   "burners_left": []
+  },
+  {
+   "level": 12,
+   "busy_share": 0.396,
+   "shared": 156,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 15.6,
+   "burners_left": []
+  },
+  {
+   "level": 16,
+   "busy_share": 0.476,
+   "shared": 144,
+   "build": 10,
+   "deferred": 0,
+   "ratio": 14.4,
+   "burners_left": []
+  },
+  {
+   "level": 32,
+   "busy_share": 0.719,
+   "shared": 117,
+   "build": 9,
+   "deferred": 0,
+   "ratio": 13.0,
+   "burners_left": []
+  }
+ ],
+ "levels": {
+  "0": {
+   "pass": true,
+   "median_busy": 0.213,
+   "ratios": [
+    13.17,
+    11.0,
+    12.15
+   ]
+  },
+  "4": {
+   "pass": false,
+   "median_busy": 0.295,
+   "ratios": [
+    15.7,
+    8.21,
+    13.73
+   ]
+  },
+  "8": {
+   "pass": true,
+   "median_busy": 0.346,
+   "ratios": [
+    15.3,
+    15.9,
+    14.09
+   ]
+  },
+  "12": {
+   "pass": true,
+   "median_busy": 0.399,
+   "ratios": [
+    15.2,
+    13.17,
+    15.6
+   ]
+  },
+  "16": {
+   "pass": true,
+   "median_busy": 0.476,
+   "ratios": [
+    15.2,
+    13.73,
+    14.4
+   ]
+  },
+  "32": {
+   "pass": false,
+   "median_busy": 0.719,
+   "ratios": [
+    11.8,
+    9.5,
+    13.0
+   ]
+  }
+ },
+ "plant_red": false,
+ "twin_green": true,
+ "void": false,
+ "ceiling": 0.213,
+ "verdict": "CEILING 0.213 (adopted rounded down to 0.20)"
+}

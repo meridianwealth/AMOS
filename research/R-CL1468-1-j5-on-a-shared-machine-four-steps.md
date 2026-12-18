@@ -5,7 +5,7 @@ section 2.7, addendum 1789). Four steps because the row needs a ruling (a 46.3 m
 Hussain's instruction of 2026-12-18, relayed by amos-assistant, is that a ruling never parks a build: four steps to
 READY, the step-3 recommendation built PROVISIONAL.
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (struck 2026-12-18 at step 4; see the dated note at the end of section 5)
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -212,3 +212,56 @@ literal's form changes:
   4 are unchanged, word for word.
 - Round 2 is run once as committed. Both rounds are reported. The decision rule is read on EACH round separately and
   on the pooled six runs per level. Where they differ, the difference is stated, never averaged away.
+
+## 5. Step 4 results against the pre-registration at bcb04197, as re-registered at 9026d50b
+
+**Simulation leg:** scripts/mc_rcl1468_1_quiet_ceiling.py
+
+- **Round 1:** gate 83593239, run once as committed (`research/cl1468/gate_run_2026-12-18.txt`, record
+  `artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18.json`).
+- **Round 2:** gate 20ec5ba2, which changes only the R24 literal's form, run once as committed
+  (`research/cl1468/gate_run_2026-12-18_r2.txt`, record `artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r2.json`).
+- Both rounds: 18 runs each, no burner left, nothing deferred.
+
+| Burners | Median busy (pooled) | Round 1 ratios | Round 2 ratios | R1 | R2 | Pooled (6) |
+|---|---|---|---|---|---|---|
+| 0 | 0.232 | 13.17, 11.0, 12.15 | 12.67, 12.42, 13.36 | pass | pass | pass |
+| 4 | 0.303 | 15.7, **8.21**, 13.73 | 17.88, 11.33, 10.83 | FAIL | pass | FAIL |
+| 8 | 0.349 | 15.3, 15.9, 14.09 | 13.82, 13.7, 13.9 | pass | pass | pass |
+| 12 | 0.410 | 15.2, 13.17, 15.6 | 13.73, 11.83, 12.91 | pass | pass | pass |
+| 16 | 0.483 | 15.2, 13.73, 14.4 | 14.1, 13.7, 12.64 | pass | pass | pass |
+| 32 | 0.730 | 11.8, **9.5**, 13.0 | 11.5, 12.89, 10.8 | FAIL | pass | FAIL |
+
+**Against the rule, read per round and pooled, as re-registered:**
+- Twin GREEN in both rounds: level 0 passes.
+- VOID in neither.
+- CEILING: round 1 0.213 (adopt 0.20); round 2 0.733 (adopt 0.70); pooled 0.232 (adopt 0.20). **The rounds
+  disagree by more than a factor of three.** The rule's ceiling is set by single scattered failures, not by a slope.
+- **Plant FAILED in both rounds:** at 32 burners, 1 of 3 (round 1) and 0 of 3 (round 2) read below 10. Two are
+  needed.
+
+**The finding (R3: a build that would not move the verdict is the finding):**
+- **CPU load does not move J5.** Pooled, 34 of 36 runs read 10.8x or more, at every busy share from 0.20 to 0.73.
+  The two failures, 8.21 and 9.5, sit at 0.30 and 0.73 with passes around them. The ratio has no slope in CPU load.
+- **So section 1's premise is refuted on this store, and O5 as specified is NOT built.** The 6.71 at 0.382 (section
+  1.2) and the promotion reds came while OTHER sessions ran suites, gates, git and file copies: disk and file-handle
+  load, not spin. J5's arms are file replace and share-delete reads, which source 1's caveat covers (*"workloads with
+  very different bottleneck resources"*). A CPU ceiling would wait for the wrong quiet. **Hypothesis, grade E:** the
+  load that moves J5 is disk and handle contention.
+- **One 15 s ratio is noisy under any fixed load:** 8.21 to 17.88 at 4 burners. That is source 4's point. The 10x bar,
+  read off one pair, cannot tell this noise from a regression.
+
+**Recommendation, as revised by the result: ADOPT NEITHER of the specified forms.** What goes to Hussain is the
+finding, with two options for a next round. Both are 46.3 matters on CL-469's reading. Neither is built:
+- **(i) Disk-quiet:** the same bounded wait and named fallback, with "quiet" read from disk busy time and handle
+  contention, pre-registered as a new step 4 that injects I/O load, not CPU burners.
+- **(ii) Repeated reading:** J5 read as the lower bound of a confidence interval on the ratio over N pairs (source 4),
+  against the same 10x bar. This keeps the bar and is robust to one bad pair; the 36 runs here give its noise.
+
+Until one is ruled, CL-1468 stays OPEN with the measured red: J5 alone, every safety invariant holding.
+
+**Agreement:** both rounds and the ruling agree that the 10x bar holds on this machine's arms (34 of 36). The rounds
+and section 1's premise DISAGREE: CPU load is not what moved J5. The rounds and source 1 agree on why: different
+bottleneck resources.
+
+*Dated note, 2026-12-18 (session A4):* step 4 is done, so the step line near the top of this note is struck.

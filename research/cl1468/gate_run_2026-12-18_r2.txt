@@ -1,0 +1,83 @@
+{"level": 0, "busy_share": 0.27, "shared": 152, "build": 12, "deferred": 0, "ratio": 12.67, "burners_left": []}
+{"level": 4, "busy_share": 0.331, "shared": 143, "build": 8, "deferred": 0, "ratio": 17.88, "burners_left": []}
+{"level": 8, "busy_share": 0.385, "shared": 152, "build": 11, "deferred": 0, "ratio": 13.82, "burners_left": []}
+{"level": 12, "busy_share": 0.43, "shared": 151, "build": 11, "deferred": 0, "ratio": 13.73, "burners_left": []}
+{"level": 16, "busy_share": 0.5, "shared": 141, "build": 10, "deferred": 0, "ratio": 14.1, "burners_left": []}
+{"level": 32, "busy_share": 0.733, "shared": 115, "build": 10, "deferred": 0, "ratio": 11.5, "burners_left": []}
+{"level": 32, "busy_share": 0.744, "shared": 116, "build": 9, "deferred": 0, "ratio": 12.89, "burners_left": []}
+{"level": 16, "busy_share": 0.491, "shared": 137, "build": 10, "deferred": 0, "ratio": 13.7, "burners_left": []}
+{"level": 12, "busy_share": 0.416, "shared": 142, "build": 12, "deferred": 0, "ratio": 11.83, "burners_left": []}
+{"level": 8, "busy_share": 0.359, "shared": 137, "build": 10, "deferred": 0, "ratio": 13.7, "burners_left": []}
+{"level": 4, "busy_share": 0.32, "shared": 136, "build": 12, "deferred": 0, "ratio": 11.33, "burners_left": []}
+{"level": 0, "busy_share": 0.228, "shared": 149, "build": 12, "deferred": 0, "ratio": 12.42, "burners_left": []}
+{"level": 0, "busy_share": 0.24, "shared": 147, "build": 11, "deferred": 0, "ratio": 13.36, "burners_left": []}
+{"level": 4, "busy_share": 0.274, "shared": 130, "build": 12, "deferred": 0, "ratio": 10.83, "burners_left": []}
+{"level": 8, "busy_share": 0.342, "shared": 139, "build": 10, "deferred": 0, "ratio": 13.9, "burners_left": []}
+{"level": 12, "busy_share": 0.446, "shared": 142, "build": 11, "deferred": 0, "ratio": 12.91, "burners_left": []}
+{"level": 16, "busy_share": 0.484, "shared": 139, "build": 11, "deferred": 0, "ratio": 12.64, "burners_left": []}
+{"level": 32, "busy_share": 0.728, "shared": 108, "build": 10, "deferred": 0, "ratio": 10.8, "burners_left": []}
+record C:\dev\AdaptiveApex\wt-A4\artifacts\mc_rcl1468_1_quiet_ceiling\run_2026-12-18_r2.json
+{
+ "levels": {
+  "0": {
+   "pass": true,
+   "median_busy": 0.24,
+   "ratios": [
+    12.67,
+    12.42,
+    13.36
+   ]
+  },
+  "4": {
+   "pass": true,
+   "median_busy": 0.32,
+   "ratios": [
+    17.88,
+    11.33,
+    10.83
+   ]
+  },
+  "8": {
+   "pass": true,
+   "median_busy": 0.359,
+   "ratios": [
+    13.82,
+    13.7,
+    13.9
+   ]
+  },
+  "12": {
+   "pass": true,
+   "median_busy": 0.43,
+   "ratios": [
+    13.73,
+    11.83,
+    12.91
+   ]
+  },
+  "16": {
+   "pass": true,
+   "median_busy": 0.491,
+   "ratios": [
+    14.1,
+    13.7,
+    12.64
+   ]
+  },
+  "32": {
+   "pass": true,
+   "median_busy": 0.733,
+   "ratios": [
+    11.5,
+    12.89,
+    10.8
+   ]
+  }
+ },
+ "plant_red": false,
+ "twin_green": true,
+ "void": false,
+ "verdict": "CEILING 0.733 (adopted rounded down to 0.70)"
+}
+RED: CEILING 0.733 (adopted rounded down to 0.70); plant RED False, twin GREEN True
+EXIT 1
