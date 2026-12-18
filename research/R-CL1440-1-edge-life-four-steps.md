@@ -2,7 +2,7 @@
 
 Session A5, worktree wt-A5, 2026-12-18. Handed by amos-assistant the same day; A8's research for CL-1433 (`research/R-CL1433-1-life-and-diversification-four-steps.md`, addendum 1735) is read and not repeated. C-O9 is a RULED contract row; every new number below is PROVISIONAL R-CL1440-1 with its break test.
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (pre-registration landed; results owed)
 
 **Simulation leg:** scripts/mc_cl1440_edge_life.py
 
@@ -113,3 +113,22 @@ A8's table (`research/R-CL1433-1-life-and-diversification-four-steps.md` section
 - **Cost differences:** gross by construction (T-R14's statistic); a cost constant per round trip moves the level, not the slope in age. Declared.
 - **A settled ruling it re-opens:** none. C-O9's form ("fraction of edge life left after the measured pipeline latency") is used as ruled; R-CL1433-1's C-O10 is untouched; T-R14's forward window is read, not changed.
 - **An existing module it duplicates:** none; it calls `forward_edge_check`'s `positions`, `fresh_window`, `verdict_dates` and `life_remaining.creation_latency` rather than copying them. `edge_decay.trend` is per-strategy sub-period decay over its own history, a different question.
+
+## 4. Step 4a — pre-registration (2026-12-18; committed alone, before the gate script and before any code)
+
+Gate: `scripts/mc_cl1440_edge_life.py`, committed alone after this section, R24 literal: red "plant C: the carried 1.0 prior; J3 must fail" and "plant P: the forward/dev LEVEL ratio read as life; J2 must fail"; green "arm A (the shipped `edge_life.fit` + `edge_life.life`) holds J1, J2, J3 and J4 on every seed". No feasibility probe was run: these worlds and bars are fixed before any code exists.
+
+**Worlds** (chosen a priori; shaped by section 1's live figures). One world per cell of G in {8, 12, 30} strategies x beta in {0, -0.002, -0.01, -0.03} per day x level k in {1.0, 0.74} x lag-1 dependence rho in {0, 0.3} x L in {1, 2, 5} days, each cell twice: **288 worlds per seed**. Per strategy: dev in-market mean mu ~ U(0.5, 2.0) x 1e-3, cv ~ U(17, 25) (section 1: median 23.3, IQR 17.0-25.3), a fresh window of U{50..120} calendar days after the verdict, each day in market w.p. 0.35 (section 1: 284 bars over 12 strategies), and 400 dev in-market bars; the fresh return at age a is k mu (1 + beta a) + sd e, e a unit-variance AR(1) Student-t(4) series over the in-market bars. k = 0.74 is McLean & Pontiff's out-of-sample level (primary source, A8's table) and plants pre-mortem 2. **Truth:** life(L) = clip(1 + beta L, 0, 1).
+
+**Arms:** A the shipped estimator on the drawn points; C 1.0 (plant); P the pooled fresh/dev mean ratio, clipped to [0, 1] (plant). Common random numbers across arms.
+
+**Criteria, fixed now** (over the worlds where A emits a value, "measured"):
+- **J1** coverage: the truth lies in A's interval clip(1 + beta L ± t·se·L, 0, 1) in >= 0.90 of measured worlds.
+- **J2** bias: |mean(arm - truth)| <= 0.03.
+- **J3** level where decay is real: over measured worlds with truth <= 0.95, mean |arm - truth| strictly below C's.
+- **J4** identity: on fixed probes, A emits clip(1 + beta L, 0, 1) exactly; None at 9 strategies, at L beyond the oldest age, at L None, and where t·se·L > 0.12; a positive slope gives 1.0.
+- **Reported, not bars:** measured share by G and by L; mean |A - truth| and |C - truth| over all measured worlds.
+
+Plants: C must FAIL J3; P must FAIL J2. **GREEN** = A passes J1, J2, J3 and J4 on every seed and both plants fail. Seeds 1440 and 20261218 (fixed) and 14401218 (fresh, never run). Records `artifacts/mc_cl1440_edge_life_seed<seed>.json`, run with `--prereg` naming this section's commit. Before any world is drawn the gate writes `prereg_feasibility.require_inputs` over J1, J2, J3 (`times_entry(288, 30)` each; measured worlds are a subset, reported) and J4 (`times_entry(6, 6)`).
+
+Deciding inputs: J1, J2, J3, J4
