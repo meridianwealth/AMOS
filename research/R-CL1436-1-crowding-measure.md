@@ -306,3 +306,40 @@ Deciding inputs: D1, D2
 **Reported, not bars:** each arm's mean term per world kind; OF's D2; OC's AUC of K vs N
 (predicted near 0.5: a time-series reading cannot see crowding that never changed — Lou-Polk's
 own reading, and a limit to record); the share of N patches whose OC term is below 0.5.
+
+## 5. Step 4b — results, round 1, against the pre-registration 6a2c9f29
+
+Gate `scripts/mc_r_cl1436_1_crowding_wiring.py` committed alone at 2fd81778 (blob
+6901c186eea1de99e57b10275199f7ec56e90779), run unchanged on seeds 1436 and 91436, 50 universes,
+200 patches of each kind per seed. Records `artifacts/gate/mc_r_cl1436_1_crowding_wiring/seed1436.json`
+and `seed91436.json`.
+
+| Arm | D1 AUC (C below N) | D2 AUC (S below N) | K vs N | N share < 0.5 | mean term N / S / C / K |
+|---|---|---|---|---|---|
+| OC seed 1436 | **0.863** pass | **0.490** pass | 0.461 | 0.465 | 0.450 / 0.469 / 0.004 / 0.508 |
+| OC seed 91436 | **0.845** pass | **0.513** pass | 0.461 | 0.480 | 0.438 / 0.422 / 0.001 / 0.488 |
+| A0 (red) both | 0.500 fail, as planted | 0.500 | 0.500 | 0.000 | 1.0 everywhere |
+| P (red) 1436 / 91436 | 0.848 / 0.843 | **0.474 / 0.505 — PASSES: the plant is not seen red** | 0.470 / 0.446 | 0.485 / 0.500 | |
+| OF (comparator) 1436 / 91436 | 0.997 / 0.992 | **0.747 / 0.732 — reads selection as crowding** | 0.998 / 0.992 | 0.530 / 0.530 | |
+
+**Verdict: RED on both seeds**, by the pre-registered rule: OC holds D1 and D2 and A0 fails D1,
+but the red plant P does not fail D2. **So, as pre-registered, OC is NOT adopted on round 1.**
+
+**What it shows.** World S (a factor that TRENDS in the last year, past-return selection) does
+not exercise the benchmark: ranking a cell against its OWN history already differences out a
+selection whose factor loadings are constant, with or without the benchmark. The gate therefore
+cannot tell OC from P on D2, which is exactly what a red plant exists to prove; a plant not
+seen red means the world is too weak to test the step it targets. R3: a check that does not move
+is the finding, so it is recorded, not re-scored. OF reading S as crowded (0.75) confirms step
+2's reading of Lou-Polk: a one-date cross-section counts selection as crowding.
+
+**Also on the record:** OC's mean term on null patches is ~0.44, and 47-48% of null patches sit
+below 0.5. The penalty is noisy across null patches, as the arcsine U-shape of step 1
+predicted, but it does not separate them from S. Steady crowding (K) is invisible to every
+time-series arm (AUC ~0.46), a stated limit of the ratified reading.
+
+**Agreement:** the store (step 1: O-F's top-quintile excess, O-C's U-shape) and the simulation
+agree that a cross-section reads selection as crowding and that the own-history quintile is
+noisy. They DISAGREE on nothing measured, but the simulation could not test the benchmark,
+which the harness's world F did (2026-09-02). Round 2 below carries that world into the wired
+form.

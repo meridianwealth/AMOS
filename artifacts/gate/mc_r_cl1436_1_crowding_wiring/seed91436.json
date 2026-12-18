@@ -1,0 +1,107 @@
+{
+  "R24": {
+    "green": [
+      "no plant: arm OC (the shipped crowding v2 functions, quintile against 15 prior boundary values) holds D1 and D2 on the seed; OF, K and the null share below 0.5 are reported, not bars"
+    ],
+    "red": [
+      "plant A0: today's index, crowding None (term 1.0); D1 must fail",
+      "plant P: OC without the benchmark subtraction; D2 must fail"
+    ],
+    "same_path": "the shipped crowding.rolling_residuals, comomentum, mean_pairwise_correlation, quintile_score and crowding_index_term over the same drawn patches for every arm (common random numbers)",
+    "seeds": {
+      "fixed": [
+        1436,
+        91436
+      ],
+      "fresh": "--seed"
+    }
+  },
+  "arms": {
+    "A0": {
+      "D1": false,
+      "D1_auc": 0.5,
+      "D2": true,
+      "D2_auc": 0.5,
+      "K_vs_N_auc": 0.5,
+      "mean_term": {
+        "C": 1.0,
+        "K": 1.0,
+        "N": 1.0,
+        "S": 1.0
+      },
+      "null_share_below_half": 0.0
+    },
+    "OC": {
+      "D1": true,
+      "D1_auc": 0.845,
+      "D2": true,
+      "D2_auc": 0.5129,
+      "K_vs_N_auc": 0.4611,
+      "mean_term": {
+        "C": 0.001,
+        "K": 0.4877,
+        "N": 0.4378,
+        "S": 0.4216
+      },
+      "null_share_below_half": 0.48
+    },
+    "OF": {
+      "D1": true,
+      "D1_auc": 0.9923,
+      "D2": false,
+      "D2_auc": 0.732,
+      "K_vs_N_auc": 0.9916,
+      "mean_term": {
+        "C": 0.0011,
+        "K": 0.0015,
+        "N": 0.4823,
+        "S": 0.2515
+      },
+      "null_share_below_half": 0.53
+    },
+    "P": {
+      "D1": true,
+      "D1_auc": 0.8425,
+      "D2": true,
+      "D2_auc": 0.5052,
+      "K_vs_N_auc": 0.4455,
+      "mean_term": {
+        "C": 0.001,
+        "K": 0.5115,
+        "N": 0.4366,
+        "S": 0.4266
+      },
+      "null_share_below_half": 0.5
+    }
+  },
+  "feasibility": {
+    "deciding": {
+      "D1": 200,
+      "D2": 200
+    },
+    "infeasible": [],
+    "inputs": {
+      "D1": {
+        "count": 200,
+        "count_from": "decision_times",
+        "minimum": 30
+      },
+      "D2": {
+        "count": 200,
+        "count_from": "decision_times",
+        "minimum": 30
+      }
+    },
+    "minimum": {
+      "D1": 30,
+      "D2": 30
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "patches_per_kind": 200,
+  "prereg": "6a2c9f29",
+  "seed": 91436,
+  "universes": 50,
+  "verdict": "RED"
+}
