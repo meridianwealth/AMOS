@@ -3960,6 +3960,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1462": "K09",
     # design: a ruled-off switch, the residual of CL-1436
     "CL-1465": "K00:design",
+    # live-path residual of CL-1112: a sub-x10 print the 1h record does not
+    # confirm reaches a live order unguarded
+    "CL-1464": "K03",
+    # design gap beside CL-701 and CL-930: an extending claim's wait reserves
+    # nothing, so a later extender is granted ahead of it
+    "CL-1466": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

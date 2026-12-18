@@ -2490,7 +2490,7 @@ CLUSTERS = (
     Cluster(
         key="F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
         mechanism="the claim tool reads the rulings queue only for a cluster already in the cluster table, so a ruling-blocked row in a cluster that does not exist yet is granted the shared claim that the same row in a known cluster is refused",
-        rows=("921", "930", "947"),
+        rows=("921", "930", "947", "1466"),
         founded_on=("921",),
         files=("tools/fold_claim.py",),
         tier=2,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344", "1372", "1375"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344", "1372", "1375", "1464"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,
