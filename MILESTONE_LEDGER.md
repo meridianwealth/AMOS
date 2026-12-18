@@ -125525,3 +125525,49 @@ FILES. `adaptive_apex/prospecting/crowding.py`, `scripts/run_prospecting.py`, `t
 LEFTOVERS:
 - RULING CL-1436 — R-CL1436-1 waits on Hussain (switch on, recommended yes); on a yes, flip `crowding.APPLY_TO_INDEX` with a dated note (CL-1465).
 - CL-1465 — the held-off switch, owner placeholder amos-assistant.
+
+## Addendum 1785 — F119 / CL-1303 BUILT: the rollback drill, a nightly reading of whether a rollback could be taken tonight and would restore every loop; CL-1302 BUILT IN PART: the release pair, the shadow before an adoption, on request (session A10, worktree wt-A10, 2026-12-18)
+
+*Session A10, worktree wt-A10, F119-S28-RELEASE-FLOW#8 (batch B-2026-12-18, Hussain "approved"). Note research/R-CL1302-CL1303-release-pair-and-rollback-drill.md. Build f962cf6f.*
+
+**The hand's rows.** CL-953, CL-960, CL-1027 and CL-1031 were already FIXED by A14 (e79c909f, 163df207, df1eaa00); nothing owed. CL-1298 is not a build: its inlet CL-1382 is FIXED (f7c4de8c), and the remaining act is the reader's answer on `HC.release.promotion since 2026-10-30`, held for Hussain under addendum 1609 item 15. Its note research/R-CL1298-promotion-shadow-line.md (A14) reads READY on tools/ask_readiness.py (recommendation D'); it goes to amos-assistant in this build's hand-off.
+
+**The gap (R3).** Adoption moves all 15 standing loops at once, and each release's loops were only ever run alone, so a loop one release runs and another fails was never named (CL-1302). A rollback swaps current and previous, and nothing proved before the night it is needed that the previous release still verifies, still has its interpreter, can be swapped to on the record, and runs every loop on today's stores (CL-1303). Measured 2026-12-18: the one rollback on record (chain row 10, 2026-11-19, by '<reason>') was an accident; the previous release r20261118-9af1181 was last run loop by loop on 2026-11-19, against the live root, with shared_watch ending exit 2; no run of either release on the stores since r20261207-0ba5bb7 was adopted.
+
+**What is built, at f962cf6f.**
+- `adaptive_apex/governance/rollback_drill.py`:
+  - `compare` reads two releases' one-pass runs (`path_inventory` records) loop by loop; a loop failing under both is SAME_FAIL, never a finding.
+  - `pair_reading` reads the newest run of each commit dated on or after the current release's adoption: event-keyed, no day count.
+  - `static_legs` verifies the previous folder and its release interpreter, and rehearses the swap: `release.rollback` on a scratch root holding COPIES of `releases.json` and `release_acts.jsonl`. `release.rollback` gains `point`/`verify` seams, defaulting to live behaviour, so the rehearsal records the junction step and never takes it.
+- `tools/rollback_drill.py`:
+  - `read`;
+  - `run --with-loops`: one pass per loop of each release through `tools/release.py inventory`, on each release's own interpreter;
+  - `run --candidate COMMIT`: the shadow before an adoption.
+- `HC.release.rollback` (`release_promotion.rollback_receipt`, nightly step 6zi2): RED when a rollback could not be taken, AMBER when the previous release is unproved since the adoption or the pair differs on a loop. Registered F119d in detector_changes, in SHADOW, with its day in shadow_exit.REGISTERED_ON. Named in amos_health_checker_v10.yaml by dated append; the build MD regenerated unchanged.
+
+**What the mechanism does that the check does not require.** One comparison serves both rows and reads both directions: the candidate against the current before an adoption, the previous against the current after it. The cheap legs re-run every night (about 7 s measured), so readiness is proved continuously, not once.
+
+**Live smoke (read-only, 2026-12-18).** Previous verifies; its interpreter verifies (OK, moved 0, missing 0); swap rehearsed, the act chained as row 15 on the copy. AMBER UNDRILLED. Afterwards the live releases.json still names r20261207-0ba5bb7, the live chain holds 15 rows, and releases/current resolves to 0ba5bb7.
+
+**Tests.**
+- tests/test_cl1303_rollback_drill.py: 16 collected, 16 passed, 7 RED plants and their twins. The plants cannot import on 08a9955e, where the module is absent.
+- Focused (`tools/suite_time.py focused --paths`, 8 paths): 1134 collected, 1132 passed. Both reds were OWN and are fixed: the scratch copy now goes through `durable_replace.write_bytes` (CL-1104 census), and the health master names the question (spec true-up).
+- Reruns: 26/26 on the two red files plus the new tests; 73/73 focused on the master and the module.
+- Live lane: 4 collected, 4 passed.
+
+**LIMITS, stated.**
+- A hermetic copy is not production (S5 Google CRE and S6 AWS argue a copy gives false assurance); the reading says "on an estate copy".
+- No loop run of either release was made today: the first `run --with-loops` is owed when the machine is free, about 45 minutes a release at the 180 s budget.
+- tools/release.py is held by A4 (F118), so `adopt` does not print the pair yet.
+- CL-1302 is built IN PART. Requiring the shadow before `adopt`, and partial adoption (a canary), change when a release reaches the loops, which the row makes Hussain's. Neither is built; CL-1302 stays OPEN for that four-step ask (R-CL1302-1, not yet READY, so not presented).
+
+**Learn (step 23).** No human-found fault. One correction of my own: the build's first focused run caught two reds from skipping drill step 3's census reads (the scheduled-store-write census and the health master); both are named here.
+
+LEFTOVERS:
+- CL-1302 four steps for R-CL1302-1 (require the shadow at adopt; partial adoption) before any ask — `CL-1302`
+- the first rollback_drill run --with-loops on a free machine — `CL-1303`
+- adopt printing the pair once A4 releases tools/release.py — `CL-1302`
+
+RULINGS: none taken. CL-1298's answer is Hussain's (addendum 1609 item 15; note READY, to amos-assistant). R-CL1302-1 is owed its four steps before it is asked. Health-checker upgrades need no ruling (Hussain, 2026-10-05).
+
+FILES. adaptive_apex/governance/rollback_drill.py, adaptive_apex/governance/release.py, adaptive_apex/health/release_promotion.py, adaptive_apex/health/detector_changes.py, adaptive_apex/health/shadow_exit.py, scripts/run_health_checker.py, tools/rollback_drill.py, tests/test_cl1303_rollback_drill.py, amos_health_checker_v10.yaml, research/R-CL1302-CL1303-release-pair-and-rollback-drill.md, MILESTONE_LEDGER.md (this addendum).
