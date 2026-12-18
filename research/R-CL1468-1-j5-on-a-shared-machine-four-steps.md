@@ -277,3 +277,29 @@ amos-assistant chose a third, form-only re-registration and a re-run (2026-12-18
   4 are unchanged, word for word.
 - Round 3 is reported beside rounds 1 and 2. The rule is read on each round and on the pooled nine runs per level.
   Where they differ, the difference is stated, never averaged away.
+
+### 5.1 Round 3, against the pre-registration as re-registered at c8de5d45 (dated addition, 2026-12-18, session A4)
+
+Gate bfce56c7, the same gate with only its `prereg` field naming c8de5d45, run once as committed
+(`research/cl1468/gate_run_2026-12-18_r3.txt`, record `artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json`).
+18 runs, no burner left, nothing deferred.
+
+| Burners | Median busy (round 3) | Round 3 ratios | Round 3 | Pooled (9 runs) |
+|---|---|---|---|---|
+| 0 | 0.229 | 13.45, 12.0, 10.46 | pass | pass |
+| 4 | 0.290 | 13.55, 11.0, 10.54 | pass | FAIL (8.21 in round 1) |
+| 8 | 0.373 | 15.0, 11.75, 12.5 | pass | pass |
+| 12 | 0.429 | 14.2, 13.09, 10.33 | pass | pass |
+| 16 | 0.487 | 14.4, 13.8, 14.89 | pass | pass |
+| 32 | 0.723 | **9.08**, 14.12, 10.64 | FAIL | FAIL |
+
+- **Rule per round:** ceilings of 0.213, 0.733 and 0.487 (adopted 0.20, 0.70 and 0.45). Pooled over 9 runs, 0.229
+  (adopted 0.20). The three rounds disagree, again because single scattered failures set the ceiling.
+- **Plant: FAILED in all three rounds** (1, 0 and 1 of 3 below 10 at 32 burners).
+- **Pooled, 51 of 54 runs read 10x or more** at busy shares from 0.20 to 0.73. The three failures (8.21, 9.5, 9.08) are
+  scattered across levels.
+- **The finding and the recommendation of section 5 stand unchanged:** CPU load does not move J5, so ADOPT NEITHER
+  specified form. Two next-round options go to Hussain: (i) disk-quiet, (ii) a ratio lower bound over N pairs.
+- **Spend for R1 and V1** (`research/cl1468/spend_estimate.py`, derived from the cost_usd of 72 committed refetch and
+  77 verify records): about USD 0.74 at the median and 2.69 at the observed max per run. Queued with Hussain by
+  amos-assistant.
