@@ -141,8 +141,8 @@ abstract depth or below decides nothing here.
 |---|---|---|---|---|
 | B (EODHD sells the data API) | EODHD methodology, https://eodhd.com/help/methodology | *"adjusted_close is recalculated across the whole history every time a new split or dividend is added, so past adjusted values change over time by design"*; *"We provide only the current version of the data"*; *"raw OHLC is not rewritten for corporate actions"* | EODHD daily EOD, all symbols | yes: history moves and the vendor keeps no vintage, so our kept vintages are the only record; its raw-close claim is CONTRADICTED by our store (§1 step 5: TECH raw close 327.07 -> 1308.28 -> 5233.12) |
 | B (same seller) | EODHD FAQ, https://eodhd.com/financial-academy/financial-faq/adjusted-close-and-close-whats-the-difference | adjustment by the Chicago Booth method, 4 decimals (the methodology page says CRSP) | EODHD | no: two descriptions of one method, neither bears on the break |
-| A (abstract only) | Ince & Porter 2006, J. Financial Research 29(4), https://ideas.repec.org/a/bla/jfnres/v29y2006i4p463-479.html | unscreened vendor return data can change conclusions materially; screened data resemble CRSP | Datastream vs CRSP, US and four European markets | shapes only: errors in a commercial return database are material and screening is the accepted response; abstract depth, no threshold taken from it |
-| A (abstract only) | Landis & Skouras 2021, J. Banking & Finance 130, https://ideas.repec.org/a/eee/jbfina/v130y2021ics0378426621000868.html | guidelines and code that filter problematic data and keep the security | Datastream international, daily and monthly | shapes only: screen and keep the security, do not drop it |
+| A (abstract only) | Ince & Porter 2006, J. Financial Research 29(4), https://ideas.repec.org/a/bla/jfnres/v29y2006i4p463-479.html | unscreened vendor return data can change conclusions materially; screened data resemble CRSP | Datastream vs CRSP, US and four European markets | NOT USED (abstract depth; dated 2026-12-18: an abstract decides nothing here, so the row is withdrawn from every leg, section 15 included) - ~~shapes only: errors in a commercial return database are material and screening is the accepted response~~ |
+| A (abstract only) | Landis & Skouras 2021, J. Banking & Finance 130, https://ideas.repec.org/a/eee/jbfina/v130y2021ics0378426621000868.html | guidelines and code that filter problematic data and keep the security | Datastream international, daily and monthly | NOT USED (abstract depth; dated 2026-12-18, as the row above) - ~~shapes only: screen and keep the security, do not drop it~~ |
 | A-/B (abstract) | Francis, Mubako & Olsen 2018, Accounting Research Journal 31(3), https://ideas.repec.org/a/eme/arjpps/arj-06-2016-0065.html | *"stand-alone share prices adjusted with CRSP adjustment factors are inaccurate"* with spin-offs and rights | CRSP | shapes only: non-split actions (DD 2019, WFAFY 2013 in §5) are a known error class |
 | B (Alpaca sells brokerage and data) | Alpaca forum 2025-09-20, https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839 | *"there is a systemic bug mixing up the split ratio whenever it was converted from a spin-off"*; 12 symbols | one vendor's split table | shapes: vendor split errors are systemic, not single |
 | C (QuantConnect sells a platform; anecdote) | QuantConnect forum, https://www.quantconnect.com/forum/discussion/2096/splits-missing-from-data/p1 | *"this was fixed & was caused by some out of date data"* | undated | NOT USED (C) |
@@ -492,9 +492,45 @@ never cut (0 of 400): that limit stands, as stated in section 7.
 **Agreement:** the three legs agree that a cut keyed on the vendor's record, and judged against a
 second reference for the session, removes the vendor's breaks without cutting what a reference
 refutes. Code: HEAD serves 51 breaks on 32 files. Stores: 12 breaks confirmed, 1 refuted, 38 with no
-reference. Research: screen and keep the security (Ince & Porter; Landis & Skouras), and never cut on
-a return alone (Kothari et al.). They DISAGREE on one point, which is carried as the ruling's cost:
+reference. Research: ~~screen and keep the security (Ince & Porter; Landis & Skouras), and~~ never cut on
+a return alone (Kothari et al.) *(dated 2026-12-18: the two struck sources were read at abstract
+depth only and are NOT USED, section 6; the research leg rests on Kothari et al., Akey et al. and the
+vendor's own methodology, B)*. They DISAGREE on one point, which is carried as the ruling's cost:
 the research's objection to truncation applies, in a narrower form, to the 38 breaks no reference
 reads. Arm (a) cuts those, and at most about 9 of them are genuine by the 0.42% base rate.
 
 **Four-step: READY**
+
+## 16. Step 4g: pre-registration 4 (fixed before the wrapper gate runs on its seeds)
+
+*Why a fourth:* pre-registration 3 (a26e9223) declares deciding inputs, but its gate writes no o4e
+`feasibility` block read before scoring (ask_readiness F2, R-CL951-1 o4e, ratified in addendum 1542).
+So its GREEN results (section 15) cannot stand as the ruled step 4. Its text is not edited. This is
+the same test, with the block, on fresh seeds. *Also dated 2026-12-18:* section 6's two abstract-depth
+rows (Ince & Porter; Landis & Skouras) are marked NOT USED and struck where section 15 leaned on them
+(ask_readiness Q1). No criterion rested on them.
+
+**What is tested:** gate 3, unchanged, loaded by its blob from git by the wrapper. The wrapper adds the
+feasibility block, computed from the world design alone before any world is scored, and turns the run
+RED if the counts gate 3 scores differ from the counts declared.
+
+The gate under test: scripts/mc_r_cl1442_3_adjusted_breaks.py
+at blob 5f39b17c9d941cd0a326462e771190ca710f0bd6
+
+The wrapper gate: scripts/mc_r_cl1442_4_adjusted_breaks.py
+at blob 27fee8217005b072aaec49ce245f5c0f82175790
+
+The candidate: research/cl1442/candidate_adjusted_breaks_2.py
+at blob 4f702725210cbe2d11bb23ec296a64b97ace5b1a
+
+**Seeds:** 20261220 (run 1) and 20261221 (run 2), 200 worlds each. No design or gate has run either;
+seeds 1 and 20261214-20261219 are seen. **Records:** artifacts/mc_r_cl1442_4/run1.json,
+artifacts/mc_r_cl1442_4/run2.json.
+**Criteria:** section 14's, unchanged in text: C1, C2, C3, C4 as section 11, and C6 as section 14, on
+1,000 / 1,600 / 3,800 / 1,200 / 4,000 readings per seed. These are the feasibility block's declared
+counts, each with a minimum of 1 (the module's floor; no power floor is claimed). Reported, deciding
+nothing: M's cut rate, arm (b)'s unreferenced breaks served, K1's share of R-NOREF.
+**Prediction:** GREEN on both seeds; M 0 of 200; arm (b) about 1,050 per seed; K1 about 88%.
+**Deciding inputs:** C1, C2, C3, C4, C6
+**Outcome rule:** all five GREEN on both seeds and the block FEASIBLE: O2''(a) is adopted as R-CL1442-1's
+recommendation and built PROVISIONAL. Any RED: not adopted, nothing built, back to step 3 (dated).
