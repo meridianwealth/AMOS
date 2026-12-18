@@ -177,3 +177,159 @@ def hygiene_filter(instruments: Sequence[str], *,
         else:
             eligible.append(inst)
     return HygieneVerdict(eligible=tuple(eligible), excluded=excluded)
+
+
+# ---------------------------------------------------------------------------
+# F341 / CL-1436 (PROVISIONAL R-CL1436-1, research/R-CL1436-1-crowding-measure.md):
+# THE BOUNDARY CALLER. The ratified v2 above had no caller from addendum 178 on:
+# nothing measured a family-patch cell, stored its history or wrote
+# PatchEvidence.crowding, so every patch entered the index uncrowded. Once per
+# phase this measures every cell on the instruments its family SELECTS (a present
+# recut presence record), ranks it by the ratified quintile against its own prior
+# phase-boundary values (each strictly trailing, read from the same cache), folds
+# the cells per patch by a selection-weighted mean (fold P1), and appends ONE record
+# per phase. What it does that no check requires: the stored per-phase history
+# (option O-B) accrues from the first phase whatever is ruled, and a tick reads the
+# phase's frozen record, never a value recomputed tick to tick (ratified step 4).
+#
+# THE TERM IS HELD OFF: the pre-registered gate read RED in both rounds (its red
+# plant P was not seen red; the note's sections 5 and 7), so by the pre-registered
+# branch the record says applied False and `phase_crowding` hands the index None.
+# Switching it on is the ruling R-CL1436-1, one flag below. The recommendation is to
+# switch it on (section 8).
+# ---------------------------------------------------------------------------
+
+#: R-CL1436-1, UNRULED: the pre-registered RED branch holds the term off.
+APPLY_TO_INDEX = False
+#: Weeks between phase boundaries for the backfilled history: a calendar
+#: quarter (`phase_calendar.PHASE_BASIS`), 13 weeks.
+BOUNDARY_STEP_WEEKS = 13
+#: Prior boundaries the backfill reads (the gate's 15, `scripts/mc_r_cl1436_1_*`).
+BOUNDARY_HISTORY = 15
+HELD_OFF_REASON = ("R-CL1436-1 gate RED (plant not seen red, rounds 1 and 2); term "
+                   "held off pending the ruling")
+FOLD_BASIS = ("patch crowding = mean of its scored cells weighted by selected-set "
+              "size (fold P1, R-CL1436-1 section 3, PROVISIONAL)")
+
+
+def weekly_returns(series) -> dict:
+    """((iso_year, iso_week) -> log return) from (date, close) rows: the last
+    positive close of each ISO week, as measured in R-CL1436-1 step 1."""
+    import datetime as _dt
+    last = {}
+    for d, v in series:
+        if v and v > 0:
+            y, w, _ = _dt.date.fromisoformat(str(d)[:10]).isocalendar()
+            last[(y, w)] = float(v)
+    keys = sorted(last)
+    return {keys[i]: float(np.log(last[keys[i]] / last[keys[i - 1]]))
+            for i in range(1, len(keys))}
+
+
+def _cell_value(weeks, chosen, bench, weekly, market_members, *, end_index):
+    """One cell's v2 value over the weeks before `end_index` (exclusive), or None."""
+    need = BETA_WINDOW + COMOMENTUM_WINDOW + 3
+    span = weeks[max(0, end_index - need):end_index]
+    if len(span) < need:
+        return None
+
+    def full(i):
+        s = weekly.get(i, {})
+        return all(w in s for w in span)
+    sel = [i for i in chosen if full(i)]
+    ben = [i for i in bench if full(i)]
+    mkt = [i for i in market_members if full(i)]
+    if len(sel) < MIN_MEMBERS or len(ben) < MIN_MEMBERS or not mkt:
+        return None
+    R = np.array([[weekly[i][w] for i in sel + ben] for w in span])
+    m = np.array([[np.mean([weekly[i][w] for i in mkt])] for w in span])
+    res = rolling_residuals(R, np.hstack([m, R.mean(axis=1, keepdims=True)]))
+    value, _ = comomentum(res[:, :len(sel)], res[:, len(sel):])
+    return value
+
+
+def boundary_record(*, phase: str, on: str, weekly: Mapping[str, dict],
+                    patch_of: Mapping[str, str], class_of: Mapping[str, str],
+                    selected: Mapping[Tuple[str, str], Sequence[str]],
+                    eligible: Optional[Sequence[str]] = None,
+                    apply: Optional[bool] = None) -> dict:
+    """The phase's crowding record. `weekly`: instrument -> weekly_returns;
+    `patch_of`/`class_of`: instrument -> patch id / asset class; `selected`:
+    (patch, family) -> the instruments with a present recut record; `eligible`:
+    the hygiene filter's survivors (None = every instrument with a series).
+    `on` is threaded (no clock): the boundary is the last full ISO week before it."""
+    import datetime as _dt
+    apply = APPLY_TO_INDEX if apply is None else apply
+    keep = set(weekly) if eligible is None else set(eligible) & set(weekly)
+    members: dict = {}
+    by_class: dict = {}
+    for inst in sorted(keep):
+        members.setdefault(patch_of[inst], []).append(inst)
+        by_class.setdefault(class_of[inst], []).append(inst)
+    y, w, _ = _dt.date.fromisoformat(on[:10]).isocalendar()
+    weeks = sorted({wk for i in keep for wk in weekly[i] if wk < (y, w)})
+    cells = []
+    for (patch, family), chosen in sorted(selected.items()):
+        sel = sorted(set(chosen) & keep)
+        ben = sorted(set(members.get(patch, ())) - set(sel))
+        mk = by_class.get(class_of[sel[0]], []) if sel else []
+        values = [_cell_value(weeks, sel, ben, weekly, mk,
+                              end_index=len(weeks) - BOUNDARY_STEP_WEEKS * k)
+                  for k in range(BOUNDARY_HISTORY + 1)]
+        current, prior = values[0], values[1:]
+        score, basis = ((None, "unmeasured: too few members or weeks")
+                        if current is None else quintile_score(current, prior))
+        cells.append({"patch": patch, "family": family, "n_selected": len(sel),
+                      "value": None if current is None else round(current, 6),
+                      "prior": [None if v is None else round(v, 6) for v in prior],
+                      "score": score, "basis": basis})
+    patches = {}
+    for patch in sorted({c["patch"] for c in cells}):
+        scored = [c for c in cells if c["patch"] == patch and c["score"] is not None]
+        if not scored:
+            patches[patch] = None
+            continue
+        wsum = sum(c["n_selected"] for c in scored)
+        patches[patch] = round(sum(c["score"] * c["n_selected"] for c in scored) / wsum, 6)
+    return {"phase": phase, "on": on, "applied": bool(apply),
+            "reason": "R-CL1436-1 ruled: applied" if apply else HELD_OFF_REASON,
+            "fold": FOLD_BASIS, "patches": patches, "cells": cells,
+            "history_step_weeks": BOUNDARY_STEP_WEEKS,
+            "history_boundaries": BOUNDARY_HISTORY}
+
+
+def boundary_rows(path) -> list:
+    """Every recorded phase, oldest first; [] when none is recorded."""
+    from pathlib import Path as _P
+    if not _P(path).exists():
+        return []
+    from adaptive_apex.governance import jsonl_rows
+    return jsonl_rows.rows(_P(path))
+
+
+def record_boundary(path, record: dict) -> bool:
+    """Append the phase's record once: a phase already recorded appends nothing
+    (False), so a tick reads the frozen phase, never a recomputed one."""
+    import json as _json
+    if any(r.get("phase") == record["phase"] for r in boundary_rows(path)):
+        return False
+    from adaptive_apex.governance.locked_append import append_line
+    append_line(path, _json.dumps(record, sort_keys=True))
+    return True
+
+
+def phase_crowding(path, phase: str) -> Tuple[dict, str]:
+    """{patch: crowding or None} for the index this phase, with the basis. Held
+    off (every value None) unless the phase's record says applied."""
+    rows = [r for r in boundary_rows(path) if r.get("phase") == phase]
+    if not rows:
+        return {}, f"crowding: no boundary record for {phase} — unmeasured"
+    rec = rows[0]
+    if not rec.get("applied"):
+        return ({p: None for p in rec["patches"]},
+                f"crowding measured for {phase}, NOT applied: {rec['reason']}")
+    # the ratified clip (crowding_index_term): the index refuses crowding >= 1,
+    # and a patch whose only scored cell sits in the top quintile folds to 1.0
+    return ({p: None if v is None else min(0.999, max(0.0, v))
+             for p, v in rec["patches"].items()},
+            f"crowding v2 for {phase}: {rec['fold']}, clipped to [0, 0.999]")

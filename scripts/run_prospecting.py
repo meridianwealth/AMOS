@@ -309,11 +309,9 @@ def main() -> int:
                     # USD~GBP 1:1 a priori, conservative direction.
                     patch_capacity.setdefault(node.patch_id, []).append(
                         min(1.0, 0.01 * reading.median_dollar_volume / 1000.0))
-            # Crowding stays UNMEASURED in the index: tick 2026-09-02d
-            # showed the sector-comovement artifact (crowding.py's
-            # limitation note) — semantic patches comove by construction,
-            # which is not arbitrage crowding. patch_crowding remains for
-            # the router's holdings-level call at stage 4.
+            # Crowding: the raw v1 proxy was withdrawn at tick 2026-09-02d
+            # (sector comovement). Its ratified v2 replacement is measured
+            # once per phase below (F341 / CL-1436), not from these returns.
             del market_sums, patch_members
             capacity_of = {
                 p: sorted(vals)[len(vals) // 2]
@@ -340,9 +338,11 @@ def main() -> int:
             # the same recut rows. A patch absent here (no store, or no recut
             # row) carries passes None: UNMEASURED, never zero.
             patch_pass: dict = {}
+            _presence_rows: list = []
             try:
                 pr = _json.loads((OUT / "presence_records.json"
                                   ).read_text(encoding="utf-8"))
+                _presence_rows = pr.get("records", [])
                 from adaptive_apex.prospecting.presence import patch_pass_counts
                 patch_pass = patch_pass_counts(
                     pr.get("records", []),
@@ -393,6 +393,45 @@ def main() -> int:
                         p, _baskets.get(p, {}),
                         held_book=_book)
                     for p in sorted(per_patch)}
+            # F341 / CL-1436 (PROVISIONAL R-CL1436-1, research/R-CL1436-1-
+            # crowding-measure.md): crowding v2 (C-O13) measured ONCE per phase
+            # on each family's selected instruments (a present recut record),
+            # ranked against its own prior boundaries, folded per patch and
+            # recorded; every tick of the phase reads that frozen record. The
+            # term is HELD OFF (crowding.APPLY_TO_INDEX, the gate's RED branch)
+            # until R-CL1436-1 is ruled, so the index is unchanged today.
+            from adaptive_apex.prospecting import crowding as _cr
+            from adaptive_apex.prospecting.phase_calendar import (
+                phase_of as _phase_of)
+            _cphase = _phase_of(on)
+            _cpath = OUT / "crowding_boundaries.jsonl"
+            if not any(r.get("phase") == _cphase
+                       for r in _cr.boundary_rows(_cpath)):
+                _cwk = {i: _cr.weekly_returns(s)
+                        for _m in patch_series.values() for i, s in _m.items()}
+                _csel: dict = {}
+                for r in _presence_rows:
+                    inst = research_to_inst.get(r.get("instrument"))
+                    if (r.get("tier") == "recut" and r.get("present")
+                            and inst in _cwk):
+                        _csel.setdefault((inst_patch[inst], r["family"]),
+                                         []).append(inst)
+                _chyg = _cr.hygiene_filter(
+                    sorted(_cwk),
+                    last_price={i: s[-1][1] for _m in patch_series.values()
+                                for i, s in _m.items()},
+                    median_dollar_volume={
+                        n.instrument: rd.median_dollar_volume
+                        for n, _v, rd in readings})
+                _cr.record_boundary(_cpath, _cr.boundary_record(
+                    phase=_cphase, on=on, weekly=_cwk, patch_of=inst_patch,
+                    class_of={n.instrument: n.asset_class
+                              for n in snapshot.all_nodes},
+                    selected=_csel, eligible=_chyg.eligible))
+            _crowd, _cbasis = _cr.phase_crowding(_cpath, _cphase)
+            print(f"crowding: {_cbasis}; "
+                  f"{sum(1 for v in _crowd.values() if v is not None)} of "
+                  f"{len(_crowd)} patch(es) applied (C-O13)")
             del patch_series
             # F327 / CL-1409 part 1: P-R20's dual versioned taxonomy, cut on
             # the same baskets and recorded as a version only when it drifts
@@ -451,8 +490,10 @@ def main() -> int:
                     capacity=capacity_of.get(p),
                     long_leg_share=(_legs[p].share if p in _legs else None),
                     diversification=_div[p].value,
+                    crowding=_crowd.get(p),
                     factor_basis=(("diversification", _div[p].basis),
-                                  ("life_remaining", life_basis(p, _lat))),
+                                  ("life_remaining", life_basis(p, _lat)),
+                                  ("crowding", _cbasis)),
                     passes=patch_pass.get(p, (None, None))[0],
                     pass_attempts=patch_pass.get(p, (None, None))[1])
                 for p, (looks, finds) in sorted(per_patch.items())])
