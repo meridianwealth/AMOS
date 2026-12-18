@@ -223,3 +223,15 @@ The gate `scripts/mc_cl1248_loop_error.py` was committed alone at 7601cfde, toge
 **Agreement:** the code (the writers put the failure on the row and the census read path literals), the ruling (R-12 holds: AMBER only, never RED; the page follows the sibling P1 with a run of 3) and the research (Yuan and Huang) agree on the built shape. They DISAGREE on whether a recorded sub-task error may page: SRE ch. 6 says page on symptoms. The build pages, on the reading that the failed sub-task is the loop's own learning function, and that reading is the provisional half of R-CL1248-1. The live replay is where they meet: one page, for the one loop whose learning has been frozen for 10 days.
 
 *Dated note, 2026-12-18, same day, after the results above:* `ask_readiness` read G1. The gate's newest commit before the results, 0da82a6e, also carried the first run's RED record. The gate was committed alone again at 83636347, comment only. Re-run there on seeds 20261218, 1248 and 91248, its output is byte-identical to `artifacts/mc_cl1248_loop_error/run_2026-12-18_amended.json`, so the GREEN reading above is the reading of the gate as committed. The step-2 E row was moved out of the external table (see 2). R1 (re-fetch) and V1 (claim verify) are paid checker runs, so they wait on Hussain's word, asked through amos-assistant.
+
+## 6. Step 4c — results, re-read against the gate as committed alone at 83636347 (pre-registration 67cf5c77)
+
+These results stand on the gate's bytes as committed alone at 83636347. Run there with seeds 20261218, 1248 and fresh 91248, its output is byte-identical to the record `artifacts/mc_cl1248_loop_error/run_2026-12-18_amended.json`: **GREEN, 0 failures.**
+- **M1:** the backward reader equals the forward reference on all three live ledgers (fabric run 176, onset offset 423711).
+- **M2:** 0 disagreements in 900 worlds.
+- **M3 to M7:** all hold.
+- **M8:** all five plants are caught.
+
+Section 5's account of the first run (RED on M8 (a) only, the gate's world too narrow; amended at 0da82a6e) stands as written. Nothing in the build changed between the runs. The plants, `tests/test_cl1248_loop_recorded_error.py` (15), fail on HEAD 7601cfde without the build and pass with it.
+
+**Agreement:** as in section 5. The code, the ruling (R-12) and the research (Yuan, Huang) agree on the built shape. SRE ch. 6 disagrees on paging a recorded sub-task error. That disagreement is the provisional half of R-CL1248-1.
