@@ -2,7 +2,7 @@
 
 Session A5, worktree wt-A5, 2026-12-18. Handed by amos-assistant the same day; A8's research for CL-1433 (`research/R-CL1433-1-life-and-diversification-four-steps.md`, addendum 1735) is read and not repeated. C-O9 is a RULED contract row; every new number below is PROVISIONAL R-CL1440-1 with its break test.
 
-**Four-step: step 3 of 4** (pre-registration landed; results owed)
+~~**Four-step: step 3 of 4**~~ *(struck 2026-12-18: step 4 run, section 6)*
 
 **Simulation leg:** scripts/mc_cl1440_edge_life.py
 
@@ -142,3 +142,31 @@ Gate: `scripts/mc_cl1440_edge_life.py`. Its ONLY change, committed alone after t
 Criteria restated VERBATIM from section 4 (1ab30a23), nothing moved: **J1** coverage >= 0.90 over measured worlds; **J2** |bias| <= 0.03; **J3** over measured worlds with truth <= 0.95, mean |arm - truth| strictly below C's; **J4** identity. Plants: C must FAIL J3; P must FAIL J2. GREEN = A passes J1, J2, J3 and J4 on every seed and both plants fail. Seeds 1440 and 20261218 (fixed) and 14401218 (fresh, never scored). Records `artifacts/mc_cl1440_edge_life_seed<seed>.json`, run with `--prereg` naming this section's commit.
 
 Deciding inputs: J1, J2, J3, J4
+
+## 6. Step 4 — results, against the pre-registration round 2 c2117a32, gate 043cb0b1 (2026-12-18)
+
+Records: `artifacts/mc_cl1440_edge_life_seed1440.json`, `artifacts/mc_cl1440_edge_life_seed20261218.json`, `artifacts/mc_cl1440_edge_life_seed14401218.json`; each names prereg c2117a32. **RED on two seeds of three** (GREEN on 1440 only). One disclosure about the run itself: the first run of the round-2 gate stopped in J4 because the probe calls `fit(points, excluded)` positionally while the uncommitted module took `excluded` by keyword only. The MODULE's signature was changed to accept it (the gate was not touched) and the three seeds were run again; the crashed run wrote no record and printed no score.
+
+| seed | A measured (of 288) | J1 coverage (>= 0.90) | J2 bias (<= 0.03) | J3: A vs C error where truth <= 0.95 | J4 | plant C: J3 (must fail) | plant P: J2 bias (must fail) | measured share G=8 / 12 / 30 | L=1 / 2 / 5 | mean abs error, A / C, all measured (reported) | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1440 | 26 | 0.962 | -0.008 | 0.034 vs 0.060 (n 2) | holds | fails as planted | -0.593, fails | 0.00 / 0.11 / 0.16 | 0.24 / 0.03 / 0.00 | 0.021 / 0.014 | GREEN |
+| 20261218 | 25 | 1.000 | -0.025 | no measured world with truth <= 0.95 (n 0): J3 fails | holds | fails as planted | -0.508, fails | 0.00 / 0.08 / 0.18 | 0.21 / 0.05 / 0.00 | 0.030 / 0.009 | RED |
+| 14401218 (fresh) | 23 | 0.957 | -0.010 | n 0: J3 fails | holds | fails as planted | -0.512, fails | 0.00 / 0.03 / 0.21 | 0.19 / 0.05 / 0.00 | 0.018 / 0.009 | RED |
+
+**Read with the numbers, not past them:**
+- **The interval is honest:** coverage 0.957-1.000 and bias within 0.025 on every seed, at 12 and 30 strategies with Student-t tails and lag-1 dependence 0.3. The level-ratio plant is 0.51-0.59 too low on every seed, as pre-mortem 2 and section 2.1 said it would be: it reads the overfitting discount as decay.
+- **The factor fires only where it cannot help.** Under the 0.12 width it is emitted in 8-9% of worlds, almost all at L = 1 and none at L = 5; the worlds where it fires are those where the true loss is a few percent. Where it fires, its error (0.018-0.030) is two to three times the carried 1.0's (0.009-0.014). J3 has two qualifying worlds on one seed and none on the others. **The bound-based factor would move the index on noise, by more than the prior it replaces.** That is the finding R3 asks to be recorded rather than built over: section 1's arithmetic was right that the interval narrows with L, and wrong to read that as usefulness — the interval is narrow exactly where the decay it could show is smaller than its own error.
+- **Live, on this tree** (`edge_life.strategies_from_stores` on the live stores, 8.6 s): 284 bars from 12 strategies (36 excluded), slope -0.0431/day, se 0.0250, oldest age 111 days, reproducing section 1. At L = 1 it would emit 0.957 (interval 0.902-1.000); at L = 5 it withholds (half-width 0.275). Every live L is unmeasured today, so nothing would be emitted either way.
+
+### Scenarios the research covered, checked against the gate
+
+- Overfitting level discount (McLean & Pontiff; Wiecki et al.; Rej et al.): planted by k = 0.74; the slope is unbiased under it, and the level ratio fails by 0.5-0.6.
+- Few clusters, heavy tails, serial dependence (pre-mortem 1): planted (G 8/12/30, t4, rho 0.3); coverage held, and G = 8 never fires (floor).
+- Non-stationary decay (Penasse): NOT planted; the worlds' decay is linear in age. The local slope is never extrapolated past the oldest age read (J4 pins it).
+- Decay on a scale of years (A8's sources): beta = -0.002/day is the nearest cell; the factor cannot tell it from zero at any L tested.
+
+### What is built (decided by the results, PROVISIONAL R-CL1440-1)
+
+**The factor is DROPPED** ("drop the fix if it cannot be made honest"): `life_remaining` stays None on every patch, so the index keeps its 1.0 prior. **The measurement is built and reported:** `adaptive_apex/prospecting/edge_life.py` (the fold, the fit and `life()`, pinned by the gate) runs once per fabric tick, and each patch's C-O9 basis carries the fit and the bound at its latency instead of `H_UNMEASURED`'s "no store can". The basis also says why no factor is applied and names this gate. The fold is what CL-1440 names as missing (*"nothing collects it in the form C-O9 needs"*). Making it a factor waits on forward evidence the estate accrues at about 3 in-market bars a day; the gate's own figures say how much that is. No number from the gate enters a decision path: `MAX_HALF_WIDTH` and `MIN_STRATEGIES` label the basis only.
+
+**Agreement:** store, gate and research agree that forward evidence measures a slope without the overfitting bias that a level ratio carries (bias within 0.03 against 0.5-0.6), and that its interval covers (0.96-1.00). They DISAGREE with the contract's premise that C-O9 can be a factor today: the gate shows that at the estate's scale the bound is narrow only where the loss is below its own error, so applying it would add error (0.018-0.030 against the prior's 0.009-0.014). The factor stays on its prior, with the measured bound in its basis.
