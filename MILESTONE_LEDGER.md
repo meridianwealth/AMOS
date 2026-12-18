@@ -125083,3 +125083,17 @@ LEFTOVERS:
 - LIMIT — no tolerance fitted, differences recorded and never flagged `CL-1217`
 
 FILES. `adaptive_apex/data_vendors/witness_cross.py` (new), `adaptive_apex/data_vendors/witnesses.py`, `adaptive_apex/health/milestone_score.py`, `scripts/loop_tester.py`, `tests/tester_cycle_stubs.py`, `tests/test_cl1217_v2_witness_cross.py` (new) (4f1eff47), `research/R-CL1217-V2-broker-witness.md` (f8a27365, bde6e4a3, 22a8a6e8, a0652027), `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 1773, 2026-12-18 (session A10, worktree wt-A10; F14 parked by amos-assistant's option (b)):*
+- **R-CL1217-1 V2 now reads READY.** A round-2 pre-registration was added at af5a77b4, its gate `scripts/mc_cl1217_v2_flag.py` was committed alone at 64440298, and the results landed at 4bc4d7ff. The refetch and verify records are at 91dd104a and 67d68aad.
+- **Verdict: KEEP V2c,** so the build at 4f1eff47 is unchanged.
+- **Candidate bounds.** A flat 50 or 100 bp bound is a CANDIDATE for Hussain's ruling (queued by amos-assistant). Each had zero false flags over 1,775 calm-year leg-days and caught 100% of 200 bp plants. But both would have flagged LTC 2025-10-10 (135 bp), a legitimate stress gap.
+- **F14 is RELEASED and PARKED** on CL-1156, the kept row, and its claim is released.
+- **R-CL1247-2's round 2** goes to F20's next hand, by amos-assistant.
+
+RULINGS: none new. The 50/100 bp bound is his, and it is queued.
+
+LEFTOVERS:
+- OWED — the vault register Status cells for CL-1111, CL-1113, CL-1201, CL-1217 and CL-1374, all built, landed at F14's close `CL-1217`
+- OWED — F14's break test, not registered in the lens record, to be registered at the close `CL-1217`
+- PARKED — CL-1156 waits on the kept-row move question to Hussain `CL-1156`
