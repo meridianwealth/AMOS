@@ -6,6 +6,10 @@
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
+**Four-step: step 3 of 4**
+
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -96,3 +100,33 @@ Script `research/data/R-CL1248-1/step2_reset_2026-12-18.py`, output `.json` besi
 - Ancker (A, by analogy) and SRE ch. 6 (C) bound the unit. A page per field or per cycle drowns; once per loop episode is what the data supports.
 - The Workbook (C) argues against N-consecutive, and our data answers it at the loop level only.
 - No source gives an N. Kubernetes' 3 is an unsourced default, matching our borrowed `STATION_FAILING_N`. That is why N is borrowed and not chosen here.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1248-1: RECOMMEND O2 + O3, refined by step 2 (PROVISIONAL, self-resolved)
+
+**One reader of a loop's recorded failure, used by two consumers: the stage census stops reading GREEN over it, and one page goes out per episode.**
+
+1. **What counts as a recorded failure.** A row of a loop's progress ledger (`loop_stages.LOOPS[...]["progress"]`) is IN ERROR when any field named `error`, `errors`, `*_error` or `*_errors`, at any depth, is non-empty. The grammar is derived from the writers on record (step 1: eight such fields, no other naming), so a field added tomorrow is read without a list. Return codes are left to `HC.repeat_failure` and `tester_station_failing`, which already read them. The grammar matches no `rc` field, so nothing is double-paged per field.
+2. **The unit is the LOOP episode**, a maximal run of in-error cycles. It is never per field and never per cycle. This is measured: 3 pages over history against 16 per field (step 1.2, 2.1), and it is bounded by Ancker (A, by analogy) and SRE ch. 6 (C).
+3. **The run rule: N consecutive in-error cycles at the tail, N = `STATION_FAILING_N` (3)**, borrowed from the sibling page, so no new number. Kubernetes' default (B) is the same 3 and is unsourced; no source gives an N. Step 2.1 measured that at the loop unit the Workbook's reset objection changes no episode on record. The residue (a loop alternating clean and failing cycles never pages) is DECLARED in the reader's docstring and planted in the gate as a stated non-detection, not hidden.
+4. **Consumer one, the census (O2), AMBER only.** `loop_stages` stage4_self and stage5_cross read GREEN only when the loop's progress ledger does NOT end in an open in-error run of N or more. Otherwise they are AMBER, and the detail names the fields, the run length, the onset day, and *"capped by a recorded failure; the stage it belongs to is not located"*. This never raises RED and never touches SKIPPED or an AMBER that is already there. R-12 (RATIFIED, *"AMBER-only"*) holds, because it only lowers GREEN.
+5. **Consumer two, the page (O3), P1** in `adaptive_apex/alerts/rules.py`. One Candidate per loop whose ledger ends in an open in-error run of N or more. Key: `loop_error:<loop>:<onset cycle_on>:<onset byte offset>`. The byte offset is stable in an append-only file, so one episode is one alert for the queue's repeat and ack, and a new episode is a new alert. The body gives the fields, the run length, the onset, the newest error text (200 chars) and the ledger's path. P1 follows `tester_station_failing`'s precedent. A page on a loop's own failed function is the symptom of that loop (2.1); that reading is provisional.
+6. **Where the reader lives:** `adaptive_apex/health/repeat_failure.py`, the module whose docstring declares the gap. It gets a dated note under "WHAT IT DOES NOT DO". The reader reads each ledger BACKWARD from its tail and stops at the first clean row. Creation's ledger is 117 MB and carries no error field, so it reads one row; an alert poll can never read whole files. `HC.repeat_failure`'s receipt is unchanged. O1 is dropped: it adds nothing O2 does not and lands in a standing AMBER of 126 lines.
+7. **What stays:** A13's `H32.fabric.presence_fresh` (CL-1155) stays as it is. It is the field-specific nightly RED and this is the loop-general reader; neither replaces the other. O5 (fatal writers) is dropped. The `MemoryError` faults themselves are not this row (the CL-1099 and CL-1321 class). This row makes them visible.
+
+**What the mechanism does that the check does not require (R3):** the register row names one field of one loop. This reads every error field of every standing loop, including the tester's seven and any field added later, and it pages a person, which the row's "alerted by nothing" requires and a colour alone does not.
+
+**Why PROVISIONAL:** it adds a P1 page and changes a census grade. It adds no number (N is borrowed), touches no money, venue, universe or Sharia path, and amends no section. It is self-resolved under Hussain's 2026-12-18 instruction (*"all the rulings are solved provisionally using the four step method and no build blocks on a ruling"*) and routed to amos-assistant with this note. Two readings are provisional: (a) the page tier P1 and the reading of a recorded sub-task failure as the loop's symptom, and (b) N borrowed from the station rule.
+
+### 3.2 The seven break-test items, against the recommendation
+
+- **Reused holdout and hindsight labels:** nothing is fitted. N is borrowed, not tuned. The replay over N from 2 to 5 and K-of-M was run after N was named and changes nothing (2.1). Recorded as trials, below.
+- **Small N per cell:** 3 episodes on record (2 fabric, 1 tester). That is too few to estimate a page rate. It is used only to show that the unit choice changes the count by about 5x (3 against 16). The gate's planted worlds carry the rest.
+- **Uncounted trials:** counted. Run rules tried: N in {2, 3, 5} consecutive, K-of-M in {3/5, 3/10, 5/10}. Units tried: loop and field. Six rules by two units, all reported in `step1_page_replay_2026-12-18.json` and `step2_reset_2026-12-18.json`.
+- **Cost differences:** none; no money path.
+- **A settled ruling it re-opens:** none. R-12 (health AMBER only) holds by construction. CL-726's NIGHTLY_FAILING_N = 1 governs the nightly's page only, and is untouched.
+- **An existing module it duplicates:** `HC.repeat_failure` reads `rc` only and is extended in its own module, not copied. `presence_fresh` reads one field and stays. `tester_station_failing` reads rc and is not touched. `capability_inventory --check` is to be run at step 4 and recorded.
+- **What would make it dishonest:** a page per field or per cycle (fatigue), a whole-file read on every poll, or a census RED (R-12). Each is excluded by construction and planted in the gate.
+
+**Agreement:** the code (the writers carry the failure on the row, by design), the ruling (R-12 AMBER only, a sibling P1 page with a run of 3) and the research (Yuan: a log-only handler ignores the error; Huang: a liveness grade reads healthy over it) agree that the census must not read GREEN over it and that someone must be told. They DISAGREE on whether a recorded error may page: SRE ch. 6 says page on symptoms, not causes. Our reading (2.1) is that the failed sub-task IS the loop's own learning function, so it is a symptom here. That is the provisional half of R-CL1248-1.
