@@ -94,7 +94,7 @@ def arm_a(strats, L):
 
 def arm_p(strats):
     num = [r for _, _, _, fr in strats for _, r in fr]
-    den = [m for m, _, _, fr in strats for _ in fr]
+    den = [m for _, m, _, fr in strats for _ in fr]
     if not num or sum(den) <= 0:
         return None
     return float(min(1.0, max(0.0, sum(num) / sum(den))))
