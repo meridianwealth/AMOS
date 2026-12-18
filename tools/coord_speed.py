@@ -1,8 +1,9 @@
-"""RP-COORD-1's speed measures and its 14-day forward block (F149 / CL-616 role 2). Read-only.
+"""RP-COORD-1's speed measures and its 14-day forward block (F149 / CL-616 role 2). Read-only, except `keep`, which appends the extracted events to the live store `data/governance/coord_events.jsonl` (CL-1341).
 
     py -3.14 tools/coord_speed.py baseline                       # S1-S4 on the baseline window (section 10.5)
     py -3.14 tools/coord_speed.py candidates [--day0 ISO] --out F  # the S3 candidates, for the labeller ONLY
     py -3.14 tools/coord_speed.py score [--day0 ISO] [--labels F]  # the block's verdict, or PENDING and why
+    py -3.14 tools/coord_speed.py keep                           # keep the events past the 30-day sweep (CL-1341)
 
 --day0 defaults to the pinned day 0 (C.BLOCK_DAY0, 2026-11-13T20:09Z).
 
@@ -28,8 +29,15 @@ PROJECT = os.path.join(os.path.expanduser("~"), ".claude", "projects",
                        "C--dev-AdaptiveApex-Adaptive-Apex-OneClick-Prod")
 
 
+def _live():
+    from adaptive_apex.governance import live_root as LR
+    return LR.live_root(str(REPO))
+
+
 def _events(since: str):
-    return C.extract(C.coordinator_transcripts(PROJECT, since))
+    """F149 / CL-1341: the KEPT events (`data/governance/coord_events.jsonl` of the live tree) merged with what
+    is still on disk, so a transcript the client has deleted no longer deletes the evidence."""
+    return C.merged(C.read_kept(_live()), C.extract(C.coordinator_transcripts(PROJECT, since)))
 
 
 def main(argv=None) -> int:
@@ -38,6 +46,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("baseline")
+    sub.add_parser("keep")
     c = sub.add_parser("candidates")
     c.add_argument("--day0", default=C.BLOCK_DAY0)
     c.add_argument("--out", required=True)
@@ -45,6 +54,12 @@ def main(argv=None) -> int:
     s.add_argument("--day0", default=C.BLOCK_DAY0)
     s.add_argument("--labels")
     a = ap.parse_args(argv)
+    if a.cmd == "keep":
+        fresh = C.extract(C.coordinator_transcripts(PROJECT, C.BASELINE_START[:10]))
+        added = C.keep(_live(), fresh)
+        print(json.dumps({"on_disk": len(fresh), "added": added, "kept": len(C.read_kept(_live())),
+                          "store": C.record_path(_live())}, indent=1))
+        return 0
     if a.cmd == "baseline":
         E = _events(C.BASELINE_START[:10])
         w = C.baseline_window(E)

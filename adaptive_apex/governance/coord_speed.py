@@ -267,3 +267,67 @@ def coordinator_transcripts(project_dir: str, since: str, name: str = "amos-assi
             if any(marker in ln for ln in fh):
                 hits.append((os.path.getmtime(p), p))
     return [p for _m, p in sorted(hits)]
+
+
+# ------------------------------------------------------------------------- F149 / CL-1341: keeping the events
+#: The kept events, under the LIVE root (out of git), one row per event, appended through `locked_append`. Claude
+#: Code deletes transcripts older than `cleanupPeriodDays` (default 30), and the baseline and the block were read
+#: only from them: by 2026-12-10 the baseline replayed S2 n=67 against the ruled 333. Kept here as
+#: `instruction_loads` keeps its digest, for the same reason. The text is kept (S3's labeller reads it) and
+#: stays out of git.
+RECORD_REL = os.path.join("data", "governance", "coord_events.jsonl")
+
+
+def record_path(live) -> str:
+    return os.path.join(str(live), RECORD_REL)
+
+
+def _key(e: "Event") -> tuple:
+    return (e.ts, e.dir, e.peer, e.text[:200])
+
+
+def read_kept(live) -> List[Event]:
+    """The kept events, oldest first as written. A line that does not parse is skipped: it can only fail to
+    add an event, never invent one."""
+    p = record_path(live)
+    out: List[Event] = []
+    if not os.path.exists(p):
+        return out
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            try:
+                d = json.loads(line)
+                out.append(Event(str(d["ts"]), str(d["dir"]), d.get("peer"), str(d.get("text") or "")))
+            except (ValueError, KeyError, TypeError):
+                continue
+    return out
+
+
+def keep(live, events: Iterable[Event]) -> int:
+    """Append the events not already kept, keyed by (time, direction, peer, the text's first 200 characters,
+    `extract`'s own de-duplication key). Returns how many were added; any number of runs keeps each once."""
+    from adaptive_apex.governance import locked_append
+    have = {_key(e) for e in read_kept(live)}
+    p = record_path(live)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    added = 0
+    for e in events:
+        k = _key(e)
+        if k in have:
+            continue
+        locked_append.append_line(p, json.dumps({"ts": e.ts, "dir": e.dir, "peer": e.peer, "text": e.text},
+                                                sort_keys=True, ensure_ascii=False))
+        have.add(k)
+        added += 1
+    return added
+
+
+def merged(kept: Iterable[Event], fresh: Iterable[Event]) -> List[Event]:
+    """The kept events and the ones still on disk, each once, in time order: what every reader scores."""
+    seen, out = set(), []
+    for e in list(kept) + list(fresh):
+        k = _key(e)
+        if k not in seen:
+            seen.add(k)
+            out.append(e)
+    return sorted(out, key=lambda e: e.ts)
