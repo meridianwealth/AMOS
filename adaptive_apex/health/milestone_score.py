@@ -407,7 +407,7 @@ def read_value_proposition(root: str, run_on: str, measure: str) -> Reading:
     detail = (f"window {w.start}..{w.end} ({w.n} periods): book {w.book_mean:+.5f}, "
               f"buy-and-hold {w.hold_mean:+.5f}, cash 0 a period; excess over "
               f"{w.better} {w.excess_mean:+.5f}, lower 95% {w.lower:+.5f}{note}; "
-              f"{_witness_note()}")
+              f"{_witness_note(root)}")
     return Reading(measure, MET if w.met else NOT_MET, MET if w.met else "FAILED",
                    "PAPER", w.end, (T1_STATE_REL, REGISTRY_REL, "data/cache"),
                    _S11, detail)
@@ -466,13 +466,14 @@ def read_continuation(root: str, run_on: str, measure: str) -> Reading:
     reason = "FAILED" if c.state == NOT_MET else (MET if c.state == MET else "NO_RECORD")
     return Reading(measure, c.state, reason, "PAPER" if c.state != UNMEASURED else None,
                    w.end, (T1_STATE_REL, T2_STATUS_REL, S.COST_REL), _S16,
-                   f"{c.detail}; {_witness_note()}")
+                   f"{c.detail}; {_witness_note(root)}")
 
 
-def _witness_note() -> str:
-    """F14 / CL-1217 V0 (PROVISIONAL): the common-mode declaration a reading of S1-1's window carries."""
+def _witness_note(root: str) -> str:
+    """F14 / CL-1217 V0, V2c (PROVISIONAL): the common-mode declaration a reading of S1-1's window carries,
+    with the broker cross-checks the estate's `root` has recorded (`witness_cross`)."""
     from adaptive_apex.data_vendors.witnesses import book_declaration
-    return book_declaration()
+    return book_declaration(root)
 
 
 def read_prl_trail(root: str, run_on: str, measure: str) -> Reading:

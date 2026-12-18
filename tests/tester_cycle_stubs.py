@@ -35,6 +35,8 @@ from typing import Callable, Dict, Optional, Tuple
 STATIONS: Dict[str, Tuple[str, str]] = {
     "intake_sweep": ("scripts.loop_tester", "intake_sweep"),
     "bar_refresh": ("adaptive_apex.testing.bar_refresh", "refresh_due"),
+    # F14 / CL-1217 V2c: the broker cross-check reads Kraken over the network; a cycle test never does
+    "witness_cross": ("adaptive_apex.data_vendors.witness_cross", "run"),
     "forward_learning": ("scripts.loop_tester", "forward_learning"),
     "lesson_resolution": ("adaptive_apex.testing.lesson_resolution", "append_resolutions"),
     "proxy_fidelity": ("scripts.measure_proxy_fidelity", "measure_registry"),

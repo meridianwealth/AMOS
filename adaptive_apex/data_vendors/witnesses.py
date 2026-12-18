@@ -73,13 +73,29 @@ def witness_status(asset_class: str) -> str:
 CROSS_CHECKS_RUN = 0
 
 
-def book_declaration() -> str:
+def book_declaration(root: str = None) -> str:
     """The sentence a Stage 1 measure carries so its value cannot read as more than it is (V0). It declares
-    the common mode: the strategy series and the comparator come from one vendor, and no second witness
-    cross-checks either, so a vendor fault and a strategy result cannot be told apart. It detects nothing.
-    The next step is V2, the executing broker's own daily history (`runtime/broker_bars.py`) as a second
-    witness for the IBKR- and Kraken-routed legs. That is engineering, and it is NOT built. V1, a bought
-    second feed, is a spend that is Hussain's alone (WO-2026-09-16-BT-G04)."""
+    the common mode: the strategy series and the comparator come from one vendor, so where no second witness
+    has cross-checked them a vendor fault and a strategy result cannot be told apart. It detects nothing.
+    V1, a bought second feed, is a spend that is Hussain's alone (WO-2026-09-16-BT-G04).
+
+    F14 / CL-1217 V2c (PROVISIONAL; research/R-CL1217-V2-broker-witness.md): given the estate `root`, it
+    reads `witness_cross`'s store and says how many leg-days the executing broker has cross-checked, with
+    the spread (Kraken-routed `.CC` legs only; it flags nothing). Equity and fx stay at 0 until the IBKR
+    settled-daily reader exists. With no `root`, or an empty store, it reads as V0 did."""
     per = "; ".join(f"{c} {witness_count(c)} of {REQUIRED}" for c in ("equity", "fx", "crypto"))
-    return (f"single witness: legs and comparator both read EODHD, {CROSS_CHECKS_RUN} cross-checks run "
-            f"({per} available), so a vendor fault and a strategy result cannot be told apart (CL-1217 V0)")
+    s = None
+    if root is not None:
+        try:
+            from adaptive_apex.data_vendors.witness_cross import summary
+            s = summary(root)
+        except Exception:                                   # noqa: BLE001
+            s = None
+    if not s or not s.get("leg_days"):
+        return (f"single witness: legs and comparator both read EODHD, {CROSS_CHECKS_RUN} cross-checks run "
+                f"({per} available), so a vendor fault and a strategy result cannot be told apart (CL-1217 V0)")
+    spread = "; ".join(f"{b.capitalize()}: median {v['median_bp']:.1f} bp, max {v['max_bp']:.1f} bp over {v['n']}"
+                       for b, v in sorted(s["brokers"].items()))
+    return (f"legs and comparator read EODHD; {s['leg_days']} leg-days cross-checked against the executing "
+            f"broker ({spread}), recorded only, nothing flagged; equity and fx 0, so on those legs a vendor "
+            f"fault and a strategy result cannot be told apart (CL-1217 V2c)")

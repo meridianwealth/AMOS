@@ -396,6 +396,18 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
                 refresh = refresh_due(str(REPO), _CYCLE_NOW)
             except Exception as exc:                           # noqa: BLE001
                 refresh = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+    # F14 / CL-1217 V2c (PROVISIONAL; research/R-CL1217-V2-broker-witness.md): the paper book's Kraken-routed
+    # daily legs cross-checked against Kraken's own settled daily close, RECORDED only
+    # (data/tester/witness_cross.jsonl); nothing is flagged and no station reads it. Guarded: never breaks
+    # the cycle.
+    witness = None
+    if _CYCLE_NOW is not None:
+        with _timed(timing, "witness_cross"):
+            try:
+                from adaptive_apex.data_vendors.witness_cross import run as _witness_run
+                witness = _witness_run(str(REPO), _CYCLE_NOW)
+            except Exception as exc:                           # noqa: BLE001
+                witness = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     stations = run_stations(on)
     for _script, _st in stations.items():
         if "timing" in _st:
@@ -410,6 +422,8 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
            "forward_learning": learning}
     if refresh is not None:
         row["bar_refresh"] = refresh
+    if witness is not None:
+        row["witness_cross"] = witness
     # F5 (2026-09-20, charter build order addendum 21): lesson resolution -
     # the lessons whose cause's rule now holds on a later record (a
     # scorecard row regenerated, a later parity day OK) get one row each on
