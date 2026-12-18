@@ -5,7 +5,7 @@ section 2.7, addendum 1789). Four steps because the row needs a ruling (a 46.3 m
 Hussain's instruction of 2026-12-18, relayed by amos-assistant, is that a ruling never parks a build: four steps to
 READY, the step-3 recommendation built PROVISIONAL.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -104,3 +104,67 @@ at secondary depth only, from summaries, with their quotes unverified.
 **Agreement:** the sources and the store agree that the load, not the code, moves J5, and that the cure is about when
 it is measured. They disagree on interleaving: sources 1-3 hold it removes load bias, and 1015 measured that it does
 not for this contention arm.
+
+## 3. Step 3 — the options refined from the sources, broken again on our stores, and the recommendation
+
+### 3.1 Measured: how often the machine is quiet (derived from data)
+
+`research/cl1468/sample_busy_share.py` sampled the machine's busy share the way `j5_reading` does
+(`psutil.cpu_percent` over 10 s), 720 samples, 2026-12-18 21:16Z to 23:16Z (`research/cl1468/busy_samples_2026-12-18.jsonl`,
+summary `research/cl1468/busy_summary_2026-12-18.txt`):
+
+- Quantiles: p05 0.051, p25 0.070, p50 0.093, p75 0.167, p95 0.231, max 0.269.
+- Wait from any sample to the first 30 s of quiet (J5's two arms run about 15 s each):
+
+| Ceiling | Share of samples under | Median wait | p90 wait | Never quiet before the window ended |
+|---|---|---|---|---|
+| 0.10 | 0.562 | 10 s | 430 s | 2/720 |
+| 0.15 | 0.726 | 0 s | 150 s | 2/720 |
+| 0.20 | 0.836 | 0 s | 60 s | 2/720 |
+| 0.25 | 0.985 | 0 s | 0 s | 2/720 |
+
+**Scope, stated with the figure:** one evening of two hours, with this session's own runs stopped. The 0.382 of section
+1.2 came while heavy runs were going. A promotion night is not sampled; that is the small-N risk, and it is why the wait
+is BOUNDED and the fallback is named (O5), not assumed away.
+
+### 3.2 The options broken again
+
+- **O3 alone (wait, no fallback):** on this record quiet comes fast, but source 7 and the 0.382 reading show a night can
+  stay loaded. With no fallback the gate either hangs or reads RED, which is O1. Dropped alone.
+- **O4 alone (no wait):** on this record J5 would read UNMEASURED on about one sample in six at 0.20 for no reason a
+  short wait would not cure. Dropped alone.
+- **O5 (bounded wait, then a named fallback):** survives. Each part's number:
+  - **Ceiling:** the busy share at or under which J5 is read. Candidate 0.20, about twice 1015's solo median busy share
+    (0.092). Whether J5 holds 10x at 0.20 is NOT measured: section 1.2 has points at 0.09 and 0.38 only. **Step 4 sets
+    the ceiling by measurement:** the highest injected load at which every pre-registered run reads at least 10x.
+  - **Wait bound:** 600 s, chosen a priori above the p90 wait at the tightest ceiling measured (430 s at 0.10). It adds
+    at most 10 minutes to a solo gate already budgeted.
+  - **Fallback:** J5 reads UNMEASURED-LOAD, with the busy share and the wait. Never GREEN. The gate's verdict is then
+    GREEN-BUT-J5-UNMEASURED, carried by this row's owner key, and J1-J4, J6 and J7 still gate (CL-469 (4)).
+  - **Silence bound (R4 (c)):** after 3 consecutive promotions with J5 UNMEASURED-LOAD, the gate reads RED, naming the
+    count. 3 is chosen a priori: one bad night is load, three in a row is a machine that no longer has a quiet window,
+    which a person must see.
+
+### 3.3 Break-test (addendum 411's seven)
+
+- **Reused holdout / hindsight labels:** the ceiling is set in step 4 on runs pre-registered before they happen, not
+  fitted to the RED nights.
+- **Small N per cell:** the quiet record is one evening (named above); step 4 is 3 runs per load level, which is 1015's
+  own N.
+- **Uncounted trials:** the 1015 runs (6) and today's (1) are counted in section 1.2.
+- **Cost differences:** at most 600 s added per promotion night.
+- **A settled ruling it re-opens:** none. CL-469 (1) the bar stays 10x; (2) "read solo" is kept and made true at the
+  machine; (3) the loaded reading still gates nothing; (4) the safety invariants still gate in any condition. The ASK is
+  whether "solo" may be read at the machine, with the named fallback, and that is why this goes to Hussain.
+- **An existing module it duplicates:** `j5_reading` already measures the busy share; O5 reads it before the arms
+  rather than after. `release_gates.SOLO_GATES` stays as it is.
+
+### 3.4 Recommendation
+
+**O5**: wait up to 600 s for 30 s of machine quiet at or under the ceiling, then read J5 at 10x as ruled; if no quiet
+comes, J5 reads UNMEASURED-LOAD, counted, and the third consecutive one reads RED. The ceiling is set in step 4 by
+measurement (candidate 0.20).
+
+**Agreement:** the quiet record, the sources (5: measure quiet and wait; 7: quiet may not come) and the ruling (bar and
+"solo" kept) agree on O5's shape. They disagree on the ceiling: the store has no J5 reading between 0.09 and 0.38, so the
+number is step 4's to measure, not this step's to choose.

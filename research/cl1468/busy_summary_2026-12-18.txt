@@ -1,0 +1,8 @@
+samples 720 (2026-12-18T21:16:28Z .. 2026-12-18T23:16:19Z), every 10 s
+quantiles p05 0.051 p25 0.070 p50 0.093 p75 0.167 p95 0.231 min 0.038 max 0.269
+ceiling 0.10: share of samples under 0.562; wait to 30 s of quiet: median 10.0 s, p90 430 s, no quiet before the end 2/720
+ceiling 0.15: share of samples under 0.726; wait to 30 s of quiet: median 0.0 s, p90 150 s, no quiet before the end 2/720
+ceiling 0.20: share of samples under 0.836; wait to 30 s of quiet: median 0.0 s, p90 60 s, no quiet before the end 2/720
+ceiling 0.25: share of samples under 0.985; wait to 30 s of quiet: median 0.0 s, p90 0 s, no quiet before the end 2/720
+ceiling 0.30: share of samples under 1.000; wait to 30 s of quiet: median 0.0 s, p90 0 s, no quiet before the end 2/720
+ceiling 0.40: share of samples under 1.000; wait to 30 s of quiet: median 0.0 s, p90 0 s, no quiet before the end 2/720
