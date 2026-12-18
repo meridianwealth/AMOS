@@ -1,0 +1,557 @@
+{
+ "version": 1,
+ "note": "research/R-CL1112-1128-forward-print-guard.md",
+ "claims": [
+  {
+   "key": "02b5c2b3a5af7665",
+   "claim": "The flag is the policy's band on the one-bar RETURN, judged on the past only (step 1: R dominates L and G at every size and class; its 0.09% historical flag rate is the cost). k, the window, min_side and granularity are read from config/out",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Only the research note carries the design; config keys exist",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "02ec008888b16ca9",
+   "claim": "An existing module it duplicates: runtime/data_integrity.py's plausibility check (G) is the forward check that exists; step 1 measured it failing the row's own case (-20% caught 0%), so the build adds the return form to series/print_repair.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "data_integrity measurement only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "0857c151327949b1",
+   "claim": "K1 O3 mark error < O0 at abs(m) >= 0.25, every class; seed 1112: GREEN; seed 20261214 (fresh): GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "K1 GREEN on both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "0d72ec84eb21ad19",
+   "claim": "Its total failure is at -20% (crypto: 400 of 400 booked, as O0), a size the pre-registered floor leaves unscored.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "Crypto -20% G books 400/400; below 0.25 floor",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "10a347aff802cb05",
+   "claim": "P-NOCAP RED on K5; seed 1112: RED; seed 20261214 (fresh): RED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "P-NOCAP RED on K5 both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "15679d1726cc494b",
+   "claim": "The build widens the one-bar cap: a bar after ANY flagged bar is never quarantined (tests/test_cl1112_1128_forward_print_guard.py test_bars_on_or_before_admission_are_never_touched).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "named test file not found in tests/",
+   "run": "8aa9bff5-3326-4094-87f8-34bbf717eb36"
+  },
+  {
+   "key": "15a2286361c001d8",
+   "claim": "Agreement: the store (step 1: zero false flags on 1,863 forward bars, 19 of 19 recent real moves confirmed by the 1h file), the sources (S1, S3: do not erase valid extremes;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "1,863 and 19 of 19 only in note; store now 2,040",
+   "run": "8aa9bff5-3326-4094-87f8-34bbf717eb36"
+  },
+  {
+   "key": "17ffe8f5586ac337",
+   "claim": "The residual ~~8-17~~ (corrected 2026-12-18 on V1's WRONG verdict, read against both records: 7-17; seed 1112 has 7 at +50%) flips at every size are from removing two dates of one leg, about the same as O0's at +10%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed20261214.txt",
+   "why": "O3+O6 flips 7-17 across seeds; 7 at +50% seed 1112",
+   "run": "d4771b8d-5560-46fe-b7ff-a7e2115ed8a1"
+  },
+  {
+   "key": "1ead9752f0d4c8b2",
+   "claim": "Small N per cell: step 1's 19 recent real moves is a small N; the gate's worlds carry the size and class grid.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Limitation statement only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "2b5f20831651fa08",
+   "claim": "It is carried as still open for Hussain.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Ledger shows no ruling on it; open status from note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "2bd4cf995dad798d",
+   "claim": "The S1-1 screen reads today's 1h file for bars consumed earlier: a hindsight reading, used ONLY to remove a leg-date from both sides, never to alter a mark.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Limitation statement only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "2d29ce1d39d1b65f",
+   "claim": "The recommendation stands: O3 + O6, PROVISIONAL.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "recommendation; gate K1-K5 GREEN supports but note-sourced",
+   "run": "8aa9bff5-3326-4094-87f8-34bbf717eb36"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Step label found only in a research note",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "401edd5313066788",
+   "claim": "VERDICT AS PRE-REGISTERED: NOT GREEN, on one plant only. On both seeds:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "Both seeds: VERDICT NOT GREEN, only P-LEVELG uncaught",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "44763afc645facb0",
+   "claim": "RECOMMENDATION: O3 + O6 as refined, PROVISIONAL, built under the standing direction (ledger note 0766b79b).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Recommendation appears only in the note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "48b9e38c20335a5b",
+   "claim": "A flagged bar is passed only when the instrument's own cached 1h day return CONFIRMS it (print_repair.REFUTE, its one owner, read the other way round).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "REFUTE exists in print_repair; the guard rule is proposal only",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "4c6794fa7ac61ceb",
+   "claim": "P-ONEDATE RED on K4; seed 1112: RED; seed 20261214 (fresh): RED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "P-ONEDATE RED on K4 both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "4cb6fc101a2d45d8",
+   "claim": "What it costs: a real move whose 1h file lags is marked one day late; at 0.09% of bars that is about ten bars a year over today's 46 series.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Cost estimate only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "557f9f928ff56d54",
+   "claim": "In the worlds half the 1h days are unread by design; on the live record since 2025 all 19 flags were read and confirmed (step 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "The 19 live flags appear only in the research note",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "55bdaf0ac964e08e",
+   "claim": "Records: artifacts/mc_cl1112/run_2026-12-14_seed1112.txt, artifacts/mc_cl1112/run_2026-12-14_seed20261214.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "Both named record files exist in artifacts",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "5636c1fa8d169051",
+   "claim": "P-NO1H (O2) RED on K2; seed 1112: RED; seed 20261214 (fresh): RED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "P-NO1H RED on K2 both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "57f2ab45ed4962ef",
+   "claim": "K3 O3 books fewer prints than O0 at abs(m) >= 0.25; seed 1112: GREEN; seed 20261214 (fresh): GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "K3 GREEN on both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "582c0e152c3466bc",
+   "claim": "Every quarantined bar is an outlier_policy.Exclusion record carrying the original close, the jump and the 1h reading, written to the leg's telemetry; a confirmed or unread flag is recorded too.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Exclusion class exists; telemetry write unbuilt",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "5cf1218c1f4dd026",
+   "claim": "Gate scripts/mc_cl1112_forward_print_guard.py, committed alone at 4196017c after the pre-registration and not edited since.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Script exists; commit 4196017c cited only in a research note",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "61f1b20469737bd1",
+   "claim": "Read beside it, G's mark error is above O3's in ~~every scored cell~~ (corrected 2026-12-18 on V1's WRONG verdict, read against both records: every scored cell but one, fx +100%, where G is below O3 on both seeds, 102.7 against 107.1 at see",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "Scored |m|>=0.25 cells: G above O3 except fx+100%, figures match",
+   "run": "d4771b8d-5560-46fe-b7ff-a7e2115ed8a1"
+  },
+  {
+   "key": "62be17913e709f69",
+   "claim": "The ingest gate's level rule does, at every scored size (equity +25%: G books 335 of 400 against O0's 400;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "G books under 400 at every |m|>=0.25 cell; 335 at equity +25%",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "67ce3302d4f2aac8",
+   "claim": "S1-1 (CL-1128): a symmetric screen between bar_returns and book_series. For each leg, the dates whose return touches a screened bar (the bar d and d+1) leave BOTH the book and the comparator.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Design of S1-1 screen only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "67e3403718fc0c8f",
+   "claim": "The LEVEL (common mode) is caught only where its 1h day was unread (equity +25%: 22 of 46): a stated limit, as predicted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "Equity +25% level 22/46, unread 194",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "6ce96e4217662a46",
+   "claim": "K2 O3 alters 0 real moves with a 1h reading; seed 1112: GREEN; seed 20261214 (fresh): GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "K2 GREEN on both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "72d9e379cc6c6312",
+   "claim": "The figures the recommendation rests on (seed 1112; the fresh seed agrees in every sign):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed20261214.txt",
+   "why": "Fresh seed agrees in sign on cited figures",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "749b1463430e9715",
+   "claim": "The stated cost, measured: O3 marks a real move a day late wherever the 1h reading was unread: 2,547 of 7,200 real moves across all cells (2,587 on the fresh seed), 0 where the 1h reading was read (K2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "Unread sums 2547 and 2587 of 7200; K2 zero",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "758fa9b86495261b",
+   "claim": "One it touches: CL-39 sub-ruling 6 (\"watch-only ... it then returns to him before it may fix data\") governs the neighbour rule; this build lets a rule alter data a decision reads — HALT class 7 — which is why it is PROVISIONAL and asked.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "CL-39 sub-ruling 6 text not found in the ledger; note only",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "7d673e98d3773639",
+   "claim": "A bar is screened when the paper step quarantined it, or when the same rule flags it on the value the paper stage FIRST consumed (consumed_bars.jsonl) and the 1h does not confirm it (this reaches bars booked before the build).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Design only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "83e12558e419ce90",
+   "claim": "A settled ruling it re-opens: R-CL97-1 (CL-97, creation side) is not touched;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Note says it is untouched; no primary source",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "9b8a6d8a1b4134a6",
+   "claim": "CL-1397's x10 hold keeps precedence (a scale break stops the step before the guard's mark matters); winsorize_pnl: false stands; the S1-1 bound's form (334496a8) is unchanged — only its inputs are screened for data errors, which the policy'",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "334496a8 is in ledger; remainder is note-only",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "9f8330aeafcfaa25",
+   "claim": "P-LEVELG (G) RED on K3; seed 1112: not caught; seed 20261214 (fresh): not caught",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "P-LEVELG plant not caught on both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "a50eba51b40c36c5",
+   "claim": "O3 books 0 of 400 planted prints at equity +25% and fx -20%, and 242 of 400 at crypto -20% (the band's power on a 3.5% vol series).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "O3 books 0, 0 and 242 of 400",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "b416bd77ec171702",
+   "claim": "Hindsight labels: the paper guard reads the past and the 1h file as cached at step time only.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Limitation statement only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "b6f7fa3b3ef3b868",
+   "claim": "Paper mark error, O0 against O3: equity +25% 202.7 against 111.5; fx -20% 203.7 against 101.5; crypto -20% 205.3 against 178.8.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "All three O0 vs O3 error pairs match",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "baa634ac80687190",
+   "claim": "The guard sits on the paper step's input (scripts/t1_paper_run.py, after consumable and after _record_inputs/_record_consumed, so the stores keep what the vendor SERVED), for bars after the leg's admission only, so T0's judged history is un",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "t1_paper_run has no guard code; proposal only",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "bd242b3f7681c257",
+   "claim": "Without it a real level shift whose 1h file lags flags again every day against the substituted close (O2's break).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Rationale in note only",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "c4af87641bf458fc",
+   "claim": "S1-1: mean abs(lower - clean) at +25%: O0 0.000025, O3 alone 0.000082, O3+O6 0.000006 (fresh: 0.000022, 0.000077, 0.000007).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed20261214.txt",
+   "why": "S1-1 m=+0.25 figures match both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "cb151a71fd9c4547",
+   "claim": "In the gate's worlds this changes only a bar following a 1h-confirmed real move; it was not re-run, and is carried as a stated limit of the gate's coverage.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "only the note states gate not re-run",
+   "run": "8aa9bff5-3326-4094-87f8-34bbf717eb36"
+  },
+  {
+   "key": "d355264a08bfba0a",
+   "claim": "Uncounted trials: one draft of the gate ran in the scratchpad before this step (60 worlds a cell, seed 1112) to check it executes; its output is not used as evidence and its two defects (a print counted as \"left\" when quarantined;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Trial disclosure only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "d5440f3193968967",
+   "claim": "K5 O3 quarantine run 1 bar, 0 bars stepped late; seed 1112: GREEN; seed 20261214 (fresh): GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "K5 GREEN on both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "d694b116c91fc527",
+   "claim": "Not a winsorization: P&L is never trimmed (evaluation.winsorize_pnl: false stands, O5 rejected).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "winsorize_pnl false confirmed in config; O5 rejection note-only",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "da19d43d4ca5eabe",
+   "claim": "It is the only option that stops a sub-x10 print on the paper path (step 1: +25% caught 75% on equity, 100% fx, 80% crypto, -20% 76%) without erasing a real move the record confirms (19 of 19 real moves since 2025 were 1h-confirmed).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Figures are the note's own measurements",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "e226de21d5224d93",
+   "claim": "Never a hold (O4: steps a real move later on a series since seen, a hindsight fill) and never a deletion (dates kept, so every count-cut boundary stays, CL-941's precedent).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Design property; no built code found",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "e22efc36fa32e920",
+   "claim": "A persisting bad level of x10 or more stays CL-1397's hold; under x10 it is booked from its second bar and named (a stated limit).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Design limit; the x10 hold was not found in t1_paper_run",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "e91ee0a44905516d",
+   "claim": "They DISAGREE on one point: the gate's real-move cost (about a third of real moves a day late) is far above the store's (none since 2025), because the worlds leave half the 1h days unread; the live cost depends on how current the 1h files a",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "a-third-late figure only in note; unread roughly half",
+   "run": "8aa9bff5-3326-4094-87f8-34bbf717eb36"
+  },
+  {
+   "key": "ebbfa723ddf36439",
+   "claim": "The S1-1 screen reads the same window; it removes leg-dates by a rule fixed before any window closed (28 of 63 dates exist, no window complete).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "28 of 63 stated in note only",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "ebef75e14f298ff6",
+   "claim": "R-F18-2's figures are read, not changed;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "R-F18-2 not found in sources I read",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "ec3f3dffb34fee8a",
+   "claim": "Sign flips at +25%: O0 46, O3+O6 11 (fresh: 36, 9); at +100% 376 against 9 (fresh 354 against 12).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "46/11, 376/9 and fresh seed 36/9, 354/12 match",
+   "run": "8aa9bff5-3326-4094-87f8-34bbf717eb36"
+  },
+  {
+   "key": "ef8edf49edf2f75f",
+   "claim": "O3 books 0).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "O3 books 0/400 at equity +25%",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "f19fabd3c6c1a9c7",
+   "claim": "P-HOLD (O4) RED on K5; seed 1112: RED; seed 20261214 (fresh): RED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "P-HOLD RED on K5 both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  },
+  {
+   "key": "f627ce4a8bec72b0",
+   "claim": "What would overturn it: step 4's gate finding that O3's paper mark error is not below O0's where prints are planted, that O3 alters a 1h-confirmed real move, or that O3+O6 does not reduce S1-1's bound error against O0.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1112-1128-forward-print-guard.md",
+   "why": "Overturn criteria only in note",
+   "run": "008913ca-b242-46b7-be31-c734850f679e"
+  },
+  {
+   "key": "f74d135ccf52b9c2",
+   "claim": "K4 S1-1 mean abs(lower - clean), O3+O6 <= half O0 at m >= 0.25; seed 1112: GREEN; seed 20261214 (fresh): GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1112/run_2026-12-14_seed1112.txt",
+   "why": "K4 GREEN on both seeds",
+   "run": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "008913ca-b242-46b7-be31-c734850f679e",
+   "cost_usd": 0.31773609999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "d4d9bc21-17e3-4c9d-8b41-f55efbba6d27",
+   "cost_usd": 0.3463303999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "8aa9bff5-3326-4094-87f8-34bbf717eb36",
+   "cost_usd": 0.2668611,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "d4771b8d-5560-46fe-b7ff-a7e2115ed8a1",
+   "cost_usd": 0.3186576,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-14"
+  }
+ ]
+}

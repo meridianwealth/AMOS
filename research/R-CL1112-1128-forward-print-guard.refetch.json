@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1112-1128-forward-print-guard.md",
+ "rows": [
+  {
+   "key": "4d1494ecc8523fbf",
+   "url": "https://arxiv.org/html/2602.10925",
+   "verdict": "VERIFIED",
+   "why": "Both footnote quotes found; extractor-split segments; claim matches context",
+   "run": "c3829760-e413-4be2-9c19-5b6a3757caaf"
+  },
+  {
+   "key": "e7a53dd1caebbe45",
+   "url": "https://doi.org/10.1111/j.1368-423X.2008.00275.x",
+   "verdict": "UNFETCHABLE",
+   "why": "OUP paywall shows only summary; full text not visible",
+   "run": "c3829760-e413-4be2-9c19-5b6a3757caaf"
+  },
+  {
+   "key": "ecdc9c8feeac48b1",
+   "url": "https://doi.org/10.3905/jfds.2019.1.064",
+   "verdict": "UNFETCHABLE",
+   "why": "pm-research.com redirects to authentication wall; text unread",
+   "run": "c3829760-e413-4be2-9c19-5b6a3757caaf"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c3829760-e413-4be2-9c19-5b6a3757caaf",
+   "cost_usd": 0.1360329,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}

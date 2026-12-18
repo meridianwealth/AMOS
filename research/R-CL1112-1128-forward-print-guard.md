@@ -371,7 +371,11 @@ prints than nothing. The ingest gate's level rule does, at every scored size
 failure is at -20% (crypto: 400 of 400 booked, as O0), a size the pre-registered
 floor leaves unscored. So the plant was mis-specified: K3 is too weak to
 separate G from O3, not evidence that O3 is wrong. Read beside it, G's mark
-error is above O3's in every scored cell (equity +25%: 181.9 against 111.5).
+error is above O3's in ~~every scored cell~~ *(corrected 2026-12-18 on V1's WRONG
+verdict, read against both records: every scored cell but one, fx +100%, where G
+is below O3 on both seeds, 102.7 against 107.1 at seed 1112 and 112.0 against
+113.0 at seed 20261214, while G books 29 of 400 planted prints there and O3
+books 0)* (equity +25%: 181.9 against 111.5).
 
 **The figures the recommendation rests on (seed 1112; the fresh seed agrees
 in every sign):**
@@ -392,8 +396,10 @@ in every sign):**
   bound WORSE than doing nothing** (the book is marked at the previous close
   while the comparator reads the raw print): O6 is a required companion, not
   an option. Sign flips at +25%: O0 46, O3+O6 11 (fresh: 36, 9); at +100% 376
-  against 9 (fresh 354 against 12). The residual 8-17 flips at every size are
-  from removing two dates of one leg, about the same as O0's at +10%.
+  against 9 (fresh 354 against 12). The residual ~~8-17~~ *(corrected
+  2026-12-18 on V1's WRONG verdict, read against both records: 7-17; seed 1112
+  has 7 at +50%)* flips at every size are from removing two dates of one leg,
+  about the same as O0's at +10%.
 
 **One difference between the gate's O3 and the build, found after the results
 by the build's own twin test, and stated:** with a print booked BEFORE the
