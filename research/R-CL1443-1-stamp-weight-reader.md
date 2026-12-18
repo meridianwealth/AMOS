@@ -430,3 +430,35 @@ O2p if it passes, and records O2r's verdict beside it.
 - **An existing module it duplicates:** none. It REUSES `queue_ab.pp_keys` rather than writing a second draw.
 
 **Four-step: step 3 of 4 (round 2)**
+
+## 15. Step 4 (round 2): pre-registration 3 (committed alone, before the gate and before any code)
+
+**Gate:** `scripts/mc_r_cl1443_2_persistent_queue.py`, committed alone after this section. Seeds 1443, 20261218 and
+7. Same path: the SHIPPED `boundary_learning.step_weights` and the SHIPPED `queue_ab.pp_select`.
+
+**The world:** section 9's world, with two changes:
+- **(i) A persistent queue.** 24 cells arrive each sweep in the live proportions (71/16/11/3). Untried cells stay
+  queued, and tried cells leave. The cap is drawn uniformly from 12 to 36 each sweep (mean 24, equal to the
+  arrivals), chosen a priori so the queue mostly drains as the live one does.
+- **(ii) Every run starts from section 10.1's planted record** (tier3|u at 0.9).
+All label weights are 0.5, as before.
+
+**Arms:** OFF (arrival order, the shipped order when all labels tie), O2r, O2p, and the RED plant P-GATE (a class
+below 0.95 dropped).
+
+**Criteria, as section 9, scored for O2p and for O2r separately:**
+- (a) inert twin;
+- (b) MIXED: no pass loss on mean and on at least 2 of 3 seeds;
+- (c) ZERO: within 5% on every seed;
+- (d) every class keeps at least 0.5 x its OFF tries, every world and seed;
+- **(F) feasibility, new:** OFF's mean deferred/run must fall in the live range 0.09-0.34 (measured, section 12).
+  Outside it the world is not the live queue, and the run is VOID.
+
+**RED:** P-GATE must fail (d), or the run is VOID.
+
+**Decision rule, fixed now:**
+- (F) holds and RED is caught, and O2p passes (a)-(d): ADOPT O2p, built PROVISIONAL after the session's clear.
+  O2r's verdict is recorded beside it.
+- O2p fails and O2r passes: ADOPT O2r, the alternative.
+- Both fail: DROP both. CL-1443 stays OPEN with the reason, and nothing is built.
+- (F) fails or RED is not caught: VOID.
