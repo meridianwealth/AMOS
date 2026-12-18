@@ -132,3 +132,54 @@ already ruled, and is not this ask's to change. Its effect, consumed at O2's sit
 pre-registered in step 4.
 
 **Four-step: step 2 of 4**
+
+## 8. Step 3: options refined, and the recommendation
+
+**Recommendation: O2r, the spawner reads the class weight at R-CL-30's seam, and the attention-level half goes to
+its own row on CL-1407's ladder.**
+
+What O2r is:
+1. `creation_feedback.prior_order` takes the P-R40 weights (`class_weights`, read whole from
+   `data/prospecting/stamp_weights.json` by its one caller in `scripts/loop_background.py`). It multiplies each
+   STAMPED cell's R-CL-30 try-weight by the weight of that row's class (`vindication_arms.stamp_class`, the same
+   key the step writes). The sort stays stable and descending, and it is never a filter.
+2. A class with no weight on record (today `tier2`, 11 rows) reads its initial 1.0, never 0 and never an error
+   (pre-mortem iii). A cell with no stamps, which includes every shadow-slice instrument (not a table row by
+   construction), is not weighted at all. So the randomised arm P-R40 measures against stays outside the
+   weight's reach (S6, S2). An absent or unreadable weights file reads as all 1.0, and the loop logs why.
+3. The weight is used as P-R40 sets it. **No new number**: the step's own range 0.7-1.3 (measured, section 5)
+   bounds it, and nothing clamps it, thresholds it or turns it into a refusal (pre-mortem i). P-R38's pin holds:
+   no ranking, screening or admission path takes a stamp argument, and the judge still has no import path.
+4. `drop_attention_level` is NOT consumed here. It needs a per-patch attention level, and that ladder is CL-1407's
+   (R-CL1407-1, in Hussain's queue). Consuming it now would mean inventing the ladder (O4) or a new mapping onto
+   the try queue (O5). It goes through the fault door as its own row, owned with CL-1407. CL-1443's disposition
+   then names that row, so the half is carried and not dropped.
+
+Why O2r over the others:
+- O1 leaves the loop open for good.
+- O3 re-opens P-R38's no-stamp ranking pin (settled) and needs a patch-mixing number. R-F07 already declined
+  replacing R-A's index on the same ground.
+- O4 and O5 need a ladder or a mapping that does not exist.
+- O2r is the site R-CL-30 rules for stamps ("decide what is TRIED, never what PASSES"), and S1, S4 and S7 treat
+  learned per-group information as a prior on what is tried.
+
+What the sources make me add, and what they cannot settle:
+- S1 and S2 (against): a try-prior learned from thin, self-generated evidence can starve the best class and
+  narrow exploration. The guards are the ones already shipped and kept: the comparator-d bar on the STEP (no step
+  without a decided class, CL-1412), the bounded range, and the shadow arm untouched. Step 4 pre-registers a
+  no-starvation criterion (d) and a RED plant of the reader made into a gate.
+- No source tests P-R40's own step. Whether the step ever moves at our arm sizes is measured, not assumed, and
+  under R3 a reader that does not move the verdict is reported as the finding.
+
+**Break-test of this recommendation (step 14's seven).**
+- **Reused holdout:** the shadow slice is the holdout. O2r leaves it unweighted, so it is not reused as a
+  training signal for its own ordering.
+- **Hindsight labels:** none. The class key is the one at hand-down (`handoff.py`, CL-1412).
+- **Small N per cell:** this is the S1 risk. It is guarded by comparator d upstream, and (d) in step 4 tests it.
+- **Uncounted trials:** five options broken (O1-O5) and one refined (O2r), all listed. One gate is pre-registered.
+- **Cost differences:** none. A try's cost does not depend on its order within the cap.
+- **A settled ruling it re-opens:** none. R-CL-30, P-R38's pin and P-R40's step are kept as ruled, and O3 is
+  declined because it would re-open one.
+- **An existing module it duplicates:** none. It extends `prior_order`, R-CL-30's one consumer, by one factor.
+
+**Four-step: step 3 of 4**
