@@ -438,3 +438,31 @@ scored on never being confirmed by the intraday or a vintage.
 
 Trials counted: O2' (pre-registration 1, RED); O2''(a) (pre-registration 2, RED on C6 only);
 O2''(a) unchanged (pre-registration 3). The recommendation is unchanged: R-CL1442-1 (a), O2''(a).
+
+**Four-step: step 4 of 4, again**
+
+## 14. Step 4e: pre-registration 3 (fixed before the gate runs on its seeds)
+
+**Gate:** scripts/mc_r_cl1442_3_adjusted_breaks.py
+at blob 5f39b17c9d941cd0a326462e771190ca710f0bd6
+**Candidate:** research/cl1442/candidate_adjusted_breaks_2.py
+at blob 4f702725210cbe2d11bb23ec296a64b97ace5b1a
+**Seeds:** 20261218 and 20261219 (never run before this commit; seed 1 is the design seed; 20261214-17
+are spent), 200 worlds each.
+**Records:** artifacts/mc_r_cl1442_3/run1.json (20261218), artifacts/mc_r_cl1442_3/run2.json (20261219).
+**Deciding inputs:** C1, C2, C3, C4, C6
+**Worlds:** section 11's, unchanged (the gate is gate 2 with only C6 and one plant changed).
+**Criteria:** C1, C2, C3 and C4 exactly as in section 11, with the same counts and materiality.
+- **C6** on every world kind, 0 failures of 3,800: no break is confirmed "intraday" in a world with
+  no intraday reference, or "vintage" in one with no vintage. Also: X-REF and R-ADJ are confirmed by
+  the intraday; X-VINT by the vintage or UNREFERENCED; R-NOREF by the ratio or UNREFERENCED (section
+  13). Materiality: a reading that confirms from a reference the world lacks can cut any series on
+  nothing.
+- **Reported, not scored:** M's cut rate; arm (b)'s unreferenced breaks served; K1's share of R-NOREF.
+**Plants (design run, seed 1, 40 worlds; each RED on its criterion, a second criterion may also
+RED):** no-k2: C1 RED (N-REF 119), C6 RED (R-ADJ, X-REF); adj-refutes: C2 RED (R-REF 40); oldest: C3
+RED (T 40), C2 RED (T); no-floor: C2 RED (F 40 raised); phantom (new, for C6's new clause): C6 RED on
+the no-reference worlds (N-NOREF 106, X-NOREF 40, F 39, T 11, A-NOREF 2) and R-NOREF 5. Healthy:
+GREEN; M 0/40; arm (b) served 201; K1 35/40.
+**Outcome rule:** C1, C2, C3, C4 and C6 GREEN on both seeds: O2''(a) is adopted as R-CL1442-1's
+recommendation and built PROVISIONAL. Any RED: not adopted, nothing built, back to step 3 (dated).
