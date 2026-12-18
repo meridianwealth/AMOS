@@ -350,3 +350,48 @@ column are not reached by this build (pre-mortem (d), an owed census).
 at the newest break no second reference refutes. TECH.US is served from 2022-11-30 (confirmed by the
 intraday and a kept vintage); 31 of 32 files are cut; DIFTY is served whole. (b) the alternative:
 O2''(b), cutting only confirmed breaks and serving the 28 unreferenced as returns, declared.
+
+**Four-step: step 4 of 4, again**
+
+## 11. Step 4c: pre-registration 2 (fixed before the gate runs on its seeds)
+
+**Gate:** scripts/mc_r_cl1442_2_adjusted_breaks.py
+at blob 3c9de132551719d0899336c9e6d7b37a5875cc1b
+**Candidate:** research/cl1442/candidate_adjusted_breaks_2.py
+at blob 4f702725210cbe2d11bb23ec296a64b97ace5b1a
+**Seeds:** 20261216 and 20261217 (never run before this commit; the design run used seed 1 only, and
+seeds 20261214 and 20261215 are spent on pre-registration 1), 200 worlds each.
+**Records:** artifacts/mc_r_cl1442_2/run1.json (20261216), artifacts/mc_r_cl1442_2/run2.json (20261217).
+**Deciding inputs:** C1, C2, C3, C4, C6
+**Worlds** (600 bars, record at bar 400, Student-t 3 df daily moves at sd 0.01-0.03, ratio drawn from
+1.5, 2, 4, 10, 0.5; an intraday reference is session closes with timing noise N(0, 0.25 sd)): A-REF,
+N-REF (record bar moves 4, 6, 10, 15 sd), A-NOREF, N-NOREF, A-ADJ (intraday adjusted), R-REF, R-ADJ,
+R-NOREF (the split left inside), X-REF, X-VINT, X-NOREF (TECH's x16 on 4:1), T (two records), F (flat
+before), M (misdated). Each is described in the gate's docstring.
+**Criteria** (each scored per seed; both seeds must hold):
+- **C1** A-REF and N-REF: no cut, 0 of 1,000. Materiality: a genuine move that a second reference
+  refutes is exactly the case pre-registration 1 lost; one cut there is the defect O2'' exists to remove.
+- **C2** R-REF, R-ADJ, R-NOREF, X-REF, X-VINT, X-NOREF, T, F: CUT with served_from the record's bar (T:
+  the newer record), 0 failures and 0 exceptions of 1,600. Materiality: one miss serves a false
+  return of 40% to 1500%.
+- **C3** every served series (M excepted) reads with no CONFIRMED or UNREFERENCED break: 0 of 3,800.
+  Materiality: a break left inside is the defect itself.
+- **C4** A-NOREF, N-NOREF and A-ADJ: CUT exactly when the realised |z| >= 8, 0 disagreements of 1,200.
+  This scores that arm (a)'s stated cost (an unreferenced genuine move of 8 robust sd is cut) is that
+  cost and no wider. It does not claim such a day is never cut.
+- **C6** the confirming reference is the planted one: X-REF and R-ADJ by the intraday, X-VINT by the
+  vintage, R-NOREF by the ratio or UNREFERENCED (the bar's own move can put it beyond RESID_K sd of
+  the ratio; it is still cut, scored in C2), 0 failures of 800. Materiality: a break confirmed by a
+  reference the world does not carry is a reading that can confirm from nothing.
+- **Reported, not scored:** M's cut rate (a stated limit, section 7); arm (b)'s unreferenced breaks
+  served on the same worlds (its cost); K1's share of R-NOREF.
+**Plants (design run, seed 1, 40 worlds; each RED on its criterion):** --plant no-k2: C1 RED (119
+N-REF worlds cut), and C6 RED (R-ADJ, X-REF); --plant adj-refutes: C2 RED (R-REF 40/40); --plant
+oldest: C3 RED (T 40/40), and C2 RED (T); --plant no-floor: C2 RED (F 40/40 raised). A plant may turn a
+second criterion RED besides its own. Design run healthy: GREEN; M cut 0/40; arm (b) served 201
+unreferenced breaks; K1 took 35 of 40 R-NOREF. *Before freezing, the design run changed one criterion:*
+C6 first required R-NOREF's reference to be the ratio, and 5 of 40 healthy worlds read UNREFERENCED
+(the session's own move put the bar beyond 2 sd of the ratio, the ruled K1 tolerance) and were
+still cut. C6 was widened to that case before any pre-registered seed ran.
+**Outcome rule:** C1, C2, C3, C4 and C6 GREEN on both seeds: O2''(a) is adopted as R-CL1442-1's
+recommendation and built PROVISIONAL. Any RED: not adopted, nothing built, back to step 3 (dated).
