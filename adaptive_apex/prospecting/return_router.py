@@ -30,10 +30,17 @@ THE RULES, FROM THE SPEC'S `return_router` NODE (each enforced here)
   boundary date to be supplied. Mid-phase reads see pending items, never
   applied credits (R-CL-17: re-rulings are logged; R-CL-18: shrunk at the
   boundary).
-* **Membership-weighted split (P-R16):** a strategy whose instrument
+* ~~**Membership-weighted split (P-R16):** a strategy whose instrument
   belongs to several patches credits each by the supplied membership
   weight; weights must sum to 1 — double credit is refused, not averaged
-  away.
+  away.~~ *(struck 2026-12-18, CL-1458: S3-3, RULED by Hussain 2026-12-11,
+  research/R-FABRIC-CONTRACT-2026-12-10.md section 5.6, withdrew C-L6's
+  sum-to-1.)* **Two records, no split (S3-3):** the stock's own matured
+  performance is the stock's record (`maturation_legs.stock_credits`);
+  THIS module keeps the group's record. A strategy in several groups gives
+  each group its WHOLE contribution. A membership value is C-L10's k/(k+2)
+  STRENGTH in [0, 1], carried on the group's member list and never
+  multiplied into the credit.
 * **The join is by strategy id** through the fabric ledger's hand_off LOOK
   rows (Q4's ruling made the id mandatory there for exactly this join).
 
@@ -42,6 +49,7 @@ DETERMINISM: no clock; every date is supplied.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Mapping, Sequence, Tuple
 
@@ -66,19 +74,22 @@ class MaturedOutcome:
     #: Both maturation legs, from the testing loop's own records.
     triple_penance_horizon_end: str
     min_trl_forward_end: str
-    #: patch_id -> membership weight, summing to 1 (P-R16).
+    #: patch_id -> membership STRENGTH in [0, 1] (C-L10's k/(k+2)); no sum
+    #: is required (S3-3 withdrew C-L6's sum-to-1, CL-1458).
     membership: Mapping[str, float] = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.membership:
             raise RouterMisuse(
-                f"{self.strategy_id}: no membership weights — an outcome "
-                "that names no patch cannot credit one (P-R16)")
-        total = sum(self.membership.values())
-        if abs(total - 1.0) > 1e-9:
-            raise RouterMisuse(
-                f"{self.strategy_id}: membership weights sum to {total}, "
-                "not 1 — double credit is refused, not averaged away (P-R16)")
+                f"{self.strategy_id}: no membership — an outcome that names "
+                "no patch cannot credit one")
+        for patch, s in self.membership.items():
+            if not (isinstance(s, (int, float)) and math.isfinite(s)
+                    and 0.0 <= s <= 1.0):
+                raise RouterMisuse(
+                    f"{self.strategy_id}: membership strength {s!r} for "
+                    f"{patch} is not a finite value in [0, 1] (C-L10's "
+                    "k/(k+2); S3-3)")
         required = max(self.triple_penance_horizon_end,
                        self.min_trl_forward_end)
         if self.matured_on < required:
@@ -96,6 +107,9 @@ class PatchCredit:
     shrunk: float
     n_outcomes: int
     basis: str
+    #: The group's members this boundary, in routing order: each one's
+    #: strategy_id, its WHOLE contribution and its membership strength.
+    members: Tuple[Mapping, ...] = ()
 
 
 class ReturnRouter:
@@ -129,27 +143,34 @@ class ReturnRouter:
         if not (boundary_on or "").strip():
             raise RouterMisuse("boundary_on is required — credits apply at "
                                "a NAMED boundary, never continuously")
-        by_patch: dict = {}
-        counts: dict = {}
         for o in self._pending:
             if o.matured_on > boundary_on:
                 raise RouterMisuse(
                     f"{o.strategy_id}: matured_on {o.matured_on} is after "
                     f"the boundary {boundary_on} — it belongs to the next "
                     "boundary, not this one")
-            for patch, w in o.membership.items():
-                by_patch[patch] = by_patch.get(patch, 0.0) + w * o.contribution
-                counts[patch] = counts.get(patch, 0) + 1
+        # S3-3 (CL-1458): each group gets each member's WHOLE contribution;
+        # the strength rides on the member list, never on the credit.
+        members: dict = {}
+        for o in self._pending:
+            for patch, strength in o.membership.items():
+                members.setdefault(patch, []).append(
+                    {"strategy_id": o.strategy_id,
+                     "contribution": o.contribution, "strength": strength})
         report = {}
-        for patch, raw in sorted(by_patch.items()):
-            n = counts[patch]
+        for patch, ms in sorted(members.items()):
+            n = len(ms)
+            raw = sum(m["contribution"] for m in ms)
             shrink = n / (n + ROUTER_K)
             report[patch] = PatchCredit(
                 patch_id=patch, raw=raw, shrunk=raw * shrink, n_outcomes=n,
                 basis=(f"{n} matured outcome(s), shrunk by n/(n+{ROUTER_K}) "
                        f"= {shrink:.2f} toward the zero prior (R-CL-18 "
-                       "pattern, a priori K, grade E); membership-weighted "
-                       "per P-R16; applied at boundary " + boundary_on))
+                       "pattern, a priori K, grade E); the group's record, "
+                       "each member's whole contribution, no split (S3-3, "
+                       "Hussain 2026-12-11); applied at boundary "
+                       + boundary_on),
+                members=tuple(ms))
         self._pending.clear()
         return report
 

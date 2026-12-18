@@ -1,0 +1,120 @@
+.F..FFF..                                                                [100%]
+================================== FAILURES ===================================
+_____________ test_membership_strengths_need_not_sum_to_one_s3_3 ______________
+
+    def test_membership_strengths_need_not_sum_to_one_s3_3():
+        """CL-1458 plant: S3-3 (Hussain 2026-12-11, research/R-FABRIC-CONTRACT-
+        2026-12-10.md section 5.6) withdrew C-L6's sum-to-1. A membership value is
+        C-L10's k/(k+2) STRENGTH, so two strengths of 0.7 are a valid outcome; an
+        empty membership, or a strength outside [0, 1] or not finite, is refused."""
+>       both = _outcome(membership={"a/b/c": 0.7, "d/e/f": 0.7})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_return_router.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_return_router.py:43: in _outcome
+    return MaturedOutcome(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:9: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = MaturedOutcome(strategy_id='STRAT-1', contribution=100.0, matured_on='2026-12-01', triple_penance_horizon_end='2026-11-01', min_trl_forward_end='2026-11-15', membership={'a/b/c': 0.7, 'd/e/f': 0.7})
+
+    def __post_init__(self):
+        if not self.membership:
+            raise RouterMisuse(
+                f"{self.strategy_id}: no membership weights — an outcome "
+                "that names no patch cannot credit one (P-R16)")
+        total = sum(self.membership.values())
+        if abs(total - 1.0) > 1e-9:
+>           raise RouterMisuse(
+                f"{self.strategy_id}: membership weights sum to {total}, "
+                "not 1 — double credit is refused, not averaged away (P-R16)")
+E           adaptive_apex.prospecting.return_router.RouterMisuse: STRAT-1: membership weights sum to 1.4, not 1 — double credit is refused, not averaged away (P-R16)
+
+C:\Users\info\AppData\Local\Temp\claude\113f54ad02cb215d\ee07f80d-8f0e-4760-8d88-2bbb9deba4ca\scratchpad\head\rr.py:79: RouterMisuse
+___________ test_a_member_of_two_groups_credits_each_group_unsplit ____________
+
+    def test_a_member_of_two_groups_credits_each_group_unsplit():
+        """CL-1458 plant: S3-3, "no split of a stock's profit". A strategy in two
+        groups gives EACH group its whole contribution; the strength is carried
+        on the group's member list, never multiplied into the credit."""
+        router = ReturnRouter()
+        outcome = _outcome(membership={"crypto/global/spot-route": 0.25,
+                                       "crypto/global/majors": 0.75})
+        router.route(outcome, ledger_entries=[_handoff()])
+        report = router.apply_at_boundary(boundary_on="2026-12-31")
+        for patch, strength in (("crypto/global/spot-route", 0.25),
+                                ("crypto/global/majors", 0.75)):
+            credit = report[patch]
+>           assert credit.raw == pytest.approx(100.0)
+E           assert 25.0 == 100.0 ± 1.0e-04
+E             
+E             comparison failed
+E             Obtained: 25.0
+E             Expected: 100.0 ± 1.0e-04
+
+tests\test_return_router.py:95: AssertionError
+_____________ test_a_group_record_is_measured_across_its_members ______________
+
+    def test_a_group_record_is_measured_across_its_members():
+        """CL-1458 twin: one group, two member strategies at strength 1.0 (every
+        caller today). The figures are the ones shipped before CL-1458 (raw the
+        unsplit sum, shrunk by n/(n+K)), and the record names both members."""
+        router = ReturnRouter()
+        for sid, c in (("STRAT-1", 100.0), ("STRAT-2", -40.0)):
+            router.route(_outcome(strategy_id=sid, contribution=c),
+                         ledger_entries=[_handoff(sid)])
+        credit = router.apply_at_boundary(
+            boundary_on="2026-12-31")["crypto/global/spot-route"]
+        assert credit.raw == pytest.approx(60.0)
+        assert credit.n_outcomes == 2
+        assert credit.shrunk == pytest.approx(60.0 * 2 / (2 + 4.0))
+>       assert [m["strategy_id"] for m in credit.members] == ["STRAT-1", "STRAT-2"]
+                                          ^^^^^^^^^^^^^^
+E       AttributeError: 'PatchCredit' object has no attribute 'members'
+
+tests\test_return_router.py:116: AttributeError
+_______________ test_the_stored_group_record_names_its_members ________________
+
+    def test_the_stored_group_record_names_its_members():
+        """CL-1458 plant: the boundary's router row (`route_and_apply`, written to
+        router_credits.jsonl) carries the group's members beside its figures, so
+        the group-level record is data a learner can train on (S3-3)."""
+        from adaptive_apex.prospecting.boundary_learning import route_and_apply
+        rep, credits = route_and_apply(
+>           [_outcome(membership={"crypto/global/spot-route": 0.5,
+                                  "crypto/global/majors": 1.0})],
+            [_handoff()], boundary_on="2026-12-31")
+
+tests\test_return_router.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_return_router.py:43: in _outcome
+    return MaturedOutcome(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:9: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = MaturedOutcome(strategy_id='STRAT-1', contribution=100.0, matured_on='2026-12-01', triple_penance_horizon_end='2026-11-01', min_trl_forward_end='2026-11-15', membership={'crypto/global/spot-route': 0.5, 'crypto/global/majors': 1.0})
+
+    def __post_init__(self):
+        if not self.membership:
+            raise RouterMisuse(
+                f"{self.strategy_id}: no membership weights — an outcome "
+                "that names no patch cannot credit one (P-R16)")
+        total = sum(self.membership.values())
+        if abs(total - 1.0) > 1e-9:
+>           raise RouterMisuse(
+                f"{self.strategy_id}: membership weights sum to {total}, "
+                "not 1 — double credit is refused, not averaged away (P-R16)")
+E           adaptive_apex.prospecting.return_router.RouterMisuse: STRAT-1: membership weights sum to 1.5, not 1 — double credit is refused, not averaged away (P-R16)
+
+C:\Users\info\AppData\Local\Temp\claude\113f54ad02cb215d\ee07f80d-8f0e-4760-8d88-2bbb9deba4ca\scratchpad\head\rr.py:79: RouterMisuse
+=========================== short test summary info ===========================
+FAILED tests/test_return_router.py::test_membership_strengths_need_not_sum_to_one_s3_3
+FAILED tests/test_return_router.py::test_a_member_of_two_groups_credits_each_group_unsplit
+FAILED tests/test_return_router.py::test_a_group_record_is_measured_across_its_members
+FAILED tests/test_return_router.py::test_the_stored_group_record_names_its_members
+4 failed, 5 passed in 1.82s

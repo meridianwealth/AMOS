@@ -257,8 +257,12 @@ def route_and_apply(outcomes: Sequence[MaturedOutcome], entries, *,
         except RouterMisuse as exc:
             rep["refused"][o.strategy_id] = str(exc)[:160]
     credits = router.apply_at_boundary(boundary_on=boundary_on) if router.pending() else {}
+    # CL-1458 (S3-3): the group's record names its members (each one's whole
+    # contribution and its membership strength), so a learner can train on
+    # the group level and the stock level (`stock_credits`) apart.
     return rep, {p: {"raw": c.raw, "shrunk": c.shrunk,
-                     "n_outcomes": c.n_outcomes, "basis": c.basis}
+                     "n_outcomes": c.n_outcomes, "basis": c.basis,
+                     "members": [dict(m) for m in c.members]}
                  for p, c in credits.items()}
 
 
