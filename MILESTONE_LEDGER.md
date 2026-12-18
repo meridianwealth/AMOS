@@ -125047,3 +125047,39 @@ LEFTOVERS:
 * a fee schedule change is told when an admitted verdict stands on the old one: built PROVISIONAL in 0fae9efb. `RULING CL-1162`
 * the standing drafts are written when amos-assistant runs the tool, not on the nightly receipt. `LIMIT — the receipt line is a later row`
 * the drafting tool and the registry readers reach the standing loops only on a release that carries them. `LIMIT — release cadence, CL-244`
+
+## Addendum 1773 — F14 / CL-1217 V2c built PROVISIONAL (R-CL1217-1): a record-only second witness on the Kraken-routed paper-book legs; the broker's settled close is stored beside the vendor's, and its difference is recorded, never flagged (2026-12-18)
+
+*Session A10, worktree wt-A10. Cluster F14-VENDOR-FETCH-AND-TIME, hand #16; engineering row. Four steps in `research/R-CL1217-V2-broker-witness.md`: step 1 at f8a27365, step 2 at bde6e4a3, step 3 and the step-4 pre-registration at 22a8a6e8, results at a0652027. V0 (the declaration) landed earlier at 5bfcb4d1, addendum 1767.*
+
+**The gap (R3).** No paper-book price had a second witness. The declaration V0 built could only say "0 cross-checks run", and no broker close was stored anywhere: `runtime/broker_bars.py` is the live reader, it serves sub-day bars only and refuses delayed data, and its tick store is empty. Measured on this tree (step 1): EODHD against Kraken's public daily OHLC over 720 days, median gaps 1.6-4.6 bp per leg.
+
+**Built at 4f1eff47, PROVISIONAL.**
+- **`adaptive_apex/data_vendors/witness_cross.py` (new).** Per Kraken-routed book leg it reads Kraken's public daily OHLC beside the vendor close. It drops Kraken's uncommitted current candle and any day not yet passed. It appends first sightings to `data/tester/witness_cross.jsonl` (absent before the first adopted tester cycle, recorded as absent at evidence@91a9e7773cad:data/tester/witness_cross.jsonl): first write wins; a later differing vendor close is a new row `VENDOR_RESTATED`; a failed read is `FAILED` with its reason and no difference, never a zero; a `.US` leg is `SKIPPED`, "IBKR settled-daily reader not built".
+- **`scripts/loop_tester.py` `one_cycle`** runs it, guarded, before the stations; `tests/tester_cycle_stubs.py` `STATIONS` registers it (CL-831's census caught the missing entry in the focused set; the census was not changed).
+- **`witnesses.book_declaration(root)` and `milestone_score._witness_note(root)`** read the store's count and spread and say "recorded only, nothing flagged".
+
+**What it does that the check does not require.** It keeps the broker's close as a durable, dated fact per leg-day, records vendor restatements as their own rows instead of overwriting, names a failed read rather than reading it as agreement, and names the uncovered IBKR legs in the declaration rather than counting them as checked.
+
+**Research (step 2, graded; peer-reviewed rows read at abstract depth, stated).** Makarov and Schoar (2020, A): legitimate cross-venue gaps of about 1% that widen under stress. Schwenkler et al. (A, abstract): composites disagree among themselves. NYSE (B, the exchange describing its own product): the official close differs from the last trade by design. CF Benchmarks (B, a benchmark seller): a median-deviation rule. No validated daily tolerance exists (E). So the build records and does not flag: no number enters a decision path.
+
+**Tests (S2).**
+- `tests/test_cl1217_v2_witness_cross.py`: 8 collected. On 22a8a6e8 the 7 pre-registered nodes failed (no module, no `root` argument); the wiring node was added once the build placed the step, red before the `one_cycle` edit. On the build, 8 passed. One fixture corrected (P5's world gained the current candle a real answer carries); no assertion changed (R3).
+- Focused, first run on the build: 731 collected, 729 passed, 2 failed (the CL-831 census nodes, fixed before landing).
+- The focused rerun after the fix was killed by the host for low memory on 2026-12-14 (not a test result) and was not restarted. Delta set over the changed test surface, 2026-12-18: the two CL-1217 test files and every test importing `tests/tester_cycle_stubs.py`: 39 collected, 39 passed. The full suite is the nightly promotion's.
+- Live smoke, read-only, 2026-12-14: the book's 46 daily legs hold one Kraken-routed leg, BTC-USD.CC; 720 days crossed; the latest settled day, 2026-12-13, differs by 3.2 bp. The first tester cycle after adoption records 720 first sightings for that leg.
+
+**Still open in this cluster:**
+- CL-1156: PARKED at step 6 (the certified-holdings snapshot is the equity Sharia screen basis, a kept kind); its move to F343 is asked of Hussain through amos-assistant.
+- CL-1217's IBKR legs: no settled-daily IBKR reader exists; V1 (a paid second vendor) is his spend.
+
+RULINGS:
+- R-CL1217-1 V2c: PROVISIONAL, self-resolved by the four steps (record only, no number, no decision path), routed to amos-assistant for Hussain's confirm.
+- V1 (a second paid vendor) and any tolerance that would turn a recorded difference into a flag are his; neither is built.
+
+LEFTOVERS:
+- PROVISIONAL — CL-1217 V2c record-only broker witness, Kraken legs only `CL-1217`
+- LIMIT — IBKR legs carry no second witness, settled-daily reader not built `CL-1217`
+- LIMIT — no tolerance fitted, differences recorded and never flagged `CL-1217`
+
+FILES. `adaptive_apex/data_vendors/witness_cross.py` (new), `adaptive_apex/data_vendors/witnesses.py`, `adaptive_apex/health/milestone_score.py`, `scripts/loop_tester.py`, `tests/tester_cycle_stubs.py`, `tests/test_cl1217_v2_witness_cross.py` (new) (4f1eff47), `research/R-CL1217-V2-broker-witness.md` (f8a27365, bde6e4a3, 22a8a6e8, a0652027), `MILESTONE_LEDGER.md` (this addendum).
