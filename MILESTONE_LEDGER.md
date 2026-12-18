@@ -125636,3 +125636,33 @@ LEFTOVERS:
 * the builds reach the standing loops and the close runner only on a release that carries them. `LIMIT — release cadence, CL-244`
 
 FILES. `adaptive_apex/governance/blind_close.py`, `adaptive_apex/governance/agent_roles.py`, `tests/test_cl619_close_blind_read.py`, `tests/test_cl1212_blind_run_not_completed.py`, `research/R-CL1212-blind-run-not-completed.md` (2a05d9e7); `adaptive_apex/governance/coord_speed.py`, `tools/coord_speed.py`, `tests/test_cl1341_coord_events_kept.py`, `research/R-CL1341-coord-events-kept.md` (45eb5511); `tests/test_cl1215_blind_disagreement_escalates.py`, `research/R-CL1215-blind-disagreement-escalates.md` (0ed75c92); `adaptive_apex/governance/fold_notes/F149-AGENT-ROLE-REGISTRY.json` and `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1788 — F118 / CL-1093 FIXED at 1ac4c1d0: addendum 984's three-times budget applied to the 22 of 23 gates that read GREEN alone, with cl226 and cl404 measured uncapped and cl730 repaired and measured; the 23rd keeps the default (2026-12-18, session A4, worktree wt-A4)
+
+**Context.** CL-1093 joined F118 with A7's former rows (handed to A4 2026-12-11). A7 measured the 23 gates alone (`research/measure_cl1093_solo_2026-12-07.out.jsonl`, c516476e) and stopped at step 19. The 2026-12-14 focused run and uncapped measure were killed by Claude Code for low system memory; amos-assistant said yes to restarting them on 2026-12-18 (an engineering call, 95.3 GB free). Note: `research/R-CL1093-solo-budgets.md` (section 11 dated 2026-12-18).
+
+**THE GAP (R3).** 23 gates the promotion read TIMEOUT at the 900 s default had no 984 budget, so each read FAIL every night and no row carried it. Addendum 984's route (one solo measurement, a budget of three times it, rounded up) was ruled and never taken for them.
+
+**BUILT (1ac4c1d0).**
+- `release_gates.GATE_BUDGETS_S`: 19 budgets from A7's solo record, as written; `mc_cl226_inflight_poll` 12,300 s and `mc_cl404_receipt_chain_anchor` 15,179 s (was 3,032 s on a RED 1,010.5 s run) from their uncapped solo run on 2f628f39 (GREEN, 4,100.0 s and 5,059.4 s); `mc_cl730_one_hand` 1,768 s from its solo run after the repair (GREEN, 589.1 s, in wt-A4, since the harness exports HEAD). Each entry carries its measurement and date. Provenance: derived from data, the stores named; the rule is 984's.
+- `scripts/mc_cl730_one_hand.py` `_mutate`: the F2/F3 mutants take the dispatcher's `open_of` (CL-1046, 3946cd1f), so the gate no longer dies RED on a TypeError.
+- `mc_s28f_tree_binding` keeps the default: three times its solo run is under 900 s.
+- No ruling: 984 applied as written. No new kind of number.
+
+**What the mechanism does that the check does not require:** every budget is pinned to its own dated solo figure by a test that reads the measurement store, so a gate that grows past three times its solo run reads TIMEOUT and CL-990's breach reader sees it, and a re-measure replaces a figure rather than stacking beside it.
+
+**PROOF.**
+- `tests/test_cl1093_solo_budgets.py` (new): 6 collected, 6 passed. Plants RED on 2f628f39 (`research/cl1093_plants_on_2f628f39.txt`, `research/cl1093_plant_uncapped_on_2f628f39.txt`).
+- `tests/test_release_gate_budgets.py`: its count struck 28 -> 49 by its own practice. With the new file, 12 collected, 12 passed before; 14 collected, 14 passed after.
+- Focused (`tools/suite_time.py focused --run`): 492 collected, 492 passed (`research/cl1093_focused_raw_2.txt`). The first run read 490 collected, 489 passed; its one failure, `test_release_gates.py::test_plant_a_gate_whose_child_holds_its_output_times_out_and_leaves_no_survivor`, passed alone 3/3 (`research/cl1093_alone_kill_test.txt`); the build does not touch `_default_runner`. ENV.
+- `mc_cl730_one_hand` GREEN alone (`research/cl1093_mc_cl730_run_2026-12-18.txt`).
+
+**COST, FOR HUSSAIN (no ruling asked; 984 governs).** The 19 add about 2.6 h of solo time to the budgeted lane; the three measured on 2026-12-18 add 26,215 s (about 7.3 h) of budgeted ceiling. A budget is a ceiling, not a run.
+
+**ALSO.** CL-1095's route note (nine gates; uncommitted, it lands with that row) is the next row's research, not this landing's. The fold note's dispositions now carry A7's rows already FIXED or CLOSED in the register (CL-932, 956, 990, 1021, 1022, 1023, 1024, 1059, 1078, 1084, 1099) and CL-1093.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/governance/release_gates.py` (`GATE_BUDGETS_S`), `scripts/mc_cl730_one_hand.py` (`_mutate`), `tests/test_cl1093_solo_budgets.py`, `tests/test_release_gate_budgets.py`, `research/R-CL1093-solo-budgets.md`, the measurement and run records under `research/`, `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none yet. Nothing was self-resolved: addendum 984 applied as written.
