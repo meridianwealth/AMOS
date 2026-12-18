@@ -3969,6 +3969,15 @@ FAULT_CLASS: Dict[str, str] = {
     # process count and commit charge read by nothing; a 50/h process leak
     # exhausted commit unseen for days
     "CL-1467": "K04",
+    # CL-1095 residual: cl351 J5 read under machine load
+    "CL-1468": "K12",
+    # CL-1095 residual: f06 E twin 46/48 labels after CL-738
+    "CL-1469": "K12",
+    # CL-1095 residual: cl409 commit-dependent red, bisect owed
+    "CL-1470": "K12",
+    # CL-1095 residual: f10 I5 STATE red uncarried, waits on quote-sampling
+    # day
+    "CL-1471": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
