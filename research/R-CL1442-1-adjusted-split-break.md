@@ -395,3 +395,22 @@ C6 first required R-NOREF's reference to be the ratio, and 5 of 40 healthy world
 still cut. C6 was widened to that case before any pre-registered seed ran.
 **Outcome rule:** C1, C2, C3, C4 and C6 GREEN on both seeds: O2''(a) is adopted as R-CL1442-1's
 recommendation and built PROVISIONAL. Any RED: not adopted, nothing built, back to step 3 (dated).
+
+## 12. Step 4d: results against pre-registration 2 at 5a0e77eb
+
+Gate scripts/mc_r_cl1442_2_adjusted_breaks.py at blob 3c9de132 (commit af4479d8), 200 worlds per seed.
+Records: artifacts/mc_r_cl1442_2/run1.json, artifacts/mc_r_cl1442_2/run2.json.
+
+| Seed | C1 (refuted genuine moves, no cut) | C2 (breaks cut at the record) | C3 (served reads clean) | C4 (unreferenced: cut iff z >= 8) | C6 (the planted reference) | M cut (reported) | arm (b) served (reported) | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 20261216 | 0 / 1000 | 0 / 1600 | 0 / 3800 | 0 / 1200 | 0 / 800 | 0 / 200 | 1,056 | GREEN |
+| 20261217 | 0 / 1000 | 0 / 1600 | 0 / 3800 | 0 / 1200 | **1 / 800** | 1 / 200 | 1,051 | **RED** |
+
+**Outcome (by the pre-registered rule): RED. O2''(a) is NOT adopted on this pre-registration and
+nothing is built.** The one failure is X-VINT world 168 on seed 20261217: the kept vintage, correct by
+construction, itself carries a genuine +8.16 robust-sd move on the record's bar, so it does not read
+quiet there and cannot confirm. The break read UNREFERENCED and was cut at the record's bar (C2 and C3
+held on it). This is the same property the design run found in K1 (section 11's widened C6 clause),
+and it holds for K3 for the same reason. C6 as registered required K3 to confirm anyway. That is a
+criterion naming more than the reading can know, not a break served or a genuine move cut. It is
+recorded and not re-scored. The mechanism criteria C1-C4 held on 7,600 scored readings per seed.
