@@ -125465,3 +125465,63 @@ LEFTOVERS:
 - PARKED — O7 live path guard, venue orders and money, his `CL-1112`
 
 FILES. `adaptive_apex/series/print_repair.py`, `scripts/t1_paper_run.py`, `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`, `tests/test_cl1112_1128_forward_print_guard.py` (new), `research/cl1112_head_run.txt` (new) (4f34b703), `research/R-CL1112-1128-forward-print-guard.md` and its `.refetch.json`/`.verify.json` (afb3d9e8), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1784 — F341 / CL-1436 BUILT PROVISIONAL (R-CL1436-1): crowding v2 gets its boundary caller, measured once per phase and recorded, with the term HELD OFF the attention index by its pre-registered RED branch; the ask is to switch it on (session A1, worktree wt-A1, 2026-12-18)
+
+*Session A1, worktree wt-A1, F341-INDEX-CROWDING-ABSENT#2 (batch B-2026-12-18, Hussain "approved"). Four-step note `research/R-CL1436-1-crowding-measure.md`, READY on `tools/ask_readiness.py` at 6c5dffec. Claim PROVISIONAL on that note.*
+
+**Route (R4), clause (a).** The row says *"no replacement measure was researched"*. The ledger disagrees with the row. Addendum 173 withdrew the raw v1 proxy on 2026-09-02, and addendum 178, the same day, ratified and gated crowding v2 (*"term armed for boundaries"*). But nothing ever called it. On 2026-12-18 a grep of `adaptive_apex/`, `scripts/` and `tools/` finds no caller of `rolling_residuals`, `comomentum`, `quintile_score` or `crowding_index_term` outside the harness and its test. Step 6, the ledger, answered.
+
+**The gap (R3).** Nothing measured a family-patch cell at a boundary, stored its history, or wrote `PatchEvidence.crowding`. Every patch entered the index uncrowded, and 4,724 of 4,731 index rows read 0.0 (C-O13 unmet).
+
+**Measured on the live stores** (derived from data: `universe_u-2026-12-18.json`, recut `presence_records.json`, `data/cache`; scripts in `research/data/R-CL1436-1/`):
+- v2 is measurable today on 187 cells over 15 of 54 patches, which hold 1,112 of 1,187 instruments.
+- Adjacent-quarter values correlate at 0.91. Ranked against their own quarterly history they fall U-shaped across the quintiles: 58 / 30 / 18 / 35 / 45 against 37 expected.
+- A one-date placebo cross-section puts 62 of 187 cells in the top quintile.
+
+**Four steps.**
+- Step 1 (14fda62a) broke six options and two folds.
+- Step 2 (f4b9ac09) quoted Lou-Polk, read in full text: quintiles over the full ~600-month sample, from a decile. It also quoted Barroso, Edelen and Karehnke, arguing the other way: crowding is no stand-alone tail-risk source, but it does lower mean returns. Baltas is NOT USED (abstract only).
+- Step 3 (0fb8d24a) recommended O-C with fold P1.
+- Two gate rounds, each pre-registered and with the gate committed alone: 6a2c9f29 / 2fd81778 / 19136375, then d9a2bea0 / 3c864c04 / 0f772f36.
+  - Both rounds were **RED** by the pre-registered rule, because the red plant P (OC without the benchmark) was not seen red.
+  - OC itself held D1 (0.845 to 0.879) and D2 (0.474 to 0.554) on all four seeds.
+  - My round-2 prediction that P would fail was wrong: the patch segment factor nets a common shock before the benchmark does.
+  - No third round (R3).
+
+**Built, PROVISIONAL, as the pre-registration's RED branch.**
+- `crowding.boundary_record` / `record_boundary` / `phase_crowding` / `weekly_returns`.
+- Once per phase, the record holds each cell's v2 value against its 15 prior quarter boundaries (each strictly trailing), the ratified quintile, and the P1 selection-weighted patch fold. One row per phase goes to the prospecting store `crowding_boundaries.jsonl` (first written by the next tick; nothing in this addendum reads it).
+- `scripts/run_prospecting.py` writes the record at a phase's first tick and hands `phase_crowding` to every `PatchEvidence` (`crowding=`, plus a `("crowding", basis)` factor basis).
+- **The term is held off.** `APPLY_TO_INDEX = False`, so every patch still gets None and the basis says *"measured ... NOT applied"*. The index ranks exactly as before.
+- When applied, values are clipped to 0.999 (the ratified clip), because the index refuses 1.0.
+- On the live stores the caller reproduces step 1: 186 cells scored over 15 patches, folds 0.15 to 0.81.
+
+**What it does that the check does not require.** The per-phase history (option O-B) accrues from today whatever is ruled. A tick reads the phase's frozen record, never a value recomputed tick to tick (ratified step 4). A switch-on is one ruled flag, not a build.
+
+**Proof.** `tests/test_cl1436_crowding_wired.py`, 6 collected:
+- on HEAD 6c5dffec's code (a `git archive` export), all 6 failed: both plants and the four twins, whose functions did not exist;
+- with the build, 6 passed;
+- the plant holds on 20 of 20 other seeds, and the null patch reads >= 0.75 on 11 of 20, the noise the gate recorded.
+
+- Focused (`tools/suite_time.py focused --paths` on the 3 changed paths, with the loop and store-write censuses it added): 237 collected, 237 passed.
+- Build commit 6d2e8af0. The CL-1465 door lines in `benchmark.py` and `fold_clusters.py` are written but NOT landed: A6/F211 holds both constants (claim WAIT). The vault row a157862 is committed, so the class census reads CL-1465 unclassed until A6 releases and A1 lands the two lines.
+
+**Residual.** CL-1465 (new cluster F348-CROWDING-SWITCH-RULING, placeholder owner amos-assistant, vault a157862) carries the held-off switch.
+
+**Stated limits.**
+- Steady crowding is invisible: a time-series reading sees only change, AUC 0.46 to 0.52.
+- 39 to 48% of null patches would take a term below 0.5 once applied.
+- The fold is untested beyond one cell per patch.
+- The penalty is a mean-return tilt, not a crash guard (Barroso et al.).
+- Baltas's divergence/convergence sign is not modelled.
+
+**Learn (step 23).** No human-found fault. One correction of my own: my round-2 prediction was wrong, and it is recorded in section 7 rather than re-run.
+
+RULINGS: R-CL1436-1 (switch crowding v2, O-C with P1, into the attention index): asked of Hussain through amos-assistant, recommendation YES. PROVISIONAL default OFF, the pre-registered RED branch. Four-step note READY.
+
+FILES. `adaptive_apex/prospecting/crowding.py`, `scripts/run_prospecting.py`, `tests/test_cl1436_crowding_wired.py`, `scripts/mc_r_cl1436_1_crowding_wiring.py`, `scripts/mc_r_cl1436_1b_crowding_wiring.py`, `research/R-CL1436-1-crowding-measure.md` (+ `.verify.json`, `.refetch.json`), `research/data/R-CL1436-1/`, `artifacts/gate/mc_r_cl1436_1_crowding_wiring/`, `artifacts/gate/mc_r_cl1436_1b_crowding_wiring/`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1465 door lines), vault `05-build/open-items.md` (a157862 and the CL-1436 Status cell).
+
+LEFTOVERS:
+- RULING CL-1436 — R-CL1436-1 waits on Hussain (switch on, recommended yes); on a yes, flip `crowding.APPLY_TO_INDEX` with a dated note (CL-1465).
+- CL-1465 — the held-off switch, owner placeholder amos-assistant.
