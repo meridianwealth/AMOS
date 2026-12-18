@@ -125666,3 +125666,38 @@ LEFTOVERS: none
 FILES. `adaptive_apex/governance/release_gates.py` (`GATE_BUDGETS_S`), `scripts/mc_cl730_one_hand.py` (`_mutate`), `tests/test_cl1093_solo_budgets.py`, `tests/test_release_gate_budgets.py`, `research/R-CL1093-solo-budgets.md`, the measurement and run records under `research/`, `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json`, `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none yet. Nothing was self-resolved: addendum 984 applied as written.
+
+## Addendum 1789 — F118 / CL-1095 FIXED at fb4ef9ed: three gates a ruled build left pinning old shipped behaviour carried onto it on the shipped path; two read GREEN on the record; four residuals logged as CL-1468..CL-1471 (2026-12-18, session A4, worktree wt-A4)
+
+**Context.** CL-1095 (F118, A7's former row) named 9 gates reading RED nightly with no row carrying them. Route note: `research/R-CL1095-red-gates-routed.md` (steps 2-10 by a read-only research fork of this session; sections 10-11 at the build).
+
+**THE GAP (R3).** A ruled build changes shipped behaviour and nothing carries the gates that score the old behaviour onto the new one, so each reads RED for ever and its red reads as a code failure. Three of the nine are that: mc_cl140 (R-CL774-1 (d) Rd-1, 907e1dab carried the test, not the gate), mc_cl741 (R-CL741-1 option (c'), 9a0f7d2c shipped the arm the gate's plant compared against) and mc_cl875 (R-CL875-1 option r, 1c9c9874 made the shipped map equal r).
+
+**BUILT (fb4ef9ed), gate files only; no shipped module moves.**
+- `scripts/mc_cl140_holdout_discipline.py`: `_row` carries Rd-1's holdout moments (the ratified test's own fixture, sized from `hd.MINTRL_Z` to a 99.5-bar target block; chosen a priori, a fixture); the own-MinTRL-inf world now retries at 110, refuses at 109; a no-moments world reads UNDECIDABLE; random chains judged on the target block plus hold; plants rebuild `PriorRead` with `dataclasses.replace`, so they change only the field each names.
+- `scripts/mc_cl741_undeclared_statistic.py` `read_arms`: arm a is the shipped reader on the row with its p90 set to its own median, which IS the pre-build median-alone verdict. No git, no old source.
+- `scripts/mc_cl875_1_gics_vintage.py`: `pre_build_exclusions()` is the shipped map less the three keys 1c9c9874 added (asserted present); G1 reads "agrees, or differs only as the ruled change does". Nothing under `adaptive_apex/compliance/` touched.
+- No new number. No ruling.
+
+**What the mechanism does that the check does not require:** each gate keeps scoring the question it was pre-registered on, and each now fails LOUDLY if the ruled change is ever undone (cl875's assert; cl741's twin, the shipped reader is arm c; cl140's no-moments world), rather than turning green on the old behaviour.
+
+**PROOF.**
+- On b9d6feca: cl140 RED (3/9 twins), cl741 RED (C2 false, plant 0.0133), cl875 VOID every seed. After: cl140 GREEN 36/36 plants, 9/9 twins; cl741 GREEN, seed 11 C2 a 0.1731 / c 0.0044, the 2026-11-20 record's figures; cl875 PASS, o0 failing K1 as pre-registered (`research/cl1095/`).
+- `tests/test_cl1095_stale_gate_expectations.py` (new): 6 collected, 6 passed. On b9d6feca's three gate files the 4 plants fail and the 2 twins pass (`research/cl1095/plants_on_b9d6feca.txt`).
+- Focused (`tools/suite_time.py focused --run`): 6 collected, 6 passed (one file selected).
+
+**THE OTHER SIX.**
+- mc_cl460 and mc_f03: GREEN on the record since 12-14 and 12-08 (route note sections 2.5, 2.6). Nothing to build.
+- mc_cl351, run alone: RED on J5 ONLY, 6.71x against 10x at busy share 0.382. CL-469 reads J5 solo within a batch; the machine is not quiet. Logged CL-1468 (F118, needs ruling YES, a 46.3 matter).
+- mc_f06, run alone: RED on the E twin ONLY, labels on 46 of 48 registered trials with 2 hold nominations, after CL-738 (FIXED 2026-11-17). A possible regression. Logged CL-1469, joined F06 by mechanism (owner A13).
+- mc_cl409: commit-dependent (last GREEN bd2750b6, first RED 4f6d0408). Logged CL-1470 (F118); the bisect is an engineering call (amos-assistant, 2026-12-18).
+- mc_f10: I5 alone, the declared STATE of ratified R-CL1006-1. Logged CL-1471 (F118), a carrier; the cure waits on Hussain's quote-sampling day.
+- Rows, door: vault 2059b45, door lines 7f1a67aa. CL-1468's ruling makes F118 ruling-held: the door lines were committed under a RECORD claim (CL-942), the build under the claim held from before the row existed.
+
+LEFTOVERS:
+- FIXED CL-1095
+- RULING CL-1468
+
+FILES. `scripts/mc_cl140_holdout_discipline.py`, `scripts/mc_cl741_undeclared_statistic.py`, `scripts/mc_cl875_1_gics_vintage.py`, `tests/test_cl1095_stale_gate_expectations.py`, `research/R-CL1095-red-gates-routed.md`, `adaptive_apex/health/benchmark.py` (FAULT_CLASS), `tools/fold_clusters.py` (CLUSTERS), `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+RULINGS: none yet. CL-1468 is logged needing one (46.3, J5's bar or its solo reading); its four steps are owed, not done here.
