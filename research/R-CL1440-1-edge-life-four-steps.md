@@ -132,3 +132,13 @@ Gate: `scripts/mc_cl1440_edge_life.py`, committed alone after this section, R24 
 Plants: C must FAIL J3; P must FAIL J2. **GREEN** = A passes J1, J2, J3 and J4 on every seed and both plants fail. Seeds 1440 and 20261218 (fixed) and 14401218 (fresh, never run). Records `artifacts/mc_cl1440_edge_life_seed<seed>.json`, run with `--prereg` naming this section's commit. Before any world is drawn the gate writes `prereg_feasibility.require_inputs` over J1, J2, J3 (`times_entry(288, 30)` each; measured worlds are a subset, reported) and J4 (`times_entry(6, 6)`).
 
 Deciding inputs: J1, J2, J3, J4
+
+## 5. Step 4a — pre-registration, round 2 (2026-12-18; committed alone, before the gate is changed)
+
+**Why a second round.** The gate 345c9ffd crashed on its first world, before any world was scored, on every seed: plant P's `arm_p` unpacked each strategy as (mean, n, id, bars) where the gate's own `draw_world` builds (id, mean, n, bars), and summed the ids (`TypeError: unsupported operand type(s) for +: 'int' and 'str'`). No arm, criterion or number was read. No record was written that survives; the partial outputs were deleted unread.
+
+Gate: `scripts/mc_cl1440_edge_life.py`. Its ONLY change, committed alone after this section: `arm_p` unpacks (id, mean, n, bars). No world, arm, criterion, plant, seed or feasibility entry changes.
+
+Criteria restated VERBATIM from section 4 (1ab30a23), nothing moved: **J1** coverage >= 0.90 over measured worlds; **J2** |bias| <= 0.03; **J3** over measured worlds with truth <= 0.95, mean |arm - truth| strictly below C's; **J4** identity. Plants: C must FAIL J3; P must FAIL J2. GREEN = A passes J1, J2, J3 and J4 on every seed and both plants fail. Seeds 1440 and 20261218 (fixed) and 14401218 (fresh, never scored). Records `artifacts/mc_cl1440_edge_life_seed<seed>.json`, run with `--prereg` naming this section's commit.
+
+Deciding inputs: J1, J2, J3, J4
