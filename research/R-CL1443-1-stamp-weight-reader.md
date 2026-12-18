@@ -368,3 +368,25 @@ before it is dropped for good. O2p bounds the deferral by construction (a 0.9 cl
 per-cell chance) at the cost of seeded randomness within a tier.
 
 **Four-step: step 1 of 4 (round 2)**
+
+## 13. Step 2 (round 2, CL-1443): sources on drawing in proportion versus sorting and cutting (session A15, 2026-12-18)
+
+Round 1's S1-S6 still stand: S1 and S2 argue against acting on thin, self-generated weights, and S6 requires the
+randomised arm to stay outside the weight. These are fetched by the same research leg, 2026-12-18, with the depth
+stated per row.
+
+| Grade | # | Source | Depth | Verbatim | Bears on |
+|---|---|---|---|---|---|
+| A | S8 | Kool, van Hoof & Welling (2019), "Stochastic Beams and Where to Find Them: The Gumbel-Top-k Trick for Sampling Sequences Without Replacement", ICML 2019, https://ar5iv.labs.arxiv.org/html/1903.06059 | full text, section 1 | "yields a sample of size k from the categorical distribution without replacement" | O2p's mechanism: the top k of Gumbel-perturbed log-weights is a draw proportional to weight without replacement. Every cell keeps a nonzero chance. `queue_ab.pp_keys` is exactly this. It says nothing about whether the weights are sound. |
+| B | S9 | Efraimidis, P.S., "Weighted Random Sampling over Data Streams", arXiv:1012.0256 (the author's own preprint restating Efraimidis & Spirakis 2006, IPL 97(5)); self-published preprint, sells nothing, https://ar5iv.arxiv.org/html/1012.0256 | full text, section 3.2 (the 2006 original returned HTTP 403 and is **NOT USED**) | "The items that possess the m largest keys form a weighted random sample." | The same operation as S8 (keys u^(1/w)): weighted sampling without replacement is a standard one-pass form. |
+| B | S10 | Bastani, Bayati & Khosravi, "Mostly Exploration-Free Algorithms for Contextual Bandits", arXiv:1704.09011 v8 (preprint, venue not confirmed in this fetch; sells nothing), https://ar5iv.labs.arxiv.org/html/1704.09011 | abstract and section 1 | "the greedy algorithm may be undesirable since it may achieve linear regret some fraction of the time" | **Cuts both ways.** Sort-then-cut is a greedy choice on estimated weights and can lock onto a wrong class (for O2p). The same abstract says greedy "can be rate optimal" under enough randomness in the contexts (for O2r, where arrivals vary). |
+
+**What round 2's sources settle and what they do not.**
+- S8 and S9 settle that O2p's draw is a standard, exact proportional form, and the estate already ships it
+  (`queue_ab`).
+- S10 says greedy (O2r) fails some fraction of the time unless the contexts carry enough randomness. Whether
+  our arriving queue carries enough is an empirical question about our queue, which the gate's persistent world
+  measures. No source tests either form on weights bounded in [0.7, 1.3].
+- Derived, not sourced: under O2p the selection odds across classes stay within 1.3/0.7, about 1.86x.
+
+**Four-step: step 2 of 4 (round 2)**
