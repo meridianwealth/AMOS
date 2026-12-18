@@ -3946,6 +3946,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1458": "K02",
     # remaining work written into a settled cell is read by no open-row reader
     "CL-1459": "K07",
+    # G reads a base and T does not, so the two close checks disagree on a red
+    # standing before the fold
+    "CL-1463": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

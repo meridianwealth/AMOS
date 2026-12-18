@@ -3279,6 +3279,15 @@ CLUSTERS = (
         tier=3,
         note="Logged by A9 2026-12-18 from F257 / CL-1223 D3 (R-CL946 note sections 44 to 47). The forward guard is CL-1223's; this is the backlog. Route each named instance after a code check (carrier via the door, or a recorded done reading); the rest of the ~51 needs the 811 cells read whole, or a sampled sweep with a stated stop. Placeholder owner amos-assistant, pooled. DECLINED PROPOSALS at intake — F46-REGISTER-SHAPE-UNWATCHED: F46 owns whether the register's SHAPE is sound (a wholesale re-render, row width, schema words); this is work stated in well-shaped settled cells that no reader counts.",
     ),
+    Cluster(
+        key="F347-CLOSE-T-BASE-READING",
+        mechanism="the close's test check fails on a red standing at the fold's base as well as its head, where the gate check reads a base and does not, and the excuse route that could cover such reds is starved of exact-node rows",
+        rows=("1463",),
+        founded_on=("1463",),
+        files=("adaptive_apex/governance/handoff_check.py",),
+        tier=2,
+        note="Logged by A9 2026-12-18 as CL-1223's D1 carrier (R-CL946 note section 43), so CL-1223 can settle with its residual declared. Ask-only: it re-opens R-F91-7 (RATIFIED) and CL-706; amos-assistant 2026-12-18: 'His word today covers solving PENDING rulings provisionally. It does not cover overriding a RATIFIED one'. A9 (after F257's close) writes the four steps (mirror of G's addendum 937) to READY and sends the ask. DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 is what one close costs and holds; this is what T's verdict excuses; F233-CLOSE-LOCALISATION-COST: F233 is what it costs to localise which commit made a red; this is whether a red standing at the base fails T at all, which no localisation cost answers; F257-CLOSE-QUEUE-BACKLOG: F257 is the queue's service rate and what blocks its yield by mechanism; this is one ruling ask whose remedy re-opens a RATIFIED rule, and an OPEN row there would hold F257's close on a decision that is Hussain's; F74-STANDING-REDS-UNOWNED: F74 owns giving each standing red an owner row (CL-1457 drafts them); this is whether T should read a base at all, which owning every red would not answer.",
+    ),
 )
 
 
