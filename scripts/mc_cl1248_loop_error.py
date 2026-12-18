@@ -24,6 +24,9 @@ AMENDED 2026-12-18, after the first scored run (record artifacts/mc_cl1248_loop_
 M8 (a) only, every other invariant GREEN): M3's planted rows carry one or two of three error fields instead of one,
 so a key per field is no longer one key per episode. No invariant, threshold or build code changed. This file was
 committed alone again after that (comment only), because the amendment's commit also carried the first record.
+AMENDED AGAIN 2026-12-18 (amendment 2), after the focused suite: the build moved the reader into
+adaptive_apex/health/loop_error.py (re-exported by repeat_failure). The gate now patches `open` and `ERROR_FIELD` on
+the module that owns the reader (RFM). No invariant or threshold changed.
 
 Reads the live tree read-only. Writes nothing but temporary planted ledgers and, under --record, its own record.
 """
@@ -45,6 +48,11 @@ from adaptive_apex.governance import gate_report                             # n
 from adaptive_apex.health import repeat_failure as RF                         # noqa: E402
 from adaptive_apex.health import loop_stages as LS                            # noqa: E402
 from adaptive_apex.alerts import rules as RULES                               # noqa: E402
+
+# 2026-12-18 amendment 2: the reader moved to adaptive_apex/health/loop_error.py (repeat_failure re-exports its names)
+# because importing repeat_failure from the alerts loop brought row_integrity's raw reader into the loop's reach
+# (store_read_census). Patches go to the module that OWNS the reader, or a moved reader would read 0 bytes and pass.
+RFM = sys.modules[RF.open_error_run.__module__] if hasattr(RF, "open_error_run") else RF
 
 BUILT = all(hasattr(RF, n) for n in ("ERROR_FIELD", "error_fields", "open_error_run", "loop_error_runs")) \
     and hasattr(LS, "cap_for_recorded_failure") and hasattr(RULES, "loop_recorded_error")
@@ -145,11 +153,11 @@ class _Counting:
 
 def counted(fn, *a, **k):
     c = _Counting()
-    RF.open = c
+    RFM.open = c
     try:
         got = fn(*a, **k)
     finally:
-        del RF.open
+        del RFM.open
     return got, c.n
 
 
@@ -373,12 +381,12 @@ def planted(seed):
         p_a = m3(seed, tmp, _keys_per_field)
         p_b = m3(seed, tmp, _keys_on_length)
         # plant (e): a grammar that also matches rc
-        saved = RF.ERROR_FIELD
+        saved = RFM.ERROR_FIELD
         try:
-            RF.ERROR_FIELD = re.compile(saved.pattern.rstrip(")") + r"|_rc$|^rc$)")
+            RFM.ERROR_FIELD = re.compile(saved.pattern.rstrip(")") + r"|_rc$|^rc$)")
             p_e = m2(seed + 1, tmp)
         finally:
-            RF.ERROR_FIELD = saved
+            RFM.ERROR_FIELD = saved
     fails = f2 + f3
     for name, got in (("(a) key per field", p_a), ("(b) key on length", p_b), ("(e) grammar matching rc", p_e)):
         if not got:
