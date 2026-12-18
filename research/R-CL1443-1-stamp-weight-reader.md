@@ -230,3 +230,36 @@ where a class whose weight is below 0.95 gets weight 0 and is dropped from the q
 - RED not caught: the run is void. Fix the gate under a new pre-registration.
 
 **What would make me drop the recommendation:** any of the above, or a step count of 0 together with a (b) loss.
+
+## 10. Step 4: results of gate 1, VOID (against the pre-registration 3d80ddf1)
+
+Gate `scripts/mc_r_cl1443_1_stamp_reader.py` (f127c0a1). Record: `research/data/R-CL1443/gate_f127c0a1.txt`.
+
+| world | seed | OFF passes | O2r passes | P-R40 steps | weights after 24 phases |
+|---|---|---|---|---|---|
+| ZERO | 1443 | 151 | 151 | 1 | unmeasured 0.925, rest 1.0 |
+| ZERO | 20261218 | 139 | 139 | 0 | all 1.0 |
+| ZERO | 7 | 152 | 152 | 0 | all 1.0 |
+| MIXED | 1443 | 175 | 178 | 1 | unmeasured 0.925, rest 1.0 |
+| MIXED | 20261218 | 162 | 162 | 0 | all 1.0 |
+| MIXED | 7 | 177 | 180 | 1 | tier1 1.075, rest 1.0 |
+
+(a), (b), (c) and (d) pass for O2r. **RED was NOT caught.** P-GATE failed (d) nowhere, because the only class that
+stepped below 0.95 did so in one late phase, so it lost a few percent of its tries, not half. **By the rule fixed
+in section 9, the run is VOID.** The gate could not see a gate in a world where the step barely moves.
+
+**Finding, recorded and not a criterion:** P-R40 took 3 steps in 144 class-phases (6 runs x 24 phases), 0-1 per
+run. The shadow arm draws about 17 tries a phase at the ratified slice fraction, so comparator d is undecided
+almost always, even when one class's true rate is twice the rest. At these arm sizes O2r is nearly inert by its
+INPUT, not by its form. That is the same finding as CL-1137's (too few outcomes per unit) and is carried to the
+results of record.
+
+### 10.1 Pre-registration 2 — the plant made visible (session A15, 2026-12-18)
+
+Everything in section 9 stands, with one correction, made because gate 1's RED was void and not because of any O2r
+figure. **Each run starts from a planted weight record** in which class `tier3|u` already stepped down to 0.9
+(phases_below_shadow 1) and every other class is at 1.0. That is a world where a class was demoted before the run
+began. It is planted for OFF, O2r and P-GATE alike, so P-GATE drops `tier3|u` from the first sweep, and O2r is
+tested for starvation on a class that starts below 1.0 (a stronger test of (d)). The gate is a new file,
+`scripts/mc_r_cl1443_1b_stamp_reader.py`, committed alone after this section. The criteria, worlds, seeds and
+decision rule are those of section 9, unchanged.

@@ -1,0 +1,16 @@
+ZERO seed 1443: OFF passes 151 | O2 passes 151 steps 1 weights {'unmeasured|u': 0.925, 'tier1|u': 1.0, 'tier2|u': 1.0, 'tier3|u': 1.0} | P-GATE passes 147 tries {'unmeasured|u': 6802, 'tier1|u': 1728, 'tier2|u': 1164, 'tier3|u': 324}
+    tries OFF {'unmeasured|u': 7090, 'tier1|u': 1606, 'tier2|u': 1077, 'tier3|u': 307} | O2 {'unmeasured|u': 6868, 'tier1|u': 1720, 'tier2|u': 1166, 'tier3|u': 326}
+ZERO seed 20261218: OFF passes 139 | O2 passes 139 steps 0 weights {'unmeasured|u': 1.0, 'tier1|u': 1.0, 'tier2|u': 1.0, 'tier3|u': 1.0} | P-GATE passes 139 tries {'unmeasured|u': 6997, 'tier1|u': 1669, 'tier2|u': 1098, 'tier3|u': 316}
+    tries OFF {'unmeasured|u': 6997, 'tier1|u': 1669, 'tier2|u': 1098, 'tier3|u': 316} | O2 {'unmeasured|u': 6997, 'tier1|u': 1669, 'tier2|u': 1098, 'tier3|u': 316}
+ZERO seed 7: OFF passes 152 | O2 passes 152 steps 0 weights {'unmeasured|u': 1.0, 'tier1|u': 1.0, 'tier2|u': 1.0, 'tier3|u': 1.0} | P-GATE passes 152 tries {'unmeasured|u': 7127, 'tier1|u': 1582, 'tier2|u': 1063, 'tier3|u': 308}
+    tries OFF {'unmeasured|u': 7127, 'tier1|u': 1582, 'tier2|u': 1063, 'tier3|u': 308} | O2 {'unmeasured|u': 7127, 'tier1|u': 1582, 'tier2|u': 1063, 'tier3|u': 308}
+MIXED seed 1443: OFF passes 175 | O2 passes 178 steps 1 weights {'unmeasured|u': 0.925, 'tier1|u': 1.0, 'tier2|u': 1.0, 'tier3|u': 1.0} | P-GATE passes 176 tries {'unmeasured|u': 6802, 'tier1|u': 1728, 'tier2|u': 1164, 'tier3|u': 324}
+    tries OFF {'unmeasured|u': 7090, 'tier1|u': 1606, 'tier2|u': 1077, 'tier3|u': 307} | O2 {'unmeasured|u': 6868, 'tier1|u': 1720, 'tier2|u': 1166, 'tier3|u': 326}
+MIXED seed 20261218: OFF passes 162 | O2 passes 162 steps 0 weights {'unmeasured|u': 1.0, 'tier1|u': 1.0, 'tier2|u': 1.0, 'tier3|u': 1.0} | P-GATE passes 162 tries {'unmeasured|u': 6997, 'tier1|u': 1669, 'tier2|u': 1098, 'tier3|u': 316}
+    tries OFF {'unmeasured|u': 6997, 'tier1|u': 1669, 'tier2|u': 1098, 'tier3|u': 316} | O2 {'unmeasured|u': 6997, 'tier1|u': 1669, 'tier2|u': 1098, 'tier3|u': 316}
+MIXED seed 7: OFF passes 177 | O2 passes 180 steps 1 weights {'unmeasured|u': 1.0, 'tier1|u': 1.075, 'tier2|u': 1.0, 'tier3|u': 1.0} | P-GATE passes 180 tries {'unmeasured|u': 7031, 'tier1|u': 1706, 'tier2|u': 1039, 'tier3|u': 304}
+    tries OFF {'unmeasured|u': 7127, 'tier1|u': 1582, 'tier2|u': 1063, 'tier3|u': 308} | O2 {'unmeasured|u': 7031, 'tier1|u': 1706, 'tier2|u': 1039, 'tier3|u': 304}
+criteria O2: {'a': True, 'b': True, 'c': True, 'd': True}
+P-GATE (d): True -> plant NOT caught
+O2 P-R40 steps taken over all worlds/seeds: 3
+OUTCOME: FAIL
