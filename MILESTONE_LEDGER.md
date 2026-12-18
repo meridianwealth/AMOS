@@ -125449,7 +125449,7 @@ LEFTOVERS:
 **Tests (S2).**
 - `tests/test_cl1112_1128_forward_print_guard.py` (new): 13 collected. On HEAD a26e9223 (an archive of adaptive_apex, scripts and config, re-run 2026-12-18 after the re-port), 12 failed and 1 passed (the gate-figures twin). On the build, 13 passed. After the re-port, one wiring node, `test_paper_runner_steps_the_guarded_series`, had its source assertion updated to the CL-1111 composition (`for_step` receives `kept`; the step books `step_series`). Its behavioural assertion is unchanged (R3).
 - Neighbour suites (cl1111 withholding, cl97 print repair, cl746 s42, f53 milestone score, both cl1217, t1_paper) with the new file: 100 collected, 100 passed.
-- Focused set (`tools/suite_time.py focused --paths <the five> --run`): 584 collected, 584 passed; live lane: 1 collected, 1 passed (sealed, snapshot 31ea7602f403). The full suite is the nightly promotion's.
+- Focused set (`tools/suite_time.py focused --paths <the five> --run`): 584 collected, 584 passed; live lane: 1 collected, 1 passed ~~(sealed, snapshot 31ea7602f403).~~ *(dated correction 2026-12-18, session A14: the struck id is the live lane's store snapshot, not a commit, and the close's citation check read it as one; the lane ran sealed and read-only.)* The full suite is the nightly promotion's.
 
 **Still open in this cluster:**
 - O7, the live path (`scripts/t2_live_run.py`, `runtime/bar_orders.py`), is classified STOP (venue orders and money) and NOT built. It is carried for Hussain.
