@@ -1,0 +1,99 @@
+{
+  "C1": {
+    "holds": true,
+    "plants": {
+      "P1": {
+        "R0": {
+          "consumed": 360,
+          "defer_h_median": 0.0,
+          "not_yet_consumable": 0,
+          "revised": 271,
+          "revised_share": 0.7528,
+          "size_bp_max": 50.0,
+          "size_bp_median": 50.0
+        },
+        "R4": {
+          "consumed": 317,
+          "defer_h_median": 10.36,
+          "not_yet_consumable": 43,
+          "revised": 197,
+          "revised_share": 0.6215,
+          "size_bp_max": 50.0,
+          "size_bp_median": 50.0
+        },
+        "R4_consumed_before_40h": 197
+      },
+      "P2": {
+        "R0": {
+          "consumed": 360,
+          "defer_h_median": 0.0,
+          "not_yet_consumable": 0,
+          "revised": 0,
+          "revised_share": 0.0,
+          "size_bp_max": null,
+          "size_bp_median": null
+        },
+        "R4": {
+          "consumed": 317,
+          "defer_h_median": 10.36,
+          "not_yet_consumable": 43,
+          "revised": 0,
+          "revised_share": 0.0,
+          "size_bp_max": null,
+          "size_bp_median": null
+        },
+        "R4_consumed_before_40h": 197
+      },
+      "P3": {
+        "R0": {
+          "consumed": 360,
+          "defer_h_median": 0.0,
+          "not_yet_consumable": 0,
+          "revised": 271,
+          "revised_share": 0.7528,
+          "size_bp_max": 50.0,
+          "size_bp_median": 50.0
+        },
+        "R4": {
+          "consumed": 269,
+          "defer_h_median": 81.02,
+          "not_yet_consumable": 91,
+          "revised": 0,
+          "revised_share": 0.0,
+          "size_bp_max": null,
+          "size_bp_median": null
+        },
+        "R4_consumed_before_40h": 0
+      }
+    }
+  },
+  "R24": "R-CL1200-1 (b), pre-registration 06048f78",
+  "admit_at": "2026-12-31T00:00:00+00:00",
+  "feasibility": {
+    "deciding": {
+      "o4_score_bars": 317
+    },
+    "infeasible": [],
+    "inputs": {
+      "o4_score_bars": {
+        "count": 317,
+        "count_from": "decision_times",
+        "minimum": 50
+      }
+    },
+    "minimum": {
+      "o4_score_bars": 50
+    },
+    "per_class": {
+      "crypto": 317,
+      "fx": 484,
+      "us": 716
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "held_out_from": "2026-12-11T00:00:00+00:00",
+  "record_end": "2026-12-18T16:49:06.992389+00:00",
+  "verdict": "WAITING",
+  "why": "the record ends 2026-12-18T16:49:06.992389+00:00, before the admission 2026-12-31; no real bar is scored"
+}

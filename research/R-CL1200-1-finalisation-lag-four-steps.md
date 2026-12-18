@@ -461,3 +461,42 @@ nothing.
 * **On RED:** O3 stands. That is CL-1266's flag, already built, with no finalisation rule, and the measured cost is reported.
 
 **Deciding inputs:** o4_score_bars
+
+## 7. Step 4 — results, against the pre-registration 06048f78, gate 7d906e6a (2026-12-18): the admission run
+
+Run: `py -3.14 scripts/mc_cl1200_o4_two_fetch.py <live data/cache> --out artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json`, 2026-12-18, read-only on the live store, exit code 3. The record is `artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json`.
+
+**Verdict: WAITING, as pre-registered.** The record ends at 2026-12-18 16:49Z, before the admission date of 2026-12-31, so no real bar was scored. That is the gate's pre-registered state, not a failure.
+
+**The o4e block, written before anything was scored:** `o4_score_bars` = 317 (crypto 317, fx 484, US equity 716), against a minimum of 50. FEASIBLE, `read_before_scoring` true.
+
+**C1, R4 sees: HOLDS.**
+
+| Plant | R4 consumed before close + 40 h | R4 consumed | R4 revised share | R0 revised share | R4 not yet consumable |
+|---|---|---|---|---|---|
+| P3 (unstable to 40 h) | 0 | 269 | 0.000 | 0.753 | 91 |
+| P2 (no rewrites) | n/a | 317 | 0.000 | 0.000 | 43 |
+| P1 (stale then corrected; the LIMIT) | 197 | 317 | 0.622 | 0.753 | 43 |
+
+* P3: R4 waits out an unstable vendor and consumes only final values.
+* P1 shows R4's known blind spot, as section 6 expected. Two agreeing stale fetches are taken as final, and R4 removes little of R0's error. **CL-1266's flag is what covers this case** (built, addenda 1671 and 1674). The two mechanisms are complements, and neither replaces the other.
+
+**What is owed.** The run of record is the first run on or after **2026-12-31**, with `--out artifacts/mc_cl1200_o4_two_fetch.json`, scored against C2 and C3 for crypto and fx. It is carried as a LEFTOVERS OWED line in this build's addendum. On GREEN, O4 for crypto and fx comes back as a proposal. It is not built by this note.
+
+### 7.1 The ask, as it now stands (for amos-assistant)
+
+**R-CL1200-1: what should T1 and the sweep do about provisional daily closes?**
+
+Options: (a) build O4 now, on the readings that scored it; (b) pre-register O4 on held-out bars and score it once the record has 4 weeks of kept blocks, with CL-1266's flag meanwhile; (c) stop T1 consuming crypto daily bars until (b) reads.
+
+**Recommendation: (b), taken and built PROVISIONAL under Hussain's 2026-12-18 direction.** Built:
+* CL-1266's flag (addenda 1671 and 1674);
+* this pre-registration (06048f78);
+* its gate (7d906e6a), whose admission run reads WAITING with C1 holding.
+
+**Break-test:**
+* gate 03a26699's BLIND verdict on O5 (section 5);
+* the reused-holdout break, which is why (a) was not taken: the score set begins after every bar 03a26699 scored;
+* plant P1, which shows what O4 cannot see and why the flag stays.
+
+Nothing in a decision path changes until the run of record reads.
