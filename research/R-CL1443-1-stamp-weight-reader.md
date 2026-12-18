@@ -183,3 +183,50 @@ What the sources make me add, and what they cannot settle:
 - **An existing module it duplicates:** none. It extends `prior_order`, R-CL-30's one consumer, by one factor.
 
 **Four-step: step 3 of 4**
+
+## 9. Step 4: pre-registration (committed alone, before the gate and before any code)
+
+**Gate:** `scripts/mc_r_cl1443_1_stamp_reader.py`, committed after this section and before the results, in a
+commit carrying only the gate. Seeds 1443, 20261218 and 7.
+
+**Same path.** Every P-R40 step is the SHIPPED `boundary_learning.step_weights` on arms the world measures
+(CL-1412's by-class form, comparator d, `D_PROB` 0.80). The try order is the shipped rule of `prior_order`, a
+stable sort by weight, descending. O2r's one change is that a cell's try-weight is multiplied by its class weight,
+and a class with no record reads 1.0.
+
+**The world, chosen a priori; the shapes are the live table's (section 6):**
+- four classes in proportions 71 / 16 / 11 / 3;
+- one capped queue a sweep: 60 cells drawn in those proportions, a cap of 20 tried, one sweep a day, 21-day
+  phases, 24 phases, so 420 table-arm tries a phase, above the ratified N_FLOOR of 384;
+- a shadow arm at the ratified slice fraction 0.0404, drawn at the shadow rate;
+- every R-CL-30 label weight 0.5 (UNMEASURED, as on 76 of 79 live 1d labels), so only the class weight can
+  reorder;
+- worlds ZERO (every class and the shadow at 0.015) and MIXED (class tier1 at 2 x 0.015, the rest and the
+  shadow at 0.015).
+- The pass rate 0.015 and the lift of 2 are chosen a priori (grade E), as an order of magnitude for a hunt's
+  pass rate. They are not a measurement.
+
+**Arms:** OFF (no reader: the shipped order), O2r, and the RED plant **P-GATE**: the same reader made into a gate,
+where a class whose weight is below 0.95 gets weight 0 and is dropped from the queue.
+
+**Criteria (each must hold on every seed unless stated):**
+- **(a)** Inert twin: with no weight on record, O2r's order equals the shipped order exactly.
+- **(b)** MIXED: O2r's genuine passes are at least OFF's, as a mean over seeds and on at least 2 of 3 seeds.
+  Materiality: losing passes in a world where one class is truly better is the S1 failure.
+- **(c)** ZERO: O2r's passes are within 5% of OFF's on every seed. Materiality: a reader acting on noise must
+  not cost passes. The 5% is chosen a priori, about one Poisson standard deviation of ~150 passes.
+- **(d)** No starvation: in every world and seed, every class's O2r try count is at least 0.5 x its OFF try
+  count. Materiality: the S2 failure, a class driven out of the queue. The 0.5 is chosen a priori: P-R40's floor
+  0.7 against 1.3 is a ratio of 0.54, so a reader that ever halves a class's tries has done more than reorder.
+- **RED:** P-GATE must fail (d) on at least one world and seed. If it does not, the gate cannot see a gate, and
+  the run is void.
+- **Recorded, not a criterion:** the number of P-R40 steps taken. If it is 0 everywhere, the step never moves at
+  these arm sizes and O2r is inert by its input. Under R3 that is the finding, stated with the build.
+
+**Decision rule, fixed now:**
+- (a), (c) and (d) pass, (b) passes, and RED is caught: adopt O2r, built PROVISIONAL.
+- (a), (c) and (d) pass and RED is caught, but (b) fails: drop O2r, and CL-1443 stays OPEN with the reason.
+- (c) or (d) fails: drop O2r.
+- RED not caught: the run is void. Fix the gate under a new pre-registration.
+
+**What would make me drop the recommendation:** any of the above, or a step count of 0 together with a (b) loss.
