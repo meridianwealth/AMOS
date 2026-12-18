@@ -7,6 +7,8 @@ only until the build section; the build is PROVISIONAL on this note (ledger 0766
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## Route (R4)
 
 **The claim** (CL-1436, vault `05-build/open-items.md`): *"`scripts/run_prospecting.py` leaves
@@ -139,3 +141,70 @@ Each option is the whole caller; the ratified parts are common to all of them ex
 ruling); P1 only. O-D and O-E and P2 are broken on the stores. Neither the U-shape (O-C) nor the
 excess in O-F can be read as noise or as crowding from the stores: **indistinguishable states,
 so the simulation of step 4 must plant both**.
+
+## 2. Step 2 — research at each break, graded, quoted from full text
+
+Sources fetched 2026-12-18 by this session (a research leg returned abstract and snippet depth
+only; nothing it returned is used unless re-read here in full text).
+
+| Source | Depth read | Grade | Bears on |
+|---|---|---|---|
+| Lou, D. and Polk, C., "Comomentum: Inferring Arbitrage Activity from Return Correlations", RFS 35(7), 2022 — accepted version, LSE Research Online eprint 109318 (`Comomentum.pdf`) | FULL TEXT (pdftotext) | **A** (peer-reviewed; robustness incl. strictly out-of-sample, Table IV) | the measure (all options), O-C / O-B history, O-F |
+| Barroso, P., Edelen, R. M. and Karehnke, P., "Crowding and Tail Risk in Momentum Returns", JFQA 57(4), 2022 — SSRN 3045019 version of 2020-10-17 (copy hosted by the AMF) | FULL TEXT of the working-paper version, not the published one | **A** (peer-reviewed; the published text may differ) | the sign of the penalty; argues the other way on tail risk |
+| Baltas, N., "The Impact of Crowding in Alternative Risk Premia Investing", FAJ 75(3), 2019 | ABSTRACT ONLY (paywalled; first circulated by Goldman Sachs, a seller of ARP products) | would be B | **NOT USED** — abstract-only. Carried as **E**: its divergence/convergence split is worth pre-registering |
+| Our stores (section "Measured on this tree" and step 1) | — | D | every option |
+
+**Lou-Polk, the construction (verbatim):** *"At the end of each month, we sort all stocks into
+deciles based on their previous 12-month returns (skipping the most recent month). We then
+compute pairwise abnormal correlations using 52 weekly (Friday to Friday) returns for all stocks
+in each decile in the portfolio ranking period."* And: *"we industry-adjust all returns using the
+Fama-French 30 industry portfolios as well as control for the Fama-French three factors ... Note
+that we do not assume that stocks have constant Fama-French betas ... following Lewellen and
+Nagel (2006), we allow betas to vary by estimating rolling-window regressions"*. This is v2's
+steps 1 and 3 (ratified); it confirms the design, not a change.
+
+**Lou-Polk, how the quintiles are formed (verbatim):** *"We then classify all months into five
+groups based on"* comomentum — the full monthly series 1965-2015 (*"Full Sample: 1965-2015"*,
+their Table III), roughly 600 monthly values from a DECILE of the CRSP cross-section, with a
+strictly out-of-sample variant (*"measuring performance in a strictly out-of-sample fashion as
+in Goyal and Welch (2008)"*). **At the break of O-C and O-B:** our own history is 10-15
+quarterly values on a selected set of median 10 instruments. Lou-Polk's quintile breakpoints
+rest on ~40 times as many time points, each from hundreds of stocks; nothing in the paper speaks
+to a quintile on 10 overlapping values. Their result is about the TIME SERIES of one strategy's
+crowding: *"the post-formation monthly momentum return is 1.06% per month lower ... when
+comomentum is in the highest quintile compared to the lowest quintile"* and *"Year 2 ... 1.08%
+per month lower"*, so a slow tilt over years one and two (v2's ratified step 4) is what the
+evidence supports.
+
+**Lou-Polk on selection-induced comovement (break of O-F):** *"One concern is that arbitrageurs
+begin trading only after the momentum characteristic is observed. That concern is mitigated by
+the fact that we measure the momentum characteristic based on a relatively long ranking period
+of one year."* They select on past returns too, and handle common movement by the factor
+controls and by comparing a strategy against ITSELF over time — never against random subsets
+at one date. O-F's excess (62 of 187 top-quintile) is therefore exactly what Lou-Polk's design
+avoids reading as crowding: selected-on-returns sets comove at a date for reasons that include
+the selection. The time-series reading (O-B) differences that out; a cross-section at one date (O-D, O-F)
+does not. O-C sits between: it applies TODAY's selection to past windows, so if selection
+inflated comovement it would inflate the current value against its own history. On our stores
+it does not show: current mean -0.005 against historical +0.008 (step 1), but the stores cannot
+bound it, so step 4 plants it.
+
+**Barroso, Edelen and Karehnke, arguing the other way (verbatim):** *"our empirical analysis
+generally finds a negative relation between crowding proxies constructed from institutional
+holdings and expected crash risk. Thus our analysis casts both theoretical and empirical doubt on
+crowding as a stand-alone source of tail risk."* But on MEANS they agree: *"We find strong
+evidence that crowding predicts negatively mean momentum returns, which is consistent with
+theoretical prediction under all belief specifications considered."* And of Lou-Polk: *"our
+results on unanticipated momentum capital and momentum returns are generally consistent with
+these findings, but we do not attribute momentum's crashes to crowding."* **Bearing:** the
+penalty is justified as an EXPECTED-YIELD tilt (lower mean returns from crowded edges, which is
+what the attention index ranks: expected objective gain per unit cost), not as a crash guard.
+Our index already uses it that way; no option is changed, but the note must not claim tail
+protection.
+
+**What no source settles, carried to step 4 as worlds:**
+1. a quintile on 10-15 overlapping quarterly values (O-B, O-C) under a persistent NULL — our
+   0.91 — reads extremes by noise (the arcsine law); no source tests it, so the simulation must;
+2. selection on past returns with no crowding (O-F, and O-C's current value);
+3. the divergence/convergence sign (Baltas, NOT USED, E) — not simulated here; recorded as a
+   limit: the ratified (1 - q)^1 penalises every family alike.
