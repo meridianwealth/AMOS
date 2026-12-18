@@ -1,0 +1,47 @@
+{
+ "b_judge": {
+  "inc_n": 2055,
+  "inc_pass": 7,
+  "inc_rate": 0.00341,
+  "tab_n": 180,
+  "tab_pass": 0,
+  "tab_rate": 0.0
+ },
+ "b_screen": {
+  "all": {
+   "inc_n": 12717,
+   "inc_present": 8927,
+   "inc_rate": 0.702,
+   "tab_n": 1184,
+   "tab_present": 935,
+   "tab_rate": 0.7897
+  },
+  "calibrated": {
+   "inc_n": 1256,
+   "inc_present": 284,
+   "inc_rate": 0.2261,
+   "tab_n": 85,
+   "tab_present": 17,
+   "tab_rate": 0.2
+  },
+  "sign": {
+   "inc_n": 11461,
+   "inc_present": 8643,
+   "inc_rate": 0.7541,
+   "tab_n": 1099,
+   "tab_present": 918,
+   "tab_rate": 0.8353
+  },
+  "unclassified": 0
+ },
+ "n_needed_per_source_for_20pct": {
+  "b_judge": 99346,
+  "b_screen_all": 109,
+  "b_screen_calibrated": 1129
+ },
+ "table_rows": 101,
+ "window": [
+  "2026-10-01",
+  "2026-12-18"
+ ]
+}
