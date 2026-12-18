@@ -5,7 +5,7 @@ section 2.7, addendum 1789). Four steps because the row needs a ruling (a 46.3 m
 Hussain's instruction of 2026-12-18, relayed by amos-assistant, is that a ruling never parks a build: four steps to
 READY, the step-3 recommendation built PROVISIONAL.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -68,3 +68,39 @@ factor, and is a candidate only until step 3 measures the waiting distribution.
 **Agreement:** the store and the ruling agree on the bar (10x holds solo: 13.18 and 14.75). They disagree on what
 "solo" means: the ruling says "never in a batch beside other gates", and the store shows the machine itself is the
 load (0.382 alone in its batch).
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+Fetched by a research leg of this session on 2026-12-18. **Grading under addendum 411:** A needs peer-reviewed AND
+replicated. No replication was checked here, so no peer-reviewed paper below is graded A; each is marked
+"peer-reviewed, replication unchecked" and weighed below A. Four named sources could not be read (Georges 2007,
+Mytkowicz 2009, Luo 2014, Kalibera & Jones 2013) and are NOT cited. Two (Laaber 2019, Abedi & Brecht 2017) are cited
+at secondary depth only, from summaries, with their quotes unverified.
+
+| Grade | # | Source | Quote (from the fetched text) | Bears on |
+|---|---|---|---|---|
+| peer-reviewed, replication unchecked | 1 | Bulej, Horky, Tuma, Farquet, Prokopec, "Duet Benchmarking", ICPE '20, arXiv 2001.05811 | s.3: "This setting ensures that any external interference on the virtual machine impacts both workloads simultaneously"; s.4.5: "the duet procedure may not improve accuracy when comparing workloads with very different bottleneck resources" | Supports pairing the arms (O-interleave); its own caveat fits a contention arm against a plain arm |
+| secondary | 2 | Abedi & Brecht, ICPE 2017, pp. 287-292 (RMIT) | summary only: randomized multiple interleaved trials for "fair comparisons ... despite changing conditions" | Interleaving, randomized and repeated, not one burst |
+| secondary | 3 | Laaber, Scheuner, Leitner, EMSE 24(4) 2019 | summary only: CoV 0.03% to over 100%; via Bulej s.5, "small slowdowns (less than 5%) cannot reliably be detected in the cloud" | Relative measures on one instance are workable with RMIT |
+| arXiv, venue unconfirmed | 4 | Kalibera & Jones, "Quantifying Performance Changes with Effect Size Confidence Intervals", arXiv 2007.10899 | s.4.2: "We propose to construct a confidence interval for the ratio of mean execution times."; s.3.1: "Repetition of executions (and measurements) is not enough." | One measured ratio against a bar is weak evidence either way |
+| B | 5 | Google Benchmark, "Reducing Variance" (the tool's own docs; free tool, sells nothing directly) | "Measure whether the device is quiet rather than assuming it."; "6.35 GB/s while that job ran and 9.32 GB/s once it had finished" | Supports O3: measure quiet and wait for it. Gives no ceiling and no bound on the wait |
+| B | 6 | pyperf, "Tune the system for benchmarks" (tool docs; sells nothing) | "On Linux with a multicore CPU, isolating at least 1 core has a significant impact on the stability of benchmarks." | Isolation over after-the-fact correction |
+| arXiv, venue unconfirmed — ARGUES THE OTHER WAY | 7 | Chen & Revels, "Robust benchmarking in noisy environments", arXiv 1608.04295 | s.I-B: "these methods often require administrative privileges and drastic modifications to the benchmarking environment, which are impractical to demand from ordinary users." | Against relying on isolation or quiet alone (O3 may not be enough) |
+| peer-reviewed, replication unchecked | 8 | Eck, Palomba, Castelluccio, Bacchelli, "Understanding Flaky Tests", ESEC/FSE '19, arXiv 1907.01466 | s.3: "developers address this problem by fixing or adjusting the range of values the assertion refers to"; "16% of the times the corresponding tests were disabled" | Practice widens the bound (O2, dropped) or disables the test; a named, counted state (O4) is not common practice, which does not make it wrong |
+
+### 2.1 What the sources add to step 1
+
+- **Interleaving is already measured here, and it did not hold.** Addendum 1015 pre-registered and ran the ABBA
+  interleaved J5 that sources 1-3 favour: 13.18x solo and 7.57x under 64 burners. Interleaving equalised the load on
+  both arms and the ratio still followed the load. That is source 1's s.4.5 caveat on our store: the contention arm's
+  work depends on the load, so pairing removes bias in WHEN load lands, not the load's effect on WHAT is measured. An
+  interleave option is not added; 1015 already broke it.
+- **"Measure quiet, then wait" is the one practitioner rule that fits** (source 5), and source 7 is the warning on it:
+  quiet may not come. Neither gives a ceiling or a bound, so both are ours to measure (step 3).
+- **One ratio is weak evidence** (source 4). A repeated reading inside the wait (O5) is closer to its advice than one
+  shot, but a confidence interval on the ratio is a change to how J5 is scored, so it is a 46.3 matter of its own and
+  is not taken here.
+
+**Agreement:** the sources and the store agree that the load, not the code, moves J5, and that the cure is about when
+it is measured. They disagree on interleaving: sources 1-3 hold it removes load bias, and 1015 measured that it does
+not for this contention arm.
