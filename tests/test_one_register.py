@@ -3084,6 +3084,8 @@ FOLDED_CL_IDS = frozenset({
     "1454",  # FOLDED_DONE - the Kraken fee ladder prices the ruled Assets-on-Platform rung through a committed AopRung (F269, cd5e0157, addendum 1768)
     "1456",  # FOLDED_DONE - the fee writer records the venue's own AoP value (aop_usd), which cross-checks the AoP rung (F269, cd5e0157, addendum 1768)
     "695",  # FOLDED_DONE - CLOSED as studied, as ruled: R-CL695-1 no overlay form, R-CL695-3 (A) the per-strategy no; nothing built (F174, addendum 1777)
+    "1108",  # FOLDED_DONE - Kraken kept the only crypto route, pinned with its re-raise route, PROVISIONAL R-CL1108-1 R0 (F212, 3c869d23, addendum 1778)
+    "1110",  # FOLDED_DONE - the public Kraken schedule's refutation dated to addendum 360, text only (F212, 3c869d23, addendum 1778)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

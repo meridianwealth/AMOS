@@ -3591,6 +3591,11 @@ CL_DISPOSITION: dict = {
     # (addendum 1630). Re-opens on CL-1070 in the running release AND a repaired pooled test pre-registered;
     # neither held 2026-12-18. Nothing built
     "695": FOLDED_DONE,
+    # F212 / CL-1108, CL-1110 (session A3, 2026-12-18, ledger addendum 1778; vault 9db05223): CL-1108 costed and
+    # compared, Kraken kept the only crypto route and pinned with its re-raise route, PROVISIONAL R-CL1108-1 (R0);
+    # CL-1110 the public Kraken schedule's refutation dated (addendum 360), text only. Build 3c869d23
+    "1108": FOLDED_DONE,
+    "1110": FOLDED_DONE,
 }
 
 
