@@ -376,3 +376,52 @@ Deciding inputs: D1, D2
 **Prediction, stated before the run:** P fails D2 (the onset of a common factor raises the
 selected set's residual correlation against its own history; only the benchmark nets it), OC
 holds it.
+
+## 7. Step 4d — results, round 2, against the pre-registration d9a2bea0
+
+Gate `scripts/mc_r_cl1436_1b_crowding_wiring.py` committed alone at 3c864c04, run unchanged on
+seeds 21436 and 121436. Records `artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json`
+and `seed121436.json`.
+
+| Arm | D1 AUC | D2 AUC (F2 below N) | S vs N | K vs N | N share < 0.5 |
+|---|---|---|---|---|---|
+| OC 21436 / 121436 | **0.879 / 0.869** pass | **0.554 / 0.474** pass | 0.541 / 0.490 | 0.518 / 0.503 | 0.390 / 0.470 |
+| A0 (red) | 0.500 fail, as planted | 0.500 | | | 0.000 |
+| P (red) 21436 / 121436 | 0.878 / 0.883 | **0.545 / 0.492 — PASSES again; my prediction was wrong** | 0.527 / 0.495 | | |
+| OF 21436 / 121436 | 0.999 / 1.000 | 0.573 / 0.508 | **0.805 / 0.777** | 0.999 / 1.000 | |
+
+**Verdict: RED on both seeds** by the pre-registered rule (P does not fail D2). **OC is NOT
+adopted.** I predicted P would fail on F2; it did not. The reason is in the construction: the
+residualiser's segment factor is the patch's own equal-weight return, so a shock common to the
+patch loads on it and the rolling betas net it before any benchmark is subtracted. **The finding
+(R3):** in the wired form, the benchmark step is not shown to be necessary by either round, and
+two rounds on the same reading are enough. The gate does not fail OC. It fails to prove that
+one of OC's ratified steps does work. No third round is run.
+
+**Across both rounds, four seeds, 800 patches of each kind:** OC detects a crowding onset at AUC
+0.85-0.88, does not read past-return selection (0.49-0.54) or a common shock (0.47-0.55) as
+crowding, cannot see steady crowding (0.46-0.52), and penalises 39-48% of null patches below
+0.5. OF reads selection as crowding in all four seeds (0.73-0.81).
+
+**Agreement:** stores and simulation agree that a one-date cross-section (O-F) reads selection
+as crowding, and that the own-history quintile is noisy across null patches. They disagree with
+the harness record of 2026-09-02 on one point: the harness found the benchmark necessary
+(world F, level form). In the wired, history-ranked form with a patch segment factor it is not
+shown to be necessary.
+
+## 8. What is built, and the ask
+
+**Built PROVISIONAL (ledger 0766b79b), behaviour as the pre-registration's RED branch:** the
+boundary caller this note's Gap names. Once per phase it computes every cell's v2 value and its
+prior-boundary history, the ratified quintile score, and the P1 patch fold, and appends one
+record per phase. **The index term stays None**: the record carries `applied: false` and the
+reason (*"R-CL1436-1 gate RED (plant not seen red); term held off pending the ruling"*). So the
+stored history (O-B) accrues from this phase on, whatever is ruled, and switching the term on
+is one ruled flag.
+
+**The ask, R-CL1436-1, for Hussain through amos-assistant:** switch crowding v2 (O-C with P1)
+into the attention index? **Recommendation: yes, switch it on.** The pre-registered rule says no,
+and the record keeps that. The rule failed on a red plant the worlds could not make fail, not on
+OC: OC held both criteria on all four seeds. Against switching on: about 40-48% of null patches
+take a term below 0.5, so the index is reordered by noise among unmeasurably different patches,
+and steady crowding is invisible. Default until ruled: OFF (the pre-registered branch).

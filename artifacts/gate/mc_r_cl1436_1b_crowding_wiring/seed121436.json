@@ -1,0 +1,115 @@
+{
+  "R24": {
+    "green": [
+      "no plant: arm OC holds D1 and D2 (F2 vs N) on the seed; round 1's S vs N, OF and K are reported, not bars"
+    ],
+    "red": [
+      "plant A0: today's index, crowding None (term 1.0); D1 must fail",
+      "plant P: OC without the benchmark subtraction; D2 (F2 vs N) must fail"
+    ],
+    "same_path": "round 1's arm_terms over the shipped crowding v2 functions, the same drawn patches for every arm (common random numbers)",
+    "seeds": {
+      "fixed": [
+        21436,
+        121436
+      ],
+      "fresh": "--seed"
+    }
+  },
+  "arms": {
+    "A0": {
+      "D1": false,
+      "D1_auc": 0.5,
+      "D2": true,
+      "D2_auc": 0.5,
+      "K_vs_N_auc": 0.5,
+      "S_vs_N_auc": 0.5,
+      "mean_term": {
+        "C": 1.0,
+        "F2": 1.0,
+        "K": 1.0,
+        "N": 1.0,
+        "S": 1.0
+      },
+      "null_share_below_half": 0.0
+    },
+    "OC": {
+      "D1": true,
+      "D1_auc": 0.8688,
+      "D2": true,
+      "D2_auc": 0.4736,
+      "K_vs_N_auc": 0.5033,
+      "S_vs_N_auc": 0.4897,
+      "mean_term": {
+        "C": 0.0022,
+        "F2": 0.4815,
+        "K": 0.4428,
+        "N": 0.4453,
+        "S": 0.4603
+      },
+      "null_share_below_half": 0.47
+    },
+    "OF": {
+      "D1": true,
+      "D1_auc": 0.9996,
+      "D2": true,
+      "D2_auc": 0.5082,
+      "K_vs_N_auc": 1.0,
+      "S_vs_N_auc": 0.7773,
+      "mean_term": {
+        "C": 0.0018,
+        "F2": 0.5013,
+        "K": 0.0011,
+        "N": 0.5094,
+        "S": 0.2365
+      },
+      "null_share_below_half": 0.49
+    },
+    "P": {
+      "D1": true,
+      "D1_auc": 0.8825,
+      "D2": true,
+      "D2_auc": 0.4923,
+      "K_vs_N_auc": 0.4954,
+      "S_vs_N_auc": 0.4951,
+      "mean_term": {
+        "C": 0.001,
+        "F2": 0.4753,
+        "K": 0.4715,
+        "N": 0.4615,
+        "S": 0.4703
+      },
+      "null_share_below_half": 0.485
+    }
+  },
+  "feasibility": {
+    "deciding": {
+      "D1": 200,
+      "D2": 200
+    },
+    "infeasible": [],
+    "inputs": {
+      "D1": {
+        "count": 200,
+        "count_from": "decision_times",
+        "minimum": 30
+      },
+      "D2": {
+        "count": 200,
+        "count_from": "decision_times",
+        "minimum": 30
+      }
+    },
+    "minimum": {
+      "D1": 30,
+      "D2": 30
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "patches_per_kind": 200,
+  "prereg": "d9a2bea0",
+  "seed": 121436,
+  "universes": 50,
+  "verdict": "RED"
+}
