@@ -125426,3 +125426,40 @@ LEFTOVERS:
 - RULING CL-1223 — R-CL1223-1 is PROVISIONAL and waits on Hussain's confirm; its 14-day trial (section 46) starts at the first vault commit after the build reaches the route.
 - RULING CL-1223 — D1, T's base reading, re-opens R-F91-7 (RATIFIED) and CL-706: ask only, four steps owed by A9 once the carrier row (F346-CLOSE-T-BASE-READING) has an owner.
 - CL-1459 — about 51 historical settled rows with an uncarried residual; 10 named instances to check and carry.
+
+## Addendum 1783 — F18 / CL-1112, CL-1128 BUILT PROVISIONAL at 4f34b703 (R-CL1112-1, O3 + O6): a daily print the 1h record does not confirm is quarantined for one bar on the paper step, and S1-1 screens it from both sides; the live path is not touched (session A14, worktree wt-A14, 2026-12-18)
+
+*Session A14, worktree wt-A14. Cluster F18-STATISTICAL-POLICY, rows CL-1112 and CL-1128. Re-handed by amos-assistant on 2026-12-18 after Hussain's spend approval (addendum 1776, "approved for all 3"). CL-1112 was cleared for the PAPER PATH ONLY by amos-assistant (cells 311befa8c409): `scripts/t2_live_run.py` and `runtime/bar_orders.py` are not touched. The four steps are in `research/R-CL1112-1128-forward-print-guard.md`: step 1 at 1a0942f9, step 2 at c5e7e75b, step 3 at 5ea70e7e, the pre-registration at 0d3a098f, the gate `scripts/mc_cl1112_forward_print_guard.py` alone at 4196017c, the results at bada38de, locators at d187782e, and the R1/V1 records at afb3d9e8. `tools/ask_readiness.py` reads READY.*
+
+**The gap (R3).** A daily print that the data cannot vouch for reached the paper book and the S1-1 bound unguarded on the forward path. The ingest gate's level rule (`runtime/data_integrity`, 6 sigma, ruled #47) has little power against a sub-x10 print. CL-1397's hold catches only a x10 scale break. CL-97's repair acts only where the 1h record refutes a print, and only on the judged history. So a +25% bad close on a held leg was booked as a fill-day mark (CL-1112), and S1-1 compared the book to a comparator holding the same raw print, so the bound read the error as edge or loss (CL-1128). Measured on this tree (step 1): the return-form band flagged 0 of 1,863 forward bars falsely, and every one of the 19 flags since 2025 was a real move the 1h record confirmed.
+
+**Built PROVISIONAL (R-CL1112-1, O3 + O6) under ledger note 0766b79b; Hussain reviews it after.**
+- **`adaptive_apex/series/print_repair.py`** gains `return_flag`, `confirms`, `quarantine_forward` and `screened_dates`. A daily bar after the leg's admission that the policy's band flags on its one-bar RETURN, judged on the past only, is QUARANTINED for one bar and marked at the previous accepted close. The exception is a bar the instrument's own cached 1h day return CONFIRMS. Unread does not confirm. k, window, min_side and granularity are read from `config/outlier_policy.yaml` through its one reader. A bar after any flagged bar is never quarantined (the one-bar cap, widened from the gate's O3 as the results section states).
+- **`scripts/t1_paper_run.py`** gains `forward_print_guard`, run on daily legs after `_record_inputs`/`_record_consumed`, so the stores keep what the vendor SERVED. Its reading rides on the period row as `tail_exclusion[key]["print_guard"]`. The guard never stops a step: a failure is `NOT_JUDGED` with its reason. **Re-ported 2026-12-18 onto CL-1111 (41fe3db2):** the guard judges the served closes first, and `withholding.for_step` then nets the GUARDED series, so the step books the withholding of the guarded series (ratios only, so the two compose).
+- **`adaptive_apex/health/s42_instruments.py` `screen_leg` and `adaptive_apex/health/milestone_score.py` `consumed_index`/`_screened_bars` (CL-1128, O6).** S1-1 removes each screened leg-date, the bar d and its next date, from BOTH the book returns and the comparator, and names the count. A bar is screened when the forward rule flags the value the paper stage FIRST consumed and the 1h record does not confirm it. P&L is never trimmed (`evaluation.winsorize_pnl: false` stands).
+
+**What it does that the check does not require.** It never erases a real move the 1h record confirms. It never deletes a date, so count-cut boundaries hold. It records every quarantine, with the original close and the 1h reading, rather than repairing silently. It reaches bars booked BEFORE the build through the consumed-bar store. And it keeps the two sides of S1-1 on the same legs.
+
+**Research (step 2, graded).** The R1 re-fetch read S1 (Christensen, Oomen and Podolskij, arXiv:2602.10925, an A candidate) VERIFIED. S2 (Barndorff-Nielsen, Hansen, Lunde and Shephard 2009, A) and S3 (Arnott, Harvey and Markowitz 2019, A) are UNFETCHABLE behind paywalls. Both are carried from the store as before (`research/R-CL1397-t1-scale-break.md` section 6a), and neither is contradicted. The V1 verify read 57 claims. Its first run read two WRONG, both in the results and both confirmed against `artifacts/mc_cl1112`, struck with dated corrections at afb3d9e8, and neither moves the recommendation: G's mark error is below O3's at fx +100% (102.7 against 107.1), and the residual flips are 7-17, not 8-17. The re-run reads 24 VERIFIED, 31 LEAD and 2 UNVERIFIABLE, none WRONG or STALE.
+
+**Gate (step 4, pre-registered at 0d3a098f).** On both seeds O3 books 0 of 400 planted prints at equity +25% and fx -20%. It alters 0 real moves that carry a 1h reading. O3+O6 cuts S1-1's mean bound error at +25% from 0.000025 to 0.000006. O3 WITHOUT O6 makes that error worse (0.000082), so O6 is a required companion. The verdict was NOT GREEN, on one plant only (P-LEVELG, a mis-specified plant, as stated in section 5).
+
+**Tests (S2).**
+- `tests/test_cl1112_1128_forward_print_guard.py` (new): 13 collected. On HEAD a26e9223 (an archive of adaptive_apex, scripts and config, re-run 2026-12-18 after the re-port), 12 failed and 1 passed (the gate-figures twin). On the build, 13 passed. After the re-port, one wiring node, `test_paper_runner_steps_the_guarded_series`, had its source assertion updated to the CL-1111 composition (`for_step` receives `kept`; the step books `step_series`). Its behavioural assertion is unchanged (R3).
+- Neighbour suites (cl1111 withholding, cl97 print repair, cl746 s42, f53 milestone score, both cl1217, t1_paper) with the new file: 100 collected, 100 passed.
+- Focused set (`tools/suite_time.py focused --paths <the five> --run`): 584 collected, 584 passed; live lane: 1 collected, 1 passed (sealed, snapshot 31ea7602f403). The full suite is the nightly promotion's.
+
+**Still open in this cluster:**
+- O7, the live path (`scripts/t2_live_run.py`, `runtime/bar_orders.py`), is classified STOP (venue orders and money) and NOT built. It is carried for Hussain.
+
+RULINGS:
+- R-CL1112-1 (O3 + O6, paper path): PROVISIONAL, self-resolved by the four steps (READY) and built under ledger note 0766b79b. It is routed to amos-assistant for Hussain's confirm or overturn.
+- O7 (the live path) is his, and it is not built.
+
+LEFTOVERS:
+- PROVISIONAL — R-CL1112-1 forward print quarantine on the paper step and the S1-1 screen `CL-1112`
+- LIMIT — a persisting bad level under x10 is booked from its second bar and named, never held `CL-1112`
+- LIMIT — a real move whose 1h file lags is marked one day late `CL-1112`
+- PARKED — O7 live path guard, venue orders and money, his `CL-1112`
+
+FILES. `adaptive_apex/series/print_repair.py`, `scripts/t1_paper_run.py`, `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`, `tests/test_cl1112_1128_forward_print_guard.py` (new), `research/cl1112_head_run.txt` (new) (4f34b703), `research/R-CL1112-1128-forward-print-guard.md` and its `.refetch.json`/`.verify.json` (afb3d9e8), `MILESTONE_LEDGER.md` (this addendum).
