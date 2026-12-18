@@ -125251,7 +125251,7 @@ FILES. `research/R-CL1200-1-finalisation-lag-four-steps.md` (sections 6 and 7), 
 
 LEFTOVERS:
 - RULING CL-1200 — R-CL1200-1 is PROVISIONAL route (b), waiting on Hussain's confirm. The paid V1 checker re-run is also asked.
-- ~~OWED — CL-1200: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 against the live store, with `--out artifacts/mc_cl1200_o4_two_fetch.json`. On GREEN, O4 for crypto and fx returns as a proposal. On RED, O3 (CL-1266's flag) stands.~~ (struck 2026-12-18 by A8: the OWED tag is not in addendum 700's vocabulary, which handoff_check L read as untagged; retagged in the dated note below)
+- ~~OWED — CL-1200: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 against the live store, with `--out artifacts/mc_cl1200_o4_two_fetch.json`. On GREEN, O4 for crypto and fx returns as a proposal. On RED, O3 (CL-1266's flag) stands.~~ (struck 2026-12-18 by A8: the OWED tag is not in addendum 700's vocabulary, which handoff_check L read as untagged; retagged in the dated note below) `CL-1200`
 
 *Dated note, 2026-12-18 (A8): the struck LEFTOVERS line above, retagged with nothing else changed.*
 
