@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "note": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+ "claims": [
+  {
+   "key": "1e8d12e766343ad9",
+   "claim": "Arm (seed 1455 / fresh): REAL; share 14 > 11: 0.960 / 0.956; share (widest, narrowest) = (14, 11): 0.451 / 0.434",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "0.96/0.9555 and 0.451/0.4335 match",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "20ab2849798a4d67",
+   "claim": "The fixed seed reproduces.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "reproduces is true",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "26ea6e11c3d56d7e",
+   "claim": "A correction owed elsewhere, made by dated note: R-CL1044-1's N4 bullet \"The hazard is present, in ratio, on the venue traded\" reads our store as showing an hourly shape; this gate shows our store cannot.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1044-1-e2-3-instrument-four-steps.md",
+   "why": "bullet exists in research note; correction note not primary",
+   "run": "96fd174b-9857-409c-a268-f950b554e44a"
+  },
+  {
+   "key": "2857d4e464870819",
+   "claim": "What it lacks is the message: a builder who reads it learns that the gap is closed, not that E2-3's coming PASS is unsound and that CL-1455's amendment comes first.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_scenario_results_apex.py",
+   "why": "Message states the gap, never says amendment must come first",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "312151458c361efd",
+   "claim": "Four-step: step 4 of 4 (step 3 committed a93f23e4)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "Commit a93f23e4 not checkable without git",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "31e03b8c4219c304",
+   "claim": "60 days, 119 cells, usable hours 0, 1, 4, 11 to 17, 23.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "60 days, 119 cells, usable hours match",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "3668318cb49e9126",
+   "claim": "E2-3's PASS is not evidence of S2 until CL-1455's §51 amendment (oracle direction AND injected hours from the venue's own matched record) is ruled; retire this test in that act.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "Recommendation text only in research note",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "36b5bb23b92de096",
+   "claim": "tests/test_scenario_results_apex.py::test_e2_3_reaches_its_substantive_branch_not_its_guard_rail already asserts that both E2-3 hours resolve the same figure: \"the registry has no intraday dimension, so both hours resolve the same schedule ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_scenario_results_apex.py",
+   "why": "Test asserts costs == {80.0} with the quoted message",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "3cd3e7b3bd0e471b",
+   "claim": "Pre-registration 71c5c102; gate scripts/mc_cl1455_hour_stability.py committed alone at 1593a32c, unedited since.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "Gate script exists; commit hashes uncheckable without git",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "433bad2f9ca97119",
+   "claim": "Why, measured after the result (post-hoc, labelled so): on the cut store, no day holds a cell at both 11 and 14 (11 days carry 14, 12 carry 11, 0 carry both), and the median cell level of the days that carry 14 is 4.03 bp against 1.28 bp fo",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "Post-hoc day counts not in the run record",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "574b156eea6bd88c",
+   "claim": "A tripwire, built PROVISIONAL with R-CL1044-1's D0 tests (same draft file, one more test, no existing test edited): a test asserting that E2-3's two hours resolve the SAME cost, whose failure message says a time-of-day cost now exists;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_scenario_results_apex.py",
+   "why": "No such tripwire test found in the tests",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "5911ef4d9009d103",
+   "claim": "Arm (seed 1455 / fresh): PLANTED (twin: a known 4× shape); share 14 > 11: 0.9995 / 0.998; share (widest, narrowest) = (14, 11): 0.627 / 0.745",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "0.9995/0.998 and 0.6265/0.7445 match",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "5ce26441158ded38",
+   "claim": "H-GREEN holds;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "H-GREEN true on both seeds",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "608db649b7116380",
+   "claim": "E4 strengthened, and section 3.2 item 3 restated. Our matched-venue record does not show an hourly shape at all: its hour contrast is confounded with day selection (0 shared days between 11 and 14).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "failed shuffle plant consistent; shared-days count unrecorded",
+   "run": "96fd174b-9857-409c-a268-f950b554e44a"
+  },
+  {
+   "key": "613df56a433e313f",
+   "claim": "Only a 20-resample crash smoke to the scratchpad ran before the gate's commit (its exit, 1, was seen; its figures were not read).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "Smoke run is scratchpad-only, recorded in note",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "6c3a1cb2160080a1",
+   "claim": "The halves agree on direction (held) and not on the widest hour (held: 15, then 14).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "Direction agrees true; widest agree false (15, 14)",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "8a86015e656f9472",
+   "claim": "E3's fallback hours (P3: 14 over 11) have no support from our store, so the fallback is withdrawn as data-grounded: it would rest only on U1 (Bitstamp 2022).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "gate shows instability; withdrawal and U1 only in research notes",
+   "run": "96fd174b-9857-409c-a268-f950b554e44a"
+  },
+  {
+   "key": "9c58b5d170517b44",
+   "claim": "Nothing false is recorded today (P4: FLAT never passes), U6 says a complete, unsound oracle is usable while its FAIL holds, and the data an amendment would rest on is one regime of an effective-cost proxy on 6 to 17 days an hour (P1 to P3),",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "P1-P4, U1', U5, U6 appear only in the research note",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "9fae126991ce2db7",
+   "claim": "Scenario coverage (drill step 13): step 2 covered hour effects that drift across regimes (U1'); the gate covers within-regime stability and, by its failed plant, day-selection confounding.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "failed plant and half-split shown; step-2 coverage unverified",
+   "run": "96fd174b-9857-409c-a268-f950b554e44a"
+  },
+  {
+   "key": "a0d2fb01f6aa3807",
+   "claim": "Fallback (if he prefers to amend now): E3 with the hours of P3 (wide 14, narrow 11), on step 4's stability result, by §51, as one act with a direction-aware oracle; never one half without the other (E1 and E2 break alone).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "Fallback proposal only in research note",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "a23c682370b5f2ec",
+   "claim": "S-PAIR < 0.5 held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "S-PAIR < 0.5 true both seeds",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "aa021634ce94487e",
+   "claim": "Gate exit 1: H-RED FAILS on both seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "exit 1; H-RED false on both seeds",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "b7117a2b8726e7e1",
+   "claim": "A within-day shuffle cannot move a value between those two sets of days, so the 14-over-11 contrast survives it: on our record the contrast is between DAYS, and an hour-of-day shape cannot be told from which days the collector happened to r",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "why": "Interpretation rests on unrecorded post-hoc analysis",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "c3464a71f9ee6476",
+   "claim": "H-RED FAILS: with every hourly shape destroyed by permuting values across each day's own hours, the gate still reads 14 over 11 at 0.89 to 0.95, nearly what it reads on the real record.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "Shuffled 0.8925-0.952, H-RED false",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "d0f0ae3f00b9f980",
+   "claim": "Arm (seed 1455 / fresh): SPLIT, early 30 days / late 30 days; share 14 > 11: 14 > 11 in both; share (widest, narrowest) = (14, 11): widest 15 / 14; narrowest 11 in both",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "Widest 15 early, 14 late; narrowest 11 both",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "dbf1fb23f84c29f5",
+   "claim": "Record artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "Record file exists at that path",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "dcc85e1c2c5ce393",
+   "claim": "Predictions: S-DIR >= 0.95 held (0.96 / 0.956), and carries no weight, since the shape-free plant nearly matches it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "S-DIR true, real shares 0.96/0.9555",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "e9737235aaecc50f",
+   "claim": "So the first build of a time-of-day cost ALREADY turns a test red.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_scenario_results_apex.py",
+   "why": "A second resolved cost would break the {80.0} assertion",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  },
+  {
+   "key": "f813bfabd65bfdfb",
+   "claim": "Arm (seed 1455 / fresh): SHUFFLED (plant: no hourly shape); share 14 > 11: 0.893 / 0.952; share (widest, narrowest) = (14, 11): 0.139 / 0.138",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1455_hour_stability/run_1455_2026121401.json",
+   "why": "0.8925/0.952 and 0.139/0.1375 match",
+   "run": "37febfc1-2b39-4de3-b2be-3a20d989cb31"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "37febfc1-2b39-4de3-b2be-3a20d989cb31",
+   "cost_usd": 0.27587259999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-14"
+  },
+  {
+   "session_id": "96fd174b-9857-409c-a268-f950b554e44a",
+   "cost_usd": 0.28468440000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
+   "as_of": "2026-12-14"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+ "rows": [
+  {
+   "key": "2abee51b3737ccde",
+   "url": "https://apcz.umk.pl/EiP/article/download/40510/35947/114270",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary shows 'differed', row says 'differ'; no verbatim text",
+   "run": "7af1425c-38d7-43b1-b182-87938a16006c"
+  },
+  {
+   "key": "71f329946e7719df",
+   "url": "https://errorstatistics.com/wp-content/uploads/2017/07/nosek-et-al-preregistration-revolution.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary, truncated; PNAS 403",
+   "run": "7af1425c-38d7-43b1-b182-87938a16006c"
+  },
+  {
+   "key": "ad86e49090e49c50",
+   "url": "https://apcz.umk.pl/EiP/article/download/40510/35947/114270",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only in tool summary of abstract page; PDF binary",
+   "run": "7af1425c-38d7-43b1-b182-87938a16006c"
+  },
+  {
+   "key": "c80d112dec757b5c",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary, truncated; no readable text",
+   "run": "7af1425c-38d7-43b1-b182-87938a16006c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7af1425c-38d7-43b1-b182-87938a16006c",
+   "cost_usd": 0.13371600000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
