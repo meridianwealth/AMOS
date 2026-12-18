@@ -432,8 +432,16 @@ def main() -> int:
                   f"{sum(1 for v in _div.values() if v.value is not None)} of "
                   f"{len(_div)} patch(es) measured against a held book of "
                   f"{len(_book)} (C-O10)")
-            from adaptive_apex.prospecting.cold_start import seeded
-            evidence = seeded([
+            # F338 / CL-1427: the seed is DECLARED in every patch's index
+            # basis (seeded, deliberately not, or a class outside the
+            # vocabulary), so the ledger rows that follow carry it.
+            from adaptive_apex.prospecting.cold_start import (
+                seed_coverage, seeded_and_declared)
+            _cov = seed_coverage(sorted(per_patch))
+            print(f"cold start: seeded {dict(_cov['seeded'])}; deliberately "
+                  f"unseeded {list(_cov['unseeded'])}; outside the class "
+                  f"vocabulary {list(_cov['unknown'])}")
+            evidence = seeded_and_declared([
                 PatchEvidence(
                     patch_id=p,
                     looks=looks + patch_att.get(p, 0),

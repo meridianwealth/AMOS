@@ -148,6 +148,45 @@ def seeded(evidence: Sequence[PatchEvidence]) -> list:
     return out
 
 
+def seed_basis(asset_class: str) -> str:
+    """One patch's seed, as the clause its index basis carries (F338 /
+    CL-1427). Seeded: the exact pseudo-evidence ADDED (finds, looks, spend),
+    so a reader recovers the measured figures by subtracting, and the effects
+    that fed it with their grades. Unseeded: whether deliberately (a known
+    class no effect maps to) or because the class is outside
+    `ASSET_CLASSES` (a new class entering, on which C-D13 re-arms, Q18): the
+    two are never written alike."""
+    w = seed_weight_for_class(asset_class)
+    if asset_class not in ASSET_CLASSES:
+        return (f"class {asset_class} NOT SEEDED: outside "
+                f"universe_graph.ASSET_CLASSES {ASSET_CLASSES}, a new asset "
+                "class entering, on which C-D13 re-arms (contract Q18)")
+    if w <= 0:
+        return (f"class {asset_class} NOT SEEDED: deliberate, no inventory "
+                "effect maps to it (P-R28, cold_start.EFFECT_CLASS_MAP)")
+    effects = ", ".join(
+        f"{name} ({by_name(name).grade} x"
+        f"{GRADE_B_WEIGHT if by_name(name).grade == 'B' else 1.0:g})"
+        for name in sorted(EFFECT_CLASS_MAP)
+        if asset_class in EFFECT_CLASS_MAP[name])
+    return (f"class {asset_class} SEEDED +{w:g} finds, +{SEED_LOOKS:g} "
+            f"looks, +{SEED_LOOKS:g} spend from {effects}, added before any "
+            f"index-term transform; {seed_note()}")
+
+
+def seeded_and_declared(evidence: Sequence[PatchEvidence]) -> list:
+    """`seeded`, with every patch's `seed_basis` appended to its
+    `factor_basis` as ``("cold_start", text)``, so the INDEX_VALUE and
+    FOCUS_DECISION rows the allocator writes carry it (attention_index writes
+    each factor basis into the index basis). C-D13's evidence column is
+    "first-phase rows of fabric_ledger.jsonl": this is what puts the seed in
+    them. Every patch is declared, seeded or not; measured numbers are
+    altered only by the seed's own additions, exactly as `seeded`."""
+    return [replace(ev, factor_basis=tuple(ev.factor_basis) + (
+                ("cold_start", seed_basis(ev.patch_id.split("/", 1)[0])),))
+            for ev in seeded(evidence)]
+
+
 def seed_note() -> str:
     """One line for ledger bases: what seeded, from where (R1)."""
     named = ", ".join(sorted(EFFECT_CLASS_MAP))
