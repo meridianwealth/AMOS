@@ -125578,3 +125578,61 @@ LEFTOVERS:
 RULINGS: none taken. CL-1298's answer is Hussain's (addendum 1609 item 15; note READY, to amos-assistant). R-CL1302-1 is owed its four steps before it is asked. Health-checker upgrades need no ruling (Hussain, 2026-10-05).
 
 FILES. adaptive_apex/governance/rollback_drill.py, adaptive_apex/governance/release.py, adaptive_apex/health/release_promotion.py, adaptive_apex/health/detector_changes.py, adaptive_apex/health/shadow_exit.py, scripts/run_health_checker.py, tools/rollback_drill.py, tests/test_cl1303_rollback_drill.py, amos_health_checker_v10.yaml, research/R-CL1302-CL1303-release-pair-and-rollback-drill.md, MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1786 — F149 / CL-1212, CL-1215, CL-1341 FIXED: a blind run that never completed is NOT RUN, not a failed read (2a05d9e7); a disagreeing blind read takes step 16's second reader and two refer the row to the sitting (0ed75c92); RP-COORD-1's events are kept past the 30-day transcript sweep (45eb5511); the cluster's fold and LEFTOVERS (session A13, worktree wt-A13, 2026-12-18)
+
+**The hand.** F149-AGENT-ROLE-REGISTRY, A13, continuing addendum 1779 under the same PROVISIONAL claim (re-taken at 3c864c04 and 2a05d9e7 for the new files). CL-1327's word-only keep was cleared again by amos-assistant at cells 72ec17d6d3fc: my Status edit had lapsed the first clear, which is bound to the cells' hash. All three rows here are engineering rows that need no ruling (each row's own cell).
+
+**CL-1212 (2a05d9e7).**
+- `adaptive_apex/governance/blind_close.py` `read_case` returns a run with rc not 0, or no text, ungraded. `run_close` records it, and an exception, as `not_run` with its reason, rc and spend, never as a `read` that FAILED.
+- `spent_on` counts its spend toward the day's cap, and `died` reads it as the end of its intent. The case is retried at a later close.
+- `adaptive_apex/governance/agent_roles.py` `forward_block` NAMES the block members already recorded that way (`runner_failures`, informational) and does not move them.
+- Live store: 71 reads; the row's 10 runner failures are now named; block n 71 FILLING; quick read 22/30, lower 0.5555, unchanged.
+- Note `research/R-CL1212-blind-run-not-completed.md`.
+
+**CL-1215 (0ed75c92).**
+- FIX_DRILL step 16 at the close. A completed read that DISAGREES takes a second reader from the `store` perspective, inside R-CL619-1's own caps.
+- Two disagreements write `referred` (to the sitting, advisory), and the relay prints TO THE SITTING. A capped second read is recorded "second reader owed".
+- Second reads never enter `tally` or the block.
+- Live store: 61 completed reads, 9 locus disagreements, none escalated; mean read USD 0.327.
+- Note `research/R-CL1215-blind-disagreement-escalates.md`.
+
+**CL-1341 (45eb5511).**
+- `adaptive_apex/governance/coord_speed.py` `keep`, `read_kept` and `merged` keep the extracted coordinator events in the live store `data/governance/coord_events.jsonl` (locked_append, idempotent), mirroring `instruction_loads`.
+- `tools/coord_speed.py` gains `keep`, and every reader reads kept plus on-disk events.
+- Run at landing: 13,548 events kept, 2026-11-06 onward (snapshot evidence@adb7968d7694 as taken). The block window holds 4,627, with S2 p75 338.2 min on what remains, as the row read.
+- Note `research/R-CL1341-coord-events-kept.md`.
+
+**Fold.** The fold note now marks 690, 763, 1062, 1077, 1153, 1212, 1215, 1274, 1327, 1341 and 1373 DONE under this addendum. CL-1077 is A3's: FIXED PROVISIONAL at 5bb6783a (addendum 1633), its cell already settled. Vault af5a8dd holds the three Status cells. The register guard of CL-1223 required each to name its residual, and each names CL-616, which stays OPEN.
+
+**The self-resolved readings this cluster rests on, each with its four-step note, READY at this HEAD:**
+- R-CL1153-1 and R-CL1274-1: `research/R-CL1153-1274-f149-held-asks.md`.
+- R-CL1083-1 (A15's, the kept-kind clear amos-assistant applied to CL-1327): `research/R-CL1083-1-kept-kind-reading.md`.
+
+Tests:
+- `tests/test_cl1212_blind_run_not_completed.py` (10; 7 RED on 2fd92d75), `tests/test_cl1215_blind_disagreement_escalates.py` (7; 4 RED on 45eb5511) and `tests/test_cl1341_coord_events_kept.py` (6; 6 RED on 2a05d9e7): all pass after.
+- `tests/test_cl619_close_blind_read.py`: two tests changed by function identity (a crash is NOT RUN; `test_p3` reads the FIRST read); 30 collected before and after, 30 passed.
+- `tests/test_cl616_coord_speed.py`: 14 collected, 14 passed, before and after.
+- Gate `scripts/mc_cl619_close_blind_read.py`: every clause HOLDS.
+- Focused: 259/259 (CL-1212), 31/31 (CL-1341) and 58/58 (CL-1215).
+- Store-write censuses: 81 collected, 81 passed.
+
+RULINGS: none given in this addendum. The readings R-CL1153-1 and R-CL1274-1 stand PROVISIONAL as recorded in addendum 1779. Raised to Hussain through amos-assistant, none decided here:
+- setting aside the 10 runner failures already in R-CL619-2's block;
+- whether an unqualified reader's referral reaches his sitting while CL-616 holds the role unheld;
+- how RP-COORD-1's block is scored now that part of its evidence is lost.
+
+LEFTOVERS:
+* a blind run that never completed was graded as the reader failing: built in 2a05d9e7. `FIXED CL-1212`
+* a disagreeing blind read reached no second reader and no one acted: built in 0ed75c92. `FIXED CL-1215`
+* RP-COORD-1's evidence lived only in transcripts the client deletes: built in 45eb5511. `FIXED CL-1341`
+* the verify record trusted its own verdict field: built in ca336d84. `FIXED CL-1327`
+* a gate output under a research folder was read as a note: built in ca336d84. `FIXED CL-1373`
+* the scheme-less re-fetch source, built by A3 at 5bb6783a, folded here. `FIXED CL-1077`
+* the superseded tracker gates' reds accepted by clause, PROVISIONAL R-CL1153-1. `RULING CL-1153`
+* the one-vendor exposure stated, a second vendor is Hussain's (F), PROVISIONAL R-CL1274-1. `RULING CL-1274`
+* the role sub-asks, the block set-aside, the referral question and RP-COORD-1's scoring wait on Hussain. `RULING CL-616`
+* the coordinator events are kept only when tools/coord_speed.py keep runs, asked of amos-assistant at each sitting until a scheduler carries it. `LIMIT — no scheduler, as instruction_loads`
+* the builds reach the standing loops and the close runner only on a release that carries them. `LIMIT — release cadence, CL-244`
+
+FILES. `adaptive_apex/governance/blind_close.py`, `adaptive_apex/governance/agent_roles.py`, `tests/test_cl619_close_blind_read.py`, `tests/test_cl1212_blind_run_not_completed.py`, `research/R-CL1212-blind-run-not-completed.md` (2a05d9e7); `adaptive_apex/governance/coord_speed.py`, `tools/coord_speed.py`, `tests/test_cl1341_coord_events_kept.py`, `research/R-CL1341-coord-events-kept.md` (45eb5511); `tests/test_cl1215_blind_disagreement_escalates.py`, `research/R-CL1215-blind-disagreement-escalates.md` (0ed75c92); `adaptive_apex/governance/fold_notes/F149-AGENT-ROLE-REGISTRY.json` and `MILESTONE_LEDGER.md` (this addendum).
