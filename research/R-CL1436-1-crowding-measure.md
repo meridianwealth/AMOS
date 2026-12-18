@@ -153,8 +153,8 @@ only; nothing it returned is used unless re-read here in full text).
 
 | Source | Depth read | Grade | Bears on |
 |---|---|---|---|
-| Lou, D. and Polk, C., "Comomentum: Inferring Arbitrage Activity from Return Correlations", RFS 35(7), 2022 — accepted version, LSE Research Online eprint 109318 (`Comomentum.pdf`) | FULL TEXT (pdftotext) | **A** (peer-reviewed; robustness incl. strictly out-of-sample, Table IV) | the measure (all options), O-C / O-B history, O-F |
-| Barroso, P., Edelen, R. M. and Karehnke, P., "Crowding and Tail Risk in Momentum Returns", JFQA 57(4), 2022 — SSRN 3045019 version of 2020-10-17 (copy hosted by the AMF) | FULL TEXT of the working-paper version, not the published one | **A** (peer-reviewed; the published text may differ) | the sign of the penalty; argues the other way on tail risk |
+| Lou, D. and Polk, C., "Comomentum: Inferring Arbitrage Activity from Return Correlations", RFS 35(7), 2022 — accepted version, https://researchonline.lse.ac.uk/id/eprint/109318/1/Comomentum.pdf | FULL TEXT (pdftotext) | **A** (peer-reviewed; robustness incl. strictly out-of-sample, Table IV) | the measure (all options), O-C / O-B history, O-F |
+| Barroso, P., Edelen, R. M. and Karehnke, P., "Crowding and Tail Risk in Momentum Returns", JFQA 57(4), 2022 — SSRN 3045019 version of 2020-10-17, https://www.amf-france.org/fr/sites/institutionnel/files/private/2022-04/1_paul_karehnke_article.pdf | FULL TEXT of the working-paper version, not the published one | **A** (peer-reviewed; the published text may differ) | the sign of the penalty; argues the other way on tail risk |
 | Baltas, N., "The Impact of Crowding in Alternative Risk Premia Investing", FAJ 75(3), 2019 | ABSTRACT ONLY (paywalled; first circulated by Goldman Sachs, a seller of ARP products) | would be B | **NOT USED** — abstract-only. Carried as **E**: its divergence/convergence split is worth pre-registering |
 | Our stores (section "Measured on this tree" and step 1) | — | D | every option |
 

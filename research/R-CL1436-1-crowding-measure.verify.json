@@ -1,0 +1,197 @@
+{
+ "version": 1,
+ "note": "research/R-CL1436-1-crowding-measure.md",
+ "claims": [
+  {
+   "key": "03750b94148d77d5",
+   "claim": "Arm: A0 (red); D1 AUC: 0.500 fail, as planted; D2 AUC (F2 below N): 0.500; N share < 0.5: 0.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json",
+   "why": "A0 D1 0.5 false, D2 0.5, null share 0",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "03d8851945bba2fa",
+   "claim": "the cell's score = ratified quintile_score against those prior values (>= 10, else unmeasured, the ratified floor unchanged);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/crowding.py",
+   "why": "quintile_score needs >=10 values else unmeasured",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "07ba3229dcc6244a",
+   "claim": "Across both rounds, four seeds, 800 patches of each kind: OC detects a crowding onset at AUC 0.85-0.88, does not read past-return selection (0.49-0.54) or a common shock (0.47-0.55) as crowding, cannot see steady crowding (0.46-0.52), and p",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1_crowding_wiring/seed1436.json",
+   "why": "four-seed pooled ranges match stated figures",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "099a80d764338494",
+   "claim": "They disagree with the harness record of 2026-09-02 on one point: the harness found the benchmark necessary (world F, level form).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "2026-09-02 world F needed benchmark; P passes D2",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "19839e5f7ed928d7",
+   "claim": "Why, from steps 1 and 2: it is the only standing option that makes C-O13 present this phase (O-A and O-B leave it absent for 27 months); it keeps every ratified step (Lou-Polk's time-series reading, which step 2 shows is what differences ou",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1436-1-crowding-measure.md",
+   "why": "rationale only in research note",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "1d1fefbd14384b11",
+   "claim": "Arm: OC 21436 / 121436; D1 AUC: 0.879 / 0.869 pass; D2 AUC (F2 below N): 0.554 / 0.474 pass; S vs N: 0.541 / 0.490; K vs N: 0.518 / 0.503; N share < 0.5: 0.390 / 0.470",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed121436.json",
+   "why": "OC figures match both seed records",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "228489978b039f4e",
+   "claim": "Chosen a priori: 0.75 is the conventional \"acceptable\" discrimination floor (Hosmer-Lemeshow's 0.7-0.8 band, upper half), and +-0.15 around chance is the tolerance for an artifact that must not read as crowding.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1436-1-crowding-measure.md",
+   "why": "a priori rationale only in note",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "2ac051867588baa6",
+   "claim": "Arm: P (red) 21436 / 121436; D1 AUC: 0.878 / 0.883; D2 AUC (F2 below N): 0.545 / 0.492 — PASSES again; my prediction was wrong; S vs N: 0.527 / 0.495",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed121436.json",
+   "why": "P D1, D2, S-vs-N match; D2 passes",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "337557514c051608",
+   "claim": "Verdict: RED on both seeds by the pre-registered rule (P does not fail D2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json",
+   "why": "verdict RED both seeds; P D2 true",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "3d6ed5da05ac3561",
+   "claim": "RECOMMENDATION: O-C with fold P1, built PROVISIONAL:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1436-1-crowding-measure.md",
+   "why": "recommendation only in research note",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "4c9497a2a9f17f3b",
+   "claim": "Arm: OF 21436 / 121436; D1 AUC: 0.999 / 1.000; D2 AUC (F2 below N): 0.573 / 0.508; S vs N: 0.805 / 0.777; K vs N: 0.999 / 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json",
+   "why": "OF figures match both records",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "4d0ca9ced8302d84",
+   "claim": "Gate scripts/mc_r_cl1436_1b_crowding_wiring.py committed alone at 3c864c04, run unchanged on seeds 21436 and 121436.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json",
+   "why": "script exists; records show both seeds, prereg d9a2bea0",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "55cb1729b8d1b1a7",
+   "claim": "the cell's v2 comomentum at that boundary and at each of the prior phase boundaries the cache covers (each strictly trailing, 52-week rolling betas on market + segment, 52-week window);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/prospecting/crowding.py",
+   "why": "52-week windows in code; boundary scheme only in note",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "5e900f92542c3e3e",
+   "claim": "It fails to prove that one of OC's ratified steps does work.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json",
+   "why": "P without benchmark passes D2, so step unproven",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "7b7bba35521f0f1a",
+   "claim": "Records artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json and seed121436.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_r_cl1436_1b_crowding_wiring/seed21436.json",
+   "why": "both record files exist",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "b01ab31e9a6a8655",
+   "claim": "once per phase (the first tick of a phase with no record for it; phase_calendar), for each family-patch cell with >= 3 selected and >= 3 benchmark instruments (MIN_MEMBERS), where selected = the instruments with a present recut presence rec",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/prospecting/crowding.py",
+   "why": "MIN_MEMBERS=3 in code; per-phase design only in note",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "b3a380c77c40013c",
+   "claim": "recorded once per phase in an append-only store, and read by every tick of that phase into PatchEvidence.crowding; the index's ratified (1 - crowding)^1 is unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/prospecting/attention_index.py",
+   "why": "crowding field exists; store and recording only proposed",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "ce8ad611cf3d1b11",
+   "claim": "Standing after steps 1 and 2: O-A (absent), O-B (absent until 2029Q1), O-C (present; at risk of arcsine noise and of selection), O-F (present; re-opens ratified steps 3 and 4, and per Lou-Polk reads selection as crowding).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1436-1-crowding-measure.md",
+   "why": "options standing only in research note",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "fe2f4daf83255d74",
+   "claim": "OC is NOT adopted. I predicted P would fail on F2; it did not.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1436-1-crowding-measure.md",
+   "why": "prediction only in note; P D2 passing confirmed",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  },
+  {
+   "key": "ff41b6b832ac4bf8",
+   "claim": "Criteria are fixed here, before the pre-registration, pooled over all seeds and patches of a kind (not per seed): detection AUC (a crowded-onset patch's term below a null patch's term) >= 0.75; selection AUC (a selection-only patch's term b",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1436_1_crowding_wiring.py",
+   "why": "D1_FLOOR 0.75, D2_BAND 0.35-0.65 in gate",
+   "run": "204f8593-fb96-4ad3-92f5-cca92db0f443"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "204f8593-fb96-4ad3-92f5-cca92db0f443",
+   "cost_usd": 0.37832030000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 20,
+   "as_of": "2026-12-18"
+  }
+ ]
+}
