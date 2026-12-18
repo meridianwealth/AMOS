@@ -117,3 +117,41 @@ The power failure that Q2 asks about is not a property of the pre-registered rul
 (b) that gate d4d10c95 used, which the pre-registration does not contain. Q-1, Q-2 and Q-3 each break on our
 stores, Q-1 fatally. Q-0 and Q-4 survive with stated breaks: hindsight (Q-0 (i)), and the mid-phase screen
 change, which Q-4 closes at the cost of a stated clarification.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — research at each break, graded, quoted
+
+One research leg (2026-12-18) fetched the sources below. **Depth is stated per row.** Its quotes came through the
+fetch tool's extractor (at most 125 characters each). Rows marked NOT READ carry no quote and are NOT USED.
+Earlier graded sources on this row (S1-S9 of `research/R-CL1416-creation-sole-source.md` section 2) stand, and
+are cited where they bear.
+
+| Grade | # | Source | Seller / funder | Depth | Verbatim | Bears on |
+|---|---|---|---|---|---|---|
+| A | T1 | Goldacre B, Drysdale H, Dale A, et al., "COMPare: a prospective cohort study correcting and monitoring 58 misreported trials in real time", Trials 2019;20:118, https://pmc.ncbi.nlm.nih.gov/articles/PMC6375128/ | Laura and John Arnold Foundation; BG earns from writing on the misuse of science | full text (PMC XML) | an openly declared switch counts as correct: *"these outcomes were classified as correctly reported"*; abstract: *"mean 76% correctly reported, journal range 25-96%"* (primary outcomes) | Q-0 (i), Q-0 (iii): the defect is the UNDECLARED switch. Gate d4d10c95's (b) was an undeclared departure from the pre-registered words. Returning to the words, and declaring both the departure and the return, is the reporting this study scores as correct |
+| A, ARGUES THE OTHER WAY | T2 | Baker SG, Kramer BS, "A perfect correlate does not a surrogate make", BMC Med Res Methodol 2003;3:16, https://pmc.ncbi.nlm.nih.gov/articles/PMC212489/ | none stated | full text | *"Thus the potential surrogate endpoints give the wrong inference."*; *"one cannot rely on the potential surrogate endpoint for valid inference about the true endpoint"* | Against Q-0 and Q-4: a screen pass is an upstream measure, and a table that wins on screen passes need not win on the judge's final pass. Scope: a constructed counter-example, not a failure rate |
+| B | T3 | SAS Institute, SAS/STAT User's Guide, "The STDRATE Procedure: Direct Standardization", https://support.sas.com/documentation/cdl/en/statug/66859/HTML/default/statug_stdrate_details14.htm | SAS Institute, documenting the software it sells | full text (vendor specification) | *"the standardized rate of a study group as the weighted average of stratum-specific rates in the study population"* | Q-4: direct standardisation, one shared mix weighting both groups. A method definition, with no evidence of performance |
+| — | T4 | Fleming TR, DeMets DL, "Surrogate end points in clinical trials: are we being misled?", Ann Intern Med 1996;125:605-13 | — | NOT READ (paywalled, 403) | — | NOT USED. T2 stands in for the opposing view |
+| — | T5 | Mantel N, Haenszel W, JNCI 1959;22:719-48 | — | NOT READ | — | NOT USED |
+| A (abstract only) | T6 | Nosek BA et al., "The preregistration revolution", PNAS 2018 (S1 of the earlier note, full text read there) | Center for Open Science | earlier note: full text | S1, earlier note: preregistration *"does not eliminate the possibility of poor statistical practices, but it does make them detectable."* | Q-0 (i): the switch-after-look is made detectable by stating it, not removed |
+
+**At each break:**
+- **Q-0 (i), hindsight.** T1 (A) puts the defect in the undeclared switch. The judge reading was never
+  pre-registered: it was this gate's undeclared operationalisation. Q-0 is a return to the declared outcome,
+  stated with the look that preceded it. T6/S1 (A): stating the switch makes it detectable. Neither source makes
+  the return free of hindsight. The record must show the order: look, then switch.
+- **Q-0 and Q-4 against T2, the surrogate objection (A, argues the other way).** This is the strongest point
+  against. A screen pass is upstream of what creation exists to produce. But the objection lands on the 2026-09-01
+  pre-registration's choice of (b), ruled under Q3 in addendum 163, not on Q2. Q2 asks about power, not about
+  whether (b) is the right end point. Re-ruling (b) to the judge's pass would fail on power (step 1, Q-1). The
+  surrogate risk is therefore carried to the ask as a stated limit and is not resolved here: a screen-pass win is
+  not evidence of a final-pass win.
+- **Q-4, standardisation.** T3 (B, a vendor) defines the method. It gives the shape, not the decision. N per cell
+  is the stated cost (step 1, Q-4 (ii)).
+- **Q-2, an interval.** S5, S7-S9 of the earlier note support intervals over two point estimates in general.
+  Under the words, step 1 shows (b) does not need one for power. Step 4 tests whether the point-estimate rule
+  holds C1 and C2 under the words.
+
+**Nothing found supports Q-1 or Q-3.** No source here bears on them beyond step 1's measurements, which break
+both.
