@@ -414,3 +414,27 @@ held on it). This is the same property the design run found in K1 (section 11's 
 and it holds for K3 for the same reason. C6 as registered required K3 to confirm anyway. That is a
 criterion naming more than the reading can know, not a break served or a genuine move cut. It is
 recorded and not re-scored. The mechanism criteria C1-C4 held on 7,600 scored readings per seed.
+
+**Four-step: step 3 of 4, again (dated)**
+
+## 13. Step 3 again: O2''(a) unchanged, K3's limit stated, and the property C6 is for
+
+*Dated return to step 3, 2026-12-18 (session A7), by section 11's outcome rule after section 12's RED.*
+
+Section 12 does not move the option. Its mechanism criteria held on both seeds. It does state a limit
+of K3, measured: **a kept vintage cannot confirm a break on a session that genuinely moved 8 robust sd
+or more.** The correct print of that session is itself beyond the line, so the vintage does not read
+quiet. The break is then UNREFERENCED. Arm (a) cuts it at the record's bar, and arm (b) serves it. K1
+has the same limit at its own tolerance (section 11). Both are carried into the build's docstring as
+stated limits.
+
+**What C6 is for, restated before the next pre-registration:** a break is never CONFIRMED by a
+reference the world does not carry. Where the world does carry one, the break is confirmed by it, or
+read UNREFERENCED when the session's genuine move hides the reference, and it is still cut at the
+record's bar (C2). C6 as registered in section 11 checked only the first half for R-NOREF and X-VINT,
+and only on the four kinds that carry a reference. Pre-registration 3 states the property on every
+kind. That is WIDER coverage: every no-reference world (A-NOREF, N-NOREF, X-NOREF, T, F) is now also
+scored on never being confirmed by the intraday or a vintage.
+
+Trials counted: O2' (pre-registration 1, RED); O2''(a) (pre-registration 2, RED on C6 only);
+O2''(a) unchanged (pre-registration 3). The recommendation is unchanged: R-CL1442-1 (a), O2''(a).
