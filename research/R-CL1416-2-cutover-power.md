@@ -134,7 +134,7 @@ are cited where they bear.
 | B | T3 | SAS Institute, SAS/STAT User's Guide, "The STDRATE Procedure: Direct Standardization", https://support.sas.com/documentation/cdl/en/statug/66859/HTML/default/statug_stdrate_details14.htm | SAS Institute, documenting the software it sells | full text (vendor specification) | *"the standardized rate of a study group as the weighted average of stratum-specific rates in the study population"* | Q-4: direct standardisation, one shared mix weighting both groups. A method definition, with no evidence of performance |
 | — | T4 | Fleming TR, DeMets DL, "Surrogate end points in clinical trials: are we being misled?", Ann Intern Med 1996;125:605-13 | — | NOT READ (paywalled, 403) | — | NOT USED. T2 stands in for the opposing view |
 | — | T5 | Mantel N, Haenszel W, JNCI 1959;22:719-48 | — | NOT READ | — | NOT USED |
-| A (abstract only) | T6 | Nosek BA et al., "The preregistration revolution", PNAS 2018 (S1 of the earlier note, full text read there) | Center for Open Science | earlier note: full text | S1, earlier note: preregistration *"does not eliminate the possibility of poor statistical practices, but it does make them detectable."* | Q-0 (i): the switch-after-look is made detectable by stating it, not removed |
+| A | T6 | Nosek BA, Ebersole CR, DeHaven AC, Mellor DT, "The preregistration revolution", PNAS 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/ (S1 of research/R-CL1416-creation-sole-source.md) | Center for Open Science | full text, read for the earlier note (its re-fetch record R-CL1416-creation-sole-source.refetch.json) | S1, earlier note: preregistration *"does not eliminate the possibility of poor statistical practices, but it does make them detectable."* | Q-0 (i): the switch-after-look is made detectable by stating it, not removed |
 
 **At each break:**
 - **Q-0 (i), hindsight.** T1 (A) puts the defect in the undeclared switch. The judge reading was never
@@ -294,7 +294,7 @@ Standardise each source's (b) to the incumbent's screen-version mix, a KC4-count
 episodes run". Stated limits: hindsight, since the reading was chosen after the look (section 1, Q-0 (i)); and
 the surrogate objection (T2), since a screen-pass win is not a final-pass win.
 
-Deciding inputs:
+The ask rests on these files:
 - research/data/R-CL1416/q2_step1_2026-12-18.txt
 - artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json
 - artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json
