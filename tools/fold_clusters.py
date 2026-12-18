@@ -3270,6 +3270,15 @@ CLUSTERS = (
         tier=2,
         note="split on 2026-12-18 by session A3 out of F212-KRAKEN-TIER-ROUTE under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a, which names CL-778); amos-assistant's word to A3, 2026-12-18: CL-778 is RULED (addendum 1596, usd) and its precondition F269 is built (cd5e0157, addendum 1768); what remains is Hussain's own acts (adopt a release carrying cd5e0157, then the USD deposit), a money kind no provisional build may cover, so it held F212's claim while CL-1108 (R-CL1108-1, READY) and CL-1110 (no ruling) waited; re-cluster only, no row, cell or ruling changes; left unheld (pooled)",
     ),
+    Cluster(
+        key="F345-SETTLED-RESIDUAL-BACKLOG",
+        mechanism="remaining work written into fault-log rows settled before the CL-1223 guard sits in cells no open-row reader counts, and nothing reads the historical settled cells for it",
+        rows=("1459",),
+        founded_on=("1459",),
+        files=("adaptive_apex/governance/register_schema.py",),
+        tier=3,
+        note="Logged by A9 2026-12-18 from F257 / CL-1223 D3 (R-CL946 note sections 44 to 47). The forward guard is CL-1223's; this is the backlog. Route each named instance after a code check (carrier via the door, or a recorded done reading); the rest of the ~51 needs the 811 cells read whole, or a sampled sweep with a stated stop. Placeholder owner amos-assistant, pooled. DECLINED PROPOSALS at intake — F46-REGISTER-SHAPE-UNWATCHED: F46 owns whether the register's SHAPE is sound (a wholesale re-render, row width, schema words); this is work stated in well-shaped settled cells that no reader counts.",
+    ),
 )
 
 

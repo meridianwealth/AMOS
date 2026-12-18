@@ -3944,6 +3944,8 @@ FAULT_CLASS: Dict[str, str] = {
     # router refuses or splits credit by sum-to-1 weights; the ruled contract
     # keeps separate stock and group records
     "CL-1458": "K02",
+    # remaining work written into a settled cell is read by no open-row reader
+    "CL-1459": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
