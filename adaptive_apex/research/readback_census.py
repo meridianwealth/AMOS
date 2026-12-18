@@ -102,6 +102,11 @@ DECLARED: Dict[str, Dict[str, str]] = {
     # final_pass per arm (table vs shadow slice) to step stamp-class weights, which steer WHERE attention
     # goes, never which rule; the weights have no reader yet (CL-1443). R-3's owed experiment covers it.
     "adaptive_apex/prospecting/vindication_arms.py": {"measure": "ALLOCATION"},
+    # F321 / CL-1440 (session A5, 2026-12-18, 868497fe; declared late, at amos-assistant's S1 report):
+    # C-O9's edge-life fold reads bg_passes/bg_failures ONLY through forward_edge_check.verdict_dates,
+    # to cut each frozen rule's FRESH window at its verdict of record; it reads forward bars after that
+    # day, is reported in the index basis and applied nowhere (R-CL1440-1), and chooses no rule.
+    "adaptive_apex/prospecting/edge_life.py": {"strategies_from_stores": "FORWARD"},
     # run_cell_pipeline and main both screen and judge; the census cannot split their lines (the
     # stated limit): the screen's own read is dated[:dev_n], read at step 1.
     "scripts/loop_background.py": {"_as_of_date": "RECORD", "_intraday_order": "ALLOCATION",
