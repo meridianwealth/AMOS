@@ -2750,6 +2750,15 @@ RULINGS: R-CL1223-1 (O3, the settling declaration on the vault route) is PROVISI
 
 FILES. `research/R-CL946-close-queue-backlog.md` (this section), `adaptive_apex/governance/register_schema.py`, `tests/test_cl1223_settling_residual.py`, `artifacts/cl1223_settling_residual/gate_20261218_seeds_1223_20261218_fresh_20261219.json`, `research/data/R-CL1223/focused_build.txt`.
 
+### Break test F257-CLOSE-QUEUE-BACKLOG#1
+- attack the check's own claim :: the gate's replay of all 811 real settlings, refused as written and passed with `Residual: none` (`artifacts/cl1223_settling_residual/gate_20261218_seeds_1223_20261218_fresh_20261219.json`). The guard also refused its own first CL-1223 cell for quoting the grammar, and accepted the reworded one (vault 23fbe81; the dated note under addendum 1782, b412b635).
+- include files I did not write :: the replay reads 575 vault commits written by other sessions since 2026-11-01 (`research/cl946/cl1223_settlings.txt`, ddd0f110).
+- vary the world size :: a 3-row synthetic register (`tests/test_cl1223_settling_residual.py`) and the full register at vault 626689f2 on seeds 1223, 20261218 and 20261219 (`scripts/mc_cl1223_settling_residual.py`).
+- try the obvious fix and show it is wrong :: the word reader O1, wrong about 15 times in 16 on the census (`research/measure_cl1223_residual_census.py`, section 44; dropped in section 45).
+- run it where I did not write the tests :: the live vault commit route, on a real settling: CL-1223 refused, then landed with `Residual: CL-1463` (vault 23fbe81).
+- reproduce on the unchanged code first :: 9 plants failed on HEAD's `register_schema.py` bytes (section 48). The gate read RED on HEAD before the build (61d9f4f4).
+- walk it on the AST, not on a string :: the rows are read through the register's own table parser (`adaptive_apex/governance/register_schema.py` `_fault_rows` calls `id_registry._parse_table_site`), never a regex over the line. The declaration itself is a one-token grammar by design (section 45: prose is not parsed), and a quoted grammar refuses (a stated limit).
+
 ## Sources
 
 | Grade | Source | Used for |
