@@ -265,3 +265,15 @@ and section 1's premise DISAGREE: CPU load is not what moved J5. The rounds and 
 bottleneck resources.
 
 *Dated note, 2026-12-18 (session A4):* step 4 is done, so the step line near the top of this note is struck.
+
+## 4c. Step 4a (round 3) — pre-registration, re-registered to name its gate script only (committed before the round-3 gate exists)
+
+The round-2 re-registration (9026d50b) named no gate script, which `tools/ask_readiness.py` G1 requires.
+amos-assistant chose a third, form-only re-registration and a re-run (2026-12-18). ONLY the form changes:
+- **Gate:** `scripts/mc_rcl1468_1_quiet_ceiling.py`, its R24 literal as at 20ec5ba2 (`seeds.fixed` [1468], a run
+  label). Re-committed alone after this commit with only its `prereg` field naming this re-registration, and run once
+  as committed.
+- The levels, the order, the arms, the decision rule, the plant, the twin, the validity and the materiality of section
+  4 are unchanged, word for word.
+- Round 3 is reported beside rounds 1 and 2. The rule is read on each round and on the pooled nine runs per level.
+  Where they differ, the difference is stated, never averaged away.
