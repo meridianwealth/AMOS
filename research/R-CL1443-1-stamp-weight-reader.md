@@ -325,3 +325,46 @@ with a persistent queue (limit i). That is a new four-step round, owed by CL-144
   trying, when the code's consumer is a strict sort.
 
 **Four-step: step 4 of 4**
+
+## 12. Step 1 (round 2, CL-1443): the live queue measured, and O2r and O2p broken alone in a persistent queue (session A15, 2026-12-18)
+
+Round 1's results (section 11) left two questions. Does the live queue persist, so that sort-then-cap DEFERS a
+lower class rather than excluding it? And does the shipped R-CL-30 label order starve UNSUITABLE cells?
+amos-assistant, 2026-12-18: measure the live queue first, then run O2p in a persistent-queue world.
+
+**The live queue, measured** (`data/loop_state/bg_run.log`, 210 "hunt allocation sweep end" lines; the last 12
+are in `research/data/R-CL1443/live_queue_2026-12-18.txt`):
+- A sweep runs 95 to 922 cells and defers 32 to 204, across 4 to 12 arms. Deferred / run is 0.09 to 0.34.
+- Sweeps repeat several times a day.
+- The loop's own comment on the cap reads *"a deferred cell is never marked, so it is picked up on the next pass
+  — nothing is filtered, only moved in time"* (`scripts/loop_background.py`, hunt allocation block).
+- The queue therefore PERSISTS and mostly drains. Round 1's world redrew the queue each sweep, which is the
+  pessimistic case.
+- **R-CL-30 starvation claim: NOT SUPPORTED by the store.** Every sweep's label tally since the log began reads
+  0 UNSUITABLE cells (`stamp priors (R-CL-30)` lines; today 30 SUITABLE 1d cells, the rest UNMEASURED or
+  unstamped). No cell carries the 0.2 weight, so none can be starved. Combined with the drain above, the
+  mechanism is deferral in time. **No fault is logged**, because R4 step 5's store answers the claim. If
+  UNSUITABLE labels ever appear on a cap-bound arm, the question returns.
+
+**The options in round 2:**
+- **O2r again, in a persistent queue.** The same reader as round 1. Untried cells stay queued, and new cells
+  arrive each sweep. Broken alone: a class at 0.9 is still tried only after every 1.0 cell in its arm is spent.
+  If arrivals of higher classes keep pace with the cap, the lower class waits indefinitely: deferral without a
+  bound. Whether it waits depends on how often the queue drains, which the live log says happens, with 9-34%
+  deferred.
+- **O2p, a draw proportional to the class weight within each R-CL-30 label tier.** Within a label tier, the
+  capped cells are drawn without replacement in proportion to class weight, by the seeded Gumbel keys
+  `queue_ab.pp_keys` already ships (deterministic per run_on and arm: S8). The order ACROSS label tiers stays
+  R-CL-30's, untouched. With every class weight at 1.0, the shipped stable order is used unchanged, so it is
+  inert until P-R40 steps. Broken alone: (i) it adds seeded randomness to the try order inside a tier where
+  today the order is the attention hand-off's front-loading; when active it can move a front-loaded table cell
+  behind another of the same tier. (ii) The switch from stable sort to draw happens at the first step away from
+  1.0, a discontinuity of form, though not of figure.
+- **O1, no reader.** Unchanged from round 1.
+
+**Finding of step 1 (round 2):** whether O2r's deferral is harmful turns on how often the queue drains, and the
+live queue drains (9-34% deferred per sweep). O2r must be re-scored in a persistent world calibrated to that
+before it is dropped for good. O2p bounds the deferral by construction (a 0.9 class keeps about 0.9/1.0 of its
+per-cell chance) at the cost of seeded randomness within a tier.
+
+**Four-step: step 1 of 4 (round 2)**
