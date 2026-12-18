@@ -390,3 +390,43 @@ stated per row.
 - Derived, not sourced: under O2p the selection odds across classes stay within 1.3/0.7, about 1.86x.
 
 **Four-step: step 2 of 4 (round 2)**
+
+## 14. Step 3 (round 2, CL-1443): the recommendation (session A15, 2026-12-18)
+
+**Recommendation: O2p. Within each R-CL-30 label tier, the capped cells are drawn in proportion to their row's
+P-R40 class weight. It is inert while every class weight is 1.0.**
+
+What O2p is:
+1. `creation_feedback.prior_order` takes the P-R40 class weights, read whole by its one caller in
+   `scripts/loop_background.py` from `data/prospecting/stamp_weights.json`; an absent or unreadable file reads
+   all 1.0, with the reason logged.
+2. While every class weight touching the queue is 1.0 (today, and every day the step defers), the order is the
+   shipped stable sort, byte for byte: the inert twin.
+3. Once any class weight differs from 1.0, the cells of each R-CL-30 label tier are ordered by the shipped seeded
+   Gumbel keys (`queue_ab.pp_keys`: S8's draw, seeded on run_on and arm, so S8-determinism holds). The tiers
+   keep R-CL-30's order. So the class weight moves a cell's CHANCE within its tier, never its label's place, and
+   never to zero.
+4. An unstamped cell (every shadow-slice instrument) carries no class and is never re-weighted (S6). A class with
+   no record reads 1.0.
+5. `drop_attention_level` is still not consumed, for round 1's reason (no level ladder until CL-1407). It goes to
+   its own row through the fault door when the build lands.
+
+Why O2p over O2r: O2r is greedy on an estimated weight, and S10 says greedy fails some fraction of the time unless
+the contexts carry enough randomness. Round 1 showed the failure in a fresh queue. O2p bounds a demoted class's
+chance by construction (S8, S9), at a weight ratio of at most about 1.86x. **The alternative is O2r**, if the
+persistent world shows it never defers a class past (d). The gate scores both. The decision rule (step 4) adopts
+O2p if it passes, and records O2r's verdict beside it.
+
+**Break-test (step 14's seven):**
+- **Reused holdout:** the shadow slice is untouched (point 4).
+- **Hindsight labels:** none. The class key is the one at hand-down.
+- **Small N per cell:** the S1 risk, guarded upstream by comparator d (no step without a decided class) and here
+  by the bounded ratio.
+- **Uncounted trials:** O1, O2r (twice), O2p, O3, O4 and O5 are listed. Gates: round 1's two (one VOID) and
+  round 2's one, all recorded.
+- **Cost differences:** none. A try costs the same at any place in the cap.
+- **A settled ruling it re-opens:** none. R-CL-30's tier order is kept, P-R38's no-stamp ranking pin is kept, and
+  P-R40's step is unchanged.
+- **An existing module it duplicates:** none. It REUSES `queue_ab.pp_keys` rather than writing a second draw.
+
+**Four-step: step 3 of 4 (round 2)**
