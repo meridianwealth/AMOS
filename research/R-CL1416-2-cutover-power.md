@@ -298,3 +298,11 @@ The ask rests on these files:
 - research/data/R-CL1416/q2_step1_2026-12-18.txt
 - artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json
 - artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json
+
+**Simulation leg:** scripts/mc_r_cl1416_2_b_reading.py
+
+**Agreement:** the store measurement (step 1), the gate (section 5) and the pre-registration's own words agree:
+(b) read by its words is powered at our N, and the earlier C2 failure belongs to the judge reading. They DISAGREE
+in one place, carried as a stated limit: the research (T2, A) says an upstream screen pass need not predict the
+end point, and nothing in our stores yet measures whether the table's screen-pass lead carries to final passes
+(the table's judge record is 0 of 180, which no test at this N can read).

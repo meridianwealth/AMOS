@@ -1,0 +1,24 @@
+PASS item1 ref is a number: bind=True :: SOLE SOURCE: creation hunts only the table's 1 instrument(s), cutover_ref 123
+PASS item1 mode missing: bind=False :: shadow: the table reorders creation's queue and filters nothing (R-CL1416-1 Q1 = B)
+PASS item1 mode null: bind=False :: REFUSED: mode None is not a table mode; creation hunts its whole universe
+PASS item1 mode upper case: bind=False :: REFUSED: mode 'SOLE_SOURCE' is not a table mode; creation hunts its whole universe
+PASS item1 rows a dict: bind=False :: REFUSED: sole_source with no named rows names nothing to hunt, a fabric fault; creation hunts its whole universe
+PASS item1 rows without instrument: bind=False :: REFUSED: sole_source with no named rows names nothing to hunt, a fabric fault; creation hunts its whole universe
+PASS item1 bare list table: bind=False :: shadow: the table reorders creation's queue and filters nothing (R-CL1416-1 Q1 = B)
+PASS item1 truncated json: bind=False :: REFUSED: mode None is not a table mode; creation hunts its whole universe
+PASS item1 empty file: bind=False :: REFUSED: mode None is not a table mode; creation hunts its whole universe
+PASS item1 emitter: ref only spaces -> shadow :: REFUSED: previous mode 'sole_source' with cutover_ref '' is not a valid cutover; carried as shadow
+PASS item1 emitter: unknown mode -> shadow :: REFUSED: previous mode 'live' with cutover_ref 'r' is not a valid cutover; carried as shadow
+PASS item1 emitter: truncated json -> shadow :: previous table unreadable (JSONDecodeError): shadow
+PASS item1 cells without a symbol are dropped, never crash
+PASS item3 100,001 cells against the live table in under 1 s :: 0.006s kept 0
+PASS item3 zero cells
+PASS item3 one-row table keeps exactly the bridge spelling
+PASS item4 base emitter hard-codes shadow
+PASS item4 reader alone: flip lost after one base tick
+PASS item4 with carried_mode: flip survives the tick
+PASS item7 all four calls present :: {'load_targeting_view': 3804, 'source_binding': 3807, 'attention_order': 3820, 'bind_to_table': 3811}
+PASS item7 bind before attention_order
+PASS item7 bind_to_table only under `if _bind`
+PASS item7 no second rows reader in main :: 0 found
+0 FAIL

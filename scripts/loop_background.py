@@ -3794,10 +3794,27 @@ def main() -> None:
     # the fabric. Before this, the table had no consumer on the Make
     # side: 2 of 86 instruments tried in four days were table rows
     # (measured 2026-09-09; the health replay's 20-of-21 finding).
+    # F336 / CL-1416 (R-CL1416-1 Q1 = B, addendum 1757; PROVISIONAL): the
+    # SOURCE half. Creation is bound to the table ONLY when its mode is
+    # `sole_source` with a `cutover_ref` (the pre-registered comparison, Q3).
+    # In shadow, the table reorders and filters nothing. Read each pass and
+    # logged each pass, so a cutover or a rollback shows in bg_run.log.
     from adaptive_apex.prospecting.creation_universe_sync import (
-        attention_order, load_targeting_rows)
-    _trows = load_targeting_rows(
+        attention_order, bind_to_table, load_targeting_view, source_binding)
+    _tview = load_targeting_view(
         str(REPO / "data" / "prospecting" / "targeting_table.json"))
+    _trows = _tview["rows"]
+    _bind, _bind_why = source_binding(_tview)
+    if _bind:
+        _dropped = {}
+        for c in classes:
+            queues[c], _d = bind_to_table(queues[c], _trows)
+            if _d:
+                _dropped[c] = _d
+        log(f"source binding: {_bind_why}; dropped {sum(_dropped.values())} "
+            f"cell(s) across {sorted(_dropped)}")
+    else:
+        log(f"source binding: {_bind_why}")
     _fronted = {}
     for c in classes:
         queues[c], _n = attention_order(queues[c], _trows)

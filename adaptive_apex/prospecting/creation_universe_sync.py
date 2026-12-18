@@ -283,3 +283,84 @@ def load_targeting_rows(path: str) -> List[dict]:
         return []
     rows = tt if isinstance(tt, list) else tt.get("rows", [])
     return rows if isinstance(rows, list) else []
+
+
+#: The table's mode in which creation is BOUND to it (targeting_table.MODES).
+SOLE_SOURCE = "sole_source"
+
+
+def load_targeting_view(path: str) -> dict:
+    """The fabric's targeting table as creation reads it: its rows AND its
+    `mode` and `cutover_ref` (F336 / CL-1416, the O-B reader; R-CL1416-1 Q1
+    RULED B, addendum 1757, built PROVISIONAL).
+
+    `load_targeting_rows` keeps the rows only, so no consumer could ever see
+    a cutover (research/R-CL1416-creation-sole-source.md, step 1, O-B).
+    `present` is False when no table is on disk: a missing table is not an
+    empty one. A bare list (an early table) reads as shadow."""
+    view = {"present": False, "rows": [], "mode": None, "cutover_ref": None}
+    if not os.path.exists(path):
+        return view
+    view["present"] = True
+    view["rows"] = load_targeting_rows(path)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            tt = json.load(fh)
+    except (OSError, ValueError):
+        return view
+    if isinstance(tt, dict):
+        view["mode"] = tt.get("mode", "shadow")
+        view["cutover_ref"] = tt.get("cutover_ref")
+    else:
+        view["mode"] = "shadow"
+    return view
+
+
+def source_binding(view: Mapping) -> Tuple[bool, str]:
+    """(bind, why): whether creation hunts ONLY the table's instruments.
+
+    Q1 = B (addendum 1757): until the pre-registered comparison rules a
+    cutover (Q3, addendum 163; data/prospecting/cutover_preregistration.md),
+    the table reorders creation's queue and filters nothing. Creation binds
+    only to a table whose mode is `sole_source` AND which names its
+    `cutover_ref`, the comparison record. Each other state binds nothing,
+    and the reason says which. A refusal is a state the constructor would
+    refuse, or a sole source that names no instrument: the latter is a
+    fabric fault, never a ruling to hunt nothing, so creation keeps its
+    whole universe and says so."""
+    if not view.get("present"):
+        return False, "no targeting table: creation hunts its whole universe"
+    mode = view.get("mode")
+    ref = str(view.get("cutover_ref") or "").strip()
+    if mode == "shadow":
+        return False, ("shadow: the table reorders creation's queue and "
+                       "filters nothing (R-CL1416-1 Q1 = B)")
+    if mode != SOLE_SOURCE:
+        return False, (f"REFUSED: mode {mode!r} is not a table mode; creation "
+                       "hunts its whole universe")
+    if not ref:
+        return False, ("REFUSED: sole_source without a cutover_ref (Q3, "
+                       "addendum 163); creation hunts its whole universe")
+    # Break test #3 (2026-12-18): rows that name no instrument bound creation
+    # and kept no cell, the same fault as an empty table. Count named rows.
+    named = [r for r in (view.get("rows") or [])
+             if isinstance(r, dict) and r.get("instrument")]
+    if not named:
+        return False, ("REFUSED: sole_source with no named rows names nothing "
+                       "to hunt, a fabric fault; creation hunts its whole universe")
+    return True, (f"SOLE SOURCE: creation hunts only the table's "
+                  f"{len(named)} instrument(s), cutover_ref {ref}")
+
+
+def bind_to_table(cells: List[dict], targeting_rows: List[dict]
+                  ) -> Tuple[List[dict], int]:
+    """(kept, n_dropped): the cells whose symbol a table row names, matched
+    through `row_symbols`, exactly and never by base (CL-1431). Order is
+    kept. Called only once `source_binding` says bind."""
+    names = set()
+    for row in targeting_rows or []:
+        inst = row.get("instrument")
+        if inst:
+            names.update(row_symbols(str(inst), row.get("venue")))
+    kept = [c for c in cells if str(c.get("symbol", "")) in names]
+    return kept, len(cells) - len(kept)

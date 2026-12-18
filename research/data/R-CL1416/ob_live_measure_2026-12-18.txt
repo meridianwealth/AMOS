@@ -1,0 +1,3 @@
+live: shadow None 101 (False, "shadow: the table reorders creation's queue and filters nothing (R-CL1416-1 Q1 = B)")
+carried: ('shadow', None, 'carried')
+if bound: kept 101 of 1258 {'crypto': (53, 552), 'equities_screened': (0, 5), 'equities_research_proxies': (0, 4), 'commodities': (0, 17), 'research_only': (0, 11), 'fixed_income': (0, 2), 'real_estate': (0, 2), 'forex': (0, 28), 'equities_singles': (48, 637)}

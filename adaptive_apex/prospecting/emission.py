@@ -592,6 +592,38 @@ def manual_lane_state(ledger_path) -> Mapping[str, FabricEntry]:
     return state
 
 
+def carried_mode(table_path) -> Tuple[str, Optional[str], str]:
+    """(mode, cutover_ref, why) the next table carries from the one on disk
+    (F336 / CL-1416, the O-B reader's writer side; built PROVISIONAL).
+
+    The tick wrote `mode="shadow"` on every table, so a cutover written onto
+    the table (the pre-registration: "the table's `mode` flips to
+    `sole_source` with `cutover_ref` naming this file plus the comparison
+    record's id") was overwritten on the next tick and never reached
+    creation. A flip now persists until it is flipped back, which is also
+    the rollback. Only a flip the constructor accepts is carried: a
+    `sole_source` without a reference, or an unknown mode, is carried as
+    shadow with the reason, never a crash of the tick."""
+    import json as _json
+    p = Path(table_path)
+    if not p.exists():
+        return "shadow", None, "no previous table: shadow"
+    try:
+        prev = _json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return "shadow", None, f"previous table unreadable ({type(exc).__name__}): shadow"
+    if not isinstance(prev, dict):
+        return "shadow", None, "previous table has no header: shadow"
+    mode = prev.get("mode", "shadow")
+    ref = str(prev.get("cutover_ref") or "").strip()
+    if mode == "shadow":
+        return "shadow", None, "carried"
+    if mode == "sole_source" and ref:
+        return "sole_source", ref, "carried"
+    return "shadow", None, (f"REFUSED: previous mode {mode!r} with cutover_ref "
+                            f"{ref!r} is not a valid cutover; carried as shadow")
+
+
 def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
              ledger: FabricLedger, provider: SeriesProvider,
              on: str, table_path, top_n: int = 25,
@@ -892,9 +924,11 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
             ledger_record=_ledger_record(node, pinned))
         for i, (node, verdict, reading, pinned, pin_reason) in enumerate(rows))
 
+    # F336 / CL-1416: a ruled cutover survives the tick (carried_mode).
+    _mode, _cutover_ref, _mode_why = carried_mode(table_path)
     table = TargetingTable(
         generated_on=on, ledger_ref=str(ledger.path), rows=table_rows,
-        mode="shadow",
+        mode=_mode, cutover_ref=_cutover_ref,
         manual_lane=tuple(
             {"patch_id": pid, "event": e.event.value, "reason": e.reason,
              "recorded_on": e.recorded_on, "entry_id": e.entry_id,
@@ -917,6 +951,8 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
         "p_r9_shortfall_recorded": shortfall,
         "table_rows": len(table_rows),
         "table_mode": table.mode,
+        "table_cutover_ref": table.cutover_ref,
+        "table_mode_basis": _mode_why,
         #: F327 / CL-1410: raw 1d label reads appended this tick, and
         #: history lines that did not parse (counted, never dropped silently).
         "label_history_recorded": _labels_recorded,

@@ -125323,3 +125323,52 @@ LEFTOVERS:
 - FIXED CL-1427 — the seed is declared in every INDEX_VALUE and FOCUS_DECISION basis (c3b9fec8).
 - LIMIT — C-D13 says "seed the first phase" while cold_start.seeded applies the seed on every allocating tick by design (its decay argument); whether a phase-bounded seed is wanted is a reading of P-R28 against C-D13, left open and not logged as a fault, because no defect is shown.
 - LIMIT — rows written before c3b9fec8 stay unmarked (append-only); the seed for 2026-09-02 to 2026-12-18 is reconstructed from cold_start.py at each date's commit.
+
+## Addendum 1780 — F336 / CL-1416 the O-B reader BUILT PROVISIONAL: creation binds to the targeting table only on a referenced sole_source, and a ruled flip survives the fabric's tick; Q2's four steps find the power failure was the gate's reading of (b), not the pre-registration (session A11, worktree wt-A11, 2026-12-18)
+
+Session A11, worktree wt-A11. Cluster F336-CREATION-OFF-TABLE-SOURCE, handed back by amos-assistant on 2026-12-18 on addendum 1757 (R-CL1416-1 Q1 RULED B). The reader is built PROVISIONAL under ledger 0766b79b on the READY note `research/R-CL1416-creation-sole-source.md`, because the same row's Q2 is still open.
+
+**The defect, with its file and quote.** `adaptive_apex/prospecting/creation_universe_sync.py` `load_targeting_rows` returned `rows if isinstance(rows, list) else []`: the table's `mode` and `cutover_ref` had no reader on the creation side. `adaptive_apex/prospecting/emission.py` `run_tick` built every table with `mode="shadow",`, so a flip written onto the table was erased on the next tick. Net effect: a ruled cutover had no path to creation.
+
+**The build.**
+- `creation_universe_sync.load_targeting_view` reads the rows, `mode`, `cutover_ref`, and whether a table is present at all.
+- `source_binding` binds only when the mode is `sole_source`, a `cutover_ref` is named, and at least one row names an instrument. Every other state binds nothing and gives its reason.
+- `bind_to_table` keeps only the cells a row names, through CL-1431's `row_symbols`: exact, never by base.
+- `emission.carried_mode` carries a valid flip into the next table. Writing shadow back is the rollback. A flip without a reference, or with an unknown mode, is carried as shadow with its reason, so the constructor's refusal cannot crash the tick.
+- `scripts/loop_background.py` main reads the view each sweep pass, binds before the attention reorder, and logs the binding state on every pass.
+
+**What it does that the check does not require (R3).**
+- A flip persists, and flipping back is the rollback.
+- An empty sole source, rows that name nothing, and an unknown mode are each refused, keeping the whole universe.
+- The binding is visible in bg_run.log on every pass.
+
+**Evidence.**
+- Live, read only (`research/data/R-CL1416/ob_live_measure_2026-12-18.txt`): the table is `shadow` with 101 rows, binding reads False, and creation keeps all 1,258 cells. Nothing changes today. If the table were bound, it would keep 101 of 1,258.
+- `tests/test_cl1416_ob_reader.py`: 15 collected, 15 passed. The first 14 nodes were RED on HEAD 1aa41359.
+- Break test F336#3 (`research/data/R-CL1416/breaktest_ob.py`, 7 of 7 items with artefacts). It FOUND a `sole_source` table whose rows name no instrument binding creation to zero cells; that is fixed and pinned.
+- Focused (`tools/suite_time.py focused --paths` the four build paths `--run --no-live`): 2,486 collected, 2,478 passed, 1 skipped, 7 failed. Every failure is a PEER's, not this build's:
+  - 6 nodes of `tests/test_cl1065_readback_census.py` name `adaptive_apex/prospecting/edge_life.py::strategies_from_stores` (A5, 868497fe);
+  - `tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done` names register row CL-1457 (BUILT with no commit).
+  The run began before break test #3's one-function fix to `source_binding`; that fix is covered by the 15/15 above.
+- Live lane: 43 collected, 41 passed. The 2 failures were red at 1aa41359 too: `test_band_bound_is_declared` and `test_cost_coverage::...DISJOINT`.
+- Note: `research/R-CL1416-ob-reader.md`.
+
+**Q2's four steps** (`research/R-CL1416-2-cutover-power.md`, research only).
+- Step 1 (dfcb7384), on our stores: gate d4d10c95 had measured (b) as the timing judge's `final_pass` (7 of 2,055). The 2026-09-01 pre-registration words (b) as edge-screen episodes present over run (8,927 of 12,717 for the incumbent, 935 of 1,184 for the table). A 20% difference needs about 99,346 per source under the first reading and about 109 under the words.
+- Step 2 (3dbbda74): sources graded. COMPare (A) scores a declared outcome switch as correct. Baker and Kramer (A) argue the other way: a surrogate can mislead.
+- Step 3 (abafe701): recommendation Q-4.
+- Step 4: pre-registration fca84d24, gate 41e118d1, results 50f2a29a (2026-12-18). R-pooled and R-std both PASS C1 and C2 on every seed. The RED plant (the judge reading) reproduces 0.53. C4: an equal table passes the pooled (b) leg about 0.90 of the time because of the mid-phase screen change (CL-22), and passes the standardised leg 0.49-0.52.
+- Recommendation Q-4: no power re-ruling; (b) by its words, standardised to the incumbent's screen-version mix (a KC4-counted clarification).
+- A dated correction is appended to `research/R-CL1416-creation-sole-source.md`.
+- The note is NOT READY: R1 and V1 are owed. That spend is queued with Hussain by amos-assistant (2 runs, cap USD 6.00).
+
+**LEARN (drill step 23).** Gate d4d10c95 operationalised a pre-registered criterion without checking its words, and its step-4 note called only the table a proxy. The skipped step is R4 step 3, the provenance AND ITS SCOPE: the pre-registration's own definition of (b) was the provenance, and the gate's reading never went back to it.
+
+RULINGS: CL-1416 — the O-B reader BUILT PROVISIONAL (R-CL1416-1 Q1 RULED B, addendum 1757; provisional because Q2 is open, ledger 0766b79b). R-CL1416-1 Q2 — not ruled; four steps written, READY waits on the R1/V1 spend; recommendation Q-4 (no power re-ruling).
+
+FILES. `adaptive_apex/prospecting/creation_universe_sync.py`, `adaptive_apex/prospecting/emission.py`, `scripts/loop_background.py`, `tests/test_cl1416_ob_reader.py` (new), `research/R-CL1416-ob-reader.md` (new), `research/data/R-CL1416/breaktest_ob.py`, `research/data/R-CL1416/breaktest_ob_2026-12-18_run1.txt`, `research/data/R-CL1416/breaktest_ob_2026-12-18_run2.txt`, `research/data/R-CL1416/ob_live_measure.py`, `research/data/R-CL1416/ob_live_measure_2026-12-18.txt` (new); Q2: `research/R-CL1416-2-cutover-power.md`, `research/data/R-CL1416/q2_step1_measure.py`, `research/data/R-CL1416/q2_step1_2026-12-18.txt`, `scripts/mc_r_cl1416_2_b_reading.py`, `artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json`, `artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json`, `research/R-CL1416-creation-sole-source.md` (dated note); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL1416-2 R1 and V1 checker runs, then the Q2 ask to Hussain `CL-1416` (RESEARCH)
+- Q-4's (b) reader, PROVISIONAL once the Q2 note reads READY `CL-1416` (BUILD)
+- the boundary comparison that writes the flip (G3 of research/R-CL1416-ob-reader.md), after Q2 `CL-1416` (BUILD)
