@@ -198,3 +198,55 @@ Reasons, each from steps 1 and 2:
 reader, which counts screen episodes, classifies them by the verdict each version records, and standardises to
 the incumbent's mix. It lives beside the O-B reader, so the boundary comparison (G3 of
 `research/R-CL1416-ob-reader.md`) has a ruled-shape input when it is built.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate is written into the tree or run. The gate,
+`scripts/mc_r_cl1416_2_b_reading.py`, is committed alone after this, then run, and the results cite this commit.
+Nothing here changes the 2026-09-01 rule or C1-C3 of the earlier gate. This step tests the recommended READING
+of (b) against them.
+
+**Question.** At our scale, with (b) read by the pre-registration's words (edge-screen episodes, present over
+run), does the 2026-09-01 rule tell a better table from a worse one? And does the mid-phase screen change bias
+the pooled read toward either source?
+
+**Inputs, measured by the gate at run time from the live stores, read-only (derived from data):**
+- (a) exactly as gate d4d10c95 measured it: `data/loop_state/bg_data_gate.json` records.
+- (b) `data/trials/kc4_pool.jsonl` RESOLVED `SCREEN-` episodes, 2026-10-01 to the run day, classified by
+  `q2_step1_measure.verdict`, per screen version (sign, calibrated). Incumbent = every episode, table = episodes
+  whose instrument is on today's table (`row_symbols` / `lookup`).
+- **Stated proxy (R1):** today's table stands in for each tick's, as before. The inputs SIZE the simulation (N,
+  base rate and version mix). They are not the cutover read.
+
+**Simulation (chosen a priori, the earlier gate's design kept).** One phase is 92 days. N for (b) is the
+window's N per source and version, scaled by 92 over the window's days. N for (a) is the record count. The
+table's true rate is the incumbent's measured rate × (1 + d), per criterion and per version, for d in {-0.20,
+-0.10, 0, +0.10, +0.20}. Binomial draws, with overlap counted for both sources. 2,000 phases per (seed, d).
+Seeds: fixed 1416 and 1712, plus a fresh seed, the run day as YYYYMMDD. Two reads of (b) are scored on the same
+draws:
+- **R-pooled (Q-0):** present over run, pooled across versions per source.
+- **R-std (Q-4):** each source's per-version rate, weighted by the INCUMBENT's version mix (direct
+  standardisation, the weights being the phase's own counts).
+
+**Criteria, fixed now (C1-C3 as before, chosen a priori in 6081706c; C4 new, chosen a priori):**
+- **C1, discrimination:** P(cutover | table 20% worse on both) <= 0.05, on every seed.
+- **C2, power:** P(cutover | table 20% better on both) >= 0.80, on every seed.
+- **C3, the equal case:** P(cutover | equal) is REPORTED with no threshold.
+- **C4, mix bias:** with the table EQUAL to the incumbent on both criteria within each version, but carrying its
+  own measured version mix, P(the (b) leg alone passes) is REPORTED for each read. The stratified read must
+  land within 0.05 of 0.5, the tie policy's own value for one criterion. The pooled read's departure from it is
+  the mix effect, reported and not thresholded.
+- **PASS** for a read means C1 and C2 hold on every seed (and, for R-std, C4). **RED plant** `--plant-judge`
+  scores the earlier judge reading of (b) on the same harness: it must FAIL C2 on every seed, reproducing gate
+  d4d10c95. If it does not, the harness is not the one that failed, and its result is void.
+
+**What each outcome means for the ask, stated before the run.**
+- **R-pooled and R-std both PASS:** the recommendation is taken as in step 3, and the pre-registration needs no
+  power re-ruling. The C4 report decides whether the stratified clarification is worth his ruling, or whether
+  the pooled words suffice.
+- **Only R-std passes:** the ask carries the clarification as necessary, not optional.
+- **Neither passes:** (b) under its words is also underpowered. Q2 goes to him as a genuine re-ruling question,
+  with Q-2 (an interval) as the live option and its margin as a new number to rule.
+- **The RED plant passes C2:** the harness is wrong. Fix it before any read.
