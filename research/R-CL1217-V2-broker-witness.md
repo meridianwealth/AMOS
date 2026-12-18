@@ -253,3 +253,36 @@ flagged, per size.
 - **Scenario coverage, checked after:** step 2's scenarios are stress widening (in the history:
   LTC 2025-10-10) and composite disagreement (every leg). Restatement and a shared upstream error are not
   simulated, which is stated.
+
+## 7. Step 4 — results, round 2, against the pre-registration at af5a77b4 (2026-12-18)
+
+Gate `scripts/mc_cl1217_v2_flag.py`, committed alone at 64440298 and not edited after. Run once on the live
+caches with seeds 1217 and 91217; record `artifacts/gate/mc_cl1217_v2_flag/run1.json`, which holds each
+cache's sha256 and the Kraken pull as read. 5 legs, 355 evaluation days each: 1,775 legitimate leg-days.
+
+| Arm | False flags (both seeds) | Detect 50 bp | 100 bp | 200 bp | 500 bp |
+|---|---|---|---|---|---|
+| C, record only (built) | 0 | 0 | 0 | 0 | 0 |
+| A25 | 9 | 1.00 / 0.99 | 1.00 | 1.00 | 1.00 |
+| A50 | 0 | 0.49 / 0.49 | 1.00 | 1.00 | 1.00 |
+| A100 | 0 | 0.00 | 0.41 / 0.45 | 1.00 | 1.00 |
+| B, trailing 365-day max | 4 | 0.67 | 0.89 / 0.85 | 1.00 | 1.00 |
+
+**VERDICT by the rule fixed at af5a77b4: KEEP V2c; CANDIDATE for a ruling: A50 and A100** (zero false flags
+and 200 bp detection of 1.00, in both seeds; the seeds agree).
+
+**Scenario coverage, checked after as pre-registered.** The evaluation year (2025-12-24 to 2026-12-13) holds
+no stress day. The one step-2 stress scenario on our history, LTC 2025-10-10 at 135 bp, sits in the
+365-day history window, so neither candidate was scored on it. Read against step 1's full 720 days:
+A100 would have flagged that legitimate day (135 bp), and A50 would also have flagged the SOL and XRP
+maxima (65 bp each). So each candidate's zero false flags holds on a calm year only. Makarov and Schoar's
+widening under stress is the case it does not cover. Restatement and a shared upstream error were not
+simulated, as stated.
+
+**What this changes.** The build does not change: V2c records only. Step 3's *"Why not a flag"* was too
+strong. On a calm year a flat 50 or 100 bp bound separates a 200 bp vendor fault from every legitimate
+gap. It fails on a stress day. Whether to act on such a bound is a new number in a decision path, so it is
+Hussain's. It goes to him as a candidate with this caveat, alongside V2b's E grade, and is not built.
+
+**Agreement (round 2):** the gate agrees with step 2 that a fixed bound breaks under stress. It disagrees
+with step 3's claim that no bound separates faults on calm days.
