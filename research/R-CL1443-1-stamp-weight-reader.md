@@ -263,3 +263,65 @@ began. It is planted for OFF, O2r and P-GATE alike, so P-GATE drops `tier3|u` fr
 tested for starvation on a class that starts below 1.0 (a stronger test of (d)). The gate is a new file,
 `scripts/mc_r_cl1443_1b_stamp_reader.py`, committed alone after this section. The criteria, worlds, seeds and
 decision rule are those of section 9, unchanged.
+
+## 11. Step 4: results of record, gate 2 (against the pre-registration a1f22a91, section 10.1, over 3d80ddf1)
+
+Gate `scripts/mc_r_cl1443_1b_stamp_reader.py` (f0496c62). Record: `research/data/R-CL1443/gate2_1b.txt`. Every run
+starts from the planted record (tier3|u at 0.9).
+
+| world | seed | OFF passes | O2r passes | steps | tier3 tries OFF / O2r / P-GATE |
+|---|---|---|---|---|---|
+| ZERO | 1443 | 151 | 151 | 0 | 307 / **0** / 0 |
+| ZERO | 20261218 | 139 | 139 | 1 | 316 / **0** / 0 |
+| ZERO | 7 | 152 | 152 | 0 | 308 / **0** / 0 |
+| MIXED | 1443 | 175 | 177 | 0 | 307 / **0** / 0 |
+| MIXED | 20261218 | 162 | 176 | 1 | 316 / **0** / 0 |
+| MIXED | 7 | 177 | 176 | 0 | 308 / **0** / 0 |
+
+- **(a) PASS.** With no record, O2r's order is the shipped order.
+- **(b) PASS.** MIXED gains are +2, +14 and -1, a positive mean on 2 of 3 seeds.
+- **(c) PASS.** ZERO is identical on every seed.
+- **(d) FAIL on every seed.** O2r gives the planted class 0 tries, the same as the RED gate.
+- **RED caught:** P-GATE fails (d). The gate can see a gate.
+
+**Disposition, by the rule fixed in section 9: O2r is DROPPED** ("(c) or (d) fails: drop O2r"). **CL-1443 stays
+OPEN.** Nothing is built.
+
+**The finding, under R3 (the build would not have moved the verdict; the reading was wrong).** The gap is not only
+"nobody reads the weight". **A weight consumed by a stable sort followed by a cap is a gate.** A class at 0.9
+against classes at 1.0 sorts strictly behind them. With 60 cells queued and 20 tried, it is never reached. P-R40's
+weight is a small multiplicative step (0.7-1.3), and its design reads as a proportional prior. It reaches
+proportional effect only through a consumer that DRAWS in proportion to weight, and `prior_order`'s sort does not
+do that. This is S2's failure (homogeneity: only the random arm escapes) and S1's (a demoted true-best class is
+costly), reproduced on the shipped order's rule.
+
+**Stated limits of the world, which bear on the next round:**
+- (i) The gate redraws the queue each sweep. In the loop a tried cell is marked and leaves the queue (reask floors),
+  so a demoted class may be DEFERRED until the higher cells are spent rather than excluded. Whether the live queue
+  empties that far within a phase is unmeasured here.
+- (ii) The shipped R-CL-30 order has the same property for its label weights (1.0 / 0.5 / 0.2): its docstring says
+  an UNSUITABLE cell is *"tried rarely, never never"*, and under sort-then-cap it is tried only after every
+  higher cell is spent. That is a candidate defect, which goes to the door only after (i) is measured on the live
+  queue (R4: the store before the claim).
+- (iii) P-R40 took 2 steps in 144 class-phases. At the ratified slice size the step barely moves (section 10), so
+  even a sound reader is nearly inert by its input, the same finding as CL-1137's.
+
+**What a next round would test (not this note's to run):** O2p, a probability-proportional draw of the capped
+cells, the F08 / CL-975 queue A/B's treatment form, which the shipped `queue_ab` already holds. Run it in a world
+with a persistent queue (limit i). That is a new four-step round, owed by CL-1443.
+
+**Simulation leg:** scripts/mc_r_cl1443_1b_stamp_reader.py (R24 literal: RED plant P-GATE, healthy O2r, seeds
+1443, 20261218, 7; gate 1 scripts/mc_r_cl1443_1_stamp_reader.py VOID)
+
+**Agreement:**
+- The legs AGREE that the weight must not act on the ranking path: P-R38's pin, R-F07's disposition, and S6's
+  unbiased-control requirement.
+- They DISAGREE on O2r:
+  - the record (R-CL-30) and the sources (S4: per-group information as the prior on what is tried) put the reader
+    at the try order;
+  - the simulation shows that the shipped try order's mechanism (sort, then cap) turns any prior into exclusion,
+    which S2 predicts.
+- The disagreement is reconciled by its cause: an assumption that "a weight on the try order" means proportional
+  trying, when the code's consumer is a strict sort.
+
+**Four-step: step 4 of 4**
