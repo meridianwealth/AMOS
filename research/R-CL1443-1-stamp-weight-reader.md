@@ -105,3 +105,30 @@ consumer, and P-R38 keeps them off the ranking path) and needs no new number: th
 it. It leaves the attention-level half unconsumed, and that half waits on CL-1407.
 
 **Four-step: step 1 of 4**
+
+## 7. Step 2: sources, fetched and quoted
+
+The full texts were read from the arXiv HTML renderings (ar5iv), because the PDFs did not extract. A research leg
+fetched each one on 2026-12-18; the depth read is stated per row. An abstract-only row is marked **NOT USED**.
+Already on our record: `research/R-F07-hunt-allocator-learner.md` line 92 graded Chapelle & Li 2011 as A, and
+recorded that replacing R-A's index *"re-opens a settled ruling, so NOT adopted here"*. That bears on O3 and is
+not re-opened here.
+
+| Grade | # | Source | Depth | Verbatim | Bears on |
+|---|---|---|---|---|---|
+| A | S1 | Liu, C.-Y. & Li, L. (2016), "On the Prior Sensitivity of Thompson Sampling", ALT 2016, https://ar5iv.labs.arxiv.org/html/1506.03378 | full text (about 100k of 121k characters) | "the performance of Thompson Sampling can be quite sensitive to the choice of input prior" | **ARGUES THE OTHER WAY**: a try-prior learned from thin evidence that down-weights the truly best class is costly. Its scope is Thompson priors over arms. It does not test a bounded multiplier. |
+| A | S2 | Chaney, Stewart & Engelhardt (2018), "How Algorithmic Confounding in Recommendation Systems Increases Homogeneity and Decreases Utility", RecSys 2018, https://ar5iv.labs.arxiv.org/html/1710.11214 | full text | "all recommendation systems (except random) increased global homogeneity of user behavior." | **ARGUES THE OTHER WAY**: a weight trained on outcomes its own allocation produced narrows what is explored, and only the random arm escaped. It supports keeping the shadow slice outside the weight's reach. Its evidence is from simulation only. |
+| A | S3 | Wu, Shariff, Lattimore & Szepesvári (2016), "Conservative Bandits", ICML 2016, https://ar5iv.labs.arxiv.org/html/1602.04282 | full text | "constrain the learner to earn at least a 1−α fraction of the reward from simply playing arm 0" | The recognised safe form is a floor against a baseline policy. Our criterion (b) (no worse than the no-reader order) and (d) (no starvation) are that form, tested by simulation. It does not validate P-R40's own step. |
+| A | S4 | Hong, Kveton, Zaheer & Ghavamzadeh (2022), "Hierarchical Bayesian Bandits", AISTATS 2022, https://ar5iv.labs.arxiv.org/html/2111.06929 | full text (about 100k of 117k characters) | "The parameters are unknown and this relates all tasks, in the sense that each task teaches the agent about any other task." | Shrinking a class toward a shared value is the principled way to act on few outcomes. The learned quantity acts as the PRIOR of what is tried, which is O2's site. It assumes the hyper-prior is known. |
+| A | S5 | Bottou et al. (2013), "Counterfactual Reasoning and Learning Systems", JMLR 14, https://ar5iv.labs.arxiv.org/html/1209.2355 | full text (about 100k of 209k characters) | "Randomized experiments arguably provide the only correct solution to this problem" | The lift is measured only against a randomised slice. Wherever the weight acts, it reshapes later data (S2's point). |
+| A | S6 | Li, Chu, Langford & Wang (2011), "Unbiased Offline Evaluation of Contextual-bandit-based News Article Recommendation Algorithms", WSDM 2011, https://ar5iv.labs.arxiv.org/html/1003.5956 | full text | "the logging policy chose each arm at each time step uniformly at random." | The replay is unbiased only under known randomisation. If the weight also reordered the shadow slice, the comparison P-R40 rests on would lose that. O2 must leave the shadow arm alone. |
+| A | S7 | Chapelle, O. & Li, L. (2011), "An Empirical Evaluation of Thompson Sampling", NIPS 24, https://papers.nips.cc/paper/4321-an-empirical-evaluation-of-thompson-sampling | abstract only | "highly competitive" | **NOT USED** (abstract only; already on record in R-F07). |
+
+**What the sources settle and what they do not.** None tests the try-prior site (O2) against the ranking site (O3)
+head to head. S1, S4 and S7 treat learned per-group information as a prior on what is tried, which is O2's site.
+S2 and S5 warn that either site feeds back into later data. S6 requires the randomised control to stay outside
+the weight. No source tests P-R40's clip-and-shrink step itself (0.7-1.3, a 25% shrink). That step is P-R40's,
+already ruled, and is not this ask's to change. Its effect, consumed at O2's site, is grade E and is
+pre-registered in step 4.
+
+**Four-step: step 2 of 4**
