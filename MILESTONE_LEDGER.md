@@ -125097,3 +125097,29 @@ LEFTOVERS:
 - OWED — the vault register Status cells for CL-1111, CL-1113, CL-1201, CL-1217 and CL-1374, all built, landed at F14's close `CL-1217`
 - OWED — F14's break test, not registered in the lens record, to be registered at the close `CL-1217`
 - PARKED — CL-1156 waits on the kept-row move question to Hussain `CL-1156`
+
+## Addendum 1775 — F283 / CL-1458 BUILT as RULED (S3-3): the return router keeps the group's record whole, with its members; CL-1137's dropped reader recorded as the finding (session A15, worktree wt-A15, 2026-12-18)
+
+*Session A15, worktree wt-A15, F283-ROUTER-MATURATION-UNREACHABLE#3 (CL-1458 assigned by amos-assistant; door line 909ada6c). Note research/R-CL1458-router-two-records.md.*
+
+**The gap (R3).** `return_router.MaturedOutcome` refused any membership whose weights did not sum to 1, and `apply_at_boundary` split one contribution across groups by weight. That is C-L6's P-R16 clause, which S3-3 withdrew (Hussain 2026-12-11; research/R-FABRIC-CONTRACT-2026-12-10.md section 5.6). The stored group credit was also a bare sum that named no member, so the group-level data the ruling asks for did not exist. A13 had already built the stock's own record (`maturation_legs.stock_credits`, addendum 1733); only the group side was owed.
+
+**What is built, at 5b803fce.** A membership value is now C-L10's k/(k+2) STRENGTH: a finite value in [0, 1], with no sum required. An empty membership is still refused. Each group gets each member's WHOLE contribution, shrunk by the unchanged n/(n+K). `PatchCredit.members` carries each member's strategy id, contribution and strength, and `boundary_learning.route_and_apply` writes them into the `router_credits.jsonl` row beside `stock_credits`. The basis text cites S3-3 and no longer cites P-R16.
+
+**What the mechanism does that the check does not require.** It records the group's members with their strengths, so a learner can train at the group level apart from the stock level. Deleting the refusal alone would turn the check green.
+
+**No new number.** K = 4.0 and the shrink are unchanged. Every caller today passes `{patch: 1.0}`, so every figure is the one shipped before (the twin). The live `router_credits.jsonl` holds 1 row with 0 credits (measured 2026-12-18), so no stored figure moves.
+
+**Plants.** `tests/test_return_router.py`. The two tests that pinned the withdrawn clause (`test_membership_weights_must_sum_to_one_p_r16`, `test_membership_splits_credit_across_patches`) were replaced by function identity. There are three plants and one twin. On HEAD 3bd21c50's bytes, all 4 fail (research/data/R-CL1458/plants_on_head_3bd21c50.out). The twin fails there only on the new member list: its figures hold. With the build, 9/9 pass.
+
+**Tests.** Router plus maturation-leg tests: 16 collected and 16 passed before; 18 collected and 18 passed after. Focused (`tools/suite_time.py focused --paths` on the three changed paths): 224 collected, 224 passed. Live lane: 1 collected, 1 passed (sealed, read-only). Record: research/data/R-CL1458/focused_build.txt.
+
+**Left open by the ruling, stated.** A member whose strength has decayed to 0.0 (R-CL-26) still counts in its group's record, because S3-3 makes strength not a share of credit. Whether a decayed member should count is a question for the reader that CL-1137 and CL-1443 owe. It is not settled here.
+
+**CL-1137, recorded (amos-assistant, 2026-12-18: "the gate dropping every reader IS the finding").** CL-1137 stays OPEN with that finding. No reader is built. A13's round 2 (research/R-CL1134-router-maturation-legs.md sections 5 to 8) found that every reader form misses criterion (e), Spearman 0.3 at year 7. The best form reaches 0.13-0.37 by seed. A reader first clears (e) at about 13 matured outcomes per patch, and the estate's measured rate puts that about a decade away. Under R3 ("where a build does not move the verdict, that is the finding"), building again on that reading is refused. Criterion (e) is not touched here. If it is wrong, that goes by §46.3's repair route as its own act.
+
+**Learn (step 23).** No human-found fault, and no correction of my own.
+
+RULINGS: CL-1458 RULED by Hussain 2026-12-11 (S3-3, verbatim in research/data/R-FABRIC-CONTRACT-2026-12-10/fabric_contract_answers_2026-12-11.txt), built as ruled. None outstanding from this build. CL-1137 needs no ruling to stay open on its finding. CL-1443 is still owed its four steps.
+
+FILES. adaptive_apex/prospecting/return_router.py, adaptive_apex/prospecting/boundary_learning.py, tests/test_return_router.py, research/R-CL1458-router-two-records.md, research/data/R-CL1458/plants_on_head_3bd21c50.out, research/data/R-CL1458/focused_build.txt (all at 5b803fce), `MILESTONE_LEDGER.md` (this addendum).
