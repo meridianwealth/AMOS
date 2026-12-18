@@ -115,7 +115,7 @@ def main(argv=None) -> int:
         r = one_run(m, K, lv)
         runs.append(r)
         print(json.dumps(r), flush=True)
-    out = {"gate": "mc_rcl1468_1_quiet_ceiling", "R24": R24, "prereg": "bcb04197 as re-registered at 9026d50b", "runs": runs, **decide(runs)}
+    out = {"gate": "mc_rcl1468_1_quiet_ceiling", "R24": R24, "prereg": "bcb04197 as re-registered at 9026d50b and c8de5d45", "runs": runs, **decide(runs)}
     text = json.dumps(out, indent=1) + "\n"
     if a.record:
         from adaptive_apex.governance.gate_report import write_record
