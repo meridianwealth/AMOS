@@ -9,6 +9,8 @@ only until the build section; the build is PROVISIONAL on this note (ledger 0766
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## Route (R4)
 
 **The claim** (CL-1436, vault `05-build/open-items.md`): *"`scripts/run_prospecting.py` leaves
@@ -208,3 +210,46 @@ protection.
 2. selection on past returns with no crowding (O-F, and O-C's current value);
 3. the divergence/convergence sign (Baltas, NOT USED, E) — not simulated here; recorded as a
    limit: the ratified (1 - q)^1 penalises every family alike.
+
+## 3. Step 3 — refine, and the recommendation
+
+**Standing after steps 1 and 2:** O-A (absent), O-B (absent until 2029Q1), O-C (present; at
+risk of arcsine noise and of selection), O-F (present; re-opens ratified steps 3 and 4, and per
+Lou-Polk reads selection as crowding). P1 is the only fold left standing.
+
+**Refinement, no new option added:** O-C and O-B are the SAME quantity — a cell's v2 value at
+each past phase boundary, strictly trailing — differing only in whether the boundaries before
+the first live one are computed from the cache (O-C) or left empty (O-B). So O-C is O-B with its
+history filled from the cache it would have read: the stored live values, once they exist, are
+the same numbers the backfill computes (deterministic in the cache, same code). The one real
+difference is the selection: O-C uses today's selection for the past windows. That is the risk
+step 4 plants (world kind S).
+
+**RECOMMENDATION: O-C with fold P1**, built PROVISIONAL:
+- once per phase (the first tick of a phase with no record for it; `phase_calendar`), for each
+  family-patch cell with >= 3 selected and >= 3 benchmark instruments (`MIN_MEMBERS`), where
+  **selected = the instruments with a `present` recut presence record for that family** and
+  benchmark = the patch's other members, after the ratified hygiene floors;
+- the cell's v2 comomentum at that boundary and at each of the prior phase boundaries the cache
+  covers (each strictly trailing, 52-week rolling betas on market + segment, 52-week window);
+- the cell's score = ratified `quintile_score` against those prior values (>= 10, else
+  unmeasured, the ratified floor unchanged);
+- the patch's crowding = the mean of its scored cells weighted by selected-set size (P1);
+  unmeasured where no cell scores;
+- recorded once per phase in an append-only store, and read by every tick of that phase into
+  `PatchEvidence.crowding`; the index's ratified `(1 - crowding)^1` is unchanged.
+
+**Why, from steps 1 and 2:** it is the only standing option that makes C-O13 present this phase
+(O-A and O-B leave it absent for 27 months); it keeps every ratified step (Lou-Polk's time-series
+reading, which step 2 shows is what differences out selection at a date, against O-F's
+cross-section); P1 is the only fold that does not penalise measurement itself (P2 broken, step
+1). **It is adopted only if step 4's gate passes**; on a fail the build ships O-A's behaviour
+(the term stays None) with the boundary record written for the record, so O-B's stored history
+starts accruing either way.
+
+**Criteria are fixed here, before the pre-registration, pooled over all seeds and patches of a
+kind (not per seed):** detection AUC (a crowded-onset patch's term below a null patch's term)
+>= 0.75; selection AUC (a selection-only patch's term below a null patch's term) within
+[0.35, 0.65]. Chosen a priori: 0.75 is the conventional "acceptable" discrimination floor
+(Hosmer-Lemeshow's 0.7-0.8 band, upper half), and +-0.15 around chance is the tolerance for an
+artifact that must not read as crowding. Both grade E.
