@@ -125123,3 +125123,11 @@ LEFTOVERS:
 RULINGS: CL-1458 RULED by Hussain 2026-12-11 (S3-3, verbatim in research/data/R-FABRIC-CONTRACT-2026-12-10/fabric_contract_answers_2026-12-11.txt), built as ruled. None outstanding from this build. CL-1137 needs no ruling to stay open on its finding. CL-1443 is still owed its four steps.
 
 FILES. adaptive_apex/prospecting/return_router.py, adaptive_apex/prospecting/boundary_learning.py, tests/test_return_router.py, research/R-CL1458-router-two-records.md, research/data/R-CL1458/plants_on_head_3bd21c50.out, research/data/R-CL1458/focused_build.txt (all at 5b803fce), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1776 — three research spends approved: the R1/V1 checker runs for R-CL1455-1 (under USD 6), R-CL1112-1 (about USD 1.10, cap USD 12) and R-CL1442-1 (about USD 0.83, max USD 6.03) (2026-12-18)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-18. Presented to him one by one, the first in full: A2's F85 note research/R-CL1455-1-e2-3-oracle-direction-four-steps.md read NOT READY on ask_readiness only for R1 (4 external source rows) and V1 (29 internal claims), estimated under USD 6. Queued with it and listed to him with their estimates: A14's F18 note research/R-CL1112-1128-forward-print-guard.md (R1 3 sources, V1 57 claims; about USD 1.12 typical, 2.73 at observed max, cap USD 12 from RUN_BUDGET_USD x 4 runs, derived from the cost_usd fields of committed records), and A7's F70 note research/R-CL1442-1-adjusted-split-break.md (R1 6 sources, V1 19 claims; about USD 0.83 median, 6.03 max, derived the same way). His answer, verbatim: "approved for all 3". Spends only; no row is ruled.*
+
+RULINGS: none (three spends approved, *"approved for all 3"*: R-CL1455-1 R1/V1 to A2, R-CL1112-1 R1/V1 to A14, R-CL1442-1 R1/V1 to A7).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
