@@ -1,0 +1,3 @@
+FAILED tests/test_cl1093_solo_budgets.py::test_plant_each_gate_green_alone_has_its_984_budget
+FAILED tests/test_cl1093_solo_budgets.py::test_plant_cl730_mutants_take_the_dispatchers_open_of
+2 failed, 2 passed in 1.38s

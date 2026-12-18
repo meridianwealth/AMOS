@@ -1,0 +1,15 @@
+seeds [730, 731], worlds 300 each
+  shipped: W1_act 0, W2 disagreements 0, refused {'DISPATCHER': 0, 'DIRECT': 4106}, direct hands 9796 (41.9% refused)
+  plant:   W1_act 3663
+  red_blind (writer mutant): W1_act 332
+  REPORTED shipped   W1 (as registered v1) 2272, W1_hand 0, W1_act 0, worlds broke 0
+  REPORTED plant     W1 (as registered v1) 21775, W1_hand 16435, W1_act 3663, worlds broke 0
+  REPORTED red_blind W1 (as registered v1) 3897, W1_hand 0, W1_act 332, worlds broke 0
+  REPORTED F2        W1 (as registered v1) 0, W1_hand 0, W1_act 0, worlds broke 0
+  REPORTED F3        W1 (as registered v1) 4807, W1_hand 0, W1_act 0, worlds broke 50
+GREEN
+
+real	9m49.061s
+user	0m0.015s
+sys	0m0.030s
+EXIT 0

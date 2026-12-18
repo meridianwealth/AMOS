@@ -1,0 +1,5 @@
+  estate copy -> C:\Users\info\AppData\Local\Temp\amos-release-inventory-_lu733kg\estate_copy ... 90 s
+  artifacts copied; skipped over the cap: ['constituent_volume_raw.csv', 'paper_test/decisions.jsonl']
+  declared gate state carried: 14; absent from live: none
+  export 2f628f390b40 -> C:\Users\info\AppData\Local\Temp\amos-release-inventory-_lu733kg\releases\r20261214-2f628f3 ... 67 s, 6258 files, the folder is the commit
+  history carried; the clone reads 20+ path(s) differing from the commit (the copy's stores, legend/ left out), as a close's does

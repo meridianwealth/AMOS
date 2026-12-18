@@ -1,0 +1,1 @@
+{"gate": "scripts/mc_cl730_one_hand.py", "head": "2f628f39 + the uncommitted F2/F3 mutant repair (wt-A4)", "verdict": "GREEN", "seconds": 589.1, "how": "py -3.14 scripts/mc_cl730_one_hand.py in wt-A4, alone, timed by bash time (real 9m49.061s)", "raw": "research/cl1093_mc_cl730_run_2026-12-18.txt"}

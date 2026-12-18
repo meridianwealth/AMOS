@@ -229,7 +229,9 @@ GATE_BUDGETS_S = {
     "scripts/mc_cl416_clock_joins.py": 3020,        # measured 1006.5 s, recorded 2026-11-04
     "scripts/mc_cl460_label_drift.py": 5676,        # measured 1891.7 s, recorded 2026-11-19
     "scripts/mc_cl686_vintage_residue.py": 11458,   # measured 3819.2 s, recorded 2026-11-19
-    "scripts/mc_cl404_receipt_chain_anchor.py": 3032,  # measured 1010.5 s, recorded 2026-10-29
+    # F118 / CL-1093 (session A4, 2026-12-18): ~~3032 on 1010.5 s, 2026-10-29~~ -> re-measured alone, uncapped
+    # (research/measure_cl1093_solo_2026-12-18_uncapped.out.jsonl, GREEN), 984 as written
+    "scripts/mc_cl404_receipt_chain_anchor.py": 15179,  # measured 5059.4 s, recorded 2026-12-18
     "scripts/mc_cl409_g4_intraday.py": 9403,        # measured 3134.1 s, recorded 2026-10-29
     "scripts/mc_cl410_series_clock.py": 13122,      # measured 4374 s, recorded 2026-10-28
     "scripts/mc_cl415_sibling_identity.py": 6341,   # measured 2113.5 s, recorded 2026-10-29
@@ -249,6 +251,34 @@ GATE_BUDGETS_S = {
     "scripts/mc_f91_session_accountability.py": 2809,  # measured 936.2 s, recorded 2026-11-18
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
     "scripts/mc_uu_finder.py": 3480,                # measured 1160 s, recorded 2026-11-10
+    # F118 / CL-1093 (session A4, 2026-12-14; research/R-CL1093-solo-budgets.md): 984 applied as written to
+    # the 19 gates that read GREEN ALONE in A7's solo record (gate_copy.run at 0ba5bb7e, serially, cap 3600 s,
+    # research/measure_cl1093_solo_2026-12-07.out.jsonl, c516476e) and whose 3x is above the default.
+    "scripts/mc_cl368_nightly_backup.py": 2627,        # measured 875.4 s, recorded 2026-12-07
+    "scripts/mc_cl405_receipt_chain_watch.py": 3045,   # measured 1014.7 s, recorded 2026-12-07
+    "scripts/mc_cl412_carried_decisions.py": 3768,     # measured 1255.7 s, recorded 2026-12-07
+    "scripts/mc_cl482_forward_trusted_prefix.py": 7737, # measured 2578.8 s, recorded 2026-12-07
+    "scripts/mc_cl486_forward_aux_replay.py": 4260,    # measured 1420.0 s, recorded 2026-12-07
+    "scripts/mc_cl496_wilder_seed.py": 2826,           # measured 941.9 s, recorded 2026-12-07
+    "scripts/mc_cl584_one_point_station.py": 3671,     # measured 1223.4 s, recorded 2026-12-07
+    "scripts/mc_cl594_cl605_tree_lifecycle.py": 2011,  # measured 670.1 s, recorded 2026-12-07
+    "scripts/mc_cl607_heavy_gates.py": 4810,           # measured 1603.2 s, recorded 2026-12-07
+    "scripts/mc_cl701_waiting_alone.py": 3349,         # measured 1116.2 s, recorded 2026-12-07
+    "scripts/mc_f151_hook_upkeep.py": 2547,            # measured 849.0 s, recorded 2026-12-07
+    "scripts/mc_f21_ninth_fold.py": 1297,              # measured 432.2 s, recorded 2026-12-07
+    "scripts/mc_f247_wait_reserves.py": 4205,          # measured 1401.6 s, recorded 2026-12-07
+    "scripts/mc_f45_citation_paths.py": 1000,          # measured 333.3 s, recorded 2026-12-07
+    "scripts/mc_f48_cited_evidence.py": 1278,          # measured 425.8 s, recorded 2026-12-07
+    "scripts/mc_f50_forward_judge.py": 2840,           # measured 946.4 s, recorded 2026-12-07
+    "scripts/mc_f87_arm_blocking.py": 1833,            # measured 611.0 s, recorded 2026-12-07
+    "scripts/mc_f98_store_writes.py": 2057,            # measured 685.4 s, recorded 2026-12-07
+    "scripts/mc_s28f_worktree_tool.py": 1246,          # measured 415.1 s, recorded 2026-12-07
+    # F118 / CL-1093 (session A4, 2026-12-18): cap reached on 2026-12-07; measured alone, uncapped
+    # (research/measure_cl1093_solo_2026-12-18_uncapped.out.jsonl, GREEN), 984 as written
+    "scripts/mc_cl226_inflight_poll.py": 12300,        # measured 4100.0 s, recorded 2026-12-18
+    # F118 / CL-1093 (session A4, 2026-12-18): RED alone on 2026-12-07 on a stale mutant, not time; repaired and
+    # run alone to its end (research/measure_cl1093_solo_2026-12-18_cl730.out.jsonl, GREEN), 984 as written
+    "scripts/mc_cl730_one_hand.py": 1768,              # measured 589.1 s, recorded 2026-12-18
     # R-CL958-2, RATIFIED in addendum 1542 (F120, session A6, 2026-12-03): 984's rule on one SOLO run each
     "scripts/mc_cl616_robust_szz.py": 20912,     # measured 6970.6 s, recorded 2026-12-01
     "scripts/mc_cl894_world_inputs.py": 18436,   # measured 6145.3 s, recorded 2026-12-01

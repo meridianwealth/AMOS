@@ -1,0 +1,14 @@
+  estate copy -> C:\Users\info\AppData\Local\Temp\amos-release-inventory-2clyi7pa\estate_copy ... 89 s
+  artifacts copied; skipped over the cap: ['constituent_volume_raw.csv', 'paper_test/decisions.jsonl']
+  declared gate state carried: 14; absent from live: none
+  export 2f628f390b40 -> C:\Users\info\AppData\Local\Temp\amos-release-inventory-2clyi7pa\releases\r20261218-2f628f3 ... 70 s, 6258 files, the folder is the commit
+  history carried; the clone reads 20+ path(s) differing from the commit (the copy's stores, legend/ left out), as a close's does
+  gate scripts/mc_cl226_inflight_poll.py: GREEN rc 0 in 4100.0 s
+{"gate": "scripts/mc_cl226_inflight_poll.py", "head": "2f628f39", "verdict": "GREEN", "seconds": 4100.0, "tail": "esign (live) holds I1-I6 on 3 profiles; 6 of 6 plants RED (6 plants ran); I7 determinism holds\r\nreport: C:\\Users\\info\\AppData\\Local\\Temp\\ag-b0qurj92\\amos_gate_runs\\mc_cl226_inflight_poll_20261014.json", "wall_s": 4337.2}
+  estate copy -> C:\Users\info\AppData\Local\Temp\amos-release-inventory-s9vpzlx9\estate_copy ... 68 s
+  artifacts copied; skipped over the cap: ['constituent_volume_raw.csv', 'paper_test/decisions.jsonl']
+  declared gate state carried: 14; absent from live: none
+  export 2f628f390b40 -> C:\Users\info\AppData\Local\Temp\amos-release-inventory-s9vpzlx9\releases\r20261218-2f628f3 ... 97 s, 6258 files, the folder is the commit
+  history carried; the clone reads 20+ path(s) differing from the commit (the copy's stores, legend/ left out), as a close's does
+  gate scripts/mc_cl404_receipt_chain_anchor.py: GREEN rc 0 in 5059.4 s
+{"gate": "scripts/mc_cl404_receipt_chain_anchor.py", "head": "2f628f39", "verdict": "GREEN", "seconds": 5059.4, "tail": "\n },\r\n \"shipped_policy\": {\r\n  \"HEAL_POLICY\": \"heal\",\r\n  \"arm\": \"H\"\r\n }\r\n}\r\nVERDICT GREEN (as built; H1 ok, H2 ok, H3 ok, H4 ok, H5 ok; D1 adopt H over R True, anchor over U True; 3 seeds x 200 worlds)", "wall_s": 5291.2}

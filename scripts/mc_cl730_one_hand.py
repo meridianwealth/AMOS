@@ -61,10 +61,13 @@ def _mutate(arm: str):
     elif arm == "red_blind":
         AS.busy_hands = lambda *a, **k: [h for h in real_as(*a, **k) if "came back" not in h[1]]
     elif arm == "F2":
-        D.hand_busy = lambda a, hist, jobs: (None if (w := real_hb(a, hist, jobs)) and "came back" in w else w)
+        # F118 / CL-1093 (A4, 2026-12-14): `open_of` passed through, as CL-1046 (3946cd1f) gave the real one;
+        # without it the gate died RED on a TypeError alone. The mutation itself is unchanged.
+        D.hand_busy = lambda a, hist, jobs, open_of=None: (
+            None if (w := real_hb(a, hist, jobs, open_of)) and "came back" in w else w)
     elif arm == "F3":
-        def busy(session, state, jobs):
-            out = real_db(session, state, jobs)
+        def busy(session, state, jobs, open_of=None):
+            out = real_db(session, state, jobs, open_of)
             if any("came back" in w for _, w in out):
                 have = {k for k, _ in out}
                 out = out + [(h[-1].key, " (F3: re-busied by a sibling's red close)") for h in state.values()

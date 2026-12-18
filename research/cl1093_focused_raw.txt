@@ -1,0 +1,58 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+....................F.....................................               [100%]
+================================== FAILURES ===================================
+_ test_plant_a_gate_whose_child_holds_its_output_times_out_and_leaves_no_survivor _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-wr_ztcff/ptci_uol6w/pytest-of-info/pytest-0/popen-gw0/test_plant_a_gate_whose_child_0')
+
+    def test_plant_a_gate_whose_child_holds_its_output_times_out_and_leaves_no_survivor(tmp_path):
+        """Measured 2026-10-20: a gate whose child kept its output pipe hung
+        subprocess.run(timeout=...) for three days. The runner writes output to a
+        file and kills the whole tree at the timeout."""
+        import time as _t
+        import subprocess as sp
+        pidfile = tmp_path / "child.pid"
+        gate = tmp_path / "mc_hang.py"
+        gate.write_text(
+            "import subprocess, sys, time\n"
+            "c = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])\n"
+            f"open(r'{pidfile}', 'w').write(str(c.pid))\n"
+            "print('started', flush=True)\n"
+            "time.sleep(120)\n", encoding="utf-8")
+        t0 = _t.monotonic()
+        r = G._default_runner([sys.executable, str(gate)], str(tmp_path), 3)
+        took = _t.monotonic() - t0
+        assert G.read_run(r) == G.TIMEOUT and took < 45, (r, took)
+        assert "started" in r["tail"]
+        child = int(pidfile.read_text())
+        _t.sleep(1)
+        if sys.platform == "win32":
+            alive = str(child) in sp.run(["tasklist", "/FI", f"PID eq {child}"], capture_output=True, text=True).stdout
+        else:
+            import os
+            try:
+                os.kill(child, 0)
+                alive = True
+            except OSError:
+                alive = False
+>       assert not alive, f"the gate's child {child} survived the timeout"
+E       AssertionError: the gate's child 35812 survived the timeout
+E       assert not True
+
+tests\test_release_gates.py:251: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_gates.py::test_plant_a_gate_whose_child_holds_its_output_times_out_and_leaves_no_survivor
+1 failed, 489 passed in 339.44s (0:05:39)
+focused (test-select-4 direct): 35 test file(s) for 4 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/release_gates.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+EXIT 1
