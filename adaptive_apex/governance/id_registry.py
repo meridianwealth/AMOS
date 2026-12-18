@@ -3578,6 +3578,10 @@ CL_DISPOSITION: dict = {
     # drafted once for the door (standing_drafts), owner cells <decide>, never from file history; PROVISIONAL
     # R-CL1457-1 (READY four-step note). Build 6e604f05
     "1457": FOLDED_DONE,
+    # F211 / CL-1248 (session A6, 2026-12-18; build 6732bd96, addendum 1787): a standing loop that records its own
+    # failure on its progress row is read from the tail (health/loop_error.py), capped to AMBER by the loop-stage
+    # census and paged once per episode; PROVISIONAL R-CL1248-1 (four-step note research/R-CL1248-loop-recorded-error.md)
+    "1248": FOLDED_DONE,
     # F74 / CL-1453 (session A6, 2026-12-15; fix f0af9bb9, addendum 1760, note under 1772; vault 626689f2): the three
     # registry readers go through the void list
     "1453": FOLDED_DONE,

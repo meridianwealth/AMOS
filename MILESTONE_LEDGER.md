@@ -125701,3 +125701,59 @@ LEFTOVERS:
 FILES. `scripts/mc_cl140_holdout_discipline.py`, `scripts/mc_cl741_undeclared_statistic.py`, `scripts/mc_cl875_1_gics_vintage.py`, `tests/test_cl1095_stale_gate_expectations.py`, `research/R-CL1095-red-gates-routed.md`, `adaptive_apex/health/benchmark.py` (FAULT_CLASS), `tools/fold_clusters.py` (CLUSTERS), `adaptive_apex/governance/fold_notes/F118-RELEASE-GATE-CLEARING.json`, `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none yet. CL-1468 is logged needing one (46.3, J5's bar or its solo reading); its four steps are owed, not done here.
+
+## Addendum 1787 — F211 / CL-1248 BUILT PROVISIONAL at 6732bd96 (R-CL1248-1): a standing loop that records its own failure on its progress row is read from the tail, capped to AMBER by the loop-stage census, and paged once per episode (session A6, worktree wt-A6, 2026-12-18)
+
+**The gap (R3).** A loop that catches a failure writes it onto its progress row and carries on: `scripts/loop_fabric.py` says *"refresh failure is loud, never fatal"*. Nothing read the field.
+- The fabric's `presence_refresh_error` stood on 177 consecutive cycles from 2026-12-08 (CL-1155; the fix 1973bd47 is unreleased).
+- `data/health/loop_stages.json` on 2026-12-18 still read *"fabric AMBER/GREEN/GREEN (filling/self/cross)"*: stage 5 is GREEN when the closure names another loop's store and that store has rows.
+- Of 100 pages sent since 2026-12-08, none named the fabric.
+- The tester carries seven nested error fields with nothing reading them (MemoryError on up to 57 cycles from 2026-12-14).
+- `repeat_failure.py` declared this gap itself: *"A failure that is not recorded as a return code ... is not seen."*
+
+**The build.**
+- **`adaptive_apex/health/loop_error.py`, new.**
+  - `error_fields` reads `error`, `errors`, `*_error` and `*_errors` at any depth. This is the writers' grammar, not a list, and it never matches `rc`, a count or a flag.
+  - `open_error_run` reads a progress ledger BACKWARD in 64 KiB blocks, through `jsonl_rows.lines`, and stops at the first clean row. An alert poll on creation's 117 MB ledger reads one block.
+  - `repeat_failure` re-exports the names.
+- **`loop_stages.cap_for_recorded_failure`.** stage4_self and stage5_cross GREEN become AMBER over an open run of 3. It never produces RED (R-12) and touches nothing else. The detail says the stage the failure belongs to is not located.
+- **`rules.loop_recorded_error`**, wired into `evaluate`: one P1 per LOOP episode, key `loop_error:<loop>:<onset day>:<onset byte offset>`, worded in `wording.py`. Replayed on every cycle on record, that is 3 pages, against 16 if it paged per field. N = STATION_FAILING_N, borrowed.
+- **What it does that the check does not require:** it reads every error field of every standing loop, including the tester's and any field added later, where the row names one fabric field. And it pages a person, where a colour alone would not.
+
+**Four steps** in `research/R-CL1248-loop-recorded-error.md`:
+- step 1 bd26734f, step 2 6644ca75, step 3 3b6dec40, pre-registration 67cf5c77.
+- Step 2's graded sources: Yuan OSDI 2014 and Huang HotOS 2017 (A); Ancker 2017 (A, by analogy) and the SRE book and Workbook (C) argue the other way.
+- The gate `scripts/mc_cl1248_loop_error.py` was committed ALONE at 7601cfde.
+- **First scored run RED on M8 (a) only:** the gate's M3 world carried one field, so a key per field passed. The record is kept (`run_2026-12-18.json`). The gate was amended at 0da82a6e and committed alone again at 83636347.
+- **The first focused run then read two reds of this build:**
+  - `test_cl539_alert_wording`: no wording for `loop_error:`.
+  - `test_cl544_nul_tail_readers`: importing `repeat_failure` from the alerts loop brought `row_integrity`'s raw reader into the loop's reach.
+- **The fix:** the reader moved to its own module, a deviation stated in the note's section 7. The gate was amended alone at 55e645b0 to patch the module that owns the reader.
+- **Final:** GREEN on seeds 20261218, 1248 and fresh 31248 (`artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json`), with all five plants caught. Results e1db9a1b.
+- **The note is READY but for R1 and V1,** the paid checker runs. amos-assistant has queued that spend with Hussain: 3 runs, median about $0.80, cap $9.
+
+**Live today.** One P1, `loop_error:fabric:2026-12-08:423711`. The census caps the fabric's stage4/5 to AMBER on the next nightly that runs this code, which means once a release carries it (CL-244).
+
+Vault 6c111d6e (the CL-1248 Status cell; files and commit backticked, `Residual: none`). Fold: id_registry "1248" FOLDED_DONE, test_one_register FOLDED_CL_IDS.
+
+Tests:
+- `tests/test_cl1248_loop_recorded_error.py`: 15 collected, 15 passed. All 15 fail on 7601cfde without the build.
+- With `test_cl539_alert_wording` and `test_cl544_nul_tail_readers`: 50 collected, 50 passed.
+- Focused (`--scanners`): 1,889 collected, 1,888 passed, 1 skipped.
+- Live lane: 8 collected, 7 passed. `test_health_loop_stages::test_live_the_three_loops_derive_and_read_each_other` was red before this change too (at e00db91c).
+- `scripts/fix_blast.py --commit 6732bd96` RUNNING when this addendum landed (started about 19:10Z; output to artifacts/fix_blast/cl1248_2026-12-18.json); its verdict will be cited in a dated note under this addendum.
+
+**Found while routing, for amos-assistant (no build here):**
+- **CL-1462 (F346, logged).** The Loop Manager's ghost sweep fails open on a failed descendants read and killed 14 managed loops on 2026-12-14. Kills are recorded without a read-back.
+- **CL-1467 (F182, logged).** Nothing counts processes or reads commit against its limit. A steady leak of about 50 processes an hour from the 2026-12-10 boot exhausted commit (549 GB) and ended in the unclean reboot of 2026-12-17. Cause not located; the TaskScheduler log is disabled.
+- **The CL-1457 false done** was this session's row text, with files unbackticked. Corrected in vault 6f23e06d.
+- **A retraction, carried in the record:** this session told amos-assistant at 18:31Z that the creation loop's 7.66 GiB was about 10 hours from the 12-14 level. That was wrong. Event 2004 diagnoses SYSTEM commit and names the largest consumer; it marks no threshold that consumer crossed (R4 step 2, the source's own meaning, skipped). The creation process then read flat over 10 minutes.
+
+RULINGS: PROVISIONAL R-CL1248-1 (self-resolved under Hussain's 2026-12-18 instruction that no build blocks on a ruling; routed to amos-assistant). (a) A recorded sub-task error pages P1 once per loop episode, on the reading that the failed sub-task is the loop's own function (SRE ch. 6 argues the other way). (b) N = 3 is borrowed from STATION_FAILING_N; no new number. The census cap is AMBER only, within R-12.
+
+FILES. adaptive_apex/health/loop_error.py, adaptive_apex/health/repeat_failure.py, adaptive_apex/health/loop_stages.py, adaptive_apex/alerts/rules.py, adaptive_apex/alerts/wording.py, tests/test_cl1248_loop_recorded_error.py, artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json (6732bd96); scripts/mc_cl1248_loop_error.py (7601cfde, 0da82a6e, 83636347, 55e645b0), adaptive_apex/governance/gate_report.py (7601cfde); research/R-CL1248-loop-recorded-error.md and research/data/R-CL1248-1/; artifacts/mc_cl1248_loop_error/run_2026-12-18.json, run_2026-12-18_amended.json; adaptive_apex/governance/id_registry.py, tests/test_one_register.py, MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS:
+* a loop recording its own failure is read from the tail, capped to AMBER and paged once per episode: built PROVISIONAL in 6732bd96. `RULING CL-1248`
+* the note's R1 and V1 checker runs are a paid spend, queued with Hussain. `LIMIT — the note reads READY once they run`
+* the page and the census cap reach the standing loops only on a release that carries them. `LIMIT — release cadence, CL-244`
