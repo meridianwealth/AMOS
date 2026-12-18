@@ -2,7 +2,7 @@
 
 Session A5, worktree wt-A5, 2026-12-18. Handed by amos-assistant the same day; A8's research for CL-1433 (`research/R-CL1433-1-life-and-diversification-four-steps.md`, addendum 1735) is read and not repeated. C-O9 is a RULED contract row; every new number below is PROVISIONAL R-CL1440-1 with its break test.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Simulation leg:** scripts/mc_cl1440_edge_life.py
 
@@ -87,3 +87,29 @@ A8's table (`research/R-CL1433-1-life-and-diversification-four-steps.md` section
 - **The level drop after selection is settled as the larger effect (A, B):** Falck et al. attribute part of decay to overfitting; Wiecki et al. and Rej et al. find the out-of-sample shortfall is a level discount driven by search, not a slow decay. **This is the argument the other way, and it bears directly on the design:** a forward-vs-dev LEVEL ratio would read that discount as edge life lost to latency. Only a slope in age since discovery separates the two; pre-mortem 2 and a level-ratio plant carry it.
 - **Identifiability is weak (B, A):** a Sharpe level needs decades to pin (Rej et al.; Bailey & López de Prado's minimum track record); a slope is harder. Consistent with section 1's ~145,000 bars per bucket for a level. No source states a sample size for a pooled decay curve; the gate measures coverage instead.
 - **Form:** Penasse (A, via A8) says a constant exponential is the wrong form; the only sourced alternative here is withdrawn (C, not used). A local linear slope over the ages observed, never extrapolated beyond them, assumes no global form.
+
+## Reconciliation (code, vault, research)
+
+- **Code** has the forward evidence (`forward_edge_check.check`: fresh gross returns after the verdict of record, straddle purged) and per-strategy decay tools (`edge_decay.trend`, `three_plateau`) that work over ONE strategy's own history, not by age since discovery, and nothing that folds forward evidence across strategies by age; `life_remaining.py` measures L only and says no store can give H.
+- **Vault / contract** rules C-O9 as a multiplier on the index: *"the fraction of edge life left after the measured pipeline latency"*; it presumes an edge life can be read.
+- **Research** gives no decay rate in days, and says the shortfall after selection is mostly a level discount (section 2.1).
+- **Why they disagree:** the contract's wording presumes a half-life (an assumption the research does not supply at this horizon); `H_UNMEASURED` is a stale scope (it read the pool, not the forward store); and the fold is an unbuilt intent. Reconciled: C-O9 can be served by a measured BOUND on the loss over L, which is what "fraction of edge life left after L" asks for, without a half-life.
+
+## 3. Step 3 — the recommendation, stated before any pre-registration (2026-12-18)
+
+**Recommendation: O4, PROVISIONAL R-CL1440-1.** Broken alone in section 1, kept because it is the only option that is measured and can reach C-O9's factor; O1, O2, O3 and O6 break on the store or on R4 (c), O5 is grade E (worth pre-registering on unadmitted screened rules, not built here).
+
+1. **A new `adaptive_apex/prospecting/edge_life.py`.** Forward points: for each admitted strategy, its frozen rule replayed gross by `forward_edge_check`'s own arithmetic; each fresh IN-MARKET bar's return divided by that strategy's dev in-market mean, with its age in calendar days since the verdict of record. A strategy is excluded and counted where its dev in-market mean is <= 0 (no edge to lose) or it held fewer than 30 dev in-market bars (chosen a priori, the measurement's own floor). Fit: pooled OLS slope beta of the normalised return on age, standard error clustered by strategy (CR1), critical value Student t with G - 1 degrees of freedom.
+2. **The factor.** life(L) = clip(1 + beta L, 0, 1) for the patch's measured creation latency L (`life_remaining.creation_latency`). **None**, with the reason in the basis, where: L is unmeasured; L exceeds the oldest age read; fewer than 10 strategies contribute (chosen a priori, the gate measures coverage at 8 and 12); or the interval's half-width t·se·L exceeds **0.12** (chosen a priori: the level-error bar R-CL1433-1's sibling term C-O10 was held to, so the two multipliers meet one standard). A positive slope gives 1.0, never more.
+3. **The basis** of every patch carries the fit (bars, strategies, excluded, beta, se) and, where None, which condition withheld it and the half-width reached at that L. `H_UNMEASURED` is retired in favour of that text: it said no store can measure, which section 1 shows is not so.
+4. **Wired once per tick** in `scripts/run_prospecting.py` as `life_remaining=`; an unreadable store gives None with its reason, never 1.0 silently. **Live effect today: none** — L is unmeasured on every patch (0 of 134,735 REGISTERED rows carry `registered_on`), so every patch keeps its prior, now with the fit in its basis. It enforces itself when latency rows arrive.
+
+### 3.1 The seven-item break test
+
+- **Reused holdout:** forward bars are strictly after the verdict of record, never the holdout (addendum 643 (1)), by `forward_edge_check.fresh_window`. Holds.
+- **Hindsight labels:** none; age and verdict day are as recorded. The normaliser is the dev mean, which is in-sample and inflated by selection: that moves the LEVEL (section 2.1), and the factor reads only the slope. Disclosed: an inflated normaliser shrinks beta toward 0, i.e. under-states decay.
+- **Small N per cell:** 12 strategies today, one pooled fit across families (the contract says "for the family"; no family holds more than 4 strategies with fresh bars). Pooled and declared; the 10-cluster floor and the gate's coverage arm carry it.
+- **Uncounted trials:** opens no trial and judges no strategy.
+- **Cost differences:** gross by construction (T-R14's statistic); a cost constant per round trip moves the level, not the slope in age. Declared.
+- **A settled ruling it re-opens:** none. C-O9's form ("fraction of edge life left after the measured pipeline latency") is used as ruled; R-CL1433-1's C-O10 is untouched; T-R14's forward window is read, not changed.
+- **An existing module it duplicates:** none; it calls `forward_edge_check`'s `positions`, `fresh_window`, `verdict_dates` and `life_remaining.creation_latency` rather than copying them. `edge_decay.trend` is per-strategy sub-period decay over its own history, a different question.
