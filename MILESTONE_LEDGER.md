@@ -125757,3 +125757,9 @@ LEFTOVERS:
 * a loop recording its own failure is read from the tail, capped to AMBER and paged once per episode: built PROVISIONAL in 6732bd96. `RULING CL-1248`
 * the note's R1 and V1 checker runs are a paid spend, queued with Hussain. `LIMIT — the note reads READY once they run`
 * the page and the census cap reach the standing loops only on a release that carries them. `LIMIT — release cadence, CL-244`
+
+*Dated note under addendum 1787, 2026-12-18 (session A6, worktree wt-A6, F211 / CL-1248):* the fix-blast addendum 1787 cited as RUNNING has finished. `scripts/fix_blast.py --commit 6732bd96` (ba65eb03 -> 6732bd96, run day 2026-12-18; before rc=0 4843.7 s, after rc=0 4339.4 s): **2 moved beyond noise, 0 appeared, 0 vanished, 0 set aside.** The two that moved are the build's intended effect and nothing else: `H32.fabric.stage4_self` GREEN -> AMBER and `H32.fabric.stage5_cross` GREEN -> AMBER, the loop-stage census no longer reading the fabric GREEN over its own recorded failure (177 cycles). Noise only: `ARCH.append_only.coord_events.jsonl`, which flaps run to run. Record `artifacts/fix_blast/cl1248_2026-12-18.json`. The only thing left on CL-1248 is the note's R1/V1 checker spend, queued with Hussain.
+
+RULINGS: none new (R-CL1248-1 stays PROVISIONAL, as in 1787).
+
+FILES. artifacts/fix_blast/cl1248_2026-12-18.json, MILESTONE_LEDGER.md (this note).

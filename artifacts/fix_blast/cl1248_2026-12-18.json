@@ -1,0 +1,51 @@
+{
+ "after": "6732bd96",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4339.4,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 3801.5,
+  "stderr_tail": ""
+ },
+ "after_sha": "6732bd96",
+ "appeared": [],
+ "base": "6732bd96^",
+ "base_sha": "ba65eb03",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 6732bd96",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4843.7,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/alerts/rules.py",
+  "adaptive_apex/alerts/wording.py",
+  "adaptive_apex/health/loop_error.py",
+  "adaptive_apex/health/loop_stages.py",
+  "adaptive_apex/health/repeat_failure.py",
+  "tests/test_cl1248_loop_recorded_error.py"
+ ],
+ "moved": {
+  "H32.fabric.stage4_self": {
+   "after": "AMBER",
+   "before": "GREEN"
+  },
+  "H32.fabric.stage5_cross": {
+   "after": "AMBER",
+   "before": "GREEN"
+  }
+ },
+ "noise": [
+  "ARCH.append_only.coord_events.jsonl"
+ ],
+ "questions_after": 796,
+ "questions_before": 796,
+ "reading": "READING",
+ "run_on": "2026-12-18",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
