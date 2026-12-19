@@ -2264,12 +2264,12 @@ CLUSTERS = (
     ),
     Cluster(
         key="F212-KRAKEN-TIER-ROUTE",
-        mechanism="Kraken's 60 bps taker tier is not reached: the operator act and the choice between the assets-on-platform and volume routes are undecided, so the registry charges 80 (register row X17, CP-KRAKEN-TIER)",
+        mechanism="crypto cost evidence the registry carries without its scope: the IBKR UK crypto route was never costed against Kraken (CL-1108), and the cost registry's provenance text called Kraken's public schedule refuted without the date it was refuted on (CL-1110); re-founded on these rows 2026-12-18, when CL-778 (the Kraken tier rung, this cluster's founding row) moved to F344-KRAKEN-AOP-DEPOSIT with its own mechanism",
         rows=("1108", "1110"),
-        founded_on=("778",),
+        founded_on=("1108", "1110"),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,
-        note="split on 2026-11-17 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a): a ruling-pending row joined by the F202 / CL-771 sweep left F128-UNPRICED-T2-REGISTRATIONS ruling-blocked; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps",
+        note="split on 2026-11-17 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a): a ruling-pending row joined by the F202 / CL-771 sweep left F128-UNPRICED-T2-REGISTRATIONS ruling-blocked; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps; RE-FOUNDED 2026-12-18 by session A3: CL-778 left for F344-KRAKEN-AOP-DEPOSIT (036f1eaf), so founded_on moves from (\"778\",) to the rows that remain, and the mechanism is restated for them (CL-505: rows begin with founded_on)",
     ),
     Cluster(
         key="F213-PRICEABLE-SPAN",
