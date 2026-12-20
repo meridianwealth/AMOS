@@ -119,6 +119,8 @@ def _record(live: Path, on: str, body: dict) -> None:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("read"); r.add_argument("--on"); r.set_defaults(fn=cmd_read)
