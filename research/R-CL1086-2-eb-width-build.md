@@ -219,3 +219,46 @@ other reasons (`t2_status.json`).
 * Reported, not judged: the stop share and median n at the live limits, and c = 3/4 beside c = 1/2.
 
 **Four-step: step 3 of 4**
+
+## Step 4a — pre-registration (committed before the gate script and before any code)
+
+**Gate:** `scripts/mc_r_cl1086_2_eb_width.py`, committed alone after this section. It carries its
+own reference PrPl-EB (S4 eq. (13)-(15), c = 1/2) and the shipped plug-in
+(`containment.uniform_half_width`), so it runs before the build exists; the build's test then pins
+the shipped module to the gate's reference on fixed inputs.
+
+**Seeds:** fixed 20261221 and 7; fresh: the run day's ordinal. **Worlds:** 4,000 per cell.
+**Horizon:** 230 values (the earlier gate's). **Stop:** the first n ≥ 30 at which the width is
+within the limit; coverage is |mean − true mean| ≤ the width that stopped, among the worlds that stop.
+
+**Cells** (shape : values : declared range : limit):
+
+* **B (BTC fill)**: 80 bps taker fee (the registry's Kraken v2, CLAUDE.md Cost table) + a half-spread
+  resampled from `data/health/venue_fee_measurements.jsonl` BTC-USD (the earlier gate's loader),
+  range [0, 135.0] (Ra, kraken, measured in step 1), limit 40.0 (0.25 × 160).
+* **L (live pool)**: the 33 values of step 1 resampled iid, range [0, 303.68] (Ra, ibkr), limits
+  11.67, 17.88, 24.67 and 101.23 (min, median, the largest "width" member, max; step 1).
+* **N (normal, healthy)**: mean 50, sd 10, clipped into the range only if outside (none expected at
+  ±25 sd), range [0, 303.68], limit 30.
+* **G (lognormal)**: 20 × lognormal(0, 0.75) scaled, range [0, 303.68], limit 20.
+* **X (excursion plant)**: cell B with one value per world replaced at a uniformly drawn position
+  in 1..230 by 140.0 (above the range).
+
+**Criteria (judged):**
+
+* **C1:** E1's coverage at the stop is **≥ 0.95** in every cell with at least 200 stops, on each
+  fixed seed; on the fresh seed **≥ 0.94** (Monte Carlo error at 4,000 worlds is about 0.004).
+* **C2:** in cell X, **no** world is met at an n at or after its planted excursion (X1).
+* **P1 (plant, must read RED for the plug-in):** E0 on cell B covers **< 0.95** among its stops.
+* **T1 (healthy twin, must read GREEN):** E1 on cell N stops in **≥ 0.90** of worlds and covers
+  **≥ 0.95**.
+* **D1:** E1 recomputed on the same 33 live values twice gives the same width to 1e-12.
+
+**Reported, not judged:** stop share and median stop n per cell and limit, for E1 (c = 1/2), E1
+(c = 3/4) and E0; E1's width on the 33 live values and how many of the 33 members it meets.
+
+**Consequences, written now (§3.3 applied):** C1 or C2 failing stops the build. P1 failing (E0
+covers on B) means the build rests on S3 alone and the results say so. T1 failing means E1 is not
+reachable even on healthy data and the build is dropped as not honest.
+
+**Four-step: step 4 of 4 (pre-registration)**
