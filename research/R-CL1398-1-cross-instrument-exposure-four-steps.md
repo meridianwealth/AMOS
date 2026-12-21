@@ -9,7 +9,6 @@ trial 1 Pearson bound, trial 2 rank bound, both NOT ADOPTED). Measurement script
 2026-12-21).
 
 
-**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -221,3 +220,52 @@ a year and is NOT ADOPTED. Either way the failing cells are named and nothing be
 
 Nothing about active strategies (not read across instruments); nothing about fx translation between a paper
 account currency and a vendor's local series; 252 is chosen a priori as one year of daily returns, not tuned.
+
+## 5. Step 4 results, against the pre-registration at 3b890552 (gate committed alone at 1122f35a)
+
+Gate `scripts/mc_cl1398_long_history_lens.py` at 1122f35a, seeds 1398, 20261221 and fresh 2026122114, D 2,000
+per cell; record `artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json`.
+
+**Verdict by the pre-registered rule: NOT ADOPTED**, on one cell. Not void: P-COPY 1.0 / 1.0 / 1.0; T-SECTOR 0.0
+/ 0.0 / 0.0; P-REGIME (the 26-day contrast at rho 0.6, REGIME) 0.954 / 0.951 / 0.956. No high-side failure: every
+world with rho >= 0.95 surfaced at 1.0 (trial 2 failed T3 rho 0.95 at 0.79 / 0.82). The low side fails in ONE
+cell on all three seeds: **REGIME, rho 0.7: 0.135 / 0.146 / 0.151** against 0.10. Every other low-side cell is at
+most 0.0185 (SHOCK, rho 0.7).
+
+| World (seed 1398) | 252-return lens (P4') | 26-day contrast (trial 2's reading) |
+|---|---|---|
+| T3, rho 0.95 | 1.000 | 0.772 |
+| SHOCK, rho 0.7 | 0.0185 | 0.0295 |
+| REGIME, rho 0.0 / 0.5 / 0.6 | 0.000 / 0.000 / 0.0005 | **0.963 / 0.957 / 0.954** |
+| REGIME, rho 0.7 | **0.135** | 0.956 |
+
+### 5.1 What it means, and what it does to R-CL1398-1
+
+The year lens fixes both of trial 2's defects: full power on rho-0.95 copies, and it no longer reads a sell-off
+as a copy (rho 0 to 0.6 pairs in REGIME surfaced at most 0.05%, where the paper-window reading surfaces 95%). It
+fails only where a 0.7 pair spends its last 26 days at 0.95 and double volatility: those days carry about half
+the year's variance, so the pair's realised correlation over the year is well above 0.70, and the lens reports
+what the year shows. By the bar fixed in 4.5 that cell counts as a false surfacing, and the bar does not move
+(R3). **So P4' is NOT ADOPTED, and nothing behavioural is wired.**
+
+**The recommendation, restated with the results:** **neither option as the row asks it. The §46.3 route has
+no object (the bar is a pre-registered gate criterion, not a scenario). Accept the known detection limit: no
+cross-instrument same-exposure reading is wired, CL-1143's same-instrument overlap at intake stays the only
+surfacing, and the limit is recorded in `exposure_overlap`'s docstring.** Two findings go with it, each
+measured: (i) the row's own example is NOT a copy (ISUS / ASML 0.914 on 26 paper days, 0.646 on 240 vendor
+days), and 4 of trial 2's 5 live surfacings fall below 0.70 on a year; (ii) a one-year instrument lens comes
+within one cell of the unchanged bar (power 1.0; false rate at most 0.0185 outside a 26-day 0.95 regime at rho
+0.7). Whether a fourth trial is run is HIS to say: R3 (*"Record it rather than building again on the same
+reading"*) forbids running it in this act, and the obvious candidates, a longer window or one that excludes the
+latest 26 days, are named here and not pre-registered.
+
+**Simulation leg:** scripts/mc_cl1398_long_history_lens.py (a gate with an R24 literal; trial 3, NOT ADOPTED)
+
+**Own measurement:** measured on the live stores (`data/tester/t1_state.jsonl`, `data/tester/registry.jsonl`,
+`data/cache/*_daily.csv`), derived from data, step 1.
+
+**Agreement:** our measurement and the simulation AGREE that a 26-34 day paper window reads the regime, not
+sameness (step 1: 4 of 5 live surfacings fail a year; gate: 95% surfacing of uncorrelated pairs in REGIME), and
+that the year lens has the power the paper window lacked. They DISAGREE with the row's premise (ISUS / ASML is
+not a copy on a year). The governing texts (§46.3, R3) decide the route: no check moves; the year lens fails its
+fixed bar in one cell, so nothing is wired and the limit is recorded.

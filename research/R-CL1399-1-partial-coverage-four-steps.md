@@ -9,7 +9,6 @@ for his ruling. Prior research, read and not repeated: `research/R-CL1143-CL1144
 `step1_measure.log` (measured on the live stores, tree b4b4d6ee, 2026-12-21).
 
 
-**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -219,3 +218,41 @@ adopted by this gate (step 3.4).
 No claim about real universes beyond the paper book's range; no claim about the stress filter; the threshold
 5% is chosen a priori as "more than rarely" and decides only whether the simulation adds evidence, never the
 recommendation's direction (that is §46's sentence).
+
+## 5. Step 4 results, against the pre-registration at 3b890552 (gate committed alone at 1122f35a)
+
+Gate `scripts/mc_cl1399_partial_coverage.py` at 1122f35a, seeds 1399, 20261221 and fresh 2026122113, D 400 per
+cell; record `artifacts/gate/mc_cl1399_partial_coverage_run1_1122f35a.json`. The library check passed on every
+cell (no mismatch abort).
+
+**Verdict by the pre-registered rule: VOID.** O1' and O4' gave a wrong verdict in 8-10 cells per seed (at most
+0.1175, m 5, q 0.5, loadings 0.2 / 0.8). Every such draw is one where pair coverage was COMPLETE (every young
+member had at least 60 returns), so O1' returned the as-built figure on windows shorter than the 500-day truth,
+and sampling put it across the line. The pre-registration's premise, that O1' and O4' are wrong in 0 draws by
+construction, was MINE and false: they are sound against the measured pairs, not against a longer history the
+estimator never sees. That is a defect of the gate's truth, not of the rule, but the rule fixed in 4.5 says VOID
+and VOID stands.
+
+Reported, NOT counted as evidence (a void run): O2 was wrong in 9-11 related cells per seed at >= 5%, up to
+0.53 (m 5, q 0.5, 0.2 / 0.8) and 0.525 (m 30, q 0.5, 0.4 / 0.6), and in each of those O1' abstained on
+62-100% of draws. That is the shape §46's sentence predicts and step 1 measured; it is not leaned on.
+
+### 5.1 What it does to R-CL1399-1
+
+The pre-registration provided for the simulation not supporting the recommendation: the recommendation then
+*"rests on §46's text and the step-1 store reading alone, said so in the ask."* It does. **The recommendation
+stands unchanged: O1', a partial pair coverage fails §46's effective-instrument requirement as NOT MEASURABLE
+(a waiver with its reason), matching `universe_state.assess`.** Its evidence is §46's sentence (A, governing,
+full text) and step 1 (the subset verdict moved NOT MET -> MET on one book as members aged; no instrument
+universe on our stores changes verdict). No second trial is run: R3, and the direction does not depend on it.
+
+**Simulation leg:** scripts/mc_cl1399_partial_coverage.py (a gate with an R24 literal; run 1 VOID, recorded
+above)
+
+**Own measurement:** measured on the live stores (`data/tester/t1_state.jsonl`, `data/cache/*_daily.csv`),
+derived from data, step 1.
+
+**Agreement:** the governing text (§46: unmeasured is not met) and our measurement (the subset verdict follows
+inception dates, NOT MET 1.62 to MET 6.71 on one book) agree on O1'. The simulation adds nothing: its run is
+VOID on a truth defined against a history the estimator never sees, which is the pre-registration's error and
+is recorded as such. Where they disagree: nowhere a decision turns on.
