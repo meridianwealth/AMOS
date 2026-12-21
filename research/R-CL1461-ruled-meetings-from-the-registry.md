@@ -142,3 +142,12 @@ The CL-1020 plants (a crypto prospect meeting the registry; fx in focus) still r
 **Agreement:** the three legs agree that the registry is the one specification and the hand list was stale. They
 disagree on one point: the CL-1461 row attributes all seven names to CL-694, and the code gives AMD.US to addendum 325
 and 009150.KO to R-CL504-1. The code is right; the row's cell is corrected when it is marked FIXED.
+
+### Break test F128-UNPRICED-T2-REGISTRATIONS#1
+- attack the check's own claim :: `tests/test_cost_coverage.py::test_cl1461_red_an_unruled_registration_the_fabric_targets_is_caught` and `tests/test_cost_coverage.py::test_cl1461_red_a_ruled_name_at_another_venue_or_unstepped_version_is_not_ruled` (an unruled NVDA.US, another venue, another schedule_id, an unstepped v3: each read unruled)
+- include files I did not write :: `data/prospecting/targeting_table.json` (the fabric's live table, generated_on 2026-12-21, 120 rows) read by the sealed live lane of `py -3.14 tools/suite_time.py focused --base HEAD --paths adaptive_apex/execution/cost_registry.py tests/test_cost_coverage.py --run -n 8` (live lane 40 collected, 39 passed, the one red CL-1460's)
+- vary the world size :: `tests/test_cost_coverage.py` cuts `_CUT_NO_FX` (4 rows), `_CUT_FX` (7), `_CUT_RULED` (15) hermetic, and the live table (120 rows); the registry at 61 schedules
+- try the obvious fix and show it is wrong :: NOT PERFORMED as a run. The obvious fix (add the seven names to the hand list) was argued wrong, not executed: §2 (C) and §3 of this note say a hand list cannot tell a ruled meeting from an unruled one
+- run it where I did not write the tests :: `py -3.14 tools/suite_time.py focused --base HEAD --paths adaptive_apex/execution/cost_registry.py tests/test_cost_coverage.py --run -n 8` (65 files, among them `tests/test_cost_registry_cl694.py`, `tests/test_cost_registry_cl504.py`, `tests/test_cost_registry_f12_registered.py`, `tests/test_cost_registry_corrections.py`: 1250 collected, 1249 passed, 1 skipped)
+- reproduce on the unchanged code first :: commit 392e9afe (the claim's HEAD): the old `_check_the_meeting_set` on the live table read the seven non-fx meetings and failed, as the row measured on 2026-12-18 (§8)
+- walk it on the AST, not on a string :: NOT PERFORMED; not applicable: the lookup compares schedule identity tuples built by the registry's own builders, and parses no source text
