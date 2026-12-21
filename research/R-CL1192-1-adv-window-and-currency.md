@@ -6,7 +6,7 @@ then build the recommendation PROVISIONAL. Leads carried from A5's
 `research/R-F68-2026-12-21-station1-leads.md` (21036ebf). The cluster's drill note is
 `research/R-F68-2-forward-cost-basis.md`.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -124,3 +124,42 @@ USD 2.14e8 a day x 0.7702.
 3. **C0 is a units error** that flips nothing today and overstates by 30-97%.
 
 RULINGS: none yet.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+Fetched 2026-12-21 by a research leg (full text read where marked; quotes verbatim). Grades: A primary
+regulation or peer-reviewed; B practitioner self-published selling something; C marketing or anecdote.
+
+| grade | source | quoted | what it bears on |
+|---|---|---|---|
+| A (regulation text) | SEC Rule 10b-18, 17 CFR 240.10b-18 (a)(1) and (b)(4), https://www.law.cornell.edu/cfr/text/17/240.10b-18 | "ADTV means the average daily trading volume reported for the security during the four calendar weeks" "preceding the week in which the Rule 10b-18 purchase is to be effected"; purchases "effected on any single day must not exceed 25 percent of the ADTV for that security" | a one-day participation cap measured over the last FOUR WEEKS (about 20 bars), lagged a week; a mean, not a median. Scope: an issuer's buy-back safe harbour, not a cost estimate |
+| A (regulation text) | SEC Rule 144(e)(1)(ii), 17 CFR 230.144, https://www.law.cornell.edu/cfr/text/17/230.144 | "The average weekly reported volume of trading in such securities ... during the four calendar weeks" "preceding the filing of notice" | a volume ceiling read over the last four weeks. Scope: affiliate resales |
+| A (regulator's text, a PROPOSAL, not adopted) | SEC proposed Rule 22e-4 amendments, 87 FR (16 Dec 2022), Rel. 33-11130, section II.A.1, https://www.govinfo.gov/content/pkg/FR-2022-12-16/html/2022-24376.htm | "as measured over the preceding 20 business days." "The 20 business day period is intended to strike a balance between longer periods that are less reflective of current conditions and shorter periods that can be skewed easily by an abnormally high or low volume day." It cites vendor models with "data lookback periods of 30 days or more that made them slowly adjust to changing market conditions"; funds' look-backs ranged "from 10 days to 6 months" (fn. 90) | the closest use to ours (a participation share of ADV setting how much can be traded), and the one text that weighs both failure modes. Weight: a proposal; its adoption was dropped in 2024 (secondary law-firm summaries only, not read at source), so it shapes, it does not decide |
+| A (peer-reviewed, the square-root law widely replicated) | Toth et al. 2011, Phys. Rev. X 1, 021006, section 1 and Fig. 1, https://arxiv.org/html/1105.1694v3 | "V the daily traded volume, both quantities measured contemporaneously to the trade"; "sigma and V are the daily volatility and daily volume measured the day the metaorder is executed" | the V that governs impact is the CURRENT day's, which no window has ex ante; it argues for a current-conditions estimate and against any history that reaches back decades |
+| AGAINST short windows | the 22e-4 proposal above, its own words | windows that "can be skewed easily by an abnormally high or low volume day" | the noise cost of a short window, measured on our stores in step 1 (W20 moves up to 58.6% in a day) |
+| ABSTRACT ONLY — NOT USED | Bialkowski, Darolles & Le Fol 2008, J. Banking & Finance 32:1709-1722 (volume split into market and stock-specific ARMA/SETAR parts; intraday VWAP scope) | not quoted | a forecast-from-history argument; not read in full, so it shapes nothing |
+| NOT OBTAINED | Almgren, Thum, Hauptmann & Li 2005; Frazzini, Israel & Moskowitz "Trading Costs"; ESMA34-39-882/897 liquidity stress-test guidelines | compressed PDFs the leg could not decode | no claim is made from them |
+
+**At each break of step 1:**
+
+- **W-all.** No source read uses, supports or tests a whole-history window. Every regulatory window read is
+  four weeks or 20 business days, and the impact literature's V is the same day's. The break (a 2008 median
+  deciding ISUS's viability) is what the 22e-4 text calls a period "less reflective of current conditions",
+  at the extreme.
+- **W20.** The weight of the primary texts: three of three regulatory windows are four weeks / 20 business
+  days. The one quoted counter-argument (an abnormal day skews a short window) is the 22e-4 text's, which
+  chose 20 days anyway, for a MEAN. Our figure is a MEDIAN, which an abnormal day moves far less than a
+  mean (one day is one rank of twenty).
+- **W63.** Inside the 22e-4 proposal's reported fund practice ("from 10 days to 6 months"); no source
+  chooses it.
+- **W250.** Inside the same reported range at its long end; the proposal names the cost of long windows,
+  "slowly adjust to changing market conditions" (step 1: ATEYY's W250 is 0.43 of its W20).
+- **C0 / C1.** No source is needed for a units identity: a ceiling compared with GBP capital must be in GBP.
+  The conversion rate's source is the estate's own cached cross on or before the as-of day (derived from
+  data), the reading `adaptive_apex/series/seam_repair.cache_usd_leg` and `series_clock._usd_leg` already make.
+- **Crypto.** `impact_estimate.daily_notional`'s own docstring is the owner (R4 step 2), not literature.
+
+**Where the sources and our stores disagree.** The regulations read a MEAN; we read a MEDIAN. Not a
+conflict to resolve: the median is the estate's existing choice (CAPACITY_PARTICIPATION's docstring,
+"median daily dollar volume", not questioned by the row), and it is the more robust of the two against the
+abnormal day the 22e-4 text warns of.
