@@ -86,3 +86,43 @@ def test_plant_e_run_prospecting_applies_no_life_factor():
     assert calls, "PatchEvidence call not found"
     for c in calls:
         assert "life_remaining" not in {k.arg for k in c.keywords}
+
+
+# Build part 2 (2026-12-21, session A5): the fold is read once per tick and
+# reaches every patch's basis. Plants f-h are RED on 9df15a71 (no
+# forward_fold; run_prospecting calls life_basis(p, _lat) bare).
+
+def test_plant_f_forward_fold_reads_and_fits():
+    from adaptive_apex.prospecting.life_remaining import forward_fold
+    f, why = forward_fold("unused", reader=lambda repo: (_strats(-0.01), None))
+    assert why is None and f is not None and f.beta is not None
+    assert f.strategies == 12
+
+
+def test_plant_g_unreadable_store_is_none_with_its_reason():
+    from adaptive_apex.prospecting.life_remaining import forward_fold
+
+    def boom(repo):
+        raise OSError("disk gone")
+    f, why = forward_fold("unused", reader=boom)
+    assert f is None and "unreadable" in why and "disk gone" in why
+    f2, why2 = forward_fold("unused", reader=lambda repo: ([], "no frozen rules"))
+    assert f2 is None and why2 == "no frozen rules"
+
+
+def test_plant_h_run_prospecting_passes_the_fold_to_every_basis():
+    tree = ast.parse((REPO / "scripts" / "run_prospecting.py").read_text(encoding="utf-8"))
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and getattr(n.func, "id", None) == "life_basis"]
+    assert calls, "life_basis call not found"
+    for c in calls:
+        assert {"forward", "forward_why"} <= {k.arg for k in c.keywords}
+    folds = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and getattr(n.func, "id", None) == "forward_fold"]
+    assert len(folds) == 1, "the fold is read once per tick"
+
+
+def test_twin_forward_fold_on_too_little_evidence_fits_no_slope():
+    from adaptive_apex.prospecting.life_remaining import forward_fold
+    f, why = forward_fold("unused", reader=lambda repo: (_strats(-0.01, n=1), None))
+    assert why is None and f.beta is None and "no slope" in f.text()

@@ -383,7 +383,7 @@ def main() -> int:
             from adaptive_apex.prospecting.diversification import (
                 basket_returns, patch_diversification)
             from adaptive_apex.prospecting.life_remaining import (
-                creation_latency, life_basis)
+                creation_latency, forward_fold, life_basis)
             from adaptive_apex.research.held_book import load_held_book
             _book, _ = load_held_book(REPO)
             # Each patch basket is built once: C-O10 above and the taxonomy
@@ -467,6 +467,12 @@ def main() -> int:
             _lat = creation_latency(
                 read_pool(REPO / "data" / "trials" / "kc4_pool.jsonl"),
                 _registry, lambda i: inst_patch.get(research_to_inst.get(i)))
+            # F321 / CL-1440 (PROVISIONAL R-CL1440-1): the forward edge-life
+            # fold, read once per tick and REPORTED in each patch's C-O9
+            # basis; never applied as the factor (life_remaining.NOT_APPLIED).
+            _fwd, _fwd_why = forward_fold(REPO)
+            print("edge life: " + (_fwd.text() if _fwd is not None
+                                   else f"forward fold unread ({_fwd_why})"))
             print(f"diversification: "
                   f"{sum(1 for v in _div.values() if v.value is not None)} of "
                   f"{len(_div)} patch(es) measured against a held book of "
@@ -492,7 +498,9 @@ def main() -> int:
                     diversification=_div[p].value,
                     crowding=_crowd.get(p),
                     factor_basis=(("diversification", _div[p].basis),
-                                  ("life_remaining", life_basis(p, _lat)),
+                                  ("life_remaining", life_basis(
+                                      p, _lat, forward=_fwd,
+                                      forward_why=_fwd_why)),
                                   ("crowding", _cbasis)),
                     passes=patch_pass.get(p, (None, None))[0],
                     pass_attempts=patch_pass.get(p, (None, None))[1])

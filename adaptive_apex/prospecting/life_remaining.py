@@ -102,6 +102,26 @@ NOT_APPLIED = ("NOT APPLIED as the factor: R-CL1440-1's gate "
                "the loss is below its own error, so the index keeps its prior")
 
 
+def forward_fold(repo, *, reader=None):
+    """F321 / CL-1440 (PROVISIONAL R-CL1440-1), build part 2: the forward fold,
+    read ONCE per fabric tick for every patch's C-O9 basis.
+
+    Returns `(fit, None)` or `(None, why)`. A store that cannot be read, or a
+    reader that raises, gives None with its reason: never a fit of nothing and
+    never a factor of 1.0 read silently. `reader` is the store reader
+    (`edge_life.strategies_from_stores` by default), injectable for tests."""
+    from adaptive_apex.prospecting import edge_life
+    read = reader or edge_life.strategies_from_stores
+    try:
+        strategies, why = read(repo)
+    except Exception as exc:          # the basis records it; the tick goes on
+        return None, f"forward stores unreadable: {type(exc).__name__}: {exc}"
+    if why:
+        return None, why
+    points, excluded = edge_life.normalise(strategies)
+    return edge_life.fit(points, excluded), None
+
+
 def life_basis(patch_id: str,
                latency: Mapping[str, Tuple[Optional[float], int, int]],
                forward=None, forward_why: Optional[str] = None) -> str:

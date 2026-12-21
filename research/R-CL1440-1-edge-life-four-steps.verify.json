@@ -48,15 +48,6 @@
    "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
   },
   {
-   "key": "2e6e9ee5c8270704",
-   "claim": "Live effect today: none — L is unmeasured on every patch (0 of 134,735 REGISTERED rows carry registered_on), so every patch keeps its prior, now with the fit in its basis.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "134,735 figure appears only in research note",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
-  },
-  {
    "key": "33d23b3cf0037bbd",
    "claim": "R-CL1433-1's C-O10 is untouched;",
    "verdict": "LEAD",
@@ -100,6 +91,15 @@
    "file": "research/R-CL1440-1-edge-life-four-steps.md",
    "why": "3 bars/day rate stated only in research note",
    "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "492ab0d9486743d9",
+   "claim": "~~Wired once per tick in scripts/run_prospecting.py as life_remaining=; an unreadable store gives None with its reason, never 1.0 silently.~~ (Struck 2026-12-21 by A5.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "scripts/run_prospecting.py",
+   "why": "no life_remaining= kwarg or forward_fold; only life_basis(p,_lat) at line 495",
+   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
   },
   {
    "key": "4a79e688344d2f4b",
@@ -192,6 +192,15 @@
    "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
   },
   {
+   "key": "8909343f8d3210fc",
+   "claim": "The results below DROPPED the factor, so no life_remaining= is passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_prospecting.py",
+   "why": "line 495 passes life_basis without forward; no life_remaining= argument",
+   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
+  },
+  {
    "key": "8b841e6f5af4031f",
    "claim": "The bound-based factor would move the index on noise, by more than the prior it replaces. That is the finding R3 asks to be recorded rather than built over: section 1's arithmetic was right that the interval narrows with L, and wrong to rea",
    "verdict": "VERIFIED",
@@ -208,6 +217,15 @@
    "file": "adaptive_apex/prospecting/edge_life.py",
    "why": "docstring says inflated normaliser shrinks beta, understates decay",
    "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "97e78c103f2ec59f",
+   "claim": "An unreadable store gives None with its reason, never a fit of nothing.) Live effect today: none — L is unmeasured on every patch (0 of 134,735 REGISTERED rows carry registered_on), so every patch keeps its prior, now with the fit in its ba",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/life_remaining.py",
+   "why": "no store reader exists; 134,735 count not found or checkable",
+   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
   },
   {
    "key": "9934e84be6772e9a",
@@ -252,15 +270,6 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
    "why": "1440 GREEN; other two seeds J3 fails, RED",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
-  },
-  {
-   "key": "b2efd4df0301bf2c",
-   "claim": "Wired once per tick in scripts/run_prospecting.py as life_remaining=; an unreadable store gives None with its reason, never 1.0 silently.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "scripts/run_prospecting.py",
-   "why": "life_basis called without fit; no life_remaining= wiring",
    "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
   },
   {
@@ -325,6 +334,15 @@
    "file": "adaptive_apex/prospecting/edge_life.py",
    "why": "pooled OLS, CR1 cluster se, Student t on G-1",
    "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "fb9afae09eaf0d17",
+   "claim": "As built, at build part 2: life_remaining.forward_fold is called once per tick in scripts/run_prospecting.py and passed to every patch's life_basis as forward= / forward_why=.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/prospecting/life_remaining.py",
+   "why": "forward_fold exists in no .py; only creation_latency and life_basis",
+   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
   }
  ],
  "runs": [
@@ -353,6 +371,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 1,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "b6f1fb03-9ec6-44e7-9760-99c69863731f",
+   "cost_usd": 0.27059140000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
    "as_of": "2026-12-21"
   }
  ]
