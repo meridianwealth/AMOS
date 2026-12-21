@@ -2,7 +2,7 @@
 
 F118-RELEASE-GATE-CLEARING, row CL-1470. Research only; nothing is built and nothing about the gate is changed (R3).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, measured on our stores, and every option broken alone
 
@@ -122,6 +122,47 @@ read at abstract depth, or not fetched, is NOT USED.
   gate's control (a ruled build in another session), which is the condition it names for an update.
 - No source read discusses deterministic simulation seeds or one-count margin misses; that part rests on step 1's
   measurement alone.
+
+## 3. Step 3 — the options refined from the sources, broken again, and the recommendation
+
+### 3.1 The options broken again with the sources
+
+| Option | Step 1 and 1b (our stores) | Step 2 (sources) | Standing |
+|---|---|---|---|
+| O1 keep the gate as pre-registered; RED stands | true to its rule, but it holds every release gate at FAIL while the advantage it tests holds at p about 1e-29 pooled | OSF's policy admits an update for an event outside the registrant's control, which CL-966 is; Lakens: a deviation that raises validity can be justified | stands as the fallback |
+| O2 re-register on fresh seeds, every-cell B1 unchanged | near a coin toss after CL-966 (2 of 8 seeds fail) | Lakens: a deviation must be evaluated for severity; a criterion that passes by luck has none | broken: it would turn the gate green or red by the seeds drawn |
+| O3 carry onto the shipped path | no arm is mis-pinned | — | broken |
+| O4 undo CL-966 | R3 forbids it | — | refuted |
+| O5 re-register B1 pooled per k over fresh seeds, the same 0.05 margin and p < 0.01, per-seed rates reported | clears the margin by 0.013 at k = 4 pooled over eight seeds | Claesen et al.: the deviation must be disclosed, so round 1 (this red) is reported beside it; Lakens: its severity is evaluated (below) | stands |
+| O6 drop the margin | weaker than the registration | — | refuted |
+
+### 3.2 Break-test (addendum 411's seven), on O5
+
+- **Reused holdout:** the gate's three seeds and seeds 1-5 are now seen; O5 is run only on fresh seeds declared in its
+  pre-registration, and the seen seeds are reported, not scored.
+- **Hindsight labels:** the pooled form is chosen after seeing that one cell fails. That is disclosed, and the
+  pre-registration fixes the form and the margin before any fresh seed runs.
+- **Small N per cell:** this is what O5 answers: about 240 B-HOLD draws a cell make the every-cell reading a lottery
+  near the margin; pooling five fresh seeds gives about 1,200 a k.
+- **Uncounted trials:** the readings so far (the gate's run, the two hash runs, seeds 1-5 on two commits) are listed in
+  this note; none is scored by O5.
+- **Cost differences:** none; it is a simulation gate.
+- **A settled ruling it re-opens:** the gate's pre-registration (prereg sha1 7bfc5571) is a ruled record; O5 amends its
+  decision B, which is exactly why it goes to Hussain by the §46.3 route.
+- **An existing module it duplicates:** none; the test re-reads the shipped gate's own `run_b_seed` and pins its blob.
+
+**Severity (Lakens), evaluated:** O5 keeps the 0.05 margin and the p < 0.01 bar; it loses only the every-cell
+requirement. A planted world where HOLD is no better than END must still read "not over": the gate's own B-PLANT arm
+reproduces B-END, so pooled B-PLANT against B-END is that plant.
+
+### 3.3 Recommendation
+
+**Re-register decision B's B1 in the pooled form, O5, by the §46.3 route: per k, B-END's permissive rate pooled over
+fresh seeds exceeds B-HOLD's by at least 0.05 with a one-sided two-proportion p below 0.01, with each seed's rates
+reported and round 1 (this red) reported beside it.** Reason, from steps 1, 1b and 2: CL-966, a ruled build, moved the
+every-cell reading to a coin toss (2 of 8 seeds fail) while the advantage B1 exists to establish holds plainly pooled
+(0.063, p about 1e-29); keeping the margin and the significance bar keeps the gate's severity, and disclosing the
+deviation is what the sources ask. O1 (leave it red) is the fallback if he declines.
 
 ## Limits
 
