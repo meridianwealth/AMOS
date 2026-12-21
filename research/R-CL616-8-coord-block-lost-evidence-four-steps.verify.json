@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "note": "research/R-CL616-8-coord-block-lost-evidence-four-steps.md",
+ "claims": [
+  {
+   "key": "0b625e1aac158abe",
+   "claim": "Not void: the full block passes a coordinator at m 4 in 0.978 / 0.979 / 0.978 of blocks.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "m4 full_pass 0.978/0.979/0.978 on all three seeds",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "0cbb70b9260a2bf6",
+   "claim": "Chases per 14 days, m (seed 6168): 8; Full block passes: 0.595; Recorded half passes: 0.980; Half passes, of truly failing blocks: 0.950",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "m8: 0.595, 0.980, 0.950 match",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "19d1d87a36684dcd",
+   "claim": "5.3 makes a method chosen after the loss weak where the loss is substantial; a PASS on the surviving half would rest on the half that held fewer of his turns.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:9df57d10e",
+   "why": "ICH E9 5.3 reading is only in the research note",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "2ac1ee48b05ac0c9",
+   "claim": "Chases per 14 days, m (seed 6168): 12; Full block passes: 0.156; Recorded half passes: 0.846; Half passes, of truly failing blocks: 0.818",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "m12: 0.156, 0.846, 0.818 match",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "33df6031a2634c79",
+   "claim": "5.3: a missing-data method is valid chiefly when pre-defined, with a sensitivity analysis where the loss is substantial), our measurement (the block's last seven days carry no inbound or human record, and no transcript holds them) and the s",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "Measurement and simulation hold; E9 5.3 only in note",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "440c46ebdeeb987b",
+   "claim": "Gate scripts/mc_cl616_8_partial_block.py at 20ba2b21, seeds 6168, 20261221 and fresh 2026122116, D 50,000 per m; record artifacts/gate/mc_cl616_8_partial_block_run1.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "D 50000 and the three seeds match the record",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "5f47fb639c3afda6",
+   "claim": "Small N per cell: the new block is the ruled 14 days, complete by rule (b).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:9df57d10e",
+   "why": "Small-N pre-mortem cell exists only in the note",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "6d643e951bfb776c",
+   "claim": "Scored on the half the record kept, the ruled bar passes about four in five coordinators who fail it over the full 14 days (m 12), and more than half at m 16, twice the ruled ceiling.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "0.818 at m12, 0.582 at m16, ceiling 8",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "6ee340361132f236",
+   "claim": "B3': record the first block UNSCORABLE (days 2026-11-21 to 11-27 have no inbound or human record), and run a fresh 14-day block from a DAY 0 he names, with every ruled figure unchanged, once a daily keep is scheduled and a missing-day rule ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/coord_events.jsonl",
+   "why": "Zero human/inbound events for 11-21 to 11-27; recommendation in commit",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "86c64ba1ed76eaa6",
+   "claim": "Chases per 14 days, m (seed 6168): 10; Full block passes: 0.331; Recorded half passes: 0.932; Half passes, of truly failing blocks: 0.899",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "m10: 0.331, 0.932, 0.899 match",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "880c6b4ef3293a97",
+   "claim": "Chases per 14 days, m (seed 6168): 16; Full block passes: 0.022; Recorded half passes: 0.591; Half passes, of truly failing blocks: 0.582",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "m16: 0.022, 0.591, 0.582 match",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "b75a19346252741f",
+   "claim": "Cost differences: 14 more days without an assigned coordinator role (the role is unassigned today either way: the first block was never labelled).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:9df57d10e",
+   "why": "Cost-difference and unassigned-role claim only in the note",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "b9536a3270ab20eb",
+   "claim": "The recommendation stands: B3', the first block recorded UNSCORABLE (days 2026-11-21 to 11-27 have no inbound or human record), and a fresh 14-day block from a DAY 0 he names, every ruled figure unchanged, once keep is scheduled daily and a",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:9df57d10e",
+   "why": "Commit message states the B3 recommendation as claimed",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "cb522addba4a6bd8",
+   "claim": "B3' (the recommendation's mechanism): record RP-COORD-1's first block UNSCORABLE, with its reason (block days 8-14, 2026-11-21 to 11-27, carry no inbound or human events; no transcript holds them), never PASS or FAIL; then a fresh 14-day bl",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/coord_events.jsonl",
+   "why": "Days 11-21..27 have no human/inbound events; figures in code",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "cdcdcfe87e951445",
+   "claim": "A settled ruling it re-opens: a8038cde's block (its days and bars are kept; only which 14 days is asked), and the keep's \"no scheduler\" LIMIT (addendum 1786), which (a) closes.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1786 records the 'no scheduler' LIMIT; block in code",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "d5bde13f59816ee7",
+   "claim": "B3 stands, and its own break (pre-mortem (ii)) names what it needs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:9df57d10e",
+   "why": "Only the note's pre-mortem backs this; commit names B3 only",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "d5c9bcadbd719b6b",
+   "claim": "Change set when ruled: coord_speed.score_block (UNSCORABLE on a missing day), a scheduled task for keep (a .claude/scheduler act, his), the block's new DAY 0 (his).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/governance/coord_speed.py",
+   "why": "score_block has no UNSCORABLE yet; change list only in note",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "ebba164bac124cf3",
+   "claim": "Simulation leg: scripts/mc_cl616_8_partial_block.py (a gate with an R24 literal;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_8_partial_block_run1.json",
+   "why": "Gate record carries an R24 block with plant and twin",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  },
+  {
+   "key": "f628a649730851e2",
+   "claim": "B1' (the alternative): score the 14-day window as it stands, marked PARTIAL with the missing days named.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:9df57d10e",
+   "why": "B1' alternative appears only in the research note",
+   "run": "c17abd5c-4d59-4146-a635-71c120e5fb65"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c17abd5c-4d59-4146-a635-71c120e5fb65",
+   "cost_usd": 0.3362107,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 19,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

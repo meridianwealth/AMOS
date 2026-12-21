@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL616-8-coord-block-lost-evidence-four-steps.md",
+ "rows": [
+  {
+   "key": "c5bbd939681b35e3",
+   "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "cf71282b-8ffd-4c17-b06f-e1a3b99c3480"
+  },
+  {
+   "key": "ea4ecb29f7db9e41",
+   "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "cf71282b-8ffd-4c17-b06f-e1a3b99c3480"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "cf71282b-8ffd-4c17-b06f-e1a3b99c3480",
+   "cost_usd": 0.10678119999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

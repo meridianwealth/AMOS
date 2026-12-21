@@ -1,0 +1,20 @@
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Not void: the full block passes a coordinator at m 4 in 0.978 / 0.979 
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Chases per 14 days, m (seed 6168): 8; Full block passes: 0.595; Record
+LEAD         git:9df57d10e                            5.3 makes a method chosen after the loss weak where the loss is substa
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Chases per 14 days, m (seed 6168): 12; Full block passes: 0.156; Recor
+LEAD         artifacts/gate/mc_cl616_8_partial_block_ 5.3: a missing-data method is valid chiefly when pre-defined, with a s
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Gate scripts/mc_cl616_8_partial_block.py at 20ba2b21, seeds 6168, 2026
+LEAD         git:9df57d10e                            Small N per cell: the new block is the ruled 14 days, complete by rule
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Scored on the half the record kept, the ruled bar passes about four in
+VERIFIED     data/governance/coord_events.jsonl       B3': record the first block UNSCORABLE (days 2026-11-21 to 11-27 have 
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Chases per 14 days, m (seed 6168): 10; Full block passes: 0.331; Recor
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Chases per 14 days, m (seed 6168): 16; Full block passes: 0.022; Recor
+LEAD         git:9df57d10e                            Cost differences: 14 more days without an assigned coordinator role (t
+VERIFIED     git:9df57d10e                            The recommendation stands: B3', the first block recorded UNSCORABLE (d
+VERIFIED     data/governance/coord_events.jsonl       B3' (the recommendation's mechanism): record RP-COORD-1's first block 
+VERIFIED     MILESTONE_LEDGER.md                      A settled ruling it re-opens: a8038cde's block (its days and bars are 
+LEAD         git:9df57d10e                            B3 stands, and its own break (pre-mortem (ii)) names what it needs.
+LEAD         adaptive_apex/governance/coord_speed.py  Change set when ruled: coord_speed.score_block (UNSCORABLE on a missin
+VERIFIED     artifacts/gate/mc_cl616_8_partial_block_ Simulation leg: scripts/mc_cl616_8_partial_block.py (a gate with an R2
+LEAD         git:9df57d10e                            B1' (the alternative): score the 14-day window as it stands, marked PA
+wrote R-CL616-8-coord-block-lost-evidence-four-steps.verify.json: commit it with the note
