@@ -4035,6 +4035,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a register row's shape broken at commit on the fault-log table,
     # unwatched by the row-shape guard
     "CL-1496": "K05",
+    # CL-1469's historical rows: a dated correction event labels the 89
+    # unlabelled -NESTED trials
+    "CL-1479": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
