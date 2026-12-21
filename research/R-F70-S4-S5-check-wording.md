@@ -139,3 +139,40 @@ information. That is W3, from the literature's side. Against: recorded factors c
 own invariant, and its question is what it must catch (seed 739539: a rescale), which step 1 measured.
 
 **Four-step: step 2 of 4**
+
+
+## 3. Step 3: the options refined, and the recommendation
+
+**S4, refined: S4-B′.** Step 1 broke S4-A on the live store (it bars 29 of the 34 records the step fixes)
+and S4-C on its own purpose (it drops the bar on a guess). Step 2 says a price step alone cannot tell a
+small split from a dividend, so the bar must stay wherever the noise rule alone decides. A witness reading
+adds information only where the witness and the series differ in kind: a raw intraday series beside the
+vendor's adjusted daily. S4-B′, worded:
+
+> *where the noise rule alone decides (daily, or a factor too small for the witness to read), a raw split
+> DEEP under the noise line is never applied at a guess; where a witness reading decides a factor that
+> small, it is applied only exactly (S1's standard), and a series whose own basis could carry a dividend
+> of that size (split-adjusted but not dividend-adjusted, W3) is REPORTED, deciding nothing, as a stated
+> limit.*
+
+W3 is reported, not gated, because its premise (an intraday series that is split-adjusted but not
+dividend-adjusted) is one the vendor says it never serves (*"does not retroactively adjust historical
+intraday prices for later stock splits or dividends"*) and the live cache holds none (CL-1114 note,
+sections 5 and 7). If such a series ever appears, the report names it; that is the limit, carried.
+
+**S5, refined: S5-C.** Step 1 broke S5-A (it reds every served cut) and S5-B (it misses a cut at a
+non-record bar and an undeclared cut). S5-C, worded:
+
+> *a .US DAILY series (the vendor's adjusted close) is never RESCALED: every served row is a row the
+> vendor served; where history is withheld, the cut is at a split record's bar and the reader's record
+> declares it (the break, its z, its state and its reference).*
+
+Seed 739539's plant (a rescale) stays RED under it.
+
+**Recommendation.** Adopt **S4-B′** and **S5-C**, each as its own §46.3 repair, each landing only with
+the build ruling it rides on (S4-B′ with R-CL1114-1, which turns `LOCATED_STEP` on; S5-C with
+R-CL1442-1, which turns `CUT_SERVED` on). The alternative for each is to keep the check as it is
+(S4-A, S5-A) and leave the build switched off, with the gap stated. Neither wording moves a number: both
+restate what each check is for, as measured in step 1.
+
+**Four-step: step 3 of 4**
