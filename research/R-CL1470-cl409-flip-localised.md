@@ -2,7 +2,7 @@
 
 F118-RELEASE-GATE-CLEARING, row CL-1470. Research only; nothing is built and nothing about the gate is changed (R3).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, measured on our stores, and every option broken alone
 
@@ -67,6 +67,32 @@ scratchpad and runs section B there.
 | O4 revert or narrow CL-966 so B-END reads 53 again | It undoes a ruled build to turn a gate green, which R3 forbids outright | refuted |
 
 **What step 1 leaves.** O1 or O2. Each is a ruling on a pre-registered gate, not engineering's call.
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+Fetched 2026-12-21 by a research leg of this session. Each source is quoted only from the text actually read; a source
+read at abstract depth, or not fetched, is NOT USED.
+
+| Grade | Source | Read | Verbatim | Bears on |
+|---|---|---|---|---|
+| A | Claesen, Gomes, Tuerlinckx & Vanpaemel 2021, "Comparing dream to reality: an assessment of adherence of the first generation of preregistered studies", *R. Soc. Open Sci.* 8(10):211037; https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8548785/fullTextXML | full text (peer-reviewed; replication not checked; n = 27 studies from one journal) | *"Two out of 27 preregistered studies contained no deviations from the preregistration plan."* and *"Nine studies disclosed none of the deviations."* | O2: deviations are the norm; the failure is an undisclosed one. A re-registration must name the old result beside the new |
+| B | Lakens, D., *Improving Your Statistical Inferences*, ch. 13 §13.5 "Deviating from a Preregistration", https://lakens.github.io/statistical_inferences/13-prereg.html (an open textbook; nothing sold found) | full text of the section | *"It can also be justified to deviate from a preregistration if doing so increases the validity of the inference."* and *"Some deviations have no impact on the test severity, while others decrease the severity substantially"* | O2 is admissible only where it raises validity and its loss of severity is evaluated. **Argues the other way** on severity |
+| C | OSF Help, "Preregistration", https://help.osf.io/article/145-preregistration (the registry operator's own policy) | full text (first 100k of ~107k characters) | *"The changes should be implemented only to reflect events outside your control or include unexpected anomalies."* | O1's side: amend only for events outside the registrant's control. CL-966 is such an event for this gate (another session's ruled build) |
+| A | Dwork et al. 2015, "Generalization in Adaptive Data Analysis and Holdout Reuse", arXiv 1506.02629 | abstract-only; **NOT USED** | — | — |
+| A | Nosek, Ebersole, DeHaven & Mellor 2018, "The preregistration revolution", *PNAS* 115(11) | abstract-only; **NOT USED** | — | — |
+| A | Lakens 2024 (Collabra), Gelman & Loken, Simmons et al. 2011 | not fetched in full text; **NOT USED** | — | — |
+
+### 2.1 What the sources add to step 1
+
+- **O2 is a disclosed deviation, not a hidden one**, if it is taken: Claesen et al. measure undisclosed deviations as
+  the failure, so a re-registration must carry round 1 (this red) beside its own result.
+- **Lakens' severity test cuts both ways.** Re-running the same three seeds after seeing 49 is a deviation that lowers
+  severity (the outcome on those seeds is known). Fresh seeds, declared before any run, keep it; the claim that fresh
+  seeds avoid reuse is our reasoning, not a sourced finding (Dwork et al. were read only at abstract depth).
+- **The source that argues against amending, OSF's policy, also admits this case:** CL-966 is an event outside the
+  gate's control (a ruled build in another session), which is the condition it names for an update.
+- No source read discusses deterministic simulation seeds or one-count margin misses; that part rests on step 1's
+  measurement alone.
 
 ## Limits
 
