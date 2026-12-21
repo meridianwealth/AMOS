@@ -5,8 +5,6 @@ logged by session A2 and joined to F120-NIGHTLY-OVER-ITS-LIMIT. One ask,
 **R-CL1476-1**: what the watch reads, and the line at which it warns. Research
 only until section 4's pre-registration is committed.
 
-**Four-step: step 3 of 4**
-
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -129,12 +127,12 @@ the raw text. R1 re-fetches them. PDFs did not render and are marked UNFETCHED.
 |---|---|---|---|---|
 | A | He, Dai, Gu, "TFix+: Self-configuring Hybrid Timeout Bug Fixing for Cloud Systems", arXiv:2110.04101 (https://ar5iv.labs.arxiv.org/html/2110.04101) | "If the timeout value is set to be too small, the system will experience repeated failures due to frequent timeout."; "a fixed timeout setting cannot handle unexpected workload changes or environment fluctuations." | 91 timeout bugs in six Apache systems (16 reproduced). It SETS limits from a workload regression padded by 2x its worst fitting error. It does not warn. Preprint: peer review not confirmed, so A may be overstated. | That a limit fixed at one workload goes stale as the workload grows (1.0 step 3). Its 2x pad over a measured worst sits beside addendum 984's 3x. |
 | B | Beyer et al., *Site Reliability Engineering*, ch. 6 (Google publishes it and sells cloud) (https://sre.google/sre-book/monitoring-distributed-systems/) | "Latency increases are often a leading indicator of saturation."; "It looks like your database will fill its hard drive in 4 hours."; "the idea that most of your requests are near the mean is just hopeful thinking" | Doctrine for request latency, no measured N. | Warn on the rising duration before the limit. Read the tail, not the mean. |
-| B | Same chapter, **ARGUES THE OTHER WAY** | "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts"; the symptom-versus-cause distinction "is one of the most important distinctions in writing good monitoring" | Same as above. | A duration warning is a cause, not a symptom. Against PAGING on it, and against a complex rule. |
+| B | Beyer et al., *Site Reliability Engineering*, ch. 6, the same chapter (https://sre.google/sre-book/monitoring-distributed-systems/), **ARGUES THE OTHER WAY** | "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts"; the symptom-versus-cause distinction "is one of the most important distinctions in writing good monitoring" | Same as above. | A duration warning is a cause, not a symptom. Against PAGING on it, and against a complex rule. |
 | B | Google SRE Workbook ch. 5, "Alerting on SLOs" (https://sre.google/workbook/alerting-on-slos/), **ARGUES THE OTHER WAY** | "Precision is low: The alert fires on many events that do not threaten the SLO."; "Precision: The proportion of events detected that were significant." | Error-rate SLOs only. | Against grading one sample. Precision and recall are the scoring yardstick for the gate. |
 | B | Brendan Gregg, "The USE Method" (Gregg sells books and consulting) (https://www.brendangregg.com/usemethod.html) | "a total utilization of, say, 70% can hide short bursts of 100% utilization" | Device utilisation, not job time against a limit. | Against reading an average. The worst sample is the one that meets the limit. |
 | B | Wikipedia, "Shewhart individuals control chart" (secondary; cites Wheeler, *Understanding Variation*, 2000) (https://en.wikipedia.org/wiki/Shewhart_individuals_control_chart) | limits are "adding or subtracting 2.66 times the average moving range to the process average" | Encyclopaedia, no minimum N. | An XmR limit comes from the job's own spread and never looks at the kill limit. That is right for "did it change", wrong for "will it time out". `health/checkers/alive.py` `xmr_limit` already exists. |
-| UNFETCHED | Dai, He, Gu, Lu, "Understanding Real-World Timeout Problems in Cloud Server Systems", IC2E 2018 (https://tingdai.github.io/files/understanding_IC2E18.pdf) | not read (PDF binary) | — | Background only, not leaned on. |
-| UNFETCHED | Dean & Barroso, "The Tail at Scale", CACM 56(2) 2013, abstract only (https://research.google/pubs/the-tail-at-scale/) | "It is challenging to keep the tail of the latency distribution low ... as overall utilization increases." | Abstract only. | Load inflates the tail: the live 141 s against 61 s in isolation is that effect. |
+| NOT USED | Dai, He, Gu, Lu, "Understanding Real-World Timeout Problems in Cloud Server Systems", IC2E 2018 (https://tingdai.github.io/files/understanding_IC2E18.pdf) | not read (PDF binary) | — | Background only, not leaned on. |
+| NOT USED | Dean & Barroso, "The Tail at Scale", CACM 56(2) 2013, abstract only (https://research.google/pubs/the-tail-at-scale/) | "It is challenging to keep the tail of the latency distribution low ... as overall utilization increases." | Abstract only. | Load inflates the tail: the live 141 s against 61 s in isolation is that effect. |
 
 **No source sets a warning line as a fraction of a timeout.** Neither a third
 nor a half is sourced externally. T1's only basis is our own ruling (addendum
@@ -421,3 +419,20 @@ ch. 6: read the burst, not the mean) agree with the replay. T1 warns about 28 sa
 the failure and XmR misses about half. They DISAGREE where section 3 said: no external source gives the
 fraction, so T1 rests on our own rule extended (the provisional half of R-CL1476-1), and T1 buys its recall
 with about 0.5 precision.
+
+## 6. Step 4c — results, re-read against the gate as committed alone at ad46a6c4 and 2ca51c02 (pre-registration 10198ac0)
+
+The gate's first commit, 4e1d6f84, also carried its NON_RECORD_SITES declaration in `gate_report.py`. The census
+requires that declaration in the same commit, and ask_readiness G1 requires a gate commit that carries the gate
+only. ad46a6c4 commits the gate alone, with a docstring amendment only. 2ca51c02 commits it alone again: R24's seeds entry is written as the literal [20261221, 1476], the values FIXED_SEEDS holds, because the R-24 (c) census reads R24 as a literal. Re-run at both commits. Re-run there on the build 936ab9b7 with
+the same seeds (20261221, 1476, fresh 211476): **GREEN**. The M2 table and all four plants are identical, key for
+key, to section 5's record, and the live replay reads RED as before.
+
+**Corrections to section 2, dated 2026-12-21, made with this section.** The second SRE ch. 6 row now names its
+URL, which it lacked. The two rows read at abstract depth or not at all (Dai et al. IC2E 2018; Dean & Barroso
+2013) are now marked NOT USED, in place of UNFETCHED. Neither carries a decision: Dean & Barroso was cited only
+for the live 141 s against 61 s, which is our own measurement (1.1).
+
+**Agreement:** as in section 5. The code, the ruling (addendum 984, extended) and the research (TFix+, Gregg,
+SRE ch. 6) agree on the built watch. They disagree on the fraction, which no external source gives, and that is
+the provisional half of R-CL1476-1.
