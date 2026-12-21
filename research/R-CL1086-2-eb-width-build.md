@@ -163,3 +163,59 @@ width alone (204.9 bps), which needs no quote.
   recorded as the next repair if E1 proves unreachable, not built.
 
 **Four-step: step 2 of 4**
+
+## Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 3.1 Refinements
+
+* **E1 at c = 1/2** (S4a's first default). c = 3/4 lets λ grow and narrows the width when σ̂ is
+  large relative to the range; on the live pool every λ sits at the cap, so c is the width's main
+  lever there. The more cautious default is taken; c = 3/4 is reported beside it in the gate, not
+  judged.
+* **Ra with its source made explicit:** the range for venue V is [0, max over every strategy the
+  station reads on V of that strategy's (c) contain limit], where the contain limit is
+  `(1 + containment.COST_MARGIN) × per-fill all-in model` (R-F68-1). **No new number:** it is the
+  largest cost (c) already accepts as contained on that venue, read from the registry's models
+  each cycle and never from a fill. A fill above it is one (c) already calls not contained.
+* **X1, refuse:** a value outside the declared range makes (d) NOT met, and the reason names the
+  value, the range and the venue. Refusing can only hold a strategy at T1. A negative value
+  (improvement beyond the fee) is refused the same way; none exists on the stores.
+* **The pool's order is the order the caller passes** (`shortfall_pool.pool_shortfalls`), recorded
+  as a limit: step 1 measured the order effect on the live pool at 0.35 bps of 70.5.
+* **The plug-in stays where no range is supplied.** `shortfall_ci_gate` keeps its signature;
+  a `shortfall_range_bps` argument switches it to E1. The T2 station supplies the range; the
+  Monte Carlo harnesses that call the gate are unchanged. K7's `regime` is kept and computed on the
+  width that stops: "floor" when E1's width over the first 30 values is already within the limit.
+
+### 3.2 The recommendation, and its reason
+
+**Build K6 as E1 + Ra + X1, PROVISIONAL (R-CL1086-2's numbers, self-resolved): (d) stops on Waudby-
+Smith & Ramdas's PrPl-EB width (c = 1/2) over the pool scaled by the venue's declared range
+[0, the venue's largest (c) contain limit], and refuses a pool that holds a value outside it.**
+
+1. **It is the ruled method, in its sourced form.** Addendum 1654 approved "a declared per-venue
+   upper range ... and an empirical-Bernstein width"; E1 is S4's Theorem 2 with its one constant at
+   the source's default (S4a).
+2. **Its range is not a new number.** Ra reads the contain limit (c) already applies (R-F68-1), so
+   the range claims nothing (c) does not already claim; Rc would add a free constant, Rd is snooping.
+3. **It cannot silently under-cover.** S4b's premise (data in the range) is checked on every value;
+   X1 turns a broken premise into a named refusal (pre-mortem (a)).
+4. **E2 and E3 lose on step 1's own numbers or add constants** (204.9 bps; stitching η, s).
+5. **It re-opens nothing:** Z3 stays the stop wherever no range is supplied; T-R3's 30 floor and
+   T-R12's pooling are untouched; the betting CS (S4c) is recorded, not built.
+
+**What it costs, stated:** on the live pool (d) is met for 1 member instead of 8 (step 1, E1 (ii)).
+That is the honest width at n = 33 on a range of 303.68 bps (S4c: EB gains at large n). No
+strategy is promoted or demoted by (d) alone today: every member of that pool is HOLDING_AT_T1 for
+other reasons (`t2_status.json`).
+
+### 3.3 What step 4 must be able to overturn
+
+* If E1's coverage at the stop falls below 0.95 in any judged cell, reason 1 falls: the form is
+  wrong or wrongly built, and the build does not proceed.
+* If the plug-in (E0) on the same cell covers at least 0.95 on the BTC fill shape, the defect is
+  not reproduced and the build rests on S3 alone, said so in the results.
+* If a world holding an out-of-range value is ever met, reason 3 falls.
+* Reported, not judged: the stop share and median n at the live limits, and c = 3/4 beside c = 1/2.
+
+**Four-step: step 3 of 4**
