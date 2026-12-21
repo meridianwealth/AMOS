@@ -6,7 +6,8 @@ readings R-CL796-1 to R-CL796-3 are unchanged (R-CL796-1..4, PROVISIONAL).
     py -3.14 scripts/mc_rcl796_scoped_readings.py --record        # through gate_report.write_record
 
 Pre-registered in research/R-CL796-scoped-stop-rulings-four-steps.md section 4 (commit f6b073f4), before this
-script and before any build code.
+script and before any build code; re-registered in its section 6 (commit 3b307ac2) so the gate is committed
+alone, with nothing else changed.
   M1  the real universe: every ordered pair in each bare group read through `order_reading`; 0 under-holds,
       0 holds outside the rule, 0 cross-listing holds, 1,238 full-stop-holds-bare and 1,238 bare-stop-holds-full.
   M2  the shipped O4a rule as a plant (`instrument_stop_keys` -> `instrument_keys`): exactly 1,238 under-holds.
