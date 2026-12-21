@@ -6,7 +6,7 @@ F76-BREADTH-RULING-WORDS, row CL-246. Session A4, worktree wt-A4, 2026-12-21. Th
 those four steps, each in its own commit. The ruling itself, BH at q 0.15 read weekly (dated note under addendum 1232),
 is Hussain's and is not re-asked (R2): only the day the week turns is in question.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our store
 
@@ -76,3 +76,48 @@ that step 1 leaned on could not be read in full text and are marked NOT USED.
   broken there, and to be named as outside this ruling's reach.
 - **ISO's Monday is the documented convention** of both the code's library and the IETF text. O2's Saturday and O3's
   Sunday have no source; their case is the store's weekday shape alone.
+
+## 3. Step 3 — the options refined from the sources, broken again on our store, and the recommendation
+
+### 3.1 The option step 2 added, broken alone
+
+**O6, read daily with always-valid p-values (Johari et al.).** Measured on this tree, 2026-12-21: the p-value the leg
+will read is `adaptive_apex/research/screen_core.py`'s *"calibrated p-value per look"*, a fixed-sample statistic (a HAC
+test on the look's own bars), not an mSPRT. 0 of 44,109 looks carry one (step 1). Broken:
+- it needs a different p-value, which is CL-76's and register row L09's design, not this row's;
+- Johari et al.'s FDR result holds *"over all independent processes"*, and the looks of one family share instruments
+  and bars, so independence is not given;
+- it would replace the ruled weekly reading, which R2 forbids re-asking here.
+O6 is out of this ruling's reach. It is carried as a LIMIT for L09, not as a candidate.
+
+### 3.2 The options broken again with the sources
+
+| Option | Step 1 | Step 2 | Standing |
+|---|---|---|---|
+| O1 ISO Monday | one answer a week; latency 4.41 d | the documented convention of the code's library and of RFC 3339 / ISO 8601 | stands |
+| O2 Saturday | one answer a week; latency 3.10 d | no source; its gain is the creation loop's Friday peak | stands, but its one advantage is a fit to a schedule |
+| O3 Sunday | one answer a week; latency 3.86 d | no source | stands, dominated by O2 on latency and by O1 on convention |
+| O4 daily | 7 answers a week | Johari et al.: repeated reads of a fixed-horizon test inflate Type I error | refuted |
+| O5 7-day lag, daily | 7 answers a week; latency 7 d | same | refuted |
+| O6 always-valid, daily | no p exists | valid only with mSPRT p on independent processes | out of reach (3.1) |
+
+### 3.3 Break-test (addendum 411's seven), on the three that stand
+
+- **Reused holdout:** none is read; the anchor reads no outcome.
+- **Hindsight labels:** O2 is chosen from the store's weekday shape, which is a label read after the fact; O1 and O3 are
+  not.
+- **Small N per cell:** none; the weekday shape is 44,109 looks.
+- **Uncounted trials:** none; every option counts every look, only later or sooner.
+- **Cost differences:** latency only, at most 1.3 days on the mean, inert while no p exists.
+- **A settled ruling it re-opens:** none of the three; each reads once a week, as ruled.
+- **An existing module it duplicates:** none; O1 is the shipped `week_mark`.
+
+### 3.4 Recommendation
+
+**Confirm O1, the ISO Monday, as shipped.** Reason, from steps 1 and 2: O1, O2 and O3 each give one answer a week, so
+each reads the scheme the ruled q 0.15 was measured on, and none changes the bar. O1 is the only one with a source: it
+is the week of the code's own library and of ISO 8601. O2 is 1.3 days quicker on the mean, but that gain comes from
+when the creation loop happens to run (27% of looks on a Friday), and it would move with the schedule. While 0 looks
+carry a p-value, no admission moves under any of them. Step 4 pre-registers a simulation to check the part of this
+that is a claim about error, not convention: that the three anchored options have the same false-admission rate, and
+that daily reading (O4) has a higher one, on the store's own look dates.
