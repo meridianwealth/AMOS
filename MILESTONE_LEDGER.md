@@ -125773,3 +125773,23 @@ LEFTOVERS:
 RULINGS: none new (R-CL1248-1 stays PROVISIONAL, as in 1787).
 
 FILES. artifacts/fix_blast/cl1248_2026-12-18.json, MILESTONE_LEDGER.md (this note).
+
+## Addendum 1790 — F219 close red cured at 0b713dd9: scripts/mc_f85_four_steps.py entered in the accepted-RED list under R-CL797-1 (CL-797 RULED, addendum 1612), on Q-GREEN alone (session A14, worktree wt-A14, 2026-12-21)
+
+**The red.** F219-OUTSIDE-REPAIR-PREDICTION's close F219-20261120T140358Z-330 came back NOT_CLOSED on its G leg. The one red labelled OWN: `scripts/mc_f85_four_steps.py`, RED at the fold's head and new at its base (FOLD: ee70a192, my F85 step-4 gate). Re-run on 0a002ec7: exit 1, the fixed seed reproduces, every exit criterion holds except Q-GREEN on both seeds.
+
+**Route (R4).** Step 2, the failing thing's own record: `research/R-F85-four-steps-CL286-3-CL797-1.md` section 4.5 says *"The gate's exit 1 is recorded, not repaired: Q-GREEN was a twin that was predicted green and fell red"* (results c11bc198, pre-registration 092d78a0). Step 6, the ledger: R-CL797-1 RULED in addendum 1612, *"recommendation taken for 1"*, and that recommendation stands on exactly this clause (a delayed record placed by 15 min still reads a FLAT day as shaped at 0.08 to 0.16, so absence 1 is a realtime record). The red is a finding, not a regression; repairing the gate or its criteria is barred by R3.
+
+**What was built.** `adaptive_apex/governance/accepted_reds.py`: a hand entry `scripts/mc_f85_four_steps.py` under R-CL797-1, addendum 1612, clauses {Q-GREEN}, and a fail-closed reader `_f85_four_steps_json` over the gate's own JSON print (each exit criterion False on any seed is its own clause; a failed reproduction is `reproduction`; the reading criteria P-C3 and Q-C2 never become clauses; a missing criterion, a non-bool or an `exit` that disagrees reads unreadable). **Why a hand entry and not R-CL958-1's class:** CL-797's Status stays OPEN by its own ruling (E2-3 open on three absences), and the class never carries an OPEN row; the R-CL616-7 entries (CL-1153, A13) are the precedent for an entry under the row's own ruling. Part P is R-CL286-3's, NOT ruled: any P clause, Q-C1, Q-C3, Q-RED or a failed reproduction still FAILS.
+
+**What it does that the check does not require (R3).** The close needed only this gate to read ACCEPTED. The reader also names every other exit clause and a broken reproduction, so a future change that breaks Part P (the unruled ask) or the plant fails the close by name instead of hiding under the entry.
+
+**Proof.** `tests/test_cl474_accepted_reds.py` 37 -> 43 collected, 43 passed; on 0a002ec7's module 7 red (the list pin and the six new tests). The live gate print reads *"RED on Q-GREEN, accepted under R-CL797-1 (addendum 1612)"*. Neighbours (cl958 class, ratified, routing, fold close gates, cl1153, cl1150, band bound, cl790): 165 passed. Focused: 150 collected, 150 passed.
+
+**Not mine on the same close (no action):** ENV timeouts mc_cl1035, mc_cl730, mc_f91, mc_rcl958_1; UNKNOWN reds older than the fold (mc_cl242, mc_cl762_*, mc_f12_station_*, cl1073, cl1223, cl406, cl413, cl955, r_cl1082_1 run 2), each with its own row or owner.
+
+RULINGS: none new. The entry stands under R-CL797-1 as RULED in addendum 1612; whether a ruled-but-OPEN row's step-4 red may be entered by hand is surfaced to amos-assistant with this report.
+
+FILES. adaptive_apex/governance/accepted_reds.py, tests/test_cl474_accepted_reds.py (0b713dd9); MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS: none
