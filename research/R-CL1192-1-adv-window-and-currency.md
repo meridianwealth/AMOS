@@ -363,3 +363,32 @@ EXISTING gate's simulation unchanged: `scripts/mc_cl1192_adv_window.py`, pinned 
 PROVISIONAL, and the ask to Hussain carries section 7's stated cost and W63 as the alternative. K1 or K2
 fails on any seed: nothing is built; the window question goes to Hussain as an open trade with both
 results, and the whole-history window stays in force until he rules.
+
+## 9. Step 4 (restated) — results (against the pre-registration 4bd1cec5; gate c31906c5)
+
+Run 2026-12-21 on seeds 31192, 41192 and fresh 9065521, 300 timelines each; the existing gate's blob
+38805941 unchanged at this commit. Records `artifacts/mc_cl1192_adv_window_r2/` (three).
+
+**Verdict: GREEN on every seed.** K1 and K2 hold; P-all, P-C0 and P-CC RED; the twin GREEN.
+
+| TYPICAL world, OVER (W20 / W63 / W250) | seed 31192 | seed 41192 | seed 9065521 |
+|---|---|---|---|
+| S | 0.0009 / 0.0002 / 0.0002 | 0.0005 / 0.0 / 0.0 | 0.0005 / 0.0 / 0.0 |
+| D (collapse x4) | **0.0809** / 0.1662 / 0.4305 | **0.0796** / 0.1639 / 0.4626 | **0.0817** / 0.1653 / 0.4416 |
+| U (rise x4) | 0.0010 / 0.0 / 0.0 | 0.0012 / 0.0 / 0.0 | 0.0009 / 0.0 / 0.0 |
+| T (trend x100) | 0.0003 / 0.0 / 0.0 | 0.0007 / 0.0 / 0.0 | 0.0003 / 0.0 / 0.0 |
+
+**Reported, deciding nothing, and a correction to section 7.** HARD-world OVER, W20 against W250: S
+0.364-0.372 against 0.345-0.355 (+0.01 to +0.02); D 0.383-0.389 against 0.458-0.477 (W20 better); U
+0.349-0.354 against 0.235-0.248 (**+0.11 to +0.12**); T 0.353-0.360 against 0.259-0.269 (**+0.09 to
++0.10**). ~~"W20's OVER is about 0.02-0.03 above W250's in HARD S, U and T"~~ *(struck 2026-12-21, same
+day: read on seeds 1192/20261221/4471923 in section 6 the U and T gaps were already 0.09 to 0.11; I
+misread the table. What was checked: the HARD rows of all six seed records.)* On the noisiest series a
+20-bar window overstates more often than a year-long one after a rise or in a trend; there every window
+overstates on a third of days or more.
+
+**Agreement:** stores, sources and both simulations agree on everything but the window length, and on the
+window they agree on the restated criterion: W20 overstates least where liquidity falls (half W63's rate,
+a sixth of W250's) at a cost in stationary noise and on the noisiest series. **BUILT PROVISIONAL** as
+section 8 states: W20 x C1. **RULINGS:** R-CL1192-1, W20 x C1, PROVISIONAL; Hussain confirms or reverts,
+with W63 as the named alternative and the HARD-world cost stated.
