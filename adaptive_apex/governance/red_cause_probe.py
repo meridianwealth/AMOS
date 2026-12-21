@@ -5,9 +5,9 @@ from __future__ import annotations
 
 from typing import Callable, Iterable, List, Optional, Sequence, Tuple
 
-from adaptive_apex.governance.red_cause import (MAX_REDS, UNKNOWN, Cause, Event, gate_causes, hint_is_stale,
+from adaptive_apex.governance.red_cause import (ABSENT, MAX_REDS, UNKNOWN, Cause, Event, gate_causes, hint_is_stale,
                                                 locate_test_red,
-                                                merge_timeline)
+                                                merge_timeline, node_absent_in)
 
 
 # ------------------------------------------------------------------ the estate's readers (impure)
@@ -74,6 +74,26 @@ def cluster_of_from(state) -> Callable[[str, int], Optional[str]]:
     return cluster_of
 
 
+def node_absent_at(repo, code: str, node: str) -> Optional[bool]:
+    """F233 / CL-1348: whether `node` cannot exist at code commit `code`, read from that commit's own blob of the
+    node's file (`red_cause.node_absent_in`). None when git cannot say (a bad commit, git not runnable): the caller
+    then probes as before, so an unreadable state is never taken for an absent one."""
+    import subprocess
+    from adaptive_apex.governance import git_env
+    f = node.split("::", 1)[0]
+    try:
+        r = subprocess.run(["git", "-C", str(repo), "show", f"{code}:{f}"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env=git_env.scrubbed())
+    except OSError:
+        return None
+    if r.returncode == 0:
+        return node_absent_in(node, r.stdout)
+    # git's own words for a path the commit does not hold; any other failure is not evidence of absence
+    if "does not exist in" in r.stderr or "exists on disk, but not in" in r.stderr:
+        return True
+    return None
+
+
 def default_probe(repo, vault, link: bool = True) -> Callable[[str, str, str], Optional[bool]]:
     """Run one node in a clean worktree at a code commit over a saved vault at a vault commit; with `link=False`
     in an unlinked one, data/ and artifacts/ checked out rather than joined onto the live stores (CL-610)."""
@@ -82,6 +102,9 @@ def default_probe(repo, vault, link: bool = True) -> Callable[[str, str, str], O
     from adaptive_apex.governance import vault_path as VP
 
     def probe(node: str, code: str, vsha: str) -> Optional[bool]:
+        # CL-1348: a node the commit does not carry cannot be red there; say so before paying for a worktree
+        if node_absent_at(repo, code, node):
+            return ABSENT
         try:
             with HC.HeadWorktree(Path(repo), code, link=link) as wt:
                 if wt is None:

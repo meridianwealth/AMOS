@@ -59,6 +59,16 @@ every turn is contradicted UNATTRIBUTED (which blocks exactly as FOLD does: no v
 labels it UNKNOWN with the contradicting state named. Not ENV, and not excused: a commit can make a gate flaky (Lam
 et al. 2020; Haben et al. 2023). The test path's hint has the same flaw (CL-1015): its fix gives back CL-878's saving
 and waits on R-CL1015-1 (`research/R-CL987-CL1015-turn-persistence.md`).
+
+*(Dated note, 2026-12-21, F233 / CL-1348, session A11:)* a probe at a state where the failing node DOES NOT EXIST
+returned None, which reads "could not run", so a red in a test added after the hand-out day read UNKNOWN at state 0
+before any bisection (19 causes in 17 NOT_CLOSED runs of the live record, `research/R-CL1348-absent-node-window.md`).
+A probe now returns `ABSENT` there, read from the commit's own text (`node_absent_in`, conservatively: only a
+missing file, or a file that never names the node's function or class, is absent). An absent node cannot be red, so
+`find_turn` reads ABSENT as before the turn, recorded as "absent", never as green. A turn whose lower state is absent
+is the commit that ADDED the node, already red ("arrived red" on the cause): that commit landed the red, and its
+session is named, with the evidence saying so. **Limit:** a test file renamed or moved reads absent before the move,
+so a red older than the move is named on the move. A probe that truly cannot run is still None and still UNKNOWN.
 """
 from __future__ import annotations
 
@@ -68,6 +78,9 @@ from dataclasses import asdict, dataclass, field
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 OWN, PEER, ENV, UNKNOWN = "OWN", "PEER", "ENV", "UNKNOWN"
+#: CL-1348: what a probe returns at a state where the failing node does not exist. Not red (it cannot fail there),
+#: not green (it never ran), not None (nothing failed to run): the turn is at or after the commit that adds it.
+ABSENT = "absent"
 LABELS = (OWN, PEER, ENV, UNKNOWN)
 #: How a cause reaches the close queue's record: one line of the close's own output, so a runner killed and
 #: restarted reads it from the output file exactly as it reads the verdict.
@@ -130,6 +143,22 @@ def state_at(before: Tuple[str, str], events: Sequence[Event], i: int) -> Tuple[
     return code, vault
 
 
+def _mark(r) -> str:
+    return "absent" if r == ABSENT else "red" if r else "green" if r is False else "no run"
+
+
+def node_absent_in(node: str, text: Optional[str]) -> bool:
+    """CL-1348: True when a test file's text at a commit (None: the file is not in that commit) cannot hold `node`.
+    Conservative by construction: a node is absent only when its file is missing, or when a name the node id needs
+    (its class, its function, a parametrised id's base name) appears NOWHERE in the text. A name built at runtime,
+    inherited or assigned is present by this reading, so the probe runs it, exactly as before this build."""
+    if text is None:
+        return True
+    parts = node.split("::")[1:]
+    names = [p.split("[", 1)[0] for p in parts]
+    return any(n and n not in text for n in names)
+
+
 def probes_needed(n: int) -> int:
     return 2 + (math.ceil(math.log2(n)) if n > 1 else 0) + 2
 
@@ -151,15 +180,24 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
     after the hint (`stale_hint`). A stale hint is not re-proved as a pair: it only NARROWS the bisection to the
     states after it (hint-1 probed green, then bisection over (hint-1, n]), because a culprit belongs to one
     last-pass to first-fail range (Ziftci and Reardon 2017; SafeRevert). Without a green on record the hint is
-    tried as before, so a re-turn the suite never ran is still named the old turn: the stated limit."""
+    tried as before, so a re-turn the suite never ran is still named the old turn: the stated limit.
+
+    F233 / CL-1348: `red_at(i)` may return `ABSENT` (the node does not exist at state i). It is recorded as
+    "absent" and read as NOT red, so a window that starts before the node existed bisects instead of stopping at
+    state 0. A turn whose lower state read ABSENT on the confirming re-run carries "arrived": True."""
     probes: List[str] = []
+    seen: Dict[int, object] = {}
 
     def probe(i: int) -> Optional[bool]:
         r = red_at(i)
-        probes.append(f"{i}:{'red' if r else 'green' if r is False else 'no run'}")
-        return r
+        probes.append(f"{i}:{_mark(r)}")
+        seen[i] = r
+        return False if r == ABSENT else r
 
     head = probe(n)
+    if seen[n] == ABSENT:
+        return {"label": UNKNOWN, "why": "the failing node does not exist at the head on a clean probe: the close "
+                                         "ran a node this commit does not carry", "probes": probes}
     if head is None:
         return {"label": UNKNOWN, "why": "the probe at the head could not run", "probes": probes}
     if head is False:
@@ -171,7 +209,7 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
         # stores, as a release reads them). One run of the head state in an UNLINKED clean tree tells a red that
         # layout makes from one the code makes; green there is ENV, never a turn to look for
         lr = layout(n)
-        probes.append(f"{n}:unlinked {'red' if lr else 'green' if lr is False else 'no run'}")
+        probes.append(f"{n}:unlinked {_mark(lr)}")
         if lr is False:
             return {"label": ENV, "why": "red in the close's linked tree and green in an unlinked clean tree at the "
                                          "same commits: the layout (data/ and artifacts/ joined onto the live "
@@ -205,7 +243,8 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
                     "probes": probes}
     elif hinted:
         if probe(hint - 1) is False and probe(hint) is True and probe(hint - 1) is False and probe(hint) is True:
-            return {"turn": hint, "probes": probes, "hinted": True}
+            return {"turn": hint, "probes": probes, "hinted": True, **({"arrived": True} if seen.get(hint - 1) == ABSENT
+                                                                         else {})}
         if over:
             return {"label": UNKNOWN, "why": f"an earlier close's turn at state {hint} did not reproduce here, and "
                                              + over_why, "probes": probes}
@@ -220,9 +259,12 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
     if probe(lo) is not False or probe(hi) is not True:
         return {"label": UNKNOWN, "why": f"the turn between states {lo} and {hi} did not reproduce on the "
                                          "confirming re-run (a flake, or more than one cause)", "probes": probes}
+    out = {"turn": hi, "probes": probes}
     if narrowed:
-        return {"turn": hi, "probes": probes, "narrowed_by": hint}
-    return {"turn": hi, "probes": probes}
+        out["narrowed_by"] = hint
+    if seen.get(lo) == ABSENT:
+        out["arrived"] = True
+    return out
 
 
 def stale_hint(node: str, hint_t: float, rows: Iterable[dict]) -> Optional[str]:
@@ -280,8 +322,8 @@ def refine_code_turn(node: str, prev_code: str, e: Event, vault: str, *,
     def red(j: int) -> Optional[bool]:
         code = prev_code if j == 0 else cands[j - 1].sha
         r = probe(node, code, vault)
-        probes.append(f"refine {j}:{'red' if r else 'green' if r is False else 'no run'}")
-        return r
+        probes.append(f"refine {j}:{_mark(r)}")
+        return False if r == ABSENT else r      # CL-1348: absent is before the turn
     lo, hi = 0, m
     while hi - lo > 1:
         mid = (lo + hi) // 2
@@ -318,6 +360,9 @@ def locate_test_red(node: str, *, closer: str, before: Tuple[str, str], events: 
     note = ("; an earlier close's turn, re-proved here" if r.get("hinted")
             else f"; an earlier close's turn at {str(hint_sha)[:10]} is GREEN since in the suite record, so only the "
                  f"states after it were searched" if r.get("narrowed_by") else "")
+    if r.get("arrived"):
+        # CL-1348: the state before the turn did not carry the node, so this commit ADDED it, already red
+        note += "; the node did not exist before this commit: it arrived red"
     e, probes = events[k - 1], list(r["probes"])
     if e.repo == "code" and between is not None:
         found, more, rnote, cands = refine_code_turn(node, states[k - 1][0], e, states[k][1], between=between,

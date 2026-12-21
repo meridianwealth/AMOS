@@ -147,3 +147,36 @@ The gate's docstring carries H1 to H4 verbatim. The build is adopted only if H1 
 | an existing module it duplicates | none. `tools/capability_inventory.py --check` was run on absent (230 modules, none a probe outcome), bisect (11), culprit (6) and node_absent (only this build). The one other caller of `find_turn`, `batch_close.bisect` (F257, gates), never returns ABSENT, so its path is the twin path (H3). The probe is `default_probe`, and the reader is git's own blob |
 
 **Agreement:** see the section of that name, appended after the gate's scored runs.
+
+## Results after the build (2026-12-21, appended; nothing above is changed)
+
+**Trials, all counted.** Trial 1: seed 1, exploratory, first plant (absence read as RED). H1 to H3 passed and H4
+failed in all 4 flake-0 cells, because that plant reproduces OLD's UNKNOWN and cannot name a wrong commit (struck in
+the gate's docstring). Trial 2: seed 1, the re-specified plant, PASS. Both ran before the pre-registration commit
+87b8201c. **Scored, after 87b8201c:** seeds 1348 and 20261221 (fixed), and the fresh seed. The pre-registered
+fresh seed, "the run day as YYYYMMDD", is 20261221, which collides with a fixed seed. So the fresh seed was taken
+from the pre-registration commit's own sha, 0x87b8201c = 2276991004, which could not be known when the gate was
+written. All three read **PASS**, with no fails in any of the 12 cells.
+
+- **H1:** at flake 0, NEW located the true turn in 2,000 of 2,000 worlds in every n (50, 200, 600, 972), and the
+  "arrived" flag was exact in all of them. OLD located 0 of every cell, today's UNKNOWN.
+- **H2:** at flake 0.10, NEW's wrong-turn rate ran 0.0205 to 0.0425, under its bounds of 0.0468 to 0.075 (the
+  twin bisection's own rate + 2 combined standard errors + 0.005). At flake 0 and 0.02 it was 0 to 0.0025.
+- **H3:** twin worlds (the node present throughout): NEW equals OLD, probes included, in 2,000 of 2,000 in every
+  cell.
+- **H4:** the plant PL (the over-eager absence reader) named a wrong commit in 1.0 of the k < n worlds at flake 0
+  in every cell. RED as required.
+
+**Plants on HEAD before the build** (26d5ab34, `tests/test_cl1348_absent_node_window.py`): 18 of 21 failed, and
+the 3 twins (start probe cannot run, present throughout, red at the start) passed. After the build, 21 of 21 pass.
+Focused set with the touched modules' tests (cl1348, cl1015, cl878, cl599): 72 collected, 72 passed.
+
+**Agreement:** the three legs agree. The record (D, n = 19) shows absence read as "could not run". The code shows
+no outcome for absence existed. Two-state culprit finding (Henderson, A-) puts a state that cannot fail on the pass
+side, and git's own text (B) prices skip at exactly the ambiguity CL-1348 measured. **Where they disagree:** the
+transplant paper (Maes-Bermejo et al., A-) would not stop at the adding commit for an "arrived red" node. The build
+names the adding commit, because a close routes to the landing that made the suite red. It says "arrived red" on the
+cause rather than presenting that commit as the behaviour change. The transplant comparison stays a grade-E
+follow-on, proposed and not built. The simulation shows the gain only where absence is read conservatively. The
+plant shows an over-eager reader would name a later commit every time, which is why `node_absent_in` reads a node
+absent only when a name it needs appears nowhere in the file.
