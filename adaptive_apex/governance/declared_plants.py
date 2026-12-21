@@ -225,6 +225,26 @@ DECLARED = DECLARED + (
         'CL-959: the order that resolves "first" was pinned by no test (reversed, every router test passed); '
         'tests/test_forward_feedback.py::test_when_two_causal_dials_are_crossed_the_earlier_in_f28_order_names_the_cause '
         'was written for it and cites the ruling'),
+    # F256 / CL-1296 (session A9, 2026-12-21; research/R-CL1296-ruled-behaviour-residue.md, V1): two rulings read
+    # UNREACHED whose ruled line is pinned by a test that does not cite the id as its own.
+    DeclaredPlant(
+        'R-EST-16', 'shrunk toward a base rate',
+        'adaptive_apex/runtime/regime_forecast.py',
+        '        p_exit = max(0.0, min(1.0, base + haircut * (raw - base)))',
+        '        p_exit = max(0.0, min(1.0, raw))',
+        'the arithmetic lives in RegimeForecaster.forecast, whose citing nodes (register-text tests) never call it; '
+        'tests/test_forecast_haircut.py pins 0.95 -> 0.725 and does not cite the id in a node',
+        ('tests/test_forecast_haircut.py::test_a_loud_alarm_is_shrunk_toward_the_base_rate',
+         'tests/test_forecast_haircut.py::test_a_caller_may_supply_its_own_base_rate')),
+    DeclaredPlant(
+        'R-LAW-2', 'refuses the forbidden act',
+        'adaptive_apex/governance/shell_law.py',
+        '    return REFUSE if on >= ENFORCE_FROM else REPORT',
+        '    return REPORT',
+        'the one citing function is shell_law._in_trees (a path helper); the ruled refusal after the report-only '
+        'week is mode_on, pinned by tests/test_shell_law.py nodes that cite the id only in module prose',
+        ('tests/test_shell_law.py::test_the_ruled_week_reports_then_refuses',
+         'tests/test_shell_law.py::test_the_hook_refuses_from_the_enforcement_day_with_the_clause')),
 )
 
 

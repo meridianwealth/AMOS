@@ -227,3 +227,23 @@ false, R-COV-13's kill lost on 934635d0) and the research (absence alarms are fo
 time-based and separate; false alarms cost recall in practice) agree on the alarm change and the R-COV-13 test.
 They disagree once, recorded: Google's synthetic-signal answer to sparse demand against conditioning on demand;
 decided for demand because a synthetic renewal would be an hour of tests a night to prove nothing moved.
+
+## For the reader (amos-assistant): the R-COV-13 shadow-exit line
+
+The line *"R-COV-13 gut:adaptive_apex/scenarios/apex_harness_m11.py::_applicability_kind (raised 2026-12-04,
+unanswered)"* asks whether the REGRESSED proof was a catch. The reading above says it was: the proof did not
+regress because the lens misread, it regressed because the ruled route lost its last enforcing test (934635d0,
+ratified and right on its own terms, emptied the register the killing tests depended on). No other check had
+named that. **Recommendation: answer "caught"**, with the why *"lost enforcement: the killing nodes were
+re-pointed past `_applicability_kind` when R-CL794-1 emptied the register; CL-1296 restored it with
+tests/test_cl1296_ruled_residue.py"*. Its effect, by R-CL920-1 (RULED, addendum 1591): the detector gate's
+prospective check for `HC.arch.ruled_behaviour` passes and the question leaves shadow at the next nightly, so
+its AMBERs are raised from then on. That is why the answer is the reader's and not this build's. With CL-1472
+built, the false "renewal stopped" AMBERs that would otherwise follow it out of shadow are gone (0 of 27 live
+nights on the built rule).
+
+**Break-test of the recommendation.** (1) "false" instead: the line closes, the count of false answers rises,
+the lens stays in shadow, and the next real REGRESSED raises again; nothing is lost but the adoption, and a lost
+enforcement would be recorded as a false alarm, which the reading contradicts. (2) "caught" before CL-1472
+lands: the lens would raise a false "renewal stopped" on roughly one night in four; so the answer should follow
+the build's landing, not precede it. (3) A settled ruling re-opened: none; R-CL920-1 provides exactly this door.

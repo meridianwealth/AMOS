@@ -112,6 +112,8 @@ RERUN_PREREG = "80a380f5"
 MAX_AGE_DAYS = 7
 #: chosen a priori on `release_promotion.ATTEMPT_WINDOW_DAYS`'s basis: tonight's run starts after tonight's receipt
 RENEWAL_WINDOW_DAYS = 2
+#: CL-1472: the nightly receipts, read for this question's own DUE history (a live store under the live root)
+HARNESS_LEDGER = os.path.join("data", "health", "harness_ledger.jsonl")
 
 #: Where code may cite a ruling as its own. The register and this module are not sites.
 SITE_GLOBS: Tuple[str, ...] = ("adaptive_apex/**/*.py", "scripts/**/*.py", "tools/**/*.py")
@@ -578,12 +580,59 @@ def status(repo: str, ruling_texts: Mapping[str, str], rows: Sequence[Mapping],
     return out
 
 
-def renewal_stopped(run_on: str, due_now: Sequence[Due], last_renewal: Optional[str]) -> bool:
-    """CL-944: plants are due and the nightly renewed nothing in the last `RENEWAL_WINDOW_DAYS` run days."""
+def renewal_stopped(run_on: str, due_now: Sequence[Due], last_renewal: Optional[str],
+                    due_before: Optional[Sequence[Tuple[str, int]]] = None) -> bool:
+    """CL-944: plants are due and the renewal has stopped.
+
+    ~~*"plants are due and the nightly renewed nothing in the last `RENEWAL_WINDOW_DAYS` run days"*~~
+    *(F256 / CL-1472, 2026-12-21, session A9; PROVISIONAL R-CL1296-1, research/R-CL1296-ruled-behaviour-residue.md:
+    that rule fired 8 times in 27 live nights and none was a stop. The renewal is DEMAND-driven: it starts
+    nothing on a night with nothing due, so a quiet night is not a stopped one.)* Now: a stop is an EARLIER night,
+    within `RENEWAL_WINDOW_DAYS` of tonight, whose receipt said plants were due (`due_before`, read by
+    `due_nights` from this question's own receipts) and on or after which no renewal recorded a row. It is named
+    the first night after (one night, not two). Nights with no receipt at all are the nightly's own absence,
+    `HC.nightly.task_result`'s question, not this one's. `due_before=None` (the history unreadable, which is not
+    an empty history) keeps the window rule above, so a lost ledger never silences the alarm."""
     if not due_now:
         return False
-    gap = _days(last_renewal, run_on) if last_renewal else None
-    return gap is None or gap >= RENEWAL_WINDOW_DAYS
+    if due_before is None:
+        gap = _days(last_renewal, run_on) if last_renewal else None
+        return gap is None or gap >= RENEWAL_WINDOW_DAYS
+    for night, n in due_before:
+        gap = _days(night, run_on)
+        if n > 0 and gap is not None and 1 <= gap <= RENEWAL_WINDOW_DAYS and (
+                not last_renewal or str(last_renewal)[:10] < str(night)[:10]):
+            return True
+    return False
+
+
+_DUE_TOKEN = re.compile(r"; DUE (\d+) plant\(s\)")
+
+
+def due_nights(ledger: str, before: str) -> Optional[List[Tuple[str, int]]]:
+    """CL-1472: (run day, DUE count) of every `QUESTION` receipt in the harness ledger at `ledger` dated before
+    `before`, read from the receipt's own `DUE N plant(s)` token (`receipt_from` writes it; the round trip is
+    pinned by tests/test_cl1296_ruled_residue.py g3). None when the ledger cannot be read; a receipt whose token
+    is absent is left out, never read as 0."""
+    out: List[Tuple[str, int]] = []
+    try:
+        from adaptive_apex.governance import jsonl_rows as _JR
+        with open(ledger, encoding="utf-8") as fh:
+            for line in _JR.lines(fh, ledger):
+                if QUESTION not in line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if r.get("question_id") != QUESTION or not (str(r.get("run_on") or "") < before):
+                    continue
+                m = _DUE_TOKEN.search(str(r.get("detail") or ""))
+                if m:
+                    out.append((str(r["run_on"])[:10], int(m.group(1))))
+    except OSError:
+        return None
+    return sorted(out)
 
 
 #: E-B's proof alarms: the states that say a recorded kill no longer holds on bytes after the proof. STALE is not
@@ -657,13 +706,15 @@ def self_killed_pairs(repo: str, rows: Sequence[Mapping]) -> List[Tuple[str, str
 
 def receipt_from(run_on: str, statuses: Sequence[Status], refusals: Sequence[str] = (),
                  shadow: bool = False, due: Sequence[Due] = (), last_renewal: Optional[str] = None,
-                 self_killed: Optional[Tuple[int, int, Sequence[str]]] = None) -> CheckReceipt:
-    """`self_killed` is E-C, (count, declared plants read, keys), reported on the tail and never graded."""
+                 self_killed: Optional[Tuple[int, int, Sequence[str]]] = None,
+                 due_before: Optional[Sequence[Tuple[str, int]]] = None) -> CheckReceipt:
+    """`self_killed` is E-C, (count, declared plants read, keys), reported on the tail and never graded.
+    `due_before` is CL-1472's demand history (`due_nights`); None keeps the window rule."""
     by: Dict[str, List[Status]] = {}
     for s in statuses:
         by.setdefault(s.state, []).append(s)
     alarms = [s for s in statuses if s.state in ALARMS]
-    stopped = renewal_stopped(run_on, due, last_renewal)
+    stopped = renewal_stopped(run_on, due, last_renewal, due_before)
     due_ids = sorted({d.ruling_id for d in due})
     reasons: Dict[str, int] = {}
     for d in due:
@@ -690,7 +741,9 @@ def receipt_from(run_on: str, statuses: Sequence[Status], refusals: Sequence[str
         heads = []
         if stopped:
             heads.append(f"renewal stopped: {len(due)} plant(s) due and the nightly renewed nothing since "
-                         f"{last_renewal or 'it began'} (window {RENEWAL_WINDOW_DAYS} run days)")
+                         f"{last_renewal or 'it began'} " + (
+                             f"(window {RENEWAL_WINDOW_DAYS} run days)" if due_before is None else
+                             f"though an earlier night within {RENEWAL_WINDOW_DAYS} run days had plants due"))
         if alarms:
             heads.append(f"{len(alarms)} ruling(s) whose recorded proof no longer stands: "
                          + "; ".join(f"[{s.state}] {s.ruling_id}: {s.detail}" for s in alarms[:12]))
@@ -747,7 +800,8 @@ def ruled_behaviour_receipt(run_on: str, repo: str = ".", shadow: bool = False,
         hit = sorted(k for k, plant_day, born in pairs if born >= plant_day)
         ec = (self_killed_count([(p, b) for _k, p, b in pairs]), len(pairs), hit)
     return receipt_from(run_on, st, refused(DECLARED, texts, READINGS), shadow, due=dn,
-                        last_renewal=last_renewal(repo), self_killed=ec), st
+                        last_renewal=last_renewal(repo), self_killed=ec,
+                        due_before=due_nights(os.path.join(repo, HARNESS_LEDGER), run_on)), st
 
 
 # ------------------------------------------------------------------ the nightly start (CL-944)
