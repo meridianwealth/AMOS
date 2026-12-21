@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1135-1-edge-against-zero.md",
+ "rows": [
+  {
+   "key": "1424f34e096ed95b",
+   "url": "https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "750f8c21-3520-411a-8021-6408b418cd9f"
+  },
+  {
+   "key": "22269d9752aa624f",
+   "url": "https://www.Gwern.net/doc/statistics/decision/2006-thorp.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "750f8c21-3520-411a-8021-6408b418cd9f"
+  },
+  {
+   "key": "5ae3be51ef37645b",
+   "url": "https://web.stanford.edu/~wfsharpe/art/sr/sr.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via tool's answer, not verbatim",
+   "run": "750f8c21-3520-411a-8021-6408b418cd9f"
+  },
+  {
+   "key": "b472eace5d577b8a",
+   "url": "https://www.mit.edu/~kothari/attach/kwmfjanuary98.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "LZW-compressed PDF unreadable; no verbatim text obtained",
+   "run": "750f8c21-3520-411a-8021-6408b418cd9f"
+  },
+  {
+   "key": "d52bc670bffd5d98",
+   "url": "https://www.bu.edu/econ/files/2011/01/Jensen.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Scanned PDF, JBIG2 images; no readable text",
+   "run": "750f8c21-3520-411a-8021-6408b418cd9f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "750f8c21-3520-411a-8021-6408b418cd9f",
+   "cost_usd": 0.14482670000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "note": "research/R-CL1135-1-edge-against-zero.md",
+ "claims": [
+  {
+   "key": "056216518fc35a0b",
+   "claim": "criterion: C6 never above today; seed 20270305: PASS, 0 worlds; seed 20270306: PASS, 0 worlds",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "C6 zero worlds above E0 both seeds",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "1314172281bbb191",
+   "claim": "criterion: P2 plant seen (E0 ≥ 2 × nothing); seed 20270305: PASS, 2.17 and 3.76; seed 20270306: PASS, 2.24 and 3.36",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "P2 2.17,3.76,2.24,3.36 pass",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "17c69436e0aa021d",
+   "claim": "On the seen design seeds 1 and 2 (N = 1260, mean fraction; reported here as design, not scored): a drift-only timer falls from 0.30-0.33 (E0) to 0.075 (Q 0.6) and 0.14-0.15 (Q 0.3), against a timer with nothing at 0.10-0.13.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1135/run1.json",
+   "why": "Runs 1-2 hold E3X, not E3X-K, fractions",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "22e64078adffc3a1",
+   "claim": "criterion: C4 drift money (≤ 1.5 × nothing); seed 20270305: PASS, 0.98 (Q 0.3) and 0.82 (Q 0.6); seed 20270306: PASS, 0.97 and 0.69",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "C4 0.98,0.82,0.97,0.69 pass",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "39a36834899b5260",
+   "claim": "criterion: C3 HOLD identity; seed 20270305: PASS; seed 20270306: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "C3 pass, zero hold breaks both seeds",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "45e13c0f36682e0c",
+   "claim": "A timer that sat out a falling instrument has an intercept ABOVE its mean (live: S-BG-11265, numerator 0.00012 under E0 and 0.00057 under the intercept), and sizing on the intercept would bet past the cash Kelly.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/counterfactual/2026-12-17/rt50/rows.jsonl",
+   "why": "S-BG-11265 numerators not re-derived",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "48269188cfcce380",
+   "claim": "The recommendation stands and the price goes to Hussain.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "Judgement about recommendation, not measurable",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "7161653d787ccf85",
+   "claim": "R-CL1135-2 (G6-2 by §51) raised, not recommended.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1135-1-edge-against-zero.md",
+   "why": "Only the research note and a status cache say raised",
+   "run": "1053bc36-0eb2-4168-af12-bb9c7c106f72"
+  },
+  {
+   "key": "76898caccc03209e",
+   "claim": "Records artifacts/mc_cl1135/run5.json (seed 20270305) and run6.json (seed 20270306), each carrying the feasibility block declared before scoring: C1 1,600, C4 1,600, P2 1,600, C5 800, C3 400, C6 4,400, F 2,400 decisions, none below the floo",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run5.json",
+   "why": "Feasibility counts match in both runs",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "78e3193340ee34a1",
+   "claim": "Verdict under the outcome rule: RED ON C5 ONLY, in the predicted cell.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "Only C5 at Q0.6 red; GREEN false",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "8b43b9e4f1b63eef",
+   "claim": "Why a return. Section 5's finding: E3X decides WHETHER a timer is sized on its intercept, but sizes it on its full mean, so a drift-only timer that passes the coin-like intercept test still gets the drift-inflated fraction (0.23 to 0.28 of ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1135/run1.json",
+   "why": "Section-5 figures not in any gate record",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "9a9eefe064b9cc7e",
+   "claim": "criterion: C5 skill money at MU 0 (≥ 0.65 of E0); seed 20270305: PASS, 0.887 and 0.656; seed 20270306: FAIL at Q 0.6: 0.634; Q 0.3 0.880",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "C5 run6 Q0.6 0.6341 fails; others match",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "a527b3874b9ab96f",
+   "claim": "A drift-only timer gets 0.69 to 1.37 times the capital of a timer with nothing, against 2.17 to 4.45 times under today's rule.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run3.json",
+   "why": "C4 range 0.69-1.37, P2 range 2.17-4.45",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "a68e1643892e1f47",
+   "claim": "The price: a skilled timer with no drift keeps 0.94 of its E0 capital at Q 0.3 but only 0.72 to 0.73 at Q 0.6, because the window's benchmark mean is itself a noisy estimate subtracted from the signal (at N = 1260, its standard error 0.02 /",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1135/run1.json",
+   "why": "No E3X-K design-seed records found",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "a94935331f1ae93e",
+   "claim": "Four-step: step 3 of 4 (restated after pre-registration 1)",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step status not recorded in readable source",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "ac9dca63729ca680",
+   "claim": "Recommendation, final: adopt E3X-K (section 6), at that price; the HOLD route unchanged; nothing built before the ruling (a kept kind).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1135-1-edge-against-zero.md",
+   "why": "Text at line 567; commit message partly echoes, no ledger entry found",
+   "run": "1053bc36-0eb2-4168-af12-bb9c7c106f72"
+  },
+  {
+   "key": "af6a0ed4c1e9cb30",
+   "claim": "Gate 3 scripts/mc_cl1135_edge_benchmark_3.py (the wrapper) committed alone at f62f150d, after pre-registration 3 and before these results, not edited since; gate 2 loaded at its pinned blob a481bf4b on both runs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:f62f150d0",
+   "why": "Commit message and gate2_blob a481bf4b match; no-edit unchecked",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "afbeea32ae4bd7f8",
+   "claim": "fraction = min( E0 fraction , 0.25 · shrink · min(alpha_x / x̄ / variance, FULL_KELLY_CAP) ) (0 if alpha_x ≤ 0)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1135_edge_benchmark_2.py",
+   "why": "Header formula matches claim exactly",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "b0fcef981c138557",
+   "claim": "criterion: C1 share (≤ 0.08); seed 20270305: PASS, -0.0475 and -0.0225; seed 20270306: PASS, -0.015 and -0.0775",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "C1 rows -0.0475,-0.0225,-0.015,-0.0775 pass",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "b19c28b1ba284023",
+   "claim": "Recommendation, restated. Adopt E3X-K for sizing: a timing route's Kelly numerator is its exposure-matched intercept, never more than today's fraction, sized zero when the intercept is not positive; the HOLD route and every ruled piece of t",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Recommendation text; no ledger match found",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "b596d5795d549a76",
+   "claim": "On the store (the six live timing legs SIZED or positive, numerators per informative step): S-BG-0238 0.00150 → −0.00154 (sized zero: AMD's own window mean is 0.00305); S-BG-14325 0.00466 → 0.00127 (kept, about a quarter of today's fraction",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/counterfactual/2026-12-17/rt50/rows.jsonl",
+   "why": "Live-store numerators not re-derived",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "cf06a9dceaa13794",
+   "claim": "criterion: F feasibility; seed 20270305: PASS; seed 20270306: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run6.json",
+   "why": "F feasibility passes both seeds",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "cf589b8b597424ce",
+   "claim": "R-CL1135-2 (G6-2 by §51) stands as raised in section 3, not recommended.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL1135-2 not found in ledger",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "dbd38254e7ce328d",
+   "claim": "Over the four fresh seeds of pre-registrations 2 and 3, a skilled timer at 60% exposure keeps 0.633, 0.671, 0.656 and 0.634 of its capital (at 30% exposure 0.888, 0.910, 0.887, 0.880).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1135/run4.json",
+   "why": "C5 values across runs 3-6 match claim",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "e4bb7bb6ab2f7c37",
+   "claim": "E3X-K, refined. For a timing route only, the Kelly NUMERATOR is the exposure-matched intercept per informative step, alpha_x / x̄ = (the timer's mean return on the bars it held) − (its instrument's mean return over every bar of the window).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1135_edge_benchmark_2.py",
+   "why": "Script defines alpha_x; wording unconfirmed, no production code",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "e81b0b4e2a072484",
+   "claim": "The min with E0 is new in this step and is the sources' own bound. Kelly's comparator is what the unbet capital earns (sources 1 and 2: cash here), so m / variance is the growth-optimal ceiling for this account.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1135_edge_benchmark_2.py",
+   "why": "Rationale; min with E0 present but sources unreadable",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  },
+  {
+   "key": "f0e5adbceb737c7e",
+   "claim": "Four-step: READY",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1135-1-edge-against-zero.md",
+   "why": "READY is the note's own line; no ask_readiness record seen",
+   "run": "1053bc36-0eb2-4168-af12-bb9c7c106f72"
+  },
+  {
+   "key": "fc4e9ee41164c5b5",
+   "claim": "Everything else is today's: the variance, the ruled shrink t²/(1 + t²) on the mean's t² (R-CL466-1 unchanged), the quarter fraction, the cap, the 30-observation floor.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1135_edge_benchmark_2.py",
+   "why": "Script shrink/quarter/cap present; unchanged claim unconfirmed",
+   "run": "d87dbc81-8b69-4d96-9018-8ce4603dd089"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d87dbc81-8b69-4d96-9018-8ce4603dd089",
+   "cost_usd": 0.39491529999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "1053bc36-0eb2-4168-af12-bb9c7c106f72",
+   "cost_usd": 0.22396699999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
