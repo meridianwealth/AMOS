@@ -408,3 +408,28 @@ worlds a cell; Pocock constant calibrated on seed 1221: 2.7623.
 witness rule is for window 1 only, and contemporaneous `record_ask` rows (recorded_on equal to
 asked_on) carry the measure from now. R-CL1159-1 is NOT yet evidenced: round 2 tests the cumulative
 O5 and a long-run-variance variant, registered before its gate.
+
+## 6. Step 4c — pre-registration, round 2 (R-CL1159-1 only: the cumulative test round 1 did not run)
+
+**Gate:** `scripts/mc_f53_7_round2.py`, committed ALONE after this section and before any run. Same
+worlds as round 1 leg A (sd 0.00992, 365 periods a year, 12 looks of 63 periods, rho 0 and 0.2, IR 0 /
+0.5 / 1 / 2), seeds 20261221 and 7731 (fixed and fresh), 2,000 worlds a cell; calibration seed 1221,
+4,000 worlds at IR 0, rho 0.
+
+- **O0** as ruled, through the shipped `s42_instruments.windows` (any window MET).
+- **O5c** cumulative Pocock: at look k the t statistic of ALL excess to date (63k periods), MET at the
+  first look above a constant c calibrated so the false pass is 5% at IR 0, rho 0.
+- **O5h** the same with a Newey-West long-run sd, lag floor(4 (N/100)^(2/9)) (Newey & West 1994's
+  rule of thumb; chosen a priori), its own constant calibrated the same way.
+
+Criteria, on BOTH seeds:
+- PLANT A2 (must be RED): O0 false pass at IR 0, rho 0 >= 0.20 (the independence arithmetic is 0.26;
+  round 1's 0.30 was mis-set, §5).
+- H-A1': O5c false pass at IR 0, rho 0 <= 0.06.
+- H-A2': O5c power at IR 1, rho 0 >= O0 window 1's + 0.20.
+- H-A3: O5h false pass at IR 0, rho 0.2 <= 0.08.
+- Reported: O5h power at IR 1, rho 0 and 0.2.
+
+**Decision rule.** All four hold → §3.3 is restated as O5h (cumulative, long-run sd, K = 12). H-A3
+fails → the recommendation carries the measured leak at rho 0.2 into the ask. H-A2' fails → no
+sequential rule is recommended over the ruled window, and the ask says the power is not there.
