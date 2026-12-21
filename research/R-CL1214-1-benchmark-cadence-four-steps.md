@@ -284,3 +284,53 @@ only within 14 days (2 x the cadence). Reason: it is the only cadence that survi
 tolerates one failed or late run, which the estate's other weekly producer needs about four weeks in ten (1.1);
 supersession withdraws a flip the next run did not repeat, the K03 case. Step 4 measures whether 2x with
 supersession is in fact the best of the bounds; if it is not, the gate's winner is recommended in its place.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1214_benchmark_cadence.py` exists)
+
+### 4.1 The world
+
+18 fault classes K01..K18, one detector each, 365 simulated days, the first 90 a warm-up not scored. A healthy
+detector catches one plant of its class with probability c_k, its class's fresh catch rate over the three
+2026-10-03 runs (derived from data: K01, K03, K04, K06, K07, K09-K13, K16 1.0; K05 4/6; K17 0.5 (2026-10-04);
+K02, K08, K14, K15, K18 0.0). A broken detector catches nothing. Each healthy detector breaks with hazard
+LAM0 = 1/(18 x 78) per day (one regression, K03, in 78 days over 18 classes; derived from data). A break is
+repaired 1 day after a run first grades it MISSED (K03: MISSED 2026-11-30, CAUGHT 2026-12-01). A launched run
+fails whole, recording nothing, with probability P_FAIL. A run plants two instances per class (the fixed and
+the fresh seed) and lands 1 day after its launch. Day 0 holds one full run (the 2026-10-03 state). A class
+with c_k = 0 is not scored (its questions are never PLANTED by any policy).
+
+### 4.2 The mechanisms under test
+
+A class reads PLANTED on a day if a landed run's plant of it flipped and that run is within the bound; with
+supersession only the class's NEWEST landed run is read. This is `benchmark_cadence.current_rows` at class
+level (one question per class: a stated simplification; the build reads per question).
+
+### 4.3 The arms
+
+Cadence: C7 (full run every 7 days), C28 (every 28), R18 (one class a day, each every 18 days, two controls a
+launch), HAND (a full run every 60 days, the record's pace). Bound: 1x, 2x, 4x the cadence, or none.
+Supersession: on, off. Hazard: LAM0 x0.5, x1, x5.6. P_FAIL: 0, 0.4. 192 arms, all printed.
+Measures: FP (share of scored broken class-days reading PLANTED), FU (share of scored healthy class-days NOT
+reading PLANTED), LAG (mean days from a break to the run that first grades it MISSED), copies a week (C7 74,
+C28 18.5, R18 42, HAND 8.6).
+
+### 4.4 Seeds
+
+Fixed: 1..200. Fresh: 20261221..20261420. Both run; the verdict must hold on both.
+
+### 4.5 The decision rule (fixed now)
+
+- **D1, cadence.** The cheapest policy (fewest copies a week) whose LAG, at LAM0, P_FAIL 0, bound 2x with
+  supersession, is at most 8 days (the weekly planted-truth tier's period plus the run's landing day; chosen a
+  priori from the I23 weekly plant harness). If no policy qualifies, DO NOT ADOPT a cadence.
+- **D2, bound.** For D1's policy, in each of the six (hazard, P_FAIL) cells, S = FP + FU for each of the eight
+  (bound, supersession) arms (FP and FU weighed equally a priori: each mis-aims one slot of the aimed-plant hunt).
+  R-a's bound (2x, supersession on) is ADOPTED if in every cell its S is within 0.01 of that cell's minimum S.
+  Otherwise DO NOT ADOPT R-a's bound, and the cells' minimisers are reported for a refined recommendation.
+- **ADOPT R-a** if D1 picks C7 and D2 adopts; anything else is reported as found.
+
+### 4.6 What is NOT claimed
+
+The world is a model: one question per class, independent breaks, a constant hazard, no partial run. It does
+not measure whether any real detector is broken today; it compares policies against each other under rates
+taken from our one record. The cost column is arithmetic from 1.1, not simulated.
