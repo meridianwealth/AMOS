@@ -3607,6 +3607,13 @@ CL_DISPOSITION: dict = {
     # F262 / CL-1400 (session A3, 2026-12-21): L01's re-measurement re-built to read the wired loop and
     # split the pool by each row's own count basis, re-run; L01 and L04's Stage-1 re-score recorded.
     "1400": FOLDED_DONE,
+    # F70 (2026-12-21, A7): CL-1114 the located witness step for small intraday splits (6ffc3806, behind
+    # LOCATED_STEP, R-CL1114-1 PROVISIONAL; addendum 1751); CL-1437 the young-seam ALREADY_ADJUSTED read, cured
+    # by that switch (4a8bfbf1); CL-1442 the vendor split break in an adjusted daily read and declared (c02ff031,
+    # behind CUT_SERVED, R-CL1442-1 PROVISIONAL); ledger addendum 1794, vault b8a5e62a
+    "1114": FOLDED_DONE,
+    "1437": FOLDED_DONE,
+    "1442": FOLDED_DONE,
 }
 
 

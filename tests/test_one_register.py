@@ -3089,6 +3089,9 @@ FOLDED_CL_IDS = frozenset({
     "1110",  # FOLDED_DONE - the public Kraken schedule's refutation dated to addendum 360, text only (F212, 3c869d23, addendum 1778)
     "1400",  # FOLDED_DONE - L01's re-measurement reads the wired loop and is re-run; L01 and L04's Stage-1 re-score recorded (F262)
     "1473",  # FOLDED_DONE - a vendor-spelled INSTRUMENT stop holds the live loop's bare-carried order, PROVISIONAL R-CL796-4 (F204, d7b43f8f, addendum 1802)
+    "1114",  # FOLDED_DONE - the located witness step for small intraday splits, PROVISIONAL R-CL1114-1 (F70, 6ffc3806, addendum 1751)
+    "1437",  # FOLDED_DONE - the young-seam ALREADY_ADJUSTED read, cured by LOCATED_STEP (F70, 4a8bfbf1, addendum 1794)
+    "1442",  # FOLDED_DONE - the vendor split break in an adjusted daily read and declared, PROVISIONAL R-CL1442-1 (F70, c02ff031, addendum 1794)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
