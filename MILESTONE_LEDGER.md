@@ -125928,3 +125928,33 @@ LEFTOVERS:
 - RULING CL-1114
 - LIMIT — the served cut is OFF until R-CL1442-1 and the S5 item are ruled: TECH.US is still served x16 before 2022-11-30 on the covered readers
 - CL-1474
+
+## Addendum 1793 — F06 / CL-1469 FIXED: the nested regime-weight trial carries F06's regime label; the station registers no look without one (77d75999) (session A13, worktree wt-A13, 2026-12-21)
+
+**The hand.** F06-TRIAL-REGISTRY-BLANK-SLOTS, A13. amos-assistant joined A4's CL-1469 to it on 2026-12-18 and canceled the close -470. The claim waited on A12/F20 for `scripts/loop_background.py` and was granted at A12's release. CL-1469 is an engineering row that needs no ruling (its own cell).
+
+**Route (R4, steps 1 then 5).**
+- `scripts/mc_f06_trial_slots.py`'s E twin was re-run on seed 7 with a spy on `label_verdict`. The two unlabelled registrations of 48 are both `S-BG-0001-NESTED`, an episode written by `adaptive_apex/research/regime_weight_test.py` `run_nested_test`. **Neither is a hold registration**, so the row's first candidate (CL-738 regressed) is refuted.
+- CL-782 (b18de256, 2026-12-02) wired the station into the loop after CL-738 (3f252a88, 2026-11-17) had labelled every path that then existed. The gate has read RED since 2026-12-02.
+- The live pool (evidence@f94224514398), REGISTERED rows dated 2026-12-02 on: `-NESTED` 89, labelled 0 (first 2026-12-08); episode 5056/5056, pilot adjustment 2013/2013, held-out batch 130/130, sweep variant 518/518.
+
+**CL-1469 (77d75999).**
+- `run_nested_test` joins `trial_registry.join_regime_label` over the dates its statistic reads, BEFORE registering. A window bar with no FILTERED label refuses the test, and nothing is registered.
+- `run_station` REFUSES with a record, registering nothing, when no `regime_labels` are handed in. No future station caller can write an unlabelled look; that is what the mechanism does that the gate's count does not require.
+- `scripts/loop_background.py` `_regime_weight_station` and `judge_survivor` hand the judge's own `labels`. The stop-out branch's dates are already required to equal the grid's, which are filtered to `d in labels`.
+- Note `research/R-CL1469-nested-trial-regime-label.md`.
+
+Tests:
+- `tests/test_cl1469_nested_trial_regime_label.py`: 7 (5 plants RED on HEAD 26d5ab34, 2 twins GREEN there); 7/7 after.
+- `tests/test_cl782_regime_station_wire.py`, `tests/test_f11_regime_modules.py` and `tests/test_cl994_nested_trial_count.py`: each `_station` helper changed by function identity to hand labels. These three plus `tests/test_regime_weight_test.py`: 67 collected before and after, 67 passed after.
+- Gate `scripts/mc_f06_trial_slots.py` on the uncommitted build: E twin labels 48/48. Its "unintended differences" check read the HEAD hub (no labels, so the new station REFUSED) against the build, which a committed hub removes; the re-run on 77d75999 is recorded in the fold note.
+- Focused (scanners): 3216 collected, 3215 passed, 1 skipped. Live lane: 43 collected, 41 passed, and the 2 reds were red at 0fe3351e before this change too (`test_band_bound_is_declared`, `test_cost_coverage`).
+
+RULINGS: none given in this addendum. Raised to Hussain through amos-assistant, not decided here: whether the 89 `-NESTED` registrations already in the live pool, which carry no label, take a dated correction event (the pool is append-only; nothing is rewritten here).
+
+LEFTOVERS:
+* the nested regime-weight trial was registered without F06's regime label: built in 77d75999. `FIXED CL-1469`
+* the 89 historical unlabelled `-NESTED` registrations stay as written; a correction event is a design question for Hussain. `RULING CL-1469`
+* the build reaches the creation loop only on a release that carries it. `LIMIT — release cadence, CL-244`
+
+FILES. `adaptive_apex/research/regime_weight_test.py`, `scripts/loop_background.py`, `tests/test_cl1469_nested_trial_regime_label.py`, `tests/test_cl782_regime_station_wire.py`, `tests/test_f11_regime_modules.py`, `tests/test_cl994_nested_trial_count.py`, `research/R-CL1469-nested-trial-regime-label.md` (77d75999)
