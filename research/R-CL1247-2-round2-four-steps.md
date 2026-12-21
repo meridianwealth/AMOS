@@ -16,7 +16,7 @@ detection cell, infeasible for every arm because the outage starts on a Friday, 
 redesign is recorded (a rename alone is dishonest); and R1/V1 records are owed (standing-approved, addendum
 1809).
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 pre-registered below; the marker moves with the results)
 
 ## Route (R4, with file and quote)
 
@@ -223,3 +223,42 @@ is 11 stages today, and any store added from now on. Its effect shows only indir
   which keeps weekends green.
 - **An existing module it duplicates.** None. EW and ES would be lines in `alive.EscalationReplay` and
   `admitted`; the gate's copies stay in `scripts/` as the simulation's record.
+
+## 4. Step 4 — pre-registration, trial 4 (committed BEFORE the gate `scripts/mc_cl1247_3_round2.py` exists)
+
+**The gate.** `scripts/mc_cl1247_3_round2.py`, written after this commit and committed ALONE before any
+scored run. It imports run 3's gate `scripts/mc_cl1247_2_calendar.py` (blob as at 75842ec4, unchanged) for
+the world: `bizday_writes`, the outage draw, the skip rate (0.03), day 0 at 2026-01-05 (a Monday), 60 days of
+history with k = 0, 1, 2 outages of 5 to 21 days, scenarios P-OUTAGE, T-HEALTHY and C-SLOWER, cadences
+hourly, daily, weekly and bizday. Every arm reads the spacings recorded by the SHIPPED
+`AliveBaselines.observe` on the same timeline, in memory, read-only.
+
+**The arms.** A0 (plain XmR, reported, deciding nothing); E (`alive.EscalationReplay` as shipped at
+82441c7a); EW (E, and the spacings fed while no limit existed are judged once, against the XmR limit of the
+spacings E judged after them once those number PROVISIONAL_FLOOR, one held out when it exceeds that limit +
+ESCALATE); ES (E, and after an admitted run nothing is held out until PROVISIONAL_FLOOR spacings have closed
+since it; reported, deciding nothing); EWS (both). The step-1 scratch `r1247/opts.py` is the reading the gate
+carries; its `Rep` class and `arm_limit` move into the gate.
+
+**The bars, per cell and per seed, on every seed (run 3's, not loosened):**
+(i) Detection: hourly and daily, P-OUTAGE detection by look 3 at k = 1 and 2 >= 0.90 x the same arm's k = 0
+detection. Bizday, REDESIGNED in step 3: detection at any look inside the outage window (looks before day
+70) at k = 1 and 2 >= 0.90 x the same arm's k = 0 detection in that window. Bizday by look 3 reported for
+every arm, deciding nothing.
+(ii) Healthy: T-HEALTHY false-amber looks <= 0.01, every cadence and k.
+(iii) Change: C-SLOWER ambers in days 120 to 150 <= max(0.05, A0's share on the same cell and seed).
+(iv) The CL-780 panel, hard: q4 (PINNED[i] against PINNED[:i], i = 20..36) no amber, and q5 (age 4.0 d against
+all of PINNED) below the limit.
+
+**Seeds.** Fixed 1247, 20261210 and 91247 (all used before, disclosed); fresh **41221**, distinct from those,
+from 7 (feasibility) and from 58123 and 66407, declared now. 200 timelines per cell per seed. Four seeds,
+every bar on every one.
+
+**Decision rule (fixed now).** ADOPT EWS if it meets (i) to (iv) on all four seeds; else EW if it does; else
+nothing new is built, arm E stays as built PROVISIONAL for Hussain to confirm or revert, with this run's
+figures beside it, and CL-1247 is not re-run again by this session. A0, E and ES are reported and decide
+nothing. Predictions P1 to P3 (step 3) are scored and reported whichever way they go.
+
+**What is NOT claimed.** The world is synthetic; the holiday list is the one the bizday writer uses; the
+bizday cell's redesign makes it weaker than look 3, as stated in step 3. No store's real write times are
+replayed beyond the PINNED panel; the live replay in step 1 is the live leg.
