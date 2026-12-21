@@ -1,0 +1,157 @@
+# R-CL1139-1 and R-CL1210-1 — the four steps behind F193 hand 4's two readings
+
+Session A9, worktree wt-A9, 2026-12-21. F193-GATE-MEASUREMENT-UNCALLED, rows CL-1139 and CL-1210. The
+drill note is `research/R-F193-CL1139-CL1210-trigger-and-h71.md`.
+
+**Four-step: step 1 of 4**
+
+**Simulation leg:** scripts/mc_f193_trigger_and_h71.py (pre-registered in section 4 before it exists)
+
+The two readings, as questions:
+- **R-CL1139-1:** which judged rows R-F08-2's re-open trigger (*"It re-opens if the own-grid KC4 pass
+  rate rises above 0.22"*, addendum 708) reads, and how "rises above" is read. The row's second question,
+  whether R-F08-2 is re-opened NOW, is a kept kind (a settled ruling it re-opens): it is asked, never
+  self-resolved, and nothing here decides it.
+- **R-CL1210-1:** how H71's two axes and ten classes are read from the records the estate keeps: (a) the
+  class of each creation refusal, (b) when a decision is correct under point-in-time information, (c)
+  when an outcome is good or adverse.
+
+The consumers are the two nightly receipts the build adds (`scripts/run_health_checker.py`); both are
+information and decide nothing.
+
+## 1. Step 1 — break EVERY option alone, on our stores
+
+**The stores.** The live tree, read-only, 2026-12-21, at d11b17df:
+- `data/loop_state/bg_failures.jsonl` + `bg_passes.jsonl`: 7,217 judged rows;
+- `data/tester/telemetry.jsonl`: the forward judge's period and verdict rows.
+
+**Method.** Derived from data by `research/cl1139/measure_step1.py` and `research/cl1210/measure_step1.py`,
+committed with this step, outputs beside them (`.out.txt`). Each reads the shipped functions where one
+exists (`cross_rule_door.own_grid_pass_rate`). Rates carry a cell-clustered (instrument, interval)
+one-sided 95% lower bound; Wilson intervals are in the outputs.
+
+### 1.1 R-CL1139-1 — the population
+
+**P1 — all judged rows ever (the code's input if wired as it stands).** 7,013 rows, rate 0.195, lower
+bound 0.179: not met.
+- BROKEN BY DILUTION. 5,474 of the rows were judged before the GATE existed and never change. For the
+  cumulative rate to pass 0.22 with the GATE-era rows at 0.242, the GATE era needs
+  N with (997 + 0.242 N) / (5,474 + N) > 0.22, so N > 9,400 rows. At the GATE era's pace (1,535 rows over
+  the 68 days since 2026-10-13, about 23 a day) that is about 410 days. A real rise is invisible for
+  over a year.
+
+**P2 — rows the GATE acted on (`kc4_cross_rule.policy == "GATE"` on the row).** 1,535 rows, rate 0.242,
+lower bound 0.2204: met, on the point and, by 0.0004, on the bound.
+- It reads the population the policy's cost falls on, which is what the trigger guards.
+- BROKEN, PARTLY, BY COMPOSITION (P2 with S0 below). The rise is carried by families that did not exist
+  at the ruling: rsi2_trend 202 rows at 0.485, opex_week 128 at 0.336. At the ruling era's family mix the
+  GATE-era rate is 0.217 (families present in both eras only).
+- It dilutes too, more slowly: in a year the GATE era is itself a frozen cumulative mass.
+
+**P3 — a trailing window of all rows.** 30 days: 283 rows, 0.223 (bound 0.176); 60 days: 1,504, 0.243
+(bound 0.222); 90 days: 3,389, 0.226 (bound 0.207).
+- BROKEN BY CHOICE: the verdict depends on the window (point met in all three; bound met only at 60
+  days), and a window length is a new number nobody ruled. At 30 days the n is small enough that the
+  point flips with a single batch (the last 7 days: 42 rows at 0.524).
+
+**P4 — the ruling's own population (rows before the GATE's first row).** 5,474 rows, 0.182.
+- BROKEN: it is frozen. It can never rise, so the trigger could never fire.
+
+### 1.2 R-CL1139-1 — "rises above"
+
+**C1 — the point estimate above 0.22 (the ruling's words read literally).**
+- On P2 it is met by 0.022 with a clustered standard error of 0.013, under two standard errors.
+- BROKEN UNDER REPEATED LOOKS: read nightly, a point rule on a rate whose truth sits at 0.22 is met on
+  about half the nights by noise alone; at a truth of 0.21 it still fires on a sizeable minority while n
+  is in the low thousands.
+
+**C2 — the one-sided 95% lower bound above 0.22.**
+- On P2 it is met by 0.0004.
+- BROKEN AS A READING OF THE WORDS: "rises above 0.22" names no interval; a bound adds a confidence level
+  the ruling did not state, and delays the trigger by about two standard errors. It is also met now, so
+  on today's rows C1 and C2 agree on P2 and do not separate.
+
+### 1.3 R-CL1139-1 — composition
+
+**S0 — the raw rate.** It moves when the creation loop adds families, whatever their base rate.
+**S1 — the rate standardised to the ruling-era family mix.** 0.217 on P2: not met.
+- BROKEN AS THE DECIDING READING: new families can carry a genuinely higher base rate of edges, which is
+  exactly what the trigger is for (the 0.22 is the simulated rate at a 5% base rate of true edges,
+  `artifacts/breaktest_provisionals_2026-10-14/f08/calib_pi.txt`). Deciding on S1 would hide that rise.
+- A finding beside it, from the same calibration file: the own-grid rate at pi 0 is 0.175-0.177 and at
+  pi 0.05 is 0.174 (sr 0.5) or 0.217 (sr 1.0). The rate identifies the base rate only jointly with the
+  Sharpe of the true edges. That is a property of the ratified threshold, stated and not changed (R3).
+
+### 1.4 R-CL1210-1 (a) — the class of a creation refusal
+
+7,160 refusals by first refusing door (judge order): sample_sufficiency 6,744; kc1_risk_gate 196;
+parameter_plateau 84; cost_speed_limit 69; kc3_fragility 41; own-grid KC4 17; kc2_return_floor 4;
+cross-rule 2; G4 2; CANNOT_EVALUATE 1.
+
+**K1 — sample_sufficiency → `edge_insufficient_after_costs`.** Of the 6,744: 1,640 have no finite MinTRL
+(no positive net Sharpe to establish), 362 have ten years or more of history and still fall short, 1,588
+have under ten years, 3,154 carry no door record (written before door values were recorded).
+- BROKEN for the short-history part: a refusal on 300 bars is as much "not enough data" as "no edge".
+
+**K2 — sample_sufficiency → `unobservable`.**
+- BROKEN for the 1,640 with no positive Sharpe and the 362 with ten years: their history was observed;
+  the edge was not there.
+
+**K3 — split by the door's own record, with no new number:** no finite MinTRL (no positive net Sharpe to
+establish) → `edge_insufficient_after_costs`; a finite MinTRL the history falls short of → `unobservable`
+(MinTRL is by construction the track record needed to observe the edge at the door's confidence); no door
+record → `unobservable`, its basis "no door values on the row".
+- Breaks on the 362 with ten years or more and a finite MinTRL: their edge is so small that no history
+  would show it, which reads more like absent edge than unobservable. The ten years is only this step's
+  probe, not a proposed threshold.
+- Breaks where the row carries no door values (3,154): it cannot tell the two apart and says so.
+
+The other doors carry no such split: kc1_risk_gate and G4 → `risk_limited`; cost_speed_limit and
+kc2_return_floor → `edge_insufficient_after_costs`; parameter_plateau, regime_lag, kc3_fragility, own-grid
+KC4 and cross-rule → `correctly_rejected` (a robustness or selection door refused under its ruled rule);
+CANNOT_EVALUATE → `unobservable`.
+- **The Sharia veto does not reach the judge**: screen notes on judged rows are PASS-*, RESEARCH-ONLY
+  (§8 Group B, 278) or UNREVIEWED (169). No judged refusal is a veto, so none is `ineligible` here; the
+  veto's own no-trades are outside these stores and are named as not read.
+
+### 1.5 R-CL1210-1 (b) — correct under point-in-time information
+
+**Q1 — the recorded door states follow from their own recorded value, threshold and comparison.**
+8,757 agree, 0 disagree, 20,588 unreadable.
+- BROKEN AS A LUCK DETECTOR: it finds nothing on today's rows, and the unreadable two thirds cannot be
+  judged at all. It checks the record's arithmetic, not the decision.
+
+**Q2 — a decision to trade is correct under PIT when a creation pass of record exists, judged on or
+before the strategy's first forward period.** 48 of 49 paper strategies carry one; BH-ISUS-001 carries
+none (hand-placed, before the creation judge).
+- Breaks where the pass of record predates a door that is ruled now: the PIT reading must read the
+  rules in force THEN (the row is the record of then; H71 forbids hindsight), so this is the correct
+  direction, not a break. It breaks on a strategy whose pass row was rewritten; none is.
+
+**Q3 — Q2 and Q1 together.** Q1 adds nothing on today's rows (0 disagreements).
+
+### 1.6 R-CL1210-1 (c) — good or adverse outcome
+
+The forward judge's `running_score` is the forward Sharpe with its own IID standard error.
+
+**O-a — the sign.** 21 good, 28 adverse.
+- BROKEN BY NOISE: on 60 returns the standard error is about 1.0, so the sign is close to a coin. Luck
+  "found" by the sign would be mostly noise (M-R1: never score early).
+
+**O-b — its own 95% interval (section 43 G6-2's 95%, cited):** GOOD where the lower bound is above 0,
+ADVERSE where the upper bound is below 0, UNDETERMINED otherwise, with no quadrant given.
+- 48 UNDETERMINED, 1 ADVERSE today. Honest, and nearly silent: it breaks as a source of findings until
+  forward depth grows.
+
+**O-c — the forward judge's verdict (hold, demote).** 2,761 hold, 1 demote.
+- BROKEN: a hold is the judge's decision, not an outcome.
+
+### 1.7 Step-1 summary (no recommendation yet; that is step 3)
+
+- R-CL1139-1: P1 and P4 cannot fire in any useful time; P3 needs a window nobody ruled; P2 reads the
+  policy's own rows and is met today, mostly through new families (S1 0.217). C1 and C2 agree on P2
+  today.
+- R-CL1210-1: K3 is the only refusal reading that tells short history from absent edge where the row
+  carries the door; Q2 is the only PIT reading that can find a decision taken outside the gates; O-b is
+  the only outcome reading that does not report noise as luck, and it is nearly silent today.
+- The refusals' outcome axis has no store (`data/health/forward_follow` absent, R-CL880-1 pending).

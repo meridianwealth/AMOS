@@ -1,0 +1,78 @@
+store C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\loop_state; threshold 0.22 (cross_rule_door.REOPEN_OWN_GRID_PASS_RATE)
+rows read 7217; with kc4_pass bool 7013; with kc4_spa_p 7013; with kc4_cross_rule 1535
+first run_on carrying kc4_cross_rule: 2026-10-13
+kc4_cross_rule policy {'GATE': 1535}; state {'FAILED': 1459, 'PASSED': 76}
+
+== the readings ==
+O1 all judged rows (today's own_grid_pass_rate input): rows 7013 passed 1370 skipped 204 rate 0.19535 reopens False | wilson95 0.1862-0.2048 | cell-cluster se 0.01 over 1357 cells, one-sided 95% lower bound 0.179 (> 0.22? False) | batch-cluster se 0.0047 over 7013 batches
+O2 rows carrying kc4_cross_rule (the GATE era's rows): rows 1535 passed 371 skipped 0 rate 0.24169 reopens True | wilson95 0.2209-0.2637 | cell-cluster se 0.0129 over 722 cells, one-sided 95% lower bound 0.2204 (> 0.22? True) | batch-cluster se 0.0109 over 1535 batches
+O2b rows the GATE DECIDED (state not NOT CONSULTED/stands aside): rows 1535 passed 371 skipped 0 rate 0.24169 reopens True | wilson95 0.2209-0.2637 | cell-cluster se 0.0129 over 722 cells, one-sided 95% lower bound 0.2204 (> 0.22? True) | batch-cluster se 0.0109 over 1535 batches
+O3a rows judged before the GATE's first row: rows 5474 passed 997 skipped 0 rate 0.18213 reopens False | wilson95 0.1721-0.1926 | cell-cluster se 0.0113 over 1129 cells, one-sided 95% lower bound 0.1635 (> 0.22? False) | batch-cluster se 0.0052 over 5474 batches
+O3b rows judged on or after the GATE's first row (carrying or not): rows 1539 passed 373 skipped 204 rate 0.24237 reopens True | wilson95 0.2216-0.2644 | cell-cluster se 0.013 over 722 cells, one-sided 95% lower bound 0.2211 (> 0.22? True) | batch-cluster se 0.0109 over 1539 batches
+O4 rows carrying kc4_spa_p (the 2026-10-14 measurement's set, 18.2% then): rows 7013 passed 1370 skipped 0 rate 0.19535 reopens False | wilson95 0.1862-0.2048 | cell-cluster se 0.01 over 1357 cells, one-sided 95% lower bound 0.179 (> 0.22? False) | batch-cluster se 0.0047 over 7013 batches
+O4b rows judged before the ruling (2026-10-15), kc4_spa_p carried: rows 5486 passed 999 skipped 0 rate 0.1821 reopens False | wilson95 0.1721-0.1925 | cell-cluster se 0.0113 over 1132 cells, one-sided 95% lower bound 0.1634 (> 0.22? False) | batch-cluster se 0.0052 over 5486 batches
+
+== by month (all rows with kc4_pass) ==
+  2022-01: rows 9 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.2992 | cell-cluster se 0.0 over 6 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 9 batches
+  2022-02: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2022-05: rows 1 passed 1 skipped 0 rate 1.0 reopens True | wilson95 0.2065-1.0 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 1.0 (> 0.22? True) | batch-cluster se 0.0 over 1 batches
+  2022-06: rows 1 passed 1 skipped 0 rate 1.0 reopens True | wilson95 0.2065-1.0 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 1.0 (> 0.22? True) | batch-cluster se 0.0 over 1 batches
+  2022-07: rows 1 passed 1 skipped 0 rate 1.0 reopens True | wilson95 0.2065-1.0 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 1.0 (> 0.22? True) | batch-cluster se 0.0 over 1 batches
+  2022-09: rows 1 passed 1 skipped 0 rate 1.0 reopens True | wilson95 0.2065-1.0 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 1.0 (> 0.22? True) | batch-cluster se 0.0 over 1 batches
+  2022-10: rows 3 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.5615 | cell-cluster se 0.0 over 2 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 3 batches
+  2023-01: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2023-06: rows 3 passed 1 skipped 0 rate 0.33333 reopens True | wilson95 0.0615-0.7923 | cell-cluster se 0.2222 over 2 cells, one-sided 95% lower bound -0.0322 (> 0.22? False) | batch-cluster se 0.3333 over 3 batches
+  2023-09: rows 1 passed 1 skipped 0 rate 1.0 reopens True | wilson95 0.2065-1.0 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 1.0 (> 0.22? True) | batch-cluster se 0.0 over 1 batches
+  2024-02: rows 2 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.6576 | cell-cluster se 0.0 over 2 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 2 batches
+  2024-09: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2024-10: rows 1 passed 1 skipped 0 rate 1.0 reopens True | wilson95 0.2065-1.0 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 1.0 (> 0.22? True) | batch-cluster se 0.0 over 1 batches
+  2024-12: rows 7 passed 1 skipped 0 rate 0.14286 reopens False | wilson95 0.0257-0.5131 | cell-cluster se 0.1483 over 6 cells, one-sided 95% lower bound -0.1011 (> 0.22? False) | batch-cluster se 0.1429 over 7 batches
+  2025-03: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2025-04: rows 5 passed 1 skipped 0 rate 0.2 reopens False | wilson95 0.0362-0.6245 | cell-cluster se 0.2166 over 4 cells, one-sided 95% lower bound -0.1564 (> 0.22? False) | batch-cluster se 0.2 over 5 batches
+  2025-07: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2025-11: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2025-12: rows 2 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.6576 | cell-cluster se 0.0 over 2 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 2 batches
+  2026-03: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2026-04: rows 13 passed 1 skipped 0 rate 0.07692 reopens False | wilson95 0.0137-0.3331 | cell-cluster se 0.062 over 8 cells, one-sided 95% lower bound -0.025 (> 0.22? False) | batch-cluster se 0.0769 over 13 batches
+  2026-05: rows 1 passed 0 skipped 0 rate 0.0 reopens False | wilson95 0.0-0.7935 | cell-cluster se 0.0 over 1 cells, one-sided 95% lower bound 0.0 (> 0.22? False) | batch-cluster se 0.0 over 1 batches
+  2026-08: rows 386 passed 121 skipped 0 rate 0.31347 reopens True | wilson95 0.2692-0.3614 | cell-cluster se 0.0367 over 110 cells, one-sided 95% lower bound 0.2531 (> 0.22? True) | batch-cluster se 0.0236 over 386 batches
+  2026-09: rows 4535 passed 751 skipped 0 rate 0.1656 reopens False | wilson95 0.1551-0.1767 | cell-cluster se 0.0111 over 1043 cells, one-sided 95% lower bound 0.1473 (> 0.22? False) | batch-cluster se 0.0055 over 4535 batches
+  2026-10: rows 675 passed 159 skipped 0 rate 0.23556 reopens True | wilson95 0.2051-0.269 | cell-cluster se 0.0215 over 240 cells, one-sided 95% lower bound 0.2001 (> 0.22? False) | batch-cluster se 0.0163 over 675 batches
+  2026-11: rows 1216 passed 280 skipped 0 rate 0.23026 reopens True | wilson95 0.2075-0.2548 | cell-cluster se 0.0133 over 651 cells, one-sided 95% lower bound 0.2084 (> 0.22? False) | batch-cluster se 0.0121 over 1216 batches
+  2026-12: rows 143 passed 49 skipped 0 rate 0.34266 reopens True | wilson95 0.2699-0.4236 | cell-cluster se 0.0445 over 121 cells, one-sided 95% lower bound 0.2695 (> 0.22? True) | batch-cluster se 0.0398 over 143 batches
+
+== trailing windows (by run_on) ==
+last run_on 2026-12-19
+  last 7 days (run_on > 2026-12-12): rows 42 passed 22 skipped 0 rate 0.52381 reopens True | wilson95 0.3772-0.6664 | cell-cluster se 0.081 over 35 cells, one-sided 95% lower bound 0.3905 (> 0.22? True) | batch-cluster se 0.078 over 42 batches
+  last 30 days (run_on > 2026-11-19): rows 283 passed 63 skipped 0 rate 0.22261 reopens True | wilson95 0.178-0.2746 | cell-cluster se 0.0281 over 223 cells, one-sided 95% lower bound 0.1763 (> 0.22? False) | batch-cluster se 0.0248 over 283 batches
+  last 60 days (run_on > 2026-10-20): rows 1504 passed 366 skipped 204 rate 0.24335 reopens True | wilson95 0.2223-0.2657 | cell-cluster se 0.013 over 712 cells, one-sided 95% lower bound 0.2219 (> 0.22? True) | batch-cluster se 0.0111 over 1504 batches
+  last 90 days (run_on > 2026-09-20): rows 3389 passed 765 skipped 204 rate 0.22573 reopens True | wilson95 0.212-0.2401 | cell-cluster se 0.0114 over 960 cells, one-sided 95% lower bound 0.207 (> 0.22? False) | batch-cluster se 0.0072 over 3389 batches
+
+== composition: rate by family, before vs after the GATE's first row ==
+  ma_crossover: before n 879 rate 0.117 | after n 45 rate 0.267
+  rsi_reversion: before n 449 rate 0.321 | after n 118 rate 0.254
+  stretch_reversion: before n 438 rate 0.311 | after n 128 rate 0.227
+  ts_momentum: before n 469 rate 0.166 | after n 58 rate 0.086
+  seasonality: before n 358 rate 0.034 | after n 166 rate 0.09
+  divergence: before n 418 rate 0.34 | after n 85 rate 0.353
+  stoch_rsi: before n 323 rate 0.368 | after n 154 rate 0.279
+  breakout: before n 393 rate 0.254 | after n 43 rate 0.163
+  ma_cross: before n 395 rate 0.182 | after n 34 rate 0.412
+  log_corridor: before n 365 rate 0.005 | after n 0 rate None
+  bollinger_squeeze: before n 267 rate 0.049 | after n 41 rate 0.122
+  macd: before n 225 rate 0.084 | after n 65 rate 0.108
+  hull_ma: before n 197 rate 0.152 | after n 59 rate 0.203
+  vcp: before n 190 rate 0.074 | after n 61 rate 0.098
+  rsi2_trend: before n 0 rate None | after n 202 rate 0.485
+  opex_week: before n 0 rate None | after n 128 rate 0.336
+  martingale_dca: before n 63 rate 0.016 | after n 1 rate 0.0
+  volume_spike: before n 0 rate None | after n 62 rate 0.145
+  dead_cat: before n 43 rate 0.279 | after n 9 rate 0.222
+  aux_extreme: before n 0 rate None | after n 52 rate 0.019
+  lead_lag: before n 2 rate 0.0 | after n 13 rate 0.385
+  abnormal_fall_fx: before n 0 rate None | after n 12 rate 0.0
+  abnormal_drop: before n 0 rate None | after n 3 rate 0.0
+after-era rate at the before-era family mix (families present in both): 0.2174
+
+== repeats ==
+distinct strategy_id 7013; judged more than once 0
