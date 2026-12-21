@@ -1216,11 +1216,11 @@ CLUSTERS = (
     Cluster(
         key="F85-US-REALTIME-ENTITLEMENT",
         mechanism="the IBKR account carries no US realtime market-data entitlement, so no US quote can ever be COUNTED by the sampler and every quote-measured US figure stands on delayed data",
-        rows=("286", "711", "741", "797", "1044", "1455"),
-        founded_on=("286",),
+        rows=("711", "741", "797", "1044", "1455"),
+        founded_on=("711",),
         files=("scripts/ibkr_quote_spread.py", "adaptive_apex/execution/spread_estimate.py"),
         tier=3,
-        note="Hussain's account act, not engineering's: enable the free Cboe One / IEX non-consolidated feed (recommended first, F81 note section 7) or the paid consolidated NBBO. Once entitled, the closer is the realtime sampler on a stratified US subset (F10 and F81 pre-registered experiment), which then re-registers AMD and CHRW as a measured v3. DECLINED PROPOSALS at intake - F10-LOOP-COST-INPUT: creation's cost INPUT; this is a venue entitlement no code path can supply. F81-US-EQUITY-SPREAD-POINT: F81 corrected the registered point on the delayed record; this is what stops the record becoming realtime. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input (what the loop charges); this is a venue market-data entitlement on the account that no code path can supply, and its owner is Hussain.",
+        note="Hussain's account act, not engineering's: enable the free Cboe One / IEX non-consolidated feed (recommended first, F81 note section 7) or the paid consolidated NBBO. Once entitled, the closer is the realtime sampler on a stratified US subset (F10 and F81 pre-registered experiment), which then re-registers AMD and CHRW as a measured v3. DECLINED PROPOSALS at intake - F10-LOOP-COST-INPUT: creation's cost INPUT; this is a venue entitlement no code path can supply. F81-US-EQUITY-SPREAD-POINT: F81 corrected the registered point on the delayed record; this is what stops the record becoming realtime. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input (what the loop charges); this is a venue market-data entitlement on the account that no code path can supply, and its owner is Hussain. MOVED 2026-12-21 (session A2, ledger addendum 1798, Hussain's standing rule: a kept-kind row moves out into its own parked cluster): CL-286, this cluster's founding row and a kept kind (live orders or money: the account entitlement), moved to F350-IBKR-US-FEED-ENTITLEMENT; founded_on re-pointed to CL-711, the first remaining row. The mechanism above still names the entitlement, which the remaining rows' US and E2-3 measurements wait on; CL-286 still waits for his ruling.",
     ),
     Cluster(
         key="F84-QUOTE-SAMPLER-SESSION",
@@ -3314,6 +3314,15 @@ CLUSTERS = (
         files=("adaptive_apex/testing/t2_live_gate.py", "adaptive_apex/compliance/eligibility_registry.py"),
         tier=2,
         note="split on 2026-12-21 by session A14 out of F02-GATES-THAT-CANNOT-FAIL under the standing rule of ledger addendum 1798 (Hussain, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time; it still waits for his ruling); amos-assistant's word to A14 the same day; both rows carry the [COMPLIANCE] tag, a structural keep under provisional_build.KEPT_TAGS; four steps in research/R-F349-1-rulings-1169-1170.md, nothing built in compliance/ or t2_live_gate.py until he rules; re-cluster only, no row, cell or ruling changes",
+    ),
+    Cluster(
+        key="F350-IBKR-US-FEED-ENTITLEMENT",
+        mechanism="the IBKR account carries no US realtime market-data entitlement, so no US quote can ever be COUNTED by the sampler and every quote-measured US figure stands on delayed data (CL-286, moved out of F85-US-REALTIME-ENTITLEMENT as a kept kind: live orders or money)",
+        rows=("286",),
+        founded_on=("286",),
+        files=("scripts/ibkr_quote_spread.py", "adaptive_apex/execution/spread_estimate.py"),
+        tier=3,
+        note="split from F85-US-REALTIME-ENTITLEMENT on 2026-12-21 by session A2 under ledger addendum 1798 (Hussain, 2026-12-21, 'ys for both': a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time; it still waits for his ruling). Hussain's account act, not engineering's: enable the free Cboe One / IEX non-consolidated feed or the paid consolidated NBBO (F81 note section 7); IBKR ticket reply awaited. Parked with --waits-on on that act.",
     ),
 )
 
