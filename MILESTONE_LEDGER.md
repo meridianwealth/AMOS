@@ -126463,3 +126463,26 @@ LEFTOVERS: none
 RULINGS: none yet. CL-1486 is engineering ("no" in Needs-a-ruling).
 
 FILES. `adaptive_apex/governance/release.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/store_write_census.py`, `tests/test_cl1418_scheduled_writes_kill_safe.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` at 2fd8168c; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` row CL-1486 (Status cell) at c7836cce.
+
+## Addendum 1811 — F149 / CL-616: R-CL619-3 BUILT as ruled (0317f815): a blind-read run that never reached a model is set aside from RP-BLIND-3's block by its run record and stays named; the block fills to 100 completed reads (session A13, worktree wt-A13, 2026-12-21)
+
+**The hand.** F149-AGENT-ROLE-REGISTRY, handed to A13 by amos-assistant on 2026-12-21 for this build, after Hussain's ruling recorded in addendum 1809.
+
+**The ruling built.** R-CL619-3, RULED by Hussain 2026-12-21, *"1,2,3 recommendation taken"* (addendum 1809, a3675087): set aside the 10 runner failures in R-CL619-2's block by the run-record criterion, before the block's one look. Four steps: `research/R-CL619-3-runner-failures-in-block-four-steps.md` (pre-registration 768ebada, gate alone 72b8658a, results 7f407693, A1 ADOPTED; READY at 19088b8e).
+
+**What was built (0317f815).** `adaptive_apex/governance/agent_roles.py`: new `never_reached_a_model(r)`, which is true when the row's run record shows a non-zero return code, no model id and USD 0.00, all written when the run happened. It never reads the grade. `forward_block` sets such a row aside and keeps it NAMED in `runner_failures` (`set_aside` True, with the basis cited). The block then fills to `FORWARD_BLOCK_N` completed reads. n 100 and the bar 0.60 are unchanged. A failed run that reached a model stays a member, graded as recorded.
+
+**What the mechanism does that the check does not require (R3).** It applies the criterion to every future row as well as the 10 the question named, and it keeps each set-aside row visible by id, so the set-aside can be audited at the look.
+
+**Live, after the build (no grade read).** `forward_block` on `data/governance/blind_reads.jsonl` (evidence@1d26c3a91687) reads 78 of 100, FILLING, with 10 set aside: CL-546, CL-661, CL-622, CL-662, CL-655, CL-397, CL-581, CL-287, CL-708, CL-728. These are the same 10 as step 1 of the note. With 22 reads left at about 2.4 a day, the look comes around 2026-12-30, after this build.
+
+**Tests.** `tests/test_cl619_3_runner_set_aside.py`: 7 collected, 7 passed. Its 4 plants were RED and its 3 twins green on a3675087 (`research/R-CL619-3-gate/plant_on_head.log`). `tests/test_cl1212_blind_run_not_completed.py`: 10 collected, 10 passed before and after. Its `test_plant_the_block_names_its_existing_runner_failures_and_keeps_them` was changed by function identity from n 30 to 28; that is the ruling's own change. Focused set (`tools/suite_time.py focused`): 273 collected, 273 passed (`research/R-CL619-3-gate/focused.log`).
+
+RULINGS: R-CL619-3 RULED by Hussain (addendum 1809), built as ruled; nothing self-resolved. Still with Hussain, asked through amos-assistant on 2026-12-21: R-CL616-8 (`research/R-CL616-8-coord-block-lost-evidence-four-steps.md`, READY b145a5c0) and R-CL616-9 (`research/R-CL616-9-unqualified-referral-four-steps.md`, READY b81374f0).
+
+LEFTOVERS:
+* a runner failure counted as a failed member of the blind reader's block: built in 0317f815. `FIXED CL-616`
+* RP-COORD-1's first block, half its evidence lost, asked as R-CL616-8. `RULING CL-616`
+* an unqualified reader's referral reaching the sitting before the block's look, asked as R-CL616-9 (the 5 referrals are held by amos-assistant meanwhile). `RULING CL-616`
+
+FILES. `adaptive_apex/governance/agent_roles.py` (`never_reached_a_model`, `forward_block`), `tests/test_cl619_3_runner_set_aside.py`, `tests/test_cl1212_blind_run_not_completed.py` (one function), `research/R-CL619-3-gate/` (plant, focused and live logs), all at 0317f815; `MILESTONE_LEDGER.md` (this addendum).
