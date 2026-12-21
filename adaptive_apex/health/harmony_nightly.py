@@ -166,9 +166,10 @@ def load_joints(health_root: str = HEALTH_DATA_DIR) -> Dict[str, List[float]]:
 
 
 def save_joints(store: Dict[str, List[float]], health_root: str = HEALTH_DATA_DIR) -> None:
-    os.makedirs(health_root, exist_ok=True)
-    with open(os.path.join(health_root, JOINTS_BASENAME), "w", encoding="utf-8") as fh:
-        json.dump(store, fh, indent=1, sort_keys=True)
+    # F98 / CL-1418: whole or not at all; the nightly is killed at its task limit
+    from adaptive_apex.runtime import durable_replace as _dr
+    _dr.write_text(os.path.join(health_root, JOINTS_BASENAME),
+                  json.dumps(store, indent=1, sort_keys=True), encoding="utf-8")
 
 
 def measured_deadline(latencies: Sequence[float]) -> Optional[float]:

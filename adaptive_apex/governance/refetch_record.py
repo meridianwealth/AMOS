@@ -236,7 +236,8 @@ def write_record(path, rec: dict) -> None:
     p = Path(path)
     if p.parent.name != "research" or not p.name.endswith(".refetch.json"):
         raise ValueError(f"a re-fetch record lives at research/<note>.refetch.json, not {path}")
-    p.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr   # F98 / CL-1418: whole or not at all
+    _dr.write_text(p, json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def run_faults(record: dict) -> List[str]:

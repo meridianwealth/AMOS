@@ -29,6 +29,8 @@ import os
 import re
 from typing import Dict, List, Optional
 
+from adaptive_apex.runtime import durable_replace as _dr
+
 from .checkers.alive import AliveBaselines
 from .monitors import WIRINGS, MonitorContext
 
@@ -121,12 +123,10 @@ def backfill(ctx: MonitorContext) -> Dict[str, int]:
             base = ctx._charts.setdefault(chart, [])
             for day in sorted(counts):
                 base.append(float(counts[day]))
-            with open(ctx._chart_path, "w", encoding="utf-8") as fh:
-                json.dump(ctx._charts, fh)
+            _dr.write_text(ctx._chart_path, json.dumps(ctx._charts), encoding="utf-8")   # F98 / CL-1418: whole or not at all
             seeded[chart] = len(counts)
             done[chart] = f"backfilled_from={w.artifact} n={len(counts)}"
 
     os.makedirs(ctx.health_root, exist_ok=True)
-    with open(marker_path, "w", encoding="utf-8") as fh:
-        json.dump(done, fh, indent=1, sort_keys=True)
+    _dr.write_text(marker_path, json.dumps(done, indent=1, sort_keys=True), encoding="utf-8")
     return seeded

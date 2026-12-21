@@ -338,7 +338,8 @@ def write_record(path, rec: dict) -> None:
     p = Path(path)
     if p.parent.name != "research" or not p.name.endswith(".verify.json"):
         raise ValueError(f"a verify record lives at research/<note>.verify.json, not {path}")
-    p.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr   # F98 / CL-1418: whole or not at all
+    _dr.write_text(p, json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def record_faults(record: dict) -> List[str]:

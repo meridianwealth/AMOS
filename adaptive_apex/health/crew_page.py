@@ -117,6 +117,6 @@ Graded checkers this run: {html.escape(', '.join(graded_checkers))}.</p>
 """
     os.makedirs(out_root, exist_ok=True)
     path = os.path.join(out_root, PAGE_BASENAME)
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(page)
+    from adaptive_apex.runtime import durable_replace as _dr
+    _dr.write_text(path, page, encoding="utf-8")   # F98 / CL-1418: whole or not at all
     return path

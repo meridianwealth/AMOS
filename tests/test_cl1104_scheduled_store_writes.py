@@ -43,7 +43,15 @@ from adaptive_apex.governance import store_write_census as C  # noqa: E402
 #: skips a table of names mapped to numbers (`store_write_census._walk_launch`,
 #: tests/test_cl1104_budget_table_not_a_launch.py). Derived from data: the census before and after
 #: on that tree, 108 and 25 findings, 0 new (research/R-CL1418-budget-table-reach.md).
-BACKLOG = {
+#: Emptied 2026-12-21 (F98 / CL-1418, session A8, tree 1c5c10c1): every entry below was struck by
+#: the commit that fixed or declared its site: eight moved to adaptive_apex.runtime.durable_replace,
+#: seventeen declared in DECLARED_SITES with the caller that makes each private
+#: (research/R-CL1418-scheduled-backlog.md; tests/test_cl1418_scheduled_writes_kill_safe.py).
+#: The former entries are kept below as `_BACKLOG_AT_23BA363D`, read by no test, as the record of
+#: what was cleared; nothing was added.
+BACKLOG = {}
+
+_BACKLOG_AT_23BA363D = {
     ('adaptive_apex/governance/backup.py', '_put',
      'with open(dest, "wb") as fh:'): 1,
     ('adaptive_apex/governance/backup.py', 'store_restore_drill',

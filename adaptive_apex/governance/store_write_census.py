@@ -660,7 +660,110 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
         ('NOT_RUN', "F112 / CL-385: clones a release environment into its own .building folder, renamed into "
                     "place only once it verifies; called only by tools/release.py build, a person's or "
                     "session's command; the loops reach the module for launch_python, never build"),
+    # F98 / CL-1418 (2026-12-21, session A8): the SCHEDULED processes' recorded backlog
+    # (tests/test_cl1104_scheduled_store_writes.py). Each target traced to its caller on the
+    # tree at 1c5c10c1 (research/R-CL1418-scheduled-backlog.md, the site table); the eight
+    # sites a reader reads moved to durable_replace in the same commit.
+    ('adaptive_apex/governance/release.py',
+     'export',
+     'with open(dest / MANIFEST, "w", encoding="utf-8") as fh:'):
+        ('ONE_SHOT', "a release folder's manifest, written once into a dest export itself created (it refuses an "
+                     "existing dest); the scheduled processes reach export only through sealed_suite.run, under "
+                     "its own mkdtemp work folder. The durable stamp for tools/release.py build is CL-1418's leftover"),
+    ('adaptive_apex/governance/release.py',
+     'export',
+     'with open(dest / STAMP, "w", encoding="utf-8") as fh:'):
+        ('ONE_SHOT', "a release folder's stamp, written last and once into a dest export itself created; reached by "
+                     "the scheduled processes only through sealed_suite.run's mkdtemp work folder"),
+    ('adaptive_apex/governance/backup.py',
+     '_put',
+     'with open(dest, "wb") as fh:'):
+        ('PRIVATE', "fills a copy under its own `<stamp>.partial` folder, re-hashed from the destination and "
+                    "renamed whole by take_copy (os.replace(part, final)); a kill leaves only a named .partial"),
+    ('adaptive_apex/governance/backup.py',
+     'store_restore_drill',
+     'shutil.copyfile(src, dst)'):
+        ('PRIVATE', "restores a copy's stores into the drill's own scratch folder to hash them; the live "
+                    "stores are only read"),
+    ('adaptive_apex/governance/handoff_check.py',
+     '_own_head_copy',
+     'with open(repo / tmp, "x", encoding="utf-8", newline="") as fh:'):
+        ('ONE_SHOT', "an EXCLUSIVE create of a fresh pid-and-counter name (_handoff_head__), run by this "
+                     "close only and removed after it; pytest's default collection never matches it"),
+    ('adaptive_apex/governance/pytest_launch.py',
+     'selection_args',
+     'with open(path, "wb") as fh:            # bytes: one test per line on every platform'):
+        ('PRIVATE', "the selection file in the caller's own run folder (a mkdtemp lane dir), read only by "
+                    "that run's pytest"),
+    ('adaptive_apex/governance/record_shield.py',
+     '_scratch_copy',
+     'shutil.copyfile(src, dest)'):
+        ('PRIVATE', "the shield's stand-in for a record, in the run's own scratch folder; the record itself "
+                    "is only read"),
+    ('adaptive_apex/governance/scratch.py',
+     'make_root',
+     '(root / OWNER_FILE).write_text('):
+        ('PRIVATE', "the owner record inside a fresh tempfile.mkdtemp root, written before anything else is "
+                    "put there; read only by this module's own sweep"),
+    ('adaptive_apex/governance/sealed_suite.py',
+     'run',
+     '(g / "sitecustomize.py").write_text(guard_source(root, work, fence_roots, lane), encoding="utf-8")'):
+        ('PRIVATE', "the guard module in the sealed run's own work folder (a mkdtemp), loaded only by that "
+                    "run's pytest"),
+    ('adaptive_apex/governance/suite_compare.py',
+     '_write_guard_plugin',
+     'path.write_text(src, encoding="utf-8")'):
+        ('PRIVATE', "the net-guard plugin in a fresh tempfile.mkdtemp folder (suite_net_guard_), loaded only "
+                    "by the compare's two pytest runs and removed after"),
+    ('adaptive_apex/governance/suite_compare.py',
+     '_write_store_guard_plugin',
+     'path.write_text(src, encoding="utf-8")'):
+        ('PRIVATE', "the store-guard plugin in the same fresh mkdtemp folder, loaded only by the compare's "
+                    "two pytest runs and removed after"),
+    ('adaptive_apex/governance/suite_lanes.py',
+     'write_report',
+     'with open(path, "w", encoding="utf-8") as fh:'):
+        ('PRIVATE', "the lane report, written only where AMOS_SUITE_LANE_REPORT names a file, which "
+                    "sealed_suite points into its own work folder; an ordinary run never calls it"),
+    ('adaptive_apex/health/machine_probe.py',
+     'run',
+     'with open(p, "wb") as fh:            # a private scratch file, removed below: not a store'):
+        ('PRIVATE', "the probe's fixed-work scratch files in its own tmpdir, read back and removed in the "
+                    "same call"),
+    ('adaptive_apex/health/self_test.py',
+     'world',
+     'with open(_os.path.join(root, "data", "trials", "kc4_pool.jsonl"), "w",'):
+        ('COPY', "plants a drill pool under tmp_root (the nightly's tempfile.TemporaryDirectory "
+                 "health_selftest_), never the live data/trials"),
+    ('adaptive_apex/runtime/kill_trial.py',
+     '_seed',
+     'with open(store, "w", encoding="utf-8") as fh:'):
+        ('COPY', "seeds the kill trial's own store.json inside the gate's tempfile.mkdtemp folder "
+                 "(mc_f98_store_writes, mc_cl351_cache_pair_journal)"),
+    ('adaptive_apex/runtime/kill_trial.py',
+     '_seed',
+     'with open(store + ".side", "w", encoding="utf-8") as fh:'):
+        ('COPY', "seeds the kill trial's own side file inside the gate's tempfile.mkdtemp folder"),
+    ('adaptive_apex/runtime/kill_trial.py',
+     'arm_door',
+     'p.write_text("date,value\\n2020-01-01,9.0", encoding="utf-8")'):
+        ('COPY', "plants a mixed cache pair on a temporary cache (market_data.CACHE pointed at the gate's "
+                 "mkdtemp folder, restored after)"),
 }
+
+
+def _site_exists(repo: pathlib.Path, key: Tuple[str, str, str]) -> bool:
+    """F98 / CL-1418: is the declared (file, function, line text) still a write
+    site in its file? STALE means the SITE is gone, not that this census's
+    population does not reach it: the daemon's LOOPS and the scheduled
+    processes share one `DECLARED_SITES`, and a site only the nightly reaches
+    was read as stale by the loops' census, so it could be declared for
+    neither (measured 2026-12-21: 15 such keys)."""
+    try:
+        src = pathlib.Path(repo, key[0]).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return any((s.file, s.fn, s.text) == key for s in write_sites(src, key[0]))
 
 
 def census(repo=REPO, loops: Optional[Dict[str, str]] = None) -> dict:
@@ -695,7 +798,7 @@ def census(repo=REPO, loops: Optional[Dict[str, str]] = None) -> dict:
                           "text": s.text, "loops": sorted(by_file[rel]),
                           "declared": decl[0] if decl else None})
     findings = [s for s in sites if s["kind"] in (IN_PLACE, MULTI_APPEND) and not s["declared"]]
-    stale = sorted(set(DECLARED_SITES) - matched)
+    stale = sorted(k for k in set(DECLARED_SITES) - matched if not _site_exists(repo, k))
     return {"loops": {n: {"script": loops[n], "files": len(reach[n]), "launches": launches[n]}
                       for n in sorted(loops)},
             "sites": sites, "findings": findings, "stale": [list(k) for k in stale]}

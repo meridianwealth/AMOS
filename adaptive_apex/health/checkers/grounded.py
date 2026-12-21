@@ -126,15 +126,20 @@ class HaltBoard:
         os.makedirs(self.root, exist_ok=True)
         board = self._load()
         board[emitter] = reason
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump(board, fh, sort_keys=True, indent=1)
+        self._save(board)
+
+    def _save(self, board: Dict[str, str]) -> None:
+        """F98 / CL-1418: the board whole or not at all. The emitting loop's gate
+        reads it every pass; an in-place rewrite torn by the nightly's kill left
+        a file `_load` cannot parse, so the gate raised instead of answering."""
+        from adaptive_apex.runtime import durable_replace as _dr
+        _dr.write_text(self.path, json.dumps(board, sort_keys=True, indent=1), encoding="utf-8")
 
     def lift(self, emitter: str, work_order_id: str) -> None:
         board = self._load()
         if emitter in board:
             del board[emitter]
-            with open(self.path, "w", encoding="utf-8") as fh:
-                json.dump(board, fh, sort_keys=True, indent=1)
+            self._save(board)
 
     def is_halted(self, emitter: str) -> bool:
         return emitter in self._load()
