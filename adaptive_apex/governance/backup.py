@@ -26,7 +26,8 @@ is read once, by `scripts/run_backup.py`):
                   remote head re-read by `ls-remote` and compared.
   `copy_estate`   a dated copy on a second volume: a self-contained bundle of
                   every ref of each repository (the evidence branch included),
-                  the live stores under `data/` but the vendor cache, each
+                  the live stores under `data/` but the refetchable vendor
+                  cache (CL-1429: its vintage record IS copied), each
                   repository's uncommitted working files, and a manifest of
                   sha256 digests — written under a `.partial` name, re-hashed
                   from the destination, and only then renamed into place.
@@ -135,8 +136,42 @@ from adaptive_apex.governance.backup_verdict import (  # noqa: E402,F401
 #: `.sample` or `.template` is a template, not a secret) and a `secrets/` dir.
 ENV_NAME = re.compile(r"(^|[\\/])\.env($|\.(?!example$|sample$|template$)[^\\/]*$)")
 SECRET_DIR = re.compile(r"(^|[\\/])secrets([\\/]|$)")
-#: data/ subtrees not copied: the vendor series cache (refetchable, 6.3 GB).
+#: data/ subtrees whose REFETCHABLE files are not copied: the vendor series cache
+#: (the series CSVs and Binance OHLCV logs, about 6.8 GB measured 2026-12-21).
+#: F104 / CL-1429: NOT the whole subtree any more; `cache_kept` names what inside
+#: it is copied, because the vendor serves only today's bytes.
 SKIP_DATA_DIRS = ("data/cache",)
+
+
+def cache_kept(rel: str) -> bool:
+    """F104 / CL-1429: whether a file under `SKIP_DATA_DIRS` is copied anyway,
+    because it cannot be fetched again. Two rules, either suffices:
+
+    (1) it lies under a folder called `vintages` at any depth: the append-only
+        vintage ledgers (one row per vendor publication seen: digest, previous
+        digest, restatement, kept path) and their `kept/` copies of superseded
+        vendor bytes. `kept/*.csv` is U-UNCLASSIFIED in the class table, so a
+        class rule alone would lose exactly the bytes nothing can re-fetch;
+        and a vendor adapter that opens its own `vintages/` tomorrow (as
+        `binance_ohlcv/vintages/` did) is copied with no edit here.
+    (2) the live-store class table (`live_stores.classify`) gives it any class
+        but U: a classed file under the cache is a store somebody recorded
+        (E-class fetch logs, a W-class hand file), not vendor cache.
+
+    Everything else under the cache (the series CSVs, the Binance OHLCV logs,
+    their provenance sidecars) is refetchable and stays out, as before.
+    Measured on the live tree 2026-12-21: about 590 MB kept of about 7.4 GB
+    (research/R-CL1429-backup-cache-evidence.md)."""
+    r = rel.replace("\\", "/")
+    parts = r.split("/")
+    if "vintages" in parts[:-1]:
+        return True
+    from adaptive_apex.governance import live_stores as _LS
+    return _LS.classify(r) != _LS.U
+
+
+def _in_skip_dir(r: str) -> bool:
+    return any(r == d or r.startswith(d + "/") for d in SKIP_DATA_DIRS)
 
 #: G4. Ported from prod-18's `bt/secret_scan.py`; values are never printed.
 SECRET_RULES = {
@@ -605,10 +640,14 @@ def excluded(rel: str) -> Optional[str]:
         return "a .env file"
     if SECRET_DIR.search(r):
         return "a secrets directory"
-    if any(r == d or r.startswith(d + "/") for d in SKIP_DATA_DIRS):
-        return "the vendor cache"
     if r.endswith((".lock", ".rwlock")):
         return "a lock file"
+    if _in_skip_dir(r):
+        name = r.rsplit("/", 1)[-1]
+        if name.endswith(".tmp") or ".tmp." in name:
+            return "a temporary file in the vendor cache"
+        if not cache_kept(r):
+            return "the vendor cache (refetchable)"
     return None
 
 
@@ -617,7 +656,10 @@ def _store_files(live: str) -> List[str]:
     base = os.path.join(live, "data")
     for root, dirs, files in os.walk(base):
         rel_root = os.path.relpath(root, live).replace("\\", "/")
-        dirs[:] = [d for d in dirs if not excluded(f"{rel_root}/{d}")]
+        # CL-1429: a folder under the cache is walked, never pruned whole: what
+        # it holds is decided per file by `cache_kept`
+        dirs[:] = [d for d in dirs
+                   if _in_skip_dir(f"{rel_root}/{d}") or not excluded(f"{rel_root}/{d}")]
         for fn in files:
             rel = f"{rel_root}/{fn}"
             if not excluded(rel):
@@ -891,7 +933,8 @@ def store_restore_drill(copy_dir: str, live: str, scratch: str, *,
     (`live_stores.lost_stores` owns live loss).
 
     WHAT IT DOES NOT DO: read the stores through their loaders, or restore
-    the vendor cache, which the copy excludes (SKIP_DATA_DIRS)."""
+    the refetchable vendor cache, which the copy excludes (SKIP_DATA_DIRS;
+    since CL-1429 the cache's vintage record is copied and drilled)."""
     t0 = time.perf_counter()
     stamp = os.path.basename(os.path.normpath(copy_dir))
     res = StoreDrillResult(stamp, False, 0.0)

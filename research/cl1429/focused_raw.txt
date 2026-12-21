@@ -1,0 +1,68 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 36%]
+........................................................................ [ 43%]
+........................................................................ [ 50%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+............................................................F...         [100%]
+================================== FAILURES ===================================
+______________ test_no_scheduled_process_gains_an_in_place_write ______________
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+scheduled = {'findings': [{'declared': None, 'file': 'adaptive_apex/governance/addendum_number.py', 'fn': '_merge_file', 'kind': '...file': 'adaptive_apex/governance/addendum_number.py', 'fn': '_merge_file', 'kind': 'IN_PLACE', ...}, ...], 'stale': []}
+
+    def test_no_scheduled_process_gains_an_in_place_write(scheduled):
+        have = Counter(_key(s) for s in scheduled["findings"])
+        new = [f"{k[0]} {k[1]}: {k[2]}  (x{n - BACKLOG.get(k, 0)})"
+               for k, n in sorted(have.items()) if n > BACKLOG.get(k, 0)]
+>       assert not new, (
+            "a scheduled process (scripts/*.cmd) gained a store write in place or an append of one "
+            "record in several writes. The watcher runs every five minutes and the nightly is killed "
+            "at its task limit, so a kill mid-write leaves the store EMPTY or TORN (F98 / CL-336, "
+            "F140 / CL-1104). Route it through adaptive_apex.runtime.durable_replace, or — only if no "
+            "reader reads it — declare it in store_write_census.DECLARED_SITES with its class and "
+            "reason. Never add it to BACKLOG:\n  " + "\n  ".join(new))
+E       AssertionError: a scheduled process (scripts/*.cmd) gained a store write in place or an append of one record in several writes. The watcher runs every five minutes and the nightly is killed at its task limit, so a kill mid-write leaves the store EMPTY or TORN (F98 / CL-336, F140 / CL-1104). Route it through adaptive_apex.runtime.durable_replace, or — only if no reader reads it — declare it in store_write_census.DECLARED_SITES with its class and reason. Never add it to BACKLOG:
+E           adaptive_apex/runtime/pipeline.py _open_decision: self.decision_journal.open(decision_id, symbol, opened_at=str(ts))  (x1)
+E           scripts/mc_cl368_nightly_backup.py _put: with open(path, "wb") as fh:  (x1)
+E           scripts/mc_cl482_forward_trusted_prefix.py run_world: shutil.copyfile(a1.state, switch_state)  (x1)
+E           scripts/mc_cl482_forward_trusted_prefix.py truth_from: shutil.copyfile(seed_state, s.state)  (x1)
+E           scripts/mc_cl482_forward_trusted_prefix.py write_sidecar: path.with_suffix(pv.SIDECAR_SUFFIX).write_text(json.dumps(body),  (x1)
+E           scripts/mc_cl482_forward_trusted_prefix.py write_sidecar: path.write_text("date,value\n", encoding="utf-8")  (x1)
+E           scripts/mc_cl486_forward_aux_replay.py _csv: with open(path, "w", newline="", encoding="utf-8") as fh:  (x1)
+E           scripts/mc_cl594_cl605_tree_lifecycle.py _write: with open(p, "w", encoding="utf-8", newline="\n") as fh:  (x1)
+E           scripts/mc_cl594_cl605_tree_lifecycle.py prior_module: path.write_bytes(src)  (x1)
+E           scripts/mc_f151_hook_upkeep.py _materialise: with open(proj / f"{sid}.jsonl", "w", encoding="utf-8") as fh:  (x1)
+E           scripts/mc_f23_testing_engine.py main: with open(OUT, "w", encoding="utf-8") as fh:  (x1)
+E           scripts/mc_f45_citation_paths.py _put: f.write_bytes(b"x = 1\n")  (x1)
+E           scripts/mc_f45_citation_paths.py main: with open(out, "w", encoding="utf-8", newline="\n") as fh:  (x1)
+E           scripts/mc_f45_citation_paths.py world: (base / f"{n}.py").write_bytes(b"y = 2\n")  (x1)
+E           scripts/mc_f45_citation_paths.py world: (root / ".gitignore").write_bytes(b"artifacts/scratch/\n*.local.py\n")  (x1)
+E           scripts/mc_f48_cited_evidence.py _put: f.write_bytes(b"x = 1\n")  (x1)
+E           scripts/mc_f48_cited_evidence.py main: Path(args.out).write_text(json.dumps(rec, indent=1, sort_keys=True) + "\n",  (x1)
+E           scripts/mc_f48_cited_evidence.py world: (root / ".gitignore").write_bytes(b"data/\n")  (x1)
+E           scripts/mc_f48_cited_evidence.py world: (root / "MILESTONE_LEDGER.md").write_text(head, encoding="utf-8")  (x1)
+E           scripts/mc_f50_forward_judge.py _wj: with open(path, mode, encoding="utf-8") as fh:  (x1)
+E           scripts/mc_s28f_worktree_tool.py _write: with open(p, "w", encoding="utf-8", newline="\n") as fh:  (x1)
+E       assert not ['adaptive_apex/runtime/pipeline.py _open_decision: self.decision_journal.open(decision_id, symbol, opened_at=str(ts))...ripts/mc_cl482_forward_trusted_prefix.py write_sidecar: path.write_text("date,value\\n", encoding="utf-8")  (x1)', ...]
+
+tests\test_cl1104_scheduled_store_writes.py:238: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1104_scheduled_store_writes.py::test_no_scheduled_process_gains_an_in_place_write
+1 failed, 999 passed in 575.98s (0:09:35)
+focused (test-select-4 direct, with scanners): 63 test file(s) for 2 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/backup.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 4 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 4 collected, 4 passed (sealed, read-only, snapshot e83f32b9daac, 13.5 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it
