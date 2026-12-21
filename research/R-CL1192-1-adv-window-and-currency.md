@@ -6,7 +6,7 @@ then build the recommendation PROVISIONAL. Leads carried from A5's
 `research/R-F68-2026-12-21-station1-leads.md` (21036ebf). The cluster's drill note is
 `research/R-F68-2-forward-cost-basis.md`.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -163,3 +163,58 @@ regulation or peer-reviewed; B practitioner self-published selling something; C 
 conflict to resolve: the median is the estate's existing choice (CAPACITY_PARTICIPATION's docstring,
 "median daily dollar volume", not questioned by the row), and it is the more robust of the two against the
 abnormal day the 22e-4 text warns of.
+
+## 4. Step 3 — refine, and the recommendation
+
+**Refinements the breaks forced.**
+
+1. **Read only bars on or before the as-of day.** `_median_dollar_volume` reads the whole file, so a T2
+   re-run for an earlier day reads volume from after it (a hindsight leak in any replay). The window ends
+   at the as-of day.
+2. **Keep the zero-volume bars inside the window, as today.** Step 1 found none inside any recent window on
+   an equity; where one occurs (a halt) it lowers the median, the conservative direction. Dropping them
+   would be a new rule with no break that asks for it. FX crosses carry volume 0 on every bar, so their
+   median is 0 and the ceiling stays "capacity unmeasured", exactly as today.
+3. **Crypto through `impact_estimate.daily_notional`**, the owner, which also raises on an implausible
+   notional instead of passing it on. Not a ruling: a units identity (section 1).
+4. **The conversion at the cached cross on or before the as-of day, dated on the record; no cross = the
+   ceiling UNMEASURED,** the treatment a missing volume already gets. No a-priori rate stands in.
+5. **One reader, not three.** The window, the as-of cut, the crypto units and the conversion live in one
+   function the T2 station calls. The prospecting readers (`emission.cache_only_dollar_volume_provider`,
+   `sentinel`, `crowding.hygiene_filter`, `run_prospecting`'s capacity term) share the same close x volume,
+   but they decide the UNIVERSE (drill step 6: a stop class) and carry their own a-priori thresholds; they
+   are named as a LEFTOVER, not moved here.
+
+**THE RECOMMENDATION: W20 x C1.** The capacity ceiling's ADV is the MEDIAN of daily traded notional over
+the last 20 bars on or before the as-of day, in GBP at the cached cross on or before that day (crypto's
+volume read as the quote-currency notional it already is); no cross cached = the ceiling is UNMEASURED.
+
+**Why W20.** (a) It is the window every primary text read uses for the same kind of cap: four calendar
+weeks (Rule 10b-18, Rule 144(e)) and 20 business days (the 22e-4 proposal, chosen to balance the two
+failure modes we measured); no source read supports a longer one. (b) The impact literature's V is the
+trade day's (Toth et al. 2011), so the nearest window is the best ex-ante estimate of it. (c) The noise
+the counter-source warns of is real on our stores (W20 moves up to 58.6% in a day) but it moves no verdict:
+every recent-window ceiling is more than 4.5x above its floor and its capital today, and our MEDIAN is
+moved by one abnormal day far less than the regulations' MEAN. (d) W63 and W250 agree with W20 on every
+verdict today; W250 lags a liquidity change by up to a year (ATEYY 0.43). The step-4 simulation tests (c)
+and (d) in worlds the stores do not hold (a liquidity collapse, a trend, spikes), and the pre-registration
+fixes before it runs what would overturn W20.
+
+**Why C1.** A ceiling compared with GBP capital must be in GBP; C0 overstates by 30-97% (step 1). The rate
+is the estate's own cached cross, dated, never an a-priori figure.
+
+**What it changes today (step 1's census).** BH-ISUS-001: its ceiling on the next run is GBP 4,430 (W20)
+instead of GBP 179.81 (W-all), so the live pilot stays VIABLE. HOLD-PME.AU-1d: from NOT VIABLE (ceiling
+GBP 604 under floor 883) to viable with the capital binding. S-BG-10924 and S-BG-10696: ceilings no longer
+bind (capital does). Every other row: the ceiling stays above the capital, so the recommended range does not
+move. Orders stay bounded at the GBP 25 pilot (CL-1165); no order size moves.
+
+**Break-test before adopting (drill step 14).** Reused holdout: none, no data is selected on outcome.
+Hindsight labels: the as-of cut REMOVES one. Small N per cell: 20 bars is small, answered by the median and
+by the step-4 noise test. Uncounted trials: no strategy trial is run. Cost differences: none; the ceiling is
+not a cost. A settled ruling it re-opens: none found (CAPACITY_PARTICIPATION 0.01 and the median are kept;
+`budget_estimator`'s docstring rules neither window nor currency). An existing module it duplicates:
+`impact_estimate.daily_notional` is REUSED; the cross is read the way `seam_repair.cache_usd_leg` reads it,
+and the build reuses that reader rather than writing a fourth.
+
+RULINGS: R-CL1192-1, recommendation W20 x C1, built PROVISIONAL after step 4; Hussain confirms or reverts.
