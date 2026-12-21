@@ -126237,3 +126237,33 @@ LEFTOVERS:
 - the note's R1 and V1 checker runs are a paid spend, asked of Hussain by amos-assistant — `LIMIT — the note reads READY once they run`
 - no observer reads `kill_switch.scoped_states`, so a tripped scope or an idle live loop is visible on demand, not by alarm (carried from addendum 1366) — `LIMIT — scoped_states unobserved`
 - a full-spelling stop also holds an order carried bare (O4d's stated over-hold) — `LIMIT — bare order over-held`
+
+## Addendum 1803 — F47 / CL-1474 BUILT: every standing-loop read of the vendor's adjusted close is through the CL-1442 break door or declared with its reason (cfb5508b) (session A15, worktree wt-A15, 2026-12-21)
+
+*Session A15, worktree wt-A15, F47-HELD-BOOK-SERIES-KEY.* amos-assistant cancelled the F47 close -524 on 2026-12-21 when A7's CL-1474 (addendum 1792) joined the cluster by mechanism (K04). CL-1474 is an engineering row that needs no ruling ("eng | no", its own cell).
+
+**Route (R4).** The row's claim, from vault `05-build/open-items.md`: *"37 modules and scripts read a cached `_ohlcv.csv` `adjusted_close` column DIRECTLY"*, counted by grepping for both words. Step 1 reproduced the 37 at 1c5c10c1. Step 4 (who CONSUMES the value) narrowed the claim. Run against each standing loop's reach (`store_write_census.loop_reach`), 9 of the 37 files are in reach; the other 28 are research gates and one-off fetchers. Of the 9, `adaptive_apex/data_vendors/base.py` declares the field, `adaptive_apex/data_vendors/eodhd_adapter.py` parses it, `adaptive_apex/health/benchmark.py` names it in comments and `adaptive_apex/series/vendor_non_trading.py` reads volume only. An AST pass over the reach found 11 read sites in 6 files. Two of them are outside the grep: `runtime/regime_estimator._closes` and `loop_background._session_plan`, neither of which names `_ohlcv`. The defect survives in a narrower form (clause (b)): readers outside the door exist, and nothing listed them.
+
+**Gap (R3).** No census of adjusted-close reads existed (`capability_inventory --check`: no module), so no-one could say which readers `CUT_SERVED` would leave out, or keep a new one out. One full-series price reader, `scripts/measure_proxy_fidelity.py` `_route_series`, read column 5 as the vendor wrote it.
+
+**Built (cfb5508b).**
+- `adaptive_apex/governance/adjusted_reader_census.py` (new) walks the same loop reach as `cache_reader_census`. Every `<bar>.adjusted_close`, `["adjusted_close"]` / `.get("adjusted_close")` and `get_daily_ohlcv` call is a read. A read is DOOR if its function calls `cut_adjusted`, `_split_adjusted`, `_split_adjusted_as`, `_adjusted_cut`, or `adjusted_source.resolve`/`.load`, and DECLARED if listed in `DECLARED_SITES` with a reason checked against the code. Any other read is a FINDING. A declaration matching nothing is STALE.
+- `not_reached` lists what `CUT_SERVED` will NOT reach.
+- `measure_proxy_fidelity._route_series` serves its adjusted route through `split_records.cut_adjusted`. Its output is unchanged while `CUT_SERVED` is off.
+
+**What it does that the check does not require.** The row's figure is a count. The census is a list, per loop, with each outside reader's reason beside it, so a new direct reader fails a test, and turning `CUT_SERVED` on can name the readers it leaves out.
+
+**Measured (this tree).** 11 sites: 0 findings, 0 stale, 2 DOOR (the proxy-fidelity route) and 9 DECLARED. The 9 are: 2 writers (`aux_feeds.produce_own_volume`, and `produce_breadth`, which is also not reached), 1 volume-only read (`produce_etf_and_leaders`), 1 ratio (`withholding` f = adjusted/close, where a split in the adjusted column alone is a step at or above `DIVIDEND_CEILING`, never counted), 1 raw-close ratio (`loop_background._session_plan`) and 1 event-field fallback (`regime_estimator._closes`). The remaining 3 are NOT REACHED: `breadth_pit_feed._ask`, `_ask_code` and `aux_feeds.produce_breadth`. These read incremental vendor windows, which carry neither SIGMA_BARS of their own history nor the name's cached split records.
+
+Note: `research/R-CL1474-adjusted-reader-census.md`.
+
+Tests:
+- `tests/test_cl1474_adjusted_reader_census.py`: 9 collected, 9 passed. Plant P1 is RED on f4e6f46f (module absent). Plant P3 (proxy route not through the door) is RED on f4e6f46f's `measure_proxy_fidelity.py`, and its twin (a close route) is green: `research/data/R-CL1474/plant_p3_on_base_f4e6f46f.out`.
+- Focused (`tools/suite_time.py focused`, with the loop and store-write censuses added): 89 collected, 89 passed (`research/data/R-CL1474/focused_build.txt`).
+
+RULINGS: none outstanding. CL-1474 is engineering and needs no ruling.
+
+LEFTOVERS:
+- the breadth feeds (`breadth_pit_feed._ask`, `_ask_code`, `aux_feeds.produce_breadth`) are not reached by the break reading, because an incremental vendor window cannot be read for breaks `LIMIT — declared NOT REACHED in adjusted_reader_census, listed by not_reached`
+
+FILES. `adaptive_apex/governance/adjusted_reader_census.py` (new), `scripts/measure_proxy_fidelity.py`, `tests/test_cl1474_adjusted_reader_census.py` (new), `research/R-CL1474-adjusted-reader-census.md` (new), `research/data/R-CL1474/` at cfb5508b; `MILESTONE_LEDGER.md` (this addendum).
