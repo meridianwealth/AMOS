@@ -334,3 +334,51 @@ Fixed: 1..200. Fresh: 20261221..20261420. Both run; the verdict must hold on bot
 The world is a model: one question per class, independent breaks, a constant hazard, no partial run. It does
 not measure whether any real detector is broken today; it compares policies against each other under rates
 taken from our one record. The cost column is arithmetic from 1.1, not simulated.
+
+## 5. Step 4 results, against the pre-registration at e4b4d975 (gate committed alone at 4ba4fe8a)
+
+Records: `artifacts/mc_cl1214/fixed.json` (seeds 1..200) and `artifacts/mc_cl1214/fresh.json`
+(20261221..20261420), every one of the 192 arms printed. The verdict is the same on both.
+
+**D1, cadence: C7.** LAG at LAM0, P_FAIL 0, 2x bound with supersession: C7 3.91 / 4.02 days (fixed / fresh),
+R18 9.40 / 9.78, C28 14.50 / 14.58, HAND 32.12 / 30.95. Only C7 is within 8 days, so the cheapest qualifying
+policy is C7 (74 copies a week). The weekly full run is ADOPTED.
+
+**D2, bound: R-a's 2x is NOT ADOPTED.** S = FP + FU for C7, fixed seeds (fresh within 0.03 of each):
+
+| hazard | P_FAIL | 1x sup | 2x sup (R-a) | 4x sup | none sup | 2x no-sup | minimum |
+|---|---|---|---|---|---|---|---|
+| x0.5 | 0 | 0.8025 | 0.8025 | 0.8025 | 0.8025 | 0.9978 | tie, sup on |
+| x0.5 | 0.4 | **0.6302** | 0.6795 | 0.8321 | 0.8759 | 0.7388 | 1x sup |
+| x1 | 0 | 0.7964 | 0.7964 | 0.7964 | 0.7964 | 0.9961 | tie, sup on |
+| x1 | 0.4 | **0.6594** | 0.7068 | 0.8342 | 0.8893 | 0.7640 | 1x sup |
+| x5.6 | 0 | 0.8143 | 0.8143 | 0.8143 | 0.8143 | 0.9990 | tie, sup on |
+| x5.6 | 0.4 | **0.6572** | 0.7088 | 0.8408 | 0.9083 | 0.7594 | 1x sup |
+
+R-a's S exceeds the cell minimum by 0.049, 0.047 and 0.052 (fresh: 0.054, 0.042, 0.044) in the three P_FAIL 0.4
+cells, beyond the 0.01 margin, so by 4.5 R-a's bound is not adopted. The minimiser is the same arm in all six
+cells on both seed sets: **1x the cadence, supersession on.** Supersession on is never worse than off in any
+cell. ADOPT R-a: NO (D1 adopts, D2 does not).
+
+### 5.1 Why, and what it does to R-CL1214-1
+
+- **Why 1x wins.** With a weekly run that fails 4 times in 10, a broken detector found missing by nothing keeps
+  its PLANTED status for as long as the bound lets the last good run stand: FP 0.27 at 1x against 0.53 at 2x.
+  The price is FU: a healthy class reads UNPROVEN on every failed week, 0.39 at 1x against 0.17 at 2x. Weighed
+  equally (fixed in 4.5) the first gain is larger. At P_FAIL 0 every bound of at least 1x reads alike, because
+  a run lands every week.
+- **What none of the bounds fixes.** FP is 0.76-0.79 at P_FAIL 0 under every bound: most broken days fall
+  between the break and the next run, when the last run was genuinely good. Only the cadence moves that (LAG,
+  D1); the bound only stops a stale proof outliving a run that did not land.
+- **A scenario the model misses, found reading the results against the code.** The model dates a run by the
+  day it LANDS; the history dates it by `run_on`, the day it was LAUNCHED (`run_health_benchmark.py`: *"run_on =
+  _dt.date.fromtimestamp(now).isoformat()"*, the one clock read at start), and a full run lands about a day
+  later (1.1). So the model's 1x bound is, in `run_on` terms, the cadence plus the landing day: 7 + 1 = 8 days.
+  A bound of exactly 7 days from `run_on` would lapse every Monday night before that week's run landed, a weekly
+  flicker the model cannot see. The build reads the 1x bound as `CADENCE_DAYS + RUN_LANDING_DAYS` = 8, the
+  landing day being the model's own `RUN_DAYS = 1`, not a new figure.
+- **The refined recommendation, for Hussain (PROVISIONAL R-CL1214-1, built so):** the weekly full run at 8
+  jobs (D1); `HC.benchmark.age` SHADOW; a planted flip counts only from its class's newest live-store run and
+  only within 8 days of its `run_on` (1x the cadence, measured from landing). The 14-day bound of R-a is the
+  alternative if he weighs a false UNPROVEN above a false PLANTED: it halves the flicker on a failed week and
+  doubles how long a broken detector hides. That weighing is his; the gate's equal weights were chosen a priori.
