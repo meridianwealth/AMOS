@@ -126037,3 +126037,25 @@ FILES. `adaptive_apex/health/benchmark_cadence.py`, `adaptive_apex/health/benchm
 
 LEFTOVERS: R-CL1214-1's two numbers, PROVISIONAL, for Hussain through amos-assistant — `RULING CL-1214`
 LEFTOVERS: the note's R1 and V1 checker runs are a paid spend, asked — `LIMIT — the note reads READY once they run`
+
+## Addendum 1797 — F98 / CL-1475 FIXED at 23ba363d: the in-place store-write census read a budget table as launches, so A4's 22 gate budgets turned the CL-1104 test RED for every close; the shared red is cleared (session A8, worktree wt-A8, 2026-12-21)
+
+**The red.** `tests/test_cl1104_scheduled_store_writes.py::test_no_scheduled_process_gains_an_in_place_write` failed every close from 2026-12-18 (close runs F94-20261130T175106Z-371-run1.txt at 26d5ab34, F120-20261203T102632Z-442-run1.txt at b9d6feca), holding about 25 closes by amos-assistant's count. Routed by R4 at step 5: 21 keys over BACKLOG at f6b073f4, 0 at 43ba58c9; none of the eleven newly reached files changed since 2026-12-10; every new site sat under `release_gates.py` in the census's own launch map. The cause was 1ac4c1d0 (A4, F118 / CL-1093), which added 22 entries to `GATE_BUDGETS_S`. `run_gates` reads that dict for a timeout (`budget = GATE_BUDGETS_S.get(g, timeout)`), and `store_write_census.launched_scripts` counted every string in a constant a spawning function reads.
+
+**The gap (R3), logged through the door as CL-1475 (vault 076bbbb, door lines 35a5b886, F98, owned A8).** The census had no rule telling a table of script NAMES (gate -> number) from an argv, so its reach moved with budget edits that change no write. A deleted budget would read as a fixed torn write.
+
+**The build (23ba363d).** `store_write_census._walk_launch` skips a dict entry whose value is a number or a tuple or list of numbers. Text-valued tables, argv constants, dicts of argvs and literal paths in the spawning function are still read. Its docstring states the limit: the release gate's real launch set is `select` over the changed paths at run time, and it runs each gate inside the candidate release under `repo_watch` (CL-358), which a static census does not see. Measured on f6b073f4 (derived from data, the census run with both rules): nightly findings 108 -> 25, 0 over BACKLOG. Sixty BACKLOG keys, reached only through the budget table, were removed by the test's own "lower or remove" route; nothing was added. The watcher's, the backup's and all 15 daemon loops' reach is identical.
+
+**What the mechanism does that the check does not require:** every consumer of `launched_scripts` (`loop_reach`, the read censuses, `suite_time`'s loop reach, `health/reach.py`) becomes immune to a numbers table, not just this one test.
+
+**Proof.** Plants `tests/test_cl1104_budget_table_not_a_launch.py`: the 2 RED plants (budget table; table of number tuples) failed on f6b073f4, and the 4 GREEN twins passed there; after the build, 6/6. `tests/test_cl1104_scheduled_store_writes.py`: 7 collected before and after; with the plants, 13 passed. Focused (`tools/suite_time.py focused --run`): 88 collected, 88 passed. Every test file that reads the census or reach (14 files): 161 collected, 161 passed. Note `research/R-CL1418-budget-table-reach.md` (route, differential G1/G2/G3, gap, classification, pre-mortem, graded research, reconciliation, planted-run simulation leg, break-test, Agreement).
+
+**Correction of my own (drill step 23).** My first census this session read GREEN because wt-A8 was three days behind the live head. I synced before trusting it; the step skipped at first was "measure on the tree the failing close ran on" (R4 step 1, our own data, read on a stale tree). Also, a stray bare `py -3.14 -` heredoc started a REPL that looped until stopped (the memory rule "no bare python dash", broken once).
+
+**The claim.** Claimed with `--no-ruling-check`: CL-1475 and CL-1418 carry "no" in Needs-a-ruling, and F98 has no open row in the rulings queue. The override was used because the claim tool records it for any record-plus-build claim. Released after the door lines landed (A2 asked for benchmark.py and fold_clusters.py).
+
+**For the estate.** The live tree's `.git/index.lock` (1.29 MB, written 14:27Z) blocked safe_commit's re-sync of the shared index at both of my landings (17:00Z to 17:11Z). Not mine and not touched; relayed to amos-assistant.
+
+RULINGS: none yet. CL-1475 is engineering ("no" in Needs-a-ruling); no self-resolved reading.
+
+FILES. `adaptive_apex/governance/store_write_census.py`, `tests/test_cl1104_scheduled_store_writes.py`, `tests/test_cl1104_budget_table_not_a_launch.py` (new), `research/R-CL1418-budget-table-reach.md` (new) at 23ba363d; `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` at 35a5b886; vault `05-build/open-items.md` row CL-1475 at 076bbbb; `MILESTONE_LEDGER.md` (this addendum).
