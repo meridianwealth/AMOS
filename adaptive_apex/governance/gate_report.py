@@ -1139,6 +1139,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F70 / R-F70-S4-S5 (2026-12-21, A7): the wording gate's planted cache. Each world's split, daily and
+    # sidecar file is written inside a tempfile.TemporaryDirectory removed after the world is read; the record
+    # goes only through write_record
+    'scripts/mc_f70_s4s5_wording.py': {
+        '_dr.write_text(str(path), text, encoding=encoding)':
+            "one planted world's cache file, inside the run's TemporaryDirectory, removed with it; never a live store, never under artifacts/",
+    },
     # F204 / CL-1473 (2026-12-21, A6): the gate's temp roots. Each GLOBAL and scoped kill-switch file is written
     # inside a directory the run made with tempfile.mkdtemp and removed after scoring; the record goes only through
     # write_record, and the live tree is only read (scoped_states)
