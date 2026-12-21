@@ -292,10 +292,11 @@ def export(live, commit: str, dest, *, on: _dt.date,
         }
         if extra_stamp:
             st.update(extra_stamp)
-        with open(dest / MANIFEST, "w", encoding="utf-8") as fh:
-            json.dump(man, fh, sort_keys=True)
-        with open(dest / STAMP, "w", encoding="utf-8") as fh:
-            json.dump(st, fh, indent=1, sort_keys=True)
+        # F98 / CL-1486: each whole or not at all. A kill is not an exception, so
+        # the cleanup below never runs on one; a torn stamp must never be read.
+        from adaptive_apex.runtime import durable_replace as _dr
+        _dr.write_text(dest / MANIFEST, json.dumps(man, sort_keys=True), encoding="utf-8")
+        _dr.write_text(dest / STAMP, json.dumps(st, indent=1, sort_keys=True), encoding="utf-8")
         return st
     except BaseException:
         # a half-written folder is not a release: remove it, links first so

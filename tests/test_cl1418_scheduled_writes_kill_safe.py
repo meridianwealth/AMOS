@@ -134,7 +134,6 @@ def test_twin_a_record_writes_the_same_bytes_and_still_refuses_a_stray_path(tmp_
 
 # ------------------------------------------------------ declared sites -----
 NEW_DECLARED = {
-    ("adaptive_apex/governance/release.py", "export"),
     ("adaptive_apex/governance/backup.py", "_put"),
     ("adaptive_apex/governance/backup.py", "store_restore_drill"),
     ("adaptive_apex/governance/handoff_check.py", "_own_head_copy"),
@@ -186,3 +185,14 @@ def test_twin_a_declaration_whose_site_is_gone_is_still_stale(tmp_path, monkeypa
     monkeypatch.setattr(C, "DECLARED_SITES", {gone: ("PRIVATE", "the line was rewritten since")})
     got = C.census(repo, loops={"job": "scripts/job.py"})
     assert got["stale"] == [list(gone)]
+
+
+# ------------------------------------------- CL-1486: the release export --
+def test_plant_release_export_writes_no_file_in_place():
+    """CL-1486: a kill is not an exception, so export's cleanup never runs on one;
+    its manifest and stamp must each land whole (durable_replace), never be
+    truncated in place under <releases>/<id>."""
+    src = (REPO / "adaptive_apex/governance/release.py").read_text(encoding="utf-8")
+    bad = [(s.fn, s.text) for s in C.write_sites(src, "adaptive_apex/governance/release.py")
+           if s.fn == "export" and s.kind in (C.IN_PLACE, C.MULTI_APPEND)]
+    assert bad == []

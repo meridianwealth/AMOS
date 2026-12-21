@@ -1788,12 +1788,11 @@ NON_RECORD_SITES = {
     # the repository and never under artifacts/, which a release reaches only
     # through a junction it never writes through here. Read before declaring.
     'adaptive_apex/governance/release.py': {
-        'with open(dest / MANIFEST, "w", encoding="utf-8") as fh:':
-            "the release's own manifest (RELEASE.manifest.json) under <releases>/<id>, written once at export; not under artifacts/",
-        'json.dump(man, fh, sort_keys=True)':
-            "the same manifest's content; not under artifacts/",
-        'with open(dest / STAMP, "w", encoding="utf-8") as fh:':
-            "the release's version stamp (RELEASE.json) under <releases>/<id>, written last at export; not under artifacts/",
+        # F98 / CL-1486 (2026-12-21, session A8): export's two writes moved to durable_replace, same files
+        '_dr.write_text(dest / MANIFEST, json.dumps(man, sort_keys=True), encoding="utf-8")':
+            "the release's own manifest (RELEASE.manifest.json) under <releases>/<id>, written once at export, whole (durable_replace); not under artifacts/",
+        '_dr.write_text(dest / STAMP, json.dumps(st, indent=1, sort_keys=True), encoding="utf-8")':
+            "the release's version stamp (RELEASE.json) under <releases>/<id>, written last at export, whole (durable_replace); not under artifacts/",
         'json.dump(st, fh, indent=1, sort_keys=True)':
             "the stamp's content at export, and again in update_stamp (the gate's readings added to the same stamp); not under artifacts/",
         'with open(tmp, "w", encoding="utf-8") as fh:':

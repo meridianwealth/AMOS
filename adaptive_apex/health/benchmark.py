@@ -4016,6 +4016,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the K13 planter plants the tree-mode fault into a copy whose loops run a
     # release
     "CL-1488": "K13",
+    # release.export manifest and stamp written in place; a kill mid-build
+    # tears RELEASE.json
+    "CL-1486": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

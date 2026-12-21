@@ -663,18 +663,8 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
     # F98 / CL-1418 (2026-12-21, session A8): the SCHEDULED processes' recorded backlog
     # (tests/test_cl1104_scheduled_store_writes.py). Each target traced to its caller on the
     # tree at 1c5c10c1 (research/R-CL1418-scheduled-backlog.md, the site table); the eight
-    # sites a reader reads moved to durable_replace in the same commit.
-    ('adaptive_apex/governance/release.py',
-     'export',
-     'with open(dest / MANIFEST, "w", encoding="utf-8") as fh:'):
-        ('ONE_SHOT', "a release folder's manifest, written once into a dest export itself created (it refuses an "
-                     "existing dest); the scheduled processes reach export only through sealed_suite.run, under "
-                     "its own mkdtemp work folder. The durable stamp for tools/release.py build is CL-1418's leftover"),
-    ('adaptive_apex/governance/release.py',
-     'export',
-     'with open(dest / STAMP, "w", encoding="utf-8") as fh:'):
-        ('ONE_SHOT', "a release folder's stamp, written last and once into a dest export itself created; reached by "
-                     "the scheduled processes only through sealed_suite.run's mkdtemp work folder"),
+    # sites a reader reads moved to durable_replace in the same commit, and release.export's
+    # two after it (CL-1486)
     ('adaptive_apex/governance/backup.py',
      '_put',
      'with open(dest, "wb") as fh:'):
