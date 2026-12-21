@@ -57,6 +57,15 @@
    "run": "e667926e-8060-43ca-b5f3-980586490b85"
   },
   {
+   "key": "2cc4db566ab91982",
+   "claim": "Reason: it is the only cadence that survives steps 1 and 2; ~~the bound tolerates one failed or late run, which the estate's other weekly producer needs about four weeks in ten (1.1);~~ (struck 2026-12-21, session A12: the built 8-day bound",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Supersession is in code; 'only surviving cadence' is note-only",
+   "run": "0371d4b6-56e8-4163-adb9-dd181787eac1"
+  },
+  {
    "key": "383c9b42e14977c6",
    "claim": "The weekly-heavy tier and CL-993's live-store rule are reused unchanged.",
    "verdict": "LEAD",
@@ -210,6 +219,15 @@
    "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
   },
   {
+   "key": "8e11d94f27b2ea1c",
+   "claim": "R-a, PROVISIONAL R-CL1214-1: launch the full benchmark weekly on the weekly-heavy boundary at 8 jobs, read its age nightly (SHADOW), and count a planted flip as proof only from each class's newest live-store run and only within ~~14 days (2",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark_cadence.py",
+   "why": "Weekly launch, JOBS=8, SHADOW age reader, 8-day newest-run bound",
+   "run": "0371d4b6-56e8-4163-adb9-dd181787eac1"
+  },
+  {
    "key": "8ee87e2e0ed965ef",
    "claim": "The FP/FU measures are per class-day over 365 days x 200 seeds, not per class.",
    "verdict": "LEAD",
@@ -291,15 +309,6 @@
    "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
   },
   {
-   "key": "bc41ef87b5fccee6",
-   "claim": "Reason: it is the only cadence that survives steps 1 and 2; the bound tolerates one failed or late run, which the estate's other weekly producer needs about four weeks in ten (1.1); supersession withdraws a flip the next run did not repeat,",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "8-day bound replaced 14; failed-week tolerance not kept",
-   "run": "e667926e-8060-43ca-b5f3-980586490b85"
-  },
-  {
    "key": "bea7325d4a6b2709",
    "claim": "hazard: x1; P_FAIL: 0; 1x sup: 0.7964; 2x sup (R-a): 0.7964; 4x sup: 0.7964; none sup: 0.7964; 2x no-sup: 0.9961; minimum: tie, sup on",
    "verdict": "VERIFIED",
@@ -325,15 +334,6 @@
    "file": "artifacts/mc_cl1214/fixed.json",
    "why": "sums match C7 rows exactly",
    "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
-  },
-  {
-   "key": "ce51e53a44769347",
-   "claim": "A new SHADOW question HC.benchmark.age names each class's newest planted run on the live stores and the launch log's last line, AMBER while any class is older than the bound. question_proof counts a flip only from each class's NEWEST judged",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Built bound is 8 days, not 14; HC.benchmark.age exists",
-   "run": "e667926e-8060-43ca-b5f3-980586490b85"
   },
   {
    "key": "cfeefc03aaad32b3",
@@ -381,13 +381,13 @@
    "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
   },
   {
-   "key": "e0caac9ce5c2698e",
-   "claim": "R-a, PROVISIONAL R-CL1214-1: launch the full benchmark weekly on the weekly-heavy boundary at 8 jobs, read its age nightly (SHADOW), and count a planted flip as proof only from each class's newest live-store run and only within 14 days (2 x",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Shipped recommendation uses 8-day bound, not 14",
-   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+   "key": "d87306830e82729d",
+   "claim": "A new SHADOW question HC.benchmark.age names each class's newest planted run on the live stores and the launch log's last line, AMBER while any class is older than the bound. question_proof counts a flip only from each class's NEWEST judged",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark_cadence.py",
+   "why": "Code has HC.benchmark.age SHADOW, 8-day bound, supersession, aimed cover",
+   "run": "0371d4b6-56e8-4163-adb9-dd181787eac1"
   },
   {
    "key": "edcaaa4606bed034",
@@ -425,6 +425,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 20,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "0371d4b6-56e8-4163-adb9-dd181787eac1",
+   "cost_usd": 0.2342905,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
    "as_of": "2026-12-21"
   }
  ]

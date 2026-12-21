@@ -241,7 +241,9 @@ Bound: no source gives one (2.1); B-inf and B-head are broken (1.2). What is lef
   day. A new SHADOW question `HC.benchmark.age` names each class's newest planted run on the live stores and the
   launch log's last line, AMBER while any class is older than the bound. `question_proof` counts a flip only
   from each class's NEWEST judged run on the live stores (supersession), and only while that run is within
-  **2 x the cadence = 14 days** of tonight; the aimed-family cover takes the same bound.
+  ~~**2 x the cadence = 14 days** of tonight~~ *(struck 2026-12-21, session A12: the step-4 gate's D2 did not
+  adopt 2x; the bound is 1x the cadence from `run_on`, CADENCE_DAYS + RUN_LANDING_DAYS = 8 days, section 5.1,
+  as built in section 6)*; the aimed-family cover takes the same bound.
 - **R-b.** As R-a with the bound at 4 x the cadence (28 days): fewer UNPROVEN flickers on a failed week, a
   broken detector hidden up to four weeks if no run lands.
 - **R-c.** As R-a with no supersession (any flip within the bound counts): a class MISSED last week keeps its
@@ -280,8 +282,11 @@ Bound: no source gives one (2.1); B-inf and B-head are broken (1.2). What is lef
 
 **R-a**, PROVISIONAL R-CL1214-1: launch the full benchmark weekly on the weekly-heavy boundary at 8 jobs, read
 its age nightly (SHADOW), and count a planted flip as proof only from each class's newest live-store run and
-only within 14 days (2 x the cadence). Reason: it is the only cadence that survives steps 1 and 2; the bound
-tolerates one failed or late run, which the estate's other weekly producer needs about four weeks in ten (1.1);
+only within ~~14 days (2 x the cadence)~~ *(struck 2026-12-21, session A12: 8 days from `run_on`, 1x the
+cadence plus the landing day, the step-4 gate's winner, section 5.1)*. Reason: it is the only cadence that
+survives steps 1 and 2; ~~the bound tolerates one failed or late run, which the estate's other weekly producer
+needs about four weeks in ten (1.1);~~ *(struck 2026-12-21, session A12: the built 8-day bound does NOT
+tolerate a failed week; section 5.1 states the price, a healthy class reading UNPROVEN on a failed week)*
 supersession withdraws a flip the next run did not repeat, the K03 case. Step 4 measures whether 2x with
 supersession is in fact the best of the bounds; if it is not, the gate's winner is recommended in its place.
 
