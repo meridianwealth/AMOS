@@ -3,7 +3,7 @@
 Session A9, worktree wt-A9, 2026-12-21. F193-GATE-MEASUREMENT-UNCALLED, rows CL-1139 and CL-1210. The
 drill note is `research/R-F193-CL1139-CL1210-trigger-and-h71.md`.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Simulation leg:** scripts/mc_f193_trigger_and_h71.py (pre-registered in section 4 before it exists)
 
@@ -155,3 +155,54 @@ ADVERSE where the upper bound is below 0, UNDETERMINED otherwise, with no quadra
   carries the door; Q2 is the only PIT reading that can find a decision taken outside the gates; O-b is
   the only outcome reading that does not report noise as luck, and it is nearly silent today.
 - The refusals' outcome axis has no store (`data/health/forward_follow` absent, R-CL880-1 pending).
+
+## 2. Step 2 — the sources, fetched, quoted from full text, and graded
+
+Fetched 2026-12-21 by a research leg; quotes are as the fetch returned them. Where only an abstract or a
+summary page was read, the source is marked NOT USED and no figure here rests on it. Cameron & Miller is
+quoted from the full-text read already on record (`research/R-CL1199-sizer-floor-unit-four-steps.md`,
+fetched 2026-12-14 from https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf).
+
+| Grade | Source | Read | Bears on |
+|---|---|---|---|
+| A | Cameron & Miller (2015), "A Practitioner's Guide to Cluster-Robust Inference", J. Human Resources 50(2) | full text (on record) | C2: a clustered bound on 722 cells |
+| A | Keiding & Clayton (2014), "Standardization and Control for Confounding in Observational Studies: A Historical Perspective", Statistical Science 29(4), https://ar5iv.labs.arxiv.org/html/1503.02853 | full text, partial | S0 / S1 |
+| B | Xie, Zou, Xie & Veeravalli, "Sequential (Quickest) Change Detection: Classical Results and New Directions", arXiv:2104.04186 (review preprint; sells nothing) | full text, partial | C1 vs C2: the other way |
+| B | Johari, Pekelis & Walsh, "Always Valid Inference", arXiv:1512.04922 (authors built Optimizely's stats engine: sells A/B testing) | full text, partial | C1: repeated looks |
+| B | Chang, Atanasov, Patil, Mellers & Tetlock (2017), "Accountability and adaptive performance under uncertainty", Judgment and Decision Making 12(6) (peer-reviewed, one study, no replication found; sells nothing) | full text, partial | R-CL1210-1: the other way |
+| — | Lan & DeMets (1983), Biometrika 70(3): abstract only, NOT USED | abstract | — |
+| — | Aiyer et al. (2023), Int. Rev. Social Psychology 36, replication of Baron & Hershey (1988): abstract only, NOT USED | abstract | — |
+| — | Lakkaraju et al. (2017), "The Selective Labels Problem", KDD: a summary page only, NOT USED | summary | — |
+| — | Armitage, McPherson & Rowe (1969); Page (1954); Baron & Hershey (1988); Fischhoff (1975); Howard (1988): not read, NOT USED | — | — |
+
+**Quotes.**
+- Cameron & Miller §VI.A, reporting CGM 2008: a nominal 5% test *"had rejection rates of .068, .081,
+  .118, and .208 for G equal to, respectively, 30, 20, 10 and 5."* §VI: *"One should at a minimum use
+  T(G − 1) critical values"*.
+- Keiding & Clayton: *"Standardization typically reweights the stratum-specific rates so that exposure
+  categories become comparable."*
+- Xie et al.: *"A larger threshold incurs fewer false alarms but leads to a larger detection delay, and
+  vice versa."*
+- Johari et al.: *"these inferences are wholly unreliable if users endogenously choose samples sizes by
+  continuously monitoring their tests"*.
+- Chang et al.: *"Holding forecasters accountable to outcomes ("getting it right") boosted forecasting
+  accuracy beyond holding them accountable for process"*.
+
+### What the full texts change against step 1
+
+- **C2 is well-founded on our n, not on a small one.** Cameron & Miller's few-cluster distortion is at G
+  of 30 or fewer; P2 has 722 cells, so the clustered bound is honest there. It would not be on a 7-day
+  window (35 cells). This removes P3's short windows further.
+- **C1 vs C2 is a trade, not a correction** (Xie et al., the other way): a bound buys fewer false
+  triggers with a longer delay. Neither reading is "the right one" by the literature; the ruling's
+  words pick the point. Johari et al. say what the point costs under nightly looks: its error is not the
+  nominal one. That is a reason to print the bound beside the point, not to replace the point.
+- **S1 is a description, not a decision** (Keiding & Clayton): standardisation makes two populations
+  comparable on a chosen structure; it says nothing about which population a rule should govern. It
+  belongs beside the raw rate as the composition part of the rise.
+- **R-CL1210-1, the other way** (Chang et al.): outcome accountability measured better than process
+  accountability in a forecasting tournament. H71 is ratified and keeps both axes; the source argues for
+  not letting the decision axis excuse outcomes, which O-b already respects by giving no quadrant where
+  the outcome is undetermined and by keeping WRONG_DECISION_ADVERSE_OUTCOME on the ordinary route.
+- **No source compares P1, P2 and P3 head to head.** The dilution arithmetic in 1.1 is our own (grade D),
+  not a sourced claim.
