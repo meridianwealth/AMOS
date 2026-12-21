@@ -4022,6 +4022,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a report line naming the wrong cause on a pure verdict: no store to
     # plant in
     "CL-1487": "K00:measured",
+    # CL-n: close_queue cancel records stale rows from the raw register, not
+    # the fold-aware reading the runner skips by (CL-1019)
+    "CL-1489": "K05",
     # a governance route that does not exist: no store to plant in
     "CL-1492": "K00:design",
     # a spec question (H32 improving, allocator) no code grades
