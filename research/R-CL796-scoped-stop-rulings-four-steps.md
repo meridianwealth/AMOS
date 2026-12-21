@@ -445,3 +445,30 @@ for R-CL796-1 to R-CL796-3.
    re-registration. Its logic is not touched.
 2. It is then run once on the build d7b43f8f, on the fixed seeds and a new fresh seed named in the round-2 results.
 3. The round-2 results are reported against this section, and round 1 (section 5) is kept as it stands.
+
+## 7. Step 4c, round 2 — results against the re-registration at 3b307ac2
+
+**The run.** The gate `scripts/mc_rcl796_scoped_readings.py` was committed ALONE at f471d08a, after the
+re-registration 3b307ac2. It is a docstring change only, and it is unchanged since. It was run once on the build
+d7b43f8f, on seeds [796, 20261221, 61221] (61221 fresh). Its record is
+`artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json`, kept as a new record through `gate_report keep`
+because the round-1 record stands. **Verdict GREEN, 0 failures.**
+
+- **M1** (1,239 symbols, 1,238 dotted, 4,960 pairs): under-holds 0, holds outside the rule 0, cross-listing holds 0,
+  full-spelling stop holds the bare order 1,238, and bare stop holds a full spelling 1,238. All as pre-registered in
+  section 4.
+- **M2:** the O4a plant shows 1,238 under-holds, as predicted.
+- **M3:** 300 of 300 worlds per seed carried a dotted symbol, with 0 failures. The plant was RED in 300 of 300 on each
+  of the three seeds.
+- **M4:** a corrupted vendor-spelled stop stops the bare order. Twin: with no file, it is enabled.
+- **M5:** `scripts/mc_cl796_kill_scope.py` at blob 22bc4986 PASS, rc 0.
+- **M6:** 0 live scoped files.
+
+**Round 1 and round 2 agree to the count.** The round-1 record is kept as it stands.
+
+**Agreement:** the section 5 Agreement line stands unchanged.
+- The legs AGREE that an instrument stop must never under-hold, and O4d meets that on the real universe and every
+  planted one.
+- They DISAGREE where section 5 says: S17's symbol-plus-venue sufficiency against O4d's one extra over-hold, and RTS 6
+  Art. 15(6) against R-CL796-3.
+- All four readings stay PROVISIONAL with Hussain under addendum 718.
