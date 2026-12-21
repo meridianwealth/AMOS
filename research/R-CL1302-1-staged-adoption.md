@@ -140,3 +140,78 @@ the decision, and no option is decided on it alone.
 **Owed before this is READY.** The note was first committed 2026-12-21, after `refetch_record.OBLIGATION_FROM`.
 R1 therefore owes a clean re-fetch verdict for each source row above. That is a checker spend, asked for
 through amos-assistant, and it is not covered by addendum 1798's nine.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+Steps 1 and 2 are both landed (d23dc5cf, 673c148e) before this section. Two new facts were measured on the
+live root on 2026-12-21, because the refined options needed them.
+
+- **M6, the release tag on the loops' own ledgers.** `loop_stages.LOOPS` names three standing loops.
+  - The newest rows of the tester (`data/tester/loop_progress.jsonl`) and the fabric
+    (`data/prospecting/loop_progress.jsonl`) both carry `release: r20261207-0ba5bb7`.
+  - **Creation's ledger (`data/loop_state/bg_progress.jsonl`) carries no `release` field on any row**: a count
+    of `"release"` over the file returns 0. Its rows carry `t`, `run_id`, `outcome` and the other fields only.
+- **M7, the adopt act's time.** The adopt acts in `data/governance/release_acts.jsonl` stamp `t` as a DATE only
+  (seq 14: `"t": "2026-12-08"`, kind `release_adopt`). A row written on the adopt day cannot be placed before or
+  after the switch from that record.
+- **M8, the one fault class on record is already guarded at BUILD time, narrowly.**
+  - CL-1155 is FIXED PROVISIONAL at 1973bd47 (R-CL1155-1, addendum 1662).
+  - `tests/test_cl1155_presence_vocabulary.py` carries a writer contract: every cell outcome `mark()` can write
+    must classify in the fabric's presence vocabulary.
+  - 1973bd47 is **not in 0ba5bb7** (`git merge-base --is-ancestor` false), which is why M5's fault is still live.
+
+**The refined options.**
+
+| Option | Refined form | Breaks left |
+|---|---|---|
+| O1 | unchanged: the shadow on request | B1a and B1b stand. Nothing ties a post-adopt loop fault to the adoption |
+| O2 | rejected | B2a (blind to the class on record, exit 0, M3), B2b (recall 0 of 1, precision evidence empty), B2c and B2d (cost and lag on the one host, CL-844). S1, S4 and S6 agree. **Not curable inside O2:** reading recorded errors instead of exit codes would still miss M5, because the trigger came 8 minutes into a live creation run and the shadow's creation pass is cut at 180 s (M1) |
+| O3 | kept only as WORDING: when `run --candidate` is run, its printout says "exit codes of one pass on a copy; recorded errors and cross-loop vocabulary are not read" | B3a is cured by the words. B3b and B3c do not arise, because nothing runs or prints it at `adopt` |
+| O4 | rejected | B4a (one `current`, a new release model), B4b and B4c (it holds open the mixed-version state M5 came from). S1 (18 of 123 rolling-upgrade-only failures) and S3 (cross-service contract breaks escape a canary) agree |
+| **O5'** | **post-adoption attribution, keyed on the event**: when `loop_error.open_error_run` finds an open run on a loop, and that run's first row is on a release adopted later than the loop's last clean row, the reading (and `alerts.rules.loop_recorded_error`'s page) names the adoption and points at `HC.release.rollback`'s readiness. **Creation's progress rows gain the `release` field** that the tester and fabric already write (M6), so the join is on a field and never on a time | see below |
+| O6 | the reader/writer vocabulary contract (S1's remedy, S7/S8's tolerant reader) | **It is not an adoption mechanism.** It acts at build time, and for the class on record it already exists (M8). A tolerant reader that skips an unknown kind would be WRONG here: `presence_seeding` raises on purpose, because its pre-registration enumerates the kinds and a silently skipped kind would bias the count. So the contract, not tolerance, is the fit. Generalising it from one vocabulary to every shared store is a separate gap (a census of writer kinds against reader vocabularies). It is named here as a candidate row and is not part of this ruling |
+
+**O5', its breaks and how each is closed.**
+- **B5b, it depends on CL-1248 (PROVISIONAL R-CL1248-1).** Closed by stating it: O5' only adds a join to
+  `loop_error`'s reading. If Hussain reverts R-CL1248-1, O5' goes with it, and a test pins that it reads
+  nothing that `loop_error` does not.
+- **B5c, it acts after the switch.** Not curable, and stated: it shortens time to cause, not time to detect. M5
+  went 13 days from adopt to today with the fault live. With O5' the first page would have named
+  r20261207-0ba5bb7 and the rollback readiness on the day.
+- **B5d, a duplicate module.** Closed: O5' re-reads no ledger. It reuses `open_error_run`'s run and the
+  `release` field on the run's rows.
+- **B5e, a new number?** Closed: the key is an event (the release on the run's first row against the release
+  on the last clean row before it). It has no window and no count. `loop_error`'s own RUN_FLOOR, already
+  provisional under R-CL1248-1, is unchanged.
+- **B5f (new, M6 and M7): creation's rows carry no release, and the adopt act is dated to the day only.** A
+  join by date would mis-attribute an adopt day's earlier failures. Closed by the writer change above: creation
+  tags its rows as the tester and fabric do, so every loop in `LOOPS` is joined on a field. A pinned test fails
+  if a loop in `LOOPS` writes a row without `release`.
+- **B5g (new): a fault that starts on a release but is not caused by it** (a vendor outage the day after an
+  adopt) is attributed to the adoption. Not curable by the join. It is mitigated by wording: the page says
+  "first seen on release X, adopted D" and offers rollback readiness, never "caused by X". S3's
+  temporal-correlation leg has the same limit, and S3 adds spatial evidence, which one host cannot have.
+
+**The seven-item break-test, on O5'.**
+- **Reused holdout:** none. Nothing is fitted.
+- **Hindsight labels:** M5 is the only labelled case, and it shaped the option. Step 4's gate therefore plants
+  cases that M5 is not: a pre-existing fault crossing an adopt, a fault on the adopt day, and a clean adopt.
+- **Small N per cell:** recall on the record is 1 of 1. That is stated as N = 1 and not read as a rate.
+- **Uncounted trials:** one trial, this one.
+- **Cost differences:** none at adopt. A tag field per creation row is a few bytes.
+- **A settled ruling it re-opens:** none. The ruled adopt act (ARCH-06 §28, addendum 932) is untouched, and
+  `HC.release.rollback` (addendum 1785) is pointed at, not changed.
+- **An existing module it duplicates:** `loop_error` (reused, not duplicated) and the CL-1155 writer contract
+  (O6, not touched).
+
+**Recommendation: O5', with O3's wording on the shadow when it is asked for; O2 and O4 rejected; O1 otherwise
+unchanged.** The reason: O5' is the only option that reads the one adoption fault on record (M5), and it does so
+on a field the loops already write, or (creation) will write. It needs no new number and no new release model.
+It does not change WHEN a release reaches the loops, which is the part of CL-1302 that is Hussain's: the
+ruling asked of him is to leave `adopt` as it is (no shadow required, no partial adoption). O6's general census
+is named as a candidate row, not decided here.
+
+Step 4 pre-registers a gate that replays planted adopt timelines through `open_error_run` with the O5' join
+before anything is built.
