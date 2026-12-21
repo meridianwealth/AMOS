@@ -186,3 +186,23 @@ over the store's whole span (2022-01-16 to 2026-12-21), but 43,803 of its 44,109
 30,112 in the last 13. Most windows held a handful of looks per family, so a daily reading had little new data to look
 at between weeks. The world was not the estate's current one. Nothing is concluded from round 1; a round 2 is
 re-registered below before its gate changes.
+
+## 4b. Step 4a (round 2) — pre-registration, re-registered for the window only (committed before the round-2 gate exists)
+
+Committed before the gate changes. Everything in section 4 stands except what is listed here. Round 1 is reported as it
+came out (section 5) and is not pooled with round 2 for the verdict.
+
+- **Window:** its first day is drawn uniformly from the 13 weeks that END 13 weeks before the store's last look date,
+  so every window lies within the store's last 26 weeks, where 43,803 of 44,109 looks fall: the density at which the leg
+  will be read. The reason is round 1's measured sparsity, not its rates.
+- **Replicates:** 500 per world per seed (round 1: 2,000), because each window now carries about two thousand looks and
+  a daily BH over them is costly. At 500 x 19 null families the standard error of a rate near 0.09 is about 0.003, so
+  the 0.02 materiality is still about six standard errors.
+- **Seeds:** fixed 2462; fresh 24620. New seeds for a new round, declared here.
+- **Unchanged:** the 20 families, the 13-week horizon, q 0.15 and the shipped BH call, the four options and their
+  cuts, the NULL and ALT worlds, the 0.02 materiality, the plant and the decision rule.
+- **Gate:** `scripts/mc_rcl246_1_week_anchor.py`, edited ALONE in the next commit (window, replicates, seeds, and its
+  prereg field naming this re-registration), then run once as committed, writing
+  `artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json`.
+
+**Prediction, written now:** the plant holds (O4 above O1 by more than 0.02 at both seeds), and CONFIRM O1.
