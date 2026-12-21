@@ -8,6 +8,7 @@ for his ruling. Prior research, read and not repeated: `research/R-CL1143-CL1144
 (A10, sections 7 and 16). Measurement script and log: `research/R-F13-four-steps-gate/step1_measure.py`,
 `step1_measure.log` (measured on the live stores, tree b4b4d6ee, 2026-12-21).
 
+
 **Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
@@ -173,3 +174,48 @@ U3 complete), so its cost today is nil; its value is that the next young univers
 pairs. O4' is NOT recommended: it rests on a reading of "rho-bar reported" that is Hussain's to make and buys
 nothing measurable today. Change set when ruled: `shortlist.evaluate` (the branch after `pair_coverage`), its
 test, no other module.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1399_partial_coverage.py` exists)
+
+### 4.1 The question
+
+On universes with ragged inception, how often does the subset verdict (O2, today) disagree with the verdict the
+complete data would give, and do O1' and O4' ever give a wrong verdict (they may only abstain)?
+
+### 4.2 The world
+
+One-factor daily returns, member i: x_i = b_i f + sqrt(1 - b_i^2) e_i, f and e Gaussian, so the true rho_ij =
+b_i b_j. m members in {5, 12, 30}; OLD members carry 500 returns, YOUNG members a length drawn uniformly from
+20 to 120 (the paper book's range at step 1: 26 to 85), all ending on the same last date. Young share q in
+{0.2, 0.5}. Loadings (b_old^2, b_young^2) in {(0.2, 0.2), (0.2, 0.8), (0.6, 0.2), (0.4, 0.6)}: equal
+loadings (missingness unrelated to rho, the MCAR case Marsh describes) and three where age and correlation are
+related (the step-1 case). D = 400 universes per cell. TRUTH: the `evaluate` verdict rule (effective >= 2 from
+the mean pairwise correlation via `shortlist.mean_pairwise_correlation` and `effective_count`) on the SAME draw
+before truncation (every member at 500).
+
+### 4.3 The arms
+
+O2: `mean_pairwise_correlation` on the truncated draw (pairs under `MIN_OVERLAP` 60 dropped, as built). O1':
+O2 where `pair_coverage` is complete, else UNMEASURABLE. O4': O1' except the bounds verdict where it settles
+(every unmeasured pair at +1 for MET, at -1 for NOT MET). Each arm reports wrong (a verdict opposite to truth)
+and abstain rates per cell.
+
+### 4.4 Seeds
+
+1399 and 20261221, and one fresh seed passed as `--seed`, refused if equal to either.
+
+### 4.5 The decision rule (fixed now)
+
+VOID unless, on every seed and in every cell, O1' and O4' are wrong in 0 draws (they are sound by
+construction; a wrong verdict means the gate or the library is broken). Then **O1' is ADOPTED as the
+recommendation's evidence iff, on every seed, O2 is wrong in at least 5% of draws in at least one cell where
+age and correlation are related**, and the result names each such cell. If no cell reaches 5%, the simulation
+does NOT show O2's defect, and that is reported as the finding: the recommendation then rests on §46's text
+and the step-1 store reading alone, said so in the ask. O4' is reported beside O1' (its abstain rate) and not
+adopted by this gate (step 3.4).
+
+### 4.6 What is NOT claimed
+
+No claim about real universes beyond the paper book's range; no claim about the stress filter; the threshold
+5% is chosen a priori as "more than rarely" and decides only whether the simulation adds evidence, never the
+recommendation's direction (that is §46's sentence).

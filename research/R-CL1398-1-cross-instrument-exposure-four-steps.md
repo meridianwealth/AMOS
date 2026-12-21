@@ -8,6 +8,7 @@ trial 1 Pearson bound, trial 2 rank bound, both NOT ADOPTED). Measurement script
 `research/R-F13-four-steps-gate/step1_measure.py`, `step1_measure.log` (live stores, tree b4b4d6ee,
 2026-12-21).
 
+
 **Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
@@ -177,3 +178,46 @@ R3 (*"Where a build does not move the verdict, that is the finding"*): two trial
 and step 1 shows the paper window reads the sell-off regime (ISUS / ASML 0.914 on 26 days, 0.646 on 240). The
 row's own example is therefore NOT recommended to be surfaced; RSG / WM and AZO / ORLY are. Adopted only if
 trial 3 passes its pre-registration; if it fails, nothing behavioural is wired and the limit is recorded.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1398_long_history_lens.py` exists)
+
+Trial 3 of the cross-instrument surfacing rule (trials 1 and 2: A10, NOT ADOPTED). The BAR is trial 2's,
+unchanged; the reading differs (n 252 instrument returns, not 26-34 paper days).
+
+### 4.1 The worlds
+
+Pairs x = sqrt(rho) f + sqrt(1-rho) e1, y = sqrt(rho) f + sqrt(1-rho) e2 (trial 2's construction), n = 252.
+Tails: N, T3 (Student t 3 df, unit variance), SHOCK (2 of the 252 days carry a common +6 sd move on f; trial
+2's SHOCK), and NEW: REGIME (the first 226 days at the world's rho; the last 26 days at rho 0.95 with every
+draw scaled by 2, a sell-off in which the pair co-moves; step 1's ISUS / ASML shape). rho in {0.0, 0.5, 0.6,
+0.7, 0.95, 0.99}. D = 2,000 draws per cell.
+
+### 4.2 The rule under test (P4')
+
+`exposure_overlap.spearman` on the 252 pairs and `exposure_overlap.rank_lower` (Fisher z, variance 1.06/(n-3),
+two-sided `Z_95`); surfaced iff the lower bound exceeds `CLUSTER_LINKAGE` 0.70. Contrast, reported and never a
+criterion: trial 2's paper reading, the same rule on the LAST 26 days of the same draw.
+
+### 4.3 Plants
+
+RED P-COPY: rho 0.99, T3, n 252: surfaced in at least 95% of draws, else the run is VOID. GREEN T-SECTOR: rho
+0.6, T3, same path: surfaced in at most 5%. RED P-REGIME (a plant for the CONTRAST, proving the new world bites):
+rho 0.6, REGIME: the 26-day contrast must surface it in at least 50% of draws, else the REGIME world is too weak
+to test anything and the run is VOID.
+
+### 4.4 Seeds
+
+1398 and 20261221, and one fresh seed passed as `--seed`, refused if equal to either or to trials 1-2's seeds
+(1143, 20261210, 2026121021, 2026121022).
+
+### 4.5 The decision rule (fixed now, trial 2's bar unchanged)
+
+**ADOPT P4' iff on every seed: (1) the surfacing rate is at most 0.10 in every world (every tail, REGIME
+included) with rho <= 0.70; and (2) at least 0.95 in every world with rho >= 0.95.** If (1) fails in REGIME,
+the long-history lens is also regime-coloured at n 252 and P4' is NOT ADOPTED; if (2) fails, it lacks power at
+a year and is NOT ADOPTED. Either way the failing cells are named and nothing behavioural is wired.
+
+### 4.6 What is NOT claimed
+
+Nothing about active strategies (not read across instruments); nothing about fx translation between a paper
+account currency and a vendor's local series; 252 is chosen a priori as one year of daily returns, not tuned.
