@@ -381,3 +381,47 @@ HEAD before the build.
   green on HEAD too.)
 - P3: the live loop's scoped read, `order_reading(..., instrument='BTC-USD', include_global=False)`, reads a
   vendor-spelled stop. TWIN: with no scoped file, it reads OK.
+
+## 5. Step 4c — results, against the pre-registration at f6b073f4
+
+**The gate run.** The gate `scripts/mc_rcl796_scoped_readings.py` was committed at 8fa305dd, after the
+pre-registration. That commit also carried its four temp-root write sites, declared in
+`gate_report.NON_RECORD_SITES`, the same pattern as 7601cfde. The gate is unchanged since. It was run on the build
+d7b43f8f to its record, `artifacts/mc_rcl796_scoped_readings/run_2026-12-21.json`. **Verdict GREEN**, seeds
+[796, 20261221, 51221] (51221 fresh), 0 failures.
+
+**A smoke run before the build, at the same gate bytes before they were committed, read RED exactly as
+predicted:** M1 1,238 under-holds, M2 1,238, the M3 plant RED in 300 of 300 dotted worlds per seed, and M4 RED. It was
+not scored.
+
+- **M1, the real universe** (1,239 symbols, 1,238 dotted, 4,960 ordered pairs). Every count was as predicted:
+  - under-holds 0;
+  - holds outside the rule 0;
+  - cross-listing holds 0;
+  - full-spelling stop holds the bare order 1,238;
+  - bare stop holds a full spelling 1,238.
+- **M2, the O4a plant.** 1,238 under-holds, as predicted. Each is a full-spelling stop against its bare-carried
+  order.
+- **M3, planted universes.** Per seed, 300 worlds, 300 with a dotted symbol, 0 failures, and the O4a plant RED in all
+  300. That held on all three seeds.
+- **M4.** A corrupted vendor-spelled file stops a bare order with status CORRUPTED. Twin: with no scoped file, the
+  bare order is enabled.
+- **M5.** `scripts/mc_cl796_kill_scope.py` (blob 22bc4986, unchanged) exited 0 and printed PASS. SHIP had false pass
+  0 and false hold 0 on its seeds. Its plants P1 to P3 still read non-zero, so R-CL796-1 to R-CL796-3 behave as at
+  addendum 1454.
+- **M6.** `scoped_states` beside the live GLOBAL file lists 0 files.
+
+**Plants in the test file:** 5 RED on the pre-build export of HEAD and 3 twins green. On the build, 8 collected and
+8 passed.
+
+**Agreement:** the three legs AGREE that an instrument stop must never under-hold.
+- **Code:** O4a under-held the live loop's bare order, which M2 and CL-1473 measured.
+- **Vault:** R-CL796-4 as recorded said "never under-holds".
+- **Research:** S15 names a bare ticker as indistinct, which is the over-hold O4d keeps.
+
+**Where they DISAGREE:**
+- The research's S17 holds that symbol plus venue identifies an instrument in practice. O4d accepts one more
+  over-hold than that: a full-spelling stop also holds an order carried bare, because the bare order names no venue.
+- R-CL796-1 to R-CL796-3 stand as built and recommended in section 3. RTS 6 Art. 15(6) (S8) is the source against
+  R-CL796-3, and it is carried as that reading's stated limit.
+- All four readings stay PROVISIONAL with Hussain under addendum 718.

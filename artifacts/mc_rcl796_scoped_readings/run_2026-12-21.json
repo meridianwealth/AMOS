@@ -1,0 +1,84 @@
+{
+ "r24": {
+  "red": [
+   "any under-hold on the real universe or a planted one (M1, M3)",
+   "a hold the O4d rule does not name, or a full spelling holding another full spelling (M1, M3)",
+   "the shipped O4a rule passes M1 or a planted world with a dotted symbol (M2, M3)",
+   "a corrupted vendor-spelled stop lets a bare order through (M4)",
+   "the existing CL-796 gate fails (M5)"
+  ],
+  "green": [
+   "0 under-holds, 1,238 full-stop-holds-bare, 1,238 bare-stop-holds-full on the real universe (M1)",
+   "the O4a plant shows exactly 1,238 under-holds (M2)",
+   "read == rule in every planted world (M3)",
+   "no scoped file: the bare order is enabled (M4 twin)"
+  ],
+  "same_path": "the plant and the build read the same pairs through the same `order_reading` on the same temp roots; only `instrument_stop_keys` differs",
+  "seeds": {
+   "fixed": [
+    796,
+    20261221
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "has_build": true,
+ "universe_n": 1239,
+ "dotted": 1238,
+ "m1": {
+  "pairs": 4960,
+  "under": 0,
+  "outside_rule": 0,
+  "cross_full": 0,
+  "full_holds_bare": 1238,
+  "bare_holds_full": 1238,
+  "examples": []
+ },
+ "m2": {
+  "pairs": 4960,
+  "under": 1238,
+  "outside_rule": 0,
+  "cross_full": 0,
+  "full_holds_bare": 0,
+  "bare_holds_full": 1238,
+  "examples": [
+   "under: stop 000270.KO order 000270",
+   "under: stop 000660.KO order 000660",
+   "under: stop 005930.KO order 005930",
+   "under: stop 009150.KO order 009150",
+   "under: stop 009540.KO order 009540"
+  ]
+ },
+ "m12_fails": [],
+ "planted": [
+  {
+   "seed": 796,
+   "worlds": 300,
+   "dotted_worlds": 300,
+   "plant_red": 300,
+   "m3_fails": []
+  },
+  {
+   "seed": 20261221,
+   "worlds": 300,
+   "dotted_worlds": 300,
+   "plant_red": 300,
+   "m3_fails": []
+  },
+  {
+   "seed": 51221,
+   "worlds": 300,
+   "dotted_worlds": 300,
+   "plant_red": 300,
+   "m3_fails": []
+  }
+ ],
+ "m4_fails": [],
+ "m5_rc": 0,
+ "m5_tail": "0}, \"SHIP\": {\"false_hold\": 0, \"false_pass\": 0, \"n\": 3600}}, \"worlds\": 600}\n{\"PASS\": true, \"fails\": [], \"intents\": 3600, \"rates\": {\"P1\": {\"false_hold\": 0.0, \"false_pass\": 0.3839}, \"P2\": {\"false_hold\": 0.4661, \"false_pass\": 0.15}, \"P3\": {\"false_hold\": 0.0, \"false_pass\": 0.1508}, \"SHIP\": {\"false_hold\": 0.0, \"false_pass\": 0.0}}, \"seed\": 20261119, \"tally\": {\"P1\": {\"false_hold\": 0, \"false_pass\": 1382, \"n\": 3600}, \"P2\": {\"false_hold\": 1678, \"false_pass\": 540, \"n\": 3600}, \"P3\": {\"false_hold\": 0, \"false_pass\": 543, \"n\": 3600}, \"SHIP\": {\"false_hold\": 0, \"false_pass\": 0, \"n\": 3600}}, \"worlds\": 600}\nPASS\n",
+ "m5_fails": [],
+ "m6_scoped": 0,
+ "m6_fails": [],
+ "verdict": "GREEN",
+ "failures": []
+}
