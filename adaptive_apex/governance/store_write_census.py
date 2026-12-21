@@ -193,6 +193,48 @@ def _argv_shaped(node, repo, here=None) -> List[str]:
     return out
 
 
+def _is_number(node) -> bool:
+    """A numeric literal (a signed one included), or a non-empty tuple or
+    list of them."""
+    if isinstance(node, ast.Constant):
+        return isinstance(node.value, (int, float)) and not isinstance(node.value, bool)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        return _is_number(node.operand)
+    if isinstance(node, (ast.Tuple, ast.List)):
+        return bool(node.elts) and all(_is_number(e) for e in node.elts)
+    return False
+
+
+def _walk_launch(node):
+    """`ast.walk` over a module constant a spawning function reads, SKIPPING
+    every dict entry (key and value) whose value is a number or a tuple of
+    numbers: such an entry is a table of script NAMES (a budget, a count),
+    never an argv. F98 / CL-1475 (session A8, 2026-12-21): the old walk read
+    `release_gates.GATE_BUDGETS_S` (gate -> seconds) as launches, so adding 22
+    budgets (1ac4c1d0, CL-1093) put 21 new in-place sites into the nightly's
+    census with no write code changed — the reach followed whichever gates
+    happened to own a budget. The release gate's real launch set is its
+    `select` over the changed paths, read at run time; it runs each gate
+    INSIDE the candidate release (`run_gates`, cwd = the release root) under
+    `repo_watch` on the live tree (CL-358), which this static census cannot
+    and does not claim to see (research/R-CL1418-budget-table-reach.md).
+    A table whose values are TEXT keeps the old reading (over-reach, the
+    census's stated direction, never blindness)."""
+    todo = [node]
+    while todo:
+        n = todo.pop()
+        yield n
+        if isinstance(n, ast.Dict):
+            for k, v in zip(n.keys, n.values):
+                if _is_number(v):
+                    continue
+                if k is not None:
+                    todo.append(k)
+                todo.append(v)
+        else:
+            todo.extend(ast.iter_child_nodes(n))
+
+
 def launched_scripts(path, repo=REPO) -> Set[str]:
     """The scripts `path` launches, by the rule in the module docstring."""
     try:
@@ -231,7 +273,7 @@ def launched_scripts(path, repo=REPO) -> Set[str]:
                 if rel:
                     out.add(rel)
             else:
-                for n in ast.walk(consts[v]):
+                for n in _walk_launch(consts[v]):
                     if isinstance(n, ast.Constant) and isinstance(n.value, str):
                         todo.append(("s", n.value))
                     elif isinstance(n, ast.Name) and n.id in consts:
