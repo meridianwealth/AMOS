@@ -57,6 +57,15 @@
    "run": "366d4af3-3226-478a-b9c2-9db6f4ed56fb"
   },
   {
+   "key": "351a3a2b75182894",
+   "claim": "The R1 and V1 checker records (spend under addendum 1809) are committed with this note: R1 read all five sources as SUMMARY-ONLY or UNFETCHABLE (no quote contradicted);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1139-1-R-CL1210-1-four-steps.md",
+   "why": "R1/V1 outcome stated only in research note",
+   "run": "8bfe6f2a-3a7f-4d76-8e37-a9c7d6e8c3b2"
+  },
+  {
    "key": "3530f2debcd37b3e",
    "claim": "That the P2/C1 receipt fires on a planted base-rate rise inside the GATE-era rows and not on a planted composition-only rise without printing S1 below 0.22 beside it.",
    "verdict": "VERIFIED",
@@ -210,6 +219,15 @@
    "run": "366d4af3-3226-478a-b9c2-9db6f4ed56fb"
   },
   {
+   "key": "be1357a7e29d86c1",
+   "claim": "Checked by re-running the gate on the final bytes on seeds 7, 11 and 20261221 at 300 worlds: each output is identical to its scored record.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1139-1-R-CL1210-1-four-steps.md",
+   "why": "Records exist; identical-output re-run claim unverifiable here",
+   "run": "8bfe6f2a-3a7f-4d76-8e37-a9c7d6e8c3b2"
+  },
+  {
    "key": "c322b8185b69f2de",
    "claim": "The code scored. The build, in this tree's working copy before its commit: cross_rule_door.py sha256 58d17003b229eb5e…, decision_quality.py sha256 3b44b336f6a335b8….",
    "verdict": "UNVERIFIABLE",
@@ -226,6 +244,15 @@
    "file": "research/R-CL1139-1-R-CL1210-1-four-steps.md",
    "why": "0.2417 figure found only in note; no receipt store read",
    "run": "92ea16d2-38f3-4b76-ac0e-58ebe0314c53"
+  },
+  {
+   "key": "c96fe7ed55c6775d",
+   "claim": "Dated note, 2026-12-21 (session A9, after the results, before the build commit): the results' \"The code scored\" paragraph says the build commit carries the scored bytes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1139-1-R-CL1210-1-four-steps.md",
+   "why": "Only the research note states it; git unreadable",
+   "run": "8bfe6f2a-3a7f-4d76-8e37-a9c7d6e8c3b2"
   },
   {
    "key": "ccff79fad9d9adb3",
@@ -291,6 +318,15 @@
    "run": "366d4af3-3226-478a-b9c2-9db6f4ed56fb"
   },
   {
+   "key": "edaccbf065fa5322",
+   "claim": "That is no longer exact for cross_rule_door.py: a focused run found that tests/test_cl219_cross_rule_kc4.py pins the word PROVISIONAL out of that file, so one docstring phrase was reworded (sha256 58d17003… → baf0d091…; decision_quality.py ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "tests/test_cl219_cross_rule_kc4.py",
+   "why": "Test pin confirmed; reword and hashes only in research note",
+   "run": "8bfe6f2a-3a7f-4d76-8e37-a9c7d6e8c3b2"
+  },
+  {
    "key": "fd76109fc0a07ed0",
    "claim": "Both readings stay PROVISIONAL (R-CL1139-1, R-CL1210-1), to amos-assistant.",
    "verdict": "LEAD",
@@ -317,6 +353,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 8,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "8bfe6f2a-3a7f-4d76-8e37-a9c7d6e8c3b2",
+   "cost_usd": 0.2350774,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
    "as_of": "2026-12-21"
   }
  ]
