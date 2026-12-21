@@ -8,26 +8,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
-   "why": "Mean abs A 0.018-0.030 vs C 0.009-0.014 across seeds",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "why": "Error 0.018-0.030 vs prior 0.009-0.014 per gate records",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "11ab63d148b4e596",
    "claim": "Where it fires, its error (0.018-0.030) is ~~two to three times~~ 1.5 to 3.3 times the carried 1.0's (0.009-0.014): 1.5 on seed 1440 (0.021 / 0.014), 3.3 on 20261218 (0.030 / 0.009), 2.0 on 14401218 (0.018 / 0.009), the table's last figure ",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
-   "why": "Ratios from three artifacts: 1.43 (claim 1.5, rounded), 3.25, 1.97",
-   "run": "65e603b6-d3ad-4424-9cc0-c351fc660981"
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "Ratios 1.43/1.97/3.25 from mean_abs_A over mean_abs_C",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "11dd14499ae7f006",
    "claim": "The factor fires only where it cannot help. Under the 0.12 width it is emitted in 8-9% of worlds, almost all at L = 1 and none at L = 5; the worlds where it fires are those where the true loss is a few percent.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1440_edge_life_seed14401218.json",
-   "why": "emitted 23-26 of 288; L=5 share 0",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
+   "why": "Emitted 8-9% of worlds, none at L=5",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "1ebdc48be424d4ed",
@@ -35,35 +35,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "option breakdown lives only in research note",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "Option break claims found only in research note",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "1f125bf40ce0f59e",
    "claim": "Live, on this tree (edge_life.strategies_from_stores on the live stores, 8.6 s): 284 bars from 12 strategies (36 excluded), slope -0.0431/day, se 0.0250, oldest age 111 days, reproducing section 1.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "Live-store figures appear only in the research note",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "Docstring gives 284 bars/12 strategies; live run not reproducible",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "33d23b3cf0037bbd",
    "claim": "R-CL1433-1's C-O10 is untouched;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "C-O10 untouched not shown by primary source read",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "none",
+   "why": "No git access to confirm C-O10 untouched",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "361aab51d746889d",
    "claim": "Rej et al.): planted by k = 0.74; the slope is unbiased under it, and the level ratio fails by 0.5-0.6.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
-   "why": "KS has 0.74; slope bias small, plant P bias -0.51",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
+   "why": "k=0.74 planted; A bias small, P bias -0.51 to -0.59",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "3850f05dd3d510e9",
@@ -71,35 +71,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/edge_life.py",
-   "why": "life uses clip(1+beta*L); creation_latency exists",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "life(L)=clip(1+beta L,0,1) stated; creation_latency exists",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "3f1cc6f38bdc2e30",
    "claim": "C-O9's form (\"fraction of edge life left after the measured pipeline latency\") is used as ruled;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "ruling use of C-O9 form only in note",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/life_remaining.py",
+   "why": "Docstring quotes C-O9 form; life uses latency fraction",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "438bdd25e324e8ee",
    "claim": "Making it a factor waits on forward evidence the estate accrues at about 3 in-market bars a day; the gate's own figures say how much that is.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "3 bars/day rate stated only in research note",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
-  },
-  {
-   "key": "492ab0d9486743d9",
-   "claim": "~~Wired once per tick in scripts/run_prospecting.py as life_remaining=; an unreadable store gives None with its reason, never 1.0 silently.~~ (Struck 2026-12-21 by A5.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "scripts/run_prospecting.py",
-   "why": "no life_remaining= kwarg or forward_fold; only life_basis(p,_lat) at line 495",
-   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "No primary source for 3 bars/day accrual found",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "4a79e688344d2f4b",
@@ -107,35 +98,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/run_prospecting.py",
-   "why": "life_basis called with no forward; factor stays unapplied",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "why": "Only life_basis text passed; life_remaining never set; NOT_APPLIED",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "54b5254e1c7f273a",
    "claim": "Decay on a scale of years (A8's sources): beta = -0.002/day is the nearest cell; the factor cannot tell it from zero at any L tested.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "scripts/mc_cl1440_edge_life.py",
-   "why": "BETAS includes -0.002; indistinguishability only in research note",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "why": "beta -0.002 is a grid cell; indistinguishability not confirmed",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "565315fda2863d07",
    "claim": "The measurement is built and reported: adaptive_apex/prospecting/edge_life.py (the fold, the fit and life(), pinned by the gate) runs once per fabric tick, and each patch's C-O9 basis carries the fit and the bound at its latency instead of ",
-   "verdict": "WRONG",
-   "said": "WRONG",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "scripts/run_prospecting.py",
-   "why": "strategies_from_stores has no caller; basis gets no fit",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "why": "forward_fold called once per tick; life_basis carries fit and bound",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "5cd158e5d6cddb28",
    "claim": "Reused holdout: forward bars are strictly after the verdict of record, never the holdout (addendum 643 (1)), by forward_edge_check.fresh_window.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/research/forward_edge_check.py",
-   "why": "fresh_window documents bars strictly after verdict of record",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "strategies_from_stores uses fresh_window with verdict_on",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "6f91003c3f3521f6",
@@ -143,17 +134,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
-   "why": "all three records exist, prereg c2117a32",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "All three records exist and name prereg c2117a32",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "77595929c1df3a5e",
    "claim": "Few clusters, heavy tails, serial dependence (pre-mortem 1): planted (G 8/12/30, t4, rho 0.3); coverage held, and G = 8 never fires (floor).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
-   "why": "GS 8/12/30, t4, rho 0.3; G=8 share 0.0; coverage held",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "file": "artifacts/mc_cl1440_edge_life_seed14401218.json",
+   "why": "Grid G 8/12/30 t4 rho 0.3; coverage ~0.96-1.0; G8 share 0",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "78062942b2cfbddf",
@@ -161,8 +152,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "recommendation and section 1 only in research note",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "Recommendation text found only in research note",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "78f8dae32bce2751",
@@ -170,8 +161,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
-   "why": "every quoted figure matches record after rounding",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "All figures match record; J3 true, GREEN",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "7d3f0cf7f49317b7",
@@ -179,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed14401218.json",
-   "why": "all figures match; J3 n0 fails, RED",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "All figures match; J3 n 0 fails, RED",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "86f5fcae1d40d2dc",
@@ -188,44 +179,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
-   "why": "coverage 0.957-1.000, |bias|<=0.025 on all seeds",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
-  },
-  {
-   "key": "8909343f8d3210fc",
-   "claim": "The results below DROPPED the factor, so no life_remaining= is passed.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/run_prospecting.py",
-   "why": "line 495 passes life_basis without forward; no life_remaining= argument",
-   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
+   "why": "Coverage 0.957-1.000, abs bias max 0.025 across seeds",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "8b841e6f5af4031f",
    "claim": "The bound-based factor would move the index on noise, by more than the prior it replaces. That is the finding R3 asks to be recorded rather than built over: section 1's arithmetic was right that the interval narrows with L, and wrong to rea",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/prospecting/life_remaining.py",
-   "why": "NOT_APPLIED text records bound narrow only below own error",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "Gate figures agree; section 1 arithmetic only in research note",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "947ee1251464da52",
    "claim": "Disclosed: an inflated normaliser shrinks beta toward 0, i.e. under-states decay.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/prospecting/edge_life.py",
-   "why": "docstring says inflated normaliser shrinks beta, understates decay",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
-  },
-  {
-   "key": "97e78c103f2ec59f",
-   "claim": "An unreadable store gives None with its reason, never a fit of nothing.) Live effect today: none — L is unmeasured on every patch (0 of 134,735 REGISTERED rows carry registered_on), so every patch keeps its prior, now with the fit in its ba",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/prospecting/life_remaining.py",
-   "why": "no store reader exists; 134,735 count not found or checkable",
-   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "Disclosure appears only in research note",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "9934e84be6772e9a",
@@ -233,8 +206,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
-   "why": "all figures match; J3 n0 fails, RED",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "All figures match; J3 n 0 fails, RED",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
+  },
+  {
+   "key": "9f348dbce3ddc684",
+   "claim": "(RETRACTED 2026-12-21 by A5, step 3's proposal, read WRONG by the V1 checker because the results below DROPPED the factor and no life_remaining= is passed; as built at 74304d27, life_remaining.forward_fold runs once per tick in scripts/run_",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_prospecting.py",
+   "why": "forward_fold wired once per tick; count unconfirmed, Bash denied",
+   "run": "3e73adb0-acdb-43ad-87b8-3d6bbdc0a247"
   },
   {
    "key": "a46faf4bacf637e4",
@@ -242,8 +224,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/edge_life.py",
-   "why": "normalise excludes dev mean<=0 or <30 bars, counts",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "normalise excludes dev mean<=0 or <30 dev bars",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "a616ae0b402d0606",
@@ -251,8 +233,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/edge_life.py",
-   "why": "L>max_age, <10 strategies, hw>0.12 withhold; basis text matches",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "max_age, MIN_STRATEGIES=10, MAX_HALF_WIDTH=0.12 present",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "a7abc56c4a5f9042",
@@ -260,8 +242,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
-   "why": "plant P bias -0.508 to -0.593 all seeds",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "Plant P bias -0.593, -0.508, -0.512",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "adcc38ece23b10d7",
@@ -269,44 +251,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
-   "why": "1440 GREEN; other two seeds J3 fails, RED",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "J3 false on two seeds, true on 1440 only",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "c10596051ef14886",
    "claim": "One disclosure about the run itself: the first run of the round-2 gate stopped in J4 because the probe calls fit(points, excluded) positionally while the uncommitted module took excluded by keyword only.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/prospecting/edge_life.py",
-   "why": "fit now positional-capable; the failed run isn't recorded",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "file": "none",
+   "why": "Run-history disclosure not recoverable from readable sources",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "c48faa7d3422aea8",
    "claim": "At L = 1 it would emit 0.957 (interval 0.902-1.000); at L = 5 it withholds (half-width 0.275).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "Live-store emit/withhold figures only in research note",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "1+beta*L, t(11)*se*L gives 0.957, 0.902-1.0, 0.275",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "c5057842fcea04b0",
    "claim": "The fold is what CL-1440 names as missing (\"nothing collects it in the form C-O9 needs\").",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "Quoted phrase found only in research note, not ledger",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "Docstring says nothing folded bars by age; quote not found",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "dd1b6e22f8502305",
    "claim": "Agreement: store, gate and research agree that forward evidence measures a slope without the overfitting bias that a level ratio carries (bias within 0.03 against 0.5-0.6), and that its interval covers (0.96-1.00).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1440_edge_life_seed14401218.json",
-   "why": "Coverage 0.957-1.0, bias <=0.025, plant P -0.51 to -0.59",
-   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "Bias <=0.025 vs 0.51-0.59; coverage 0.9565-1.0",
+   "run": "29aae86f-c73b-43b1-80ed-9bff1841e335"
   },
   {
    "key": "ecb61a84055f0dec",
@@ -314,17 +296,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "12 strategies, family cap 4 only in note",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "why": "Per-family counts only in note; 12 strategies in commit",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "efa54231300f0078",
    "claim": "Pooled and declared; the 10-cluster floor and the gate's coverage arm carry it.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1440-1-edge-life-four-steps.md",
-   "why": "pooled-and-declared disclosure only in note",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "10-strategy floor in code; coverage arm in gate records",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   },
   {
    "key": "f49f5ea6294afc67",
@@ -332,17 +314,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/prospecting/edge_life.py",
-   "why": "pooled OLS, CR1 cluster se, Student t on G-1",
-   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
-  },
-  {
-   "key": "fb9afae09eaf0d17",
-   "claim": "As built, at build part 2: life_remaining.forward_fold is called once per tick in scripts/run_prospecting.py and passed to every patch's life_basis as forward= / forward_why=.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "adaptive_apex/prospecting/life_remaining.py",
-   "why": "forward_fold exists in no .py; only creation_latency and life_basis",
-   "run": "b6f1fb03-9ec6-44e7-9760-99c69863731f"
+   "why": "Docstring and fit state pooled OLS, CR1, Student-t G-1",
+   "run": "19143408-60bb-48fe-9ffe-8fa010f2ca02"
   }
  ],
  "runs": [
@@ -380,6 +353,33 @@
     "claude-sonnet-5-5"
    ],
    "claims": 4,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "19143408-60bb-48fe-9ffe-8fa010f2ca02",
+   "cost_usd": 0.5697293000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "29aae86f-c73b-43b1-80ed-9bff1841e335",
+   "cost_usd": 0.3944131,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "3e73adb0-acdb-43ad-87b8-3d6bbdc0a247",
+   "cost_usd": 0.26384339999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
    "as_of": "2026-12-21"
   }
  ]
