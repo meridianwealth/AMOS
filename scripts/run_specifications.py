@@ -151,11 +151,23 @@ class _Row:
 # ── the rules. One per E15a family; each reads ITS OWN params. ───────────────
 
 def r_breakout(s, i, p, pos):
+    """Donchian breakout on closes: enter at the prior N-bar high, exit at the prior M-bar low.
+
+    F67 / CL-1133 (R-CL1131-1, PROVISIONAL): the entry's TIE is a form key. `tie` absent or
+    "enter" is the legacy form, entering when the close EQUALS the prior high (E15a's "close >=
+    highest close"); "strict" enters only on a close ABOVE it, as the Turtle source E15a cites
+    says ("exceeding"). A params block with no key reads the legacy form, so every frozen leg
+    and judged row runs what it ran. The strict form reaches a spawn only through a ruled
+    convention version (`config/family_conventions.yaml`), never by editing this book."""
     n, m = p["N"], p["M"]
     if i < max(n, m):
         return 0
     px = s[i][1]
-    if not pos and px >= max(v for _, v in s[i - n:i]):
+    tie = p.get("tie", "enter")
+    if tie not in ("enter", "strict"):
+        raise ValueError(f"breakout: unknown tie form {tie!r}")
+    prior_high = max(v for _, v in s[i - n:i])
+    if not pos and (px > prior_high if tie == "strict" else px >= prior_high):
         return 1
     if pos and px <= min(v for _, v in s[i - m:i]):
         return 0
@@ -1096,6 +1108,14 @@ def r_macd(s, i, p, pos):
     was `rank on trailing return`. MACD is a momentum OSCILLATOR — it turns on
     the fast EMA pulling away from the slow one, which can happen while the
     trailing return is negative, and can fail to happen while it is positive.
+
+    THE SIGNAL LINE IS A SIMPLE MOVING AVERAGE of the last `signal` MACD values
+    (F67 / CL-1132, stated 2026-12-21). That is a platform convention
+    (MetaTrader 5's MACD), NOT the exponential signal line of the peer-reviewed
+    tests (Chong, Ng & Liew 2014) or, as reported, of Appel; the family's own
+    hypothesis names "Appel's MACD" and no signal form. Behaviour is unchanged:
+    switching would move a live paper leg on about 7.5% of bars with no ruling
+    to stand on (research/R-CL1131-library-rule-fidelity.md 1.3, 3.6 item 2).
     """
     f, sl, sig = p["fast"], p["slow"], p["signal"]
     if i < sl + sig + 1:
@@ -1377,9 +1397,22 @@ def r_stoch_rsi(s, i, p, pos):
 
     Chande & Kroll (1994). Computed from the same Wilder RSI as `r_rsi` so the
     two share one definition rather than drifting apart.
+
+    F67 / CL-1131 (R-CL1131-1, PROVISIONAL): the ENTRY is a form key. `entry`
+    absent or "level" is the legacy form, entering on any bar K is below
+    `lower` (in practice the bar K falls through it); "cross_up" enters only on
+    the bar K crosses back UP through `lower` (K[i-1] < lower <= K[i]), the
+    "oversold cross-up" S226 and the family's hypothesis state. A params block
+    with no key reads the legacy form, so every frozen leg and judged row runs
+    what it ran. The cross-up form reaches a spawn only through a ruled
+    convention version (`config/family_conventions.yaml`), never by editing
+    this book.
     """
     n, lo, hi = p["n"], p["lower"], p["upper"]
-    if i < 2 * n + 1:
+    entry = p.get("entry", "level")
+    if entry not in ("level", "cross_up"):
+        raise ValueError(f"stoch_rsi: unknown entry form {entry!r}")
+    if i < 2 * n + (2 if entry == "cross_up" else 1):
         return 0
 
     def rsi_at(k):
@@ -1391,13 +1424,21 @@ def r_stoch_rsi(s, i, p, pos):
         ag, al = gains / n, losses / n
         return 100.0 if al == 0 else 100.0 - 100.0 / (1.0 + ag / al)
 
-    window = [rsi_at(k) for k in range(i - n + 1, i + 1)]
-    lowest, highest = min(window), max(window)
-    if highest - lowest < 1e-12:
-        # A flat RSI window makes the rescaling undefined. Held, not guessed:
-        # defaulting to 0.5 would invent a mid-range reading.
+    def k_at(t):
+        window = [rsi_at(k) for k in range(t - n + 1, t + 1)]
+        lowest, highest = min(window), max(window)
+        if highest - lowest < 1e-12:
+            # A flat RSI window makes the rescaling undefined. Held, not
+            # guessed: defaulting to 0.5 would invent a mid-range reading.
+            return None
+        return (window[-1] - lowest) / (highest - lowest)
+
+    k_val = k_at(i)
+    if k_val is None:
         return pos
-    k_val = (window[-1] - lowest) / (highest - lowest)
+    if not pos and entry == "cross_up":
+        k_prev = k_at(i - 1)
+        return 1 if (k_prev is not None and k_prev < lo <= k_val) else 0
     if not pos and k_val < lo:
         return 1
     if pos and k_val > hi:

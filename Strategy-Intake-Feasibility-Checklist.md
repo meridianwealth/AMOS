@@ -672,6 +672,18 @@ Turtle trading rules (Dennis & Eckhardt, 1983), System 1 = 20-day entry /
 are consistently reported across secondary sources; the original private
 training document has not been read directly.*
 
+*Dated note, 2026-12-21 (F67 / CL-1133, session A11; R-CL1131-1, PROVISIONAL;
+`research/R-CL1131-library-rule-fidelity.md` sections 1.4, 2 and 3b):* the entry
+row's "≥" and the source this section cites disagree. The Turtle rules enter on
+the price **exceeding** the channel high, so a close that only equals it is no
+breakout. On the cache, 7,658 of 54,965 entries are exact ties, and 77% of those
+are a stale repeated close. The text above is NOT changed: it is version 1 of the
+convention, and the code runs it. The strict form exists in
+`scripts/run_specifications.py` `r_breakout` as `tie: "strict"`. It reaches a
+spawn only as a ruled convention version in `config/family_conventions.yaml`
+(addendum 1075 (iv)). Until then the disagreement is recorded on every row as an
+owner contradiction (`scripts/loop_background.py` `FORM_BASIS["breakout"]`).
+
 ### 2. `ma_cross` — price versus a moving average
 
 | | |

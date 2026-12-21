@@ -39,7 +39,12 @@ def test_plant_the_librarys_false_spec_label_is_recorded_on_every_row():
     for fam in ("divergence", "lead_lag"):
         oc = lb.form_record(fam)["owner_contradictions"]
         assert len(oc) == 1 and "precedence SPEC" in oc[0] and "names no values" in oc[0]
-    assert lb.form_record("stoch_rsi")["owner_contradictions"] == []
+    # stoch_rsi's SPEC candidate label is TRUE (S226 names its values): no candidate contradiction.
+    # *(2026-12-21, F67 / CL-1131, session A11:)* ~~`== []`~~ — it now carries ONE contradiction
+    # of another kind, its ENTRY form (S226 "oversold cross-up" against the level rule as run).
+    oc = lb.form_record("stoch_rsi")["owner_contradictions"]
+    assert not any("precedence SPEC" in c and "names no values" in c for c in oc)
+    assert len(oc) == 1 and "oversold cross-up" in oc[0] and "level form" in oc[0]
 
 
 def test_twin_the_numbers_are_the_librarys_own(tmp_path):

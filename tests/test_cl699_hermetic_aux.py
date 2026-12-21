@@ -210,6 +210,9 @@ PRICE_ONLY = {
     "mc_t0_parity_lesson_identity": "no rs.GRIDS / rs.SINGLE draw",
     # F199 / CL-59 (session A1, 2026-11-18, reported by A10): RED since ab793e80.
     "mc_f199_cl59_admissibility": "fixed family ts_momentum (its FAMILY constant)",
+    # F67 / CL-1131 (session A11, 2026-12-21): RED since the gate landed at d11b17df.
+    "mc_f67_rule_forms": "its FAMILIES_I1 tuple and six price families (stoch_rsi, breakout, macd, "
+                         "rsi_reversion, ma_cross, ma_crossover, bollinger_squeeze)",
 }
 
 _FORWARD = re.compile(r"station_positions|run_parity|_rule_signals|with_inputs"

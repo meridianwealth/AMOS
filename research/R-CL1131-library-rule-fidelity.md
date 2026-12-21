@@ -560,5 +560,103 @@ gives an EMA and one platform an SMA, so MACD's behaviour is not changed; and
 for bollinger_squeeze the simulation could not exercise the property often
 enough, so the check does not cover it.
 
+## 3b. Step 3 — refined at build, after two breaks found on the record (2026-12-21, session A11; supersedes 3.6 item 1's edit of `GRIDS` and 3a's `rule_forms.py`; the rule forms, the MACD statement and the check stand)
+
+Section 14's break test was run again against the record as the build began.
+Two of its items broke the recommendation as 3.6 and 3a wrote it.
+
+- **A settled ruling it re-opens.** `config/family_conventions.yaml` reads
+  *"Version 1 of every family is the book: `scripts/run_specifications.py`
+  GRIDS ... A later version exists ONLY as a hand-written entry below, naming
+  Hussain's ruling on that one convention"*. This is addendum 1075 (iv), which
+  says a proposal *"CHANGES NOTHING until he rules on that one convention"*.
+  3.6 added the corrected forms to `GRIDS` and its candidate. That rewrites
+  version 1 in place, outside the ruled route. **The same holds for breakout**,
+  which section 3.3 read as eng: `tie: "strict"` in its candidate is a
+  convention change, so CL-1133's corrected form also waits on a ruling.
+- **An existing module it duplicates.** 3a's `RULE_FORMS = {..., "effective":
+  D}` and `pin` re-implement `averaged_position.convention_as_of(on=...)`,
+  which already versions a convention by its `effective` date (CL-663). The
+  break 1a measured is in that module's FORWARD caller.
+  `forward_params` called `derived_params` with no `on`, so a row admitted
+  before the store re-derived from the NEWEST version. Today there is no
+  version, so nothing has moved. But the first ruled version of any family
+  would have switched every such live leg.
+
+**The build, refined:**
+
+1. The rule forms, as 3.6: `r_stoch_rsi` `entry` ("level" by default,
+   "cross_up") and `r_breakout` `tie` ("enter" by default, "strict"). An
+   unknown form value raises; it is never read as legacy. `GRIDS` is NOT
+   edited, so version 1 stays the book.
+2. `forward_params` passes `on = averaged_position.admitted_on(row)`: the
+   row's `judged_on`, else its `verified_on`, else its `run_on`. A dict with no
+   `strategy_id` (an intake question) reads the newest version. An admitted row
+   with no date also reads the newest version, exactly as before. *(Built
+   2026-12-21 after the focused set:)* the refusal 3a and I5 pre-registered is
+   NOT built. CL-663's own plant
+   (`tests/test_cl663_params_provenance.py::test_plant_the_fallback_reads_the_ruled_convention_version`)
+   pins that an undated admitted row reads the ruled version, so refusing would
+   re-open a settled behaviour. Every real row carries a date (5 of 5 registry
+   legs `verified_on`, every pass row `run_on`), so the refusal would guard a
+   path no real row takes. It is dropped as a fix that cannot be made honest
+   without re-opening a ruling, and is stated here as a limit.
+   This applies to every family, which is CL-663's own rule (*"a version whose
+   effective date is after `on` was not what the judge ran"*) applied where it
+   was missing.
+3. `E_FIELDS` is not edited, because its E9 still describes what runs.
+   `FORM_BASIS` records an owner contradiction for stoch_rsi, breakout and
+   macd. §E15a carries a dated note.
+4. `adaptive_apex/research/rule_mechanism.py` and `scripts/run_rule_mechanism.py`
+   cover five families, as section 5 decided. The runner checks each family at
+   the convention in force on its `--run-on`. **Until the ruling, it records
+   stoch_rsi and breakout as FAIL**, because the drift stays visible.
+5. `TURNOVER_TRACE` is re-pinned for breakout, macd and stoch_rsi. Each
+   re-measured SAME with `scripts/measure_turnover_table.py`, recorded in
+   `artifacts/cl1131_turnover/remeasure_2026-12-21.json`.
+
+**What the ruling now does.** R-CL1131-1 is answered by two hand-written
+entries in `config/family_conventions.yaml`. Each sets `effective` to the day
+after the ruling, so a row admitted before it keeps the legacy form through
+item 2:
+
+    stoch_rsi:  - {version: 2, candidate: {n: 14, lower: 0.2, upper: 0.8, entry: cross_up},
+                   grid: <the book's four members, each with entry: cross_up>, ruling: ADD-n, effective: D}
+    breakout:   - {version: 2, candidate: {N: 20, M: 10, tie: strict},
+                   grid: <the book's eleven members, each with tie: strict>, ruling: ADD-n, effective: D}
+
+Declining either leaves the book, with its contradiction recorded and its
+check reading FAIL.
+
+**What still holds from the gate.** I2, I3 and I4 tested the same rule
+forms and the same properties, and their results stand. I1 and I5 tested the
+prototype pin. The build's own tests show the same two things on the pin as
+built (`tests/test_cl1131_rule_forms.py`):
+- with a planted version 2 for both families, all four live legs of stoch_rsi
+  and breakout re-derive their pre-version params;
+- a row admitted on the effective day reads the new form, an intake question
+  reads the newest version, and so does an undated admitted row, as CL-663
+  pins. ~~an undated admitted row refuses~~ *(struck 2026-12-21: not built,
+  see item 2)*.
+- The focused set also found three things, now fixed. The mechanism runner
+  stepped rules on the whole series, so `run_rule` now hands each bar F199's
+  `StepView`. The gate `scripts/mc_f67_rule_forms.py` had been red on
+  `tests/test_cl699_hermetic_aux.py` since d11b17df, and is now declared
+  price-only there. `tests/test_f92_candidate_basis.py` pinned stoch_rsi with
+  no contradiction, and is edited by function identity: still no
+  candidate-label contradiction, and now one entry-form contradiction.
+Same params give the same positions, so I1's path equality follows.
+
+### Break test F67-LIBRARY-RULE-FIDELITY#1
+- attack the check's own claim :: `py -3.14 research/data/R-CL1131/bt_callers.py` (output `research/data/R-CL1131/bt_callers.txt`). Every runtime caller of a derivation either goes through `forward_params`, which is now pinned, or passes its own `on` (`intake.py:452`, `pit_replay.py:788`, `forward_separation.py:379`), so no path re-derives an admitted row from the newest version.
+- include files I did not write :: `py -3.14 -m pytest tests/test_cl663_params_provenance.py tests/test_cl671_scoped_convention.py tests/test_cl847_holds_after_admission.py tests/test_f102_averaged_trading.py tests/test_cl965_turnover_remeasure.py tests/test_f88_creation_form.py tests/test_f92_candidate_basis.py -q`. These are the peers' pins on the pinned module, the trace and the form record, and they are in the focused set.
+- vary the world size :: `research/data/R-CL1131/bt_world_size.txt`. At 400 bars, breakout read VACUOUS on a seed, but its plant was silent only because there were too few entries. **Caught in test.** It is fixed in `rule_mechanism.check_seed`: too little to judge now reads UNEXERCISED first. The output after the fix is `research/data/R-CL1131/bt_world_size_after.txt`, and `tests/test_cl1131_rule_forms.py::test_plant_a_short_series_reads_unexercised_never_vacuous` pins it.
+- try the obvious fix and show it is wrong :: `py -3.14 research/data/R-CL1131/bt_obvious_fix.py` (output `research/data/R-CL1131/bt_obvious_fix.txt`). Editing the book in place, as 3.6 wrote it, moves 4 of the 5 live legs.
+- run it where I did not write the tests :: `tests/test_cl1131_rule_forms.py` run in a `git archive` export of the base ba8c79d2, outside this tree, with the new module copied in: 11 failed, 22 passed (33 collected; in this tree 33 of 33 pass). Every failure is a plant on the forms or the pin, and no twin fails. The module is new, so all of its tests fail by absence on the true base.
+- reproduce on the unchanged code first :: `git archive --format=tar ba8c79d23 adaptive_apex scripts config`, the same export, at commit ba8c79d23. On that code, `test_plant_a_ruled_version_does_not_move_a_leg_admitted_before_it` fails for all four stoch_rsi and breakout legs, which reproduces 1a's break on the unchanged code.
+- walk it on the AST, not on a string :: `research/data/R-CL1131/bt_callers.py` walks `ast.Call` nodes, not text. The trace re-pin uses `turnover_basis.rule_trace`, which hashes the AST.
+
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
-this note; it is not answered here.
+this note; it is not answered here. Since section 3b, it also covers
+CL-1133's strict tie: both corrected forms reach a spawn only as ruled
+convention versions (addendum 1075 (iv)).

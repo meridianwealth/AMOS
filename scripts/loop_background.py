@@ -969,13 +969,16 @@ TURNOVER_BASIS = {
 #: 2026-12-04 when every reproducible entry was re-run on it. A rule, helper
 #: or candidate edit moves it and `tests/test_cl965_turnover_remeasure.py`
 #: fails until the entry is re-measured with its script and re-pinned.
+#: F67 / CL-1131, CL-1132, CL-1133 (2026-12-21, session A11): breakout, macd and stoch_rsi re-pinned after
+#: their rules gained the legacy-default form keys and the MACD docstring; each re-measured SAME by
+#: scripts/measure_turnover_table.py (artifacts/cl1131_turnover/remeasure_2026-12-21.json).
 TURNOVER_TRACE = {
     "abnormal_day_momentum": "655b43e83f9df86d73a6bb7df3a028e8b05808bcf15787473a8a7656470e2c14",
     "abnormal_drop": "76ba75534359c5131fe26cceb7524079c10e59ae8645d787cad68cdc9d379d1c",
     "abnormal_fall_fx": "7b20cdb4dd13d7509f515f989877fa0398943c11675893690b480558dff96667",
     "abnormal_rise_fx": "5d7cd18d7ee63b8ef27687f0be1760945374f632ab337e28848649a4d24720cb",
     "bollinger_squeeze": "96a96ef6a8f586fc79b971a0b992783526b7f1cd2755da816a1a995505415863",
-    "breakout": "b56189bfb7adfe4e2495cb6b5e248e255209be0897c772f7f5273fb5096e4212",
+    "breakout": "af4488cf3a35feb18f3cb5d3650dfef1f3eab8d7f8080a18b12704c748b6a22e",
     "dead_cat": "6f3a375392e269af04ad9043a4dc242c7c1aed5f03dfe41ae9972a4f4b0e9068",
     "divergence": "ba560e52abe8793e7bf5aa83501ebe169cc018d0f3139350417b7b8a5fab5200",
     "hull_ma": "a79b230836b28f68c22d1fceb386ee66b89e6f129144860955519f7bfe44b4b1",
@@ -983,14 +986,14 @@ TURNOVER_TRACE = {
     "log_corridor": "406f43964ba3c7501e1879da5a0e4cd2cd341f63b0b1a7a237254329a695c3b2",
     "ma_cross": "130505edc66a570a0007c1a787ea04e127ada032906faa447a7d098e60991d76",
     "ma_crossover": "735b64115a4e231c14a28ed5ef5095899b959dc7f835c9a2610a5f2b30e0104a",
-    "macd": "7bd150518c149e4d9be3f20a17752d77405dae4d3d063197f74c685b6974864f",
+    "macd": "d4187f75ddd36920a3c93827fad9913f51ae7a46a6ee22d915dce185be18861c",
     "martingale_dca": "0ae1fac89893a78dd3acdca9c50e1e5ee5181e2b5191111b679fa805ceeca23f",
     "nr7_close": "4c13f3aa01cb6357f69cbbecdf6852976245eddca200130b8dcba5b841901259",
     "opex_week": "e62a00c0155cb9c38d63343c0e1d107696e6804ac12ab36e5840835f492996ca",
     "rsi2_trend": "caa9e6113f4f1cb23670fd8e9dd2e1aeaecf864caa36d9aff7bfcc1d167620e3",
     "rsi_reversion": "c2f9926b8bfffada8d98c525c3854082db33642e6b81e1441dda898bb680ab50",
     "seasonality": "0b14415f49586362ec2c91e88cf1a1d96502e6b7d33a6c6c43c1c7df96498f09",
-    "stoch_rsi": "4fdec743e532025e67d58a783d3d21fad5167f37db2747544188a73695bf3a1a",
+    "stoch_rsi": "09ae66832cbd4b53e4d23839f37cde51f8f6993a547102ba33b294d04047b6e5",
     "stretch_reversion": "a294a2bca83d06bb131aad0cf8c44c0171af4d11060762089a61aa8100b0556c",
     "ts_momentum": "7b08ffdee1e331c705fa00e81c1ce1bf9f3e460c7e7e5c0aa7ce6f47508248f0",
     "vcp": "69c77d71f2e505c144fc7cc5417a1991ceb24f945c82e5c9987b5f5cbc09402e",
@@ -1747,7 +1750,15 @@ FORM_BASIS = {
     "breakout": {"candidate": (
         "primary source cited", _E15A.format("breakout")
         + "Donchian channels as the Turtle rules operationalise them (Dennis "
-          "& Eckhardt 1983), System 1 = 20-day entry / 10-day exit")},
+          "& Eckhardt 1983), System 1 = 20-day entry / 10-day exit"),
+        # F67 / CL-1133 (2026-12-21): recorded; the strict form exists
+        # (r_breakout `tie`) and reaches a spawn only by a ruled version.
+        "contradiction": (
+            "E15a writes the entry 'close >= highest close' while the Turtle "
+            "rules it cites enter on the price EXCEEDING the high; ties "
+            "enter under the rule as run (7,658 of 54,965 cache entries, 77% "
+            "a stale repeated close; research/R-CL1131-library-rule-"
+            "fidelity.md 1.1): the owners disagree (R4 clause (a))")},
     "ma_cross": {"candidate": (
         "primary source cited", _E15A.format("ma_cross")
         + "Faber (2007), a 10-month SMA on monthly data; the 200-day daily "
@@ -1763,7 +1774,14 @@ FORM_BASIS = {
         "since Bollinger states no threshold for 'narrow'")},
     "macd": {"candidate": (
         "primary source cited",
-        "run_specifications.GRIDS comment: Appel's original MACD is 12/26/9")},
+        "run_specifications.GRIDS comment: Appel's original MACD is 12/26/9"),
+        # F67 / CL-1132 (2026-12-21): recorded; behaviour unchanged.
+        "contradiction": (
+            "KU_HYPS names 'Appel's MACD'; the rule's signal line is an SMA "
+            "of the last `signal` MACD values (a platform convention, "
+            "MetaTrader 5), not the EMA signal of the peer-reviewed tests "
+            "(Chong, Ng & Liew 2014) or, as reported, of Appel: stated in "
+            "r_macd's docstring, never switched without a ruling")},
     "hull_ma": {"candidate": (
         "chosen a priori",
         "run_specifications.GRIDS comment: Hull (2005) publishes no canonical "
@@ -1868,7 +1886,17 @@ FORM_BASIS = {
         "band is Chande & Kroll (1994)'s trigger lines for StochRSI, which "
         "spans 0-1 by construction, so RSI's 30/70 band does not carry over "
         "(the levels are consistently reported in secondary sources; the "
-        "book was not read directly)")},
+        "book was not read directly)"),
+        # F67 / CL-1131 (2026-12-21, R-CL1131-1 PROVISIONAL): recorded, never
+        # rewritten; the cross-up form exists (run_specifications r_stoch_rsi
+        # `entry`) and reaches a spawn only by a ruled convention version.
+        "contradiction": (
+            "S226 ('oversold cross-up') and KU_HYPS ('oversold cross-up as "
+            "short-term reversal') state a cross UP through the lower line; "
+            "the rule as run enters on K below it (the legacy level form, "
+            "E9 transcribed from the code) and S226's E9 is labelled SPEC: "
+            "the owners disagree (R4 clause (a)); until Hussain rules "
+            "R-CL1131-1 every row is judged on the level form")},
     # divergence and lead_lag: NO reason for the numbers exists in any owner.
     # CL-328 (RULED by Hussain 2026-10-19, "yes", option C): the reason is
     # written now, LABELLED as written after use; the numbers are unchanged

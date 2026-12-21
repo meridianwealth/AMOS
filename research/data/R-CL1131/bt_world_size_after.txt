@@ -1,0 +1,7 @@
+bollinger_squeeze NOT_COVERED its condition (a squeeze break) was met fewer than 5 times on 4 of 21 pre-registered seeds (gate I4, artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json): a pass would be vacuous
+breakout UNEXERCISED {'VACUOUS': 0, 'UNEXERCISED': 16, 'FAIL': 4, 'PASS': 0}
+ma_cross PASS {'VACUOUS': 0, 'UNEXERCISED': 0, 'FAIL': 0, 'PASS': 20}
+ma_crossover UNEXERCISED {'VACUOUS': 0, 'UNEXERCISED': 1, 'FAIL': 0, 'PASS': 19}
+macd NOT_COVERED the signal line's form (SMA or EMA) is a definition, not an observable entry event: no entry property can tell one from the other (research note 1.5, C1 break 3)
+rsi_reversion UNEXERCISED {'VACUOUS': 0, 'UNEXERCISED': 20, 'FAIL': 0, 'PASS': 0}
+stoch_rsi UNEXERCISED {'VACUOUS': 0, 'UNEXERCISED': 3, 'FAIL': 17, 'PASS': 0}

@@ -1,0 +1,169 @@
+{
+ "as_of": "2026-12-21",
+ "cache": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/cache",
+ "measured_by": "scripts/measure_turnover_table.py",
+ "not_run": {},
+ "rows": {
+  "breakout": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "EFA",
+     "GSG",
+     "IEF",
+     "SPY",
+     "VNQ"
+    ],
+    "measured": "2026-12-04",
+    "note": "re-measured in flips on addendum 99's ETF basket (artifacts/gtaa5_basket_prices_raw.csv), R-CL955-1; the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "frozen",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 1148,
+   "measured": 0.04783333333333333,
+   "per_name": {
+    "EFA": {
+     "bars": 4800,
+     "flips": 246
+    },
+    "GSG": {
+     "bars": 4800,
+     "flips": 211
+    },
+    "IEF": {
+     "bars": 4800,
+     "flips": 219
+    },
+    "SPY": {
+     "bars": 4800,
+     "flips": 226
+    },
+    "VNQ": {
+     "bars": 4800,
+     "flips": 246
+    }
+   },
+   "ratio_to_recorded": 1.000697350069735,
+   "recorded": 0.0478,
+   "reproduced": true,
+   "rounded": 0.0478,
+   "trace": "af4488cf3a35feb18f3cb5d3650dfef1f3eab8d7f8080a18b12704c748b6a22e"
+  },
+  "macd": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 3794,
+   "measured": 0.08269068985358179,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 713
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 746
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 415
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 304
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 790
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 826
+    }
+   },
+   "ratio_to_recorded": 0.9998874226551607,
+   "recorded": 0.0827,
+   "reproduced": true,
+   "rounded": 0.0827,
+   "trace": "d4187f75ddd36920a3c93827fad9913f51ae7a46a6ee22d915dce185be18861c"
+  },
+  "stoch_rsi": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 3367,
+   "measured": 0.0742912292648061,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 614
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 673
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 418
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 284
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 689
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 689
+    }
+   },
+   "ratio_to_recorded": 0.9998819551117912,
+   "recorded": 0.0743,
+   "reproduced": true,
+   "rounded": 0.0743,
+   "trace": "09ae66832cbd4b53e4d23839f37cde51f8f6993a547102ba33b294d04047b6e5"
+  }
+ },
+ "warmup": 252
+}

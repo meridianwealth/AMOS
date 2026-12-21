@@ -226,7 +226,44 @@ def forward_params(strategy: Mapping, *,
             and str(strategy.get("family") or "") != "buy_and_hold"
             and isinstance(strategy.get(JUDGED_PARAMS_KEY), Mapping)):
         return dict(strategy[JUDGED_PARAMS_KEY])
-    return derived_params(strategy, versions=versions)
+    return derived_params(strategy, versions=versions,
+                          on=admitted_on(strategy))
+
+
+#: F67 / CL-1131: the dates an admitted row carries, in the order read. The
+#: judge's own date where it was stored, else the admission check's
+#: (`verified_on`, every tester registry row), else the pass row's `run_on`.
+ADMITTED_DATE_KEYS = (JUDGED_ON_KEY, "verified_on", "run_on")
+
+
+def admitted_on(strategy: Mapping) -> Optional[str]:
+    """The date whose convention VERSION an admitted row's re-derivation
+    reads (F67 / CL-1131, R-CL1131-1 PROVISIONAL; research note
+    `research/R-CL1131-library-rule-fidelity.md` section 3b).
+
+    THE GAP. `derived_params` reads the version in force on `on`, CL-663's
+    own rule (*"a version whose effective date is after `on` was not what the
+    judge ran"*), but this, its forward caller, passed no `on`: a row admitted
+    before the store would have re-derived from the NEWEST version, so the
+    first ruled convention version would have moved every such live leg on
+    its next bar, with no marker (measured 2026-12-21: all five live legs of
+    stoch_rsi, breakout and macd are such rows).
+
+    A dict with no `strategy_id` is an intake question about what would be
+    traded now: None, the newest version, as before. An admitted row reads its
+    first date in `ADMITTED_DATE_KEYS`. An admitted row with none also reads
+    None, the newest version, exactly as before this pin: CL-663's own plant
+    (`tests/test_cl663_params_provenance.py`) pins that an undated row reads
+    the ruled version, and every real row carries a date (measured
+    2026-12-21: all five registry legs `verified_on`, every pass row
+    `run_on`). The gate's pre-registered refusal (I5) is NOT built, because it
+    would re-open that settled behaviour (research note section 3b)."""
+    if not strategy.get("strategy_id"):
+        return None
+    for key in ADMITTED_DATE_KEYS:
+        if strategy.get(key):
+            return str(strategy[key])[:10]
+    return None
 
 
 def _same(a, b) -> bool:
