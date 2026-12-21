@@ -383,5 +383,40 @@ live paper path.**
 | **Q — a re-derivation is pinned to the rule form in force when the row was admitted.** A table `RULE_FORMS = {family: {key, legacy, form, effective}}`; `derived_params` (the DERIVED branch) adds `key: legacy` for a row whose admission date (`verified_on`, read on every registry row above) is before `effective`, else `key: form`. Stored and station params are untouched and read legacy by the rule's default. | (1) A row with no readable admission date: must REFUSE, never guess (the module's own *"Never a guess"* in `loop_bars.decide`); counted by the gate. Measured: 5 of 5 rows carry `verified_on`. (2) Pins by DATE, the `convention_as_of(on=...)` precedent in the same module; a row admitted on the cutover day itself takes the new form, so `effective` is the first day after the build lands. (3) Adds one reader of `verified_on` to the forward path; the gate must hold every DERIVED row's path byte-identical. |
 | **P — the new form in the sweep only, the candidate left legacy** | The candidate stops being a member of its own grid's form: `family_convention.convention()` reads the candidate as the family's convention, so the convention and every spawned member would disagree on the rule. Not adoptable. |
 
+## 3a. Step 3 — refined after section 1a (supersedes 3.6 item 1's "frozen legs read unchanged"; items 2 and 3 stand)
+
+**Recommendation, item 1 refined: rule forms with Q.** Everything in 3.6 item
+1 stands (the `entry` / `tie` keys, legacy defaults, the corrected forms in
+`GRIDS` and the candidate, E9, the FORM_BASIS contradictions, the §E15a note),
+plus one module that pins every RE-DERIVATION to the form in force when the
+row was admitted:
+
+- `adaptive_apex/research/rule_forms.py`: `RULE_FORMS = {"stoch_rsi": {"key":
+  "entry", "legacy": "level", "form": "cross_up", "effective": D},
+  "breakout": {"key": "tie", "legacy": "enter", "form": "strict",
+  "effective": D}}`, D = the first day after the build lands (chosen a
+  priori: a row verified on the landing day was judged on the old code).
+- `pin(family, params, row)`: a row with a `strategy_id` and a `verified_on`
+  before D gets `key: legacy` written explicitly; on or after D, `key: form`.
+  A row with a `strategy_id` and no `verified_on` REFUSES
+  (`RuleFormUnpinned`), never guesses. A dict with no `strategy_id` is an
+  intake question about what would be traded NOW (`pit_replay`,
+  `forward_separation` pass `{"family", "instrument", "interval"}`) and gets
+  the current form.
+- `legacy_grid(family, grid)`: the grid with the form key removed from every
+  member and duplicates dropped, so a station judged before D re-derives its
+  members from the grid it was judged on (`station_spec` matches member keys,
+  which carry no form key).
+- `averaged_position.derived_params` calls `pin` on the candidate path and
+  hands `station_spec` the legacy grid for a pre-D row. Stored params and
+  frozen params are not touched: they carry no form key and the rule's default
+  is the legacy form.
+
+**Reason it beats 3.6 as written:** 1a measured that 3.6 switches all 5 live
+legs; Q holds them by the same dated-version logic the module already uses for
+conventions (`convention_as_of(on=...)`), and P breaks the convention. **Its
+cost:** one more reader of `verified_on` on the forward path, held by gate
+invariant I1 over every admitted row of the two families.
+
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
