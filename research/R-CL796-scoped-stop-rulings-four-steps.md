@@ -318,3 +318,66 @@ bare-carried order.
   - Nothing ruled is re-opened.
 - **An existing module it duplicates:** none. `instrument_keys` and `order_reading` are extended in place, and
   `scoped_path` stays the one naming rule.
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any build code)
+
+**Simulation leg:** scripts/mc_rcl796_scoped_readings.py
+
+The gate is committed ALONE after this section and before any build code or scored run. It also runs the EXISTING
+gate `scripts/mc_cl796_kill_scope.py` at blob `22bc49867c5eecbb406a609b4efc75354b671639` (last changed bb58804b),
+the gate under test for R-CL796-1 to R-CL796-3. That gate is fixed before this pre-registration and is not edited.
+The fixed seeds are 796 and 20261221. One fresh seed is drawn at run time and named in the results.
+
+**Materiality.** One under-hold is the defect itself, so its tolerance is 0. The over-hold is predicted exactly, so a
+count differing by one is RED.
+
+**The interface the build will expose, named now so the gate is written against it:**
+- `kill_switch.instrument_stop_keys(global_path, symbol) -> list[str]`: the keys an INSTRUMENT stop for this order
+  may be written under. These are `instrument_keys(symbol)`, plus, for a symbol with no dot, the key of every
+  `kill_switch_INSTRUMENT_<symbol>.<suffix>.json` file that exists beside the GLOBAL file, sorted.
+- `order_reading` uses `instrument_stop_keys` for the INSTRUMENT scope. Nothing else in `order_reading` changes.
+
+**The rule under test (O4d).** A stop written false under key X holds an order carrying symbol Y exactly when one of
+these holds:
+- X == Y;
+- X == bare(Y);
+- bare(X) == Y, where bare(Y) is the part of Y before its last dot, and a symbol without a dot is its own bare
+  form.
+
+**The invariants.**
+- **M1, the real universe.**
+  - The universe is the 1,239 symbols of step 1's census: the live tree read-only, the same three YAML files and
+    the tester registry.
+  - Each bare group is the bare key plus every listing that shares it. For every group, every ordered pair (X, Y)
+    over the group's spellings is read through the shipped `order_reading` on a temp root holding only the GLOBAL
+    file (enabled) and X's scoped file (false).
+  - PREDICTED, all of them:
+    - under-holds 0;
+    - pairs where the read holds but the rule does not: 0;
+    - pairs of two DIFFERENT full spellings held: 0 (`SU.PA` never holds `SU.TO`);
+    - full-spelling stops that hold a bare-carried order: 1,238, one per dotted symbol;
+    - bare stops that hold a full spelling: 1,238.
+- **M2, the shipped rule before the build (O4a) as a plant.**
+  - `instrument_stop_keys` is replaced in memory by `instrument_keys(symbol)`, and M1 is run again.
+  - It must be RED. PREDICTED: exactly 1,238 under-holds, each a full-spelling stop against its bare-carried order.
+  - If it is not RED, the gate cannot tell the build from the defect.
+- **M3, planted universes.**
+  - 300 worlds per seed. Each world has 5 to 60 bare keys, each with 0 to 3 full spellings drawn from 8 suffixes, so
+    cross-listings collide by construction.
+  - For each world and each ordered pair, the read equals the rule exactly.
+  - The plant of M2 must be RED in every world that has at least one dotted symbol.
+- **M4, fail closed.**
+  - A vendor-spelled scoped file holding unreadable bytes stops a bare-carried order after the one CL-268 re-read,
+    with status CORRUPTED.
+  - TWIN: no scoped file at all leaves a bare-carried order enabled (CL-230: a missing scoped file never stops).
+- **M5, the readings R-CL796-1 to R-CL796-3 unchanged.** The existing gate `scripts/mc_cl796_kill_scope.py` (the
+  blob above) is run on its fixed seeds and exits 0, with SHIP false pass 0 and false hold 0, as at addendum 1454.
+- **M6, the live tree (read-only).** `scoped_states` beside the live GLOBAL file lists 0 files, as step 1 measured.
+
+**Plants and twins in the test file** (`tests/test_cl1473_vendor_stop_holds_bare_order.py`). Each plant is RED on
+HEAD before the build.
+- P1: a stop under `BTC-USD.CC` holds an order carried `BTC-USD`. TWIN: the same stop never holds `ETH-USD`.
+- P2: a stop under `SU.PA` holds a bare `SU` order and never an `SU.TO` order. (The twin is the second half; it is
+  green on HEAD too.)
+- P3: the live loop's scoped read, `order_reading(..., instrument='BTC-USD', include_global=False)`, reads a
+  vendor-spelled stop. TWIN: with no scoped file, it reads OK.
