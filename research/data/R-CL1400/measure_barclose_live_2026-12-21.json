@@ -1,0 +1,191 @@
+{
+  "measured_on": "2026-12-21",
+  "input": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache",
+  "daily_tail_CL_62": {
+    "series_with_a_readable_pair": 1800,
+    "ends_on_the_fetch_day_by_suffix": {
+      ".KO": 18,
+      ".CC": 83,
+      ".HK": 10,
+      ".US": 13,
+      ".PA": 1,
+      ".FOREX": 150,
+      ".AU": 18,
+      ".TO": 2
+    },
+    "ends_on_the_fetch_day": 295,
+    "proven_open_when_written_by_suffix": {
+      ".CC": 83
+    },
+    "verdicts": {
+      "UNDETERMINED: no calendar registered for this suffix": 199,
+      "OPEN AT WRITE: proven": 83,
+      "CLOSED AT WRITE": 13
+    },
+    "examples": [
+      {
+        "symbol": "0G-USD.CC",
+        "last_bar": "2026-12-21",
+        "written_utc": "2026-12-21T10:42:07.472094+00:00",
+        "venue_close_utc": "2026-12-22T00:00:00+00:00",
+        "short_by_seconds": 47872
+      },
+      {
+        "symbol": "2Z-USD.CC",
+        "last_bar": "2026-12-08",
+        "written_utc": "2026-12-08T10:08:55.787545+00:00",
+        "venue_close_utc": "2026-12-09T00:00:00+00:00",
+        "short_by_seconds": 49864
+      },
+      {
+        "symbol": "AB-USD.CC",
+        "last_bar": "2026-12-21",
+        "written_utc": "2026-12-21T10:44:31.610275+00:00",
+        "venue_close_utc": "2026-12-22T00:00:00+00:00",
+        "short_by_seconds": 47728
+      },
+      {
+        "symbol": "AIOZ-USD.CC",
+        "last_bar": "2026-12-21",
+        "written_utc": "2026-12-21T10:25:56.689880+00:00",
+        "venue_close_utc": "2026-12-22T00:00:00+00:00",
+        "short_by_seconds": 48843
+      },
+      {
+        "symbol": "ALEO-USD.CC",
+        "last_bar": "2026-12-21",
+        "written_utc": "2026-12-21T10:48:33.422501+00:00",
+        "venue_close_utc": "2026-12-22T00:00:00+00:00",
+        "short_by_seconds": 47486
+      },
+      {
+        "symbol": "ALPHA-USD.CC",
+        "last_bar": "2026-12-21",
+        "written_utc": "2026-12-21T09:57:45.909182+00:00",
+        "venue_close_utc": "2026-12-22T00:00:00+00:00",
+        "short_by_seconds": 50534
+      },
+      {
+        "symbol": "ARKM-USD.CC",
+        "last_bar": "2026-12-08",
+        "written_utc": "2026-12-08T10:18:10.504516+00:00",
+        "venue_close_utc": "2026-12-09T00:00:00+00:00",
+        "short_by_seconds": 49309
+      },
+      {
+        "symbol": "ASTR-USD.CC",
+        "last_bar": "2026-12-21",
+        "written_utc": "2026-12-21T10:40:34.425122+00:00",
+        "venue_close_utc": "2026-12-22T00:00:00+00:00",
+        "short_by_seconds": 47965
+      }
+    ]
+  },
+  "intraday_tail_CL_83": {
+    "totals": {
+      "files": 1895,
+      "open_when_written": 448
+    },
+    "by_vendor": {
+      "eodhd-intraday": {
+        "files": 1356,
+        "open_when_written": 0
+      },
+      "binance-public-klines": {
+        "files": 539,
+        "open_when_written": 448
+      }
+    },
+    "examples": [
+      {
+        "symbol": "0G-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-11-11 03:15",
+        "closes_utc": "2026-11-11T03:30:00+00:00",
+        "written_utc": "2026-11-11T03:29:02.600054+00:00"
+      },
+      {
+        "symbol": "0G-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-12-20 23:00",
+        "closes_utc": "2026-12-21T00:00:00+00:00",
+        "written_utc": "2026-12-20T23:13:59.382733+00:00"
+      },
+      {
+        "symbol": "1INCH-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-12-21 05:30",
+        "closes_utc": "2026-12-21T05:45:00+00:00",
+        "written_utc": "2026-12-21T05:35:47.274127+00:00"
+      },
+      {
+        "symbol": "1INCH-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-12-08 16:00",
+        "closes_utc": "2026-12-08T17:00:00+00:00",
+        "written_utc": "2026-12-08T16:36:56.599141+00:00"
+      },
+      {
+        "symbol": "2Z-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-12-21 04:30",
+        "closes_utc": "2026-12-21T04:45:00+00:00",
+        "written_utc": "2026-12-21T04:42:02.223984+00:00"
+      },
+      {
+        "symbol": "2Z-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-12-08 16:00",
+        "closes_utc": "2026-12-08T17:00:00+00:00",
+        "written_utc": "2026-12-08T16:37:11.840192+00:00"
+      },
+      {
+        "symbol": "A-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-11-11 03:30",
+        "closes_utc": "2026-11-11T03:45:00+00:00",
+        "written_utc": "2026-11-11T03:33:09.632833+00:00"
+      },
+      {
+        "symbol": "A-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-12-20 23:00",
+        "closes_utc": "2026-12-21T00:00:00+00:00",
+        "written_utc": "2026-12-20T23:14:09.401685+00:00"
+      }
+    ]
+  },
+  "weekly_resample_unlogged_site": {
+    "daily_series": 1349,
+    "last_week_unfinished_at_fetch": 890,
+    "note": "to_weekly appends the final partial week unconditionally"
+  },
+  "sidecar_conformance_THE_GAP": {
+    "sidecars": 3695,
+    "required_fields": [
+      "schema_version",
+      "series_id",
+      "bar_interval_seconds",
+      "timestamp_unit",
+      "timestamp_convention",
+      "interval_declared_by",
+      "symbol",
+      "venue",
+      "source",
+      "trusted_bars"
+    ],
+    "present_count_per_required_field": {
+      "schema_version": 3681,
+      "series_id": 3681,
+      "bar_interval_seconds": 3681,
+      "timestamp_unit": 3681,
+      "timestamp_convention": 3681,
+      "interval_declared_by": 3681,
+      "symbol": 3695,
+      "venue": 3681,
+      "source": 3681,
+      "trusted_bars": 3681
+    },
+    "sidecars_meeting_the_whole_schema": 3681
+  }
+}

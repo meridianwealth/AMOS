@@ -1,0 +1,310 @@
+MEASURED 2026-12-21 — the pilot's trade unit, 147 cells, 33 skipped
+cell                                 need  need2   cnt  open  done  kill? |  cnt2 done2  kill2? | full c/true
+AMD.US/ts_momentum                   1167   2333    36    19    19  False |    50    33   False |  224/117  1.915
+AMD.US/breakout                       714   1427    28    12    13   True |    58    27    True |  307/191  1.607
+AMD.US/stretch_reversion              777   1553    28    18    17   True |    57    37   False |  242/175  1.383
+AMD.US/rsi_reversion                 1264   2528    44    17    16  False |    73    31   False |  230/108  2.13
+AMD.US/abnormal_drop                  341    681    15    15    15   True |    30    28    True |  397/399  0.995
+AMD.US/abnormal_fall_fx               574   1147    13    14    14   True |    25    27    True |  224/237  0.945
+AMD.US/abnormal_rise_fx               555   1110    17    17    17   True |    27    27    True |  235/245  0.959
+AMD.US/aux_extreme                   2613   5226    44    45    45  False |    44    45   False |   51/52   0.981
+AMD.US/aux_trend                      844   1688    40     6     6  False |    74    16    True |  159/161  0.988
+AMD.US/bollinger_squeeze             2059   4117    25    15    15   True |    46    33   False |   97/66   1.47
+AMD.US/dead_cat                      2228   4455    41    17    17  False |    61    36   False |  105/61   1.721
+AMD.US/divergence                     786   1571    22    16    16   True |    44    31   False |  228/173  1.318
+AMD.US/hull_ma                        280    559    16    16    16   True |    36    31   False |  587/487  1.205
+AMD.US/lead_lag                       915   1830    42    28    27  False |    89    61   False |  170/149  1.141
+AMD.US/log_corridor                 12351  24701   182     9     8  False |   182     8   True* |  188/11   17.091
+AMD.US/ma_cross                      1167   2333    36    15    15  False |    57    27    True |  232/117  1.983
+AMD.US/ma_crossover                  5546  11091    77    16    16  False |   164    21   True* |  172/25   6.88
+AMD.US/macd                           360    720    20    20    20   True |    47    34   False |  492/378  1.302
+AMD.US/martingale_dca                  42     84     1     5     4   True |     2    19    True |   89/3261 0.027
+AMD.US/opex_week                      315    629    16    15    15   True |    37    30   False |  485/432  1.123
+AMD.US/rsi2_trend                     594   1187    19    18    18   True |    37    32   False |  255/229  1.114
+AMD.US/seasonality                    315    629    16    15    15   True |    33    30   False |  477/432  1.104
+AMD.US/stoch_rsi                      401    802    21    16    16   True |    51    32   False |  473/339  1.395
+AMD.US/vcp                           1637   3274    14    11    11   True |    36    33   False |   90/83   1.084
+AMD.US/volume_spike                 19408  38816     3     3     3   True |     3     3   True* |    7/7    1.0
+SPY.US/ts_momentum                   2561   5122    26    23    22   True |    49    34   False |   84/49   1.714
+SPY.US/breakout                       628   1255    18    15    15   True |    34    32   False |  223/198  1.126
+SPY.US/stretch_reversion              753   1506    16    17    18   True |    33    34   False |  170/165  1.03
+SPY.US/rsi_reversion                 1582   3164    20    16    17   True |    34    30   False |   88/79   1.114
+SPY.US/abnormal_drop                  278    556     9    10    10   True |    21    23    True |  394/447  0.881
+SPY.US/abnormal_fall_fx               420    840    10    11    11   True |    20    22    True |  259/296  0.875
+SPY.US/abnormal_rise_fx               625   1249    15    16    16   True |    27    28    True |  194/199  0.975
+SPY.US/aux_extreme                   2389   4777    46    47    47  False |    46    47   False |   51/52   0.981
+SPY.US/aux_trend                      772   1543     4     1     1   True |     8     6    True |   93/161  0.578
+SPY.US/bollinger_squeeze             1800   3600    21    18    17   True |    39    35   False |   78/69   1.13
+SPY.US/divergence                     920   1840    14    14    14   True |    35    34   False |  141/135  1.044
+SPY.US/hull_ma                        267    534    14    13    13   True |    29    29    True |  456/466  0.979
+SPY.US/lead_lag                       837   1673    24    25    25   True |    55    54   False |  141/149  0.946
+SPY.US/log_corridor                 13073  26145    24     8     7   True |    24     7   True* |   28/10   2.8
+SPY.US/ma_cross                      1183   2366    10     7     7   True |    27    20    True |  117/105  1.114
+SPY.US/ma_crossover                  8012  16024    49    12    11  False |    49    11   True* |   55/16   3.438
+SPY.US/macd                           333    665    16    14    14   True |    29    27    True |  369/374  0.987
+SPY.US/martingale_dca                  96    191     1     0     0   True |     2     6    True |   35/1301 0.027
+SPY.US/opex_week                      315    629    15    15    15   True |    30    30   False |  400/395  1.013
+SPY.US/rsi2_trend                     467    934    15    15    15   True |    31    31   False |  266/266  1.0
+SPY.US/seasonality                    315    629    15    15    15   True |    30    30   False |  402/395  1.018
+SPY.US/stoch_rsi                      415    830    16    16    15   True |    33    30   False |  317/300  1.057
+SPY.US/vcp                           1035   2070    16    15    15   True |    35    33   False |  121/120  1.008
+SPY.US/volume_spike                 24837  49674     2     2     2   True |     2     2   True* |    5/5    1.0
+EURUSD.FOREX/ts_momentum             1230   2460    16    20    20   True |    31    44   False |  102/116  0.879
+EURUSD.FOREX/breakout                 736   1471    18    15    15   True |    38    33   False |  223/194  1.149
+EURUSD.FOREX/stretch_reversion        782   1564    14    14    13   True |    32    30   False |  193/183  1.055
+EURUSD.FOREX/rsi_reversion           1434   2868    22    18    17   True |    36    28    True |  123/100  1.23
+EURUSD.FOREX/abnormal_drop            280    560    16    17    16   True |    26    29    True |  476/510  0.933
+EURUSD.FOREX/abnormal_fall_fx         523   1046     8     8     8   True |    23    24    True |  258/273  0.945
+EURUSD.FOREX/abnormal_rise_fx         560   1119    14    15    15   True |    28    29    True |  246/255  0.965
+EURUSD.FOREX/aux_extreme             2744   5488    45    46    46  False |    45    46   False |   51/52   0.981
+EURUSD.FOREX/aux_trend                703   1406     4     2     2   True |     8     7    True |  109/203  0.537
+EURUSD.FOREX/bollinger_squeeze       2099   4197    20    18    18   True |    40    38   False |   76/68   1.118
+EURUSD.FOREX/divergence               774   1547    13    13    12   True |    31    29    True |  193/185  1.043
+EURUSD.FOREX/hull_ma                  275    550    15    15    15   True |    31    31   False |  507/519  0.977
+EURUSD.FOREX/lead_lag                 930   1859    29    30    29   True |    57    59   False |  149/154  0.968
+EURUSD.FOREX/log_corridor           11414  22827    34     8     8  False |    34     8   True* |   43/13   3.308
+EURUSD.FOREX/ma_cross                 971   1942    12    12    12   True |    27    32   False |  129/147  0.878
+EURUSD.FOREX/ma_crossover            4920   9839    25    13    12   True |    44    20   True* |   60/29   2.069
+EURUSD.FOREX/macd                     342    683    14    15    16   True |    31    33   False |  422/418  1.01
+EURUSD.FOREX/martingale_dca           774   1547     5     0     0   True |    11     0    True |   58/185  0.314
+EURUSD.FOREX/opex_week                330    659    15    15    15   True |    31    30   False |  440/433  1.016
+EURUSD.FOREX/rsi2_trend               740   1479    15    15    14   True |    36    34   False |  199/193  1.031
+EURUSD.FOREX/seasonality              331    661    16    16    16   True |    32    31   False |  443/432  1.025
+EURUSD.FOREX/stoch_rsi                415    830    17    16    16   True |    32    32   False |  363/344  1.055
+EURUSD.FOREX/vcp                     1830   3659    18    17    17   True |    40    39   False |   78/78   1.0
+EURUSD.FOREX/volume_spike           15852  31704     5     5     5   True |     5     5   True* |    9/9    1.0
+BTC-USD.CC/ts_momentum               3197   6394    15    20    21   True |    20    24   True* |   22/27   0.815
+BTC-USD.CC/breakout                   855   1710    20    20    19   True |    36    35   False |  103/101  1.02
+BTC-USD.CC/stretch_reversion          987   1973    16    17    17   True |    30    31   False |   86/88   0.977
+BTC-USD.CC/rsi_reversion             1427   2854    14    13    14   True |    31    31   False |   61/61   1.0
+BTC-USD.CC/abnormal_drop              335    670    15    16    16   True |    29    32   False |  237/258  0.919
+BTC-USD.CC/abnormal_fall_fx           485    970    15    16    16   True |    29    30   False |  160/178  0.899
+BTC-USD.CC/abnormal_rise_fx           477    954    11    11    10   True |    27    26    True |  171/181  0.945
+BTC-USD.CC/aux_extreme               2333   4666     7     7     7   True |    34    35  False* |   36/37   0.973
+BTC-USD.CC/aux_trend                  257    513    15    32    32   True |    19    43   False |  131/337  0.389
+BTC-USD.CC/bollinger_squeeze         2055   4110    17    17    16   True |    31    29    True |   43/42   1.024
+BTC-USD.CC/dead_cat                  2785   5569    16    19    19   True |    23    26   True* |   28/31   0.903
+BTC-USD.CC/divergence                 939   1877    17    18    18   True |    32    33   False |   89/92   0.967
+BTC-USD.CC/hull_ma                    306    612    19    21    20   True |    35    37   False |  267/283  0.943
+BTC-USD.CC/lead_lag                   438    875    19    19    18   True |    36    35   False |  197/198  0.995
+BTC-USD.CC/log_corridor             13279  26557     5     5     4   True |     5     4   True* |    7/7    1.0
+BTC-USD.CC/ma_cross                  1727   3453    10    15    15   True |    20    26    True |   37/50   0.74
+BTC-USD.CC/ma_crossover              6165  12330    12     9     9   True |    12     9   True* |   17/14   1.214
+BTC-USD.CC/macd                       411    821    17    17    16   True |    32    31   False |  204/211  0.967
+BTC-USD.CC/martingale_dca              41     82     1     2     3   True |     1    10    True |    1/2110 0.0
+BTC-USD.CC/opex_week                  457    914    15    14    15   True |    30    30   False |  189/189  1.0
+BTC-USD.CC/rsi2_trend                 554   1107     3     3     3   True |    23    23    True |  153/156  0.981
+BTC-USD.CC/seasonality                457    914    15    15    15   True |    30    30   False |  190/189  1.005
+BTC-USD.CC/stoch_rsi                  406    811    14    14    14   True |    26    27    True |  209/213  0.981
+BTC-USD.CC/vcp                       1439   2877    17    17    17   True |    34    35   False |   59/60   0.983
+BTC-USD.CC/volume_spike             28770  57540     2     2     2   True |     2     2   True* |    3/3    1.0
+ISUS.LSE/ts_momentum                 1112   2224    19    18    18   True |    50    41   False |   84/48   1.75
+ISUS.LSE/breakout                     587   1174    15    15    14   True |    36    33   False |  114/90   1.267
+ISUS.LSE/stretch_reversion            724   1447    16    17    17   True |    31    29    True |   84/73   1.151
+ISUS.LSE/rsi_reversion               1447   2894    21    14    15   True |    44    27   True* |   55/37   1.486
+ISUS.LSE/abnormal_drop                306    611    15    15    15   True |    29    32   False |  168/173  0.971
+ISUS.LSE/abnormal_fall_fx             448    895    15    15    15   True |    26    27    True |  112/118  0.949
+ISUS.LSE/abnormal_rise_fx             523   1046    14    14    14   True |    28    29    True |   96/101  0.95
+ISUS.LSE/aux_extreme                 2640   5280    19    19    19   True |    19    19   True* |   20/20   1.0
+ISUS.LSE/aux_trend                    335    669     7    21    21   True |    15    40   False |  123/158  0.778
+ISUS.LSE/bollinger_squeeze           2112   4224    14    14    14   True |    26    20   True* |   31/25   1.24
+ISUS.LSE/divergence                   852   1704    13    15    15   True |    30    31   False |   68/62   1.097
+ISUS.LSE/hull_ma                      275    549    15    14    13   True |    29    29    True |  208/193  1.078
+ISUS.LSE/lead_lag                     435    870    19    17    17   True |    37    36   False |  150/122  1.23
+ISUS.LSE/log_corridor               13200  26400    20     3     2   True |    20     2   True* |   22/4    5.5
+ISUS.LSE/ma_cross                     794   1588    13    16    15   True |    35    40   False |   94/67   1.403
+ISUS.LSE/ma_crossover                5558  11116    57     8     7  False |    57     7   True* |   60/10   6.0
+ISUS.LSE/macd                         351    702    13    11    12   True |    26    25    True |  172/151  1.139
+ISUS.LSE/martingale_dca               120    239     2     4     4   True |     2    17    True |   46/443  0.104
+ISUS.LSE/opex_week                    306    611    16    15    15   True |    30    29    True |  178/173  1.029
+ISUS.LSE/rsi2_trend                   426    852    17    17    17   True |    31    30   False |  134/124  1.081
+ISUS.LSE/seasonality                  306    611    16    15    14   True |    31    29    True |  184/173  1.064
+ISUS.LSE/stoch_rsi                    410    819    14    15    14   True |    29    29    True |  152/129  1.178
+ISUS.LSE/vcp                         1174   2347    15    15    15   True |    36    35   False |   47/45   1.044
+ISUS.LSE/volume_spike               17600  35200     4     3     3   True |     4     3   True* |    4/3    1.333
+XRP-USD.CC/ts_momentum                915   1830     8    13    13   True |    14    21    True |   56/76   0.737
+XRP-USD.CC/breakout                   859   1717    16    16    16   True |    34    34   False |   81/81   1.0
+XRP-USD.CC/stretch_reversion          813   1626    15    15    14   True |    27    26    True |   85/86   0.988
+XRP-USD.CC/rsi_reversion             1253   2505    15    15    14   True |    31    30   False |   56/56   1.0
+XRP-USD.CC/abnormal_drop              382    764    15    16    16   True |    33    37   False |  173/182  0.951
+XRP-USD.CC/abnormal_fall_fx           621   1242    13    14    14   True |    28    30   False |  108/112  0.964
+XRP-USD.CC/abnormal_rise_fx           473    946     9    10    10   True |    22    24    True |  135/147  0.918
+XRP-USD.CC/aux_extreme               4965   9930    13    13    13   True |    13    13   True* |   14/14   1.0
+XRP-USD.CC/aux_trend                  223    445     3    16    15   True |    13    44   False |  122/313  0.39
+XRP-USD.CC/bollinger_squeeze         2045   4089    18    18    18   True |    28    27   True* |   35/34   1.029
+XRP-USD.CC/dead_cat                  1738   3476    13    15    15   True |    28    34  False* |   32/40   0.8
+XRP-USD.CC/divergence                 692   1384    16    16    15   True |    30    29    True |   99/101  0.98
+XRP-USD.CC/hull_ma                    297    593    16    17    17   True |    36    37   False |  219/235  0.932
+XRP-USD.CC/lead_lag                   431    861    16    15    16   True |    32    32   False |  161/162  0.994
+XRP-USD.CC/log_corridor             13902  27804     3     3     3   True |     3     3   True* |    5/5    1.0
+XRP-USD.CC/ma_cross                   848   1696    18    28    28   True |    24    35   False |   63/82   0.768
+XRP-USD.CC/ma_crossover              4089   8178    13    12    12   True |    13    12   True* |   18/17   1.059
+XRP-USD.CC/macd                       418    835    13    14    14   True |    27    30   False |  157/167  0.94
+XRP-USD.CC/martingale_dca              46     91     1     4     4   True |     1    25    True |    1/1544 0.001
+XRP-USD.CC/opex_week                  455    909    15    15    14   True |    30    29    True |  153/153  1.0
+XRP-USD.CC/rsi2_trend                 818   1636    13    13    13   True |    32    32   False |   84/85   0.988
+XRP-USD.CC/seasonality                458    915    15    15    15   True |    30    30   False |  152/152  1.0
+XRP-USD.CC/stoch_rsi                  398    795    12    12    11   True |    26    25    True |  170/175  0.971
+XRP-USD.CC/vcp                       1931   3862    20    20    20   True |    25    25   True* |   35/36   0.972
+XRP-USD.CC/volume_spike             13902  27804     4     4     4   True |     4     4   True* |    5/5    1.0
+
+CL-37 figure — true round trips COMPLETED inside today's window over the 24 named-family cells: min 13, max 22, at or above 30: 0
+CL-38 figure — full-series counted/true over the same cells: min 0.737, max 2.13; cells over 1.2x: 9, under 0.9x: 3, within [0.9, 1.1]: 8
+VERDICTS — today's arithmetic kills 133/147; unit-corrected (window in trips, count from positions) kills 70/147 (* = corrected window infeasible on the development span)
+WIRED (the loop since F198: window and count in COMPLETED trips off the development positions) — of 147 cells, 30 stopped before a pilot, 117 piloted, 37 killed on the minimum
+  AMD.US/ts_momentum                 need 1998 completed 33 kill False 
+  AMD.US/breakout                    need 1425 completed 27 kill True 
+  AMD.US/stretch_reversion           need 1605 completed 37 kill False 
+  AMD.US/rsi_reversion               need 2516 completed 31 kill False 
+  AMD.US/abnormal_drop               need 706 completed 29 kill True 
+  AMD.US/abnormal_fall_fx            need 1185 completed 28 kill True 
+  AMD.US/abnormal_rise_fx            need 1178 completed 30 kill False 
+  AMD.US/aux_extreme                 need 4528 completed 45 kill False 
+  AMD.US/aux_trend                   need 9703 completed None kill None STOPPED: infeasible window ex ante
+  AMD.US/bollinger_squeeze           need 4076 completed 33 kill False 
+  AMD.US/dead_cat                    need 4528 completed 36 kill False 
+  AMD.US/divergence                  need 1618 completed 32 kill False 
+  AMD.US/hull_ma                     need 562 completed 31 kill False 
+  AMD.US/lead_lag                    need 3135 completed 65 kill False 
+  AMD.US/log_corridor                need 25471 completed None kill None STOPPED: infeasible window ex ante
+  AMD.US/ma_cross                    need 2516 completed 27 kill True 
+  AMD.US/ma_crossover                need 9703 completed None kill None STOPPED: infeasible window ex ante
+  AMD.US/macd                        need 710 completed 33 kill False 
+  AMD.US/martingale_dca              need 87 completed 21 kill True 
+  AMD.US/opex_week                   need 631 completed 30 kill False 
+  AMD.US/rsi2_trend                  need 1290 completed 32 kill False 
+  AMD.US/seasonality                 need 629 completed 30 kill False 
+  AMD.US/stoch_rsi                   need 781 completed 31 kill False 
+  AMD.US/vcp                         need 3287 completed 33 kill False 
+  AMD.US/volume_spike                need 67920 completed None kill None STOPPED: infeasible window ex ante
+  SPY.US/ts_momentum                 need 5035 completed 34 kill False 
+  SPY.US/breakout                    need 1251 completed 32 kill False 
+  SPY.US/stretch_reversion           need 1479 completed 34 kill False 
+  SPY.US/rsi_reversion               need 3212 completed 30 kill False 
+  SPY.US/abnormal_drop               need 568 completed 24 kill True 
+  SPY.US/abnormal_fall_fx            need 892 completed 22 kill True 
+  SPY.US/abnormal_rise_fx            need 1210 completed 26 kill True 
+  SPY.US/aux_extreme                 need 3964 completed 47 kill False 
+  SPY.US/aux_trend                   need 8870 completed None kill None STOPPED: infeasible window ex ante
+  SPY.US/bollinger_squeeze           need 3726 completed 37 kill False 
+  SPY.US/divergence                  need 1774 completed 32 kill False 
+  SPY.US/hull_ma                     need 530 completed 29 kill True 
+  SPY.US/lead_lag                    need 2588 completed 72 kill False 
+  SPY.US/log_corridor                need 26610 completed None kill None STOPPED: infeasible window ex ante
+  SPY.US/ma_cross                    need 2389 completed 20 kill True 
+  SPY.US/ma_crossover                need 16934 completed None kill None STOPPED: infeasible window ex ante
+  SPY.US/macd                        need 666 completed 27 kill True 
+  SPY.US/martingale_dca              need 210 completed 6 kill True 
+  SPY.US/opex_week                   need 630 completed 30 kill False 
+  SPY.US/rsi2_trend                  need 966 completed 33 kill False 
+  SPY.US/seasonality                 need 630 completed 30 kill False 
+  SPY.US/stoch_rsi                   need 821 completed 29 kill True 
+  SPY.US/vcp                         need 2218 completed 36 kill False 
+  SPY.US/volume_spike                need 93135 completed None kill None STOPPED: infeasible window ex ante
+  EURUSD.FOREX/ts_momentum           need 2744 completed 48 kill False 
+  EURUSD.FOREX/breakout              need 1487 completed 33 kill False 
+  EURUSD.FOREX/stretch_reversion     need 1622 completed 30 kill False 
+  EURUSD.FOREX/rsi_reversion         need 2892 completed 28 kill True 
+  EURUSD.FOREX/abnormal_drop         need 564 completed 29 kill True 
+  EURUSD.FOREX/abnormal_fall_fx      need 1029 completed 23 kill True 
+  EURUSD.FOREX/abnormal_rise_fx      need 1098 completed 28 kill True 
+  EURUSD.FOREX/aux_extreme           need 4652 completed 46 kill False 
+  EURUSD.FOREX/aux_trend             need 9304 completed None kill None STOPPED: infeasible window ex ante
+  EURUSD.FOREX/bollinger_squeeze     need 4280 completed 39 kill False 
+  EURUSD.FOREX/divergence            need 1597 completed 31 kill False 
+  EURUSD.FOREX/hull_ma               need 564 completed 31 kill False 
+  EURUSD.FOREX/lead_lag              need 3102 completed 69 kill False 
+  EURUSD.FOREX/log_corridor          need 26749 completed None kill None STOPPED: infeasible window ex ante
+  EURUSD.FOREX/ma_cross              need 1928 completed 31 kill False 
+  EURUSD.FOREX/ma_crossover          need 10700 completed None kill None STOPPED: infeasible window ex ante
+  EURUSD.FOREX/macd                  need 695 completed 33 kill False 
+  EURUSD.FOREX/martingale_dca        need 1338 completed 0 kill True 
+  EURUSD.FOREX/opex_week             need 651 completed 30 kill False 
+  EURUSD.FOREX/rsi2_trend            need 1427 completed 31 kill False 
+  EURUSD.FOREX/seasonality           need 651 completed 30 kill False 
+  EURUSD.FOREX/stoch_rsi             need 833 completed 32 kill False 
+  EURUSD.FOREX/vcp                   need 3567 completed 38 kill False 
+  EURUSD.FOREX/volume_spike          need 42798 completed None kill None STOPPED: infeasible window ex ante
+  BTC-USD.CC/ts_momentum             need 5394 completed None kill None STOPPED: infeasible window ex ante
+  BTC-USD.CC/breakout                need 1798 completed 37 kill False 
+  BTC-USD.CC/stretch_reversion       need 2272 completed 34 kill False 
+  BTC-USD.CC/rsi_reversion           need 2943 completed 32 kill False 
+  BTC-USD.CC/abnormal_drop           need 682 completed 32 kill False 
+  BTC-USD.CC/abnormal_fall_fx        need 996 completed 30 kill False 
+  BTC-USD.CC/abnormal_rise_fx        need 989 completed 26 kill True 
+  BTC-USD.CC/aux_extreme             need 3699 completed 19 kill True 
+  BTC-USD.CC/aux_trend               need 771 completed 60 kill False 
+  BTC-USD.CC/bollinger_squeeze       need 4464 completed None kill None STOPPED: infeasible window ex ante
+  BTC-USD.CC/dead_cat                need 4979 completed None kill None STOPPED: infeasible window ex ante
+  BTC-USD.CC/divergence              need 2055 completed 36 kill False 
+  BTC-USD.CC/hull_ma                 need 641 completed 38 kill False 
+  BTC-USD.CC/lead_lag                need 863 completed 34 kill False 
+  BTC-USD.CC/log_corridor            need 32363 completed None kill None STOPPED: infeasible window ex ante
+  BTC-USD.CC/ma_cross                need 4176 completed 31 kill False 
+  BTC-USD.CC/ma_crossover            need 14384 completed None kill None STOPPED: infeasible window ex ante
+  BTC-USD.CC/macd                    need 852 completed 32 kill False 
+  BTC-USD.CC/martingale_dca          need 79 completed 10 kill True 
+  BTC-USD.CC/opex_week               need 919 completed 30 kill False 
+  BTC-USD.CC/rsi2_trend              need 1177 completed 23 kill True 
+  BTC-USD.CC/seasonality             need 912 completed 30 kill False 
+  BTC-USD.CC/stoch_rsi               need 810 completed 27 kill True 
+  BTC-USD.CC/vcp                     need 2697 completed 33 kill False 
+  BTC-USD.CC/volume_spike            need 64725 completed None kill None STOPPED: infeasible window ex ante
+  ISUS.LSE/ts_momentum               need 1932 completed 37 kill False 
+  ISUS.LSE/breakout                  need 1132 completed 31 kill False 
+  ISUS.LSE/stretch_reversion         need 1390 completed 29 kill True 
+  ISUS.LSE/rsi_reversion             need 2934 completed None kill None STOPPED: infeasible window ex ante
+  ISUS.LSE/abnormal_drop             need 634 completed 32 kill False 
+  ISUS.LSE/abnormal_fall_fx          need 1056 completed 31 kill False 
+  ISUS.LSE/abnormal_rise_fx          need 1100 completed 30 kill False 
+  ISUS.LSE/aux_extreme               need 4169 completed None kill None STOPPED: infeasible window ex ante
+  ISUS.LSE/aux_trend                 need 921 completed 61 kill False 
+  ISUS.LSE/bollinger_squeeze         need 3960 completed None kill None STOPPED: infeasible window ex ante
+  ISUS.LSE/divergence                need 1650 completed 30 kill False 
+  ISUS.LSE/hull_ma                   need 536 completed 27 kill True 
+  ISUS.LSE/lead_lag                  need 861 completed 36 kill False 
+  ISUS.LSE/log_corridor              need 39600 completed None kill None STOPPED: infeasible window ex ante
+  ISUS.LSE/ma_cross                  need 1524 completed 39 kill False 
+  ISUS.LSE/ma_crossover              need 11315 completed None kill None STOPPED: infeasible window ex ante
+  ISUS.LSE/macd                      need 701 completed 25 kill True 
+  ISUS.LSE/martingale_dca            need 245 completed 17 kill True 
+  ISUS.LSE/opex_week                 need 605 completed 29 kill True 
+  ISUS.LSE/rsi2_trend                need 852 completed 30 kill False 
+  ISUS.LSE/seasonality               need 605 completed 29 kill True 
+  ISUS.LSE/stoch_rsi                 need 825 completed 29 kill True 
+  ISUS.LSE/vcp                       need 2085 completed 29 kill True 
+  ISUS.LSE/volume_spike              need 26400 completed None kill None STOPPED: infeasible window ex ante
+  XRP-USD.CC/ts_momentum             need 2219 completed 22 kill True 
+  XRP-USD.CC/breakout                need 1682 completed 33 kill False 
+  XRP-USD.CC/stretch_reversion       need 1798 completed 29 kill True 
+  XRP-USD.CC/rsi_reversion           need 2543 completed 30 kill False 
+  XRP-USD.CC/abnormal_drop           need 773 completed 38 kill False 
+  XRP-USD.CC/abnormal_fall_fx        need 1304 completed 30 kill False 
+  XRP-USD.CC/abnormal_rise_fx        need 948 completed 24 kill True 
+  XRP-USD.CC/aux_extreme             need 8020 completed None kill None STOPPED: infeasible window ex ante
+  XRP-USD.CC/aux_trend               need 625 completed 57 kill False 
+  XRP-USD.CC/bollinger_squeeze       need 3862 completed None kill None STOPPED: infeasible window ex ante
+  XRP-USD.CC/dead_cat                need 3067 completed 32 kill False 
+  XRP-USD.CC/divergence              need 1556 completed 31 kill False 
+  XRP-USD.CC/hull_ma                 need 610 completed 38 kill False 
+  XRP-USD.CC/lead_lag                need 848 completed 31 kill False 
+  XRP-USD.CC/log_corridor            need 34750 completed None kill None STOPPED: infeasible window ex ante
+  XRP-USD.CC/ma_cross                need 1604 completed 35 kill False 
+  XRP-USD.CC/ma_crossover            need 8688 completed None kill None STOPPED: infeasible window ex ante
+  XRP-USD.CC/macd                    need 884 completed 32 kill False 
+  XRP-USD.CC/martingale_dca          need 87 completed 23 kill True 
+  XRP-USD.CC/opex_week               need 915 completed 29 kill True 
+  XRP-USD.CC/rsi2_trend              need 1655 completed 32 kill False 
+  XRP-USD.CC/seasonality             need 915 completed 30 kill False 
+  XRP-USD.CC/stoch_rsi               need 815 completed 26 kill True 
+  XRP-USD.CC/vcp                     need 4170 completed None kill None STOPPED: infeasible window ex ante
+  XRP-USD.CC/volume_spike            need 26063 completed None kill None STOPPED: infeasible window ex ante
+skipped: [('AMD.US/abnormal_day_momentum', 'no positions / no flips'), ('AMD.US/intraday_momentum', 'no positions / no flips'), ('AMD.US/low_vol_rank', 'no positions / no flips'), ('AMD.US/nr7_close', 'no positions / no flips'), ('AMD.US/vrp_timing', 'no positions / no flips'), ('SPY.US/abnormal_day_momentum', 'no positions / no flips'), ('SPY.US/dead_cat', 'no positions / no flips'), ('SPY.US/intraday_momentum', 'no positions / no flips'), ('SPY.US/low_vol_rank', 'no positions / no flips'), ('SPY.US/nr7_close', 'no positions / no flips'), ('SPY.US/vrp_timing', 'no positions / no flips'), ('EURUSD.FOREX/abnormal_day_momentum', 'no positions / no flips')] ...
+
+POOL C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/trials/kc4_pool.jsonl: kills on the minimum 43,518 ({'pilot kill:': 21758, 'kill:': 21760}) vs continues 10,891; median N/M 0.5666666666666667; bands {'n/m < 0.5': 10733, '0.5 <= n/m < 1 (a 2x window plausibly clears)': 32785}
+  continues of both forms ('continue:' and 'pilot continue:') 21,782; kill share 0.6664
+  counted from positions    kills    388 continues    670 kill share 0.3667 median N/M of kills 0.9333333333333333 2026-12-08..2026-12-21 529 strategies
+  counted from return runs  kills 19,770 continues  9,496 kill share 0.6755 median N/M of kills 0.5666666666666667 2026-10-02..2026-12-08 14,633 strategies
+  counted from unstated     kills 23,360 continues 11,616 kill share 0.6679 median N/M of kills 0.5666666666666667 2022-01-16..2026-10-05 17,489 strategies
+
+artifact: C:\dev\AdaptiveApex\wt-A3\artifacts\measure_pilot_trade_unit_2026-12-21.json
