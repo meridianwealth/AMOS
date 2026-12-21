@@ -1,0 +1,109 @@
+# R-CL1399-1: should a PARTIAL pair coverage fail §46's effective-instrument requirement in `shortlist.evaluate`? The four steps
+
+F13-BREADTH-AND-THEME / CL-1399, session A13, worktree wt-A13, 2026-12-21. Dispatched from batch B-2026-12-18
+(Hussain, 2026-12-18: "approved"). The cluster is one of the kinds Hussain kept: CL-1399's Where cell names
+`adaptive_apex/compliance/shortlist.py`, which `provisional_build.KEPT_LOCI` ("compliance/") reads as a
+structural keep that no clear lifts. So this note ends at a recommendation and its gate, and the build waits
+for his ruling. Prior research, read and not repeated: `research/R-CL1143-CL1144-exposure-and-coverage.md`
+(A10, sections 7 and 16). Measurement script and log: `research/R-F13-four-steps-gate/step1_measure.py`,
+`step1_measure.log` (measured on the live stores, tree b4b4d6ee, 2026-12-21).
+
+**Four-step: step 1 of 4**
+
+## Route (R4, with file and quote)
+
+The claim, with file and quote: `adaptive_apex/compliance/shortlist.py`, `evaluate`: *"met = eff >=
+MIN_EFFECTIVE_INSTRUMENTS"* after *"rho = mean_pairwise_correlation(_set)"*, where `mean_pairwise_correlation`
+averages *"[rho for _, _, rho in _aligned_pairs(series)]"*, i.e. whichever pairs clear MIN_OVERLAP 60.
+
+1. Our data: answered at step 1 below (the paper book and the 46 instruments' vendor histories).
+2. The docstring: `evaluate`'s own comment says *"whether a partial coverage should fail this §46 requirement
+   is a compliance decision, surfaced to the sitting, not taken here"*. The disagreement is declared, not
+   explained.
+3. Provenance and its scope: `MIN_EFFECTIVE_INSTRUMENTS` is *"primary source cited, ARCH-06 §46"*; MIN_OVERLAP
+   60 is *"chosen a priori"*. Neither speaks to a partial pair set. Clause (c): the declared PARTIAL text
+   explains that the figure is partial, never whether the verdict on it is right.
+4. Consumers: `shortlist.evaluate` has NO production caller (Grep, 2026-12-21: `tests/test_shortlist.py`,
+   `tests/test_cl1143_cl1144_exposure_and_coverage.py` only). `mean_pairwise_correlation` itself is read by
+   `research/cross_asset_validation.evaluate` (KC5, which sets its electorate from `clusters`, not from
+   rho-bar), `research/deflated_sharpe.effective_trials` (unwired, its own docstring: *"It has no production
+   caller today"*) and `runtime/universe_state.assess` (refuses partial since 086fab27).
+5. What happened: no shortlist verdict is stored anywhere (no caller writes one).
+6. Ledger: addendum 1672 (A10's build) carries the question to the sitting; no ruling on it.
+
+Clause (a) applies: two owners disagree (`universe_state.assess` returns None on a partial set, `evaluate`
+returns a verdict on it). The disagreement IS the finding; the step that answered is 1.
+
+## Differential
+
+- **G-A, the verdict rule:** `evaluate` treats a subset mean as the set's rho-bar (the row's reading).
+- **G-B, the estimator:** the subset mean is the wrong estimator, and a better one (a common-window mean, or
+  bounds) would measure the set even when coverage is partial.
+- **G-C, no gap that bites:** partial coverage never occurs on an instrument universe, so the verdict rule is
+  never reached on a real shortlist.
+Separating evidence: step 1 measures coverage on every universe our stores hold (G-C), and the stability of
+the subset verdict as pairs age in (G-A against G-B).
+
+## Gap
+
+**Missing:** a rule for the effective-instrument verdict when only some of a set's pairs are measured. **Today
+in its absence:** `evaluate` passes or fails on whichever pairs cleared 60 shared observations, carrying the
+words PARTIAL, while the runtime owner of the same figure refuses it.
+
+## Classification
+
+A §46 compliance verdict (FIX_DRILL step 6: compliance). Kept kind by structure. Hussain rules; the build waits.
+No new number is proposed in any option below.
+
+## Pre-mortem
+
+Assume the ruling was taken and failed in a month. (i) FAIL-on-partial made every young universe fail §46 and
+a consumer read "not met" as "too correlated". Guard: the waiver's measured text names it UNMEASURABLE with the
+pairs, distinct from not met by correlation (the three-outcome comment `evaluate` already carries). (ii) A
+bounds rule reported an interval where §46 asks for "rho-bar reported", and a reader took the interval's end as
+the figure. Guard: the text says which. (iii) Nothing changed because nothing calls `evaluate`. That is G-C,
+measured below.
+
+## 1. Step 1: break each option alone, on our stores
+
+### 1.1 What the stores show
+
+`research/R-F13-four-steps-gate/step1_measure.log`:
+
+| Universe | Members | Pairs measured | Complete |
+|---|---|---|---|
+| U1 paper book (t1_state paper returns; `universe_state`'s input) | 49 | 50 of 1,176 | no, all 49 short |
+| U2 the paper book's 46 instruments, full vendor daily history | 46 | 1,035 of 1,035 | yes |
+| U3 the same 46, each its last 252 returns | 46 | 1,035 of 1,035 | yes |
+| U2 through `shortlist.evaluate` as built (stress survivors) | 44 | 946 of 946 | yes, met, effective 5.21 |
+
+The paper book's subset verdict has MOVED as pairs aged in, while the book barely changed: 2026-12-09, 3 of
+1,176 pairs, rho-bar 0.608, effective 1.62 (NOT MET, the row's own reading); 2026-12-10, 15 pairs, 0.234, 4.00
+(MET); today, 50 pairs, 0.131, 6.71 (MET). The verdict follows which strategies turned 60 days old, not the
+book.
+
+### 1.2 The options, each broken alone
+
+- **O1, FAIL partial as UNMEASURABLE (not met), matching `universe_state`.** U1: UNMEASURABLE. U2, U3: MET
+  (coverage complete, unchanged). Broken: it abstains on any set with one young member, even where the
+  measured pairs already settle the verdict whatever the unmeasured ones are. On our stores that case does not
+  arise (U1 is 4% covered), so the break is theoretical here.
+- **O2, keep the subset verdict, flagged PARTIAL (today).** U1: MET at 6.71 today, NOT MET at 1.62 eleven days
+  ago, on one book. Broken: the verdict is a function of the inception dates, the selected-sample defect A10's
+  sources name (Shi et al. 2020). It can pass a set the full set would fail.
+- **O3, recompute on the dates every member shares.** U1: 0 common dates, UNMEASURABLE. U2: MET, rho-bar 0.207
+  on 3,166 common dates against 0.165 pairwise. Broken: it is a different estimator from §43's worked example
+  (the mean of pairwise correlations), so where coverage is complete it moves the figure (0.165 to 0.207), a
+  change to a complete-coverage verdict that this row does not ask for; and one young member truncates every
+  pair to its life.
+- **O4, bounds (partial identification): MET only if met with every unmeasured pair at rho +1; NOT MET only
+  if unmet with every unmeasured pair at -1; otherwise UNMEASURABLE.** U1: rho-bar in [-0.952, 0.963],
+  UNMEASURABLE. U2, U3: identical to today. Broken: sound by construction but the -1 end is loose (a real
+  set's unmeasured pairs are not -1), so it almost never reports NOT MET on partial data; and it reports an
+  interval, which §46's "rho-bar reported" does not obviously admit.
+
+### 1.3 Found while measuring, not the ruling's question
+
+`evaluate`'s measured text carries a U+2192 arrow; printing it on a cp1252 console raises UnicodeEncodeError
+(seen in the first step-1 run). `evaluate` returns the text and prints nothing, so no caller is broken; noted
+only.

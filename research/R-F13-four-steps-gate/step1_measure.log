@@ -1,0 +1,38 @@
+registry rows 49; strategies with >=2 paper returns 49; longest [85, 83, 71], shortest [34, 26, 26]
+
+=== R-CL1399-1: the four options on our stores ===
+[U1 paper book (universe_state's input)] members 49, pairs 50 of 1176, complete False, members short 49
+   O1 fail-partial : UNMEASURABLE (partial), not met
+   O2 subset (now) : MET (rho 0.131, eff 6.71)
+   O3 common window: UNMEASURABLE (0 common dates < 60)
+   O4 bounds       : UNMEASURABLE (rho in [-0.952, 0.963], eff worst 1.04)
+
+vendor daily series found for 46 of 46 paper-book instruments
+[U2 the paper book's instruments, full vendor history] members 46, pairs 1035 of 1035, complete True, members short 0
+   O1 fail-partial : MET (rho 0.165, eff 5.46)
+   O2 subset (now) : MET (rho 0.165, eff 5.46)
+   O3 common window: MET (rho 0.207 on 3166 common dates)
+   O4 bounds       : MET (rho in [0.165, 0.165], eff worst 5.46)
+[U3 same instruments, each its last 252 returns] members 46, pairs 1035 of 1035, complete True, members short 0
+   O1 fail-partial : MET (rho 0.091, eff 9.01)
+   O2 subset (now) : MET (rho 0.091, eff 9.01)
+   O3 common window: MET (rho 0.075 on 146 common dates)
+   O4 bounds       : MET (rho in [0.091, 0.091], eff worst 9.01)
+
+[U2 through shortlist.evaluate as built] met True: rho-bar 0.173 from 946 of 946 pairs → effective 5.21 from 44 nominal
+
+=== R-CL1398-1: cross-instrument same-exposure on the paper book now ===
+cross-instrument pairs with >=10 shared days: 1066; shared-day n range [11]..[83]
+P2 rank rule (trial 2) surfaces 5:
+   BH-ISUS-001 / HOLD-ASML.AS-1d: n 26, r_s 0.914, lower 0.811, both buy_and_hold True; P4 vendor last-252: n 240, r_s 0.646, lower 0.563
+   HOLD-RSG.US-1d / HOLD-WM.US-1d: n 34, r_s 0.893, lower 0.791, both buy_and_hold True; P4 vendor last-252: n 252, r_s 0.821, lower 0.775
+   HOLD-ADI.US-1d / HOLD-CAT.US-1d: n 34, r_s 0.883, lower 0.772, both buy_and_hold True; P4 vendor last-252: n 252, r_s 0.675, lower 0.599
+   BH-ISUS-001 / HOLD-DPLM.LSE-1d: n 26, r_s 0.881, lower 0.744, both buy_and_hold True; P4 vendor last-252: n 243, r_s 0.479, lower 0.372
+   HOLD-ADI.US-1d / HOLD-LRCX.US-1d: n 34, r_s 0.855, lower 0.721, both buy_and_hold True; P4 vendor last-252: n 252, r_s 0.683, lower 0.609
+P3 (surface only at n >= 60): pairs at n >= 60 today 49 of 1066
+buy_and_hold strategies 35 of 49 (P4's vendor lens reads exactly these)
+P4 vendor lens alone (hold pairs, last 252, lower > 0.70): 2
+   HOLD-RSG.US-1d / HOLD-WM.US-1d: n 252, r_s 0.821, lower 0.775
+   HOLD-AZO.US-1d / HOLD-ORLY.US-1d: n 252, r_s 0.808, lower 0.759
+
+trial-2 record read for its power cells: run_rank_02f9ee9e.json (15373 bytes)
