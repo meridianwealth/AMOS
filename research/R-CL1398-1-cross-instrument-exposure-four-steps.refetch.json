@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "research/R-CL1398-1-cross-instrument-exposure-four-steps.md",
+ "rows": [
+  {
+   "key": "7008b0306876fa84",
+   "url": "http://psychclassics.yorku.ca/Fisher/Methods/chap6.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via WebFetch model summary, not verbatim text",
+   "run": "27e4665d-0311-4b00-a178-13a4bb169aad"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "27e4665d-0311-4b00-a178-13a4bb169aad",
+   "cost_usd": 0.0859905,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
+  }
+ ]
+}
