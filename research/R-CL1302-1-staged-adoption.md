@@ -364,3 +364,32 @@ back to step 3, and **nothing is built**.
 - If a second gate run follows, it is a SECOND counted trial with its own pre-registration. Its C2 is stated
   against the adopt crossed, and the per-run named release is recorded.
 - R-CL1302-1 is NOT READY to present.
+
+## 7. Step 3 restated after run 1: B5g's cost carried as wording; the release named is the onset row's
+
+**Four-step: step 3 of 4, restated after run 1** (sections 3 and 4 stand; this section restates the
+recommendation in the light of section 6).
+
+**What run 1 settled.**
+- O5'''s key reads the one fault on record. The live replay passed.
+- It attributes every adoption fault that is the first episode on its release (C1, 799 of 799).
+- It never attributes a second episode (C3).
+- It agrees with the built reader on every look (C5).
+- What it costs is B5g. A release's first error episode is named against that release, whatever its cause: 100
+  and 97 independent firsts, and the crossing faults that opened on the old release.
+
+**The decision, refined.** Two ways to cut the cost were considered and each is broken here:
+- **(i) Require a clean cycle on R before the onset.** This misses M5: row 2402 was clean, but M5's key is the
+  first episode however many clean cycles come before it, and a k = 0 adoption fault has none. Broken: it
+  loses C1's k = 0 plants by construction.
+- **(ii) A window after the adopt.** This is a new number in a decision path (step 1, B5e). Broken.
+
+**So the cost stays, and is carried by the WORDING the page already owes (B5g):** "first error episode on
+release X (adopted D); rollback readiness: ...", never "caused by X". The release named is always the onset
+row's release. A fault that crosses an adopt therefore names the release it started on, never the one it
+crosses into. That is the property run 1's C2 should have tested.
+
+**Recommendation (restated after run 1): O5'' unchanged, with the wording above; O3's wording on the shadow when
+asked for; O2 and O4 rejected; O1 otherwise unchanged.** A second, counted trial (section 8) tests the property
+stated here, and records the release named on every attributed run.
+
