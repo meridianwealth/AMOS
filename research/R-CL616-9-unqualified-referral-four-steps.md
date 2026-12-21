@@ -124,3 +124,39 @@ Reason: every referral discloses a failing block member (step 1), and E9 s. 4.5 
 decision-maker while the trial runs; he is that person twice over (R-CL619-3, then the look). The cost is about
 five days' delay on about nine referrals. Change set when ruled: the close relay's referral print
 (`blind_close`), its test.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl616_9_referral_hold.py` exists)
+
+### 4.1 The question
+
+Under C1, how many interim block disclosures reach the sitting before the look? Under C4', how long does a held
+referral wait? It reads no recorded event: arrivals are simulated at step 1's measured rates.
+
+### 4.2 The world
+
+Block reads arrive as a Poisson process at r_read per day, r_read in {1.5, 2.4, 3.5} (2.4 measured, step 1 of
+R-CL619-3); the block needs R more members, R in {12, 22} (12 as recorded; 22 if R-CL619-3's set-aside is ruled).
+Referrals arrive as a Poisson process at r_ref per day, r_ref in {1.0, 1.7, 2.5} (1.7 measured, step 1), until the
+look. D = 20,000 per cell.
+
+### 4.3 The arms
+
+C1: every referral before the look reaches the sitting (an interim disclosure). C4': every referral before the look
+is held until the look; its wait is the look time minus its arrival.
+
+### 4.4 Seeds
+
+6169 and 20261221, and one fresh seed passed as `--seed`, refused if equal to either.
+
+### 4.5 The decision rule (fixed now)
+
+VOID unless, on every seed, the mean time to the look at r_read 2.4, R 12 lies within 1 day of 12 / 2.4 = 5 days.
+**C4' is ADOPTED as the recommendation's evidence iff, on every seed and in every cell: (1) under C1 the chance of
+at least one interim disclosure before the look is at least 0.90; and (2) under C4' the 95th percentile of a held
+referral's wait is at most 14 days.** If (1) fails, interim disclosure is not the usual case and the
+recommendation is restated as C1 marked "unqualified reader"; if (2) fails, the hold costs too much and C2' and C1
+are re-weighed. 0.90 and 14 days are chosen a priori: "nearly always", and RP-COORD-1's own block length.
+
+### 4.6 What is NOT claimed
+
+Nothing about whether a referral is right; arrivals are modelled as Poisson at fixed rates.
