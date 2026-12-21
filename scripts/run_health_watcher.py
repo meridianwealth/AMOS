@@ -67,6 +67,15 @@ def main() -> int:
         watcher_record(".", _dt.datetime.fromtimestamp(now).isoformat(timespec="seconds"))
     except Exception:
         pass
+    # F120 / CL-1476 (R-CL1476-1, PROVISIONAL): record the last emit's wall time (L.json's mtime minus its
+    # emitted_at), once per seq, with the release the loops run. CMD-006 runs the same emit under a 120 s limit,
+    # so this is the button's duration measured all day without the button. Never breaks the cycle.
+    try:
+        from adaptive_apex.health.command_headroom import sample_emit
+        from adaptive_apex.reporting.l_emitter import CHARTER_ROOT
+        sample_emit(".", CHARTER_ROOT, _dt.datetime.fromtimestamp(now).isoformat(timespec="seconds"))
+    except Exception:
+        pass
 
     # F257 / CL-946 (R-CL946-6 PROVISIONAL, section 41): launch the batched-close shadow DETACHED only in the
     # promotion's free window: no attempt running, outside the 02:30-06:00Z quiet hours, and no batch already running.
