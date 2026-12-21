@@ -1,0 +1,37 @@
+VERIFIED     adaptive_apex/testing/exposure_overlap.p P4' (the recommendation's mechanism): in the tester cycle, for every p
+LEAD         MILESTONE_LEDGER.md                      Active strategies are NOT read across instruments: their paper return 
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le Uncounted trials: this is TRIAL 3 of the surfacing rule, counted (tria
+LEAD         MILESTONE_LEDGER.md                      Accept the known detection limit, but not on paper returns: build P4',
+VERIFIED     adaptive_apex/compliance/shortlist.py    An existing module it duplicates: shortlist.clusters links on a Pearso
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le Not void: P-COPY 1.0 / 1.0 / 1.0;
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le The low side fails in ONE cell on all three seeds: REGIME, rho 0.7: 0.
+LEAD         MILESTONE_LEDGER.md                      P2' (the other way, kept as the alternative): the trial-2 rule on pape
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le No high-side failure: every world with rho >= 0.95 surfaced at 1.0 (tr
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le World (seed 1398): SHOCK, rho 0.7; 252-return lens (P4'): 0.0185; 26-d
+LEAD         artifacts/gate/mc_cl1398_long_history_le Adopted only if trial 3 passes its pre-registration; if it fails, noth
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le Every other low-side cell is at most 0.0185 (SHOCK, rho 0.7).
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le Reused holdout: the SAME bar as trials 1 and 2 (unchanged), tested in 
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le World (seed 1398): T3, rho 0.95; 252-return lens (P4'): 1.000; 26-day 
+UNVERIFIABLE MILESTONE_LEDGER.md                      The loop's admit-and-surface ruling stands; the bar is unchanged.
+VERIFIED     adaptive_apex/compliance/shortlist.py    Small N per cell: n 252 per pair is the point; pairs with fewer than 6
+LEAD         MILESTONE_LEDGER.md                      Not recommended: step 1 shows it names 4 of 5 pairs a year of data doe
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le World (seed 1398): REGIME, rho 0.0 / 0.5 / 0.6; 252-return lens (P4'):
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le T-SECTOR 0.0 / 0.0 / 0.0;
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le World (seed 1398): REGIME, rho 0.7; 252-return lens (P4'): 0.135; 26-d
+UNVERIFIABLE scripts/mc_cl1398_long_history_lens.py   P4 stands, untested.
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le P-REGIME (the 26-day contrast at rho 0.6, REGIME) 0.954 / 0.951 / 0.95
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le Gate scripts/mc_cl1398_long_history_lens.py at 1122f35a, seeds 1398, 2
+LEAD         MILESTONE_LEDGER.md                      P1 (repair by §46.3) has no object: the 95% bar is a pre-registered ga
+UNVERIFIABLE scripts/mc_cl1398_long_history_lens.py   Hindsight labels: none; the step-1 table is reported, not used to fit.
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le Simulation leg: scripts/mc_cl1398_long_history_lens.py (a gate with an
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le The year lens fixes both of trial 2's defects: full power on rho-0.95 
+LEAD         research/R-CL1398-1-cross-instrument-exp Accept the known detection limit: no cross-instrument same-exposure re
+LEAD         research/R-CL1398-1-cross-instrument-exp Whether a fourth trial is run is HIS to say: R3 ("Record it rather tha
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le By the bar fixed in 4.5 that cell counts as a false surfacing, and the
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le (ii) a one-year instrument lens comes within one cell of the unchanged
+LEAD         research/R-CL1398-1-cross-instrument-exp Agreement: our measurement and the simulation AGREE that a 26-34 day p
+LEAD         research/R-CL1398-1-cross-instrument-exp The recommendation, restated with the results: neither option as the r
+LEAD         research/R-CL1398-1-cross-instrument-exp Own measurement: measured on the live stores (data/tester/t1_state.jso
+VERIFIED     scripts/mc_cl1398_long_history_lens.py   It fails only where a 0.7 pair spends its last 26 days at 0.95 and dou
+VERIFIED     artifacts/gate/mc_cl1398_long_history_le The governing texts (§46.3, R3) decide the route: no check moves; the 
+wrote R-CL1398-1-cross-instrument-exposure-four-steps.verify.json: commit it with the note

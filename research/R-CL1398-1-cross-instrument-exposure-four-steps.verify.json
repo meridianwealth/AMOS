@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "note": "research/R-CL1398-1-cross-instrument-exposure-four-steps.md",
+ "claims": [
+  {
+   "key": "08d91ab528695b50",
+   "claim": "Simulation leg: scripts/mc_cl1398_long_history_lens.py (a gate with an R24 literal; trial 3, NOT ADOPTED)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "Trial 3, decision NOT ADOPTED, R24 present",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "0eb3d3d543a04789",
+   "claim": "The year lens fixes both of trial 2's defects: full power on rho-0.95 copies, and it no longer reads a sell-off as a copy (rho 0 to 0.6 pairs in REGIME surfaced at most 0.05%, where the paper-window reading surfaces 95%).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "Power 1.0 at 0.95; REGIME rho<=0.6 rates<=0.0005; paper 0.95",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "0ed47dec3ef4db3e",
+   "claim": "P4' (the recommendation's mechanism): in the tester cycle, for every pair of admitted buy_and_hold strategies on DIFFERENT instruments, the trial-2 rank rule (exposure_overlap.spearman / rank_lower, lower 95% bound above CLUSTER_LINKAGE 0.7",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/exposure_overlap.py",
+   "why": "rank_lower, spearman, linkage 0.70, MIN_OVERLAP 60 exist",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "0f2ee5afc3b8fbcb",
+   "claim": "Accept the known detection limit: no cross-instrument same-exposure reading is wired, CL-1143's same-instrument overlap at intake stays the only surfacing, and the limit is recorded in exposure_overlap's docstring. Two findings go with it, ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1398-1-cross-instrument-exposure-four-steps.md",
+   "why": "Measurements only in note; docstring lacks trial 3 record",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "17aecafc4de892f4",
+   "claim": "Active strategies are NOT read across instruments: their paper return is not their instrument's, and no rule reads 26-34 paper days honestly (two trials and step 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "design reasoning; only research notes support it",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "232afa0e169ff1ea",
+   "claim": "Uncounted trials: this is TRIAL 3 of the surfacing rule, counted (trials 1 and 2 NOT ADOPTED, A10).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "trial 3 counted; ledger says two trials NOT ADOPTED",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "3014b640e2de147a",
+   "claim": "Accept the known detection limit, but not on paper returns: build P4', the rank rule on a year of the two instruments' own returns for buy_and_hold pairs, held to the SAME unchanged bar as trial 3, surfacing only, with active strategies sta",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "recommendation and step-1 figures only in research notes",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "41d4d9167759b060",
+   "claim": "Whether a fourth trial is run is HIS to say: R3 (\"Record it rather than building again on the same reading\") forbids running it in this act, and the obvious candidates, a longer window or one that excludes the latest 26 days, are named here",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1398-1-cross-instrument-exposure-four-steps.md",
+   "why": "Recommendation text only in the research note",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "436db19d2eed7b98",
+   "claim": "By the bar fixed in 4.5 that cell counts as a false surfacing, and the bar does not move (R3).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "R24 bar <=0.10 at rho<=0.70 breached in REGIME 0.7",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "4735c766517bc26c",
+   "claim": "An existing module it duplicates: shortlist.clusters links on a Pearson POINT estimate (trial 1 showed a point r cries wolf under a common shock);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/compliance/shortlist.py",
+   "why": "clusters links on pearson point estimate",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "4a029612631b87be",
+   "claim": "(ii) a one-year instrument lens comes within one cell of the unchanged bar (power 1.0; false rate at most 0.0185 outside a 26-day 0.95 regime at rho 0.7).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "One failing cell; others max 0.0185; power 1.0",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "506d73823e9355d0",
+   "claim": "Not void: P-COPY 1.0 / 1.0 / 1.0;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "P-COPY 1.0 on all seeds",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "5244fe743ebd9b62",
+   "claim": "The low side fails in ONE cell on all three seeds: REGIME, rho 0.7: 0.135 / 0.146 / 0.151 against 0.10.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "REGIME 0.7 is 0.135/0.146/0.1505",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "546f8cffc78cdb1a",
+   "claim": "P2' (the other way, kept as the alternative): the trial-2 rule on paper returns, labelled \"co-moving in this window\", not \"one exposure\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "alternative proposal; only research notes describe it",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "5d69c3a9c335bdf2",
+   "claim": "No high-side failure: every world with rho >= 0.95 surfaced at 1.0 (trial 2 failed T3 rho 0.95 at 0.79 / 0.82).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "all rho>=0.95 rates 1.0; trial-2 0.7915 in its record",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "5f1fa657dad8036c",
+   "claim": "World (seed 1398): SHOCK, rho 0.7; 252-return lens (P4'): 0.0185; 26-day contrast (trial 2's reading): 0.0295",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "SHOCK 0.7 rate 0.0185, contrast 0.0295",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "5f6c4e45301e7096",
+   "claim": "Adopted only if trial 3 passes its pre-registration; if it fails, nothing behavioural is wired and the limit is recorded.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "conditional plan; gate returned NOT ADOPTED later",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "6a6406d58a0fc880",
+   "claim": "Every other low-side cell is at most 0.0185 (SHOCK, rho 0.7).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "next-highest low-side cell is SHOCK 0.7 at 0.0185",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "6d57ec9c9a6612a8",
+   "claim": "Agreement: our measurement and the simulation AGREE that a 26-34 day paper window reads the regime, not sameness (step 1: 4 of 5 live surfacings fail a year; gate: 95% surfacing of uncorrelated pairs in REGIME), and that the year lens has t",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1398-1-cross-instrument-exposure-four-steps.md",
+   "why": "Gate half verified; 4-of-5 measurement note-only",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "7d652ec4c5450b92",
+   "claim": "Reused holdout: the SAME bar as trials 1 and 2 (unchanged), tested in a world those trials did not carry (a correlation regime: a 0.6 pair whose last 26 days run at 0.95), plus the old N, T3 and SHOCK worlds at n 252.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "same 0.10/0.95 bars; REGIME world added; n 252",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "7e69343b42b22a12",
+   "claim": "The recommendation, restated with the results: neither option as the row asks it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1398-1-cross-instrument-exposure-four-steps.md",
+   "why": "Recommendation prose only in research note",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "81c981392e054baf",
+   "claim": "Own measurement: measured on the live stores (data/tester/t1_state.jsonl, data/tester/registry.jsonl, data/cache/_daily.csv), derived from data, step 1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1398-1-cross-instrument-exposure-four-steps.md",
+   "why": "Stores exist; measured figures only in note",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "845eaa05515b6d16",
+   "claim": "World (seed 1398): T3, rho 0.95; 252-return lens (P4'): 1.000; 26-day contrast (trial 2's reading): 0.772",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "T3 0.95 rate 1.0, contrast 0.772",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "86db9836b567b79a",
+   "claim": "The loop's admit-and-surface ruling stands; the bar is unchanged.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "admit-and-surface ruling not located in what I read",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "88bda09bee15d6cd",
+   "claim": "It fails only where a 0.7 pair spends its last 26 days at 0.95 and double volatility: those days carry about a third of the year's variance (26 days at 4x variance against 226: 104 of 330, 32%), so the pair's realised correlation over the y",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1398_long_history_lens.py",
+   "why": "Only REGIME 0.7 fails; world 4x variance; 104/330, 0.779",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "89f9e639ef74f926",
+   "claim": "Small N per cell: n 252 per pair is the point; pairs with fewer than 60 shared vendor dates are not read.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/compliance/shortlist.py",
+   "why": "MIN_OVERLAP = 60 exists; N=252 in gate",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "a04417df64e6f9a1",
+   "claim": "Not recommended: step 1 shows it names 4 of 5 pairs a year of data does not support, and a field that is usually wrong is ignored (pre-mortem (i)).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "step-1 pair counts only in research notes",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "a255b0b97304c99c",
+   "claim": "World (seed 1398): REGIME, rho 0.0 / 0.5 / 0.6; 252-return lens (P4'): 0.000 / 0.000 / 0.0005; 26-day contrast (trial 2's reading): 0.963 / 0.957 / 0.954",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "REGIME 0/0.5/0.6 values match, contrast rounded",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "af1d87998617a2bb",
+   "claim": "T-SECTOR 0.0 / 0.0 / 0.0;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "T-SECTOR 0.0 on all seeds",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "c43b040fd736da3c",
+   "claim": "World (seed 1398): REGIME, rho 0.7; 252-return lens (P4'): 0.135; 26-day contrast (trial 2's reading): 0.956",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "REGIME 0.7 rate 0.135, contrast 0.956",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "c7bb786cd48e28b5",
+   "claim": "P4 stands, untested.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1398_long_history_lens.py",
+   "why": "P4 is a proposal; no source records its test status",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "ceee1f02fbf83e31",
+   "claim": "P-REGIME (the 26-day contrast at rho 0.6, REGIME) 0.954 / 0.951 / 0.956.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "0.954/0.9505/0.9555 round to claimed",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "d08067a315caffbf",
+   "claim": "The governing texts (§46.3, R3) decide the route: no check moves; the year lens fails its fixed bar in one cell, so nothing is wired and the limit is recorded.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "Fails one cell; nothing wired in exposure_overlap",
+   "run": "1111d1f4-4ed5-48d1-8044-c08732a24d27"
+  },
+  {
+   "key": "d5d732fd0df7774a",
+   "claim": "Gate scripts/mc_cl1398_long_history_lens.py at 1122f35a, seeds 1398, 20261221 and fresh 2026122114, D 2,000 per cell; record artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1398_long_history_lens_run1_1122f35a.json",
+   "why": "seeds, D 2000, record name match",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "ea539140520da7ae",
+   "claim": "P1 (repair by §46.3) has no object: the 95% bar is a pre-registered gate criterion, not a registered scenario, and R3 keeps it fixed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "gate criterion in R24 block; scenario status only in research",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  },
+  {
+   "key": "edd6ddf78d8192b8",
+   "claim": "Hindsight labels: none; the step-1 table is reported, not used to fit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1398_long_history_lens.py",
+   "why": "absence of hindsight labels not checkable in sources",
+   "run": "7166839c-e867-4445-a173-5049c3d5d82f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b5eca579-84f8-4828-8895-71beb4c54c9e",
+   "cost_usd": 0.34758989999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "6ae7c895-03b9-4e92-886b-e24123f1c638",
+   "cost_usd": 0.3614142,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "7166839c-e867-4445-a173-5049c3d5d82f",
+   "cost_usd": 0.3627238,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "1111d1f4-4ed5-48d1-8044-c08732a24d27",
+   "cost_usd": 0.3421303,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

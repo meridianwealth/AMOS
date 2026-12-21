@@ -243,8 +243,9 @@ most 0.0185 (SHOCK, rho 0.7).
 
 The year lens fixes both of trial 2's defects: full power on rho-0.95 copies, and it no longer reads a sell-off
 as a copy (rho 0 to 0.6 pairs in REGIME surfaced at most 0.05%, where the paper-window reading surfaces 95%). It
-fails only where a 0.7 pair spends its last 26 days at 0.95 and double volatility: those days carry about half
-the year's variance, so the pair's realised correlation over the year is well above 0.70, and the lens reports
+fails only where a 0.7 pair spends its last 26 days at 0.95 and double volatility: those days carry about a third
+of the year's variance (26 days at 4x variance against 226: 104 of 330, 32%), so the pair's realised
+correlation over the year is about 0.78 ((226 x 0.7 + 104 x 0.95) / 330), above 0.70, and the lens reports
 what the year shows. By the bar fixed in 4.5 that cell counts as a false surfacing, and the bar does not move
 (R3). **So P4' is NOT ADOPTED, and nothing behavioural is wired.**
 

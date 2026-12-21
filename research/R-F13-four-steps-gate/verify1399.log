@@ -1,0 +1,18 @@
+LEAD         research/R-CL1399-1-partial-coverage-fou That is a defect of the gate's truth, not of the rule, but the rule fi
+LEAD         research/R-CL1399-1-partial-coverage-fou Own measurement: measured on the live stores (data/tester/t1_state.jso
+VERIFIED     artifacts/gate/mc_cl1399_partial_coverag Verdict by the pre-registered rule: VOID. O1' and O4' gave a wrong ver
+LEAD         research/R-CL1399-1-partial-coverage-fou Change set when ruled: shortlist.evaluate (the branch after pair_cover
+LEAD         research/R-CL1399-1-partial-coverage-fou Agreement: the governing text (§46: unmeasured is not met) and our mea
+LEAD         research/R-CL1399-1-partial-coverage-fou The pre-registration provided for the simulation not supporting the re
+VERIFIED     artifacts/gate/mc_cl1399_partial_coverag Gate scripts/mc_cl1399_partial_coverage.py at 1122f35a, seeds 1399, 20
+LEAD         research/R-CL1399-1-partial-coverage-fou O4' (O1' plus bounds): as O1', except MET where the set meets the requ
+LEAD         research/R-CL1399-1-partial-coverage-fou The pre-registration's premise, that O1' and O4' are wrong in 0 draws 
+LEAD         research/R-CL1399-1-partial-coverage-fou O1': a partial pair coverage FAILS §46's effective-instrument requirem
+LEAD         research/R-CL1399-1-partial-coverage-fou Every such draw is one where pair coverage was COMPLETE (every young m
+VERIFIED     artifacts/gate/mc_cl1399_partial_coverag Reported, NOT counted as evidence (a void run): O2 was wrong in 9-11 r
+LEAD         research/R-CL1399-1-partial-coverage-fou The recommendation stands unchanged: O1', a partial pair coverage fail
+LEAD         research/R-CL1399-1-partial-coverage-fou Small N per cell: the point of the rule; a 4%-covered mean is the smal
+VERIFIED     artifacts/gate/mc_cl1399_partial_coverag The library check passed on every cell (no mismatch abort).
+VERIFIED     scripts/mc_cl1399_partial_coverage.py    Simulation leg: scripts/mc_cl1399_partial_coverage.py (a gate with an 
+VERIFIED     MILESTONE_LEDGER.md                      Addendum 1672 left the verdict to the sitting; §46 is applied, not ame
+wrote R-CL1399-1-partial-coverage-four-steps.verify.json: commit it with the note

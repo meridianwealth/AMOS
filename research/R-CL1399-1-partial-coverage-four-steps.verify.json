@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "note": "research/R-CL1399-1-partial-coverage-four-steps.md",
+ "claims": [
+  {
+   "key": "058112b4c90a6f0e",
+   "claim": "That is a defect of the gate's truth, not of the rule, but the rule fixed in 4.5 says VOID and VOID stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Interpretation of void run only in note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "09f09dad95c753c1",
+   "claim": "Own measurement: measured on the live stores (data/tester/t1_state.jsonl, data/cache/_daily.csv), derived from data, step 1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "6.71 figure only in note; ledger confirms 1.62",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "1a1e988262e1004b",
+   "claim": "Verdict by the pre-registered rule: VOID. O1' and O4' gave a wrong verdict in 8-10 cells per seed (at most 0.1175, m 5, q 0.5, loadings 0.2 / 0.8).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1399_partial_coverage_run1_1122f35a.json",
+   "why": "Decision VOID; O1 wrong in 8-10 cells, max 0.1175",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "2274fb5220c6704d",
+   "claim": "Change set when ruled: shortlist.evaluate (the branch after pair_coverage), its test, no other module.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Proposed change set; not built in code",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "2efa3974b8cc0c4d",
+   "claim": "Agreement: the governing text (§46: unmeasured is not met) and our measurement (the subset verdict follows inception dates, NOT MET 1.62 to MET 6.71 on one book) agree on O1'.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Agreement statement only in research note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "33b2dbf8af712d16",
+   "claim": "The pre-registration provided for the simulation not supporting the recommendation: the recommendation then \"rests on §46's text and the step-1 store reading alone, said so in the ask.\" It does.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Pre-registration fallback clause only in research note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "36e0d4b904bd85e9",
+   "claim": "Gate scripts/mc_cl1399_partial_coverage.py at 1122f35a, seeds 1399, 20261221 and fresh 2026122113, D 400 per cell; record artifacts/gate/mc_cl1399_partial_coverage_run1_1122f35a.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1399_partial_coverage_run1_1122f35a.json",
+   "why": "D 400, seeds 1399, 20261221, 2026122113 recorded",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "3767eee0558d2110",
+   "claim": "O4' (O1' plus bounds): as O1', except MET where the set meets the requirement with every unmeasured pair at +1, the text reporting the bound beside the partial figure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "O4' definition appears only in research note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "405b87d17d9390f0",
+   "claim": "The pre-registration's premise, that O1' and O4' are wrong in 0 draws by construction, was MINE and false: they are sound against the measured pairs, not against a longer history the estimator never sees.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Premise falsity shown by gate; authorship and reason in note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "553dd80e1618f77f",
+   "claim": "O1': a partial pair coverage FAILS §46's effective-instrument requirement in shortlist.evaluate as NOT MEASURABLE (a waiver with its reason, never passed silently), matching universe_state.assess. Reason: §46's own sentence (\"not treated as",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Recommendation only; evaluate still passes on subset figure",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "7258a18b0259e837",
+   "claim": "Every such draw is one where pair coverage was COMPLETE (every young member had at least 60 returns), so O1' returned the as-built figure on windows shorter than the 500-day truth, and sampling put it across the line.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Mechanism explanation only in research note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "7ca303ab3d48c530",
+   "claim": "Reported, NOT counted as evidence (a void run): O2 was wrong in 9-11 related cells per seed at >= 5%, up to 0.53 (m 5, q 0.5, 0.2 / 0.8) and 0.525 (m 30, q 0.5, 0.4 / 0.6), and in each of those O1' abstained on 62-100% of draws.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1399_partial_coverage_run1_1122f35a.json",
+   "why": "O2 wrong cells 11/9/11; max 0.53 and 0.525 match",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "8023cb75300f7bd3",
+   "claim": "The recommendation stands unchanged: O1', a partial pair coverage fails §46's effective-instrument requirement as NOT MEASURABLE (a waiver with its reason), matching universe_state.assess. Its evidence is §46's sentence (A, governing, full ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "Recommendation text only in research note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "b4d8271211adc508",
+   "claim": "Small N per cell: the point of the rule; a 4%-covered mean is the small-N figure it refuses.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1399-1-partial-coverage-four-steps.md",
+   "why": "rationale line only in research note",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "b97c9df2ec7c4413",
+   "claim": "The library check passed on every cell (no mismatch abort).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl1399_partial_coverage_run1_1122f35a.json",
+   "why": "Run completed with a decision; script aborts on mismatch",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "c0aefddc9f02cf7a",
+   "claim": "Simulation leg: scripts/mc_cl1399_partial_coverage.py (a gate with an R24 literal; run 1 VOID, recorded above)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1399_partial_coverage.py",
+   "why": "Script has R24 block; run 1 decision VOID",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  },
+  {
+   "key": "cf8531abc54b7493",
+   "claim": "Addendum 1672 left the verdict to the sitting; §46 is applied, not amended. MIN_OVERLAP 60 and MIN_EFFECTIVE_INSTRUMENTS 2 are untouched.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1672 left verdict to sitting; constants 60 and 2.0 unchanged",
+   "run": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e6bd134c-a6fa-4421-9f90-27b1e10e1c45",
+   "cost_usd": 0.34054749999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
