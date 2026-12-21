@@ -215,3 +215,49 @@ is named as a candidate row, not decided here.
 
 Step 4 pre-registers a gate that replays planted adopt timelines through `open_error_run` with the O5' join
 before anything is built.
+
+## 4. Step 3 restated: O5's key corrected after M9
+
+**Four-step: step 3 of 4, restated** (the section above stands, struck in its key only, as follows).
+
+**M9, measured 2026-12-21 on `data/prospecting/loop_progress.jsonl` (live root).**
+- Row 2401 is the fabric's last on r20261118-9af1181.
+- Row 2402 is the first on r20261207-0ba5bb7, and it is **clean**.
+- The error run begins at row 2403, the second cycle on the new release, because creation had not yet written
+  the new kind.
+
+**The break this finds in step 3's O5'.** Step 3 keyed the attribution on *"that run's first row is on a release
+adopted later than the loop's last clean row"*. ~~a release adopted later than the loop's last clean row~~
+**On M9 that key MISSES M5**: the last clean row before the run (2402) is already on the new release. Step 3's
+own break-test listed "Hindsight labels: M5 is the only labelled case" and still did not replay the key on
+M5's rows. That is drill step 14 skipped at step 3, and it is named here.
+
+**O5'', the corrected key, still an event and still with no number.** An open error run on a loop is
+attributed to an adoption when:
+- its first row is on release R, the newest adopted release; and
+- the loop has had **no earlier open error run whose first row is on R**.
+
+That is, it is the loop's first error episode on the new release, however many clean cycles came before it.
+
+**How O5'' behaves on each case:**
+- **M5:** the first episode on 0ba5bb7 is attributed.
+- **A fault running when an adopt lands** keeps its first row on the old release, so it is not attributed.
+  That is correct: it predates the adopt.
+- **The over-attribution (B5g) is bounded to one episode per loop per release**, with no window. A second
+  episode on the same release is not attributed.
+  - What this costs: if a later episode is the adoption's real fault and the first was not, the page names the
+    adoption on the wrong episode.
+  - The wording carries this: "first error episode on release X (adopted D)", never "caused by X".
+- **B5f stands as step 3 closed it.** Creation's rows gain `release`, so the join is on a field for all three
+  loops.
+
+**The seven-item break-test, re-run on O5''.** It is unchanged from step 3 except hindsight labels. M5's own rows
+are now replayed (M9). Step 4's gate plants the four cases M5 is not:
+- a fault crossing an adopt;
+- a clean adopt;
+- a second episode on one release;
+- a first episode many clean cycles after the adopt, which is attributed, and the cost is stated.
+
+**Recommendation (restated): O5'' with O3's wording on the shadow when it is asked for. O2 and O4 are rejected,
+and O1 is otherwise unchanged.** The reasons are step 3's. The key is corrected so that the one fault on record
+is read.
