@@ -126493,3 +126493,34 @@ LEFTOVERS (restated):
 * a runner failure counted as a failed member of the blind reader's block: built in 0317f815 as RULED by R-CL619-3 (addendum 1809); the row stays open on its other asks. `RULING CL-616`
 * RP-COORD-1's first block, half its evidence lost, asked as R-CL616-8. `RULING CL-616`
 * an unqualified reader's referral reaching the sitting before the block's look, asked as R-CL616-9. `RULING CL-616`
+
+## Addendum 1812 — F283 / CL-1443 BUILT PROVISIONAL at a19b39da: P-R40's stamp-class weights now have a reader, at R-CL-30's seam in the spawner (O2r); the drop_attention_level half is carried to CL-1407's ladder (session A15, worktree wt-A15, 2026-12-21)
+
+*Session A15, worktree wt-A15, F283-ROUTER-MATURATION-UNREACHABLE.* Built PROVISIONAL on the self-resolved four-step note `research/R-CL1443-1-stamp-weight-reader.md` (READY on `tools/ask_readiness.py` at 61f3062e; R1/V1 records 04505c40, a8fb92bc), under ruling 0766b79b; the claim row records it. Hussain reviews every provisional build after it lands.
+
+**Route (R4).** The row's claim (vault register, CL-1443): *"stamp_weights.json written each boundary by the P-R40 step; no module reads it, drop_attention_level never applied"* (`adaptive_apex/health/benchmark.py`, CL-1443's class comment). Step 1 reproduced it on this tree: `stamp_weights.json` is named only by its writer `adaptive_apex/prospecting/boundary_learning.py` (line 530) and the live-store list. The claim survives (clause (b)).
+
+**Gap (R3).** P-R40's passing learning loop stepped a weight per stamp class and nothing consumed it, so the loop's output decided nothing; the spawner's try order (`creation_feedback.prior_order`, R-CL-30) read P-R38's stamps but never the class weight learned from them.
+
+**Built (a19b39da).**
+- `creation_feedback.read_class_weights(path)` reads the store's `weights` map whole. Absent or unreadable reads `{}` (every class at its initial 1.0) and returns the reason; it never raises.
+- `creation_feedback.prior_order(cells, rows, class_weights=None)` multiplies each STAMPED cell's R-CL-30 try-weight by its row's class weight, keyed by `vindication_arms.stamp_class`, the key the step writes. A class with no numeric positive weight on record reads 1.0. An unstamped cell, which includes every shadow-slice instrument, is never weighted, so the arm P-R40 measures against stays outside the weight's reach. Still a stable descending sort and never a filter; `moved` still counts R-CL-30 labels only. `None` is the shipped order exactly.
+- `scripts/loop_background.py` `main` reads the store once per sweep, logs `stamp class weights (P-R40, CL-1443): <why>`, and passes it; the existing `stamp priors (R-CL-30)` line now carries one `class <key> x<w>` count per class, so a demoted class's deferral is visible (note section 17, the case to watch).
+
+**What it does that the check does not require.** The row asks for a reader. The build also keeps the shadow slice unweighted, logs the weighting per class so the fresh-queue starvation case of round 1 can be seen if a capped arm ever stops draining, and degrades to the shipped order on a torn or missing store.
+
+**The finding the build carries (R3, note section 17).** In a queue that drains, as the live one does (9-34% deferred per sweep, measured 2026-12-18), the reader changes WHEN a cell is tried, not WHETHER: tier3's try count equalled OFF's on every seed in both calibrated worlds, and passes moved -3 to +4. With P-R40's own near-stillness (0-4 steps in 24 phases) the loop is now wired but carries little information, which is CL-1137's finding again. Live today: `data/prospecting/stamp_weights.json` holds 4 classes, all at 1.0, so the live order is unchanged until the step moves a weight.
+
+**Not built here.** `drop_attention_level` needs a per-patch attention level, which is CL-1407's ladder (F327, parked on R-CL1407-1, R-CL1408-1, R-CL1409-1). It goes through the door as its own row in F327, by mechanism; the door refused it OWNER_UNNAMED because F327 has no open assignment, so the draft (`research/data/R-CL1443/cl1489_draft_drop_attention_level.json`) is routed to amos-assistant for its owner. Until it lands, CL-1443's disposition names that draft.
+
+Tests:
+- `tests/test_cl1443_class_weight_reader.py`: 12 collected. On b8162dd2: 8 plants RED, 1 twin GREEN, 3 twins not runnable pre-build (the keyword did not exist) (`research/data/R-CL1443/cl1443_plants_on_head_b8162dd2.out`). After: 12 passed.
+- Focused (`tools/suite_time.py focused`, test-select-4, 3 paths, 141 files, loop and store-write censuses added): 2359 collected, 2358 passed, 1 skipped; live lane: 41 collected, 38 passed, 3 failed. Two were RED at b8162dd2 too (`test_band_bound_is_declared`, `test_cost_coverage`). The third (`test_f47_held_book_series.py::test_no_member_already_in_the_book_moves`, HOLD-DPLM.LSE-1d, one extra date 2007-01-11) coincided with the live rewrite of `data/cache/DPLM_LSE_daily.csv` at 18:33:53Z inside the lane's run, and re-ran alone in the sealed live lane on this tree GREEN, 2 collected, 2 passed: ENV, not this change (`research/data/R-CL1443/cl1443_focused_build.txt`).
+- Blast: `scripts/fix_blast.py --commit a19b39da`: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (`research/data/R-CL1443/cl1443_fix_blast.json`).
+
+RULINGS: none yet. PROVISIONAL R-CL1443-1 (O2r) self-resolved under 0766b79b and routed to amos-assistant with its break-test (note sections 11 and 17). CL-1137 (maturation window) stays OPEN and holds F283.
+
+LEFTOVERS:
+- drop_attention_level unapplied: draft row for F327, owner routed to amos-assistant `CL-1443`
+
+FILES. `adaptive_apex/research/creation_feedback.py`, `scripts/loop_background.py`, `tests/test_cl1443_class_weight_reader.py` (new), `research/data/R-CL1443/` (plants, focused, fault draft) at a19b39da; `research/data/R-CL1443/cl1443_fix_blast.json` with this addendum; `MILESTONE_LEDGER.md` (this addendum).
