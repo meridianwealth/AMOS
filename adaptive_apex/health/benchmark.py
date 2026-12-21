@@ -3989,6 +3989,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CMD-006's emit duration vs its 120 s runner limit is recorded and never
     # read
     "CL-1476": "K07",
+    # legacy cache sidecars never refetched read UNDECLARED forever (CL-1400's
+    # L04 re-score, 2026-12-21)
+    "CL-1477": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

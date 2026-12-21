@@ -3342,6 +3342,15 @@ CLUSTERS = (
         tier=2,
         note="moved on 2026-12-21 by session A4 out of F118-RELEASE-GATE-CLEARING under the standing rule of addendum 1798 (Hussain, 2026-12-21, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time). CL-1186 is a kept kind (live orders or money, order path) and held back F118's PROVISIONAL claim on R-CL1468-1 (research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md, READY). It is never built, cleared or self-resolved by the move: it still waits for his ruling after its four steps.",
     ),
+    Cluster(
+        key="F353-LEGACY-SIDECARS-NEVER-REFETCHED",
+        mechanism="a cache sidecar is brought to the provenance schema only when its series is fetched again, so a sidecar whose series nothing fetches (delisted, renamed, or under an old file naming) stays pre-schema and UNDECLARED forever",
+        rows=("1477",),
+        founded_on=("1477",),
+        files=("adaptive_apex/data_vendors/market_data.py", "scripts/measure_barclose.py"),
+        tier=3,
+        note="logged 2026-12-21 by A3 from F262 / CL-1400's L04 re-score; carrier for CR-BARCLOSE-OWNER after CL-1400 folds; placeholder owner amos-assistant, who hands it DECLINED PROPOSALS at intake — F281-PROVENANCE-VENUE-LABEL: its mechanism is a missing exchange-of-origin field; this is a sidecar never rewritten at all; F319-REPEATED-BAR-STAMPS: its mechanism is repeated bar stamps in published rows; this is pre-schema sidecars no fetch rewrites; F43-TRUSTED-PREFIX-UNENFORCED: its mechanism is the trusted-prefix exclusion reaching the loop, which is built; this is fourteen files the schema writers never reach.",
+    ),
 )
 
 
@@ -3645,6 +3654,7 @@ CARRIES: dict = {
     "1017": ("M14-E24",),                 # Z02: carried after CL-992 FIXED, waits on live fills for E2-4's re-score; PROVISIONAL with Hussain (A12, 2026-12-01, CL-961)
     "1400": ("CR-PILOT-TRADE-UNIT",       # L01: the pilot re-score and the measure_pilot_trade_unit re-run, owed after CL-37/38 FIXED (A1, 2026-12-10, CL-961)
              "CR-BARCLOSE-OWNER"),        # L04: the bar-completeness re-score; its venue clause met by CL-62's ruling, ledger note fe8a297e
+    "1477": ("CR-BARCLOSE-OWNER",),       # L04: the 14 pre-schema sidecars no fetch rewrites, its "0 UNDECLARED" clause; carried after CL-1400 FIXED (A3, 2026-12-21, CL-961)
 }
 
 
