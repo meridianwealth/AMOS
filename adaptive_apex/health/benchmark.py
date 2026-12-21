@@ -3995,6 +3995,9 @@ FAULT_CLASS: Dict[str, str] = {
     # legacy cache sidecars never refetched read UNDECLARED forever (CL-1400's
     # L04 re-score, 2026-12-21)
     "CL-1477": "K05",
+    # mc_f70 guess_small reds S4 by emptying its scope, never exercising the
+    # catch
+    "CL-1485": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
