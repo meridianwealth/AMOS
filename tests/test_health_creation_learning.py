@@ -135,13 +135,19 @@ def test_all_five_creation_questions_are_named_and_zero_finds_is_unmeasured(tmp_
 
 
 def test_focus_beating_its_shadow_slice_is_improving_green(tmp_path):
+    """Changed 2026-12-21 (F02 / CL-1140, session A14). This test pinned GREEN for focus > shadow on ONE plan,
+    which is the defect: the shadow set is chosen by the same yields, so focus beats it whenever a find exists.
+    The focus-vs-shadow figure is now recorded and NOT graded; with no older plan to trend against, the grade is
+    UNMEASURED. The grading itself is pinned in tests/test_cl1140_creation_improving_trend.py."""
     _pool(tmp_path, [_reg(i, basis=f"s{i}", cell=f"C{i} 1d") for i in range(4)])
     _plans(tmp_path, [_plan("2026-09-19", 0, {"KK": .5}, finds=(3, 1), looks=(100, 100))])
     receipts, stats = analyze_creation_learning("2026-09-19", root=str(tmp_path))
-    assert _q(receipts, "improving").outcome == "GREEN" and stats["focus_finds"] == 3
+    imp = _q(receipts, "improving")
+    assert imp.outcome == "SKIPPED" and stats["focus_finds"] == 3
+    assert "Recorded, not graded" in imp.detail and "circular by construction" in imp.detail
     _plans(tmp_path, [_plan("2026-09-19", 0, {"KK": .5}, finds=(1, 3), looks=(100, 100))])
     receipts, _ = analyze_creation_learning("2026-09-19", root=str(tmp_path))
-    assert _q(receipts, "improving").outcome == "AMBER"
+    assert _q(receipts, "improving").outcome == "SKIPPED"
 
 
 def test_no_plan_ledger_names_the_two_questions_it_cannot_measure(tmp_path):

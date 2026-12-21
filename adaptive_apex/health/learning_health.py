@@ -210,6 +210,95 @@ def _max_new_bars(cell: str, since: str, on: str):
     return days * 1440 / minutes
 
 
+#: F02 / CL-1140: the trailing windows over which `H32.creation.improving` asks
+#: whether the focus arms' NEW finds fell below what their own earlier rate
+#: predicts. A doubling ladder of two, four and eight weeks, chosen a priori as
+#: scales (one is too short to see a stall at today's find rate, one too long to
+#: see a recent one). Disclosed: the live plan ledger was measured at all three
+#: before this was written (2026-12-21: 14d p=0.56, 28d p=0.18, 56d p=3.9e-6).
+IMPROVING_WINDOWS_DAYS = (14, 28, 56)
+#: One-sided lower control limit: the Shewhart three-sigma tail (0.00135),
+#: chosen a priori, Bonferroni-divided over the windows actually measured.
+IMPROVING_ALPHA = 0.00135
+
+
+def _poisson_cdf(k: int, mean: float) -> float:
+    """P(X <= k) for X ~ Poisson(mean), summed in log space."""
+    import math
+    if mean <= 0:
+        return 1.0
+    total, term = 0.0, math.exp(-mean)
+    for i in range(k + 1):
+        if i:
+            term *= mean / i
+        total += term
+    return min(total, 1.0)
+
+
+def _improving_trend(plans, newest, focus):
+    """(outcome, detail) for H32.creation.improving (F02 / CL-1140).
+
+    The spec asks that the vindication metric trend up against its no-learning
+    counterfactual on a control chart. The shadow slice cannot be that
+    counterfactual here: it is chosen by the same yields it is compared with,
+    so focus beats it whenever any find exists, and the check read GREEN on all
+    430 plan rows while the focus find rate halved. This asks instead whether
+    the focus arms' finds in each trailing window fell below the lower control
+    limit of their own earlier rate, a test a stall CAN fail. AMBER names the
+    worst window. A window whose counters went backwards is named, never graded.
+    """
+    import datetime as _dt
+
+    def on(p):
+        try:
+            return _dt.date.fromisoformat(str(p.get("run_on"))[:10])
+        except ValueError:
+            return None
+
+    def counts(p):
+        arms = p.get("arms") or {}
+        looks = sum(int((arms.get(a) or {}).get("looks") or 0) for a in focus)
+        finds = sum(int((arms.get(a) or {}).get("finds") or 0) for a in focus)
+        return looks, finds
+
+    d_new = on(newest)
+    l1, f1 = counts(newest)
+    measured, backwards = [], []
+    for w in IMPROVING_WINDOWS_DAYS:
+        older = [p for p in plans if d_new and on(p) and on(p) <= d_new - _dt.timedelta(days=w)]
+        if not older:
+            continue
+        base = older[-1]
+        l0, f0 = counts(base)
+        if l0 <= 0 or f0 <= 0:
+            continue
+        dl, df = l1 - l0, f1 - f0
+        if dl < 0 or df < 0:
+            backwards.append(f"{w}d (from plan {base.get('run_on')})")
+            continue
+        if dl == 0:
+            continue
+        expected = f0 / l0 * dl
+        measured.append((_poisson_cdf(df, expected), w, df, expected, dl, base.get("run_on")))
+    if not measured:
+        why = ("UNMEASURED - waiting on: a plan row at least 14 days older than the newest "
+               "with finds on the focus arms")
+        if backwards:
+            why += "; the focus look or find counter went backwards over " + ", ".join(backwards)
+        return "SKIPPED", why
+    limit = IMPROVING_ALPHA / len(measured)
+    worst = min(measured)
+    p, w, df, expected, dl, base_on = worst
+    line = "; ".join(f"{m[1]}d {m[2]} find(s) in {m[4]} looks against {m[3]:.1f} expected (p={m[0]:.2g})"
+                     for m in sorted(measured, key=lambda m: m[1]))
+    if p < limit:
+        return "AMBER", (f"the focus arms' find rate fell below the lower control limit of its own "
+                         f"earlier rate over {w} days (since plan {base_on}: {df} find(s) in {dl} looks "
+                         f"against {expected:.1f} expected, p={p:.2g} < {limit:.2g}); {line}")
+    return "GREEN", (f"the focus arms' new finds sit within the lower control limit of their own "
+                     f"earlier rate at every window (limit {limit:.2g}): {line}")
+
+
 def analyze_creation_learning(run_on: str, root: str = ".",
                               ) -> Tuple[List[CheckReceipt], Dict[str, object]]:
     """H32 for the creation loop, MEASURED from its own logs (built
@@ -423,11 +512,12 @@ def analyze_creation_learning(run_on: str, root: str = ".",
                f"{len(shadow)} shadow arm(s); plan {newest.get('run_on')})",
                f"plan_run_on={newest.get('run_on')}", (20, "Edge screen"))
         else:
-            cr("improving", "GREEN" if fy > sy else "AMBER",
-               f"finds per look: focus {fy:.5f} ({ff}/{fl}) vs shadow "
-               f"{sy:.5f} ({sf}/{sl}) - the learned allocation "
-               + ("beats" if fy > sy else "does not beat")
-               + " its no-learning shadow slice (P-R5)",
+            outcome, detail = _improving_trend(plans, newest, focus)
+            cr("improving", outcome,
+               detail + f". Recorded, not graded: focus {fy:.5f} ({ff}/{fl}) "
+               f"vs shadow {sy:.5f} ({sf}/{sl}) finds per look - circular by "
+               "construction, since the plan puts an arm in the shadow set "
+               "exactly when its yield is at or below the pool's (CL-1140)",
                f"plan_run_on={newest.get('run_on')}", (20, "Edge screen"))
     cr("not_overfitting", "SKIPPED",
        "UNMEASURED - waiting on: a planted-world score series beside the "
