@@ -358,5 +358,30 @@ live legs unchanged.**
    - **Criterion pooling, fixed here before any prediction:** every invariant
      of the gate is scored PER family and PER seed; nothing is pooled.
 
+## 1a. Step 1 — a break found after step 3, measured on the stores (supersedes 3.6's claim that frozen legs "read unchanged")
+
+Found while designing step 4's invariant I1. Section 3.6 said every frozen leg
+reads the legacy form because `t0_frozen.jsonl` params carry no form key. That
+holds for `t0_parity._rule_signals` on frozen params, and **it is false for the
+live paper path.**
+
+- `scripts/loop_bars.py` `decide` (the broker-bar decision) calls
+  `_rule_signals(family, forward_params(dict(row)), series)`, and
+  `adaptive_apex/testing/holder_restatement.py` calls `forward_params(s)` per
+  registry row.
+- Measured 2026-12-21 with `averaged_position.params_basis` on
+  `data/tester/registry.jsonl`: **all 5 registry rows of the three families
+  (S-BG-7903, S-BG-14325, S-BG-10924, S-BG-0238, S-BG-10385) read
+  `BASIS_DERIVED`** — *"re-derived from family, instrument and interval — a
+  row admitted before the store"* — and `forward_params` returns exactly the
+  family candidate (`{'n': 14, 'lower': 0.2, 'upper': 0.8}`,
+  `{'N': 20, 'M': 10}`, `{'fast': 12, 'slow': 26, 'signal': 9}`).
+
+| Option | Break, measured |
+|---|---|
+| **3.6 item 1 as written** (candidate gains `entry: "cross_up"` / `tie: "strict"`) | **Switches all 5 live paper legs to the new form** on their next broker bar, through `forward_params`' DERIVED branch — exactly S-B's and B-A's break (1), which the option claimed to remove. Not adoptable as written. |
+| **Q — a re-derivation is pinned to the rule form in force when the row was admitted.** A table `RULE_FORMS = {family: {key, legacy, form, effective}}`; `derived_params` (the DERIVED branch) adds `key: legacy` for a row whose admission date (`verified_on`, read on every registry row above) is before `effective`, else `key: form`. Stored and station params are untouched and read legacy by the rule's default. | (1) A row with no readable admission date: must REFUSE, never guess (the module's own *"Never a guess"* in `loop_bars.decide`); counted by the gate. Measured: 5 of 5 rows carry `verified_on`. (2) Pins by DATE, the `convention_as_of(on=...)` precedent in the same module; a row admitted on the cutover day itself takes the new form, so `effective` is the first day after the build lands. (3) Adds one reader of `verified_on` to the forward path; the gate must hold every DERIVED row's path byte-identical. |
+| **P — the new form in the sweep only, the candidate left legacy** | The candidate stops being a member of its own grid's form: `family_convention.convention()` reads the candidate as the family's convention, so the convention and every spawned member would disagree on the rule. Not adoptable. |
+
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
