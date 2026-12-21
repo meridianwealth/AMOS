@@ -6,9 +6,11 @@ F76-BREADTH-RULING-WORDS, row CL-246. Session A4, worktree wt-A4, 2026-12-21. Th
 those four steps, each in its own commit. The ruling itself, BH at q 0.15 read weekly (dated note under addendum 1232),
 is Hussain's and is not re-asked (R2): only the day the week turns is in question.
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (struck 2026-12-21 at step 4: the note now carries all four steps)
 
-**Agreement:** pending the step-4 results; steps 1-3 agree that the three anchored options read the ruled scheme once a week and differ only in latency, and that daily reading departs from the ruling.
+**Simulation leg:** scripts/mc_rcl246_1_week_anchor.py
+
+~~Agreement: pending the step-4 results~~ (struck 2026-12-21: the agreement is stated with the round-2 results, section 6)
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our store
 
@@ -206,3 +208,52 @@ came out (section 5) and is not pooled with round 2 for the verdict.
   `artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json`.
 
 **Prediction, written now:** the plant holds (O4 above O1 by more than 0.02 at both seeds), and CONFIRM O1.
+
+## 6. Step 4 results, round 2, against the pre-registration as re-registered at 5b2873b1
+
+Gate `scripts/mc_rcl246_1_week_anchor.py` at 49400c1d, edited alone after the re-registration and run once as
+committed. Record `artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json`; console
+`research/cl246/gate_run_2026-12-21_r2.txt`. 500 replicates per world per seed; windows within the store's last 26
+weeks, with a median of 23,233 looks a window (about 1,160 a family).
+
+| Seed | World | O1 Monday | O2 Saturday | O3 Sunday | O4 daily |
+|---|---|---|---|---|---|
+| 2462 | NULL false-admission rate | 0.3736 | 0.3912 | 0.3910 | 0.4901 |
+| 24620 | NULL false-admission rate | 0.3786 | 0.3954 | 0.3932 | 0.4975 |
+| 2462 | ALT median latency, days (share admitted) | 3 (1.00) | 1 (1.00) | 2 (1.00) | 1 (1.00) |
+| 24620 | ALT median latency, days (share admitted) | 3 (1.00) | 1 (1.00) | 2 (1.00) | 1 (1.00) |
+
+**Verdict, by the rule fixed at cae9d3bb as re-registered at 5b2873b1: CONFIRM O1.**
+- **The plant holds:** O4 exceeds O1 by 0.1165 and 0.1189, far past 0.02 at both seeds. Reading daily is more looks at
+  accumulating data, and the gate sees it.
+- **Green:** O2 is within 0.0176 and 0.0168 of O1, and O3 within 0.0174 and 0.0146, inside the 0.02 materiality at both
+  seeds.
+- The prediction held on the plant and the verdict. It was wrong on the closeness: O2 and O3 are 0.015-0.018 above O1,
+  not within 0.01. That is still inside the bar, but near it, and in the same direction at both seeds. A Saturday or
+  Sunday mark reads a week's Friday looks a few days sooner, and on this Friday-heavy store that is slightly more looks
+  per reading in the window. The ISO Monday is the strictest of the three, not merely equal to them.
+
+**A finding outside this ruling, carried and not acted on.** At today's look density the NULL false-admission rate is
+about 0.37-0.38 for each null family over 13 weekly readings: BH at q 0.15 controls each reading, and 13 readings of
+accumulating data compound it. The ruled q 0.15 *read weekly* (dated note under addendum 1232) was measured by A6's
+loss on a different look density (`research/R-CL246-CL247-breadth-ruling-words.md`). Whether the ruled bar still holds
+at today's density is a question about the ruling, not about the day the week turns. It is the §46.3 / R2 route's,
+with its own evidence and his ruling, and it is never taken in this act. It is inert today, because 0 of 44,109 looks
+carry a p-value. It is routed to amos-assistant as a candidate fault, and this note is its evidence.
+
+**Agreement:**
+
+- **Where the legs agree:** the store (step 1), the sources (step 2: ISO's week is the code's own library's and RFC 3339's
+  convention; Johari et al.: repeated reads of a fixed-horizon test inflate error) and the simulation (round 2) agree. A
+  weekly mark keeps the reading to the measured scheme, daily reading raises false admission by about 0.12, and the
+  three anchors differ by under 0.02, the ISO Monday being the strictest.
+- **Where they disagree:** Johari et al. argue continuous monitoring can be valid. That needs always-valid p-values,
+  which the screen's calibrated p is not (step 3.1), so it does not apply here.
+- **Carried, not hidden:** round 1's plant failed on sparse windows and is reported as it came out (section 5). The
+  null rate of about 0.37 at today's density is a question for the ruled bar (above).
+
+### 6.1 R-CL246-1, as it now stands
+
+**R-CL246-1 (self-resolved, PROVISIONAL, addendum 718): the weekly mark falls on the ISO 8601 Monday, as shipped at
+ed6aa38e.** Recommendation: confirm. **What reopens it:** a schedule in which the anchor moves the false-admission rate
+by more than 0.02, or a p-value that is always-valid, which would make daily reading admissible.
