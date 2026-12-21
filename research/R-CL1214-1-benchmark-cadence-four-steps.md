@@ -17,8 +17,8 @@ The defect claims, each with its file and quote.
 
 CL-1214, vault `05-build/open-items.md`: *"The fault-class benchmark ... is run by no loop or schedule and
 nothing asks how old it is: its last run over every class was 2026-10-03"*. Step 2 of the routing, the
-failing thing's own docstring, `scripts/run_health_benchmark.py`: *"py -3.14 scripts/run_health_benchmark.py
-# seed 1 + a fresh seed"* - a command run by hand; the docstring names no schedule and claims none. Step 3,
+failing thing's own docstring, `scripts/run_health_benchmark.py`, its first usage line:
+*"py -3.14 scripts/run_health_benchmark.py (hash) seed 1 + a fresh seed"* - a command run by hand; the docstring names no schedule and claims none. Step 3,
 provenance and scope: `adaptive_apex/health/benchmark.py` is register `I31 HC-BENCHMARK`, *"does the checker
 catch the NEXT fault of each kind?"*, the ratified substitute for an independent reader (R-F21-1, addendum
 775). A substitute for review that is never re-run answers the question as of its last run only; clause (b),
@@ -164,7 +164,59 @@ Age bound on a planted flip (CL-1273):
 - `question_proof.receipt_from`'s aimed-family cover has the same unbounded age (1.1, last item). It belongs
   to the same reading and takes the same bound in the build; it is not a separate number.
 - The struck 2026-11-29 worktree row (30 NOT PLANTED, no stores) is still read by `planted_flips` and by
-  `hunt_list`. Its stores block says `live: None` like the 2026-10 rows (the field post-dates them), so it
+  `hunt_list`. ~~Its stores block says `live: None` like the 2026-10 rows (the field post-dates them), so it
   cannot be dropped by that field alone; `head` d2eb8a15/9343e67e is named in CL-993. Not built here: a reader
   that drops rows by `stores.live is False` is the honest rule and drops nothing today, since the field was not
-  written as False on that row. Recorded, not acted on.
+  written as False on that row. Recorded, not acted on.~~ *(Dated correction, 2026-12-21, same session, checked
+  by reading `adaptive_apex/health/benchmark.py`: the rule already exists. `on_live_stores` admits a row with
+  no `stores` block only if dated before `LIVE_STORES_UNPROVEN_FROM = "2026-10-28"`, so the 2026-11-29 row is
+  OUT and the 2026-10 rows are IN; "live None" above was my script printing a missing block. The build reads
+  the history through `on_live_stores`, so the K09 and K18 flips of that row stop counting.)*
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Fetched 2026-12-21 by a research leg of this session (full text unless marked), graded on addendum 411's
+scale. The question at the breaks: (a) periodic, on-change or by-hand re-running of a fault-plant check; (b) how
+long a past pass may be trusted.
+
+| # | Source | Read | Grade | Bears on |
+|---|---|---|---|---|
+| S1 | Petrovic, Ivankovic, Fraser, Just, "Practical Mutation Testing at Scale: A view from Google", IEEE TSE 2021, arXiv:2102.11378 (https://arxiv.org/html/2102.11378v2) | full text | B: peer-reviewed but one company, not replicated; Google sells no mutation tool | (a), ARGUES THE OTHER WAY: against fixed-period recomputation |
+| S2 | Google SRE Book, ch. 17 "Testing for Reliability", O'Reilly 2016 (https://sre.google/sre-book/testing-reliability/) | full text | B: practitioner text; Google sells cloud services; no measured figure | (a) on-change; (b) a pass is tied to a change |
+| S3 | Principles of Chaos Engineering, principlesofchaos.org, last update 2019-03 | full text | C: a manifesto, no measurement | (a) automated over by hand |
+| S4 | NIST, "Recommended Calibration Interval" (https://www.nist.gov/node/433671) | full text | B: NIST sells calibration services; guidance, not measurement | (b) interval set locally, refined from observed results |
+| - | OIML D 10 / ILAC-G24 (2007; 2022 copies); Basiri et al. 2016, IEEE Software (arXiv:1702.05843) | fetched, text unreadable (compressed binary) | NOT USED | - |
+
+Quotes, verbatim:
+
+- S1, against a fixed period (the source that argues the other way): *"It would be even more expensive to keep
+  re-computing the mutation score in any fixed time period"*; and its answer: *"we implemented diff-based
+  mutation testing: Mutants are only generated for lines that are changed."* Scope: mutants judge whether
+  TESTS are adequate for code under review; S1 states no rule for re-checking unchanged code, and names its own
+  limit: *"only a fraction of all possible mutants are generated and evaluated"*.
+- S2, on-change: *"This monitoring doesn't have to happen continuously—you only need to run new combinations
+  that are the result of either team cutting a new release."* And on what a pass is worth: *"Each test that
+  passes both before and after a change reduces the uncertainty for which the analysis needs to allow."*
+- S3, by hand: *"Running experiments manually is labor-intensive and ultimately unsustainable."* followed by
+  *"Automate experiments and run them continuously."* No frequency, no cost model.
+- S4, expiry: *"NIST does not require or recommend any set recalibration interval for measuring instruments,
+  devices"*; and how one is set: *"Recording and analyzing the resulting data in control charts can be used to
+  characterize the short and long-term behavior"*.
+
+### 2.1 What the sources do to the step-1 options
+
+- **C-0 (by hand) is refuted by S3 and by our record** (78 days unrun): no source defends a manual cadence.
+- **C-chg is what S1 and S2 recommend, and it is broken here on two grounds S1 itself names.** S1's unit is a
+  changed LINE with a known test; our benchmark plants by CLASS with no class-to-file map (1.2), and our
+  detectors fail on moved DATA as well as moved code (a store-reading class is a function of the live stores,
+  which change every night). S1 gives no rule for re-checking what did not change, which is exactly the K03
+  case: its regression is not attributed to one commit. So on-change cannot be the backstop; a periodic run can.
+  S1's cost argument stands, and it is why the cadence is the weekly tier and not nightly (C-1 breaks on cost
+  in 1.2 already).
+- **Expiry (b): no source gives a multiple of the cadence.** S4 says the interval is set locally and refined
+  from observed results; S2 ties a pass to a change. With health code changing on 50 of 78 days (1.1), S2's
+  rule ("a pass is good until the code changes") is the head bound B-head, which 1.2 breaks. The bound is
+  therefore grade E: chosen by our own simulation (step 4), and refined from the record as S4 directs (the build
+  names each class's age nightly, which is S4's control-chart data for the next revision).
+- **Supersession** is S2's rule applied per class: the newer run is the evidence; the older pass "reduces
+  uncertainty" only until the newer one replaces it. No source argues against reading the newest evidence.
