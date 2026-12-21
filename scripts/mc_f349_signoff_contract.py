@@ -138,11 +138,19 @@ def g3(reg, as_of):
 def registry_grid(lines):
     base = ER.build_default_registry()._records[("BTC-USD", "kraken")]
     wrong_g3 = wrong_g0 = raised = n = 0
+    unregistrable = []
     for exp, assessed in itertools.product((-5, 0, 30), (-200, 3)):
         rec = dataclasses.replace(base, expires_on=AS_OF + dt.timedelta(days=exp),
                                   assessed_on=AS_OF + dt.timedelta(days=assessed))
         reg = ER.EligibilityRegistry(traded_universe=frozenset({"BTC-USD"}))
-        reg.register(rec)
+        try:
+            reg.register(rec)
+        except ER.RegistryMisuse as exc:
+            # Correction after the first run (no cell scored): a pre-registered cell the
+            # registry's own invariant refuses ("expiry must follow assessment") holds no
+            # record to judge. Counted and reported, never scored.
+            unregistrable.append(f"expires {exp:+d}d, assessed {assessed:+d}d: {exc}")
+            continue
         want_block = exp <= 0 or assessed > 0
         n += 1
         try:
@@ -153,7 +161,7 @@ def registry_grid(lines):
         ready0, _ = reg.g1_ready()
         wrong_g0 += ready0 == want_block
     lines.append(f"R-CL1170-1 grid: {n} records; G3' disagreements {wrong_g3}, raised {raised}; "
-                 f"G0 disagreements {wrong_g0}")
+                 f"G0 disagreements {wrong_g0}; unregistrable cells {len(unregistrable)}: {unregistrable}")
     return wrong_g3, raised
 
 
