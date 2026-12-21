@@ -1,0 +1,27 @@
+== 1 attack the check's own claim: adversarial rows
+PASS summary None refuses -- REFUSED: 1 screen episode(s) in the window carry a line no known screen version wrote; the
+PASS summary with leading space refuses -- REFUSED: 1 screen episode(s) in the window carry a line no known screen version wrote; the
+PASS calibrated line, no verdict words refuses -- REFUSED: 1 screen episode(s) in the window carry a line no known screen version wrote; the
+PASS instrument missing refuses -- REFUSED: 1 screen episode(s) in the window name no instrument, so no source can be credite
+PASS instrument blank string refuses -- REFUSED: 1 screen episode(s) in the window name no instrument, so no source can be credite
+PASS ISO datetime date reads by its day
+PASS date None is outside every window
+PASS an OPENED row is not an episode
+PASS a later RESOLVED of the same trial wins
+PASS the legs clause does not flip a calibrated verdict
+== 3 vary the world size
+PASS 0 rows refuses
+PASS 1 row, a table equal to the incumbent, passes (tie)
+PASS 1,000,000 rows read -- 1.08 s, (b) PASSES: table 1.0000 >= incumbent 0.5000, each standardi
+== 4 try the obvious fix and show it is wrong
+PASS pooled (the literal Q-0 read) passes this table
+PASS an unweighted mean of version rates (the other obvious fix) is not the incumbent's own rate -- unweighted 0.518 vs pooled 0.430
+PASS standardised fails it: worse within the calibrated stratum, level-ish within sign -- tab 0.4000 inc 0.4300
+== 5 run it where I did not write the tests: the live pool
+PASS live window reads; the empty table refuses on its missing strata -- REFUSED: the table ran no episode under sign, calibrated, which the incumbent ra
+PASS live incumbent episodes classified -- {'sign': (8643, 11461), 'calibrated': (378, 1724)}
+== 7 walk it on the AST, not on a string
+PASS no clock or randomness imported -- ['__future__', 'dataclasses', 'typing']
+PASS no open() call: a pure reader of rows supplied
+FAIL read_yield returns from refused() or the one verdict -- 6 returns
+1 FAIL: read_yield returns from refused() or the one verdict

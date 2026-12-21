@@ -126358,3 +126358,44 @@ LEFTOVERS:
 RULINGS: none yet. CL-1418 and CL-1486 are engineering ("no" in Needs-a-ruling); there is no self-resolved reading.
 
 FILES. `adaptive_apex/governance/store_write_census.py`, `adaptive_apex/governance/verify_record.py`, `adaptive_apex/governance/refetch_record.py`, `adaptive_apex/health/checkers/grounded.py`, `adaptive_apex/health/harmony_nightly.py`, `adaptive_apex/health/backfill.py`, `adaptive_apex/health/crew_page.py`, `tests/test_cl1104_scheduled_store_writes.py`, `tests/test_cl1418_scheduled_writes_kill_safe.py` (new), `research/R-CL1418-scheduled-backlog.md` (new) at 03e3fa5f; vault `05-build/open-items.md` rows CL-1418 (FIXED) and CL-1486 (new) at 7d1f8414; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1807 — F336 / CL-1416 the (b) reader BUILT PROVISIONAL: criterion (b) of the cutover comparison read by the pre-registration's words, per screen version, standardised to the incumbent's mix, and refused rather than guessed (session A11, worktree wt-A11, 2026-12-21)
+
+Session A11, worktree wt-A11. Cluster F336-CREATION-OFF-TABLE-SOURCE, re-handed by amos-assistant on 2026-12-21. Built PROVISIONAL under ledger 0766b79b on the READY four-step note `research/R-CL1416-2-cutover-power.md` (recommendation Q-4; prereg fca84d24, gate 41e118d1, results 50f2a29a; R1/V1 records f5d13a1d under the spend approved in addendum 1798). R-CL1416-1 Q2 is NOT ruled.
+
+**The gap, with its file and quote.** `data/prospecting/cutover_preregistration.md` (2026-09-01) words criterion (b) as *"Edge-screen episodes on each source's candidates that found edge concentration meeting the screen's own recorded threshold, divided by episodes run."* No library module read it. The only reading was gate d4d10c95's judge `final_pass`, withdrawn in the Q2 note. The boundary comparison (G3 of `research/R-CL1416-ob-reader.md`) had nothing to read (b) with, and the nearest shape to copy pooled across the mid-phase screen change. Gate 41e118d1's C4 shows that pooling hands an EQUAL table its (b) leg 0.895-0.910 of the time.
+
+**The build.** `adaptive_apex/prospecting/cutover_yield.py` (new):
+- `screen_verdict` classifies a RESOLVED screen line by its own version's words: calibrated (`screen_core.ScreenOutcome.result_summary`) or the sign rule.
+- `read_yield(pool_rows, start, end, on_table, on_incumbent)` counts episodes per source and version, newest RESOLVED row per trial id, overlap counted for both. Each source's rate is standardised to the INCUMBENT's version mix (the phase's own counts; no new number). The table passes when it is at least the incumbent, so ties pass, in the pre-registration's words.
+- It REFUSES (verdict None, with the reason) on an unclassified line, an episode naming no instrument, a version the table never ran (an absent rate is never 0), or an empty window.
+- Every read carries the pooled rates and `b_passes_pooled` beside the standardised verdict, so either answer to Q2 reads from one record.
+
+**What it does that the check does not require (R3).** The refusals; the pooled read carried alongside; and per-tick attribution predicates for G3 in place of today's proxy.
+
+**Evidence.**
+- `tests/test_cl1416_b_reader.py`: 11 collected, 11 passed. With the module absent, as on HEAD f87fd94a, the file errors at collection. The RED plant (a mix-biased table that pooled passes and standardised fails) and its GREEN twin (equal within each version: a tie, which passes) are both in it.
+- Break test F336#4 (`research/data/R-CL1416/breaktest_b.py`, 7 of 7 items evidenced, run 2 0 FAIL). Item 1 CAUGHT in-test an episode naming no instrument, which the first build dropped from both sources silently. It now refuses and is pinned.
+- Focused (`tools/suite_time.py focused --paths` the module and its test `--run`, with the store-write census): 22 collected, 22 passed.
+- Live, read-only (`research/data/R-CL1416/b_reader_live_measure_2026-12-21.txt`, derived from data, `data/trials/kc4_pool.jsonl` at evidence@844960e9da02 and the 120-row table), window 2026-10-01..2026-12-21:
+  - sign: incumbent 8,643/11,461, table 1,027/1,212;
+  - calibrated: incumbent 378/1,724, table 30/134;
+  - 0 unclassified;
+  - standardised: table 0.7658 against incumbent 0.6842 (pooled: 0.7853 against 0.6842).
+  This is today's proxy, NOT the cutover read.
+- The reader matches gate 41e118d1's own `measure` run today, to the episode. The 2026-12-18 gate record's calibrated 284/1,256 differs because the store grew. Rows dated on or before 12-18 landed after that read (378 calibrated rows are dated 12-18), and the pool keeps no write time.
+- Note: `research/R-CL1416-b-reader.md`.
+
+**LIMITS.**
+- L1: the pool's `date` is not its write time, so G3 must read (b) only once the phase's rows have settled, and must say how it knows.
+- L2: today's table stands in for each tick's until G3 attributes by tick.
+
+**LEARN (drill step 23).** The break test's adversarial rows found an unattributed episode silently dropped. The refusals had been written for the verdict and not for the attribution. The skipped step is R4 clause (b), silence is not an explanation, applied to my own reader's inputs before its outputs.
+
+RULINGS: CL-1416 — the (b) reader BUILT PROVISIONAL on R-CL1416-1 Q2's recommendation Q-4 (ledger 0766b79b); R-CL1416-1 Q2 — not ruled, READY, the ask goes to Hussain through amos-assistant with this build's report; recommendation Q-4 (no power re-ruling; (b) by its words, standardised to the incumbent's screen-version mix, a KC4-counted clarification).
+
+FILES. `adaptive_apex/prospecting/cutover_yield.py` (new), `tests/test_cl1416_b_reader.py` (new), `research/R-CL1416-b-reader.md` (new), `research/data/R-CL1416/b_reader_live_measure.py`, `research/data/R-CL1416/b_reader_live_measure_2026-12-21.txt`, `research/data/R-CL1416/breaktest_b.py`, `research/data/R-CL1416/breaktest_b_2026-12-21_run1.txt`, `research/data/R-CL1416/breaktest_b_2026-12-21_run2.txt` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL1416-1 Q2 ruling, then the stratified read confirmed or switched to pooled `CL-1416` (RULING)
+- the boundary comparison that writes the flip (G3 of research/R-CL1416-ob-reader.md), on the O-B and (b) readers, with L1's settle rule `CL-1416` (BUILD)

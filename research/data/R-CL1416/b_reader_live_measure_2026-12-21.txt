@@ -1,0 +1,14 @@
+window 2026-10-01..2026-12-18, table rows 120
+  sign: incumbent 8643/11461, table 1027/1212, weight 0.8736
+  calibrated: incumbent 367/1659, table 26/123, weight 0.1264
+  unclassified 0
+  pooled: incumbent 0.6867378048780488, table 0.7887640449438202, b_passes_pooled True
+  standardised: incumbent 0.6867378048780488, table 0.766941529026118
+  (b) PASSES: table 0.7669 >= incumbent 0.6867, each standardised to the incumbent's screen-version mix (Q-4, PROVISIONAL R-CL1416-1 Q2)
+window 2026-10-01..2026-12-21, table rows 120
+  sign: incumbent 8643/11461, table 1027/1212, weight 0.8692
+  calibrated: incumbent 378/1724, table 30/134, weight 0.1308
+  unclassified 0
+  pooled: incumbent 0.6841865756541524, table 0.7852897473997028, b_passes_pooled True
+  standardised: incumbent 0.6841865756541524, table 0.7658369422257968
+  (b) PASSES: table 0.7658 >= incumbent 0.6842, each standardised to the incumbent's screen-version mix (Q-4, PROVISIONAL R-CL1416-1 Q2)
