@@ -1,9 +1,10 @@
 {
- "addendum": 1353,
+ "addendum": 1791,
  "cluster": "F233-CLOSE-LOCALISATION-COST",
  "dispositions": {
+  "1348": "DONE",
   "878": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A13"
+ "session": "A11"
 }
