@@ -319,3 +319,5 @@ first sample to fire the trigger would be the shape the plug-in handles.
 station prints "anytime-valid". Vault (what was ruled): K6, addendum 1654. Research (what is known):
 S3, S4. The code disagrees with the ruling because the build was deferred to a trigger, not because
 either is stale; the trigger fired (step 1.0), so the code moves.
+
+**Simulation leg:** scripts/mc_r_cl1086_2_eb_width.py (R24 literal; run of record artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json). Built at 0db0e595, ledger addendum 1801.
