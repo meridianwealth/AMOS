@@ -1,0 +1,449 @@
+{
+ "version": 1,
+ "note": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+ "claims": [
+  {
+   "key": "055b576d32221fd8",
+   "claim": "(3) the loaded reading still gates nothing;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl351_cache_pair_journal.py",
+   "why": "Docstring: j5_reading gates nothing, per ruled CL-469",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "0b966d7e713be825",
+   "claim": "Ceiling: 0.15; Share of samples under: 0.726; Median wait: 0 s; p90 wait: 150 s; Never quiet before the window ended: 2/720",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "0.726, 0s, 150s, 2/720 match",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "0bcbfefaaf3b4ae7",
+   "claim": "Quantiles: p05 0.051, p25 0.070, p50 0.093, p75 0.167, p95 0.231, max 0.269.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "quantiles match exactly",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "0e0a866bad44e034",
+   "claim": "They disagree on the ceiling: the store has no J5 reading between 0.09 and 0.38, so the number is step 4's to measure, not this step's to choose.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "Note's table shows only 0.092 and 0.382 readings",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "198d3686a8a5d23e",
+   "claim": "Small N per cell: the quiet record is one evening (named above); step 4 is 3 runs per load level, which is 1015's own N.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "break-test statement only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "1ae0f0e613c3cf56",
+   "claim": "Gate bfce56c7, the same gate with only its prereg field naming c8de5d45, run once as committed (research/cl1468/gate_run_2026-12-18_r3.txt, record artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Record and txt exist; prereg names c8de5d45; sha unchecked",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "289818b6cfe6261e",
+   "claim": "Burners: 32; Median busy (round 3): 0.723; Round 3 ratios: 9.08, 14.12, 10.64; Round 3: FAIL; Pooled (9 runs): FAIL",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Level 32 median 0.723, 9.08 fails, pooled fails",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "2b537842c49bff6d",
+   "claim": "Plant: FAILED in all three rounds (1, 0 and 1 of 3 below 10 at 32 burners).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "plant_red false all rounds; below-10 counts 1,0,1",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "2be85e964a9345c0",
+   "claim": "research/cl1468/sample_busy_share.py sampled the machine's busy share the way j5_reading does (psutil.cpu_percent over 10 s), 720 samples, 2026-12-18 21:16Z to 23:16Z (research/cl1468/busy_samples_2026-12-18.jsonl, summary research/cl1468/b",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "720 samples, window and 10s method match",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "2dcbce664ff3131f",
+   "claim": "Candidate 0.20, about twice 1015's solo median busy share (0.092).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl351_cache_pair_journal/j5_interleaved_measurement_2026-10-30.json",
+   "why": "0.092 confirmed; 0.20 candidate is note-only",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "35bb43c96395bac1",
+   "claim": "Burners: 8; Median busy (round 3): 0.373; Round 3 ratios: 15.0, 11.75, 12.5; Round 3: pass; Pooled (9 runs): pass",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Level 8 median 0.373, ratios match, pooled pass",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "3db7616cb554b32f",
+   "claim": "Rule per round: ceilings of 0.213, 0.733 and 0.487 (adopted 0.20, 0.70 and 0.45).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Ceilings 0.213, 0.733, 0.487 across the three records",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "46ab2c64d439fe6c",
+   "claim": "Pooled, 51 of 54 runs read 10x or more at busy shares from 0.20 to 0.73.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Three runs below 10 of 54; range loosely stated",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "475df6a4ec902b70",
+   "claim": "Queued with Hussain by amos-assistant.",
+   "verdict": "STALE",
+   "said": "STALE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1798 on 2026-12-21 approved R-CL1468-1 spend",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "4974317420beb032",
+   "claim": "O4 alone (no wait): on this record J5 would read UNMEASURED on about one sample in six at 0.20 for no reason a short wait would not cure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "one-in-six inference only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "4b5fc07daa6b2aaa",
+   "claim": "Agreement: the quiet record, the sources (5: measure quiet and wait;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "Agreement paragraph exists only in research note",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "514345decdbd2996",
+   "claim": "Silence bound (R4 (c)): after 3 consecutive promotions with J5 UNMEASURED-LOAD, the gate reads RED, naming the count.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "proposed silence bound only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "5c7f340327020fa6",
+   "claim": "Spend for R1 and V1 (research/cl1468/spend_estimate.py, derived from the cost_usd of 72 committed refetch and 77 verify records): about USD 0.74 at the median and 2.69 at the observed max per run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1468/spend_estimate.py",
+   "why": "Could not run script; figures only in note",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "60537e3af1ccf3cd",
+   "claim": "The gate's verdict is then GREEN-BUT-J5-UNMEASURED, carried by this row's owner key, and J1-J4, J6 and J7 still gate (CL-469 (4)).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "proposed verdict only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "612ba66fe38bba88",
+   "claim": "O5: wait up to 600 s for 30 s of machine quiet at or under the ceiling, then read J5 at 10x as ruled; if no quiet comes, J5 reads UNMEASURED-LOAD, counted, and the third consecutive one reads RED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "O5 recommendation appears only in research note",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "66f16f086fd60861",
+   "claim": "Step 4 sets the ceiling by measurement: the highest injected load at which every pre-registered run reads at least 10x.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "step-4 plan stated only in research note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "6a8649f9f48b3df9",
+   "claim": "Uncounted trials: the 1015 runs (6) and today's (1) are counted in section 1.2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "break-test statement only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "6cdcda5fcfe42423",
+   "claim": "Reused holdout / hindsight labels: the ceiling is set in step 4 on runs pre-registered before they happen, not fitted to the RED nights.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "break-test statement only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "6f3a8d39d9de1fee",
+   "claim": "Burners: 0; Median busy (round 3): 0.229; Round 3 ratios: 13.45, 12.0, 10.46; Round 3: pass; Pooled (9 runs): pass",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Level 0 median 0.229, ratios match, pooled passes",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "7295b9726a8e6c34",
+   "claim": "CL-469 (1) the bar stays 10x;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-469 ruling: J5 10x bar stays as fixed",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "72d8073e074c6c88",
+   "claim": "Never GREEN.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "proposed fallback rule only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "738c3c73448062f4",
+   "claim": "Pooled over 9 runs, 0.229 (adopted 0.20).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Nine level-0 busy shares have median 0.229",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "77188b13e0e98a7f",
+   "claim": "Ceiling: 0.25; Share of samples under: 0.985; Median wait: 0 s; p90 wait: 0 s; Never quiet before the window ended: 2/720",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "0.985, 0s, 0s, 2/720 match",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "798307605045a3db",
+   "claim": "(2) \"read solo\" is kept and made true at the machine;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "Ruling says read solo; 'made true at machine' only in note",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "79aa5c02b821ef6e",
+   "claim": "The 0.382 of section 1.2 came while heavy runs were going.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "0.382 real; heavy-runs context only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "83958b3906edc2aa",
+   "claim": "Burners: 16; Median busy (round 3): 0.487; Round 3 ratios: 14.4, 13.8, 14.89; Round 3: pass; Pooled (9 runs): pass",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Level 16 median 0.487, ratios match, pooled pass",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "871406d4853e2c54",
+   "claim": "7: quiet may not come) and the ruling (bar and \"solo\" kept) agree on O5's shape.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "Agreement paragraph exists only in research note",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "89754193ef7c955a",
+   "claim": "Wait from any sample to the first 30 s of quiet (J5's two arms run about 15 s each):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "wait-to-30s-quiet metric is what summary reports",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "8e50f42b7d9df0e8",
+   "claim": "18 runs, no burner left, nothing deferred.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "18 runs, burners_left empty, deferred 0 throughout",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "947206693bb6354a",
+   "claim": "With no fallback the gate either hangs or reads RED, which is O1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "design reasoning appears only in research note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "991de63c65f9a280",
+   "claim": "Burners: 12; Median busy (round 3): 0.429; Round 3 ratios: 14.2, 13.09, 10.33; Round 3: pass; Pooled (9 runs): pass",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Level 12 median 0.429, ratios match, pooled pass",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "9a0fb5cdb8937d27",
+   "claim": "An existing module it duplicates: j5_reading already measures the busy share;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl351_cache_pair_journal.py",
+   "why": "j5_reading defined line 156, records machine busy share",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "a4311e4005d3cc99",
+   "claim": "Wait bound: 600 s, chosen a priori above the p90 wait at the tightest ceiling measured (430 s at 0.10).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "parameter proposed only in research note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "ae713943e9f40622",
+   "claim": "It adds at most 10 minutes to a solo gate already budgeted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "cost claim only in research note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "b061de13e99472ef",
+   "claim": "Burners: 4; Median busy (round 3): 0.290; Round 3 ratios: 13.55, 11.0, 10.54; Round 3: pass; Pooled (9 runs): FAIL (8.21 in round 1)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Level 4 matches; round-1 8.21 in sibling record",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "b54bed544952f14d",
+   "claim": "O3 alone (wait, no fallback): on this record quiet comes fast, but source 7 and the 0.382 reading show a night can stay loaded.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "design reasoning appears only in research note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "c29644e391e30568",
+   "claim": "Cost differences: at most 600 s added per promotion night.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "break-test statement only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "d53e91ad779c8281",
+   "claim": "Ceiling: 0.10; Share of samples under: 0.562; Median wait: 10 s; p90 wait: 430 s; Never quiet before the window ended: 2/720",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "0.562, 10s, 430s, 2/720 match",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "d6cac7528669228f",
+   "claim": "3 is chosen a priori: one bad night is load, three in a row is a machine that no longer has a quiet window, which a person must see.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "a-priori rationale only in note",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "f1856b9c036945b3",
+   "claim": "Whether J5 holds 10x at 0.20 is NOT measured: section 1.2 has points at 0.09 and 0.38 only.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "note also lists a 1.00 point; unmeasured claim",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  },
+  {
+   "key": "f52ea98f49ed06a1",
+   "claim": "(4) the safety invariants still gate in any condition.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl351_cache_pair_journal.py",
+   "why": "Docstring: J1-J4, J6, J7 hold in any condition",
+   "run": "2e51414f-ed2b-464a-90f6-2bced9428c68"
+  },
+  {
+   "key": "f673825af0613c14",
+   "claim": "Ceiling: 0.20; Share of samples under: 0.836; Median wait: 0 s; p90 wait: 60 s; Never quiet before the window ended: 2/720",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "0.836, 0s, 60s, 2/720 match",
+   "run": "c53cc048-e690-41df-976c-ce17cb94b432"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c53cc048-e690-41df-976c-ce17cb94b432",
+   "cost_usd": 0.3154415000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "2e51414f-ed2b-464a-90f6-2bced9428c68",
+   "cost_usd": 0.49541510000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-18"
+  }
+ ]
+}

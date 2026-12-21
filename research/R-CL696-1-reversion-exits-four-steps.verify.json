@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "note": "research/R-CL696-1-reversion-exits-four-steps.md",
+ "claims": [
+  {
+   "key": "00140d22cb02fac6",
+   "claim": "The 2026-11-13 note read the same equity slice.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1217: every 4th US equity by name",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "00795ad9541bc302",
+   "claim": "Family: stretch; time_N: -0.045 / -0.076; time_2N: 0.000 / -0.001; stop: -0.049 / -0.059; one half-life: -0.159 / -0.137; three half-lives: -0.027 / -0.041",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "All ten stretch medians match the claim",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "19261751314d91cd",
+   "claim": "What breaks O1 is its 2026-11-13 wording, not its choice: \"The row's tail concern is carried by the existing per-strategy stop-out (R-CL-16) and evidence sizing\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F175-reversion-exits.md",
+   "why": "Quoted wording found only in research note",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "2107c639b51a1bc5",
+   "claim": "Fixed by narrowing the claim, not by building: the estate bounds a strategy's drawdown and its stake, and has no per-trade bound for any family, by design.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "Narrowed-claim statement only in research note",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "21de754d598f901c",
+   "claim": "Verdict, by the rule fixed at d19123d4: CONFIRM O1. No arm is above zero in both halves for any family;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "verdict CONFIRM O1; no arm positive in both halves",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "2b0a7feb5e4ad09c",
+   "claim": "On our stores that cap is below zero in all 24 step-1 cells and in every held-out family.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "24-cell count only in note; held-out hl3 negative",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "314a53f6aba0a2e6",
+   "claim": "Plant (momentum-regime world, stretch_reversion, time exit at N), median Sharpe change / share better: seed 696: +0.326 / 0.87 (h0), +0.435 / 0.91 (h1); seed 6960: +0.346 / 0.80 (h0), +0.446 / 0.90 (h1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "Plant medians and shares match; 0.905 rounds to 0.91",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "32001393bdd21e57",
+   "claim": "Option: O3 time exit at 2N; Steps 1 and 1b (our stores): never above zero; Step 2 (sources read in full): as O2; Standing: refuted",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl696/step1_breaks_2026-12-21.json",
+   "why": "Research-only store; equity gate medians at or below zero",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "358dffdf94027bce",
+   "claim": "Option: O4 2-sigma stop; Steps 1 and 1b (our stores): below zero in 23 of 24 cells; Step 2 (sources read in full): Leung & Li and Chan (2016) both against; Standing: refuted",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl696/step1_breaks_2026-12-21.json",
+   "why": "23 of 24 cells not tallied; research-only source",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "3608ad124fa884d2",
+   "claim": "Every arm's H and width were fixed before its read;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "Pre-registration lives only in the research note",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "36183f22920ae414",
+   "claim": "37 of 40 entries are negative and 3 are zero (time_2N, where the cap rarely binds).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "40 entries: 37 negative, 3 zero (time_2N)",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "3cce4b2faf8717d6",
+   "claim": "An existing module it duplicates: none built; spec_ensemble's triple barrier stays the ensemble's.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1217: spec_ensemble's barrier stays the ensemble's",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "44ca4b72fae751fe",
+   "claim": "R-CL577-1 gives variants to engineering, and none is taken.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL577-1 cited; 'variants to engineering' wording not found",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "51baea83aebd79fe",
+   "claim": "The plant shows why the result is not blindness: the same check reads +0.3 to +0.45 where trends make an exit worth having, so the real series simply do not carry that shape at these rules' entries.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "plant medians 0.326-0.446 both halves, both seeds",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "61b6d2887aa85093",
+   "claim": "Family: divergence; time_N: -0.045 / -0.061; time_2N: 0.000 / 0.000; stop: -0.038 / -0.056; one half-life: -0.145 / -0.140; three half-lives: -0.029 / -0.029",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "divergence medians match all ten figures",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "6b412376c4ad6753",
+   "claim": "Family: rsi; time_N: -0.176 / -0.238; time_2N: -0.112 / -0.127; stop: -0.089 / -0.133; one half-life: -0.245 / -0.270; three half-lives: -0.170 / -0.192",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "All ten rsi_reversion medians match the claim",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "7e774cfffe79eea6",
+   "claim": "Confirm O1: CL-696 closes with nothing built; no exit variant of the reversion families is admitted. Reason, from steps 1, 1b and 2: every exit tried, including both the practitioner's caps (one and three half-lives), lowers the Sharpe rati",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "No 2026-12-21 ledger close found; 11-13 addendum differs",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "7fa4cff7ef521bf3",
+   "claim": "Green twin (no trends): 0.000 at both seeds and halves, 2-6% of cells better: with no trend the rule reverts before the cap binds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "Green twin medians 0.0, shares 0.02-0.06",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "8353f743270a81f2",
+   "claim": "The losses are forgone rebounds, not cost (equities and FX, at about 6 bps a side, lose too).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "Interpretive claim sourced only to research note",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "8951a57f455ab51c",
+   "claim": "Option: O2 time exit at N; Steps 1 and 1b (our stores): below zero in 22 of 24 cells; no gain in both halves; Step 2 (sources read in full): Chan argues for a time cap, asserted, not measured; Standing: refuted",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl696/step1_breaks_2026-12-21.json",
+   "why": "Step-1 store is research-only; 22 of 24 not tallied",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "92443d03b12d720a",
+   "claim": "The plant holds: where a trend carries a held trade down, the check sees the exit help, by a wide margin.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "Plant shows large positive Sharpe change, 80-91% better",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "95f7b91d9875846b",
+   "claim": "Option: O5' three half-lives (Chan's own); Steps 1 and 1b (our stores): below zero in all 24 cells; Step 2 (sources read in full): Chan's example, asserted; Standing: refuted",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl696/step1b_three_halflives_2026-12-21.json",
+   "why": "Step 1b is a research store; not independently tallied",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "a7d6e4619a925214",
+   "claim": "Option: O5 one half-life; Steps 1 and 1b (our stores): worst arm pooled in every class; Step 2 (sources read in full): not Chan's rule; Standing: refuted",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl696/step1_breaks_2026-12-21.json",
+   "why": "Pooled halflife worst in all six class-halves; research store",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "af7f572e8c2d968e",
+   "claim": "Option: O1 close as studied, nothing built; Steps 1 and 1b (our stores): every exit costs Sharpe; the stop-out bounds the strategy (14.8-73.8% on the live passes), never the single trade; Step 2 (sources read in full): Leung & Li: an impose",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "Only research note carries option table; 14.8-73.8 unconfirmed",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "b845e8e7ae6a3ac0",
+   "claim": "Cost differences: the class side cost per leg, including crypto's 80 bps; an exit adds turnover only through the stand-aside.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "Cost statement only in research note",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "bcf65887be4d493a",
+   "claim": "R-CL696-1 (self-resolved, PROVISIONAL, addendum 718): CL-696 closes with nothing built; no exit variant of the reversion families is admitted. Recommendation: confirm.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "recommend-confirm wording only in note; ledger 1217 partial",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "bf63c17b0a06a4fd",
+   "claim": "Reused holdout: step 1 read a fixed slice of equities (every 4th name), every FX pair and every crypto series.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl696/step1_breaks.py",
+   "why": "Code reads [::4] equities, all FX, all CC series",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "c4adb4503a71f4f8",
+   "claim": "Small N per cell: 154-221 instruments per cell, each with at least 5 trades in the half; the verdict rests on the direction across 72 cells (24 cells for each of O2, O4 and O5'), not on any single cell.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl696/step1_breaks_2026-12-21.json",
+   "why": "Cells 154-221 seen; 72-cell count unconfirmed; research store",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "c95c5bf67dace1b0",
+   "claim": "Narrowed from addendum 1217: the per-strategy stop-out and evidence sizing bound the strategy and its stake, not the single trade.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "narrowing sentence only in research note",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "d50ba40fce946088",
+   "claim": "What reopens it: a pre-registered exit arm that raises the median Sharpe in both halves on a universe like these, or a forward stop-out on a reversion pass whose loss came from one held trade.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1217 states both reopen conditions",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "d947e5e36c08ad7b",
+   "claim": "Where the legs agree: our stores (step 1 on equities, FX and crypto; step 4 on held-out equities), the model read in full (Leung & Li: a stop lowers a reversion trade's value) and the code (the rules exit on reversion as designed) agree tha",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL696-1-reversion-exits-four-steps.md",
+   "why": "crypto step-1 read only in research note",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "e15f023a82d76585",
+   "claim": "Decision world (175 held-out US equities, sorted index 1 mod 4), median Sharpe change h0 / h1:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "175 instruments; script slices sorted [1::4]",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "e2762b4796f0d5a3",
+   "claim": "The prediction held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "gate verdict CONFIRM O1 with empty winners",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "e83a5e7c3ed1c128",
+   "claim": "Family: stoch_rsi; time_N: -0.091 / -0.061; time_2N: -0.006 / -0.006; stop: -0.042 / -0.013; one half-life: -0.153 / -0.078; three half-lives: -0.043 / -0.039",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "stoch_rsi medians match all ten figures",
+   "run": "30861dc5-2b0b-4bf2-b294-d757d4b69e36"
+  },
+  {
+   "key": "f37099b7cf47451b",
+   "claim": "Gate scripts/mc_rcl696_1_reversion_exits.py at 12abd4a6, committed alone after the pre-registration and run once as committed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_rcl696_1_reversion_exits.py",
+   "why": "Git denied; sha 12abd4a6 unchecked, docstring cites d19123d4",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  },
+  {
+   "key": "fe2a3b3a8de88717",
+   "claim": "Record artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json; console research/cl696/gate_run_2026-12-21.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json",
+   "why": "Both record and console file exist with identical content",
+   "run": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "11bbb849-8be7-40cb-877e-b22b6a6c4d2e",
+   "cost_usd": 0.3918861,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "30861dc5-2b0b-4bf2-b294-d757d4b69e36",
+   "cost_usd": 0.3608035,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

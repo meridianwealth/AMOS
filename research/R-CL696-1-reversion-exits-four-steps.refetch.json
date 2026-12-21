@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL696-1-reversion-exits-four-steps.md",
+ "rows": [
+  {
+   "key": "077fab3cf4f9ea92",
+   "url": "https://epchan.blogspot.com/2007/01/what-is-your-stop-loss-strategy.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All three quotes seen only via tool summaries, not verbatim",
+   "run": "c2574c17-7c3e-49c2-ac3f-63803fe43e28"
+  },
+  {
+   "key": "8bb62d771feed298",
+   "url": "https://arxiv.org/html/1411.5062",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via tool summary, not verbatim text",
+   "run": "c2574c17-7c3e-49c2-ac3f-63803fe43e28"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c2574c17-7c3e-49c2-ac3f-63803fe43e28",
+   "cost_usd": 0.10975879999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

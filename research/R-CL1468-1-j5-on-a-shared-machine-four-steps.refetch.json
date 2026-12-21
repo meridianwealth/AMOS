@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+ "rows": [
+  {
+   "key": "2141e9c9dd7eb363",
+   "url": "https://pyperf.readthedocs.io/en/latest/system.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only in extractor output",
+   "run": "55fcb25d-5bbf-47ab-88a0-53a7c2558896"
+  },
+  {
+   "key": "48aeec91e386281b",
+   "url": "https://github.com/google/benchmark/blob/main/docs/reducing_variance.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Extractor-returned text; second quote only trimmed",
+   "run": "55fcb25d-5bbf-47ab-88a0-53a7c2558896"
+  },
+  {
+   "key": "67bb17074f44ec14",
+   "url": "https://arxiv.org/abs/2001.05811",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via ar5iv extractor answer",
+   "run": "55fcb25d-5bbf-47ab-88a0-53a7c2558896"
+  },
+  {
+   "key": "6e3f21a553fe53ac",
+   "url": "https://arxiv.org/abs/1907.01466",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Extractor only; section number s.3 unconfirmed",
+   "run": "55fcb25d-5bbf-47ab-88a0-53a7c2558896"
+  },
+  {
+   "key": "7ce19b7cf4a81e4f",
+   "url": "https://arxiv.org/abs/2007.10899",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via extractor; PDF unreadable",
+   "run": "55fcb25d-5bbf-47ab-88a0-53a7c2558896"
+  },
+  {
+   "key": "9405787e01bde25b",
+   "url": "https://arxiv.org/abs/1608.04295",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Excerpt truncated; final clause unseen, extractor only",
+   "run": "55fcb25d-5bbf-47ab-88a0-53a7c2558896"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "55fcb25d-5bbf-47ab-88a0-53a7c2558896",
+   "cost_usd": 0.20523830000000007,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
