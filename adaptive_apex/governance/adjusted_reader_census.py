@@ -72,22 +72,27 @@ DOOR_MODULE_CALLS = frozenset((("adjusted_source", "resolve"), ("adjusted_source
 #: (file, function, kind) -> why this read stands outside the door, checked by
 #: reading the code at f4e6f46f. kind is "attr", "key" or "ohlcv_call".
 DECLARED_SITES: Dict[Tuple[str, str, str], str] = {
-    ("adaptive_apex/data_vendors/aux_feeds.py", "produce_breadth", "attr"):
-        "NOT REACHED, LIMIT: WRITER of the constituent-volume aux rows (symbol, date, volume, "
-        "adjusted_close) from vendor bars over an incremental window, as the original fetcher "
-        "(scripts/fetch_constituent_volume.py) did; a break reading needs the series' own history "
-        "(SIGMA_BARS) and the name's cached split records, which this window does not carry",
+    # F47 / CL-1480 (2026-12-21): the three breadth writers were NOT REACHED
+    # (CL-1474, cfb5508b), on the reading that their incremental windows carry no
+    # history. Their STORES do (each symbol's whole series, on one basis since
+    # CL-1499), so the reading is made where each store is READ.
+    ("adaptive_apex/data_vendors/aux_feeds.py", "_ask_constituent", "attr"):
+        "WRITER, READ THROUGH THE DOOR: vendor bars into the constituent-volume store, held on one "
+        "adjustment basis per symbol (CL-1499: overlap re-read, whole re-fetch on a restatement); "
+        "the store's one reader, scripts/build_breadth_series.main, reads each symbol through "
+        "aux_feeds.breadth_door (split_records.cut_adjusted), passed by produce_breadth. That read is "
+        "positional, so this census cannot see it: tests/test_cl1480_breadth_break_reading.py pins it",
     ("adaptive_apex/data_vendors/aux_feeds.py", "produce_etf_and_leaders", "ohlcv_call"):
         "NOT A PRICE READ: unpacks the rows and keeps only the volume (index 6)",
     ("adaptive_apex/data_vendors/aux_feeds.py", "produce_own_volume", "ohlcv_call"):
         "WRITER: refreshes a stale {sym}_ohlcv.csv companion (refresh=True); the rows returned are discarded",
     ("adaptive_apex/data_vendors/breadth_pit_feed.py", "_ask", "attr"):
-        "NOT REACHED, LIMIT: vendor adjusted closes for one constituent over an incremental window; "
-        "a break reading needs the series' own history (SIGMA_BARS) and the name's cached split "
-        "records, neither of which this window carries. A split left in a constituent's adjusted "
-        "series moves its breadth vote around the split",
+        "WRITER, READ THROUGH THE DOOR: one constituent's vendor adjusted closes into its held "
+        "point-in-time file (whole history, one basis: refresh_name's overlap re-read); the files' "
+        "reader, research/pit_companion.CacheProvider.all_series, reads each through "
+        "split_records.cut_adjusted (F47 / CL-1480)",
     ("adaptive_apex/data_vendors/breadth_pit_feed.py", "_ask_code", "attr"):
-        "NOT REACHED, LIMIT: as _ask, for a delisted code",
+        "WRITER, READ THROUGH THE DOOR: as _ask, for a delisted code",
     ("adaptive_apex/runtime/regime_estimator.py", "_closes", "key"):
         "EVENT FIELD, NOT A CACHE READ: the last fallback key of a bar event the loop built; the "
         "price in it is whatever the loop's bar source served, read nowhere else here",

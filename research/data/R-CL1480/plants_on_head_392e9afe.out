@@ -1,0 +1,213 @@
+F.FFFF.F                                                                 [100%]
+================================== FAILURES ===================================
+_______ test_plant_restated_history_is_not_appended_onto_the_old_basis ________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-39wzyj5m/ptblaoazy8/pytest-of-info/pytest-0/test_plant_restated_history_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017641FB5A70>
+
+    def test_plant_restated_history_is_not_appended_onto_the_old_basis(tmp_path, monkeypatch):
+        """RED on HEAD: SPL's held rows end 2026-06-09 on the pre-split basis; the
+        vendor now serves the post-split basis. HEAD appends 2026-06-10 onward, so
+        the store reads a halving on the split day. The fix re-reads the overlap,
+        sees the restatement and holds the vendor's whole current history."""
+        root, book = _world(tmp_path, "2026-06-09", spl_held=_pre_split_print())
+        _run(monkeypatch, root, book)
+        held = _store(root, "SPL")
+        ds = sorted(held)
+        worst = max(abs(math.log(held[b] / held[a])) for a, b in zip(ds, ds[1:]))
+>       assert worst < 0.05, f"a basis seam is held: worst one-day move {worst:.3f} log"
+E       AssertionError: a basis seam is held: worst one-day move 0.698 log
+E       assert 0.6979388798441278 < 0.05
+
+tests\test_cl1480_breadth_break_reading.py:134: AssertionError
+---------------------------- Captured stdout call -----------------------------
+  111 tickers loaded
+  120 days -> C:\Users\info\AppData\Local\Temp\as-39wzyj5m\ptblaoazy8\pytest-of-info\pytest-0\test_plant_restated_history_is0\data\aux\breadth_series.csv
+  0 days omitted as thin (< 100 names reporting)
+  span 2026-01-05 -> 2026-06-19
+  TRIN  median 1.000  p05 1.000  p95 1.000
+
+  **SUBSTITUTION STATED.** TRIN is defined on the full NYSE, roughly 2,800
+  listed issues. This is roughly 500 large caps — the same measure,
+  computed on a different population, and not the same number.
+  Built from the SURVIVORSHIP-FREE roster: companies that left the index
+  are included, which is what makes a panic reading honest.
+________ test_plant_a_held_seam_from_before_the_guard_is_repaired_once ________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-39wzyj5m/ptblaoazy8/pytest-of-info/pytest-0/test_plant_a_held_seam_from_be0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017641FE7770>
+
+    def test_plant_a_held_seam_from_before_the_guard_is_repaired_once(tmp_path, monkeypatch):
+        """RED on HEAD: the seam is ALREADY in the store (the live APH case): rows
+        through 2026-06-19 hold the old basis before the split day and the new one
+        after. An overlap re-read cannot see it (the overlap is all new basis), so a
+        symbol this producer never re-read whole is re-read whole once."""
+        seam = dict(_pre_split_print())
+        seam.update({d: v for d, v in _true_closes().items() if d >= SPLIT and d <= "2026-06-12"})
+        root, book = _world(tmp_path, "2026-06-12", spl_held=seam)
+        _run(monkeypatch, root, book)
+>       assert _store(root, "SPL") == book["SPL"]
+E       AssertionError: assert {'2026-01-02'... 99.7796, ...} == {'2026-01-02'... 49.8898, ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Differing items:
+E         {'2026-02-05': 101.2162} != {'2026-02-05': 50.6081}
+E         {'2026-04-15': 103.25} != {'2026-04-15': 51.625}
+E         {'2026-03-05': 101.9748} != {'2026-03-05': 50.9874}
+E         {'2026-05-05': 104.253} != {'2026-05-05': 52.1265}...
+E         
+E         ...Full output truncated (110 lines hidden), use '-vv' to show
+
+tests\test_cl1480_breadth_break_reading.py:157: AssertionError
+---------------------------- Captured stdout call -----------------------------
+  111 tickers loaded
+  120 days -> C:\Users\info\AppData\Local\Temp\as-39wzyj5m\ptblaoazy8\pytest-of-info\pytest-0\test_plant_a_held_seam_from_be0\data\aux\breadth_series.csv
+  0 days omitted as thin (< 100 names reporting)
+  span 2026-01-05 -> 2026-06-19
+  TRIN  median 1.000  p05 1.000  p95 1.000
+
+  **SUBSTITUTION STATED.** TRIN is defined on the full NYSE, roughly 2,800
+  listed issues. This is roughly 500 large caps — the same measure,
+  computed on a different population, and not the same number.
+  Built from the SURVIVORSHIP-FREE roster: companies that left the index
+  are included, which is what makes a panic reading honest.
+__________ test_restatement_is_recorded_and_what_it_replaced_is_kept __________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-39wzyj5m/ptblaoazy8/pytest-of-info/pytest-0/test_restatement_is_recorded_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017641FDFF00>
+
+    def test_restatement_is_recorded_and_what_it_replaced_is_kept(tmp_path, monkeypatch):
+        root, book = _world(tmp_path, "2026-06-09", spl_held=_pre_split_print())
+        res, _ = _run(monkeypatch, root, book)
+>       assert res.get("restated", 0) >= 1
+E       AssertionError: assert 0 >= 1
+E        +  where 0 = <built-in method get of dict object at 0x0000017643362800>('restated', 0)
+E        +    where <built-in method get of dict object at 0x0000017643362800> = {'alive': 111, 'builder_rc': 0, 'failed': 0, 'failed_sample': {}, ...}.get
+
+tests\test_cl1480_breadth_break_reading.py:163: AssertionError
+---------------------------- Captured stdout call -----------------------------
+  111 tickers loaded
+  120 days -> C:\Users\info\AppData\Local\Temp\as-39wzyj5m\ptblaoazy8\pytest-of-info\pytest-0\test_restatement_is_recorded_a0\data\aux\breadth_series.csv
+  0 days omitted as thin (< 100 names reporting)
+  span 2026-01-05 -> 2026-06-19
+  TRIN  median 1.000  p05 1.000  p95 1.000
+
+  **SUBSTITUTION STATED.** TRIN is defined on the full NYSE, roughly 2,800
+  listed issues. This is roughly 500 large caps — the same measure,
+  computed on a different population, and not the same number.
+  Built from the SURVIVORSHIP-FREE roster: companies that left the index
+  are included, which is what makes a panic reading honest.
+___________ test_a_certified_symbol_is_asked_over_the_overlap_only ____________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-39wzyj5m/ptblaoazy8/pytest-of-info/pytest-0/test_a_certified_symbol_is_ask0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017642284050>
+
+    def test_a_certified_symbol_is_asked_over_the_overlap_only(tmp_path, monkeypatch):
+        root, book = _world(tmp_path, "2026-06-09", spl_held=_true_closes())
+        _run(monkeypatch, root, book)                      # first pass: certifies
+        later = datetime(2026, 6, 23, 22, 0, tzinfo=timezone.utc)
+        v = Vendor(book)
+        monkeypatch.setattr(AF, "_eodhd", lambda: v)
+        AF.produce_breadth(root, later)
+        starts = {c[1] for c in v.calls if c[0] == "SPL"}
+>       assert starts == {(date(2026, 6, 19) - timedelta(days=B.OVERLAP_DAYS)).isoformat()}
+E       AssertionError: assert {'2026-06-20'} == {'2026-06-12'}
+E         
+E         Extra items in the left set:
+E         '2026-06-20'
+E         Extra items in the right set:
+E         '2026-06-12'
+E         Use -v to get more diff
+
+tests\test_cl1480_breadth_break_reading.py:179: AssertionError
+---------------------------- Captured stdout call -----------------------------
+  111 tickers loaded
+  120 days -> C:\Users\info\AppData\Local\Temp\as-39wzyj5m\ptblaoazy8\pytest-of-info\pytest-0\test_a_certified_symbol_is_ask0\data\aux\breadth_series.csv
+  0 days omitted as thin (< 100 names reporting)
+  span 2026-01-05 -> 2026-06-19
+  TRIN  median 1.000  p05 1.000  p95 1.000
+
+  **SUBSTITUTION STATED.** TRIN is defined on the full NYSE, roughly 2,800
+  listed issues. This is roughly 500 large caps — the same measure,
+  computed on a different population, and not the same number.
+  Built from the SURVIVORSHIP-FREE roster: companies that left the index
+  are included, which is what makes a panic reading honest.
+  111 tickers loaded
+  120 days -> C:\Users\info\AppData\Local\Temp\as-39wzyj5m\ptblaoazy8\pytest-of-info\pytest-0\test_a_certified_symbol_is_ask0\data\aux\breadth_series.csv
+  0 days omitted as thin (< 100 names reporting)
+  span 2026-01-05 -> 2026-06-19
+  TRIN  median 1.000  p05 1.000  p95 1.000
+
+  **SUBSTITUTION STATED.** TRIN is defined on the full NYSE, roughly 2,800
+  listed issues. This is roughly 500 large caps — the same measure,
+  computed on a different population, and not the same number.
+  Built from the SURVIVORSHIP-FREE roster: companies that left the index
+  are included, which is what makes a panic reading honest.
+________ test_plant_pit_companion_reads_the_held_file_through_the_door ________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-39wzyj5m/ptblaoazy8/pytest-of-info/pytest-0/test_plant_pit_companion_reads0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017642038F50>
+
+    def test_plant_pit_companion_reads_the_held_file_through_the_door(tmp_path, monkeypatch):
+        """RED on HEAD: with the cut served, a held point-in-time file carrying a
+        vendor-left split is served from the split day; HEAD serves it whole."""
+        cache = tmp_path / "cache"
+        _records(cache, "SPL.US")
+        d = tmp_path / "pit"
+        d.mkdir()
+        ser = _left_inside()
+        (d / "SPL.json").write_text(json.dumps(dict(ser)), encoding="utf-8")
+        monkeypatch.setattr(ab, "CUT_SERVED", True)
+        monkeypatch.setattr(sr.md, "CACHE", cache)
+        got = pc.CacheProvider(d).all_series()["SPL"]
+>       assert got[0][0] == SPLIT
+E       AssertionError: assert '2025-11-03' == '2026-06-10'
+E         
+E         - 2026-06-10
+E         + 2025-11-03
+
+tests\test_cl1480_breadth_break_reading.py:208: AssertionError
+_______ test_plant_trin_builder_reads_the_volume_store_through_the_door _______
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-39wzyj5m/ptblaoazy8/pytest-of-info/pytest-0/test_plant_trin_builder_reads_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017641FE2D50>
+
+    def test_plant_trin_builder_reads_the_volume_store_through_the_door(tmp_path, monkeypatch):
+        """RED on HEAD: the producer hands the builder the door, so with the cut
+        served a vendor-left split casts no vote on its day."""
+        cache = tmp_path / "cache"
+        _records(cache, "SPL.US")
+        monkeypatch.setattr(ab, "CUT_SERVED", True)
+        monkeypatch.setattr(sr.md, "CACHE", cache)
+        root, book = _world(tmp_path / "w", "2026-06-19", spl_held=dict(_left_inside()))
+        book["SPL"] = dict(_left_inside())
+        _run(monkeypatch, root, book)
+        out = Path(root, AF.FILES["breadth"][0]).read_text(encoding="utf-8").splitlines()
+        head = out[0].split(",")
+        row = dict(zip(head, next(r for r in out if r.startswith(SPLIT)).split(",")))
+>       assert int(row["names"]) == 110, "SPL's split day is withheld, so it casts no vote"
+E       AssertionError: SPL's split day is withheld, so it casts no vote
+E       assert 111 == 110
+E        +  where 111 = int('111')
+
+tests\test_cl1480_breadth_break_reading.py:235: AssertionError
+---------------------------- Captured stdout call -----------------------------
+  111 tickers loaded
+  120 days -> C:\Users\info\AppData\Local\Temp\as-39wzyj5m\ptblaoazy8\pytest-of-info\pytest-0\test_plant_trin_builder_reads_0\w\data\aux\breadth_series.csv
+  44 days omitted as thin (< 100 names reporting)
+  span 2026-01-05 -> 2026-06-19
+  TRIN  median 0.999  p05 0.999  p95 1.001
+
+  **SUBSTITUTION STATED.** TRIN is defined on the full NYSE, roughly 2,800
+  listed issues. This is roughly 500 large caps — the same measure,
+  computed on a different population, and not the same number.
+  Built from the SURVIVORSHIP-FREE roster: companies that left the index
+  are included, which is what makes a panic reading honest.
+=========================== short test summary info ===========================
+FAILED tests/test_cl1480_breadth_break_reading.py::test_plant_restated_history_is_not_appended_onto_the_old_basis
+FAILED tests/test_cl1480_breadth_break_reading.py::test_plant_a_held_seam_from_before_the_guard_is_repaired_once
+FAILED tests/test_cl1480_breadth_break_reading.py::test_restatement_is_recorded_and_what_it_replaced_is_kept
+FAILED tests/test_cl1480_breadth_break_reading.py::test_a_certified_symbol_is_asked_over_the_overlap_only
+FAILED tests/test_cl1480_breadth_break_reading.py::test_plant_pit_companion_reads_the_held_file_through_the_door
+FAILED tests/test_cl1480_breadth_break_reading.py::test_plant_trin_builder_reads_the_volume_store_through_the_door
+6 failed, 2 passed, 1 deselected in 44.21s

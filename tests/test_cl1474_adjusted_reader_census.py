@@ -86,10 +86,21 @@ def test_a_declaration_matching_no_read_is_stale(tmp_path, monkeypatch):
     assert arc.census(repo, loops)["stale"] == [("scripts/loopx.py", "gone", "key")]
 
 
-def test_every_not_reached_declaration_is_listed(live):
-    """The readers CUT_SERVED will not reach are named, so turning it on can say so."""
-    r = live
-    assert ("adaptive_apex/data_vendors/breadth_pit_feed.py", "_ask") in r["not_reached"]
+def test_every_not_reached_declaration_is_listed(tmp_path, monkeypatch):
+    """The readers CUT_SERVED will not reach are named, so turning it on can say so.
+    F47 / CL-1480 (2026-12-21): this read the LIVE census for breadth_pit_feed._ask, a
+    limit CL-1480 closed (its store is now read through the door); the mechanism is
+    pinned on a planted declaration instead, so no live limit is required to exist."""
+    monkeypatch.setattr(arc, "DECLARED_SITES", {
+        ("scripts/loopx.py", "window", "attr"): "NOT REACHED, LIMIT: planted",
+        ("scripts/loopx.py", "ratio", "attr"): "RATIO, NOT A PRICE: planted"})
+    repo, loops = _repo(tmp_path, """
+        def window(bars):
+            return [b.adjusted_close for b in bars]
+        def ratio(bars):
+            return [b.adjusted_close / b.close for b in bars]
+    """)
+    assert arc.census(repo, loops)["not_reached"] == [("scripts/loopx.py", "window")]
 
 
 @pytest.mark.parametrize("field,cut", [("adjusted_close", True), ("close", False)])

@@ -1,0 +1,27 @@
+diff --git a/adaptive_apex/health/benchmark.py b/adaptive_apex/health/benchmark.py
+index d91ef0933..1da200a86 100644
+--- a/adaptive_apex/health/benchmark.py
++++ b/adaptive_apex/health/benchmark.py
+@@ -4038,6 +4038,9 @@ FAULT_CLASS: Dict[str, str] = {
+     # CL-1469's historical rows: a dated correction event labels the 89
+     # unlabelled -NESTED trials
+     "CL-1479": "K12",
++    # CL-1480 sibling: constituent-volume append mixes adjustment bases (no
++    # overlap re-read)
++    "CL-1499": "K04",
+ }
+ 
+ #: What the LOGGED instances touched, per class. A planter must stay off
+diff --git a/tools/fold_clusters.py b/tools/fold_clusters.py
+index 18431d119..a6d01c412 100644
+--- a/tools/fold_clusters.py
++++ b/tools/fold_clusters.py
+@@ -892,7 +892,7 @@ CLUSTERS = (
+     Cluster(
+         key="F47-HELD-BOOK-SERIES-KEY",
+         mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
+-        rows=("147", "186", "279", "1293", "1474", "1480"),
++        rows=("147", "186", "279", "1293", "1474", "1480", "1499"),
+         founded_on=("147",),
+         files=("adaptive_apex/research/held_book.py",),
+         tier=2,

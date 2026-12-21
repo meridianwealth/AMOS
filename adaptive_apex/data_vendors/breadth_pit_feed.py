@@ -298,6 +298,14 @@ def _ask(adapter, ticker: str, start: date, end: date) -> Dict[str, float]:
     raise last_exc if last_exc is not None else RuntimeError("no spelling tried")
 
 
+def vendor_symbol(ticker: str) -> str:
+    """The vendor's `.US` code for a roster ticker, as the split records are
+    filed (`data/cache/splits/BRK-B_US_splits.csv`): a share class's dot (the
+    roster's BRK.B) or underscore (the volume store's BRK_B) is the vendor's
+    hyphen. F47 / CL-1480."""
+    return ticker.replace(".", "-").replace("_", "-") + ".US"
+
+
 def _dump(data: Dict[str, float]) -> str:
     return json.dumps({d: data[d] for d in sorted(data)})
 

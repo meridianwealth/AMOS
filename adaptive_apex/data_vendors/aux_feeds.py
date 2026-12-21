@@ -35,6 +35,24 @@ WHAT THIS DOES THAT NO CHECK REQUIRES
   reporting is not asked again (it is dead for the right reason).
 * **A failed producer is a recorded row and an hour's wait, never a stopped
   sweep.**
+* **F47 / CL-1499 (2026-12-21): an incremental ask never mixes two adjustment
+  bases** — `breadth_pit_feed`'s policy, carried to the constituent-volume
+  store. Until then each window was appended to the held rows unread, so a
+  vendor restatement (a split, a spin-off) left a constituent's rows on two
+  bases and the TRIN builder read the seam as a one-day return (measured on
+  the live store: APH and CTVA 2026-08-25, SNDK 2026-11-18, OGN 2026-12-07 to
+  11; `research/R-CL1480-breadth-break-reading.md`). Now each ask re-reads
+  `breadth_pit_feed.OVERLAP_DAYS` already held; only if every re-read close
+  equals the held one are the new bars appended. Otherwise, and once for any
+  symbol this producer has never read whole (a seam written before the guard
+  is invisible to an overlap that lies wholly after it), the symbol's whole
+  history is fetched again from the seed fetcher's start, its rows replaced,
+  the replaced rows KEPT under `data/aux/_replaced/`, and the restatement is a
+  row of `constituent_volume.restated.jsonl`. No new number: the overlap and
+  the policy are the sibling producer's, the start is the seed's own.
+* **F47 / CL-1480: the TRIN builder reads each symbol through the CL-1442
+  break door** (`split_records.cut_adjusted`, served only while
+  `adjusted_breaks.CUT_SERVED` is on; whole, as before, until then).
 
 WHEN EACH RUNS (R1)
 ===================
@@ -80,6 +98,13 @@ FILES = {
 }
 CONSTITUENT_VOLUME = os.path.join(DIR, "constituent_volume.csv")
 CONSTITUENT_SEED = os.path.join("artifacts", "constituent_volume_raw.csv")
+#: F47 / CL-1499: {symbol: the pass that last read its whole history}. A symbol
+#: absent here is read whole once; one present is asked over the overlap.
+CONSTITUENT_BASIS = os.path.join(DIR, "constituent_volume.basis.json")
+CONSTITUENT_RESTATED = os.path.join(DIR, "constituent_volume.restated.jsonl")
+CONSTITUENT_REPLACED = os.path.join(DIR, "_replaced")
+#: `scripts/fetch_constituent_volume.py` START, read from the seed fetcher, not re-chosen.
+CONSTITUENT_START = date(2010, 1, 1)
 
 ETFS = ("DBC", "EFA", "GLD", "GSG", "IEF", "IWM", "QQQ", "SLV", "SPY", "TLT",
         "USO", "VNQ")
@@ -201,54 +226,135 @@ def _eodhd():
     return _production_adapter()
 
 
+def _ask_constituent(adapter, sym: str, start: date, end: date) -> List[tuple]:
+    """One constituent's bars with volume, as [(date, volume, adjusted close)].
+    The roster's own ticker, exactly as the original fetcher asked
+    (`scripts/fetch_constituent_volume.py`), then the vendor's hyphen spelling
+    of a share class: measured 2026-10-19, BF_B and BRK_B answer 404 where
+    EODHD lists BF-B and BRK-B. Raises the last spelling's error."""
+    err = None
+    for code in dict.fromkeys((sym, sym.replace("_", "-"))):
+        try:
+            bars = adapter.fetch_ohlcv(code, start, end, expect_delisting=True)
+        except Exception as exc:                        # noqa: BLE001
+            err = f"{type(exc).__name__}: {str(exc)[:80]}"
+            continue
+        # the original fetcher's own filter: a bar without volume is not a row
+        return [(b.date.isoformat(), float(b.volume), float(b.adjusted_close))
+                for b in bars if b.volume]
+    raise RuntimeError(err or "no spelling tried")
+
+
+def _row(sym: str, d: str, vol: float, px: float) -> str:
+    return ",".join(str(x) for x in (sym, d, vol, px))
+
+
+def _read_json(path: str) -> dict:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def produce_breadth(root: str, now: datetime) -> dict:
-    """Constituent volume, incrementally, then TRIN by the existing builder."""
+    """Constituent volume, incrementally on ONE basis per symbol (F47 /
+    CL-1499), then TRIN by the existing builder, each symbol read through the
+    CL-1442 break door (F47 / CL-1480)."""
+    from adaptive_apex.data_vendors import breadth_pit_feed as _bp
     live = os.path.join(root, CONSTITUENT_VOLUME)
     if not os.path.exists(live):
         seed = os.path.join(root, CONSTITUENT_SEED)
         with open(seed, encoding="utf-8") as fh:
             _durable_write(live, fh.read())
-    last: Dict[str, str] = {}
     with open(live, encoding="utf-8") as fh:
-        r = csv.reader(fh)
-        next(r, None)
-        for row in r:
-            if len(row) >= 2 and row[1] > last.get(row[0], ""):
-                last[row[0]] = row[1]
+        lines = fh.read().splitlines()
+    header, body = (lines[0], lines[1:]) if lines else ("symbol,date,volume,adjusted_close", [])
+    last: Dict[str, str] = {}
+    held: Dict[str, Dict[str, float]] = {}
+    for line in body:
+        row = line.split(",")
+        if len(row) < 2:
+            continue
+        if row[1] > last.get(row[0], ""):
+            last[row[0]] = row[1]
+        try:
+            held.setdefault(row[0], {})[row[1]] = float(row[3])
+        except (IndexError, ValueError):
+            continue
     roster_newest = max(last.values()) if last else ""
     alive = [s for s, d in last.items() if roster_newest and
              (date.fromisoformat(roster_newest) - date.fromisoformat(d)).days
              <= ALIVE_WITHIN_DAYS]
+    basis = _read_json(os.path.join(root, CONSTITUENT_BASIS))
     adapter = _eodhd()
     end = now.astimezone(timezone.utc).date()
+    run_on = end.isoformat()
     added, failed = [], {}
+    replaced: Dict[str, List[tuple]] = {}
+    why: Dict[str, dict] = {}
     for sym in sorted(alive):
-        start = date.fromisoformat(last[sym]) + timedelta(days=1)
-        if start > end:
-            continue
-        bars, err = None, None
-        # the roster's own ticker, exactly as the original fetcher asked
-        # (`scripts/fetch_constituent_volume.py`), then the vendor's hyphen
-        # spelling of a share class: measured 2026-10-19, BF_B and BRK_B
-        # answer 404 where EODHD lists BF-B and BRK-B.
-        for code in dict.fromkeys((sym, sym.replace("_", "-"))):
+        if sym in basis:
+            start = date.fromisoformat(last[sym]) - timedelta(days=_bp.OVERLAP_DAYS)
+            if date.fromisoformat(last[sym]) >= end:
+                continue
             try:
-                bars = adapter.fetch_ohlcv(code, start, end,
-                                           expect_delisting=True)
-                break
+                served = _ask_constituent(adapter, sym, start, end)
             except Exception as exc:                    # noqa: BLE001
-                err = f"{type(exc).__name__}: {str(exc)[:80]}"
-        if bars is None:
-            failed[sym] = err
+                failed[sym] = str(exc)
+                continue
+            h = held.get(sym, {})
+            both = [d for d, _v, _p in served if d in h]
+            differs = [d for d, _v, px in served if d in h and px != h[d]]
+            if both and not differs:
+                added += [(sym, d, v, px) for d, v, px in served if d > last[sym]]
+                continue
+            # A re-read close differs from the held one, or nothing could be
+            # compared: the vendor restated (or it cannot be shown it did not).
+            why[sym] = {"why": "differs" if differs else "uncompared",
+                        "first_differing": differs[0] if differs else None,
+                        "compared": len(both)}
+        else:
+            why[sym] = {"why": "never_read_whole", "first_differing": None, "compared": 0}
+        try:
+            whole = _ask_constituent(adapter, sym, CONSTITUENT_START, end)
+        except Exception as exc:                        # noqa: BLE001
+            failed[sym] = str(exc)
             continue
-        for b in bars:
-            if b.volume:                 # the original fetcher's own filter
-                added.append((sym, b.date.isoformat(), float(b.volume),
-                              float(b.adjusted_close)))
-    if added:
+        if not whole:
+            failed[sym] = "asked whole and served no history; the held rows stand"
+            continue
+        replaced[sym] = whole
+    if replaced:
+        # Build every byte first; keep what is replaced BEFORE the store moves.
+        kept_by = {s: [ln for ln in body if ln.split(",", 1)[0] == s] for s in replaced}
+        for s, rows in kept_by.items():
+            _durable_write(os.path.join(root, CONSTITUENT_REPLACED,
+                                        f"{s}.{run_on}.csv"),
+                           "\n".join([header] + rows) + "\n")
+        keep = [ln for ln in body if ln.split(",", 1)[0] not in replaced]
+        keep += [_row(*r) for r in added]
+        for s in sorted(replaced):
+            keep += [_row(s, d, v, px) for d, v, px in replaced[s]]
+        _durable_write(live, "\n".join([header] + keep) + "\n")
+        for s in sorted(replaced):
+            before = "\n".join(kept_by[s])
+            after = "\n".join(_row(s, d, v, px) for d, v, px in replaced[s])
+            _append(root, CONSTITUENT_RESTATED, dict(
+                why[s], kind="restated", on=run_on, symbol=s,
+                bars_before=len(kept_by[s]), bars_after=len(replaced[s]),
+                digest_before=hashlib.sha256(before.encode()).hexdigest()[:16],
+                digest_after=hashlib.sha256(after.encode()).hexdigest()[:16]))
+        # Written LAST: a pass killed before this reads the same symbols whole
+        # again next time, which costs a call and loses nothing.
+        basis.update({s: run_on for s in replaced})
+        _durable_write(os.path.join(root, CONSTITUENT_BASIS),
+                       json.dumps(basis, sort_keys=True))
+    elif added:
         from adaptive_apex.governance.locked_append import append_line
         for row in added:
-            append_line(live, ",".join(str(x) for x in row))
+            append_line(live, _row(*row))
     import importlib.util
     spec = importlib.util.spec_from_file_location(
         "build_breadth_series",
@@ -256,10 +362,24 @@ def produce_breadth(root: str, now: datetime) -> dict:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     out = os.path.join(root, FILES["breadth"][0])
-    rc = mod.main(volume=live, out=out)
+    rc = mod.main(volume=live, out=out, keep=breadth_door)
     return {"alive": len(alive), "rows_added": len(added),
+            "restated": len(replaced),
+            "restated_why": {w: sum(1 for s in replaced if why[s]["why"] == w)
+                             for w in sorted({why[s]["why"] for s in replaced})},
+            "restated_sample": sorted(replaced)[:5],
             "failed": len(failed), "failed_sample": dict(list(failed.items())[:5]),
             "builder_rc": rc}
+
+
+def breadth_door(sym: str, dated: list) -> list:
+    """F47 / CL-1480: one constituent's rows [(date, adjusted close, ...)] as
+    the CL-1442 door serves them: cut at its newest unrefuted break at a cached
+    split record while `adjusted_breaks.CUT_SERVED` is on, whole otherwise.
+    Never raises (the door's own contract)."""
+    from adaptive_apex.data_vendors import breadth_pit_feed as _bp
+    from adaptive_apex.data_vendors import split_records as _sr
+    return _sr.cut_adjusted(_bp.vendor_symbol(sym), dated)
 
 
 def produce_etf_and_leaders(root: str, now: datetime) -> dict:

@@ -55,11 +55,16 @@ OUT = REPO / "artifacts" / "breadth_series_raw.csv"
 MIN_NAMES = 100
 
 
-def main(volume=None, out=None) -> int:
+def main(volume=None, out=None, keep=None) -> int:
     """`volume` and `out` default to the frozen artifacts paths, so a bare run
     is exactly what it was. F14 / CL-10: `data_vendors/aux_feeds.py` passes
     the LIVE paths under data/aux, so the daily producer never rewrites the
-    append-only artifacts originals."""
+    append-only artifacts originals.
+
+    F47 / CL-1480: `keep(symbol, rows)` returns the rows to read, each row
+    (date, adjusted close, volume) ascending; the producer passes the CL-1442
+    break door (`aux_feeds.breadth_door`). None reads every row, as before,
+    so this script stays stdlib-only."""
     for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
         if hasattr(_stream, "reconfigure"):
             _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
@@ -80,6 +85,11 @@ def main(volume=None, out=None) -> int:
             except ValueError:
                 continue
     print(f"  {len(series)} tickers loaded")
+
+    if keep is not None:
+        for sym in list(series):
+            rows = keep(sym, [(d, px, vol) for d, (vol, px) in sorted(series[sym].items())])
+            series[sym] = {d: (vol, px) for d, px, vol in rows}
 
     # Per ticker, the previous TRADING day's close — never a calendar shift.
     dates_by = {s: sorted(v) for s, v in series.items()}

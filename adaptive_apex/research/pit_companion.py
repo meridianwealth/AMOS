@@ -82,6 +82,8 @@ class CacheProvider:
 
     def all_series(self) -> Dict[str, List[Tuple[str, float]]]:
         if self._series is None:
+            from adaptive_apex.data_vendors import breadth_pit_feed as _bp
+            from adaptive_apex.data_vendors import split_records as _sr
             out = {}
             for p in self.dir.glob("*.json"):
                 try:
@@ -91,6 +93,10 @@ class CacheProvider:
                 if not isinstance(data, dict) or "__error__" in data or not data:
                     continue
                 ser = sorted((d, float(v)) for d, v in data.items() if v is not None and float(v) > 0)
+                # F47 / CL-1480: through the CL-1442 break door, at the name's cached
+                # split records; whole, as before, while adjusted_breaks.CUT_SERVED is off.
+                if ser:
+                    ser = _sr.cut_adjusted(_bp.vendor_symbol(p.stem), ser)
                 if ser:
                     out[p.stem.replace("_", ".")] = ser
             self._series = out
