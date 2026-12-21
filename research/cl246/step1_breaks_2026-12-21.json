@@ -1,0 +1,54 @@
+{
+ "store": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\trials\\kc4_pool.jsonl",
+ "screen_looks": 44109,
+ "dated": 44109,
+ "with_p": 0,
+ "first": "2022-01-16",
+ "last": "2026-12-21",
+ "by_weekday": {
+  "Mon": 5908,
+  "Tue": 8310,
+  "Wed": 7192,
+  "Thu": 6500,
+  "Fri": 11877,
+  "Sat": 1486,
+  "Sun": 2836
+ },
+ "options": {
+  "O1": {
+   "latency_mean_days": 4.412,
+   "latency_median_days": 4,
+   "latency_max_days": 7,
+   "share_read_within_2_days": 0.098,
+   "changes_per_week": 1.003
+  },
+  "O2": {
+   "latency_mean_days": 3.098,
+   "latency_median_days": 3,
+   "latency_max_days": 7,
+   "share_read_within_2_days": 0.417,
+   "changes_per_week": 0.999
+  },
+  "O3": {
+   "latency_mean_days": 3.862,
+   "latency_median_days": 4,
+   "latency_max_days": 7,
+   "share_read_within_2_days": 0.303,
+   "changes_per_week": 0.999
+  },
+  "O4": {
+   "latency_mean_days": 1,
+   "latency_median_days": 1,
+   "latency_max_days": 1,
+   "share_read_within_2_days": 1.0,
+   "changes_per_week": 7.0
+  },
+  "O5": {
+   "latency_mean_days": 7,
+   "latency_median_days": 7,
+   "latency_max_days": 7,
+   "share_read_within_2_days": 0.0,
+   "changes_per_week": 7.0
+  }
+ }
+}
