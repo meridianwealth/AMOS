@@ -425,3 +425,12 @@ supersession never worse in any cell; the K03 case). They DISAGREE on the bound:
 follows the gate; the 14-day alternative and its price (5.1) go to Hussain. They also disagree on cost: S1
 argues fixed-period recomputation is waste, and the build pays about 74 copies a week for it, because S1's
 on-change unit does not exist here (2.1).
+
+### Break test F20-HEALTH-ESTATE#1
+- attack the check's own claim :: `artifacts/mc_cl1214/fixed.json` (the gate's D2 rejected step 3's own 14-day bound, a82cd641)
+- include files I did not write :: `adaptive_apex/health/benchmark.py` `on_live_stores` and the live `artifacts/health_benchmark/history.jsonl` (28 rows) read through `current_rows` (section 6, own measurement)
+- vary the world size :: `artifacts/mc_cl1214/fresh.json` (hazard x0.5, x1, x5.6; failure 0 and 0.4; 200 fresh seeds)
+- try the obvious fix and show it is wrong :: `research/R-CL1214-1-benchmark-cadence-four-steps.md` sections 1.2 (a head bound lapses on 50 of 78 days) and 5.1 (a flat 7 days from run_on lapses every Monday before the run lands)
+- run it where I did not write the tests :: `tools/suite_time.py focused` over 7 paths, 59 files, 878 collected, 875 passed (13578ba0)
+- reproduce on the unchanged code first :: `tests/test_cl1214_benchmark_cadence.py` on a82cd641's `adaptive_apex`: 10 failed, 3 passed
+- walk it on the AST, not on a string :: NOT PERFORMED (the readers parse JSON rows and receipt text the module already matched by regex; no new string reading of code was introduced)
