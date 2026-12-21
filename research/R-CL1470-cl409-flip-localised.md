@@ -164,6 +164,37 @@ every-cell reading to a coin toss (2 of 8 seeds fail) while the advantage B1 exi
 (0.063, p about 1e-29); keeping the margin and the significance bar keeps the gate's severity, and disclosing the
 deviation is what the sources ask. O1 (leave it red) is the fallback if he declines.
 
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+Committed alone, before any gate code is written or run. The test's own gate will be `scripts/mc_rcl1470_1_pooled_b1.py`,
+committed alone after this and before its run, writing `artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json`. The gate
+under test is the existing `scripts/mc_cl409_g4_intraday.py` at blob `8c3ce08ab6ab2c9f325b02b8944185eaf9ed3bcc`; its
+`run_b_seed` and `two_prop_p` are called unchanged, on this tree's code (HEAD, after CL-966).
+
+**Question.** On fresh seeds, does the pooled reading O5 establish B-HOLD over B-END at both k, and can it see a world
+where HOLD has no advantage?
+
+**Seeds.** Fresh: 14701, 14702, 14703, 14704, 14705, 200 worlds each (the gate's own WORLDS), declared here before any
+run. Fixed: none beyond these; the gate's three and seeds 1-5 are seen and are not scored.
+
+**Reads, per k in (4, 8), pooled over the five seeds:**
+- **O5 (the recommendation):** B-END's permissive count over its scored count, minus B-HOLD's, is at least 0.05, and
+  `two_prop_p` (B-END against B-HOLD) is below 0.01.
+- **Plant:** the same pooled test with B-PLANT in B-HOLD's place. B-PLANT is the gate's own arm that reproduces
+  B-END (the gate's BP), so the test must read it NOT over B-END: a margin below 0.05, or p at least 0.01.
+- **Reported, deciding nothing:** each seed's per-cell rates, the every-cell B1 reading on these seeds (how often O2
+  would have failed), and B-SPLIT's B2 reading.
+
+**Decision rule, fixed now.**
+- **Plant FAILED** (B-PLANT read as over B-END at either k): no verdict.
+- **O5 HOLDS:** the plant holds and O5 is met at both k. Then the recommendation stands: re-register B1 in the pooled
+  form, to Hussain by the §46.3 route.
+- **O5 FAILS:** the plant holds and O5 is not met at some k. Then the recommendation falls back to O1 (the RED stands),
+  and the finding is that CL-966 shrank HOLD's advantage below the margin itself, not only in one cell.
+
+**Prediction, written now:** the plant holds; O5 holds at both k, with the k = 4 pooled margin between 0.05 and 0.08;
+the every-cell reading fails on at least one of the five seeds.
+
 ## Limits
 
 - One seed x k cell decides. Whether other seeds sit at the margin was not read beyond the gate's three.
