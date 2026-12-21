@@ -411,3 +411,47 @@ ruled piece of the sizer unchanged. The price to put to Hussain: about a quarter
 capital, measured on the gate. R-CL1135-2 (G6-2 by §51) stands as raised in section 3, not recommended.
 
 **Four-step: step 3 of 4 (restated after pre-registration 1)**
+
+## 7. Step 4c: pre-registration 2 (fixed before gate 2 is committed or runs on its seeds)
+
+**Gate:** scripts/mc_cl1135_edge_benchmark_2.py (committed alone after this section)
+**It loads the worlds of** `scripts/mc_cl1135_edge_benchmark.py` at blob 74f055f1811fd704105814ad322797054074b1ad
+(unchanged since pre-registration 1, its `draw` and constants reused, the blob checked at run time)
+**Code it scores through, unchanged:** `adaptive_apex/testing/evidence_sizing.py` at blob 728db7eaac224dc97d19b504573851384d05f398
+**Seeds:** 20270303 and 20270304, one run each, records artifacts/mc_cl1135/run3.json and run4.json.
+**Seeds already seen (design only, never scored):** 1, 2. Seeds 20270301 and 20270302 were scored under
+pre-registration 1 and are not reused.
+
+**What the gate does.** The worlds of pre-registration 1 at N = 1260 (Q 0.3 and 0.6; W-ZERO, W-BETA, W-SKILL at
+MU 0 and 0.0008, W-NEG, W-HOLD; 400 worlds a cell), scored on MEAN SIZED FRACTION (the money) as well as share.
+E0 is the production fraction; E3XK is section 6's formula, computed from the production record's own fields
+(`n`, `n_informative`, `variance`, `shrink`, `sized_fraction`, `status`) and the instrument's returns.
+
+**How the money criteria were set.** C4, P2 and C5's thresholds were set AFTER the design seeds 1 and 2 were
+read (section 6 reports them). They test whether the design reading REPRODUCES on fresh seeds. They do not show
+that the price is acceptable: that is Hussain's ruling, and the outcome rule carries it to him.
+
+**Deciding inputs:** C1, C4, P2, C5, C3, C6, F
+
+**Criteria (each must hold on both seeds, at N = 1260, each Q):**
+- **C1** share (as pre-registration 1): share sized by E3XK in W-BETA − share sized by E0 in W-ZERO ≤ 0.08.
+- **C4** drift buys little money: mean fraction by E3XK in W-BETA ≤ 1.5 × mean fraction by E0 in W-ZERO (design:
+  0.77 to 1.27).
+- **P2** the plant is seen by C4's measure: mean fraction by E0 in W-BETA ≥ 2.0 × E0 in W-ZERO (design: 2.5 to 3.3).
+- **C5** skill money is kept, at MU 0: mean fraction by E3XK in W-SKILL ≥ 0.65 × E0's there (design: 0.72 to 0.94).
+- **C3** HOLD identity: every W-HOLD world, E3XK's fraction equals E0's exactly.
+- **C6** never above today: in every world of every cell, E3XK's fraction ≤ E0's.
+- **F** feasibility: every deciding cell held decisions (E0 sized at least one world).
+
+**Reported, deciding nothing:** the share criterion C2 of pre-registration 1 (E3XK's sign rule is E3X's, so its
+shares sized are identical by construction, and section 5 already scored them on fresh seeds); W-SKILL at MU 0.0008
+by money (its E0 includes the drift credit, so it is no comparator for skill); W-NEG; every cell's shares and
+fractions.
+
+**Outcome rule.** GREEN on both seeds: E3X-K is recommended as in section 6, with C5's measured skill-money ratio
+stated as the price. RED on C5 only: the recommendation stands, and the larger measured price goes to Hussain with
+the cells named. RED on C1, C4, P2, C3, C6 or F: E3X-K is NOT recommended, and the note returns to step 3.
+
+**Prediction:** all pass on both seeds. C5 is the closest at Q 0.6 (design 0.72 to 0.73 against 0.65).
+
+**Four-step: step 4 of 4, pre-registration 2**
