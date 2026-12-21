@@ -4058,7 +4058,17 @@ LOGGED: Dict[str, Tuple[str, ...]] = {
     "K10": ("data/cache", "bg_regime_lag_live"),
     "K11": ("data/cache",),
     "K12": ("bg_progress", "fetch"),
-    "K13": ("run_specifications",),
+    #: CL-1488: and the stores the release-model instances were found in
+    #: (CL-1238's outbox; the eleven CL-1281 names), whole paths so no
+    #: closure file of the tree-mode plant is excluded by a substring
+    "K13": ("run_specifications", "data/alerts/outbox.jsonl",
+            "data/tester/loop_progress.jsonl", "data/prospecting/loop_progress.jsonl",
+            "data/forward/fill_capture_runs.jsonl", "data/tester/telemetry.jsonl",
+            "data/tester/t1_state.jsonl", "data/tester/probe_runs.jsonl",
+            "data/loop_state/regime_loop_calls.jsonl",
+            "data/health/venue_fee_measurements.jsonl",
+            "data/health/per_instrument_cost.jsonl",
+            "data/health/kraken_kappa_samples.jsonl"),
     "K14": ("bg_hunt_allocation", "arms", "cost_registry"),
     "K15": ("bg_failures", "bg_passes", "held_out"),
     "K16": ("regime_label", "cluster_id", "kc4_pool"),
@@ -4458,12 +4468,21 @@ def _rebase_daemon_fingerprints(root: Path) -> None:
     of its own, so there is one fingerprint and it is the manager's."""
     if not (root / "scripts" / "daemon_manager.py").exists():
         return
+    # CL-1488: only a record whose loop runs THIS copy's tree (no root, or
+    # the copy's own) follows the copy's code. A record naming another root
+    # (a release folder) is fingerprinted over that root by HC.daemon_code
+    # (CL-1297); re-basing it onto the copy's tree made every loop read as a
+    # changed release folder on every non-K13 plant that wrote a .py file.
     code = (
         "import json, os, sys\n"
         "sys.path.insert(0, os.getcwd())\n"
         "from scripts import daemon_manager as dm\n"
+        "here = os.path.normcase(os.path.realpath(os.getcwd()))\n"
         "for name in dm.LOOPS:\n"
         "    rec = dm._read_pid(name)\n"
+        "    r = rec.get('root') if rec else None\n"
+        "    if r and os.path.normcase(os.path.realpath(r)) != here:\n"
+        "        continue\n"
         "    if rec and rec.get('source_fp'):\n"
         "        p = dm._pid_path(name)\n"
         "        st = os.stat(p)\n"
@@ -5249,8 +5268,23 @@ def plant_k13(root: Path, rng: random.Random, run_on: str, now: float,
     Planter v2 (2026-10-02). v1 changed a CONFIG file, and whether a loop
     re-reads its config each cycle is not on any record, so the instance may
     not have been a fault at all. The logged one (CL-86) is changed CODE: a
-    file in the loop's own import closure, written after the loop started."""
+    file in the loop's own import closure, written after the loop started.
+
+    CL-1488 (F20, 2026-12-21): that is the fault only where a loop runs the
+    copy's tree. Where the copy names a CURRENT release, every loop runs that
+    release's folder, and the instances the log holds since the release model
+    (CL-1238, CL-1281, CL-1354) are SURVIVORS: the start record names the
+    current release while a superseded release's process keeps writing. The
+    plant is the trace a survivor leaves, `_plant_k13_survivor`."""
     from adaptive_apex.governance.import_closure import closure_relpaths
+    from adaptive_apex.governance.live_root import release_state
+
+    try:
+        state = release_state(root)
+    except (OSError, ValueError):
+        state = {}
+    if state.get("current"):
+        return _plant_k13_survivor(root, rng, now, benign, state)
 
     starts = sorted((root / "data" / "daemon").glob("*.pid.json"))
     loops = []
@@ -5292,6 +5326,85 @@ def plant_k13(root: Path, rng: random.Random, run_on: str, now: float,
     return Plant("K13", f"{rel}: written at the run's own time, after the "
                  f"`{name}` loop that runs it was started", (rel,),
                  ((os.path.basename(rel),),))
+
+
+#: CL-1488: how many rows the survivor writes (CL-1281's t1_state run was 2
+#: rows of the old release between rows of the new). Chosen a priori from that
+#: measured instance; the benchmark grades a catch, so the count moves no figure.
+K13_SURVIVOR_ROWS = 2
+
+
+def _release_stamped_tail(path: Path, current: str) -> Optional[List[dict]]:
+    """The store's last rows, when the newest carries the current release's
+    stamp; else None. Reads only the tail, as a copy holds whole stores."""
+    try:
+        size = path.stat().st_size
+        with open(path, "rb") as fh:
+            fh.seek(max(0, size - 20000))
+            lines = fh.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return None
+    if size > 20000:
+        lines = lines[1:]
+    from adaptive_apex.governance import jsonl_rows as _JR
+    rows = []
+    for line in _JR.lines(lines, str(path)):
+        try:
+            o = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(o, dict):
+            rows.append(o)
+    if len(rows) < K13_SURVIVOR_ROWS or rows[-1].get("release") != current:
+        return None
+    return rows
+
+
+def _plant_k13_survivor(root: Path, rng: random.Random, now: float, benign: bool,
+                        state: dict) -> Plant:
+    """K13 in a copy whose loops run a release (CL-1488). The fault: rows
+    stamped with the SUPERSEDED release appended to a store after the current
+    release's rows, while every start record still names the current release
+    (an old process that outlived its RESTART_RELEASE). The twin: the same rows
+    stamped with the current release (the live loop's own next rows). Neither
+    touches a start record or a release folder."""
+    current = str(state["current"])
+    old = state.get("previous") if state.get("previous") != current else None
+    if not old:
+        for h in reversed(state.get("history") or []):
+            rid = h.get("release_id") if isinstance(h, dict) else None
+            if rid and rid != current:
+                old = rid
+                break
+    if not old:
+        raise PlantUnavailable("K13")
+    data = root / "data"
+    cands = []
+    for p in sorted(data.rglob("*.jsonl")) if data.is_dir() else ():
+        rel = p.relative_to(root).as_posix()
+        if rel.startswith("data/cache/") or any(tok in rel for tok in LOGGED["K13"]):
+            continue
+        tail = _release_stamped_tail(p, current)
+        if tail is not None:
+            cands.append((rel, tail))
+    if not cands:
+        raise PlantUnavailable("K13")
+    rel, tail = cands[rng.randrange(len(cands))]
+    stamp = current if benign else str(old)
+    added = [dict(o, release=stamp) for o in tail[-K13_SURVIVOR_ROWS:]]
+    path = root / rel
+    body = path.read_bytes()
+    sep = b"" if not body or body.endswith(b"\n") else b"\n"
+    # the estate copy's one declared plant writer (store_write_census, COPY)
+    _write_keeping_time(path, body + sep + "".join(json.dumps(o) + "\n" for o in added).encode("utf-8"))
+    os.utime(path, (now, now))
+    tokens = ((str(old), os.path.basename(rel)),)
+    if benign:
+        return Plant("K13", f"{rel}: {len(added)} rows written by the current release "
+                     f"{current}'s own loop", (rel,), tokens, True)
+    return Plant("K13", f"{rel}: {len(added)} rows written by release {old} after "
+                 f"{current} was adopted, while every start record names {current} "
+                 "(a superseded release's loop that outlived its restart)", (rel,), tokens)
 
 
 def plant_k14(root: Path, rng: random.Random, run_on: str, now: float,
