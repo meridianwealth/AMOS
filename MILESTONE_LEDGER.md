@@ -125882,3 +125882,49 @@ FILES. `adaptive_apex/governance/red_cause.py`, `adaptive_apex/governance/red_ca
 LEFTOVERS: none
 
 *Dated note, 2026-12-21 (session A11, F233 / CL-1348, under addendum 1791):* break test F233-CLOSE-LOCALISATION-COST#1 (6 items evidenced, 1 skipped, `research/R-CL1348-absent-node-window.md`) CAUGHT a defect in the build at 71f47511, in test. Item B2 of `research/data/R-CL1348/breaktest.py` found 9 of 19,656 node ids collected at HEAD read ABSENT: `red_cause.node_absent_in` split on `::` before cutting the `[...]` parameter id, and `tests/test_cl1204_credential_law.py`'s PowerShell ids carry `::`. Fixed at 1b8e5975, with plant `test_plant_a_parametrised_id_holding_a_double_colon_is_not_absent` RED on 71f47511 and GREEN after. Run 2: 0 of 19,657. Tests: test_cl1348_absent_node_window.py 22/22; focused 173 collected, 173 passed. The gate's worlds never parse ids, so its results stand. LEARN (step 23): the pre-mortem named an over-eager reader as the hazard, but the plants tested only hand-made ids. The real suite's own ids were the test, and step 14 found what step 12 had not.
+
+## Addendum 1794 — F70 / CL-1442 BUILT PROVISIONAL at c02ff031 (R-CL1442-1 (a), O2''(a)): a vendor ADJUSTED daily equity series is read at its own split records and each 8-sd break judged against a second reference; the SERVED cut is behind a switch, OFF, because serving it reds `mc_f70_data_acts.py` S5 (a §46.3 item); CL-1437 reproduced on HEAD and cured by R-CL1114-1's switch; Y07 CP-POSTONLY closed (2026-12-21, session A7, worktree wt-A7)
+
+**Hand.** F70-DATA-GAP-OPEN-ITEMS, rows CL-1114, CL-1437, CL-1442, re-handed by amos-assistant 2026-12-18 after Hussain approved the R1+V1 spend (addendum 1776). Research `research/R-CL1442-1-adjusted-split-break.md` sections 1-17. This session ran `tools/refetch_check.py run` and `tools/verify_claims.py run` on it: S01-S05 SUMMARY-ONLY, S06 UNFETCHABLE; 4 claims VERIFIED, 15 LEAD, none refuted. The re-fetch counted 18 symbols on the Alpaca row where the note said 12, so the row was corrected by strike (B, shapes only, no decision moves) and re-fetched (`--owed`). `tools/ask_readiness.py` reads READY at 0a002ec7; claimed `--provisional` on it.
+
+**The gap (R3).** `market_data.split_adjustment` consults nothing for a daily series read on the vendor's adjusted close ("adjusted by definition ... Never touched", seed 739539). A split the vendor left INSIDE its adjusted series therefore reached every reader as a one-day return. TECH.US was served at x16 before 2022-11-30 (-75% in one day). The intraday split witness `split_records.adjusted_daily_witness` judged intraday records against that broken daily.
+
+**Built (c02ff031), PROVISIONAL R-CL1442-1 (a).** `adaptive_apex/series/adjusted_breaks.py` (new) ports `research/cl1442/candidate_adjusted_breaks_2.py`. A break is the first bar on or after a record's date moving |z| >= NOISE_K in the series' own robust sd over SIGMA_BARS. Each break is read against K2 intraday session closes (REFUTED where the intraday is raw and the daily's move is the session's net of the split), then K1 ratio, then K3 kept vintage, else UNREFERENCED. The cut is at the newest CONFIRMED or UNREFERENCED break. NOISE_K, SIGMA_BARS, RESID_K, NOISE_MIN_LOG, WITNESS_TOL and WITNESS_MIN_LOG are imported from `series/split_adjust` (pinned by a test, never copied). SD_FLOOR 1e-4 was chosen a priori (a flat stretch has sd 0). It is wired at three places:
+- `market_data._split_adjusted` and `_split_adjusted_as` (`_adjusted_cut`). `split_adjustment`'s None contract is unchanged, since `tools/data_acts.py` reports through it.
+- `split_records.adjusted_daily_witness`. The references (records, `{safe}_1h`/`_15m` session closes, `vintages/kept`) are read from the cache only, and only when a break exists.
+- `series/adjusted_source.resolve`, whose record carries a `breaks` block where one was read.
+
+**Behind `CUT_SERVED = False`.** Serving the cut turns `scripts/mc_f70_data_acts.py` S5 RED, seed 20261013, 10 of 11; it is GREEN on HEAD and GREEN with the switch off. S5's last clause asserts a `.US` DAILY series with a confirmed record is served byte-identical ("never touched"); a cut applies no ratio but is not byte-identity. Changing that criterion is §46.3's route and its own ruling, never this build's act (R3). OFF, the breaks are read and DECLARED on `adjusted_source`'s record (`served_cut: false`, reason "DECLARED, served whole") and every reader is served the series as read.
+
+**A step skipped, named (drill step 23).** The note's step-14 break-test said the option re-opens no settled ruling, because no ratio is applied. It did not run the existing F70 gate against the SERVED series. S5 is a check the build had to be scored against before adoption (drill step 14, "a settled ruling it re-opens"). Found by the focused set, not by the four steps.
+
+**Measured on the live store (read-only, `adjusted_source.resolve` over 826 stems with a split file).** 27 stems break and 26 would cut. TECH.US is cut from 2022-11-30, CONFIRMED by its intraday series. DIFTY.US is REFUTED by its intraday series and served whole. Both are as the note predicted (section 10; its 32 counted files, this counts the one file `resolve` chooses per stem).
+
+**What it does that the check does not require.** It reads every record of every adjusted equity daily a covered reader serves, not only TECH. It guards the intraday split witness as well as the series. It states what it would withhold.
+
+**CL-1437 (row of this hand).** Reproduced on HEAD alone (`scripts/mc_f70_data_acts.py` part_s7, LOCATED_STEP off): seed 20261219 gives 6 rows (ratio 1.128, clean and stale, (n, lag) = (1,0), (2,1), (3,2), ALREADY_ADJUSTED by witness_seam), seed 20270105 gives 3, and seeds 20261013, 20270106 and 20270107 give none. With LOCATED_STEP on (round 5d, 6ffc3806, R-CL1114-1) all five give 0. The cure is R-CL1114-1's switch; nothing further built. Pinned by `tests/test_cl1437_young_seam.py` (4a8bfbf1), whose twin is retired with the switch.
+
+**CL-1474 logged (door).** 37 modules and scripts read the `_ohlcv.csv` `adjusted_close` column directly and are not reached (the note's owed census, pre-mortem (d)). K04, cluster F47-HELD-BOOK-SERIES-KEY. Vault row landed b8a5e62a; the repo door lines follow when `benchmark.py` and `fold_clusters.py` are free (held by A6/F204).
+
+**Y07 CP-POSTONLY closed (F206 / CL-803).** Every half of its DoD is measured. The F206 close was refused on check R (CL-961); vault 708301d7, Order DONE. F206 resubmitted.
+
+**Vault.** CL-1442 and CL-1437 FIXED PROVISIONAL, with residuals declared: b8a5e62a.
+
+RULINGS:
+- R-CL1442-1 — PROVISIONAL, self-resolved by the four steps (READY at 0a002ec7): O2''(a) built at c02ff031. Recommendation (a): cut at the newest unrefuted break. (b): cut only CONFIRMED breaks and serve UNREFERENCED ones, declared.
+- S5 §46.3 item — FOR HUSSAIN, not self-resolvable (a check change, R3): narrow S5's ".US DAILY never touched" clause from byte-identity to "no ratio applied", so a declared cut at a vendor break may be served; then `CUT_SERVED` turns on. Evidence: S5 is the only invariant the served cut moves (10 of 11, seed 20261013).
+- R-CL1114-1 and the S4 §46.3 repair stand as recorded in addendum 1751; CL-1437's cure waits on R-CL1114-1.
+
+FILES. `adaptive_apex/series/adjusted_breaks.py` (new), `adaptive_apex/data_vendors/split_records.py`, `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/series/adjusted_source.py`, `tests/test_cl1442_adjusted_breaks.py` (new) at c02ff031; `tests/test_cl1437_young_seam.py` (new) at 4a8bfbf1; `research/R-CL1442-1-adjusted-split-break.md` with its `.refetch.json` and `.verify.json`; vault `05-build/open-items.md` at 708301d7 and b8a5e62a.
+
+Tests:
+- `tests/test_cl1442_adjusted_breaks.py`: 18 collected, 18 passed. The plants are RED on base 0a002ec7 (module absent).
+- `tests/test_cl1437_young_seam.py`: 2 collected, 2 passed.
+- Focused (the 58 test files naming the touched modules): 1005 collected, 995 passed, 10 deselected (live lane).
+- `scripts/mc_f70_data_acts.py --seed 20261013`: VERDICT GREEN, 11 of 11.
+
+LEFTOVERS:
+- RULING CL-1442
+- RULING CL-1114
+- LIMIT — the served cut is OFF until R-CL1442-1 and the S5 item are ruled: TECH.US is still served x16 before 2022-11-30 on the covered readers
+- CL-1474
