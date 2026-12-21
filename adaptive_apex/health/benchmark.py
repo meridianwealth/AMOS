@@ -3984,6 +3984,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a scoped stop written under a key the live loop's order never reads
     # (vendor vs bare spelling)
     "CL-1473": "K14",
+    # CL-1442 residual: direct _ohlcv adjusted_close readers bypass the
+    # split-break reading
+    "CL-1474": "K04",
     # census reach read a budget table (names -> numbers) as launches
     "CL-1475": "K09",
     # CMD-006's emit duration vs its 120 s runner limit is recorded and never
