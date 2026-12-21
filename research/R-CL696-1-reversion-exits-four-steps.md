@@ -6,7 +6,7 @@ F175-REVERSION-EXITS, row CL-696. Session A4, worktree wt-A4, 2026-12-21. The se
 back NOT_CLOSED on that (check A: *"its note research/R-F175-reversion-exits.md is NOT READY on the ask-readiness
 check"*). This note is the four steps, each in its own commit. The 2026-11-13 note is read, not rewritten.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -76,3 +76,32 @@ half of its replayed equity, as the forward judge would on a forward record, and
 **What step 1 leaves.** No exit raises the median Sharpe in both halves of any cell, on equities, FX or crypto, so no
 exit is admitted (O2-O5). O1 stands, but its tail claim is narrowed: the row's single-trade loss is not bounded by
 anything in the estate; the stop-out bounds the strategy, and sizing bounds the stake.
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+Fetched 2026-12-21 by a research leg of this session. The 2026-11-13 note read every source at abstract or summary
+depth; here each is quoted only from the text actually read, and a source read only at abstract depth is NOT USED.
+
+| Grade | Source | Read | Verbatim | Scope, and what it bears on |
+|---|---|---|---|---|
+| A | Leung & Li 2015, "Optimal Mean Reversion Trading with Transaction Costs and Stop-Loss Exit", *Int. J. Theoretical & Applied Finance* 18(3); https://arxiv.org/html/1411.5062 | full text (first 100k of ~119k characters) | *"a higher stop-loss level always implies a lower optimal take-profit level."* and *"it is optimal to wait if the current price is too high or too close to the lower stop-loss level."* | An OU process with known parameters and optimal entry and exit; no time exit. Bears on O4: an imposed stop lowers the value of a reversion trade |
+| B | Chan, E., "What is your stop loss strategy?" (2007), https://epchan.blogspot.com/2007/01/what-is-your-stop-loss-strategy.html, and "Mean reversion, momentum, and volatility term structure" (2016), https://epchan.blogspot.com/2016/04/mean-reversion-momentum-and-volatility.html. He sells books, courses and fund management | full text (post bodies and his comments) | *"Here I propose a stop loss criterion that looks at another dimension: time."* and *"we will exit a spread once we have held it for 3 times the half-life"* (2007), and *"I do not recommend stop loss for mean reversion strategy in general, unless it is never expected to be triggered."* (2016) | Spreads and pairs, asserted not measured. **The source that argues the other way, on time exits only:** a cap of about three half-lives as a test that the reversion has broken. Against price stops |
+| A | Kaminski & Lo 2014, "When do stop-loss rules stop losses?", *J. Financial Markets* 18:234-254 | abstract-only (MIT DSpace 405, SSRN and CORE 403); **NOT USED** | — | — |
+| A | Lo & Remorov 2017, *J. Financial Markets* 34:1-15 | read only through a subscription newsletter's summary (CXO Advisory, which sells subscriptions); **NOT USED** | — | — |
+| C | Carr & Lopez de Prado 2014, "Determining Optimal Trading Rules without Backtesting", arXiv 1408.1159 | abstract-only; **NOT USED** | — | — |
+
+No peer-reviewed study read in full text finds that a stop or time cap helps a single-instrument reversal rule; the
+search found only student theses, not fetched and not graded.
+
+### 2.1 What the sources add to step 1
+
+- **O4 (the stop):** Leung & Li's full text gives the mechanism step 1 measured: a stop costs the take-profit side,
+  which is the falling mean trade. It is a model result (OU, known parameters), so it explains the measurement and does
+  not replace it.
+- **O5 (the half-life cap):** step 1 tested Chan's cap at ONE half-life. His own example is **three** half-lives
+  (*"3 times the half-life"*). Step 1's arm was therefore not his rule. With fitted half-lives of about 7 bars, three
+  half-lives is about 21 bars, near the 2N arm for rsi and stoch_rsi (28) and the N arm for stretch and divergence
+  (20). This is carried to step 3 as O5', broken there on the stores.
+- **O1 (close as studied):** the 2026-11-13 note leaned on Kaminski & Lo and Lo & Remorov for *"stops hurt reversion"*.
+  Neither was read in full text, so that support is withdrawn here: O1 now rests on our own measurement (step 1, three
+  classes, both halves) and on Leung & Li's model.
