@@ -327,11 +327,13 @@ day's volume (Toth et al. 2011, section 3: the square-root law, grade A). Unders
 recommended range or reads NOT VIABLE, which the next run reverses as the window moves. So the bar that
 matters is the OVERSTATEMENT rate (OVER), and the noise bar (E95) is reported, not decided on. On OVER, W20
 is best or tied in every TYPICAL world on every seed (D: 0.078-0.081 against W63 0.162-0.166 and W250
-0.433-0.452; S, U and T: at most 0.0011, against at most 0.0001 for the longer windows).
+0.433-0.452; S, U and T: at most ~~0.0011~~ 0.0012 *(corrected 2026-12-21, same day: seed 1192's U world reads 0.0012)*, against at most 0.0001 for the longer windows).
 
 **HARD worlds are reported, not barred.** At the worst measured series (sd 1.012), every window is wrong by
-a factor of 25 or more on 5% of days (E95 at least 3.2): no window is a ceiling there. W20's OVER is about
-0.02-0.03 above W250's in HARD S, U and T. One of 33 cached series (PSO-like) sits there; it is named, not
+a factor of 25 or more on 5% of days (E95 at least 3.2): no window is a ceiling there. ~~W20's OVER is about
+0.02-0.03 above W250's in HARD S, U and T.~~ *(struck 2026-12-21, same day: misread; on every seed W20's
+OVER is 0.01-0.03 above W250's in HARD S and 0.09-0.12 above in HARD U and T, and below it in HARD D,
+checked against all nine seed records; section 9.)* One of 33 cached series (PSO-like) sits there; it is named, not
 decided on.
 
 **THE RECOMMENDATION (restated): W20 x C1, unchanged in substance, on the asymmetric-harm criterion.**

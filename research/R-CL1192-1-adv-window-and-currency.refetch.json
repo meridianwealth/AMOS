@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1192-1-adv-window-and-currency.md",
+ "rows": [
+  {
+   "key": "5aef28a6d18d19c1",
+   "url": "https://www.law.cornell.edu/cfr/text/17/240.10b-18",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported only via the fetch tool's extraction, not verbatim text",
+   "run": "6f8154f3-7ba2-4627-90b2-3ba71ac7233d"
+  },
+  {
+   "key": "8fd4778c774aec3e",
+   "url": "https://www.law.cornell.edu/cfr/text/17/230.144",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool paraphrased the paragraph; 'preceding the filing of notice' wording never seen",
+   "run": "6f8154f3-7ba2-4627-90b2-3ba71ac7233d"
+  },
+  {
+   "key": "9e568e186bf4f57e",
+   "url": "https://arxiv.org/html/1105.1694v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported only through the tool's extraction",
+   "run": "6f8154f3-7ba2-4627-90b2-3ba71ac7233d"
+  },
+  {
+   "key": "c90ece8ecee70bb6",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2022-12-16/html/2022-24376.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Partial quotes via tool; 'balance' sentence tail unseen; 935k-character page unread past 200k",
+   "run": "6f8154f3-7ba2-4627-90b2-3ba71ac7233d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6f8154f3-7ba2-4627-90b2-3ba71ac7233d",
+   "cost_usd": 0.1291662,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

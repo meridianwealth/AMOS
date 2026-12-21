@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "note": "research/R-CL1192-1-adv-window-and-currency.md",
+ "claims": [
+  {
+   "key": "14098c160f7512b7",
+   "claim": "Run 2026-12-21 on seeds 51192, 61192 and fresh 7730419, 300 timelines each, both gates at the pinned blobs (38805941, 4be85cd3).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1192_adv_window_r3/seed_51192.json",
+   "why": "Seeds match; blobs and 300 timelines not in records",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "23c7f7733666e7e0",
+   "claim": "The alternative Hussain may prefer is W63 (best in the trend world, second on shifts, OVER after a collapse 16%).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Alternative preference only in research note",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "3ea0fb45df3507c8",
+   "claim": "On OVER, W20 is best or tied in every TYPICAL world on every seed (D: 0.078-0.081 against W63 0.162-0.166 and W250 0.433-0.452;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Older-seed figures; r3 records show 0.077-0.080 instead",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "422b3bf3589369e2",
+   "claim": "2011, section 3: the square-root law, grade A).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Citation fragment; no primary source found",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "684ae20a39951276",
+   "claim": "THE RECOMMENDATION (restated): W20 x C1, unchanged in substance, on the asymmetric-harm criterion. The reasons of section 4 stand (the primary texts' four weeks; the trade day's V), and section 6 adds the one measured advantage that bears o",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Recommendation text only in research note",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "878e68b157027f3e",
+   "claim": "Records artifacts/mc_cl1192_adv_window_r3/ (three).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1192_adv_window_r3/seed_51192.json",
+   "why": "Three seed records exist in that directory",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "a79ce13d20150ad3",
+   "claim": "RULINGS: R-CL1192-1 (W20 x C1), PROVISIONAL;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "RULINGS line only in research note",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "c364cc24cef15f01",
+   "claim": "It does NOT settle W20 against a longer window, because the two failure modes trade: a shift (where W20 is best) and a stationary or very noisy market (where W250 is best).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Interpretive conclusion appears only in research note",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "cc13c9ba5f9427ce",
+   "claim": "HARD worlds are reported, not barred. At the worst measured series (sd 1.012), every window is wrong by a factor of 25 or more on 5% of days (E95 at least 3.2): no window is a ceiling there. ~~W20's OVER is about 0.02-0.03 above W250's in H",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Nine-seed claim; r3 records fit but only three seen",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "d185701db8c12c01",
+   "claim": "Verdict: GREEN on every seed. K1 and K2 hold, every plant RED, the twin GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1192_adv_window_r3/seed_51192.json",
+   "why": "All three seeds GREEN, no K failures, plants red",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "d4260c296b381441",
+   "claim": "S, U and T: at most ~~0.0011~~ 0.0012 (corrected 2026-12-21, same day: seed 1192's U world reads 0.0012), against at most 0.0001 for the longer windows).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1192_adv_window_r3/seed_51192.json",
+   "why": "S 0.0012 matches; other seeds and worlds unchecked",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "d8aa996f01b660eb",
+   "claim": "After a x4 collapse W20 overstates on 7.70-7.98% of days, W63 on 15.94-16.66% and W250 on 44.22-45.03%; the other TYPICAL worlds agree with section 9 to within 0.001.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1192_adv_window_r3/seed_61192.json",
+   "why": "D OVER W20/W63/W250 ranges match across three seeds",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "d8cbecf41af75664",
+   "claim": "What section 6 settles, and what it does not. It settles every part of the recommendation except the window length: W-all, C0 and the crypto double multiplication are RED on every seed; the as-of cut is a hindsight fix with no trade.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Only research note states it; no ledger entry",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "e220268d08548bda",
+   "claim": "What it costs is stated beside it: in a stationary market its noise (E95 about 0.43 against 0.32) understates or overstates by more on the worst 5% of days, and on the worst series no window works.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "Cost statement only in research note",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  },
+  {
+   "key": "e4458b41bba16b74",
+   "claim": "BUILT PROVISIONAL: W20 x C1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1192-1-adv-window-and-currency.md",
+   "why": "No ledger entry found for built provisional",
+   "run": "22c0ed19-9a53-4173-8125-1a91ba71cf5d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "225aec50-2ea2-482b-b6b3-f4f6d2a9c100",
+   "cost_usd": 0.46817510000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "ebd88409-3e42-4db2-b372-9142fb9732c6",
+   "cost_usd": 0.4316751000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "22c0ed19-9a53-4173-8125-1a91ba71cf5d",
+   "cost_usd": 0.3156304,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
