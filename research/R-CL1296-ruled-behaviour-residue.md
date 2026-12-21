@@ -323,3 +323,25 @@ Full pages fetched by the research leg; quotes verbatim. Grades as in the graded
   Bearing: the standard primitive is O1's shape.
 - **E, Cvach 2012 (Biomed Instrum Technol, PMID 22839984), abstract only: NOT USED** to decide; recorded for
   direction (false alarms desensitise readers).
+
+## Step 3. Recommendation for R-CL1296-1 (2026-12-21, A9)
+
+**Recommendation: O5, condition the renewal alarm on demand, as built at 8a404c8c**, with O1's window kept as the
+fallback when the receipt history cannot be read. The reason, from steps 1 and 2:
+- O5 is the only option that is both silent on all 27 live nights and names a real stop. It names it on the
+  first night after a due night, one night sooner than O1.
+- O1 and O2 cannot separate a quiet night from a stopped one at any width, because they never read demand.
+- O3 buys O1's soundness with a nightly test run that re-proves unmoved bytes, and re-opens R-F256-1's due rule.
+- O4 loses the hung renewal entirely.
+
+The sources that argue the other way (Watchdog, synthetic traffic) are answered by scope. Time-based liveness
+belongs to the thing that must always run, which is the nightly, and `HC.nightly.task_result` holds it. The
+renewal runs only on demand, and Healthchecks scopes time-window alarms to scheduled jobs.
+
+**Refined from step 1.** Three of O5's breaks are each closed by a pinned test:
+- the missing-receipt night is left to the nightly's question (n3);
+- the receipt wording is pinned by a round trip (g3);
+- the unreadable ledger keeps O1 (g2).
+
+The gate (step 4) must also show this holds on simulated histories beyond the 27 nights: random demand, random
+nightly absences, and planted stops of random length.
