@@ -10,7 +10,7 @@ by a reader other than A1 and amos-assistant"*. Prior notes, read and not repeat
 **The block is not scored here.** Nothing below computes S1-S4 on the block or a verdict; the counts are events
 per day and direction only.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -110,3 +110,44 @@ ICH E9 fetched as a PDF (HTTP 200) and its text extracted locally (pypdf); s. 5.
   the lost half holds no events to vary.
 - §46's rule, by analogy, says an unmeasurable requirement is recorded as such and not treated as met: B3's form.
 - None of the sources answers pre-mortem (ii); that is a mechanism, the daily keep.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 leave standing
+
+B4 is exhausted. B1 and B2 are missing-data methods chosen after the loss, with no sensitivity analysis possible
+(E9 s. 5.3); B2 also needs a new number. B3 stands, and its own break (pre-mortem (ii)) names what it needs.
+
+### 3.2 The refined options
+
+- **B3' (the recommendation's mechanism):** record RP-COORD-1's first block UNSCORABLE, with its reason (block days
+  8-14, 2026-11-21 to 11-27, carry no inbound or human events; no transcript holds them), never PASS or FAIL;
+  then a fresh 14-day block from a DAY 0 Hussain names, under every ruled figure unchanged (14 days, S3 at most
+  8, the BASELINE table kept in code), and with two things fixed BEFORE it starts, as E9 asks: (a) `keep` run
+  daily by a scheduled task, so the block's events are kept as they happen; (b) a pre-defined missing-day rule: a
+  block day with no inbound and no human event while other sessions record events is MISSING, and a block with
+  any MISSING day is UNSCORABLE, not scored.
+- **B1' (the alternative):** score the 14-day window as it stands, marked PARTIAL with the missing days named.
+
+### 3.3 Break-test before adopting (addendum 411's seven items), on B3'
+
+- Reused holdout: the first block is not scored, so nothing is looked at twice.
+- Hindsight labels: S3's labels are drawn for the NEW block's candidates only.
+- Small N per cell: the new block is the ruled 14 days, complete by rule (b).
+- Uncounted trials: the first block is recorded UNSCORABLE, not discarded; it counts as one block run.
+- Cost differences: 14 more days without an assigned coordinator role (the role is unassigned today either way:
+  the first block was never labelled).
+- A settled ruling it re-opens: a8038cde's block (its days and bars are kept; only which 14 days is asked), and
+  the keep's "no scheduler" LIMIT (addendum 1786), which (a) closes.
+- An existing module it duplicates: none; (a) schedules `tools/coord_speed.py keep`; (b) is a check inside
+  `score_block`.
+
+### 3.4 The recommendation
+
+**B3': record the first block UNSCORABLE (days 2026-11-21 to 11-27 have no inbound or human record), and run a
+fresh 14-day block from a DAY 0 he names, with every ruled figure unchanged, once a daily `keep` is scheduled and a
+missing-day rule is fixed before it starts.** Reason: half the block cannot be measured, the block pre-defined
+no missing-data method, and E9 s. 5.3 makes a method chosen after the loss weak where the loss is substantial; a
+PASS on the surviving half would rest on the half that held fewer of his turns. Change set when ruled:
+`coord_speed.score_block` (UNSCORABLE on a missing day), a scheduled task for `keep` (a `.claude`/scheduler act,
+his), the block's new DAY 0 (his).
