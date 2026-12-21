@@ -1,11 +1,15 @@
 {
- "addendum": 1522,
+ "addendum": 1773,
  "cluster": "F14-VENDOR-FETCH-AND-TIME",
  "dispositions": {
+  "1111": "DONE",
+  "1113": "DONE",
+  "1201": "DONE",
+  "1217": "DONE",
+  "1374": "DONE",
   "856": "DONE",
-  "979": "DONE",
   "984": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A9"
+ "session": "A10"
 }
