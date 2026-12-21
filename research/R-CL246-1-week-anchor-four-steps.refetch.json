@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL246-1-week-anchor-four-steps.md",
+ "rows": [
+  {
+   "key": "444223aa1ef8d52e",
+   "url": "https://ar5iv.labs.arxiv.org/html/1512.04922",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via summary; hyphenated 'large-scale' quote not found as written",
+   "run": "9330abea-0ada-4834-a473-67f2fab0e152"
+  },
+  {
+   "key": "57eeac2c618c00b5",
+   "url": "https://www.rfc-editor.org/rfc/rfc3339",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present, only through tool summary",
+   "run": "9330abea-0ada-4834-a473-67f2fab0e152"
+  },
+  {
+   "key": "b1fd9884a6ebaeac",
+   "url": "https://docs.python.org/3/library/datetime.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present, only through tool summary",
+   "run": "9330abea-0ada-4834-a473-67f2fab0e152"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9330abea-0ada-4834-a473-67f2fab0e152",
+   "cost_usd": 0.1099301,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}

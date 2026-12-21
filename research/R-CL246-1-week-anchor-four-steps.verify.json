@@ -1,0 +1,359 @@
+{
+ "version": 1,
+ "note": "research/R-CL246-1-week-anchor-four-steps.md",
+ "claims": [
+  {
+   "key": "0c20c3d114b55ecb",
+   "claim": "500 replicates per world per seed; windows within the store's last 26 weeks, with a median of 23,233 looks a window (about 1,160 a family).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "reps 500, median 23233; 26-week window unchecked",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "0fac335cdca7ec15",
+   "claim": "Option: O5 7-day lag, daily; Step 1: 7 answers a week; latency 7 d; Step 2: same; Standing: refuted",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "latency 7, 7 per week; O5 not in gate",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "1ce27853255855b9",
+   "claim": "Where the legs agree: the store (step 1), the sources (step 2: ISO's week is the code's own library's and RFC 3339's convention;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL246-1-week-anchor-four-steps.md",
+   "why": "RFC 3339 citation only in note; code does use Monday weekday",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "200cfe9d2711a5bf",
+   "claim": "it needs a different p-value, which is CL-76's and register row L09's design, not this row's;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/research/screen_core.py",
+   "why": "names CL-76/L09 design; 'needs different p' unsourced",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "2309c48922a7274f",
+   "claim": "The plant holds: O4 exceeds O1 by 0.1165 and 0.1189, far past 0.02 at both seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "differences 0.1165 and 0.1189 recomputed",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "2309fbcbe956510b",
+   "claim": "Green: O2 is within 0.0176 and 0.0168 of O1, and O3 within 0.0174 and 0.0146, inside the 0.02 materiality at both seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "O1/O2/O3 NULL rates differences compute to stated values, <0.02",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "273c264f65341879",
+   "claim": "O1 is the only one with a source: it is the week of the code's own library and of ISO 8601.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/research/batch_control.py",
+   "why": "ISO week used in library; ISO 8601 claim unchecked",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "292a530c243ead66",
+   "claim": "Record artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json; console research/cl246/gate_run_2026-12-21_r2.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "record and console both exist, identical",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "2f7c058a188e9bf9",
+   "claim": "While 0 looks carry a p-value, no admission moves under any of them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/trials/kc4_pool.jsonl",
+   "why": "no p-values in store so no admission moves",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "3d4cdce3f59a1645",
+   "claim": "0 of 44,109 looks carry one (step 1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/trials/kc4_pool.jsonl",
+   "why": "no p-value key in store; count unrechecked",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "3f44a6889bf41aae",
+   "claim": "Seed: 24620; World: NULL false-admission rate; O1 Monday: 0.3786; O2 Saturday: 0.3954; O3 Sunday: 0.3932; O4 daily: 0.4975",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "NULL rates match seed 24620",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "4822cdb7713cb7cf",
+   "claim": "Option: O4 daily; Step 1: 7 answers a week; Step 2: Johari et al.: repeated reads of a fixed-horizon test inflate Type I error; Standing: refuted",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "O4 null false admission far above O1",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "4c653d746ac25f65",
+   "claim": "It was wrong on the closeness: O2 and O3 are 0.015-0.018 above O1, not within 0.01.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "O2/O3 exceed O1 by 0.0146-0.0176, not under 0.01",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "4cc04c8a75802807",
+   "claim": "Cost differences: latency only, at most 1.3 days on the mean, inert while no p exists.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "1.3 day mean gap from research json only",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "5807ba8c7a3f95c9",
+   "claim": "A finding outside this ruling, carried and not acted on. At today's look density the NULL false-admission rate is about 0.37-0.38 for each null family over 13 weekly readings: BH at q 0.15 controls each reading, and 13 readings of accumulat",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "NULL O1 rates 0.3736 and 0.3786 over 13 weeks",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "61bc8e38b12ec227",
+   "claim": "Confirm O1, the ISO Monday, as shipped. Reason, from steps 1 and 2: O1, O2 and O3 each give one answer a week, so each reads the scheme the ruled q 0.15 was measured on, and none changes the bar.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "verdict CONFIRM O1; q 0.15; O2/O3 within 0.02",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "6b33d4ccf15802f6",
+   "claim": "Option: O2 Saturday; Step 1: one answer a week; latency 3.10 d; Step 2: no source; its gain is the creation loop's Friday peak; Standing: stands, but its one advantage is a fit to a schedule",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "3.098 latency only in research json",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "6e019b21ca29d35b",
+   "claim": "Gate scripts/mc_rcl246_1_week_anchor.py at 49400c1d, edited alone after the re-registration and run once as committed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "no git access; prereg 5b2873b1 only",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "73246f25ae5ac3d2",
+   "claim": "The null rate of about 0.37 at today's density is a question for the ruled bar (above).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "Null rate about 0.37 at today's density confirmed",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "7392da215c1652d2",
+   "claim": "A settled ruling it re-opens: none of the three; each reads once a week, as ruled.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ruling text not readable; weekly claim unsourced",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "7e6e1036a4098f1b",
+   "claim": "O2 is 1.3 days quicker on the mean, but that gain comes from when the creation loop happens to run (27% of looks on a Friday), and it would move with the schedule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "Fri 11877/44109=27%; 1.3 day gain from research json",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "81e8c26fa053a4e9",
+   "claim": "R-CL246-1 (self-resolved, PROVISIONAL, addendum 718): the weekly mark falls on the ISO 8601 Monday, as shipped at ed6aa38e. Recommendation: confirm.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL246-1 ISO Monday, build ed6aa38e, recommendation confirm",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "ae2fce7f765fdb56",
+   "claim": "Carried, not hidden: round 1's plant failed on sparse windows and is reported as it came out (section 5).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21.json",
+   "why": "Round-1 record verdict reads PLANT FAILED: no verdict",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "ae66b4f47be67f15",
+   "claim": "The prediction held on the plant and the verdict.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "Verdict CONFIRM O1; O4 about 0.12 above O1",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "b07abb9e26e88e54",
+   "claim": "O6, read daily with always-valid p-values (Johari et al.). Measured on this tree, 2026-12-21: the p-value the leg will read is adaptive_apex/research/screen_core.py's \"calibrated p-value per look\", a fixed-sample statistic (a HAC test on th",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/screen_core.py",
+   "why": "HAC calibrated p per look; no mSPRT present",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "b5d036b2b94e6d86",
+   "claim": "Option: O1 ISO Monday; Step 1: one answer a week; latency 4.41 d; Step 2: the documented convention of the code's library and of RFC 3339 / ISO 8601; Standing: stands",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "4.412 latency only in research json; ISO convention in code",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "c5a23f481dbf3b45",
+   "claim": "Johari et al.: repeated reads of a fixed-horizon test inflate error) and the simulation (round 2) agree.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL246-1-week-anchor-four-steps.md",
+   "why": "Johari citation and agreement claim only in research note",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "c6f733fda3163272",
+   "claim": "Small N per cell: none; the weekday shape is 44,109 looks.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "44,109 looks by weekday only in research json",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "cff38a2f9cb68491",
+   "claim": "Verdict, by the rule fixed at cae9d3bb as re-registered at 5b2873b1: CONFIRM O1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "verdict CONFIRM O1, prereg 5b2873b1",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "d297717ae37687ef",
+   "claim": "It is inert today, because 0 of 44,109 looks carry a p-value.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "with_p 0 and 44,109 looks only in research output",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "d4de28ccedcf78ac",
+   "claim": "Seed: 2462; World: NULL false-admission rate; O1 Monday: 0.3736; O2 Saturday: 0.3912; O3 Sunday: 0.3910; O4 daily: 0.4901",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "NULL rates match seed 2462",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "d865725fadc074f1",
+   "claim": "it would replace the ruled weekly reading, which R2 forbids re-asking here.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ruling text for weekly reading not found",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "da7c248c4ae9d319",
+   "claim": "The ruled q 0.15 read weekly (dated note under addendum 1232) was measured by A6's loss on a different look density (research/R-CL246-CL247-breadth-ruling-words.md).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL246-1-week-anchor-four-steps.md",
+   "why": "Different-density claim only in research note; ledger names A6 measurement",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "ddbcedabfa77102b",
+   "claim": "Option: O3 Sunday; Step 1: one answer a week; latency 3.86 d; Step 2: no source; Standing: stands, dominated by O2 on latency and by O1 on convention",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl246/step1_breaks_2026-12-21.json",
+   "why": "3.862 latency only in research json",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "dfbb4977e1c0cbfb",
+   "claim": "Seed: 24620; World: ALT median latency, days (share admitted); O1 Monday: 3 (1.00); O2 Saturday: 1 (1.00); O3 Sunday: 2 (1.00); O4 daily: 1 (1.00)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "ALT latencies 3,1,2,1 share 1.0",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  },
+  {
+   "key": "ecebed58763ed25a",
+   "claim": "Whether the ruled bar still holds at today's density is a question about the ruling, not about the day the week turns.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL246-1-week-anchor-four-steps.md",
+   "why": "Judgement about the ruling; only research note asserts it",
+   "run": "6df2c831-1a67-484f-93f0-6f7be375b56c"
+  },
+  {
+   "key": "ef0a32ba01525cf5",
+   "claim": "Seed: 2462; World: ALT median latency, days (share admitted); O1 Monday: 3 (1.00); O2 Saturday: 1 (1.00); O3 Sunday: 2 (1.00); O4 daily: 1 (1.00)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json",
+   "why": "ALT latencies 3,1,2,1 share 1.0",
+   "run": "7b51e8c9-2e54-44d1-b42c-e12911408d6d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7b51e8c9-2e54-44d1-b42c-e12911408d6d",
+   "cost_usd": 0.36363399999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "6df2c831-1a67-484f-93f0-6f7be375b56c",
+   "cost_usd": 0.30949390000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
