@@ -333,3 +333,130 @@ def send_all_then_poll(requests: Sequence[tuple], adapter, journal, *,
             break
         sleep(POLL_EVERY_S)
     return outs
+
+
+#: CL-1497: the sender the bar loop writes on every journal row.
+SENDER = "bar_loop"
+#: CL-1497: a mark whose client id has no SUBMIT_INTENT on record.
+NEVER_SENT = "NEVER_SENT"
+
+
+def reconcile_pending(marks: Mapping[str, str], rows: Sequence[dict], adapter, journal, *,
+                      run_id: str, now: Optional[float],
+                      clock_verified: bool = False) -> Dict[str, dict]:
+    """F268 / CL-1497: every pending mark of the bar loop (`{holder key: client
+    id}`, written before its send, CL-1249) read against the ONE order journal
+    at the start of a live pass, and, where the journal cannot answer, asked
+    of the venue. Returns `{holder key: {"state", "side", "filled_quantity",
+    "venue_order_id", "reason"}}`; the caller books what ended
+    (`scripts/loop_bars.py` `_apply_reconciled`). Before this, a mark was
+    dropped only on never-sent, REFUSED or RESOLVED_ABSENT, nothing asked the
+    venue again across runs, and an order the journal showed ended was never
+    booked, so the strategy was held for good
+    (`research/R-CL1497-bar-pending-reconcile.md`).
+
+    In order, the first that answers:
+      * no SUBMIT_INTENT for the client id: NEVER_SENT (died before the
+        write-ahead intent);
+      * SUBMIT_REFUSED: REFUSED; RESOLVED_ABSENT: ABSENT;
+      * a terminal ORDER_STATUS on record (a crash after the poll, before the
+        state save): that status and its filled quantity, nothing asked;
+      * a venue order id on record (SUBMIT_ACK, RESOLVED_ADOPTED): ONE status
+        read by that id; a terminal answer is journaled ORDER_STATUS and
+        returned, anything else (open, a failed read, `never_existed`) is SENT
+        and keeps the mark;
+      * otherwise the intent is unanswered: ONE lookup by client id through
+        `t2_unknown_orders.resolve_one` with this sender, CL-536's resolver,
+        whose verdict is never restated here: its LOOKUP rows carry this
+        pass's `run_id`, so empty lookups count once per PASS (its "separate
+        ticks"); ADOPT of an order the venue already ended is journaled
+        ORDER_STATUS and returned with its fill; UNKNOWN keeps the mark.
+
+    `adapter` None asks nothing: only the journal's own answers. The journal's
+    intent rows carry no engine deadline, so absence here is the confirmation
+    count's, never the deadline's (slower to ABSENT, never faster). Pure of
+    the clock (`now` is the caller's) and of any state file."""
+    from adaptive_apex.runtime import order_event_log as oel
+    from adaptive_apex.runtime import t2_unknown_orders as tuo
+    by_cid: Dict[str, list] = {}
+    for r in rows:
+        if r.get("client_order_id"):
+            by_cid.setdefault(str(r.get("client_order_id")), []).append(r)
+    unanswered = {str(p.get("client_order_id")): p for p in tuo.pending(list(rows), sender=SENDER)}
+    out: Dict[str, dict] = {}
+    for key, cid in marks.items():
+        cid = str(cid)
+        mine = by_cid.get(cid, [])
+        intent = next((r for r in mine if r.get("kind") == oel.SUBMIT_INTENT), None)
+        side = str((intent or {}).get("side") or "").upper() or None
+
+        def res(state, reason, **kw):
+            return dict(state=state, client_order_id=cid, side=side, reason=reason, **kw)
+        if intent is None:
+            out[key] = res(NEVER_SENT, "no SUBMIT_INTENT on record: never sent")
+            continue
+        kinds = {r.get("kind") for r in mine}
+        if oel.SUBMIT_REFUSED in kinds:
+            out[key] = res(REFUSED, "the venue refused it (SUBMIT_REFUSED on record)")
+            continue
+        if oel.RESOLVED_ABSENT in kinds:
+            out[key] = res(sr.ABSENT, "proven absent (RESOLVED_ABSENT on record)")
+            continue
+        done = next((r for r in reversed(mine) if r.get("kind") == oel.ORDER_STATUS
+                     and str(r.get("status") or "").upper() in TERMINAL_STATUSES), None)
+        if done is not None:
+            out[key] = res(str(done.get("status")).upper(), "ended on record (ORDER_STATUS)",
+                           filled_quantity=done.get("filled_quantity"),
+                           venue_order_id=done.get("venue_order_id"))
+            continue
+        keys = dict(client_order_id=cid, symbol=intent.get("symbol"), venue=intent.get("venue"),
+                    strategy_id=intent.get("strategy_id"), sender=SENDER)
+        oid = next((str(r.get("order_id") or r.get("venue_order_id")) for r in reversed(mine)
+                    if r.get("kind") in (oel.SUBMIT_ACK, oel.RESOLVED_ADOPTED)
+                    and (r.get("order_id") or r.get("venue_order_id"))), None)
+        if adapter is None:
+            out[key] = res(SENT if oid else sr.UNKNOWN, "no venue to ask this pass",
+                           venue_order_id=oid)
+            continue
+        if oid is not None:
+            try:
+                st = adapter.get_order_status(oid) or {}
+            except Exception as e:                   # noqa: BLE001  a failed read is not an answer
+                out[key] = res(SENT, f"status read failed: {type(e).__name__}", venue_order_id=oid)
+                continue
+            word = str(st.get("status") or "").upper()
+            if word in TERMINAL_STATUSES:
+                ok = _note(journal, oel.ORDER_STATUS, venue_order_id=oid, status=word,
+                           filled_quantity=st.get("filled_quantity"), **keys)
+                out[key] = res(word, f"venue order {oid} ended {word}"
+                               + ("" if ok else "; ORDER_STATUS not journaled"),
+                               filled_quantity=st.get("filled_quantity"), venue_order_id=oid)
+            else:
+                out[key] = res(SENT, f"venue order {oid} not ended ({word or 'no status'}"
+                               + (", the venue answered no such order" if
+                                  st.get("lifecycle") == NEVER_EXISTED else "") + ")",
+                               venue_order_id=oid)
+            continue
+        p = unanswered.get(cid)
+        if p is None:
+            out[key] = res(sr.UNKNOWN, "answered on record without a venue order id")
+            continue
+        o = tuo.resolve_one(p, finder=getattr(adapter, "find_order_by_client_id", None),
+                            journal=journal, run_id=run_id, now=now,
+                            clock_verified=clock_verified, sender=SENDER)
+        if o.holds:
+            out[key] = res(sr.UNKNOWN, o.basis)
+        elif o.verdict == sr.ABSENT:
+            out[key] = res(sr.ABSENT, o.basis, venue_order_id=o.venue_order_id)
+        else:
+            found = o.found or {}
+            word = str(found.get("status") or "").upper()
+            if word in TERMINAL_STATUSES:
+                ok = _note(journal, oel.ORDER_STATUS, venue_order_id=o.venue_order_id,
+                           status=word, filled_quantity=found.get("filled_quantity"), **keys)
+                out[key] = res(word, o.basis + ("" if ok else "; ORDER_STATUS not journaled"),
+                               filled_quantity=found.get("filled_quantity"),
+                               venue_order_id=o.venue_order_id)
+            else:
+                out[key] = res(SENT, o.basis, venue_order_id=o.venue_order_id)
+    return out

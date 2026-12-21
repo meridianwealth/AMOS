@@ -269,6 +269,44 @@ def _pending_on_record(root: Path, pending: Mapping) -> dict:
     return {k: cid for k, cid in pending.items() if cid in intents and cid not in over}
 
 
+def _apply_reconciled(state: dict, results: Mapping) -> None:
+    """F268 / CL-1497: `bar_orders.reconcile_pending`'s answers into the live
+    book at the start of a live pass. A mark never sent is dropped; an order
+    that ENDED (filled, cancelled, refused, absent) is booked by `_book`, as
+    the pass that sent it would have, and its mark dropped; every other mark
+    (SENT, UNKNOWN, no answer) stays and holds its strategy. An ended order
+    whose side is not on record is dropped only if nothing filled; with a fill
+    it stays held, since the book cannot say which way it moved."""
+    from types import SimpleNamespace
+    from adaptive_apex.runtime import bar_orders as bo
+    pending = dict(state.get("pending") or {})
+    held = {k: int(v) for k, v in (state.get("position") or {}).items()}
+    qty = {k: float(v) for k, v in (state.get("live_qty") or {}).items() if v is not None}
+    for key, r in (results or {}).items():
+        if key not in pending or r.get("client_order_id") not in (None, pending[key]):
+            continue                                 # a mark this answer is not about
+        st = str(r.get("state") or "").upper()
+        if st == bo.NEVER_SENT:
+            pending.pop(key, None)
+            continue
+        if st not in _ENDED:
+            continue
+        side = str(r.get("side") or "").upper()
+        kind = bo.ENTRY if side == "BUY" else bo.EXIT if side == "SELL" else None
+        if kind is None:
+            try:
+                f = float(r.get("filled_quantity") or 0.0)
+            except (TypeError, ValueError):
+                f = 1.0                              # unreadable: treat as filled, keep held
+            if f <= _QTY_EPS:
+                pending.pop(key, None)
+            continue
+        _book(SimpleNamespace(kind=kind, strategy_id=key), r, held, qty, pending, bo)
+    state["pending"] = pending
+    state["position"] = held
+    state["live_qty"] = qty
+
+
 #: The venue answered and the order will never trade again (CL-1188).
 _ENDED = frozenset({"FILLED", "CLOSED", "CANCELED", "CANCELLED", "EXPIRED", "REJECTED",
                     "REFUSED", "ABSENT"})
@@ -373,7 +411,8 @@ def _live_root_verdict(root: Path) -> Optional[dict]:
 
 
 def one_pass(root: Path, now: _dt.datetime, fetch, clock, sleep, *,
-             live_act: bool = False, send=None, closes: Optional[dict] = None) -> dict:
+             live_act: bool = False, send=None, closes: Optional[dict] = None,
+             reconcile=None) -> dict:
     """One wake: what was due, what it decided, and when to wake next."""
     reg = root.joinpath(*REGISTRY)
     from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
@@ -390,7 +429,15 @@ def one_pass(root: Path, now: _dt.datetime, fetch, clock, sleep, *,
     last_bar = {k: _dt.datetime.fromisoformat(v) for k, v in (state.get("last_bar") or {}).items()}
     reading = bs.due(holders, now, last_bar, lag_summaries(root))
     if live_act and send is not None and state.get("pending"):
-        state["pending"] = _pending_on_record(root, state["pending"])
+        if reconcile is not None:
+            # CL-1497: each mark is reconciled (journal, then the venue) and
+            # what ended is booked; an unanswered mark still holds
+            try:
+                _apply_reconciled(state, reconcile(dict(state["pending"])))
+            except Exception:                          # noqa: BLE001  every mark stays
+                pass
+        else:
+            state["pending"] = _pending_on_record(root, state["pending"])
     out_rows = []
     missed = dict(state.get("missed") or {})
     for f in reading.firings:
@@ -513,6 +560,51 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
     return send
 
 
+def _live_reconciler(clock_epoch=time.time):
+    """F268 / CL-1497: the `--live` reconcile of the pending marks at the start
+    of a pass. The journal answers first, with no venue asked
+    (`bar_orders.reconcile_pending` with no adapter); a mark it leaves open is
+    asked of its venue under that venue's account lock (CL-122), on the ONE
+    order journal, with a run id of its own so each pass's empty lookup
+    counts once. A venue whose lock is held or whose adapter fails is asked
+    nothing this pass: its marks stay."""
+    def reconcile(marks):
+        from adaptive_apex.execution.live_factory import build_live_adapter
+        from adaptive_apex.runtime import account_lock, bar_orders as bo, money_path
+        from adaptive_apex.runtime import order_event_log as oel
+        from adaptive_apex.runtime import submit_resolution as sr
+        if not money_path.live_root_verdict().get("ok"):
+            return {}
+        path = str(money_path.paths("live").journal)
+        rows = oel.read(path).rows
+        run_id = f"bar-loop-reconcile-{int(clock_epoch())}"
+        out = bo.reconcile_pending(marks, rows, None, None, run_id=run_id, now=clock_epoch())
+        venue_of = {str(r.get("client_order_id")): r.get("venue") for r in rows
+                    if r.get("kind") == oel.SUBMIT_INTENT}
+        by_venue: Dict[str, dict] = {}
+        for k, cid in marks.items():
+            if (out.get(k) or {}).get("state") in (bo.SENT, sr.UNKNOWN) and venue_of.get(str(cid)):
+                by_venue.setdefault(venue_of[str(cid)], {})[k] = cid
+        for venue, sub in by_venue.items():
+            lock = account_lock.AccountLock(venue, lock_dir=str(money_path.paths("live").lock_dir))
+            try:
+                lock.acquire(started=_dt.datetime.now(UTC).isoformat(), entry_point="loop_bars")
+            except account_lock.AccountLockHeld:
+                continue
+            try:
+                journal = oel.OrderEventLog(path, clock=clock_epoch, run_id=run_id)
+                adapter = build_live_adapter(venue, {})
+                adapter.connect()
+                out.update(bo.reconcile_pending(sub, oel.read(path).rows, adapter, journal,
+                                                run_id=run_id, now=clock_epoch()))
+            except Exception:                        # noqa: BLE001  the marks stay
+                pass
+            finally:
+                lock.release()
+        return out
+    return reconcile
+
+
 def _http_fetch():
     import warnings
     import requests
@@ -550,7 +642,8 @@ def main(argv=None) -> int:
         closes: Dict[str, float] = {}
         send = _live_sender(lambda sid: closes.get(sid)) if a.live else None
         res = one_pass(root, clock(), fetch, clock, time.sleep, live_act=a.live,
-                       send=send, closes=closes)
+                       send=send, closes=closes,
+                       reconcile=_live_reconciler() if a.live else None)
         print(json.dumps({"at": clock().isoformat(), **{k: res[k] for k in ("holders", "fired", "next_due_at")}}),
               flush=True)
         if not a.continuous:

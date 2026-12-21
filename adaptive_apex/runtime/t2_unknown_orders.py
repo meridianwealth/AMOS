@@ -143,17 +143,22 @@ def _ask(finder: Callable, client_id: str, symbol) -> tuple:
 
 
 def resolve_one(intent: dict, *, finder: Optional[Callable], journal, run_id: str,
-                now: Optional[float], clock_verified: bool) -> Outcome:
+                now: Optional[float], clock_verified: bool,
+                sender: str = SENDER) -> Outcome:
     """One lookup and one verdict for one unanswered intent. Every lookup is
     journaled; the RESOLVED row is fsynced, and a verdict whose row did not
-    land is returned with `journaled` False, which still HOLDS."""
+    land is returned with `journaled` False, which still HOLDS.
+
+    `sender` is the sender whose intent this is, written on every row
+    (F268 / CL-1497: the bar loop resolves its own intents here, as
+    `bar_orders.reconcile_pending`; T2's default is unchanged)."""
     cid = str(intent.get("client_order_id"))
     base = dict(client_order_id=cid, strategy_id=intent.get("strategy_id"),
                 venue=intent.get("venue"), intent=intent)
     keys = dict(client_order_id=cid, tag=intent.get("tag"),
                 decision_id=intent.get("decision_id"), symbol=intent.get("symbol"),
                 venue=intent.get("venue"), strategy_id=intent.get("strategy_id"),
-                sender=SENDER)
+                sender=sender)
     if finder is None:
         return Outcome(verdict=sr.UNKNOWN, lookup="not asked",
                        basis="this venue's adapter has no lookup by client id, so "
@@ -199,8 +204,9 @@ def resolve_one(intent: dict, *, finder: Optional[Callable], journal, run_id: st
 
 def resolve_all(rows: list, *, finder: Optional[Callable], journal, run_id: str,
                 now: Optional[float], clock_verified: bool, strategy_id=None,
-                venue=None) -> list:
-    """`resolve_one` for every unanswered T2 intent the filters select."""
+                venue=None, sender: str = SENDER) -> list:
+    """`resolve_one` for every unanswered intent of `sender` (T2's by
+    default) the filters select."""
     return [resolve_one(p, finder=finder, journal=journal, run_id=run_id, now=now,
-                        clock_verified=clock_verified)
-            for p in pending(rows, strategy_id=strategy_id, venue=venue)]
+                        clock_verified=clock_verified, sender=sender)
+            for p in pending(rows, sender=sender, strategy_id=strategy_id, venue=venue)]
