@@ -18,6 +18,12 @@ any build code.
   M5  the gate's own plants: (a) median for worst turns M2 or M3 RED; (b) grading across releases turns M3 RED;
       (c) a sampler appending every poll turns M4 RED; (d) the AMBER line at the limit turns M2 RED (lead 0).
 
+AMENDED 2026-12-21 (comment only), after the first scored run (record artifacts/mc_rcl1476_headroom/run_2026-12-21.json,
+GREEN): the first commit of this file, 4e1d6f84, also carried its NON_RECORD_SITES declaration in
+adaptive_apex/governance/gate_report.py (the census requires it in the same commit). This file is committed ALONE
+again so that the gate under the results is a commit that carries the gate only. No invariant, threshold or seed
+changed.
+
 Reads the live tree read-only. Writes nothing but temporary planted files and, under --record, its own record.
 """
 from __future__ import annotations
