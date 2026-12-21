@@ -57,6 +57,15 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
+   "key": "2bdadf239d8b4622",
+   "claim": "the code, bar_completeness.py ~~line 353~~ line 429 (if last_close <= moment:, which returns every bar trusted);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/data_vendors/bar_completeness.py",
+   "why": "line 429 is the last_close <= moment all-trusted return",
+   "run": "6e5f9fd3-53eb-4008-baa7-7dbf51be0e56"
+  },
+  {
    "key": "3267bf4674342e39",
    "claim": "its gate (7d906e6a), whose admission run reads WAITING with C1 holding.",
    "verdict": "VERIFIED",
@@ -100,6 +109,15 @@
    "file": "MILESTONE_LEDGER.md",
    "why": "Addendum 1774 OWED: run on/after 2026-12-31; GREEN→O4, RED→O3 stands",
    "run": "b460ddb0-cff8-4603-bb57-53de12dc9e46"
+  },
+  {
+   "key": "45cd5f01e2507bda",
+   "claim": "(2) The code citation drifted: bar_completeness.py line 353 is now a comment, and the cited behaviour (the trusted prefix takes every bar once the last close has passed) is at line 429.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/data_vendors/bar_completeness.py",
+   "why": "line 353 is a comment; behaviour at 429",
+   "run": "6e5f9fd3-53eb-4008-baa7-7dbf51be0e56"
   },
   {
    "key": "4e146cc45c334f68",
@@ -180,15 +198,6 @@
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
    "why": "Addendum 1774: a rule in a decision path, not built",
-   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
-  },
-  {
-   "key": "8b4f2ed9200bf6e2",
-   "claim": "the code, bar_completeness.py line 353;",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "adaptive_apex/data_vendors/bar_completeness.py",
-   "why": "Line 353 now a comment; check at line 429",
    "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
@@ -291,6 +300,15 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
+   "key": "a51c157141cc311b",
+   "claim": "(1) P2's \"R4 consumed before close + 40 h\" read n/a, but the record artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json carries /C1/plants/P2/R4_consumed_before_40h = 197.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
+   "why": "P2 R4_consumed_before_40h equals 197 in record",
+   "run": "6e5f9fd3-53eb-4008-baa7-7dbf51be0e56"
+  },
+  {
    "key": "a5ce27dd4ce4df5c",
    "claim": "Revisions before the close are already withheld as open bars.",
    "verdict": "LEAD",
@@ -345,13 +363,13 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "caaab139d249b971",
-   "claim": "Plant: P2 (no rewrites); R4 consumed before close + 40 h: n/a; R4 consumed: 317; R4 revised share: 0.000; R0 revised share: 0.000; R4 not yet consumable: 43",
-   "verdict": "WRONG",
-   "said": "WRONG",
+   "key": "dffeb95c07263489",
+   "claim": "Plant: P2 (no rewrites); R4 consumed before close + 40 h: ~~n/a~~ 197; R4 consumed: 317; R4 revised share: 0.000; R0 revised share: 0.000; R4 not yet consumable: 43",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
-   "why": "P2 R4_consumed_before_40h is 197, not n/a",
-   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+   "why": "P2 R4 consumed 317, shares 0.0, NYC 43, 197 match",
+   "run": "6e5f9fd3-53eb-4008-baa7-7dbf51be0e56"
   },
   {
    "key": "e670f5134596bfcb",
@@ -379,6 +397,15 @@
    "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
    "why": "Step-1 carry only in research note",
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
+  },
+  {
+   "key": "fab2f9ef33cda268",
+   "claim": "Dated correction, 2026-12-21 (session A8, from the approved V1 checker run, addendum 1798): two cells above are corrected in place.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
+   "why": "correction note only in research; ledger 1798 is approval",
+   "run": "6e5f9fd3-53eb-4008-baa7-7dbf51be0e56"
   }
  ],
  "runs": [
@@ -425,6 +452,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 1,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "6e5f9fd3-53eb-4008-baa7-7dbf51be0e56",
+   "cost_usd": 0.2476234,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
    "as_of": "2026-12-21"
   }
  ]
