@@ -126116,6 +126116,10 @@ FILES. `tests/test_cl1044_e2_3_satisfiable.py` (new); `MILESTONE_LEDGER.md` (thi
 RULINGS: R-CL1086-2 RULED (addendum 1654); its numbers (c = 1/2, the range Ra, X1) are self-resolved PROVISIONAL and routed to amos-assistant with the recommendation in item 2 and the break-test in item 3. The note reads NOT READY only on R1 and V1, which need the paid checker runs (`tools/refetch_check.py`, `tools/verify_claims.py`). That spend is asked through amos-assistant.
 
 FILES. `adaptive_apex/testing/eb_width.py` (new), `adaptive_apex/testing/promotion_judge.py`, `scripts/t2_live_run.py`, `tests/test_cl1086_eb_width.py` (new), `scripts/mc_r_cl1086_2_eb_width.py` (new), `artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json`, `research/R-CL1086-2-eb-width-build.md`, `research/cl1086_2/measure_step1.py` (+ `.out.txt`), `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1086 Status cell, dated note).
+*Dated note under addendum 1801, 2026-12-21 (session A1, F277 / CL-1086):* the spend this addendum asked is APPROVED. Hussain at A1's terminal, asked in plain words whether the two paid checker runs (`tools/refetch_check.py`, `tools/verify_claims.py`) on `research/R-CL1086-2-eb-width-build.md` may run, about USD 1-2, capped at USD 3.00 a run: *"ys"*. The runs and their records land in their own commit.
+
+LEFTOVERS: R-CL1086-2's numbers (c = 1/2, range Ra, X1), PROVISIONAL, for Hussain through amos-assistant — `RULING CL-1086`
+LEFTOVERS: the note's R1 and V1 checker records, spend approved (this note) — `LIMIT — the note reads READY once they land`
 
 ## Addendum 1800 — F321 / CL-1440 BUILT PROVISIONAL (R-CL1440-1): C-O9's edge life is MEASURED from forward evidence and REPORTED in every patch's index basis, and NOT applied as the factor, because the gate found the bound narrow only where the loss is below its own error; the note reads READY after the R1/V1 checks Hussain paid for (addendum 1798) (session A5, worktree wt-A5, 2026-12-21)
 
