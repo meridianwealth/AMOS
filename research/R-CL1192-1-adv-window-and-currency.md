@@ -272,3 +272,40 @@ note; the finding is recorded here and the four steps restart from step 3 with t
 plant GREEN on any seed: the gate is broken and is repaired under a new pre-registration before anything
 is read. C1 needs no simulation leg beyond P-C0 (a units identity); the as-of cut is tested by the build's
 own plant.
+
+## 6. Step 4 — results (against the pre-registration 131a3a11; gate 14027c5f)
+
+Run 2026-12-21, 300 timelines per world and setting, records `artifacts/mc_cl1192_adv_window/seed_1192.json`,
+`seed_20261221.json` and `seed_4471923.json` (the fresh seed). **Disclosed:** before the gate was committed it
+was smoke-run once on seed 7 with 3 timelines to catch crashes; that run showed W20 failing G1 in D and U,
+and nothing in the pre-registration or the gate was changed after it.
+
+**Verdict: RED on every seed. By the pre-registration, W20 is NOT built on this note.**
+
+| world (E95 / OVER), seed 1192 | W20 | W63 | W250 | W-all |
+|---|---|---|---|---|
+| TYPICAL S | 0.425 / 0.001 | 0.353 / 0.000 | 0.320 / 0.000 | 0.308 / 0.000 |
+| TYPICAL D (collapse x4) | **1.100 / 0.080** | 1.324 / 0.166 | 1.469 / 0.452 | 1.564 / 0.581 |
+| TYPICAL U (rise x4) | **1.109** / 0.001 | 1.316 / 0.000 | 1.459 / 0.000 | 1.557 / 0.000 |
+| TYPICAL T (trend x100) | 0.447 / 0.000 | **0.428** / 0.000 | 0.692 / 0.000 | 2.439 / 0.000 |
+| HARD S, D, U, T | 3.93-4.21 | 3.70-4.01 | 3.41-3.87 | 3.23-5.01 |
+
+Seeds 20261221 and 4471923 agree to within 0.03 on every E95 above.
+
+- **Plants: all RED on all seeds, the twin GREEN.** P-all (whole history fails G1 in a trend, E95 2.42-2.44),
+  P-C0 (AUD read as GBP fails G2) and P-CC (crypto x price fails G2). The gate confirms the three units and
+  window faults it was built to see.
+- **G1 and G2 fail for W20 in TYPICAL D and U, and EVERY arm fails them worse there.** A factor-4 shift
+  inside the next 20 bars is not knowable from any backward window. The bar was unattainable; that is a
+  finding about the bar, recorded, never a reason to change it after the fact.
+- **G3 fails in TYPICAL S by 0.004 to 0.011** (W20 0.421-0.431 against W250 + 0.10 = 0.417-0.421), and in
+  every HARD world by 0.34 to 0.68: where liquidity is stationary, or so noisy that no window tracks it,
+  a longer window's lower noise wins.
+- **Where W20 wins:** after a collapse, the dangerous direction, W20 overstates on 8% of days against
+  W63's 16-17% and W250's 43-45%; it also has the smallest error after a rise.
+
+**Agreement:** the stores (step 1), the sources (step 2) and the simulation agree that the whole history is
+wrong and that the ceiling must be in GBP with crypto read in its own units; they DISAGREE on the recent
+window: the sources and the shift worlds favour 20 bars, the stationary and HARD worlds a longer window.
+That disagreement is the finding. The four steps restart from step 3 with W20 named as the failing arm
+(G1, G2 on shifts; G3 on stationary and HARD).
