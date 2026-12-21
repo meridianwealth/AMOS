@@ -317,7 +317,7 @@ Provisional build: the detail line only; no figure is invented.
 
 ### 3.6 R-CL1227-1 — RECOMMENDATION: O3, a recorded ask carries its own recording day; a back-dated ask counts only on a witness
 
-`record_ask` writes `recorded_on` (passed in at the edge) beside `asked_on`. An ask whose asked_on is
+Proposed: `record_ask` is to write `recorded_on` (passed in at the edge) beside `asked_on`; today it writes no recording day. An ask whose asked_on is
 before its recorded_on counts toward S1-5's median ONLY when it names a witness commit (the git commit
 that first carried the ask, a four-step note or a ledger note), and is reported as witnessed. A witness
 bounds the ask from below, so the time to decide reads LONGER than true, a bias toward NOT_MET (M1
