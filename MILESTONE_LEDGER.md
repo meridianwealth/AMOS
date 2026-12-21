@@ -126333,6 +126333,8 @@ FILES. `adaptive_apex/testing/t1_paper.py`, `adaptive_apex/testing/per_bar_write
 
 LEFTOVERS: CL-1199 waits for Hussain's ruling R-CL1199-1 in F351-SIZER-FLOOR-UNIT, parked — `RULING CL-1199`
 
+*Dated note, 2026-12-21 (session A12): the hand-off report for this cluster also names R-CL1214-1 (F20, not F16), so its four-step note is cited here: `research/R-CL1214-1-benchmark-cadence-four-steps.md`, READY on `tools/ask_readiness.py` since 20777b9a (R1/V1 records 8d674241, spend under addendum 1798). Nothing in F16's build rests on it. Tests: none run (ledger note only).*
+
 ## Addendum 1806 — F98 / CL-1418 FIXED at 03e3fa5f: the scheduled processes' 25 recorded in-place store writes are fixed or declared and the CL-1104 BACKLOG is empty; the census's STALE now means "the site is gone" (session A8, worktree wt-A8, 2026-12-21)
 
 **The row.** CL-1418 recorded the in-place writes that the Health Watcher, the nightly checker and the nightly backup reach as `BACKLOG` in `tests/test_cl1104_scheduled_store_writes.py`. After the watcher fix (A10, 52c98704) and the budget-table reach fix (CL-1475, addendum 1797), 25 keys remained. The census on 1c5c10c1 found exactly those 25. Each site was routed by R4 at step 4 (who consumes): its target and its readers were traced in code, and the table is in `research/R-CL1418-scheduled-backlog.md`.
