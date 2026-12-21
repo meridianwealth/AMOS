@@ -1037,6 +1037,19 @@ def main() -> int:
     receipts.append(lens_receipt(
         run_on, ".", shadow="HC.governance.lens_record" in in_shadow))
 
+    _steps.mark("6zm2")
+    # 6zm2. F193 / CL-1139, CL-1210 (2026-12-21, R-CL1139-1 and R-CL1210-1
+    # PROVISIONAL): R-F08-2's re-open condition read every night on the rows
+    # the GATE decided, its other readings beside it (it changes no policy;
+    # a re-open is Hussain's); and H71 run over the judged rows and the
+    # forward judge's telemetry (refusal classes, two axes, luck a finding).
+    # Both born in shadow (H68); each guarded so it never takes the nightly down.
+    from adaptive_apex.health.f08_reopen import reopen_receipt
+    from adaptive_apex.health.decision_quality import h71_receipt
+    receipts.append(reopen_receipt(
+        run_on, ".", shadow="HC.creation.f08_2_reopen" in in_shadow))
+    receipts.append(h71_receipt(run_on, ".", shadow="H71" in in_shadow))
+
     _steps.mark("7")
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.

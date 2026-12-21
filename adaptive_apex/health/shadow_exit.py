@@ -102,6 +102,9 @@ REGISTERED_ON: Dict[str, str] = {
     "HC.release.rollback": "2026-12-18",             # CL-1303, CL-1302
     # F20 (session A12, 2026-12-21): registered in the build commit of that day, as F20 above
     "HC.benchmark.age": "2026-12-21",                # CL-1214
+    # F193 (session A9, 2026-12-21): registered in the build commit of that day, as F20 above
+    "HC.creation.f08_2_reopen": "2026-12-21",        # CL-1139
+    "H71": "2026-12-21",                             # CL-1210
 }
 
 #: A shadowed would-be alarm, as the nightly caps it (`run_health_checker`, `ruled_behaviour.receipt_from`).

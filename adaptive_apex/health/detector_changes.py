@@ -1530,6 +1530,45 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(False, "no unseen instance yet - shadow until a "
                                     "plan's point falls below its limit"),
         can_shadow=True),
+    Registered(
+        _c("CL-1139", "R-F08-2's re-open condition read nightly",
+           "CL-1139: R-F08-2 (addendum 708) re-opens if the own-grid KC4 pass "
+           "rate rises above 0.22; the reading was coded and called by nothing",
+           "HC.creation.f08_2_reopen: the rate on the rows the GATE decided "
+           "(R-CL1139-1), the cumulative, clustered-bound and pre-GATE-mix "
+           "readings beside it; AMBER when met, GREEN when not; no policy moves"),
+        ("HC.creation.f08_2_reopen",), (), 0,
+        (True, "tests/test_f193_trigger_and_h71.py: a GATE-era rise the "
+               "cumulative rate cannot see reads MET; a composition rise is named"),
+        (True, "the twin: GATE-era rows at the pre-GATE rate read not met; "
+               "RECORD-policy rows are never the GATE's"),
+        (True, "one receipt a night, two store reads, in shadow until adopted"),
+        adjacent_by_hand=(True, "scripts/mc_f193_trigger_and_h71.py arm T: "
+                                "rise, composition and null worlds, GREEN on "
+                                "seeds 7, 11 and 20261221"),
+        prospective_by_hand=(False, "the live condition is met now (0.2417 on "
+                                    "2026-12-21); shadow until its first night "
+                                    "is read with the ask answered"),
+        can_shadow=True),
+    Registered(
+        _c("CL-1210", "H71 decision quality apart from outcome, run",
+           "CL-1210: H71 (ratified 2026-09-09) had never run; no decision, "
+           "abstention or no-trade was classified and luck was never flagged",
+           "H71: every creation refusal classed by its first refusing door "
+           "(R-CL1210-1), every forward strategy on two axes, AMBER on a "
+           "wrong-decision-good-outcome (luck, still a finding)"),
+        ("H71",), (), 0,
+        (True, "tests/test_f193_trigger_and_h71.py: a strategy traded with no "
+               "pass of record, or a pass judged after its first forward "
+               "period, and a good outcome beyond noise reads AMBER"),
+        (True, "the twin: the same outcome inside its 95% interval gives no "
+               "quadrant and no finding; on the live stores of 2026-12-21, GREEN"),
+        (True, "one receipt a night, the telemetry read whole once"),
+        adjacent_by_hand=(True, "scripts/mc_f193_trigger_and_h71.py arm H: "
+                                "classes, luck and hindsight, GREEN on three seeds"),
+        prospective_by_hand=(False, "no luck instance yet: 48 of 49 forward "
+                                    "outcomes are inside their own interval"),
+        can_shadow=True),
 )
 
 

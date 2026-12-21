@@ -287,6 +287,90 @@ def own_grid_pass_rate(rows: Iterable[Mapping]) -> dict:
             "reopens": bool(rate is not None and rate > REOPEN_OWN_GRID_PASS_RATE)}
 
 
+def _gate_era(row: Mapping) -> bool:
+    """R-CL1139-1: a row is the GATE's when its OWN record says the GATE decided it (read from the
+    row, never from a date, so a revert to RECORD stops the population growing by itself)."""
+    xr = row.get("kc4_cross_rule") if isinstance(row, Mapping) else None
+    return isinstance(xr, Mapping) and xr.get("policy") == POLICY_GATE
+
+
+def _has_kc4(row: Mapping) -> bool:
+    return isinstance(row, Mapping) and isinstance(row.get("kc4_pass"), bool)
+
+
+def _standardised(gate_rows: Sequence[Mapping], pre_rows: Sequence[Mapping]) -> Optional[float]:
+    """The GATE-era own-grid pass rate at the PRE-GATE family mix (direct standardisation; families
+    present in both eras only). Describes how much of a rise is composition; decides nothing."""
+    def by_fam(rows):
+        d: dict = {}
+        for r in rows:
+            n, p = d.get(r.get("family"), (0, 0))
+            d[r.get("family")] = (n + 1, p + bool(r["kc4_pass"]))
+        return d
+    g, p = by_fam(gate_rows), by_fam(pre_rows)
+    num = den = 0.0
+    for fam, (n0, _) in p.items():
+        if fam in g and g[fam][0]:
+            num += n0 * (g[fam][1] / g[fam][0])
+            den += n0
+    return (num / den) if den else None
+
+
+def _clustered_lower_bound(rows: Sequence[Mapping]) -> Tuple[Optional[float], int]:
+    """One-sided 95% lower bound on the pass rate, clustered by (instrument, interval), CR1 with
+    t(G - 1) critical values (Cameron & Miller 2015, section VI: "One should at a minimum use
+    T(G - 1) critical values"). (bound, clusters); None below two clusters."""
+    n = len(rows)
+    if not n:
+        return None, 0
+    rate = sum(bool(r["kc4_pass"]) for r in rows) / n
+    g: dict = {}
+    for r in rows:
+        k = (r.get("instrument"), r.get("interval", "1d"))
+        g[k] = g.get(k, 0.0) + (bool(r["kc4_pass"]) - rate)
+    G = len(g)
+    if G < 2:
+        return None, G
+    var = sum(v * v for v in g.values()) / (n * n) * G / (G - 1)
+    from scipy.stats import t as _t
+    return rate - float(_t.ppf(0.95, G - 1)) * math.sqrt(var), G
+
+
+def reopen_reading(rows: Iterable[Mapping]) -> dict:
+    """R-F08-2's re-open condition, read by R-CL1139-1 (self-resolved, its status kept in health/f08_reopen.py; research/R-CL1139-1-R-CL1210-1-
+    four-steps.md section 3.2): the DECIDING reading is the own-grid KC4 pass rate on the rows the
+    GATE decided (`_gate_era`), by the point estimate, against `REOPEN_OWN_GRID_PASS_RATE` (the
+    ruling's own words). Printed beside it and deciding nothing: the cumulative rate over every row
+    (`own_grid_pass_rate`), the clustered lower bound on the GATE-era rate, and the GATE-era rate at
+    the pre-GATE family mix. Reading only: it never changes `CROSS_RULE_POLICY`, and whether the
+    ruling is re-opened is Hussain's."""
+    rows = list(rows)
+    kc4 = [r for r in rows if _has_kc4(r)]
+    gate = [r for r in kc4 if _gate_era(r)]
+    pre = [r for r in kc4 if not isinstance(r.get("kc4_cross_rule"), Mapping)]
+    n = len(gate)
+    passed = sum(bool(r["kc4_pass"]) for r in gate)
+    rate = (passed / n) if n else None
+    met = bool(rate is not None and rate > REOPEN_OWN_GRID_PASS_RATE)
+    bound, clusters = _clustered_lower_bound(gate)
+    std = _standardised(gate, pre)
+    cum = own_grid_pass_rate(rows)
+    t = REOPEN_OWN_GRID_PASS_RATE
+    sides = {"bound": bound is not None and bound > t, "standardised": std is not None and std > t,
+             "cumulative": bool(cum["reopens"])}
+    agree = [k for k, v in sides.items() if v == met]
+    differ = [k for k, v in sides.items() if v != met]
+    words = (f"deciding reading {'MET' if met else 'not met'}; "
+             f"{', '.join(agree) or 'none'} agree; {', '.join(differ) or 'none'} differ")
+    if met and not sides["standardised"]:
+        words += ("; at the pre-GATE family mix the rate is not above the threshold, so the rise is "
+                  "carried by the GATE era's family mix")
+    return {"deciding": {"rows": n, "passed": passed, "rate": rate, "met": met, "threshold": t,
+                         "population": "rows whose kc4_cross_rule.policy is GATE"},
+            "cumulative": cum, "bound": bound, "clusters": clusters, "standardised": std,
+            "pre_gate_rows": len(pre), "skipped": len(rows) - len(kc4), "agree": words}
+
+
 @dataclass(frozen=True)
 class RulePool:
     """The other rules the plan admits on this instrument, as series.
