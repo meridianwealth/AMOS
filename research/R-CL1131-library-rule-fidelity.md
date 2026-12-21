@@ -494,5 +494,21 @@ REFUSES. Both are the date the row's rule was last judged or admitted, so a
 row dated before D keeps the legacy form. Nothing else changes, and no result
 has been seen.
 
+## 4b. Step 4 — pre-registration amended again BEFORE any run (adds a plant series; invariants, seeds and refutation unchanged)
+
+Reasoned from the rule's mechanics while writing the gate, before any gate
+code ran: under `>=`, a tie ENTRY needs the position flat while the close
+equals the prior N-bar max, and a 1-3-bar repeat right after a new high finds
+the position already long. So section 4's stale plant almost never makes the
+`>=` mutant enter on a tie, and I3's breakout plant could pass for want of a
+tie, not for a vacuous property. Step 1's own measure says where cache ties
+come from: coarse-tick series (MXNZAR.FOREX at 0.0009; 3,383 FOREX stale
+ties). **Added:** a COARSE-TICK plant copy of each seed's series, closes
+rounded to steps of 1% of the series' first close (chosen a priori to give
+long flat runs, as in the 4-decimal FX files). I2's strict check and I3's
+breakout plant run on the stale AND coarse-tick copies; every other family
+and invariant runs on the plain and stale copies as pre-registered. The I3
+RED rule is unchanged: the property must FAIL the `>=` mutant on every seed.
+
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
