@@ -179,9 +179,9 @@ The leg found no paper or regulator note on positions stranded after a kill.
 | Grade | # | Source | Locator | Quote (verbatim, as fetched) | Which way |
 |---|---|---|---|---|---|
 | A | S7 | RTS 6 Art. 15(3), https://www.legislation.gov.uk/eur/2017/589/article/15 | Art. 15(3) | *"the trading system shall be automatically disabled until re-enabled by a designated staff member."* | Disabled, and a person re-arms. Silent on whether the process lives |
-| A | S8 | RTS 6 Art. 15(6), same page | Art. 15(6) | *"subject to verification by the risk management function and authorisation by a designated individual"* | A held order is released only by a named person |
+| A | S8 | RTS 6 Art. 15(6), https://www.legislation.gov.uk/eur/2017/589/article/15 | Art. 15(6) | *"subject to verification by the risk management function and authorisation by a designated individual"* | A held order is released only by a named person |
 | A | S9 | SEC Rule 15c3-5, https://www.law.cornell.edu/cfr/text/17/240.15c3-5 | (c)(1)(ii) | *"Prevent the entry of erroneous orders, by rejecting orders that exceed appropriate price or size parameters"* | Prevention at entry implies a gate that is still running |
-| B | S10 | Cboe CFE Kill Switch (as S4) | same | *"Orders and quotes will be rejected until either the associated Kill Switch is reset or the CFE system is restarted"*; *"Kill Switches can only be reset by contacting the CFE Trade Desk."* | The switch latches, and only a person resets it |
+| B | S10 | Cboe CFE Risk Management Specification, Kill Switch Control (Cboe sells exchange services), https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-cboe-futures-exchange-risk-management-specification/risk-controls-summary/kill-switch-control | same | *"Orders and quotes will be rejected until either the associated Kill Switch is reset or the CFE system is restarted"*; *"Kill Switches can only be reset by contacting the CFE Trade Desk."* | The switch latches, and only a person resets it |
 | B | S11 | Fowler, "CircuitBreaker" (Fowler sells consulting through Thoughtworks, and books), https://martinfowler.com/bliki/CircuitBreaker.html | body | *"Operations staff should be able to trip or reset breakers."* | The process stays up, and a person resets it |
 | A | S12 | Candea & Fox, "Crash-Only Software", USENIX HotOS IX (2003; a workshop paper, not replicated), https://www.usenix.org/conference/hotos-ix/crash-only-software | Abstract (abstract-only, NOT USED for a decision) | *"There is only one way to stop such software—by crashing it—and only one way to bring it up—by initiating recovery."* | **The other way:** stop by exiting and recover by restarting. Its scope is Internet services |
 | C | S13 | SEC Rel. 34-70694, Knight Capital (2013) | ¶21 | SECOND-HAND, NOT USED: *"Knight also did not have procedures in place to halt SMARS's operations in response to its own aberrant activity."* | A halt decided in advance; the PDF did not decode |
@@ -190,10 +190,10 @@ The leg found no paper or regulator note on positions stranded after a kill.
 
 | Grade | # | Source | Locator | Quote (verbatim, as fetched) | Which way |
 |---|---|---|---|---|---|
-| A | S1 | NFA 9046 (as above) | Post-Execution Controls | *"but not orders that liquidate some or all of an existing position)."* | Lets the unwind through |
+| A | S1 | NFA Interpretive Notice 9046, https://www.nfa.futures.org/rulebook/rules.aspx?RuleID=9046&Section=9 | Post-Execution Controls | *"but not orders that liquidate some or all of an existing position)."* | Lets the unwind through |
 | B | S14 | Paradigm, "Watch your legs", Aug 2022 (Paradigm sells atomic multi-leg block execution), https://paradigm.co/blog/watch-your-legs | body | leg risk is *"the risk that the execution of any of the legs of a multi-leg trade fails to achieve its desired objective."* | A first leg left alone is unhedged exposure. Its scope is a spread's partial fill |
-| A | S8 | RTS 6 Art. 15(6) (as above) | Art. 15(6) | *"subject to verification by the risk management function and authorisation by a designated individual"* | **The other way:** a held order goes out only on a person's authorisation, never automatically |
-| B | S5 | Kraken "Cancel Only" (as above) | — | *"new orders cannot be placed."* | **The other way**, at the venue: in that state the venue refuses the unwind whatever we decide |
+| A | S8 | RTS 6 Art. 15(6), https://www.legislation.gov.uk/eur/2017/589/article/15 | Art. 15(6) | *"subject to verification by the risk management function and authorisation by a designated individual"* | **The other way:** a held order goes out only on a person's authorisation, never automatically |
+| B | S5 | Kraken support, trading modes (the venue; it sells trading), https://support.kraken.com/articles/360055614211 | "Cancel Only" | *"new orders cannot be placed."* | **The other way**, at the venue: in that state the venue refuses the unwind whatever we decide |
 
 The leg found no exchange or regulator text on a stop that lands between two legs.
 
