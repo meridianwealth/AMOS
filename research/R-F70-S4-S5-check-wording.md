@@ -106,3 +106,36 @@ for S5. Planted cases, to be scored in the gate:
 S5-C survives the live store and every plant named here.
 
 **Four-step: step 1 of 4**
+
+
+## 2. Step 2: sources, fetched and quoted
+
+Fetched 2026-12-21 by a research leg of this session; depth stated per row. Abstract-only or unread
+sources decide nothing and are marked NOT USED.
+
+| Grade | Source | Depth | Quote | Scope | Used |
+|---|---|---|---|---|---|
+| B | CRSP, *Data Description Guide*, ch. 4, "Factor to Adjust Price", pp. 61-62 (2008), https://leiq.bus.umich.edu/docs/crsp_factor_adjustment.pdf (CRSP sells the database) | full text | *"For stock dividends and splits, Factor to Adjust Price is the number of additional shares per old share issued"*; *"For ordinary cash dividends or partial liquidating payments, Factor to Adjust Price is set to zero."* | a definition, no accuracy claim; legacy guide; no size floor stated | yes |
+| A | Chou, Lee & Chen (2005), "The Market Reaction Around Ex-Dates of Stock Splits Before and After Decimalization", *Review of Pacific Basin Financial Markets and Policies* 8(2), 201-216, https://scholars.lib.ntu.edu.tw/bitstreams/c9e51ea8-9894-4182-bdaa-b5d061daa5ab/download | full text | *"the ex-day abnormal returns are closer to zero"*; *"researchers ... have adopted a rule of thumb classifying all distributions of 25% or more as stock splits."* | 724 NYSE splits of 25% or more, daily closes, means only (+0.84%, +0.52%, +0.25% by tick era); nothing on 1.02-1.10 | yes |
+| B | Databento, "Adjustment factors", https://databento.com/docs/datasets/adjustment-factors (Databento sells market data) | full page | *"Multiply all historical prices, up to but not including the `ex_date`, by the `factor`."* | bonus and scrip issues carried as price factors, cash dividends a separate opt-in type; no size threshold, no accuracy claim | yes |
+| C | Alpaca community forum, "Incorrect historical data of stock split ratios" (2025-09-20, staff reply 2025-09-24), https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839 (Alpaca sells brokerage and data) | full thread | *"Falsely use the number of shares of spin-off as split ratio on 2016-10-03. The adjustment factor should be 1.081"* | one vendor, US, anecdote; argues the other way: small recorded factors can be wrong | shapes only |
+| A | Ince & Porter (2006), "Individual Equity Return Data From Thomson Datastream: Handle With Care!", *Journal of Financial Research* 29(4), 463-479, https://ideas.repec.org/a/bla/jfnres/v29y2006i4p463-479.html | abstract-only | *"We document important issues of coverage, classification, and data integrity"* | abstract-only | NOT USED |
+| E | Cho & Yang (2017), "Can Trading Restrictions Explain the Performance of Free-Bonus Issues?", *Asian Review of Financial Research* 30(4), https://www.earticle.net/Article/A314020 | abstract-only | *"We find positive abnormal returns around both announcement date and ex-date"* | abstract-only; Korea | NOT USED |
+| E | Park & Park (2009), "The Behavior of Stock Prices on Ex-Dividend Day in Korea", *Korean Journal of Financial Management* 26(1), https://koreascience.kr/article/JAKO200920149325770.page?lang=ko | abstract-only | *"it does not fall as much as the current dividend per share since 2001."* | abstract-only; cash dividends | NOT USED |
+| A | Grinblatt, Masulis & Titman (1984), *Journal of Financial Economics* 13(4), 461-490; Eades, Hess & Kim (1984), *JFE* 13(1), 3-34 | not reached (403/404) | none | unread | NOT USED |
+
+**What the sources say for S4.** A small stock distribution is a price factor exactly as a split is (CRSP,
+Databento): applying a 1.02-1.10 record is the correct target, not a guess to bar on principle. But the
+ex-date step equals the factor only on average, and only measured for factors of 1.25 or more
+(Chou et al.: mean residual +0.25% to +0.84%); at a 2-5% factor that residual is a large share of the
+step, and a cash dividend is a downward step of the same size that CRSP sets to factor zero. So **a
+price step alone cannot separate a small split from a dividend**: S4's premise ("no data separate it from
+noise") stands wherever the only data is the step, and a WITNESS that is itself dividend-adjusted (the
+vendor's adjusted daily, *"adjusted for both splits and dividends"*) does not add the missing
+information. That is W3, from the literature's side. Against: recorded factors can themselves be wrong
+(Alpaca, C, shapes only), so a record is not self-confirming either.
+
+**What the sources say for S5.** Nothing external bears on whether a cut series is "touched": S5 is our
+own invariant, and its question is what it must catch (seed 739539: a rescale), which step 1 measured.
+
+**Four-step: step 2 of 4**
