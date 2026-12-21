@@ -126677,3 +126677,57 @@ FILES. `scripts/run_specifications.py`, `adaptive_apex/testing/averaged_position
 LEFTOVERS:
 - R-CL1131-1 ruling, then the two version-2 entries in config/family_conventions.yaml for stoch_rsi and breakout `RULING CL-1131`
 - the first recorded run of scripts/run_rule_mechanism.py into data/research/rule_mechanism.jsonl, from the live tree after the release carries this build `CL-1295`
+
+## Addendum 1816 — F193 / CL-1139, CL-1210 BUILT PROVISIONAL (R-CL1139-1, R-CL1210-1): R-F08-2's re-open condition read every night on the rows the GATE decided, and H71 run for the first time over the judged rows and the forward judge's telemetry; whether R-F08-2 re-opens now is ASKED (2026-12-21, session A9, worktree wt-A9)
+
+**The rows.** F193-GATE-MEASUREMENT-UNCALLED hand 4, dispatched from batch B-2026-12-18 (Hussain, 2026-12-18: "approved"). Build method invoked at build start (addendum 411). Drill note `research/R-F193-CL1139-CL1210-trigger-and-h71.md`. Four-step note `research/R-CL1139-1-R-CL1210-1-four-steps.md`, READY: step 1 669d83f1, step 2 c5f2cdb3, step 3 e452f46e, pre-registration 4309d456, gate alone e04fcb6f, results 06b872cf, locators e228736b, R1/V1 records f65273e9 and 943f17ed (spend under addendum 1809).
+- **CL-1139.** `cross_rule_door.py` `own_grid_pass_rate` (R-F08-2's re-open reading, *"It re-opens if the own-grid KC4 pass rate rises above 0.22"*, addendum 708) had no caller, and its row set was never fixed.
+- **CL-1210.** H71 (ratified 2026-09-09) had never run: `decision_quality.py` had no caller outside a design sim and tests.
+
+**The route (R4).** Both claims SURVIVE at step 4 (no consumer). By clause (a), CL-1139's two owners of the population disagree: the ruling's 18.2% was measured on every row judged before it, while the GATE acts only on rows judged since. That disagreement is the row's ruling question.
+
+**Measured on the live stores, 2026-12-21** (`research/cl1139/`, `research/cl1210/`):
+- The trigger: 0.195 over all rows (7,013); 0.242 on the GATE-decided rows (1,535; cell-clustered lower bound 0.2204); 0.182 before the GATE; 0.217 for the GATE era at the pre-GATE family mix. The rise is carried by families added since the ruling (rsi2_trend 0.485, opex_week 0.336). Read over all rows, a real rise would need about 410 days to show.
+- H71: 7,160 refusals by first refusing door (6,744 MinTRL); 49 forward strategies, 48 with a creation pass of record (BH-ISUS-001 none); on the forward Sharpe's own 95% interval, 48 outcomes are UNDETERMINED.
+
+**Built** (4fef6345):
+- `cross_rule_door.reopen_reading`: the rate on rows whose own `kc4_cross_rule.policy` is GATE, by the point estimate, against `REOPEN_OWN_GRID_PASS_RATE`. Beside it, deciding nothing: the cumulative rate, a t(G-1) clustered lower bound, the pre-GATE-mix rate, and words saying which of them agree. `CROSS_RULE_POLICY`, the 0.22 and `own_grid_pass_rate` are unchanged.
+- `health/f08_reopen.py` (new): the `HC.creation.f08_2_reopen` receipt, AMBER when the condition is met.
+- `decision_quality.refusal_class`, `pit_correct`, `outcome_state`, `census` and `h71_receipt`:
+  - every creation refusal is classed by its first refusing door;
+  - a decision to trade is correct under point-in-time information when a pass of record was judged on or before its first forward period;
+  - an outcome counts as GOOD or ADVERSE only outside its own 95% interval;
+  - luck (wrong decision, good outcome) reads AMBER;
+  - refusal outcomes are UNMEASURED until R-CL880-1's forward record exists.
+- Both receipts run at step 6zm2 of `scripts/run_health_checker.py`, born in shadow (`detector_changes.CHANGES`, `shadow_exit.REGISTERED_ON`); `amos_health_checker_v10.yaml` carries a dated append.
+
+What the mechanism does that the check does not require: it names its population and the readings that disagree with it, separates a composition rise from a base-rate rise, classes every refusal, names a door it does not know (`drawdown_envelope`, retired, 1 row), and states UNMEASURED where a store is absent.
+
+**Live, 2026-12-21:**
+- `HC.creation.f08_2_reopen` would read AMBER. Its condition is MET at 0.2417 on the GATE rows; the bound agrees; the cumulative 0.1954 and the pre-GATE mix 0.2168 differ.
+- `H71` GREEN, no luck finding.
+
+**Tests:**
+- `tests/test_f193_trigger_and_h71.py`: 9 collected, 9 passed (plants RED on the pre-build code, where the readers did not exist).
+- Gate: GREEN on seeds 7, 11 and 20261221; every plant RED on its own invariant. Re-run on the final bytes after one docstring word changed (dated note in the four-step note): output identical.
+- Focused (test-select-4 direct, 63 files, 7 paths): 945 collected, 945 passed. Live lane: 4 collected, 4 passed.
+- An earlier focused run found three reds from this build (the step mark, two shadow registration days, and test_cl219's pin on the word PROVISIONAL). All three were fixed before landing.
+
+**Classification.** Health measurement in shadow. No money, venue, universe or compliance act; no §51 or §46.3 amendment; no new number in a decision path (the receipts decide nothing).
+
+**Contract (step 11).** `fix_loop.py contract` refuses (the row is not live in the queue), so the contract is written in the drill note:
+- **New, not quieted:** two receipts a night.
+- **Must NOT move:** the policy, the threshold, every judged verdict, `H45.*`, `HC.governance.lens_record` and the creation loop. Score by 2026-12-28.
+
+**LIMITS, stated:**
+- The refusals' outcome axis waits on R-CL880-1.
+- `full_assurance.py` still counts every module present from its docstring.
+- The own-grid rate identifies the base rate only jointly with the edges' Sharpe (`calib_pi.txt`). This is a property of the ratified 0.22; it is reported, not changed.
+
+**Learn (step 23).**
+- No human-found fault.
+- My own correction: I wrote a docstring word that an existing pin forbids, after scoring. The pre-commit focused run (step 18) is what caught it, and the dated note records it.
+
+RULINGS: PROVISIONAL R-CL1139-1 (the trigger reads the GATE-decided rows by the point estimate, the other readings beside it) and R-CL1210-1 (H71's refusal classes, point-in-time rule and outcome state), each self-resolved on the READY note and routed to amos-assistant. ASKED, a kept kind, never built: whether R-F08-2 is re-opened now, on the live reading above (MET on the GATE rows, not at the pre-GATE mix).
+
+FILES. `adaptive_apex/research/cross_rule_door.py`, `adaptive_apex/health/f08_reopen.py` (new), `adaptive_apex/health/decision_quality.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `scripts/run_health_checker.py`, `amos_health_checker_v10.yaml`, `tests/test_f193_trigger_and_h71.py`, `scripts/mc_f193_trigger_and_h71.py`, `artifacts/mc_f193_trigger_and_h71/`, `research/` (both notes, `cl1139/`, `cl1210/`), `MILESTONE_LEDGER.md` (this addendum).
