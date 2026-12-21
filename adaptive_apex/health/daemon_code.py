@@ -85,7 +85,47 @@ def _json_row(line: str):
     return r if isinstance(r, dict) else None
 
 
-def daemon_code_receipt(run_on: str, manager=None) -> CheckReceipt:
+def _norm(path) -> str:
+    return os.path.normcase(os.path.realpath(str(path)))
+
+
+#: F22 / CL-1297: the code a subprocess runs to ask ANOTHER root's own manager
+#: for its loops' fingerprints. `-I -B`: isolated (only that root on the path)
+#: and no bytecode written, because a release folder is frozen and its
+#: manifest is re-hashed by `tools/release.py verify`.
+_FOREIGN = (
+    "import json, sys\n"
+    "sys.path.insert(0, sys.argv[1])\n"
+    "from scripts import daemon_manager as dm\n"
+    "out = {}\n"
+    "for n in sys.argv[2:]:\n"
+    "    try:\n"
+    "        out[n] = dm._source_fingerprint(n) if n in dm.LOOPS else None\n"
+    "    except Exception as exc:\n"
+    "        out[n] = {'error': type(exc).__name__ + ': ' + str(exc)[:300]}\n"
+    "print(json.dumps(out))\n")
+
+
+def foreign_fingerprints(root: str, names: List[str], timeout: float = 900.0) -> dict:
+    """{loop: fingerprint} as the manager IN `root` computes them over `root`'s
+    own files (F22 / CL-1297). One implementation, still the manager's: the
+    release's own, which is the code that recorded the start fingerprint, so
+    a walker changed in the working tree since cannot make every loop differ.
+    A loop that root's manager does not know maps to None; a failure of the
+    whole read raises, and the caller says it could not check."""
+    import json
+    import subprocess
+    import sys
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    p = subprocess.run([sys.executable, "-I", "-B", "-c", _FOREIGN, str(root)] + list(names),
+                       cwd=str(root), capture_output=True, text=True, timeout=timeout, env=env)
+    if p.returncode != 0:
+        tail = (p.stderr or p.stdout or "").strip().splitlines()[-1:] or ["no output"]
+        raise RuntimeError(f"exit {p.returncode}: {tail[0][:300]}")
+    return json.loads(p.stdout.strip().splitlines()[-1])
+
+
+def daemon_code_receipt(run_on: str, manager=None, fingerprints_at=None) -> CheckReceipt:
     """CL-288 (F22 third fold, 2026-10-16). Since CL-244 the manager keeps a
     loop on the code it loaded while any watched file is uncommitted (or the
     preflight refuses the new code), so "not on the code on disk" became the
@@ -93,18 +133,80 @@ def daemon_code_receipt(run_on: str, manager=None) -> CheckReceipt:
     the deploy gate's own record says it is holding, with the hold begun on
     THIS run day, is named and not counted stale; a hold begun on an EARLIER
     day has survived a nightly and stays AMBER, worded as the hold it is. A
-    mismatch the gate does not account for is AMBER as before."""
+    mismatch the gate does not account for is AMBER as before.
+
+    F22 / CL-1297 (2026-12-21): a loop whose start record names another root
+    (a release folder) is compared with THAT root's code, fingerprinted by
+    that root's own manager (`foreign_fingerprints`), not with the tree this
+    checker runs in; and where the live tree names a current release, a loop
+    running any other root is AMBER as not on the current release. CL-1336:
+    a PARTIAL fingerprint on either side is AMBER as an incomplete identity,
+    never compared. `fingerprints_at` replaces the subprocess in tests."""
     dm = manager or _manager()
+    ask_at = fingerprints_at or foreign_fingerprints
+    # CL-1336: the manager's own mark; a manager without one never marks
+    _partial = getattr(dm, "fingerprint_is_partial", None) or (lambda fp: False)
     stale: List[str] = []
     held: List[str] = []
     running = 0
+    here = _norm(dm.ROOT)
+    current_fn = getattr(dm, "_current_release", None)
+    current = current_fn() if callable(current_fn) else None
+    recs = {}
     for name in sorted(dm.LOOPS):
         rec = dm._read_pid(name)
-        if not rec or not rec.get("source_fp"):
-            continue
+        if rec and rec.get("source_fp"):
+            recs[name] = rec
+    # F22 / CL-1297: a loop launched from ANOTHER root (a release folder) is
+    # fingerprinted over THAT root's files by THAT root's manager, one
+    # subprocess per root. Before this every release-run loop was compared
+    # with the working tree and all 15 read AMBER, healthy or not.
+    foreign: dict = {}
+    for name, rec in recs.items():
+        root = rec.get("root")
+        if root and _norm(root) != here:
+            foreign.setdefault(str(root), []).append(name)
+    foreign_fp: dict = {}
+    for root, names in foreign.items():
+        try:
+            got = ask_at(root, names)
+        except Exception as exc:
+            got = {n: {"error": f"{type(exc).__name__}: {exc}"} for n in names}
+        for n in names:
+            foreign_fp[n] = got.get(n) if isinstance(got, dict) else None
+    for name, rec in recs.items():
         running += 1
-        fp_disk = dm._source_fingerprint(name)
+        root = rec.get("root")
+        mine = not root or _norm(root) == here
+        if current and _norm(root or dm.ROOT) != _norm(current):
+            stale.append(f"`{name}` runs {rec.get('release') or 'the working tree'} "
+                         f"({root or dm.ROOT}) while the current release is "
+                         f"{os.path.basename(str(current))}: `ensure` from the current "
+                         "release replaces it, and it has not")
+            continue
+        if mine:
+            fp_disk = dm._source_fingerprint(name)
+        else:
+            fp_disk = foreign_fp.get(name)
+            if not isinstance(fp_disk, str):
+                why = (fp_disk or {}).get("error") if isinstance(fp_disk, dict) else (
+                    "that root's manager does not name this loop")
+                stale.append(f"`{name}` (started from {root}) could not be checked against "
+                             f"its own root's code: {why}")
+                continue
+        if _partial(rec["source_fp"]) or _partial(fp_disk):
+            side = ("its start record" if _partial(rec["source_fp"]) else "the code on disk")
+            stale.append(f"`{name}` has an INCOMPLETE identity ({side} reads a partial "
+                         "fingerprint: the import resolver could not derive its watch set"
+                         + (f": {rec['watch_failure']}" if rec.get("watch_failure") else "")
+                         + "), so whether it runs the code on disk cannot be said (CL-1336)")
+            continue
         if rec["source_fp"] == fp_disk:
+            continue
+        if not mine:
+            stale.append(f"`{name}` was started from {root} on fingerprint "
+                         f"{rec['source_fp']}, and that root's own files now read {fp_disk}: "
+                         "a frozen release folder changed on disk (run `tools/release.py verify`)")
             continue
         since = _held_since(dm, name, rec, fp_disk)
         if since and since >= str(run_on)[:10]:

@@ -257,20 +257,53 @@ _SHARED_WATCH = (
 )
 
 
-def _watched(name: str) -> list:
+#: F22 / CL-1336: a fingerprint taken over a watch set the import resolver
+#: could NOT derive carries this mark, so no reader can take it for the
+#: loop's identity. Before it, a failed derivation fell back to the five-file
+#: floor in silence and the bare hash differed from the full one: a false
+#: REFUSE_TAMPERED on 2026-11-11 (cost_sensitivity, r20261028-c10a975), and
+#: while it lasts an edit outside the floor changes nothing.
+PARTIAL_MARK = "partial:"
+
+#: (name, root) -> why the import resolver failed on the last watch read, so
+#: the decision a partial fingerprint takes can say why. Cleared on success.
+_WATCH_FAILURE: dict = {}
+
+
+def fingerprint_is_partial(fp) -> bool:
+    """True for a fingerprint over an underived watch set (CL-1336)."""
+    return isinstance(fp, str) and fp.startswith(PARTIAL_MARK)
+
+
+def watch_failure(name: str, root: str = None):
+    """Why the resolver failed on the last watch read of `name` under
+    `root` (ROOT by default), or None when it derived the set."""
+    return _WATCH_FAILURE.get((name, os.path.normcase(root or ROOT)))
+
+
+def _watched(name: str, root: str = None) -> list:
     """The loop's own script, the hand-listed shared floor, AND every
     first-party file the script reaches by import or subprocess - DERIVED,
     never hand-maintained (item 6, addendum 305). Measured before the
     change: 28 of 174 commits in 30 days changed code the tester ran and
     the hand list restarted it for none of them. The hand list stays as an
-    explicit floor so nothing it watched is ever lost by derivation."""
+    explicit floor so nothing it watched is ever lost by derivation.
+
+    F22 / CL-1336: a resolver failure still never breaks a restart (the
+    floor is returned), but it is no longer silent: its reason is kept in
+    `_WATCH_FAILURE`, and `_source_fingerprint` marks the hash PARTIAL.
+    `root` (ROOT by default) is the tree whose files are read (CL-1297)."""
+    root = ROOT if root is None else root
     argv, _log = LOOPS[name]
     watched = [argv[0]] + list(_SHARED_WATCH)
+    key = (name, os.path.normcase(root))
     try:
         from adaptive_apex.governance.import_closure import closure_relpaths
-        derived = closure_relpaths([argv[0]], ROOT)
-    except Exception:            # never let the watch break a restart
+        derived = closure_relpaths([argv[0]], root)
+        _WATCH_FAILURE.pop(key, None)
+    except Exception as exc:     # never let the watch break a restart
         derived = []
+        _WATCH_FAILURE[key] = f"{type(exc).__name__}: {exc}"[:400]
     seen = set()
     out = []
     for rel in watched + derived:
@@ -280,23 +313,32 @@ def _watched(name: str) -> list:
     return out
 
 
-def _source_fingerprint(name: str) -> str:
+def _source_fingerprint(name: str, root: str = None) -> str:
     """A hash over the loop's own script + the shared hot code. Catches
     BOTH committed changes and uncommitted on-disk edits — so `ensure`
     restarts a loop within one cycle of ANY change to code it runs. A
     missing watched file hashes as its absence (also a change worth a
-    restart). Deterministic; no clock."""
+    restart). Deterministic; no clock.
+
+    F22 / CL-1336: when the resolver could not derive the watch set the
+    hash is returned as `PARTIAL_MARK` + hex: an incomplete identity, which
+    `release_action` and `ensure` refuse to read as a change of code.
+    CL-1297: `root` reads another tree (a loop's own release folder) with
+    this same implementation; ROOT by default."""
     import hashlib
+    rels = _watched(name) if root is None else _watched(name, root)
+    base = ROOT if root is None else root
     h = hashlib.sha256()
-    for rel in _watched(name):
-        p = os.path.join(ROOT, rel)
+    for rel in rels:
+        p = os.path.join(base, rel)
         h.update(rel.encode())
         try:
             with open(p, "rb") as fh:
                 h.update(fh.read())
         except OSError:
             h.update(b"\x00MISSING")
-    return h.hexdigest()[:16]
+    hx = h.hexdigest()[:16]
+    return PARTIAL_MARK + hx if watch_failure(name, base) else hx
 
 
 def _identity() -> dict:
@@ -524,6 +566,10 @@ def _deploy_decision(name: str, rec: dict):
 
 
 RESTART_RELEASE, REFUSE_TAMPERED, KEEP = "RESTART_RELEASE", "REFUSE_TAMPERED", "KEEP"
+#: F22 / CL-1336: the running loop's identity cannot be compared because one
+#: side's fingerprint is PARTIAL (the resolver failed). The process is kept,
+#: the reason recorded; it is neither a tamper nor a change of code.
+IDENTITY_INCOMPLETE = "IDENTITY_INCOMPLETE"
 
 
 def release_action(mine: str, running_release, fp_running, fp_disk) -> str:
@@ -532,12 +578,34 @@ def release_action(mine: str, running_release, fp_running, fp_disk) -> str:
     OTHER code than this release (the working tree before cutover, the
     previous release after an adopt or a rollback); the same release id with
     a different fingerprint is the frozen folder edited on disk — REFUSED,
-    never run, the running process kept; otherwise KEEP."""
+    never run, the running process kept; otherwise KEEP.
+
+    F22 / CL-1336: within one release, a PARTIAL fingerprint on either side
+    is IDENTITY_INCOMPLETE, never REFUSE_TAMPERED: a hash over five files
+    differs from one over the closure although no file changed (the false
+    refusal of 2026-11-11), and it cannot show a change that did happen."""
     if running_release != mine:
         return RESTART_RELEASE
+    if fingerprint_is_partial(fp_running) or fingerprint_is_partial(fp_disk):
+        return IDENTITY_INCOMPLETE
     if fp_running != fp_disk:
         return REFUSE_TAMPERED
     return KEEP
+
+
+def _identity_incomplete_note(name: str, rec: dict, fp_disk: str) -> str:
+    """The reason an IDENTITY_INCOMPLETE decision records (CL-1336): which
+    side is partial, and the resolver's own error where this process read it."""
+    sides = []
+    if fingerprint_is_partial((rec or {}).get("source_fp")):
+        sides.append("the running process was started on a partial fingerprint"
+                     + (f" ({rec['watch_failure']})" if rec.get("watch_failure") else ""))
+    if fingerprint_is_partial(fp_disk):
+        sides.append("the code on disk reads a partial fingerprint"
+                     + (f" ({watch_failure(name)})" if watch_failure(name) else ""))
+    return ("identity INCOMPLETE, the import resolver could not derive the watch set: "
+            + "; ".join(sides or ["a partial fingerprint"])
+            + "; the running process is kept, neither restarted nor refused as tampered")
 
 
 def _record_release_decision(name: str, action: str, rec: dict, fp_disk: str, note: str) -> None:
@@ -627,6 +695,9 @@ def start(name: str, quiet: bool = False) -> str:
               # CL-244 (addendum 717): the release this process runs, and the
               # root it was launched from — None / the tree before cutover
               "release": release, "root": ROOT}
+    if fingerprint_is_partial(record["source_fp"]):
+        # CL-1336: the start record says WHY its identity is incomplete
+        record["watch_failure"] = watch_failure(name) or "the import resolver failed"
     try:
         from adaptive_apex.governance import deploy_gate as _DG
         if release:
@@ -908,7 +979,15 @@ def status() -> int:
     for name in LOOPS:
         rec = _read_pid(name)
         if rec and _alive(rec):
-            src_changed = rec.get("source_fp") != _source_fingerprint(name)
+            fp_now = _source_fingerprint(name)
+            src_changed = rec.get("source_fp") != fp_now
+            if fingerprint_is_partial(fp_now) or fingerprint_is_partial(rec.get("source_fp")):
+                # CL-1336: an incomplete identity is said, never read as a change
+                any_stale = True
+                print(f"  {name:9s} RUNNING  pid {rec['pid']:<7} "
+                      f"on {str(rec.get('git_commit'))[:8]}  <-- IDENTITY INCOMPLETE: "
+                      f"{_identity_incomplete_note(name, rec, fp_now)}")
+                continue
             if mine:
                 # CL-244 release mode: stale means "not this release"; a changed
                 # fingerprint inside one release means the frozen folder was edited
@@ -997,8 +1076,26 @@ def ensure() -> int:
                                              f"release {mine}'s files changed on disk; the running "
                                              f"process is kept — run tools/release.py verify")
                     print(f"{n}: release {mine}'s files CHANGED ON DISK — refused; the running process is kept")
+                elif act == IDENTITY_INCOMPLETE:
+                    why = _identity_incomplete_note(n, rec, fp_disk)
+                    _record_release_decision(n, act, rec, fp_disk, why)
+                    print(f"{n}: {why}")
                 else:
                     print(f"{n}: running release {mine}, unchanged — skipped")
+                continue
+            if fingerprint_is_partial(fp_disk):
+                # F22 / CL-1336: the watch set on disk could not be derived, so
+                # neither "unchanged" nor "changed" can be said, and the deploy
+                # gate's uncommitted check would read the same five files. The
+                # running process keeps the code it loaded; the reason is a row.
+                why = _identity_incomplete_note(n, rec, fp_disk)
+                try:
+                    from adaptive_apex.governance import deploy_gate as _DG
+                    _record_decision(_DG.Decision(IDENTITY_INCOMPLETE, n, note=why),
+                                     rec.get("source_fp"), fp_disk)
+                except Exception as exc:           # pragma: no cover - fail-open
+                    print(f"  (decision not recorded: {type(exc).__name__}: {exc})")
+                print(f"{n}: {why}")
                 continue
             if rec.get("source_fp") != fp_disk:
                 # CL-244 (F22 third fold, 2026-10-16): replace a running loop
