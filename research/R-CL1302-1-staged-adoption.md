@@ -393,3 +393,30 @@ crosses into. That is the property run 1's C2 should have tested.
 asked for; O2 and O4 rejected; O1 otherwise unchanged.** A second, counted trial (section 8) tests the property
 stated here, and records the release named on every attributed run.
 
+## 8. Pre-registration of the R-CL1302-1 gate, run 2 (2026-12-21, A10; before the run-2 gate exists)
+
+**Four-step: step 4 of 4, pre-registration, run 2.** This is the SECOND counted trial on R-CL1302-1. Run 1's
+pre-registration is a123b8d8 and its results are 4fa9f2c6, RED. Step 3 was restated at section 7, before this
+section.
+
+**Gate:** `scripts/mc_cl1302_2_named_release.py`. It is committed ALONE after this section and before its
+results.
+- It imports the world, `o5pp`, `o5p`, `write` and `live_replay` UNCHANGED from run 1's gate
+  `scripts/mc_cl1302_adopt_attribution.py`, **pinned by git blob 3a2c51fc742457fe2f0056d870cbc4719125d350**.
+  That gate is the gate under test; run 2's gate is the wrapper.
+- R24, the worlds, the seeds and the looks are run 1's, with the same literal.
+
+**Arms.**
+- **D1 = run 1's C1:** every adoption fault that is a first episode is attributed, 100%.
+- **D2, the corrected C2:** for every attributed run, the release named (the onset row's) equals the release in
+  force at the onset. **No crossing fault names the release it crosses into.** Both are counted per run and
+  must be 0 violations.
+- **D3 = run 1's C3:** 0 second episodes attributed.
+- **D4, reported and not scored:** independent firsts attributed, crossing faults attributed (to their own
+  release), and plants that are not first. These are B5g's stated cost.
+- **D5 = run 1's C5:** 100% of looks agree.
+- **D6 = run 1's C6 and the live replay:** O5' misses > 0 plants per seed. The live replay is attributed by O5''
+  and names r20261207-0ba5bb7.
+
+**Pass:** D1 100%, D2 0 violations, D3 0, D5 100%, D6 as stated, on both seeds. **Anything less is a FAIL.** On
+a FAIL, R-CL1302-1 goes to Hussain with both trials' results and the finding, and nothing is built.
