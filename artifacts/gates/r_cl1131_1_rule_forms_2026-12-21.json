@@ -1,0 +1,3068 @@
+{
+ "R24": {
+  "red": [
+   "I3 plants: stoch_rsi legacy level entry, breakout >= entry on coarse-tick series, rsi_reversion / ma_cross / ma_crossover / bollinger_squeeze inverted triggers; each property must FAIL its plant on every seed"
+  ],
+  "green": [
+   "I3 twins: the rule as the build ships it passes its property on every seed",
+   "I1: every live registry and bg_passes row of the three families, params and positions held"
+  ],
+  "same_path": "scripts/run_specifications.py SINGLE rules and GRIDS; adaptive_apex/testing/averaged_position.forward_params / derived_params; adaptive_apex/testing/t0_parity._rule_signals",
+  "seeds": {
+   "fixed": [
+    20261221,
+    20261222,
+    20261223,
+    20261224,
+    20261225,
+    20261226,
+    20261227,
+    20261228,
+    20261229,
+    20261230,
+    20261231,
+    20261232,
+    20261233,
+    20261234,
+    20261235,
+    20261236,
+    20261237,
+    20261238,
+    20261239,
+    20261240
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "D": "2026-12-22",
+ "seeds": [
+  20261221,
+  20261222,
+  20261223,
+  20261224,
+  20261225,
+  20261226,
+  20261227,
+  20261228,
+  20261229,
+  20261230,
+  20261231,
+  20261232,
+  20261233,
+  20261234,
+  20261235,
+  20261236,
+  20261237,
+  20261238,
+  20261239,
+  20261240,
+  20261221
+ ],
+ "I1_rows": [
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-0238",
+   "family": "breakout",
+   "instrument": "AMD.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-0835",
+   "family": "breakout",
+   "instrument": "AMD.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-10385",
+   "family": "breakout",
+   "instrument": "009150.KO",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-10924",
+   "family": "macd",
+   "instrument": "ATEYY.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'fast': 12, 'slow': 26, 'signal': 9})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'fast': 12, 'slow': 26, 'signal': 9})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-14325",
+   "family": "stoch_rsi",
+   "instrument": "MCK.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-1673",
+   "family": "breakout",
+   "instrument": "AMD.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-17971",
+   "family": "stoch_rsi",
+   "instrument": "MXNZAR.FOREX",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "bg_passes",
+   "strategy_id": "S-BG-7903",
+   "family": "stoch_rsi",
+   "instrument": "MXNZAR.FOREX",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "registry",
+   "strategy_id": "S-BG-0238",
+   "family": "breakout",
+   "instrument": "AMD.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "registry",
+   "strategy_id": "S-BG-10385",
+   "family": "breakout",
+   "instrument": "009150.KO",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'N': 20, 'M': 10})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "registry",
+   "strategy_id": "S-BG-10924",
+   "family": "macd",
+   "instrument": "ATEYY.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'fast': 12, 'slow': 26, 'signal': 9})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'fast': 12, 'slow': 26, 'signal': 9})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "registry",
+   "strategy_id": "S-BG-14325",
+   "family": "stoch_rsi",
+   "instrument": "MCK.US",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  },
+  {
+   "store": "registry",
+   "strategy_id": "S-BG-7903",
+   "family": "stoch_rsi",
+   "instrument": "MXNZAR.FOREX",
+   "params_same": true,
+   "params_hold_base": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "params_hold_proto": "params drifted from the T0 pin (frozen None, runtime {'n': 14, 'lower': 0.2, 'upper': 0.8})",
+   "paths_same": true,
+   "bars": 3000,
+   "pass": true
+  }
+ ],
+ "per_seed": {
+  "20261221": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 47,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 46,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 30,
+      "plant_violations": 0,
+      "plant_condition": 30
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 29,
+      "plant_violations": 22,
+      "plant_condition": 36
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 7,
+      "plant_condition": 7
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 8,
+      "plant_condition": 8
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 562,
+      "plant_violations": 1248,
+      "plant_condition": 686
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 563,
+      "plant_violations": 1248,
+      "plant_condition": 685
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 569,
+      "plant_violations": 1248,
+      "plant_condition": 679
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 568,
+      "plant_violations": 1248,
+      "plant_condition": 680
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 19,
+      "plant_condition": 19
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261222": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 52,
+      "plant_violations": 52,
+      "plant_condition": 52
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 50,
+      "plant_violations": 50,
+      "plant_condition": 50
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 33,
+      "plant_violations": 0,
+      "plant_condition": 33
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 34,
+      "plant_violations": 23,
+      "plant_condition": 39
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 10,
+      "plant_condition": 10
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 13,
+      "plant_violations": 14,
+      "plant_condition": 14
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 526,
+      "plant_violations": 1248,
+      "plant_condition": 722
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 524,
+      "plant_violations": 1248,
+      "plant_condition": 724
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 530,
+      "plant_violations": 1248,
+      "plant_condition": 718
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 531,
+      "plant_violations": 1248,
+      "plant_condition": 717
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 18,
+      "plant_condition": 18
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 18,
+      "plant_condition": 18
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261223": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 53,
+      "plant_violations": 53,
+      "plant_condition": 53
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 52,
+      "plant_violations": 52,
+      "plant_condition": 52
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 34,
+      "plant_violations": 0,
+      "plant_condition": 34
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 33,
+      "plant_violations": 21,
+      "plant_condition": 39
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 13,
+      "plant_violations": 13,
+      "plant_condition": 13
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 13,
+      "plant_violations": 13,
+      "plant_condition": 13
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 498,
+      "plant_violations": 1248,
+      "plant_condition": 750
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 499,
+      "plant_violations": 1248,
+      "plant_condition": 749
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 574,
+      "plant_violations": 1248,
+      "plant_condition": 674
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 574,
+      "plant_violations": 1248,
+      "plant_condition": 674
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 20,
+      "plant_condition": 20
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 6,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261224": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 48,
+      "plant_violations": 49,
+      "plant_condition": 49
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 47,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 30,
+      "plant_violations": 0,
+      "plant_condition": 30
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 26,
+      "plant_violations": 19,
+      "plant_condition": 35
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 10,
+      "plant_condition": 10
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 495,
+      "plant_violations": 1248,
+      "plant_condition": 753
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 494,
+      "plant_violations": 1248,
+      "plant_condition": 754
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 566,
+      "plant_violations": 1248,
+      "plant_condition": 682
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 565,
+      "plant_violations": 1248,
+      "plant_condition": 683
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 4,
+      "plant_violations": 19,
+      "plant_condition": 19
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 5,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "I3": true,
+     "I4": false
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261225": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 50,
+      "plant_condition": 50
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 48,
+      "plant_violations": 49,
+      "plant_condition": 49
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 35,
+      "plant_violations": 0,
+      "plant_condition": 35
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 33,
+      "plant_violations": 25,
+      "plant_condition": 41
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 11,
+      "plant_violations": 12,
+      "plant_condition": 12
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 583,
+      "plant_violations": 1248,
+      "plant_condition": 665
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 581,
+      "plant_violations": 1248,
+      "plant_condition": 667
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 619,
+      "plant_violations": 1248,
+      "plant_condition": 629
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 619,
+      "plant_violations": 1248,
+      "plant_condition": 629
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 11,
+      "plant_violations": 19,
+      "plant_condition": 19
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 17,
+      "plant_condition": 17
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261226": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 48,
+      "plant_violations": 47,
+      "plant_condition": 47
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 50,
+      "plant_violations": 49,
+      "plant_condition": 49
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 29,
+      "plant_violations": 1,
+      "plant_condition": 29
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 27,
+      "plant_violations": 19,
+      "plant_condition": 33
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 10,
+      "plant_condition": 10
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 13,
+      "plant_violations": 13,
+      "plant_condition": 13
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 607,
+      "plant_violations": 1248,
+      "plant_condition": 641
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 610,
+      "plant_violations": 1248,
+      "plant_condition": 638
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 602,
+      "plant_violations": 1248,
+      "plant_condition": 646
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 603,
+      "plant_violations": 1248,
+      "plant_condition": 645
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 14,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 15,
+      "plant_violations": 19,
+      "plant_condition": 19
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261227": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 50,
+      "plant_condition": 50
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 48,
+      "plant_violations": 49,
+      "plant_condition": 49
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 31,
+      "plant_violations": 0,
+      "plant_condition": 31
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 30,
+      "plant_violations": 18,
+      "plant_condition": 36
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 11,
+      "plant_violations": 12,
+      "plant_condition": 12
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 518,
+      "plant_violations": 1248,
+      "plant_condition": 730
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 518,
+      "plant_violations": 1248,
+      "plant_condition": 730
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 542,
+      "plant_violations": 1248,
+      "plant_condition": 706
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 542,
+      "plant_violations": 1248,
+      "plant_condition": 706
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 5,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 5,
+      "plant_violations": 22,
+      "plant_condition": 22
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261228": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 47,
+      "plant_violations": 47,
+      "plant_condition": 47
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 44,
+      "plant_violations": 45,
+      "plant_condition": 45
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 34,
+      "plant_violations": 0,
+      "plant_condition": 34
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 31,
+      "plant_violations": 15,
+      "plant_condition": 37
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 9,
+      "plant_condition": 9
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 11,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 444,
+      "plant_violations": 1248,
+      "plant_condition": 804
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 444,
+      "plant_violations": 1248,
+      "plant_condition": 804
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 488,
+      "plant_violations": 1248,
+      "plant_condition": 760
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 485,
+      "plant_violations": 1248,
+      "plant_condition": 763
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 15,
+      "plant_condition": 15
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 17,
+      "plant_condition": 17
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261229": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 49,
+      "plant_condition": 49
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 50,
+      "plant_violations": 50,
+      "plant_condition": 50
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 32,
+      "plant_violations": 0,
+      "plant_condition": 32
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 27,
+      "plant_violations": 22,
+      "plant_condition": 37
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 7,
+      "plant_condition": 7
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 7,
+      "plant_condition": 7
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 581,
+      "plant_violations": 1248,
+      "plant_condition": 667
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 582,
+      "plant_violations": 1248,
+      "plant_condition": 666
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 663,
+      "plant_violations": 1248,
+      "plant_condition": 585
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 662,
+      "plant_violations": 1248,
+      "plant_condition": 586
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 6,
+      "plant_violations": 27,
+      "plant_condition": 27
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 27,
+      "plant_condition": 27
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261230": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 49,
+      "plant_condition": 49
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 49,
+      "plant_condition": 49
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 33,
+      "plant_violations": 0,
+      "plant_condition": 33
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 34,
+      "plant_violations": 24,
+      "plant_condition": 42
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 8,
+      "plant_condition": 8
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 8,
+      "plant_condition": 8
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 428,
+      "plant_violations": 1248,
+      "plant_condition": 820
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 435,
+      "plant_violations": 1248,
+      "plant_condition": 813
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 507,
+      "plant_violations": 1248,
+      "plant_condition": 741
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 504,
+      "plant_violations": 1248,
+      "plant_condition": 744
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 25,
+      "plant_condition": 25
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 27,
+      "plant_condition": 27
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261231": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 52,
+      "plant_violations": 53,
+      "plant_condition": 53
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 50,
+      "plant_violations": 51,
+      "plant_condition": 51
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 32,
+      "plant_violations": 0,
+      "plant_condition": 32
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 30,
+      "plant_violations": 21,
+      "plant_condition": 38
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 12,
+      "plant_violations": 13,
+      "plant_condition": 13
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 566,
+      "plant_violations": 1248,
+      "plant_condition": 682
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 564,
+      "plant_violations": 1248,
+      "plant_condition": 684
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 573,
+      "plant_violations": 1248,
+      "plant_condition": 675
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 573,
+      "plant_violations": 1248,
+      "plant_condition": 675
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 22,
+      "plant_condition": 22
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 11,
+      "plant_violations": 22,
+      "plant_condition": 22
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261232": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 46,
+      "plant_violations": 46,
+      "plant_condition": 46
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 47,
+      "plant_violations": 47,
+      "plant_condition": 47
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 34,
+      "plant_violations": 0,
+      "plant_condition": 34
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 33,
+      "plant_violations": 25,
+      "plant_condition": 38
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 10,
+      "plant_condition": 10
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 535,
+      "plant_violations": 1248,
+      "plant_condition": 713
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 534,
+      "plant_violations": 1248,
+      "plant_condition": 714
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 575,
+      "plant_violations": 1248,
+      "plant_condition": 673
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 575,
+      "plant_violations": 1248,
+      "plant_condition": 673
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261233": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 48,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 48,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 36,
+      "plant_violations": 0,
+      "plant_condition": 36
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 30,
+      "plant_violations": 27,
+      "plant_condition": 39
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 12,
+      "plant_violations": 13,
+      "plant_condition": 13
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 579,
+      "plant_violations": 1248,
+      "plant_condition": 669
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 579,
+      "plant_violations": 1248,
+      "plant_condition": 669
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 624,
+      "plant_violations": 1248,
+      "plant_condition": 624
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 622,
+      "plant_violations": 1248,
+      "plant_condition": 626
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 5,
+      "plant_violations": 20,
+      "plant_condition": 20
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 4,
+      "plant_violations": 20,
+      "plant_condition": 20
+     },
+     "I3": true,
+     "I4": false
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261234": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 57,
+      "plant_violations": 57,
+      "plant_condition": 57
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 55,
+      "plant_violations": 55,
+      "plant_condition": 55
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 36,
+      "plant_violations": 0,
+      "plant_condition": 36
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 33,
+      "plant_violations": 23,
+      "plant_condition": 39
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 11,
+      "plant_condition": 11
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 12,
+      "plant_violations": 12,
+      "plant_condition": 12
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 622,
+      "plant_violations": 1248,
+      "plant_condition": 626
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 623,
+      "plant_violations": 1248,
+      "plant_condition": 625
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 628,
+      "plant_violations": 1248,
+      "plant_condition": 620
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 627,
+      "plant_violations": 1248,
+      "plant_condition": 621
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 5,
+      "plant_violations": 25,
+      "plant_condition": 25
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 4,
+      "plant_violations": 23,
+      "plant_condition": 23
+     },
+     "I3": true,
+     "I4": false
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261235": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 52,
+      "plant_violations": 52,
+      "plant_condition": 52
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 47,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 30,
+      "plant_violations": 0,
+      "plant_condition": 30
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 32,
+      "plant_violations": 12,
+      "plant_condition": 37
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 10,
+      "plant_condition": 10
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 10,
+      "plant_condition": 10
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 522,
+      "plant_violations": 1248,
+      "plant_condition": 726
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 521,
+      "plant_violations": 1248,
+      "plant_condition": 727
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 573,
+      "plant_violations": 1248,
+      "plant_condition": 675
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 571,
+      "plant_violations": 1248,
+      "plant_condition": 677
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 22,
+      "plant_condition": 22
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261236": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 47,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 48,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 37,
+      "plant_violations": 0,
+      "plant_condition": 37
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 36,
+      "plant_violations": 19,
+      "plant_condition": 41
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 14,
+      "plant_violations": 14,
+      "plant_condition": 14
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 15,
+      "plant_violations": 15,
+      "plant_condition": 15
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 621,
+      "plant_violations": 1248,
+      "plant_condition": 627
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 619,
+      "plant_violations": 1248,
+      "plant_condition": 629
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 617,
+      "plant_violations": 1248,
+      "plant_condition": 631
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 617,
+      "plant_violations": 1248,
+      "plant_condition": 631
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 6,
+      "plant_violations": 26,
+      "plant_condition": 26
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 4,
+      "plant_violations": 26,
+      "plant_condition": 26
+     },
+     "I3": true,
+     "I4": false
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261237": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 46,
+      "plant_violations": 46,
+      "plant_condition": 46
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 44,
+      "plant_violations": 45,
+      "plant_condition": 45
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 31,
+      "plant_violations": 0,
+      "plant_condition": 31
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 28,
+      "plant_violations": 20,
+      "plant_condition": 37
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 14,
+      "plant_violations": 15,
+      "plant_condition": 15
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 14,
+      "plant_violations": 15,
+      "plant_condition": 15
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 579,
+      "plant_violations": 1248,
+      "plant_condition": 669
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 583,
+      "plant_violations": 1248,
+      "plant_condition": 665
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 575,
+      "plant_violations": 1248,
+      "plant_condition": 673
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 575,
+      "plant_violations": 1248,
+      "plant_condition": 673
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 21,
+      "plant_condition": 21
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 18,
+      "plant_condition": 18
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261238": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 51,
+      "plant_violations": 54,
+      "plant_condition": 54
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 52,
+      "plant_condition": 52
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 39,
+      "plant_violations": 0,
+      "plant_condition": 39
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 38,
+      "plant_violations": 19,
+      "plant_condition": 43
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 11,
+      "plant_violations": 12,
+      "plant_condition": 12
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 13,
+      "plant_violations": 14,
+      "plant_condition": 14
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 566,
+      "plant_violations": 1248,
+      "plant_condition": 682
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 566,
+      "plant_violations": 1248,
+      "plant_condition": 682
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 589,
+      "plant_violations": 1248,
+      "plant_condition": 659
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 586,
+      "plant_violations": 1248,
+      "plant_condition": 662
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 6,
+      "plant_violations": 22,
+      "plant_condition": 22
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 7,
+      "plant_violations": 22,
+      "plant_condition": 22
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261239": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 48,
+      "plant_condition": 48
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 51,
+      "plant_violations": 50,
+      "plant_condition": 50
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 34,
+      "plant_violations": 0,
+      "plant_condition": 34
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 29,
+      "plant_violations": 18,
+      "plant_condition": 34
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 11,
+      "plant_violations": 12,
+      "plant_condition": 12
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 13,
+      "plant_violations": 14,
+      "plant_condition": 14
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 432,
+      "plant_violations": 1248,
+      "plant_condition": 816
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 432,
+      "plant_violations": 1248,
+      "plant_condition": 816
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 507,
+      "plant_violations": 1248,
+      "plant_condition": 741
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 506,
+      "plant_violations": 1248,
+      "plant_condition": 742
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 9,
+      "plant_violations": 17,
+      "plant_condition": 17
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 10,
+      "plant_violations": 16,
+      "plant_condition": 16
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  },
+  "20261240": {
+   "properties": {
+    "stoch_rsi": {
+     "words": "KU_HYPS: 'oversold cross-up as short-term reversal'",
+     "params": {
+      "n": 14,
+      "lower": 0.2,
+      "upper": 0.8,
+      "entry": "cross_up"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 49,
+      "plant_violations": 50,
+      "plant_condition": 50
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 46,
+      "plant_violations": 47,
+      "plant_condition": 47
+     },
+     "I3": true,
+     "I4": true
+    },
+    "breakout": {
+     "words": "E15a cites Turtle (T8): 'the price exceeding the high'",
+     "params": {
+      "N": 20,
+      "M": 10,
+      "tie": "strict"
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 32,
+      "plant_violations": 0,
+      "plant_condition": 32
+     },
+     "coarse": {
+      "twin_violations": 0,
+      "twin_condition": 34,
+      "plant_violations": 23,
+      "plant_condition": 39
+     },
+     "I3": true,
+     "I4": true
+    },
+    "rsi_reversion": {
+     "words": "E15a: entry RSI(n) < lower",
+     "params": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 14,
+      "plant_violations": 14,
+      "plant_condition": 14
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 13,
+      "plant_violations": 13,
+      "plant_condition": 13
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_cross": {
+     "words": "E15a: entry close > SMA(N), exit close <= SMA(N)",
+     "params": {
+      "N": 200
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 535,
+      "plant_violations": 1248,
+      "plant_condition": 713
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 537,
+      "plant_violations": 1248,
+      "plant_condition": 711
+     },
+     "I3": true,
+     "I4": true
+    },
+    "ma_crossover": {
+     "words": "KU_HYPS: 'fast average above slow'",
+     "params": {
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 552,
+      "plant_violations": 1248,
+      "plant_condition": 696
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 548,
+      "plant_violations": 1248,
+      "plant_condition": 700
+     },
+     "I3": true,
+     "I4": true
+    },
+    "bollinger_squeeze": {
+     "words": "KU_HYPS: 'trade the upper-band break'",
+     "params": {
+      "N": 20,
+      "k": 2.0,
+      "pct": 0.2
+     },
+     "plain": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 18,
+      "plant_condition": 18
+     },
+     "stale": {
+      "twin_violations": 0,
+      "twin_condition": 8,
+      "plant_violations": 19,
+      "plant_condition": 19
+     },
+     "I3": true,
+     "I4": true
+    }
+   },
+   "I2": {
+    "stoch_cross_up": true,
+    "breakout_strict": true,
+    "strict_on_repeat": 0,
+    "pass": true
+   }
+  }
+ },
+ "I5": {
+  "intake_current_form": true,
+  "undated_refuses": true,
+  "pass": true
+ },
+ "verdict": {
+  "I1": true,
+  "I2": true,
+  "I3": {
+   "stoch_rsi": true,
+   "breakout": true,
+   "rsi_reversion": true,
+   "ma_cross": true,
+   "ma_crossover": true,
+   "bollinger_squeeze": true
+  },
+  "I4": {
+   "stoch_rsi": true,
+   "breakout": true,
+   "rsi_reversion": true,
+   "ma_cross": true,
+   "ma_crossover": true,
+   "bollinger_squeeze": false
+  },
+  "I5": true,
+  "PASS": false
+ }
+}

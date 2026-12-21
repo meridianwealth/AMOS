@@ -15,7 +15,7 @@ read-only against the live tree's cache
 (`C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache`, daily files as
 of 2026-12-21) with this tree's `scripts/run_specifications.py` at 35a5b886.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## Route (R4)
 
@@ -509,6 +509,56 @@ long flat runs, as in the 4-decimal FX files). I2's strict check and I3's
 breakout plant run on the stale AND coarse-tick copies; every other family
 and invariant runs on the plain and stale copies as pre-registered. The I3
 RED rule is unchanged: the property must FAIL the `>=` mutant on every seed.
+
+## 5. Results of the pre-registered gate (pre-registration f579c036, amended fd95cbc6 and cb57e510; gate d11b17df, seeds written as a literal at a6f10c97)
+
+**Simulation leg:** scripts/mc_f67_rule_forms.py
+
+First run on d11b17df; the commit route then refused the gate's `R24` (its fixed seeds were spelled `list(range(...))`), so a6f10c97 writes the same 20 seeds out, alone, with no behaviour change, and the gate was RE-RUN on a6f10c97: exit 1, the same verdict, and the record reproduced BYTE-IDENTICAL (`cmp` against the first run's copy).
+
+Run 2026-12-21 on 21 seeds (20261221-20261240 fixed, 20261221 fresh = the run
+day), record `artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json`, exit 1.
+**Outcome: FAIL — I4 fails for bollinger_squeeze; every other invariant
+passes.**
+
+| Invariant | Result |
+|---|---|
+| I1, live rows held | **PASS, 13 of 13 rows**: 5 `data/tester/registry.jsonl` rows (S-BG-0238, S-BG-10385, S-BG-10924, S-BG-14325, S-BG-7903) and 8 `data/loop_state/bg_passes.jsonl` rows (adds S-BG-0835, S-BG-1673, S-BG-17971); params identical and every position identical on each row's last 3,000 cached daily bars |
+| I2, corrected forms | **PASS, 21 of 21 seeds**: every cross_up entry a cross up, every strict entry above the prior max, 0 strict entries on a repeated close |
+| I3, plant caught and twin passes | **PASS, 6 of 6 families on 21 of 21 seeds**. Fewest plant violations on a seed: stoch_rsi 45, rsi_reversion 7, ma_cross 1,248, ma_crossover 1,248, bollinger_squeeze 15; breakout's `>=` plant 12-27 on the coarse-tick copy and **0-1 on the stale copy** — 4b's a-priori reasoning held: a 1-3-bar repeat almost never makes `>=` enter on a tie |
+| I4, condition met ≥ 5 | **FAIL for bollinger_squeeze on 4 of 21 seeds** (20261224, 20261233, 20261234, 20261236: 4 entries on one copy each); passes for the other five families (fewest: stoch_rsi 44, breakout 26, rsi_reversion 7, ma_cross 428, ma_crossover 485) |
+| I5, pin's other doors | **PASS**: an intake question derives `entry: "cross_up"`; an admitted row with no date raises `RuleFormUnpinned` |
+
+**Reported, not scored, and a limit of this gate:** the `params_hold` column
+was called with `frozen=` the derived params rather than the T0 frozen record,
+so it reads "frozen None" on every row, base and prototype alike; it says
+nothing about T1 holds. The build's own test reads `params_hold` against the
+real frozen record instead.
+
+**What the FAIL decides (drop what cannot be made honest; never widen the
+floor or add seeds after a RED):** the bollinger_squeeze property is NOT in
+the first coverage. Its condition (a squeeze break) is too rare on the
+pre-registered series to tell the rule from a coin on 4 seeds in 21, so a PASS
+from it would be the vacuous pass T11 §5.1.4 warns of. The runner covers five
+families: stoch_rsi, breakout, rsi_reversion, ma_cross, ma_crossover;
+bollinger_squeeze is listed in the module as NOT COVERED, with this result as
+the reason. Everything else in 3.6 and 3a is built as recommended.
+
+**Scenario check (section 4's list):** T8's intraday-high scope is not
+simulated (closes only, a stated limit); T5's level form stays reachable as
+the legacy form; T6's SMA is unchanged; T11 §5.1.4 is I4, and it bit;
+T13's shared misreading stays a stated limit (each plant is written from the
+hypothesis words, which a misreading of those words would share).
+
+**Agreement:** the three legs AGREE that the corrected forms do what their
+stated hypothesis or cited source says (research T1, T2, T8; the record's
+KU_HYPS and S226; the simulation's I2 and I3), and that the dated pin holds
+every live and judged row unchanged (simulation I1 on 13 rows; step 1's
+measure of what moving them would cost). They DISAGREE in two places, carried
+as stated limits: for MACD the record names no signal form while the research
+gives an EMA and one platform an SMA, so MACD's behaviour is not changed; and
+for bollinger_squeeze the simulation could not exercise the property often
+enough, so the check does not cover it.
 
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
