@@ -1159,6 +1159,17 @@ NON_RECORD_SITES = {
         'K.scoped_path(gp, "INSTRUMENT", "BTC-USD.CC").write_bytes(b"{not json")':
             "M4's planted corrupted scoped file, inside tempfile.mkdtemp, removed after scoring; never a live store, never under artifacts/",
     },
+    # F120 / CL-1476 (2026-12-21, A6): the gate's planted charter. M4's L.json and plant (c)'s duplicated store row
+    # are written inside a tempfile.TemporaryDirectory removed after scoring; the record goes only through
+    # write_record, and the live L.json and run store are only read
+    'scripts/mc_rcl1476_headroom.py': {
+        'dr.write_text(lp, json.dumps({"meta": {"seq": seq, "emitted_at": at}}))':
+            "M4's planted L.json, inside the run's TemporaryDirectory, removed with it; never a live store, never under artifacts/",
+        'dr.write_text(lp, bad)':
+            "M4's torn or meta-less planted L.json, inside the run's TemporaryDirectory; never a live store, never under artifacts/",
+        'dr.write_text(store, dup)':
+            "plant (c)'s duplicated sample row, in the TemporaryDirectory's own store; never a live store, never under artifacts/",
+    },
     # F211 / CL-1248 (2026-12-18, A6): the gate's planted progress ledgers. Each world's ledger, the empty
     # ledgers of a planted root, the 50 MB tail-read ledger and the alternating-tail ledger are written inside the
     # run's own tempfile.TemporaryDirectory and removed with it; the record is written only through write_record
