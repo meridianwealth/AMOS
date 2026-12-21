@@ -1,0 +1,458 @@
+{
+ "version": 1,
+ "note": "research/R-CL1248-loop-recorded-error.md",
+ "claims": [
+  {
+   "key": "05dc93699a379331",
+   "claim": "The gate at 55e645b0 is GREEN, 0 failures, on seeds 20261218, 1248 and fresh 31248.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json",
+   "why": "Verdict GREEN, no failures, seeds 20261218, 1248, 31248",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "09cfd394145fb10f",
+   "claim": "The same run's other red, tests/test_cl539_alert_wording.py::test_every_rule_in_rules_py_has_a_wording, was a missing \"loop_error:\" wording, now added in alerts/wording.py.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787 names the missing loop_error wording; wording.py has it",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "19a8c7dbce8499ad",
+   "claim": "Kubernetes' default (B) is the same 3 and is unsourced; no source gives an N.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "only the research note states Kubernetes default 3",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "1d31ebda20de84b9",
+   "claim": "Focused, --scanners, after the fix: 1,889 collected, 1,888 passed, 1 skipped.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787 focused run: 1,889 collected, 1,888 passed, 1 skipped",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "1ecccd746845b463",
+   "claim": "A sync (to 0ed75c92) landed peers' commits while that run was in flight; none of them touched a file of this build.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Sync to 0ed75c92 not in ledger; git unavailable",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "2385f93108be92fa",
+   "claim": "This never raises RED and never touches SKIPPED or an AMBER that is already there.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/loop_stages.py",
+   "why": "non-GREEN returned unchanged; RED never produced",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "26e7649513cb01e5",
+   "claim": "Two readings are provisional: (a) the page tier P1 and the reading of a recorded sub-task failure as the loop's symptom, and (b) N borrowed from the station rule.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "RULINGS lists (a) page tier/symptom and (b) borrowed N",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "2bed976d065b5bf5",
+   "claim": "Its failure, tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other, was red before this change too (at e00db91c).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787 names that test as red before, at e00db91c",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "33e3aa30e34ff752",
+   "claim": "All 15 failed on 7601cfde without the build.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787: all 15 fail on 7601cfde without the build",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "356d2139c4639f89",
+   "claim": "CL-726's NIGHTLY_FAILING_N = 1 governs the nightly's page only, and is untouched.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "NIGHTLY_FAILING_N = 1 unchanged, nightly rule separate",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "38f1241fda4c806e",
+   "claim": "6 disagrees on paging a recorded sub-task error, and that disagreement is the provisional half of R-CL1248-1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787: SRE ch.6 argues other way; PROVISIONAL R-CL1248-1",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "3fa431b41eb08564",
+   "claim": "Otherwise M5 would count 0 bytes and M8 (e) would miss.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1248_loop_error.py",
+   "why": "M5/M8 consequence not checkable without running the gate",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "4219c95d34902e0a",
+   "claim": "That is the provisional half of R-CL1248-1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787 RULINGS (a) is the provisional paging reading",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "424aadd3cc86621f",
+   "claim": "Small N per cell: 3 episodes on record (2 fabric, 1 tester).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1248-1/step1_page_replay_2026-12-18.json",
+   "why": "fabric 2 and tester 1 episodes of 3 or more",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "45389e4b7c0619c5",
+   "claim": "Run rules tried: N in {2, 3, 5} consecutive, K-of-M in {3/5, 3/10, 5/10}.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "keys N2, N3, N5, k3/5, k3/10, k5/10 present",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "479356ac084d1202",
+   "claim": "The body gives the fields, the run length, the onset, the newest error text (200 chars) and the ledger's path.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "body has length, onset, fields, newest error[:200], ledger",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "4880ecc172bdb39c",
+   "claim": "It is used only to show that the unit choice changes the count by about 5x (3 against 16).",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "field count is 18 not 16; ratio about 6x",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "4ab33fc38630124c",
+   "claim": "Results on build 6732bd96:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787 is the build at 6732bd96",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "4b03d822cec88bd6",
+   "claim": "What would make it dishonest: a page per field or per cycle (fatigue), a whole-file read on every poll, or a census RED (R-12).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "Dishonesty criteria appear only in the research note",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "511f148e7720aab1",
+   "claim": "Record artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json",
+   "why": "The record file exists with that name",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "53a349b27e70285f",
+   "claim": "Huang: a liveness grade reads healthy over it) agree that the census must not read GREEN over it and that someone must be told.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "Huang and census-not-GREEN reasoning appear only in the note",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "5cccac9d6a49fcf0",
+   "claim": "A page on a loop's own failed function is the symptom of that loop (2.1); that reading is provisional.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1787 RULINGS marks (a) provisional symptom reading",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "5d232e269abd6e3b",
+   "claim": "M2: 0 disagreements in 900 worlds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json",
+   "why": "m2_fails 0 across three seeds of 300 worlds",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "5fd097fd5a5608bf",
+   "claim": "Six rules by two units, all reported in step1_page_replay_2026-12-18.json and step2_reset_2026-12-18.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "both named files exist with those rules and units",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "61424695be1fae01",
+   "claim": "It is the field-specific nightly RED and this is the loop-general reader; neither replaces the other.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/learning_health.py",
+   "why": "field-specific check coexists with loop-general reader",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "6f9af6450d29bfbe",
+   "claim": "The run rule: N consecutive in-error cycles at the tail, N = STATION_FAILING_N (3), borrowed from the sibling page, so no new number.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "STATION_FAILING_N=3 borrowed by loop_recorded_error",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "73e5e4d30aabb55c",
+   "claim": "This is measured: 3 pages over history against 16 per field (step 1.2, 2.1), and it is bounded by Ancker (A, by analogy) and SRE ch.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "per-field pages at N=3 total 18 (16 tester + 2 fabric)",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "79682bb1af18ed7f",
+   "claim": "One reader of a loop's recorded failure, used by two consumers: the stage census stops reading GREEN over it, and one page goes out per episode.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/loop_error.py",
+   "why": "docstring: one reader, two consumers, one page per episode",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "7a8ca13f1278083e",
+   "claim": "The fabric run is now 177 cycles, onset offset 423711.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1248_loop_error/run_2026-12-18_moved_reader.json",
+   "why": "Fabric reader shows 177 cycles, offset 423711",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "80a1c797b868631b",
+   "claim": "The replay over N from 2 to 5 and K-of-M was run after N was named and changes nothing (2.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "replay shows N variants same loop pages; timing unproven",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "831bd3b4cf086ce1",
+   "claim": "What stays: A13's H32.fabric.presence_fresh (CL-1155) stays as it is.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/learning_health.py",
+   "why": "H32.fabric.presence_fresh CL-1155 still present",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "8716d15b104fdd61",
+   "claim": "The code, the ruling (R-12) and the research (Yuan, Huang) agree on the built shape.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "Agreement of code, ruling, research stated only in note",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "879274255ddd5b67",
+   "claim": "Agreement: the code (the writers carry the failure on the row, by design), the ruling (R-12 AMBER only, a sibling P1 page with a run of 3) and the research (Yuan: a log-only handler ignores the error;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "Agreement of code, ruling and research is note-only",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "8becfc236a793492",
+   "claim": "R-12 (health AMBER only) holds by construction.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/loop_stages.py",
+   "why": "cap AMBER-only, never RED, per docstring",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "8e31f5d760c438e4",
+   "claim": "Consumer one, the census (O2), AMBER only. loop_stages stage4_self and stage5_cross read GREEN only when the loop's progress ledger does NOT end in an open in-error run of N or more.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/loop_stages.py",
+   "why": "cap applies to stage4_self and stage5_cross GREEN",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "9591a14264b4b478",
+   "claim": "The gate: amended alone at 55e645b0 to patch open and ERROR_FIELD on the module that OWNS the reader.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787: gate amended alone at 55e645b0 to patch the owner module",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "a4dcb0b2b5d7638c",
+   "claim": "It is self-resolved under Hussain's 2026-12-18 instruction (\"all the rulings are solved provisionally using the four step method and no build blocks on a ruling\") and routed to amos-assistant with this note.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1787 cites 2026-12-18 instruction, routed to assistant",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "ac9e85f693db5e4a",
+   "claim": "R-12 (RATIFIED, \"AMBER-only\") holds, because it only lowers GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/loop_stages.py",
+   "why": "cap only lowers GREEN to AMBER, cites R-12",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "b041c72128b90759",
+   "claim": "The live lane: 8 collected, 7 passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787: live lane 8 collected, 7 passed",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "baff69cd5737086e",
+   "claim": "6 says page on symptoms, not causes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "Ledger says SRE ch.6 argues otherwise; wording is the note's",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "bfe35ff9143a72ba",
+   "claim": "The MemoryError faults themselves are not this row (the CL-1099 and CL-1321 class).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "scope exclusion stated only in research note",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "c3e3f9dedf9c4b0f",
+   "claim": "Creation's ledger is 117 MB and carries no error field, so it reads one row; an alert poll can never read whole files. HC.repeat_failure's receipt is unchanged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/loop_error.py",
+   "why": "backward block read of 117 MB ledger; creation zero episodes",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "cc02d72f6494c0bb",
+   "claim": "Our reading (2.1) is that the failed sub-task IS the loop's own learning function, so it is a symptom here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "Reading 2.1 is a note claim; ledger restates only its gist",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "d9370c0238d63476",
+   "claim": "One Candidate per loop whose ledger ends in an open in-error run of N or more.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "one P1 per loop with open run of n or more",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "df5515dc3c2086a3",
+   "claim": "Why: the first focused run (tools/suite_time.py focused --scanners) read tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded red.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787: first focused run read test_cl544_nul_tail_readers red",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "dfe5cbeccab86775",
+   "claim": "Plants: tests/test_cl1248_loop_recorded_error.py collects 15, and all 15 pass.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787 says 15 collected, 15 passed; test file counts 15",
+   "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "ee550707518ca983",
+   "claim": "Why PROVISIONAL: it adds a P1 page and changes a census grade.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1787 built PROVISIONAL, adds P1 page, census cap",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  },
+  {
+   "key": "f0de99330dc1c4fa",
+   "claim": "O1 is dropped: it adds nothing O2 does not and lands in a standing AMBER of 126 lines.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1248-loop-recorded-error.md",
+   "why": "O1 drop and 126-line AMBER only in research note",
+   "run": "be45eca6-8316-4615-b4da-614c13517d05"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "be45eca6-8316-4615-b4da-614c13517d05",
+   "cost_usd": 0.38174729999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "f0a492ed-219e-4819-b87b-c9518b563901",
+   "cost_usd": 0.29161070000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
+   "as_of": "2026-12-18"
+  }
+ ]
+}

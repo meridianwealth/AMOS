@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-CL1248-loop-recorded-error.md",
+ "rows": [
+  {
+   "key": "09e62bf6dc767ebe",
+   "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+   "verdict": "VERIFIED",
+   "why": "Quoted block with unprompted context matches claim and default 3",
+   "run": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf"
+  },
+  {
+   "key": "1c14404cc2d1f2a9",
+   "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool echoed quote; no raw page text seen",
+   "run": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf"
+  },
+  {
+   "key": "55ec67142d9e88e8",
+   "url": "https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF unreadable; only 92% and 198 seen on a related page",
+   "run": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf"
+  },
+  {
+   "key": "8bb257b998830d4d",
+   "url": "https://sre.google/workbook/alerting-on-slos/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool confirmed both quotes in Table 5-3; no raw text",
+   "run": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf"
+  },
+  {
+   "key": "99018f56b7059ad9",
+   "url": "https://doi.org/10.1186/s12911-017-0430-8",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Springer and PMC blocked; quotes seen only in search summary",
+   "run": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf"
+  },
+  {
+   "key": "a3d46c4f7025a4f4",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool paraphrase only; third quote's tail unchecked",
+   "run": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf"
+  },
+  {
+   "key": "f858018d27c60655",
+   "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF unreadable; heartbeats sentence not found on mirror page",
+   "run": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ed7795d4-4fde-4083-9b63-e1a8cd47b3cf",
+   "cost_usd": 0.3083922,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
