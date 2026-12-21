@@ -128,3 +128,38 @@ range was read from the very fills it bounds (snooping), so it is not a declared
 * **X3, widen the range to the observed extreme.** Breaks: Rd by the back door.
 
 **Four-step: step 1 of 4**
+
+## Step 2 — the sources, quoted from full text, and graded
+
+S4 was re-fetched for this step (https://arxiv.org/pdf/2010.09686, 70 pages, sha256 prefix
+**d783b1200025fbdf**, the same bytes the earlier note recorded) and its text layer extracted with
+pypdf; every quote below was checked against that text. S3 is used as the earlier note quoted it.
+
+| id | source | grade | what it says, verbatim | bears on |
+|---|---|---|---|---|
+| S4a | Waudby-Smith & Ramdas, "Estimating means of bounded random variables by betting", JRSS-B 2024 (arXiv v. 2022-08-29), Theorem 2 and eq. (13)-(15) | A (peer-reviewed; preprint as fetched) | *"Theorem 2 (Predictable plug-in empirical Bernstein CS [PrPl-EB]) ... For any (0, 1)-valued predictable (λt) ... forms a (1−α)-CS for µ, as does its running intersection"*; *"vi := 4(Xi − µ̂i−1)²"*, *"ψE(λ) := (− log(1−λ)−λ)/4"*; λ is *"√(2 log(2/α) / (σ̂²t−1 t log(1+t))) ∧ c"* with σ̂²t = (1/4 + Σ(Xi − µ̂i)²)/(t+1), µ̂t = (1/2 + ΣXi)/(t+1), *"for some c ∈ (0, 1) (a reasonable default being 1/2 or 3/4)"* | E1's exact form and its one tuning constant |
+| S4b | the same, §2 | A | the class Pµ is *"the set of all distributions P on [0, 1]∞ such that EP(Xt | X1, ..., Xt−1) = µ"* | the guarantee needs a range mapped to [0, 1] (R) and a common conditional mean (G2) |
+| S4c | the same, §1, **arguing the other way on reachability** | A | empirical Bernstein inequalities *"outperform Hoeffding's method for low-variance distributions at large sample sizes"*; and of PrPl-EB against Howard et al.'s CM-EB: *"The two CSs perform similarly ... However, our later bounds will be tighter than both of these"* (the betting CSs) | at n = 33 EB need not beat a range-only bound; the betting CS is tighter than E1 |
+| S3 | Howard, Ramdas, McAuliffe & Sekhon, Ann. Statist. 2021, p. 18 (quoted in the earlier note, §2.1) | A | *"only the empirical-Bernstein strategy yields tight intervals while controlling false positive rates"*; the plug-in normal mixture *"does not guarantee coverage"* | why E0 is the defect, and why E1 not E0 |
+
+**NOT USED.** Maurer & Pontil (2009) and Audibert, Munos & Szepesvári (2009) are cited by S4 (§1)
+as the fixed-n empirical Bernstein inequalities; neither was fetched by this session, so E2's
+constant (7/3) is from S4's citation and memory, not verified bytes. E2 is broken in step 1 on
+width alone (204.9 bps), which needs no quote.
+
+### 2.1 What the sources change against step 1
+
+* **E1 is exactly S4's Theorem 2**, and its only free constant, c, has a source default (1/2 or
+  3/4). The earlier prototype used c = 1/2; at c = 1/2 every λ on the live pool sits at the cap,
+  so the centre is the plain mean.
+* **The range is not a tuning choice in S4: it is the premise.** Theorem 2 holds for data on
+  [0, 1]; a range that a fill can exceed voids it (S4b). So X1 (refuse and name) is the only X
+  option that keeps the guarantee's premise visible; X2 changes the estimand, X3 is snooping.
+* **The running intersection is licensed** (S4a, *"as does its running intersection"*), but it
+  needs a stored history of past widths, which the station does not keep; recomputing from the
+  full pool each cycle is the plain CS at time n.
+* **The other way (S4c):** a betting CS is tighter than E1. It is not the ruled method
+  (addendum 1654 names an empirical-Bernstein width) and would re-open a settled ruling, so it is
+  recorded as the next repair if E1 proves unreachable, not built.
+
+**Four-step: step 2 of 4**
