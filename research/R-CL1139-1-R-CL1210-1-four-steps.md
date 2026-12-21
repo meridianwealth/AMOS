@@ -3,7 +3,7 @@
 Session A9, worktree wt-A9, 2026-12-21. F193-GATE-MEASUREMENT-UNCALLED, rows CL-1139 and CL-1210. The
 drill note is `research/R-F193-CL1139-CL1210-trigger-and-h71.md`.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Simulation leg:** scripts/mc_f193_trigger_and_h71.py (pre-registered in section 4 before it exists)
 
@@ -206,3 +206,56 @@ fetched 2026-12-14 from https://cameron.econ.ucdavis.edu/research/Cameron_Miller
   the outcome is undetermined and by keeping WRONG_DECISION_ADVERSE_OUTCOME on the ordinary route.
 - **No source compares P1, P2 and P3 head to head.** The dilution arithmetic in 1.1 is our own (grade D),
   not a sourced claim.
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 3.1 Refinements considered
+
+- **P2 read from the row, not from a date.** The GATE era is defined by each row's own
+  `kc4_cross_rule.policy == "GATE"`, so a revert to RECORD stops the population growing without anyone
+  editing a date, and a row judged under RECORD is never counted as the GATE's.
+- **The other readings printed beside, never deciding.** The receipt carries P1 (cumulative), S1 (the
+  GATE-era rate at the ruling-era family mix) and C2 (the cell-clustered one-sided 95% lower bound, with
+  t(G − 1) as Cameron & Miller ask) next to the deciding P2/C1 figure, and says in words which of them
+  agree. A reader sees a composition-carried crossing as one.
+- **No window.** P3 is dropped: every window length is an unruled number, and the short ones are below
+  Cameron & Miller's cluster counts.
+- **Refusal classes: K3 plus the fixed door table** of 1.4, an unknown door named and counted, never
+  classed.
+- **PIT: Q2,** with Q1's arithmetic check reported as a count (it costs nothing and would catch a
+  rewritten record).
+- **Outcome: O-b,** with UNDETERMINED a stated state, no quadrant given there; the refusals' outcome
+  axis UNMEASURED with its store named (`data/health/forward_follow`, R-CL880-1).
+
+### 3.2 The recommendation, each with its reason
+
+**R-CL1139-1 (PROVISIONAL, built):** the trigger reads **the rows the GATE decided (P2), by the point
+estimate (C1)**, nightly, as `HC.creation.f08_2_reopen`, born in SHADOW; AMBER when met, GREEN when not,
+the other three readings printed beside it.
+- Reason: P2 is the only population that both can move and carries the policy's cost; C1 is the
+  ruling's own words, and the literature (Xie et al.) makes C1 vs C2 a trade of delay for false
+  triggers that the ruling, not this build, chose. Printing C2 and S1 meets the repeated-looks and
+  composition findings without re-reading the threshold.
+- It never touches `CROSS_RULE_POLICY` or `REOPEN_OWN_GRID_PASS_RATE`.
+
+**The kept kind, ASKED and not built:** on today's rows the condition is MET on P2 (0.242; bound
+0.2204, above by 0.0004) and NOT met at the ruling-era family mix (0.217) nor cumulatively (0.195).
+Whether R-F08-2 is re-opened now is Hussain's, through amos-assistant.
+
+**R-CL1210-1 (PROVISIONAL, built):** one nightly `H71` receipt over the existing stores, no new store:
+- every judged refusal classed by K3 and the door table, counted per class, correct no-trades
+  (`correctly_rejected`) kept as an evidence count;
+- every forward paper strategy classified on both axes: PIT by Q2, outcome by O-b; a quadrant only where
+  the outcome is GOOD or ADVERSE;
+- AMBER on any WRONG_DECISION_GOOD_OUTCOME (luck is a finding, H71's words); GREEN otherwise; born in
+  SHADOW.
+- Reason: each of K3, Q2 and O-b is the only option in step 1 that does not report noise or a missing
+  record as a classification; Chang et al.'s caution is met by keeping the adverse quadrants on the
+  ordinary route and never excusing an outcome.
+
+### 3.3 What step 4 must be able to overturn
+
+- That the P2/C1 receipt fires on a planted base-rate rise inside the GATE-era rows and not on a planted
+  composition-only rise without printing S1 below 0.22 beside it.
+- That the H71 receipt flags a planted lucky decision (no pass of record, outcome GOOD by O-b), does not
+  flag a planted noisy one (interval spans 0), and classes every planted refusal by its door.
