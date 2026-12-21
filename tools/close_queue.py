@@ -772,9 +772,30 @@ def cmd_wait(a, poll: float = WAIT_POLL_S, max_polls=None, *, still_wanted=None,
         fh.close()
 
 
-def _cancel_reading(cluster: str):
+def _cancel_reading(cluster: str, read=None, noted=None):
     """F265 / CL-1001 R4: (the cluster's open rows now in BOTH register copies, the lines naming its disputed rows),
-    each None when the register could not be read. IO; read once, under `one_read`, as the dispatcher reads it."""
+    each None when the register could not be read. `read(cluster)` is the raw register reading (None: the estate's,
+    `_cancel_register`).
+
+    CL-1489: the rows the cluster's committed fold note disposes (`noted(cluster, rows)`, check R's own reading,
+    `handoff_check.noted_rows`; None: the estate's `_fold_noted`) are subtracted, so the cancel's `stale` list is the
+    runner's (`stale_reader`, CL-1019) and never names a row a landed fold disposed. A note that cannot be read
+    subtracts nothing and says so: the raw rows stand, as the dispatcher reads an unread note (CL-1019)."""
+    open_now, disputed = (read or _cancel_register)(cluster)
+    if not open_now:
+        return open_now, disputed
+    try:
+        done = set((noted if noted is not None else _fold_noted())(cluster, set(open_now)) or ())
+    except Exception as exc:                            # noqa: BLE001 - an unread note folds nothing
+        print(f"{cluster}'s fold note could not be read ({type(exc).__name__}: {exc}); "
+              "the register's open rows stand as read")
+        return open_now, disputed
+    return [r for r in open_now if r not in done], disputed
+
+
+def _cancel_register(cluster: str):
+    """F265 / CL-1001 R4: the raw reading `_cancel_reading` folds (CL-1489). IO; read once, under `one_read`, as the
+    dispatcher reads it."""
     try:
         from adaptive_apex.governance import dispatcher as D
         fc = D._tools_module("fold_clusters")
