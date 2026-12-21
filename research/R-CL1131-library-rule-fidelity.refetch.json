@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "note": "research/R-CL1131-library-rule-fidelity.md",
+ "rows": [
+  {
+   "key": "16c557c017195842",
+   "url": "https://arxiv.org/pdf/2212.10317v7",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "2ff672462980314d",
+   "url": "https://pdfcoffee.com/turtle-rules-pdf-free.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Three quotes via extractor summary of mirror",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "45d53a52378463db",
+   "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochrsi",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned only via extractor summary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "4b9c34287d48cab0",
+   "url": "https://www.cs.tufts.edu/comp/150FP/archive/john-hughes/quick.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "4e3f975aaf26efe3",
+   "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/stochrsi",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned only via extractor summary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "8d4b52b1abd721ec",
+   "url": "https://www.mdpi.com/1911-8074/7/1/1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes returned only via extractor model output",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "ab0119fb609c745c",
+   "url": "https://ntrs.nasa.gov/api/citations/19870002808/downloads/19870002808.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Redirect to signed S3 URL; content never read",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "b4771321f905f827",
+   "url": "https://help.tradestation.com/10_00/eng/tsdevhelp/elword/word/buy_reserved_word_.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned only via extractor summary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "b4b92aca39fa6c4b",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "bc9bfd3c43fbe29d",
+   "url": "https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported only through extractor summary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "c48377ac133701e0",
+   "url": "https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "d4b6da28a8836d5e",
+   "url": "https://www.metatrader5.com/en/terminal/help/indicators/oscillators/macd",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Formula returned only via extractor summary",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "d8facab764e0037a",
+   "url": "https://download.esignal.com/products/workstation/help/charts/studies/macd.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and bibliography via extractor summary only",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  },
+  {
+   "key": "e78c824e2bf00d06",
+   "url": "https://www.tradingview.com/support/solutions/43000502333-stochastic-rsi-stoch-rsi/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Defaults quoted by extractor; no verbatim page text",
+   "run": "a215c80d-e108-4642-a335-a10c82f39c11"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a215c80d-e108-4642-a335-a10c82f39c11",
+   "cost_usd": 0.19709140000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 14
+  }
+ ]
+}

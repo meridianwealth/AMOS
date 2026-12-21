@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "note": "research/R-CL1131-library-rule-fidelity.md",
+ "claims": [
+  {
+   "key": "1b768cc5dd332f04",
+   "claim": "First run on d11b17df; the commit route then refused the gate's R24 (its fixed seeds were spelled list(range(...))), so a6f10c97 writes the same 20 seeds out, alone, with no behaviour change, and the gate was RE-RUN on a6f10c97: exit 1, the",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Commit hashes and the byte-identical rerun are unchecked without git.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "484e4f1b07c64895",
+   "claim": "Invariant: I3, plant caught and twin passes; Result: PASS, 6 of 6 families on 21 of 21 seeds. Fewest plant violations on a seed: stoch_rsi 45, rsi_reversion 7, ma_cross 1,248, ma_crossover 1,248, bollinger_squeeze 15; breakout's >= plant 12",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json",
+   "why": "I3 true for all six; minima and breakout ranges match.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "73b7918ca813e873",
+   "claim": "Run 2026-12-21 on 21 seeds (20261221-20261240 fixed, 20261221 fresh = the run day), record artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json, exit 1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json",
+   "why": "21 seeds, verdict PASS false; D field reads 2026-12-22.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "76b2ec590dd28a14",
+   "claim": "Reason it beats 3.6 as written: 1a measured that 3.6 switches all 5 live legs;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "1a measurement claim appears only in the research note.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "7779052678cafdfb",
+   "claim": "RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by this note; it is not answered here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Ruling raise is only in the note; ledger has no R-CL1131-1.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "809d0715b5f042f5",
+   "claim": "Recommendation, item 1 refined: rule forms with Q. Everything in 3.6 item 1 stands (the entry / tie keys, legacy defaults, the corrected forms in GRIDS and the candidate, E9, the FORM_BASIS contradictions, the §E15a note), plus one module t",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Only the research note states this recommendation; no primary source.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "80a8fc7d32ca4050",
+   "claim": "Its cost: one more reader of verified_on on the forward path, held by gate invariant I1 over every admitted row of the two families.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Cost claim and I1 reference appear only in the research note.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "87fc5d6eaac758ce",
+   "claim": "Simulation leg: scripts/mc_f67_rule_forms.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f67_rule_forms.py",
+   "why": "Script exists and the gate record names the same paths.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "8e53f1402c21449a",
+   "claim": "Everything else in 3.6 and 3a is built as recommended.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Build-scope statement appears only in the research note.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "b3cacb9a1f5ef46a",
+   "claim": "What the FAIL decides (drop what cannot be made honest; never widen the floor or add seeds after a RED): the bollinger_squeeze property is NOT in the first coverage.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "The decision is stated only in the research note.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "b58603c18ad8e881",
+   "claim": "Invariant: I4, condition met ≥ 5; Result: FAIL for bollinger_squeeze on 4 of 21 seeds (20261224, 20261233, 20261234, 20261236: 4 entries on one copy each); passes for the other five families (fewest: stoch_rsi 44, breakout 26, rsi_reversion",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json",
+   "why": "Bollinger I4 false on exactly the four named seeds; others pass.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "ba564a05c91d7321",
+   "claim": "Its condition (a squeeze break) is too rare on the pre-registered series to tell the rule from a coin on 4 seeds in 21, so a PASS from it would be the vacuous pass T11 §5.1.4 warns of.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Gate record supports rarity, but the interpretation is only in the note.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "c70e7e9f9242e09f",
+   "claim": "Invariant: I1, live rows held; Result: PASS, 13 of 13 rows: 5 data/tester/registry.jsonl rows (S-BG-0238, S-BG-10385, S-BG-10924, S-BG-14325, S-BG-7903) and 8 data/loop_state/bg_passes.jsonl rows (adds S-BG-0835, S-BG-1673, S-BG-17971); par",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json",
+   "why": "13 I1 rows, ids and stores match, all pass.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "d5cfb368dd2b7cd7",
+   "claim": "Agreement: the three legs AGREE that the corrected forms do what their stated hypothesis or cited source says (research T1, T2, T8; the record's KU_HYPS and S226; the simulation's I2 and I3), and that the dated pin holds every live and judg",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Agreement claim appears only in the research note.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "d7fef163562cc100",
+   "claim": "Invariant: I2, corrected forms; Result: PASS, 21 of 21 seeds: every cross_up entry a cross up, every strict entry above the prior max, 0 strict entries on a repeated close",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json",
+   "why": "verdict.I2 true; sampled seeds show zero strict_on_repeat.",
+   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37",
+   "cost_usd": 0.37244289999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
