@@ -1,0 +1,138 @@
+{
+ "dotted_n": 1238,
+ "keys_holding_more_than_one": {
+  "ASML": [
+   "ASML.AS",
+   "ASML.US"
+  ],
+  "AZN": [
+   "AZN.LSE",
+   "AZN.US"
+  ],
+  "BHP": [
+   "BHP.AU",
+   "BHP.US"
+  ],
+  "RIO": [
+   "RIO.AU",
+   "RIO.US"
+  ],
+  "ROP": [
+   "ROP.SW",
+   "ROP.US"
+  ],
+  "SAP": [
+   "SAP.US",
+   "SAP.XETRA"
+  ],
+  "SU": [
+   "SU.PA",
+   "SU.TO"
+  ]
+ },
+ "kill_switch_files": [
+  "data\\kill_switch.json"
+ ],
+ "live_order_first": null,
+ "live_order_kinds": {},
+ "live_order_last": null,
+ "live_order_sides": {},
+ "live_orders_rows": 0,
+ "one_letter_class": [],
+ "probe": {
+  "P803A.jsonl": {
+   "buy_to_next_sell_s": [
+    710.536,
+    408.082,
+    91.304,
+    76.043
+   ],
+   "events": 132,
+   "intents": {
+    "BUY": 4,
+    "SELL": 1
+   },
+   "kinds": {
+    "act_end": 4,
+    "cancel_answer": 1,
+    "deadman_armed": 54,
+    "deadman_disarmed": 1,
+    "end": 1,
+    "found": 55,
+    "intent": 5,
+    "start": 1,
+    "submit_answer": 5,
+    "touch": 5
+   }
+  }
+ },
+ "scoped_files": [],
+ "spec_instruments_n": 0,
+ "suffixes": {
+  "AS": 3,
+  "AU": 10,
+  "CC": 556,
+  "CO": 2,
+  "FOREX": 154,
+  "HK": 26,
+  "KO": 11,
+  "LSE": 4,
+  "PA": 2,
+  "SG": 1,
+  "SW": 12,
+  "TO": 25,
+  "TSE": 22,
+  "US": 408,
+  "XETRA": 2
+ },
+ "tester_instruments": [
+  "005930.KO",
+  "009150.KO",
+  "1308.HK",
+  "AAPL.US",
+  "ABBN.SW",
+  "ADI.US",
+  "AI.PA",
+  "AIQUY.US",
+  "AMD.US",
+  "ASML.AS",
+  "ATEYY.US",
+  "AVGO.US",
+  "AZO.US",
+  "BHP.AU",
+  "BTC-USD.CC",
+  "CAH.US",
+  "CAT.US",
+  "CHFSGD.FOREX",
+  "CHFZAR.FOREX",
+  "CHRW.US",
+  "COR.US",
+  "COST.US",
+  "CTAS.US",
+  "DE.US",
+  "DOL.TO",
+  "DPLM.LSE",
+  "EXPD.US",
+  "FAST.US",
+  "GWW.US",
+  "IMO.TO",
+  "ISUS",
+  "LIN.US",
+  "LRCX.US",
+  "MCK.US",
+  "MSFT.US",
+  "MXNZAR.FOREX",
+  "ORLY.US",
+  "PME.AU",
+  "PSO.US",
+  "RSG.US",
+  "SCCO.US",
+  "STN.TO",
+  "TIH.TO",
+  "TJX.US",
+  "TT.US",
+  "WM.US"
+ ],
+ "universe_n": 1239,
+ "yaml_instruments_n": 1238
+}
