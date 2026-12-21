@@ -8,7 +8,7 @@ for his ruling. Prior research, read and not repeated: `research/R-CL1143-CL1144
 (A10, sections 7 and 16). Measurement script and log: `research/R-F13-four-steps-gate/step1_measure.py`,
 `step1_measure.log` (measured on the live stores, tree b4b4d6ee, 2026-12-21).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -133,3 +133,43 @@ decision. The deciding source is the governing text itself, read in full.
 - O4 differs from O1 only where the measured pairs settle the verdict whatever the rest are. Then the
   requirement IS measured in §46's sense (its truth value is known), but no single rho-bar is: §46 asks for
   rho-bar REPORTED. Whether an interval is "rho-bar reported" is a reading of §46 the text does not make.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 leave standing
+
+O2 is against §46's own text and unstable on our one partial universe. O3 changes the §43 estimator. O1 and O4
+stand; they differ only where the measured pairs settle the verdict alone, which no store of ours shows.
+
+### 3.2 The refined options
+
+- **O1' (O1 as a waiver, not a block):** partial coverage -> `met = False`, measured text *"NOT MEASURABLE:
+  rho-bar from k of N pairs (PARTIAL ...) is not the set's"*, the consequence unchanged (*"or rho-bar could not
+  be measured at all"* is already in it). Identical to `universe_state.assess` on the same input, so the two
+  owners agree (clause (a) resolved).
+- **O4' (O1' plus bounds):** as O1', except MET where the set meets the requirement with every unmeasured pair
+  at +1, the text reporting the bound beside the partial figure. Needs a reading that an upper bound is "rho-bar
+  reported", which §46 does not make; and on our stores it never differs from O1'.
+
+### 3.3 Break-test before adopting (addendum 411's seven items), on O1'
+
+- Reused holdout: none; no data selects the rule (it follows §46's sentence).
+- Hindsight labels: none.
+- Small N per cell: the point of the rule; a 4%-covered mean is the small-N figure it refuses.
+- Uncounted trials: one option adopted, four broken and recorded here; nothing tuned.
+- Cost differences: none (no cost enters rho-bar).
+- A settled ruling it re-opens: none found. Addendum 1672 left the verdict to the sitting; §46 is applied, not
+  amended. `MIN_OVERLAP` 60 and `MIN_EFFECTIVE_INSTRUMENTS` 2 are untouched.
+- An existing module it duplicates: `universe_state.assess` already refuses partial; O1' reuses
+  `shortlist.pair_coverage` / `coverage_phrase` and adds no estimator.
+
+### 3.4 The recommendation
+
+**O1': a partial pair coverage FAILS §46's effective-instrument requirement in `shortlist.evaluate` as NOT
+MEASURABLE (a waiver with its reason, never passed silently), matching `universe_state.assess`.** Reason:
+§46's own sentence (*"not treated as met"*), and step 1's measurement that the subset verdict moved from NOT MET
+to MET on one book as strategies aged. It changes no verdict on any instrument universe our stores hold (U2,
+U3 complete), so its cost today is nil; its value is that the next young universe cannot pass on its oldest
+pairs. O4' is NOT recommended: it rests on a reading of "rho-bar reported" that is Hussain's to make and buys
+nothing measurable today. Change set when ruled: `shortlist.evaluate` (the branch after `pair_coverage`), its
+test, no other module.

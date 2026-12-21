@@ -8,7 +8,7 @@ trial 1 Pearson bound, trial 2 rank bound, both NOT ADOPTED). Measurement script
 `research/R-F13-four-steps-gate/step1_measure.py`, `step1_measure.log` (live stores, tree b4b4d6ee,
 2026-12-21).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -131,3 +131,49 @@ ABSTRACT ONLY and NOT USED for the decision. The governing texts were read in fu
 - The argument the other way (Longin & Solnik, Engle, RiskMetrics: recent correlation is the current risk) is
   real but answers a different question, joint risk NOW, which is portfolio risk's, not whether two forward
   records are ONE piece of evidence. It is carried to step 3 as P2's case, not dismissed.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 leave standing
+
+P1 has no object (§46.3) and P3 inherits P2's defect. P2's case (recent correlation is current joint risk) is
+real but answers portfolio risk, not whether two forward records are one piece of evidence. P4 stands, untested.
+
+### 3.2 The refined options
+
+- **P4' (the recommendation's mechanism):** in the tester cycle, for every pair of admitted buy_and_hold
+  strategies on DIFFERENT instruments, the trial-2 rank rule (`exposure_overlap.spearman` / `rank_lower`,
+  lower 95% bound above `CLUSTER_LINKAGE` 0.70, both existing) read on the two instruments' last 252 vendor
+  returns joined on dates, at least `MIN_OVERLAP` 60 shared; surfaced in the progress log, deciding nothing.
+  Active strategies are NOT read across instruments: their paper return is not their instrument's, and no rule
+  reads 26-34 paper days honestly (two trials and step 1). That is the known detection limit, stated in the
+  module and on every surfacing record ("holds only").
+- **P2' (the other way, kept as the alternative):** the trial-2 rule on paper returns, labelled "co-moving in
+  this window", not "one exposure". Not recommended: step 1 shows it names 4 of 5 pairs a year of data does not
+  support, and a field that is usually wrong is ignored (pre-mortem (i)).
+
+### 3.3 Break-test before adopting (addendum 411's seven items), on P4'
+
+- Reused holdout: the SAME bar as trials 1 and 2 (unchanged), tested in a world those trials did not carry (a
+  correlation regime: a 0.6 pair whose last 26 days run at 0.95), plus the old N, T3 and SHOCK worlds at n 252.
+  The new world can fail it; nothing is re-run on worlds already seen at the same n.
+- Hindsight labels: none; the step-1 table is reported, not used to fit.
+- Small N per cell: n 252 per pair is the point; pairs with fewer than 60 shared vendor dates are not read.
+- Uncounted trials: this is TRIAL 3 of the surfacing rule, counted (trials 1 and 2 NOT ADOPTED, A10).
+- Cost differences: none; holds carry the same registry costs on both legs; fx translation of LSE / AS
+  listings (paper in account currency, vendor in local) is a known difference, stated, not modelled.
+- A settled ruling it re-opens: none. The loop's admit-and-surface ruling stands; the bar is unchanged.
+- An existing module it duplicates: `shortlist.clusters` links on a Pearson POINT estimate (trial 1 showed a
+  point r cries wolf under a common shock); P4' reuses `exposure_overlap`'s rank bound and the vendor cache's
+  daily files, adding a reader only.
+
+### 3.4 The recommendation
+
+**Neither option as asked. P1 (repair by §46.3) has no object: the 95% bar is a pre-registered gate criterion,
+not a registered scenario, and R3 keeps it fixed. Accept the known detection limit, but not on paper returns:
+build P4', the rank rule on a year of the two instruments' own returns for buy_and_hold pairs, held to the SAME
+unchanged bar as trial 3, surfacing only, with active strategies stated as unread across instruments.** Reason:
+R3 (*"Where a build does not move the verdict, that is the finding"*): two trials on the paper window failed,
+and step 1 shows the paper window reads the sell-off regime (ISUS / ASML 0.914 on 26 days, 0.646 on 240). The
+row's own example is therefore NOT recommended to be surfaced; RSG / WM and AZO / ORLY are. Adopted only if
+trial 3 passes its pre-registration; if it fails, nothing behavioural is wired and the limit is recorded.
