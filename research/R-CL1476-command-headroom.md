@@ -5,7 +5,7 @@ logged by session A2 and joined to F120-NIGHTLY-OVER-ITS-LIMIT. One ask,
 **R-CL1476-1**: what the watch reads, and the line at which it warns. Research
 only until section 4's pre-registration is committed.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -176,3 +176,104 @@ be watched before the limit. They DISAGREE on the line: research gives no
 fraction, and our 3x rule was ruled for another scope. SRE ch. 6 also argues
 against paging on a cause. So the watch files a receipt and a work order, and
 it does not page.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1476-1: RECOMMEND R3 read on T1, filed and never paged (PROVISIONAL, self-resolved)
+
+**The mechanism**, new module `adaptive_apex/health/command_headroom.py`:
+
+1. **The sampler.** On every health-watcher cycle (five minutes), it reads the
+   charter's `state/L.json`: `meta.seq`, `meta.emitted_at` and the file's
+   mtime. For a seq not yet recorded, it appends one row with the seq, the
+   emit's wall time (mtime minus `emitted_at`), and the `release_id` and
+   `commit` of `releases/current`, the code every standing emitter runs.
+   Store: `data/health/command_headroom/emit_times.jsonl`, under a
+   subfolder like `nightly_task`'s, so the store-liveness census learns no
+   cadence from it. It never raises into the watcher.
+2. **The receipt, `HC.command.headroom`,** read by the nightly:
+   - **CMD-006, from the sampler.** The WORST emit among the samples written
+     under the release that is current at grading time. A sample from other
+     code is listed but not graded (2.1: a sample means nothing without its
+     code).
+   - **Every runner with a limit, from the run store.** The worst `dur_s` of
+     its terminal runs, against its own `timeout_s`, and any run filed
+     `why: timeout`.
+   - **The readings:**
+     - AMBER when a worst exceeds a third of its limit (T1).
+     - RED when a worst reaches the limit, or a run timed out under the
+       current release. The limit is the existing one; no new number.
+     - SKIPPED, UNMEASURED, with no sample.
+   - The line names each command, its worst, its N, its limit and the
+     margin, so a reader sees how close each one is.
+3. **Born in SHADOW (H68)** and registered in `health/detector_changes.py`.
+   It files a receipt, and its AMBER or RED becomes a work order through the
+   ordinary route. **It does not page**: a duration is a cause, not a
+   symptom (SRE ch. 6, section 2), and the button's own failure is already
+   filed loudly.
+
+**What the mechanism does that the check does not require (R3).** The row's
+check is "something compares `dur_s` with `timeout_s`". The mechanism also:
+
+- measures the emit the button runs, all day, without anyone pressing it
+  (R1 alone would have read nothing for CL-1342);
+- ties every sample to the code that produced it, so a regression, a cure or a
+  stale release is told apart from store growth;
+- covers every runner in COMMAND_MAP, not only CMD-006.
+
+**The line, T1 = a third of the limit (40 s for CMD-006).** Basis: addendum
+984's ruled "each budget is THREE times its recorded measurement", read
+backwards. A measurement past a third of its limit has less than the ruled
+margin. That rule was ruled for release-gate budgets; extending it to
+run-room limits is this reading's provisional half. It is chosen a priori,
+before the replay in step 4, and it is not fitted to the 61 s or the 141 s.
+**The consequence, stated now:** T1 reads AMBER at once on today's stores
+(61.3 s alone, 141 s live). That is the row's own claim that the margin is
+gone, not noise.
+
+**Worst, not median.** Gregg (a 70% average "can hide short bursts of 100%"),
+SRE ch. 6 ("near the mean is just hopeful thinking") and Dean & Barroso (load
+inflates the tail) all bear on this. The button meets whatever load is
+current, so the worst sample is the one that meets the limit. The Workbook's
+precision objection to a single sample is answered by printing N and by
+filing, not paging. A single slow sample makes a work order, not a 3 a.m.
+call.
+
+**Not XmR.** `health/checkers/alive.py` `xmr_limit` answers "did this
+change", from the job's own spread, and never reads the kill limit. A duration
+creeping up smoothly over months stays inside its own limits and times out
+anyway. Kept as a named alternative in the gate.
+
+### 3.2 The seven break-test items, against the recommendation
+
+- **Reused holdout:** none. The gate's histories are planted on fresh seeds.
+  The live 141 s is read once as a replay, and nothing is tuned on it.
+- **Hindsight labels:** T1 comes from a ruling that predates this row
+  (addendum 984, 2026-10-29). It was chosen in step 3, before step 4's
+  replay. A planted history's truth (will it time out within the horizon) is
+  computed from the plant, not from the rule.
+- **Small N per cell:** the live store has one sample. The receipt prints N
+  with every worst, and a reading on N=1 is said to be N=1. It files; it does
+  not page.
+- **Uncounted trials:** four lines are tried and all four are reported in
+  step 4: T1, T2 (half), T3 (only at the limit) and XmR.
+- **Cost differences:** none. No money, no venue, no order path.
+- **A settled ruling it re-opens:** none. Addendum 984 is extended, not
+  changed, and the extension is the provisional half. CMD-006's 120 s is
+  left alone: widening it is refused (1.3).
+- **An existing module it duplicates:** none found.
+  `capability_inventory --check dur_s` returns no module. `nightly_task`
+  reads the scheduler's limit for the nightly. `release_gates` budgets
+  gates. `alive.xmr_limit` reads change, not margin. None reads a command's
+  duration against its limit. `xmr_limit` is reused as the gate's
+  alternative, not re-built.
+
+**Agreement:** the code (the duration and the limit are both recorded, and
+nothing compares them), the ruling (addendum 984's 3x margin) and the research
+(TFix+: a fixed limit goes stale as the workload grows; SRE ch. 6: rising
+latency leads saturation; Gregg: read the burst, not the average) agree on a
+worst-sample watch that warns before the limit. They DISAGREE on two points.
+No external source gives the fraction: T1 rests on our own ruling, extended,
+and that is the provisional half of R-CL1476-1. And SRE ch. 6 argues against
+alerting on causes at all, which the recommendation meets by filing rather
+than paging.
