@@ -3978,6 +3978,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1095 residual: f10 I5 STATE red uncarried, waits on quote-sampling
     # day
     "CL-1471": "K12",
+    # CL-1296 route, step 5: a demand-driven renewal read with a scheduled
+    # job's absence window; replayed over the live receipts
+    "CL-1472": "K00:measured",
     # a scoped stop written under a key the live loop's order never reads
     # (vendor vs bare spelling)
     "CL-1473": "K14",
