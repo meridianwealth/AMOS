@@ -15,7 +15,7 @@ read-only against the live tree's cache
 (`C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache`, daily files as
 of 2026-12-21) with this tree's `scripts/run_specifications.py` at 35a5b886.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4)
 
@@ -207,6 +207,156 @@ via a third-party page).
   stated meaning); T11 §5.1.4 and T13 bound it (vacuous passes; shared
   misreadings). C4 is weakened by T13 directly. T14 supports the row's own
   "record, never gate".
+
+## 3. Step 3 — refine, and the recommendation
+
+### 3.1 Differential (drill step 4)
+
+Two candidate gaps, and what separates them:
+
+- **G-1, three coding slips.** Each rule was mistyped against a clear intent;
+  fixing three lines cures the class. *Against it:* the S226 drift was copied
+  INTO the record (E_FIELDS' own comment: *"entries transcribed from each
+  rule's own implementation"*), so the record cannot see a slip; and step 1
+  found the breakout "slip" is the ratified §E15a text, not a typo.
+- **G-2 (chosen), no route to change a rule without restating its past, and
+  nothing that tests a rule against its stated hypothesis.** A rule's form
+  lives only in code: judged rows carry no rule-code marker (step 1, S-B (2)),
+  frozen legs and DERIVED re-derivations read whatever the code says today
+  (`adaptive_apex/testing/averaged_position.py` `params_basis`: a row with no
+  stored params is `BASIS_DERIVED`, re-derived from `GRIDS`), and the one
+  statement of intent (`KU_HYPS`, spec text) is checked by nothing.
+  *For it:* every fix option that edits a rule in place broke on exactly this
+  in step 1 (S-B, M-B, B-A), and the drift reached 477 + 290 + 436 judged rows
+  unseen.
+
+### 3.2 Gap (drill step 5, R3)
+
+**Missing:** (a) a way for a library rule to take a corrected FORM while every
+verdict, frozen leg and re-derivation made on the old form keeps reading the
+old form; (b) a check that executes each rule against a property written from
+its STATED hypothesis. **Today, in their absence:** a fix either is not made
+(the drift stands, as for 2.5 months on stoch_rsi) or silently restates every
+past verdict and moves live paper legs; and a drift is found only by an
+outside audit (V-207..209).
+
+**What the mechanism does that the check does not require (R3):** the form
+key keeps every past verdict and live leg byte-identical while the corrected
+form is spawned, so a ruling on CL-1131 either way costs no restatement; and
+the property table is written from the hypothesis text with a plant per
+property and a vacuity count, so it catches the NEXT drift of this class, not
+only these three.
+
+### 3.3 Classification (drill step 6)
+
+- Money, a venue order, the universe, compliance: **no** (paper legs are held
+  unchanged by construction; no live order path reads these rules).
+- A §51 or §46.3 amendment: **no**.
+- An append-only rewrite: **no**. §E15a's breakout comparator is corrected by
+  strike and dated note; the ratified Section E sample (`data/specifications/`)
+  is NOT edited — its false "SPEC" label is recorded as an owner contradiction,
+  the CL-328 route.
+- A NEW NUMBER in a decision path: **no**. The form key's values are words.
+  C1's vacuity floor is a number, but C1 records and never gates.
+- **The ruling:** CL-1131's intended rule is the owner's (its row). Built
+  PROVISIONAL on R-CL1131-1; the build is reversible by one grid edit.
+
+### 3.4 Pre-mortem (drill step 7)
+
+"It failed in a month. Why?"
+1. A reader re-derived params from `GRIDS` and a live leg silently switched
+   form → **gate invariant I1** enumerates every admitted row of the three
+   families through `forward_params` and every frozen leg through
+   `_rule_signals`, before and after.
+2. The new form key changed a station's member keys and a forward station no
+   longer reproduces → I1 covers station rows (`StationUnreproducible` is a
+   failure).
+3. A property passed vacuously on a rare condition (T11 §5.1.4) → I4, a
+   condition count per property, UNEXERCISED below the floor.
+4. The properties were written from E9 and pass the drifted rule (T12, T13) →
+   each property quotes its hypothesis text, and I3 requires it to fail its
+   planted mutant on every seed.
+5. `TURNOVER_TRACE` moved and the cl965 test went red for every peer → the
+   build re-measures with its own script and re-pins in the same commit.
+
+### 3.5 Reconciliation (drill step 9)
+
+- **Code** runs a level entry, an SMA signal, and a tie entry.
+- **Vault and record** say: S226 and `KU_HYPS` say cross-up (ratified sample,
+  2026-08-25); §E15a says `≥` (ratified), citing Turtle; `KU_HYPS` says
+  "Appel's MACD" with no signal form.
+- **Research** says: the peer-reviewed form of an oversold entry is a cross
+  back up (T1, on RSI) and of the signal line an EMA (T1); the Turtle source is
+  strict (T8). Practitioner conventions exist for each coded form (T5 level,
+  T6 SMA, T9 touch).
+- **Why they disagree:** (i) an **unbuilt intent** — S226's cross-up was
+  stated and never coded; (ii) a **stale document** — E_FIELDS' E9 was
+  transcribed from the code, so it records the code, not the intent; (iii) for
+  breakout, the convention transcribed "exceeds" as `≥` on closes, a reading
+  of an intraday rule its source does not address. No literature assumption
+  has been overturned here.
+- **Reconciled picture:** for stoch_rsi and breakout the record's own stated
+  hypothesis/source and the research agree against the code; for MACD the
+  record is silent and the research favours EMA, with a named SMA precedent.
+
+### 3.6 The recommendation, and its reason
+
+**One mechanism, three uses, and a check. All behaviour on past verdicts and
+live legs unchanged.**
+
+1. **Rule forms (CL-1131, CL-1133).** `r_stoch_rsi` reads
+   `p.get("entry", "level")`; `"cross_up"` enters only on the bar K crosses up
+   through `lower` (K(i-1) < lower ≤ K(i)). `r_breakout` reads
+   `p.get("tie", "enter")`; `"strict"` enters only on `px > max(...)`. **The
+   default is the legacy form**, so every frozen leg (`t0_frozen.jsonl` params
+   carry no key) and every stored judged param reads unchanged. `GRIDS` and
+   each family's candidate gain the corrected form (`entry: "cross_up"`,
+   `tie: "strict"`), so new spawns run the stated rule as NEW candidates with
+   NEW trial ids, counted. `E_FIELDS` E9 states the corrected forms;
+   `FORM_BASIS` records, per family, an owner contradiction naming the legacy
+   form, the commit and the date (the CL-328 route), so every pre-cutover row
+   names the rule it was judged on. §E15a gets a dated note striking `≥` for
+   `>` on entry, citing T8.
+   - **Reason:** of the step-1 options this alone keeps S-B's and B-A's fix
+     while removing their measured breaks (two live legs moved; 477 and 436
+     verdicts restated). It does not re-open a settled ruling (none exists on
+     either form), and the provisional half (CL-1131) reverts by one grid edit.
+   - **Not adopted:** S-A (leaves the stated hypothesis unrun, or rewrites it
+     after the verdicts — T10); S-D (a %D length is a new number with no
+     reached source); B-B (patches a vendor rounding fault inside a rule, and
+     keeps a tie the cited source does not count); M-B and M-C (see 2).
+2. **MACD (CL-1132), M-A refined.** Behaviour unchanged. The docstring and E9
+   state the signal line IS an SMA of the last `signal` MACD values, that this
+   is a platform convention (T6) and NOT the EMA form of the peer-reviewed test
+   (T1) or, as reported, of Appel (not reached); `FORM_BASIS["macd"]` carries
+   that as an owner contradiction against `KU_HYPS`' "Appel's MACD".
+   - **Reason:** the row is eng/no ruling and its audit disposition is
+     NO_ACTION beyond the statement. Switching moves a live leg (7.5% of bars)
+     with no ruling to stand on; the form key from 1 is available if the owner
+     later wants the EMA form, at no restatement.
+3. **Mechanism check (CL-1295), C1 refined.** A new module,
+   `adaptive_apex/research/rule_mechanism.py`, holds one executable property
+   per covered family. Each property quotes the words it is written from, never
+   E9: `KU_HYPS` where the family has one (stoch_rsi, ma_crossover,
+   bollinger_squeeze), else the ratified §E15a convention's text and its cited
+   source (breakout, rsi_reversion, ma_cross, whose `KU_HYPS` entry is None,
+   read 2026-12-21). Each carries a planted mutant that
+   must violate it, and counts how often its condition was met. A runner
+   (`scripts/run_rule_mechanism.py`) executes each family's live
+   `SINGLE` rule at its candidate params on deterministic seeded series and
+   appends one row per family to `data/research/rule_mechanism.jsonl`:
+   PASS, FAIL or UNEXERCISED. **It records and never gates** (row CL-1295;
+   T14). First coverage: stoch_rsi (cross-up), breakout (strict new high),
+   rsi_reversion, ma_cross, ma_crossover, bollinger_squeeze. MACD's signal form
+   is a definition, not an observable entry event, so C1 cannot test it: a
+   stated limit, named in the module.
+   - **Reason:** T11 and T12 (A) support executable properties written from the
+     stated meaning; T11 §5.1.4 and T13 bound them, and the plant and the
+     vacuity count are the bounds' answer. C2 is dropped: precision 1 in 5 on
+     the ratified sample and blind to coding errors. C4 is dropped: it
+     duplicates every rule, and T13 says a copy shares the misreading.
+   - **Criterion pooling, fixed here before any prediction:** every invariant
+     of the gate is scored PER family and PER seed; nothing is pooled.
 
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
