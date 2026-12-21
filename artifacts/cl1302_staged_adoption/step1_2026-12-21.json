@@ -1,0 +1,455 @@
+{
+ "M1_inventories": [
+  {
+   "commit": "2b96bbed3",
+   "file": "artifacts/release_inventory/r20261017-2b96bbe-hermetic/inventory.json",
+   "loop_seconds_total": 860.4,
+   "loops": {
+    "alerts": {
+     "ended": "exit 0",
+     "seconds": 83.2,
+     "tail_names_error": false
+    },
+    "cost_sensitivity": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "creation": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "cross_asset": {
+     "ended": "terminated at budget",
+     "seconds": 180.2,
+     "tail_names_error": false
+    },
+    "executor": {
+     "ended": "exit 0",
+     "seconds": 0.1,
+     "tail_names_error": false
+    },
+    "fabric": {
+     "ended": "exit 0",
+     "seconds": 0.6,
+     "tail_names_error": true
+    },
+    "fill_capture": {
+     "ended": "exit 0",
+     "seconds": 4.3,
+     "tail_names_error": false
+    },
+    "kappa_collector": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "regime": {
+     "ended": "exit 1",
+     "seconds": 0.2,
+     "tail_names_error": false
+    },
+    "tester": {
+     "ended": "exit 0",
+     "seconds": 50.8,
+     "tail_names_error": false
+    },
+    "venue_fees": {
+     "ended": "exit 2",
+     "seconds": 0.1,
+     "tail_names_error": false
+    }
+   },
+   "on": "2026-10-17"
+  },
+  {
+   "commit": "b88fad4a8",
+   "file": "artifacts/release_inventory/r20261111-b88fad4/2026-11-11T121342.json",
+   "loop_seconds_total": 1054.2,
+   "loops": {
+    "alerts": {
+     "ended": "exit 0",
+     "seconds": 36.8,
+     "tail_names_error": false
+    },
+    "cost_sensitivity": {
+     "ended": "terminated at budget",
+     "seconds": 180.7,
+     "tail_names_error": false
+    },
+    "creation": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "cross_asset": {
+     "ended": "terminated at budget",
+     "seconds": 180.4,
+     "tail_names_error": false
+    },
+    "executor": {
+     "ended": "exit 0",
+     "seconds": 0.1,
+     "tail_names_error": false
+    },
+    "fabric": {
+     "ended": "exit 0",
+     "seconds": 1.4,
+     "tail_names_error": false
+    },
+    "fill_capture": {
+     "ended": "exit 0",
+     "seconds": 2.8,
+     "tail_names_error": false
+    },
+    "kappa_collector": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "major_cost": {
+     "ended": "exit 0",
+     "seconds": 12.0,
+     "tail_names_error": false
+    },
+    "probe_weekly": {
+     "ended": "exit 0",
+     "seconds": 1.1,
+     "tail_names_error": false
+    },
+    "regime": {
+     "ended": "terminated at budget",
+     "seconds": 180.4,
+     "tail_names_error": false
+    },
+    "shared_watch": {
+     "ended": "exit 2",
+     "seconds": 0.1,
+     "tail_names_error": false
+    },
+    "tester": {
+     "ended": "exit 0",
+     "seconds": 38.2,
+     "tail_names_error": false
+    },
+    "venue_fees": {
+     "ended": "exit 0",
+     "seconds": 59.6,
+     "tail_names_error": false
+    }
+   },
+   "on": "2026-11-11"
+  },
+  {
+   "commit": "9af1181e4",
+   "file": "artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json",
+   "loop_seconds_total": 1078.9,
+   "loops": {
+    "alerts": {
+     "ended": "exit 0",
+     "seconds": 25.0,
+     "tail_names_error": false
+    },
+    "bar_loop": {
+     "ended": "exit 0",
+     "seconds": 0.2,
+     "tail_names_error": false
+    },
+    "cost_sensitivity": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "creation": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "cross_asset": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "executor": {
+     "ended": "exit 0",
+     "seconds": 0.1,
+     "tail_names_error": false
+    },
+    "fabric": {
+     "ended": "exit 0",
+     "seconds": 2.4,
+     "tail_names_error": false
+    },
+    "fill_capture": {
+     "ended": "exit 0",
+     "seconds": 2.5,
+     "tail_names_error": false
+    },
+    "kappa_collector": {
+     "ended": "terminated at budget",
+     "seconds": 180.2,
+     "tail_names_error": false
+    },
+    "major_cost": {
+     "ended": "exit 0",
+     "seconds": 11.7,
+     "tail_names_error": false
+    },
+    "probe_weekly": {
+     "ended": "exit 0",
+     "seconds": 0.6,
+     "tail_names_error": false
+    },
+    "regime": {
+     "ended": "terminated at budget",
+     "seconds": 180.3,
+     "tail_names_error": false
+    },
+    "shared_watch": {
+     "ended": "exit 2",
+     "seconds": 0.1,
+     "tail_names_error": false
+    },
+    "tester": {
+     "ended": "exit 0",
+     "seconds": 77.6,
+     "tail_names_error": false
+    },
+    "venue_fees": {
+     "ended": "exit 0",
+     "seconds": 57.3,
+     "tail_names_error": false
+    }
+   },
+   "on": "2026-11-19"
+  },
+  {
+   "commit": "784e31aae",
+   "file": "artifacts/release_inventory/r20261119-784e31a/2026-11-20T105421.json",
+   "loop_seconds_total": 1304.9,
+   "loops": {
+    "alerts": {
+     "ended": "exit 0",
+     "seconds": 29.3,
+     "tail_names_error": false
+    },
+    "bar_loop": {
+     "ended": "exit 0",
+     "seconds": 0.5,
+     "tail_names_error": false
+    },
+    "cost_sensitivity": {
+     "ended": "terminated at budget",
+     "seconds": 180.7,
+     "tail_names_error": false
+    },
+    "creation": {
+     "ended": "terminated at budget",
+     "seconds": 180.9,
+     "tail_names_error": false
+    },
+    "cross_asset": {
+     "ended": "terminated at budget",
+     "seconds": 180.8,
+     "tail_names_error": false
+    },
+    "executor": {
+     "ended": "exit 0",
+     "seconds": 0.3,
+     "tail_names_error": false
+    },
+    "fabric": {
+     "ended": "exit 0",
+     "seconds": 2.9,
+     "tail_names_error": false
+    },
+    "fill_capture": {
+     "ended": "exit 0",
+     "seconds": 3.8,
+     "tail_names_error": false
+    },
+    "kappa_collector": {
+     "ended": "terminated at budget",
+     "seconds": 180.8,
+     "tail_names_error": false
+    },
+    "major_cost": {
+     "ended": "terminated at budget",
+     "seconds": 180.6,
+     "tail_names_error": false
+    },
+    "probe_weekly": {
+     "ended": "exit 0",
+     "seconds": 1.5,
+     "tail_names_error": false
+    },
+    "regime": {
+     "ended": "terminated at budget",
+     "seconds": 180.7,
+     "tail_names_error": false
+    },
+    "shared_watch": {
+     "ended": "exit 2",
+     "seconds": 0.2,
+     "tail_names_error": false
+    },
+    "tester": {
+     "ended": "exit 0",
+     "seconds": 113.2,
+     "tail_names_error": false
+    },
+    "venue_fees": {
+     "ended": "exit 0",
+     "seconds": 68.7,
+     "tail_names_error": false
+    }
+   },
+   "on": "2026-11-20"
+  }
+ ],
+ "M2_other_fails_total": 0,
+ "M2_pairs": [
+  {
+   "base": "artifacts/release_inventory/r20261017-2b96bbe-hermetic/inventory.json",
+   "not_same_ok": {
+    "major_cost": [
+     "MISSING_IN_BASE",
+     null,
+     "exit 0"
+    ],
+    "probe_weekly": [
+     "MISSING_IN_BASE",
+     null,
+     "exit 0"
+    ],
+    "regime": [
+     "BASE_FAILS",
+     "exit 1",
+     "terminated at budget"
+    ],
+    "shared_watch": [
+     "MISSING_IN_BASE",
+     null,
+     "exit 2"
+    ],
+    "venue_fees": [
+     "BASE_FAILS",
+     "exit 2",
+     "exit 0"
+    ]
+   },
+   "other": "artifacts/release_inventory/r20261111-b88fad4/2026-11-11T121342.json",
+   "verdicts": {
+    "BASE_FAILS": 2,
+    "MISSING_IN_BASE": 3,
+    "SAME_OK": 9
+   }
+  },
+  {
+   "base": "artifacts/release_inventory/r20261111-b88fad4/2026-11-11T121342.json",
+   "not_same_ok": {
+    "bar_loop": [
+     "MISSING_IN_BASE",
+     null,
+     "exit 0"
+    ],
+    "shared_watch": [
+     "SAME_FAIL",
+     "exit 2",
+     "exit 2"
+    ]
+   },
+   "other": "artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json",
+   "verdicts": {
+    "MISSING_IN_BASE": 1,
+    "SAME_FAIL": 1,
+    "SAME_OK": 13
+   }
+  },
+  {
+   "base": "artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json",
+   "not_same_ok": {
+    "shared_watch": [
+     "SAME_FAIL",
+     "exit 2",
+     "exit 2"
+    ]
+   },
+   "other": "artifacts/release_inventory/r20261119-784e31a/2026-11-20T105421.json",
+   "verdicts": {
+    "SAME_FAIL": 1,
+    "SAME_OK": 14
+   }
+  }
+ ],
+ "M3_fabric_exit0_with_error": [
+  {
+   "ended": "exit 0",
+   "ends_well": true,
+   "file": "artifacts/release_inventory/r20261017-2b96bbe-hermetic/inventory.json"
+  }
+ ],
+ "M4_adopts": [
+  {
+   "by": "ADD-975",
+   "previous": "r20261017-556c49d",
+   "seq": 3,
+   "t": "2026-10-29"
+  },
+  {
+   "by": "ADD-1130",
+   "previous": "r20261028-c10a975",
+   "seq": 7,
+   "t": "2026-11-11"
+  },
+  {
+   "by": "ADD-1325",
+   "previous": "r20261111-b88fad4",
+   "seq": 9,
+   "t": "2026-11-19"
+  },
+  {
+   "by": "ADD-1325",
+   "previous": "r20261111-b88fad4",
+   "seq": 11,
+   "t": "2026-11-19"
+  },
+  {
+   "by": "ADD-1651",
+   "previous": "r20261118-9af1181",
+   "seq": 14,
+   "t": "2026-12-08"
+  }
+ ],
+ "M4_rollbacks": [
+  {
+   "by": "<reason>",
+   "seq": 10,
+   "t": "2026-11-19"
+  }
+ ],
+ "M4_state_keys": [
+  "current",
+  "history",
+  "previous",
+  "releases_dir"
+ ],
+ "M5_fabric_error_cycles_by_release": {
+  "r20261207-0ba5bb7": 247
+ },
+ "M5_first_fabric_error": {
+  "cycle_on": "2026-12-08",
+  "error": "SeedingMisuse: unrecognised outcome 'no completed round trip in the development span: no pilot window can count one (F198)' \u2014 the pre-registration enumerates th",
+  "release": "r20261207-0ba5bb7",
+  "row": 2403
+ },
+ "M5_first_new_kind_row": {
+  "row": 533327,
+  "run": "bg-20261208T164530Z-55956",
+  "t": "2026-12-08T16:53:15.459Z"
+ },
+ "live": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "measure": "research/cl1302/measure_step1.py",
+ "on": "2026-12-21"
+}
