@@ -1,0 +1,61 @@
+R-F02-1 step 4 gate, pre-registration a45b51dd
+R24 = {'WORLDS': 4000, 'SEEDS': (1163, 20261221), 'K': (1, 4), 'N': (1, 12), 'SIGMAS': (1.0, 3.0, 6.0), 'MUS': (-15.0, -8.0, -3.0, 0.0, 3.0, 6.0, 9.0, 15.0), 'STRESSOR_MU': 6.0, 'QUOTED_BPS': 20.0, 'MID': 100.0, 'D1_POOLED_RATIO': 0.5}
+seed 1163
+  NONE     sigma=all  all    n=  953  E0 pass 0.6065  E1' pass 0.0052
+  NONE     sigma=1.0  all    n=  331  E0 pass 0.6042  E1' pass 0.0000
+  NONE     sigma=1.0  n4-8   n=  126  E0 pass 0.6190  E1' pass 0.0000
+  NONE     sigma=1.0  n9-12  n=  161  E0 pass 0.6149  E1' pass 0.0000
+  NONE     sigma=1.0  n<=3   n=   44  E0 pass 0.5227  E1' pass 0.0000
+  NONE     sigma=3.0  all    n=  302  E0 pass 0.5927  E1' pass 0.0000
+  NONE     sigma=3.0  n4-8   n=  128  E0 pass 0.6172  E1' pass 0.0000
+  NONE     sigma=3.0  n9-12  n=  128  E0 pass 0.6562  E1' pass 0.0000
+  NONE     sigma=3.0  n<=3   n=   46  E0 pass 0.3478  E1' pass 0.0000
+  NONE     sigma=6.0  all    n=  320  E0 pass 0.6219  E1' pass 0.0156
+  NONE     sigma=6.0  n4-8   n=  135  E0 pass 0.6593  E1' pass 0.0148
+  NONE     sigma=6.0  n9-12  n=  133  E0 pass 0.6992  E1' pass 0.0150
+  NONE     sigma=6.0  n<=3   n=   52  E0 pass 0.3269  E1' pass 0.0192
+  STRESSOR sigma=all  all    n= 2542  E0 pass 0.6566  E1' pass 0.8049
+  STRESSOR sigma=1.0  all    n=  840  E0 pass 0.6464  E1' pass 0.8857
+  STRESSOR sigma=1.0  n4-8   n=  250  E0 pass 0.6480  E1' pass 0.9000
+  STRESSOR sigma=1.0  n9-12  n=  541  E0 pass 0.6211  E1' pass 0.9168
+  STRESSOR sigma=1.0  n<=3   n=   49  E0 pass 0.9184  E1' pass 0.4694
+  STRESSOR sigma=3.0  all    n=  863  E0 pass 0.6732  E1' pass 0.8552
+  STRESSOR sigma=3.0  n4-8   n=  235  E0 pass 0.6596  E1' pass 0.8383
+  STRESSOR sigma=3.0  n9-12  n=  580  E0 pass 0.6621  E1' pass 0.8983
+  STRESSOR sigma=3.0  n<=3   n=   48  E0 pass 0.8750  E1' pass 0.4167
+  STRESSOR sigma=6.0  all    n=  839  E0 pass 0.6496  E1' pass 0.6722
+  STRESSOR sigma=6.0  n4-8   n=  278  E0 pass 0.6906  E1' pass 0.6942
+  STRESSOR sigma=6.0  n9-12  n=  521  E0 pass 0.6238  E1' pass 0.6833
+  STRESSOR sigma=6.0  n<=3   n=   40  E0 pass 0.7000  E1' pass 0.3750
+  D1 every sigma cell E1' FPR <= E0 FPR: True; pooled E1' FPR 0.0052 <= 0.5 x E0 0.6065: True
+seed 20261221
+  NONE     sigma=all  all    n=  967  E0 pass 0.5915  E1' pass 0.0041
+  NONE     sigma=1.0  all    n=  306  E0 pass 0.5686  E1' pass 0.0000
+  NONE     sigma=1.0  n4-8   n=  113  E0 pass 0.5044  E1' pass 0.0000
+  NONE     sigma=1.0  n9-12  n=  134  E0 pass 0.6716  E1' pass 0.0000
+  NONE     sigma=1.0  n<=3   n=   59  E0 pass 0.4576  E1' pass 0.0000
+  NONE     sigma=3.0  all    n=  305  E0 pass 0.6197  E1' pass 0.0066
+  NONE     sigma=3.0  n4-8   n=  121  E0 pass 0.6281  E1' pass 0.0000
+  NONE     sigma=3.0  n9-12  n=  147  E0 pass 0.6599  E1' pass 0.0068
+  NONE     sigma=3.0  n<=3   n=   37  E0 pass 0.4324  E1' pass 0.0270
+  NONE     sigma=6.0  all    n=  356  E0 pass 0.5871  E1' pass 0.0056
+  NONE     sigma=6.0  n4-8   n=  137  E0 pass 0.6058  E1' pass 0.0000
+  NONE     sigma=6.0  n9-12  n=  167  E0 pass 0.6228  E1' pass 0.0000
+  NONE     sigma=6.0  n<=3   n=   52  E0 pass 0.4231  E1' pass 0.0385
+  STRESSOR sigma=all  all    n= 2555  E0 pass 0.6462  E1' pass 0.8067
+  STRESSOR sigma=1.0  all    n=  842  E0 pass 0.6318  E1' pass 0.9133
+  STRESSOR sigma=1.0  n4-8   n=  257  E0 pass 0.6420  E1' pass 0.9183
+  STRESSOR sigma=1.0  n9-12  n=  540  E0 pass 0.6093  E1' pass 0.9481
+  STRESSOR sigma=1.0  n<=3   n=   45  E0 pass 0.8444  E1' pass 0.4667
+  STRESSOR sigma=3.0  all    n=  870  E0 pass 0.6621  E1' pass 0.8483
+  STRESSOR sigma=3.0  n4-8   n=  259  E0 pass 0.7143  E1' pass 0.8494
+  STRESSOR sigma=3.0  n9-12  n=  576  E0 pass 0.6285  E1' pass 0.8802
+  STRESSOR sigma=3.0  n<=3   n=   35  E0 pass 0.8286  E1' pass 0.3143
+  STRESSOR sigma=6.0  all    n=  843  E0 pass 0.6441  E1' pass 0.6572
+  STRESSOR sigma=6.0  n4-8   n=  257  E0 pass 0.6265  E1' pass 0.6848
+  STRESSOR sigma=6.0  n9-12  n=  545  E0 pass 0.6404  E1' pass 0.6642
+  STRESSOR sigma=6.0  n<=3   n=   41  E0 pass 0.8049  E1' pass 0.3902
+  D1 every sigma cell E1' FPR <= E0 FPR: True; pooled E1' FPR 0.0041 <= 0.5 x E0 0.5915: True
+D2 live record: E0 FAIL, E1' FAIL: True
+D3 plants: w2 E1'=FAIL (want FAIL), w4 E1'=FAIL (want FAIL), w8 E1'=FAIL (want FAIL), w5 E1'=PASS (want PASS), w6 E1'=PASS (want PASS): True
+VERDICT: ADOPT E1'
