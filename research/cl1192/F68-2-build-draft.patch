@@ -1,0 +1,685 @@
+diff --git a/adaptive_apex/research/forward_edge_check.py b/adaptive_apex/research/forward_edge_check.py
+index 257ca480a..71834c1c3 100644
+--- a/adaptive_apex/research/forward_edge_check.py
++++ b/adaptive_apex/research/forward_edge_check.py
+@@ -227,7 +227,8 @@ _UNSET = object()
+ 
+ def edge_state(fresh: Sequence[float], *, block: int,
+                breakeven=_UNSET, alpha: float = ALPHA,
+-               dev_rho: Optional[float] = None, sesoi=_UNSET) -> EdgeReading:
++               dev_rho: Optional[float] = None, sesoi=_UNSET,
++               breakeven_why: Optional[str] = None) -> EdgeReading:
+     """THE RULE. Block means m_1..m_n, their mean and sample variance, the
+     uniform half-width hw. ABSENT iff mean + hw < SESOI; PRESENT iff
+     mean - hw > 0; else UNDECIDED. Both bounds are per bar.
+@@ -241,7 +242,15 @@ def edge_state(fresh: Sequence[float], *, block: int,
+     direction. Above `RHO_CAP` the reading can never be ABSENT.
+ 
+     `sesoi=` is the legacy keyword for `breakeven=` (F68 / CL-210); passing
+-    both is refused, and passing neither is refused."""
++    both is refused, and passing neither is refused.
++
++    F68 / CL-1272 (session A2, 2026-12-21): `breakeven_why` is the caller's
++    CAUSE for a None break-even, and the basis carries it. The basis named
++    the cost registry whenever the break-even was None, while the one store
++    caller passes None for a strategy with NO T2 DEPLOYMENT, whatever the
++    registry can price: 55 of the 165 readings on record named a registry gap
++    that was not their cause. A caller that gives no cause gets a basis that
++    says so and names both candidates, never one as the cause."""
+     if breakeven is _UNSET and sesoi is _UNSET:
+         raise EdgeCheckMisuse("edge_state needs its break-even threshold")
+     if breakeven is not _UNSET and sesoi is not _UNSET:
+@@ -250,9 +259,12 @@ def edge_state(fresh: Sequence[float], *, block: int,
+     bm = block_means(list(fresh), block)
+     n = len(bm)
+     if breakeven is None:
++        why = (str(breakeven_why) if breakeven_why else
++               "no cause given by the caller (the registry may not price this "
++               "instrument, or no cost was supplied)")
+         return EdgeReading(UNDECIDED, n, block, None, None, None,
+-                           "no break-even: the registry cannot price this "
+-                           "instrument, so no edge can be called too small")
++                           f"no break-even: {why}; so no edge can be called "
++                           "too small")
+     if breakeven <= 0:
+         raise EdgeCheckMisuse("a non-positive break-even calls every dead edge "
+                               "present-or-undecided and can never retire")
+@@ -299,8 +311,12 @@ sesoi_per_bar = breakeven_per_bar
+ 
+ def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
+           verdict_on: str, round_trip_bps: Optional[float],
+-          alpha: float = ALPHA) -> dict:
+-    """One strategy's T-R14 reading from its frozen rule and its series."""
++          alpha: float = ALPHA, cost_why: Optional[str] = None) -> dict:
++    """One strategy's T-R14 reading from its frozen rule and its series.
++
++    F68 / CL-1272: `cost_why` is why `round_trip_bps` is None, from the
++    caller that read the cost; the reading's basis carries it (or, where the
++    cost is present, why no break-even could be formed from the dev trades)."""
+     from adaptive_apex.research.held_book import replay_daily_returns
+     from adaptive_apex.testing.t0_parity import _rule_signals
+     series = list(series)
+@@ -336,8 +352,15 @@ def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
+             turn += abs(p - prev)
+             prev = p
+         trades = turn / 2.0
++    if round_trip_bps is None:
++        be_why = cost_why or "no round-trip cost was supplied for this strategy"
++    else:
++        be_why = (f"the round trip {float(round_trip_bps):.2f}bps is known but the "
++                  f"rule's dev history gives {trades} trade(s) over {len(dev)} bar(s) "
++                  "to spread it over")
+     reading = edge_state(fresh, block=block, breakeven=breakeven_per_bar(
+-        round_trip_bps, trades, len(dev)), alpha=alpha, dev_rho=dev_rho)
++        round_trip_bps, trades, len(dev)), alpha=alpha, dev_rho=dev_rho,
++        breakeven_why=be_why)
+     out = reading.as_record()
+     out.update(win)
+     out.update({"verdict_on": verdict_on, "dev_trades": len(runs),
+@@ -421,15 +444,22 @@ def edge_check_from_stores(repo, *, on: str) -> Callable[[Mapping], dict]:
+         rs = load_research_series(str(inst), cache)
+         dep = (_status.get(sid) or {}).get("deployment") or {}
+         rt = (dep.get("dial_at_deployed") or {}).get("all_in_round_trip_bps")
+-        out = check(family=fz["family"], params=fz.get("params", {}),
+-                    series=rs.rows, verdict_on=vd, round_trip_bps=rt)
+-        out["cost_basis"] = (
++        cost_basis = (
+             f"all-in round trip {rt:.2f}bps at the deployed GBP "
+             f"{dep.get('deployed_gbp')} (addendum 665, decision 3)"
+             if rt is not None else
+             "no deployed-size cost for this strategy ("
+             + str(dep.get("why") or "no deployment row") [:120]
+             + "): no break-even, so ABSENT cannot be read")
++        # F68 / CL-1272: the reading's basis names THIS cause (no T2
++        # deployment), never the cost registry it named before.
++        out = check(family=fz["family"], params=fz.get("params", {}),
++                    series=rs.rows, verdict_on=vd, round_trip_bps=rt,
++                    cost_why=None if rt is not None else
++                    "no T2 deployment carries a deployed-size cost for this "
++                    "strategy (" + str(dep.get("why") or "no deployment row")[:120]
++                    + "), whatever the registry can price")
++        out["cost_basis"] = cost_basis
+         out["series_symbol"] = rs.symbol
+         out["series_declared"] = rs.declared
+         return out
+diff --git a/adaptive_apex/testing/budget_estimator.py b/adaptive_apex/testing/budget_estimator.py
+index 50d9ee46c..36431ee72 100644
+--- a/adaptive_apex/testing/budget_estimator.py
++++ b/adaptive_apex/testing/budget_estimator.py
+@@ -448,3 +448,108 @@ def paper_book_es(state_rows, trades, strategy_ids, *, judge_day: str):
+              + (f"; left out for an unmarked step of x{UNMARKED_RESCALE:g} or more: {left_out}"
+                 if left_out else ""))
+     return frac, basis
++
++# ---------------------------------------------------------------------------
++# F68 / CL-1192 and CL-1185 (session A2, 2026-12-21): THE CEILING'S ADV AND THE
++# ACCOUNT'S RATE, READ ON ONE BASIS. Research: research/R-CL1192-1-adv-window-
++# and-currency.md (the four steps; gate scripts/mc_cl1192_adv_window.py).
++#
++# THE GAP (R3). The capacity ceiling read the median close x volume of the WHOLE
++# cached history (back to 1990), in the series' own quote currency, compared it
++# with GBP capital unconverted, and multiplied crypto's quote-currency volume by
++# price a second time; the T2 station priced each deployed GBP notional as USD
++# at an a-priori 1:1. On 2026-12-21 the whole-history median put PME.AU NOT
++# VIABLE (ceiling GBP 604 under floor 883) and would have put the live ISUS
++# pilot at GBP 179.81 under its floor of 487 on the next run.
++#
++# WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE. The window ends at the as-of
++# day (a replay for an earlier day reads no later bar); the rate is the cached
++# cross ON OR BEFORE the as-of day and is returned WITH its date (`FxRate`), so
++# every figure built on it says which rate it stands on; a missing cross is a
++# stated gap (None and why), never a stand-in; crypto goes through
++# `impact_estimate.daily_notional`, which also refuses an implausible notional.
++# ---------------------------------------------------------------------------
++
++#: R-CL1192-1, PROVISIONAL (Hussain confirms or reverts): the ceiling's ADV is the
++#: median over the last 20 bars on or before the as-of day. PRIMARY SOURCES CITED:
++#: SEC Rule 10b-18(a)(1) ("the four calendar weeks preceding the week"), Rule
++#: 144(e)(1)(ii) (four calendar weeks) and the SEC's 2022 Rule 22e-4 proposal
++#: ("the preceding 20 business days"), research note section 3.
++ADV_WINDOW_BARS = 20
++
++
++def cached_gbp_rate(currency: str, *, on: str, cache_dir):
++    """(FxRate or None, why): GBP per ONE unit of `currency`, from the daily fx
++    cache on or before `on` (`{CCY}USD_FOREX_daily.csv`, else `USD{CCY}`
++    inverted, read by `series.seam_repair.cache_usd_leg`, the existing reader).
++    The rate is dated by the OLDER of its two legs. GBP is 1.0 by identity."""
++    from adaptive_apex.runtime.sizing import FxRate
++    from adaptive_apex.series.seam_repair import cache_usd_leg
++    ccy = str(currency or "").upper().strip()
++    day = str(on)[:10]
++    if not ccy:
++        return None, "no currency declared for the series"
++    if ccy == "GBP":
++        return FxRate(pair="GBP/GBP", rate=1.0, as_of=day), "GBP: identity"
++    leg = cache_usd_leg(str(cache_dir))
++
++    def usd_per(c):
++        if c == "USD":
++            return 1.0, day
++        got = leg(c)
++        if not got:
++            return None, None
++        past = [d for d in got[0] if d <= day]
++        if not past:
++            return None, None
++        d = max(past)
++        return got[0][d], d
++
++    u_ccy, d_ccy = usd_per(ccy)
++    u_gbp, d_gbp = usd_per("GBP")
++    if u_ccy is None:
++        return None, f"no {ccy}/USD cross cached on or before {day}"
++    if u_gbp is None:
++        return None, f"no GBP/USD cross cached on or before {day}"
++    as_of = min(d_ccy, d_gbp)
++    return (FxRate(pair=f"{ccy}/GBP", rate=u_ccy / u_gbp, as_of=as_of),
++            f"{ccy}USD {u_ccy:.6g} ({d_ccy}) / GBPUSD {u_gbp:.6g} ({d_gbp})")
++
++
++def median_daily_notional(rows, *, symbol: str, to_account: float = 1.0,
++                          on: Optional[str] = None,
++                          window: Optional[int] = None) -> Tuple[Optional[float], str]:
++    """(median daily traded notional in the series' account-unit currency, basis).
++    `rows` are the OHLCV cache's dict rows. Only bars dated on or before `on`
++    (when given) are read; `window` keeps the last N of them (None: all). A
++    zero-volume bar is KEPT as a zero (a halt lowers the median: the
++    conservative direction, R-CL1192-1 step 3); a crypto row's volume is its
++    quote-currency notional already (`impact_estimate.daily_notional`)."""
++    from adaptive_apex.execution.impact_estimate import ImpactMisuse, daily_notional
++    day = str(on)[:10] if on is not None else None
++    vals = []
++    for r in rows:
++        if day is not None and str(r.get("date") or "")[:10] > day:
++            continue
++        try:
++            c, v = float(r["close"]), float(r["volume"])
++        except (KeyError, TypeError, ValueError):
++            continue
++        if c <= 0 or v < 0:
++            continue
++        if v == 0:
++            vals.append(0.0)
++            continue
++        try:
++            vals.append(daily_notional(c, v, instrument=symbol) * to_account)
++        except ImpactMisuse as exc:
++            return None, f"volume units refused: {exc}"[:240]
++    if window is not None:
++        vals = vals[-int(window):]
++    if not vals:
++        return None, "no usable bar on or before the as-of day"
++    srt = sorted(vals)
++    return srt[len(srt) // 2], (f"median of {len(vals)} bar(s)"
++                                + (f" (window {window})" if window is not None else
++                                   " (whole history)")
++                                + (f" to {day}" if day else ""))
+diff --git a/adaptive_apex/testing/promotion_judge.py b/adaptive_apex/testing/promotion_judge.py
+index e5b86e2e6..f7bdee9e6 100644
+--- a/adaptive_apex/testing/promotion_judge.py
++++ b/adaptive_apex/testing/promotion_judge.py
+@@ -103,6 +103,12 @@ class PrecisionResult:
+     #: with the sample variance plugged in) where no range is declared, else "PrPl-EB [lo, hi]"
+     #: (`testing/eb_width.py`). None below the floor.
+     stop_basis: Optional[str] = None
++    #: F68 / CL-1102 (session A2, 2026-12-21): the UNITS of `limit` against the sample, recorded and
++    #: never deciding. (d)'s limit is 25% of the dial read as the ROUND TRIP (the ruled words, spec v3
++    #: T1_exit_up) while its sample is PER-FILL shortfalls and condition (c) halves the same dial
++    #: (`containment.contain_cost`). Whether the words mean the per-fill dial is section 51's question
++    #: (R-CL1102-1), never this build's. None where no gate computed it.
++    units: Optional[str] = None
+ 
+ 
+ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
+@@ -129,12 +135,21 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
+     limit = 0.25 * cost_dial_bps
+     if cost_dial_bps <= 0:
+         raise JudgeMisuse("a non-positive cost dial cannot bound a ruler")
++    # F68 / CL-1102: both units on the record; the decision below is unchanged.
++    from dataclasses import replace as _replace
++    units = (f"limit {limit:.3f}bps = 25% of the cost dial {cost_dial_bps:.3f}bps read as the "
++             f"ROUND TRIP (the ruled words, testing spec v3 T1_exit_up) = 50% of the PER-FILL dial "
++             f"{cost_dial_bps / 2:.3f}bps; the sample is per-fill shortfalls, and condition (c) "
++             f"reads the same dial halved (containment.contain_cost). A per-fill reading of the "
++             f"words, 25% of {cost_dial_bps / 2:.3f}bps = {0.125 * cost_dial_bps:.3f}bps, is "
++             f"section 51's question R-CL1102-1 and is NOT applied (F68 / CL-1102)")
++    _tag = "; limit = 25% of the round-trip dial (CL-1102)"
+     if shortfall_range_bps is not None and not (
+             float(shortfall_range_bps[1]) > float(shortfall_range_bps[0])):
+         raise JudgeMisuse(f"declared shortfall range {tuple(shortfall_range_bps)} is empty")
+     if n < 30:
+         return PrecisionResult(False, n, float("inf"), limit,
+-                               f"n={n} below the 30 floor (T-R3)")
++                               f"n={n} below the 30 floor (T-R3)", units=units)
+     m = sum(shortfalls_bps) / n
+     var = sum((x - m) ** 2 for x in shortfalls_bps) / (n - 1)
+     hw = 1.96 * math.sqrt(var / n)
+@@ -157,8 +172,9 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
+     # floor (C3). ~~"anytime-valid (containment.uniform_half_width)"~~ overstated that.
+     regime = "floor" if uniform_half_width(var, FLOOR_N) <= limit else "width"
+     if shortfall_range_bps is not None:
+-        return _eb_reading(list(shortfalls_bps), hw, limit,
+-                           (float(shortfall_range_bps[0]), float(shortfall_range_bps[1])))
++        _r = _eb_reading(list(shortfalls_bps), hw, limit,
++                         (float(shortfall_range_bps[0]), float(shortfall_range_bps[1])))
++        return _replace(_r, reason=_r.reason + _tag, units=units)
+     return PrecisionResult(stop_hw <= limit, n, hw, limit,
+                            f"half-width {hw:.3f}bps vs limit "
+                            f"{limit:.3f}bps at n={n} (stopping half-width "
+@@ -166,7 +182,8 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
+                            f"boundary with the sample variance plugged in "
+                            f"(containment.uniform_half_width), not a coverage "
+                            f"guarantee on skewed fills, R-CL1086-1; re-read "
+-                           f"every cycle)", regime=regime, stop_basis="plug-in")
++                           f"every cycle){_tag}", regime=regime, stop_basis="plug-in",
++                           units=units)
+ 
+ 
+ def _eb_reading(xs: list, hw: float, limit: float,
+diff --git a/adaptive_apex/testing/t2_live_gate.py b/adaptive_apex/testing/t2_live_gate.py
+index 320ab2dae..c61721a18 100644
+--- a/adaptive_apex/testing/t2_live_gate.py
++++ b/adaptive_apex/testing/t2_live_gate.py
+@@ -233,17 +233,49 @@ def shortfall_vs_twin(*, decision_price: float, live_fill: float,
+                       close_after: float, side: str) -> dict:
+     """T-R2: live minus twin, in the four Perold parts (bps of decision
+     price, adverse positive). The unfilled remainder is marked at the
+-    close — an opportunity cost measured, not imagined."""
++    close — an opportunity cost measured, not imagined.
++
++    F68 / CL-1197 (session A2, 2026-12-21): ALL FOUR PARTS ARE ON ONE
++    DENOMINATOR, the ORDER's paper notional (decision price x ordered
++    quantity), so they sum to the implementation shortfall (Perold 1988).
++    Before, delay, implicit and explicit were bps per FILLED unit while
++    opportunity was weighted by the unfilled share of the ORDER: on a half
++    fill the four summed to 460 bps against the Perold figure of 355.1
++    (the register row's own arithmetic). The executed parts are now
++    weighted by the filled fraction; their per-filled-unit figures, which
++    a reader of execution quality wants, are kept under `per_filled_unit`
++    and named so, never summed with the opportunity part. `total` is the
++    sum. `fees_bps` stays bps of the FILLED notional at the fill price, the
++    estate's one fee convention (`exchange_rate_wire.realised_fill_cost`),
++    weighted by the filled fraction like the other executed parts; against
++    a Perold figure that puts the fee on the decision price it differs by
++    fees x (fill / decision - 1), 0.1 bps in the row's example (355.0
++    against 355.1). At a full fill every part is unchanged."""
+     if side not in ("buy", "sell"):
+         raise LiveGateMisuse("side must be buy or sell")
+     sgn = 1.0 if side == "buy" else -1.0
+     if ordered_qty <= 0 or filled_qty < 0 or filled_qty > ordered_qty:
+         raise LiveGateMisuse("quantities must satisfy 0 <= filled <= "
+                              "ordered, ordered > 0")
+-    delay = sgn * (twin_fill - decision_price) / decision_price * 1e4
+-    implicit = sgn * (live_fill - twin_fill) / decision_price * 1e4
++    delay_u = sgn * (twin_fill - decision_price) / decision_price * 1e4
++    implicit_u = sgn * (live_fill - twin_fill) / decision_price * 1e4
++    explicit_u = fees_bps
++    f = filled_qty / ordered_qty
+     unfilled = ordered_qty - filled_qty
+     opportunity = (sgn * (close_after - decision_price) / decision_price
+                    * 1e4 * (unfilled / ordered_qty)) if unfilled else 0.0
+-    return {"delay": delay, "explicit": fees_bps,
+-            "implicit": implicit, "opportunity": opportunity}
++    delay, implicit, explicit = delay_u * f, implicit_u * f, explicit_u * f
++    return {"delay": delay, "explicit": explicit,
++            "implicit": implicit, "opportunity": opportunity,
++            "total": delay + explicit + implicit + opportunity,
++            "filled_fraction": f,
++            # nothing filled: no executed unit to state a cost per
++            "per_filled_unit": ({"delay": delay_u, "explicit": fees_bps,
++                                 "implicit": implicit_u} if filled_qty else None),
++            "basis": ("bps of the ORDER's paper notional (decision price x "
++                      "ordered qty): delay, implicit and explicit weighted by "
++                      "the filled fraction, opportunity by the unfilled; the "
++                      "four sum to `total` (Perold 1988). `per_filled_unit` is "
++                      "per executed unit (explicit as passed, on the filled "
++                      "notional) and is never summed with opportunity "
++                      "(F68 / CL-1197)")}
+diff --git a/scripts/t2_live_run.py b/scripts/t2_live_run.py
+index 3d006cfe0..5dd42b89b 100644
+--- a/scripts/t2_live_run.py
++++ b/scripts/t2_live_run.py
+@@ -874,6 +874,29 @@ from adaptive_apex.governance import jsonl_rows as _jsonl_lines_mod  # CL-672 (t
+ #: order path below already states. The gate reads the RATE dial, which
+ #: this does not touch (see cost_dial's module note).
+ GBP_USD_A_PRIORI = 1.0
++#: *(F68 / CL-1185, session A2, 2026-12-21: no longer the rate the status row is
++#: priced at. It priced each deployed GBP notional as a USD order, so every flat
++#: fee at the deployed size read about 30% high (GBPUSD cached at 1.2983 on
++#: 2026-12-08). `_gbp_usd` reads the cached cross on or before the cycle day and
++#: records it, dated, on the status file; this 1:1 stands in ONLY where no cross is
++#: cached, and the record then says so. The live order path's own 1:1 (`qty =
++#: notional_gbp / price` above) is a venue-order line, outside this build.)*
++
++
++def _gbp_usd(as_of) -> tuple:
++    """(USD per GBP, record) on or before `as_of`, from the daily fx cache
++    (`budget_estimator.cached_gbp_rate`); the a-priori 1:1 only where no cross is
++    cached, NAMED on the record (F68 / CL-1185)."""
++    from adaptive_apex.testing.budget_estimator import cached_gbp_rate
++    day = str(as_of or READING_DAY)[:10]
++    fx, why = cached_gbp_rate("USD", on=day, cache_dir=REPO / "data" / "cache")
++    if fx is None:
++        return GBP_USD_A_PRIORI, {"usd_per_gbp": GBP_USD_A_PRIORI, "as_of": None,
++                                  "basis": (f"UNMEASURED: {why}; the a-priori 1:1 stands in "
++                                            "(F68 / CL-1185)")}
++    rate = 1.0 / fx.rate
++    return rate, {"usd_per_gbp": rate, "as_of": fx.as_of,
++                  "basis": f"cached GBPUSD on or before {day}: {why} (F68 / CL-1185)"}
+ PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
+ 
+ #: F132 / CL-522 (2026-11-04): the parsed rows of each strict JSONL store,
+@@ -1136,14 +1159,21 @@ def _price_of(instrument: str, on) -> "float | None":
+     return last * to_account if last and last > 0 else None
+ 
+ 
+-def _median_dollar_volume(instrument: str) -> "float | None":
++def _median_dollar_volume(instrument: str, as_of: "str | None" = None,
++                          window: "int | None" = None) -> "float | None":
+     """The median daily close x volume from the stage-8 OHLCV cache, in the
+     ACCOUNT's unit; None where the instrument has no OHLCV cache.
+ 
+     F57 / CL-1343 (R-CL1343-1, PROVISIONAL): lifted out of `main` unchanged
+     but for the series (the HELD one, `t0_parity.held_series`) and the unit
+     (an LSE close is in pence, so x 1/100: read in pence it would floor the
+-    capacity ceiling a hundred times too high)."""
++    capacity ceiling a hundred times too high).
++
++    F68 / CL-1192: the median is `budget_estimator.median_daily_notional`, which
++    reads crypto's quote-currency volume as the notional it is (never x price a
++    second time) and, given `as_of` and `window`, only the last `window` bars on
++    or before `as_of`. With neither it is the whole history, as before; the
++    capacity ceiling reads `_adv_gbp`, not this."""
+     from adaptive_apex.testing.t0_parity import held_series
+     symbol, to_account = held_series(instrument)
+     safe = symbol.replace("/", "-").replace(".", "_")
+@@ -1152,9 +1182,36 @@ def _median_dollar_volume(instrument: str) -> "float | None":
+         return None
+     import csv as _csv
+     from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+-    dvs = sorted(float(r["close"]) * float(r["volume"]) * to_account for r in
+-                 _csv.DictReader(read_shared_text(ohlcv, encoding="utf-8").splitlines()))
+-    return dvs[len(dvs) // 2] if dvs else None
++    from adaptive_apex.testing.budget_estimator import median_daily_notional
++    med, _why = median_daily_notional(
++        _csv.DictReader(read_shared_text(ohlcv, encoding="utf-8").splitlines()),
++        symbol=symbol, to_account=to_account, on=as_of, window=window)
++    return med
++
++
++def _adv_gbp(instrument: str, as_of) -> tuple:
++    """(ADV in GBP or None, basis) for the capacity ceiling: the median daily
++    notional over the last `ADV_WINDOW_BARS` bars on or before `as_of`, on the
++    HELD series, converted to GBP at the cached cross on or before `as_of`.
++    None with the reason where no cache, no usable bar or no cross exists, so
++    the ceiling reads UNMEASURED, never a figure in the wrong currency.
++    F68 / CL-1192, R-CL1192-1 W20 x C1, PROVISIONAL (Hussain confirms or reverts)."""
++    from adaptive_apex.testing.budget_estimator import ADV_WINDOW_BARS, cached_gbp_rate
++    from adaptive_apex.testing.t0_parity import held_series
++    from adaptive_apex.research.cell_cost import listing_currency
++    day = str(as_of or READING_DAY)[:10]
++    symbol, to_account = held_series(instrument)
++    med = _median_dollar_volume(instrument, as_of=day, window=ADV_WINDOW_BARS)
++    if med is None:
++        return None, "no OHLCV cache or no usable bar on or before " + day
++    ccy, ccy_basis = (("GBP", "the held series in pence, to pounds") if to_account != 1.0
++                      else listing_currency(symbol))
++    fx, why = cached_gbp_rate(ccy, on=day, cache_dir=REPO / "data" / "cache")
++    if fx is None:
++        return None, f"ADV {med:.6g} {ccy or '?'} not converted: {why}; ceiling UNMEASURED"
++    return med * fx.rate, (f"median daily notional of the last {ADV_WINDOW_BARS} bars to {day} "
++                           f"on {symbol}, {med:.6g} {ccy} ({ccy_basis}) x {fx.rate:.6g} "
++                           f"{fx.pair} as of {fx.as_of} (R-CL1192-1, PROVISIONAL)")
+ 
+ 
+ def _budget_for(s: dict, cls: str, dial_bps: float,
+@@ -1248,14 +1305,17 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
+     exposure_now = latest_exposure(tel_rows, sid)
+     # ADV from the stage-8 OHLCV cache, if this instrument has one (F57 /
+     # CL-1343: on the HELD series, in the account's unit)
+-    adv = _median_dollar_volume(inst)
++    # F68 / CL-1192 (R-CL1192-1 W20 x C1, PROVISIONAL): the last 20 bars to the
++    # cycle day, in GBP; the whole-history median in the quote currency is gone.
++    adv, adv_basis = _adv_gbp(inst, as_of)
++    _usd_per_gbp, _ = _gbp_usd(as_of)
+     # F68 / CL-209 (2026-10-13): the floor from the REGISTRY at each size, as
+     # of the cycle day (`budget_estimator.registry_cost_floor_gbp`), never the
+     # undated flat-fee table, which floored AMD at GBP 33,626 that morning.
+     venue = VENUE_BY_CLASS.get(cls, "ibkr")
+     from adaptive_apex.testing.budget_estimator import registry_cost_floor_gbp
+     floor = (registry_cost_floor_gbp(instrument=inst, on=as_of, venue=venue,
+-                                     gbp_usd=GBP_USD_A_PRIORI,
++                                     gbp_usd=_usd_per_gbp,    # F68 / CL-1185
+                                      share_price_usd=_price_of(inst, as_of))
+              if as_of is not None else None)
+     if floor is not None and floor.get("floor_gbp") is None:
+@@ -1292,6 +1352,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
+         framework_notional_gbp=(framework or {}).get("deployed_gbp"),
+         book_multiplier=(framework or {}).get("book_multiplier"))
+     rec = asdict(est)
++    rec["adv_basis"] = adv_basis    # F68 / CL-1192: which bars, which currency, which rate
+     #: the flat per side the sizer netted, bps, as a NUMBER beside the words:
+     #: `health.cost_parity` compares it with this row's own restatement
+     #: (None where nothing was netted, never 0.0, which would read "no fee").
+@@ -1353,6 +1414,8 @@ def main() -> int:
+     args = ap.parse_args()
+     global READING_DAY
+     READING_DAY = args.as_of
++    # F68 / CL-1185: the cycle's GBPUSD, read once and recorded on the status file
++    GBP_USD, _gbp_usd_rec = _gbp_usd(args.as_of)
+ 
+     envelope = json.loads(ENVELOPE.read_text(encoding="utf-8"))
+     # CL-395: the registry through its one reader, the ruled void list
+@@ -1391,7 +1454,7 @@ def main() -> int:
+     # still contributed its fills to its pool's n).
+     dials, dial_absent = resolve_book(
+         strategies, on=args.as_of,
+-        notional_usd=float(envelope["pilot_notional_gbp"]) * GBP_USD_A_PRIORI,
++        notional_usd=float(envelope["pilot_notional_gbp"]) * GBP_USD,   # F68 / CL-1185
+         legs_of=legs_of, price_of=_price_of)
+     for sid, gap in dial_absent.items():
+         status[sid] = {"state": "REFUSED",
+@@ -1459,7 +1522,7 @@ def main() -> int:
+         priceable, as_of=args.as_of,
+         venue_of=lambda s: VENUE_BY_CLASS.get(class_of[s["strategy_id"]]),
+         instrument_of=lambda s: legs_of(s)[0], f28_of=_f28_breakeven_bps,
+-        price_of=_price_of, gbp_usd=GBP_USD_A_PRIORI)
++        price_of=_price_of, gbp_usd=GBP_USD)    # F68 / CL-1185
+     book = {}
+     # R-F02-1's band needs the multiplier in force: last cycle's, from the
+     # status this run is about to replace (None on a first run).
+@@ -1806,6 +1869,7 @@ def main() -> int:
+                                              "book_es": {"fraction": _book_es[0],
+                                                          "basis": _book_es[1]}},
+                                "exchange_rates": exchange_rates,
++                               "gbp_usd": _gbp_usd_rec,    # F68 / CL-1185
+                                "live_rows_without_shortfall": _live_without,
+                                "live_settlement": _settlement,
+                                # F135 / CL-536: what the client-id lookups found
+diff --git a/tests/test_t2_live_gate.py b/tests/test_t2_live_gate.py
+index e6155f0fd..0cac08f4c 100644
+--- a/tests/test_t2_live_gate.py
++++ b/tests/test_t2_live_gate.py
+@@ -109,10 +109,17 @@ class TestShortfall:
+                               twin_fill=100.10, fees_bps=5.51,
+                               filled_qty=0.5, ordered_qty=1.0,
+                               close_after=101.0, side="buy")
+-        assert s["delay"] == pytest.approx(10.0)      # twin vs decision
+-        assert s["implicit"] == pytest.approx(20.0)   # live vs twin
+-        assert s["explicit"] == 5.51
++        # F68 / CL-1197 (2026-12-21): every part is bps of the ORDER's paper
++        # notional, so the four sum to the shortfall; on this half fill the
++        # executed parts are halved. Was delay 10, implicit 20, explicit 5.51
++        # per FILLED unit beside an order-weighted opportunity: mixed bases.
++        assert s["delay"] == pytest.approx(5.0)       # twin vs decision, half filled
++        assert s["implicit"] == pytest.approx(10.0)   # live vs twin, half filled
++        assert s["explicit"] == pytest.approx(2.755)
+         assert s["opportunity"] == pytest.approx(50.0)  # half unfilled
++        assert s["per_filled_unit"] == pytest.approx(
++            {"delay": 10.0, "implicit": 20.0, "explicit": 5.51})
++        assert s["total"] == pytest.approx(5.0 + 10.0 + 2.755 + 50.0)
+         full = shortfall_vs_twin(decision_price=100.0, live_fill=100.3,
+                                  twin_fill=100.1, fees_bps=5.51,
+                                  filled_qty=1.0, ordered_qty=1.0,
+diff --git a/tests/test_f68_2_forward_cost_basis.py b/tests/test_f68_2_forward_cost_basis.py
+new file mode 100644
+index 000000000..1d01e36ee
+--- /dev/null
++++ b/tests/test_f68_2_forward_cost_basis.py
+@@ -0,0 +1,155 @@
++"""F68-FORWARD-COST-BASIS #2 (session A2, 2026-12-21): plants and twins for CL-1192, CL-1185, CL-1272,
++CL-1197 and CL-1102. Research: research/R-F68-2-forward-cost-basis.md (the drill note) and
++research/R-CL1192-1-adv-window-and-currency.md (the four steps of the ruling-held row).
++
++Each plant is written to fail on the code before the build; each twin is the same path, healthy."""
++from __future__ import annotations
++
++import os
++import sys
++
++import pytest
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, os.path.join(REPO, "scripts"))
++
++
++def _ohlcv(dirpath, symbol, rows):
++    safe = symbol.replace("/", "-").replace(".", "_")
++    p = os.path.join(str(dirpath), f"{safe}_ohlcv.csv")
++    with open(p, "w", encoding="utf-8") as fh:
++        fh.write("date,open,high,low,close,adjusted_close,volume\n")
++        for d, c, v in rows:
++            fh.write(f"{d},{c},{c},{c},{c},{c},{v}\n")
++
++
++def _fx(dirpath, name, rows):
++    with open(os.path.join(str(dirpath), name), "w", encoding="utf-8") as fh:
++        fh.write("date,value\n")
++        for d, v in rows:
++            fh.write(f"{d},{v}\n")
++
++
++def _days(n, start=1):
++    import datetime as dt
++    d0 = dt.date(2026, 1, 1)
++    return [(d0 + dt.timedelta(days=start + i)).isoformat() for i in range(n)]
++
++
++@pytest.fixture
++def t2(tmp_path, monkeypatch):
++    import t2_live_run as T2
++    monkeypatch.setattr(T2, "REPO", tmp_path)
++    monkeypatch.setattr(T2, "READING_DAY", "2026-12-21")
++    cache = tmp_path / "data" / "cache"
++    cache.mkdir(parents=True)
++    old, new = _days(200), _days(20, start=201)
++    # 200 old bars at notional 100 x 10 = 1,000; 20 recent bars at 100 x 1,000 = 100,000
++    _ohlcv(cache, "AMD.US", [(d, 100.0, 10.0) for d in old] + [(d, 100.0, 1000.0) for d in new])
++    _ohlcv(cache, "PME.AU", [(d, 50.0, 2000.0) for d in new])
++    _ohlcv(cache, "BTC-USD.CC", [(d, 45000.0, 1.0e9) for d in new])
++    _fx(cache, "GBPUSD_FOREX_daily.csv", [("2026-06-01", 1.25)])
++    T2._test_last_day = new[-1]
++    return T2
++
++
++# ------------------------------------------------------------------ CL-1192
++
++def test_plant_cl1192_ceiling_adv_reads_the_last_20_bars_in_gbp(t2):
++    adv, basis = t2._adv_gbp("AMD.US", t2._test_last_day)
++    # the last 20 bars only (not the whole-history median of 1,000), USD to GBP at 1.25
++    assert adv == pytest.approx(100000.0 / 1.25)
++    assert "last 20 bars" in basis and "USD/GBP" in basis
++
++
++def test_plant_cl1192_no_cross_cached_is_unmeasured_never_a_wrong_currency(t2):
++    adv, basis = t2._adv_gbp("PME.AU", t2._test_last_day)
++    assert adv is None and "UNMEASURED" in basis and "AUD" in basis
++
++
++def test_plant_cl1192_crypto_quote_volume_is_not_multiplied_by_price(t2):
++    # BTC's volume column is USD turnover already (impact_estimate.daily_notional)
++    assert t2._median_dollar_volume("BTC-USD.CC") == pytest.approx(1.0e9)
++
++
++def test_plant_cl1192_a_bar_after_the_as_of_day_is_not_read(t2):
++    # as of the last OLD bar, none of the 20 big recent bars may be read
++    assert t2._median_dollar_volume("AMD.US", as_of=_days(200)[-1], window=20) == pytest.approx(1000.0)
++
++
++def test_twin_cl1192_whole_history_reader_of_a_share_count_is_unchanged(t2):
++    # 200 bars at 1,000 and 20 at 100,000: the whole-history median is 1,000, as before the build
++    assert t2._median_dollar_volume("AMD.US") == pytest.approx(1000.0)
++
++
++# ------------------------------------------------------------------ CL-1185
++
++def test_plant_cl1185_the_cycle_rate_is_the_cached_gbpusd_dated(t2):
++    rate, rec = t2._gbp_usd("2026-12-21")
++    assert rate == pytest.approx(1.25) and rec["as_of"] == "2026-06-01"
++
++
++def test_twin_cl1185_no_cross_cached_names_the_a_priori_stand_in(t2, tmp_path):
++    os.remove(tmp_path / "data" / "cache" / "GBPUSD_FOREX_daily.csv")
++    rate, rec = t2._gbp_usd("2026-12-21")
++    assert rate == 1.0 and rec["as_of"] is None and "UNMEASURED" in rec["basis"]
++
++
++# ------------------------------------------------------------------ CL-1272
++
++def test_plant_cl1272_a_missing_break_even_never_blames_the_registry_unasked():
++    from adaptive_apex.research import forward_edge_check as fe
++    r = fe.edge_state([-0.01] * 40, block=1, breakeven=None)
++    assert r.state == fe.UNDECIDED
++    assert "the registry cannot price this instrument" not in r.basis
++
++
++def test_plant_cl1272_the_callers_cause_is_the_basis():
++    from adaptive_apex.research import forward_edge_check as fe
++    r = fe.edge_state([-0.01] * 40, block=1, breakeven=None,
++                      breakeven_why="no T2 deployment carries a deployed-size cost")
++    assert "no T2 deployment" in r.basis and "registry cannot price" not in r.basis
++
++
++def test_twin_cl1272_a_priced_break_even_reads_as_before():
++    from adaptive_apex.research import forward_edge_check as fe
++    lo = [-0.002 + 0.0001 * (i % 3) for i in range(40)]
++    assert fe.edge_state(lo, block=1, breakeven=0.0005).state == fe.ABSENT
++
++
++# ------------------------------------------------------------------ CL-1197
++
++def test_plant_cl1197_perold_parts_sum_to_the_shortfall_on_a_partial_fill():
++    from adaptive_apex.testing.t2_live_gate import shortfall_vs_twin
++    s = shortfall_vs_twin(decision_price=100.0, twin_fill=101.0, live_fill=102.0, fees_bps=10.0,
++                          filled_qty=50.0, ordered_qty=100.0, close_after=105.0, side="buy")
++    parts = s["delay"] + s["explicit"] + s["implicit"] + s["opportunity"]
++    # (50 x 2 + 50 x 102 x 0.001 at the estate's fee convention + 50 x 5) / (100 x 100), in bps
++    assert parts == pytest.approx(355.0)
++    assert s["total"] == pytest.approx(parts)
++    assert s["per_filled_unit"]["delay"] == pytest.approx(100.0)
++
++
++def test_twin_cl1197_a_full_fill_is_unchanged():
++    from adaptive_apex.testing.t2_live_gate import shortfall_vs_twin
++    s = shortfall_vs_twin(decision_price=100.0, twin_fill=101.0, live_fill=102.0, fees_bps=10.0,
++                          filled_qty=100.0, ordered_qty=100.0, close_after=105.0, side="buy")
++    assert (s["delay"], s["implicit"], s["explicit"], s["opportunity"]) == pytest.approx(
++        (100.0, 100.0, 10.0, 0.0))
++
++
++# ------------------------------------------------------------------ CL-1102
++
++def test_plant_cl1102_condition_d_record_names_both_units():
++    from adaptive_apex.testing.promotion_judge import shortfall_ci_gate
++    r = shortfall_ci_gate([6.2, 29.45] * 20, cost_dial_bps=1.3522)
++    assert r.units and "ROUND TRIP" in r.units and "PER-FILL dial 0.676" in r.units
++    assert "section 51" in r.units and "CL-1102" in r.reason
++
++
++def test_twin_cl1102_the_decision_and_limit_do_not_move():
++    from adaptive_apex.testing.promotion_judge import shortfall_ci_gate
++    r = shortfall_ci_gate([6.2, 29.45] * 20, cost_dial_bps=1.3522)
++    assert r.limit == pytest.approx(0.25 * 1.3522) and r.met is False
++    few = shortfall_ci_gate([1.0] * 10, cost_dial_bps=10.0)
++    assert few.met is False and few.units is not None
