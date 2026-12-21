@@ -3,7 +3,7 @@
 Session A9, worktree wt-A9, 2026-12-21. F193-GATE-MEASUREMENT-UNCALLED, rows CL-1139 and CL-1210. The
 drill note is `research/R-F193-CL1139-CL1210-trigger-and-h71.md`.
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 begins at section 4)
 
 **Simulation leg:** scripts/mc_f193_trigger_and_h71.py (pre-registered in section 4 before it exists)
 
@@ -259,3 +259,60 @@ Whether R-F08-2 is re-opened now is Hussain's, through amos-assistant.
   composition-only rise without printing S1 below 0.22 beside it.
 - That the H71 receipt flags a planted lucky decision (no pass of record, outcome GOOD by O-b), does not
   flag a planted noisy one (interval spans 0), and classes every planted refusal by its door.
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+Committed at a HEAD where neither the gate `scripts/mc_f193_trigger_and_h71.py` nor any of the code
+below exists. The gate lands next, alone; the build after it; the scored results last, citing this
+commit.
+
+**The code under test (names fixed now).**
+- `adaptive_apex/research/cross_rule_door.py`: `reopen_reading(rows) -> dict` with keys `deciding`
+  (P2/C1: `rows`, `passed`, `rate`, `met`), `cumulative` (P1), `bound` (C2: one-sided 95% lower bound,
+  cell-clustered, t(G − 1)), `standardised` (S1: the GATE-era family rates at the pre-GATE family mix,
+  families present in both), `skipped` (rows without `kc4_pass`), `agree` (words). The GATE era is a row
+  whose `kc4_cross_rule.policy == "GATE"`. `own_grid_pass_rate` is unchanged.
+- `adaptive_apex/health/decision_quality.py`: `refusal_class(row) -> (class | None, door, basis)`;
+  `pit_correct(first_period, pass_row) -> (bool, basis)`; `outcome_state(score, se) -> "GOOD" |
+  "ADVERSE" | "UNDETERMINED"`; `census(judged_rows, telemetry_rows) -> dict`.
+- Receipts (born in shadow): `HC.creation.f08_2_reopen` and `H71`, built by functions the build names;
+  the gate reads the two functions above and `census`, not the receipts.
+
+**Arm T — the trigger, synthetic judged rows.** Each world draws ~1,500 GATE-era rows over 600 cells
+and ~5,000 pre-GATE rows over 4 old families, plus 200 rows with policy RECORD. Three world kinds, a
+third of the worlds each:
+- `rise`: every family's GATE-era rate drawn in [0.26, 0.32];
+- `composition`: old families at their pre-GATE rates (drawn in [0.15, 0.20]), plus one new family
+  with 40% of the GATE-era rows at a rate in [0.45, 0.55];
+- `null`: every family's GATE-era rate in [0.15, 0.20].
+Invariants:
+- **T1 DECIDING:** `deciding.met` equals (recomputed P2 point rate > 0.22) in every world, and the RECORD
+  rows are never in `deciding.rows`.
+- **T2 COMPOSITION SHOWN:** in `composition` worlds `standardised` < 0.22 in at least 95% of worlds; in
+  `rise` worlds `standardised` > 0.22 in at least 95%.
+- **T3 BOUND:** `bound` ≤ `deciding.rate` in every world, and in `null` worlds `bound` > 0.22 in at most
+  5% of worlds.
+Plants: `--plant-all-rows` (deciding reads every row with `kc4_pass`): T1 RED. `--plant-raw-as-standard`
+(`standardised` returns the raw GATE-era rate): T2 RED.
+
+**Arm H — H71, synthetic stores.** Each world writes judged refusals with a planted first door (the
+table of section 1.4, plus one unknown door), passes of record, and forward period rows for 40
+strategies with a planted (pass-of-record date, score, se):
+- **H1 LUCK:** a strategy with no pass of record, or a pass judged AFTER its first forward period, and
+  score − 1.96 se > 0, is WRONG_DECISION_GOOD_OUTCOME in every world, and the census names it as a
+  finding; one whose interval spans 0 is given no quadrant and no finding.
+- **H2 CLASSES:** every refusal is classed by its planted door per section 1.4 / K3; the unknown door is
+  counted under its name and given no class; `correctly_rejected` refusals are counted as evidence.
+- **H3 HINDSIGHT:** a pass of record judged after the first forward period never makes the decision
+  correct under PIT.
+Plants: `--plant-sign-outcome` (outcome by the sign of the score): H1 RED (noise flagged as luck).
+`--plant-any-pass` (PIT ignores the pass's date): H3 RED.
+
+**Seeds and verdict.** Fixed seeds 7 and 11, fresh seed the run day as an integer; 300 worlds per arm.
+GREEN iff T1-T3 and H1-H3 hold on every seed; each plant must turn its own invariant RED. The record is
+written through `gate_report.write_record` under `artifacts/mc_f193_trigger_and_h71/`.
+
+**Predictions.** On the pre-build code: the gate exits with the functions absent (RED by construction,
+recorded as such). After the build: GREEN on 7, 11 and the fresh seed; each plant RED on its own
+invariant. If T2 fails in `rise` worlds, the S1 reading is wrong and the recommendation of 3.2 is
+re-opened, not the threshold.
