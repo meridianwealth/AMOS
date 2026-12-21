@@ -266,3 +266,12 @@ assurance inventory (`full_assurance.py`) still counts a module present from its
 module, not only H71 (wider than this row); (3) the own-grid rate identifies the base rate only jointly
 with the edges' Sharpe (`calib_pi.txt`), a property of the ratified threshold, reported and not changed;
 (4) `drawdown_envelope`, a G1 door since RETIRED (ruling_register.py, CL-02), refused one old row; H71 names it and does not class it.
+
+### Break test F193-GATE-MEASUREMENT-UNCALLED#1
+- attack the check's own claim :: `artifacts/mc_f193_trigger_and_h71/plant_all-rows_seed_7.json` (the deciding reading made to read every row: T1 RED)
+- include files I did not write :: `tests/test_cl219_cross_rule_kc4.py` (with test_cl1054_shadow_exit.py and test_cl1029_nightly_phases.py, it caught three regressions of this build in the focused run, fixed before 4fef6345)
+- vary the world size :: `research/cl1139/measure_step1.out.txt` (the trigger read over 42 to 7,013 rows: 7, 30, 60 and 90-day windows, the GATE era, all rows)
+- try the obvious fix and show it is wrong :: `research/R-CL1139-1-R-CL1210-1-four-steps.md` section 1.1 (wiring own_grid_pass_rate as it stood, P1: about 410 days before a real rise shows)
+- run it where I did not write the tests :: `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/loop_state/bg_failures.jsonl` (both receipts read on the live tree's stores; H71 named the retired door drawdown_envelope, which no test of mine planted)
+- reproduce on the unchanged code first :: e04fcb6f (the gate on the pre-build code: RED, the code under test absent)
+- walk it on the AST, not on a string :: NOT PERFORMED
