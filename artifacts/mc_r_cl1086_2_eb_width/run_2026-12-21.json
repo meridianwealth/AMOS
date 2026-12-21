@@ -1,0 +1,594 @@
+{
+ "verdict": "GREEN",
+ "violations": {
+  "C1": [],
+  "C2": [],
+  "P1": [],
+  "T1": []
+ },
+ "live": {
+  "width_bps": 70.5546,
+  "centre_bps": 47.6088,
+  "D1_identical": true,
+  "members_met_of_listed_limits": 1
+ },
+ "cells": {
+  "20261221": {
+   "B": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.6777,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 0.0
+   },
+   "X": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.718,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 0.87,
+     "stops": 3480,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.87,
+     "stops": 3480,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 1.0
+   },
+   "L@11.672": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.971,
+     "median_stop_n": 106
+    },
+    "E1c0.5": {
+     "stop_share": 0.2953,
+     "stops": 1181,
+     "coverage": 1.0,
+     "median_stop_n": 227,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.8357,
+     "stops": 3343,
+     "coverage": 0.9997,
+     "median_stop_n": 208
+    },
+    "excursion_share": 0.0
+   },
+   "L@17.881": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9792,
+     "median_stop_n": 51
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 143,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 115
+    },
+    "excursion_share": 0.0
+   },
+   "L@24.666": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9792,
+     "median_stop_n": 32
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 100,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 77
+    },
+    "excursion_share": 0.0
+   },
+   "L@101.226": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9792,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 0.0
+   },
+   "N": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9985,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 76,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 52
+    },
+    "excursion_share": 0.0
+   },
+   "G": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9865,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 0.9832,
+     "stops": 3933,
+     "coverage": 1.0,
+     "median_stop_n": 118,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.9872,
+     "stops": 3949,
+     "coverage": 1.0,
+     "median_stop_n": 84
+    },
+    "excursion_share": 0.032
+   }
+  },
+  "7": {
+   "B": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.6923,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 0.0
+   },
+   "X": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.73,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 0.8798,
+     "stops": 3519,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.8798,
+     "stops": 3519,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 1.0
+   },
+   "L@11.672": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.966,
+     "median_stop_n": 105
+    },
+    "E1c0.5": {
+     "stop_share": 0.3245,
+     "stops": 1298,
+     "coverage": 1.0,
+     "median_stop_n": 227,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.8323,
+     "stops": 3329,
+     "coverage": 1.0,
+     "median_stop_n": 207
+    },
+    "excursion_share": 0.0
+   },
+   "L@17.881": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.976,
+     "median_stop_n": 50
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 143,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 115
+    },
+    "excursion_share": 0.0
+   },
+   "L@24.666": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.976,
+     "median_stop_n": 32
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 100,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 77
+    },
+    "excursion_share": 0.0
+   },
+   "L@101.226": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.976,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 0.0
+   },
+   "N": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9982,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 76,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 52
+    },
+    "excursion_share": 0.0
+   },
+   "G": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9858,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 0.986,
+     "stops": 3944,
+     "coverage": 1.0,
+     "median_stop_n": 118,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.9908,
+     "stops": 3963,
+     "coverage": 1.0,
+     "median_stop_n": 84
+    },
+    "excursion_share": 0.0262
+   }
+  },
+  "739971": {
+   "B": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.6863,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 0.0
+   },
+   "X": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.726,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 0.87,
+     "stops": 3480,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.87,
+     "stops": 3480,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 1.0
+   },
+   "L@11.672": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9688,
+     "median_stop_n": 105
+    },
+    "E1c0.5": {
+     "stop_share": 0.3083,
+     "stops": 1233,
+     "coverage": 1.0,
+     "median_stop_n": 227,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.8307,
+     "stops": 3323,
+     "coverage": 1.0,
+     "median_stop_n": 208
+    },
+    "excursion_share": 0.0
+   },
+   "L@17.881": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9808,
+     "median_stop_n": 51
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 143,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 115
+    },
+    "excursion_share": 0.0
+   },
+   "L@24.666": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9808,
+     "median_stop_n": 32
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 100,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 77
+    },
+    "excursion_share": 0.0
+   },
+   "L@101.226": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9808,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 30
+    },
+    "excursion_share": 0.0
+   },
+   "N": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9985,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 76,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 1.0,
+     "median_stop_n": 52
+    },
+    "excursion_share": 0.0
+   },
+   "G": {
+    "E0": {
+     "stop_share": 1.0,
+     "stops": 4000,
+     "coverage": 0.9895,
+     "median_stop_n": 30
+    },
+    "E1c0.5": {
+     "stop_share": 0.985,
+     "stops": 3940,
+     "coverage": 1.0,
+     "median_stop_n": 118,
+     "coverage_cs_centre": 1.0,
+     "met_after_excursion": 0
+    },
+    "E1c0.75": {
+     "stop_share": 0.9898,
+     "stops": 3959,
+     "coverage": 1.0,
+     "median_stop_n": 84
+    },
+    "excursion_share": 0.0333
+   }
+  }
+ },
+ "R24": {
+  "red": [
+   "P1 (plant): the plug-in width (E0) on cell B, BTC fills at the real fee, range and limit, covers < 0.95 among its stops",
+   "X (plant): one value per world above the declared range; C2 fails if any world is met at or after it",
+   "C1 fails: PrPl-EB coverage at the stop < 0.95 in a judged cell"
+  ],
+  "green": [
+   "T1: PrPl-EB on healthy normal values in range stops in >= 0.90 of worlds and covers >= 0.95",
+   "C1 holds in every cell with >= 200 stops, C2 holds, D1 holds"
+  ],
+  "same_path": "E0 and E1 read the same worlds, the same limit and the same stop rule; only the width differs; cell X is cell B with one value replaced",
+  "seeds": {
+   "fixed": [
+    20261221,
+    7
+   ],
+   "fresh": "the run day's ordinal (date.toordinal())"
+  }
+ }
+}

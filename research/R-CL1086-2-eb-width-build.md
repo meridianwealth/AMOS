@@ -262,3 +262,60 @@ covers on B) means the build rests on S3 alone and the results say so. T1 failin
 reachable even on healthy data and the build is dropped as not honest.
 
 **Four-step: step 4 of 4 (pre-registration)**
+
+## Step 4c — results, against the pre-registration 10570618
+
+Run of record 2026-12-21, gate 9a0ff303, `artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json`;
+seeds 20261221, 7 and fresh 739971; 4,000 worlds per cell. **Verdict GREEN: no violation of C1, C2,
+P1, T1 or D1.**
+
+### 5.1 The cells (seed 20261221; the other two agree to within 0.03 on every figure below)
+
+| cell | E0 plug-in: stop share, coverage, median n | E1 c = 1/2 | E1 c = 3/4 (reported) |
+|---|---|---|---|
+| B, BTC fill (range 135, limit 40) | 1.00, **0.678**, 30 | 1.00, **1.000**, 30 | 1.00, 1.000, 30 |
+| X, B + one value of 140 | 1.00, 0.718, 30 | 0.87, 1.000, 30; **0 met after the excursion** | 0.87, 1.000, 30 |
+| L, live pool, limit 11.67 | 1.00, 0.971, 106 | **0.30**, 1.000, 227 | 0.84, 1.000, 208 |
+| L, limit 17.88 (median) | 1.00, 0.979, 51 | 1.00, 1.000, **143** | 1.00, 1.000, 115 |
+| L, limit 24.67 | 1.00, 0.979, 32 | 1.00, 1.000, 100 | 1.00, 1.000, 77 |
+| L, limit 101.23 | 1.00, 0.979, 30 | 1.00, 1.000, 30 | 1.00, 1.000, 30 |
+| N, healthy normal (limit 30) | 1.00, 0.999, 30 | 1.00, 1.000, 76 | 1.00, 1.000, 52 |
+| G, lognormal (limit 20) | 1.00, 0.987, 30 | 0.98, 1.000, 118 (3.2% of worlds hold an excursion above 303.68) | 0.99, 1.000, 84 |
+
+Live reading: E1 on the 33 live values is **70.55 bps** (centre 47.61), identical on recompute
+(D1); of the four listed limits it meets one (101.23).
+
+### 5.2 Each criterion, as written
+
+* **C1 held:** E1's coverage at the stop is 1.000 in every judged cell, every seed (floor 0.95,
+  fresh 0.94). It is conservative, as a time-uniform bound read at one look is.
+* **C2 held:** in cell X no world is met at or after its excursion, on any seed.
+* **P1 read RED as planted:** the plug-in covers 0.678-0.692 on BTC fills at the real fee, range and
+  limit, replicating the earlier note's C3 (0.559-0.562 on the half-spread alone).
+* **T1 held:** E1 stops in every healthy world and covers 1.000, median n 76.
+* **D1 held.**
+
+### 5.3 What the results do to the recommendation (§3.3 applied as written)
+
+Nothing in §3.3 falls: **E1 + Ra + X1 is built, PROVISIONAL.** Two findings the pre-registration
+reported and did not judge, carried to the ask:
+
+* **Where the plug-in is already honest, E1 costs fills.** On the live pool's shape the plug-in
+  covered 0.97-0.98 (it is a moderate-skew mixture, not BTC's spike shape), and E1 needs about 3×
+  the fills at the median limit (143 against 51). At the tightest limit E1 stops by 230 fills in
+  only 30% of worlds. The guarantee is bought with reachability, as S4c said it would be at small n.
+* **c = 3/4 recovers about a fifth of that** (115 against 143 at the median limit; 84% against 30%
+  stopping at the tightest) with coverage still 1.000. c = 1/2 was pre-registered and is built; the
+  choice of c is named in the ask, a source default either way (S4a).
+
+**Agreement:** the three legs AGREE that the plug-in width is the weak part on spike-shaped fills:
+our stores (step 1 here and the earlier note's M7), the literature (S3 p. 18; S4's premise, S4b) and
+the simulation (P1: 0.68-0.69 on BTC fills; E1: 1.000). They DISAGREE on the live pool: the
+simulation finds the plug-in already covers there (0.97-0.98), so on today's only width-regime
+sample E1 changes reachability, not honesty. S4c predicted the cost; nothing predicted that the
+first sample to fire the trigger would be the shape the plug-in handles.
+
+**Classification and reconciliation, closed.** Code (what runs): (d) stops on the plug-in and the
+station prints "anytime-valid". Vault (what was ruled): K6, addendum 1654. Research (what is known):
+S3, S4. The code disagrees with the ruling because the build was deferred to a trigger, not because
+either is stale; the trigger fired (step 1.0), so the code moves.
