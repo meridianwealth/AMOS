@@ -255,3 +255,37 @@ at blob 347cf28c63f46ee3fdfbcef0fe79dc7640712690
 
 **Outcome rule, reported items and prediction:** as pre-registration 1, unchanged. The wrapper adds one
 check: the gate under test is read at the pinned blob, and the record carries both blobs.
+
+
+## 6. Step 4c: results against pre-registration 2 at dd5793ef
+
+Wrapper scripts/mc_f70_s4s5_wording_2.py (commit 9c3f065d) over the wording gate at blob d233e984,
+with mc_f70_data_acts.py read at blob 347cf28c on both runs. Records: artifacts/mc_f70_s4s5/run1.json,
+artifacts/mc_f70_s4s5/run2.json. Feasibility FEASIBLE on both, read before scoring; nothing starved
+(150 small S4 rows on every arm, 54 witness-decided applications on `s4_on`, 100 cuts on `s5_on`).
+
+| Criterion | Seed 20270201 | Seed 20270202 |
+|---|---|---|
+| C1 S4-B′ GREEN on s4_on, s4_off | PASS | PASS |
+| C2 S4-B′ RED on s4_guess, s4_inexact | PASS (147 and 54 small applies; 63 and 54 inexact) | PASS (140 and 54; 68 and 54) |
+| C3 S5-C GREEN on s5_on, s5_off | PASS (100 cuts, each at the record's bar, declared) | PASS |
+| C4 S5-C RED on s5_rescale, s5_offrecord, s5_undeclared | PASS | PASS |
+
+Outcome (by the pre-registered rule): GREEN.
+
+**Reported, deciding nothing (as predicted):** S4-A RED on `s4_on` (the 54 exact witness applications)
+and GREEN on `s4_off`; S4-C GREEN on `s4_inexact`, missing the inexact plant at intraday factors; S5-A RED on
+`s5_on`, GREEN on `s5_off`; S5-B GREEN on `s5_offrecord` and `s5_undeclared`, the two plants it misses.
+
+**Recommendation, unchanged from step 3:** adopt S4-B′ and S5-C as §46.3 repairs, each landing with
+the build ruling it rides on (S4-B′ with R-CL1114-1, S5-C with R-CL1442-1). W3 stays a stated limit,
+reported, as step 3 wrote it.
+
+**Agreement:** the three legs agree. The store (step 1: 29 live records S4-A bars, 26 live cuts S5-A
+reds), the sources (step 2: a small stock distribution is a price factor; a price step alone cannot
+separate it from a dividend, so the noise-only bar stays) and the planted worlds (this section) all
+point to S4-B′ and S5-C. They disagree on W3 only. The literature says a dividend-sized step is
+ambiguous; the store holds no series where that ambiguity reaches the witness. It is carried as a
+limit, not settled.
+
+**Four-step: READY**

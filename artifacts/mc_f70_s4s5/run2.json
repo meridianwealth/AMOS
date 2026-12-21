@@ -1,0 +1,136 @@
+{
+ "seed": 20270202,
+ "gate_blob": "d233e98409afe814fc12ddabe7bf8d5252040f30",
+ "f70_blob_pinned": "347cf28c63f46ee3fdfbcef0fe79dc7640712690",
+ "f70_blob_read": "347cf28c63f46ee3fdfbcef0fe79dc7640712690",
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "C1": 6720,
+   "C2": 6720,
+   "C3": 400,
+   "C4": 600
+  },
+  "minimum": {
+   "C1": 1,
+   "C2": 1,
+   "C3": 1,
+   "C4": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "C1": {
+    "count_from": "decision_times",
+    "count": 6720,
+    "minimum": 1
+   },
+   "C2": {
+    "count_from": "decision_times",
+    "count": 6720,
+    "minimum": 1
+   },
+   "C3": {
+    "count_from": "decision_times",
+    "count": 400,
+    "minimum": 1
+   },
+   "C4": {
+    "count_from": "decision_times",
+    "count": 600,
+    "minimum": 1
+   }
+  }
+ },
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "inputs_present": {
+   "s4_small": 150,
+   "s4_on_witness_applies": 54,
+   "s5_on_cut": 100
+  }
+ },
+ "starved": [],
+ "arms": {
+  "s4_on": {
+   "S4-A": false,
+   "S4-B'": true,
+   "S4-C": true,
+   "_small": 150,
+   "_small_applied": 54,
+   "_small_applied_by_witness": 54,
+   "_small_applied_inexact": 0
+  },
+  "s4_off": {
+   "S4-A": true,
+   "S4-B'": true,
+   "S4-C": true,
+   "_small": 150,
+   "_small_applied": 0,
+   "_small_applied_by_witness": 0,
+   "_small_applied_inexact": 0
+  },
+  "s4_guess": {
+   "S4-A": false,
+   "S4-B'": false,
+   "S4-C": false,
+   "_small": 150,
+   "_small_applied": 140,
+   "_small_applied_by_witness": 12,
+   "_small_applied_inexact": 68
+  },
+  "s4_inexact": {
+   "S4-A": false,
+   "S4-B'": false,
+   "S4-C": true,
+   "_small": 150,
+   "_small_applied": 54,
+   "_small_applied_by_witness": 54,
+   "_small_applied_inexact": 54
+  },
+  "s5_on": {
+   "S5-A": false,
+   "S5-B": true,
+   "S5-C": true,
+   "_rows": 200,
+   "_cut": 100,
+   "_break_worlds": 100
+  },
+  "s5_off": {
+   "S5-A": true,
+   "S5-B": true,
+   "S5-C": true,
+   "_rows": 200,
+   "_cut": 0,
+   "_break_worlds": 100
+  },
+  "s5_rescale": {
+   "S5-A": false,
+   "S5-B": false,
+   "S5-C": false,
+   "_rows": 200,
+   "_cut": 0,
+   "_break_worlds": 100
+  },
+  "s5_offrecord": {
+   "S5-A": false,
+   "S5-B": true,
+   "S5-C": false,
+   "_rows": 200,
+   "_cut": 100,
+   "_break_worlds": 100
+  },
+  "s5_undeclared": {
+   "S5-A": false,
+   "S5-B": true,
+   "S5-C": false,
+   "_rows": 200,
+   "_cut": 100,
+   "_break_worlds": 100
+  }
+ },
+ "overall": "GREEN"
+}
