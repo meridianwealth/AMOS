@@ -118,8 +118,24 @@ Script `research/data/R-CL796-four-steps/step1_measure.py`, output `research/dat
 - **O4a — match the symbol or its bare form (as built).**
   - Break, measured: a stop written bare holds every listing with that bare form. On our universe that is 7 bare
     keys over 14 listings, and at least one pair (SU) is two different companies.
-  - A stop written on the full spelling (`SU.PA`) holds only orders carrying `SU.PA`. Every order carrying
-    `SU.PA` also reads the bare `SU` file, so O4a never under-holds.
+  - A stop written on the full spelling (`SU.PA`) holds only orders carrying `SU.PA`. ~~Every order carrying
+    `SU.PA` also reads the bare `SU` file, so O4a never under-holds.~~
+  - *(Dated correction, 2026-12-21, same session, before step 2. The struck sentence is wrong. It was checked by
+    running the shipped `order_reading` on a temp root: a stop written false under `BTC-USD.CC` reads
+    `enabled` False for an order carrying `BTC-USD.CC`, and `enabled` True for an order carrying `BTC-USD`. The live
+    loop carries that bare spelling. `instrument_keys` adds the bare form of the ORDER, never of the STOP.)*
+  - **So O4a UNDER-holds in one direction:** a stop written in the vendor spelling does not hold an order carried
+    bare. This is logged as CL-1473 (F204, K14; vault 59477c02, door lines 70a7036b). The 556 `.CC` crypto symbols
+    are the exposed set: their vendor spelling is the bar loop's, and their bare spelling is the live loop's
+    (`trade_via`).
+- **O4d, raised by that measurement: hold when the stop key equals the order key, equals the order's bare form, or
+  has the order key as ITS bare form.**
+  - A stop on `BTC-USD.CC` then holds a bare `BTC-USD` order.
+  - A stop on `SU.PA` would also hold an order carried bare `SU`. That over-holds, because a bare `SU` does not say
+    which listing it is.
+  - A stop on `SU.PA` would still never hold an order carried `SU.TO`.
+  - Break: a bare order now has to find every scoped file whose bare form is its key. That is a directory read per
+    order instead of a fixed set of paths, and it needs its own plant.
 - **O4b — exact symbol only.**
   - Break, measured: the bar loop's orders carry the vendor spelling (`BTC-USD.CC`) and the live loop the bare one
     (`BTC-USD`) (`instrument_keys` docstring). A stop written in one spelling misses the other sender. That is an

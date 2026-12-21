@@ -4,7 +4,6 @@ Run: py -3.14 research/data/R-CL796-four-steps/step1_measure.py <live repo root>
 Reads: data/kill_switch*.json (every depth), data/tester/registry.jsonl, data/tester/live_orders.jsonl,
 data/specifications/** instrument fields, the universe YAMLs and data/live/postonly_probe/*.jsonl. Writes nothing:
 the census is printed as JSON on stdout. No clock is read.
-of nobody (the output is a census of files as they are).
 """
 import json, sys
 from collections import Counter, defaultdict
