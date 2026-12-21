@@ -126158,9 +126158,14 @@ RULINGS: R-CL1440-1 PROVISIONAL, self-resolved; note READY. For Hussain to confi
 
 LEFTOVERS:
 ~~- R-CL1440-1, the READY ask (keep the factor dropped, report the fold), put to Hussain `CL-1440` (RULING)~~ *(struck 2026-12-21, A5: the parenthetical inside the text left the line untagged for handoff_check L; restated below)*
-- R-CL1440-1, the READY ask to keep the factor dropped and report the fold, put to Hussain `CL-1440` (RULING)
+~~- R-CL1440-1, the READY ask to keep the factor dropped and report the fold, put to Hussain `CL-1440` (RULING)~~ *(struck 2026-12-21, A5: a line under a struck line is not read as part of the block; carried in the LEFTOVERS block of the dated note below)*
 
 FILES. 7e7461ab, 3a99532b, 74304d27: `adaptive_apex/prospecting/edge_life.py` (new), `adaptive_apex/prospecting/life_remaining.py`, `adaptive_apex/research/readback_census.py`, `scripts/run_prospecting.py`, `tests/test_cl1440_edge_life.py`. Research: `research/R-CL1440-1-edge-life-four-steps.md` with its `.refetch.json` and `.verify.json` (af316b35, 21036ebf, 50c5a813). `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-21 (A5, for handoff_check L): the LEFTOVERS lines above are struck because handoff_check read the block as untagged and then as empty. The same leftover is restated here, once.*
+
+LEFTOVERS:
+- R-CL1440-1, the READY ask to keep the factor dropped and report the fold, put to Hussain `CL-1440` (RULING)
 
 ## Addendum 1802 — F204 / CL-1473 FIXED at d7b43f8f: a vendor-spelled INSTRUMENT stop now holds the live loop's bare-carried order; the four steps for A9's self-resolved readings R-CL796-1 to R-CL796-4 written; X14 GOV-Q7 closed with its evidence (session A6, worktree wt-A6, 2026-12-21)
 
