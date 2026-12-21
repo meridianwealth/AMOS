@@ -370,3 +370,44 @@ the criteria of pre-registration 1, and its verdict stands as recorded.
 claim is its intercept, Jensen) and the simulation (P1: E0 credits drift by 0.26 to 0.37 in share and about 0.2 of
 equity in fraction) agree that the defect is real. They DISAGREE on E3X. The share-level gate passes it, and the
 money-level reading shows it removes little of the credit. The disagreement is the finding taken to step 3.
+
+## 6. Step 3 again: the option refined after pre-registration 1, and the recommendation restated
+
+**Why a return.** Section 5's finding: E3X decides WHETHER a timer is sized on its intercept, but sizes it on its
+full mean, so a drift-only timer that passes the coin-like intercept test still gets the drift-inflated fraction
+(0.23 to 0.28 of equity against 0.08 to 0.13 for nothing). The money follows the numerator, so the numerator is
+what must change.
+
+**E3X-K, refined.** For a timing route only, the Kelly NUMERATOR is the exposure-matched intercept per informative
+step, alpha_x / x̄ = (the timer's mean return on the bars it held) − (its instrument's mean return over every bar
+of the window). Everything else is today's: the variance, the ruled shrink t²/(1 + t²) on the mean's t² (R-CL466-1
+unchanged), the quarter fraction, the cap, the 30-observation floor. Then:
+
+    fraction = min( E0 fraction ,  0.25 · shrink · min(alpha_x / x̄ / variance, FULL_KELLY_CAP) )   (0 if alpha_x ≤ 0)
+
+**The min with E0 is new in this step and is the sources' own bound.** Kelly's comparator is what the unbet capital
+earns (sources 1 and 2: cash here), so m / variance is the growth-optimal ceiling for this account. A timer that
+sat out a falling instrument has an intercept ABOVE its mean (live: `S-BG-11265`, numerator 0.00012 under E0 and
+0.00057 under the intercept), and sizing on the intercept would bet past the cash Kelly. The benchmark may only take
+credit away.
+
+**On the store (the six live timing legs SIZED or positive, numerators per informative step):** `S-BG-0238` 0.00150 →
+−0.00154 (sized zero: AMD's own window mean is 0.00305); `S-BG-14325` 0.00466 → 0.00127 (kept, about a quarter of
+today's fraction); `S-BG-11265` 0.00012 → capped at today's (the min). HOLD legs unchanged.
+
+**On the seen design seeds 1 and 2 (N = 1260, mean fraction; reported here as design, not scored):** a drift-only
+timer falls from 0.30-0.33 (E0) to 0.075 (Q 0.6) and 0.14-0.15 (Q 0.3), against a timer with nothing at 0.10-0.13.
+**The price:** a skilled timer with no drift keeps 0.94 of its E0 capital at Q 0.3 but only 0.72 to 0.73 at Q 0.6,
+because the window's benchmark mean is itself a noisy estimate subtracted from the signal (at N = 1260, its standard
+error 0.02 / sqrt(1260) = 0.00056 is the size of the planted intercept per held bar).
+
+**Considered and not tested (named for the ruling, not recommended):** estimating the instrument's drift from its
+longer cached history before the window, which would cut that noise. It changes what "beats holding" means (the
+expected premium, not the window's realised one), so it is a separate design, not a tuning of this one.
+
+**Recommendation, restated.** Adopt **E3X-K** for sizing: a timing route's Kelly numerator is its exposure-matched
+intercept, never more than today's fraction, sized zero when the intercept is not positive; the HOLD route and every
+ruled piece of the sizer unchanged. The price to put to Hussain: about a quarter of a skilled high-exposure timer's
+capital, measured on the gate. R-CL1135-2 (G6-2 by §51) stands as raised in section 3, not recommended.
+
+**Four-step: step 3 of 4 (restated after pre-registration 1)**
