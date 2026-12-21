@@ -126759,3 +126759,38 @@ FILES. `adaptive_apex/health/benchmark.py`, `tests/test_cl1488_k13_release_model
 
 LEFTOVERS:
 - no checker reads a store's per-row `release` stamp, so a superseded release's survivor writing after a cutover is seen by nothing; the K13 survivor plant now measures that, and CL-1281 / CL-1354 own the detector (tag ~~PEER CL-1281~~ corrected the same day by A12: handoff_check reads a bare row id) `CL-1281`
+
+## Addendum 1819 — F02-GATES-THAT-CANNOT-FAIL (session A14, worktree wt-A14): CL-1487 and CL-1485 FIXED; the cluster parked on R-CL1163-1 and on G0's first scored g3 resolutions; 2026-12-21
+
+*Routing from amos-assistant after addendum 1813: no split of CL-1163, CL-1492 or CL-1271 (they stay in F02); build CL-1487 and CL-1485 (A7's row) under the provisional claim on R-F02-1; CL-1493 is a LIMIT.*
+
+**Claim.** The provisional claim refused twice:
+- R-F02-1 did not cite CL-1492 by id. A dated line in its section 7 now names it (f0649d10b; no step re-opened; ask_readiness READY).
+- The clears of CL-1140 and CL-1258 lapsed when addendum 1813's Status cells changed those rows, and CL-1493 had none. amos-assistant re-cleared all three on their current cells (fac092f9, 3e692f41, and CL-1493's).
+
+**CL-1487 FIXED, cce151a03.** `ExecutionQualityVerdict` carries `worse_count` and the judging monitor's `min_for_pattern`.
+- `no_pattern_reason` names the cause: too_few, mixed or improvement. Before the fix, all three printed "fewer than 3 executions, so no pattern is claimed", and the note always used the module default rather than the monitor's own minimum.
+- too_few keeps the old words byte for byte. mixed reads "k of n executions worse, so the pattern is MIXED". improvement adds no count note.
+- No scenario verdict or oracle input moves: `consistent`, `worse_than_quoted` and `event` are unchanged.
+- Plants `tests/test_cl1487_quality_summary_cause.py` (worlds w7, w8 and w4 of R-F02-1 section 1.4, plus a monitor minimum of 5): on HEAD 7 failed (the 3 twins only on the new field); after, 7/7. Neighbours: 90 collected, 90 passed.
+
+**CL-1485 FIXED, 3a85c22f2.** `scripts/mc_f70_data_acts.py`'s S4 plant now reds S4 by an applied guess.
+- `--plant guess_small` removes the whole noise line, NOISE_K = 0 and NOISE_MIN_LOG = 0 (the s4_guess arm of `research/R-F70-S4-S5-check-wording.md` section 4).
+- S1's and S4's scopes read `SCOPE_NOISE_K`, the declared line captured at import before any plant runs.
+- No invariant, line, seed or healthy verdict changes. Seed 20261013 unplanted is GREEN 11/11, digest 1324f61213b7a819, on HEAD and after.
+- Planted, on HEAD: RED 9/11 with small_raw 0 (S4 starved, S1's scope widened). After: RED 7/11 with small_raw 150 and S4 red by applied guesses. S2, S3 and S7 also go red, because condition 3 is part of the line the plant removes.
+- Plants `tests/test_cl1485_f70_s4_plant.py`: both fail on HEAD's gate (the plant on small_raw 0); after, 2/2.
+
+Tests:
+- Closure set for the 4 changed paths (92 of 1422 files): 1847 collected, 1845 passed, 1 skipped, 1 failed. Live lane: 2 collected, 2 passed.
+- The 1 failure is `tests/test_cl1054_shadow_exit.py::test_plant_every_hand_flagged_shadowed_question_has_a_registration_day`. Its question list now holds HC.command.headroom (A6's F120 / CL-1476) and HC.release.rollback, neither of which this build touches. It is PEER, not OWN.
+
+**Parked.** F02 is released with waits-on R-CL1163-1 (with CL-1492's route) and on the first scored g3 resolutions (CL-1271, G0'). CL-1493 is carried as a LIMIT.
+
+RULINGS: none new. R-CL1163-1 (E1' plus the CL-1492 route) and R-CL1271-1 (G0') stand as addendum 1813 recorded them, PROVISIONAL and READY, with amos-assistant. CL-1487 and CL-1485 needed no ruling.
+
+LEFTOVERS:
+- H32.allocator.improving has no grading branch `CL-1493`
+- no route to amend a ported oracle `RULING CL-1492`
+
+FILES. `adaptive_apex/runtime/execution_quality.py`, `tests/test_cl1487_quality_summary_cause.py` (new), `scripts/mc_f70_data_acts.py`, `tests/test_cl1485_f70_s4_plant.py` (new), `research/R-F02-1-rulings-1163-1271.md`, and this addendum.
