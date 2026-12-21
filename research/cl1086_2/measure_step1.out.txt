@@ -1,0 +1,46 @@
+as_of 2026-12-21
+
+POOL ('breakout', 'ibkr') members 1 pooled_n 4
+  n 4 min 51.440 max 51.440 mean 51.440 sd 0.000
+  values [51.44, 51.44, 51.44, 51.44]
+  (c) contain limits min 78.353 max 78.353
+  (d) limits min 26.118 median 26.118 max 26.118
+
+POOL ('buy_and_hold', 'ibkr') members 33 pooled_n 33
+  n 33 min 20.171 max 176.063 mean 47.609 sd 39.686
+  values [136.161, 151.887, 31.405, 36.763, 50.075, 104.677, 35.747, 23.333, 92.367, 26.066, 33.881, 22.08, 23.003, 30.361, 28.807, 36.865, 76.068, 26.036, 27.311, 29.301, 40.922, 26.285, 46.743, 27.206, 24.242, 176.063, 20.171, 33.219, 39.797, 38.225, 25.333, 30.345, 20.344]
+  (c) contain limits min 35.017 max 303.679
+  (d) limits min 11.672 median 17.881 max 101.226
+  plug-in width at 30 26.493, at n 24.769; regime per member {'floor': 8, 'width': 25}; (d) met (plug-in) 8
+
+POOL ('buy_and_hold', 'kraken') members 1 pooled_n 1
+  n 1 values [80.0]
+
+POOL ('divergence', 'ibkr') members 1 pooled_n 1
+  n 1 values [26.388916625]
+
+POOL ('ma_cross', 'ibkr') members 2 pooled_n 11
+  values not rebuildable exactly (a member with n>1 and var>0)
+
+POOL ('ma_crossover', 'ibkr') members 1 pooled_n 1
+  n 1 values [76.0677]
+
+POOL ('macd', 'ibkr') members 1 pooled_n 7
+  values not rebuildable exactly (a member with n>1 and var>0)
+
+POOL ('rsi_reversion', 'ibkr') members 1 pooled_n 2
+  n 2 min 24.446 max 24.446 mean 24.446 sd 0.000
+  values [24.446, 24.446]
+  (c) contain limits min 43.603 max 43.603
+  (d) limits min 14.534 median 14.534 max 14.534
+
+POOL ('stoch_rsi', 'ibkr') members 1 pooled_n 5
+  n 5 min 23.535 max 23.535 mean 23.535 sd 0.000
+  values [23.535, 23.535, 23.535, 23.535, 23.535]
+  (c) contain limits min 43.736 max 43.736
+  (d) limits min 14.579 median 14.579 max 14.579
+
+POOL ('stretch_reversion', 'ibkr') members 3 pooled_n 12
+  values not rebuildable exactly (a member with n>1 and var>0)
+
+Ra per-venue max (c) contain limit: {'ibkr': 303.6789, 'kraken': 135.0}
