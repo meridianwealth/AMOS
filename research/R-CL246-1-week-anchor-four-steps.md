@@ -162,3 +162,27 @@ rate). ALT: the median days from the real family's first look to its first admis
 
 **Prediction, written now:** CONFIRM O1; O1-O3 within 0.01 of each other; O4 above them by several times the
 materiality.
+
+## 5. Step 4 results, round 1, against the pre-registration at cae9d3bb
+
+Gate `scripts/mc_rcl246_1_week_anchor.py` at d8d92fbd, committed alone after the pre-registration and run once as
+committed. Record `artifacts/mc_rcl246_1_week_anchor/run_2026-12-21.json`; console `research/cl246/gate_run_2026-12-21.txt`.
+
+| Seed | World | Window looks (median) | O1 Monday | O2 Saturday | O3 Sunday | O4 daily |
+|---|---|---|---|---|---|---|
+| 246 | NULL false-admission rate | 14 | 0.0902 | 0.0919 | 0.0917 | 0.1027 |
+| 2461 | NULL false-admission rate | 14 | 0.0922 | 0.0943 | 0.0935 | 0.1058 |
+| 246 | ALT median latency, days (share admitted) | 14 | 4 (0.392) | 3 (0.394) | 4 (0.394) | 1 (0.403) |
+| 2461 | ALT median latency, days (share admitted) | 12 | 5 (0.381) | 3 (0.388) | 4 (0.384) | 1 (0.394) |
+
+**Verdict, by the rule fixed at cae9d3bb: PLANT FAILED, no verdict.** O4 exceeds O1 by 0.0125 and 0.0136, inside the
+0.02 materiality at both seeds, so the gate did not show it can see the failure daily reading brings.
+
+**What the round does show, without deciding:** O1, O2 and O3 lie within 0.0021 of each other at both seeds, and daily
+reading is higher at both seeds, in the predicted direction but below the bar.
+
+**Why the plant failed, measured after the run (derived from data, the same store):** the window was drawn uniformly
+over the store's whole span (2022-01-16 to 2026-12-21), but 43,803 of its 44,109 looks fall in the last 26 weeks and
+30,112 in the last 13. Most windows held a handful of looks per family, so a daily reading had little new data to look
+at between weeks. The world was not the estate's current one. Nothing is concluded from round 1; a round 2 is
+re-registered below before its gate changes.

@@ -1,0 +1,128 @@
+{
+ "gate": "scripts/mc_rcl246_1_week_anchor.py",
+ "prereg": "cae9d3bb",
+ "R24": {
+  "red": [
+   "O4 (no mark, read daily): its NULL false-admission rate exceeds O1's by more than 0.02 at both seeds, so the gate can see the failure the ruling's 'read weekly' guards against"
+  ],
+  "green": [
+   "O2 (Saturday) and O3 (Sunday): each NULL false-admission rate within 0.02 of O1's (ISO Monday, shipped) at both seeds"
+  ],
+  "same_path": "every option reads the SAME replicate (the same window, the same family assignment, the same p draws) through the same shipped BH call; options differ only in which looks a reading day counts",
+  "seeds": {
+   "fixed": [
+    246
+   ],
+   "fresh": [
+    2461
+   ]
+  }
+ },
+ "store_looks": 44109,
+ "store_first": "2022-01-16",
+ "store_last": "2026-12-21",
+ "q": 0.15,
+ "families": 20,
+ "weeks": 13,
+ "reps": 2000,
+ "materiality": 0.02,
+ "by_seed": {
+  "246": {
+   "NULL": {
+    "O1": {
+     "false_admission_rate": 0.0902,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "O2": {
+     "false_admission_rate": 0.0919,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "O3": {
+     "false_admission_rate": 0.0917,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "O4": {
+     "false_admission_rate": 0.1027,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "window_looks_median": 14.0
+   },
+   "ALT": {
+    "O1": {
+     "false_admission_rate": 0.0881,
+     "alt_median_latency_days": 4.0,
+     "alt_admitted_share": 0.392
+    },
+    "O2": {
+     "false_admission_rate": 0.0894,
+     "alt_median_latency_days": 3.0,
+     "alt_admitted_share": 0.394
+    },
+    "O3": {
+     "false_admission_rate": 0.0887,
+     "alt_median_latency_days": 4,
+     "alt_admitted_share": 0.3935
+    },
+    "O4": {
+     "false_admission_rate": 0.1019,
+     "alt_median_latency_days": 1,
+     "alt_admitted_share": 0.4025
+    },
+    "window_looks_median": 14.0
+   }
+  },
+  "2461": {
+   "NULL": {
+    "O1": {
+     "false_admission_rate": 0.0922,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "O2": {
+     "false_admission_rate": 0.0943,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "O3": {
+     "false_admission_rate": 0.0935,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "O4": {
+     "false_admission_rate": 0.1058,
+     "alt_median_latency_days": null,
+     "alt_admitted_share": 0.0
+    },
+    "window_looks_median": 14.0
+   },
+   "ALT": {
+    "O1": {
+     "false_admission_rate": 0.0856,
+     "alt_median_latency_days": 5,
+     "alt_admitted_share": 0.3805
+    },
+    "O2": {
+     "false_admission_rate": 0.0873,
+     "alt_median_latency_days": 3,
+     "alt_admitted_share": 0.3875
+    },
+    "O3": {
+     "false_admission_rate": 0.0869,
+     "alt_median_latency_days": 4.0,
+     "alt_admitted_share": 0.384
+    },
+    "O4": {
+     "false_admission_rate": 0.0978,
+     "alt_median_latency_days": 1.0,
+     "alt_admitted_share": 0.394
+    },
+    "window_looks_median": 12.0
+   }
+  }
+ },
+ "verdict": "PLANT FAILED: no verdict"
+}
