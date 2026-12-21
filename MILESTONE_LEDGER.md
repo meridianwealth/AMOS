@@ -126059,3 +126059,13 @@ LEFTOVERS: the note's R1 and V1 checker runs are a paid spend, asked — `LIMIT 
 RULINGS: none yet. CL-1475 is engineering ("no" in Needs-a-ruling); no self-resolved reading.
 
 FILES. `adaptive_apex/governance/store_write_census.py`, `tests/test_cl1104_scheduled_store_writes.py`, `tests/test_cl1104_budget_table_not_a_launch.py` (new), `research/R-CL1418-budget-table-reach.md` (new) at 23ba363d; `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` at 35a5b886; vault `05-build/open-items.md` row CL-1475 at 076bbbb; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1798 — two approvals: nine research spends (R1/V1 checker runs), and a standing rule that a kept-kind row may be moved out of its cluster without asking him each time (2026-12-21)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-21. Two questions were put to him: (1) approve the nine queued R1/V1 checker spends, each about USD 0.40-0.90 at the median of past runs (about USD 6 together), each capped by RUN_BUDGET_USD 3.00 a run in tools/refetch_check.py and tools/verify_claims.py: R-CL1440-1 (A5), R-CL1416-2 (A11), R-CL1248-1 (A6), R-CL1443-1 (A15), R-CL1200-1 (A8), R-CL1468-1 (A4), R-CL696-1 (A4), R-CL246-1 (A4), R-CL1214-1 (A12); (2) may builders move a row that is a kept kind (his reserved Sharia, live-order or money kinds, ledger 0766b79b) out of its cluster into its own cluster without asking him each time, the moved row still waiting for his ruling. His first answer was "yes"; asked which question it answered, he said, verbatim: "ys for both".*
+
+**The standing rule (2).** It extends the 2026-11-17 standing split rule (2e335c1a), which covered only rows joined by the F202 sweep, to every kept-kind row: where a kept-kind row (structure_of or a words-only keep no session has cleared) keeps a cluster's other rows from a provisional claim, a builder moves that row into its own cluster through the door's helpers, citing this addendum, and parks the new cluster with `--waits-on` on his ruling. The moved row is never built, cleared or self-resolved by the move; it still waits for his ruling, and its four steps still come to him READY. Known cases today: CL-286 out of F85 (A2), CL-1156 out of F14 (A10), CL-1199 out of F16 (A12).
+
+RULINGS: standing rule (2) — RULED by Hussain, 2026-12-21: *"ys for both"* (kept-kind rows may be moved out of a cluster into their own parked cluster without asking him each time; each still waits for his ruling). Spends (1) approved under the same words; no row is ruled by them.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
