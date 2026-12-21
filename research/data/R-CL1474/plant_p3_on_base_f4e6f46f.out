@@ -1,0 +1,4 @@
+tests\test_cl1474_adjusted_reader_census.py:114: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1474_adjusted_reader_census.py::test_the_proxy_fidelity_route_reads_the_adjusted_close_through_the_door[adjusted_close-True]
+1 failed, 1 passed in 1.64s

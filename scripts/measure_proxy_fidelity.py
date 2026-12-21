@@ -82,7 +82,15 @@ def _route_series(route, *, fetched_on: str, fetch: bool, cache=CACHE):
         except Exception as exc:                               # noqa: BLE001
             return [], f"trade route unreadable ({type(exc).__name__})"
     col = 5 if route.get("field") == "adjusted_close" else 4
-    return [(r[0], float(r[col])) for r in rows if r[col]], note
+    series = [(r[0], float(r[col])) for r in rows if r[col]]
+    if col == 5:
+        # F47 / CL-1474: the vendor's adjusted close is read at its own split
+        # records through the CL-1442 door (`split_records.cut_adjusted`), as
+        # every covered reader is; whole while `CUT_SERVED` is off, and never
+        # raises (`governance/adjusted_reader_census`).
+        from adaptive_apex.data_vendors.split_records import cut_adjusted
+        series = cut_adjusted(route["symbol"], series, kind="ohlcv", cache=cache)
+    return series, note
 
 
 def measure_registry(fetched_on: str, *, fetch: bool = True,
