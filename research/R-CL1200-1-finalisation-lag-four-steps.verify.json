@@ -3,22 +3,31 @@
  "note": "research/R-CL1200-1-finalisation-lag-four-steps.md",
  "claims": [
   {
-   "key": "0a76c27f3eebfb9d",
-   "claim": "Class: crypto; Split: fresh; R0 today: 0.311 (135); R5 (O5): 0.000 (L 30 h); R4 two-fetch: 0.087; R4 median deferral h: 17.6; R4 not yet consumable: 9",
+   "key": "0133072a932de820",
+   "claim": "Plant: P1 (stale then corrected; the LIMIT); R4 consumed before close + 40 h: 197; R4 consumed: 317; R4 revised share: 0.622; R0 revised share: 0.753; R4 not yet consumable: 43",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "all crypto fresh figures match",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
+   "why": "P1 197, 317, 0.6215, 0.7528, 43 match",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "10b2e9690bef2c88",
-   "claim": "The defect is larger on held-out bars than section 1.4 suggested. Under today's rule, 31-70% of crypto returns and 31-50% of US returns consumed on newborn bars were later rewritten by more than 1 bp.",
+   "key": "0472ddf6f1b3b097",
+   "claim": "the reused-holdout break, which is why (a) was not taken: the score set begins after every bar 03a26699 scored;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "crypto 0.704/0.311, US 0.311/0.501 match; 1 bp not checked",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Score set starts 2026-12-11, not the reused holdout",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
+   "key": "04e54af91adc5425",
+   "claim": "R-CL1200-1: what should T1 and the sweep do about provisional daily closes?",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
+   "why": "Question wording only in research note",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
    "key": "1867c96fbf95360a",
@@ -30,6 +39,15 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
+   "key": "1a7191aa35dfd600",
+   "claim": "Our 2026-12-10 readings favour O4 for crypto and fx, but they are not held out.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Gate 03a26699 scored bars to 12-10; readings not held out",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
    "key": "1c1feb364b4ecc01",
    "claim": "L_c is computed by a fixed procedure from the vintage ledgers (section 1.4's measure); nobody picks it:",
    "verdict": "LEAD",
@@ -39,94 +57,58 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "20d6f142b6444964",
-   "claim": "Class: US equity; Split: fresh; R0 today: 0.501 (445); R5 (O5): 0.493 (L 55 h; deferral 48.1 h); R4 two-fetch: 0.484; R4 median deferral h: 10.6; R4 not yet consumable: 9",
+   "key": "3267bf4674342e39",
+   "claim": "its gate (7d906e6a), whose admission run reads WAITING with C1 holding.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "all US fresh figures match",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Gate 7d906e6a, admission run WAITING, C1 holds",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "32f25c701bfdcd84",
-   "claim": "R-CL1200-1 (gate BLIND; nothing built): what should T1 and the sweep do about provisional daily closes?",
+   "key": "36022a5041e114c8",
+   "claim": "CL-1266's flag (addenda 1671 and 1674);",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:e01c9ddd",
-   "why": "commit names ask R-CL1200-1, gate BLIND, nothing built",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addenda 1671 and 1674 exist for CL-1266 flag",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "46ecb967a6ff7c35",
-   "claim": "It does little for US equity (31% to 28%, 50% to 48%).",
+   "key": "38da3033a917674d",
+   "claim": "Run: py -3.14 scripts/mc_cl1200_o4_two_fetch.py <live data/cache> --out artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json, 2026-12-18, read-only on the live store, exit code 3.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "US 0.311 to 0.278 and 0.501 to 0.484",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1774: admission run, exit code 3, read-only walk",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "4b437fdde8ca3df9",
-   "claim": "Run of record: py -3.14 scripts/mc_cl1200_settle_lag.py <live data/cache> --out artifacts/mc_cl1200_settle_lag.json, 2026-12-10 ~23:00Z, read-only on the live store, exit code 1.",
+   "key": "401b8447398997a1",
+   "claim": "gate 03a26699's BLIND verdict on O5 (section 5);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Gate 03a26699 BLIND, O5 dropped, section 5",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
+   "key": "438bbab22cde869b",
+   "claim": "The run of record on held-out bars, on or after 2026-12-31, decides between O4 and O3.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1774 OWED: run on/after 2026-12-31; GREEN→O4, RED→O3 stands",
+   "run": "b460ddb0-cff8-4603-bb57-53de12dc9e46"
+  },
+  {
+   "key": "4e146cc45c334f68",
+   "claim": "(b) pre-register O4 on held-out bars and score it once the record has 4 weeks of kept blocks, with CL-1266's flag meanwhile;",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
-   "why": "Exit 1 fits BLIND; run time unverified",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "5194d5c30cf45e00",
-   "claim": "It is dropped, as addendum 411 requires (\"drop the fix if it can't be made honest\").",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:e01c9ddd",
-   "why": "commit says O5 DROPPED; ledger carries the drop-the-fix text",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "52618dc5b7262626",
-   "claim": "The flag in (b) is the mechanism the judge's \"Fixed means (ii)\" already asks for.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "git:e01c9ddd",
-   "why": "judge's 'Fixed means (ii)' not found in sources read",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "53d1b522c8961287",
-   "claim": "This is the same finding as section 1.4 and step 2's finding 3 (no source explains the close+12-24 h rewrites).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "section 1.4 and finding 3 only in research notes",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "5da7de7a1299905c",
-   "claim": "C1, the procedure sees: FAILS. Plant P1 (every crypto bar rewritten until close + 40 h) gives crypto L = 15 h, not > 40 h.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "P1 L_h 15.0, C1 false",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "5e0bca8d43068595",
-   "claim": "US L = 55 h on 41).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "fresh US L 55 h, 41 revisions",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "62e24799de565bd3",
-   "claim": "Meanwhile build only CL-1266's FLAG, which marks a consumed return the vendor later rewrote, so nothing provisional is silently kept;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:e01c9ddd",
-   "why": "commit: build CL-1266's flag meanwhile",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "why": "Option (b) wording only in research note",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
    "key": "63a7a72aed6ca844",
@@ -138,103 +120,85 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "647f307c3a576353",
-   "claim": "This ask therefore goes to amos-assistant marked NOT READY on F2, with the BLIND verdict, which stands either way, because a BLIND gate builds nothing.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
-   "why": "BLIND builds nothing per git e01c9ddd; NOT READY ask unrecorded",
-   "run": "fe0db552-7c44-4e16-accb-80845bdb6d28"
-  },
-  {
-   "key": "6539523671866641",
-   "claim": "S8 (Croushore & Stark 2001;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
-   "why": "Only the research note's grading row says S8 not used",
-   "run": "fe0db552-7c44-4e16-accb-80845bdb6d28"
-  },
-  {
-   "key": "68f4edb2c11884b3",
-   "claim": "Class: crypto; Split: fixed; R0 today: 0.704 (135); R5 (O5): 0.704 (UNMEASURED); R4 two-fetch: 0.291; R4 median deferral h: 21.8; R4 not yet consumable: 32",
+   "key": "64515bbe89c807d0",
+   "claim": "What is owed. The run of record is the first run on or after 2026-12-31, with --out artifacts/mc_cl1200_o4_two_fetch.json, scored against C2 and C3 for crypto and fx.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "all crypto fixed figures match",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "scripts/mc_cl1200_o4_two_fetch.py",
+   "why": "Default out path, ADMIT_AT 12-31, C2/C3 criteria in script",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "6ab5eac495381220",
-   "claim": "On the fixed split every class is UNMEASURED (crypto 0 revisions, US 0, fx 2).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "Fixed split: crypto 0, US 0, fx 2 revisions",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "72e06fbf74909d6b",
-   "claim": "The readings (reported, not criteria): the held-out revised share of consumed returns, by rule.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "revised_share per rule is what the table reports",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "74050603f1413b00",
-   "claim": "The record is artifacts/mc_cl1200_settle_lag.json.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "Record exists, preregistration d9a79991 named",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "7444bbefe9527428",
-   "claim": "Why it is blind: a planted last-rewrite at 40 h is SEEN at whatever fetch comes last before 40 h, so the lags spread continuously between the close and 40 h with the fetch schedule.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
-   "why": "Explanation only in research note",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "7705a902ffacc69a",
-   "claim": "S3 (CoinGecko, \"up to 2 days\") is consistent with the fresh split's crypto L of 30 h and R4's 21.8 h deferral.",
+   "key": "6fae712c84507559",
+   "claim": "the vault, CL-1200's row;",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "vendor S3 claim not in a primary source",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Vault CL-1200 row not read",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "789c3c0bea97d5ef",
-   "claim": "Class: fx; Split: fresh; R0 today: 0.135 (222); R5 (O5): 0.135 (UNMEASURED); R4 two-fetch: 0.009; R4 median deferral h: 17.1; R4 not yet consumable: 11",
+   "key": "797a5374aa9da3c9",
+   "claim": "On GREEN, O4 for crypto and fx comes back as a proposal.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "all fx fresh figures match",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1774: on GREEN O4 returns as a proposal",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "79013911f2ba15aa",
-   "claim": "Class: US equity; Split: fixed; R0 today: 0.311 (444); R5 (O5): 0.311 (UNMEASURED); R4 two-fetch: 0.278; R4 median deferral h: 9.4; R4 not yet consumable: 9",
+   "key": "7d91c32408517b71",
+   "claim": "The o4e block, written before anything was scored: o4_score_bars = 317 (crypto 317, fx 484, US equity 716), against a minimum of 50.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "all US fixed figures match",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
+   "why": "317 deciding; crypto 317, fx 484, us 716; minimum 50",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "86005206c805b29d",
-   "claim": "By the pre-registration, O5 is NOT built.",
+   "key": "81e613e53a06fb1c",
+   "claim": "CL-1266's flag is what covers this case (built, addenda 1671 and 1674).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "Verdict BLIND; no lag built per notes",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1774 cites CL-1266 flag, addenda 1671 and 1674",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
+   "key": "88c44a9bd89234b2",
+   "claim": "this pre-registration (06048f78);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1774 names pre-registration 06048f78; git not checked",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
+   "key": "8b1d937cd6046cf3",
+   "claim": "It is not built by this note.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1774: a rule in a decision path, not built",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
+   "key": "8b4f2ed9200bf6e2",
+   "claim": "the code, bar_completeness.py line 353;",
+   "verdict": "STALE",
+   "said": "STALE",
+   "file": "adaptive_apex/data_vendors/bar_completeness.py",
+   "why": "Line 353 now a comment; check at line 429",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
+   "key": "8d0c49efe7e9c692",
+   "claim": "Simulation leg: scripts/mc_cl1200_o4_two_fetch.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1200_o4_two_fetch.py",
+   "why": "Script exists as gate 7d906e6a",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
    "key": "8d4f270c0f070b9a",
@@ -246,22 +210,13 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "9102c336100a0c9c",
-   "claim": "US equity has no rule here that works. Neither O4 nor a 55 h lag brings its rate down materially.",
+   "key": "9314f723c2e70755",
+   "claim": "Verdict: WAITING, as pre-registered. The record ends at 2026-12-18 16:49Z, before the admission date of 2026-12-31, so no real bar was scored.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "US R5 0.493 and R4 0.484 barely below R0 0.501",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "9369090c278fce92",
-   "claim": "O4 (two-fetch stability) is the strongest rule the readings show, and it was NOT pre-registered as the candidate. It cuts fx from 13% to about 1% and crypto from 70% / 31% to 29% / 9%, at a median deferral of 10-22 h.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "fx and crypto R4 drops match; commit says not pre-registered",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
+   "why": "verdict WAITING; record_end 12-18 before admit 12-31",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
    "key": "944fa0e8d1357c12",
@@ -273,13 +228,13 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "952e1f32dd0ca13b",
-   "claim": "The step-1 break of O5 (\"the gap rule is itself chosen a priori\") is the one that broke it.",
+   "key": "965b264be2a78710",
+   "claim": "Recommendation: (b), taken and built PROVISIONAL under Hussain's 2026-12-18 direction. Built:",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
-   "why": "Attribution to step-1 break only in note",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
+   "why": "Ledger confirms (b) provisional; wording only in note",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
    "key": "968a6569da422bd9",
@@ -291,6 +246,15 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
+   "key": "977218a8bc3b37d3",
+   "claim": "The record is artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
+   "why": "File exists with the stated admission record",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
    "key": "9b9cb8bb837ccb57",
    "claim": "Take the own-bar revisions of class c (back-adjustments excluded, which are CL-1266's), with their lag lower bounds lo > 0.",
    "verdict": "LEAD",
@@ -298,15 +262,6 @@
    "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
    "why": "Procedure step stated only in research note",
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "9d5eea64b5f05550",
-   "claim": "Croushore 2011): NOT USED. Only the citation and abstract were read.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
-   "why": "Only the note states citation and abstract only were read",
-   "run": "fe0db552-7c44-4e16-accb-80845bdb6d28"
   },
   {
    "key": "9e85741716f5bcef",
@@ -345,6 +300,24 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
+   "key": "ad97ce050f9d2bba",
+   "claim": "Plant: P3 (unstable to 40 h); R4 consumed before close + 40 h: 0; R4 consumed: 269; R4 revised share: 0.000; R0 revised share: 0.753; R4 not yet consumable: 91",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
+   "why": "P3 figures 0, 269, 0.0, 0.7528, 91 match",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
+   "key": "b0a8e59e7203523c",
+   "claim": "the research, CoinGecko's \"may be revised for up to 2 days\" (S3) and our held-out readings (section 5).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
+   "why": "S3 quote appears only in research note",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
+  },
+  {
    "key": "b28482404e40f0d2",
    "claim": "Plants. A planted vendor that rewrites every bar at close + 40 h must move crypto's L_c past 40 h (the procedure must SEE it).",
    "verdict": "VERIFIED",
@@ -354,30 +327,12 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "b429556b01c7ab36",
-   "claim": "Class: other equity; Split: both; R0 today: 0.000 (16 / 15); R5 (O5): UNMEASURED; R4 two-fetch: 0.000; R4 median deferral h: 9.8 / 7.7; R4 not yet consumable: 0",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "other-equity figures match",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
    "key": "b8bf39e9f663ef34",
    "claim": "The deciding inputs, the criteria and their materiality are fixed in the pre-registration, not here.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
    "why": "Pre-registration text only in note",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "ba026603ab839275",
-   "claim": "The record is too short for the fixed split. Kept blocks begin 2026-12-03, so the first half of each class's window holds almost no recoverable revisions.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
-   "why": "Kept-block start date unchecked in data",
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
@@ -390,49 +345,22 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "c29287b413083bc2",
-   "claim": "(b) pre-register O4 against R0 on a record of at least 4 weeks of kept blocks (kept since 2026-12-03, so from about 2026-12-31), with C1 plants that O4 must see.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:e01c9ddd",
-   "why": "commit: pre-register O4 on 4+ weeks, kept since 12-03",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "key": "caaab139d249b971",
+   "claim": "Plant: P2 (no rewrites); R4 consumed before close + 40 h: n/a; R4 consumed: 317; R4 revised share: 0.000; R0 revised share: 0.000; R4 not yet consumable: 43",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json",
+   "why": "P2 R4_consumed_before_40h is 197, not n/a",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
-   "key": "d179113773f97e79",
-   "claim": "F2 is not met, and only a replication repairs it. The gate wrote no o4e record of its deciding input (settle_lag_fit_half) read before scoring.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1200_settle_lag.py",
-   "why": "Gate script and record contain no o4e or fit_half record",
-   "run": "fe0db552-7c44-4e16-accb-80845bdb6d28"
-  },
-  {
-   "key": "daeb16ca96ed423f",
-   "claim": "Class: LSE; Split: both; R0 today: 0.208 / 0.625 (24); R5 (O5): UNMEASURED; R4 two-fetch: same as R0; R4 median deferral h: 8.5; R4 not yet consumable: 0",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "LSE figures match, R4 equals R0",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "e76bb869285bf532",
-   "claim": "The fit read 180 revisions and split them at a 11.3 h gap into a bulk of 45 (lo max 14.2 h) and a tail of 135.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "180 revisions, gap 11.34, bulk 45, tail 135",
-   "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "eeecc41b4c6fb1b8",
-   "claim": "Class: fx; Split: fixed; R0 today: 0.131 (229); R5 (O5): 0.131 (UNMEASURED); R4 two-fetch: 0.005; R4 median deferral h: 11.9; R4 not yet consumable: 28",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "all fx fixed figures match",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
+   "key": "e670f5134596bfcb",
+   "claim": "Agreement: the code, the vault and the research agree that the trusted prefix consumes provisional daily closes:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
+   "why": "Three-way agreement stated only in research note",
+   "run": "420aad24-3c6c-48f9-8eda-bf8556404269"
   },
   {
    "key": "f0b0686229a33832",
@@ -444,24 +372,6 @@
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
   },
   {
-   "key": "f23eb28ebced81e9",
-   "claim": "O5 as specified cannot be adopted. It is BLIND (C1), and on a one-week record it cannot even fit a lag on the fixed split.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "verdict BLIND, C1 false, fixed L null",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "f5b224f3a6cedbe3",
-   "claim": "C3 could therefore not be scored on any class, and C2 was vacuous on the fixed split.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1200_settle_lag.py",
-   "why": "C2/C3 default true, unmeasured classes skipped, R5 equals R0",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
    "key": "f6a34607b04ebfa7",
    "claim": "Step-1 options, carried: O1 (the max) loses to the tail.",
    "verdict": "LEAD",
@@ -469,24 +379,6 @@
    "file": "research/R-CL1200-1-finalisation-lag-four-steps.md",
    "why": "Step-1 carry only in research note",
    "run": "c0eb56fa-ff68-44c4-ae05-df54be5501b8"
-  },
-  {
-   "key": "f8637da9c4997554",
-   "claim": "(a) build O4 (two agreeing post-close fetches) PROVISIONAL now, on these readings.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "git:e01c9ddd",
-   "why": "option (a) wording not seen; commit recommends (b)",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
-  },
-  {
-   "key": "fff1b6a81f6c682c",
-   "claim": "Only the odd/even split measured anything (crypto L = 30 h on 53 revisions;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1200_settle_lag.json",
-   "why": "fresh crypto L 30 h, 53 revisions; fixed UNMEASURED",
-   "run": "afa3f343-10a0-4164-8bdc-966d1592bc4a"
   }
  ],
  "runs": [
@@ -516,6 +408,24 @@
    ],
    "claims": 4,
    "as_of": "2026-12-10"
+  },
+  {
+   "session_id": "420aad24-3c6c-48f9-8eda-bf8556404269",
+   "cost_usd": 0.338429,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "b460ddb0-cff8-4603-bb57-53de12dc9e46",
+   "cost_usd": 0.21240789999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-21"
   }
  ]
 }

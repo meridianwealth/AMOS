@@ -476,7 +476,7 @@ Run: `py -3.14 scripts/mc_cl1200_o4_two_fetch.py <live data/cache> --out artifac
 | Plant | R4 consumed before close + 40 h | R4 consumed | R4 revised share | R0 revised share | R4 not yet consumable |
 |---|---|---|---|---|---|
 | P3 (unstable to 40 h) | 0 | 269 | 0.000 | 0.753 | 91 |
-| P2 (no rewrites) | n/a | 317 | 0.000 | 0.000 | 43 |
+| P2 (no rewrites) | ~~n/a~~ 197 | 317 | 0.000 | 0.000 | 43 |
 | P1 (stale then corrected; the LIMIT) | 197 | 317 | 0.622 | 0.753 | 43 |
 
 * P3: R4 waits out an unstable vendor and consumes only final values.
@@ -505,8 +505,10 @@ Nothing in a decision path changes until the run of record reads.
 **Simulation leg:** scripts/mc_cl1200_o4_two_fetch.py
 
 **Agreement:** the code, the vault and the research agree that the trusted prefix consumes provisional daily closes:
-* the code, `bar_completeness.py` line 353;
+* the code, `bar_completeness.py` ~~line 353~~ line 429 (`if last_close <= moment:`, which returns every bar trusted);
 * the vault, CL-1200's row;
 * the research, CoinGecko's "may be revised for up to 2 days" (S3) and our held-out readings (section 5).
 
 They disagree on the cure, and that is why nothing enters the decision path yet. The literature has no source stating when an EODHD bar is final (step 2). Our 2026-12-10 readings favour O4 for crypto and fx, but they are not held out. US equity rewrites arrive after two agreeing fetches, so no rule here cures them. The run of record on held-out bars, on or after 2026-12-31, decides between O4 and O3.
+
+*Dated correction, 2026-12-21 (session A8, from the approved V1 checker run, addendum 1798):* two cells above are corrected in place. (1) P2's "R4 consumed before close + 40 h" read `n/a`, but the record `artifacts/mc_cl1200_o4_two_fetch_admission_20261218.json` carries `/C1/plants/P2/R4_consumed_before_40h` = 197. The verifier marked it WRONG. C1 reads that column for P3 only, so the verdict (C1 HOLDS) does not move. (2) The code citation drifted: `bar_completeness.py` line 353 is now a comment, and the cited behaviour (the trusted prefix takes every bar once the last close has passed) is at line 429. The verifier marked it STALE.

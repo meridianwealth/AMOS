@@ -3,6 +3,13 @@
  "note": "research/R-CL1200-1-finalisation-lag-four-steps.md",
  "rows": [
   {
+   "key": "282d5ba9717a7fbf",
+   "url": "https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-u.s.-equities-auction-process/openingclosing-auction/official-closing-price",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Close-dissemination and 20:00 ET seen only via summary.",
+   "run": "b5b14656-0d25-4045-b9c4-4c5267a0f9f0"
+  },
+  {
    "key": "37182c45eb889a59",
    "url": "https://docs.kaiko.com/rest-api/general/getting-started/api-output/market-open-and-close",
    "verdict": "VERIFIED",
@@ -24,6 +31,13 @@
    "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
   },
   {
+   "key": "bc7867e2a196669b",
+   "url": "https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-u.s.-equities-auction-process/openingclosing-auction/official-closing-price",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Row has no quote; same URL as S03, summary only.",
+   "run": "b5b14656-0d25-4045-b9c4-4c5267a0f9f0"
+  },
+  {
    "key": "bd8054526e9e9506",
    "url": "https://eodhd.com/llms-full.txt",
    "verdict": "VERIFIED",
@@ -31,11 +45,25 @@
    "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
   },
   {
+   "key": "bedf83d6c562d3d1",
+   "url": "https://scholarship.richmond.edu/economics-faculty-publications/2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary; metadata matched.",
+   "run": "b5b14656-0d25-4045-b9c4-4c5267a0f9f0"
+  },
+  {
    "key": "c2d57f4f9c07932b",
    "url": "https://docs.coingecko.com/reference/coins-id-ohlc.md",
    "verdict": "VERIFIED",
    "why": "Both quoted sentences returned; compliance-page note unchecked",
    "run": "d451f75b-e5c4-4a8f-9982-134e01d0f3da"
+  },
+  {
+   "key": "e23ab4033a31ab69",
+   "url": "https://ideas.repec.org/p/nbr/nberwo/1939.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary; abstract says errors large.",
+   "run": "b5b14656-0d25-4045-b9c4-4c5267a0f9f0"
   },
   {
    "key": "ffc01fd2d26614b0",
@@ -54,6 +82,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 6
+  },
+  {
+   "session_id": "b5b14656-0d25-4045-b9c4-4c5267a0f9f0",
+   "cost_usd": 0.1002303,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
   }
  ]
 }
