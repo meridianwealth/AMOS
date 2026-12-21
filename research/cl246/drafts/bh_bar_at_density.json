@@ -1,0 +1,28 @@
+{
+ "fault": "**[STATISTICS]** The breadth screen leg's ruled bar, BH at q 0.15 read weekly (dated note under addendum 1232), admits about 0.37 of null families over 13 weekly reads at the KC4 pool's current look density (about 1,160 screen looks a family in 13 weeks). BH controls each single reading, and 13 readings of accumulating data compound it. A6's loss chose the bar at a lower look density and never measured this one, so the ruled bar's false-admission rate at today's density is unruled",
+ "where": "`adaptive_apex/research/breadth_admission.py` (`SCREEN_FDR_Q`, `screen_leg`, `week_mark`); `research/R-CL246-CL247-breadth-ruling-words.md` (A6's loss, the ruled figures); `scripts/mc_rcl246_1_week_anchor.py` (the measurement)",
+ "today": "inert: 0 of 44,109 screen looks carry a p-value, so every family reads UNMEASURED; once CL-76's calibrated p arrives (register row L09), the ruled reading would admit about 0.37 of null families a quarter at this density",
+ "evidence": "measured 2026-12-21 (session A4, F76 / R-CL246-1): scripts/mc_rcl246_1_week_anchor.py round 2 (pre-registration 5b2873b1, gate 49400c1d, results 37b8f844, record artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json). 20 families, 13-week windows within the store's last 26 weeks (median 23,233 looks a window), 500 replicates a seed, independent Uniform(0,1) nulls. NULL false-admission rate at the ISO Monday mark: 0.3736 (seed 2462) and 0.3786 (seed 24620); read daily: 0.4901 and 0.4975. research/R-CL246-1-week-anchor-four-steps.md section 6",
+ "why": "once p-values arrive, an admission bar that passes more than a third of pure-noise families a quarter lets noise into the reference book; whether the ruled q 0.15 still stands at this density is Hussain's (R2 / the 46.3 route, with its own four steps), and nothing about the bar may change in a build",
+ "owner": "eng",
+ "needs_ruling": "**YES** — whether BH at q 0.15 read weekly still holds at today's look density, or the looks are scoped to a phase or the bar is re-set (the 46.3 / R2 route, four steps owed)",
+ "fault_class": "K01",
+ "class_comment": "R-CL246-1 finding: the ruled BH q 0.15 weekly bar admits ~0.37 of null families per 13 weeks at today's density",
+ "owner_module": "adaptive_apex/research/breadth_admission.py",
+ "new_cluster": {
+  "key": "F354-BREADTH-BAR-AT-DENSITY",
+  "mechanism": "the breadth screen leg's ruled admission bar (BH q 0.15 read weekly) was chosen on a look density lower than the pool's current one, and repeated weekly reads of accumulating looks compound its false admission; whether the bar holds at today's density is unruled",
+  "files": [
+   "adaptive_apex/research/breadth_admission.py"
+  ],
+  "tier": 2,
+  "note": "logged 2026-12-21 by session A4 at amos-assistant's word, from R-CL246-1's step 4 round 2 (research/R-CL246-1-week-anchor-four-steps.md section 6); inert until CL-76 / L09 lands calibrated p-values; changing the ruled bar is the 46.3 / R2 route with its own four steps"
+ },
+ "not_joined": {
+  "F76-BREADTH-RULING-WORDS": "F76's mechanism is reading the ruling's words into code (which bar and which cadence), which is built and closing; this row asks whether the ruled bar itself holds at a density its loss never measured, a ruling question that would hold F76 open"
+ },
+ "assign_to": {
+  "session": "amos-assistant",
+  "handed_by": "amos-assistant"
+ }
+}

@@ -3351,6 +3351,15 @@ CLUSTERS = (
         tier=3,
         note="logged 2026-12-21 by A3 from F262 / CL-1400's L04 re-score; carrier for CR-BARCLOSE-OWNER after CL-1400 folds; placeholder owner amos-assistant, who hands it DECLINED PROPOSALS at intake — F281-PROVENANCE-VENUE-LABEL: its mechanism is a missing exchange-of-origin field; this is a sidecar never rewritten at all; F319-REPEATED-BAR-STAMPS: its mechanism is repeated bar stamps in published rows; this is pre-schema sidecars no fetch rewrites; F43-TRUSTED-PREFIX-UNENFORCED: its mechanism is the trusted-prefix exclusion reaching the loop, which is built; this is fourteen files the schema writers never reach.",
     ),
+    Cluster(
+        key="F354-BREADTH-BAR-AT-DENSITY",
+        mechanism="the breadth screen leg's ruled admission bar (BH q 0.15 read weekly) was chosen on a look density lower than the pool's current one, and repeated weekly reads of accumulating looks compound its false admission; whether the bar holds at today's density is unruled",
+        rows=("1478",),
+        founded_on=("1478",),
+        files=("adaptive_apex/research/breadth_admission.py",),
+        tier=2,
+        note="logged 2026-12-21 by session A4 at amos-assistant's word, from R-CL246-1's step 4 round 2 (research/R-CL246-1-week-anchor-four-steps.md section 6); inert until CL-76 / L09 lands calibrated p-values; changing the ruled bar is the 46.3 / R2 route with its own four steps DECLINED PROPOSALS at intake — F76-BREADTH-RULING-WORDS: F76's mechanism is reading the ruling's words into code (which bar and which cadence), which is built and closing; this row asks whether the ruled bar itself holds at a density its loss never measured, a ruling question that would hold F76 open.",
+    ),
 )
 
 

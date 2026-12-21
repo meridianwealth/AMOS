@@ -4001,6 +4001,9 @@ FAULT_CLASS: Dict[str, str] = {
     # breadth feeds read vendor adjusted closes over windows the CL-1442 break
     # reading cannot read
     "CL-1480": "K04",
+    # R-CL246-1 finding: the ruled BH q 0.15 weekly bar admits ~0.37 of null
+    # families per 13 weeks at today's density
+    "CL-1478": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
