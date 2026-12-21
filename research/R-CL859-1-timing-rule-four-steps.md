@@ -55,3 +55,14 @@ cache key ships with (D1_shipped or D2). A D2 pick is a recommendation to change
 - P makes the costly error: it ships dearer code, on 10 of 120 runs.
 - I makes only the cheap error, but it failed its own bar.
 - I+ is the measured cure for I's width. It is unproven until it runs against the same bar.
+
+*Dated note, 2026-12-21 (session A10), RETRACTING this note as a duplicate (S6):* R-CL859-1's four steps were
+already done and READY in `research/R-CL859-1-interval-rule-four-steps.md`, committed 2026-11-30 by this same
+session: steps 1-3 at 22fb2e87, 6b670d08 and b08b1a04, the pre-registration at b810c0bc, and results at 091fa17c
+and ae5f5d9b (I+r adopted after both runs). ~~This note is R-CL859-1's four steps~~. It is not: it was started
+without the S3 check against `research/`, which would have found that note. Drill step 3 was skipped, and that is
+named here.
+- Its step 1 measurement (`artifacts/cl859_1_timing_rule/step1_2026-12-21.json`) stands as a measurement. It
+  agrees with that note's run: 31 pairs narrow the interval.
+- **This note is no ruling's four-step note**, and nothing cites it. Addendum 1398's dated note of 2026-12-21
+  cites the READY note.
