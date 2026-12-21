@@ -126524,3 +126524,55 @@ LEFTOVERS:
 - drop_attention_level unapplied: draft row for F327, owner routed to amos-assistant `CL-1443`
 
 FILES. `adaptive_apex/research/creation_feedback.py`, `scripts/loop_background.py`, `tests/test_cl1443_class_weight_reader.py` (new), `research/data/R-CL1443/` (plants, focused, fault draft) at a19b39da; `research/data/R-CL1443/cl1443_fix_blast.json` with this addendum; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1813 — F02-GATES-THAT-CANNOT-FAIL (session A14, worktree wt-A14): CL-1140 and CL-1258 FIXED; R-CL1163-1 and R-CL1271-1 four steps READY, R-CL1163-1's provisional build WITHDRAWN at build (CL-1492); CL-1169 and CL-1170 split to F349 with their own READY note; 2026-12-21
+
+*Dispatched 2026-12-18 from batch B-2026-12-18 (Hussain: "approved").*
+
+**Split.** CL-1169 and CL-1170 ([COMPLIANCE], kept) moved to F349-COMPLIANCE-GATE-KEPT-KINDS at 2dd880a0 under addendum 1798. amos-assistant parked F349.
+
+**R-F349-1** (`research/R-F349-1-rulings-1169-1170.md`) reads READY:
+- step 1 894f87f3, prereg c03887f7, gate e1508a73 (corrected alone at 0770196b, disclosed), results b5898960.
+- R1 7/7. V1: one WRONG, corrected by strike and re-run.
+- Recommendations: R-CL1169-1 = K3' (one strict, dated sign-off reading for all 5 readers; the live record stays OPEN); R-CL1170-1 = G3' (a dated g1_ready through resolve; reads NOT READY today on BTC-USD/kraken, expired 2026-11-30); K2 (a required expiry) asked separately.
+- Sent to Hussain through amos-assistant. Nothing built.
+
+**R-F02-1** (`research/R-F02-1-rulings-1163-1271.md`) reads READY:
+- steps 1-3 c72545d2, 05b00585, 81bc27e1; prereg a45b51dd; gate `scripts/mc_f02_e2_4_oracle.py` alone at 301c8024; results 59af12bb; R1 6/6, V1 46/46 (records 44115575a, spend under addendum 1809).
+- **R-CL1163-1 = E1'**: E2-4's oracle passes only where an instrument is worse than quoted AND consistent, read per instrument from the monitor's own verdict. ADOPT on both seeds:
+  - today's oracle passes 0.61 / 0.59 of worlds with no instrument worse, E1' 0.0052 / 0.0041;
+  - true stressors: E1' 0.80, today's oracle 0.65.
+- **Provisional build WITHDRAWN at build** (note section 7):
+  - `family_e.py` is a byte-pinned Meridian port (`tests/test_scenario_oracle_fidelity.py`, hash plus direct comparison; S14). An edit is an S1 regression, and no route exists to amend a ported oracle.
+  - Logged as **CL-1492** (ruling YES), so the ruling now has two parts: adopt E1', and the route (an amendment layer, or a governed re-port).
+  - Step skipped (drill step 23): step 3, the oracle pin not read at step 1.
+- **R-CL1271-1 = G0'**: no g3 or g4 line and no extraction comparison now.
+  - Why: no A or B basis; Harvey & Liu call the fixed 50% haircut "a serious mistake"; 0 of 7 g3 resolutions scored; no creation pass since 2026-10-29.
+  - The open part waits for the first scored resolutions. No build.
+- Claim admitted PROVISIONAL after amos-assistant cleared the word-only keeps on CL-1140, CL-1258 and CL-1271 (cells 373ffa8e, b6302fe0, a933f1f4).
+
+**CL-1258 FIXED, db4b68686.** `ApprovalLedger.requires_approval` takes a structured `request`.
+- A resolver that raises, a missing resolve(), or an answer with no `permitted` now REQUIRES approval and is kept in `resolver_failures()`.
+- No authority configured stays the reserved set alone (the scenario builders' construction, so no K3 verdict moves).
+- Plants `tests/test_cl1258_approval_fails_closed.py`: on HEAD 6 failed, 3 twins passed; after, 9/9.
+
+**CL-1140 FIXED, 08adb7f00.** `H32.creation.improving` grades the focus arms' new finds against the Poisson lower control limit of their own earlier rate.
+- Windows 14/28/56 days; one-sided 0.00135, Bonferroni-divided. Both chosen a priori; the store was measured before the choice, which is disclosed in the code.
+- Focus against shadow is recorded and not graded.
+- Live: AMBER (56 days: 2 finds in 14,698 looks against 17.6 expected, p = 3.9e-6).
+- Plants `tests/test_cl1140_creation_improving_trend.py`: on HEAD 4 failed, 2 twins passed; after, 6/6.
+- `tests/test_health_creation_learning.py::test_focus_beating_its_shadow_slice_is_improving_green` changed by function identity (it pinned the circular grade): 10 collected before, 10 after.
+
+Tests:
+- CL-1258 neighbours: 283 collected, 283 passed (274 existing).
+- CL-1140 neighbours (22 files): 509 collected, 509 passed (503 existing).
+- Cluster table: 36 collected, 36 passed.
+
+RULINGS: R-CL1163-1 (E1' plus the amendment route, CL-1492) and R-CL1271-1 (G0') — PROVISIONAL recommendations, READY, routed to amos-assistant; nothing of R-CL1163-1 built. R-CL1169-1, R-CL1170-1 and the K2 contract question (F349) are READY with Hussain. CL-1140 and CL-1258 needed no ruling.
+
+LEFTOVERS:
+- ExecutionQualityVerdict.summary names the wrong cause `CL-1487`
+- no route to amend a ported oracle `RULING CL-1492`
+- H32.allocator.improving has no grading branch `CL-1493`
+
+FILES. `adaptive_apex/runtime/approval_ledger.py`, `adaptive_apex/health/learning_health.py`, `tests/test_cl1258_approval_fails_closed.py` (new), `tests/test_cl1140_creation_improving_trend.py` (new), `tests/test_health_creation_learning.py`, `research/R-F02-1-rulings-1163-1271.md`, `research/R-F349-1-rulings-1169-1170.md`, `research/f02/`, `research/f349/`, `scripts/mc_f02_e2_4_oracle.py`, `scripts/mc_f349_signoff_contract.py`, `artifacts/f02_step1/`, `artifacts/f02_e2_4_oracle/`, `artifacts/f349_step1/`, `artifacts/f349_signoff_contract/`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (door lines CL-1487, CL-1492, CL-1493, and A15's CL-1494), and this addendum.
