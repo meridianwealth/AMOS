@@ -6,6 +6,7 @@ then build the recommendation PROVISIONAL. Leads carried from A5's
 `research/R-F68-2026-12-21-station1-leads.md` (21036ebf). The cluster's drill note is
 `research/R-F68-2-forward-cost-basis.md`.
 
+
 **Four-step: step 3 of 4**
 
 ## 1. The question
@@ -130,12 +131,12 @@ RULINGS: none yet.
 Fetched 2026-12-21 by a research leg (full text read where marked; quotes verbatim). Grades: A primary
 regulation or peer-reviewed; B practitioner self-published selling something; C marketing or anecdote.
 
-| grade | source | quoted | what it bears on |
+| grade | source | quoted | what it bears on (A here: regulation text, or peer-reviewed and replicated; the 22e-4 text is a PROPOSAL, not adopted) |
 |---|---|---|---|
-| A (regulation text) | SEC Rule 10b-18, 17 CFR 240.10b-18 (a)(1) and (b)(4), https://www.law.cornell.edu/cfr/text/17/240.10b-18 | "ADTV means the average daily trading volume reported for the security during the four calendar weeks" "preceding the week in which the Rule 10b-18 purchase is to be effected"; purchases "effected on any single day must not exceed 25 percent of the ADTV for that security" | a one-day participation cap measured over the last FOUR WEEKS (about 20 bars), lagged a week; a mean, not a median. Scope: an issuer's buy-back safe harbour, not a cost estimate |
-| A (regulation text) | SEC Rule 144(e)(1)(ii), 17 CFR 230.144, https://www.law.cornell.edu/cfr/text/17/230.144 | "The average weekly reported volume of trading in such securities ... during the four calendar weeks" "preceding the filing of notice" | a volume ceiling read over the last four weeks. Scope: affiliate resales |
-| A (regulator's text, a PROPOSAL, not adopted) | SEC proposed Rule 22e-4 amendments, 87 FR (16 Dec 2022), Rel. 33-11130, section II.A.1, https://www.govinfo.gov/content/pkg/FR-2022-12-16/html/2022-24376.htm | "as measured over the preceding 20 business days." "The 20 business day period is intended to strike a balance between longer periods that are less reflective of current conditions and shorter periods that can be skewed easily by an abnormally high or low volume day." It cites vendor models with "data lookback periods of 30 days or more that made them slowly adjust to changing market conditions"; funds' look-backs ranged "from 10 days to 6 months" (fn. 90) | the closest use to ours (a participation share of ADV setting how much can be traded), and the one text that weighs both failure modes. Weight: a proposal; its adoption was dropped in 2024 (secondary law-firm summaries only, not read at source), so it shapes, it does not decide |
-| A (peer-reviewed, the square-root law widely replicated) | Toth et al. 2011, Phys. Rev. X 1, 021006, section 1 and Fig. 1, https://arxiv.org/html/1105.1694v3 | "V the daily traded volume, both quantities measured contemporaneously to the trade"; "sigma and V are the daily volatility and daily volume measured the day the metaorder is executed" | the V that governs impact is the CURRENT day's, which no window has ex ante; it argues for a current-conditions estimate and against any history that reaches back decades |
+| A | SEC Rule 10b-18, 17 CFR 240.10b-18 (a)(1) and (b)(4), https://www.law.cornell.edu/cfr/text/17/240.10b-18 | "ADTV means the average daily trading volume reported for the security during the four calendar weeks" "preceding the week in which the Rule 10b-18 purchase is to be effected"; purchases "effected on any single day must not exceed 25 percent of the ADTV for that security" | a one-day participation cap measured over the last FOUR WEEKS (about 20 bars), lagged a week; a mean, not a median. Scope: an issuer's buy-back safe harbour, not a cost estimate |
+| A | SEC Rule 144(e)(1)(ii), 17 CFR 230.144, https://www.law.cornell.edu/cfr/text/17/230.144 | "The average weekly reported volume of trading in such securities ... during the four calendar weeks" "preceding the filing of notice" | a volume ceiling read over the last four weeks. Scope: affiliate resales |
+| A | SEC proposed Rule 22e-4 amendments, 87 FR (16 Dec 2022), Rel. 33-11130, section II.A.1, https://www.govinfo.gov/content/pkg/FR-2022-12-16/html/2022-24376.htm | "as measured over the preceding 20 business days." "The 20 business day period is intended to strike a balance between longer periods that are less reflective of current conditions and shorter periods that can be skewed easily by an abnormally high or low volume day." It cites vendor models with "data lookback periods of 30 days or more that made them slowly adjust to changing market conditions"; funds' look-backs ranged "from 10 days to 6 months" (fn. 90) | the closest use to ours (a participation share of ADV setting how much can be traded), and the one text that weighs both failure modes. Weight: a proposal; its adoption was dropped in 2024 (secondary law-firm summaries only, not read at source), so it shapes, it does not decide |
+| A | Toth et al. 2011, Phys. Rev. X 1, 021006, section 1 and Fig. 1, https://arxiv.org/html/1105.1694v3 | "V the daily traded volume, both quantities measured contemporaneously to the trade"; "sigma and V are the daily volatility and daily volume measured the day the metaorder is executed" | the V that governs impact is the CURRENT day's, which no window has ex ante; it argues for a current-conditions estimate and against any history that reaches back decades |
 | AGAINST short windows | the 22e-4 proposal above, its own words | windows that "can be skewed easily by an abnormally high or low volume day" | the noise cost of a short window, measured on our stores in step 1 (W20 moves up to 58.6% in a day) |
 | ABSTRACT ONLY — NOT USED | Bialkowski, Darolles & Le Fol 2008, J. Banking & Finance 32:1709-1722 (volume split into market and stock-specific ARMA/SETAR parts; intraday VWAP scope) | not quoted | a forecast-from-history argument; not read in full, so it shapes nothing |
 | NOT OBTAINED | Almgren, Thum, Hauptmann & Li 2005; Frazzini, Israel & Moskowitz "Trading Costs"; ESMA34-39-882/897 liquidity stress-test guidelines | compressed PDFs the leg could not decode | no claim is made from them |
@@ -218,3 +219,56 @@ not a cost. A settled ruling it re-opens: none found (CAPACITY_PARTICIPATION 0.0
 and the build reuses that reader rather than writing a fourth.
 
 RULINGS: R-CL1192-1, recommendation W20 x C1, built PROVISIONAL after step 4; Hussain confirms or reverts.
+
+## 5. Step 4 — pre-registration (committed before the gate exists)
+
+**Simulation leg:** scripts/mc_cl1192_adv_window.py
+
+**The gate** is `scripts/mc_cl1192_adv_window.py`, committed ALONE after this section and not edited before
+the results. It is run on fixed seeds 1192 and 20261221 and on one fresh seed passed as `--seed`.
+
+**Worlds, derived from data.** The volume process is calibrated on our own caches
+(`research/cl1192/calibrate_cl1192_volume.py`, record `research/cl1192/calibration_2026-12-21.json`, 33
+cached T2 equity series, last 1,000 bars to 2026-12-21): log daily notional = level + AR(1) deviation with
+phi and innovation sd taken from that record, innovations Student-t with 6 degrees of freedom scaled to the
+sd (kurtosis 6 against the measured median 5.14), and spike days x3 with the measured median share 0.018.
+Two settings: TYPICAL (phi 0.521, sd 0.342, the medians) and HARD (phi 0.895, sd 1.012, the worst series
+measured). Four level paths, 1,500 bars each, 300 timelines per world and setting:
+
+- S stationary level;
+- D a collapse: the level falls by a factor of 4 on a uniformly drawn day in the last 250 bars;
+- U a rise by a factor of 4, likewise;
+- T a trend: the level grows by a factor of 100 over the 1,500 bars (PME.AU's shape, chosen a priori from
+  step 1's 833x).
+
+**Truth on a decision day t** (each of the last 230 bars): the median of the realised notional over bars
+t+1..t+20, the liquidity the position meets (chosen a priori: the next four weeks). Every arm faces the same
+truth. **Arms:** W20, W63, W250 and W-all, each the median over its window ending at t (W-all from bar 0).
+
+**Metrics per arm, world and setting:** E95 = the 95th percentile over decision days and timelines of
+|log(estimate / truth)|; OVER = the share of decision days with estimate > 2 x truth.
+
+**Bars for W20 (the recommendation), decided now:**
+
+- G1: in every TYPICAL world, E95(W20) <= log 2 (the ceiling within a factor of two of the liquidity met on
+  95% of days).
+- G2: in every TYPICAL world, OVER(W20) <= 0.05.
+- G3: in every world and both settings, E95(W20) <= min(E95(W63), E95(W250)) + 0.10.
+- HARD worlds enter G3 only (no window can be held to a factor of two at sd 1.0; the comparison is the
+  question there).
+
+**Plants, each RED on its own invariant on every seed, or the gate is broken:**
+
+- P-all: W-all fails G1 in TYPICAL T.
+- P-C0: W20 read in AUD as GBP (estimate x 1/0.5067, the AUD factor of step 1) fails G2 in TYPICAL S.
+- P-CC: W20 with crypto's quote-currency volume multiplied by a price of 45,753.32 (BTC's close, step 2.7)
+  fails G2 in TYPICAL S.
+
+**Twin (GREEN):** W20 in GBP, the price not multiplied, on the same paths as the plants.
+
+**What follows each outcome, fixed now:** G1, G2 and G3 hold on all three seeds and every plant is RED:
+W20 x C1 is BUILT PROVISIONAL as step 3 states. Any of G1-G3 fails on any seed: nothing is built on this
+note; the finding is recorded here and the four steps restart from step 3 with the failing arm named. A
+plant GREEN on any seed: the gate is broken and is repaired under a new pre-registration before anything
+is read. C1 needs no simulation leg beyond P-C0 (a units identity); the as-of cut is tested by the build's
+own plant.

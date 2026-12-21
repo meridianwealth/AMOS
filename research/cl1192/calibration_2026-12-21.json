@@ -1,0 +1,243 @@
+{
+ "as_of": "2026-12-21",
+ "n_series": 33,
+ "median": {
+  "phi": 0.521,
+  "innov_sd": 0.342,
+  "kurtosis": 5.14,
+  "spike_share": 0.018
+ },
+ "series": [
+  {
+   "symbol": "ISUS.LSE",
+   "phi": 0.272,
+   "innov_sd": 1.012,
+   "kurtosis": 3.87,
+   "spike_share": 0.175
+  },
+  {
+   "symbol": "AAPL.US",
+   "phi": 0.521,
+   "innov_sd": 0.282,
+   "kurtosis": 6.41,
+   "spike_share": 0.011
+  },
+  {
+   "symbol": "ADI.US",
+   "phi": 0.508,
+   "innov_sd": 0.331,
+   "kurtosis": 3.84,
+   "spike_share": 0.016
+  },
+  {
+   "symbol": "ASML.AS",
+   "phi": 0.507,
+   "innov_sd": 0.365,
+   "kurtosis": 5.69,
+   "spike_share": 0.021
+  },
+  {
+   "symbol": "AVGO.US",
+   "phi": 0.879,
+   "innov_sd": 0.375,
+   "kurtosis": 5.53,
+   "spike_share": 0.05
+  },
+  {
+   "symbol": "AZO.US",
+   "phi": 0.617,
+   "innov_sd": 0.31,
+   "kurtosis": 3.98,
+   "spike_share": 0.02
+  },
+  {
+   "symbol": "CAH.US",
+   "phi": 0.462,
+   "innov_sd": 0.348,
+   "kurtosis": 4.02,
+   "spike_share": 0.015
+  },
+  {
+   "symbol": "CAT.US",
+   "phi": 0.548,
+   "innov_sd": 0.328,
+   "kurtosis": 4.47,
+   "spike_share": 0.02
+  },
+  {
+   "symbol": "COR.US",
+   "phi": 0.475,
+   "innov_sd": 0.362,
+   "kurtosis": 5.52,
+   "spike_share": 0.026
+  },
+  {
+   "symbol": "COST.US",
+   "phi": 0.553,
+   "innov_sd": 0.299,
+   "kurtosis": 4.97,
+   "spike_share": 0.014
+  },
+  {
+   "symbol": "CTAS.US",
+   "phi": 0.687,
+   "innov_sd": 0.344,
+   "kurtosis": 5.14,
+   "spike_share": 0.008
+  },
+  {
+   "symbol": "DE.US",
+   "phi": 0.531,
+   "innov_sd": 0.308,
+   "kurtosis": 5.14,
+   "spike_share": 0.011
+  },
+  {
+   "symbol": "EXPD.US",
+   "phi": 0.473,
+   "innov_sd": 0.352,
+   "kurtosis": 5.18,
+   "spike_share": 0.013
+  },
+  {
+   "symbol": "FAST.US",
+   "phi": 0.564,
+   "innov_sd": 0.341,
+   "kurtosis": 5.09,
+   "spike_share": 0.014
+  },
+  {
+   "symbol": "GWW.US",
+   "phi": 0.458,
+   "innov_sd": 0.328,
+   "kurtosis": 3.94,
+   "spike_share": 0.013
+  },
+  {
+   "symbol": "LIN.US",
+   "phi": 0.534,
+   "innov_sd": 0.322,
+   "kurtosis": 9.51,
+   "spike_share": 0.011
+  },
+  {
+   "symbol": "LRCX.US",
+   "phi": 0.887,
+   "innov_sd": 0.372,
+   "kurtosis": 7.11,
+   "spike_share": 0.026
+  },
+  {
+   "symbol": "MSFT.US",
+   "phi": 0.521,
+   "innov_sd": 0.286,
+   "kurtosis": 5.42,
+   "spike_share": 0.011
+  },
+  {
+   "symbol": "ORLY.US",
+   "phi": 0.895,
+   "innov_sd": 0.351,
+   "kurtosis": 7.6,
+   "spike_share": 0.006
+  },
+  {
+   "symbol": "PME.AU",
+   "phi": 0.584,
+   "innov_sd": 0.458,
+   "kurtosis": 8.41,
+   "spike_share": 0.055
+  },
+  {
+   "symbol": "RSG.US",
+   "phi": 0.497,
+   "innov_sd": 0.308,
+   "kurtosis": 4.29,
+   "spike_share": 0.01
+  },
+  {
+   "symbol": "SCCO.US",
+   "phi": 0.652,
+   "innov_sd": 0.334,
+   "kurtosis": 5.08,
+   "spike_share": 0.032
+  },
+  {
+   "symbol": "STN.TO",
+   "phi": 0.389,
+   "innov_sd": 0.456,
+   "kurtosis": 6.66,
+   "spike_share": 0.036
+  },
+  {
+   "symbol": "TIH.TO",
+   "phi": 0.485,
+   "innov_sd": 0.468,
+   "kurtosis": 4.74,
+   "spike_share": 0.051
+  },
+  {
+   "symbol": "TJX.US",
+   "phi": 0.49,
+   "innov_sd": 0.28,
+   "kurtosis": 4.66,
+   "spike_share": 0.005
+  },
+  {
+   "symbol": "TT.US",
+   "phi": 0.52,
+   "innov_sd": 0.329,
+   "kurtosis": 4.63,
+   "spike_share": 0.014
+  },
+  {
+   "symbol": "WM.US",
+   "phi": 0.492,
+   "innov_sd": 0.295,
+   "kurtosis": 4.14,
+   "spike_share": 0.002
+  },
+  {
+   "symbol": "AMD.US",
+   "phi": 0.806,
+   "innov_sd": 0.306,
+   "kurtosis": 5.3,
+   "spike_share": 0.028
+  },
+  {
+   "symbol": "AIQUY.US",
+   "phi": 0.466,
+   "innov_sd": 0.542,
+   "kurtosis": 6.67,
+   "spike_share": 0.065
+  },
+  {
+   "symbol": "ATEYY.US",
+   "phi": 0.626,
+   "innov_sd": 0.645,
+   "kurtosis": 6.75,
+   "spike_share": 0.109
+  },
+  {
+   "symbol": "CHRW.US",
+   "phi": 0.617,
+   "innov_sd": 0.396,
+   "kurtosis": 6.2,
+   "spike_share": 0.04
+  },
+  {
+   "symbol": "MCK.US",
+   "phi": 0.511,
+   "innov_sd": 0.342,
+   "kurtosis": 4.4,
+   "spike_share": 0.018
+  },
+  {
+   "symbol": "PSO.US",
+   "phi": 0.603,
+   "innov_sd": 0.389,
+   "kurtosis": 4.13,
+   "spike_share": 0.038
+  }
+ ]
+}
