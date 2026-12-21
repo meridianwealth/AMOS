@@ -12,7 +12,7 @@ under addendum 1162), so the set-aside is his. Prior notes, read and not repeate
 1969, already cited by `forward_block`). Nothing in this note reads, counts or prints a block member's grade.
 Every figure below is a count, a date, a return code or arithmetic on the bar.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -105,3 +105,45 @@ section 5.2.1 read in full. Fergusson et al. 2002 (BMJ 325:652) was refused (BMJ
   depend on the outcome; here the outcome (a grade) does not exist for the 10, since no model answered. A3 keeps
   the slots and loses ten observations; A2 counts non-observations as failures, which neither principle asks.
 - A4 has no source; E9 treats such members by exclusion, not by restarting the trial.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 leave standing
+
+A2 counts ten non-observations as failures, which neither ICH E9's exclusion rule nor its intention-to-treat
+principle asks (no grade exists for them). A4 has no source and discards 78 completed reads. A1 and A3 stand,
+and both are sound only if fixed BEFORE the block's one look.
+
+### 3.2 The refined options
+
+- **A1' (the recommendation's mechanism):** a member whose run record shows it never reached a model
+  (`returncode` non-zero, `model_ids` empty, `cost_usd` 0.0, all written at run time) is set aside from
+  RP-BLIND-3's block by that criterion alone, for the 10 already recorded and for any later one; the block takes
+  the next distinct rows until it holds 100 completed reads; n 100 and the bar 0.60 unchanged. CL-1212's build
+  already keeps new non-runs out of the block (NOT RUN), so A1' only makes the first 10 match it.
+- **A3' (the alternative):** keep 100 slots, score on the 90 completed reads (least passing count 64, 0.711).
+  No delay, but the ruled n becomes 90 and the interval widens.
+
+### 3.3 Break-test before adopting (addendum 411's seven items), on A1'
+
+- Reused holdout: none; nothing is looked at (the block is FILLING, 88 of 100, and this note reads no grade).
+- Hindsight labels: the criterion is a property of the run recorded when it ran, not a grade. It is fixed here,
+  before the look; ruled after the look it would fail this item, so its validity has a date (about 2026-12-26).
+- Small N per cell: n stays 100 (A3' would make it 90).
+- Uncounted trials: the 10 stay in the record, named (`runner_failures`); their spend is counted (USD 0.00).
+- Cost differences: about 10 more reads at the close's per-read spend, inside the day caps already ruled.
+- A settled ruling it re-opens: R-CL619-2's block membership, which is exactly the question put to him; its n
+  and bar are not re-opened.
+- An existing module it duplicates: none; it reuses `forward_block`'s `runner_failures` list as the set-aside.
+
+### 3.4 The recommendation
+
+**A1': set the 10 aside by the run-record criterion (no model reached: non-zero return code, no model id, USD
+0.00), ruled BEFORE the block's one look; the block fills to 100 completed reads, n and bar unchanged.** Reason:
+ICH E9 s. 5.2.1 names *"the lack of any data post randomisation"* as an admissible exclusion when the criterion
+is objective, applied to every member, and fixed before unblinding, and all three hold here; keeping them (A2)
+raises the reader's real bar from 0.70 to 0.778 for two runner outages. The cost is about ten reads (about four
+days at the recent 2.4 a day). **If he has not ruled when the block reaches 100, the recommendation lapses**: the
+look must then run on the block as recorded (A2), because a set-aside decided after the look is the hindsight
+exclusion E9 warns against. Change set when ruled: `forward_block` (skip a member meeting the criterion; keep it
+named), its test.
