@@ -367,3 +367,12 @@ move and that the rise today is a composition rise (code: the built reading; res
 Clayton's standardisation as description; our store: 0.242 raw, 0.217 at the pre-GATE mix). They
 DISAGREE on whether a point or a bound should decide (Xie et al.: a trade); the ruling's words decide,
 and both are printed.
+
+*Dated note, 2026-12-21 (session A9, after the results, before the build commit):* the results' "The
+code scored" paragraph says the build commit carries the scored bytes. That is no longer exact for
+`cross_rule_door.py`: a focused run found that `tests/test_cl219_cross_rule_kc4.py` pins the word
+PROVISIONAL out of that file, so one docstring phrase was reworded (sha256 58d17003… → baf0d091…;
+`decision_quality.py` unchanged at 3b44b336…). No logic moved. Checked by re-running the gate on the
+final bytes on seeds 7, 11 and 20261221 at 300 worlds: each output is identical to its scored record.
+The R1 and V1 checker records (spend under addendum 1809) are committed with this note: R1 read all
+five sources as SUMMARY-ONLY or UNFETCHABLE (no quote contradicted); V1 found no claim WRONG.

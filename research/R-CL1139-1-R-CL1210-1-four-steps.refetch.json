@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1139-1-R-CL1210-1-four-steps.md",
+ "rows": [
+  {
+   "key": "2dfedc190ff99324",
+   "url": "https://www.cambridge.org/core/product/A16B2380B817354B0F39A392BFD1FD5C/core-reader",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Right paper; summarizer only, read stopped at 100k",
+   "run": "136eb278-27ce-40f2-b35b-fb3f4d388038"
+  },
+  {
+   "key": "d409bcf2570afd96",
+   "url": "https://arxiv.org/abs/1512.04922",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract via summarizer; repeated-looks claim not verbatim confirmed",
+   "run": "136eb278-27ce-40f2-b35b-fb3f4d388038"
+  },
+  {
+   "key": "d4c7adcdd89da844",
+   "url": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned binary; no readable text obtained",
+   "run": "136eb278-27ce-40f2-b35b-fb3f4d388038"
+  },
+  {
+   "key": "ea7b118bdc076b10",
+   "url": "https://ar5iv.labs.arxiv.org/html/1503.02853",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Right paper; seen only via summary, read cut off",
+   "run": "136eb278-27ce-40f2-b35b-fb3f4d388038"
+  },
+  {
+   "key": "fe33978d6a13b744",
+   "url": "https://arxiv.org/abs/2104.04186",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract only via summarizer; no verbatim text, claim unchecked",
+   "run": "136eb278-27ce-40f2-b35b-fb3f4d388038"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "136eb278-27ce-40f2-b35b-fb3f4d388038",
+   "cost_usd": 0.16628,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}
