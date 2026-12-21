@@ -167,7 +167,9 @@ measurement (candidate 0.20).
 
 **Agreement:** the quiet record, the sources (5: measure quiet and wait; 7: quiet may not come) and the ruling (bar and
 "solo" kept) agree on O5's shape. They disagree on the ceiling: the store has no J5 reading between 0.09 and 0.38, so the
-number is step 4's to measure, not this step's to choose.
+number is step 4's to measure, not this step's to choose. *(Dated note, 2026-12-21, session A4: true when step 3
+was written; V1 read it STALE because step 4's three rounds have since read J5 at busy shares 0.199-0.804, in
+`artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18*.json`.)*
 
 ## 4. Step 4a — pre-registration (committed before the gate script exists)
 
@@ -241,7 +243,8 @@ literal's form changes:
   needed.
 
 **The finding (R3: a build that would not move the verdict is the finding):**
-- **CPU load does not move J5.** Pooled, 34 of 36 runs read 10.8x or more, at every busy share from 0.20 to 0.73.
+- **CPU load does not move J5.** Pooled, 34 of 36 runs read 10.8x or more, at every busy share from ~~0.20 to 0.73~~ 0.20 to 0.74 *(corrected
+  2026-12-21, session A4: the busy_share of rounds 1 and 2 spans 0.199-0.744 in their records)*.
   The two failures, 8.21 and 9.5, sit at 0.30 and 0.73 with passes around them. The ratio has no slope in CPU load.
 - **So section 1's premise is refuted on this store, and O5 as specified is NOT built.** The 6.71 at 0.382 (section
   1.2) and the promotion reds came while OTHER sessions ran suites, gates, git and file copies: disk and file-handle
@@ -296,7 +299,8 @@ Gate bfce56c7, the same gate with only its `prereg` field naming c8de5d45, run o
 - **Rule per round:** ceilings of 0.213, 0.733 and 0.487 (adopted 0.20, 0.70 and 0.45). Pooled over 9 runs, 0.229
   (adopted 0.20). The three rounds disagree, again because single scattered failures set the ceiling.
 - **Plant: FAILED in all three rounds** (1, 0 and 1 of 3 below 10 at 32 burners).
-- **Pooled, 51 of 54 runs read 10x or more** at busy shares from 0.20 to 0.73. The three failures (8.21, 9.5, 9.08) are
+- **Pooled, 51 of 54 runs read 10x or more** at busy shares from ~~0.20 to 0.73~~ 0.20 to 0.80 *(corrected 2026-12-21, session A4:
+  V1 read it WRONG; the 54 runs' busy_share spans 0.199-0.804 in the three round records)*. The three failures (8.21, 9.5, 9.08) are
   scattered across levels.
 - **The finding and the recommendation of section 5 stand unchanged:** CPU load does not move J5, so ADOPT NEITHER
   specified form. Two next-round options go to Hussain: (i) disk-quiet, (ii) a ratio lower bound over N pairs.
