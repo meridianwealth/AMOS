@@ -1,0 +1,476 @@
+{
+ "version": 1,
+ "note": "research/R-CL1416-2-cutover-power.md",
+ "claims": [
+  {
+   "key": "05940b653eb57579",
+   "claim": "Measured inputs (derived from data, the live stores, 2026-12-18):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "Header; measured inputs match live-store gate record",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "0bb2cfc516a94bb4",
+   "claim": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "file exists and is read",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "0df3796c02040b5b",
+   "claim": "Q-4 is Q-0 with one stated clarification, so the choice is whether the clarification is needed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Only the research note states this",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "10f79eca6ce90b91",
+   "claim": "The ask (R-CL1416-1 Q2), for Hussain through amos-assistant: should the 2026-09-01 cutover pre-registration be re-ruled for power?",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "ask wording only in research note; ledger says ask queued",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "123cafd2ce4747be",
+   "claim": "Pooling, fixed before any prediction. Each criterion is computed over the full phase per source, as the pre-registration says.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Pooling rule appears only in the note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "14e1f74ff601b3df",
+   "claim": "Seed: 20261218; Read: R-std; P(cut), d = -0.20 (C1 ≤ 0.05): 0.000; P(cut), d = 0 (C3, reported): 0.263; P(cut), d = +0.20 (C2 ≥ 0.80): 1.000; C4: (b) leg passes at equal: 0.494",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "seed20261218 std 0.2625≈0.263, 0.494",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "167102d88b356e5b",
+   "claim": "Under the judge reading, no window rescues it (Q-1 (i)).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "No-window-rescues conclusion only in note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "1755f91e3456fd25",
+   "claim": "Because the screen changed mid-phase (CL-22, R-CL22-1), each source's (b) is standardised to the incumbent's screen-version mix.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: standardised to incumbent's screen-version mix, CL-22",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "238bc602dbbb5b8a",
+   "claim": "Simulation leg: scripts/mc_r_cl1416_2_b_reading.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1416_2_b_reading.py",
+   "why": "script exists in scripts listing",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "27d493cab5b0af49",
+   "claim": "RED plant RED-AS-EXPECTED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json",
+   "why": "outcome RED-AS-EXPECTED",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "28d8ef7304bfa9fe",
+   "claim": "If (a) holds, the rule holds the table in shadow at the 2027-01-01 boundary whatever Q2's answer.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Conditional boundary inference only in note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "299847557fc46fb9",
+   "claim": "Measure (b) by its 2026-09-01 words: RESOLVED edge-screen episodes, present over run, from the trial registry.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger records (b) measured by its words, screen episodes",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "327288e536b51a32",
+   "claim": "For Q-4, the weights are the incumbent's own version counts over the phase, applied to both sources.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Weights definition appears only in the note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "3afaa453515b2cec",
+   "claim": "Seed: 1416; Read: R-std; P(cut), d = -0.20 (C1 ≤ 0.05): 0.000; P(cut), d = 0 (C3, reported): 0.266; P(cut), d = +0.20 (C2 ≥ 0.80): 1.000; C4: (b) leg passes at equal: 0.519",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "seed1416 std 0.266, 0.519 match",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Step label only in note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "45808466e436c278",
+   "claim": "(a): incumbent 0.709 of 4,540 cells, table 0.639 of 360.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "a: inc 0.7093 n4540, tab 0.6389 n360",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "47625e9e31e17d59",
+   "claim": "Hindsight (Q-0 (i)): the reading was chosen after the look.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Hindsight limit stated only in note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "4d7c58cdbef93c8c",
+   "claim": "Window 2026-10-01 to 2026-12-18, 79 days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "window 10-01 to 12-18, window_days 79",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "571bc86c8a57ea2a",
+   "claim": "Under its words, (b) tells a 20%-better table from a 20%-worse one on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "C1 and C2 true on every seed",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "5bb5d0974f6d98b1",
+   "claim": "Commands: py -3.14 scripts/mc_r_cl1416_2_b_reading.py --live <live root> --fresh 20261218, and the same with --plant-judge.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Commands only in note; record files exist",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "66e47599d1dabea7",
+   "claim": "It lives beside the O-B reader, so the boundary comparison (G3 of research/R-CL1416-ob-reader.md) has a ruled-shape input when it is built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Reader placement stated only in note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "6bd9cab550e7a0d3",
+   "claim": "Seed: 1712; Read: R-std; P(cut), d = -0.20 (C1 ≤ 0.05): 0.000; P(cut), d = 0 (C3, reported): 0.261; P(cut), d = +0.20 (C2 ≥ 0.80): 1.000; C4: (b) leg passes at equal: 0.508",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "seed1712 std 0.2605≈0.261, 0.508",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "7009727c8a5081b1",
+   "claim": "(b), calibrated screen: incumbent 284 of 1,256 (0.226), table 17 of 85 (0.200).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "calibrated 284/1256, 17/85 match",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "731c900000ffcb1f",
+   "claim": "They DISAGREE in one place, carried as a stated limit: the research (T2, A) says an upstream screen pass need not predict the end point, and nothing in our stores yet measures whether the table's screen-pass lead carries to final passes (th",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "DISAGREE limit in note only; 0 of 180 is in step1 file",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "736288141d9c230a",
+   "claim": "RED plant (b read as the judge's final_pass): P(cut | +0.20) is 0.532, 0.526 and 0.535, failing C2 on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json",
+   "why": "+0.20 is 0.5315, 0.526, 0.5345; C2 false",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "7bad2a19bee5770b",
+   "claim": "Stated limits: hindsight, since the reading was chosen after the look (section 1, Q-0 (i)); and the surrogate objection (T2), since a screen-pass win is not a final-pass win.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "stated limits only in research note",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "7ce5e63525c5e94d",
+   "claim": "Outcome: R-pooled PASS, R-std PASS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "outcome R-pooled PASS, R-std PASS",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "7e781eda52886152",
+   "claim": "RECOMMENDATION: Q-4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1783 records recommendation Q-4",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "91de2911841db8c3",
+   "claim": "On this proxy the 2027-01-01 boundary holds the table in shadow under either read.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "boundary-holds-in-shadow claim only in research note",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "a30958f75b99f44a",
+   "claim": "Q-0 and Q-4 remain.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Only the research note states this",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "a56f7d90d9915512",
+   "claim": "What the proxy read says now: under the words, the table is above the incumbent on (b) (0.790 against 0.702 pooled, step 1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "Pooled counts give 0.702 incumbent, 0.790 table",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "a91ccf89fcfdc1a7",
+   "claim": "Seed: 1416; Read: R-pooled; P(cut), d = -0.20 (C1 ≤ 0.05): 0.000; P(cut), d = 0 (C3, reported): 0.468; P(cut), d = +0.20 (C2 ≥ 0.80): 1.000; C4: (b) leg passes at equal: 0.910",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "seed1416 pooled 0.4675, 0, 1.0, 0.91 round",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "bbce09772ba5e246",
+   "claim": "Q-1 and Q-3 break on our stores (step 1), and Q-2 adds a new number that step 1 shows (b) does not need under its words.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Only the research note states this refinement",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "bf82ec6a394c9e08",
+   "claim": "Seed: 20261218; Read: R-pooled; P(cut), d = -0.20 (C1 ≤ 0.05): 0.000; P(cut), d = 0 (C3, reported): 0.470; P(cut), d = +0.20 (C2 ≥ 0.80): 1.000; C4: (b) leg passes at equal: 0.908",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "seed20261218 pooled 0.4695≈0.470, 0.9075≈0.908",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "c0343bc1e884bfb4",
+   "claim": "research/data/R-CL1416/q2_step1_2026-12-18.txt",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1416/q2_step1_2026-12-18.txt",
+   "why": "file exists, committed, listed in ledger FILES",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "c1200829a808da7b",
+   "claim": "Records: artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json and artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "Both named record files exist in artifacts/gates",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "c8b5ecfc40da7d2e",
+   "claim": "Q3 (addendum 163), Q1 = B (addendum 1757) and the pre-registered rule stand.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addenda 163 and 1757 exist; ledger says rulings stand",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "cdb0d421ff5539d8",
+   "claim": "That reproduces gate d4d10c95 (0.53-0.55), so the harness is the one that failed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "earlier gate shows 0.5545; ledger 125373 says reproduces",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "cdb1295e16cfa093",
+   "claim": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18_plant_judge.json",
+   "why": "file exists and is read",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "d3804ab6176933bf",
+   "claim": "Standardised, it passes 0.49-0.52, the tie policy's own value.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "std 0.494-0.519; tie-policy wording only in research note",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "d9f7bc0989b1f1bf",
+   "claim": "What would be built PROVISIONAL on this recommendation (no build before step 4 reads): the comparison's (b) reader, which counts screen episodes, classifies them by the verdict each version records, and standardises to the incumbent's mix.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Provisional build description only in note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "dec1b5af6602ecca",
+   "claim": "That is a property of the ruled (b), not of Q2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-2-cutover-power.md",
+   "why": "Surrogate limit stated only in note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "e8eec1226906085d",
+   "claim": "(b), sign-rule screen: incumbent 8,643 of 11,461 (0.754), table 918 of 1,099 (0.835).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "sign 8643/11461, 918/1099 match",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "e8f3f67b137fadda",
+   "claim": "Gate d4d10c95's judge reading is withdrawn as an undeclared departure, corrected in place in research/R-CL1416-creation-sole-source.md by a dated note (S6).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger records dated correction appended to the sole-source note",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "ed6adc8dc8998b22",
+   "claim": "C4 decides the clarification. Pooled, an EQUAL table passes the (b) leg about 0.90 of the time, because its episodes ran less under the stricter calibrated screen.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "pooled c4 equal 0.895-0.91",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "edfc73b5044a9323",
+   "claim": "Seed: 1712; Read: R-pooled; P(cut), d = -0.20 (C1 ≤ 0.05): 0.000; P(cut), d = 0 (C3, reported): 0.458; P(cut), d = +0.20 (C2 ≥ 0.80): 1.000; C4: (b) leg passes at equal: 0.895",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "seed1712 pooled 0.458, 0.895 match",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "f335c28c0aaeaf85",
+   "claim": "RECOMMENDATION Q-4 stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1781 records recommendation Q-4",
+   "run": "46242c56-a655-4b25-b6ab-5894cbb35f15"
+  },
+  {
+   "key": "f6ebf19d57320d07",
+   "claim": "Under its words, (b) is powered at our N: about 109 per source is needed and the table has 1,184 in the window (step 1, 1.0).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger gives 109 vs 99,346; gate record gives 1,184",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "fa9c9f01d8756805",
+   "claim": "Run 2026-12-18.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_2_b_reading_2026-12-18.json",
+   "why": "run_on is 2026-12-18",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  },
+  {
+   "key": "ffc93e5be6b4f29d",
+   "claim": "It was below on (a) at 2026-12-11 (0.565 against 0.738).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_1_cutover_rule_2026-12-11.json",
+   "why": "tab_rate 0.5647, inc_rate 0.7385 on 12-11",
+   "run": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "78f50e83-7100-4d7e-a3e0-4e36cf7a97e7",
+   "cost_usd": 0.4267162,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "46242c56-a655-4b25-b6ab-5894cbb35f15",
+   "cost_usd": 0.31337740000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-18"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1416-2-cutover-power.md",
+ "rows": [
+  {
+   "key": "1483f9042a2a5084",
+   "url": "https://support.sas.com/documentation/cdl/en/statug/66859/HTML/default/statug_stdrate_details14.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only sentence opening quoted; weighted-average phrase paraphrased by tool",
+   "run": "85a0ab42-b2e9-47d8-8499-7281df0e0e55"
+  },
+  {
+   "key": "270c8901a4481bc4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6375128/",
+   "verdict": "VERIFIED",
+   "why": "Europe PMC full text quotes both phrases; declared switch counts as correct",
+   "run": "85a0ab42-b2e9-47d8-8499-7281df0e0e55"
+  },
+  {
+   "key": "9943a5a68c2ab998",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/",
+   "verdict": "UNFETCHABLE",
+   "why": "PMC captcha wall; Europe PMC 500; PNAS and Europe PMC 403",
+   "run": "85a0ab42-b2e9-47d8-8499-7281df0e0e55"
+  },
+  {
+   "key": "f887e5f24431038c",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC212489/",
+   "verdict": "VERIFIED",
+   "why": "Both quotes returned from Europe PMC abstract and conclusion",
+   "run": "85a0ab42-b2e9-47d8-8499-7281df0e0e55"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "85a0ab42-b2e9-47d8-8499-7281df0e0e55",
+   "cost_usd": 0.1331658,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
