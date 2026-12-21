@@ -1,0 +1,71 @@
+# R-CL616-9: does an unqualified blind reader's referral reach Hussain's sitting while CL-616 leaves the role unheld? The four steps
+
+F149-AGENT-ROLE-REGISTRY / CL-616 (raised by CL-1215's build, addendum 1786), session A13, worktree wt-A13,
+2026-12-21. Asked by amos-assistant 2026-12-21. Prior note, read and not repeated:
+`research/R-CL1215-blind-disagreement-escalates.md` (the referral, built ADVISORY). Related ask in flight:
+`research/R-CL619-3-runner-failures-in-block-four-steps.md` (the same reader's block, looked at about
+2026-12-26).
+
+**Four-step: step 1 of 4**
+
+## Route (R4, with file and quote)
+
+The claim, with file and quote: FIX_DRILL step 16, *"a disagreement takes a second reader; two disagreements send
+the row to the sitting"*; `adaptive_apex/governance/blind_close.py` writes *"event": "referred", ... "to":
+"sitting"* with `advisory` set; the CL-1215 note: *"whether an unqualified reader's disagreement should reach the
+sitting while no model holds the role (CL-616) is Hussain's"*.
+
+1. Our data: step 1 below (`data/governance/blind_reads.jsonl`).
+2. Docstring: the referral is ADVISORY, as the read is.
+3. Provenance: step 16 was written for QUALIFIED readers; the blind reader is not qualified (RP-BLIND-3's block is
+   FILLING, 88 of 100). Clause (c): "advisory" explains why the referral decides nothing, never whether it should
+   reach him.
+4. Consumers: the close relay amos-assistant passes on; Hussain's sitting, if routed there.
+5. What happened: 5 referrals, step 1.
+6. Ledger: addendum 1786 raised it; no disposition (grep R-CL616-9: none).
+
+## Differential
+
+- **G-A, a routing gap:** referrals print in a relay and reach no one who acts.
+- **G-B, a contamination risk:** a referral exists only where the FIRST read disagreed, so each one discloses a
+  block member's grade before the block's one look, to whoever reads it.
+Step 1 measures G-B's exposure (how many referrals, and whose block they touch).
+
+## Gap
+
+**Missing:** a ruled destination for a referral made by a reader that has not qualified. **Today:** it is written
+`to: sitting` with `advisory` and printed in the close relay.
+
+## Classification
+
+What reaches Hussain's sitting, and whether an interim block result reaches him: his. No new number.
+
+## Pre-mortem
+
+Assume the ruling failed in a month. (i) Referrals reached the sitting, he acted on a few, and he then ruled on
+the reader's block (R-CL619-3, its look) having seen part of its result: the peeking the block forbids, by the
+person who rules on it. (ii) Referrals were held back, and a real wrong fix sat unreviewed for weeks. (iii) An
+unqualified reader's referrals crowded his sitting and were ignored.
+
+## 1. Step 1: break each option alone, on our stores
+
+### 1.1 What the store shows
+
+`data/governance/blind_reads.jsonl` (2026-12-21): 5 `referred` events, dated 2026-12-18, 12-19 (three) and
+12-21, about 1.7 a day since CL-1215 landed. Every read in the store is by `claude-opus-5-5`, the model whose
+RP-BLIND-3 block holds 88 of 100 and is looked at about 2026-12-26. A referral needs a first-read disagreement;
+a first read of a fresh row is a block member (one per row, the first 100), so **every referral so far discloses a
+FAILING block member before the look.** (Counted here from event types only; no member's grade is read.)
+
+### 1.2 The options, each broken alone
+
+- **C1, referrals reach the sitting now, marked "unqualified reader".** Broken: each one tells the person who
+  rules on the block (R-CL619-3, then its look) that a member failed, before the look: interim results reach the
+  decision-maker (pre-mortem (i)). At about 1.7 a day, about 9 would reach him before the look.
+- **C2, referrals stay advisory (relay only) until the reader qualifies.** Broken: a disagreement that is right (a
+  wrong fix) reaches no one who acts until RP-BLIND-3 passes, which may be never (pre-mortem (ii)).
+- **C3, referrals go to engineering, not the sitting: the row's builder (or the fix loop) re-checks the fix, and
+  only a re-check that finds a defect reaches him, through the door as a fault.** Broken: it moves the step-16
+  route for unqualified readers (step 16 says the sitting), and the builder who made the fix is not independent.
+- **C4, referrals are HELD until the block's look, then reach the sitting together.** Broken: the same delay as C2
+  for about five days, then C1's volume at once; after the look the block is no longer blind, so nothing is lost.
