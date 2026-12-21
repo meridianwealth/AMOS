@@ -1259,6 +1259,30 @@ CHANGES: Tuple[Registered, ...] = (
                                     "is read on its night"),
         can_shadow=True),
     Registered(
+        _c("F120b", "a run-room command's duration against its own limit",
+           "CL-1476 (R-CL1476-1, PROVISIONAL, research/R-CL1476-command-headroom.md): "
+           "CMD-006's emit ran 61.3 s alone and about 141 s live against a 120 s limit "
+           "set when it took 3 s, and nothing compared a run's dur_s with its timeout_s, "
+           "so the first warning was a timed-out export or a red on another close",
+           "HC.command.headroom (RED when the worst emit under the current release, or "
+           "a runner's worst run, reaches its limit, or a run timed out; AMBER past a "
+           "third of the limit; SKIPPED, UNMEASURED, with nothing to grade)"),
+        ("HC.command.headroom",), (), 28,
+        (True, "tests/test_cl1476_command_headroom.py: 61.3 s reads AMBER naming "
+               "CMD-006, N=1 and the limit; 141 s and a timed-out run read RED; a slow "
+               "sample under another release is listed, not graded; twins GREEN"),
+        (True, "scripts/mc_rcl1476_headroom.py M2: T3 (only at the limit) warns on "
+               "no world ahead of its timeout and T1 on 0.968-0.989 of them; the "
+               "run store's two timed runs (3.2 s, 2.6 s) read GREEN"),
+        (True, "one receipt a night over two small stores; the watcher's sample is "
+               "one L.json read a cycle and one row per new seq"),
+        adjacent_by_hand=(True, "scripts/mc_rcl1476_headroom.py M2: 400 planted "
+                                "duration histories per seed on three seeds"),
+        prospective_by_hand=(False, "no sample had been recorded by the watcher "
+                                    "when it was registered - shadow until the "
+                                    "first is read on its night"),
+        can_shadow=True),
+    Registered(
         _c("F119c", "whether the session a routed commit declared is the session observed running it",
            "CL-643 / CL-649 (ARCH-06 28.F(iii) v1.7, addendum 932): a session's "
            "name was read from Claude Code's generated name and the routes "

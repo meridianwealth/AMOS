@@ -980,6 +980,14 @@ def main() -> int:
     from adaptive_apex.health.nightly_task import task_receipt
     receipts.append(task_receipt(
         run_on, ".", shadow="HC.nightly.task_result" in in_shadow)[0])
+    # F120 / CL-1476 (R-CL1476-1, PROVISIONAL): each run-room command's worst duration against its own limit - the
+    # emit CMD-006 runs, as the watcher sampled it under the current release, and every runner's runs. AMBER past a
+    # third of the limit, RED at it. Born in shadow (H68). research/R-CL1476-command-headroom.md.
+    try:
+        from adaptive_apex.health.command_headroom import headroom_receipt
+        receipts.append(headroom_receipt(run_on, ".", shadow="HC.command.headroom" in in_shadow)[0])
+    except Exception as exc:                 # a question never takes the nightly down; said
+        print(f"CL-1476 headroom receipt not filed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
 
     _steps.mark("6zl")
     # 6zl. F193 / CL-748 (2026-11-19): H45's gate measurement (ratified,
