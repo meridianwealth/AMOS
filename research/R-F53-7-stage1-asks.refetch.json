@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-F53-7-stage1-asks.md",
+ "rows": [
+  {
+   "key": "40371626c5b10e70",
+   "url": "https://keaven.github.io/gsd-tech-manual/testing.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes returned only via tool summary",
+   "run": "87185c32-09f5-4141-a46b-ebeb75049317"
+  },
+  {
+   "key": "5432e527b39f507e",
+   "url": "https://en.wikiversity.org/wiki/WikiJournal_of_Science/Design_effect",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes returned only via tool summary",
+   "run": "87185c32-09f5-4141-a46b-ebeb75049317"
+  },
+  {
+   "key": "5d07a511f143cd18",
+   "url": "https://mhrainspectorate.blog.gov.uk/2015/07/14/good-manufacturing-practice-gmp-data-integrity-a-new-look-at-an-old-topic-part-2/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes returned only via tool summary",
+   "run": "87185c32-09f5-4141-a46b-ebeb75049317"
+  },
+  {
+   "key": "b5a6ef8aa10ebfd7",
+   "url": "https://arxiv.org/html/2307.06024v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote returned only via summary; weights parenthetical unchecked",
+   "run": "87185c32-09f5-4141-a46b-ebeb75049317"
+  },
+  {
+   "key": "f1d480412c351f93",
+   "url": "https://ar5iv.labs.arxiv.org/html/1810.08240",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote returned only via tool summary, not verbatim text",
+   "run": "87185c32-09f5-4141-a46b-ebeb75049317"
+  },
+  {
+   "key": "ff66ba735e068d14",
+   "url": "https://ar5iv.labs.arxiv.org/html/1708.08278",
+   "verdict": "SUMMARY-ONLY",
+   "why": "fragment returned via summary only; abstract ties it to priors",
+   "run": "87185c32-09f5-4141-a46b-ebeb75049317"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "87185c32-09f5-4141-a46b-ebeb75049317",
+   "cost_usd": 0.1272208,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
