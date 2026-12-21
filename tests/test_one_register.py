@@ -3087,6 +3087,7 @@ FOLDED_CL_IDS = frozenset({
     "695",  # FOLDED_DONE - CLOSED as studied, as ruled: R-CL695-1 no overlay form, R-CL695-3 (A) the per-strategy no; nothing built (F174, addendum 1777)
     "1108",  # FOLDED_DONE - Kraken kept the only crypto route, pinned with its re-raise route, PROVISIONAL R-CL1108-1 R0 (F212, 3c869d23, addendum 1778)
     "1110",  # FOLDED_DONE - the public Kraken schedule's refutation dated to addendum 360, text only (F212, 3c869d23, addendum 1778)
+    "1400",  # FOLDED_DONE - L01's re-measurement reads the wired loop and is re-run; L01 and L04's Stage-1 re-score recorded (F262)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

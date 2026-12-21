@@ -3600,6 +3600,9 @@ CL_DISPOSITION: dict = {
     # CL-1110 the public Kraken schedule's refutation dated (addendum 360), text only. Build 3c869d23
     "1108": FOLDED_DONE,
     "1110": FOLDED_DONE,
+    # F262 / CL-1400 (session A3, 2026-12-21): L01's re-measurement re-built to read the wired loop and
+    # split the pool by each row's own count basis, re-run; L01 and L04's Stage-1 re-score recorded.
+    "1400": FOLDED_DONE,
 }
 
 
