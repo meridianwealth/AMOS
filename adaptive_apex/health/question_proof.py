@@ -62,6 +62,15 @@ arrival (provisional R-CL812-1). Each family's control-copy false-alarm count is
 never graded. And the benchmark's MISSED classes are printed as a standing HUNT LIST
 (`aimed_plants.hunt_list`): open until a later run grades the class CAUGHT or NOTICED.
 
+*Dated note, 2026-12-21 (F20 / CL-1273, CL-1214, session A12; PROVISIONAL R-CL1214-1, research/
+R-CL1214-1-benchmark-cadence-four-steps.md):* PLANTED above read "flipped under a benchmark plant" of ANY age, so
+17 of 19 PLANTED questions rested on plants 78-80 days old, and a class MISSED later (K03, 2026-11-30) kept its
+earlier flips. `question_proof_receipt` now reads the history through `benchmark_cadence.current_rows`: per
+class, only its NEWEST judged run on the live stores (`benchmark.on_live_stores`), and only within
+`benchmark_cadence.EVIDENCE_BOUND_DAYS` of `run_on`; the aimed-family cover takes the same bound
+(`aimed_current`). A question whose proof lapses reads UNPROVEN again, so the aimed-plant hunt aims at it.
+`read_questions` and `planted_flips` are unchanged and still count whatever rows they are given.
+
 DETERMINISM: pure reads of three append-only records; no clock, no randomness.
 """
 
@@ -244,10 +253,14 @@ def question_proof_receipt(run_on: str, repo: str = ".",
     led = os.path.join(repo, LEDGER)
     hist = os.path.join(repo, HISTORY)
     hist_rows = _jsonl(hist)
-    readings = read_questions(_jsonl(led), hist_rows)
-    note = f"{LEDGER} (receipts before tonight's); {HISTORY} (planted rows graded {sorted(PLANT_GRADES)})"
+    # F20 / CL-1273, CL-1214 (PROVISIONAL R-CL1214-1): a flip is proof only from its class's NEWEST judged run
+    # on the live stores, and only within the evidence bound of tonight (`benchmark_cadence.current_rows`)
+    from .benchmark_cadence import EVIDENCE_BOUND_DAYS, aimed_current, current_rows
+    readings = read_questions(_jsonl(led), current_rows(hist_rows, run_on))
+    note = (f"{LEDGER} (receipts before tonight's); {HISTORY} (planted rows graded {sorted(PLANT_GRADES)}, "
+            f"each class's newest live-store run within {EVIDENCE_BOUND_DAYS} days, PROVISIONAL R-CL1214-1)")
     from .aimed_plants import hunt_list
-    note += f"; {AIMED_HISTORY} (CL-812 aimed plants)"
+    note += f"; {AIMED_HISTORY} (CL-812 aimed plants, within the same bound)"
     return receipt_from(run_on, readings, shadow, note,
-                        aimed=aimed_families(_jsonl(os.path.join(repo, AIMED_HISTORY))),
+                        aimed=aimed_current(aimed_families(_jsonl(os.path.join(repo, AIMED_HISTORY))), run_on),
                         hunt=hunt_list(hist_rows)), readings

@@ -1191,6 +1191,24 @@ CHANGES: Tuple[Registered, ...] = (
                                     "shadow until the shadow exit's reader names a caught instance"),
         can_shadow=True),
     Registered(
+        _c("CL-1214", "the fault-class benchmark's age, per class, read nightly",
+           "CL-1214: the benchmark, the ratified substitute for an independent reader (R-F21-1), was run by no "
+           "schedule and nothing read its age: its last run over every class was 2026-10-03, and the K03 "
+           "regression (2026-11-30) was found only because a session ran it by hand",
+           "HC.benchmark.age (AMBER while any plantable class has no judged run on the live stores within "
+           "the evidence bound, PROVISIONAL R-CL1214-1; names the launch log's last line either way)"),
+        ("HC.benchmark.age",), (), 28,
+        (True, "the live reading of 2026-12-21: 18 of 18 classes beyond the bound (K03 20 d, the rest 78-79 d)"),
+        (True, "tests/test_cl1214_benchmark_cadence.py: every class within the bound reads GREEN, and a "
+               "store-less (worktree) row never counts as a run"),
+        (True, "one receipt a night from one read of the history and one log; the weekly launch is the "
+               "benchmark's own cost (about 74 copies a week, note section 3.3)"),
+        adjacent_by_hand=(True, "tests/test_cl1214_benchmark_cadence.py: a class never planted on the live "
+                                "stores, and a launch log whose last line is an import error, each named"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until the shadow exit's reader names a "
+                                    "caught instance"),
+        can_shadow=True),
+    Registered(
         _c("F119b", "whether the board's bound trees are the trees git knows",
            "CL-429 (ARCH-06 28.F(iii)-(iv) v1.7, addendum 932): the only way to "
            "remove a worktree was git's own command, which deletes the store "

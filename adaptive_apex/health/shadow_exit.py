@@ -100,6 +100,8 @@ REGISTERED_ON: Dict[str, str] = {
     "HC.learning.index_accuracy": "2026-12-11",      # CL-1141
     # F119 (session A10, 2026-12-18): registered in the build commit of that day, as F20 above
     "HC.release.rollback": "2026-12-18",             # CL-1303, CL-1302
+    # F20 (session A12, 2026-12-21): registered in the build commit of that day, as F20 above
+    "HC.benchmark.age": "2026-12-21",                # CL-1214
 }
 
 #: A shadowed would-be alarm, as the nightly caps it (`run_health_checker`, `ruled_behaviour.receipt_from`).

@@ -183,7 +183,7 @@ long a past pass may be trusted.
 |---|---|---|---|---|
 | S1 | Petrovic, Ivankovic, Fraser, Just, "Practical Mutation Testing at Scale: A view from Google", IEEE TSE 2021, arXiv:2102.11378 (https://arxiv.org/html/2102.11378v2) | full text | B: peer-reviewed but one company, not replicated; Google sells no mutation tool | (a), ARGUES THE OTHER WAY: against fixed-period recomputation |
 | S2 | Google SRE Book, ch. 17 "Testing for Reliability", O'Reilly 2016 (https://sre.google/sre-book/testing-reliability/) | full text | B: practitioner text; Google sells cloud services; no measured figure | (a) on-change; (b) a pass is tied to a change |
-| S3 | Principles of Chaos Engineering, principlesofchaos.org, last update 2019-03 | full text | C: a manifesto, no measurement | (a) automated over by hand |
+| S3 | Principles of Chaos Engineering, last update 2019-03 (https://principlesofchaos.org/) | full text | C: a manifesto, no measurement | (a) automated over by hand |
 | S4 | NIST, "Recommended Calibration Interval" (https://www.nist.gov/node/433671) | full text | B: NIST sells calibration services; guidance, not measurement | (b) interval set locally, refined from observed results |
 | - | OIML D 10 / ILAC-G24 (2007; 2022 copies); Basiri et al. 2016, IEEE Software (arXiv:1702.05843) | fetched, text unreadable (compressed binary) | NOT USED | - |
 
@@ -382,3 +382,46 @@ cell. ADOPT R-a: NO (D1 adopts, D2 does not).
   only within 8 days of its `run_on` (1x the cadence, measured from landing). The 14-day bound of R-a is the
   alternative if he weighs a false UNPROVEN above a false PLANTED: it halves the flicker on a failed week and
   doubles how long a broken detector hides. That weighing is his; the gate's equal weights were chosen a priori.
+
+## 6. Built PROVISIONAL on the refined recommendation (session A12, 2026-12-21)
+
+`adaptive_apex/health/benchmark_cadence.py` (producer launch, `HC.benchmark.age`, `current_rows`,
+`aimed_current`), `adaptive_apex/health/benchmark_launch.py` (the stdlib runner that writes its own log),
+`adaptive_apex/health/question_proof.py` (`question_proof_receipt` reads the history through `current_rows`
+and the aimed cover through `aimed_current`), `scripts/run_health_checker.py` step 6v (launch on the
+weekly-heavy boundary, from the live tree only; the age read nightly; guarded), `detector_changes.py` and
+`shadow_exit.py` (the question registered, born SHADOW). Bound `EVIDENCE_BOUND_DAYS` = 7 + 1 = 8 days from
+`run_on`; `JOBS` = 8. Both PROVISIONAL R-CL1214-1.
+
+**Fix-loop.** `scripts/fix_loop.py diagnose CL-1214` REFUSED: *"CL-1214 is not a live row in the queue (state
+absent); only the checker opens rows"*. Rows from the audit are not checker rows; the note carries the drill's
+sections in their place, as CL-1184 and CL-1367 did.
+
+**Reconciliation.** Code (what runs): nothing launched the benchmark; `question_proof` read every history row;
+`benchmark.on_live_stores` (CL-993) already defined which rows are evidence, and the readers did not use it.
+Vault (what was ruled): CL-1214 and CL-1273 OPEN, no ruling; the weekly-heavy tier ruled 2026-09-07; R-F21-1
+makes planted faults the independence substitute. Research (what is known): S1 and S2 say re-run on change, S3
+says automate, S4 says set the interval locally from observed results; none gives an expiry multiple. They
+disagree on what makes a result stale (a code change, S1/S2; elapsed time, S4). WHY: our detectors go stale
+both ways (code changes on 50 of 78 days; store-reading classes move with the live stores), so neither rule
+alone fits, and the reconciled picture is a periodic backstop (S3, S4) at the weekly tier, with supersession
+(S2's "the newer run is the evidence") and a bound set from our own record (S4), not from a source.
+
+**Own measurement (measured on this tree's live stores, 1.1).** The history, 28 rows; the live-store copy
+cost, 6,590.9 s and 8,231.1 s; 874 health commits in 78 days; 19 PLANTED questions, 17 on plants 78-80 days
+old. After the build, on the same stores at 2026-12-21: `HC.benchmark.age` would read AMBER, 18 of 18 classes
+beyond the bound; `current_rows` keeps 0 history rows (no class planted within 8 days), so all 19 questions
+read UNPROVEN until the first weekly run lands, which is the true statement.
+
+**Simulation leg (planted run):** `tests/test_cl1214_benchmark_cadence.py`, run against the HEAD code
+(an export of a82cd641's `adaptive_apex`) and against the build: 10 failed and 3 passed on HEAD (every plant
+red, the three `question_proof` twins green), 13 passed on the build. The policy simulation is the step-4 gate,
+`scripts/mc_cl1214_benchmark_cadence.py`, records `artifacts/mc_cl1214/`.
+
+**Agreement:** the three legs agree that a by-hand benchmark is no evidence of tonight's detectors (the record:
+78 days; S3; the gate's HAND lag 31-32 days) and that the newest run of a class is the evidence (S2; the gate:
+supersession never worse in any cell; the K03 case). They DISAGREE on the bound: the step-3 recommendation was
+2 x the cadence, the gate's pre-registered rule rejected it for 1 x, and no source gives a number. The build
+follows the gate; the 14-day alternative and its price (5.1) go to Hussain. They also disagree on cost: S1
+argues fixed-period recomputation is waste, and the build pays about 74 copies a week for it, because S1's
+on-change unit does not exist here (2.1).

@@ -777,6 +777,24 @@ def main() -> int:
     receipts.append(question_proof_receipt(
         run_on, ".", shadow="HC.discrimination.questions" in in_shadow)[0])
 
+    _steps.mark("6v")
+    # 6v. F20 / CL-1214 (PROVISIONAL R-CL1214-1): the fault-class benchmark is LAUNCHED detached on the
+    # weekly-heavy boundary, from the live tree only (its own estate copies run this nightly on the same date
+    # and must not launch it again), and its age per class is read every night. Born in shadow (H68).
+    # Guarded: the benchmark never breaks the nightly.
+    try:
+        from adaptive_apex.health.benchmark import stores_are_live as _bm_live
+        from adaptive_apex.health.benchmark_cadence import nightly_receipts as _bm_receipts
+        from adaptive_apex.health.scheduler import is_weekly_boundary as _bm_weekly
+        receipts.extend(_bm_receipts(
+            run_on, ".", weekly=_bm_weekly(run_on), shadow="HC.benchmark.age" in in_shadow,
+            do_launch=_bm_live(os.path.abspath("."))))
+    except Exception as exc:                                 # noqa: BLE001
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="CORRECT", component_no=50, component_label="Harness itself",
+            question_id="HC.benchmark.age", outcome="ERROR", seed=None,
+            inputs_note="benchmark_cadence raised", detail=f"could not run: {type(exc).__name__}: {exc}"))
+
     _steps.mark("6w")
     # 6w. F53 / CL-154 (2026-10-08): the CURRENT milestone's done-measures,
     # each read from its own record with its date - MET, NOT_MET, or
