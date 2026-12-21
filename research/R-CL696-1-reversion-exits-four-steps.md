@@ -177,3 +177,39 @@ claim is narrowed: the row's single-trade loss (a quarter of a stake) is bounded
 per-strategy stop-out bounds the strategy's drawdown and evidence sizing bounds the stake, and a per-trade bound
 would be a new risk mechanism for Hussain. Step 4 pre-registers the check on equities step 1 never read, with a plant
 that shows the check can see an exit that does help.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+Committed alone, before any gate code is written or run. The gate will be `scripts/mc_rcl696_1_reversion_exits.py`,
+committed alone after this and before its run, writing `artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json`. It
+reuses `research/cl696/step1_breaks.py` (rule replay, arms, evaluation, half-life fit) unchanged.
+
+**Question.** On equities step 1 never read, does any exit raise the median Sharpe in both halves; and can the check
+see an exit that does help?
+
+**Decision world (real, held out).** The US equity daily series at sorted index 1 mod 4 (step 1 read index 0 mod 4),
+with at least 1,500 clean bars, from the live cache read-only; each family at its pre-registered candidate; the class
+side cost. Arms: O2 time_N, O3 time_2N, O4 stop, O5 one half-life, O5' three half-lives (both cross-fitted on the other
+half). A cell is read where the base has at least 5 trades in the half. Read: per family and half, the median Sharpe
+change (arm minus base) and the share of cells better. No randomness.
+
+**Plant world (synthetic, where an exit must help).** 200 series of 2,000 daily bars per seed. Log price follows an
+Ornstein-Uhlenbeck reversion to a level (daily sd 1.5%, half-life 5 bars); at each bar, with probability 1/300, a
+downtrend regime starts and lasts 60 bars, in which the level falls 0.5% a day. In a trend the price stays below its
+lagging average, so the base rule holds the trade through the fall, and a time exit at N cuts it: the momentum case in
+which the literature says an exit adds value. Read for stretch_reversion only, arm O2, at the equity side cost.
+**Green twin:** the same generator with no trend regimes; reported, decides nothing.
+
+**Seeds.** Fixed 696; fresh 6960 (the synthetic worlds only; the real world has no randomness). Declared here, before
+the gate exists.
+
+**Decision rule, fixed now.**
+- **Plant:** in the plant world, O2's median Sharpe change for stretch_reversion is above zero in BOTH halves at BOTH
+  seeds. If not, the plant FAILED and the gate gives no verdict.
+- **CONFIRM O1:** the plant holds, and in the decision world no arm (O2, O3, O4, O5, O5') has a median Sharpe change
+  above zero in both halves for any family.
+- **DO NOT CONFIRM, report:** the plant holds and some arm is above zero in both halves for some family; that arm and
+  family go to Hussain with the table.
+
+**Prediction, written now:** the plant holds; CONFIRM O1, with every arm below or at zero in at least one half for
+every family.
