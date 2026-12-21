@@ -156,6 +156,11 @@ class AdjustedSource:
     #: file's rows (None where the `_daily` file was chosen: the rule does
     #: not run there, the daily product already omits those dates).
     non_trading: Optional[dict] = None
+    #: F70 / CL-1442 (PROVISIONAL, R-CL1442-1 (a)): the chosen adjusted
+    #: equity series read at its own split records
+    #: (`series/adjusted_breaks`), where a break was found; None where the
+    #: reading did not run or found none.
+    breaks: Optional[dict] = None
 
     @property
     def adjusted(self) -> bool:
@@ -174,6 +179,8 @@ class AdjustedSource:
                "ineligible": [c.as_dict() for c in self.ineligible]}
         if self.non_trading is not None:      # CL-1026: only where the rule ran
             rec["non_trading"] = self.non_trading
+        if self.breaks is not None:           # CL-1442: only where a break was read
+            rec["breaks"] = self.breaks
         return rec
 
 
@@ -304,8 +311,18 @@ def resolve(stem: str, cache_dir) -> AdjustedSource:
             if nt["state"] == _vnt.DROPPED:
                 why += (f"; {len(nt['dropped'])} vendor non-trading day(s) dropped "
                         f"(zero volume, absent from {nt['sibling']}; CL-1026)")
+        rows, br = _read_breaks(stem, chosen, rows, cache_dir)
+        if br is not None:
+            if br["state"] != "CUT":
+                why += "; split break(s) read, none cut (CL-1442)"
+            elif br["served_cut"]:
+                why += (f"; {br['withheld']} bar(s) before {br['served_from']} withheld "
+                        "at a split break (CL-1442)")
+            else:
+                why += (f"; split break at {br['served_from']} DECLARED, served whole "
+                        "(CL-1442 cut switch off)")
         return AdjustedSource(stem, ADJUSTED_NEWEST, chosen, rows,
-                              superseded, ineligible, why, nt)
+                              superseded, ineligible, why, nt, br)
     raw = [c for c in cands if c.bars > 0]
     if raw:
         chosen = raw[-1]      # the daily file: the only raw candidate the order knows
@@ -316,6 +333,28 @@ def resolve(stem: str, cache_dir) -> AdjustedSource:
             "no adjusted source exists for this stem")
     return AdjustedSource(stem, ABSENT, None, [], (), tuple(cands),
                           "every candidate file is unreadable")
+
+
+def _read_breaks(stem: str, chosen: Candidate, rows, cache_dir):
+    """F70 / CL-1442 (PROVISIONAL, R-CL1442-1 (a)): (rows as served, the
+    reading's record or None). An adjusted EQUITY series is read at its own
+    split records and cut at its newest break no second reference refutes
+    (`series/adjusted_breaks`); a non-equity, a clean series or an unreadable
+    reading is returned as read, with None."""
+    symbol = chosen.symbol or symbol_from_stem(stem)
+    if _no_actions(symbol, stem) or not rows:
+        return rows, None
+    from ..data_vendors import split_records as sr
+    from . import adjusted_breaks as ab
+    kind = "ohlcv" if chosen.suffix == "_ohlcv.csv" else "daily"
+    try:
+        reading = sr.adjusted_break_reading(symbol, rows, kind=kind, cache=cache_dir)
+    except Exception:                                  # noqa: BLE001
+        return rows, None
+    if reading is None or not reading.breaks:
+        return rows, None
+    rec = dict(reading.as_record(), served_cut=bool(ab.CUT_SERVED))
+    return (ab.cut(rows, reading) if ab.CUT_SERVED else rows), rec
 
 
 def load(stem: str, cache_dir) -> List[Tuple[str, float]]:

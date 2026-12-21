@@ -1028,9 +1028,24 @@ def _split_adjusted(symbol: str, series: list) -> list:
     """
     try:
         a = split_adjustment(symbol, series)
-        return a.series if a is not None else series
+        return a.series if a is not None else _adjusted_cut(symbol, series, None)
     except Exception:                                  # noqa: BLE001
         return series
+
+
+def _adjusted_cut(symbol: str, series: list, field) -> list:
+    """F70 / CL-1442 (PROVISIONAL, R-CL1442-1 (a)): where `split_adjustment`
+    consults nothing because the series is a daily read on the vendor's
+    ADJUSTED close, that series is still read at its own split records
+    (`series/adjusted_breaks`) and served from its newest break no second
+    reference refutes. No ratio is ever applied to it (seed 739539 stands);
+    `split_adjustment`'s None contract is unchanged, since
+    `tools/data_acts.py` reports through it. Never raises."""
+    if not (series and len(str(series[0][0])) <= 10
+            and (field or default_field(symbol)) == "adjusted_close"):
+        return series
+    from adaptive_apex.data_vendors import split_records as _sr
+    return _sr.cut_adjusted(symbol, series, kind="daily")
 
 
 def _split_adjusted_as(symbol: str, series: list, field: str) -> list:
@@ -1041,7 +1056,7 @@ def _split_adjusted_as(symbol: str, series: list, field: str) -> list:
     raises, as `_split_adjusted`."""
     try:
         a = split_adjustment(symbol, series, field=field)
-        return a.series if a is not None else series
+        return a.series if a is not None else _adjusted_cut(symbol, series, field)
     except Exception:                                  # noqa: BLE001
         return series
 

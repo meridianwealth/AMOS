@@ -44,7 +44,11 @@ DETERMINISM. No clock: `recorded_at` is the caller's `fetched_on`.
 
 from __future__ import annotations
 
+import csv
+import io
 import json
+import math
+import pathlib
 import urllib.request
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -185,8 +189,120 @@ def adjusted_daily_witness(symbol: str, series: list) -> Optional[dict]:
     # ALREADY_ADJUSTED. An absent or unreadable sidecar reads as before.
     if md._field_changed(p, "adjusted_close"):
         return None
-    return md._read_cached(p, lambda rows: {
-        r["date"][:10]: float(r["value"]) for r in rows if r.get("value")})
+    rows = md._read_cached(p, lambda rows: [
+        (r["date"][:10], float(r["value"])) for r in rows if r.get("value")])
+    # F70 / CL-1442 (PROVISIONAL, R-CL1442-1 (a)): a witness that carries
+    # the vendor's split break inside it would call a raw intraday split
+    # ALREADY_ADJUSTED (HEAD's TECH 1h reading). The witness is the daily
+    # as served: cut at its newest unrefuted break.
+    rows = cut_adjusted(symbol, rows, kind="daily")
+    return dict(rows)
+
+
+# ---------------------------------------------------------------------------
+# F70 / CL-1442, PROVISIONAL on R-CL1442-1 (a): the vendor's ADJUSTED daily
+# series read at its own split records (`series/adjusted_breaks`), with its
+# second references read from the cache only, never the vendor.
+# ---------------------------------------------------------------------------
+
+def _safe(symbol: str) -> str:
+    return symbol.replace("/", "-").replace(".", "_")
+
+
+def _ratio_records(symbol: str, cache) -> List[Tuple[str, float]]:
+    """[(date, ratio new/old)] from `<cache>/splits/<safe>_splits.csv`."""
+    p = pathlib.Path(cache) / "splits" / f"{_safe(symbol)}_splits.csv"
+    if not p.exists():
+        return []
+    rows = md._read_cached(p, lambda rows: rows)
+    return [(r.effective_date, 1.0 / r.factor)
+            for r in to_records(symbol, rows, recorded_at="") if r.factor]
+
+
+def _session_closes(symbol: str, cache) -> Optional[Dict[str, float]]:
+    """{date: the session's last bar} of the cached intraday series, 1h
+    before 15m (the research's order), or None where neither is cached."""
+    for iv in ("1h", "15m"):
+        p = pathlib.Path(cache) / f"{_safe(symbol)}_{iv}.csv"
+        if not p.exists():
+            continue
+
+        def parse(rows):
+            out: Dict[str, float] = {}
+            for r in rows:
+                try:
+                    v = float(r.get("value") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if v > 0 and math.isfinite(v):
+                    out[str(r.get("date") or "")[:10]] = v   # ascending: last wins
+            return out
+        return md._read_cached(p, parse)
+    return None
+
+
+def _kept_vintages(symbol: str, cache, kind: str) -> List[List[Tuple[str, float]]]:
+    """The kept year blocks (`series/kept_blocks`) of the same file kind, each
+    as [(date, adjusted value)] ascending. Read with the share-delete reader
+    (CL-351); a kept file is written once and never over another."""
+    folder = pathlib.Path(cache) / "vintages" / "kept"
+    if not folder.is_dir():
+        return []
+    suffix, col = (("_ohlcv", "adjusted_close") if kind == "ohlcv"
+                   else ("_daily", "value"))
+    from adaptive_apex.runtime.durable_replace import read_shared_text
+    out = []
+    for p in sorted(folder.glob(f"{_safe(symbol)}{suffix}.*.csv")):
+        try:
+            text = read_shared_text(p, encoding="utf-8")
+        except OSError:
+            continue
+        rows = []
+        for r in csv.DictReader(io.StringIO(text)):
+            try:
+                rows.append((str(r["date"])[:10], float(r[col])))
+            except (KeyError, TypeError, ValueError):
+                continue
+        if rows:
+            out.append(sorted(rows))
+    return out
+
+
+def adjusted_break_reading(symbol: str, dated: list, *, kind: str = "daily",
+                           cache=None):
+    """The `series/adjusted_breaks` reading of an ADJUSTED daily series of an
+    equity at its cached split records, or None where none applies (not an
+    equity, not a daily series, no record). The second references (intraday
+    session closes, kept vintages) are read only when the series breaks at a
+    record, so a clean series costs one record-file read. May raise."""
+    if not dated or len(str(dated[0][0])) > 10 or not applies_to(symbol):
+        return None
+    cache = pathlib.Path(cache) if cache is not None else md.CACHE
+    recs = _ratio_records(symbol, cache)
+    if not recs:
+        return None
+    from adaptive_apex.series import adjusted_breaks as ab
+    pairs = [(str(row[0])[:10], float(row[1])) for row in dated]
+    first = ab.read(pairs, recs)
+    if not first.breaks:
+        return first
+    return ab.read(pairs, recs, _session_closes(symbol, cache),
+                   _kept_vintages(symbol, cache, kind))
+
+
+def cut_adjusted(symbol: str, dated: list, *, kind: str = "daily",
+                 cache=None) -> list:
+    """`dated` as served: cut at its newest unrefuted break (CL-1442), whole
+    where no reading applies or the reading is CLEAN. Never raises: the
+    series as read is what every caller received before this existed."""
+    try:
+        reading = adjusted_break_reading(symbol, dated, kind=kind, cache=cache)
+    except Exception:                                  # noqa: BLE001
+        return list(dated)
+    from adaptive_apex.series import adjusted_breaks as ab
+    if reading is None or not ab.CUT_SERVED:
+        return list(dated)
+    return ab.cut(dated, reading)
 
 
 def summary(symbols) -> Dict[str, int]:
