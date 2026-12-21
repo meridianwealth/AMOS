@@ -15,7 +15,7 @@ read-only against the live tree's cache
 (`C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache`, daily files as
 of 2026-12-21) with this tree's `scripts/run_specifications.py` at 35a5b886.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4)
 
@@ -137,6 +137,76 @@ one rule that drifts.
 | **C2** a lexical census: spec or hypothesis words ("cross", "break", "above") against E9 | test the transcription | Measured on the 25 ratified specs: 5 hits, of which 1 is the live uncaught drift (S226), 2 were already caught another way (S171, S172), 1 is honestly labelled (S258), 1 is a false match (S240, "across"). Precision 1 in 5 on this sample; it finds transcription loss, never a coding error. |
 | **C3** C1 and C2 together | both legs | Inherits both: C2's false matches need reading; C1's properties need a plant each. |
 | **C4** an independent re-implementation (oracle) per family, compared position by position | the audit's method (V-207/208) | Duplicates the rules (an "existing module it duplicates" break by construction — a second copy of every rule that must be kept in step), and an oracle written from the same misreading agrees with it. |
+
+## 2. Step 2 — research at each break, graded, quoted
+
+Three research legs (`research-leg`, web only), 2026-12-21, one per question.
+**Every quote below reached this session through a fetch tool's summariser**;
+none has yet been checked byte for byte, which is what `tools/refetch_check.py`
+does for this note's ask (obligation R1). Grades by addendum 411: A
+peer-reviewed and replicated, B practitioner-measured and self-published by
+someone selling something (named), C marketing, vendor documentation or
+anecdote, E worth pre-registering. **Only sources read in FULL TEXT are used.**
+Those reached only at abstract depth are listed at the end as NOT USED and
+carry no weight.
+
+| Grade | ID | Source | Seller | Depth | Quote | Bears on |
+|---|---|---|---|---|---|---|
+| A | T1 | Chong, T.T.-L., Ng, W.-K. & Liew, V.K.-S. (2014), "Revisiting the Performance of MACD and RSI Oscillators", *Journal of Risk and Financial Management* 7(1), 1-12, https://www.mdpi.com/1911-8074/7/1/1 | none | full text (HTML) | RSI Rule 4: *"When RSI falls below oversold zone (RSI < 30) and rises above 30 again, a buy signal is obtained."* MACD: *"The MACD is constructed based on exponential moving averages"*; the signal rule *"crosses the nine-day EMA of the MACD from below"* | S-A..S-D: a peer-reviewed test codes the OVERSOLD entry as a cross back UP, on RSI (not StochRSI). M-A..M-C: its signal line is an EMA(9). A by venue; it is the same authors' follow-up to their 2008 paper, which is not an independent replication |
+| C | T2 | Fidelity Learning Center, "StochRSI", https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/stochrsi | Fidelity (a broker) | full page | *"A buy signal would be generated when StochRSI advances from oversold (below 20) to above 20."* | S-B/S-C: the cross-up reading of StochRSI, not attributed to Chande & Kroll |
+| C | T3 | StockCharts ChartSchool, "StochRSI", https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochrsi | StockCharts (charting subscriptions) | full page | *"A move above .80 is considered overbought, while a move below .20 is considered oversold."* | Describes CONDITIONS (levels), names no entry trigger |
+| C | T4 | TradingView Help, "Stochastic RSI (STOCH RSI)", https://www.tradingview.com/support/solutions/43000502333-stochastic-rsi-stoch-rsi/ | TradingView (subscriptions) | full page | *"%K ... 3 is the default"*, *"%D ... 3 is the default"* | S-D: the %K/%D pair and its 3/3 smoothing appear in a platform's implementation; nothing read ties them to Chande & Kroll |
+| C | T5 | StockCharts ChartSchool, "RSI(2)" (Connors), https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2 | StockCharts | full page | *"should look for buying opportunities when 2-period RSI moves below 10"* | **ARGUES THE OTHER WAY** for S-A: buying WHILE oversold (a level) is an established practitioner convention, on RSI(2), not StochRSI |
+| C | T6 | MetaTrader 5 Help, "MACD", https://www.metatrader5.com/en/terminal/help/indicators/oscillators/macd | MetaQuotes (licenses the platform) | full page | *"SIGNAL = SMA(MACD, 9)"* | **ARGUES THE OTHER WAY** for M-B: a widely used implementation builds the signal as an SMA, so the code's form has a named precedent; it is a platform convention, not Appel |
+| C | T7 | eSignal help, "MACD", https://download.esignal.com/products/workstation/help/charts/studies/macd.htm | eSignal (charting software) | full page | *"A third Exponential Moving Average, MACD.EMAOSC, (the signal line) is then plotted on top of the MACD.OSC."* | M-A..M-C: vendor documentation citing Appel (1985) in its bibliography gives an EMA signal |
+| C | T8 | The Original Turtles (foreword by Curtis Faith), *The Original Turtle Trading Rules* (2003), mirror https://pdfcoffee.com/turtle-rules-pdf-free.html of https://www.tradingblox.com/originalturtles/originalturtlerules.pdf | released free; the foreword says to counter a former Turtle who was selling them | full text (mirror; the official copy exceeded the fetch limit) | *"A breakout is defined as the price exceeding the high or low of a particular number of days."* *"Turtles entered positions when the price exceeded by a single tick the high or low of the preceding 20 days."* *"Turtles always traded at the breakout when it was exceeded during the day, and did not wait until the daily close"* | B-A: the source §E15a cites is STRICT (exceed by a tick). Its scope is intraday HIGH/LOW with intraday entry, not daily closes, so it does not settle a close equal to the prior close-high |
+| C | T9 | TradeStation, EasyLanguage reserved word "Buy", https://help.tradestation.com/10_00/eng/tsdevhelp/elword/word/buy_reserved_word_.htm | TradeStation (brokerage and platform) | full page | *"If the stock or future trades at 50 or higher, a buy arrow is placed on the next bar at the first tick price of 50 or higher."* | **ARGUES THE OTHER WAY** for B-A: a stop order AT the channel high fills on a touch, so platform channel systems often count a tie. Order mechanics, not a close-based signal |
+| A | T10 | Arnott, R., Harvey, C.R. & Markowitz, H. (2019), "A Backtesting Protocol in the Era of Machine Learning", *Journal of Financial Data Science* 1(1), 64-74, https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf | none sold; authors disclose Research Affiliates roles | full text | p.68: *"The hypothesis provides a discipline that reduces the chance of overfitting. Importantly, the hypothesis needs to have a logical foundation."* p.69: *"It is also almost always a mistake to create an economic story—a rationale to justify the findings—after the data mining has occurred."* p.72: *"It cannot be a black box."* | S-A (rewriting KU_HYPS to the code's level form is a story fitted after the verdicts) and C1 (a rule must do what its stated hypothesis says). A by venue; it is a protocol and measures nothing. **Our own notes grade it A (R-CL1112, R-CL1134, R-CL1269) and B (R-CL910 §9, R-CL941): an R4(a) contradiction between our notes, carried here, not resolved** |
+| A | T11 | Claessen, K. & Hughes, J. (2000), "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs", Proc. ICFP '00, 268-279, https://www.cs.tufts.edu/comp/150FP/archive/john-hughes/quick.pdf | none | full text | §6.6: *"the errors we find are divided roughly evenly between errors in test data generators, errors in the specification, and errors in the program."* §5.1.4: *"over 95% of test cases had this property. Although QuickCheck succeeded in `verifying' every property, we can hardly consider that they were thoroughly tested."* §6.2: compare with *"a simpler, slower, but `obviously correct' version."* | C1: executable properties catch code that departs from a stated specification, and a property on a rare condition can pass vacuously. Each property therefore needs a plant it catches, and a count of how often its condition is met |
+| A | T12 | Segura, S., Fraser, G., Sanchez, A.B. & Ruiz-Cortés, A. (2016), "A Survey on Metamorphic Testing", *IEEE TSE* 42(9), 805-824, https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf | none | full text (accepted manuscript) | §4.1: *"Defining good metamorphic relations requires knowledge of the problem domain."* Citing Mayer & Guderlei: relations *"close to the implementation strategy have limited effectiveness ... good metamorphic relations are usually strongly inspired by the semantics of the program under test."* | C1: write each property from the rule's STATED meaning (the hypothesis), not from its implementation or from E9 (which was transcribed from the code) |
+| B | T13 | Knight, J.C. (1986), "Detection of Faults and Software Reliability Analysis", NASA grant NAG-1-605 annual report, https://ntrs.nasa.gov/api/citations/19870002808/downloads/19870002808.pdf | unrefereed grant report; nothing sold | full text | §V: *"Comparison testing will not reveal faults that cause identical wrong outputs"*; §VIII: separate development *"is intended to eliminate the sharing of (mis)understanding"*, and *"unbiased errors do not, in general, cause independent failures."* | **ARGUES THE OTHER WAY** for C1 and C4: a check written from the same misreading shares the fault. Bounds what a property can prove |
+| B | T14 | Chen, A.Y., Lopez-Lira, A. & Zimmermann, T., "Does Peer-Reviewed Research Help Predict Stock Returns?", arXiv:2212.10317v7, https://arxiv.org/pdf/2212.10317v7 | preprint; nothing sold | full text | p.3: *"Research that takes a stand on the theoretical origin of predictability shows little, if any, outperformance."* p.26: *"we cannot identify the economic mechanism behind the lack of outperformance."* | **ARGUES THE OTHER WAY** for T10: a stated mechanism does not by itself predict better post-sample. Bears on C1 only as a reason NOT to make the check gate a verdict (the CL-1295 row already says record, never gate) |
+| E | T15 | (experiment, no source) | — | — | — | How often a property written ONLY from the hypothesis text catches a planted spec-violating mutant of each rule, vs one written from E9. No source measures it; step 4's gate does, on our rules |
+
+**NOT USED (abstract or secondary depth only, no weight):** Chande & Kroll
+(1993), *Stocks & Commodities* V.11:5 (publisher's abstract only — **the
+primary for StochRSI was not reached**); Appel (2005) and Appel (1985) (not
+reached — **the primary for MACD was not reached**); Chong & Ng (2008),
+*Applied Economics Letters* 15(14); Brock, Lakonishok & LeBaron (1992), *JF*
+47(5) (secondary only; its comparator is not established); Lesmond, Ogden &
+Trzcinka (1999), *RFS* 12(5); Bandi, Pirino & Renò (2017), *Econometrica*
+85(6); Lo & MacKinlay (1990), *J. Econometrics* 45; Chen et al. (2018), *ACM
+Computing Surveys* 51(1); Knight & Leveson (1986), *IEEE TSE* 12(1) (abstract
+via a third-party page).
+
+### 2.1 What the research does to each break
+
+- **CL-1131.** No primary reached says what Chande & Kroll prescribed. The
+  readings split three ways: level (T3 as a condition, T5 by analogy, the
+  code), cross back up (T1 on RSI, peer-reviewed; T2 on StochRSI), and %K/%D
+  (T4, a platform). **Our own record is not split: `KU_HYPS["stoch_rsi"]` and
+  S226 both say cross-up**, and T10 is the reason the hypothesis governs: a
+  rationale rewritten after the verdicts is a story fitted afterwards. So S-A's
+  break (1)-(2) stands; S-D stays a new number with no reached source (T4 is a
+  platform default). The evidence favours cross-up as the stated rule. Whether
+  the level form was nonetheless intended is the owner's, which is why
+  R-CL1131-1 stays a ruling.
+- **CL-1132.** Every source read that names the signal form gives an EMA
+  (T1, peer-reviewed; T7), except one platform (T6, SMA). The hypothesis names
+  "Appel's MACD"; Appel was not reached. **M-A's break (1) is upheld in part**:
+  documenting the SMA without saying it departs from the peer-reviewed form
+  would document a drift as if it were a choice. M-B's break (silent
+  restatement of 290 judged rows, one live leg) is untouched by research.
+- **CL-1133.** The convention's own cited source is strict (T8), on intraday
+  highs; the platform stop-order convention counts a touch (T9). On daily
+  CLOSES, which neither source addresses, a tie with the prior close-high has
+  no source on either side; our measure (step 1) is that 77% of such ties are
+  a repeated close. The stale-price literature reached only at abstract depth
+  (NOT USED) is not leaned on.
+- **CL-1295.** T11 and T12 support C1 (executable properties, written from the
+  stated meaning); T11 §5.1.4 and T13 bound it (vacuous passes; shared
+  misreadings). C4 is weakened by T13 directly. T14 supports the row's own
+  "record, never gate".
 
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
