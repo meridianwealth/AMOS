@@ -3981,6 +3981,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a scoped stop written under a key the live loop's order never reads
     # (vendor vs bare spelling)
     "CL-1473": "K14",
+    # census reach read a budget table (names -> numbers) as launches
+    "CL-1475": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
