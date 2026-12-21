@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "note": "research/R-CL616-9-unqualified-referral-four-steps.md",
+ "claims": [
+  {
+   "key": "07ecf27e527efcad",
+   "claim": "Simulation leg: scripts/mc_cl616_9_referral_hold.py (a gate with an R24 literal;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl616_9_referral_hold.py",
+   "why": "script exists with R24 literal",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "11522ea592ba4dff",
+   "claim": "Verdict by the pre-registered rule: C4 NOT ADOPTED, on clause (2) in one cell.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "decision C4 NOT ADOPTED; one cell fails",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "222315d9e594e1c6",
+   "claim": "Clause (2) fails ONLY at 1.5 reads a day with 22 members left (R-CL619-3's set-aside ruled and reads slowing): a held referral's 95th-percentile wait is 15.9 to 16.0 days, over 14.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "only 1.5/22 fails; p95 15.908-16.001",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "29be068949bc7bd8",
+   "claim": "Reads a day, members left (r_ref 1.7, seed 6169): 2.4, 22; Mean days to look: 9.2; P(interim disclosure under C1): 1.000; C4' wait, 95th pct: 9.95",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "9.156, 1.0, 9.945 match",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "32d445bf920533f7",
+   "claim": "They DISAGREE on C4's cost: at the measured rate the hold is 6 to 10 days, but the gate's slowest cell exceeds its 14-day bar, so the hold is recommended with that limit stated, not as adopted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "disagreement framing note-only; gate numbers verified",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "385062911295909b",
+   "claim": "4.5: interim results are kept from the decision-maker), our measurement (every referral discloses a failing member of the FILLING block) and the simulation (C1 discloses before the look with probability at least 0.948) agree that C1 is unsa",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "agreement paragraph is note-only; gate figure matches",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "409ea469d265cb39",
+   "claim": "C4' holds within 14 days in every cell but one, and at the measured rate within 6 to 10 days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "only 1.5/22 over 14; 2.4 cells 5.9-10.0",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "4db2ea7c7c3a7daa",
+   "claim": "The recommendation is restated with its limit: C4', hold an unqualified reader's referrals while its block is FILLING and deliver them at the look; the gate did not adopt it, because if reads slow to 1.5 a day with the set-aside ruled, a he",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "gate part verified; recommendation text only in note",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "62eca579580b13c2",
+   "claim": "4.5 keeps interim results from the decision-maker while the trial runs; he is that person twice over (R-CL619-3, then the look).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "rationale text appears only in research note",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "6e0db04271d9245a",
+   "claim": "Clause (1) holds everywhere: under C1 at least one interim block result reaches the sitting before the look with probability 0.948 to 1.0 in every cell (lowest 0.9483, fresh seed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "min p_disclose 0.9483 on fresh seed",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "7465576d599ca596",
+   "claim": "Reads a day, members left (r_ref 1.7, seed 6169): 2.4, 12 (as measured); Mean days to look: 5.0; P(interim disclosure under C1): 0.998; C4' wait, 95th pct: 5.95",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "4.997, 0.9981, 5.953 match",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "84841c369301c40a",
+   "claim": "Reads a day, members left (r_ref 1.7, seed 6169): 1.5, 22; Mean days to look: 14.7; P(interim disclosure under C1): 1.000; C4' wait, 95th pct: 15.98",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "14.687, 1.0, 15.979 match",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "a6e379a63baca4bc",
+   "claim": "When the block is looked at, every held referral reaches the sitting together, each marked with the block's verdict (qualified or not).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "delivery-at-look design stated only in note",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "b01a30843e555aa1",
+   "claim": "4.5 (interim results to the decision-maker).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "ICH E9 s4.5 citation only in research note",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "c3a4e3f7bfb0eece",
+   "claim": "Not void: mean time to the look at 2.4 reads a day with 12 left is 4.997 days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "mean look 4.997 days, void false",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "c73f4411945fa5ce",
+   "claim": "Gate scripts/mc_cl616_9_referral_hold.py at c3bf989f, seeds 6169, 20261221 and fresh 2026122117, D 20,000 per cell; record artifacts/gate/mc_cl616_9_referral_hold_run1.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "seeds 6169, 20261221, 2026122117, D 20000 match",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "e447750668708309",
+   "claim": "4.5 keeps from a decision-maker.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "fragment; E9 meaning only in research note",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "e6d5ba43156ee157",
+   "claim": "C4' (the recommendation's mechanism): while the reader's RP-BLIND-3 block is FILLING, a referral is recorded (referred, as built) and HELD: not printed in the close relay, not sent to the sitting.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "C4' mechanism defined only in note; not adopted",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "e923d63268359bb4",
+   "claim": "Small N per cell: about 9 referrals before the look at the recent rate; small, and all delivered after it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "about 9 referrals figure only in note",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "ed071f318e29143c",
+   "claim": "C1 discloses an interim result of the block to the person who rules on it in at least 94.8% of cases in every cell, which is what E9 s.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "minimum disclosure probability 0.9483 across all cells",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "ed174f398f83ac01",
+   "claim": "Reads a day, members left (r_ref 1.7, seed 6169): 1.5, 12; Mean days to look: 8.0; P(interim disclosure under C1): 1.000; C4' wait, 95th pct: 9.52",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl616_9_referral_hold_run1.json",
+   "why": "8.016, 1.0, 9.518 match",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  },
+  {
+   "key": "ed55e0bc6d91ed16",
+   "claim": "Change set when ruled: the close relay's referral print (blind_close), its test.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-9-unqualified-referral-four-steps.md",
+   "why": "change set stated only in note",
+   "run": "e93091ad-1764-410a-84cc-ffabeaa57b83"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "219546cc-4fc4-4bb4-bbe3-b2afaf691feb",
+   "cost_usd": 0.30319379999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "e93091ad-1764-410a-84cc-ffabeaa57b83",
+   "cost_usd": 0.3199428,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

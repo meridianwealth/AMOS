@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL616-9-unqualified-referral-four-steps.md",
+ "rows": [
+  {
+   "key": "80d59cbfdb6f56e9",
+   "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; section 4.5 text never read",
+   "run": "c860ef6c-a6ab-4466-ac13-75c13799ec20"
+  },
+  {
+   "key": "992c69d9da99ee57",
+   "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; section 4.5 text never read",
+   "run": "c860ef6c-a6ab-4466-ac13-75c13799ec20"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c860ef6c-a6ab-4466-ac13-75c13799ec20",
+   "cost_usd": 0.1056556,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

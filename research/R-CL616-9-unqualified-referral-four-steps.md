@@ -167,7 +167,7 @@ cell; record `artifacts/gate/mc_cl616_9_referral_hold_run1.json`.
 
 **Verdict by the pre-registered rule: C4 NOT ADOPTED**, on clause (2) in one cell. Not void: mean time to the look
 at 2.4 reads a day with 12 left is 4.997 days. Clause (1) holds everywhere: under C1 at least one interim block
-result reaches the sitting before the look with probability 0.949 to 1.0 in every cell. Clause (2) fails ONLY at
+result reaches the sitting before the look with probability 0.948 to 1.0 in every cell (lowest 0.9483, fresh seed). Clause (2) fails ONLY at
 1.5 reads a day with 22 members left (R-CL619-3's set-aside ruled and reads slowing): a held referral's
 95th-percentile wait is 15.9 to 16.0 days, over 14.
 
@@ -180,8 +180,8 @@ result reaches the sitting before the look with probability 0.949 to 1.0 in ever
 
 ### 5.1 What it does to R-CL616-9: the options re-weighed, as section 4.5 provides
 
-C1 discloses an interim result of the block to the person who rules on it in at least 95% of cases in every
-cell, which is what E9 s. 4.5 keeps from a decision-maker. C2' holds without bound. C4' holds within 14 days in
+C1 discloses an interim result of the block to the person who rules on it in at least 94.8% of cases in
+every cell, which is what E9 s. 4.5 keeps from a decision-maker. C2' holds without bound. C4' holds within 14 days in
 every cell but one, and at the measured rate within 6 to 10 days. **The recommendation is restated with its
 limit: C4', hold an unqualified reader's referrals while its block is FILLING and deliver them at the look; the
 gate did not adopt it, because if reads slow to 1.5 a day with the set-aside ruled, a held referral can wait about
@@ -195,6 +195,6 @@ event types only.
 
 **Agreement:** the source (E9 s. 4.5: interim results are kept from the decision-maker), our measurement (every
 referral discloses a failing member of the FILLING block) and the simulation (C1 discloses before the look with
-probability at least 0.95) agree that C1 is unsafe until the look. They DISAGREE on C4's cost: at the measured rate
+probability at least 0.948) agree that C1 is unsafe until the look. They DISAGREE on C4's cost: at the measured rate
 the hold is 6 to 10 days, but the gate's slowest cell exceeds its 14-day bar, so the hold is recommended with that
 limit stated, not as adopted.

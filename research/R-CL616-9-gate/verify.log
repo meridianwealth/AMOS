@@ -1,0 +1,23 @@
+VERIFIED     scripts/mc_cl616_9_referral_hold.py      Simulation leg: scripts/mc_cl616_9_referral_hold.py (a gate with an R2
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Verdict by the pre-registered rule: C4 NOT ADOPTED, on clause (2) in o
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Clause (2) fails ONLY at 1.5 reads a day with 22 members left (R-CL619
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Reads a day, members left (r_ref 1.7, seed 6169): 2.4, 22; Mean days t
+LEAD         research/R-CL616-9-unqualified-referral- They DISAGREE on C4's cost: at the measured rate the hold is 6 to 10 d
+LEAD         research/R-CL616-9-unqualified-referral- 4.5: interim results are kept from the decision-maker), our measuremen
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ C4' holds within 14 days in every cell but one, and at the measured ra
+LEAD         research/R-CL616-9-unqualified-referral- The recommendation is restated with its limit: C4', hold an unqualifie
+LEAD         research/R-CL616-9-unqualified-referral- 4.5 keeps interim results from the decision-maker while the trial runs
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Clause (1) holds everywhere: under C1 at least one interim block resul
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Reads a day, members left (r_ref 1.7, seed 6169): 2.4, 12 (as measured
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Reads a day, members left (r_ref 1.7, seed 6169): 1.5, 22; Mean days t
+LEAD         research/R-CL616-9-unqualified-referral- When the block is looked at, every held referral reaches the sitting t
+LEAD         research/R-CL616-9-unqualified-referral- 4.5 (interim results to the decision-maker).
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Not void: mean time to the look at 2.4 reads a day with 12 left is 4.9
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Gate scripts/mc_cl616_9_referral_hold.py at c3bf989f, seeds 6169, 2026
+LEAD         research/R-CL616-9-unqualified-referral- 4.5 keeps from a decision-maker.
+LEAD         research/R-CL616-9-unqualified-referral- C4' (the recommendation's mechanism): while the reader's RP-BLIND-3 bl
+LEAD         research/R-CL616-9-unqualified-referral- Small N per cell: about 9 referrals before the look at the recent rate
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ C1 discloses an interim result of the block to the person who rules on
+VERIFIED     artifacts/gate/mc_cl616_9_referral_hold_ Reads a day, members left (r_ref 1.7, seed 6169): 1.5, 12; Mean days t
+LEAD         research/R-CL616-9-unqualified-referral- Change set when ruled: the close relay's referral print (blind_close),
+wrote R-CL616-9-unqualified-referral-four-steps.verify.json: commit it with the note
