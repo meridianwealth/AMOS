@@ -142,7 +142,7 @@ CLUSTERS = (
                   "doors whose own record shows they have never come out the "
                   "other way, and a creation score that is recorded and never "
                   "compared to anything",
-        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79", "1140", "1163", "1169", "1170", "1258", "1271"),
+        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79", "1140", "1163", "1258", "1271"),
         founded_on=("01", "02", "03", "13", "65"),
         files=("adaptive_apex/research/robustness_gate.py",
                "adaptive_apex/research/drawdown_limit.py",
@@ -3305,6 +3305,15 @@ CLUSTERS = (
         files=("adaptive_apex/prospecting/crowding.py",),
         tier=3,
         note="residual of F341 / CL-1436; flip APPLY_TO_INDEX on the ruling DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: shares only run_prospecting.py; its mechanism is basis attribution of discovered instruments, not crowding; F170-SHADOW-PROMOTION-NOT-APPLIED: shares only run_prospecting.py; its mechanism is shadow promotion in the allocator, not crowding; F341-INDEX-CROWDING-ABSENT: F341's mechanism (the missing boundary caller) is built and closes; this row is a ruled-off switch waiting on a ruling, a different act.",
+    ),
+    Cluster(
+        key="F349-COMPLIANCE-GATE-KEPT-KINDS",
+        mechanism="the two [COMPLIANCE] rows of F02-GATES-THAT-CANNOT-FAIL, kept kinds Hussain kept (ledger 0766b79b): the T2 live gate's require_authority accepting a malformed, expired or revoked sign-off (substring class match, signed_on tested non-blank only; CL-1169), and EligibilityRegistry.g1_ready reading G1's evidence complete on an expired screening record (CL-1170); split out so F02's other rows can build PROVISIONAL apart from them",
+        rows=("1169", "1170"),
+        founded_on=("1169", "1170"),
+        files=("adaptive_apex/testing/t2_live_gate.py", "adaptive_apex/compliance/eligibility_registry.py"),
+        tier=2,
+        note="split on 2026-12-21 by session A14 out of F02-GATES-THAT-CANNOT-FAIL under the standing rule of ledger addendum 1798 (Hussain, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time; it still waits for his ruling); amos-assistant's word to A14 the same day; both rows carry the [COMPLIANCE] tag, a structural keep under provisional_build.KEPT_TAGS; four steps in research/R-F349-1-rulings-1169-1170.md, nothing built in compliance/ or t2_live_gate.py until he rules; re-cluster only, no row, cell or ruling changes",
     ),
 )
 
