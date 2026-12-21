@@ -8,6 +8,8 @@ is Hussain's and is not re-asked (R2): only the day the week turns is in questio
 
 **Four-step: step 3 of 4**
 
+**Agreement:** pending the step-4 results; steps 1-3 agree that the three anchored options read the ruled scheme once a week and differ only in latency, and that daily reading departs from the ruling.
+
 ## 1. Step 1 — the claim routed, then every option broken alone on our store
 
 ### 1.1 The claim, with its file and its quote (R4)
@@ -55,13 +57,13 @@ difference is inert while no look carries a p-value.
 Fetched 2026-12-21 by a research leg of this session. Each source is quoted from the text actually read. Two sources
 that step 1 leaned on could not be read in full text and are marked NOT USED.
 
-| # | Source | Grade (seller named) | Read | Verbatim | Bears on |
+| Grade (seller named) | # | Source | Read | Verbatim | Bears on |
 |---|---|---|---|---|---|
-| 1 | Johari, Koomen, Pekelis & Walsh, "Always Valid Inference: Continuous Monitoring of A/B Tests", *Operations Research* 70(3):1806-1821 (2022); preprint arXiv 1512.04922, https://ar5iv.labs.arxiv.org/html/1512.04922 | A (peer-reviewed; replication not checked). Interest: Koomen was at Optimizely, and the method "has been implemented in a large-scale commercial A/B testing platform" | full text (first 100k of 155k characters) | *"Even with 10,000 samples (a sample size which is quite common in online A/B testing), Type I error can easily increase fivefold."* and *"Continuous monitoring does not inflate Type I error."* and, §7.3, *"In particular, if we permit only stopping times where I is empty, BH-I controls FDR and so commutes with always validity over all independent processes."* | O4 and O5: daily reads of FIXED-HORIZON p-values inflate error. **Argues the other way:** daily reading is valid, but only with always-valid (mSPRT) p-values on independent processes |
-| 2 | Python documentation, `datetime`, https://docs.python.org/3/library/datetime.html | vendor's specification of its own tool (the A-C scale does not fit) | full text of the entries | *"Return the day of the week as an integer, where Monday is 0 and Sunday is 6."* and *"The ISO year consists of 52 or 53 full weeks, and where a week starts on a Monday and ends on a Sunday."* | O1: what `week_mark` computes is ISO's week |
-| 3 | RFC 3339, "Date and Time on the Internet: Timestamps", https://www.rfc-editor.org/rfc/rfc3339 | standards track (IETF) | full text | *"1 is Monday, 7 is Sunday"* (Appendix A) and *"This information is based on the 1988 version of ISO 8601."* | O1 against O3: the ISO week begins Monday; the source defers to ISO 8601, whose own page returned 403 |
-| 4 | Armitage, McPherson & Rowe 1969, "Repeated significance tests on accumulating data", *JRSS A* 132(2):235-244 | A | **NOT USED**: JSTOR failed and no open copy was found; a secondary's figure came only from a search summary and is not cited | — | — |
-| 5 | Benjamini & Hochberg 1995, *JRSS B* 57(1):289-300 | A | **NOT USED**: the only open copy is a scanned image that could not be extracted | — | — |
+| A | 1 | Johari, Koomen, Pekelis & Walsh, "Always Valid Inference: Continuous Monitoring of A/B Tests", *Operations Research* 70(3):1806-1821 (2022); preprint arXiv 1512.04922, https://ar5iv.labs.arxiv.org/html/1512.04922. Peer-reviewed; replication not checked. Interest: Koomen was at Optimizely, and the method "has been implemented in a large-scale commercial A/B testing platform" | full text (first 100k of 155k characters) | *"Even with 10,000 samples (a sample size which is quite common in online A/B testing), Type I error can easily increase fivefold."* and *"Continuous monitoring does not inflate Type I error."* and, §7.3, *"In particular, if we permit only stopping times where I is empty, BH-I controls FDR and so commutes with always validity over all independent processes."* | O4 and O5: daily reads of FIXED-HORIZON p-values inflate error. **Argues the other way:** daily reading is valid, but only with always-valid (mSPRT) p-values on independent processes |
+| vendor's specification of its own tool (the A-C scale does not fit) | 2 | Python documentation, `datetime`, https://docs.python.org/3/library/datetime.html | full text of the entries | *"Return the day of the week as an integer, where Monday is 0 and Sunday is 6."* and *"The ISO year consists of 52 or 53 full weeks, and where a week starts on a Monday and ends on a Sunday."* | O1: what `week_mark` computes is ISO's week |
+| standards track (IETF) | 3 | RFC 3339, "Date and Time on the Internet: Timestamps", https://www.rfc-editor.org/rfc/rfc3339 | full text | *"1 is Monday, 7 is Sunday"* (Appendix A) and *"This information is based on the 1988 version of ISO 8601."* | O1 against O3: the ISO week begins Monday; the source defers to ISO 8601, whose own page returned 403 |
+| A | 4 | Armitage, McPherson & Rowe 1969, "Repeated significance tests on accumulating data", *JRSS A* 132(2):235-244 | **NOT USED**: JSTOR failed and no open copy was found; a secondary's figure came only from a search summary and is not cited | — | — |
+| A | 5 | Benjamini & Hochberg 1995, *JRSS B* 57(1):289-300 | **NOT USED**: the only open copy is a scanned image that could not be extracted | — | — |
 
 ### 2.1 What the sources add to step 1
 
@@ -121,3 +123,42 @@ when the creation loop happens to run (27% of looks on a Friday), and it would m
 carry a p-value, no admission moves under any of them. Step 4 pre-registers a simulation to check the part of this
 that is a claim about error, not convention: that the three anchored options have the same false-admission rate, and
 that daily reading (O4) has a higher one, on the store's own look dates.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+Committed alone, before any gate code is written or run. The gate will be `scripts/mc_rcl246_1_week_anchor.py`,
+committed alone after this and before its run, writing `artifacts/mc_rcl246_1_week_anchor/run_2026-12-21.json`.
+
+**Question.** Does the day the week turns change the leg's false-admission rate, and does reading daily raise it?
+
+**Worlds.** Built on the store's own look dates (the dated screen looks of `data/trials/kc4_pool.jsonl`, read
+read-only through `governance.live_root`). One replicate: a 13-week window (the horizon the ruled loss measured,
+addendum 1244's LIMIT) whose first day is drawn uniformly from the store's span less 13 weeks; the store's looks dated in
+the window are each assigned to one of 20 families uniformly at random. Every reading day of the window is a day
+someone runs `admit` (the worst case for a reader). The leg is BH at q 0.15 (`look_ledger.step_up`, c = 1, the shipped
+call) over the family's looks that the option counts on that day.
+- **NULL world:** every look's p is Uniform(0, 1), independent.
+- **ALT world (latency only):** as NULL, but one family of the 20 is real: its looks' p are Beta(0.2, 1).
+2,000 replicates per world per seed.
+
+**Options read.** O1 ISO Monday, O2 Saturday, O3 Sunday, O4 daily (step 1's rules, `research/cl246/step1_breaks.py`
+`mark`). O5 is refuted on its own terms in step 1 and is not simulated; O6 has no p to simulate.
+
+**Read per option.** NULL: the share of null families admitted on any reading day of the window (the false-admission
+rate). ALT: the median days from the real family's first look to its first admission.
+
+**Seeds.** Fixed 246; fresh 2461. Both are declared here, before the gate exists.
+
+**Materiality.** 0.02 absolute on a false-admission rate, chosen a priori: about three standard errors of a rate near
+0.10 over 2,000 replicates x 19-20 null families, so a difference inside it is the simulation's own noise.
+
+**Decision rule, fixed now.**
+- **Plant (the gate can see a failure):** at both seeds, O4's NULL rate exceeds O1's by more than 0.02. If not, the
+  plant FAILED and the gate gives no verdict.
+- **CONFIRM O1:** the plant holds, and at both seeds O2's and O3's NULL rates are each within 0.02 of O1's.
+- **DO NOT CONFIRM, report:** the plant holds and an anchored option differs from O1 by more than 0.02 at either seed;
+  then the anchor moves the error and the choice goes to Hussain with the table.
+- The ALT latency is reported for every option and decides nothing.
+
+**Prediction, written now:** CONFIRM O1; O1-O3 within 0.01 of each other; O4 above them by several times the
+materiality.
