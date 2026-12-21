@@ -2,7 +2,7 @@
 
 F118-RELEASE-GATE-CLEARING, row CL-1470. Research only; nothing is built and nothing about the gate is changed (R3).
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (struck 2026-12-21 at step 4: the note now carries all four steps)
 
 ## 1. Step 1 — the claim routed, measured on our stores, and every option broken alone
 
@@ -201,9 +201,57 @@ the every-cell reading fails on at least one of the five seeds.
 - The exported runs read the live cache where the code reaches for it (`series_clock._cache_dir` through `live_root`),
   as the release gate does. Exports and the tree agree at HEAD (49 both).
 
-**Simulation leg:** scripts/mc_cl409_g4_intraday.py
+~~Simulation leg: scripts/mc_cl409_g4_intraday.py~~ (struck 2026-12-21: the gate under test, not this note's simulation leg; that is named below)
 
-**Agreement:** the gate's own record (decision B red, every invariant and plant green) and the exported runs (53 at
+*Step-1 agreement, kept for the record (the note's Agreement line is at the end):* the gate's own record (decision B red, every invariant and plant green) and the exported runs (53 at
 aa0f2359, 49 at 1e488098 and at HEAD) agree on the cause: CL-966's weekend-return fold moved one count across B1's
 margin. They disagree with the door row's window (4f6d0408), which a base-side close record produced and which its
 own code does not reproduce.
+
+## 5. Step 4 results against the pre-registration at b71f19d1
+
+Gate `scripts/mc_rcl1470_1_pooled_b1.py` at ae6e257a, committed alone after the pre-registration and run once as
+committed; the gate under test `scripts/mc_cl409_g4_intraday.py` pinned at blob 8c3ce08a and checked by the run. Record
+`artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json`; console `research/cl1470/gate_run_2026-12-21.txt`. Fresh seeds
+14701-14705, 200 worlds each.
+
+| Read | k = 4 | k = 8 |
+|---|---|---|
+| O5: B-END against B-HOLD, pooled | 339 / 4,992 against 2 / 1,240: margin **0.0663**, p 2.0e-20: **over** | 867 / 4,897 against 0 / 613: margin **0.1770**, p 3.8e-30: **over** |
+| Plant: B-END against B-PLANT, pooled | margin 0.0000, p 0.50: **not over** | margin 0.0000, p 0.50: **not over** |
+
+Per seed, k = 4 margins 0.0661, 0.0687, 0.0682, **0.0521**, 0.0762; k = 8 between 0.161 and 0.193. The every-cell
+reading passes on all five fresh seeds (14704 by 0.0021).
+
+**Verdict, by the rule fixed at b71f19d1: O5 HOLDS.** The plant held, and the pooled reading establishes B-HOLD over
+B-END at both k with the margin and the significance bar of the original registration. The recommendation stands:
+re-register B1 in the pooled form, to Hussain by the §46.3 route, with round 1 (seed 4090's one-count red) and the
+seen seeds reported beside it.
+
+**The prediction, checked.** The plant held and O5 held, as predicted, and the k = 4 pooled margin (0.0663) fell inside
+the predicted 0.05-0.08. **Wrong:** I predicted the every-cell reading would fail on at least one of the five seeds; it
+failed on none, and the nearest seed cleared by 0.0021. Over all thirteen post-CL-966 seeds read (the gate's three,
+seeds 1-5 and these five), the every-cell reading fails on 2: about 0.15 a seed, so three seeds all pass about 0.6 of
+the time. That is less of a coin toss than step 1b's eight-seed estimate (0.42) but still a gate that turns red by the
+draw, which is the case for O5.
+
+**Simulation leg:** scripts/mc_rcl1470_1_pooled_b1.py
+
+**Agreement:**
+
+- **Where the legs agree:** the gate's own record (every invariant and plant green; decision B red by one count), the
+  exported runs (CL-966 moved seed 4090's k = 4 count 53 to 49) and the pooled test on fresh seeds (HOLD over END at
+  0.066 and 0.177, plant not over) agree: the advantage decision B exists to establish holds after CL-966, and the red
+  is the every-cell form reading a smaller post-CL-966 margin on about 240 draws a cell.
+- **Where they disagree:** the door row's window (4f6d0408) disagrees with its own code (53). And OSF's policy, the
+  source against amending, admits an update only for events outside the registrant's control; CL-966 is one, so it
+  does not stand against O5 here, but it is why the re-registration is put to Hussain rather than taken.
+- **Carried, not hidden:** pooling would average away a seed where HOLD lost; the per-seed margins are reported, and
+  every one of the thirteen read is positive.
+
+### 5.1 R-CL1470-1, as it goes to Hussain
+
+**R-CL1470-1 (ASK, not self-resolved: a §46.3 amendment of a pre-registered gate): re-register
+`scripts/mc_cl409_g4_intraday.py` decision B's B1 in the pooled form, per k over fresh seeds, the same 0.05 margin and
+p < 0.01, each seed's margin reported, round 1 reported beside it.** Recommendation: **yes**. Fallback: O1, the gate
+stays as registered and reads RED on every release build. Nothing is built until he rules.

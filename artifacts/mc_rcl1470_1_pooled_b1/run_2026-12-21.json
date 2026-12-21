@@ -1,0 +1,221 @@
+{
+ "gate": "scripts/mc_rcl1470_1_pooled_b1.py",
+ "prereg": "b71f19d1",
+ "gate_under_test_blob": "8c3ce08ab6ab2c9f325b02b8944185eaf9ed3bcc",
+ "R24": {
+  "red": [
+   "plant: B-PLANT (the gate's own arm that reproduces B-END) read pooled against B-END must NOT be over it (margin below 0.05 or p at least 0.01) at both k"
+  ],
+  "green": [
+   "O5: pooled over the fresh seeds, B-END's permissive rate exceeds B-HOLD's by at least 0.05 with two_prop_p below 0.01, at each k"
+  ],
+  "same_path": "every read pools the SAME run_b_seed output of the pinned gate; reads differ only in which two arms are compared",
+  "seeds": {
+   "fixed": [
+    14701,
+    14702,
+    14703,
+    14704,
+    14705
+   ],
+   "fresh": "the fixed list is the fresh draw, declared at b71f19d1 before any run; the gate's own seeds and seeds 1-5 are seen and not scored"
+  }
+ },
+ "worlds": 200,
+ "reads": {
+  "k4|O5": {
+   "a": "B-END",
+   "b": "B-HOLD",
+   "a_counts": [
+    339,
+    4992
+   ],
+   "b_counts": [
+    2,
+    1240
+   ],
+   "margin": 0.0663,
+   "p": 2.018904020152479e-20,
+   "over": true
+  },
+  "k4|plant": {
+   "a": "B-END",
+   "b": "B-PLANT",
+   "a_counts": [
+    339,
+    4992
+   ],
+   "b_counts": [
+    339,
+    4992
+   ],
+   "margin": 0.0,
+   "p": 0.5,
+   "over": false
+  },
+  "k8|O5": {
+   "a": "B-END",
+   "b": "B-HOLD",
+   "a_counts": [
+    867,
+    4897
+   ],
+   "b_counts": [
+    0,
+    613
+   ],
+   "margin": 0.177,
+   "p": 3.757971201266383e-30,
+   "over": true
+  },
+  "k8|plant": {
+   "a": "B-END",
+   "b": "B-PLANT",
+   "a_counts": [
+    867,
+    4897
+   ],
+   "b_counts": [
+    867,
+    4897
+   ],
+   "margin": 0.0,
+   "p": 0.5,
+   "over": false
+  }
+ },
+ "per_seed": {
+  "14701": {
+   "k4": {
+    "END": [
+     66,
+     999
+    ],
+    "HOLD": [
+     0,
+     264
+    ],
+    "margin": 0.0661,
+    "every_cell_b1": true
+   },
+   "k8": {
+    "END": [
+     167,
+     981
+    ],
+    "HOLD": [
+     0,
+     125
+    ],
+    "margin": 0.1702,
+    "every_cell_b1": true
+   }
+  },
+  "14702": {
+   "k4": {
+    "END": [
+     73,
+     1000
+    ],
+    "HOLD": [
+     1,
+     233
+    ],
+    "margin": 0.0687,
+    "every_cell_b1": true
+   },
+   "k8": {
+    "END": [
+     158,
+     982
+    ],
+    "HOLD": [
+     0,
+     121
+    ],
+    "margin": 0.1609,
+    "every_cell_b1": true
+   }
+  },
+  "14703": {
+   "k4": {
+    "END": [
+     72,
+     998
+    ],
+    "HOLD": [
+     1,
+     253
+    ],
+    "margin": 0.0682,
+    "every_cell_b1": true
+   },
+   "k8": {
+    "END": [
+     188,
+     974
+    ],
+    "HOLD": [
+     0,
+     114
+    ],
+    "margin": 0.193,
+    "every_cell_b1": true
+   }
+  },
+  "14704": {
+   "k4": {
+    "END": [
+     52,
+     998
+    ],
+    "HOLD": [
+     0,
+     247
+    ],
+    "margin": 0.0521,
+    "every_cell_b1": true
+   },
+   "k8": {
+    "END": [
+     174,
+     981
+    ],
+    "HOLD": [
+     0,
+     125
+    ],
+    "margin": 0.1774,
+    "every_cell_b1": true
+   }
+  },
+  "14705": {
+   "k4": {
+    "END": [
+     76,
+     997
+    ],
+    "HOLD": [
+     0,
+     243
+    ],
+    "margin": 0.0762,
+    "every_cell_b1": true
+   },
+   "k8": {
+    "END": [
+     180,
+     979
+    ],
+    "HOLD": [
+     0,
+     128
+    ],
+    "margin": 0.1839,
+    "every_cell_b1": true
+   }
+  }
+ },
+ "every_cell_b1_failures": 0,
+ "verdict": "O5 HOLDS: re-register B1 pooled (to Hussain by the 46.3 route)"
+}
