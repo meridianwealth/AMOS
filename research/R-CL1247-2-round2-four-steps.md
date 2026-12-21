@@ -208,7 +208,7 @@ is 11 stages today, and any store added from now on. Its effect shows only indir
 
 - **Reused holdout.** Seeds 1247, 20261210 and 91247 were all used before. Step 4 adds a fresh seed,
   distinct from them, from 7 (the feasibility seed), and from 58123 and 66407.
-  - The decision is made on the fresh seed together with two fixed seeds.
+  - ~~The decision is made on the fresh seed together with two fixed seeds.~~ *(Struck 2026-12-21, A12: wrong, found by the V1 verify run; the pre-registration at 789e20a0 decides on all four seeds, the fresh one and three fixed.)*
   - 91247 is reused as a fixed seed, and this is disclosed.
 - **Hindsight labels.** EW judges a warm-up spacing only once six later judged spacings exist, and that
   judgement then shapes every later limit. The deadline at any look uses only spacings closed by that look.
@@ -300,7 +300,7 @@ three seeds. E fails both, as in run 3. A0 fails detection after outages on ever
 
 **Disclosed, not a bar failure.** On weekly change at k=1 and k=2, EWS ambers on 0.0191 to 0.0215 and 0.0080
 to 0.0125 of looks, against A0's 0.0037 to 0.0071 and 0.0003 to 0.0013. That is under the 0.05 bar, but it
-is about three to ten times A0's share. With outages present, EWS removes them from the limit, so a halved
+is ~~about three to ten times A0's share~~ *(struck 2026-12-21, A12, wrong by the V1 verify run: 2.8 to 5.55 times A0's share at k=1, 6.75 to 24 times at k=2, from run4.json)*. With outages present, EWS removes them from the limit, so a halved
 cadence crosses a tighter limit more often until the change is admitted. This is the cost side McNeese
 names (step 2) and is recorded as such. Bizday by look 3, deciding nothing: 0.000 to 0.010 for A0 at k=0,
 and 0.000 to 0.020 for EWS.
@@ -351,6 +351,12 @@ does not re-base on post-change data, which the sources prefer: re-basing was me
 **Agreement:** the simulation and the live replay agree. EWS tightens only outage-inflated deadlines: 34
 of 162 live stages, none loosened, the panel green. It restores detection after outages on every cadence
 and seed while matching the old rule on a cadence change with no outage. They disagree on one point the
-simulation alone shows: with outages present, a halved cadence ambers three to ten times as often as
-under A0 (still under the bar), a cost no live store exercises today. The A-graded sources support the
+simulation alone shows: with outages present, a halved cadence ambers ~~three to ten times as often as
+under A0~~ *(struck 2026-12-21, V1: 2.8 to 5.55 times at k=1, 6.75 to 24 times at k=2)* (still under the bar), a cost no live store exercises today. The A-graded sources support the
 warm-up judgement and disagree with the settle's pooling; Wheeler and NIST disagree with both.
+
+*Dated note, 2026-12-21 (session A12): the V1 verify run (`tools/verify_claims.py run`, 53 VERIFIED, 12 LEAD,
+4 UNVERIFIABLE, 2 WRONG) found two wrong claims. Both are struck in place above and corrected beside the
+strike. The step-3 seed sentence was written before the pre-registration fixed four seeds. The weekly ratio
+was read off k=1 alone. Neither changes the verdict: the decision rule is the pre-registration's, and the
+weekly k=1/k=2 cells pass the 0.05 bar. The verify run is repeated on the corrected text.*
