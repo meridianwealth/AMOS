@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1086-2-eb-width-build.md",
+ "rows": [
+  {
+   "key": "08f1c67bb4c06b8d",
+   "url": "https://arxiv.org/pdf/2010.09686",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Class Pµ paraphrased by summarizer; exact quote unseen",
+   "run": "52a60610-152e-4bdc-bc3e-c925ab1517df"
+  },
+  {
+   "key": "4fe72559127a8789",
+   "url": "https://arxiv.org/pdf/1810.08240",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes via summarizer; 'no coverage' attached to Naive SN, p.18 unconfirmed",
+   "run": "52a60610-152e-4bdc-bc3e-c925ab1517df"
+  },
+  {
+   "key": "5a6dd9c5465fe9b9",
+   "url": "https://arxiv.org/pdf/2010.09686",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Theorem 2, λ, c-default seen only via summarizer",
+   "run": "52a60610-152e-4bdc-bc3e-c925ab1517df"
+  },
+  {
+   "key": "c8c461b4d8c8f464",
+   "url": "https://arxiv.org/pdf/2010.09686",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes returned by summarizer, no verbatim text",
+   "run": "52a60610-152e-4bdc-bc3e-c925ab1517df"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "52a60610-152e-4bdc-bc3e-c925ab1517df",
+   "cost_usd": 0.17372030000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

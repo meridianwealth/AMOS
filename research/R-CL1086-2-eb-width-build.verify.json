@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "note": "research/R-CL1086-2-eb-width-build.md",
+ "claims": [
+  {
+   "key": "02e29bcbf26b2c5a",
+   "claim": "cell: L, limit 17.88 (median); E0 plug-in: stop share, coverage, median n: 1.00, 0.979, 51; E1 c = 1/2: 1.00, 1.000, 143; E1 c = 3/4 (reported): 1.00, 1.000, 115",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "L@17.881 values match exactly",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "1623a167d9a70739",
+   "claim": "E2 and E3 lose on step 1's own numbers or add constants (204.9 bps; stitching η, s).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801: 204.9 bps; stitched EB adds constants",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "1bda1ee2976ae9a1",
+   "claim": "C2 held: in cell X no world is met at or after its excursion, on any seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "met_after_excursion 0 in X, C2 empty",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "1dd859cb588c5061",
+   "claim": "Where the plug-in is already honest, E1 costs fills. On the live pool's shape the plug-in covered 0.97-0.98 (it is a moderate-skew mixture, not BTC's spike shape), and E1 needs about 3× the fills at the median limit (143 against 51).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "plug-in 0.971-0.979; median n 143 versus 51",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "24c60811ed939ef0",
+   "claim": "Verdict GREEN: no violation of C1, C2, P1, T1 or D1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "verdict GREEN, empty violation lists",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "3647d89065f1a344",
+   "claim": "It is the ruled method, in its sourced form. Addendum 1654 approved \"a declared per-venue upper range ... and an empirical-Bernstein width\";",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1654 quotes ruled range and EB width",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "41088aef768d3e1c",
+   "claim": "If the plug-in (E0) on the same cell covers at least 0.95 on the BTC fill shape, the defect is not reproduced and the build rests on S3 alone, said so in the results.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1086_2_eb_width.py",
+   "why": "P1 plant requires E0 coverage below 0.95",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "41e20acfed9fe181",
+   "claim": "P1 read RED as planted: the plug-in covers 0.678-0.692 on BTC fills at the real fee, range and limit, replicating the earlier note's C3 (0.559-0.562 on the half-spread alone).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "B E0 coverage 0.678-0.692; ledger records C3 0.559-0.562",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "47ebe8b0f3b1023e",
+   "claim": "T1 held: E1 stops in every healthy world and covers 1.000, median n 76.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "N: stops every world, coverage 1.0, median 76",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "48be6337f046d1b6",
+   "claim": "S4's premise, S4b) and the simulation (P1: 0.68-0.69 on BTC fills;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Fragment; S4b premise not checkable in primary source",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "4d4f84d06f42194d",
+   "claim": "That is the honest width at n = 33 on a range of 303.68 bps (S4c: EB gains at large n).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "n=33 and ibkr range 303.68 bps in addendum",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801 lists step 3 at 1845ae25",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "4e9ffae3c1bf1666",
+   "claim": "Run of record 2026-12-21, gate 9a0ff303, artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json; seeds 20261221, 7 and fresh 739971;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Gate 9a0ff303, seeds and artifact path match",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "503690f411dd1d63",
+   "claim": "If E1's coverage at the stop falls below 0.95 in any judged cell, reason 1 falls: the form is wrong or wrongly built, and the build does not proceed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1086_2_eb_width.py",
+   "why": "C1 floor 0.95 (0.94 fresh seed); coverage 1.000",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "561517c8eb937f84",
+   "claim": "E1 at c = 1/2 (S4a's first default). c = 3/4 lets λ grow and narrows the width when σ̂ is large relative to the range; on the live pool every λ sits at the cap, so c is the width's main lever there.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/eb_width.py",
+   "why": "C_CAP 0.5 default; note says λ at cap",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "5a09511eb2d39381",
+   "claim": "C1 held: E1's coverage at the stop is 1.000 in every judged cell, every seed (floor 0.95, fresh 0.94).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "E1 coverage 1.0 everywhere, C1 violations empty",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "5cd932a14ef8eb72",
+   "claim": "No strategy is promoted or demoted by (d) alone today: every member of that pool is HOLDING_AT_T1 for other reasons (t2_status.json).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/tester/t2_status.json",
+   "why": "46 HOLDING_AT_T1 entries; ledger says all members",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "62fa0cd52b636655",
+   "claim": "cell: G, lognormal (limit 20); E0 plug-in: stop share, coverage, median n: 1.00, 0.987, 30; E1 c = 1/2: 0.98, 1.000, 118 (3.2% of worlds hold an excursion above 303.68); E1 c = 3/4 (reported): 0.99, 1.000, 84",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "G cell, 0.032 excursion, 118/84 match",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "640b2456164f0d47",
+   "claim": "Reported, not judged: the stop share and median n at the live limits, and c = 3/4 beside c = 1/2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "stop share, median n, E1c0.75 reported",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "68c67ceb8d408e0d",
+   "claim": "cell: L, limit 24.67; E0 plug-in: stop share, coverage, median n: 1.00, 0.979, 32; E1 c = 1/2: 1.00, 1.000, 100; E1 c = 3/4 (reported): 1.00, 1.000, 77",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "L@24.666 values match exactly",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "756154d3f347406b",
+   "claim": "Classification and reconciliation, closed. Code (what runs): (d) stops on the plug-in and the station prints \"anytime-valid\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801: running release predates K7, prints pre-K7 reason",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "852d7a09d8a3df88",
+   "claim": "Its range is not a new number. Ra reads the contain limit (c) already applies (R-F68-1), so the range claims nothing (c) does not already claim;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/eb_width.py",
+   "why": "range derived from COST_MARGIN contain limit, no new number",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "8f8baeb4c2e95e5c",
+   "claim": "If a world holding an out-of-range value is ever met, reason 3 falls.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1086_2_eb_width.py",
+   "why": "C2 fails if any world met after excursion",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "9265ae63c58fe6b0",
+   "claim": "cell: L, live pool, limit 11.67; E0 plug-in: stop share, coverage, median n: 1.00, 0.971, 106; E1 c = 1/2: 0.30, 1.000, 227; E1 c = 3/4 (reported): 0.84, 1.000, 208",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "Cell L@11.672 numbers match",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "93a57c4671c4842a",
+   "claim": "What it costs, stated: on the live pool (d) is met for 1 member instead of 8 (step 1, E1 (ii)).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801: (d) met for 1 instead of 8",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "94311a44c4ac6118",
+   "claim": "Simulation leg: scripts/mc_r_cl1086_2_eb_width.py (R24 literal; run of record artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1086_2_eb_width.py",
+   "why": "Script and run_2026-12-21.json both exist",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "9d684e521bf14aa3",
+   "claim": "K7's regime is kept and computed on the width that stops: \"floor\" when E1's width over the first 30 values is already within the limit.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "regime floor when width at first 30 within limit",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "a66cda6ffd43313e",
+   "claim": "Ra with its source made explicit: the range for venue V is [0, max over every strategy the station reads on V of that strategy's (c) contain limit], where the contain limit is (1 + containment.COST_MARGIN) × per-fill all-in model (R-F68-1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/eb_width.py",
+   "why": "declared_ranges uses (1+COST_MARGIN)*allin/2 max per venue",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "b402d39f92d47511",
+   "claim": "Nothing in §3.3 falls: E1 + Ra + X1 is built, PROVISIONAL. Two findings the pre-registration reported and did not judge, carried to the ask:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801: E1+Ra+X1 built PROVISIONAL, two findings reported",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "be98c5ac85c6dd54",
+   "claim": "cell: X, B + one value of 140; E0 plug-in: stop share, coverage, median n: 1.00, 0.718, 30; E1 c = 1/2: 0.87, 1.000, 30; 0 met after the excursion; E1 c = 3/4 (reported): 0.87, 1.000, 30",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "Cell X numbers match",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "c18b1ab9f588f008",
+   "claim": "Live reading: E1 on the 33 live values is 70.55 bps (centre 47.61), identical on recompute (D1); of the four listed limits it meets one (101.23).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "width 70.55, centre 47.61, one limit met",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "c5c380c58afc5852",
+   "claim": "T-R3's 30 floor and T-R12's pooling are untouched; the betting CS (S4c) is recorded, not built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Plug-in kept without range; floor and pooling untouched",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "c96b3fb77de0b1de",
+   "claim": "Build K6 as E1 + Ra + X1, PROVISIONAL (R-CL1086-2's numbers, self-resolved): (d) stops on Waudby- Smith & Ramdas's PrPl-EB width (c = 1/2) over the pool scaled by the venue's declared range [0, the venue's largest (c) contain limit], and re",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801 records E1+Ra+X1 provisional build",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "c9f3ebebe126f00c",
+   "claim": "4,000 worlds per cell.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "stops 4000 in full-stop cells",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "ca76389806a18207",
+   "claim": "Built at 0db0e595, ledger addendum 1801.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801 item 4: BUILT, 0db0e595",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "cc82295628c4b1e8",
+   "claim": "E1 is S4's Theorem 2 with its one constant at the source's default (S4a).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801 item 2: Theorem 2, c=1/2",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "d8aab4f54fefb388",
+   "claim": "The pool's order is the order the caller passes (shortfall_pool.pool_shortfalls), recorded as a limit: step 1 measured the order effect on the live pool at 0.35 bps of 70.5.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/eb_width.py",
+   "why": "docstring states order effect 0.35 bps of 70.5",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "e093187727f7bcd4",
+   "claim": "cell: N, healthy normal (limit 30); E0 plug-in: stop share, coverage, median n: 1.00, 0.999, 30; E1 c = 1/2: 1.00, 1.000, 76; E1 c = 3/4 (reported): 1.00, 1.000, 52",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "N cell 0.9985, 76, 52 match",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "ea5c8eccc55ee48c",
+   "claim": "Vault (what was ruled): K6, addendum 1654.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1801 cites K6 ruled in addendum 1654",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "eaad414428b80362",
+   "claim": "The more cautious default is taken; c = 3/4 is reported beside it in the gate, not judged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "c=3/4 reported as E1c0.75, not judged",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "ef292bf7c03074dc",
+   "claim": "At the tightest limit E1 stops by 230 fills in only 30% of worlds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "tightest limit stop share 0.2953, ledger says by 230",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "ef5ce90a0aa294ff",
+   "claim": "c = 3/4 recovers about a fifth of that (115 against 143 at the median limit;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "115 vs 143 is about a fifth",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "f658c08ebaf53d9f",
+   "claim": "cell: B, BTC fill (range 135, limit 40); E0 plug-in: stop share, coverage, median n: 1.00, 0.678, 30; E1 c = 1/2: 1.00, 1.000, 30; E1 c = 3/4 (reported): 1.00, 1.000, 30",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "Cell B numbers match",
+   "run": "9c9de403-616c-41e1-a51c-7260afd532ec"
+  },
+  {
+   "key": "f87984c13c84b8d1",
+   "claim": "cell: L, limit 101.23; E0 plug-in: stop share, coverage, median n: 1.00, 0.979, 30; E1 c = 1/2: 1.00, 1.000, 30; E1 c = 3/4 (reported): 1.00, 1.000, 30",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "L@101.226 values match exactly",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "fb1b289671f5d502",
+   "claim": "84% against 30% stopping at the tightest) with coverage still 1.000. c = 1/2 was pre-registered and is built; the choice of c is named in the ask, a source default either way (S4a).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "0.8357 vs 0.2953, coverage 1.0 at c=3/4",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  },
+  {
+   "key": "ffe7184fa24388e0",
+   "claim": "D1 held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json",
+   "why": "D1_identical true",
+   "run": "e38dd24f-cf57-44f2-828a-7c382ce70f39"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9c9de403-616c-41e1-a51c-7260afd532ec",
+   "cost_usd": 0.3306013,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "e38dd24f-cf57-44f2-828a-7c382ce70f39",
+   "cost_usd": 0.35305719999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
