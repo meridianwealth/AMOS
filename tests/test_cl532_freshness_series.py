@@ -40,13 +40,13 @@ def test_the_record_decides_and_not_the_folder(tmp_path):
 
 def test_the_receipt_says_what_it_passed_over(tmp_path):
     root = _estate(tmp_path, a=SERIES, b=SPLITS)
-    r = FW.freshness_receipt("2026-11-04", cache_dir=root)
+    r = FW.freshness_receipt("2026-11-04", root=root, cache_dir=root)
     assert "1 price-series sidecars" in r.inputs_note and "1 a splits record" in r.inputs_note
 
 
 def test_a_stale_series_still_reads_stale(tmp_path):
     root = _estate(tmp_path, a=SERIES)
-    r = FW.freshness_receipt("2026-11-04", cache_dir=root)
+    r = FW.freshness_receipt("2026-11-04", root=root, cache_dir=root)
     assert r.outcome == "AMBER"
 
 

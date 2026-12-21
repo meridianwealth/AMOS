@@ -1326,7 +1326,23 @@ def surface() -> tuple:
 #: and D5-4's "venue" (`venue_availability.py` discharged the venue concept; the oracle needs an order). None
 #: turns on which listing a contract is on. No decline changes.
 #: ~~VERIFIED_ON = "2026-12-10"~~ (struck 2026-12-11 by the note above)
-VERIFIED_ON = "2026-12-11"
+#: ~~VERIFIED_ON = "2026-12-11"~~ (struck 2026-12-21 by the note below)
+#: **ARRIVAL, 2026-12-21 (F14 / CL-1217 V2c, session A10, build 4f1eff47; the re-read was owed by that build and
+#: not done, named by F205's close F205-20261120T132120Z-326 from this test's red; re-read by session A10, worktree wt-A10):
+#: `data_vendors/witness_cross.py` enters the surface. HARVEST NIL, re-read:** the module records the vendor's
+#: daily close beside the executing broker's own settled daily close (Kraken-routed `.CC` legs only), one row per
+#: (leg, day), first write wins, a restatement appended and never overwritten. It FLAGS NOTHING by its own
+#: docstring (no validated tolerance exists, so none is in a decision path), places, sizes and sends nothing, and
+#: is imported only by data_vendors/witnesses.py, health/milestone_score.py and scripts/loop_tester.py, and by no
+#: scenario module. Every DeclineEvidence of both harnesses (40, read by walking the imported modules' dict, list
+#: and tuple values, as the 2026-12-10 note did) was searched by word, struck text excluded, for witness, second
+#: source, cross-check, broker, settled, restat, kraken, ohlc, corroborat, vendor, divergen, close price, daily
+#: close, composite, data fault, bad tick, price feed, two sources and disagree: NO HIT. The nearest by meaning,
+#: found by the wider words source, data, price and spread and each read in context: A1-3's "stale-price onset"
+#: is BLOCKED on SIZE never being reached (`cost_model.estimate` raises before `kernel.decide`, #52), which a
+#: record-only cross does not touch; A5-3's "source_timestamp" and C3-3's "source_series" are a duplicate-record
+#: order (#54) and an estimator-input condition. None turns on a second witness to a price. No decline changes.
+VERIFIED_ON = "2026-12-21"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1413,6 +1429,7 @@ VERIFIED_SURFACE = (
     "data_vendors/storage.py",
     "data_vendors/vendor_slo.py",              # arrived 2026-09-26, harvest NIL
     "data_vendors/verification_gate.py",
+    "data_vendors/witness_cross.py",  # arrived 2026-12-18 (F14 / CL-1217 V2c, 4f1eff47), harvest NIL, the 2026-12-21 note above
     "data_vendors/witnesses.py",             # arrived 2026-09-16, harvest NIL
     "execution/account_conversion.py",   # arrived 2026-10-26, harvest NIL
     "execution/account_fee_state.py",   # arrived 2026-09-26, harvest NIL
