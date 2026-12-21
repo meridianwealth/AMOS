@@ -3,6 +3,24 @@
  "note": "research/R-CL1131-library-rule-fidelity.md",
  "claims": [
   {
+   "key": "0ac72c479405a5f1",
+   "claim": "Two of its items broke the recommendation as 3.6 and 3a wrote it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Review of plan; only research note covers it",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "19be3372c6bb3c76",
+   "claim": "include files I did not write :: py -3.14 -m pytest tests/test_cl663_params_provenance.py tests/test_cl671_scoped_convention.py tests/test_cl847_holds_after_admission.py tests/test_f102_averaged_trading.py tests/test_cl965_turnover_remeasur",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_cl663_params_provenance.py",
+   "why": "files exist; command not runnable here",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
    "key": "1b768cc5dd332f04",
    "claim": "First run on d11b17df; the commit route then refused the gate's R24 (its fixed seeds were spelled list(range(...))), so a6f10c97 writes the same 20 seeds out, alone, with no behaviour change, and the gate was RE-RUN on a6f10c97: exit 1, the",
    "verdict": "LEAD",
@@ -10,6 +28,51 @@
    "file": "research/R-CL1131-library-rule-fidelity.md",
    "why": "Commit hashes and the byte-identical rerun are unchecked without git.",
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "20dfc6ab1be81b6e",
+   "claim": "run it where I did not write the tests :: tests/test_cl1131_rule_forms.py run in a git archive export of the base ba8c79d2, outside this tree, with the new module copied in: 11 failed, 22 passed (33 collected; in this tree 33 of 33 pass).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:0bf468f36",
+   "why": "message states 11 plants RED on ba8c79d2, 33/33",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "3c4d5065ebd03ee3",
+   "claim": "Caught in test. It is fixed in rule_mechanism.check_seed: too little to judge now reads UNEXERCISED first.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/rule_mechanism.py",
+   "why": "check_seed tests UNEXERCISED before VACUOUS",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "3e43eed73f7929b8",
+   "claim": "Every real row carries a date (5 of 5 registry legs verified_on, every pass row run_on), so the refusal would guard a path no real row takes.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_cl1131_rule_forms.py",
+   "why": "Did not check the 5-of-5 dated-legs count",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "41738a3e9e7f90b7",
+   "claim": "CL-663's own plant (tests/test_cl663_params_provenance.py::test_plant_the_fallback_reads_the_ruled_convention_version) pins that an undated admitted row reads the ruled version, so refusing would re-open a settled behaviour.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl663_params_provenance.py",
+   "why": "Named plant test exists at line 61",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "446dda8f8e2698da",
+   "claim": "vary the world size :: research/data/R-CL1131/bt_world_size.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1131/bt_world_size.txt",
+   "why": "file exists showing world-size variation",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
   },
   {
    "key": "484e4f1b07c64895",
@@ -21,21 +84,84 @@
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
+   "key": "497ee8a2b1cb7c5f",
+   "claim": "Each re-measured SAME with scripts/measure_turnover_table.py, recorded in artifacts/cl1131_turnover/remeasure_2026-12-21.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1131_turnover/remeasure_2026-12-21.json",
+   "why": "breakout, macd, stoch_rsi reproduced true, ratio about 1",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "53fe86dc0d7f2c41",
+   "claim": "3.6 added the corrected forms to GRIDS and its candidate.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Plan-review claim; only research note",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "5c298cfd8ff5c549",
+   "claim": "with a planted version 2 for both families, all four live legs of stoch_rsi and breakout re-derive their pre-version params;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1131_rule_forms.py",
+   "why": "Planted-version test asserts live legs unchanged",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "5ee0a3259a87d366",
+   "claim": "(Built 2026-12-21 after the focused set:) the refusal 3a and I5 pre-registered is NOT built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1131_rule_forms.py",
+   "why": "Undated row reads newest version; refusal not built",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "64bb33f63aa96f4d",
+   "claim": "What the ruling now does. R-CL1131-1 is answered by two hand-written entries in config/family_conventions.yaml.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "config/family_conventions.yaml",
+   "why": "versions is empty; no hand-written entries exist",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "650850ce36df683b",
+   "claim": "attack the check's own claim :: py -3.14 research/data/R-CL1131/bt_callers.py (output research/data/R-CL1131/bt_callers.txt).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1131/bt_callers.txt",
+   "why": "Files exist only under research/",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "697b2aa82a3945ed",
+   "claim": "The rule forms, as 3.6: r_stoch_rsi entry (\"level\" by default, \"cross_up\") and r_breakout tie (\"enter\" by default, \"strict\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_specifications.py",
+   "why": "entry level/cross_up and tie enter/strict forms present",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "6e81df63debc3c63",
+   "claim": "That rewrites version 1 in place, outside the ruled route.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Plan-review claim; only research note",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
    "key": "73b7918ca813e873",
    "claim": "Run 2026-12-21 on 21 seeds (20261221-20261240 fixed, 20261221 fresh = the run day), record artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json, exit 1.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json",
    "why": "21 seeds, verdict PASS false; D field reads 2026-12-22.",
-   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
-  },
-  {
-   "key": "76b2ec590dd28a14",
-   "claim": "Reason it beats 3.6 as written: 1a measured that 3.6 switches all 5 live legs;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1131-library-rule-fidelity.md",
-   "why": "1a measurement claim appears only in the research note.",
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
@@ -48,22 +174,31 @@
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
-   "key": "809d0715b5f042f5",
-   "claim": "Recommendation, item 1 refined: rule forms with Q. Everything in 3.6 item 1 stands (the entry / tie keys, legacy defaults, the corrected forms in GRIDS and the candidate, E9, the FORM_BASIS contradictions, the §E15a note), plus one module t",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1131-library-rule-fidelity.md",
-   "why": "Only the research note states this recommendation; no primary source.",
-   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+   "key": "7f0b71441d3e40ae",
+   "claim": "The gate scripts/mc_f67_rule_forms.py had been red on tests/test_cl699_hermetic_aux.py since d11b17df, and is now declared price-only there. tests/test_f92_candidate_basis.py pinned stoch_rsi with no contradiction, and is edited by function",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl699_hermetic_aux.py",
+   "why": "mc_f67_rule_forms declared price-only; f92 test edited",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
   },
   {
-   "key": "80a8fc7d32ca4050",
-   "claim": "Its cost: one more reader of verified_on on the forward path, held by gate invariant I1 over every admitted row of the two families.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1131-library-rule-fidelity.md",
-   "why": "Cost claim and I1 reference appear only in the research note.",
-   "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+   "key": "82057a9a6bf1e087",
+   "claim": "Since section 3b, it also covers CL-1133's strict tie: both corrected forms reach a spawn only as ruled convention versions (addendum 1075 (iv)).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:98acd7d16",
+   "why": "message: covers CL-1133 strict tie via version-2 entries",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "83e748dbeb061cfc",
+   "claim": "An existing module it duplicates. 3a's RULE_FORMS = {..., \"effective\": D} and pin re-implement averaged_position.convention_as_of(on=...), which already versions a convention by its effective date (CL-663).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/averaged_position.py",
+   "why": "convention_as_of versions by effective date, CL-663",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
   },
   {
    "key": "87fc5d6eaac758ce",
@@ -84,6 +219,69 @@
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
+   "key": "8fb8986b91f61fa0",
+   "claim": "stoch_rsi: - {version: 2, candidate: {n: 14, lower: 0.2, upper: 0.8, entry: cross_up}, grid: <the book's four members, each with entry: cross_up>, ruling: ADD-n, effective: D} breakout: - {version: 2, candidate: {N: 20, M: 10, tie: strict},",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "config/family_conventions.yaml",
+   "why": "No stoch_rsi or breakout version-2 entry present",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "92815c6ab16b2147",
+   "claim": "A settled ruling it re-opens. config/family_conventions.yaml reads \"Version 1 of every family is the book: scripts/run_specifications.py GRIDS ...",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "config/family_conventions.yaml",
+   "why": "Header line 3 reads exactly so",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "94f935567bfb0912",
+   "claim": "The focused set also found three things, now fixed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl699_hermetic_aux.py",
+   "why": "Fixes visible in code and tests",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "97d716106f66d2d2",
+   "claim": "walk it on the AST, not on a string :: research/data/R-CL1131/bt_callers.py walks ast.Call nodes, not text.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1131/bt_callers.py",
+   "why": "uses ast.walk and ast.Call",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "9b5c497892327aee",
+   "claim": "On that code, test_plant_a_ruled_version_does_not_move_a_leg_admitted_before_it fails for all four stoch_rsi and breakout legs, which reproduces 1a's break on the unchanged code.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tests/test_cl1131_rule_forms.py",
+   "why": "per-leg failures on base not reproducible here",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "9d46c7972f1a2571",
+   "claim": "reproduce on the unchanged code first :: git archive --format=tar ba8c79d23 adaptive_apex scripts config, the same export, at commit ba8c79d23.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:0bf468f36",
+   "why": "git archive command not checkable without bash",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "b01169bf9eb8aa62",
+   "claim": "Editing the book in place, as 3.6 wrote it, moves 4 of the 5 live legs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1131/bt_obvious_fix.txt",
+   "why": "4 of 5 legs moved",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
    "key": "b3cacb9a1f5ef46a",
    "claim": "What the FAIL decides (drop what cannot be made honest; never widen the floor or add seeds after a RED): the bollinger_squeeze property is NOT in the first coverage.",
    "verdict": "LEAD",
@@ -91,6 +289,15 @@
    "file": "research/R-CL1131-library-rule-fidelity.md",
    "why": "The decision is stated only in the research note.",
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "b457b07c7276fa36",
+   "claim": "This applies to every family, which is CL-663's own rule (\"a version whose effective date is after on was not what the judge ran\") applied where it was missing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/averaged_position.py",
+   "why": "convention_as_of docstring quotes the CL-663 rule; pin applies it",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
   },
   {
    "key": "b58603c18ad8e881",
@@ -102,6 +309,15 @@
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
+   "key": "b5db31b476fea691",
+   "claim": "The break 1a measured is in that module's FORWARD caller. forward_params called derived_params with no on, so a row admitted before the store re-derived from the NEWEST version.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/averaged_position.py",
+   "why": "Docstring: forward caller passed no on; now admitted_on",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
    "key": "ba564a05c91d7321",
    "claim": "Its condition (a squeeze break) is too rare on the pre-registered series to tell the rule from a coin on 4 seeds in 21, so a PASS from it would be the vacuous pass T11 §5.1.4 warns of.",
    "verdict": "LEAD",
@@ -109,6 +325,24 @@
    "file": "research/R-CL1131-library-rule-fidelity.md",
    "why": "Gate record supports rarity, but the interpretation is only in the note.",
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "bbf665bc354d9cfb",
+   "claim": "An unknown form value raises; it is never read as legacy. GRIDS is NOT edited, so version 1 stays the book.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_specifications.py",
+   "why": "Unknown values raise; test pins GRIDS carry no form key",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "c6428b7671a6574f",
+   "claim": "a row admitted on the effective day reads the new form, an intake question reads the newest version, and so does an undated admitted row, as CL-663 pins. ~~an undated admitted row refuses~~ (struck 2026-12-21: not built, see item 2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1131_rule_forms.py",
+   "why": "Three twin tests read the newest or ruled form",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
   },
   {
    "key": "c70e7e9f9242e09f",
@@ -120,6 +354,33 @@
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
+   "key": "cc64844a731ad7a1",
+   "claim": "The build's own tests show the same two things on the pin as built (tests/test_cl1131_rule_forms.py):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1131_rule_forms.py",
+   "why": "Pin tests exist as described",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "ccc4fb23ee900df6",
+   "claim": "The mechanism runner stepped rules on the whole series, so run_rule now hands each bar F199's StepView.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/rule_mechanism.py",
+   "why": "run_rule hands each bar StepView(s, i)",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "d481059d41076a96",
+   "claim": "The same holds for breakout, which section 3.3 read as eng: tie: \"strict\" in its candidate is a convention change, so CL-1133's corrected form also waits on a ruling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Plan-review claim; only research note",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
    "key": "d5cfb368dd2b7cd7",
    "claim": "Agreement: the three legs AGREE that the corrected forms do what their stated hypothesis or cited source says (research T1, T2, T8; the record's KU_HYPS and S226; the simulation's I2 and I3), and that the dated pin holds every live and judg",
    "verdict": "LEAD",
@@ -129,6 +390,24 @@
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
+   "key": "d6cfbb47fefb4493",
+   "claim": "The output after the fix is research/data/R-CL1131/bt_world_size_after.txt, and tests/test_cl1131_rule_forms.py::test_plant_a_short_series_reads_unexercised_never_vacuous pins it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1131/bt_world_size_after.txt",
+   "why": "breakout UNEXERCISED; test at line 188 exists",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "d71f2ecf2e6eabcb",
+   "claim": "try the obvious fix and show it is wrong :: py -3.14 research/data/R-CL1131/bt_obvious_fix.py (output research/data/R-CL1131/bt_obvious_fix.txt).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1131/bt_obvious_fix.txt",
+   "why": "script and output both exist",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
    "key": "d7fef163562cc100",
    "claim": "Invariant: I2, corrected forms; Result: PASS, 21 of 21 seeds: every cross_up entry a cross up, every strict entry above the prior max, 0 strict entries on a repeated close",
    "verdict": "VERIFIED",
@@ -136,6 +415,42 @@
    "file": "artifacts/gates/r_cl1131_1_rule_forms_2026-12-21.json",
    "why": "verdict.I2 true; sampled seeds show zero strict_on_repeat.",
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
+  },
+  {
+   "key": "d9939166849b907b",
+   "claim": "This is addendum 1075 (iv), which says a proposal \"CHANGES NOTHING until he rules on that one convention\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger carries the quote; config states hand-written-entry rule",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "db36fb40185b1c4a",
+   "claim": "But the first ruled version of any family would have switched every such live leg.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/averaged_position.py",
+   "why": "Docstring states first ruled version would move live legs",
+   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
+  },
+  {
+   "key": "e93a38ed66a235be",
+   "claim": "At 400 bars, breakout read VACUOUS on a seed, but its plant was silent only because there were too few entries.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1131/bt_world_size.txt",
+   "why": "breakout VACUOUS 1, UNEXERCISED 15 on short series",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "fd8f74a4adce4b66",
+   "claim": "Every runtime caller of a derivation either goes through forward_params, which is now pinned, or passes its own on (intake.py:452, pit_replay.py:788, forward_separation.py:379), so no path re-derives an admitted row from the newest version.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1131/bt_callers.txt",
+   "why": "three own-on callers; rest via forward_params",
+   "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
   }
  ],
  "runs": [
@@ -146,6 +461,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 15,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4",
+   "cost_usd": 0.3466968,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "0eb65fe3-323a-423d-b27a-537b4ad2073d",
+   "cost_usd": 0.30278479999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
    "as_of": "2026-12-21"
   }
  ]
