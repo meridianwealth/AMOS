@@ -4019,6 +4019,11 @@ FAULT_CLASS: Dict[str, str] = {
     # release.export manifest and stamp written in place; a kill mid-build
     # tears RELEASE.json
     "CL-1486": "K03",
+    # a report line naming the wrong cause on a pure verdict: no store to
+    # plant in
+    "CL-1487": "K00:measured",
+    # a governance route that does not exist: no store to plant in
+    "CL-1492": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
