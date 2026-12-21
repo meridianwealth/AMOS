@@ -345,3 +345,34 @@ renewal runs only on demand, and Healthchecks scopes time-window alarms to sched
 
 The gate (step 4) must also show this holds on simulated histories beyond the 27 nights: random demand, random
 nightly absences, and planted stops of random length.
+
+## Pre-registration of the R-CL1296-1 gate (2026-12-21, A9; before the gate exists)
+
+**Gate:** `scripts/mc_cl1296_renewal_alarm.py`, committed alone after this section and before its results.
+**R24 literal** (chosen a priori): `{"N": 400, "SEEDS": (1296, 20261221), "NIGHTS": 40, "P_DUE": 0.4,
+"P_ABSENT": 0.05, "STOP_LEN": (1, 5), "WINDOW": 2}`.
+- P_DUE is near the live share of nights with new demand: 16 of the 27 receipts read DUE > 0.
+- P_ABSENT is about the live share of nights without a nightly: 3 of the 30 calendar days from 11-21 to 12-21.
+
+**World.** Each world is NIGHTS nights:
+- A nightly runs with probability 1 - P_ABSENT.
+- New demand arrives with probability P_DUE and adds to a backlog.
+- A night's receipt reads DUE = backlog.
+- A renewal clears the backlog and records its night, on every night with a nightly and a backlog, unless a stop
+  holds.
+- Half the worlds (the plants) carry ONE stop: it begins on a night with a nightly and a backlog, and lasts a
+  length drawn from STOP_LEN. During the stop no renewal records.
+- The other half are twins, with no stop.
+
+**Arms.**
+- C1, plants: every stop with a nightly within WINDOW nights after its first night is named by the candidate
+  rule on the first such night. Stops with no nightly in that window are counted apart as unseen (n3's limit),
+  not scored.
+- C2, twins: the candidate fires 0 times on twin worlds, and 0 times on plant worlds outside a stop's reach.
+- C3, discrimination: the old window rule fires falsely on twin worlds at least once per seed, so C2 is not
+  passing on worlds where nothing could fire.
+- C4, module: `ruled_behaviour.renewal_stopped` as built, fed `due_before` from the world's prior receipts,
+  agrees with the candidate on every night of every world.
+
+**Pass:** C1 100% of seeable stops, C2 0, C3 > 0, C4 100%, on both seeds. Anything less is a FAIL, and the
+recommendation goes back to step 3.
