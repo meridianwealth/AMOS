@@ -16,7 +16,7 @@ detection cell, infeasible for every arm because the outage starts on a Friday, 
 redesign is recorded (a rename alone is dishonest); and R1/V1 records are owed (standing-approved, addendum
 1809).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -96,3 +96,54 @@ from runs 1 and 3):** run 3's bizday P-OUTAGE k=0 detection by look 3 is 0.000 t
 (record above): a business-day store's limit (about 3.8 d) must cover a weekend, and an outage that starts on
 Friday day 60 is three looks old on Monday. The cell is infeasible for every honest arm and is redesigned in
 step 3, recorded there.
+
+## 2. Step 2 — research at each break, graded
+
+Fetched 2026-12-21 by a research-leg agent, full text where marked. Three PDFs were read as text through
+r.jina.ai from openly hosted copies; the fetch tool returns verbatim FRAGMENTS of about 125 characters, not
+whole paragraphs, and they were not checked byte for byte against the originals (stated, not hidden). Grades
+on addendum 411's scale. The earlier notes' rows are not carried over unread; Jones-Farmer et al. (2014),
+abstract-only in run 3's note, is now read in full text.
+
+| Grade | Source | Depth | Quote (verbatim fragment) | Bears on |
+|---|---|---|---|---|
+| A | Jones-Farmer, Woodall, Steiner and Champ (2014), "An Overview of Phase I Analysis for Process Improvement and Monitoring", J. Quality Technology 46(3):265-280, doi 10.1080/00224065.2014.11917969 (copy hosted by U. Waterloo: https://uwaterloo.ca/statistics-and-actuarial-science/sites/default/files/uploads/documents/2014_an-overview-of-phase-i-analysis-for-process-improvement-and-monitoring.pdf) | full text | p.271: "the points are deleted from the data and the control limits recalculated" / "This process is repeated iteratively until one is reasonably sure" / "This is an unwise practice in a Phase I analysis, when little may be known about the process." p.272: "it would be a mistake to com-bine all of the Phase I data together" (when sustained changes occurred). p.273: "the use of robust estimators of in-control parameters along with a carefully designed Phase I method is important" | AGAINST iterating removal to convergence (B-EW2: the second pass is not carried); FOR not pooling across a sustained change (B-E2, ES) |
+| A- (peer-reviewed, one simulation, not replicated) | Morales, Panza and Herrera (2025), "Revision of the Screening Robust Estimation Method for the Retrospective Analysis of Normal Processes", Processes 13(5):1381, doi 10.3390/pr13051381, https://www.mdpi.com/2227-9717/13/5/1381 | full text (open HTML) | conventional methods "tend to overestimate the decision threshold" / "As a result, these methods may fail to detect samples that are, in fact, out of control." / "To mitigate an increase in false alarms, it is recommended to inspect the initial set of preliminary samples one by one" | FOR EW: contamination left in the baseline widens the limit and masks later signals, which is B-E1 on 11 live stages. Scope: subgrouped normal data, not XmR spacings |
+| A (tutorial, peer-reviewed; not a measurement) | Mohammed, Worthington and Woodall (2008), "Plotting basic control charts: tutorial notes for healthcare practitioners", Qual Saf Health Care 17(2):137-145, doi 10.1136/qshc.2004.012047 (https://elft.nhs.uk/sites/default/files/import-news/Mohammed-et-al-2008-Plotting-basic-control-charts.pdf) | full text | p.139: "'provisional' control limits can be computed and refined (firmed up) with additional data in due course" / "Another important reason for re-computing the control limits is when knowledge about the underlying process..." p.138: "since 3/1.128 = 2.66" | FOR provisional limits refined as data arrive (PROVISIONAL_FLOOR, EW's re-judgement once judged spacings exist); XMR_CONSTANT's basis. Its "20-25 points" is introduced as "It is often stated", unsourced, NOT USED as a figure |
+| B (no seller; a government handbook, editorially reviewed) | NIST/SEMATECH e-Handbook of Statistical Methods, 6.3.2, https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm | full text | "changing the control limits frequently would negate any usefulness." / "So, only change your control limits if you have a valid, compelling reason for doing so." | AGAINST limits that roll forward continuously, the shipped design of every arm here (A0 included); the source arguing the other way |
+| B (BPI Consulting sells SPC for Excel software, consulting and training) | McNeese, "When to Calculate, Lock, and Recalculate Control Limits", SPC for Excel, 2011, https://www.spcforexcel.com/knowledge/control-chart-basics/when-calculate-lock-and-recalculate-control-limits | full text | "As a rule of thumb, you can start calculating control limits after you have 5 points." / "Recalculate the control limits after each point until you reach 20." / "if you know the reason for the out of control point, then delete it from the calculations." / "You then recalculate the control limits from the time you introduced the new program" | Shapes: start limits early and revise (PROVISIONAL_FLOOR 6 against his 5), exclude on a known cause (E's cause: the checker's own escalation), recompute from the change on (ES, ER) |
+| B (same seller) | McNeese, "The Impact of Out of Control Points on Baseline Control Limits", SPC for Excel, https://www.spcforexcel.com/knowledge/control-chart-basics/impact-of-out-of-control-points-on-baseline-data/ | full text | "Removing the original out of control points causes an additional out of control point." / "It is possible that you end up with tight control limits and a lot more out of control points in the future." | AGAINST EW's cost side: removal tightens and can raise false alarms; one worked example, not a simulation. The healthy bar (ii) and the panel (iv) are where EW pays this, measured in step 4 |
+| C (JMP sells SPC software; nothing measured) | Dudley and Michelson, "Your control chart might be hiding a process shift right now", JMP blog, 2026-09-08, https://www.jmp.com/en/blog/quality-and-process-engineering/your-control-chart-might-be-hiding-a-process-shift-right-now | full text | warns against "allowing limits to recalculate with each new observation" / "Collect enough data under the new conditions to confirm stability, then fix the new limits." | Not leaned on |
+| C (government guidance; scenarios, nothing measured) | NHS England, "Making Data Count: Strengthening your decisions", Dec 2019, https://www.england.nhs.uk/wp-content/uploads/2019/12/making-data-count-strengthening-your-decisions.pdf | full text | p.19: "Has the change been sustained for an appropriate number of data points?" then "Continue measuring your process." p.16: "Using small amounts of data can create process limits, that through lack of data, don't appreciate the true variance." | Not leaned on; names the interim after a change: keep measuring, do not re-limit yet (ES's settle) |
+| B (Wheeler sells books and seminars through SPC Press) | Wheeler, "Individual Charts Done Right and Wrong", Quality Digest, 2010-02-01, https://qualitydigest.com/node/10006 | PARTIAL: the article is paywalled; the quote is Wheeler's own reply in the comments (2010-02-05) | "We do not have to prequalify our data prior to placing them on a chart." | AGAINST removal of any kind (E and EW alike): the source arguing the other way |
+
+**NOT USED (abstract-only, snippet-only or unreachable):** Atalay et al. 2020 (abstract only); Wheeler 1996
+"SPC Toolkit" (snippets, URL 404); Wheeler 2012 "When Should We Compute New Limits?" and 2014 "Don't We Need
+to Remove the Outliers?" (paywalled past the introduction); Montgomery's text (no full text reachable);
+Woodall 2000 (only a third-party copy of unknown authorisation, not fetched).
+
+### At each break
+
+- **B-E1 (warm-up outages kept, 11 live stages).** Morales et al. (A-): contamination left in widens the
+  threshold and masks later out-of-control points; inspect the initial samples one by one. Mohammed et al.
+  (A): provisional limits are refined as data arrive. Both support judging the first spacings once a limit
+  exists. Against: Wheeler (B, partial) would leave them in; McNeese (B) warns removal can tighten limits into
+  more alarms.
+- **B-EW2 (a second pass).** Jones-Farmer et al. (A) call delete-and-recompute "repeated iteratively" an
+  "unwise practice" when little is known. Read here as support for EW's single re-judgement and against the
+  two-pass variant, which is not carried.
+- **B-E2 (weekly cadence change, k = 0).** Every source that speaks to it (Jones-Farmer A; McNeese B; NHS and
+  JMP C) says limits after a sustained change come from post-change data and that pooling across it is a
+  mistake. ES does not do that: during its settle it pools, holding nothing out; only ER (re-basing once
+  PROVISIONAL_FLOOR post-change spacings exist) follows the sources, and step 1 measured that ER changes
+  nothing live and nothing inside run 3's window (a weekly store needs 84 days for six post-change spacings).
+  The sources' interim (NHS: "Continue measuring your process") is what ES's settle does.
+- **B-ES1, B-ES2.** No source quantifies an outage inside a settle window; none of the counts the sources
+  give after a change (20, 25, 30, "an appropriate number") is measured, so none replaces PROVISIONAL_FLOOR.
+- **Every arm.** NIST (B) argues against limits that roll forward at all; that is the shipped design of A0
+  and every arm, not something any option here changes. Recorded as the limit of this question's scope.
+
+**Gap in the literature, stated:** no fetched source measures any count used here (ESCALATE 3 looks,
+ADMIT_RUN 3, PROVISIONAL_FLOOR 6) for an XmR chart of write spacings. They stay as the estate's own
+(three ambers to RED, `amos_health_checker_v10.yaml`:164; Wheeler's trial limits from five or six values as
+already sourced in `alive.py`), and step 4's simulation is the measurement.
