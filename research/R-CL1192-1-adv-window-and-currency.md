@@ -222,7 +222,7 @@ RULINGS: R-CL1192-1, recommendation W20 x C1, built PROVISIONAL after step 4; Hu
 
 ## 5. Step 4 — pre-registration (committed before the gate exists)
 
-**Simulation leg:** scripts/mc_cl1192_adv_window.py
+**Simulation leg:** scripts/mc_cl1192_adv_window.py (and its restated wrapper scripts/mc_cl1192_adv_window_r2.py)
 
 **The gate** is `scripts/mc_cl1192_adv_window.py`, committed ALONE after this section and not edited before
 the results. It is run on fixed seeds 1192 and 20261221 and on one fresh seed passed as `--seed`.
@@ -341,3 +341,25 @@ days as W63 and a sixth as many as W250. What it costs is stated beside it: in a
 noise (E95 about 0.43 against 0.32) understates or overstates by more on the worst 5% of days, and on the
 worst series no window works. The alternative Hussain may prefer is W63 (best in the trend world, second
 on shifts, OVER after a collapse 16%).
+
+## 8. Step 4 (restated) — pre-registration, committed before the wrapper gate exists
+
+**The gate** is `scripts/mc_cl1192_adv_window_r2.py`, committed ALONE after this section. It runs the
+EXISTING gate's simulation unchanged: `scripts/mc_cl1192_adv_window.py`, pinned here by its git blob
+`38805941af97a159f501263c1759a38b9e848a49`, which must be that blob at the results commit. Same worlds, arms, truth, plants and twin.
+
+**Seeds never run before:** fixed 31192 and 41192, and one fresh seed passed as `--seed`, all distinct from
+1192, 20261221, 4471923 and 7. 300 timelines per world and setting.
+
+**Bars for W20, decided now:**
+
+- K1: in every TYPICAL world, OVER(W20) <= min(OVER(W63), OVER(W250)) + 0.005 (0.005 chosen a priori: half
+  a percent of decision days, below the gap between any two arms in section 6's D world).
+- K2: in TYPICAL D, OVER(W20) <= 0.5 x OVER(W63) (the advantage section 7 rests on must hold on new seeds).
+- Reported, deciding nothing: every E95, and every HARD-world OVER.
+- Plants P-all, P-C0 and P-CC RED and the twin GREEN, as in section 5.
+
+**What follows:** K1 and K2 hold on all three seeds, every plant RED and the twin GREEN: W20 x C1 is BUILT
+PROVISIONAL, and the ask to Hussain carries section 7's stated cost and W63 as the alternative. K1 or K2
+fails on any seed: nothing is built; the window question goes to Hussain as an open trade with both
+results, and the whole-history window stays in force until he rules.
