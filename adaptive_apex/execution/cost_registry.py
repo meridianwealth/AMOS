@@ -3352,6 +3352,69 @@ def _cl694_builder(inst: str):
 CL694_SCHEDULES = tuple((r[0], _cl694_builder(r[0])) for r in CL694_ROLL_BOUNDS)
 
 
+# ------------------------------------------- `F128` / `CL-1461` (2026-12-21)
+#: WHICH RULING REGISTERED A SCHEDULE. The three tables above are the
+#: registrations a ruling made for instruments the creation hunt wanted, each
+#: named with the ruling that made it. Before this, a reader that had to tell a
+#: ruled registration from an unruled one (the DISJOINT pin of
+#: `tests/test_cost_coverage.py`) kept its own hand list, which named SPY.US
+#: alone and went red the day the fabric targeted seven ruled names (six of
+#: R-CL504-1 / R-CL694-1 and AMD.US of addendum 325; measured on the live
+#: targeting table 2026-12-18 and 2026-12-21). This
+#: is the one copy; a new ruled table is added HERE, with its ruling.
+#:
+#: The four US equities of 2026-09-22 are a ruled table too (addendum 325,
+#: Hussain: "you have my ruling with this"); AMD.US, one of the seven the
+#: fabric targeted, is theirs and not R-CL694-1's. Their version-1 builders
+#: are named here; a later version is ruled only through a step classified in
+#: `VERSION_STEPS` (AMD.US and CHRW.US v2, F81 / CL-281, a CORRECTION).
+#: Not covered, deliberately: the schedules registered before any ruling table
+#: (BTC-USD, XRP-USD, ISUS, the fx crosses' own builders). A fabric prospect
+#: meeting one of those is the finding the DISJOINT pin exists for.
+US_EQUITY_TIERED_SCHEDULES = tuple(
+    (r[0], (lambda r=r: us_equity_ibkr_tiered(r[0], r[1], r[2])))
+    for r in US_EQUITY_TIERED_SPREADS)
+
+RULED_REGISTRATIONS = (
+    ("US equities on the tiered plan, ledger addendum 325",
+     US_EQUITY_TIERED_SCHEDULES),
+    ("F12 option (D), ledger addendum 767", F12_SCHEDULES),
+    ("R-CL504-1, ledger addendum 1044", CL504_SCHEDULES),
+    ("R-CL694-1, ledger addendum 1250", CL694_SCHEDULES),
+)
+
+
+def registering_ruling(schedule: "CostSchedule") -> Optional[str]:
+    """The ruling that registered SCHEDULE, or None when no ruling holds it.
+
+    A first version is matched on (instrument_id, venue, schedule_id, version)
+    against what each ruled table's builder produces, so the same instrument
+    registered some other way (another venue, another schedule) is NOT read as
+    ruled. A later version is ruled when a `VERSION_STEPS` row classifies the
+    step into it from a ruled version; the answer then names both."""
+    return _ruling_of(schedule.instrument_id, schedule.venue,
+                      schedule.schedule_id, schedule.version)
+
+
+def _ruling_of(inst: str, venue: str, schedule_id: str,
+               version: str) -> Optional[str]:
+    key = (inst, venue, schedule_id, version)
+    for ruling, table in RULED_REGISTRATIONS:
+        for name, build in table:
+            if name != inst:
+                continue
+            b = build()
+            if (b.instrument_id, b.venue, b.schedule_id, b.version) == key:
+                return ruling
+    for step in VERSION_STEPS:
+        if (step.instrument_id, step.venue, step.to_version) == (inst, venue, version) \
+                and step.from_version != version:
+            root = _ruling_of(inst, venue, schedule_id, step.from_version)
+            if root is not None:
+                return f"{root}; v{step.from_version}->v{version} {step.kind}"
+    return None
+
+
 #: MEASUREMENT TOLERANCES (2026-09-22, addendum 327) — how close a
 #: venue's measured figure must be to a registered one to read EQUAL in
 #: the daily drift check (execution/venue_fee_measure.py). They live HERE

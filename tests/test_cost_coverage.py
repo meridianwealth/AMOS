@@ -17,7 +17,9 @@ import pathlib
 
 import pytest
 
-from adaptive_apex.execution.cost_registry import build_default_registry
+from adaptive_apex.execution import cost_registry as cr
+from adaptive_apex.execution.cost_registry import (build_default_registry,
+                                                   registering_ruling)
 from adaptive_apex.prospecting import cost_coverage as cc
 
 AS_OF = dt.date(2026, 9, 26)
@@ -79,8 +81,15 @@ def test_the_targeted_and_registered_universes_are_DISJOINT():
     _check_the_meeting_set(_targeting_rows(), build_default_registry())
 
 
-#: The non-fx pairs registered BY RULING that the fabric also targets
-#: (option (D), addendum 767). Named, so a fourth cannot appear unnoticed.
+#: ~~The non-fx pairs registered BY RULING that the fabric also targets
+#: (option (D), addendum 767). Named, so a fourth cannot appear unnoticed.~~
+#: *(struck 2026-12-21, F128 / CL-1461, session A8:)* a hand copy of the ruled
+#: set that named SPY.US alone. R-CL504-1 and R-CL694-1 registered 37 more
+#: names the creation hunt wanted, and on 2026-12-18 the fabric targeted seven
+#: of them, so the pin went red with no code change and could not say whether
+#: a meeting was ruled. The ruled set is now READ from the registry's own one
+#: copy, `cost_registry.registering_ruling`. Kept as the option (D) name only,
+#: for the GREEN twin below.
 NON_FX_MEET_BY_RULING = {("SPY.US", "ibkr")}
 
 
@@ -89,19 +98,37 @@ def _is_fx(pair) -> bool:
 
 
 def _check_the_meeting_set(rows, registry):
-    """The DISJOINT finding as an invariant of ANY focus cut (CL-1020).
+    """The DISJOINT finding as an invariant of ANY focus cut (CL-1020, CL-1461).
 
-    The fabric's own prospects (crypto and equity) meet the registry only at
-    the ruled names; an fx pair the fx patch brings into focus may meet it, and
-    when it does it is an ibkr cross the registry holds, never a guess."""
+    The fabric's own prospects (crypto and equity) meet the registry only where
+    a RULING registered the schedule they meet (`registering_ruling`, CL-1461),
+    and every such meeting names its ruling; an fx pair the fx patch brings into
+    focus may meet it, and when it does it is an ibkr cross the registry holds,
+    never a guess. Returns the meeting set; `_meeting_rulings` says which
+    ruling made each non-fx meeting."""
     targeted = {(r["instrument"], r["venue"]) for r in rows}
     registered = {(s.instrument_id, s.venue) for s in registry.schedules}
     meet = targeted & registered
     non_fx = {p for p in meet if not _is_fx(p)}
-    assert non_fx == NON_FX_MEET_BY_RULING & targeted, sorted(non_fx)
+    rulings = _meeting_rulings(non_fx, registry)
+    unruled = sorted(p for p, r in rulings.items() if r is None)
+    assert unruled == [], f"fabric prospects meet the registry with no ruling: {unruled}"
     for p in meet - non_fx:
         assert p[1] == "ibkr", p
     return meet
+
+
+def _meeting_rulings(pairs, registry):
+    """(instrument, venue) -> the ruling that registered EVERY schedule the
+    registry holds at that pair, or None if any one of them was not ruled."""
+    out = {}
+    for inst, venue in pairs:
+        held = [s for s in registry.schedules
+                if s.instrument_id == inst and s.venue == venue]
+        named = {registering_ruling(s) for s in held}
+        out[(inst, venue)] = (None if (None in named or not held)
+                              else " | ".join(sorted(named)))
+    return out
 
 
 def test_zero_of_the_targeted_rows_is_priceable_and_the_line_says_so():
@@ -320,3 +347,75 @@ def test_cl1020_red_a_class_dropped_from_the_gap_report_is_caught():
         return out
     with pytest.raises(AssertionError):
         _check_the_gap_by_class(cov, drops_forex)
+
+
+# ───────────── CL-1461: a meeting is ruled when the REGISTRY says a ruling made it
+
+#: The seven names the fabric targeted on 2026-12-18 and 2026-12-21 (live
+#: targeting table, 120 rows), each with the ruling the registry now names.
+_CL1461_RULED = {
+    ("005930.KO", "ibkr"): "R-CL694-1", ("009150.KO", "ibkr"): "R-CL504-1",
+    ("1308.HK", "ibkr"): "R-CL694-1", ("AMD.US", "ibkr"): "addendum 325",
+    ("ASML.AS", "ibkr"): "R-CL694-1", ("AVGO.US", "ibkr"): "R-CL694-1",
+    ("LRCX.US", "ibkr"): "R-CL694-1",
+}
+_CUT_RULED = (_CUT_FX + [_row(i, v, "equity") for i, v in _CL1461_RULED]
+              + [_row("SPY.US", "ibkr", "equity")])
+
+
+def test_cl1461_plant_the_seven_ruled_meetings_pass_and_name_their_ruling():
+    """The fault of 2026-12-18: seven ruled registrations in focus read RED.
+    Red on HEAD (the hand list held SPY.US alone); green once the pin reads
+    the registry's own ruled tables."""
+    reg = build_default_registry()
+    meet = _check_the_meeting_set(_CUT_RULED, reg)
+    rulings = _meeting_rulings({p for p in meet if not _is_fx(p)}, reg)
+    for pair, tag in _CL1461_RULED.items():
+        assert tag in rulings[pair], (pair, rulings[pair])
+    assert "addendum 767" in rulings[("SPY.US", "ibkr")]
+    # AMD.US holds two versions; v2 is ruled only through its classified step
+    assert "v1->v2 CORRECTION" in rulings[("AMD.US", "ibkr")]
+
+
+def test_cl1461_twin_the_option_d_name_still_meets_by_ruling():
+    """The healthy path the old pin held: SPY.US alone, ruled by option (D)."""
+    reg = build_default_registry()
+    cut = _CUT_NO_FX + [_row(*p, "equity") for p in NON_FX_MEET_BY_RULING]
+    assert _check_the_meeting_set(cut, reg) == NON_FX_MEET_BY_RULING
+    assert "addendum 767" in _meeting_rulings(NON_FX_MEET_BY_RULING, reg)[("SPY.US", "ibkr")]
+
+
+def test_cl1461_red_an_unruled_registration_the_fabric_targets_is_caught():
+    """What the hand list could not tell apart: a name priced with NO ruling
+    (here a US equity registered by the same builder outside any ruled table)
+    meeting a fabric prospect must fail, and must name the pair."""
+    reg = build_default_registry()
+    reg.register(cr.us_equity_ibkr_tiered("NVDA.US", 1.0, 1.0))
+    with pytest.raises(AssertionError, match="NVDA.US"):
+        _check_the_meeting_set(_CUT_RULED + [_row("NVDA.US", "ibkr", "equity")], reg)
+
+
+def test_cl1461_red_a_ruled_name_at_another_venue_or_unstepped_version_is_not_ruled():
+    """The lookup matches the schedule, not the name: the same instrument at
+    another venue, or a version no VERSION_STEPS row classifies, is unruled."""
+    import dataclasses
+    reg = build_default_registry()
+    amd = [s for s in reg.schedules if s.instrument_id == "AMD.US"]
+    assert all(registering_ruling(s) for s in amd)
+    v2 = max(amd, key=lambda s: s.version)
+    assert registering_ruling(dataclasses.replace(v2, version="3")) is None
+    assert registering_ruling(dataclasses.replace(v2, venue="kraken")) is None
+    assert registering_ruling(dataclasses.replace(v2, schedule_id="OTHER")) is None
+
+
+def test_cl1461_twin_every_unruled_schedule_predates_the_ruled_tables():
+    """The registry's unruled pairs are exactly the ones registered before any
+    ruled table (R-002 crypto, ISUS, the three fx crosses). A new registration
+    that names no ruling lands here and must be added to RULED_REGISTRATIONS
+    or to this set, by name, with its reason."""
+    reg = build_default_registry()
+    unruled = {(s.instrument_id, s.venue) for s in reg.schedules
+               if registering_ruling(s) is None}
+    assert unruled == {("BTC-USD", "kraken"), ("XRP-USD", "kraken"),
+                       ("ISUS", "ibkr"), ("CHFSGD.FOREX", "ibkr"),
+                       ("CHFZAR.FOREX", "ibkr"), ("MXNZAR.FOREX", "ibkr")}
