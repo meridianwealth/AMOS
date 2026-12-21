@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "note": "research/R-F02-1-rulings-1163-1271.md",
+ "claims": [
+  {
+   "key": "01a3aa1c5fba4662",
+   "claim": "G1's line is C (S7), and S5 calls the fixed haircut it stands for \"a serious mistake\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "S5/S7 source grading only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "06fcdc7213769831",
+   "claim": "A line built now would be a number in a decision path with no basis, which R1 forbids and the judge's docstring already refuses.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/judge.py",
+   "why": "judge docstring not read; no source settles it",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "089d4799ba5e45e5",
+   "claim": "The ruling's open part is recorded for after the first scored g3 resolutions.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Recommendation exists only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "0dd0585610e47bba",
+   "claim": "G0' (R-CL1271-1), G0 with its open part stated. No g3 line, no g4 line, and no extraction comparison before admission, until the forward record can score g3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "G0' is a note recommendation, not ledgered",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "13a4ea9d0b13d4c1",
+   "claim": "E1' (R-CL1163-1), E1 placed where §46.3 S4 requires it. \"How an assessor determines from the run record alone whether S2 occurred.\" So the oracle cannot call the monitor.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "E1' design and S4 quote only in note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "14acc1ea8a4e4a72",
+   "claim": "The step-4 truth is set by each world's generating process, not by E1's rule.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f02_e2_4_oracle.py",
+   "why": "Truth derived from generator mus, not E1 rule",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "1a157cf2e6a45faa",
+   "claim": "The false passes are measured. Today's oracle passes about 60% of worlds in which NO instrument is worse than quoted: improvement or noise around the quote clears a pooled |mean| of 3 bp.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "NONE-cell E0 pass about 0.59-0.61",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "21be1f9bf33cd9bd",
+   "claim": "Seed: 20261221; Cell: STRESSOR, sigma 1 / 3 / 6; E0 pass: 0.632 / 0.662 / 0.644; E1' pass: 0.913 / 0.848 / 0.657",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "sigma rows match claimed values",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "2a9d5d0c63cd08c0",
+   "claim": "Record: artifacts/f02_e2_4_oracle/gate_run.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "record file exists with the gate output",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "2af99a459262fc05",
+   "claim": "No scored resolution exists on our data, and creation has had no pass to judge since 2026-10-29.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "data/forward/g3_resolutions.jsonl",
+   "why": "No scored resolution confirmed; creation-pass date unchecked",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "337ac2328c8bafd6",
+   "claim": "VERDICT: ADOPT E1', exit 0, on both seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "last line reads VERDICT: ADOPT E1'; exit code unseen",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "3d748d8b7b3c8b2b",
+   "claim": "It is not broken on evidence: its break is the row's gap, and step 1 shows that gap cannot be closed honestly before the forward record can score g3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Break reasoning appears only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "449887e85ed88307",
+   "claim": "Seed: 20261221; Cell: STRESSOR, pooled (n = 2555); E0 pass: 0.6462; E1' pass: 0.8067",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "0.6462, 0.8067, n=2555 match",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "558995d64d004a51",
+   "claim": "Seed: 20261221; Cell: NONE, pooled (n = 967); E0 pass: 0.5915; E1' pass: 0.0041",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "0.5915, 0.0041, n=967 match",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "5739dc4e7d327486",
+   "claim": "Seed: 1163; Cell: NONE, sigma 1 / 3 / 6; E0 pass: 0.604 / 0.593 / 0.622; E1' pass: 0.000 / 0.000 / 0.016",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "sigma rows match 0.604/0.593/0.622 and 0/0/0.0156",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "5939e601c42100ed",
+   "claim": "Its behaviour on a real stressor rests on fixtures and the step-4 simulation, and is stated as such.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Stated-limit claim only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "5b098e0512b9073b",
+   "claim": "E1 stands, with one stated limit: w7.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "E1 standing with w7 limit only in note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "5bcfe3cdf734d57c",
+   "claim": "The judge already records both numbers with unruled stamped on them, and testing/g3_resolution.py already resolves predictions against the paper record.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/judge.py",
+   "why": "Judge stamps unruled; g3_resolution resolves against paper",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "6245c079e14fa0ac",
+   "claim": "PROVISIONAL build: none.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no ledger entry found stating provisional-build status",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "62dff290a7f5f42f",
+   "claim": "R-CL1163-1 stands as recommended: E1'. It is built PROVISIONAL in its own commit.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "only a research note names R-CL1163-1",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "67db5b84bcc3bc09",
+   "claim": "E2 keeps the pooled mean, which hides a per-instrument stressor (S3, w6).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "E2 pooled-mean claim only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "6830a216c675a483",
+   "claim": "Pooled E1' FPR is 0.0052 and 0.0041, against 0.5 x E0 = 0.303 and 0.296.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "0.0052, 0.0041 vs half of E0 = 0.303, 0.296",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "6e08f505a0a12bd4",
+   "claim": "A settled ruling it re-opens. CL-1017's deferral (addendum 1549) waits for the first measurable execution.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1549 defers CL-1017 to first measurable execution",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "7b8fb948372f56db",
+   "claim": "The data cannot set either line: 0 of 7 g3 resolutions are scored, g4 is measured on 9 passes, and creation has made no pass since 2026-10-29.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "data/forward/g3_resolutions.jsonl",
+   "why": "7 resolutions, 0 scored confirmed; g4 and pass date unchecked",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "7eed062102da2ab8",
+   "claim": "The row's open part is carried on the record as \"g3/g4 lines and an extraction comparison still open, set by him after the first scored g3 resolutions\" (tools/record_ruling.py --still-open).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "tools/record_ruling.py",
+   "why": "--still-open flag exists; recorded text not found in ledger",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "8253f27a46f91181",
+   "claim": "G0 stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "G0 standing is note's recommendation only",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "88f57271e7d32515",
+   "claim": "R-CL1271-1: G1 and G2 have no A or B basis.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "A/B basis finding only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "8945d652d37ff275",
+   "claim": "Its misses are stressor instruments with fewer than 3 fills, or with any fill improved under noise: the monitor's MIN_EXECUTIONS_FOR_PATTERN and all-positive rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/runtime/execution_quality.py",
+   "why": "constant is 3; miss causes not independently confirmed",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "8ec10cb7a67458a0",
+   "claim": "Seed: 1163; Cell: NONE, pooled (n = 953); E0 pass: 0.6065; E1' pass: 0.0052",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "0.6065, 0.0052, n=953 match",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "8feae2c5ba7ff0e9",
+   "claim": "Small N per cell. The live record has 2 executions, so E1' changes nothing today.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/execution_record.py",
+   "why": "HISTORICAL two legs; gate shows live record fails both",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "90c42b78d9145ee6",
+   "claim": "R-CL1163-1: E1'. Amend E2-4's oracle under §51 to pass only where some instrument is, by the monitor's own verdict recorded on the run, worse than quoted AND consistent.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Recommendation exists only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "9236cc1b26c5789d",
+   "claim": "E1' passes 0.4 to 0.5%, all at sigma 3 or 6 with few fills, where noise alone makes every fill worse.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "pooled 0.4-0.5%, non-zero only at sigma 3 or 6",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "9f0b0baa61cb29de",
+   "claim": "E1' loses ground at sigma 6, 0.66 to 0.67, against E0's 0.64 to 0.65.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "sigma6 E1' 0.657-0.672 vs E0 0.644-0.650",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "ab781c82322af553",
+   "claim": "The reported TPR went the other way from step 4.5's expectation. E1' catches MORE true stressors than E0 in every sigma cell (0.80 against 0.65 pooled), because E0's pooled mean is netted by other instruments' improvement (w6's case, now at",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "E1' exceeds E0 in every STRESSOR sigma cell",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "b3f65a9c007f6e79",
+   "claim": "So no step-1 re-break is owed: G0' is G0, with the open part written into the record.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Inference only stated in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "b8b4ebb794f70a70",
+   "claim": "R-CL1163-1: E0, E2 and E3 are broken on the step-1 worlds, and S1 to S3 explain why each break is real.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Step-1 break results appear only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "ba66c59587cfe482",
+   "claim": "Reason: E1' is the only option that refuses the three false passes and recovers the masked stressor on the step-1 worlds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Reason stated only in note; gate record partly supports",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "bd73e79ff090e720",
+   "claim": "D2 holds. Today's record is FAIL under E0 and E1', as predicted in 3.2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "D2 live record E0 FAIL, E1' FAIL: True",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "bdf3a921f62c1e56",
+   "claim": "Seed: 1163; Cell: STRESSOR, pooled (n = 2542); E0 pass: 0.6566; E1' pass: 0.8049",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "0.6566, 0.8049, n=2542 match",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "be3c93f112e05361",
+   "claim": "py -3.14 scripts/mc_f02_e2_4_oracle.py (blob 37fb06e0) ran in 7 s.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "record shows no blob hash or runtime",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "c48575f887d8b5a9",
+   "claim": "R-CL1271-1: G0'. No line and no extraction comparison now.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Recommendation exists only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "cf053bbc889dacf5",
+   "claim": "Build it PROVISIONAL, in its own commit, apart from every other build in this cluster (R3: never in the same act as a build).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Recommendation exists only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "db520b4c8f5208e7",
+   "claim": "Seed: 20261221; Cell: NONE, sigma 1 / 3 / 6; E0 pass: 0.569 / 0.620 / 0.587; E1' pass: 0.000 / 0.007 / 0.006",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "sigma rows match claimed values",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  },
+  {
+   "key": "eba7f80f12c3d100",
+   "claim": "Reason: no A or B source supports a fixed g3 line, and the A sources argue against one (S4, S5).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F02-1-rulings-1163-1271.md",
+   "why": "Source grading only in research note",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "f5f301e2e099387f",
+   "claim": "R-CL798 (the record read) is kept whole.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/scenarios/apex_harness.py",
+   "why": "e2_4 reads execution record per CL-798",
+   "run": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55"
+  },
+  {
+   "key": "f6be260ca9d9cc1c",
+   "claim": "Seed: 1163; Cell: STRESSOR, sigma 1 / 3 / 6; E0 pass: 0.646 / 0.673 / 0.650; E1' pass: 0.886 / 0.855 / 0.672",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f02_e2_4_oracle/gate_run.txt",
+   "why": "sigma rows match claimed values",
+   "run": "900370ab-ce6e-4834-80d5-082806d0a0f2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a8e20cd9-a5c5-4c8e-af08-3ce3cd46cd55",
+   "cost_usd": 0.46226790000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "900370ab-ce6e-4834-80d5-082806d0a0f2",
+   "cost_usd": 0.2602331,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

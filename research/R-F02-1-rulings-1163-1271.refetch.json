@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-F02-1-rulings-1163-1271.md",
+ "rows": [
+  {
+   "key": "6447206cf8a52955",
+   "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "PDF fetched as binary; quote seen only via search summary",
+   "run": "fe6d3b79-bbb8-4912-807b-bcc604580d78"
+  },
+  {
+   "key": "65485d37ac142195",
+   "url": "https://quantammsim.readthedocs.io/en/latest/tutorials/walk_forward_analysis.html",
+   "verdict": "VERIFIED",
+   "why": "Both WFE lines present, attributed to Pardo 2008",
+   "run": "fe6d3b79-bbb8-4912-807b-bcc604580d78"
+  },
+  {
+   "key": "8ac06c583bd43c8e",
+   "url": "https://www.law.cornell.edu/cfr/text/17/242.605",
+   "verdict": "VERIFIED",
+   "why": "Both quotes present in 242.605(a)(1)(ii)(E),(F)",
+   "run": "fe6d3b79-bbb8-4912-807b-bcc604580d78"
+  },
+  {
+   "key": "b18d033f35c188aa",
+   "url": "https://www.law.cornell.edu/cfr/text/17/242.600",
+   "verdict": "VERIFIED",
+   "why": "Definitions found in 242.600(b); price improvement term is 'Executed with price improvement'",
+   "run": "fe6d3b79-bbb8-4912-807b-bcc604580d78"
+  },
+  {
+   "key": "c4a6ff0f51050dd2",
+   "url": "https://plato.stanford.edu/entries/paradox-simpson/",
+   "verdict": "VERIFIED",
+   "why": "Both phrases on page; second in section 3.4",
+   "run": "fe6d3b79-bbb8-4912-807b-bcc604580d78"
+  },
+  {
+   "key": "f92eb1d61b8497da",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "verdict": "SUMMARY-ONLY",
+   "why": "PDF binary; phrases seen only in search snippets",
+   "run": "fe6d3b79-bbb8-4912-807b-bcc604580d78"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fe6d3b79-bbb8-4912-807b-bcc604580d78",
+   "cost_usd": 0.1819481,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}

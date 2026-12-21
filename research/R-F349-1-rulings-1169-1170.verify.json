@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "note": "research/R-F349-1-rulings-1169-1170.md",
+ "claims": [
+  {
+   "key": "0871530ddeb17690",
+   "claim": "K3 is K1's rule read once by every reader, which S2's \"consistency across related fields\" and 1.1's five-way disagreement both favour.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Design argument in a research note only",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "0c64fb6137cc2c5d",
+   "claim": "Reason: it is the only option under which g1_ready and resolve cannot disagree about one record, and the module's rule 2 and S1 both require the date.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Rationale only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "17f6afee1735fce5",
+   "claim": "Measure: D2, the live record under K3'; Result: OPEN for spot_equity, spot_crypto, physical_metal and spot_forex",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "D2 all True, and True means OPEN per script",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "1ee8754ace819036",
+   "claim": "Today's live record stays OPEN for all four classes (1.2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "D2: live record OPEN for all four classes",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "34ed95a15c8c9e7e",
+   "claim": "scripts/crypto_probe_run.py:117 asserts through the same function, and compliance/admission.py:84 decides through it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Proposal; cited lines exist but not yet routed",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "3d103426d3b87483",
+   "claim": "Its 6 test call sites and scripts/mc_cl806_universe_reconcile.py pass their date.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "scripts/mc_cl806_universe_reconcile.py",
+   "why": "Script never calls g1_ready; tests have 7 call lines",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "402966b2e346aa66",
+   "claim": "Nothing is built until he rules.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/t2_live_gate.py",
+   "why": "require_authority unchanged, no as_of; nothing built",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "4127269f204ef8b5",
+   "claim": "G3' (R-CL1170-1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Proposed option label only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "43ba349d0faeb9e7",
+   "claim": "The step-4 grid is generated from the contract in 3.2, written before it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Process claim only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "50a4836b393e498e",
+   "claim": "py -3.14 scripts/mc_f349_signoff_contract.py <live tree>, record artifacts/f349_signoff_contract/gate_run.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "Script and gate_run record both exist",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "5dc4fec636ca18c4",
+   "claim": "R-CL1169-1: K3'. One strict reading of the sign-off on the day of use, shared by every reader.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Recommendation text exists only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "622db94ddd126e25",
+   "claim": "R-CL1170-1: G0 and G2 are broken: G2 keeps the date-free false green for every current caller.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Option assessment appears only in the research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "64189c54a8130953",
+   "claim": "Hindsight labels. The contract is stated in 3.2 before the grid is built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Process claim only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "69a9f37fc967ad97",
+   "claim": "g1_ready(, as_of) REQUIRED, reading each scoped record through resolve(asset_id, venue, as_of), so the registry has one expiry reading.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Unbuilt proposal; g1_ready still takes no date",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "7bfddb4ce6f64218",
+   "claim": "Measure: R-CL1169-1 grid, disagreements with the contract label (8,000 judgements); Result: K3' 0; K0 (today's door) 944; probe in 6,384; admission set() 3,184; theme_coverage tuple() 3,184",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "Gate line 3 matches all five counts exactly",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "7c70d6a8eedd94fc",
+   "claim": "Today's door disagrees with the contract on 944 of 8,000 judgements, each an OPEN where the contract closes. The other readers' larger counts include every record that is invalid on a field they never read, because they test membership only",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "K0 944 of 8000 and larger counts for the other readers",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "7d731c6d6d763ab7",
+   "claim": "Measure: D4, the live registry; Result: G3' blocks exactly BTC-USD/kraken (EXPIRED, expiry 2026-11-30), which resolve reads EXPIRED; G0 reads (True, [])",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "Gate line 6 shows the kraken EXPIRED blocker, G0 (True, [])",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "9989406d80edacd6",
+   "claim": "K3' (R-CL1169-1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Proposed option label, defined only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "9da10b4bb7f6981a",
+   "claim": "R-CL1170-1: G3'. A dated g1_ready through resolve.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Recommendation text exists only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "9df77e56be1b9fc4",
+   "claim": "Its one caller, scripts/t2_live_run.py:1729, threads the run's own date (S8).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/t2_live_run.py",
+   "why": "Single caller exists but at line 1746 in live tree",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "9eab4eee0468749b",
+   "claim": "The correction 0770196b counts and reports them, and scores nothing from them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "Reports 2 unregistrable cells, scores none",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "9f173c240f8b7118",
+   "claim": "It returns OPEN, or CLOSED with the field that failed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Proposed unbuilt function; no code exists",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "a1b995d4ed966021",
+   "claim": "Nothing is built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f349_signoff_contract.py",
+   "why": "Gate script only; no read_signoff exists in adaptive_apex",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "a49090ad93d115b8",
+   "claim": "R-CL-21 (per-class sign-off) is kept whole: K3' makes the per-class match exact, which is R-CL-21's own words, \"never assumed across classes\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Design claim; only R-CL-21 quote is in code",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "af9b726221649029",
+   "claim": "Measure: R-CL1170-1 grid (4 registrable records; 2 cells unregistrable, as above); Result: G3' 0 disagreements, 0 raised; G0 3 disagreements",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "Gate line 5: G3' 0 disagreements, G0 3, 2 unregistrable",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "b122b930fb3eac3b",
+   "claim": "Disclosed deviation. The first run (gate e1508a73) raised before scoring any cell.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "First-run failure unseen; commits not readable",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "ba22496cbf93e4dc",
+   "claim": "Both recommendations stand as stated in 3.4, READY for his ruling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Only the research note states it; gate VERDICT READY",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "dad0dc7e3d7291e2",
+   "claim": "R-CL1169-1: K0 is broken on four records and by S2 to S4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Only the research note asserts K0 broken; measurement not independently shown",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "e2aebaab6ad5d89b",
+   "claim": "G3' turns g1_ready's three false readings on the grid into blockers, and reads the live registry exactly as resolve does.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "G0 3 disagreements vs G3' 0; blockers equal resolve EXPIRED",
+   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+  },
+  {
+   "key": "e66eeb7211923167",
+   "claim": "Its consequence today: G1 readiness reads NOT READY on BTC-USD/kraken (expired 2026-11-30) until that record is renewed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "G3' blocks BTC-USD/kraken, expiry 2026-11-30",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "e7b613472fa842e7",
+   "claim": "VERDICT: READY: K3' and G3' hold, exit 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "Reads VERDICT: READY, D1-D4 True",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "ec230a3627c28932",
+   "claim": "Reason: K3' alone closes every malformed record in 1.2 while leaving the operator's well-formed record open, and it removes the five-reader disagreement.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "Rationale only in research note",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  },
+  {
+   "key": "f58781fbfbbf808a",
+   "claim": "G3' would read G1 readiness NOT READY today (BTC-USD expired).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "G3' blockers show BTC-USD/kraken EXPIRED 2026-11-30",
+   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9",
+   "cost_usd": 0.40117680000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "3e98a470-2003-47ba-a6ac-70d5044105dc",
+   "cost_usd": 0.2397563,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

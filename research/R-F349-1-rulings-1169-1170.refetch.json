@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-F349-1-rulings-1169-1170.md",
+ "rows": [
+  {
+   "key": "45a3a3dd82cbbb9c",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+   "verdict": "VERIFIED",
+   "why": "Both sentences present exactly",
+   "run": "46959377-3f6a-4c8d-9639-eab41e2e3e3f"
+  },
+  {
+   "key": "4ba3940d1d3ea116",
+   "url": "https://cwe.mitre.org/data/definitions/20.html",
+   "verdict": "VERIFIED",
+   "why": "Both quoted passages present under Implementation mitigation",
+   "run": "46959377-3f6a-4c8d-9639-eab41e2e3e3f"
+  },
+  {
+   "key": "9deb7e1f8ae95812",
+   "url": "https://cwe.mitre.org/data/definitions/636.html",
+   "verdict": "VERIFIED",
+   "why": "Quote present in Description; elision accurate",
+   "run": "46959377-3f6a-4c8d-9639-eab41e2e3e3f"
+  },
+  {
+   "key": "b7626008624cb2ec",
+   "url": "https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/",
+   "verdict": "VERIFIED",
+   "why": "AC-2(3) and review item present; org-defined period confirmed",
+   "run": "46959377-3f6a-4c8d-9639-eab41e2e3e3f"
+  },
+  {
+   "key": "bd2d9a1d7be92085",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20241030.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; quote location unreadable",
+   "run": "46959377-3f6a-4c8d-9639-eab41e2e3e3f"
+  },
+  {
+   "key": "c43c58b1b0f24216",
+   "url": "https://www.rfc-editor.org/rfc/rfc5280.txt",
+   "verdict": "VERIFIED",
+   "why": "Both quotes found in §6.1.3 items (a)(2) and (a)(3)",
+   "run": "46959377-3f6a-4c8d-9639-eab41e2e3e3f"
+  },
+  {
+   "key": "db1f1d0263f72454",
+   "url": "https://www.imperialviolet.org/2012/02/05/crlsets.html",
+   "verdict": "VERIFIED",
+   "why": "Soft-fail and single-points-of-failure quotes present",
+   "run": "46959377-3f6a-4c8d-9639-eab41e2e3e3f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "46959377-3f6a-4c8d-9639-eab41e2e3e3f",
+   "cost_usd": 0.17466320000000005,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
