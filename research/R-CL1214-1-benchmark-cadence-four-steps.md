@@ -220,3 +220,67 @@ Quotes, verbatim:
   names each class's age nightly, which is S4's control-chart data for the next revision).
 - **Supersession** is S2's rule applied per class: the newer run is the evidence; the older pass "reduces
   uncertainty" only until the newer one replaces it. No source argues against reading the newest evidence.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 leave standing
+
+Cadence: C-7 alone survives both steps (C-0 by the record and S3, C-1 and C-chg by cost and by S1's own unit,
+C-28 against the estate's weekly planted-truth tier, C-7R by cost per class-visit). The weekly-heavy tier
+already exists (`adaptive_apex/health/scheduler.py`, `is_weekly_boundary`: Sundays, ruled 2026-09-07), so
+"weekly" is that tier's period, not a new number; the new numbers are the parallelism and the bound.
+
+Bound: no source gives one (2.1); B-inf and B-head are broken (1.2). What is left is a choice among 1x, 2x and
+4x the cadence, with supersession on or off, for step 4 to measure.
+
+### 3.2 The refined options
+
+- **R-a (RECOMMENDED).** The nightly launches the full benchmark (`scripts/run_health_benchmark.py`, every
+  class, seed 1 + the fresh seed, `--jobs 8`) DETACHED on the weekly-heavy boundary, through a stdlib runner
+  that opens its own log (`data/health/benchmark_runs/run_<day>.log`, CL-1175's lesson), never twice for one
+  day. A new SHADOW question `HC.benchmark.age` names each class's newest planted run on the live stores and the
+  launch log's last line, AMBER while any class is older than the bound. `question_proof` counts a flip only
+  from each class's NEWEST judged run on the live stores (supersession), and only while that run is within
+  **2 x the cadence = 14 days** of tonight; the aimed-family cover takes the same bound.
+- **R-b.** As R-a with the bound at 4 x the cadence (28 days): fewer UNPROVEN flickers on a failed week, a
+  broken detector hidden up to four weeks if no run lands.
+- **R-c.** As R-a with no supersession (any flip within the bound counts): a class MISSED last week keeps its
+  questions PLANTED on the week before.
+- **R-d.** As R-a with the bound at 1 x the cadence (7 days): no tolerance for a failed or late run.
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout.** The gate's catch rates and break hazard come from the same history that motivated the
+  row. Stated, not cured: there is no other record. The gate's sensitivity arms (hazard x0.5 and x5.6, the
+  Poisson 95% upper factor for one event; producer failure 0 and 0.4) are there so the choice does not rest on
+  the one point estimate.
+- **Hindsight labels.** The one regression (K03) is known because it was found; the hazard 1/(18 x 78) per
+  class-day may understate (regressions never looked for). Covered by the x5.6 arm.
+- **Small N per cell.** Two plants per class per run cannot estimate a class's catch rate (the row says so).
+  The build does not estimate one: it reads the newest run per class, and the gate models catch rates as given.
+  The FP/FU measures are per class-day over 365 days x 200 seeds, not per class.
+- **Uncounted trials.** Counted: 3 hazards x 2 failure rates x 4 cadences x 4 bounds x 2 supersession = 192
+  arms, every one printed; the decision reads two named arms per sensitivity cell, fixed in 4.5.
+- **Cost differences.** R-a adds about 74 nightly copies a week, each 1.8-2.3 h on the live stores (1.1): at 8
+  jobs about a day of wall time from Sunday 02:30-ish, overlapping the Sunday plant run (about 03:40-06:15) and
+  the Sunday nightly. 8 of 64 logical processors; 8 copies of the stores at a time on a disk with 1.3 TB free.
+  The run writes only temporary copies and one appended row in `artifacts/health_benchmark/history.jsonl`, a
+  tracked file in the live tree (as every hand run did: the 2026-12-01 row is committed at 12c5d7e4).
+- **A settled ruling it re-opens.** None ruled. It touches PROVISIONAL R-CL812-1 (an UNPROVEN id whose family's
+  newest aimed run is PROVEN is covered "on arrival"): R-a keeps that rule and bounds its age, which CL-1214's
+  dated note of 2026-12-09 asked for. The weekly-heavy tier and CL-993's live-store rule are reused unchanged.
+  The new question is born SHADOW under the detector gate (H68), as every new question is.
+- **An existing module it duplicates.** `plant_launch.py` is the same runner shape for a different command; it
+  is not generalised because it is run BY PATH, stdlib-only, with the plant's three phases hard-wired, and a
+  shared runner would put the plant harness's report on the benchmark's code path. The new runner is about 40
+  lines and says so. `scheduler.is_weekly_boundary`, `benchmark.on_live_stores` and `question_proof.planted_flips`
+  are reused, not copied.
+
+### 3.4 The recommendation
+
+**R-a**, PROVISIONAL R-CL1214-1: launch the full benchmark weekly on the weekly-heavy boundary at 8 jobs, read
+its age nightly (SHADOW), and count a planted flip as proof only from each class's newest live-store run and
+only within 14 days (2 x the cadence). Reason: it is the only cadence that survives steps 1 and 2; the bound
+tolerates one failed or late run, which the estate's other weekly producer needs about four weeks in ten (1.1);
+supersession withdraws a flip the next run did not repeat, the K03 case. Step 4 measures whether 2x with
+supersession is in fact the best of the bounds; if it is not, the gate's winner is recommended in its place.
