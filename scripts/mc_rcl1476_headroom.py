@@ -23,6 +23,9 @@ GREEN): the first commit of this file, 4e1d6f84, also carried its NON_RECORD_SIT
 adaptive_apex/governance/gate_report.py (the census requires it in the same commit). This file is committed ALONE
 again so that the gate under the results is a commit that carries the gate only. No invariant, threshold or seed
 changed.
+AMENDED AGAIN 2026-12-21: R24's "seeds" entry is written as the literal [20261221, 1476], the same values that
+FIXED_SEEDS holds, because the R-24 (c) census reads R24 as a literal and `list(FIXED_SEEDS)` is a call. Committed
+alone. No invariant, threshold or seed changed.
 
 Reads the live tree read-only. Writes nothing but temporary planted files and, under --record, its own record.
 """
@@ -75,7 +78,7 @@ R24 = {
     "same_path": "plants and the built grade and sampler run on the same seeded histories, the same boundary worlds "
                  "and the same planted L.json files; only the statistic, the release filter, the dedupe or the "
                  "line differs",
-    "seeds": {"fixed": list(FIXED_SEEDS), "fresh": "--seed N, any integer"},
+    "seeds": {"fixed": [20261221, 1476], "fresh": "--seed N, any integer"},
 }
 
 
