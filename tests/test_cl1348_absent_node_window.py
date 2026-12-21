@@ -165,3 +165,13 @@ def test_plant_default_probe_reads_a_missing_file_as_absent_without_a_worktree(t
     assert probe("tests/test_x.py::test_y", c1, "v") == RC.ABSENT
     assert RP.node_absent_at(repo, c2, "tests/test_x.py::test_y") is False
     assert RP.node_absent_at(repo, c1, "tests/test_x.py::test_y") is True
+
+
+def test_plant_a_parametrised_id_holding_a_double_colon_is_not_absent():
+    """Break test F233#1, B2 (2026-12-21): 9 of 19,656 real node ids read absent at HEAD because a `::` INSIDE the
+    `[...]` parameter id was split as a path separator (tests/test_cl1204_credential_law.py's PowerShell ids)."""
+    text = "def test_plant_var_reveal_powershell(p):\n    pass\n"
+    node = ("tests/test_cl1204_credential_law.py::test_plant_var_reveal_powershell"
+            "[[Environment]::GetEnvironmentVariable('KRAKEN_API_KEY')]")
+    assert RC.node_absent_in(node, text) is False
+    assert RC.node_absent_in("tests/t.py::TestK::test_y[a::b]", "class TestK:\n    def test_y(self): pass\n") is False

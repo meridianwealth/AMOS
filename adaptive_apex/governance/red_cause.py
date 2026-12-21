@@ -154,8 +154,9 @@ def node_absent_in(node: str, text: Optional[str]) -> bool:
     inherited or assigned is present by this reading, so the probe runs it, exactly as before this build."""
     if text is None:
         return True
-    parts = node.split("::")[1:]
-    names = [p.split("[", 1)[0] for p in parts]
+    # the parameter id is cut FIRST: it may itself hold "::" (break test F233#1, B2: PowerShell ids in
+    # tests/test_cl1204_credential_law.py read absent when split there)
+    names = node.split("[", 1)[0].split("::")[1:]
     return any(n and n not in text for n in names)
 
 

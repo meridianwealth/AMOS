@@ -1,0 +1,14 @@
+B1 ok  5842831b parent=True add=False tests/test_f199_stepping_view.py::test_census_no_production_engine_steps_a_rule_unviewed
+B1 ok  b23b1235 parent=True add=False tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only
+B1 ok  1490f7b5 parent=True add=False tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print
+B1 ok  afb6ac14 parent=True add=False tests/test_f200_append_census.py::test_the_estate_has_no_bare_store_append
+B1 ok  9c06f151 parent=True add=False tests/test_cl981_script_console_utf8.py::test_plant_every_script_that_prints_nonascii_sets_utf8_first
+B1 ok  34284754 parent=True add=False tests/test_r24_landing_check.py::test_the_real_tree_surveys_without_crashing
+B1 ok  1c9c9874 parent=True add=False tests/test_cl875_gics_vintage.py::test_the_known_name_sets_are_exactly_the_sourced_artifacts
+B1 ok  4d7bf9fb parent=True add=False tests/test_cl1104_scheduled_store_writes.py::test_no_scheduled_process_gains_an_in_place_write
+B2 ok  19657 collected node ids, 0 read absent at HEAD []
+B3 ok  every (n<=3, add a, turn k)
+B4 obvious fix: 60 (true 60, but state 0..39 never ran: a red older than 40 would be named 40); shipped: UNKNOWN the probe at the window's start could not run
+B4 ok  red since before the failing states: obvious fix names state 40 (wrong), shipped reads UNKNOWN
+FAILS []
+PASS

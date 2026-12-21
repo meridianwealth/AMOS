@@ -180,3 +180,19 @@ cause rather than presenting that commit as the behaviour change. The transplant
 follow-on, proposed and not built. The simulation shows the gain only where absence is read conservatively. The
 plant shows an over-eager reader would name a later commit every time, which is why `node_absent_in` reads a node
 absent only when a name it needs appears nowhere in the file.
+
+### Break test F233-CLOSE-LOCALISATION-COST#1
+- attack the check's own claim :: `py -3.14 research/data/R-CL1348/breaktest.py` B2: every node id pytest collects at HEAD must read PRESENT. Run 1 (`research/data/R-CL1348/breaktest_2026-12-21_run1.txt`) found 9 of 19,656 read ABSENT: a `::` inside a parameter id was split as a path separator. CAUGHT, fixed, run 2 (`research/data/R-CL1348/breaktest_2026-12-21_run2.txt`) 0 of 19,657
+- include files I did not write :: `research/data/R-CL1348/breaktest_2026-12-21_run2.txt` B1: the 8 real census nodes of the 19 causes read absent at the parent of the commit that added them and present at it (5842831b, b23b1235, 1490f7b5, afb6ac14, 9c06f151, 34284754, 1c9c9874, 4d7bf9fb)
+- vary the world size :: `scripts/mc_cl1348_absent_node.py` (n = 50, 200, 600, 972) and `research/data/R-CL1348/breaktest.py` B3 (every add point and turn for n = 1, 2, 3)
+- try the obvious fix and show it is wrong :: `research/data/R-CL1348/breaktest.py` B4: reading a start probe that cannot run as green names state 40 for a red older than 40; the shipped code keeps UNKNOWN there
+- run it where I did not write the tests :: `tests/test_cl599_close_results.py`, `tests/test_cl878_close_localisation_cost.py`, `tests/test_cl1015_record_stale_hint.py` in the focused set (`py -3.14 tools/suite_time.py focused --paths adaptive_apex/governance/red_cause.py adaptive_apex/governance/red_cause_probe.py tests/test_cl1348_absent_node_window.py --run`, 172 of 172)
+- reproduce on the unchanged code first :: `tests/test_cl1348_absent_node_window.py` on 26d5ab34, 18 of 21 RED; the B2 plant `test_plant_a_parametrised_id_holding_a_double_colon_is_not_absent` RED on 71f47511
+- walk it on the AST, not on a string :: NOT PERFORMED. `node_absent_in` reads names as text on purpose, so that an assigned or inherited test is never absent. B2 checks it against pytest's own collection, which is the real authority on node ids, rather than an AST walk
+
+**Correction after the break test (2026-12-21, appended).** B2 caught a defect in the build at 71f47511.
+`node_absent_in` split the node id on `::` before cutting the `[...]` parameter, so
+`tests/test_cl1204_credential_law.py`'s PowerShell-parametrised ids read ABSENT at HEAD. The search would then have
+run past their true turn. The fix cuts the parameter id first. Plant
+`test_plant_a_parametrised_id_holding_a_double_colon_is_not_absent` is RED on 71f47511 and GREEN after. The gate's
+worlds never exercise id parsing, so its results stand.
