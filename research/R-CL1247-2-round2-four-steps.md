@@ -16,7 +16,7 @@ detection cell, infeasible for every arm because the outage starts on a Friday, 
 redesign is recorded (a rename alone is dishonest); and R1/V1 records are owed (standing-approved, addendum
 1809).
 
-**Four-step: step 3 of 4** (step 4 pre-registered below; the marker moves with the results)
+**Four-step: step 4 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -262,3 +262,95 @@ nothing. Predictions P1 to P3 (step 3) are scored and reported whichever way the
 **What is NOT claimed.** The world is synthetic; the holiday list is the one the bizday writer uses; the
 bizday cell's redesign makes it weaker than look 3, as stated in step 3. No store's real write times are
 replayed beyond the PINNED panel; the live replay in step 1 is the live leg.
+
+## 5. Step 4 — results, trial 4, against the pre-registration at 789e20a0
+
+Run 2026-12-21 by `py -3.14 scripts/mc_cl1247_3_round2.py --out artifacts/mc_cl1247_alive_deadline/run4.json`.
+The gate was committed alone at 2e04963a (blob 6cde10b9, read back by the record), after the
+pre-registration and before this run. Seeds 1247, 20261210, 91247 and the fresh 41221, 200 timelines per cell
+per seed. Before the run there was one crash-only smoke (seed 7, one timeline per cell, output discarded).
+
+**VERDICT by the rule fixed at 789e20a0: ADOPT EWS.** EWS meets bars (i) to (iv) in every cell on all four
+seeds. EW fails only the weekly change bar at k = 0, on every seed. ES fails only daily k=2 detection, on
+three seeds. E fails both, as in run 3. A0 fails detection after outages on every seed.
+
+| Arm | Fails, by seed 1247 / 20261210 / 91247 / 41221 |
+|---|---|
+| A0 | hourly k=1 0.150 / 0.195 / 0.160 / 0.185, k=2 0.020 / 0.030 / 0.000 / 0.015; daily k=1, k=2 0.000 to 0.025; bizday k=2 0.565 / 0.560 / 0.545 / 0.585 |
+| E | daily k=2 0.510 / 0.470 / (pass 0.570) / 0.480 against 0.9 x k=0; weekly k=0 change 0.2255 / 0.2267 / 0.2287 / 0.2328 against A0 0.2217 / 0.2221 / 0.2244 / 0.2280 |
+| EW | weekly k=0 change only: identical to E's figures, every seed |
+| ES | daily k=2 only: identical to E's, seeds 1247, 20261210 and 41221 |
+| **EWS** | **none** |
+
+**EWS, by seed (1247 / 20261210 / 91247 / 41221):**
+- Hourly detection at k=1 is 1.000 on every seed. At k=2 it is 1.000 / 0.995 / 1.000 / 1.000.
+- Daily detection at k=0 / k=1 / k=2: 0.570 / 0.610 / 0.590; 0.555 / 0.605 / 0.570; 0.600 / 0.605 / 0.640;
+  0.535 / 0.620 / 0.570.
+- Bizday detection inside the window is 1.000 at k=0 and k=1. At k=2 it is 1.000 / 1.000 / 0.990 / 0.995.
+- The highest false-amber share of any cell is 0.0002.
+- Weekly change at k=0 equals A0's on every seed.
+- Panel: q4 shows no amber, and the q5 limit is 4.287 d.
+
+**Predictions, scored:**
+- **P1 HELD.** EW and EWS meet daily k=2 on every seed (0.570 to 0.640 against bars of 0.48 to 0.54).
+  E's shortfall was the warm-up outage.
+- **P2 HELD.** ES and EWS equal A0's weekly k=0 change share on every seed.
+- **P3 HELD for the panel and the healthy cells.** No arm changes the panel. The false-amber share stays
+  ≤ 0.0002 everywhere.
+
+**Disclosed, not a bar failure.** On weekly change at k=1 and k=2, EWS ambers on 0.0191 to 0.0215 and 0.0080
+to 0.0125 of looks, against A0's 0.0037 to 0.0071 and 0.0003 to 0.0013. That is under the 0.05 bar, but it
+is about three to ten times A0's share. With outages present, EWS removes them from the limit, so a halved
+cadence crosses a tighter limit more often until the change is admitted. This is the cost side McNeese
+names (step 2) and is recorded as such. Bizday by look 3, deciding nothing: 0.000 to 0.010 for A0 at k=0,
+and 0.000 to 0.020 for EWS.
+
+**Simulation leg:** scripts/mc_cl1247_3_round2.py (record artifacts/mc_cl1247_alive_deadline/run4.json; verdict ADOPT EWS)
+
+## Gap (R3), Differential, Classification, Pre-mortem
+
+- **Gap.** What is missing is a deadline that no closed outage widens, wherever the outage sits in the
+  store's record.
+  - What the system does today (arm E, 82441c7a): an outage among a store's first six spacings sets the
+    deadline for good. That is 11 live stages.
+  - After an admitted change of cadence, E keeps holding out new-cadence spacings against a limit built on
+    the old cadence.
+- **Differential.**
+  - K1, the warm-up: predicted E's daily k=2 shortfall and EW's cure. Held (P1).
+  - K2, outage inflation as the cause of the weekly excess: refuted by run 3's own k=0 cell, where E
+    exceeded A0 with no outage at all.
+  - K3, the post-change hold-out: predicted ES's cure. Held (P2).
+- **Classification.** This is the health checker. No money, venue order, universe, compliance, §51 or §46.3
+  amendment, append-only rewrite or external send. No new number: ESCALATE, ADMIT_RUN and PROVISIONAL_FLOOR
+  are E's own. It is PROVISIONAL because R-CL1247-2 is Hussain's to confirm or revert (addendum 1750).
+- **Pre-mortem.** Assume this failed in a month. Three likely reasons:
+  1. A store whose first spacings were a genuine slower start loses them. This is stated as correct for
+     the current cadence (B-EW1), and no live stage of the 11 shows it.
+  2. The weekly k=1/k=2 change ambers above prove a real nuisance on a live weekly store whose cadence
+     halves after outages. No live stage has admitted a change today. The check is
+     `HC.alive` AMBER counts on a store with an admitted run.
+  3. An outage inside a six-spacing settle is kept (B-ES1). It is unmeasured here.
+
+## Reconciliation
+
+- **Code.** Arm E, PROVISIONAL (82441c7a, addendum 1750). It never judges a store's first spacings, and it
+  holds new-cadence spacings out against the old limit.
+- **Vault.** CL-1247 is open. R-CL1247-2 is PROVISIONAL. Run 3's verdict was ADOPT NEITHER.
+- **Research.**
+  - The A sources say leftover contamination masks signals, and that limits after a change come from
+    post-change data.
+  - The same A tier calls iterative removal unwise.
+  - Wheeler (B) and NIST (B) argue against removal and against rolling limits altogether.
+
+They disagree because each assumes something different. The removal sources assume a known cause, which
+here is the checker's own escalation. Wheeler assumes enough data that one outlier barely moves the limit.
+On the 11 stages, one outage among the first six spacings moves the limit from about 1.5 d to between 4 d
+and 30 d. EWS follows the A sources on contamination with a single judgement, not repeated passes. It
+does not re-base on post-change data, which the sources prefer: re-basing was measured inert in the window.
+
+**Agreement:** the simulation and the live replay agree. EWS tightens only outage-inflated deadlines: 34
+of 162 live stages, none loosened, the panel green. It restores detection after outages on every cadence
+and seed while matching the old rule on a cadence change with no outage. They disagree on one point the
+simulation alone shows: with outages present, a halved cadence ambers three to ten times as often as
+under A0 (still under the bar), a cost no live store exercises today. The A-graded sources support the
+warm-up judgement and disagree with the settle's pooling; Wheeler and NIST disagree with both.
