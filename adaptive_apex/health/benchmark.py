@@ -4013,6 +4013,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1483": "K03",
     # CL-1111 residual: T1 net of withholding, creation and T0 gross
     "CL-1484": "K00:design",
+    # the K13 planter plants the tree-mode fault into a copy whose loops run a
+    # release
+    "CL-1488": "K13",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
