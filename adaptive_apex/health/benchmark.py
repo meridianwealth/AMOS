@@ -4032,6 +4032,9 @@ FAULT_CLASS: Dict[str, str] = {
     # P-R40 drop_attention_level written per class, no allocator applies it
     # (split from CL-1443)
     "CL-1494": "K07",
+    # a register row's shape broken at commit on the fault-log table,
+    # unwatched by the row-shape guard
+    "CL-1496": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
