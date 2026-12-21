@@ -304,8 +304,8 @@ reading's detail carries O5's verdict as a second, labelled line.
 S1-6 converts paper excess to pounds at T-R8's rate (0.5) read from `t1_paper.PAPER_WEIGHT`, the
 ruled owner, so a pilot's measured ratio replaces it in one place. Reason: R4 clause (a): two owners
 disagree; the ruled one governs until he says otherwise, and par is the more favourable reading with no
-ruling behind it. Cost: the capital that clears GBP 100 a month doubles. Provisional build: yes, the
-criterion text moves, so CRITERIA_VERSION goes to 4 with its fingerprint pinned.
+ruling behind it. Cost: the capital that clears GBP 100 a month doubles. Provisional build, proposed:
+the criterion text would move, so the build is to bump CRITERIA_VERSION and pin its fingerprint.
 
 ### 3.5 R-CL1219-1 — RECOMMENDATION: O2, his invoice figure as a dated cost row; until then the reading names what it excludes
 
@@ -433,3 +433,33 @@ Criteria, on BOTH seeds:
 **Decision rule.** All four hold → §3.3 is restated as O5h (cumulative, long-run sd, K = 12). H-A3
 fails → the recommendation carries the measured leak at rho 0.2 into the ask. H-A2' fails → no
 sequential rule is recommended over the ruled window, and the ask says the power is not there.
+
+## 7. Step 4d — results, round 2, against the pre-registration 5413d001
+
+Gate `scripts/mc_f53_7_round2.py` at 3e117a8d, committed alone after 5413d001, not edited since. Records
+`artifacts/gate/mc_f53_7_round2_seed20261221.json` and `..._seed7731.json`. Constants calibrated on seed
+1221: O5c 2.3263, O5h 2.3863.
+
+| cell | O0 any of 12 | O0 window 1 | O5c cumulative | O5h cumulative, long-run sd |
+|---|---|---|---|---|
+| IR 0, rho 0 | 0.269 / 0.269 | 0.021 / 0.035 | 0.049 / 0.046 | 0.048 / 0.052 |
+| IR 1, rho 0 | 0.552 / 0.538 | 0.060 / 0.062 | 0.303 / 0.316 | 0.299 / 0.315 |
+| IR 2, rho 0 | 0.838 / 0.818 | 0.136 / 0.133 | 0.801 / 0.771 | 0.797 / 0.761 |
+| IR 0, rho 0.2 | 0.499 / 0.507 | 0.054 / 0.060 | 0.121 / 0.124 | **0.067 / 0.061** |
+| IR 1, rho 0.2 | 0.751 / 0.731 | 0.106 / 0.104 | 0.408 / 0.385 | 0.264 / 0.263 |
+
+(seed 20261221 / seed 7731)
+
+**Read in the pre-registered order:** PLANT A2 is RED on both seeds (0.269, the ruled rule false-passes
+over 12 looks at five times its nominal rate). H-A1' HOLDS (0.049, 0.046). H-A2' HOLDS (O5c gains 0.24
+and 0.25 over window 1 alone at IR 1). H-A3 HOLDS (O5h 0.067, 0.061 at rho 0.2, where O5c leaks to
+0.12).
+
+**By the decision rule, §3.3 is restated: R-CL1159-1 recommends O5h** — one look per 63-period window,
+up to K = 12 (three years), each look on ALL the excess to date with a Newey-West long-run sd, against a
+Pocock constant calibrated to 5% over the 12 looks (2.3863 on this model, the round-2 record's c_O5h). Its cost, stated with it: at
+book IR 1 it reads MET by year 3 about 30% of the time; at IR 2 about 78%. A10's 0.39-0.41 at IR 1 was
+measured at 252 periods a year; the book has a date every calendar day (365), which is why ours is
+lower. K and the final date remain his to rule (G2, abstract only: "the total number of decision times be
+specified in advance"). The ruled O0 is left as the verdict; the PROVISIONAL build adds no reading of
+O5h (a new criterion is his to adopt), so nothing in the code moves for R-CL1159-1.
