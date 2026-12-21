@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1120", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1196", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344", "1372", "1375", "1464"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344", "1372", "1375"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,
@@ -3368,6 +3368,15 @@ CLUSTERS = (
         files=("adaptive_apex/data_vendors/verification_gate.py", "adaptive_apex/data_vendors/aux_feeds.py", "scripts/fetch_and_screen_named_instruments.py"),
         tier=3,
         note="logged by A10 at F14's close as the residual of CL-1201 (addendum 1770 LEFTOVERS); amos-assistant's word 2026-12-21: do not log into F14, which would only reopen it DECLINED PROPOSALS at intake — F14-VENDOR-FETCH-AND-TIME: F14's mechanism is the vendor fetch and its time stamps across the estate, and its verification-gate rows are built (CL-1201 O3 at e9145acd); this row is the gate's REACH beyond the production paths, a residual that would reopen a cluster whose close is owed (amos-assistant, 2026-12-21); F70-DATA-GAP-OPEN-ITEMS: F70's mechanism is open data gaps in the series themselves; this row is a fetch path that skips the verification record, which shares only the crypto universe script as a file.",
+    ),
+    Cluster(
+        key="F356-LIVE-PATH-OWNER-CHOICES",
+        mechanism="three owner choices on the live order path that engineering raises and does not pick: the IBKR live adapter's own quantity or notional cap level (CL-1120), whether the venue book's equity base is the ruled bankroll or the venue's reconciled balance (CL-1196), and whether a live decision may be delayed one bar on a print its own 1h record does not confirm (CL-1464)",
+        rows=("1120", "1196", "1464"),
+        founded_on=("1120",),
+        files=("adaptive_apex/execution/live_ibkr_adapter.py", "adaptive_apex/testing/venue_book.py", "adaptive_apex/series/print_repair.py"),
+        tier=2,
+        note="split on 2026-12-21 by session A3 out of F268-LIVE-ORDER-PATH-RESIDUE under addendum 1798's standing rule (2) (Hussain, 2026-12-21, \"ys for both\"; amos-assistant's word to A3 the same day): three kept-kind live-order-or-money rows held F268's 40 no-ruling rows from any claim; re-cluster only, no row, cell or ruling changes; left for amos-assistant to park; each still waits for his ruling through the four steps.",
     ),
 )
 
