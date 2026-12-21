@@ -1536,7 +1536,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1186", "1218", "1261", "1446", "1452", "1468", "1470", "1471"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1218", "1261", "1446", "1452", "1468", "1470", "1471"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
@@ -3332,6 +3332,15 @@ CLUSTERS = (
         files=("adaptive_apex/testing/evidence_sizing.py", "adaptive_apex/testing/forward_exposure.py"),
         tier=1,
         note="moved on 2026-12-21 by session A12 out of F16-PAPER-AND-FORWARD-EVIDENCE under the standing rule of addendum 1798 (Hussain, 2026-12-21, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time), on amos-assistant's word to A12 the same day, which names CL-1199 out of F16; CL-1199 is a kept kind ([SIZER] tag, testing/evidence_sizing in Where) and still waits for his ruling R-CL1199-1 (four steps READY, research/R-CL1199-sizer-floor-unit-four-steps.md); re-cluster only, no row, cell or ruling changes; parked on R-CL1199-1",
+    ),
+    Cluster(
+        key="F352-RELEASE-GATE-KEPT-KINDS",
+        mechanism="the release gate's suite comparison accepts a base side that died after collecting a handful of tests as a comparable base, so new failures read empty and the adopting human is told \"NEW failures: none\" (CL-1186, moved out of F118-RELEASE-GATE-CLEARING as a kept kind: live orders or money, order path, ledger 0766b79b)",
+        rows=("1186",),
+        founded_on=("1186",),
+        files=("tools/release.py", "adaptive_apex/governance/suite_compare.py"),
+        tier=2,
+        note="moved on 2026-12-21 by session A4 out of F118-RELEASE-GATE-CLEARING under the standing rule of addendum 1798 (Hussain, 2026-12-21, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time). CL-1186 is a kept kind (live orders or money, order path) and held back F118's PROVISIONAL claim on R-CL1468-1 (research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md, READY). It is never built, cleared or self-resolved by the move: it still waits for his ruling after its four steps.",
     ),
 )
 
