@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "note": "research/R-CL1470-cl409-flip-localised.md",
+ "claims": [
+  {
+   "key": "130c5ce431161096",
+   "claim": "The prediction, checked. The plant held and O5 held, as predicted, and the k = 4 pooled margin (0.0663) fell inside the predicted 0.05-0.08.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Plant held, O5 held, k4 margin 0.0663",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "1b8a12c90865992f",
+   "claim": "Hindsight labels: the pooled form is chosen after seeing that one cell fails.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Disclosure of hindsight form appears only in the note",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "1df79946e8c4bb76",
+   "claim": "Wrong: I predicted the every-cell reading would fail on at least one of the five seeds; it failed on none, and the nearest seed cleared by 0.0021.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "every_cell_b1_failures is 0; 14704 by 0.0021",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "21025ec0c3f9dd93",
+   "claim": "Re-register decision B's B1 in the pooled form, O5, by the §46.3 route: per k, B-END's permissive rate pooled over fresh seeds exceeds B-HOLD's by at least 0.05 with a one-sided two-proportion p below 0.01, with each seed's rates reported a",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Recommendation text is note-only; its figures verified",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "22419b1ddfc20cac",
+   "claim": "Option: O1 keep the gate as pre-registered; RED stands; Step 1 and 1b (our stores): true to its rule, but it holds every release gate at FAIL while the advantage it tests holds at p about 1e-29 pooled; Step 2 (sources): OSF's policy admits ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Figures check out; OSF/Lakens source claims only in note",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "279d3cead2f37173",
+   "claim": "Gate scripts/mc_rcl1470_1_pooled_b1.py at ae6e257a, committed alone after the pre-registration and run once as committed; the gate under test scripts/mc_cl409_g4_intraday.py pinned at blob 8c3ce08a and checked by the run.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Blob 8c3ce08a recorded; commit ordering from git log shown",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "402966b2e346aa66",
+   "claim": "Nothing is built until he rules.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "no ruling in ledger; statement only in note",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "40539d66ecd82224",
+   "claim": "Over all thirteen post-CL-966 seeds read (the gate's three, seeds 1-5 and these five), the every-cell reading fails on 2: about 0.15 a seed, so three seeds all pass about 0.6 of the time.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1470/seeds1to5_head.jsonl",
+   "why": "2 of 13 seeds fail; 0.846^3 about 0.6",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "48907a0d5fbd4839",
+   "claim": "A planted world where HOLD is no better than END must still read \"not over\": the gate's own B-PLANT arm reproduces B-END, so pooled B-PLANT against B-END is that plant.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "B-PLANT counts equal B-END; reads not over",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "4a27dc06a71e62b2",
+   "claim": "Fallback: O1, the gate stays as registered and reads RED on every release build.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "fallback O1 stated only in note",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "65e065d428e43391",
+   "claim": "O1 (leave it red) is the fallback if he declines.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Fallback statement exists only in the note",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "6da1335632918fb0",
+   "claim": "Where the legs agree: the gate's own record (every invariant and plant green; decision B red by one count), the exported runs (CL-966 moved seed 4090's k = 4 count 53 to 49) and the pooled test on fresh seeds (HOLD over END at 0.066 and 0.1",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "pooled margins 0.0663/0.177, plant 0; 53 to 49 in flip record",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "6f0b1de8406bec6f",
+   "claim": "Option: O5 re-register B1 pooled per k over fresh seeds, the same 0.05 margin and p < 0.01, per-seed rates reported; Step 1 and 1b (our stores): clears the margin by 0.013 at k = 4 pooled over eight seeds; Step 2 (sources): Claesen et al.: ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "0.013 margin plausible; Claesen/Lakens citations only in note",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "76c488f9d59839b3",
+   "claim": "Record artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json; console research/cl1470/gate_run_2026-12-21.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Both record and console files exist",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "789950c100afdfa4",
+   "claim": "Small N per cell: this is what O5 answers: about 240 B-HOLD draws a cell make the every-cell reading a lottery near the margin; pooling five fresh seeds gives about 1,200 a k.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1470/seeds1to5_head.jsonl",
+   "why": "HOLD draws 223-256 per cell; pooled 1,240",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "85ec04b42682d221",
+   "claim": "Simulation leg: scripts/mc_rcl1470_1_pooled_b1.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "record names the gate script, which exists",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "86d2dc50a2cd270b",
+   "claim": "Read: Plant: B-END against B-PLANT, pooled; k = 4: margin 0.0000, p 0.50: not over; k = 8: margin 0.0000, p 0.50: not over",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Plant margin 0.0, p 0.5, not over",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "8b9ffb76fcce37b2",
+   "claim": "The every-cell reading passes on all five fresh seeds (14704 by 0.0021).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Zero failures; 14704 margin 0.0521",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "8c59d97d9a1171c6",
+   "claim": "Option: O4 undo CL-966; Step 1 and 1b (our stores): R3 forbids it; Step 2 (sources): —; Standing: refuted",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "R3 text does not explicitly address reverting a build",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "9136d9b7e695cedc",
+   "claim": "Per seed, k = 4 margins 0.0661, 0.0687, 0.0682, 0.0521, 0.0762; k = 8 between 0.161 and 0.193.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Per-seed margins match; k8 0.161-0.193",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "94bd47ca5f56393e",
+   "claim": "Reused holdout: the gate's three seeds and seeds 1-5 are now seen;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Record states gate seeds and 1-5 seen, not scored",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "996e51d97411b364",
+   "claim": "R-CL1470-1 (ASK, not self-resolved: a §46.3 amendment of a pre-registered gate): re-register scripts/mc_cl409_g4_intraday.py decision B's B1 in the pooled form, per k over fresh seeds, the same 0.05 margin and p < 0.01, each seed's margin r",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "ask text only in note; no ledger entry found",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "9fe834b07b67cd57",
+   "claim": "The recommendation stands: re-register B1 in the pooled form, to Hussain by the §46.3 route, with round 1 (seed 4090's one-count red) and the seen seeds reported beside it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Recommendation stated only in the note",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "a96c3fc3f1d9616e",
+   "claim": "Fresh seeds 14701-14705, 200 worlds each.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Seeds 14701-14705, worlds 200",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "af852a016a79a369",
+   "claim": "Severity (Lakens), evaluated: O5 keeps the 0.05 margin and the p < 0.01 bar; it loses only the every-cell requirement.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Same 0.05 margin and p<0.01 in R24 green",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "b32285acde895021",
+   "claim": "Verdict, by the rule fixed at b71f19d1: O5 HOLDS. The plant held, and the pooled reading establishes B-HOLD over B-END at both k with the margin and the significance bar of the original registration.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Verdict field says O5 HOLDS",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "b99894f29e944654",
+   "claim": "CL-966 is one, so it does not stand against O5 here, but it is why the re-registration is put to Hussain rather than taken.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "OSF-policy reasoning appears only in the research note",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "ba42f0965fa6b9a0",
+   "claim": "Where they disagree: the door row's window (4f6d0408) disagrees with its own code (53).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "door-row window only in note; flip record shows 53 at aa0f2359",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "be4445394576ddd4",
+   "claim": "A settled ruling it re-opens: the gate's pre-registration (prereg sha1 7bfc5571) is a ruled record;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger records pre-registration sha1 7bfc5571",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "c8139563c1545651",
+   "claim": "That is less of a coin toss than step 1b's eight-seed estimate (0.42) but still a gate that turns red by the draw, which is the case for O5.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "0 of 5 fresh fail; seeds1-5 one fail; 2/13 plausible",
+   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+  },
+  {
+   "key": "cbd2b076fa0dbd9e",
+   "claim": "Uncounted trials: the readings so far (the gate's run, the two hash runs, seeds 1-5 on two commits) are listed in this note; none is scored by O5.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Only fixed fresh seeds scored; seen seeds not scored",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "f3248cd408702845",
+   "claim": "Option: O2 re-register on fresh seeds, every-cell B1 unchanged; Step 1 and 1b (our stores): near a coin toss after CL-966 (2 of 8 seeds fail); Step 2 (sources): Lakens: a deviation must be evaluated for severity; a criterion that passes by ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "2-of-8 fails confirmed in seed data; Lakens quote note-only",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  },
+  {
+   "key": "ff47ec93089de1aa",
+   "claim": "Read: O5: B-END against B-HOLD, pooled; k = 4: 339 / 4,992 against 2 / 1,240: margin 0.0663, p 2.0e-20: over; k = 8: 867 / 4,897 against 0 / 613: margin 0.1770, p 3.8e-30: over",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "Counts, margins, p values match exactly",
+   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "02edfd26-9790-4eae-bee9-25778797012c",
+   "cost_usd": 0.35786580000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "70ab81fc-521b-4057-8e67-2f5d1c28998d",
+   "cost_usd": 0.29719500000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

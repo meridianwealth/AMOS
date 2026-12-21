@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1470-cl409-flip-localised.md",
+ "rows": [
+  {
+   "key": "099b2afb1a803625",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8548785/fullTextXML",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via WebFetch summary, not raw text",
+   "run": "ed246ee0-faf9-49dd-9dfe-70ddb33fe5a6"
+  },
+  {
+   "key": "a217bf249313db24",
+   "url": "https://lakens.github.io/statistical_inferences/13-prereg.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via summary; first quote truncated there",
+   "run": "ed246ee0-faf9-49dd-9dfe-70ddb33fe5a6"
+  },
+  {
+   "key": "d191825f66d8e260",
+   "url": "https://help.osf.io/article/145-preregistration",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via summary; read covered first 100k",
+   "run": "ed246ee0-faf9-49dd-9dfe-70ddb33fe5a6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ed246ee0-faf9-49dd-9dfe-70ddb33fe5a6",
+   "cost_usd": 0.1092076,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
