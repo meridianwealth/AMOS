@@ -1,0 +1,503 @@
+{
+ "version": 1,
+ "note": "research/R-F53-7-stage1-asks.md",
+ "claims": [
+  {
+   "key": "0985b303d109b46c",
+   "claim": "The leak is real (11 times the 0.025 one-sided per-window rate, and 0.51-0.52 at rho 0.2), but my threshold was taken from A10's 0.47, which was measured at 252 periods a year with the better-of-two comparator; on cash alone and independent",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "Figures and 0.26 arithmetic hold; 0.47 provenance unchecked",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "0f7a063e917e94b7",
+   "claim": "cell (rho 0): IR 2; O0 any of 12: 0.829 / 0.827; O0 window 1: 0.123 / 0.142; O5 as registered: 0.308 / 0.323; O6 one look 252: 0.371 / 0.406",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "IR 2 values match within rounding",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "1290e0cafda07245",
+   "claim": "Reason: R4 clause (a): two owners disagree; the ruled one governs until he says otherwise, and par is the more favourable reading with no ruling behind it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R4 reasoning claim, no ruling found",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "15f3f47623dc4754",
+   "claim": "TRIGGER FIRES: O5's false pass at rho 0.2 is 0.166 and 0.143, above 0.10.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "O5 rho 0.2 IR 0: 0.166 and 0.1435 exceed 0.10",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "2d9ad9f9b1851eeb",
+   "claim": "Cost: the capital that clears GBP 100 a month doubles.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "cost consequence not checkable",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "32d7a0b219db0dde",
+   "claim": "S1-6 converts paper excess to pounds at T-R8's rate (0.5) read from t1_paper.PAPER_WEIGHT, the ruled owner, so a pilot's measured ratio replaces it in one place.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/testing/t1_paper.py",
+   "why": "PAPER_WEIGHT=0.5 exists; S1-6 reading is planned",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "34a8b9477048b562",
+   "claim": "What moves. R-CL1182-1 stands (identity).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "Only the research note records this recommendation",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "359e47a23c942b83",
+   "claim": "(seed 20261221 / seed 7731)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed7731.json",
+   "why": "Seeds 20261221 and 7731 are the two records",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "37e42c4f324419bb",
+   "claim": "O5 holds 5% over 12 looks and reaches about 0.40 power at book IR 1 (A10, D);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "A10 simulation figure, no committed record found",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "3c88615968afbd2e",
+   "claim": "Pocock constant calibrated on seed 1221: 2.7623.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "pocock_c 2.7623; calibration seed 1221 in script",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "3c8dd9dfaaf091b5",
+   "claim": "The bound is safe and very conservative: with a witness gap of about 2 days (a priori), an owner who decides in 2 days reads NOT_MET almost always.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "Median 2 witnessed MET only 0.0085; a-priori gap unchecked",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "3ec09c111f3dc338",
+   "claim": "So round 1 does not test §3.3's recommendation; it tests a weaker rule.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f53_7_stage1_asks.py",
+   "why": "O5 tests each window alone, not cumulatively",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "3f9631865c1ad806",
+   "claim": "Provisional build: the record field, the witness rule, and a caller for CL-1124.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "planned build, no shipped code found",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "45a8115bdc6382db",
+   "claim": "The route to MET is M14 build step 2 with a detector whose positives can reach 300 effective, its ground-truth construction registered before any run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "plan statement; only research note",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "4b4696aae308bbd1",
+   "claim": "Refinement here: step 4 re-checks O5 on the SHIPPED windows at the measured sd and at rho 0.2, which A10's run did not cover.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "planned refinement, only research note",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "565b78cb4303981d",
+   "claim": "O0 as ruled leaks to 0.47 over 12 looks (A10, D;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "A10 simulation figure, no committed record found",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "588979e5968d1a80",
+   "claim": "R-CL1159-1 is NOT yet evidenced: round 2 tests the cumulative O5 and a long-run-variance variant, registered before its gate.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "Round 2 plan appears only in research note",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "5b58f81cd7fb2e5d",
+   "claim": "Provisional build: none in code; the code already reads O1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "Only the research note says code reads O1",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "5db5a1bba6ab98d4",
+   "claim": "§46.3's \"the effective count this size yields is 180 / 2.2000 = 81.82\" is a SIZING statement (what a fully scored register would yield;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "81.82 formula present; sizing-statement reading unchecked",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "85b22a94bebd9779",
+   "claim": "2,000 worlds a cell;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "worlds 2000 in both records",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "884f546d6deb2fd8",
+   "claim": "cell (rho 0): IR 0; O0 any of 12: 0.284 / 0.276; O0 window 1: 0.025 / 0.028; O5 as registered: 0.049 / 0.043; O6 one look 252: 0.020 / 0.025",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "Rho 0 IR 0 values match both seeds",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "8b0a378e92bc1c84",
+   "claim": "H-A1 HOLDS on both seeds (0.049, 0.043).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "H_A1 true; 0.0485 and 0.0425",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "9638ecaac86924b3",
+   "claim": "PLANT A is NOT RED by its letter on either seed: O0 read every window false-passes 0.284 and 0.276, below the 0.30 I registered.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "plant_A_red false; 0.284/0.276 below 0.30",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "9a63694544655887",
+   "claim": "This joins A10's unruled S1-1 read-rule ask rather than raising a second one: one question, one ask.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ask-routing claim has no checked source",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "9c9f1368a21d62ce",
+   "claim": "cell (rho 0): IR 0, rho 0.2; O0 any of 12: 0.520 / 0.509; O0 window 1: 0.056 / 0.057; O5 as registered: 0.166 / 0.143; O6 one look 252: 0.055 / 0.054",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "Rho 0.2 IR 0 values match both seeds",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "a07959e3ade16d45",
+   "claim": "Whether that provisional floor is the intended exit requirement stays with addendum 295's own trigger (\"when real paper dispersion exists\"); this note does not pre-empt it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 295 trigger not read",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "a1ec68c41fcfba3b",
+   "claim": "O4 is refused by V1, O2 is refused by addendum 37.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no ledger source found in limited search",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "a6efda479c8c2243",
+   "claim": "Measure 4 stays UNMEASURED, and its reading says WHY in §46.7's own words: NOT SATISFIABLE BY THIS DETECTOR at the registered point (ceiling 130.4 effective positives at the best measured ICC), not \"no store\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "phrase appears only in research note",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "a99dd7b1899d7e1e",
+   "claim": "Reason: O2 discards 60 decisions that have evidence;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "O2 60-decision claim not checked",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "ad8255bf5585c7f6",
+   "claim": "Provisional build: the reading's detail cites the sizing finding; no criterion moves.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "provisional build plan, not in primary source",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "b3ef471c374e771c",
+   "claim": "Provisional build: yes, the criterion text moves, so CRITERIA_VERSION goes to 4 with its fingerprint pinned.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/health/milestone_score.py",
+   "why": "CRITERIA_VERSION is 3; move to 4 is planned",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "b542d57df2ddca2e",
+   "claim": "R-CL1227-1 stands with its cost stated in the ask: the witness rule is for window 1 only, and contemporaneous record_ask rows (recorded_on equal to asked_on) carry the measure from now.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "Only the research note records this recommendation",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "b6723ab040cf79ed",
+   "claim": "Ask him for the agent subscription's monthly invoice figure, appended to config/s42_running_cost.yaml with its basis (the file's own append rule).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ask recommendation, no source",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "bbe6b41e3cd62aa5",
+   "claim": "Provisional build: NONE to the verdict.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "provisional-build statement, no source",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "c120fc1951fc2808",
+   "claim": "What would change it: O5's false pass at rho 0.2 above 0.10 → the recommendation adds a long-run variance (HAC) plug-in before it is put to him.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "conditional recommendation, only research note",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "c83c2e73ffbf1c00",
+   "claim": "H-B HOLDS: the capital that clears GBP 100 is GBP 1,182.08 at par and 2,364.16 at 0.5, ratio 2.000 on the shipped continuation.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "1182.08, 2364.16, ratio 2.0, H_B true",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "d24b9c238ed2c209",
+   "claim": "Provisional build: the BELOW_FLOOR detail names the binding own count beside the pooled one; no criterion moves.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F53-7-stage1-asks.md",
+   "why": "planned build, not shipped code",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "d7265ae7ea1bc7a0",
+   "claim": "record_ask writes recorded_on (passed in at the edge) beside asked_on.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/health/s42_instruments.py",
+   "why": "record_ask has no recorded_on parameter or field",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "d7fddc685d17226c",
+   "claim": "S1-1's ruled criterion stands; the reading's detail carries O5's verdict as a second, labelled line.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "planned design, no source",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "d8276ae77e39df4e",
+   "claim": "Provisional build: the detail line only; no figure is invented.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "provisional-build statement, no source",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "dc40382113644ff6",
+   "claim": "Line 179's \"176 scenarios scored\" is stale against V2's 180.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/Users/info/Documents/AMOS-vault/01-architecture/S46-probability-and-stress-assessment.md",
+   "why": "Line 179 says 176; line 79 says 180",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "e4498d4b4c1bb3ee",
+   "claim": "Its cost, reported: at a true median of 1 day the witnessed bound reads MET 0.617 / 0.596, and at a true median of 2 days 0.009 / 0.009.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed7731.json",
+   "why": "0.617/0.596 and 0.0085/0.009 match",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "ea87928ea1bdb2af",
+   "claim": "cell (rho 0): IR 1; O0 any of 12: 0.553 / 0.548; O0 window 1: 0.068 / 0.059; O5 as registered: 0.138 / 0.133; O6 one look 252: 0.119 / 0.125",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "IR 1 values match within rounding",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "f3f1a7b5494290a1",
+   "claim": "Records artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json and ..._seed7731.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "Both seed records exist in artifacts/gate",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "f71fcf0b75edf9fe",
+   "claim": "Until he gives it, S1-6's detail says the cost is \"EODHD only, by his 2026-11-16 statement; agent compute not included\".",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "planned wording, 2026-11-16 statement unchecked",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "fa6a40d7bc785358",
+   "claim": "Measure 3 waits on the T2 gate, and the T2 gate's condition (c) applies FLOOR_N = 30 on the strategy's OWN fills, so the honest distance is the leading strategy's own count (9 of 30 today, about 8 months at its measured 2.54 fills a month).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/testing/containment.py",
+   "why": "FLOOR_N=30 exists; own-fills scope and counts unchecked",
+   "run": "70080876-07e7-43c7-8af2-790b951bf10b"
+  },
+  {
+   "key": "fd61347725a484f0",
+   "claim": "PLANT C is RED (back-filled asks read MET 1.000 at a true median of 4) and H-C1 HOLDS (the witnessed bound reads MET 0.000 at a true median of 4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "Median 4: O1 1.0, O3 0.0; both verdicts true",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "fea13c0fc731cd1c",
+   "claim": "Gate scripts/mc_f53_7_stage1_asks.py at 58ab1371, committed alone after ae3331a6 and not edited since.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_f53_7_stage1_asks.py",
+   "why": "Script exists; commit order unreadable without git",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  },
+  {
+   "key": "fee992896fb96b34",
+   "claim": "H-A2 FAILS on both seeds: O5's gain over window 1 alone at IR 1 is 0.07, not 0.20.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json",
+   "why": "H_A2 false; gain 0.0695 versus 0.20 threshold",
+   "run": "75e711dd-796c-4576-926e-5733f7ec0564"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7cdc0623-0025-4e47-a4e4-651f6e2577ea",
+   "cost_usd": 0.2236903,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "178b6afc-33b9-4e9e-b853-dfcb25211252",
+   "cost_usd": 0.435585,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "41b338cc-827e-4639-9a2c-2ecfe1abd9fb",
+   "cost_usd": 0.26638490000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "1657e15f-2ea9-45a2-907a-1794e7f55167",
+   "cost_usd": 0.25937299999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "70080876-07e7-43c7-8af2-790b951bf10b",
+   "cost_usd": 0.2685257,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "75e711dd-796c-4576-926e-5733f7ec0564",
+   "cost_usd": 0.3565517,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
