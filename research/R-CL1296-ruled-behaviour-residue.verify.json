@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "note": "research/R-CL1296-ruled-behaviour-residue.md",
+ "claims": [
+  {
+   "key": "0e55a1dfac2c8140",
+   "claim": "py -3.14 scripts/mc_cl1296_renewal_alarm.py, recorded at artifacts/cl1296_renewal_alarm/gate_run.txt:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
+   "why": "The gate record exists at the stated path",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "15bbc72c0f1ab496",
+   "claim": "Seed: 1296; C1 caught / seeable: 181 / 181; unseen (no nightly in window): 3; C2 false: 0; C3 old rule false on twins: 2134; C4 agree / nights: 15175 / 15175; Pass: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
+   "why": "Seed 1296 figures all match the record",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "32207b10fffc30b0",
+   "claim": "O5 is the only option that is both silent on all 27 live nights and names a real stop.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1795 replay: old rule 8 firings, built rule 0",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "348cda4cb95df305",
+   "claim": "The gate (step 4) must also show this holds on simulated histories beyond the 27 nights: random demand, random nightly absences, and planted stops of random length.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1296_renewal_alarm.py",
+   "why": "Gate simulates random demand, absences and stop lengths 1-5",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "66faf3cca202e022",
+   "claim": "Refined from step 1. Three of O5's breaks are each closed by a pinned test:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1296_ruled_residue.py",
+   "why": "tests n3, g3 and g2 exist",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "940ab9486dd412c9",
+   "claim": "GATE GREEN. Every arm on both seeds as pre-registered at 2d5c6aad.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
+   "why": "GATE GREEN on both seeds; the 2d5c6aad prereg hash is unchecked",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "9607376166615955",
+   "claim": "The 4 unseen stops are n3's stated limit: no nightly ran in the window, which is HC.nightly.task_result's question.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
+   "why": "Unseen stops 3 plus 1 equals 4",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "cb3ab1a7bfa2989f",
+   "claim": "R-CL1296-1 is READY to present: recommendation O5 (step 3), as built at 8a404c8c.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1795 records PROVISIONAL R-CL1296-1 built at 8a404c8c",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "ce41f11cf30f659c",
+   "claim": "O3 buys O1's soundness with a nightly test run that re-proves unmoved bytes, and re-opens R-F256-1's due rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1296-ruled-behaviour-residue.md",
+   "why": "Cost reasoning appears only in the research note",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "dfcbbcb447f45381",
+   "claim": "Seed: 20261221; C1 caught / seeable: 176 / 176; unseen (no nightly in window): 1; C2 false: 0; C3 old rule false on twins: 2157; C4 agree / nights: 15191 / 15191; Pass: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
+   "why": "Seed 20261221 figures all match the record",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "ed00942364118054",
+   "claim": "C3 shows the twins are worlds where a demand-blind rule fires (about 2,100 times per seed), so C2's 0 is not vacuous.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
+   "why": "Twin false firings 2134 and 2157, about 2,100 per seed",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  },
+  {
+   "key": "f2153a27a8cceb7a",
+   "claim": "Recommendation: O5, condition the renewal alarm on demand, as built at 8a404c8c, with O1's window kept as the fallback when the receipt history cannot be read.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/ruled_behaviour.py",
+   "why": "demand-conditioned renewal_stopped with fallback to window rule exists",
+   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf",
+   "cost_usd": 0.3206216,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-21"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1296-ruled-behaviour-residue.md",
+ "rows": [
+  {
+   "key": "2dde3571681b144f",
+   "url": "https://healthchecks.io/docs/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Dead man's switch sentence seen only via summary",
+   "run": "e1b99ac3-585c-4942-9a9a-0a5f24be9040"
+  },
+  {
+   "key": "56e158af1a4950d7",
+   "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Function excerpts via summary; row quote truncated, unmatched",
+   "run": "e1b99ac3-585c-4942-9a9a-0a5f24be9040"
+  },
+  {
+   "key": "821969ca94855e06",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "'Every page should be actionable' seen only via summary",
+   "run": "e1b99ac3-585c-4942-9a9a-0a5f24be9040"
+  },
+  {
+   "key": "ddf0117a46db497c",
+   "url": "https://sre.google/workbook/alerting-on-slos/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Thresholds seen only via tool summary; row text truncated",
+   "run": "e1b99ac3-585c-4942-9a9a-0a5f24be9040"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e1b99ac3-585c-4942-9a9a-0a5f24be9040",
+   "cost_usd": 0.10353259999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
