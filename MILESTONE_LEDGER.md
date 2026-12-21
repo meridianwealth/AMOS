@@ -126169,7 +126169,9 @@ FILES. 7e7461ab, 3a99532b, 74304d27: `adaptive_apex/prospecting/edge_life.py` (n
 *Dated note, 2026-12-21 (A5, for handoff_check L): the LEFTOVERS lines above are struck because handoff_check read the block as untagged and then as empty. The same leftover is restated here, once.*
 
 LEFTOVERS:
-- R-CL1440-1, the READY ask to keep the factor dropped and report the fold, put to Hussain `CL-1440` (RULING)
+- R-CL1440-1, the READY ask to keep the factor dropped and report the fold, put to Hussain ~~`CL-1440` (RULING)~~ `RULING CL-1440`
+
+*Dated note, 2026-12-21 (A5): the leftover in the block just above was first written ending in `CL-1440` (RULING). handoff_check reads a trailing tag only when it ends the line, so the tail is struck in place and retagged `RULING CL-1440`. Same leftover, same row.*
 
 ## Addendum 1802 — F204 / CL-1473 FIXED at d7b43f8f: a vendor-spelled INSTRUMENT stop now holds the live loop's bare-carried order; the four steps for A9's self-resolved readings R-CL796-1 to R-CL796-4 written; X14 GOV-Q7 closed with its evidence (session A6, worktree wt-A6, 2026-12-21)
 
