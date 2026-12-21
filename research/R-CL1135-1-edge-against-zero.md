@@ -166,3 +166,52 @@ above zero under any option: at 35 to 85 bars nothing is yet significant, so tod
 says zero. Whether G6-2 should read alpha for timing routes is a §51 question, carried to step 3 as a separate ask.
 
 **Four-step: step 1 of 4**
+
+## 2. Step 2: sources, fetched and quoted
+
+Fetched 2026-12-21 by a research leg (the `research-leg` agent), read here. "Verbatim" = read from the fetched
+full text (Jensen is an OCR of the JSTOR scan); "fragment" = the fetch returned short quotes only;
+**abstract-only sources are marked NOT USED** and decide nothing below.
+
+| # | Source | Read | Grade | Quote | What it bears on |
+|---|---|---|---|---|---|
+| 1 | Thorp, E.O. (2006), "The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market", Handbook of Asset and Liability Management vol. 1, ch. 9, §7.1 pp. 406-409, §8.4 p. 418. https://www.Gwern.net/doc/statistics/decision/2006-thorp.pdf | full text | A (the formula is the standard one, matching MacLean-Thorp-Ziemba) | "where r is the rate of return on the remaining capital, invested in, e.g., Treasury bills." Eq. (7.3): "f* = (m − r)/s²". "f* = 1 when m = r + s² in which case the Kelly investor will select the market portfolio without borrowing or lending." Example 7.1: "For this example let r = 0. Then … f* = m/s²" | Kelly's comparator is what the UNBET capital earns. Holding the market is itself a Kelly bet |
+| 2 | MacLean, Thorp & Ziemba (2010), "Good and bad properties of the Kelly criterion", appendix pp. 8-9, p. 4. https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf | full text | A | "X = (EM − r0)/σ²M which is the optimal Kelly bet"; "We call betting less than Kelly 'fractional Kelly,' which is simply a blend of Kelly and cash."; "Given the extreme sensitivity of E log calculations to errors in mean estimates, these estimates must be accurate and to be on the safe side, the size of the wagers should be reduced." | The bet's alternative is cash; estimation error shrinks the bet (the shrink `evidence_sizing` already applies) |
+| 3 | Jensen, M.C. (1968), "The Performance of Mutual Funds in the Period 1945-1964", Journal of Finance 23(2), 389-416, pp. 393-400. https://www.bu.edu/econ/files/2011/01/Jensen.pdf | full text (OCR) | A | "if the portfolio manager has an ability to forecast security prices, the intercept, αj, in eq. (8) will be positive."; "a naive random selection buy and hold policy can be expected to yield a zero intercept."; "the sampling distribution of the estimate, α̂j, is a student t distribution with nj−2 degrees of freedom."; "any attempt to compare the average returns on these funds to the returns on a market index without explicit adjustment for differential riskiness would be biased against the funds." | Skill is the intercept; a hold's is zero; alpha has a t-test; raw excess (E1) is biased against a low-beta strategy |
+| 4 | Sharpe, W.F. (1994), "The Sharpe Ratio", Journal of Portfolio Management (author's copy). https://web.stanford.edu/~wfsharpe/art/sr/sr.htm | full text, quoted in fragments | A | "Originally, the benchmark for the Sharpe Ratio was taken to be a riskless security."; "The t-statistic will equal the Sharpe Ratio times the square root of T (the number of returns used for the calculation)." | G6-2's "Sharpe" is a differential return against a benchmark the user chooses; its t is the same statistic the sizer's t² uses |
+| 5 | Kothari, S.P. & Warner, J.B. (1998 draft), "Evaluating Mutual Fund Performance", abstract and pp. 1-13. https://www.mit.edu/~kothari/attach/kwmfjanuary98.pdf | full text (draft) | A for the method | "Our main result, however, is that the performance measures are badly misspecified. Regardless of the performance measure, there are indications of abnormal fund performance, including market-timing ability, when none exists."; "simulated mutual-fund portfolios of randomly selected stocks exhibit an average abnormal performance (Jensen alpha) of over 3% per year"; "we find that the estimated intercepts can be systematically nonzero, and are highly sensitive to index choice." | **ARGUES THE OTHER WAY**: a wrong benchmark manufactures alpha. Scope: US equities 1964-1991, monthly, a broad index as benchmark; against the equal-weighted index the alpha was -1 bp, not significant (p. 13) |
+| 6 | Treynor & Black (1973), Journal of Business 46, 66-86, via Wikipedia | secondary only | C as read | (second-hand) "the weight of each stock is proportional to the alpha value divided by the variance of the residual risk" | Sizing an active bet on alpha over residual variance; its weights can be SHORT, which the screened account cannot hold. NOT USED to decide |
+| 7 | Grinold & Kahn, information ratio, via a CFA Institute reading | secondary only | C | "The Sharpe ratio measures reward per unit of risk in absolute returns, whereas the information ratio measures reward per unit of risk in benchmark relative returns." | Names the distinction; its benchmark is a client's mandated index, which this book has none of. NOT USED to decide |
+| 8 | Browne (1999), Finance and Stochastics 3; Browne (2000), Management Science 46(9) | abstract-only | A (journals) | "maximizes the probability that the return of the investor's portfolio beats the return of the benchmark" | abstract-only, NOT USED |
+| 9 | Roll (1978), Journal of Finance 33(4); Roll (1979), JFE 7(4) | abstract-only | A | "the ambiguity introduced by being obliged to choose a market index" | abstract-only, NOT USED (its argument reaches this note through source 5) |
+| 10 | Hakim, Hamid & Mydin Meera (2016), J. King Abdulaziz Univ.: Islamic Economics 29(1), 21-39 | abstract-only | A (single study) | "risk-free asset and market portfolio with non-ḥalāl constituents are irrelevant" | abstract-only, NOT USED |
+| 11 | Usmani, reprinted on Maybank Islamic's fatwa page | secondary | C (a bank's page; Maybank sells Islamic banking products) | "It is, however, advisable at all times to avoid using interest even as a benchmark" | Murabaha pricing, not a performance hurdle. NOT USED to decide; E5 is set aside on the account's own arithmetic (cash earns nothing), not on this |
+
+**What the sources say, reconciled with the two other legs.**
+
+- **The SIZE of a bet is Kelly's question, and Kelly's comparator is what the unbet capital earns** (sources 1, 2,
+  grade A). In this account the unbet capital is cash at zero, so E0's comparator is the right one FOR THE
+  FRACTION, and E5 adds nothing. This is the strongest point for the status quo, and it is why E1 and E2 are wrong
+  as a replacement for the sizer's arithmetic: they would size a long-only bet on a hedged quantity the account
+  cannot hold (source 6's weights may be short).
+- **Holding the instrument is itself a legitimate Kelly bet** (source 1: "the Kelly investor will select the market
+  portfolio"). That is the HOLD route, already ruled (addendum 533 R4). So sizing a hold on its mean against cash is
+  NOT the defect.
+- **What a timing rule is FOR is the intercept** (source 3, grade A: forecasting ability shows as a positive alpha;
+  buy-and-hold as zero). A timing rule whose edge is only its beta is a more expensive, part-time hold, and the
+  estate already says so at creation: KC1, *"ANY better than buy-and-hold"* (addendum 130). So the defect is that
+  this question is never asked of FORWARD evidence before capital is sized on a timer.
+- **Raw excess (E1) is the wrong form** (source 3: comparing without adjusting for differential riskiness is biased
+  against the lower-beta strategy). Step 1 measured the same thing on the store: E1 turned `S-BG-14325`, alpha
+  +0.00068 at beta 0.70, negative.
+- **The benchmark must be the strategy's own instrument, never an index** (source 5, the other way: a wrong index
+  manufactures alpha, and the effect vanished against the matched equal-weight index). The own instrument is the
+  narrowest benchmark there is and the one KC1 and S1-1 already rule. It is exposed to step 1's lead (the series
+  must be the one the strategy is priced on).
+- **Not answered by any source fetched, owed to the simulation:** (i) how noisy alpha is at 30 to 85 informative
+  bars, where Jensen's own t-test (n − 2 degrees of freedom) has little power; (ii) source 3's own caution that a
+  manager who SHIFTS beta (a timer moving in and out) biases a constant-beta alpha. A timer's beta is its exposure,
+  which changes bar to bar, so a real timing skill may read as less alpha than it is. Both are pre-registered
+  questions (grade E).
+
+**Four-step: step 2 of 4**
