@@ -309,3 +309,35 @@ wrong and that the ceiling must be in GBP with crypto read in its own units; the
 window: the sources and the shift worlds favour 20 bars, the stationary and HARD worlds a longer window.
 That disagreement is the finding. The four steps restart from step 3 with W20 named as the failing arm
 (G1, G2 on shifts; G3 on stationary and HARD).
+
+## 7. Step 3 (restated after the RED results) — refine, and the recommendation
+
+**Disclosed first:** this restatement was written AFTER reading section 6. Its criterion is therefore not
+blind, and the new pre-registration below is tested on seeds that were never run, which cures sampling
+luck but not the choice of criterion. Hussain is told so in the ask.
+
+**What section 6 settles, and what it does not.** It settles every part of the recommendation except the
+window length: W-all, C0 and the crypto double multiplication are RED on every seed; the as-of cut is a
+hindsight fix with no trade. It does NOT settle W20 against a longer window, because the two failure modes
+trade: a shift (where W20 is best) and a stationary or very noisy market (where W250 is best).
+
+**The refinement: the ceiling's two errors do not cost the same.** The ceiling exists to stop a size the
+market cannot absorb. Overstating it sizes into illiquidity, and impact grows with the order's share of the
+day's volume (Toth et al. 2011, section 3: the square-root law, grade A). Understating it only narrows the
+recommended range or reads NOT VIABLE, which the next run reverses as the window moves. So the bar that
+matters is the OVERSTATEMENT rate (OVER), and the noise bar (E95) is reported, not decided on. On OVER, W20
+is best or tied in every TYPICAL world on every seed (D: 0.078-0.081 against W63 0.162-0.166 and W250
+0.433-0.452; S, U and T: at most 0.0011, against at most 0.0001 for the longer windows).
+
+**HARD worlds are reported, not barred.** At the worst measured series (sd 1.012), every window is wrong by
+a factor of 25 or more on 5% of days (E95 at least 3.2): no window is a ceiling there. W20's OVER is about
+0.02-0.03 above W250's in HARD S, U and T. One of 33 cached series (PSO-like) sits there; it is named, not
+decided on.
+
+**THE RECOMMENDATION (restated): W20 x C1, unchanged in substance, on the asymmetric-harm criterion.**
+The reasons of section 4 stand (the primary texts' four weeks; the trade day's V), and section 6 adds the
+one measured advantage that bears on the ceiling's purpose: after a collapse W20 overstates on half as many
+days as W63 and a sixth as many as W250. What it costs is stated beside it: in a stationary market its
+noise (E95 about 0.43 against 0.32) understates or overstates by more on the worst 5% of days, and on the
+worst series no window works. The alternative Hussain may prefer is W63 (best in the trend world, second
+on shifts, OVER after a collapse 16%).
