@@ -3,7 +3,6 @@
 Session A9, worktree wt-A9, 2026-12-21. F193-GATE-MEASUREMENT-UNCALLED, rows CL-1139 and CL-1210. The
 drill note is `research/R-F193-CL1139-CL1210-trigger-and-h71.md`.
 
-**Four-step: step 3 of 4** (step 4 begins at section 4)
 
 **Simulation leg:** scripts/mc_f193_trigger_and_h71.py (pre-registered in section 4 before it exists)
 
@@ -316,3 +315,55 @@ written through `gate_report.write_record` under `artifacts/mc_f193_trigger_and_
 recorded as such). After the build: GREEN on 7, 11 and the fresh seed; each plant RED on its own
 invariant. If T2 fails in `rise` worlds, the S1 reading is wrong and the recommendation of 3.2 is
 re-opened, not the threshold.
+
+## 5. Step 4c — results, against the pre-registration 4309d456
+
+**Gate:** `scripts/mc_f193_trigger_and_h71.py`, committed alone at e04fcb6f after the pre-registration and
+unedited since. On the pre-build code it printed `RED: the code under test is absent` (exit 1), as
+predicted.
+
+**The code scored.** The build, in this tree's working copy before its commit: `cross_rule_door.py`
+sha256 58d17003b229eb5e…, `decision_quality.py` sha256 3b44b336f6a335b8…. The build commit carries
+these bytes (checked at that commit). Disclosed: before the scored runs, the gate ran once at 30 worlds
+on seed 7 and once per plant at 30 worlds, unscored and unrecorded, to see it run; nothing was changed
+after them.
+
+**Records** (`artifacts/mc_f193_trigger_and_h71/`, through `gate_report.write_record`), 300 worlds each:
+
+| Run | Verdict | Failing invariants | composition S1 < 0.22 | rise S1 > 0.22 | null bound > 0.22 |
+|---|---|---|---|---|---|
+| seed 7 | GREEN | none | 100 / 100 | 100 / 100 | 0 / 100 |
+| seed 11 | GREEN | none | 100 / 100 | 100 / 100 | 0 / 100 |
+| fresh seed 20261221 | GREEN | none | 100 / 100 | 100 / 100 | 0 / 100 |
+| `--plant-all-rows` | RED | T1, T2 | 100 / 100 | 59 / 100 | 0 / 100 |
+| `--plant-raw-as-standard` | RED | T2 | 0 / 100 | 100 / 100 | 0 / 100 |
+| `--plant-sign-outcome` | RED | H1 | — | — | — |
+| `--plant-any-pass` | RED | H1, H3 | — | — | — |
+
+Every plant turned its own invariant RED. Two turned a second one too, and both are explained by the
+plant: reading every row dilutes the GATE-era families, so S1 moves (T2); and a hindsight pass made
+"correct" moves that strategy's quadrant (H1).
+
+**Predictions against outcomes.** All as predicted. No prediction missed.
+
+**What it does not show.** The worlds are synthetic. They test that the readings are the readings named,
+not that 0.22 identifies a 5% base rate: section 1.3's finding (the rate identifies the base rate only
+jointly with the edges' Sharpe) stands, and is reported, not changed.
+
+**The live reading, 2026-12-21, through the built receipts on the live tree's stores:**
+- `HC.creation.f08_2_reopen` would read AMBER (shadow: SKIPPED): MET at 0.2417 (371 of 1,535) on the
+  rows the GATE decided; the bound 0.2204 agrees; the cumulative 0.1954 and the pre-GATE-mix 0.2168
+  differ, so the rise is carried by the GATE era's family mix.
+- `H71` GREEN: 7,160 refusals classed (unobservable 5,104, edge_insufficient_after_costs 1,713,
+  risk_limited 198, correctly_rejected 144); one door not in the table, `drawdown_envelope` (1 row),
+  named and unclassed; 49 forward strategies: 48 UNDETERMINED, 1 CORRECT_DECISION_ADVERSE_OUTCOME; one
+  decided outside the gates (BH-ISUS-001); no luck finding.
+
+**Both readings stay PROVISIONAL** (R-CL1139-1, R-CL1210-1), to amos-assistant. The kept kind, whether
+R-F08-2 is re-opened now, is ASKED with the live reading above.
+
+**Agreement:** the three legs AGREE that the ruling's statistic must be read on a population that can
+move and that the rise today is a composition rise (code: the built reading; research: Keiding &
+Clayton's standardisation as description; our store: 0.242 raw, 0.217 at the pre-GATE mix). They
+DISAGREE on whether a point or a bound should decide (Xie et al.: a trade); the ruling's words decide,
+and both are printed.

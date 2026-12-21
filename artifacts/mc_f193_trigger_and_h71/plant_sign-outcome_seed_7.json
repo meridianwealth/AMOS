@@ -1,0 +1,32 @@
+{
+ "gate": "mc_f193_trigger_and_h71",
+ "seed": 7,
+ "worlds": 300,
+ "plant": "sign-outcome",
+ "invariants": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "H1": false,
+  "H2": true,
+  "H3": true
+ },
+ "verdict": "RED",
+ "arm_t": {
+  "t1_failures": 0,
+  "record_rows_counted_worlds": 0,
+  "composition_worlds": 100,
+  "composition_standardised_below": 100,
+  "rise_worlds": 100,
+  "rise_standardised_above": 100,
+  "null_worlds": 100,
+  "null_bound_above": 0,
+  "bound_order_failures": 0
+ },
+ "arm_h": {
+  "h1_failing_worlds": 300,
+  "h2_failing_worlds": 0,
+  "h3_failing_worlds": 0
+ },
+ "threshold": 0.22
+}
