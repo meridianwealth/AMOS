@@ -1,2 +1,4 @@
-S01 UNFETCHABLE   https://database.ich.org/sites/default/files/E9_Guideline.pdf  PDF returned as undecodable compressed binary; no verbatim text readable
+S01 UNFETCHABLE   https://database.ich.org/sites/default/files/E9_Guideline.pdf  PDF returned as undecodable binary; no verbatim text readable
+S02 UNFETCHABLE   https://database.ich.org/sites/default/files/E9_Guideline.pdf  PDF returned as undecodable binary; no verbatim text readable
+S03 UNFETCHABLE   https://database.ich.org/sites/default/files/E9_Guideline.pdf  PDF returned as undecodable binary; no verbatim text readable
 wrote R-CL619-3-runner-failures-in-block-four-steps.refetch.json: commit it with the note

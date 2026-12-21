@@ -3,11 +3,25 @@
  "note": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
  "rows": [
   {
+   "key": "11c465d283963da7",
+   "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text readable",
+   "run": "57c815ed-6b30-4fcb-b16a-1e044c34fe09"
+  },
+  {
+   "key": "6e9c2f7d66319ab4",
+   "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text readable",
+   "run": "57c815ed-6b30-4fcb-b16a-1e044c34fe09"
+  },
+  {
    "key": "ff0dbab0d2c69c06",
    "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "PDF returned as undecodable compressed binary; no verbatim text readable",
-   "run": "389dd788-c6f9-4f5d-b23c-94d756634771"
+   "why": "PDF returned as undecodable binary; no verbatim text readable",
+   "run": "57c815ed-6b30-4fcb-b16a-1e044c34fe09"
   }
  ],
  "runs": [
@@ -19,6 +33,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 1
+  },
+  {
+   "session_id": "57c815ed-6b30-4fcb-b16a-1e044c34fe09",
+   "cost_usd": 0.0944229,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
   }
  ]
 }
