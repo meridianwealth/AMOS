@@ -12,7 +12,7 @@ under addendum 1162), so the set-aside is his. Prior notes, read and not repeate
 1969, already cited by `forward_block`). Nothing in this note reads, counts or prints a block member's grade.
 Every figure below is a count, a date, a return code or arithmetic on the bar.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -81,3 +81,27 @@ The bar, as arithmetic (Wilson lower 95% >= 0.60, `role_cases.wilson_lower`): at
   completes on schedule, but the ruled n (100) becomes 90 and the Wilson interval widens; a third reading of
   "the first 100".
 - **A4, restart a fresh 100-read block.** Broken: discards 78 completed reads (gathered over 39 days, 2026-11-12 to 2026-12-21) for a defect confined to 10 identifiable rows.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+ICH E9 was fetched as a PDF (HTTP 200) and its text extracted locally from the saved bytes (pypdf, 39 pages);
+section 5.2.1 read in full. Fergusson et al. 2002 (BMJ 325:652) was refused (BMJ 403, PMC bot-check): NOT USED.
+
+| Grade | Source | Depth | Quote | Bearing |
+|---|---|---|---|---|
+| A | ICH E9, *Statistical Principles for Clinical Trials* (1998), s. 5.2.1, https://database.ich.org/sites/default/files/E9_Guideline.pdf | FULL TEXT | *"There are a limited number of circumstances that might lead to excluding randomised subjects from the full analysis set including the failure to satisfy major entry criteria (eligibility violations), the failure to take at least one dose of trial medication and the lack of any data post randomisation. Such exclusions should always be justified."* | a run that never reached a model is a member that received no "dose" and yielded no data: excludable, with a justification |
+| A | the same, s. 5.2.1 | FULL TEXT | conditions for exclusion without bias: *"(ii) the detection of the relevant eligib ility violations can be made completely objectively; (iii) all subjects receive equal scrutiny"* and the warning *"if the data are unblinded prior to this scrutiny, emphasising the importance of the blind review"* (spacing as extracted) | the criterion (rc 1, no model id, USD 0.00) is objective and applied to every member; and it must be decided BEFORE the block's one look, blind to the grades |
+| A, argues the other way | the same, s. 5.2.1 | FULL TEXT | *"The intention-to-treat (see Glossary) prin ciple implies that the primary analysis should include all randomised subjects."* and *"Preser vation of the initial randomisation in analysis is important in preventing bias"* | the case for A2/A3: keep every member as allocated |
+| A | Armitage, McPherson & Rowe 1969, JRSS A 132(2) | NOT FETCHED, NOT USED | none | already cited by `forward_block`; the peeking argument stands on ICH E9's blind-review sentence here |
+| A | Fergusson, Aaron, Guyatt & Hébert 2002, BMJ 325:652 | REFUSED (403, bot-check), NOT USED | none | — |
+
+### 2.1 What the sources do to the step-1 options
+
+- ICH E9 names exactly this case as an admissible exclusion (*"the lack of any data post randomisation"*), on
+  two conditions the 10 meet: an objective criterion (return code, no model, no spend, all recorded at run time)
+  applied to every member, and a decision taken before unblinding. That supports A1 and makes TIMING part of
+  the option: A1 is sound only if ruled before the block's one look (about 2026-12-26 at the recent rate).
+- The intention-to-treat sentence is the argument for A2 and A3. It protects against exclusions that could
+  depend on the outcome; here the outcome (a grade) does not exist for the 10, since no model answered. A3 keeps
+  the slots and loses ten observations; A2 counts non-observations as failures, which neither principle asks.
+- A4 has no source; E9 treats such members by exclusion, not by restarting the trial.
