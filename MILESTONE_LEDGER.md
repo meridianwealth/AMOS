@@ -126856,3 +126856,25 @@ RULINGS: none given. PROVISIONAL, for Hussain through amos-assistant, each READY
 LEFTOVERS: CL-1122, CL-1125, CL-1127, CL-1157, CL-1159, CL-1172, CL-1173, CL-1193, CL-1253, CL-1337, CL-1347 still OPEN in this hand — `OPEN — the hand continues after clear`
 
 FILES. `adaptive_apex/health/milestone_score.py`, `adaptive_apex/health/s42_instruments.py`, `tools/record_ask.py` (new), `tests/test_f53_hand7_stage1_readers.py` (new), `tests/test_cl746_s42_instruments.py`, `scripts/mc_f53_7_stage1_asks.py` (new), `scripts/mc_f53_7_round2.py` (new), `research/R-F53-7-stage1-asks.md` (new) with its refetch and verify records, `artifacts/gate/mc_f53_7_stage1_asks_seed{20261221,7731}.json`, `artifacts/gate/mc_f53_7_round2_seed{20261221,7731}.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1821 — F128 / CL-1461 FIXED at cf9ff9ac: the DISJOINT pin reads WHICH RULING registered a meeting from the registry, not from a hand list (session A8, worktree wt-A8, 2026-12-21)
+
+**The row.** `tests/test_cost_coverage.py` held `NON_FX_MEET_BY_RULING = {("SPY.US", "ibkr")}` and asserted the fabric's non-fx prospects meet the cost registry only there. On 2026-12-18 (A3) and again on today's live targeting table (generated_on 2026-12-21, 120 rows) the fabric targets seven registered names: 005930.KO, 009150.KO, 1308.HK, AMD.US, ASML.AS, AVGO.US, LRCX.US, all at ibkr. Each is ruled, and the pin could not tell them from an unruled meeting. CL-1020, dispatched in the same hand, was already FIXED (64ba3626, addendum 1550).
+
+**The row's attribution was wrong on two names**, which the registry shows: AMD.US is addendum 325's (the four US equities of 2026-09-22; v2 a classified CORRECTION, F81 / CL-281) and 009150.KO is R-CL504-1's; the other five are R-CL694-1's. Struck in the vault cell with a dated note.
+
+**The build (cf9ff9ac).** `adaptive_apex/execution/cost_registry.py`: `RULED_REGISTRATIONS` names the four ruled tables with their rulings (addendum 325, via the new `US_EQUITY_TIERED_SCHEDULES`; addendum 767; R-CL504-1, addendum 1044; R-CL694-1, addendum 1250). `registering_ruling(schedule)` matches on (instrument, venue, schedule_id, version) and reaches a later version only through a classified `VERSION_STEPS` row. It is read-only: no figure changes, and no cost or decision path calls it. `_check_the_meeting_set` fails on any non-fx meeting no ruling registered, naming the pair. The hand list is struck in place and kept for the option (D) twin.
+
+**What the mechanism does that the check does not require:** it names the ruling for ANY schedule, not only the targeted ones. A new twin pins the registry's unruled set by name (BTC-USD, XRP-USD, ISUS, CHFSGD, CHFZAR, MXNZAR: the registrations made before any ruled table), so a registration made outside a ruled table reds in every closure set even if the fabric never targets it.
+
+**Proof.** Plant `test_cl1461_plant_the_seven_ruled_meetings_pass_and_name_their_ruling` is red on HEAD (the hand list) and green after. Twins: `test_cl1461_twin_the_option_d_name_still_meets_by_ruling` and `test_cl1461_twin_every_unruled_schedule_predates_the_ruled_tables`. Reds: an unruled NVDA.US is caught by name; another venue, schedule_id or unstepped v3 reads unruled. `tests/test_cost_coverage.py` went from 20 collected (17 run, 3 live deselected) to 25 collected (22 run, 22 passed, 3 live deselected). Focused set (`suite_time.py focused`, cost_registry.py + the test, 65 files): 1250 collected, 1249 passed, 1 skipped. Live lane: 40 collected, 39 passed, 1 failed, RED BEFORE THIS CHANGE TOO at f0649d10 (`test_band_bound_is_declared.py::test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE`, already the register's CL-1460, not this build's). Live replay of the new pin on the 2026-12-21 table: green, 7 meetings, each naming its ruling.
+
+**Research.** `research/R-CL1461-ruled-meetings-from-the-registry.md` (route, differential, gap, classification, pre-mortem, graded sources with DAMP-not-DRY as the other way, reconciliation, own measurement, planted run, break-test, agreement).
+
+**Noted for the record.** safe_commit landed cf9ff9ac but could not re-sync the live tree's index (`index.lock` held by another git process at the time); the committed paths are unaffected.
+
+LEFTOVERS: none
+
+RULINGS: none yet. CL-1461 is engineering ("no" in Needs-a-ruling).
+
+FILES. `adaptive_apex/execution/cost_registry.py`, `tests/test_cost_coverage.py`, `research/R-CL1461-ruled-meetings-from-the-registry.md` at cf9ff9ac; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` row CL-1461 (Measured cell struck attribution, Status cell) at 9ab7e42b.
