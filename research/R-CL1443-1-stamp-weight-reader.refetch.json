@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1443-1-stamp-weight-reader.md",
+ "rows": [
+  {
+   "key": "005772793ab06967",
+   "url": "https://ar5iv.labs.arxiv.org/html/1903.06059",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported phrase in Introduction; summary only",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  },
+  {
+   "key": "156024686ddf87e5",
+   "url": "https://ar5iv.labs.arxiv.org/html/1704.09011",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported both quotes; no verbatim page text seen",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  },
+  {
+   "key": "a71b4b5533fcd1a2",
+   "url": "https://ar5iv.labs.arxiv.org/html/1003.5956",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported phrase in Section 3; summary only",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  },
+  {
+   "key": "c4e6dce9772128a1",
+   "url": "https://ar5iv.labs.arxiv.org/html/1209.2355",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported quote in Section 2.3; summary only",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  },
+  {
+   "key": "cb7f48fdb24c2560",
+   "url": "https://ar5iv.labs.arxiv.org/html/1506.03378",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool summary says present in Remark 3; no raw text",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  },
+  {
+   "key": "da73189645a6e616",
+   "url": "https://ar5iv.labs.arxiv.org/html/1602.04282",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported phrase in Section 2.1; summary only",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  },
+  {
+   "key": "e4dbf8254b6a1e95",
+   "url": "https://ar5iv.labs.arxiv.org/html/1710.11214",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported quote in Section 5.2; summary only",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  },
+  {
+   "key": "fc014bc2f8dae274",
+   "url": "https://ar5iv.labs.arxiv.org/html/2111.06929",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported quote in Introduction; summary only",
+   "run": "01c1dc39-de58-4858-af9d-99805cdaec00"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "01c1dc39-de58-4858-af9d-99805cdaec00",
+   "cost_usd": 0.1540342,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
