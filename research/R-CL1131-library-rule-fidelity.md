@@ -418,5 +418,69 @@ conventions (`convention_as_of(on=...)`), and P breaks the convention. **Its
 cost:** one more reader of `verified_on` on the forward path, held by gate
 invariant I1 over every admitted row of the two families.
 
+## 4. Step 4 — pre-registration (written and committed before the gate exists or runs)
+
+**Gate:** `scripts/mc_f67_rule_forms.py`, committed ALONE after this section,
+with a module-level `R24` literal, then run, then its results committed
+separately. It PROTOTYPES the recommendation (3.6 items 1-3 as refined by 3a)
+inside the gate process — patched `GRIDS`, wrapped rules, the `pin` and
+`legacy_grid` functions, the six properties — and changes no repository code.
+
+**Seeds:** fixed, 20 seeds 20261221 to 20261240; fresh, one seed = the run day
+as YYYYMMDD. A failure on any seed is RED, and the seed count is not raised
+after a RED.
+
+**Synthetic series (chosen a priori):** per seed, 1,500 daily closes of a
+geometric random walk (daily sigma 2%) with alternating 120-bar
+mean-reverting and trending stretches, so both oscillator extremes and new
+highs occur; then a STALE-PLANT copy in which 5% of bars (seeded positions)
+repeat the previous close for 1 to 3 bars.
+
+**Invariants — scored PER family and PER seed (I2-I4) or PER row (I1), zero
+tolerance, nothing pooled (fixed in 3.6):**
+
+- **I1, live and judged rows held (real stores, not seeded).** For every row of
+  stoch_rsi, breakout and macd in `data/tester/registry.jsonl` and
+  `data/loop_state/bg_passes.jsonl` (live tree, read-only): under the
+  prototype with D = 2026-12-22, `forward_params` returns the baseline's
+  params plus, at most, the explicit legacy form key; and `_rule_signals` on
+  the row's cached daily series (last 3,000 bars) gives a position path
+  identical to the baseline's on every bar. A station row must re-derive
+  without `StationUnreproducible`.
+- **I2, the corrected forms do what they say.** On every seed: every
+  `entry: "cross_up"` entry is a bar with K(i-1) < lower ≤ K(i); every
+  `tie: "strict"` entry has close > the prior N-bar max; on the stale-plant
+  series no strict entry falls on a repeated close.
+- **I3, each property catches its plant and passes its twin.** For each of the
+  six covered families, on every seed: the property FAILS its planted mutant
+  (stoch_rsi: the legacy level rule; breakout: the `>=` rule; rsi_reversion,
+  ma_cross, ma_crossover, bollinger_squeeze: a mutant that inverts or drops the
+  stated trigger) and PASSES the rule as the build would ship it. **RED plant:**
+  a property that passes its mutant on any seed is vacuous.
+- **I4, no vacuous pass.** Each property's condition (the bars it inspects) is
+  met at least 5 times per seed (chosen a priori: fewer than 5 cannot tell a
+  rule from a coin), else UNEXERCISED, which fails I4.
+- **I5, the two other doors of `pin`.** A dict with no `strategy_id` derives
+  the corrected form; a dict with a `strategy_id` and no `verified_on` raises
+  `RuleFormUnpinned`.
+
+**What would refute the design:** I1 failing on any row (Q does not hold the
+live legs: drop it and re-plan, never widen the tolerance); I3's mutant
+passing (the property is vacuous: fix the property, record that, never weaken
+the plant); I2 failing (the form code is wrong).
+
+**Then check it misses no scenario the research covered:** T8's intraday-high
+scope (not simulated: a stated limit, closes only), T5's level convention
+(kept reachable as the legacy form), T6's SMA (unchanged), T11 §5.1.4 (I4),
+T13 (I3's plants are written from the hypothesis words, and a shared misreading
+remains a stated limit).
+
+The simulation leg is declared on its own line with the results, once the gate exists in the tree (the commit route refuses a declared leg whose file is absent).
+
+**Agreement:** before the simulation, the record's stated hypothesis or cited source and the graded research AGREE against the code for stoch_rsi (cross-up: KU_HYPS, S226, T1, T2) and breakout (strict: T8); they DISAGREE for MACD (the record names no signal form, T1 and T7 give an EMA, T6 an SMA), which is why MACD's behaviour is left unchanged; our own measurement (step 1) agrees with the audit's figures in direction and size (StochRSI 79-85% agreement vs the audit's 82.2-92.5%; MACD 92.5% vs 92.5-94.8%). The simulation leg's agreement is stated with its results.
+
+**Not changed by the gate or the build:** no threshold, no check, no gate, no
+candidate NUMBER, no KC4 rule; the ratified Section E sample is not edited.
+
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
