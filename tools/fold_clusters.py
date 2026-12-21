@@ -395,7 +395,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808", "1058", "1116", "1199"),
+        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808", "1058", "1116"),
         founded_on=("08", "63"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",
@@ -3323,6 +3323,15 @@ CLUSTERS = (
         files=("scripts/ibkr_quote_spread.py", "adaptive_apex/execution/spread_estimate.py"),
         tier=3,
         note="split from F85-US-REALTIME-ENTITLEMENT on 2026-12-21 by session A2 under ledger addendum 1798 (Hussain, 2026-12-21, 'ys for both': a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time; it still waits for his ruling). Hussain's account act, not engineering's: enable the free Cboe One / IEX non-consolidated feed or the paid consolidated NBBO (F81 note section 7); IBKR ticket reply awaited. Parked with --waits-on on that act.",
+    ),
+    Cluster(
+        key="F351-SIZER-FLOOR-UNIT",
+        mechanism="the evidence sizer's ruled 30-observation floor and its standard error count HELD BARS, not trades, since forward_exposure.bar_returns (2b56a760, 2026-10-07) marked a held position every bar; whether the floor's unit is trades/fills or held bars, and whether one trade's bars are one cluster, is Hussain's ruling R-CL1199-1 (a sizing kind, testing/evidence_sizing)",
+        rows=("1199",),
+        founded_on=("1199",),
+        files=("adaptive_apex/testing/evidence_sizing.py", "adaptive_apex/testing/forward_exposure.py"),
+        tier=1,
+        note="moved on 2026-12-21 by session A12 out of F16-PAPER-AND-FORWARD-EVIDENCE under the standing rule of addendum 1798 (Hussain, 2026-12-21, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time), on amos-assistant's word to A12 the same day, which names CL-1199 out of F16; CL-1199 is a kept kind ([SIZER] tag, testing/evidence_sizing in Where) and still waits for his ruling R-CL1199-1 (four steps READY, research/R-CL1199-sizer-floor-unit-four-steps.md); re-cluster only, no row, cell or ruling changes; parked on R-CL1199-1",
     ),
 )
 
