@@ -3,11 +3,11 @@
  "note": "research/R-CL1442-1-adjusted-split-break.md",
  "rows": [
   {
-   "key": "5900df9cbc7ce2da",
+   "key": "3a0166e6e643d070",
    "url": "https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839",
    "verdict": "SUMMARY-ONLY",
-   "why": "quote seen only via summary; it counted 18 symbols, not 12",
-   "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+   "why": "Quote and 18 tickers seen only via tool summary",
+   "run": "82016725-320d-4fa0-937f-cac660bfc310"
   },
   {
    "key": "6bbe1c6632355ff5",
@@ -54,6 +54,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 6
+  },
+  {
+   "session_id": "82016725-320d-4fa0-937f-cac660bfc310",
+   "cost_usd": 0.0893104,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
   }
  ]
 }
