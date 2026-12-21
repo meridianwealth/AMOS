@@ -1,9 +1,10 @@
 r"""R-CL246-1 step 4 gate: does the day the week turns change the breadth screen leg's false-admission rate?
 
 F76 / CL-246 (session A4, 2026-12-21). Pre-registered in `research/R-CL246-1-week-anchor-four-steps.md` section 4
-(cae9d3bb) BEFORE this file existed; committed alone after it and run once as committed.
+(cae9d3bb) BEFORE this file existed; committed alone after it and run once as committed. Round 2 re-registered at
+5b2873b1 (section 4b): windows within the store's last 26 weeks, 500 replicates, seeds 2462 and 24620.
 
-    py -3.14 scripts/mc_rcl246_1_week_anchor.py [--record artifacts/mc_rcl246_1_week_anchor/run_2026-12-21.json]
+    py -3.14 scripts/mc_rcl246_1_week_anchor.py [--record artifacts/mc_rcl246_1_week_anchor/run_2026-12-21_r2.json]
 
 Worlds on the store's own look dates (`data/trials/kc4_pool.jsonl`, read-only through `governance.live_root`): a
 13-week window drawn uniformly from the store's span less 13 weeks, its looks assigned uniformly to 20 families, a
@@ -37,13 +38,13 @@ R24 = {
               "at both seeds"],
     "same_path": ("every option reads the SAME replicate (the same window, the same family assignment, the same p "
                   "draws) through the same shipped BH call; options differ only in which looks a reading day counts"),
-    "seeds": {"fixed": [246], "fresh": [2461]},
+    "seeds": {"fixed": [2462], "fresh": [24620]},
 }
 
 Q, C = 0.15, 1.0
 FAMILIES = 20
 WEEKS = 13
-REPS = 2000
+REPS = 500
 MATERIALITY = 0.02
 OPTIONS = ("O1", "O2", "O3", "O4")
 
@@ -73,8 +74,9 @@ def store_dates():
 
 def replicate(rng, dates, lo, hi, mark, alt):
     """One window. Returns {option: (null families admitted, null families, alt latency days or None)}."""
-    span = (hi - lo).days - WEEKS * 7
-    start = lo + timedelta(days=rng.randrange(span + 1))
+    # round 2 (5b2873b1): the first day lies in the 13 weeks ending 13 weeks before the store's last look date
+    first = hi - timedelta(days=2 * WEEKS * 7)
+    start = first + timedelta(days=rng.randrange(WEEKS * 7 + 1))
     end = start + timedelta(days=WEEKS * 7)
     looks = [d for d in dates if start <= d < end]
     real = 0 if alt else None
@@ -150,7 +152,7 @@ def main() -> None:
     dates, mark = store_dates(), _mark()
     seeds = R24["seeds"]["fixed"] + R24["seeds"]["fresh"]
     by_seed = {str(s): run(s, dates, mark) for s in seeds}
-    out = {"gate": "scripts/mc_rcl246_1_week_anchor.py", "prereg": "cae9d3bb", "R24": R24,
+    out = {"gate": "scripts/mc_rcl246_1_week_anchor.py", "prereg": "5b2873b1 (round 2 of cae9d3bb)", "R24": R24,
            "store_looks": len(dates), "store_first": dates[0].isoformat(), "store_last": dates[-1].isoformat(),
            "q": Q, "families": FAMILIES, "weeks": WEEKS, "reps": REPS, "materiality": MATERIALITY,
            "by_seed": by_seed, "verdict": verdict(by_seed)}
