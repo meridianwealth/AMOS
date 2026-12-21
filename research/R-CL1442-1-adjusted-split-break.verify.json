@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "note": "research/R-CL1442-1-adjusted-split-break.md",
+ "claims": [
+  {
+   "key": "00ff78fb25b4842d",
+   "claim": "O2''(a) is adopted as R-CL1442-1's recommendation and built PROVISIONAL. The prediction held except on M: 1 of 200 misdated worlds was cut on seed 20261221 where 0 was predicted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "M 1/200 matches record; adoption and build only in note",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "24b0a475137779f3",
+   "claim": "Records: artifacts/mc_r_cl1442_4/run1.json, artifacts/mc_r_cl1442_4/run2.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1442_4/run1.json",
+   "why": "Both run records exist at the named paths",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "51c9b906f46c3efe",
+   "claim": "Its mechanism criteria held on both seeds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "558f7f766365f6e0",
+   "claim": "It does state a limit of K3, measured: a kept vintage cannot confirm a break on a session that genuinely moved 8 robust sd or more. The correct print of that session is itself beyond the line, so the vintage does not read quiet.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "64dde44418ff67d5",
+   "claim": "Trials counted: O2' (pre-registration 1, RED);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "656593e83aecc549",
+   "claim": "Four-step: step 4 of 4, again",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "6c3dbea8909cc241",
+   "claim": "O2''(a) unchanged (pre-registration 3).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "6d73f96f0e384ad9",
+   "claim": "The recommendation is unchanged: R-CL1442-1 (a), O2''(a).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "75f2086124c7dfd4",
+   "claim": "A raw split one bar after the record's date is still a stated miss (section 7), and the one cut is the record's own bar crossing 8 sd by its genuine move.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "7cce2a55a766b2bd",
+   "claim": "Seed: 20261221; C1: 0 / 1000; C2: 0 / 1600; C3: 0 / 3800; C4: 0 / 1200; C6: 0 / 4000; M cut (reported): 1 / 200; arm (b) served (reported): 1,057; K1 on R-NOREF: 176 / 200; Verdict: GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1442_4/run2.json",
+   "why": "Seed and every count match, including M 1/200",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "87516c8218efec96",
+   "claim": "The agreement line of section 15 stands with its dated correction.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "9a43ec9da04406a8",
+   "claim": "Outcome (by the pre-registered rule): GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1442_4/run2.json",
+   "why": "Both records show overall GREEN",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "a33f4555a0cb7355",
+   "claim": "Seed: 20261220; C1: 0 / 1000; C2: 0 / 1600; C3: 0 / 3800; C4: 0 / 1200; C6: 0 / 4000; M cut (reported): 0 / 200; arm (b) served (reported): 1,060; K1 on R-NOREF: 178 / 200; Verdict: GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1442_4/run1.json",
+   "why": "Seed and every count match the record",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "b36e11c0bcc1857e",
+   "claim": "Dated return to step 3, 2026-12-18 (session A7), by section 11's outcome rule after section 12's RED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this dated return",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "c57f58e85712ac61",
+   "claim": "Wrapper scripts/mc_r_cl1442_4_adjusted_breaks.py at blob 27fee821 (commit 2f5236d7) over gate 3 at blob 5f39b17c, 200 worlds per seed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Gate blob and 200 worlds match; wrapper blob and commit unchecked",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "cb136195e2d167c0",
+   "claim": "O2''(a) (pre-registration 2, RED on C6 only);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "d6230c1644ba5156",
+   "claim": "Pre-registration 3 states the property on every kind.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "f0e5adbceb737c7e",
+   "claim": "Four-step: READY",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  },
+  {
+   "key": "f1189b915fe0b4d5",
+   "claim": "What C6 is for, restated before the next pre-registration: a break is never CONFIRMED by a reference the world does not carry.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note states this",
+   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "8437c008-2262-412c-abaa-92afc9bbc652",
+   "cost_usd": 0.35681340000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 19,
+   "as_of": "2026-12-18"
+  }
+ ]
+}

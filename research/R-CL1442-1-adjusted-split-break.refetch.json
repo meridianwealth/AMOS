@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1442-1-adjusted-split-break.md",
+ "rows": [
+  {
+   "key": "5900df9cbc7ce2da",
+   "url": "https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote seen only via summary; it counted 18 symbols, not 12",
+   "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  },
+  {
+   "key": "6bbe1c6632355ff5",
+   "url": "https://eodhd.com/financial-academy/financial-faq/adjusted-close-and-close-whats-the-difference",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Chicago Booth, four decimals reported present via summary only",
+   "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  },
+  {
+   "key": "a12dfd34149226a9",
+   "url": "https://www.ecgi.global/sites/default/files/2026-08/5693_noisy_factors.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes reported present via summary; PDF read not verbatim",
+   "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  },
+  {
+   "key": "d75b6de08d96340e",
+   "url": "https://ideas.repec.org/a/eee/jaecon/v39y2005i1p129-161.html",
+   "verdict": "UNFETCHABLE",
+   "why": "no abstract on the page; the quote is only a paraphrase",
+   "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  },
+  {
+   "key": "dddc3c68be0ab487",
+   "url": "https://ideas.repec.org/a/eme/arjpps/arj-06-2016-0065.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote fragment reported in Findings, seen via summary only",
+   "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  },
+  {
+   "key": "ec329d21fde77c4e",
+   "url": "https://eodhd.com/help/methodology",
+   "verdict": "SUMMARY-ONLY",
+   "why": "all three quotes reported present, only via tool summary",
+   "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9e76cb70-1f91-4d6a-bd80-4501bae59e50",
+   "cost_usd": 0.1515702,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
