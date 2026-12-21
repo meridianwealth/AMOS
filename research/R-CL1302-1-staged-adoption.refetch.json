@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "note": "research/R-CL1302-1-staged-adoption.md",
+ "rows": [
+  {
+   "key": "022f745d43fd26f7",
+   "url": "https://ucare.cs.uchicago.edu/pdf/socc16-cos.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "0247892dfd8b42e8",
+   "url": "https://martinfowler.com/bliki/ParallelChange.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported all quotes, author and year; no raw text",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "212bb5a2220a1c8b",
+   "url": "https://sre.google/workbook/canarying-releases/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported all four quotes present; no raw text",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "302137b6a41ff564",
+   "url": "https://www.usenix.org/system/files/nsdi20-paper-li.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Redirected PDF unreadable binary; tool's not-found is not evidence",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "5ab8c244cd757619",
+   "url": "https://kubernetes.io/releases/version-skew-policy/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported sentence present; no raw text",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "8702d5429675d986",
+   "url": "https://martinfowler.com/bliki/TolerantReader.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported both quotes present; no raw text",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "cd45296dea47f581",
+   "url": "https://sre.google/sre-book/introduction/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool reported quote present and unsourced; no raw text",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "d5cab2beeed4c48d",
+   "url": "https://www.cs.purdue.edu/homes/yonglezh/pub/upgrade-sosp21.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  },
+  {
+   "key": "d8909e3c8e775fb1",
+   "url": "https://cloud.google.com/blog/products/gcp/cre-life-lessons-practicalities-of-dark-launches",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool quoted passage with context; still tool-mediated",
+   "run": "c69c155d-03c6-43c1-933c-97cfc59d7ff8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c69c155d-03c6-43c1-933c-97cfc59d7ff8",
+   "cost_usd": 0.1677583,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 9
+  }
+ ]
+}

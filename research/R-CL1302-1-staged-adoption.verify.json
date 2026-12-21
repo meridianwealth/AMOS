@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "note": "research/R-CL1302-1-staged-adoption.md",
+ "claims": [
+  {
+   "key": "06f2353357477d96",
+   "claim": "py -3.14 scripts/mc_cl1302_2_named_release.py --out artifacts/cl1302_staged_adoption/gate_run2.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "Script and output file both exist at path",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "0e6d51f16c7aac0e",
+   "claim": "That is the property run 1's C2 should have tested.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Interpretive statement only in research note",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "18682284459e5778",
+   "claim": "It imports run 1's gate unchanged (blob 3a2c51fc, as pinned).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1302_2_named_release.py",
+   "why": "Imports run 1 gate as G1; PINNED_BLOB matches",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "1bbf0233c136383a",
+   "claim": "B5g's cost stands as wording, measured in planted worlds only (D4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "D4 counts from planted worlds, a-priori rates",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "3ac061444fc9e06b",
+   "claim": "Broken: it loses C1's k = 0 plants by construction.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Design argument only in research note",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "419c1fbc0a13c2af",
+   "claim": "Recommendation (restated after run 1): O5'' unchanged, with the wording above;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Recommendation text only in research note",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "46cffc30516f138c",
+   "claim": "Seed: 1302; D1 attributed / plants: 399 / 399; D2 attributed runs: 534; D2 named ≠ onset release: 0; D2 crossing named the release crossed into: 0; D3 second episodes attributed: 0 of 67; D4 independent firsts / crossing (own release) / pla",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "All seed 1302 figures match the record",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "574b003521a7bdf9",
+   "claim": "Plants: adoption faults with k = 0..5 clean cycles before onset.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "K_MAX 5 in R24; plants k 0..5",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "5f5434c54d575805",
+   "claim": "What GREEN licenses (section 8): the build of O5'', within the limits below.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Scope statement only in research note",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "6937d0daf80fb232",
+   "claim": "GATE GREEN on run 2, the second counted trial.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "verdict GREEN",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "83c7327b9af6b019",
+   "claim": "Four-step: step 3 of 4, restated after run 1 (sections 3 and 4 stand; this section restates the recommendation in the light of section 6).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Heading appears only in research note",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "8708f08445290ceb",
+   "claim": "Every arm passed on both seeds, as pre-registered at 5b4861f1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "Both seeds pass true; commit cites 5b4861f1",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "877b786a0809f02c",
+   "claim": "Live replay, fabric rows 2395..2410: the run opens at row 2403 on r20261207-0ba5bb7.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "live_replay rows 2395-2410, onset 2403, release matches",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "8d59aefd040d08c1",
+   "claim": "Two pre-registered trials: run 1 RED, run 2 GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "Run 1 RED, run 2 GREEN in records",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "952359a4ddaf22ad",
+   "claim": "It agrees with the built reader on every look (C5).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run.json",
+   "why": "C5 agree 24000 of 24000 both seeds",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "96233b4b3d81e70c",
+   "claim": "What run 1 settled.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Heading; facts verified separately",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "a10efa7710a8d3ce",
+   "claim": "Seed: 20261221; D1 attributed / plants: 400 / 400; D2 attributed runs: 529; D2 named ≠ onset release: 0; D2 crossing named the release crossed into: 0; D3 second episodes attributed: 0 of 64; D4 independent firsts / crossing (own release) /",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "All seed 20261221 figures match the record",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "a4796ca9ad191ea8",
+   "claim": "Each ran on a fixed seed (1302) and a fresh one (20261221).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "Seeds 1302 and 20261221 both present",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "a54e292c00137849",
+   "claim": "What is built:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Build list only in research note",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "af6e69dc0d518c91",
+   "claim": "It attributes every adoption fault that is the first episode on its release (C1, 799 of 799).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run.json",
+   "why": "C1 399/399 and 400/400 sum to 799",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "b4d12740959092a0",
+   "claim": "They also agree that the fault class on record is cross-loop vocabulary, already guarded narrowly at build time by CL-1155's contract (M8).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Only the note states it; the contract test exists, scope unchecked.",
+   "run": "bf983ceb-7ef0-4a76-8a60-840380867c0e"
+  },
+  {
+   "key": "b5369d2e9760f9b4",
+   "claim": "latent faults that open after a release's first episode (D4's stated cost).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Only the research note states D4's cost; no primary source.",
+   "run": "bf983ceb-7ef0-4a76-8a60-840380867c0e"
+  },
+  {
+   "key": "bd5a573f22d76583",
+   "claim": "O5'' depends on R-CL1248-1, which is PROVISIONAL, and goes with it if that is reverted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1787 records R-CL1248-1 PROVISIONAL",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "c081d53d62883345",
+   "claim": "The live replay passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run.json",
+   "why": "live_replay pass true, onset 2403",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "da6790162ef99e22",
+   "claim": "A release's first error episode is named against that release, whatever its cause: 100 and 97 independent firsts, and the crossing faults that opened on the old release.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run2.json",
+   "why": "D4 firsts 100 and 97; crossing 35 and 32",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "ef6ed0dc8dbc6036",
+   "claim": "Run 1 (4fa9f2c6) stays RED on the record.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1302_staged_adoption/gate_run.json",
+   "why": "verdict RED; commit 4fa9f2c69 records it",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  },
+  {
+   "key": "f3fe45b53cff674b",
+   "claim": "(i) Require a clean cycle on R before the onset. This misses M5: row 2402 was clean, but M5's key is the first episode however many clean cycles come before it, and a k = 0 adoption fault has none.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1302-1-staged-adoption.md",
+   "why": "Design argument only in research note",
+   "run": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "be780bd3-06fc-48f7-b90d-f92f1b3a99c6",
+   "cost_usd": 0.3401759,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "bf983ceb-7ef0-4a76-8a60-840380867c0e",
+   "cost_usd": 0.2513688,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
