@@ -126401,3 +126401,35 @@ FILES. `adaptive_apex/prospecting/cutover_yield.py` (new), `tests/test_cl1416_b_
 LEFTOVERS:
 - R-CL1416-1 Q2 ruling, then the stratified read confirmed or switched to pooled `CL-1416` (RULING)
 - the boundary comparison that writes the flip (G3 of research/R-CL1416-ob-reader.md), on the O-B and (b) readers, with L1's settle rule `CL-1416` (BUILD)
+
+## Addendum 1808 — F22 / CL-1297 + CL-1336 BUILT: a running loop's code identity is read in the root it runs from, by that root's own manager, and an import-resolver failure is a recorded, marked "identity incomplete" state instead of a smaller hash; CL-1488 logged for the benchmark planter this exposed (session A5, worktree wt-A5, 2026-12-21)
+
+*Session A5, worktree wt-A5. Cluster F22-HARNESS-HYGIENE, rows CL-1297 and CL-1336, dispatched from batch B-2026-12-18 (Hussain, 2026-12-18: "approved"); neither row ruling-held. Research `research/R-CL1297-CL1336-loop-identity.md`.*
+
+**THE GAP (R3).**
+- **CL-1297:** `HC.daemon_code` fingerprinted every loop over the working tree (`dm._source_fingerprint(name)` under the checker's own `ROOT`), while all 15 loops run from release r20261207-0ba5bb7 and recorded their fingerprints there. It read AMBER 15 of 15 every night (harness ledger, 2026-12-21), and a loop genuinely stale against its release read like the healthy ones.
+- **CL-1336:** `scripts/daemon_manager.py` `_watched` caught any `closure_relpaths` exception and returned the five-file floor with nothing recorded. The bare hash differed from the full one although no file changed (the false REFUSE_TAMPERED of 2026-11-11, cost_sensitivity, fp_disk 4c6f66337b99e6ea), and while it lasted an edit outside the floor changed nothing.
+
+**BUILT (c191d891).**
+- `daemon_code.foreign_fingerprints(root, names)`: one subprocess per root runs THAT root's own manager (`-I -B`, PYTHONDONTWRITEBYTECODE, so a frozen release gets no bytecode). `daemon_code_receipt` uses it for any start record naming another root; a record naming no root or this root is read in-process as before. Where the live tree names a current release, a loop on any other root is AMBER as not on it. A failed read is AMBER as "could not be checked", with its reason.
+- `daemon_manager`: `PARTIAL_MARK`, `fingerprint_is_partial`, `watch_failure`. A resolver failure keeps its reason and the fingerprint is marked partial. `release_action` returns IDENTITY_INCOMPLETE (process kept, row recorded) where it returned REFUSE_TAMPERED. Tree-mode `ensure` keeps the process and records the row where it restarted onto a five-file reading. `start` writes `watch_failure` into the start record, and `status` and the checker say it. Full fingerprints are byte-identical to before; the watch still never breaks a restart. `_watched` and `_source_fingerprint` take an optional `root` (default ROOT).
+- **What the mechanism does that the check does not require:** it names a loop on a non-current release, and it records WHY an identity is incomplete, so the next resolver failure has a cause on record (2026-11-11's is UNKNOWN).
+
+**MEASURED** (derived from data, read-only; no process, store or loop touched): the 15 live start records recomputed under each record's own root with the manager's own function read 15 of 15 equal. The fixed checker on the live records reads GREEN, 15 of 15, in 121.7 s. The read wrote no bytecode into the release: its 319 `.pyc` files all predate it (newest 2026-12-16).
+
+**PROOF.**
+- **Plants:** `tests/test_cl1297_cl1336_loop_identity.py`, 13 collected. On 19088b8e's two files, 12 failed (8 plants on the fault, 4 twins that call the new surface) and 1 passed; after the fix, 13 passed.
+- **Neighbours** (6 files): 55 passed.
+- **Focused** (`tools/suite_time.py focused`, test-select-4, 83 files for 5 paths, loop and store-write censuses added): 1496 collected, 1496 passed.
+- **Live lane:** 4 collected, 4 passed.
+
+**CL-1488 LOGGED** (door, vault 5fe71104, door lines 1cfbaf61; F20-HEALTH-ESTATE, owner A12). The benchmark's K13 planter edits the estate copy's tree, while the copy's start records name the real release. The plant is not an instance of the fault under the release model, and K13 has not been scored since 2026-10-02.
+
+**A step skipped, named (drill step 23).** Step 12: the fix was written before the plants were run on the base. The base run was then taken on the base's own bytes of the two files (`git show 19088b8e:<path>`) and recorded above. A plant written after its fix can be shaped to pass; these pin recorded fingerprints and the release model's own records, not the fix's output.
+
+RULINGS: none outstanding. CL-244 ruling 1 (addendum 717) is unchanged for every full fingerprint; a partial one is not a fingerprint of the same watch set, so it is not re-opened.
+
+LEFTOVERS:
+- the K13 planter plants the tree-mode fault into a copy whose loops run a release, owned by A12 under F20 `CL-1488`
+
+FILES. c191d891: `scripts/daemon_manager.py`, `adaptive_apex/health/daemon_code.py`, `tests/test_cl1297_cl1336_loop_identity.py` (new), `research/R-CL1297-CL1336-loop-identity.md` (new). 1cfbaf61: `adaptive_apex/health/benchmark.py` (FAULT_CLASS CL-1488), `tools/fold_clusters.py`. Vault 5fe71104 (CL-1488 row) and the CL-1297 and CL-1336 cells. `MILESTONE_LEDGER.md` (this addendum).
