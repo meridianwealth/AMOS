@@ -505,3 +505,34 @@ is built before the ruling (a kept kind). R-CL1135-2 (whether §43 G6-2 reads th
 routes, by §51) is raised, not recommended.
 
 **Four-step: READY**
+
+## 9. Step 4e: pre-registration 3 (fixed before gate 3 is committed or runs on its seeds)
+
+**Why a third.** `tools/ask_readiness.py` read the note NOT READY on F2: pre-registration 2 declares deciding inputs
+and its records carry no `feasibility` block read before scoring (`prereg_feasibility.require_inputs`, R-CL951-1
+o4e, addendum 1542). Gate 2 cannot be edited after its results, so a wrapper runs it unchanged and declares the
+block first. Nothing else moves.
+
+**Gate:** scripts/mc_cl1135_edge_benchmark_3.py (the wrapper, committed alone after this section)
+**Gate under test:** `scripts/mc_cl1135_edge_benchmark_2.py` at blob a481bf4b67c796fb5e46d9cefcc297327c849f36
+**It loads, through gate 2:** `scripts/mc_cl1135_edge_benchmark.py` at blob 74f055f1811fd704105814ad322797054074b1ad
+**Code it scores through, unchanged:** `adaptive_apex/testing/evidence_sizing.py` at blob 728db7eaac224dc97d19b504573851384d05f398
+**Seeds:** 20270305 and 20270306, one run each, records artifacts/mc_cl1135/run5.json and run6.json.
+**Seeds already seen or scored, not reused:** 1, 2 (design), 20270301 to 20270304 (scored).
+
+**The feasibility block, declared before scoring.** Each planted world is one sizer decision, so each input's count
+is fixed by the design before any draw: C1, C4 and P2 read W-ZERO and W-BETA at two Q (4 cells × 400 = 1,600
+decisions); C5 reads W-SKILL at MU 0 at two Q (800); C3 reads W-HOLD (400); C6 reads every cell (11 × 400 =
+4,400); F reads the six deciding cells (2,400). The floor is the module's FLOOR, one decision.
+
+**Deciding inputs:** C1, C4, P2, C5, C3, C6, F
+
+**Criteria, outcome rule, reported items and prediction: as pre-registration 2 (a65d43fa), unchanged,** at N =
+1260, each Q, on both seeds: C1 share ≤ 0.08; C4 E3X-K's fraction in W-BETA ≤ 1.5 × E0's in W-ZERO; P2 E0 in W-BETA
+≥ 2.0 × E0 in W-ZERO; C5 E3X-K's fraction in W-SKILL at MU 0 ≥ 0.65 × E0's; C3 HOLD identity exact; C6 never above
+E0; F every deciding cell held decisions. GREEN: E3X-K recommended with C5's ratio as the price. RED on C5 only: the
+recommendation stands, with the larger price named. RED on any other: not recommended, back to step 3. The wrapper
+adds only the block and the blob check. Prediction: as before, with C5 at Q 0.6 the closest (pre-registration 2's
+seeds read 0.633 and 0.671), so a C5-only red is likely on one seed.
+
+**Four-step: step 4 of 4, pre-registration 3**
