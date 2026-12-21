@@ -892,7 +892,7 @@ CLUSTERS = (
     Cluster(
         key="F47-HELD-BOOK-SERIES-KEY",
         mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
-        rows=("147", "186", "279", "1293", "1474"),
+        rows=("147", "186", "279", "1293", "1474", "1480"),
         founded_on=("147",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,

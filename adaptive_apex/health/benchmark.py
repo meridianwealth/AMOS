@@ -3998,6 +3998,9 @@ FAULT_CLASS: Dict[str, str] = {
     # mc_f70 guess_small reds S4 by emptying its scope, never exercising the
     # catch
     "CL-1485": "K01",
+    # breadth feeds read vendor adjusted closes over windows the CL-1442 break
+    # reading cannot read
+    "CL-1480": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
