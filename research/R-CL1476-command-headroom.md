@@ -277,3 +277,113 @@ No external source gives the fraction: T1 rests on our own ruling, extended,
 and that is the provisional half of R-CL1476-1. And SRE ch. 6 argues against
 alerting on causes at all, which the recommendation meets by filing rather
 than paging.
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_rcl1476_headroom.py
+
+The gate is committed ALONE, after this section and before any build code or
+scored run. Fixed seeds 20261221 and 1476, plus one fresh seed at run time,
+named in the results. M3 to M5 are exact, and one miss is RED. M2 carries the
+stated thresholds below.
+
+**What exists, checked at step 4** (`tools/capability_inventory.py --check`):
+- `dur_s` and `over its limit` match no module.
+- `headroom` matches twelve modules, none about a command's duration against
+  its limit (`alerts/ask.py` is a money budget; `execution/venue_call_counter.py`
+  is a venue's call counter).
+- `timeout_s` matches sixteen modules. Each sets or applies a limit, and none
+  compares a measured duration with it.
+- `health/checkers/alive.py` `xmr_limit` is REUSED as the gate's XmR
+  alternative, not re-built.
+
+**The interfaces the build will expose, named now so the gate is written
+against them,** in `adaptive_apex/health/command_headroom.py`:
+- `WARN_FRACTION = 1/3`, with its basis on the line (addendum 984, extended;
+  R-CL1476-1 provisional).
+- `emit_wall(meta: dict, mtime: float) -> float | None`: mtime minus
+  `meta.emitted_at` parsed as local time. None when either is missing or the
+  difference is negative.
+- `sample_emit(live, charter_root, observed_at, *, release=None) -> bool`:
+  appends at most one row per new `seq` to `STORE_REL`
+  (`data/health/command_headroom/emit_times.jsonl`). The row carries `seq`,
+  `emitted_at`, `written_at`, `wall_s`, `release_id`, `commit` and
+  `observed_at`. It returns True on an append. It never raises.
+- `grade(samples, runs, command_map, release_id) -> (outcome, line, rows)`,
+  PURE, no clock and no store:
+  - CMD-006's worst is the max `wall_s` over the samples whose `release_id`
+    equals `release_id`. Each runner's worst is the max `dur_s` over its
+    terminal runs.
+  - RED when a graded worst is >= its runner's `timeout_s`, or a run is filed
+    `why: timeout`.
+  - AMBER when a graded worst is > `timeout_s * WARN_FRACTION`.
+  - GREEN when every graded worst is at or under the line.
+  - SKIPPED when nothing is graded.
+  - Samples under another release are listed in `rows` and never graded.
+- `headroom_receipt(run_on, live=".", shadow=False) -> (CheckReceipt, line)`,
+  question `HC.command.headroom`. In shadow, an AMBER or RED reads SKIPPED,
+  naming what it would read.
+- The health watcher calls `sample_emit` once a cycle. The nightly appends
+  `headroom_receipt`. `health/detector_changes.py` registers the question,
+  born in shadow.
+
+**The invariants.**
+- **M1, the live record, read-only.** `emit_wall` on the live L.json equals
+  the mtime minus `emitted_at` computed independently. `grade` over the live
+  run store and the one live sample is REPORTED with its N, not predicted.
+- **M2, planted histories: does the line warn before the timeout?** 400
+  worlds per seed. Each is a duration series of 60 samples against a 120 s
+  limit. It has a base of 3 to 60 s; a smooth creep (linear or compounding,
+  0 to 3% a sample); multiplicative load noise (lognormal, sigma 0.1 to
+  0.4); and, in half the worlds, load bursts (1 sample in 10 multiplied by
+  1.5 to 2.5). A world's truth is "times out" when any sample reaches 120 s.
+  Each line is scored on the samples before the first timeout:
+  - T1 (worst > 40 s), T2 (worst > 60 s), T3 (only at 120 s), and XmR (a
+    sample over `xmr_limit` of the first 10).
+  - Recall: the share of timing-out worlds warned at least one sample
+    before their first timeout.
+  - Precision: the share of warned worlds that do time out within the 60.
+  - Lead: the median number of samples between the warning and the first
+    timeout.
+  - **Pass:** T1's recall >= 0.95, T1's recall >= T2's, and T1's recall >=
+    XmR's on the smooth-creep worlds without bursts.
+  - **Reported, not gated:** precision for every line. The receipt files and
+    does not page, so a lower precision costs a work order, not a call.
+    Materiality: 0.95 is chosen a priori as "misses at most one timing-out
+    world in twenty".
+- **M3, the grade is exact.** Over planted (samples, runs, release) worlds,
+  `grade` equals a reference written from the rule in this section on every
+  world:
+  - every outcome at its boundary: worst = limit/3, just over it, = limit;
+  - a timeout row;
+  - empty inputs;
+  - samples under another release only.
+- **M4, the sampler is idempotent and never raises.** The same seq polled
+  twice gives one row. A new seq gives one row. A missing L.json, a torn
+  L.json, or one without `meta` gives no row and no exception.
+- **M5, the gate's own plants.** Each must turn its invariant RED:
+  - (a) the median in place of the worst turns M2 RED (recall on burst
+    worlds) or M3 RED;
+  - (b) grading samples across releases turns M3 RED;
+  - (c) a sampler that appends on every poll turns M4 RED;
+  - (d) the line at the limit (T3 as the AMBER line) turns M2 RED, because
+    its lead is 0.
+
+**Plants and twins in the test file** (`tests/test_cl1476_command_headroom.py`),
+each plant RED on HEAD before the build (the module does not exist):
+- P1: one sample of 61.3 s under the current release reads AMBER, naming
+  CMD-006, 61.3, N=1 and the 120 s limit. TWIN: 3.2 s reads GREEN.
+- P2: a sample of 141 s (over the 120 s limit) reads RED. TWIN: 39 s
+  reads GREEN.
+- P3: a run filed `why: timeout` reads RED, naming the runner. TWIN: a
+  verified run at 2.6 s of 300 reads GREEN.
+- P4: a 200 s sample under an OLD release beside a 10 s sample under the
+  current one reads GREEN and lists the old sample. TWIN: both under the
+  current release reads RED.
+- P5: `sample_emit` on the same seq twice appends one row. TWIN: two seqs
+  append two.
+
+**Decision rule.** M1 reported; M2 to M5 pass, so R-CL1476-1's recommendation
+stands as built. If M2 fails on T1 while T2 or XmR passes, the recommendation
+is re-opened in step 3 and not built on T1. If M3 to M5 fail, the build is
+wrong and is fixed before it lands.
