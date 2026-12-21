@@ -1,0 +1,111 @@
+{
+ "cl1169": {
+  "R11 a: signed_on 'nonsense'": {
+   "K0": "OPEN",
+   "K1": "CLOSED: signed_on",
+   "K2": "CLOSED: signed_on",
+   "class": "spot_equity"
+  },
+  "R11 b: classes_covered a STRING": {
+   "K0": "OPEN",
+   "K1": "CLOSED: classes_covered not a list of names",
+   "K2": "CLOSED: classes_covered not a list of names",
+   "class": "spot_equity"
+  },
+  "R11 c: revoked true, expires_on past": {
+   "K0": "OPEN",
+   "K1": "CLOSED: revoked",
+   "K2": "CLOSED: revoked",
+   "class": "spot_crypto"
+  },
+  "_live_keys": [
+   "appointed_on",
+   "authority",
+   "classes_covered",
+   "note",
+   "signed_on",
+   "signing_note"
+  ],
+  "_live_per_class": {
+   "physical_metal": {
+    "K0": "OPEN",
+    "K1": "OPEN",
+    "K2": "CLOSED: expired or no expiry"
+   },
+   "spot_crypto": {
+    "K0": "OPEN",
+    "K1": "OPEN",
+    "K2": "CLOSED: expired or no expiry"
+   },
+   "spot_equity": {
+    "K0": "OPEN",
+    "K1": "OPEN",
+    "K2": "CLOSED: expired or no expiry"
+   },
+   "spot_forex": {
+    "K0": "OPEN",
+    "K1": "OPEN",
+    "K2": "CLOSED: expired or no expiry"
+   }
+  },
+  "_readers_on_substring": {
+   "compliance/admission.py:84 (set())": false,
+   "reporting/l_emitter.py:2200 (set())": false,
+   "research/theme_coverage.py:458 (tuple())": false,
+   "scripts/crypto_probe_run.py:117 (`in` on the raw value)": true,
+   "t2_live_gate.require_authority (`in` on the raw value)": true
+  },
+  "expires_on future, not revoked": {
+   "K0": "OPEN",
+   "K1": "OPEN",
+   "K2": "OPEN",
+   "class": "spot_crypto"
+  },
+  "live record": {
+   "K0": "OPEN",
+   "K1": "OPEN",
+   "K2": "CLOSED: expired or no expiry",
+   "class": "spot_crypto"
+  },
+  "signed_on in the future": {
+   "K0": "OPEN",
+   "K1": "CLOSED: signed_on",
+   "K2": "CLOSED: signed_on",
+   "class": "spot_crypto"
+  },
+  "well-formed, no expires_on": {
+   "K0": "OPEN",
+   "K1": "OPEN",
+   "K2": "CLOSED: expired or no expiry",
+   "class": "spot_crypto"
+  }
+ },
+ "cl1170": {
+  "G0_g1_ready": [
+   true,
+   []
+  ],
+  "G1_or_G3_would_block_on": [
+   "BTC-USD/kraken"
+  ],
+  "as_of": "2026-12-21",
+  "records": {
+   "BTC-USD/kraken": {
+    "expires_on": "2026-11-30",
+    "may_open_new": false,
+    "resolve_effective": "EXPIRED",
+    "stored_status": "CONDITIONAL"
+   },
+   "XRP-USD/kraken": {
+    "expires_on": "2027-02-20",
+    "may_open_new": true,
+    "resolve_effective": "CONDITIONAL",
+    "stored_status": "CONDITIONAL"
+   }
+  },
+  "traded_universe": [
+   "BTC-USD",
+   "XRP-USD"
+  ]
+ }
+}
