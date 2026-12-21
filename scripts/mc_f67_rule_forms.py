@@ -40,7 +40,8 @@ R24 = {
     "same_path": "scripts/run_specifications.py SINGLE rules and GRIDS; "
                  "adaptive_apex/testing/averaged_position.forward_params / derived_params; "
                  "adaptive_apex/testing/t0_parity._rule_signals",
-    "seeds": {"fixed": list(range(20261221, 20261241)), "fresh": "the run day as YYYYMMDD"},
+    "seeds": {"fixed": [20261221, 20261222, 20261223, 20261224, 20261225, 20261226, 20261227, 20261228, 20261229, 20261230, 20261231, 20261232, 20261233, 20261234, 20261235, 20261236, 20261237, 20261238, 20261239, 20261240],
+              "fresh": "the run day as YYYYMMDD"},
 }
 
 LIVE = Path(r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod")
