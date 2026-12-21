@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1476-command-headroom.md",
+ "rows": [
+  {
+   "key": "01fc7edb629fd9da",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported only via summary; symptom/cause quote truncated",
+   "run": "92badf02-fa34-4b30-854a-8f328d9e8f36"
+  },
+  {
+   "key": "09ff8a9712069081",
+   "url": "https://www.brendangregg.com/usemethod.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported only via summarizer, never verbatim text",
+   "run": "92badf02-fa34-4b30-854a-8f328d9e8f36"
+  },
+  {
+   "key": "1305805894b4d9ca",
+   "url": "https://en.wikipedia.org/wiki/Shewhart_individuals_control_chart",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and Wheeler citation seen only via summary",
+   "run": "92badf02-fa34-4b30-854a-8f328d9e8f36"
+  },
+  {
+   "key": "5cd44e9b05d81abd",
+   "url": "https://ar5iv.labs.arxiv.org/html/2110.04101",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes and figures reported only via WebFetch summary",
+   "run": "92badf02-fa34-4b30-854a-8f328d9e8f36"
+  },
+  {
+   "key": "71fbfd3cae26b8f3",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Three quotes reported only through summarizer, no raw text",
+   "run": "92badf02-fa34-4b30-854a-8f328d9e8f36"
+  },
+  {
+   "key": "d5e5a0f980a2b8f7",
+   "url": "https://sre.google/workbook/alerting-on-slos/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary only; second quote's colon joins heading and bullet",
+   "run": "92badf02-fa34-4b30-854a-8f328d9e8f36"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "92badf02-fa34-4b30-854a-8f328d9e8f36",
+   "cost_usd": 0.11946639999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}

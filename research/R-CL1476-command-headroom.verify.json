@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "note": "research/R-CL1476-command-headroom.md",
+ "claims": [
+  {
+   "key": "0846d0daea2f8623",
+   "claim": "The consequence, stated now: T1 reads AMBER at once on today's stores (61.3 s alone, 141 s live).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "61.3/141 s figures only in note and docstring",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "0f7b81c11b927fd0",
+   "claim": "The line, T1 = a third of the limit (40 s for CMD-006). Basis: addendum 984's ruled \"each budget is THREE times its recorded measurement\", read backwards.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "WARN_FRACTION=1/3; CMD-006 limit 120 gives 40 s",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "159c16d3f09eb3b6",
+   "claim": "Addendum 984 is extended, not changed, and the extension is the provisional half.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "extended-not-changed wording only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "1e1509de6afb7054",
+   "claim": "Corrections to section 2, dated 2026-12-21, made with this section. The second SRE ch.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Dated section 2 corrections stated only in note",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "20ac7c04086a457b",
+   "claim": "RED when a worst reaches the limit, or a run timed out under the current release.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "RED if worst>=limit or any timed-out run",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "2ed1461ed96b2445",
+   "claim": "The M2 table and all four plants are identical, key for key, to section 5's record, and the live replay reads RED as before.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Identity of M2 table claimed only in the research note",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "314b1bdfc854c288",
+   "claim": "measures the emit the button runs, all day, without anyone pressing it (R1 alone would have read nothing for CL-1342);",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "sample_emit exists but no scheduled caller found",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "32f44d59353a3ddf",
+   "claim": "None reads a command's duration against its limit. xmr_limit is reused as the gate's alternative, not re-built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "gap statement and xmr_limit reuse only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "3a430988e69867f1",
+   "claim": "A measurement past a third of its limit has less than the ruled margin.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "docstring states past a third is under ruled margin",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "3ed4e2a26cbacfcb",
+   "claim": "6 (\"near the mean is just hopeful thinking\") and Dean & Barroso (load inflates the tail) all bear on this.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "SRE and Dean & Barroso citation only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "422d80ee4c09b186",
+   "claim": "Neither carries a decision: Dean & Barroso was cited only for the live 141 s against 61 s, which is our own measurement (1.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Dean and Barroso row NOT USED; only the note says so",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "4243dbcde2ec9712",
+   "claim": "6: rising latency leads saturation;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "SRE rising-latency claim only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "4348c72c226fac69",
+   "claim": "The code, the ruling (addendum 984, extended) and the research (TFix+, Gregg, SRE ch.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Agreement among code, ruling, research asserted in note only",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "508a83ac01a25394",
+   "claim": "6 argues against alerting on causes at all, which the recommendation meets by filing rather than paging.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "SRE argument about causes only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "6361337fc2ff5adb",
+   "claim": "No external source gives the fraction: T1 rests on our own ruling, extended, and that is the provisional half of R-CL1476-1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "no-external-fraction claim only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "7752671b8921ef93",
+   "claim": "Re-run there on the build 936ab9b7 with the same seeds (20261221, 1476, fresh 211476): GREEN.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Record shows GREEN, but build and fresh seed only in note",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "7d81feef55d7b951",
+   "claim": "That rule was ruled for release-gate budgets; extending it to run-room limits is this reading's provisional half.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "docstring: extension to run-room limits is provisional half",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "84ae1f6a6bd956a6",
+   "claim": "Agreement: the code (the duration and the limit are both recorded, and nothing compares them), the ruling (addendum 984's 3x margin) and the research (TFix+: a fixed limit goes stale as the workload grows;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "agreement statement and TFix+ only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "85e70985a89abde6",
+   "claim": "CMD-006's 120 s is left alone: widening it is refused (1.3).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/command_executor.py",
+   "why": "CMD-006 timeout still 120",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "893ee1e872581e73",
+   "claim": "6) agree on the built watch.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Built-watch agreement asserted only in the note",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "9bbc035f38dcdd8e",
+   "claim": "A single slow sample makes a work order, not a 3 a.m. call.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "AMBER files a receipt; docstring says never pages",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "a68da3dc3245b991",
+   "claim": "2ca51c02 commits it alone again: R24's seeds entry is written as the literal [20261221, 1476], the values FIXED_SEEDS holds, because the R-24 (c) census reads R24 as a literal.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl1476_headroom.py",
+   "why": "R24 seeds literal equals FIXED_SEEDS (20261221, 1476); commit SHA unchecked",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "bd16aeb9b8c89e0a",
+   "claim": "The live 141 s is read once as a replay, and nothing is tuned on it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "replay-once, nothing-tuned statement only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "c175ed7d9f5ceb92",
+   "claim": "The gate's first commit, 4e1d6f84, also carried its NON_RECORD_SITES declaration in gate_report.py.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:ad46a6c48",
+   "why": "commit message states 4e1d6f84 carried NON_RECORD_SITES declaration",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "cf657b36d1f73885",
+   "claim": "covers every runner in COMMAND_MAP, not only CMD-006.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "grade loops over every limit in command_map",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "d0d8fef2872f65cd",
+   "claim": "CMD-006, from the sampler. The WORST emit among the samples written under the release that is current at grading time.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "grade takes max wall_s under current release_id for CMD-006",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "d380407153445683",
+   "claim": "6, section 2), and the button's own failure is already filed loudly.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "docstring states files and never pages; button failure filed loudly",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "d45ab2f5cb01683a",
+   "claim": "It files a receipt, and its AMBER or RED becomes a work order through the ordinary route.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "receipt exists; no detector_changes registration or caller found",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "d4a3ff8d7df0f744",
+   "claim": "IC2E 2018;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "IC2E row marked NOT USED, only in the note",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "e5538500a6a24e04",
+   "claim": "The census requires that declaration in the same commit, and ask_readiness G1 requires a gate commit that carries the gate only. ad46a6c4 commits the gate alone, with a docstring amendment only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl1476_headroom.py",
+   "why": "Docstring records the alone-again comment-only amendment; SHA unchecked",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "e756162ac983d656",
+   "claim": "Worst, not median. Gregg (a 70% average \"can hide short bursts of 100%\"), SRE ch.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Gregg and SRE quotes only in research note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "eabaceab13cbe007",
+   "claim": "The receipt prints N with every worst, and a reading on N=1 is said to be N=1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/command_headroom.py",
+   "why": "grade line prints (N=...) with each worst",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "ec7c9b11b1a6df07",
+   "claim": "Hindsight labels: T1 comes from a ruling that predates this row (addendum 984, 2026-10-29).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 984 dated 2026-10-29, budget three times measurement",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "f35f7b636e6be7b2",
+   "claim": "6 row now names its URL, which it lacked.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "URL addition asserted only in the research note",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  },
+  {
+   "key": "fada18d44c1bc48b",
+   "claim": "It is chosen a priori, before the replay in step 4, and it is not fitted to the 61 s or the 141 s.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "a-priori choice claim appears only in note",
+   "run": "a8c56ae2-ab4d-4265-9196-ac515005a065"
+  },
+  {
+   "key": "fd5302e8a39cbbff",
+   "claim": "They disagree on the fraction, which no external source gives, and that is the provisional half of R-CL1476-1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1476-command-headroom.md",
+   "why": "Fraction disagreement and provisional half only in note",
+   "run": "83ab33e9-0dd1-47ae-9a69-83bc6532b706"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a8c56ae2-ab4d-4265-9196-ac515005a065",
+   "cost_usd": 0.3336506,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "83ab33e9-0dd1-47ae-9a69-83bc6532b706",
+   "cost_usd": 0.2593131,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
