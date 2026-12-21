@@ -125793,3 +125793,43 @@ RULINGS: none new. The entry stands under R-CL797-1 as RULED in addendum 1612; w
 FILES. adaptive_apex/governance/accepted_reds.py, tests/test_cl474_accepted_reds.py (0b713dd9); MILESTONE_LEDGER.md (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1792 — F104 / CL-1429 BUILT: the nightly backup copies the vendor cache's vintage record (the append-only vintage ledgers and their kept superseded vendor bytes, which the vendor never serves again) and keeps skipping the refetchable series cache; 8,690 files, 584.1 MB, kept on the live tree (session A5, worktree wt-A5, 2026-12-21)
+
+Session A5, worktree wt-A5. Cluster F104-NO-BACKUP, row CL-1429 (logged by A4 from F58 / CL-1423 step 2). Hand dispatched from batch B-2026-12-18 (Hussain, 2026-12-18: "approved"). Note `research/R-CL1429-backup-cache-evidence.md`. `scripts/fix_loop.py take CL-1429` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a register row worked under the hand.
+
+**The defect, file and quote.** `adaptive_apex/governance/backup.py` lines 138-139 at 26d5ab34: *`#: data/ subtrees not copied: the vendor series cache (refetchable, 6.3 GB).`* *`SKIP_DATA_DIRS = ("data/cache",)`*. The copy pruned `data/cache/` whole, so the vintage ledgers (one row per vendor publication: digest, previous digest, restatement, kept path) and `vintages/kept/*.csv` had no copy anywhere. Routed at R4 step 5 (the backup record: the 2026-12-21 copy, 5,923 files, holds no `data/cache` path). Clause (a): the class table (E) and the skip's reason ("refetchable") are two owners that disagree. The reason went stale when the vintage route arrived under the same folder.
+
+**The build (a25ee450).**
+- `backup.cache_kept(rel)`: a file under the cache is copied when it lies under a `vintages/` folder at any depth, or when `live_stores.classify` gives it any class but U.
+- `excluded` checks locks before the cache, refuses `.tmp` files under the cache, and names the rest *"the vendor cache (refetchable)"*.
+- `_store_files` walks the cache's folders instead of pruning them, and decides per file.
+- The copy, `estimate_bytes` and the quarterly `store_restore_drill` all read `_store_files`, so the record is copied, counted against free space and drilled, with no second list.
+- What it does that the check does not require (R3):
+  - it keeps `kept/*.csv`, which the class table leaves U and a class rule would lose;
+  - a vendor adapter that opens its own `vintages/` folder is copied with no edit (as `binance_ohlcv/vintages/` already shows);
+  - a vintage ledger rewritten rather than appended is now a store drill problem.
+
+**On the live tree** (this worktree's `_store_files`, read-only, 2026-12-21): 11,926 stores, of which 8,690 are cache files kept, 584.1 MB. That is 3,697 vintage ledgers, 4,610 kept files, 376 Binance vintage ledgers, 5 classed logs, 1 hand file and 2 nul-tail files. 0 vintage files are left out besides locks. The walk takes 0.38 s. The nightly copy goes from 3.49 GB (5,923 files) to about 4.07 GB, about 4.1 GB more at the ruled retention of 7 (addendum 863). The series CSVs (2,909 MB) and Binance OHLCV (3,859 MB) stay skipped.
+
+**Research, graded.** Opposing source: Ford's Cache Directory Tagging Specification (B, sells nothing; the definition restic and borg cite for `--exclude-caches`). A cache's contents *"can easily be regenerated from other "primary" data sources if it is lost"*. Its premise holds for the series cache and fails for the vintage record. Decided on the reconciled picture: copy by property, not by folder. No A source decides a backup's scope.
+
+**Proof.**
+- `tests/test_cl1429_backup_cache_evidence.py`: 13 tests. On HEAD 26d5ab34, 9 were RED and 4 green: the three refetchable twins and the class guard. The grown-ledger twin was also red on HEAD, because there was no copy to compare. With the fix, 13 passed.
+- `tests/test_backup.py` and `tests/test_backup_store_restore.py` with the plants: 56 collected, 56 passed.
+- Focused set (`tools/suite_time.py focused --paths backup.py, the test --scanners --run`): 1,000 collected, 999 passed, 1 failed. The failure is `tests/test_cl1104_scheduled_store_writes.py::test_no_scheduled_process_gains_an_in_place_write`, which names `scripts/mc_cl368_nightly_backup.py _put`, a file this build does not touch. It was already red at HEAD in F199's close -499 (CL-1104 and CL-1418 NOT_EXACT), so it is a peer's red. Raw output in `research/cl1429/focused_raw.txt`.
+- Live lane: 4 collected, 4 passed.
+
+**Not built, named.**
+- G2, the vintage record living under `cache/` at all, is design debt; a move touches the live vendor path.
+- An unclassed irreplaceable file outside a `vintages/` folder is still skipped; the U census is where it would be named.
+- The copy stays on one machine: CL-1198's off-machine half is addendum 863's LIMIT, queued with amos-assistant.
+
+**Drill step skipped (step 23):** step 1's `take` and steps 4, 11, 16 and 18's `scripts/fix_loop.py` verbs, which all refuse a row the checker has not opened. The note carries the sections they would record.
+
+RULINGS: none outstanding. The row's ruling cell reads "no". The copy set's two rules are chosen a priori, are measured in full, and gate no decision path.
+
+FILES. `adaptive_apex/governance/backup.py`, `tests/test_cl1429_backup_cache_evidence.py`, `research/R-CL1429-backup-cache-evidence.md`, `research/cl1429/focused_raw.txt` (a25ee450); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: an unclassed irreplaceable file under the cache outside a vintages folder is still skipped — `LIMIT — the U census names unclassed stores`
+LEFTOVERS: the vintage record lives under cache — `LIMIT — design debt, a move touches the live vendor path`
