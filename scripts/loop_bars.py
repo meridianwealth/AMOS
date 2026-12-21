@@ -176,13 +176,22 @@ def run_firing(firing: bs.Firing, row: Mapping, fetch, clock: Callable[[], _dt.d
 
 def order_step(root: Path, decisions: Sequence[dict], state: dict, *, live_act: bool,
                t2_status: Mapping, kill_switch: Optional[Mapping],
-               live_root_verdict: Optional[Mapping], send=None) -> List[dict]:
+               live_root_verdict: Optional[Mapping], send=None,
+               save_ahead: Optional[Callable[[dict], None]] = None) -> List[dict]:
     """The ORDER module's turn (`adaptive_apex/runtime/bar_orders.py`): every
     decision change becomes an intent, every intent passes the preflight or is
     HELD with its reasons. Only a passed intent reaches `send`, which takes
     the (intent, notional) list; the shadow loop passes no `send`."""
     from adaptive_apex.runtime import bar_orders as bo
     held = {k: int(v) for k, v in (state.get("position") or {}).items()}
+    # F268 batch 2 (CL-1188, CL-1180, CL-1249; research/R-F268-bar-loop-position.md):
+    # under --live the position follows the VENUE's fills, never the decision;
+    # an exit sells the quantity the entry filled; an order whose answer is not
+    # in holds its strategy's next order; the pending mark is saved BEFORE the
+    # send (`save_ahead`). The shadow loop (no send) is unchanged.
+    live = bool(live_act) and send is not None
+    pending = dict(state.get("pending") or {})
+    qty = {k: float(v) for k, v in (state.get("live_qty") or {}).items() if v is not None}
     out = []
     passed = []
     for it in bo.intents(decisions, held):
@@ -191,25 +200,113 @@ def order_step(root: Path, decisions: Sequence[dict], state: dict, *, live_act: 
         ks = kill_switch(it) if callable(kill_switch) else kill_switch
         pf = bo.preflight(it, live_act=live_act, t2_status=t2_status,
                           kill_switch=ks, live_root=live_root_verdict)
+        reasons = list(pf.reasons)
+        exit_qty = None
+        if live and it.strategy_id in pending:
+            reasons.append(f"CL-1249: an earlier order (client id {pending[it.strategy_id]}) "
+                           "has no answer on record; no new order until it is resolved")
+        if live and it.kind == bo.EXIT:
+            exit_qty = qty.get(it.strategy_id)
+            if not exit_qty or exit_qty <= 0:
+                reasons.append("CL-1180: no filled quantity is on record to sell")
+        ok = not reasons
         sid = it.strategy_id.split("|", 1)[0]
         row = {"module": "order", "strategy_id": it.strategy_id, "venue": it.venue,
                "symbol": it.symbol, "kind": it.kind, "bar_close": it.bar_close.isoformat(),
                "scheduled": it.decided.isoformat(), "started": it.decided.isoformat(),
                "ended": it.decided.isoformat(), "tif": bo.ORDER_TIF,
-               "state": bo.HELD if not pf.ok else "PREFLIGHT_PASSED",
-               "reasons": list(pf.reasons), "version": VERSION}
+               "state": bo.HELD if not ok else "PREFLIGHT_PASSED",
+               "reasons": reasons, "version": VERSION}
         out.append(row)
-        if pf.ok and send is not None:
+        if ok and send is not None:
             dry = ((t2_status.get("status") or {}).get(sid) or {}).get("dry_order") or {}
-            passed.append((it, dry.get("notional_gbp")))
-        # the shadow position follows the DECISION, so the next intent is a
-        # change from what the strategy decided, not from what it never held
-        held[it.strategy_id] = 1 if it.kind == bo.ENTRY else 0
+            # an ENTRY stays (intent, notional); an EXIT adds the filled quantity (CL-1180)
+            passed.append((it, dry.get("notional_gbp")) if exit_qty is None
+                          else (it, dry.get("notional_gbp"), exit_qty))
+        if not live:
+            # the SHADOW position follows the DECISION, so the next intent is a
+            # change from what the strategy decided, not from what it never held
+            held[it.strategy_id] = 1 if it.kind == bo.ENTRY else 0
     if passed:
-        for r in send(passed):
+        if live:
+            for it, *_ in passed:                         # CL-1249: write-ahead
+                pending[it.strategy_id] = _bar_client_id(it)
+            state["pending"] = pending
+            if save_ahead is not None:
+                save_ahead(state)
+        results = list(send(passed) or [])
+        for r in results:
             out.append(dict(r, module="order_result", version=VERSION))
+        if live:
+            by_sid = {str(r.get("strategy_id")): r for r in results if r.get("strategy_id")}
+            for i, (it, *_) in enumerate(passed):
+                r = by_sid.get(it.strategy_id)
+                if r is None and i < len(results) and not results[i].get("strategy_id"):
+                    r = results[i]
+                _book(it, r or {}, held, qty, pending, bo)
+    if live:
+        state["pending"] = pending
+        state["live_qty"] = qty
     state["position"] = held
     return out
+
+
+def _pending_on_record(root: Path, pending: Mapping) -> dict:
+    """CL-1249, at the start of a live pass: the pending marks saved before a
+    send, read against the ONE order journal. A mark whose client id has no
+    SUBMIT_INTENT was never sent (a death before the write-ahead intent) and
+    is dropped; one the venue REFUSED or that was proven ABSENT is dropped;
+    every other mark stays, so a bar already sent is never sent again on a
+    restart. An unreadable journal keeps every mark (fail-closed)."""
+    try:
+        from adaptive_apex.runtime import money_path, order_event_log as oel
+        rows = oel.read(str(money_path.paths("live", root=root).journal)).rows
+    except Exception:                                  # noqa: BLE001
+        return dict(pending)
+    intents = {r.get("client_order_id") for r in rows if r.get("kind") == oel.SUBMIT_INTENT}
+    over = {r.get("client_order_id") for r in rows
+            if r.get("kind") in (oel.SUBMIT_REFUSED, oel.RESOLVED_ABSENT)}
+    return {k: cid for k, cid in pending.items() if cid in intents and cid not in over}
+
+
+#: The venue answered and the order will never trade again (CL-1188).
+_ENDED = frozenset({"FILLED", "CLOSED", "CANCELED", "CANCELLED", "EXPIRED", "REJECTED",
+                    "REFUSED", "ABSENT"})
+#: A fill at or below this many base units is nothing left (R1: chosen a
+#: priori, far below any venue's lot; it absorbs float residue only).
+_QTY_EPS = 1e-12
+
+
+def _book(it, r: Mapping, held: dict, qty: dict, pending: dict, bo) -> None:
+    """One sent order's answer into the live position (CL-1188, CL-1180): an
+    ENTRY holds only what filled; an EXIT clears only what filled; an order
+    whose answer is not in stays pending and moves nothing."""
+    state = str(r.get("state") or "").upper()
+    if state not in _ENDED:                        # SENT, UNKNOWN, a lost row
+        return
+    pending.pop(it.strategy_id, None)
+    try:
+        f = float(r.get("filled_quantity") or 0.0)
+    except (TypeError, ValueError):
+        f = 0.0
+    key = it.strategy_id
+    if it.kind == bo.ENTRY:
+        if f > _QTY_EPS:
+            held[key] = 1
+            qty[key] = qty.get(key, 0.0) + f
+        elif state == "FILLED":                    # the venue's word, no quantity read
+            held[key] = 1
+    else:
+        if f > _QTY_EPS:
+            left = qty.get(key, 0.0) - f
+            if left > _QTY_EPS:
+                qty[key] = left                    # a part-filled exit keeps the rest
+            else:
+                qty.pop(key, None)
+                held[key] = 0
+        elif state == "FILLED":
+            qty.pop(key, None)
+            held[key] = 0
 
 
 def _append(path: Path, rows: Sequence[dict]) -> None:
@@ -292,18 +389,40 @@ def one_pass(root: Path, now: _dt.datetime, fetch, clock, sleep, *,
     state = _load_state(state_p)
     last_bar = {k: _dt.datetime.fromisoformat(v) for k, v in (state.get("last_bar") or {}).items()}
     reading = bs.due(holders, now, last_bar, lag_summaries(root))
+    if live_act and send is not None and state.get("pending"):
+        state["pending"] = _pending_on_record(root, state["pending"])
     out_rows = []
+    missed = dict(state.get("missed") or {})
     for f in reading.firings:
         sid = f.holder.strategy_id.split("|", 1)[0]
-        out_rows.append(run_firing(f, by_id[sid], fetch, clock, sleep))
+        row_f = run_firing(f, by_id[sid], fetch, clock, sleep)
+        out_rows.append(row_f)
+        # the bar was ATTEMPTED; whether it was OBSERVED is its own cursor
         last_bar[f.holder.strategy_id] = f.bar_close
+        if row_f.get("decision") is None and str(row_f.get("why", "")).startswith("MISSING"):
+            # CL-1191: the give-up IS the end of the action window, so the
+            # missed bar is not re-fired on a stale read; it is recorded as
+            # an EXPIRED opportunity, apart from the decided bars
+            missed[f.holder.strategy_id] = f.bar_close.isoformat()
+            out_rows.append({"module": "expired_opportunity", "strategy_id": f.holder.strategy_id,
+                             "venue": row_f.get("venue"), "symbol": f.holder.symbol,
+                             "bar_close": f.bar_close.isoformat(),
+                             "scheduled": row_f.get("scheduled"), "started": row_f.get("started"),
+                             "ended": row_f.get("ended"), "why": row_f.get("why"),
+                             "version": VERSION})
+        elif row_f.get("decision") is not None:
+            state.setdefault("last_observed", {})[f.holder.strategy_id] = f.bar_close.isoformat()
+    state["missed"] = missed
     decided_rows = [r for r in out_rows if r.get("module") == MODULE]
     if closes is not None:
         closes.update({r["strategy_id"]: r.get("broker_close") for r in decided_rows})
     if decided_rows:
         out_rows.extend(order_step(root, decided_rows, state, live_act=live_act,
                                    t2_status=_t2_status(root), kill_switch=_kill_switch(root),
-                                   live_root_verdict=_live_root_verdict(root), send=send))
+                                   live_root_verdict=_live_root_verdict(root), send=send,
+                                   save_ahead=lambda st: _save_state(state_p, dict(
+                                       st, last_bar={k: v.isoformat()
+                                                     for k, v in last_bar.items()}))))
     last_beat = state.get("heartbeat_at")
     beat_due = (last_beat is None or
                 (now - _dt.datetime.fromisoformat(last_beat)).total_seconds() >= HEARTBEAT_S)
@@ -351,15 +470,16 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
         if not gate.get("ok"):
             return [{"state": "REFUSED", "reasons": [f"F105: {gate.get('reason')}"]}]
         by_venue: Dict[str, list] = {}
-        for it, notional in passed:
-            by_venue.setdefault(it.venue, []).append((it, notional))
+        for it, notional, *rest in passed:
+            # F268 / CL-1180: an EXIT carries the quantity its entry filled
+            by_venue.setdefault(it.venue, []).append((it, notional, rest[0] if rest else None))
         for venue, items in by_venue.items():
             lock = account_lock.AccountLock(venue, lock_dir=str(money_path.paths("live").lock_dir))
             try:
                 lock.acquire(started=_dt.datetime.now(UTC).isoformat(), entry_point="loop_bars")
             except account_lock.AccountLockHeld as exc:
                 rows += [{"strategy_id": it.strategy_id, "state": "REFUSED",
-                          "reasons": [str(exc)[:200]]} for it, _ in items]
+                          "reasons": [str(exc)[:200]]} for it, *_ in items]
                 continue
             try:
                 journal = oel.OrderEventLog(str(money_path.paths("live").journal),
@@ -367,8 +487,13 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
                 adapter = build_live_adapter(venue, {})
                 adapter.connect()
                 reqs = []
-                for it, notional in items:
+                for it, notional, exit_qty in items:
                     px = decisions_close(it.strategy_id)
+                    if exit_qty:
+                        # CL-1180: an exit sells what the entry FILLED, never pilot / price
+                        sess = order_session.resolve(it.symbol, venue, _dt.datetime.now(UTC))
+                        reqs.append((it, bo.order_request(it, float(exit_qty), sess)))
+                        continue
                     if not notional or not px:
                         rows.append({"strategy_id": it.strategy_id, "state": "REFUSED",
                                      "reasons": ["no T2 pilot notional or no broker close to size by"]})
@@ -381,7 +506,7 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
                 rows += [o.as_dict() for o in outs]
             except Exception as e:                   # recorded, never silent
                 rows += [{"strategy_id": it.strategy_id, "state": "REFUSED",
-                          "reasons": [f"{type(e).__name__}: {str(e)[:160]}"]} for it, _ in items]
+                          "reasons": [f"{type(e).__name__}: {str(e)[:160]}"]} for it, *_ in items]
             finally:
                 lock.release()
         return rows

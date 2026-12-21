@@ -90,7 +90,9 @@ class OrderOutcome:
                 "venue": self.intent.venue, "kind": self.intent.kind,
                 "state": self.state, "client_order_id": self.client_order_id,
                 "order_id": self.order_id, "reasons": list(self.reasons),
-                "polls": self.polls, "resolution": self.resolution, "tif": ORDER_TIF}
+                "polls": self.polls, "resolution": self.resolution, "tif": ORDER_TIF,
+                # F268 / CL-1188: what the venue says FILLED, for the position
+                "filled_quantity": (self.status or {}).get("filled_quantity")}
 
 
 def intents(decisions: Sequence[Mapping], held: Mapping[str, int]) -> List[Intent]:
@@ -149,18 +151,66 @@ def order_request(intent: Intent, quantity: float, session, *, router=None) -> d
     return req
 
 
+#: F268 / CL-1190: the venues whose order payload CARRIES the engine deadline
+#: (`live_kraken_adapter` sends `deadline` from `deadline_epoch`; the IBKR
+#: payload has no deadline field, R-CL536's A-row on the 2.41.0 spec). Only
+#: for these is "past the deadline and the lookup is empty" a proof of absence.
+#: A fact read from the adapters' payload code, not a chosen figure.
+DEADLINE_VENUES = frozenset({"kraken"})
+#: The venue's own words for an order that will never trade again.
+TERMINAL_STATUSES = frozenset({"FILLED", "CLOSED", "CANCELED", "CANCELLED", "EXPIRED", "REJECTED"})
+#: CL-1256: the IBKR adapter's `lifecycle` for "the venue answered: no such order".
+NEVER_EXISTED = "never_existed"
+REFUSED = "REFUSED"
+
+
+def _note(journal, kind, **kw) -> bool:
+    """A journal row written AFTER the send: best effort. An order that exists
+    is never turned into a refusal by a failed write (T2's rule); the caller
+    records that the row was lost."""
+    try:
+        journal.append(kind, **kw)
+        return True
+    except Exception:                                # noqa: BLE001
+        return False
+
+
 def send_all_then_poll(requests: Sequence[tuple], adapter, journal, *,
                        clock: Callable[[], float], sleep: Callable[[float], None],
-                       client_id_of: Callable[[Intent], str]) -> List[OrderOutcome]:
+                       client_id_of: Callable[[Intent], str],
+                       clock_verified: bool = False) -> List[OrderOutcome]:
     """Send every (intent, request) first, then poll the sent ones together.
 
     The intent is journaled BEFORE its send; an unwritable intent refuses that
-    order. A send that raises leaves the order UNKNOWN and it is resolved by
-    client id through `submit_resolution`, never re-sent. Polling stops for an
-    order at its first terminal answer, and for all at the latest deadline plus
-    `submit_resolution.GRACE_SECONDS`."""
+    order. Polling stops for an order at its first terminal answer, and for
+    all at the latest deadline plus `submit_resolution.GRACE_SECONDS`.
+
+    F268 batch 1 (CL-1189, CL-1190, CL-1256, CL-1257, CL-1335) — each answer's
+    meaning is its OWNER's, never restated here
+    (`research/R-F268-bar-order-lifecycle.md`):
+
+    * a send that raises is classed by `venue_errors.refusal_of` (as T2 and the
+      live bot do): PERMANENT or TRANSIENT is the venue's decision, journaled
+      SUBMIT_REFUSED and never looked for; anything else leaves the order
+      UNKNOWN (SUBMIT_UNKNOWN), resolved by client id, never re-sent;
+    * an ACK that carries no venue order id is not an answer: it is journaled
+      SUBMIT_UNKNOWN and resolved by client id like a lost answer (CL-1189);
+    * absence is `submit_resolution.resolve`'s, on ITS conditions: the deadline
+      only for a venue whose payload carried it (`DEADLINE_VENUES`), the clock
+      only as verified by the caller (`clock_verified`, default False), and the
+      empty lookups of one call counted as ONE tick, its own "separate ticks"
+      (CL-1190; T2 counts runs the same way, `t2_unknown_orders`);
+    * a status read whose `lifecycle` is `never_existed` is recorded
+      (ORDER_STATUS NOT_FOUND) and the order goes to the client-id lookup,
+      never straight to ABSENT (CL-1256); `lookup_failed` stays "not an answer";
+    * every answer reached after the send is journaled — ORDER_STATUS for a
+      terminal status, RESOLVED_ADOPTED / RESOLVED_ABSENT for a resolution,
+      LOOKUP for each client-id lookup — so a restart or a reconciler can
+      replay it (CL-1257)."""
+    from adaptive_apex.execution.venue_errors import RejectionClass, refusal_of
     from adaptive_apex.runtime import order_event_log as oel
     outs: List[OrderOutcome] = []
+    deadline_of: Dict[str, Optional[float]] = {}
     for intent, req in requests:
         cid = client_id_of(intent)
         req = dict(req, client_order_id=cid)
@@ -175,19 +225,50 @@ def send_all_then_poll(requests: Sequence[tuple], adapter, journal, *,
             outs.append(OrderOutcome(intent, "REFUSED", cid,
                                      reasons=(f"intent unwritable: {type(e).__name__}",)))
             continue
+        keys = dict(client_order_id=cid, symbol=intent.symbol, venue=intent.venue,
+                    strategy_id=intent.strategy_id.split("|", 1)[0], sender="bar_loop")
+        deadline_of[cid] = (req.get("deadline_epoch")
+                            if str(intent.venue).lower() in DEADLINE_VENUES else None)
         try:
             ack = adapter.submit_order(req)
-            oid = (ack or {}).get("order_id")
-            journal.append(oel.SUBMIT_ACK, client_order_id=cid, order_id=oid, sender="bar_loop")
-            outs.append(OrderOutcome(intent, SENT, cid, oid))
-        except Exception as e:                       # the answer is lost: UNKNOWN
+        except Exception as e:
+            ref = refusal_of(e)
+            if ref.rejection_class in (RejectionClass.PERMANENT, RejectionClass.TRANSIENT):
+                # CL-1335: the venue DECIDED; nothing exists to look for
+                ok = _note(journal, oel.SUBMIT_REFUSED, rejection_class=ref.rejection_class.value,
+                           reason=ref.detail, **keys)
+                outs.append(OrderOutcome(intent, REFUSED, cid, reasons=(
+                    f"venue refused ({ref.rejection_class.value}): {ref.detail[:120]}",)
+                    + (() if ok else ("SUBMIT_REFUSED not journaled",))))
+                continue
             journal.append(oel.SUBMIT_UNKNOWN, client_order_id=cid, sender="bar_loop",
+                           rejection_class=ref.rejection_class.value,
                            error=f"{type(e).__name__}: {str(e)[:120]}")
             outs.append(OrderOutcome(intent, sr.UNKNOWN, cid,
                                      reasons=(f"submit answer lost: {type(e).__name__}",)))
+            continue
+        oid = (ack or {}).get("order_id")
+        if oid in (None, "", "UNKNOWN"):
+            # CL-1189: an acknowledgement with no venue id cannot be polled;
+            # it is resolved by client id, as a lost answer is
+            ok = _note(journal, oel.SUBMIT_UNKNOWN, client_order_id=cid, sender="bar_loop",
+                       error="acknowledged without a venue order id")
+            outs.append(OrderOutcome(intent, sr.UNKNOWN, cid, reasons=(
+                "acknowledged without a venue order id: resolved by client id",)
+                + (() if ok else ("SUBMIT_UNKNOWN not journaled",))))
+            continue
+        _note(journal, oel.SUBMIT_ACK, client_order_id=cid, order_id=oid, sender="bar_loop")
+        outs.append(OrderOutcome(intent, SENT, cid, oid))
     deadline = max([o.intent.decided.timestamp() + DEADLINE_SECONDS for o in outs] or [0.0])
     stop_at = deadline + sr.GRACE_SECONDS
-    empties: Dict[str, int] = {}
+    # CL-1190: one call is ONE tick; its empty lookups count once
+    empty_this_run: Dict[str, bool] = {}
+
+    def _keys(o):
+        return dict(client_order_id=o.client_order_id, symbol=o.intent.symbol,
+                    venue=o.intent.venue, strategy_id=o.intent.strategy_id.split("|", 1)[0],
+                    sender="bar_loop")
+
     while True:
         open_ = [o for o in outs if o.state in (SENT, sr.UNKNOWN)]
         if not open_:
@@ -199,9 +280,21 @@ def send_all_then_poll(requests: Sequence[tuple], adapter, journal, *,
                     st = adapter.get_order_status(o.order_id)
                 except Exception:                    # a failed read is not an answer
                     continue
-                if str((st or {}).get("status", "")).upper() in {"FILLED", "CLOSED", "CANCELED",
-                                                                  "CANCELLED", "EXPIRED", "REJECTED"}:
-                    o.status, o.state = st, str(st.get("status")).upper()
+                word = str((st or {}).get("status", "")).upper()
+                if word in TERMINAL_STATUSES:
+                    o.status, o.state = st, word
+                    if not _note(journal, oel.ORDER_STATUS, venue_order_id=str(o.order_id),
+                                 status=word, filled_quantity=(st or {}).get("filled_quantity"),
+                                 **_keys(o)):
+                        o.reasons += ("terminal ORDER_STATUS not journaled",)
+                elif str((st or {}).get("lifecycle", "")) == NEVER_EXISTED:
+                    # CL-1256: the venue's answer is recorded, then asked by
+                    # client id; never ABSENT on this alone
+                    _note(journal, oel.ORDER_STATUS, venue_order_id=str(o.order_id),
+                          status=word or "NOT_FOUND", lifecycle=NEVER_EXISTED, **_keys(o))
+                    o.status, o.state = st, sr.UNKNOWN
+                    o.reasons += (f"venue answered no such order {o.order_id}: "
+                                  "resolved by client id",)
                 continue
             finder = getattr(adapter, "find_order_by_client_id", None)
             found, failed = None, finder is None
@@ -211,17 +304,27 @@ def send_all_then_poll(requests: Sequence[tuple], adapter, journal, *,
                 except Exception:
                     failed = True
             if found is None and not failed:
-                empties[o.client_order_id] = empties.get(o.client_order_id, 0) + 1
-            res = sr.resolve(found=found, lookup_failed=failed,
-                             empty_lookups=empties.get(o.client_order_id, 0), now=clock(),
-                             deadline=o.intent.decided.timestamp() + DEADLINE_SECONDS,
-                             clock_verified=True)
+                empty_this_run[o.client_order_id] = True
+            empties = 1 if empty_this_run.get(o.client_order_id) else 0
+            _note(journal, oel.LOOKUP, outcome=("found" if found is not None else
+                                                "failed" if failed else "empty"),
+                  empty_runs=empties, run_id=getattr(journal, "run_id", None),
+                  venue_order_id=(str(found.get("order_id")) if isinstance(found, Mapping)
+                                  and found.get("order_id") else None), **_keys(o))
+            res = sr.resolve(found=found, lookup_failed=failed, empty_lookups=empties,
+                             now=clock(), deadline=deadline_of.get(o.client_order_id),
+                             clock_verified=bool(clock_verified))
             o.resolution = res.verdict
             if res.verdict == sr.ADOPT:
                 o.state, o.status = SENT, res.venue_status
                 o.order_id = (res.venue_status or {}).get("order_id")
+                if not _note(journal, oel.RESOLVED_ADOPTED, venue_order_id=str(o.order_id),
+                             reason=res.basis, **_keys(o)):
+                    o.reasons += ("RESOLVED_ADOPTED not journaled",)
             elif res.verdict == sr.ABSENT:
                 o.state = sr.ABSENT
+                if not _note(journal, oel.RESOLVED_ABSENT, reason=res.basis, **_keys(o)):
+                    o.reasons += ("RESOLVED_ABSENT not journaled",)
         if clock() >= stop_at:
             for o in outs:
                 if o.state in (SENT, sr.UNKNOWN):
