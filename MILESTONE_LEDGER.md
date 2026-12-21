@@ -126157,7 +126157,8 @@ FILES. `adaptive_apex/testing/eb_width.py` (new), `adaptive_apex/testing/promoti
 RULINGS: R-CL1440-1 PROVISIONAL, self-resolved; note READY. For Hussain to confirm: C-O9's factor stays on its 1.0 prior, and the forward fold is reported in the basis, not applied, until forward evidence narrows the bound. The ask goes through amos-assistant.
 
 LEFTOVERS:
-- R-CL1440-1, the READY ask (keep the factor dropped, report the fold), put to Hussain `CL-1440` (RULING)
+~~- R-CL1440-1, the READY ask (keep the factor dropped, report the fold), put to Hussain `CL-1440` (RULING)~~ *(struck 2026-12-21, A5: the parenthetical inside the text left the line untagged for handoff_check L; restated below)*
+- R-CL1440-1, the READY ask to keep the factor dropped and report the fold, put to Hussain `CL-1440` (RULING)
 
 FILES. 7e7461ab, 3a99532b, 74304d27: `adaptive_apex/prospecting/edge_life.py` (new), `adaptive_apex/prospecting/life_remaining.py`, `adaptive_apex/research/readback_census.py`, `scripts/run_prospecting.py`, `tests/test_cl1440_edge_life.py`. Research: `research/R-CL1440-1-edge-life-four-steps.md` with its `.refetch.json` and `.verify.json` (af316b35, 21036ebf, 50c5a813). `MILESTONE_LEDGER.md` (this addendum).
 
