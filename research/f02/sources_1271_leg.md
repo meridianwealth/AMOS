@@ -1,0 +1,21 @@
+# Source leg for R-F02 CL-1271 (g3 / g4 lines, extraction comparison): the research-leg report, as returned 2026-12-21 (session A14)
+
+Fetched by a research-leg subagent of session A14, 2026-12-21. The quotes are the leg's own.
+
+The leg read our stores first: research/R-CL978-walk-forward-basis.md §2 holds full-text quotes of Bailey et al. (PBO), Harvey & Liu, and Wiecki et al. (IS/OOS Sharpe "R²=0.02", B, Quantopian). R-CL396 and R-CL1433-1 cite Longin & Solnik at abstract depth. Suhonen is graded A in R-CL242 and B in R-L023, which is an existing contradiction under R4(a).
+
+The PDFs of PBO, DSR and Harvey & Liu came back but their text could not be extracted. SSRN and O'Reilly returned 403. Every row below marked abstract-only is NOT USED for a decision. Where the decision needs Bailey et al. and Harvey & Liu in full text, the note carries those quotes from R-CL978 §2 BY SECTION, re-read in step 2.
+
+| Source | URL | Grade | Depth | Quote(s) | Bears on |
+|---|---|---|---|---|---|
+| Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting", J. Comp. Finance 20(4) 2017 | https://scholarworks.wmich.edu/math_pubs/42 | A | ABSTRACT ONLY this run (full text in R-CL978 §2) | "Standard statistical techniques designed to prevent regression overfitting, such as hold-out, tend to be unreliable and inaccurate in the context of investment backtests." | g3: a single OOS/IS ratio is a hold-out-type gate |
+| Bailey et al., "Pseudo-Mathematics and Financial Charlatanism", Notices AMS 61(5) 2014 | https://scholarworks.wmich.edu/math_pubs/40/ | A | ABSTRACT ONLY | "The higher the number of configurations tried, the greater is the probability that the backtest is overfit." / "Under memory effects, backtest overfitting leads to negative expected returns out-of-sample, rather than zero performance." | extraction: every variant tried is a configuration |
+| AGAINST a fixed g3 line: Jacquier, Muhle-Karbe & Mulligan, arXiv 2501.03938 | https://arxiv.org/abs/2501.03938v3 | E (preprint) | ABSTRACT ONLY | "the out-of-sample "replication ratio" diminishes for complex strategies with many assets based on many weak rather than a few strong trading signals, and increases when more training data is used." | the expected OOS/IS ratio depends on complexity and on training length |
+| Pardo (2008) walk-forward efficiency, as relayed by the quantammsim docs | https://quantammsim.readthedocs.io/en/latest/tutorials/walk_forward_analysis.html | C (Pardo himself is B: he sells books and trading software) | SECOND-HAND | "Rules of thumb (Pardo, 2008):" "WFE > 0.5 — Suggests robustness" ... "WFE < 0.3 — Red flag." | g3: the 0.5 line is a rule of thumb, never leaned on |
+| Suhonen, Lennkh & Perez, JPM 2017 | https://alphaarchitect.com/?p=36892 | not graded | NOT READ (403) | none | NOT USED |
+| López de Prado, AFML ch. 3, as quoted by Hudson & Thames | https://hudsonthames.org/meta-labeling-a-toy-example/ | B (H&T sell MLFinLab, ArbitrageLab and PortfolioLab, and a backtesting course) | SECOND-HAND | "We do not want the ML algorithm to learn the side, just to tell us what is the appropriate size." | extraction: meta-labeling is sizing or abstention on a fixed entry. Its overfitting claim is untested |
+| Longin & Solnik, JF 56(2) 2001 | https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:2:p:649-676 | A | ABSTRACT ONLY | correlation rises in bear markets, not bull markets; normality is rejected for the negative tail | g4: tail and body correlation differ. Gives no threshold |
+| Patton, JFEc 2(1) 2004 | https://econpapers.repec.org/RePEc:oup:jfinec:v:2:y:2004:i:1:p:130-168 | A | ABSTRACT ONLY | "stock returns appear to be more highly correlated during market downturns than during market upturns." / "For short sales-constrained investors the gains are limited." | g4: modest gains for a long-only investor |
+| Ang & Chen, JFE 63(3) 2002 | https://ideas.repec.org/a/eee/jfinec/v63y2002i3p443-494.html | A | NOT READ (no abstract) | none | NOT USED |
+
+UNSOURCED: any numeric g4 admission line (none found in the literature); a measured cost per added exit or sizing variant (grade E, worth pre-registering); a measured basis for a g3 line at 0.5 or 0.6 (Pardo's rule of thumb only, second-hand).

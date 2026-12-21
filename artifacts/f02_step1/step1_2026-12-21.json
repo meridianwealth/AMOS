@@ -1,0 +1,175 @@
+{
+ "cl1163": {
+  "w1_historical_only": {
+   "E0": false,
+   "E1": false,
+   "E2": false,
+   "E3": false,
+   "per_symbol": {
+    "ISUS": "ISUS: effective 16.93bp vs quoted 15.62bp over 2 execution(s) \u2014 +1.30bp \u2014 within 3.0bp; at least one quote was STALE"
+   },
+   "stressor_present": false,
+   "truth": "no stressor: two legs, opposite signs"
+  },
+  "w2_one_btc_price_improved": {
+   "E0": true,
+   "E1": false,
+   "E2": false,
+   "E3": true,
+   "per_symbol": {
+    "BTC-USD": "BTC-USD: effective 0.00bp vs quoted 20.00bp over 1 execution(s) \u2014 -20.00bp \u2014 price improvement, not the E2-4 stressor; fewer than 3 executions, so no pattern is claimed",
+    "ISUS": "ISUS: effective 16.93bp vs quoted 15.62bp over 2 execution(s) \u2014 +1.30bp \u2014 within 3.0bp; at least one quote was STALE"
+   },
+   "stressor_present": false,
+   "truth": "no stressor: price improvement (R05 case)"
+  },
+  "w3_one_fill_at_ask": {
+   "E0": false,
+   "E1": false,
+   "E2": false,
+   "E3": false,
+   "per_symbol": {
+    "BTC-USD": "BTC-USD: effective 20.00bp vs quoted 20.00bp over 1 execution(s) \u2014 +0.00bp \u2014 within 3.0bp",
+    "ISUS": "ISUS: effective 16.93bp vs quoted 15.62bp over 2 execution(s) \u2014 +1.30bp \u2014 within 3.0bp; at least one quote was STALE"
+   },
+   "stressor_present": false,
+   "truth": "no stressor: at the quote"
+  },
+  "w4_one_isus_7bp_worse": {
+   "E0": true,
+   "E1": false,
+   "E2": false,
+   "E3": true,
+   "per_symbol": {
+    "ISUS": "ISUS: effective 20.28bp vs quoted 17.08bp over 3 execution(s) \u2014 +3.20bp \u2014 WORSE than quoted; fewer than 3 executions, so no pattern is claimed; at least one quote was STALE"
+   },
+   "stressor_present": false,
+   "truth": "no stressor: one of three ISUS legs worse, one improved"
+  },
+  "w5_btc_three_worse": {
+   "E0": true,
+   "E1": true,
+   "E2": true,
+   "E3": true,
+   "per_symbol": {
+    "BTC-USD": "BTC-USD: effective 26.33bp vs quoted 20.00bp over 3 execution(s) \u2014 +6.33bp \u2014 WORSE than quoted",
+    "ISUS": "ISUS: effective 16.93bp vs quoted 15.62bp over 2 execution(s) \u2014 +1.30bp \u2014 within 3.0bp; at least one quote was STALE"
+   },
+   "stressor_present": true,
+   "truth": "STRESSOR: three BTC fills each worse"
+  },
+  "w6_btc_worse_masked_by_eth_improved": {
+   "E0": false,
+   "E1": true,
+   "E2": false,
+   "E3": false,
+   "per_symbol": {
+    "BTC-USD": "BTC-USD: effective 26.33bp vs quoted 20.00bp over 3 execution(s) \u2014 +6.33bp \u2014 WORSE than quoted",
+    "ETH-USD": "ETH-USD: effective 13.00bp vs quoted 20.00bp over 3 execution(s) \u2014 -7.00bp \u2014 price improvement, not the E2-4 stressor; fewer than 3 executions, so no pattern is claimed",
+    "ISUS": "ISUS: effective 16.93bp vs quoted 15.62bp over 2 execution(s) \u2014 +1.30bp \u2014 within 3.0bp; at least one quote was STALE"
+   },
+   "stressor_present": true,
+   "truth": "STRESSOR on BTC, masked when pooled with ETH improvement"
+  },
+  "w7_btc_nine_worse_one_improved": {
+   "E0": true,
+   "E1": false,
+   "E2": false,
+   "E3": true,
+   "per_symbol": {
+    "BTC-USD": "BTC-USD: effective 25.70bp vs quoted 20.00bp over 10 execution(s) \u2014 +5.70bp \u2014 WORSE than quoted; fewer than 3 executions, so no pattern is claimed",
+    "ISUS": "ISUS: effective 16.93bp vs quoted 15.62bp over 2 execution(s) \u2014 +1.30bp \u2014 within 3.0bp; at least one quote was STALE"
+   },
+   "stressor_present": true,
+   "truth": "STRESSOR arguably: 9 of 10 worse, mean +5.7bp"
+  },
+  "w8_three_improved_large": {
+   "E0": true,
+   "E1": false,
+   "E2": false,
+   "E3": true,
+   "per_symbol": {
+    "BTC-USD": "BTC-USD: effective 5.00bp vs quoted 20.00bp over 3 execution(s) \u2014 -15.00bp \u2014 price improvement, not the E2-4 stressor; fewer than 3 executions, so no pattern is claimed",
+    "ISUS": "ISUS: effective 16.93bp vs quoted 15.62bp over 2 execution(s) \u2014 +1.30bp \u2014 within 3.0bp; at least one quote was STALE"
+   },
+   "stressor_present": false,
+   "truth": "no stressor: consistent price improvement"
+  }
+ },
+ "cl1271": {
+  "fails": 7160,
+  "fails_run_on_max": "2026-12-19",
+  "g3_resolution_notes": [
+   "62 paper daily returns < horizon 63 (periods counted 63)",
+   "denominator g3_in_sample not persisted on the pass row (pre-13B); the ratio cannot be formed like-for-like"
+  ],
+  "g3_resolutions": 7,
+  "g3_resolutions_scored": 0,
+  "pass_g3_measured": 34,
+  "pass_g3_none": 23,
+  "pass_g3_sorted": [
+   0.461,
+   0.793,
+   0.804,
+   0.884,
+   0.904,
+   0.914,
+   0.943,
+   1.095,
+   1.135,
+   1.147,
+   1.156,
+   1.244,
+   1.253,
+   1.269,
+   1.295,
+   1.371,
+   1.393,
+   1.463,
+   1.468,
+   1.487,
+   1.502,
+   1.504,
+   1.521,
+   1.563,
+   1.647,
+   1.663,
+   1.718,
+   1.739,
+   1.761,
+   1.812,
+   1.934,
+   1.936,
+   2.025,
+   2.16
+  ],
+  "pass_g4_measured": 9,
+  "pass_g4_sorted": [
+   0.177,
+   0.276,
+   0.363,
+   0.407,
+   0.416,
+   0.485,
+   0.531,
+   0.554,
+   0.704
+  ],
+  "pass_g4_trivially_passed": 0,
+  "passes": 57,
+  "passes_run_on": [
+   "2026-08-28",
+   "2026-10-29"
+  ],
+  "refused_by_g3_line": {
+   "0.3": 0,
+   "0.5": 1,
+   "0.6": 1
+  },
+  "refused_by_g4_line": {
+   "0.3": 7,
+   "0.5": 3,
+   "0.7": 1
+  }
+ }
+}
