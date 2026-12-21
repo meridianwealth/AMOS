@@ -279,8 +279,10 @@ def instrument_keys(symbol) -> list:
     carry, `BTC-USD.CC`; `research/regime_proposals.vendor_symbol` is the
     estate's convention), the bare symbol too (`BTC-USD`, the live loop's
     spelling). A stop under EITHER holds the order. A dotted share class
-    carried bare (`BRK.B`) also reads `BRK`: that over-holds, never
-    under-holds, and is a stated limit."""
+    carried bare (`BRK.B`) also reads `BRK`: that over-holds, and is a stated
+    limit. Alone this UNDER-holds one way: a stop written in the vendor
+    spelling never reaches an order carried bare (CL-1473). `order_reading`
+    therefore reads `instrument_stop_keys`, which adds those stops."""
     key = scope_id_key("INSTRUMENT", symbol)
     if key is None:
         return []
@@ -290,6 +292,39 @@ def instrument_keys(symbol) -> list:
         if bare and bare != key:
             out.append(bare)
     return out
+
+
+def instrument_stop_keys(global_path, symbol) -> list:
+    """The keys an INSTRUMENT stop for this order may stand under, read per order
+    (F204 / CL-1473, R-CL796-4 as O4d, PROVISIONAL;
+    research/R-CL796-scoped-stop-rulings-four-steps.md): `instrument_keys`
+    (the order's spelling and its bare form) and, for an order carried BARE
+    (no dot: the live loop's `BTC-USD`), every stop that exists beside the
+    GLOBAL file under a dotted spelling whose bare form is the order's
+    (`kill_switch_INSTRUMENT_BTC-USD.CC.json`). Before this, a stop written in
+    the vendor spelling held the bar loop's `BTC-USD.CC` orders and never the
+    live loop's `BTC-USD` one, an under-hold. A full-spelling stop (`SU.PA`)
+    now also holds an order carried bare (`SU`), which does not say which
+    listing it is: an over-hold, never a hold of another full spelling
+    (`SU.TO`). Only files that EXIST are added, so a missing scoped file still
+    never stops (CL-230). One directory listing, and only for a bare order."""
+    keys = instrument_keys(symbol)
+    if not keys or "." in keys[0]:
+        return keys
+    prefix = f"kill_switch_{_sanitize_scope_key('INSTRUMENT_' + keys[0])}."
+    base = Path(global_path).parent
+    try:
+        names = sorted(p.name for p in base.iterdir()
+                       if p.name.startswith(prefix) and p.name.endswith(".json"))
+    except OSError:
+        names = []
+    for name in names:
+        suffix = name[len(prefix):-len(".json")]
+        if suffix and "." not in suffix:
+            key = f"{keys[0]}.{suffix}"
+            if key not in keys and scoped_path(global_path, "INSTRUMENT", key).name == name:
+                keys.append(key)
+    return keys
 
 
 def scoped_path(global_path, scope: str, scope_id) -> Path:
@@ -333,7 +368,7 @@ def order_reading(global_path, *, venue=None, instrument=None,
     targets = ([("GLOBAL", None, KillSwitch(str(global_path)))]
                if include_global else [])
     for scope, sid in zip(ORDER_SCOPES, (venue, instrument, strategy_id)):
-        keys = (instrument_keys(sid) if scope == "INSTRUMENT"
+        keys = (instrument_stop_keys(global_path, sid) if scope == "INSTRUMENT"
                 else [k for k in [scope_id_key(scope, sid)] if k is not None])
         for key in keys:
             targets.append((scope, key, scoped_switch(global_path, scope, key)))
