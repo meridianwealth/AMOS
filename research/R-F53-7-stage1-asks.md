@@ -332,3 +332,36 @@ was scored (K2; X07; the code). Line 179's "176 scenarios scored" is stale again
 is a wording note through §46.3's own route, put to him. Reason: O2 would let unscored scenarios count
 toward a floor that exists to measure coverage. Provisional build: none in code; the code already reads
 O1.
+
+## 4. Step 4a — pre-registration (committed before any gate code is written)
+
+**Gate:** `scripts/mc_f53_7_stage1_asks.py`, committed ALONE after this section and before any run.
+**Seeds:** fixed 20261221; fresh 7731 (chosen now, before any run); Pocock calibration seed 1221 at
+4,000 worlds (IR 0, rho 0). 2,000 worlds a cell.
+
+**Leg A (R-CL1159-1).** AR(1) normal excess, sd 0.00992 a period (the audit's measured sd), book IR
+0 / 0.5 / 1 / 2 a year over 365 periods, rho 0 and 0.2, 12 windows of 63. O0 through the SHIPPED
+`s42_instruments.windows` (MET if any window's lower > 0); O0-1 window 1 alone; O5 Pocock, one look a
+window, constant calibrated on its own seed; O6 one look over 252 periods.
+- PLANT A (must be RED): O0 read every window false-passes >= 0.30 at IR 0, rho 0.
+- H-A1: O5's false pass at IR 0, rho 0 <= 0.06, on both seeds.
+- H-A2: O5's power at IR 1, rho 0 >= O0-1's + 0.20, on both seeds.
+- TRIGGER (not a pass/fail): O5's false pass at rho 0.2 > 0.10 on either seed → §3.3's recommendation
+  adds a long-run variance plug-in before it is put to him.
+
+**Leg B (R-CL1182-1).** One fixed window through the SHIPPED `continuation`; the equity that turns
+it MET, by bisection, at par and at 0.5. H-B: the ratio is 2.000 (to 1e-3). An identity check that the
+rate enters LOW linearly and nothing else moves.
+
+**Leg C (R-CL1227-1).** 84 decisions a world (window 1's count); the true lag has median 1, 2 or 4
+days; 60 of 84 carry a witness note added a gap (exponential, mean 2 days) BEFORE the ask, 3 of 60
+post-date the decision and are dropped (all three proportions measured in step 1, the gap chosen a
+priori). The shipped median rule (<= 2 days).
+- PLANT C (must be RED): back-filled asks dated the day decided read MET >= 0.90 at a true median of 4.
+- H-C1: the witnessed bound reads MET <= 0.05 at a true median of 4, on both seeds.
+- Reported, not judged: the witnessed bound's MET rate at true medians 1 and 2 (its cost).
+
+**Verdict rule.** A recommendation stands only if its legs' plants are RED and its H's hold on BOTH
+seeds. A failure is recorded and the recommendation is withdrawn or restated, never the criterion.
+CL-1123, CL-1125, CL-1219 and CL-1253 move no simulable figure (each is a reading of the record), so
+no leg tests them; their evidence is steps 1-3.
