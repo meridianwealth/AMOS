@@ -10,7 +10,6 @@ by a reader other than A1 and amos-assistant"*. Prior notes, read and not repeat
 **The block is not scored here.** Nothing below computes S1-S4 on the block or a verdict; the counts are events
 per day and direction only.
 
-**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -186,3 +185,39 @@ one failing coordinator in three passed by the loss alone.
 
 Nothing about S1, S2 or S4, nor about the real coordinator's chase rate (no event is read); chases are modelled
 as uniform over days, which a real block with weekends is not.
+
+## 5. Step 4 results, against the pre-registration at c03dd21e (gate committed alone at 20ba2b21)
+
+Gate `scripts/mc_cl616_8_partial_block.py` at 20ba2b21, seeds 6168, 20261221 and fresh 2026122116, D 50,000 per m;
+record `artifacts/gate/mc_cl616_8_partial_block_run1.json`.
+
+**Verdict by the pre-registered rule: B3 ADOPTED** on every seed. Not void: the full block passes a coordinator at
+m 4 in 0.978 / 0.979 / 0.978 of blocks.
+
+| Chases per 14 days, m (seed 6168) | Full block passes | Recorded half passes | Half passes, of truly failing blocks |
+|---|---|---|---|
+| 8 | 0.595 | 0.980 | 0.950 |
+| 10 | 0.331 | 0.932 | **0.899** |
+| 12 | 0.156 | 0.846 | **0.818** |
+| 16 | 0.022 | 0.591 | **0.582** |
+
+Scored on the half the record kept, the ruled bar passes about four in five coordinators who fail it over the
+full 14 days (m 12), and more than half at m 16, twice the ruled ceiling. The loss alone would decide the verdict.
+
+### 5.1 What it does to R-CL616-8
+
+**The recommendation stands: B3', the first block recorded UNSCORABLE (days 2026-11-21 to 11-27 have no inbound or
+human record), and a fresh 14-day block from a DAY 0 he names, every ruled figure unchanged, once `keep` is
+scheduled daily and a missing-day rule is fixed before it starts.**
+
+**Simulation leg:** scripts/mc_cl616_8_partial_block.py (a gate with an R24 literal; B3 ADOPTED)
+
+**Own measurement:** measured on the live store (`data/governance/coord_events.jsonl`) and every project folder's
+transcripts, derived from data, step 1; no block figure computed.
+
+**Agreement:** the source (ICH E9 s. 5.3: a missing-data method is valid chiefly when pre-defined, with a
+sensitivity analysis where the loss is substantial), our measurement (the block's last seven days carry no
+inbound or human record, and no transcript holds them) and the simulation (scoring the recorded half passes 82%
+of truly failing blocks at m 12) agree on B3'. Where they could disagree: the simulation models chases as
+uniform over days, and step 1's first week included a quiet weekend; that would make the recorded half quieter
+still, which strengthens the same conclusion.

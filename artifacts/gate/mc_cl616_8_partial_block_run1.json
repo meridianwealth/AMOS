@@ -1,0 +1,175 @@
+{
+ "gate": "mc_cl616_8_partial_block",
+ "R24": {
+  "plants": [
+   "P-FLIP"
+  ],
+  "twin": "T-QUIET",
+  "red": [
+   "P-FLIP: among truly failing blocks, scoring the recorded half passes at least 0.30 of them at some m in {10, 12, 16}, on every seed"
+  ],
+  "green": [
+   "T-QUIET: VOID unless the full block passes a coordinator at m 4 in at least 0.95 of blocks, on every seed"
+  ],
+  "same_path": "both arms count the same simulated chases and apply the same S3_PASS_MAX",
+  "seeds": {
+   "fixed": [
+    6168,
+    20261221
+   ],
+   "fresh": "passed as --seed (pre-registered in the note's section 4.4)"
+  }
+ },
+ "D": 50000,
+ "S3_PASS_MAX": 8,
+ "decision": "B3 ADOPTED",
+ "runs": [
+  {
+   "seed": 6168,
+   "void": false,
+   "flip_shown": true,
+   "cells": [
+    {
+     "m": 4,
+     "full_pass": 0.97802,
+     "half_pass": 0.9997,
+     "pass_given_truly_failing": 0.986351228389445
+    },
+    {
+     "m": 6,
+     "full_pass": 0.84704,
+     "half_pass": 0.99638,
+     "pass_given_truly_failing": 0.9763336820083682
+    },
+    {
+     "m": 8,
+     "full_pass": 0.59508,
+     "half_pass": 0.97978,
+     "pass_given_truly_failing": 0.9500642102143634
+    },
+    {
+     "m": 10,
+     "full_pass": 0.33126,
+     "half_pass": 0.93226,
+     "pass_given_truly_failing": 0.8987050273648952
+    },
+    {
+     "m": 12,
+     "full_pass": 0.156,
+     "half_pass": 0.846,
+     "pass_given_truly_failing": 0.8175355450236966
+    },
+    {
+     "m": 16,
+     "full_pass": 0.02166,
+     "half_pass": 0.5908,
+     "pass_given_truly_failing": 0.5817404992129526
+    },
+    {
+     "m": 20,
+     "full_pass": 0.00206,
+     "half_pass": 0.33246,
+     "pass_given_truly_failing": 0.3310820289796982
+    }
+   ]
+  },
+  {
+   "seed": 20261221,
+   "void": false,
+   "flip_shown": true,
+   "cells": [
+    {
+     "m": 4,
+     "full_pass": 0.97924,
+     "half_pass": 0.99968,
+     "pass_given_truly_failing": 0.9845857418111753
+    },
+    {
+     "m": 6,
+     "full_pass": 0.84732,
+     "half_pass": 0.99624,
+     "pass_given_truly_failing": 0.9753733298401887
+    },
+    {
+     "m": 8,
+     "full_pass": 0.59208,
+     "half_pass": 0.97934,
+     "pass_given_truly_failing": 0.9493528142773093
+    },
+    {
+     "m": 10,
+     "full_pass": 0.33114,
+     "half_pass": 0.93358,
+     "pass_given_truly_failing": 0.9006967078312352
+    },
+    {
+     "m": 12,
+     "full_pass": 0.15756,
+     "half_pass": 0.85072,
+     "pass_given_truly_failing": 0.8228004368263615
+    },
+    {
+     "m": 16,
+     "full_pass": 0.02114,
+     "half_pass": 0.59698,
+     "pass_given_truly_failing": 0.5882761579796907
+    },
+    {
+     "m": 20,
+     "full_pass": 0.00226,
+     "half_pass": 0.3318,
+     "pass_given_truly_failing": 0.3302864473710586
+    }
+   ]
+  },
+  {
+   "seed": 2026122116,
+   "void": false,
+   "flip_shown": true,
+   "cells": [
+    {
+     "m": 4,
+     "full_pass": 0.97762,
+     "half_pass": 0.99972,
+     "pass_given_truly_failing": 0.9874888293118856
+    },
+    {
+     "m": 6,
+     "full_pass": 0.84738,
+     "half_pass": 0.99648,
+     "pass_given_truly_failing": 0.9769361813654829
+    },
+    {
+     "m": 8,
+     "full_pass": 0.59652,
+     "half_pass": 0.9786,
+     "pass_given_truly_failing": 0.9469614355110538
+    },
+    {
+     "m": 10,
+     "full_pass": 0.3313,
+     "half_pass": 0.92968,
+     "pass_given_truly_failing": 0.8948407357559444
+    },
+    {
+     "m": 12,
+     "full_pass": 0.15462,
+     "half_pass": 0.84772,
+     "pass_given_truly_failing": 0.819867988360264
+    },
+    {
+     "m": 16,
+     "full_pass": 0.02288,
+     "half_pass": 0.5951,
+     "pass_given_truly_failing": 0.5856189618470607
+    },
+    {
+     "m": 20,
+     "full_pass": 0.0021,
+     "half_pass": 0.33322,
+     "pass_given_truly_failing": 0.3318168153121555
+    }
+   ]
+  }
+ ]
+}
