@@ -6,7 +6,7 @@ F149-AGENT-ROLE-REGISTRY / CL-616 (raised by CL-1215's build, addendum 1786), se
 `research/R-CL619-3-runner-failures-in-block-four-steps.md` (the same reader's block, looked at about
 2026-12-26).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -69,3 +69,22 @@ FAILING block member before the look.** (Counted here from event types only; no 
   route for unqualified readers (step 16 says the sitting), and the builder who made the fix is not independent.
 - **C4, referrals are HELD until the block's look, then reach the sitting together.** Broken: the same delay as C2
   for about five days, then C1's volume at once; after the look the block is no longer blind, so nothing is lost.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+ICH E9 fetched as a PDF (HTTP 200), its text extracted locally (pypdf); s. 4.5 (interim analysis) read in full.
+
+| Grade | Source | Depth | Quote | Bearing |
+|---|---|---|---|---|
+| A | ICH E9, *Statistical Principles for Clinical Trials* (1998), s. 4.5, https://database.ich.org/sites/default/files/E9_Guideline.pdf | FULL TEXT | *"The execution of an interim analysis should be a completely confidential process because unblinded data and results are potent ially involved."* (spacing as extracted) | a referral is an interim result of the block (a member failed); C1 sends it to the person who rules on the block |
+| A | ICH E9 s. 4.5, https://database.ich.org/sites/default/files/E9_Guideline.pdf | FULL TEXT | *"the procedures should also address the control of dissemination of interim trial results within the sponsor organisation."* | the decision-maker is the party E9 keeps interim results from; supports C3 / C4 over C1 |
+| governing (internal, full text) | FIX_DRILL.md step 16 | FULL TEXT | *"a disagreement takes a second reader; two disagreements send the row to the sitting"* | argues the other way: step 16 names the sitting as the destination; it was written for a reader whose qualification is not in progress |
+
+### 2.1 What the sources do to the step-1 options
+
+- E9 s. 4.5 keeps interim results from the decision-maker while a trial runs. A referral is one; C1 breaks it
+  until the block's look, and the same person then rules on R-CL619-3 and reads the look.
+- Step 16 argues for the sitting as the destination; it does not say WHEN. C4 keeps its destination and moves only
+  the timing to after the look; C3 changes its destination for an unqualified reader, which step 16 does not ask.
+- C2's break (a right referral reaches no one) is not answered by any source; C4 bounds it to the days left in
+  the block.
