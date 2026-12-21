@@ -437,3 +437,16 @@ its pinned blob. Nothing else changes (bars K1 and K2, plants, twin, worlds).
 
 **Seeds never run before:** 71192 and 81192, and one fresh seed passed as `--seed`. 300 timelines.
 **What follows:** as section 10.
+
+## 13. Step 4 (second re-run for form) — results (against the pre-registration 71b5b09d; gate 6ff5d678)
+
+Run 2026-12-21 on seeds 71192, 81192 and fresh 5512093, 300 timelines each; the own gate checked both
+existing gates at their pinned blobs before running. Records `artifacts/mc_cl1192_adv_window_r4/` (three).
+
+**Verdict: GREEN on every seed.** K1 and K2 hold, every plant RED, the twin GREEN. After a x4 collapse W20
+overstates on 7.76-7.93% of days, W63 on 16.07-16.68% and W250 on 44.34-45.06%.
+
+**Agreement:** as section 9: stores, sources and simulation agree on everything but the window length, and
+on the restated criterion they agree on W20, at the stationary-noise and noisiest-series cost section 9
+states. **BUILT PROVISIONAL:** W20 x C1. **RULINGS:** R-CL1192-1 (W20 x C1), PROVISIONAL; Hussain confirms
+or reverts; W63 is the named alternative.
