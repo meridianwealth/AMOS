@@ -1,0 +1,3 @@
+{"root": "C:\\c\\Users\\info\\AppData\\Local\\Temp\\claude\\ef71b8efe736ab08\\d39aa6d3-9b9c-46bc-bd67-a7589cce6452\\scratchpad\\cl1470x\\5dac61655c", "seed": 4090, "worlds": 200, "hashseed": null, "k4|B-END": [49, 999, 0.04904904904904905], "k4|B-HOLD": [0, 243, 0.0], "k8|B-END": [165, 980, 0.1683673469387755], "k8|B-HOLD": [0, 113, 0.0], "commit": "5dac61655c7d154579d59a54322ae073dabfa34a", "belo
+
+[exited with code 0]

@@ -1,0 +1,47 @@
+B seed 20261027: twin True accounted True
+    4 {'B-END': (998, 65, 998, 0.037), 'B-HOLD': (244, 0, 244, 0.0017), 'B-SPLIT': (999, 17, 999, 0.0267), 'B-PLANT': (998, 65, 998, 0.037)}
+    8 {'B-END': (981, 187, 981, 0.0614), 'B-HOLD': (128, 0, 128, 0.0011), 'B-SPLIT': (999, 58, 999, 0.0384), 'B-PLANT': (981, 187, 981, 0.0614)}
+B seed 409: twin True accounted True
+    4 {'B-END': (999, 65, 999, 0.0359), 'B-HOLD': (261, 0, 261, 0.0014), 'B-SPLIT': (1000, 15, 1000, 0.0255), 'B-PLANT': (999, 65, 999, 0.0359)}
+    8 {'B-END': (986, 154, 986, 0.0569), 'B-HOLD': (131, 1, 131, 0.0032), 'B-SPLIT': (1000, 49, 1000, 0.0377), 'B-PLANT': (986, 154, 986, 0.0569)}
+B seed 4090: twin True accounted True
+    4 {'B-END': (999, 49, 999, 0.0347), 'B-HOLD': (243, 0, 243, 0.0014), 'B-SPLIT': (999, 6, 999, 0.0257), 'B-PLANT': (999, 49, 999, 0.0347)}
+    8 {'B-END': (980, 165, 980, 0.0587), 'B-HOLD': (113, 0, 113, 0.0009), 'B-SPLIT': (999, 32, 999, 0.0372), 'B-PLANT': (980, 165, 980, 0.0587)}
+decision B: {"B1_HOLD_over_END": false, "B2_SPLIT_over_winner": false, "BP_plant_red": true, "adopted": "B-END", "build_matches_decision": false}
+C seed 20261027: {'C1': True, 'CP1_red': True, 'CP2_red': True, 'blocks': 36640}
+C seed 409: {'C1': True, 'CP1_red': True, 'CP2_red': True, 'blocks': 36640}
+C seed 4090: {'C1': True, 'CP1_red': True, 'CP2_red': True, 'blocks': 36640}
+D seed 20261027: {'head_fxoff_wrong': 200, 'fxoff_cells': 200, 'align_fxoff_perm': 0, 'align_fxoff_scored': 200, 'twin': True, 'unrel_held': True, 'long': {'head_perm': 4, 'head_scored': 4, 'align_perm': 0, 'align_scored': 4}, 'DP_red': True}
+D seed 409: {'head_fxoff_wrong': 200, 'fxoff_cells': 200, 'align_fxoff_perm': 0, 'align_fxoff_scored': 200, 'twin': True, 'unrel_held': True, 'long': {'head_perm': 4, 'head_scored': 4, 'align_perm': 0, 'align_scored': 4}, 'DP_red': True}
+D seed 4090: {'head_fxoff_wrong': 200, 'fxoff_cells': 200, 'align_fxoff_perm': 0, 'align_fxoff_scored': 200, 'twin': True, 'unrel_held': True, 'long': {'head_perm': 4, 'head_scored': 4, 'align_perm': 0, 'align_scored': 4}, 'DP_red': True}
+decision D: {'D7_ALIGN_adopted': True, 'build_matches_decision': True}
+seed 20261027: invariants {'I1': True, 'I2': True, 'I3': True, 'I4': True, 'I5': True, 'I6': True, 'I7': True, 'deterministic': True} plants {'P-stamped': True, 'P-unrel': True, 'P-silent': True, 'P-edge': True} (P-stamped [6, 6]) A0 all calendar True
+   A1 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (198, 56, 0.0845, -0.0588), 'M-fx': (200, 27, 0.058, -0.0383), 'M-au': (2, 1, 0.1226, -0.1226), 'M-fxoff': (0, 0, None, None), 'M-unrel': (0, None, None, None)}
+   A2d {'M-crypto': (200, 1, 0.0084, -0.0031), 'M-us': (198, 56, 0.0849, -0.0594), 'M-fx': (200, 28, 0.0577, -0.0379), 'M-au': (2, 1, 0.1231, -0.1231), 'M-fxoff': (200, 35, 0.0618, -0.0332), 'M-unrel': (0, None, None, None)}
+   A2 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (198, 56, 0.0845, -0.0588), 'M-fx': (200, 27, 0.058, -0.0383), 'M-au': (2, 1, 0.1226, -0.1226), 'M-fxoff': (200, 34, 0.0614, -0.0322), 'M-unrel': (0, None, None, None)}
+   A2g {'M-crypto': (200, 2, 0.0127, -0.0035), 'M-us': (199, 54, 0.0745, -0.0554), 'M-fx': (200, 30, 0.0606, -0.0408), 'M-au': (4, 2, 0.106, -0.0358), 'M-fxoff': (200, 37, 0.0647, -0.0366), 'M-unrel': (0, None, None, None)}
+   A2h {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (198, 56, 0.0845, -0.0588), 'M-fx': (200, 27, 0.058, -0.0383), 'M-au': (2, 1, 0.1226, -0.1226), 'M-fxoff': (0, 0, None, None), 'M-unrel': (0, None, None, None)}
+   A3 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (200, 0, 0.0, 0.0), 'M-fx': (200, 0, 0.0, 0.0), 'M-au': (200, 0, 0.0, 0.0), 'M-fxoff': (200, 0, 0.0, 0.0), 'M-unrel': (0, None, None, None)}
+   A3m {'M-crypto': (200, 0, 0.0074, -0.0007), 'M-us': (200, 0, 0.0, 0.0), 'M-fx': (200, 0, 0.0, 0.0), 'M-au': (200, 0, 0.0, 0.0), 'M-fxoff': (200, 0, 0.0, 0.0), 'M-unrel': (0, None, None, None)}
+seed 409: invariants {'I1': True, 'I2': True, 'I3': True, 'I4': True, 'I5': True, 'I6': True, 'I7': True, 'deterministic': True} plants {'P-stamped': True, 'P-unrel': True, 'P-silent': True, 'P-edge': True} (P-stamped [6, 6]) A0 all calendar True
+   A1 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (197, 59, 0.0826, -0.0464), 'M-fx': (200, 26, 0.06, -0.0257), 'M-au': (0, 0, None, None), 'M-fxoff': (0, 0, None, None), 'M-unrel': (0, None, None, None)}
+   A2d {'M-crypto': (200, 1, 0.0103, -0.0024), 'M-us': (197, 59, 0.0828, -0.0463), 'M-fx': (200, 27, 0.06, -0.0257), 'M-au': (0, 0, None, None), 'M-fxoff': (200, 28, 0.0589, -0.0267), 'M-unrel': (0, None, None, None)}
+   A2 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (197, 59, 0.0826, -0.0464), 'M-fx': (200, 26, 0.06, -0.0257), 'M-au': (0, 0, None, None), 'M-fxoff': (200, 28, 0.0585, -0.026), 'M-unrel': (0, None, None, None)}
+   A2g {'M-crypto': (200, 1, 0.0137, -0.0044), 'M-us': (198, 51, 0.0715, -0.0413), 'M-fx': (200, 27, 0.0632, -0.0276), 'M-au': (4, 1, 0.0557, -0.0367), 'M-fxoff': (200, 31, 0.0613, -0.0296), 'M-unrel': (0, None, None, None)}
+   A2h {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (197, 59, 0.0826, -0.0464), 'M-fx': (200, 26, 0.06, -0.0257), 'M-au': (0, 0, None, None), 'M-fxoff': (0, 0, None, None), 'M-unrel': (0, None, None, None)}
+   A3 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (200, 0, 0.0, 0.0), 'M-fx': (200, 0, 0.0, 0.0), 'M-au': (200, 0, 0.0, 0.0), 'M-fxoff': (200, 0, 0.0, 0.0), 'M-unrel': (0, None, None, None)}
+   A3m {'M-crypto': (200, 3, 0.0103, -0.0033), 'M-us': (200, 0, 0.0, 0.0), 'M-fx': (200, 0, 0.0, 0.0), 'M-au': (200, 0, 0.0, 0.0), 'M-fxoff': (200, 0, 0.0, 0.0), 'M-unrel': (0, None, None, None)}
+seed 4090: invariants {'I1': True, 'I2': True, 'I3': True, 'I4': True, 'I5': True, 'I6': True, 'I7': True, 'deterministic': True} plants {'P-stamped': True, 'P-unrel': True, 'P-silent': True, 'P-edge': True} (P-stamped [6, 6]) A0 all calendar True
+   A1 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (198, 62, 0.0784, -0.0534), 'M-fx': (200, 32, 0.06, -0.0294), 'M-au': (3, 1, 0.2014, -0.1467), 'M-fxoff': (0, 0, None, None), 'M-unrel': (0, None, None, None)}
+   A2d {'M-crypto': (200, 1, 0.0077, -0.0001), 'M-us': (199, 61, 0.0791, -0.0541), 'M-fx': (200, 33, 0.0598, -0.0297), 'M-au': (3, 1, 0.1997, -0.147), 'M-fxoff': (200, 33, 0.0649, -0.0336), 'M-unrel': (0, None, None, None)}
+   A2 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (198, 62, 0.0784, -0.0534), 'M-fx': (200, 32, 0.06, -0.0294), 'M-au': (3, 1, 0.2014, -0.1467), 'M-fxoff': (200, 35, 0.0644, -0.0332), 'M-unrel': (0, None, None, None)}
+   A2g {'M-crypto': (200, 0, 0.011, -0.0032), 'M-us': (199, 48, 0.068, -0.0482), 'M-fx': (200, 30, 0.0611, -0.0308), 'M-au': (8, 3, 0.1001, -0.1001), 'M-fxoff': (200, 37, 0.0665, -0.036), 'M-unrel': (0, None, None, None)}
+   A2h {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (198, 62, 0.0784, -0.0534), 'M-fx': (200, 32, 0.06, -0.0294), 'M-au': (3, 1, 0.2014, -0.1467), 'M-fxoff': (0, 0, None, None), 'M-unrel': (0, None, None, None)}
+   A3 {'M-crypto': (200, 0, 0.0, 0.0), 'M-us': (200, 0, 0.0, 0.0), 'M-fx': (200, 0, 0.0, 0.0), 'M-au': (200, 0, 0.0, 0.0), 'M-fxoff': (200, 0, 0.0, 0.0), 'M-unrel': (0, None, None, None)}
+   A3m {'M-crypto': (200, 0, 0.0068, 0.0007), 'M-us': (199, 0, 0.0, 0.0), 'M-fx': (200, 0, 0.0, 0.0), 'M-au': (200, 0, 0.0, 0.0), 'M-fxoff': (200, 0, 0.0, 0.0), 'M-unrel': (0, None, None, None)}
+decision: {"D1_A2_over_A1": false, "D2_A3_over_A2": true, "D3_A2h_over_A2": true, "D4_A2_over_A2d": false, "D5_A2_over_A2g": false, "D6_A3m_delivers_A3": true, "per_seed": {"20261027": {"A1_perm": [84, 600], "A2_perm": [118, 800], "D2_mean_abs_gain": 0.051069783665074794, "D4_mean_abs_gain": 0.00019450242308659233, "D5_mean_abs_gain": -0.0017475218734026429, "D6_mean_abs_excess": 0.001488337353377434}, "409": {"A1_perm": [85, 597], "A2_perm": [113, 797], "D2_mean_abs_gain": 0.050167557354750765, "D4_mean_abs_gain": 0.00020508319007871153, "D5_mean_abs_gain": -0.0017335353791155127, "D6_mean_abs_excess": 0.002064296959424392}, "4090": {"A1_perm": [95, 601], "A2_perm": [130, 801], "D2_mean_abs_gain": 0.05121322248294057, "D4_mean_abs_gain": 0.00018942959645967507, "D5_mean_abs_gain": -0.003088627380354764, "D6_mean_abs_excess": 0.0013645461566507385}}, "adopted": "A3", "shipped": "A3m", "join": "UTC-day inner join", "gap_rule": "bounded", "build_matches_decision": true}
+VERDICT RED: 3 seed(s), adopted A3, shipped A3m; prereg sha1 7bfc5571
+
+real	38m49.650s
+user	0m0.046s
+sys	0m0.015s

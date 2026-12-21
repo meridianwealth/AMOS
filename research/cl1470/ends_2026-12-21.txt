@@ -1,0 +1,4 @@
+{"root": "C:\\Users\\info\\AppData\\Local\\Temp\\claude\\ef71b8efe736ab08\\d39aa6d3-9b9c-46bc-bd67-a7589cce6452\\scratchpad\\cl1470x\\bd2750b676", "seed": 4090, "worlds": 200, "hashseed": null, "k4|B-END": [53, 999, 0.05305305305305305], "k4|B-HOLD": [0, 243, 0.0], "k8|B-END": [196, 981, 0.199796126401631], "k8|B-HOLD": [0, 113, 0.0], "commit": "bd2750b67601114bebdf131fb324db038027db29", "below": 
+{"root": "C:\\Users\\info\\AppData\\Local\\Temp\\claude\\ef71b8efe736ab08\\d39aa6d3-9b9c-46bc-bd67-a7589cce6452\\scratchpad\\cl1470x\\4f6d040818", "seed": 4090, "worlds": 200, "hashseed": null, "k4|B-END": [53, 999, 0.05305305305305305], "k4|B-HOLD": [0, 243, 0.0], "k8|B-END": [196, 981, 0.199796126401631], "k8|B-HOLD": [0, 113, 0.0], "commit": "4f6d0408188aa747a67759af984feb7bb8910987", "below": 
+
+[exited with code 0]

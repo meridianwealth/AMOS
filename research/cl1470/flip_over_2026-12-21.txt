@@ -1,0 +1,7 @@
+9
+{"commit": "5c8f0f85cab3fd4cd3cf3525a5e0de3052e56ec0", "k4|B-END": [49, 999, 0.04904904904904905], "k4|B-HOLD": [0, 243, 0.0], "below": true, "error": null}
+{"commit": "1e48809897c9b64ad9edf401815df0cb8b4dc840", "k4|B-END": [49, 999, 0.04904904904904905], "k4|B-HOLD": [0, 243, 0.0], "below": true, "error": null}
+{"commit": "aa0f2359104d3d22a4cdffff4b706ee093959694", "k4|B-END": [53, 999, 0.05305305305305305], "k4|B-HOLD": [0, 243, 0.0], "below": false, "error": null}
+{"first_below": "1e48809897c9b64ad9edf401815df0cb8b4dc840", "last_above": "aa0f2359104d3d22a4cdffff4b706ee093959694"}
+
+[exited with code 0]
