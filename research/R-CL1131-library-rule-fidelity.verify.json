@@ -75,6 +75,15 @@
    "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
   },
   {
+   "key": "4739a230853d153b",
+   "claim": "The proposed entries are: for stoch_rsi, version 2 with the book's candidate and four grid members each plus entry: cross_up; for breakout, version 2 with the book's candidate and eleven grid members each plus tie: strict; each with ruling:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1131-library-rule-fidelity.md",
+   "why": "Counts 4 and 11 match code; proposal text only in research note",
+   "run": "1d872c49-9353-4bb4-b432-cb7b6ca096d0"
+  },
+  {
    "key": "484e4f1b07c64895",
    "claim": "Invariant: I3, plant caught and twin passes; Result: PASS, 6 of 6 families on 21 of 21 seeds. Fewest plant violations on a seed: stoch_rsi 45, rsi_reversion 7, ma_cross 1,248, ma_crossover 1,248, bollinger_squeeze 15; breakout's >= plant 12",
    "verdict": "VERIFIED",
@@ -117,15 +126,6 @@
    "said": "VERIFIED",
    "file": "tests/test_cl1131_rule_forms.py",
    "why": "Undated row reads newest version; refusal not built",
-   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
-  },
-  {
-   "key": "64bb33f63aa96f4d",
-   "claim": "What the ruling now does. R-CL1131-1 is answered by two hand-written entries in config/family_conventions.yaml.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "config/family_conventions.yaml",
-   "why": "versions is empty; no hand-written entries exist",
    "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
   },
   {
@@ -219,15 +219,6 @@
    "run": "a43ab0bd-de4c-4c2d-b731-0da7bff3be37"
   },
   {
-   "key": "8fb8986b91f61fa0",
-   "claim": "stoch_rsi: - {version: 2, candidate: {n: 14, lower: 0.2, upper: 0.8, entry: cross_up}, grid: <the book's four members, each with entry: cross_up>, ruling: ADD-n, effective: D} breakout: - {version: 2, candidate: {N: 20, M: 10, tie: strict},",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "config/family_conventions.yaml",
-   "why": "No stoch_rsi or breakout version-2 entry present",
-   "run": "56d8f5ae-18c4-49e1-a04e-48fb7fb3ccc4"
-  },
-  {
    "key": "92815c6ab16b2147",
    "claim": "A settled ruling it re-opens. config/family_conventions.yaml reads \"Version 1 of every family is the book: scripts/run_specifications.py GRIDS ...",
    "verdict": "VERIFIED",
@@ -262,6 +253,15 @@
    "file": "tests/test_cl1131_rule_forms.py",
    "why": "per-leg failures on base not reproducible here",
    "run": "0eb65fe3-323a-423d-b27a-537b4ad2073d"
+  },
+  {
+   "key": "9d1934415aed9bbe",
+   "claim": "What the ruling would do (a PROPOSAL; nothing is written yet). If R-CL1131-1 is ruled yes, the act is two NEW hand-written entries, which the file does not hold today (its versions is empty).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "config/family_conventions.yaml",
+   "why": "line 14 reads versions: {}, no entries held",
+   "run": "1d872c49-9353-4bb4-b432-cb7b6ca096d0"
   },
   {
    "key": "9d46c7972f1a2571",
@@ -479,6 +479,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 13,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "1d872c49-9353-4bb4-b432-cb7b6ca096d0",
+   "cost_usd": 0.2273341,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
    "as_of": "2026-12-21"
   }
  ]

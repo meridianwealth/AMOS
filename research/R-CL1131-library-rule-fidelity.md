@@ -615,15 +615,14 @@ Two of its items broke the recommendation as 3.6 and 3a wrote it.
    re-measured SAME with `scripts/measure_turnover_table.py`, recorded in
    `artifacts/cl1131_turnover/remeasure_2026-12-21.json`.
 
-**What the ruling now does.** R-CL1131-1 is answered by two hand-written
-entries in `config/family_conventions.yaml`. Each sets `effective` to the day
-after the ruling, so a row admitted before it keeps the legacy form through
-item 2:
-
-    stoch_rsi:  - {version: 2, candidate: {n: 14, lower: 0.2, upper: 0.8, entry: cross_up},
-                   grid: <the book's four members, each with entry: cross_up>, ruling: ADD-n, effective: D}
-    breakout:   - {version: 2, candidate: {N: 20, M: 10, tie: strict},
-                   grid: <the book's eleven members, each with tie: strict>, ruling: ADD-n, effective: D}
+**What the ruling would do (a PROPOSAL; nothing is written yet).** If
+R-CL1131-1 is ruled yes, the act is two NEW hand-written entries, which the
+file does not hold today (its `versions` is empty). Each would set `effective`
+to the day after the ruling, so a row admitted before it keeps the legacy form
+through item 2. The proposed entries are: for stoch_rsi, version 2 with the
+book's candidate and four grid members each plus `entry: cross_up`; for
+breakout, version 2 with the book's candidate and eleven grid members each plus
+`tie: strict`; each with `ruling: ADD-n` and `effective` as above.
 
 Declining either leaves the book, with its contradiction recorded and its
 check reading FAIL.
