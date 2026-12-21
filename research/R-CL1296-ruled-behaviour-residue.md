@@ -376,3 +376,17 @@ nightly absences, and planted stops of random length.
 
 **Pass:** C1 100% of seeable stops, C2 0, C3 > 0, C4 100%, on both seeds. Anything less is a FAIL, and the
 recommendation goes back to step 3.
+
+## Results of the R-CL1296-1 gate (pre-registration 2d5c6aad, gate 0584b34e, 2026-12-21)
+
+`py -3.14 scripts/mc_cl1296_renewal_alarm.py`, recorded at `artifacts/cl1296_renewal_alarm/gate_run.txt`:
+
+| Seed | C1 caught / seeable | unseen (no nightly in window) | C2 false | C3 old rule false on twins | C4 agree / nights | Pass |
+|---|---|---|---|---|---|---|
+| 1296 | 181 / 181 | 3 | 0 | 2134 | 15175 / 15175 | yes |
+| 20261221 | 176 / 176 | 1 | 0 | 2157 | 15191 / 15191 | yes |
+
+**GATE GREEN.** Every arm on both seeds as pre-registered at 2d5c6aad. C3 shows the twins are worlds where a demand-blind
+rule fires (about 2,100 times per seed), so C2's 0 is not vacuous. The 4 unseen stops are n3's stated limit: no
+nightly ran in the window, which is `HC.nightly.task_result`'s question. **R-CL1296-1 is READY to present:**
+recommendation O5 (step 3), as built at 8a404c8c.

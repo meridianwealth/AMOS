@@ -1,0 +1,3 @@
+{"seed": 1296, "C1_caught": 181, "C1_seeable": 181, "C1_unseen_no_nightly": 3, "C2_false_new": 0, "C3_old_false_on_twins": 2134, "C4_agree": 15175, "C4_nights": 15175, "PASS": true}
+{"seed": 20261221, "C1_caught": 176, "C1_seeable": 176, "C1_unseen_no_nightly": 1, "C2_false_new": 0, "C3_old_false_on_twins": 2157, "C4_agree": 15191, "C4_nights": 15191, "PASS": true}
+GATE R-CL1296-1: GREEN
