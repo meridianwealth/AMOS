@@ -261,3 +261,61 @@ are now replayed (M9). Step 4's gate plants the four cases M5 is not:
 **Recommendation (restated): O5'' with O3's wording on the shadow when it is asked for. O2 and O4 are rejected,
 and O1 is otherwise unchanged.** The reasons are step 3's. The key is corrected so that the one fault on record
 is read.
+
+## 5. Pre-registration of the R-CL1302-1 gate (2026-12-21, A10; before the gate exists)
+
+**Four-step: step 4 of 4, pre-registration.** Steps 1, 2, 3 and 3-restated landed at d23dc5cf, 673c148e,
+c49536d5 and e9f02046, all before this section.
+
+**Gate:** `scripts/mc_cl1302_adopt_attribution.py`. It is committed ALONE after this section and before its
+results. It builds nothing in `adaptive_apex/`. It carries O5'' as a pure function of a ledger's rows, and it
+uses the BUILT `adaptive_apex/health/loop_error.open_error_run` to find each open run.
+
+**R24 literal** (chosen a priori): `{"N": 400, "SEEDS": (1302, 20261221), "CYCLES": 60, "ADOPTS": (1, 3),
+"K_MAX": 5, "RUN_LEN": (3, 8), "P_CROSS": 0.3, "P_INDEP": 0.4}`.
+- **K_MAX:** the most clean cycles on a new release before its adoption fault opens. M9 measured 1; 5 leaves
+  room for a loop slower than the fabric.
+- **RUN_LEN:** starts at 3, `loop_error.RUN_FLOOR`, the shortest run the built reader caps or pages.
+- **P_CROSS and P_INDEP:** chosen a priori so that every case occurs in every seed. Neither is a rate measured
+  on the stores, because the stores hold one adoption fault.
+
+**World.** Each world is one loop's ledger of CYCLES cycles. Each row carries `release` (the release in force)
+and `cycle_on`.
+- A world has ADOPTS adopts, at distinct cycles drawn uniformly, so the release changes there.
+- **Adoption fault (plants):** after one adopt, chosen uniformly, a run of RUN_LEN error rows opens k clean
+  cycles after the switch, with k uniform on 0..K_MAX.
+- **Crossing fault:** with probability P_CROSS, a run opens on the old release 1 or 2 cycles before another
+  adopt and continues across it.
+- **Independent fault:** with probability P_INDEP, a run opens at a uniform cycle with no tie to any adopt.
+- Runs never overlap. A clean row separates any two. Each world records the truth of every run: its kind, its
+  release at onset, and whether it is the loop's first run on that release.
+
+**Looks.** After every row the gate writes the ledger so far to a temporary file. It calls `open_error_run` on
+that file and, if a run is open, applies O5'' once per run, at that run's first look.
+
+**Arms.**
+- **C1, plants:** every adoption fault that is the loop's first run on its release is ATTRIBUTED, at its first
+  look.
+- **C2, crossing:** no crossing fault is attributed. Its onset row is on the old release.
+- **C3, second episodes:** no run that is not the loop's first on its release is attributed, whatever its kind.
+- **C4, stated costs, reported and not scored:**
+  - (a) independent faults attributed because they were a release's first episode (B5g);
+  - (b) adoption faults missed because an independent fault took the release's first episode.
+- **C5, module:**
+  - On every look, `open_error_run`'s run (its length and `onset_offset`) equals the world's truth for the open
+    run.
+  - The O5'' verdict computed from the module's run equals the one computed from the world's rows.
+- **C6, discrimination and replay:**
+  - Step 3's superseded key, O5', misses at least one C1 plant per seed (k >= 1). That proves C1 is not passing
+    on worlds where both keys agree.
+  - **Live replay:** the fabric's rows 2395..2410 of `data/prospecting/loop_progress.jsonl` are copied read-only
+    into a temporary file. On them O5'' attributes the run that opens at row 2403 to r20261207-0ba5bb7, and O5'
+    does not.
+
+**Pass:** on both seeds, C1 is 100%, C2 is 0, C3 is 0, C5 is 100% of looks, C6 is > 0, and the live replay is
+attributed by O5'' and not by O5'. C4 is reported with its counts. **Anything less is a FAIL.** On a FAIL the
+recommendation goes back to step 3, and nothing is built.
+
+**What a PASS licenses.** The build of O5'' as stated in section 4: the join in `loop_error` and its two
+consumers, and creation's rows gaining `release`. It goes to Hussain as R-CL1302-1, with the ruling asked of
+him being to leave `adopt` unchanged.
