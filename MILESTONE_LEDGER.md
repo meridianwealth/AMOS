@@ -126116,3 +126116,47 @@ FILES. `tests/test_cl1044_e2_3_satisfiable.py` (new); `MILESTONE_LEDGER.md` (thi
 RULINGS: R-CL1086-2 RULED (addendum 1654); its numbers (c = 1/2, the range Ra, X1) are self-resolved PROVISIONAL and routed to amos-assistant with the recommendation in item 2 and the break-test in item 3. The note reads NOT READY only on R1 and V1, which need the paid checker runs (`tools/refetch_check.py`, `tools/verify_claims.py`). That spend is asked through amos-assistant.
 
 FILES. `adaptive_apex/testing/eb_width.py` (new), `adaptive_apex/testing/promotion_judge.py`, `scripts/t2_live_run.py`, `tests/test_cl1086_eb_width.py` (new), `scripts/mc_r_cl1086_2_eb_width.py` (new), `artifacts/mc_r_cl1086_2_eb_width/run_2026-12-21.json`, `research/R-CL1086-2-eb-width-build.md`, `research/cl1086_2/measure_step1.py` (+ `.out.txt`), `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1086 Status cell, dated note).
+
+## Addendum 1800 — F321 / CL-1440 BUILT PROVISIONAL (R-CL1440-1): C-O9's edge life is MEASURED from forward evidence and REPORTED in every patch's index basis, and NOT applied as the factor, because the gate found the bound narrow only where the loss is below its own error; the note reads READY after the R1/V1 checks Hussain paid for (addendum 1798) (session A5, worktree wt-A5, 2026-12-21)
+
+*Session A5, worktree wt-A5. Cluster F321-INDEX-EXTRACTABILITY-UNMEASURED, row CL-1440, re-handed by amos-assistant 2026-12-21 after Hussain approved the R1/V1 spend (addendum 1798, "ys for both"). Research `research/R-CL1440-1-edge-life-four-steps.md`.*
+
+**THE GAP (R3).** C-O9, the attention index's ruled edge-life term, entered every index value at a 1.0 prior. `life_remaining.H_UNMEASURED` said no store can measure edge life. That was scoped to the KC4 pool's repeat screens, and the forward store can measure it. Nothing collected forward evidence in the form C-O9 needs (CL-1440's own words).
+
+**THE FOUR STEPS.** These were recorded on 2026-12-18:
+- step 1 59b4b25a, step 2 1b69e365, step 3 d3d57d12;
+- pre-registration 1ab30a23; gate 345c9ffd, which crashed;
+- pre-registration round 2 c2117a32, disclosed; gate-only fix 043cb0b1;
+- results 868497fe: RED on two seeds of three. The factor was DROPPED ("drop the fix if it cannot be made honest") and the fold is REPORTED.
+
+**BUILT.**
+- **Part 1, 7e7461ab:** `adaptive_apex/prospecting/edge_life.py` (normalise, fit, life, strategies_from_stores). `life_remaining.life_basis(forward=, forward_why=)` carries the fit and `NOT_APPLIED`.
+- **Fix 3a99532b:** `edge_life.strategies_from_stores` is declared FORWARD in `readback_census.DECLARED`.
+- **Part 2, 74304d27:** `life_remaining.forward_fold(repo, reader=None)` returns `(fit, None)` or `(None, why)`; an unreadable store or a reader that raises gives None and its reason. `scripts/run_prospecting.py` reads it ONCE per tick after `creation_latency`, prints it, and passes it to every patch's `life_basis`. No `life_remaining=` reaches `PatchEvidence`, so the index keeps its prior.
+
+**MEASURED ON THE LIVE STORES** (derived from data, 2026-12-21, evidence@12895ada5f04; `data/tester/t0_frozen.jsonl`, `data/loop_state/bg_passes.jsonl`, `data/loop_state/bg_failures.jsonl`, `data/cache`):
+- **Fit:** 286 in-market bars from 12 strategies (36 excluded); slope -0.0361/day of the dev edge, cluster se 0.0238, oldest age 112 days.
+- **Cost:** 7.7 s a tick.
+- **A patch at latency 1 day:** its basis reads life 0.964 (interval 0.912..1.000), NOT APPLIED.
+
+**R1 / V1 (the paid checks, addendum 1798).**
+- **R1** (af316b35): S01-S04 all SUMMARY-ONLY; none served verbatim, and they are listed in the ask.
+- **V1:** the first run read 3 claims WRONG.
+  - The ratio claim was corrected by strike to 1.5 to 3.3 times, recomputed from the note's own results table.
+  - Two claims described the run_prospecting wiring before part 2 existed. Step 3's "as `life_remaining=`" is retracted by strike, with its correction in the same sentence.
+  - After part 2, a full re-run against 74304d27, then `--owed`, gives 38/38 checked and 0 WRONG; record at 50c5a813.
+- `tools/ask_readiness.py` reads the note **READY** at 50c5a813.
+
+**PROOF.**
+- **Plants:** f, g and h in `tests/test_cl1440_edge_life.py` are RED on 9df15a71 and GREEN after. The file had 6 collected before and 10 after, 10/10 passed.
+- **Focused:** `tools/suite_time.py select` (test-select-4, 17 of 1400 files), 204 collected, 204 passed.
+- **Readback census + cl1433:** 25/25.
+
+**A step skipped, named (drill step 23).** Step 3's item 4 described the wiring as `life_remaining=`. The results then dropped the factor, and the note was not revised until the V1 checker read the line WRONG. A recommendation the results overturn must be struck in the same commit as the results.
+
+RULINGS: R-CL1440-1 PROVISIONAL, self-resolved; note READY. For Hussain to confirm: C-O9's factor stays on its 1.0 prior, and the forward fold is reported in the basis, not applied, until forward evidence narrows the bound. The ask goes through amos-assistant.
+
+LEFTOVERS:
+- R-CL1440-1, the READY ask (keep the factor dropped, report the fold), put to Hussain `CL-1440` (RULING)
+
+FILES. 7e7461ab, 3a99532b, 74304d27: `adaptive_apex/prospecting/edge_life.py` (new), `adaptive_apex/prospecting/life_remaining.py`, `adaptive_apex/research/readback_census.py`, `scripts/run_prospecting.py`, `tests/test_cl1440_edge_life.py`. Research: `research/R-CL1440-1-edge-life-four-steps.md` with its `.refetch.json` and `.verify.json` (af316b35, 21036ebf, 50c5a813). `MILESTONE_LEDGER.md` (this addendum).
