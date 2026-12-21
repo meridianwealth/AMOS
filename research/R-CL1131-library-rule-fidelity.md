@@ -482,5 +482,17 @@ The simulation leg is declared on its own line with the results, once the gate e
 **Not changed by the gate or the build:** no threshold, no check, no gate, no
 candidate NUMBER, no KC4 rule; the ratified Section E sample is not edited.
 
+## 4a. Step 4 — pre-registration amended BEFORE any run (supersedes 3a's "a `verified_on`" as pin's only date; invariants, seeds and refutation unchanged)
+
+Read on the store while writing the gate, before any gate code ran: the
+newest `data/loop_state/bg_passes.jsonl` row carries `run_on` (its judged
+date) and no `verified_on`; tester registry rows carry `verified_on`. As
+pre-registered, `pin` would REFUSE every bg_passes row and I1 would fail on a
+date field, not on the design. **Amended:** a row's form date is its
+`verified_on`, else its `run_on`; a row with a `strategy_id` and neither
+REFUSES. Both are the date the row's rule was last judged or admitted, so a
+row dated before D keeps the legacy form. Nothing else changes, and no result
+has been seen.
+
 RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
 this note; it is not answered here.
