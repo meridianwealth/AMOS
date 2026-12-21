@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1440-1-edge-life-four-steps.md",
+ "rows": [
+  {
+   "key": "6e66dd3db2b41fd0",
+   "url": "https://quantopian-archive.netlify.app/forum/threads/q-paper-all-that-glitters-is-not-gold-comparing-backtest-and-out-of-sample-performance-on-a-large-cohort-of-trading-algorithms",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and 888 reported via summary, no verbatim text",
+   "run": "9b8c7334-ef0b-42b8-8e66-fbc5b5d0de8b"
+  },
+  {
+   "key": "be1403bb09b67bbc",
+   "url": "https://www.risk.net/journal-risk/2223785/sharpe-ratio-efficient-frontier",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported via summary, no verbatim text seen",
+   "run": "9b8c7334-ef0b-42b8-8e66-fbc5b5d0de8b"
+  },
+  {
+   "key": "be82a8ba9085eb56",
+   "url": "https://ar5iv.arxiv.org/html/1902.01802",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported via summary, no verbatim text",
+   "run": "9b8c7334-ef0b-42b8-8e66-fbc5b5d0de8b"
+  },
+  {
+   "key": "cc0c872fc2786010",
+   "url": "https://arxiv.org/abs/2105.01380",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported via tool summary only; 72 count unconfirmed",
+   "run": "9b8c7334-ef0b-42b8-8e66-fbc5b5d0de8b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9b8c7334-ef0b-42b8-8e66-fbc5b5d0de8b",
+   "cost_usd": 0.1087054,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

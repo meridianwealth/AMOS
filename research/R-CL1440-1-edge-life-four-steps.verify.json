@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "note": "research/R-CL1440-1-edge-life-four-steps.md",
+ "claims": [
+  {
+   "key": "011d7b3979c8be9c",
+   "claim": "They DISAGREE with the contract's premise that C-O9 can be a factor today: the gate shows that at the estate's scale the bound is narrow only where the loss is below its own error, so applying it would add error (0.018-0.030 against the pri",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "Mean abs A 0.018-0.030 vs C 0.009-0.014 across seeds",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "11dd14499ae7f006",
+   "claim": "The factor fires only where it cannot help. Under the 0.12 width it is emitted in 8-9% of worlds, almost all at L = 1 and none at L = 5; the worlds where it fires are those where the true loss is a few percent.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed14401218.json",
+   "why": "emitted 23-26 of 288; L=5 share 0",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "1ebdc48be424d4ed",
+   "claim": "O1, O2, O3 and O6 break on the store or on R4 (c), O5 is grade E (worth pre-registering on unadmitted screened rules, not built here).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "option breakdown lives only in research note",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "1f125bf40ce0f59e",
+   "claim": "Live, on this tree (edge_life.strategies_from_stores on the live stores, 8.6 s): 284 bars from 12 strategies (36 excluded), slope -0.0431/day, se 0.0250, oldest age 111 days, reproducing section 1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "Live-store figures appear only in the research note",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "2da8060cd1658e4e",
+   "claim": "Where it fires, its error (0.018-0.030) is two to three times the carried 1.0's (0.009-0.014).",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
+   "why": "ratio 1.5x on seed 1440, 3.3x elsewhere",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "2e6e9ee5c8270704",
+   "claim": "Live effect today: none — L is unmeasured on every patch (0 of 134,735 REGISTERED rows carry registered_on), so every patch keeps its prior, now with the fit in its basis.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "134,735 figure appears only in research note",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "33d23b3cf0037bbd",
+   "claim": "R-CL1433-1's C-O10 is untouched;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "C-O10 untouched not shown by primary source read",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "361aab51d746889d",
+   "claim": "Rej et al.): planted by k = 0.74; the slope is unbiased under it, and the level ratio fails by 0.5-0.6.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "KS has 0.74; slope bias small, plant P bias -0.51",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "3850f05dd3d510e9",
+   "claim": "The factor. life(L) = clip(1 + beta L, 0, 1) for the patch's measured creation latency L (life_remaining.creation_latency).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "life uses clip(1+beta*L); creation_latency exists",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "3f1cc6f38bdc2e30",
+   "claim": "C-O9's form (\"fraction of edge life left after the measured pipeline latency\") is used as ruled;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "ruling use of C-O9 form only in note",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "438bdd25e324e8ee",
+   "claim": "Making it a factor waits on forward evidence the estate accrues at about 3 in-market bars a day; the gate's own figures say how much that is.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "3 bars/day rate stated only in research note",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "4a79e688344d2f4b",
+   "claim": "The factor is DROPPED (\"drop the fix if it cannot be made honest\"): life_remaining stays None on every patch, so the index keeps its 1.0 prior.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_prospecting.py",
+   "why": "life_basis called with no forward; factor stays unapplied",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "54b5254e1c7f273a",
+   "claim": "Decay on a scale of years (A8's sources): beta = -0.002/day is the nearest cell; the factor cannot tell it from zero at any L tested.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1440_edge_life.py",
+   "why": "BETAS includes -0.002; indistinguishability only in research note",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "565315fda2863d07",
+   "claim": "The measurement is built and reported: adaptive_apex/prospecting/edge_life.py (the fold, the fit and life(), pinned by the gate) runs once per fabric tick, and each patch's C-O9 basis carries the fit and the bound at its latency instead of ",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "scripts/run_prospecting.py",
+   "why": "strategies_from_stores has no caller; basis gets no fit",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "5cd158e5d6cddb28",
+   "claim": "Reused holdout: forward bars are strictly after the verdict of record, never the holdout (addendum 643 (1)), by forward_edge_check.fresh_window.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/forward_edge_check.py",
+   "why": "fresh_window documents bars strictly after verdict of record",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "6f91003c3f3521f6",
+   "claim": "Records: artifacts/mc_cl1440_edge_life_seed1440.json, artifacts/mc_cl1440_edge_life_seed20261218.json, artifacts/mc_cl1440_edge_life_seed14401218.json; each names prereg c2117a32.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
+   "why": "all three records exist, prereg c2117a32",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "77595929c1df3a5e",
+   "claim": "Few clusters, heavy tails, serial dependence (pre-mortem 1): planted (G 8/12/30, t4, rho 0.3); coverage held, and G = 8 never fires (floor).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "GS 8/12/30, t4, rho 0.3; G=8 share 0.0; coverage held",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "78062942b2cfbddf",
+   "claim": "Recommendation: O4, PROVISIONAL R-CL1440-1. Broken alone in section 1, kept because it is the only option that is measured and can reach C-O9's factor;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "recommendation and section 1 only in research note",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "78f8dae32bce2751",
+   "claim": "seed: 1440; A measured (of 288): 26; J1 coverage (>= 0.90): 0.962; J2 bias (<= 0.03): -0.008; J3: A vs C error where truth <= 0.95: 0.034 vs 0.060 (n 2); J4: holds; plant C: J3 (must fail): fails as planted; plant P: J2 bias (must fail): -0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
+   "why": "every quoted figure matches record after rounding",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "7d3f0cf7f49317b7",
+   "claim": "seed: 14401218 (fresh); A measured (of 288): 23; J1 coverage (>= 0.90): 0.957; J2 bias (<= 0.03): -0.010; J3: A vs C error where truth <= 0.95: n 0: J3 fails; J4: holds; plant C: J3 (must fail): fails as planted; plant P: J2 bias (must fail",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed14401218.json",
+   "why": "all figures match; J3 n0 fails, RED",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "86f5fcae1d40d2dc",
+   "claim": "The interval is honest: coverage 0.957-1.000 and bias within 0.025 on every seed, at 12 and 30 strategies with Student-t tails and lag-1 dependence 0.3.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "coverage 0.957-1.000, |bias|<=0.025 on all seeds",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "8b841e6f5af4031f",
+   "claim": "The bound-based factor would move the index on noise, by more than the prior it replaces. That is the finding R3 asks to be recorded rather than built over: section 1's arithmetic was right that the interval narrows with L, and wrong to rea",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/life_remaining.py",
+   "why": "NOT_APPLIED text records bound narrow only below own error",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "947ee1251464da52",
+   "claim": "Disclosed: an inflated normaliser shrinks beta toward 0, i.e. under-states decay.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "docstring says inflated normaliser shrinks beta, understates decay",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "9934e84be6772e9a",
+   "claim": "seed: 20261218; A measured (of 288): 25; J1 coverage (>= 0.90): 1.000; J2 bias (<= 0.03): -0.025; J3: A vs C error where truth <= 0.95: no measured world with truth <= 0.95 (n 0): J3 fails; J4: holds; plant C: J3 (must fail): fails as plant",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "all figures match; J3 n0 fails, RED",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "a46faf4bacf637e4",
+   "claim": "A strategy is excluded and counted where its dev in-market mean is <= 0 (no edge to lose) or it held fewer than 30 dev in-market bars (chosen a priori, the measurement's own floor).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "normalise excludes dev mean<=0 or <30 bars, counts",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "a616ae0b402d0606",
+   "claim": "L exceeds the oldest age read; fewer than 10 strategies contribute (chosen a priori, the gate measures coverage at 8 and 12); or the interval's half-width t·se·L exceeds 0.12 (chosen a priori: the level-error bar R-CL1433-1's sibling term C",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "L>max_age, <10 strategies, hw>0.12 withhold; basis text matches",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "a7abc56c4a5f9042",
+   "claim": "The level-ratio plant is 0.51-0.59 too low on every seed, as pre-mortem 2 and section 2.1 said it would be: it reads the overfitting discount as decay.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed1440.json",
+   "why": "plant P bias -0.508 to -0.593 all seeds",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "adcc38ece23b10d7",
+   "claim": "RED on two seeds of three (GREEN on 1440 only).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed20261218.json",
+   "why": "1440 GREEN; other two seeds J3 fails, RED",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "b2efd4df0301bf2c",
+   "claim": "Wired once per tick in scripts/run_prospecting.py as life_remaining=; an unreadable store gives None with its reason, never 1.0 silently.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "scripts/run_prospecting.py",
+   "why": "life_basis called without fit; no life_remaining= wiring",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "c10596051ef14886",
+   "claim": "One disclosure about the run itself: the first run of the round-2 gate stopped in J4 because the probe calls fit(points, excluded) positionally while the uncommitted module took excluded by keyword only.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "fit now positional-capable; the failed run isn't recorded",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "c48faa7d3422aea8",
+   "claim": "At L = 1 it would emit 0.957 (interval 0.902-1.000); at L = 5 it withholds (half-width 0.275).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "Live-store emit/withhold figures only in research note",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "c5057842fcea04b0",
+   "claim": "The fold is what CL-1440 names as missing (\"nothing collects it in the form C-O9 needs\").",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "Quoted phrase found only in research note, not ledger",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "dd1b6e22f8502305",
+   "claim": "Agreement: store, gate and research agree that forward evidence measures a slope without the overfitting bias that a level ratio carries (bias within 0.03 against 0.5-0.6), and that its interval covers (0.96-1.00).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1440_edge_life_seed14401218.json",
+   "why": "Coverage 0.957-1.0, bias <=0.025, plant P -0.51 to -0.59",
+   "run": "7c25d341-eae3-4d85-ae17-fd1755df91b3"
+  },
+  {
+   "key": "ecb61a84055f0dec",
+   "claim": "Small N per cell: 12 strategies today, one pooled fit across families (the contract says \"for the family\"; no family holds more than 4 strategies with fresh bars).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "12 strategies, family cap 4 only in note",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "efa54231300f0078",
+   "claim": "Pooled and declared; the 10-cluster floor and the gate's coverage arm carry it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1440-1-edge-life-four-steps.md",
+   "why": "pooled-and-declared disclosure only in note",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  },
+  {
+   "key": "f49f5ea6294afc67",
+   "claim": "Fit: pooled OLS slope beta of the normalised return on age, standard error clustered by strategy (CR1), critical value Student t with G - 1 degrees of freedom.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/edge_life.py",
+   "why": "pooled OLS, CR1 cluster se, Student t on G-1",
+   "run": "d74412db-a1c5-42d2-8130-dee07641eaa6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d74412db-a1c5-42d2-8130-dee07641eaa6",
+   "cost_usd": 0.7160346,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "7c25d341-eae3-4d85-ae17-fd1755df91b3",
+   "cost_usd": 0.42289439999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-18"
+  }
+ ]
+}
