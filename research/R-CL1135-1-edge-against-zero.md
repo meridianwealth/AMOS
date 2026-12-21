@@ -273,3 +273,58 @@ gate finds E3-X loses skilled timers that E3-OLS keeps. The gate is scored on pl
 bars: step 1). Nothing is built before Hussain rules (a kept kind).
 
 **Four-step: step 3 of 4**
+
+## 4. Step 4a: pre-registration 1 (fixed before the gate is committed or runs on its seeds)
+
+**Gate:** scripts/mc_cl1135_edge_benchmark.py (committed alone after this section)
+**Code it scores through, unchanged:** `adaptive_apex/testing/evidence_sizing.py` at blob 728db7eaac224dc97d19b504573851384d05f398
+**Seeds:** 20270301 and 20270302, one run each, records artifacts/mc_cl1135/run1.json and run2.json.
+**Seeds already seen (design only, never scored):** 1, 2.
+
+**What the gate does.** Planted single-instrument worlds, daily bars, b_t ~ Normal(MU, 0.02); a timer holds
+x_t in {0, 1} on a two-state chain with exposure Q and switch probability 0.1 a bar; skill S is planted foresight of
+the bar's sign (S = 0.04), its true exposure-matched intercept computed from the draws and reported; r_t = x_t ·
+b_t; no costs (they are equal across the options, so they decide nothing between them). Worlds: W-ZERO (MU 0,
+no skill), W-BETA (MU 0.0008, no skill: the planted defect), W-SKILL (MU 0 and 0.0008, S 0.04), W-NEG (MU 0.0008,
+S reversed; reported only), W-HOLD (MU 0.0008, always in, the HOLD route). Q in {0.3, 0.6}; N in {250, 1260}
+(1260 = `G62_WINDOW_BARS`); 400 worlds a cell. Every option sizes through the production `evidence_sizing`:
+E0 is its fraction as returned; E3X zeroes a timing fraction when alpha_x = mean(r) − x̄·mean(b) ≤ 0, x̄ =
+n_informative / n; E3OLS the same on the OLS intercept. All constants chosen a priori: SIGMA 0.02 a typical
+single-stock daily volatility; MU 0.0008 about 20% a year, a strong drift where the defect bites; S 0.04 a skill
+whose intercept is of the order of the drift's credit; switch 0.1 a bar, positions persisting about ten bars.
+
+**Two criteria were re-formed on the design seeds, before this pre-registration, and the reason is stated:** C1
+first compared E3X in W-BETA with E3X in W-ZERO; E3X also requires today's mean > 0, which cuts its share in
+W-ZERO and leaves a structural gap of 0.05 to 0.10 with no credit given, so the comparator is now a timer with
+NOTHING under TODAY's rule. C2 first asked an absolute 0.80; today's rule itself reaches 0.79 in one skill cell,
+so the floor is now relative to E0.
+
+**Deciding inputs:** C1, P1, C2, C3, F
+
+**Criteria (each must hold on both seeds):**
+- **C1** drift buys no more than nothing: at each Q and N, share sized by E3X in W-BETA − share sized by E0 in
+  W-ZERO ≤ 0.08 (chosen a priori: about two standard errors of a difference of two shares near 0.5 over 400 worlds
+  each, sqrt(2 · 0.25 / 400) = 0.035).
+- **P1** the plant is seen: E0 in W-BETA − E0 in W-ZERO ≥ 0.08 at N = 1260, each Q (the same measure as C1 must
+  see today's defect, or C1 proves nothing).
+- **C2** skill is kept: at N = 1260, each Q and MU, E3X's share sized in W-SKILL ≥ 0.90 × E0's share there
+  (chosen a priori: lose at most one in ten of the skilled timers today's rule sizes).
+- **C3** HOLD identity: in every W-HOLD world, E3X's fraction equals E0's exactly.
+- **F** feasibility: every deciding cell held decisions (E0 sized at least one world in it).
+
+**Arm rule.** E3OLS replaces E3X only if E3OLS passes C1 and its W-SKILL share at N = 1260 exceeds E3X's by more
+than 0.05 in some cell.
+
+**Outcome rule.** GREEN on both seeds: E3X (or E3OLS by the arm rule) is recommended as in step 3. RED on C2 ONLY:
+the recommendation stands, and the measured loss of skilled timers is put to Hussain as the price of the policy,
+with the cells named. Not a silent adoption. RED on C1, P1, C3 or F: E3X is NOT recommended. The note returns to
+step 3, and the failing cell is the finding.
+
+**Reported, deciding nothing:** every cell's shares and mean sized fractions for E0, E3X and E3OLS; W-NEG; N =
+250's C2 cells; the true mean intercept per cell.
+
+**Prediction:** C1, P1, C3 and F pass on both seeds. C2 is TIGHT in the drifting q = 0.6 cell (design seeds: 0.8675
+against 0.866, and 0.8675 against 0.866 again on seed 2's 0.9625), so a C2 RED in that cell alone is a real
+possibility, which the outcome rule above carries to Hussain. The arm rule does not fire.
+
+**Four-step: step 4 of 4, pre-registration 1**
