@@ -8,7 +8,7 @@ for his ruling. Prior research, read and not repeated: `research/R-CL1143-CL1144
 (A10, sections 7 and 16). Measurement script and log: `research/R-F13-four-steps-gate/step1_measure.py`,
 `step1_measure.log` (measured on the live stores, tree b4b4d6ee, 2026-12-21).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -107,3 +107,29 @@ book.
 `evaluate`'s measured text carries a U+2192 arrow; printing it on a cp1252 console raises UnicodeEncodeError
 (seen in the first step-1 run). `evaluate` returns the text and prints nothing, so no caller is broken; noted
 only.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+A research-leg agent (2026-12-21) tried the external full texts; every host refused (NBER 403, Springer login,
+PMC bot-check). No external source below was read past its abstract, so each is marked and NOT USED for the
+decision. The deciding source is the governing text itself, read in full.
+
+| Grade | Source | Depth | Quote | Bearing |
+|---|---|---|---|---|
+| A (governing) | ARCH-06 §46, vault `01-architecture/S46-probability-and-stress-assessment.md`, data-history paragraph | FULL TEXT | *"A requirement that cannot be measured is recorded as unmeasurable with the reason, and is not treated as met."* | decides between O1/O4 and O2: a set whose rho-bar is not measured is not met |
+| A (governing) | the same paragraph | FULL TEXT | *"effective instrument count at least 2 with rho-bar reported"* and *"Any requirement not met is recorded as a waiver with a stated consequence, never passed over silently."* | the verdict is a WAIVER, not a block: O1 costs a waiver on young sets, not a refusal |
+| A (governing) | ARCH-06 §43 worked example, as `shortlist.mean_pairwise_correlation` quotes it | FULL TEXT (module docstring) | *"at a mean pairwise correlation of 0.2, twelve streams reduce a thirty-year window to eight"* | the estimator is the mean of pairwise correlations: breaks O3, which is another estimator |
+| A | Shi, Lee, Fairchild & Maydeu-Olivares 2020, EPM 80(1) | ABSTRACT ONLY, NOT USED | (A10's table: pairwise-deletion estimates biased under MAR) | agrees with O2's break; not leaned on |
+| A, argues the other way | Marsh 1998, SEM 5(1) | ABSTRACT ONLY, NOT USED | (A10's table: unbiased under MCAR) | would let O2 stand IF missingness were random; ours is by inception date (step 1), so it does not apply |
+| A | Manski, partial identification (bounds on an unidentified parameter) | NOT FETCHED, NOT USED | none | O4's form; O4 is sound by arithmetic alone (each unmeasured rho lies in [-1, 1]), needing no source |
+
+### 2.1 What the sources do to the step-1 options
+
+- §46's own sentence settles the direction: an unmeasured requirement *"is not treated as met"*. O2 treats a
+  4%-covered rho-bar as measured, so it is against the governing text, not merely against the literature.
+- §46 also makes the consequence a WAIVER *"with a stated consequence"*: O1 does not refuse a young set, it
+  records that breadth is unmeasured. The pre-mortem's (i) is answered by the text, not by a new rule.
+- O3 changes the estimator §43 uses and moves complete-coverage figures (0.165 to 0.207 on U2): out.
+- O4 differs from O1 only where the measured pairs settle the verdict whatever the rest are. Then the
+  requirement IS measured in §46's sense (its truth value is known), but no single rho-bar is: §46 asks for
+  rho-bar REPORTED. Whether an interval is "rho-bar reported" is a reading of §46 the text does not make.

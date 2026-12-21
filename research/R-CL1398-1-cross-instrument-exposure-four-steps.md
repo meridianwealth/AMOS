@@ -8,7 +8,7 @@ trial 1 Pearson bound, trial 2 rank bound, both NOT ADOPTED). Measurement script
 `research/R-F13-four-steps-gate/step1_measure.py`, `step1_measure.log` (live stores, tree b4b4d6ee,
 2026-12-21).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -103,3 +103,31 @@ and AZO / ORLY (0.808, which the paper rule misses today).
   one-industry names. Broken: it reads 35 of 49 strategies only (an active strategy's return is not its
   instrument's), and it carries P2's linkage line (0.70), so sector neighbours above it are surfaced. And it
   is untested by any gate: its false rate under a regime world is unknown.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+A research-leg agent (2026-12-21) tried the external full texts (Forbes & Rigobon NBER w7267, Longin & Solnik
+CEPR DP2538 and HEC, Engle 2002 at NYU, RiskMetrics 1996, Bishara & Hittner at Springer and PMC); every host
+refused (403, 503, login, bot-check) or the text could not be decoded. Each external source below is therefore
+ABSTRACT ONLY and NOT USED for the decision. The governing texts were read in full and decide.
+
+| Grade | Source | Depth | Quote | Bearing |
+|---|---|---|---|---|
+| A (governing) | ARCH-06 §46.3, vault `01-architecture/S46-probability-and-stress-assessment.md` | FULL TEXT | *"Each scenario requires four fields, frozen before any run."* and *"A registered scenario may not be replaced, re-parameterised or reclassified to make a result more favourable."* | §46.3 governs REGISTERED SCENARIOS; the 95% bar is a gate criterion in a pre-registration, so P1's route has no object |
+| A (governing) | R3, CLAUDE.md, Hussain 2026-08-11 | FULL TEXT | *"Nothing about the check may be changed to accommodate the build. Not the scenario, not the threshold, not the criterion."* | binds P1 and any relaxed bar: the bar may not move in a build; a NEW lens tested against the SAME bar changes nothing about the check |
+| A (governing) | R3, same text | FULL TEXT | *"Where a build does not move the verdict, that is the finding — the gap was misidentified or is larger than the build. Record it rather than building again on the same reading."* | two trials on 26-34 paper days failed: the reading (a short paper window) is what to change, not the bar |
+| A | Forbes & Rigobon 2002, JF 57(5) | ABSTRACT ONLY, NOT USED | (abstract, via ideas.repec.org: correlation estimates *"biased upward"* in turmoil) | agrees with step 1's break of P2; not leaned on |
+| A, argues the other way in part | Longin & Solnik 2001, JF 56(2) | ABSTRACT ONLY, NOT USED | (abstract: *"Correlation increases in bear markets, but not in bull markets."*) | treats sell-off correlation as REAL, so a copy in a bear market is a real joint exposure in that state; not leaned on |
+| A, argues the other way | Engle 2002 (DCC); RiskMetrics 1996 (EWMA) | NOT FETCHED, NOT USED | none obtained | the case for a recent window as the measure of CURRENT risk; carried as the argument for P2, unquoted |
+| A | Bishara & Hittner 2017, BRM 49 | SECONDARY ONLY, NOT USED | none fetched | rank intervals robust to non-normality (A10 relied on the abstract; trial 2 confirmed it in simulation) |
+
+### 2.1 What the sources do to the step-1 options
+
+- P1 is out on the governing text: §46.3 freezes scenario fields; the bar it would "repair" is not one, and
+  R3 forbids moving the bar in a build whichever route is named.
+- R3's own sentence redirects: two builds on the same reading (a 26-34 day paper window) did not move the
+  verdict, *"that is the finding"*. P4 changes the READING (a year of the instruments' own returns, n about
+  250) and keeps the bar (>= 95% of rho-0.95 copies, at most 10% surfacing at rho <= 0.70) unchanged.
+- The argument the other way (Longin & Solnik, Engle, RiskMetrics: recent correlation is the current risk) is
+  real but answers a different question, joint risk NOW, which is portfolio risk's, not whether two forward
+  records are ONE piece of evidence. It is carried to step 3 as P2's case, not dismissed.
