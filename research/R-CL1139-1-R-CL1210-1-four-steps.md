@@ -164,11 +164,11 @@ fetched 2026-12-14 from https://cameron.econ.ucdavis.edu/research/Cameron_Miller
 
 | Grade | Source | Read | Bears on |
 |---|---|---|---|
-| A | Cameron & Miller (2015), "A Practitioner's Guide to Cluster-Robust Inference", J. Human Resources 50(2) | full text (on record) | C2: a clustered bound on 722 cells |
+| A | Cameron & Miller (2015), "A Practitioner's Guide to Cluster-Robust Inference", J. Human Resources 50(2), https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf | full text (on record) | C2: a clustered bound on 722 cells |
 | A | Keiding & Clayton (2014), "Standardization and Control for Confounding in Observational Studies: A Historical Perspective", Statistical Science 29(4), https://ar5iv.labs.arxiv.org/html/1503.02853 | full text, partial | S0 / S1 |
 | B | Xie, Zou, Xie & Veeravalli, "Sequential (Quickest) Change Detection: Classical Results and New Directions", arXiv:2104.04186 (review preprint; sells nothing) | full text, partial | C1 vs C2: the other way |
 | B | Johari, Pekelis & Walsh, "Always Valid Inference", arXiv:1512.04922 (authors built Optimizely's stats engine: sells A/B testing) | full text, partial | C1: repeated looks |
-| B | Chang, Atanasov, Patil, Mellers & Tetlock (2017), "Accountability and adaptive performance under uncertainty", Judgment and Decision Making 12(6) (peer-reviewed, one study, no replication found; sells nothing) | full text, partial | R-CL1210-1: the other way |
+| B | Chang, Atanasov, Patil, Mellers & Tetlock (2017), "Accountability and adaptive performance under uncertainty", Judgment and Decision Making 12(6), https://www.cambridge.org/core/product/A16B2380B817354B0F39A392BFD1FD5C/core-reader (peer-reviewed, one study, no replication found; sells nothing) | full text, partial | R-CL1210-1: the other way |
 | — | Lan & DeMets (1983), Biometrika 70(3): abstract only, NOT USED | abstract | — |
 | — | Aiyer et al. (2023), Int. Rev. Social Psychology 36, replication of Baron & Hershey (1988): abstract only, NOT USED | abstract | — |
 | — | Lakkaraju et al. (2017), "The Selective Labels Problem", KDD: a summary page only, NOT USED | summary | — |
