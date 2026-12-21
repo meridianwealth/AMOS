@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206", "1255", "1441"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206", "1255", "1441", "1483"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
@@ -1072,7 +1072,7 @@ CLUSTERS = (
     Cluster(
         key="F68-FORWARD-COST-BASIS",
         mechanism="the forward stage's cost comparisons pair figures in different units or name different quantities with one word, so a test reads stricter than it is",
-        rows=("208", "209", "210", "225", "258", "276", "1102", "1185", "1192", "1197", "1272"),
+        rows=("208", "209", "210", "225", "258", "276", "1102", "1185", "1192", "1197", "1272", "1484"),
         founded_on=("208", "209", "210"),
         files=("adaptive_apex/testing/containment.py", "adaptive_apex/research/forward_feedback.py", "adaptive_apex/research/forward_edge_check.py", "adaptive_apex/testing/budget_estimator.py"),
         tier=2,
@@ -3359,6 +3359,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/breadth_admission.py",),
         tier=2,
         note="logged 2026-12-21 by session A4 at amos-assistant's word, from R-CL246-1's step 4 round 2 (research/R-CL246-1-week-anchor-four-steps.md section 6); inert until CL-76 / L09 lands calibrated p-values; changing the ruled bar is the 46.3 / R2 route with its own four steps DECLINED PROPOSALS at intake — F76-BREADTH-RULING-WORDS: F76's mechanism is reading the ruling's words into code (which bar and which cadence), which is built and closing; this row asks whether the ruled bar itself holds at a density its loss never measured, a ruling question that would hold F76 open.",
+    ),
+    Cluster(
+        key="F355-VERIFICATION-GATE-REACH",
+        mechanism="the vendor verification gate (CL-1201, RECORD mode) covers the production EODHD reads only: hand-run fetch scripts still pass the bypass and the aux feeds' sidecars carry no verification state, so part of the cache has no verification record",
+        rows=("1481", "1482"),
+        founded_on=("1481",),
+        files=("adaptive_apex/data_vendors/verification_gate.py", "adaptive_apex/data_vendors/aux_feeds.py", "scripts/fetch_and_screen_named_instruments.py"),
+        tier=3,
+        note="logged by A10 at F14's close as the residual of CL-1201 (addendum 1770 LEFTOVERS); amos-assistant's word 2026-12-21: do not log into F14, which would only reopen it DECLINED PROPOSALS at intake — F14-VENDOR-FETCH-AND-TIME: F14's mechanism is the vendor fetch and its time stamps across the estate, and its verification-gate rows are built (CL-1201 O3 at e9145acd); this row is the gate's REACH beyond the production paths, a residual that would reopen a cluster whose close is owed (amos-assistant, 2026-12-21); F70-DATA-GAP-OPEN-ITEMS: F70's mechanism is open data gaps in the series themselves; this row is a fetch path that skips the verification record, which shares only the crypto universe script as a file.",
     ),
 )
 

@@ -4004,6 +4004,15 @@ FAULT_CLASS: Dict[str, str] = {
     # R-CL246-1 finding: the ruled BH q 0.15 weekly bar admits ~0.37 of null
     # families per 13 weeks at today's density
     "CL-1478": "K01",
+    # CL-1201 residual: four one-off fetch scripts still bypass the
+    # verification gate
+    "CL-1481": "K05",
+    # CL-1201 residual: aux feed sidecars carry no verification state
+    "CL-1482": "K05",
+    # CL-1113 residual: creation backtest still steps weekend FX bars
+    "CL-1483": "K03",
+    # CL-1111 residual: T1 net of withholding, creation and T0 gross
+    "CL-1484": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
