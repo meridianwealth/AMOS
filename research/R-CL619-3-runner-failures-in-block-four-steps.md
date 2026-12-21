@@ -147,3 +147,39 @@ days at the recent 2.4 a day). **If he has not ruled when the block reaches 100,
 look must then run on the block as recorded (A2), because a set-aside decided after the look is the hindsight
 exclusion E9 warns against. Change set when ruled: `forward_block` (skip a member meeting the criterion; keep it
 named), its test.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl619_3_block_set_aside.py` exists)
+
+### 4.1 The question
+
+For a reader of known true accuracy, how often does each option qualify it (Wilson lower 95% >= 0.60, RP-BLIND-3's
+rule, `role_cases.wilson_lower`)? It reads no recorded grade: every read is simulated.
+
+### 4.2 The world
+
+A reader whose every completed read passes with probability p, independently; p in {0.55, 0.60, 0.65, 0.70, 0.75,
+0.80, 0.85}. The 10 runner failures sit at block positions 6-10 and 29-33 as recorded (step 1). D = 20,000 blocks
+per p.
+
+### 4.3 The arms
+
+A2 (today): 100 slots, the 10 scored as failures, 90 simulated reads. A1': 100 simulated completed reads. A3': 90
+simulated completed reads, scored at n 90.
+
+### 4.4 Seeds
+
+6193 and 20261221, and one fresh seed passed as `--seed`, refused if equal to either.
+
+### 4.5 The decision rule (fixed now)
+
+VOID unless, on every seed, A1' qualifies a reader at p 0.55 in at most 5% of blocks (the bar's own error, a
+sanity check on the rule). **A1' is ADOPTED as the recommendation's evidence iff, on every seed: (1) at some p in
+{0.70, 0.75, 0.80}, A2 qualifies the reader at least 0.10 less often than A1'; and (2) at p 0.60 A1' qualifies at
+most 0.05.** If (1) fails, keeping the 10 costs a qualified reader little and the recommendation is restated as
+A2 (no set-aside). A3' is reported beside A1' and not adopted by this gate. 0.10 and 0.05 are chosen a priori:
+0.05 is the two-sided interval's own tail; 0.10 is "one qualified reader in ten failed by the runner".
+
+### 4.6 What is NOT claimed
+
+Nothing about the reader's real accuracy (no grade is read); reads are modelled as independent, which a real
+block of related fault rows need not be.
