@@ -151,3 +151,38 @@ no missing-data method, and E9 s. 5.3 makes a method chosen after the loss weak 
 PASS on the surviving half would rest on the half that held fewer of his turns. Change set when ruled:
 `coord_speed.score_block` (UNSCORABLE on a missing day), a scheduled task for `keep` (a `.claude`/scheduler act,
 his), the block's new DAY 0 (his).
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl616_8_partial_block.py` exists)
+
+### 4.1 The question
+
+How often does B1' (score the window as it stands, half its days unrecorded) PASS a coordinator whose full
+14-day S3 count FAILS the ruled bar (more than 8 genuine chases)? It reads no recorded event: S3 is simulated.
+
+### 4.2 The world
+
+Hussain's genuine status chases arrive as a Poisson process, mean m per 14 days, m in {4, 6, 8, 10, 12, 16, 20},
+uniform over the 14 days. The record keeps days 1-7 only (step 1: days 8-14 carry no human turns). D = 50,000
+blocks per m.
+
+### 4.3 The arms
+
+FULL: S3 = chases over 14 days, PASS iff at most 8 (`S3_PASS_MAX`, ruled). B1': S3 = chases on the recorded days
+1-7, PASS iff at most 8. TRUTH: FULL's verdict.
+
+### 4.4 Seeds
+
+6168 and 20261221, and one fresh seed passed as `--seed`, refused if equal to either.
+
+### 4.5 The decision rule (fixed now)
+
+VOID unless, on every seed, FULL passes at m 4 in at least 0.95 of blocks (the bar admits a quiet coordinator).
+**B3' is ADOPTED as the recommendation's evidence iff, on every seed, among blocks whose FULL verdict is FAIL, B1'
+returns PASS in at least 0.30 of them at some m in {10, 12, 16}.** If not, scoring the surviving half rarely
+flips a failing block and the recommendation is restated as B1' marked PARTIAL. 0.30 is chosen a priori: nearly
+one failing coordinator in three passed by the loss alone.
+
+### 4.6 What is NOT claimed
+
+Nothing about S1, S2 or S4, nor about the real coordinator's chase rate (no event is read); chases are modelled
+as uniform over days, which a real block with weekends is not.
