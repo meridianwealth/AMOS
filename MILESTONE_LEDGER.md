@@ -125833,3 +125833,50 @@ FILES. `adaptive_apex/governance/backup.py`, `tests/test_cl1429_backup_cache_evi
 
 LEFTOVERS: an unclassed irreplaceable file under the cache outside a vintages folder is still skipped — `LIMIT — the U census names unclassed stores`
 LEFTOVERS: the vintage record lives under cache — `LIMIT — design debt, a move touches the live vendor path`
+
+## Addendum 1791 — F233 / CL-1348 BUILT: a close's red in a test that did not exist at the window's start is located, not read UNKNOWN; absence is a probe outcome read from the commit's own text (session A11, worktree wt-A11, 2026-12-21)
+
+Hand F233-CLOSE-LOCALISATION-COST#4 (batch B-2026-12-18, Hussain "approved"), rows CL-878 and CL-1348. CL-878, the cluster's founding row, was FIXED on 2026-11-19 (A13, addendum 1353), so this hand's work is CL-1348. `scripts/fix_loop.py take` and `prove` refuse a door-logged row ("not a live row in the queue (state absent)"), as they did for CL-878. The proof is carried here.
+
+**The defect, with its file and quote.** `adaptive_apex/governance/red_cause.py` `find_turn` at 26d5ab34: `if start is None: return {"label": UNKNOWN, "why": "the probe at the window's start could not run", ...}`. `red_cause_probe.default_probe` returned None for a node its commit does not carry. A red in a test added after the hand-out day therefore stopped at state 0, so a peer's turn was never named and no PEER draft was written.
+
+**Measured, before the build** (derived from data: the live `data/governance/close_queue.jsonl`, evidence@9e23f998b6b2, 2,277 rows, and `git log --diff-filter=A`). 19 causes in 17 NOT_CLOSED runs read that why. Each one's probes read exactly `<n>:red`, `<n>:unlinked red`, `0:no run`. They cover 8 census tests, every one first committed after its window opened.
+
+**The build, at 71f47511** (pre-registration and gate committed alone first, at 87b8201c).
+- `red_cause.ABSENT` is a new probe outcome.
+- `red_cause.node_absent_in` reads it conservatively. A node is absent only when its file is missing, or when a name the node id needs appears nowhere in the file's text.
+- `red_cause_probe.node_absent_at` reads the blob with `git show`. Only git's own missing-path messages mean absent; any other failure returns None, as before.
+- `default_probe` returns ABSENT before it builds any worktree.
+- `find_turn` and `refine_code_turn` read ABSENT as before the turn and record it as "absent".
+- A turn whose lower state is absent carries "arrived", and the cause then says *"the node did not exist before this commit: it arrived red"*.
+- A node absent at the head reads UNKNOWN, never ENV.
+
+**What it does that the check does not require (R3).**
+- It reads absence at every state: mid-bisection and in CL-609's refinement, not only at state 0.
+- It reads absence without paying for a worktree, about 35 s saved per state (R-CL878).
+- The cause says when the named commit ADDED the test rather than changed what the test checks.
+
+**Proof.**
+- Plants: `tests/test_cl1348_absent_node_window.py`. On 26d5ab34, 18 of 21 failed and 3 twins passed. After the build, 21 of 21 pass.
+- Focused (`tools/suite_time.py focused --paths ... --run`): 172 collected, 172 passed.
+- Gate: `scripts/mc_cl1348_absent_node.py` PASSES on seeds 1348 and 20261221 and on the fresh seed 2276991004, which is the pre-registration commit's sha, because the pre-registered run-day seed collided with a fixed seed.
+  - H1: 2,000 of 2,000 turns located at flake 0 in every cell, with "arrived" exact; the old path located 0.
+  - H2: the wrong-turn rate at flake 0.10 was 0.0205 to 0.0425, under bounds of 0.0468 to 0.075.
+  - H3: present-throughout twins are identical to the old path, probes included.
+  - H4: the plant (an over-eager absence reader) named a wrong commit in 1.0 of its worlds: RED.
+- Trials: two exploratory seed-1 runs came before the pre-registration and are counted in the note. The first plant could not fail and was struck.
+- Order slip: the build code was written before the pre-registration commit, but committed after it. This is stated in the note.
+
+**Stated limits** (module docstring, and the note's pre-mortem):
+- A renamed test file reads absent before the rename.
+- "Arrived red" names the commit that added the test. Maes-Bermejo et al. (EMSE 2024) argue that an older commit may have broken the behaviour the test checks. Transplanting the test to older states is a grade-E follow-on, proposed and not built.
+
+**Classification.** Governance tooling. No new number, no label changes meaning, and R-F91-7 and CL-611 are untouched. Not ruling-held, so it is built, not provisional.
+
+**Learn (step 23).** No human-found fault. My own correction: the gate's first plant was specified without asking whether it COULD fail, so it reproduced the old path's UNKNOWN. That is step 13's "plants RED". The plant must be checked for a way to fail before the pre-registration, not after the first run.
+
+RULINGS: none outstanding. CL-1348 is built, not provisional, and no ruling is asked. Proposed only, not asked: the grade-E transplant comparison for "arrived red" causes.
+
+FILES. `adaptive_apex/governance/red_cause.py`, `adaptive_apex/governance/red_cause_probe.py`, `tests/test_cl1348_absent_node_window.py` (new), `scripts/mc_cl1348_absent_node.py` (new), `research/R-CL1348-absent-node-window.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
