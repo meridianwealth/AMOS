@@ -6,7 +6,9 @@ F175-REVERSION-EXITS, row CL-696. Session A4, worktree wt-A4, 2026-12-21. The se
 back NOT_CLOSED on that (check A: *"its note research/R-F175-reversion-exits.md is NOT READY on the ask-readiness
 check"*). This note is the four steps, each in its own commit. The 2026-11-13 note is read, not rewritten.
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (struck 2026-12-21 at step 4: the note now carries all four steps)
+
+**Simulation leg:** scripts/mc_rcl696_1_reversion_exits.py
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -213,3 +215,47 @@ the gate exists.
 
 **Prediction, written now:** the plant holds; CONFIRM O1, with every arm below or at zero in at least one half for
 every family.
+
+## 5. Step 4 results against the pre-registration at d19123d4
+
+Gate `scripts/mc_rcl696_1_reversion_exits.py` at 12abd4a6, committed alone after the pre-registration and run once as
+committed. Record `artifacts/mc_rcl696_1_reversion_exits/run_2026-12-21.json`; console `research/cl696/gate_run_2026-12-21.txt`.
+
+**Plant (momentum-regime world, stretch_reversion, time exit at N), median Sharpe change / share better:**
+seed 696: +0.326 / 0.87 (h0), +0.435 / 0.91 (h1); seed 6960: +0.346 / 0.80 (h0), +0.446 / 0.90 (h1). **The plant
+holds**: where a trend carries a held trade down, the check sees the exit help, by a wide margin. Green twin (no
+trends): 0.000 at both seeds and halves, 2-6% of cells better: with no trend the rule reverts before the cap binds.
+
+**Decision world (175 held-out US equities, sorted index 1 mod 4), median Sharpe change h0 / h1:**
+
+| Family | time_N | time_2N | stop | one half-life | three half-lives |
+|---|---|---|---|---|---|
+| stretch | -0.045 / -0.076 | 0.000 / -0.001 | -0.049 / -0.059 | -0.159 / -0.137 | -0.027 / -0.041 |
+| rsi | -0.176 / -0.238 | -0.112 / -0.127 | -0.089 / -0.133 | -0.245 / -0.270 | -0.170 / -0.192 |
+| stoch_rsi | -0.091 / -0.061 | -0.006 / -0.006 | -0.042 / -0.013 | -0.153 / -0.078 | -0.043 / -0.039 |
+| divergence | -0.045 / -0.061 | 0.000 / 0.000 | -0.038 / -0.056 | -0.145 / -0.140 | -0.029 / -0.029 |
+
+**Verdict, by the rule fixed at d19123d4: CONFIRM O1.** No arm is above zero in both halves for any family; 37 of 40
+entries are negative and 3 are zero (time_2N, where the cap rarely binds). The prediction held.
+
+**Agreement:**
+
+- **Where the legs agree:** our stores (step 1 on equities, FX and crypto; step 4 on held-out equities), the model read
+  in full (Leung & Li: a stop lowers a reversion trade's value) and the code (the rules exit on reversion as designed)
+  agree that no exit helps these rules. The plant shows why the result is not blindness: the same check reads +0.3 to
+  +0.45 where trends make an exit worth having, so the real series simply do not carry that shape at these rules'
+  entries.
+- **Where they disagree:** Chan (grade B) caps the hold at about three half-lives. On our stores that cap is below
+  zero in all 24 step-1 cells and in every held-out family. His cap guards a pairs spread against a broken
+  relationship, which is a risk preference, and on single instruments here it costs return.
+- **Carried, not hidden:** the row's single trade can still lose a quarter to a third of its stake. Nothing in the
+  estate bounds a single trade; the stop-out bounds the strategy (it did not fire on any live pass's second half), and
+  sizing bounds the stake. A per-trade bound would be a new risk mechanism, money, and Hussain's.
+
+### 5.1 R-CL696-1, as it now stands
+
+**R-CL696-1 (self-resolved, PROVISIONAL, addendum 718): CL-696 closes with nothing built; no exit variant of the
+reversion families is admitted.** Recommendation: confirm. Narrowed from addendum 1217: the per-strategy stop-out and
+evidence sizing bound the strategy and its stake, not the single trade. **What reopens it:** a pre-registered exit arm
+that raises the median Sharpe in both halves on a universe like these, or a forward stop-out on a reversion pass
+whose loss came from one held trade.

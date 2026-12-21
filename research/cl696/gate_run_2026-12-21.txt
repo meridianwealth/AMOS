@@ -1,0 +1,286 @@
+{
+ "gate": "scripts/mc_rcl696_1_reversion_exits.py",
+ "prereg": "d19123d4",
+ "R24": {
+  "red": [
+   "plant world (OU reversion with 60-bar downtrend regimes at rate 1/300): the time exit at N raises stretch_reversion's median Sharpe in both halves at both seeds, so the check can see an exit that helps"
+  ],
+  "green": [
+   "green twin (the same generator with no trend regimes): reported; decision world (held-out equities, index 1 mod 4): no arm above zero in both halves for any family, for CONFIRM O1"
+  ],
+  "same_path": "every world runs the SAME rule replay, arms and evaluation (research/cl696/step1_breaks.py over scripts/measure_cl696_reversion_exits.py); worlds differ only in the series fed to them",
+  "seeds": {
+   "fixed": [
+    696
+   ],
+   "fresh": [
+    6960
+   ]
+  }
+ },
+ "plant": {
+  "696": {
+   "time_N|h0": {
+    "cells": 200,
+    "median_dsharpe": 0.3259,
+    "share_better": 0.87
+   },
+   "time_N|h1": {
+    "cells": 200,
+    "median_dsharpe": 0.435,
+    "share_better": 0.905
+   }
+  },
+  "6960": {
+   "time_N|h0": {
+    "cells": 200,
+    "median_dsharpe": 0.3462,
+    "share_better": 0.795
+   },
+   "time_N|h1": {
+    "cells": 200,
+    "median_dsharpe": 0.4456,
+    "share_better": 0.9
+   }
+  }
+ },
+ "green_twin": {
+  "696": {
+   "time_N|h0": {
+    "cells": 200,
+    "median_dsharpe": 0.0,
+    "share_better": 0.03
+   },
+   "time_N|h1": {
+    "cells": 200,
+    "median_dsharpe": 0.0,
+    "share_better": 0.06
+   }
+  },
+  "6960": {
+   "time_N|h0": {
+    "cells": 200,
+    "median_dsharpe": 0.0,
+    "share_better": 0.02
+   },
+   "time_N|h1": {
+    "cells": 200,
+    "median_dsharpe": 0.0,
+    "share_better": 0.06
+   }
+  }
+ },
+ "decision_instruments": 175,
+ "decision": {
+  "stretch_reversion": {
+   "time_N|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0448,
+    "share_better": 0.309
+   },
+   "time_2N|h0": {
+    "cells": 175,
+    "median_dsharpe": 0.0,
+    "share_better": 0.177
+   },
+   "stop|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0488,
+    "share_better": 0.251
+   },
+   "hl1|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.1586,
+    "share_better": 0.211
+   },
+   "hl3|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0271,
+    "share_better": 0.263
+   },
+   "time_N|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0759,
+    "share_better": 0.217
+   },
+   "time_2N|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0012,
+    "share_better": 0.12
+   },
+   "stop|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.059,
+    "share_better": 0.286
+   },
+   "hl1|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.1372,
+    "share_better": 0.183
+   },
+   "hl3|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0412,
+    "share_better": 0.217
+   }
+  },
+  "rsi_reversion": {
+   "time_N|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.1764,
+    "share_better": 0.257
+   },
+   "time_2N|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.1118,
+    "share_better": 0.263
+   },
+   "stop|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0886,
+    "share_better": 0.257
+   },
+   "hl1|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.2446,
+    "share_better": 0.194
+   },
+   "hl3|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.1696,
+    "share_better": 0.16
+   },
+   "time_N|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.2379,
+    "share_better": 0.154
+   },
+   "time_2N|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.1268,
+    "share_better": 0.183
+   },
+   "stop|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.1333,
+    "share_better": 0.229
+   },
+   "hl1|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.2695,
+    "share_better": 0.2
+   },
+   "hl3|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.1921,
+    "share_better": 0.183
+   }
+  },
+  "stoch_rsi": {
+   "time_N|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0906,
+    "share_better": 0.263
+   },
+   "time_2N|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.006,
+    "share_better": 0.291
+   },
+   "stop|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0423,
+    "share_better": 0.343
+   },
+   "hl1|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.1532,
+    "share_better": 0.269
+   },
+   "hl3|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0433,
+    "share_better": 0.269
+   },
+   "time_N|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0609,
+    "share_better": 0.246
+   },
+   "time_2N|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.006,
+    "share_better": 0.349
+   },
+   "stop|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0131,
+    "share_better": 0.429
+   },
+   "hl1|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0782,
+    "share_better": 0.349
+   },
+   "hl3|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0391,
+    "share_better": 0.303
+   }
+  },
+  "divergence": {
+   "time_N|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0448,
+    "share_better": 0.291
+   },
+   "time_2N|h0": {
+    "cells": 175,
+    "median_dsharpe": 0.0,
+    "share_better": 0.206
+   },
+   "stop|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0384,
+    "share_better": 0.269
+   },
+   "hl1|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.1453,
+    "share_better": 0.263
+   },
+   "hl3|h0": {
+    "cells": 175,
+    "median_dsharpe": -0.0292,
+    "share_better": 0.286
+   },
+   "time_N|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0608,
+    "share_better": 0.229
+   },
+   "time_2N|h1": {
+    "cells": 175,
+    "median_dsharpe": 0.0,
+    "share_better": 0.126
+   },
+   "stop|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0564,
+    "share_better": 0.269
+   },
+   "hl1|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.1396,
+    "share_better": 0.257
+   },
+   "hl3|h1": {
+    "cells": 175,
+    "median_dsharpe": -0.0292,
+    "share_better": 0.217
+   }
+  }
+ },
+ "verdict": "CONFIRM O1",
+ "winners": []
+}
