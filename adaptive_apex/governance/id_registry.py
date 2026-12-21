@@ -3614,6 +3614,18 @@ CL_DISPOSITION: dict = {
     "1114": FOLDED_DONE,
     "1437": FOLDED_DONE,
     "1442": FOLDED_DONE,
+    # F268 batches 1 and 2 (session A3, 2026-12-21): the bar loop's order lifecycle reads each answer through its
+    # owner (CL-1189, 1190, 1256, 1257, 1335); its --live position follows the venue's fills (CL-1188, 1180, 1249, 1191).
+    # Build 392e9afe, ledger addendum 1818.
+    "1189": FOLDED_DONE,
+    "1190": FOLDED_DONE,
+    "1256": FOLDED_DONE,
+    "1257": FOLDED_DONE,
+    "1335": FOLDED_DONE,
+    "1188": FOLDED_DONE,
+    "1180": FOLDED_DONE,
+    "1249": FOLDED_DONE,
+    "1191": FOLDED_DONE,
 }
 
 

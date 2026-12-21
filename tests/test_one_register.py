@@ -3092,6 +3092,15 @@ FOLDED_CL_IDS = frozenset({
     "1114",  # FOLDED_DONE - the located witness step for small intraday splits, PROVISIONAL R-CL1114-1 (F70, 6ffc3806, addendum 1751)
     "1437",  # FOLDED_DONE - the young-seam ALREADY_ADJUSTED read, cured by LOCATED_STEP (F70, 4a8bfbf1, addendum 1794)
     "1442",  # FOLDED_DONE - the vendor split break in an adjusted daily read and declared, PROVISIONAL R-CL1442-1 (F70, c02ff031, addendum 1794)
+    "1189",  # FOLDED_DONE - an ACK with no venue order id is resolved by client id (F268, 392e9afe, addendum 1818)
+    "1190",  # FOLDED_DONE - the resolver's deadline only for Kraken, the caller's clock verification, one tick per call (F268, 392e9afe, addendum 1818)
+    "1256",  # FOLDED_DONE - a never_existed status is journaled and resolved by client id, never straight to ABSENT (F268, 392e9afe, addendum 1818)
+    "1257",  # FOLDED_DONE - every answer after the send is journaled (F268, 392e9afe, addendum 1818)
+    "1335",  # FOLDED_DONE - a typed venue refusal is journaled SUBMIT_REFUSED, never polled (F268, 392e9afe, addendum 1818)
+    "1188",  # FOLDED_DONE - under --live the position follows the venue's fills (F268, 392e9afe, addendum 1818)
+    "1180",  # FOLDED_DONE - an exit sells the filled quantity on record (F268, 392e9afe, addendum 1818)
+    "1249",  # FOLDED_DONE - the pending mark is written before the send and read against the journal at each live pass (F268, 392e9afe, addendum 1818)
+    "1191",  # FOLDED_DONE - a given-up bar is recorded expired, with an observed cursor of its own (F268, 392e9afe, addendum 1818)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
