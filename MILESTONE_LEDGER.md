@@ -126731,3 +126731,8 @@ What the mechanism does that the check does not require: it names its population
 RULINGS: PROVISIONAL R-CL1139-1 (the trigger reads the GATE-decided rows by the point estimate, the other readings beside it) and R-CL1210-1 (H71's refusal classes, point-in-time rule and outcome state), each self-resolved on the READY note and routed to amos-assistant. ASKED, a kept kind, never built: whether R-F08-2 is re-opened now, on the live reading above (MET on the GATE rows, not at the pre-GATE mix).
 
 FILES. `adaptive_apex/research/cross_rule_door.py`, `adaptive_apex/health/f08_reopen.py` (new), `adaptive_apex/health/decision_quality.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `scripts/run_health_checker.py`, `amos_health_checker_v10.yaml`, `tests/test_f193_trigger_and_h71.py`, `scripts/mc_f193_trigger_and_h71.py`, `artifacts/mc_f193_trigger_and_h71/`, `research/` (both notes, `cl1139/`, `cl1210/`), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- whether R-F08-2 is re-opened now (MET at 0.2417 on the GATE-decided rows, 0.2168 at the pre-GATE family mix), asked of Hussain through amos-assistant `RULING CL-1139`
+- H71's refusal outcome axis reads UNMEASURED until the forward record of judged cells is written, which waits on R-CL880-1 `LIMIT — refusal outcomes wait on R-CL880-1`
+- full_assurance counts every module present from its docstring line, not from a receipt, so an uncalled module still reads present `LIMIT — the assurance inventory reads presence not reach`
