@@ -126912,3 +126912,63 @@ LEFTOVERS:
 * pool rows written before ec2f8227 carry no `registered_on`, and no record holds their registration day. `LIMIT — CL-1415's own limit stands`
 
 FILES. `adaptive_apex/research/trial_registry.py`, `adaptive_apex/research/nested_label_correction.py`, `adaptive_apex/research/readback_census.py`, `adaptive_apex/health/stage_probers.py`, `adaptive_apex/health/record_resolvers.py`, `scripts/correct_nested_regime_labels.py`, `tests/test_cl1479_nested_label_correction.py`, `research/R-CL1479-nested-label-correction.md`, `research/data/R-CL1479/cl1498_door_lines.patch` (ec2f8227); `data/trials/kc4_pool.jsonl` (live, appended, evidence@8bdd91c55fa6)
+
+## Addendum 1824 — F120 / CL-1476 BUILT PROVISIONAL (R-CL1476-1): a run-room command's duration is now read against its own limit, and the export button's emit already reads past it; CL-1490 and CL-1491 logged (session A6, worktree wt-A6, 2026-12-21)
+
+Session A6, worktree wt-A6. Hand F120-NIGHTLY-OVER-ITS-LIMIT. CL-1476 (logged by A2) joined the hand and refused the resubmit of close F120-20261203T102632Z-442.
+
+**The gap (R3).** `runtime/command_executor.py` runs each COMMAND_MAP runner under its `timeout_s` and records the run's `dur_s` beside it. Nothing compared the two. CMD-006 (Export the pack) got 120 s when its emit took about 3 s (2026-09-19). The run store holds two timed runs in three months, because the button is almost never pressed. So the first warning of an overrun was a failed export, or, as with CL-1342, a red on another session's close.
+
+**Measured on the live charter (read-only).** L.json seq 32339: `emitted_at` 20:44:25, mtime 20:46:46 UTC. That emit ran **141.072 s, past CMD-006's 120 s**. The standing loops run r20261207-0ba5bb7, which carries neither CL-1342's regression (ec7336c0) nor A2's fix (b4b4d6ee), as `git merge-base --is-ancestor` shows. So the 141 s is pre-regression code under load or store growth, not the regression. amos-assistant's challenge was checked, and it corrected my first reading.
+
+**The four steps,** `research/R-CL1476-command-headroom.md`:
+- step 1 at ba8c79d2, step 2 at 362bfeae, step 3 at f8f88bcb;
+- the pre-registration at 10198ac0;
+- the gate `scripts/mc_rcl1476_headroom.py` at 4e1d6f84, committed alone at ad46a6c4 and 2ca51c02;
+- results at 541e81e5 and 545050d8;
+- R1/V1 at 7209cdaa (6 SUMMARY-ONLY, 14 VERIFIED, 20 LEAD, 2 UNVERIFIABLE, 0 WRONG), spent under addendum 1809.
+
+ask_readiness reads READY.
+
+**What was built.**
+- At 936ab9b7, `adaptive_apex/health/command_headroom.py`:
+  - `emit_wall` is L.json's mtime minus `meta.emitted_at`;
+  - `sample_emit` records each new seq once, with the release the loops run;
+  - `grade` (pure) takes the worst emit under the current release for CMD-006 and the worst run per runner;
+  - `headroom_receipt` files `HC.command.headroom`.
+- The wiring:
+  - the watcher samples every cycle (b5aff715);
+  - the nightly asks the question, and `detector_changes` registers F120b, born in shadow (0176aae0);
+  - `shadow_exit.REGISTERED_ON` carries its day (4c87c95c);
+  - the master yaml names it (0002d1c3).
+- The reading:
+  - RED when a worst reaches its limit, or a run timed out;
+  - AMBER past a third of the limit;
+  - SKIPPED when unmeasured.
+  - It files and never pages: SRE ch. 6 argues against paging on a cause.
+
+**What the mechanism does that the check does not require.** It measures the emit the button runs all day without the button, which a run-store check alone could not do for CL-1342. It ties each sample to the code that produced it. It covers every runner, not only CMD-006.
+
+**The gate,** on seeds 20261221 and 1476 plus fresh 211476: GREEN, 0 failures.
+- T1 (a third) recall 0.968 to 0.989. Half-limit 0.883 to 0.960, XmR 0.52 to 0.58, limit-only 0.
+- T1 precision is about 0.5, stated: half its warnings are on worlds that do not time out within 60 samples.
+- The live replay reads RED.
+
+**Tests.**
+- Plants: `tests/test_cl1476_command_headroom.py` 15 collected, 15 passed. They were RED on HEAD at collection: the module did not exist.
+- Focused closure set over the seven changed paths: 9,017 passed, 3 failed, 3 errors. Live lane 83 collected, 83 passed.
+- Of the three failures, two were mine and are fixed: 4c87c95c (shadow_exit) and 0002d1c3 (master). The third is PEER: `test_cl853_tool_console_utf8` on `tools/record_ask.py`, A1's 8cb67103, routed through amos-assistant.
+- The three errors pass alone, 6 of 6.
+
+**Corrections of my own (R-LEARN).** Landing 936ab9b7 before the focused set put two reds on the working line. A12 and amos-assistant reported them, and they were fixed at 0176aae0 and 4c87c95c. **The step skipped was FIX_DRILL step 18:** the focused closure set before landing. A module that adds an HC question owes three registrations: `detector_changes` CHANGES, `shadow_exit.REGISTERED_ON` and the master yaml's closure section.
+
+**Logged through the door this window:**
+- **CL-1490** (F120, K10, vault 2eefed36). The emit lock no longer serialises emits: it waits 3 s and treats a lock as stale after 30 s, but it is held across a `build_l` of 61 to 141 s. Mine to build next.
+- **CL-1491** (F160, owner A5, K00:design, vault 06a044fd), for amos-assistant. The dispatch-on-submit hands the coordinator a build whenever it submits a close-only hand.
+- Their door lines in `benchmark.py` and `fold_clusters.py` wait for the units' claim.
+
+**R-CL796** (F204): R1/V1 records at dd709346 under addendum 1809 (R1 15 VERIFIED, 3 SUMMARY-ONLY; V1 10 VERIFIED, 26 LEAD, 0 WRONG). The note reads READY. amos-assistant took F204 close-only and queued it.
+
+RULINGS: R-CL1476-1 PROVISIONAL, self-resolved and routed to amos-assistant under addendum 718. The ask: warn at a third of each command's limit, which is addendum 984's 3x budget rule read backwards and extended from gate budgets to run-room limits. Recommendation: yes. Break-test: the gate's M2, above. No external source gives a fraction.
+
+FILES. `adaptive_apex/health/command_headroom.py`, `tests/test_cl1476_command_headroom.py`, `scripts/mc_rcl1476_headroom.py`, `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES), `scripts/run_health_watcher.py`, `scripts/run_health_checker.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `amos_health_checker_v10.yaml`, `research/R-CL1476-command-headroom.md` (+ `.refetch.json`, `.verify.json`), `artifacts/mc_rcl1476_headroom/run_2026-12-21.json`, `research/R-CL796-scoped-stop-rulings-four-steps.refetch.json` and `.verify.json`, `MILESTONE_LEDGER.md` (this addendum).
