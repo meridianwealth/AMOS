@@ -410,3 +410,15 @@ every seed run so far (1192, 20261221, 4471923, 7, 31192, 41192, 9065521). 300 t
 
 **What follows:** K1 and K2 hold on all three, every plant RED, the twin GREEN: W20 x C1 is built
 PROVISIONAL. Any failure: nothing is built and the window goes to Hussain as an open trade.
+
+## 11. Step 4 (re-run for form) — results (against the pre-registration 878670c9)
+
+Run 2026-12-21 on seeds 51192, 61192 and fresh 7730419, 300 timelines each, both gates at the pinned blobs
+(38805941, 4be85cd3). Records `artifacts/mc_cl1192_adv_window_r3/` (three).
+
+**Verdict: GREEN on every seed.** K1 and K2 hold, every plant RED, the twin GREEN. After a x4 collapse W20
+overstates on 7.70-7.98% of days, W63 on 15.94-16.66% and W250 on 44.22-45.03%; the other TYPICAL worlds
+agree with section 9 to within 0.001. Section 9's reported HARD-world cost reproduces.
+
+**Agreement:** as section 9. **BUILT PROVISIONAL:** W20 x C1. **RULINGS:** R-CL1192-1 (W20 x C1),
+PROVISIONAL; Hussain confirms or reverts; W63 the named alternative; the cost stated in section 9.
