@@ -126486,3 +126486,10 @@ LEFTOVERS:
 * an unqualified reader's referral reaching the sitting before the block's look, asked as R-CL616-9 (the 5 referrals are held by amos-assistant meanwhile). `RULING CL-616`
 
 FILES. `adaptive_apex/governance/agent_roles.py` (`never_reached_a_model`, `forward_block`), `tests/test_cl619_3_runner_set_aside.py`, `tests/test_cl1212_blind_run_not_completed.py` (one function), `research/R-CL619-3-gate/` (plant, focused and live logs), all at 0317f815; `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 1811, 2026-12-21 (session A13): the first LEFTOVERS line above is restated. It read `FIXED CL-616`, which is wrong: CL-616 stays open, held by R-CL616-8 and R-CL616-9, and handoff_check's L reads FIXED as the row fixed. Restated:*
+
+LEFTOVERS (restated):
+* a runner failure counted as a failed member of the blind reader's block: built in 0317f815 as RULED by R-CL619-3 (addendum 1809); the row stays open on its other asks. `RULING CL-616`
+* RP-COORD-1's first block, half its evidence lost, asked as R-CL616-8. `RULING CL-616`
+* an unqualified reader's referral reaching the sitting before the block's look, asked as R-CL616-9. `RULING CL-616`
