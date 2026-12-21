@@ -1,0 +1,142 @@
+# R-CL1131 — library rule fidelity, wave 2: StochRSI's entry (CL-1131), MACD's signal line (CL-1132), breakout's tie (CL-1133), and a check of rule against mechanism (CL-1295)
+
+Cluster F67-LIBRARY-RULE-FIDELITY, hand of 2026-12-21 (batch B-2026-12-18,
+Hussain "approved"), session A11, tree wt-A11. RULING-HELD on CL-1131 only:
+its register row says *"whether the level form is the intended rule is an
+owner ruling; engineering raises it and does not pick it"*. The ruling this
+note asks is **R-CL1131-1**. CL-1132, CL-1133 and CL-1295 are eng, no ruling
+(their rows), and are researched here because they share the files and the
+stores. Wave 1 of this cluster is `research/R-F67-library-rule-fidelity.md`
+(CL-206, CL-297), read before this one.
+
+Measurement scripts and their output: `research/data/R-CL1131/`
+(`measure_step1.py`, `ties.py`, `stoch_prop.py`, `step1_measure.json`), run
+read-only against the live tree's cache
+(`C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache`, daily files as
+of 2026-12-21) with this tree's `scripts/run_specifications.py` at 35a5b886.
+
+**Four-step: step 1 of 4**
+
+## Route (R4)
+
+**CL-1131.** Claim, file and quote: `scripts/run_specifications.py`
+`r_stoch_rsi` enters on `if not pos and k_val < lo:` (a level), while
+`data/specifications/section_e_sample_2026-08-25.json` S226 reads
+*"Stochastic RSI: Stochastic-RSI oversold cross in cyclical pullbacks |
+Params: StochRSI(14); oversold cross-up"* and its E9 reads `"RSI(n) < lower
+with RSI(14"`, precedence `"SPEC"`, basis `"the strategy's own words"`.
+- Step 1 (our cached data): `research/data/R-CL1131/step1_measure.json`, below.
+- Step 2 (its own docstring): `r_stoch_rsi`'s docstring QUOTES the spec,
+  *'S226 specifies "StochRSI(14), oversold cross-up"'*, and then codes a
+  level. The docstring does not say the level was chosen.
+- Step 3 (provenance and its scope): the creation loop's OWN hypothesis for
+  the family, `scripts/loop_background.py` `KU_HYPS["stoch_rsi"]`, reads
+  *"oversold cross-up as short-term reversal"*; the same file's
+  `E_FIELDS["stoch_rsi"]["E9_entry"]` reads `"StochRSI(14) K < 0.2
+  (oversold)"`, under the comment *"entries transcribed from each rule's own
+  implementation"*. **Two owners in one file disagree (clause a), and the E9
+  owner says of itself that it was copied from the code**, so it is not
+  independent evidence for the level form. Every judged stoch_rsi row carries
+  both in its `form` (read on the newest row of
+  `data/loop_state/bg_failures.jsonl`, 2026-12-20: `E9_entry.value` "StochRSI(14)
+  K < 0.2 (oversold)", basis text ending "oversold cross-up as short-term
+  reversal").
+- Step 4 (who consumes it): the creation judge (`SINGLE["stoch_rsi"]`), and the
+  tester through `adaptive_apex/testing/t0_parity.py` `_rule_signals`
+  (`fn = rs.SINGLE[family]`), which drives the paper legs S-BG-7903
+  (MXNZAR.FOREX) and S-BG-14325 (MCK.US), both frozen at
+  `{"n": 14, "lower": 0.2, "upper": 0.8}` in `data/tester/t0_frozen.jsonl`.
+- Step 6 (the ledger): no ruling on the level form; the 2026-10-19 note on
+  CL-328 records that the Section E library's false "SPEC" labels are an owner
+  contradiction "never rewritten (the library is ratified)"
+  (`loop_background.py` FORM_BASIS comment) — the route for E9's label.
+- **The defect survives the routing.** Nothing explains it away.
+
+**CL-1132.** Claim: `r_macd` computes `signal = sum(hist) / len(hist)`, an SMA
+of the last `signal` MACD values; its docstring is silent on the signal line.
+`KU_HYPS["macd"]` reads *"Appel's MACD (grade B/C practitioner): fast-slow EMA
+differential above its signal marks momentum inflection"* — it attributes the
+indicator to Appel and does not state the signal line's form. E9 reads
+`"MACD(12,26) above signal(9)"`. Consumer: the paper leg S-BG-10924
+(ATEYY.US, `{"fast": 12, "slow": 26, "signal": 9}`). Survives: the code's
+choice is stated nowhere.
+
+**CL-1133.** Claim: `r_breakout` enters on `px >= max(...)` and exits on
+`px <= min(...)`. Step 3: **the code agrees with its ratified convention** —
+`Strategy-Intake-Feasibility-Checklist.md` §E15a item 1 reads *"entry | close
+≥ highest close of the prior N bars"* and E9 reads `"close >= 20-bar high
+(E15a)"`; the same section cites as its R1 basis *"Donchian channels as
+operationalised by the Turtle trading rules"*. Whether the Turtle source says
+"exceeds" is step 2's question; if it does, the convention and its own cited
+source disagree (clause a). Consumers: S-BG-0238 (AMD.US, paper) and S-BG-10385
+(009150.KO, DEMOTED 2026-11-20 per `data/tester/stage_events.jsonl`). Survives.
+
+**CL-1295.** Claim: nothing compares what a rule does with what its mechanism
+says; `adaptive_apex/research/judge.py` `_mechanism_for` records the family's
+ruled mechanism, *"Recorded, never gating"*, and
+`adaptive_apex/research/edge_decay.py` `contradicts_durability_claim` has no
+caller. Re-checked here: `tools/capability_inventory.py --check` "rule
+fidelity", "spec drift", "formalis", "property test" each return no module;
+"mechanism" returns 184 modules that use the word, none of which executes a
+rule against a statement of what it should do (the family-mechanism table is
+a CLASS label — `time_series`, `mech-v9` — not a behaviour). Survives.
+
+## 1. Step 1 — each option broken alone, on our stores
+
+### 1.1 What the stores say before any option
+
+| Measure | Store / basis | Figure |
+|---|---|---|
+| StochRSI level vs cross-up, S-BG-7903 (last 3,000 daily bars, 2,748 scored) | MXNZAR_FOREX_daily.csv, `measure_step1.py` | positions agree 84.75% (last 250 bars 76.0%); entries 65 coded vs 56 cross-up; in market 26.3% vs 13.3%; 10 of the last 20 bars differ |
+| same, S-BG-14325 | MCK_US_daily.csv | agree 79.18% (last 250: 77.2%); entries 116 vs 113; in market 50.0% vs 30.0%; 10 of last 20 differ |
+| Where coded StochRSI entries happen | 102 daily files (every 13th, a fixed sample), last 1,500 bars, n=14 0.2/0.8, `stoch_prop.py` | 4,532 entries: 4,511 on the bar K falls THROUGH the lower line (K(i-1) ≥ 0.2 > K(i)), 21 while K was already below; **0 are a cross up**, by construction |
+| MACD SMA-signal vs EMA-signal, S-BG-10924 | ATEYY_US_daily.csv | agree 92.54% (last 250: 93.6%); entries 113 vs 116; in market 50.1% vs 51.2%; 1 of last 20 differs |
+| breakout `>=` vs `>`, S-BG-0238 | AMD_US_daily.csv | agree 99.93% (2 of 2,748 bars; last 250: 100%); 55 vs 55 entries |
+| same, S-BG-10385 | 009150_KO_daily.csv | agree 99.49%; 62 vs 60 entries; last 250: 100% |
+| breakout ties across the cache, N=20 M=10, last 2,000 bars | 1,333 daily files, `measure_step1.py` + `ties.py` | 54,965 entries under `>=`, 48,488 under `>` (11.8% fewer); 7,658 entries are exact ties, in 457 files; **5,892 (77%) are a STALE repeat (close equal to the previous close)**, 1,766 a genuine return to the high. Stale ties by class: FOREX 3,383, CC 2,176, US 321; returns: FOREX 992, US 522, CC 128 |
+| Judged rows per family | `data/loop_state/bg_passes.jsonl`, `bg_failures.jsonl`, counted 2026-12-21 | stoch_rsi 3 passes, 474 failures; macd 1, 289; breakout 4, 432 |
+| Formalisation drops of "cross" | the ratified Section E sample (25 specs) | 5 spec texts say "cross" and their E9 does not: S226 (SPEC-labelled, coded wrong — this row); S171, S172 (SPEC-labelled; ALREADY caught and re-filed to `ma_crossover` by `scripts/reclassify_misfamilied.py`); S258 (Williams %R cross-up, labelled CONVENTION, honest); S240 (a false match, "across") |
+| Hypotheses that say "cross" | `KU_HYPS` vs `E_FIELDS` | 4 families: ma_crossover, macd and hull_ma code a two-line STATE that equals a cross system's position; stoch_rsi alone has separate entry and exit lines, where a level and a cross give different positions |
+
+**What the last two rows teach.** "Cross" and "level" give the SAME position
+only where entry and exit are one line (a state: above or below). Where the
+rule has HYSTERESIS — enter at one line, exit at another — they differ, and
+only there. That is why the census finds four hypotheses that say "cross" and
+one rule that drifts.
+
+### 1.2 CL-1131 — options broken alone
+
+| Option | What it is | Breaks, measured |
+|---|---|---|
+| **S-A** level stays; E9's "SPEC" recorded as an owner contradiction, `KU_HYPS` text left | the code is ruled the intent | (1) The hypothesis that the family is judged under, in its own record, says cross-up; leaving it makes every verdict a verdict on a rule nobody stated (the row's harm, unremoved). (2) Rewriting `KU_HYPS` to say "level" instead makes the hypothesis match the code — changing the stated test to fit the build, which R3 forbids. (3) It needs the owner's word, which is the ruling. |
+| **S-B** cross-up in place in `r_stoch_rsi` | fix the code | (1) **Moves two live paper legs**: in market 26.3%→13.3% and 50.0%→30.0%; 10 of the last 20 bars differ on each, so a paper record accrued on one rule continues on another with no marker. (2) Judged rows carry no rule-code digest (read: the newest `bg_failures.jsonl` row's keys — `form`, `record.run_id`, `convention_version`, none of them the rule's code), so every past stoch_rsi verdict silently becomes a verdict on a rule the code no longer runs. (3) `TURNOVER_TRACE["stoch_rsi"]` pins the rule's source digest; it moves and must be re-measured (`tests/test_cl965_turnover_remeasure.py`). |
+| **S-C** cross-up as a NEW entry form beside the level form, chosen by a param `entry` (absent = level); creation spawns the cross-up form from an effective date; legacy rows and frozen legs keep the level form, their E9 contradiction recorded | version the rule | (1) A param added to the family's grid changes `GRIDS`, which `config/family_conventions.yaml` calls version 1, "the book"; a later version "exists ONLY as a hand-written entry … naming Hussain's ruling". So S-C's creation half is a convention change and needs the ruling either way. (2) New params mean new candidate ids: the cross-up form's trials are NEW trials, counted (honest, but the family's trial count grows). (3) The frozen legs keep `{"n","lower","upper"}` with no `entry`, so they read the level form unchanged: measured 0 bars moved on both legs by construction. |
+| **S-D** %K crosses above %D inside the oversold zone | the other reading of "oversold cross-up" | (1) Needs a %D smoothing length the spec does not state: a NEW NUMBER in a decision path (drill step 6: stop). (2) Not the audit's reading and not the docstring's; which reading Chande & Kroll meant is step 2's question. |
+
+### 1.3 CL-1132 — options broken alone
+
+| Option | What it is | Breaks, measured |
+|---|---|---|
+| **M-A** state the SMA signal in the docstring and E9, behaviour unchanged | document the choice | (1) If the stated hypothesis ("Appel's MACD") means Appel's EMA signal, documenting the SMA documents a drift rather than curing it; whether Appel's signal is an EMA is step 2's question. (2) Moves `TURNOVER_TRACE["macd"]` (the digest includes the docstring) — re-measure, no behaviour change. |
+| **M-B** EMA signal in place | fix to the standard | Moves the paper leg S-BG-10924 on 7.5% of bars (1 of the last 20); same silent-restatement break as S-B for every judged macd row (1 in `data/loop_state/bg_passes.jsonl`, 289 in `bg_failures.jsonl`, counted 2026-12-21). |
+| **M-C** EMA signal as a new form beside SMA | version it | Same convention-version break as S-C: a new grid key is a ruled convention. |
+
+### 1.4 CL-1133 — options broken alone
+
+| Option | What it is | Breaks, measured |
+|---|---|---|
+| **B-A** strict `>` entry in place, exit unchanged | the row's own fix | (1) Removes 6,477 of 54,965 cache entries (11.8%) — 5,892 stale and **1,766 genuine returns to the high**, so it also changes the rule on real data, not only on stale bars. (2) Contradicts §E15a's ratified text ("close ≥ highest close"); the text needs a dated correction, or the code departs from its convention. (3) The two legs: 2 of 2,748 bars on AMD (0 in the last 250), 009150.KO is demoted — the live paper effect is nil today. (4) Past breakout verdicts become verdicts on `>=`, with no code marker (as S-B). |
+| **B-B** `>=` unless the close repeats the previous close | refuse only the stale tie | (1) Keeps §E15a's text whole and removes exactly the 5,892 stale ties. (2) "Equal to the previous close" is also a real event on a coarse-tick or illiquid series (an unchanged close is not always stale); the 4-decimal FX files (MXNZAR at 0.0009) repeat because of the vendor's rounding, which is a data defect, not a market one — a rule patch over a data fault. |
+| **B-C** keep `>=`, document it | nothing moves | Leaves 5,892 stale-repeat entries that pay a round trip for no move — the row's harm, unremoved. |
+
+### 1.5 CL-1295 — options broken alone
+
+| Option | What it is | Breaks, measured |
+|---|---|---|
+| **C1** a behavioural property per family, written from the family's STATED hypothesis (`KU_HYPS` / spec words), run against the rule's own path; recorded, never gating | test the mechanism | (1) Measured hit power on the three drifts: the property "every entry is a cross up through `lower`" fails on 4,532 of 4,532 sampled coded entries; "every entry is a strict new high" fails on 7,658 of 54,965 cache entries. It catches what it is written for. (2) **Its blind spot is the writer's reading**: a property written from E9 (which was transcribed from the code) would pass the drifted rule. The properties must be written from the hypothesis text, not E9, and each must have a planted violation it catches. (3) A definitional choice that changes no observable event (MACD's SMA vs EMA signal) is not a property of entries at all: C1 cannot catch CL-1132's class. |
+| **C2** a lexical census: spec or hypothesis words ("cross", "break", "above") against E9 | test the transcription | Measured on the 25 ratified specs: 5 hits, of which 1 is the live uncaught drift (S226), 2 were already caught another way (S171, S172), 1 is honestly labelled (S258), 1 is a false match (S240, "across"). Precision 1 in 5 on this sample; it finds transcription loss, never a coding error. |
+| **C3** C1 and C2 together | both legs | Inherits both: C2's false matches need reading; C1's properties need a plant each. |
+| **C4** an independent re-implementation (oracle) per family, compared position by position | the audit's method (V-207/208) | Duplicates the rules (an "existing module it duplicates" break by construction — a second copy of every rule that must be kept in step), and an oracle written from the same misreading agrees with it. |
+
+RULINGS: R-CL1131-1 (CL-1131's intended rule) is the only one, raised by
+this note; it is not answered here.
