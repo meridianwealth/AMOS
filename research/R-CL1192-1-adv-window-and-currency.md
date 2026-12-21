@@ -392,3 +392,21 @@ window they agree on the restated criterion: W20 overstates least where liquidit
 a sixth of W250's) at a cost in stationary noise and on the noisiest series. **BUILT PROVISIONAL** as
 section 8 states: W20 x C1. **RULINGS:** R-CL1192-1, W20 x C1, PROVISIONAL; Hussain confirms or reverts,
 with W63 as the named alternative and the HARD-world cost stated.
+
+## 10. Step 4 (re-run for form) — pre-registration
+
+**Why a re-run.** `tools/ask_readiness.py` read section 8's pin of the existing gate as absent (G1): its
+blob id was wrapped onto the next line, and the reader pins a gate only when the word "blob" and the id
+share one line. The substance was right (the gate is that blob at a77d1abe), but a form the reader cannot
+read is not a pin. Nothing else changes: same bars K1 and K2, same plants and twin, same worlds.
+
+The gates under test, both EXISTING and run unchanged, each pinned on its own line:
+
+- `scripts/mc_cl1192_adv_window.py` at blob `38805941af97a159f501263c1759a38b9e848a49`
+- `scripts/mc_cl1192_adv_window_r2.py` at blob `4be85cd3805eadb7ca1c2268799b62a2c3a711f5`
+
+**Seeds never run before:** 51192 and 61192, and one fresh seed passed as `--seed`, each distinct from
+every seed run so far (1192, 20261221, 4471923, 7, 31192, 41192, 9065521). 300 timelines.
+
+**What follows:** K1 and K2 hold on all three, every plant RED, the twin GREEN: W20 x C1 is built
+PROVISIONAL. Any failure: nothing is built and the window goes to Hussain as an open trade.
