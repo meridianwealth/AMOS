@@ -6,7 +6,7 @@ F149-AGENT-ROLE-REGISTRY / CL-616 (raised by CL-1215's build, addendum 1786), se
 `research/R-CL619-3-runner-failures-in-block-four-steps.md` (the same reader's block, looked at about
 2026-12-26).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -88,3 +88,39 @@ ICH E9 fetched as a PDF (HTTP 200), its text extracted locally (pypdf); s. 4.5 (
   the timing to after the look; C3 changes its destination for an unqualified reader, which step 16 does not ask.
 - C2's break (a right referral reaches no one) is not answered by any source; C4 bounds it to the days left in
   the block.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 leave standing
+
+C1 breaks E9 s. 4.5 (interim results to the decision-maker). C3 changes step 16's destination, which no source
+asks. C2 and C4 stand; C4 bounds C2's cost to the block's remaining days.
+
+### 3.2 The refined options
+
+- **C4' (the recommendation's mechanism):** while the reader's RP-BLIND-3 block is FILLING, a referral is
+  recorded (`referred`, as built) and HELD: not printed in the close relay, not sent to the sitting. When the
+  block is looked at, every held referral reaches the sitting together, each marked with the block's verdict
+  (qualified or not). After the look, a referral goes to the sitting as it is made (step 16), marked the same
+  way. Nothing is dropped.
+- **C2' (the alternative):** referrals stay relay-only until the reader QUALIFIES; if it never does, never.
+
+### 3.3 Break-test before adopting (addendum 411's seven items), on C4'
+
+- Reused holdout: protects the block's one look from interim disclosure; nothing re-used.
+- Hindsight labels: none.
+- Small N per cell: about 9 referrals before the look at the recent rate; small, and all delivered after it.
+- Uncounted trials: none; every referral is recorded and delivered.
+- Cost differences: a wrong fix a referral would have caught waits until the look (about five days now).
+- A settled ruling it re-opens: step 16's destination is kept; only its timing during a FILLING block moves, which
+  is the question put to him.
+- An existing module it duplicates: none; it gates the relay's print on `forward_block`'s status.
+
+### 3.4 The recommendation
+
+**C4': hold an unqualified reader's referrals while its block is FILLING (recorded, not relayed), and deliver
+them all to the sitting at the block's look, each marked with the verdict; afterwards, deliver as made.**
+Reason: every referral discloses a failing block member (step 1), and E9 s. 4.5 keeps interim results from the
+decision-maker while the trial runs; he is that person twice over (R-CL619-3, then the look). The cost is about
+five days' delay on about nine referrals. Change set when ruled: the close relay's referral print
+(`blind_close`), its test.
