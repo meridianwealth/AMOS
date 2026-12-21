@@ -1,0 +1,482 @@
+{
+ "stems": 826,
+ "with_breaks": 27,
+ "cut": 26,
+ "A_byte_identity_red": 26,
+ "B_ratio_applied_red": 0,
+ "C_undeclared_or_off_record_red": 0,
+ "cut_by_reference": [
+  [
+   "UNREFERENCED",
+   20
+  ],
+  [
+   "ratio",
+   3
+  ],
+  [
+   "vintage",
+   2
+  ],
+  [
+   "intraday",
+   1
+  ]
+ ],
+ "rows": [
+  {
+   "stem": "009540_KO",
+   "state": "CUT",
+   "served_from": "2017-05-10",
+   "withheld": 4325,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "1177_HK",
+   "state": "CUT",
+   "served_from": "2020-07-20",
+   "withheld": 4548,
+   "kinds": [
+    "UNREFERENCED",
+    "CONFIRMED",
+    "UNREFERENCED",
+    "UNREFERENCED",
+    "CONFIRMED",
+    "CONFIRMED",
+    "CONFIRMED"
+   ],
+   "by": [
+    null,
+    "ratio",
+    null,
+    null,
+    "ratio",
+    "ratio",
+    "ratio"
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "AES_US",
+   "state": "CUT",
+   "served_from": "2000-06-02",
+   "withheld": 2258,
+   "kinds": [
+    "CONFIRMED",
+    "CONFIRMED",
+    "UNREFERENCED"
+   ],
+   "by": [
+    "ratio",
+    "ratio",
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "AHCHY_US",
+   "state": "CUT",
+   "served_from": "2011-06-28",
+   "withheld": 72,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "AJG_US",
+   "state": "CUT",
+   "served_from": "2000-03-16",
+   "withheld": 2579,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "APH_US",
+   "state": "CUT",
+   "served_from": "2014-10-10",
+   "withheld": 5772,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "BHP_US",
+   "state": "CUT",
+   "served_from": "1995-05-12",
+   "withheld": 1356,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "CSUAY_US",
+   "state": "CUT",
+   "served_from": "2012-08-24",
+   "withheld": 691,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "DD_US",
+   "state": "CUT",
+   "served_from": "2019-06-03",
+   "withheld": 7411,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "DIFTY_US",
+   "state": "CLEAN",
+   "served_from": null,
+   "withheld": 0,
+   "kinds": [
+    "REFUTED"
+   ],
+   "by": [
+    "intraday"
+   ],
+   "byte_identical": true,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "DPLM_LSE",
+   "state": "CUT",
+   "served_from": "2000-04-18",
+   "withheld": 2686,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "ETN_US",
+   "state": "CUT",
+   "served_from": "2001-01-02",
+   "withheld": 2780,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "EXPE_US",
+   "state": "CUT",
+   "served_from": "2011-12-21",
+   "withheld": 1619,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "HTHIY_US",
+   "state": "CUT",
+   "served_from": "2025-02-19",
+   "withheld": 8848,
+   "kinds": [
+    "CONFIRMED"
+   ],
+   "by": [
+    "ratio"
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "LDOS_US",
+   "state": "CUT",
+   "served_from": "2013-09-30",
+   "withheld": 1751,
+   "kinds": [
+    "CONFIRMED"
+   ],
+   "by": [
+    "vintage"
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "LZAGY_US",
+   "state": "CUT",
+   "served_from": "2017-05-02",
+   "withheld": 2148,
+   "kinds": [
+    "CONFIRMED"
+   ],
+   "by": [
+    "vintage"
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "NTOIY_US",
+   "state": "CUT",
+   "served_from": "2019-04-16",
+   "withheld": 753,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "ORG_AU",
+   "state": "CUT",
+   "served_from": "2000-02-21",
+   "withheld": 260,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "PSKY_US",
+   "state": "CUT",
+   "served_from": "2006-01-03",
+   "withheld": 3916,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "SCHP_SW",
+   "state": "CUT",
+   "served_from": "2002-06-14",
+   "withheld": 2770,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "SIVB_US",
+   "state": "CUT",
+   "served_from": "2000-05-16",
+   "withheld": 2566,
+   "kinds": [
+    "UNREFERENCED",
+    "UNREFERENCED"
+   ],
+   "by": [
+    null,
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "SXYAY_US",
+   "state": "CUT",
+   "served_from": "2018-06-27",
+   "withheld": 662,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "TECH_US",
+   "state": "CUT",
+   "served_from": "2022-11-30",
+   "withheld": 8289,
+   "kinds": [
+    "UNREFERENCED",
+    "UNREFERENCED",
+    "CONFIRMED"
+   ],
+   "by": [
+    null,
+    null,
+    "intraday"
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "TMUS_US",
+   "state": "CUT",
+   "served_from": "2013-05-01",
+   "withheld": 1519,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "TYL_US",
+   "state": "CUT",
+   "served_from": "1990-05-15",
+   "withheld": 93,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "VTR_US",
+   "state": "CUT",
+   "served_from": "2015-08-18",
+   "withheld": 6456,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  },
+  {
+   "stem": "WFAFY_US",
+   "state": "CUT",
+   "served_from": "2013-12-05",
+   "withheld": 885,
+   "kinds": [
+    "UNREFERENCED"
+   ],
+   "by": [
+    null
+   ],
+   "byte_identical": false,
+   "served_subset_of_vendor": true,
+   "cut_at_a_record_bar": true,
+   "declared": true
+  }
+ ]
+}
