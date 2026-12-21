@@ -494,7 +494,7 @@ REFUSES. Both are the date the row's rule was last judged or admitted, so a
 row dated before D keeps the legacy form. Nothing else changes, and no result
 has been seen.
 
-## 4b. Step 4 — pre-registration amended again BEFORE any run (adds a plant series; invariants, seeds and refutation unchanged)
+## 4b. Step 4 — pre-registration amended again BEFORE any run, gate `scripts/mc_f67_rule_forms.py` (adds a plant series; invariants, seeds and refutation unchanged)
 
 Reasoned from the rule's mechanics while writing the gate, before any gate
 code ran: under `>=`, a tie ENTRY needs the position flat while the close
