@@ -80,8 +80,11 @@ def test_plant_the_block_names_its_existing_runner_failures_and_keeps_them():
              {"event": "read", "cl": "CL-91", "model": MODEL, "pass": False, "returncode": 1, "cost_usd": 0.0,
               "model_ids": []}]
     fb = AR.forward_block(rows, MODEL)
-    assert fb["n"] == 30, "membership is unchanged: setting them aside is Hussain's (R-CL619-2)"
-    assert fb["runner_failures"] == {"n": 2, "rows": ["CL-90", "CL-91"], "informational": True}
+    # R-CL619-3, RULED 2026-12-21 (addendum 1809): set aside by the run record, still NAMED; this assertion read
+    # n == 30 ("membership is unchanged") until the ruling, and is changed by function identity
+    assert fb["n"] == 28, "a run that never reached a model is set aside (R-CL619-3), not a member"
+    assert fb["runner_failures"]["n"] == 2 and fb["runner_failures"]["rows"] == ["CL-90", "CL-91"]
+    assert fb["runner_failures"]["set_aside"] is True
 
 
 def test_twin_a_block_with_no_runner_failure_says_zero():

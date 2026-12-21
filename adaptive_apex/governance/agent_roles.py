@@ -973,6 +973,17 @@ def grade_blind_read(text: str, truth: Dict[str, str]) -> Tuple[bool, Dict[str, 
                       "why": "" if locus_ok else "LOCUS is not a file the fix changed"}
 
 
+def never_reached_a_model(r: dict) -> bool:
+    """R-CL619-3 (RULED, addendum 1809): a blind-read row whose RUN RECORD shows no model was reached: a
+    non-zero return code, no model id and USD 0.00, all written when the run happened. The grade is never read."""
+    rc = r.get("returncode")
+    try:
+        cost = float(r.get("cost_usd") or 0.0)
+    except (TypeError, ValueError):
+        return False
+    return rc not in (None, 0) and not r.get("model_ids") and cost == 0.0
+
+
 def forward_block(reads: Sequence[dict], model_id: str,
                   quals: Sequence[Qualification] = QUALIFICATIONS) -> dict:
     """R-CL619-2: where `model_id`'s forward block stands. `reads` are the blind reads record's `read` rows in
@@ -992,20 +1003,23 @@ def forward_block(reads: Sequence[dict], model_id: str,
         if r.get("cl") in seen:
             continue
         seen.add(r.get("cl"))
-        block.append(bool(r.get("pass")))
-        # F149 / CL-1212: a member recorded as a read before runs that did not complete were recorded NOT RUN
-        # (a non-zero return code) is NAMED, never moved: setting it aside re-opens the pre-registered block
-        # and is Hussain's (R-CL619-2)
-        rc = r.get("returncode")
-        if rc not in (None, 0):
+        # F149 / CL-1212 named the runs recorded as reads before a run that did not complete was recorded NOT
+        # RUN. R-CL619-3, RULED by Hussain 2026-12-21 (addendum 1809, "1,2,3 recommendation taken"): such a run
+        # is SET ASIDE by its run record alone (`never_reached_a_model`), never by its grade, and stays NAMED;
+        # the block fills to FORWARD_BLOCK_N completed reads, n and the bar unchanged. Research:
+        # research/R-CL619-3-runner-failures-in-block-four-steps.md (ICH E9 s. 5.2.1; gate A1 ADOPTED).
+        if never_reached_a_model(r):
             failed_runs.append(r.get("cl"))
+            continue
+        block.append(bool(r.get("pass")))
         if len(block) == FORWARD_BLOCK_N:
             break
     n, k = len(block), sum(block)
     bar = REPLAYS["RP-BLIND-3"].bar
     out = {"model": model_id, "n": n, "of": FORWARD_BLOCK_N, "bar": bar,
            "status": "COMPLETE" if n == FORWARD_BLOCK_N else "FILLING",
-           "runner_failures": {"n": len(failed_runs), "rows": failed_runs, "informational": True}}
+           "runner_failures": {"n": len(failed_runs), "rows": failed_runs, "set_aside": True,
+                               "basis": "R-CL619-3 (addendum 1809): non-zero return code, no model id, USD 0.00"}}
     if n == FORWARD_BLOCK_N:
         lo = wilson_lower(k, n)
         out.update(k=k, lower=round(lo, 4),
