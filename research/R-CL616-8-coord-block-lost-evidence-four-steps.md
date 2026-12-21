@@ -10,7 +10,7 @@ by a reader other than A1 and amos-assistant"*. Prior notes, read and not repeat
 **The block is not scored here.** Nothing below computes S1-S4 on the block or a verdict; the counts are events
 per day and direction only.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -91,3 +91,22 @@ quiet week, not the coordinator's.
   evidence the same way (pre-mortem (ii)).
 - **B4, keep the block and look for the missing transcript.** Searched (every project folder): none found.
   Broken: nothing left to find on this machine.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+ICH E9 fetched as a PDF (HTTP 200) and its text extracted locally (pypdf); s. 5.3 read in full.
+
+| Grade | Source | Depth | Quote | Bearing |
+|---|---|---|---|---|
+| A | ICH E9, *Statistical Principles for Clinical Trials* (1998), s. 5.3, https://database.ich.org/sites/default/files/E9_Guideline.pdf | FULL TEXT | *"A trial may be rega rded as valid, nonetheless, provided the methods of dealing with missing values are sensible, and particularly if those methods are pre-defined in the protocol."* (spacing as extracted) | RP-COORD-1's block pre-defined NO method for missing days, so any method chosen now is chosen after the loss is known |
+| A | ICH E9 s. 5.3, https://database.ich.org/sites/default/files/E9_Guideline.pdf | FULL TEXT | *"An investigation should be made concerning the sensitivity of the results of analysis to the method of handling missing values, especially if the number of missing values is substantial."* | half the block is missing: substantial; B1 and B2 each need a sensitivity analysis the block cannot supply (the missing half has no events to vary) |
+| governing (internal, full text) | ARCH-06 §46, vault `01-architecture/S46-probability-and-stress-assessment.md` | FULL TEXT | *"A requirement that cannot be measured is recorded as unmeasurable with the reason, and is not treated as met."* | the estate's own rule for an unmeasurable requirement: B3's form (stated for strategy evidence; carried here by analogy, not as binding) |
+| A | Nosek, Ebersole, DeHaven & Mellor 2018, *The preregistration revolution*, PNAS 115(11) | NOT FETCHED, NOT USED | none | cited by the CL-1341 note; not re-read |
+
+### 2.1 What the sources do to the step-1 options
+
+- E9 makes a missing-data method valid chiefly when PRE-DEFINED; RP-COORD-1's ruling defined none. B1 (score the
+  remainder) and B2 (pro-rate) are both methods chosen after the loss, and E9's sensitivity test cannot be run:
+  the lost half holds no events to vary.
+- §46's rule, by analogy, says an unmeasurable requirement is recorded as such and not treated as met: B3's form.
+- None of the sources answers pre-mortem (ii); that is a mechanism, the daily keep.
