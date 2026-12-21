@@ -536,3 +536,35 @@ adds only the block and the blob check. Prediction: as before, with C5 at Q 0.6 
 seeds read 0.633 and 0.671), so a C5-only red is likely on one seed.
 
 **Four-step: step 4 of 4, pre-registration 3**
+
+## 10. Step 4f: results against pre-registration 3 at 1a66fac2
+
+**Gate 3** scripts/mc_cl1135_edge_benchmark_3.py (the wrapper) committed alone at f62f150d, after pre-registration
+3 and before these results, not edited since; gate 2 loaded at its pinned blob a481bf4b on both runs. Records
+artifacts/mc_cl1135/run5.json (seed 20270305) and run6.json (seed 20270306), each carrying the `feasibility` block
+declared before scoring: C1 1,600, C4 1,600, P2 1,600, C5 800, C3 400, C6 4,400, F 2,400 decisions, none below the
+floor.
+
+| criterion | seed 20270305 | seed 20270306 |
+|---|---|---|
+| C1 share (≤ 0.08) | PASS, -0.0475 and -0.0225 | PASS, -0.015 and -0.0775 |
+| C4 drift money (≤ 1.5 × nothing) | PASS, 0.98 (Q 0.3) and 0.82 (Q 0.6) | PASS, 0.97 and 0.69 |
+| P2 plant seen (E0 ≥ 2 × nothing) | PASS, 2.17 and 3.76 | PASS, 2.24 and 3.36 |
+| C5 skill money at MU 0 (≥ 0.65 of E0) | PASS, 0.887 and 0.656 | **FAIL at Q 0.6: 0.634**; Q 0.3 0.880 |
+| C3 HOLD identity | PASS | PASS |
+| C6 never above today | PASS, 0 worlds | PASS, 0 worlds |
+| F feasibility | PASS | PASS |
+
+**Verdict under the outcome rule: RED ON C5 ONLY**, in the predicted cell. The recommendation stands and the price
+goes to Hussain. Over the four fresh seeds of pre-registrations 2 and 3, a skilled timer at 60% exposure keeps
+**0.633, 0.671, 0.656 and 0.634** of its capital (at 30% exposure 0.888, 0.910, 0.887, 0.880). A drift-only timer
+gets 0.69 to 1.37 times the capital of a timer with nothing, against 2.17 to 4.45 times under today's rule.
+
+**Agreement:** unchanged from section 8, now on four fresh seeds. The store, the sources and the simulation agree
+on the defect and that E3X-K removes it. They disagree only on the cost, which the sources do not price and the
+simulation does: about a third of a high-exposure skilled timer's capital, about a tenth at low exposure.
+
+**Recommendation, final:** adopt **E3X-K** (section 6), at that price; the HOLD route unchanged; nothing built before
+the ruling (a kept kind). R-CL1135-2 (G6-2 by §51) raised, not recommended.
+
+**Four-step: READY**
