@@ -110,3 +110,19 @@ R's. The leg is the planted run declared above.
 **Plants:** `tests/test_cl1489_cancel_stale_reading.py`, 6 tests (2 plants, 3 twins and the agreement test).
 * On HEAD ac061e63, all 6 are RED: the seams are absent, so the twins fail on the missing parameter too.
 * With the fix, 6 passed, and with `tests/test_cl1001_stale_close.py` alongside, 33 passed.
+
+## Measurement result
+
+`research/measure_cl1489_cancel_reading.py`, 2026-12-21 (about 21:40Z), run on the live close queue and register
+at tree 698c4bc7 plus the fix. The full listing is in `research/cl1489_measurement_2026-12-21.txt`.
+
+* **QUEUED closes:** 150.
+* **A cancel would name rows stale:** 77 under the raw reading (before the fix), 1 under the fold-aware reading
+  (after).
+* **The cancel disagrees with the runner's `stale_reader`:** 76 before, 0 after.
+* **The one genuinely stale close:** F249-20261203T124620Z-453, on CL-1079 and CL-1388. All three readers name those
+  two rows.
+* **F104-20261221T171142Z-558** (the case A5 was sent after) read 6 rows raw and none fold-aware.
+
+The listing was first cut by a `tail` in an earlier run (149 closes, 76 / 1, 75 / 0). This full rerun is the one
+recorded.

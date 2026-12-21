@@ -126576,3 +126576,45 @@ LEFTOVERS:
 - H32.allocator.improving has no grading branch `CL-1493`
 
 FILES. `adaptive_apex/runtime/approval_ledger.py`, `adaptive_apex/health/learning_health.py`, `tests/test_cl1258_approval_fails_closed.py` (new), `tests/test_cl1140_creation_improving_trend.py` (new), `tests/test_health_creation_learning.py`, `research/R-F02-1-rulings-1163-1271.md`, `research/R-F349-1-rulings-1169-1170.md`, `research/f02/`, `research/f349/`, `scripts/mc_f02_e2_4_oracle.py`, `scripts/mc_f349_signoff_contract.py`, `artifacts/f02_step1/`, `artifacts/f02_e2_4_oracle/`, `artifacts/f349_step1/`, `artifacts/f349_signoff_contract/`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (door lines CL-1487, CL-1492, CL-1493, and A15's CL-1494), and this addendum.
+
+## Addendum 1814 — F265 / CL-1489 FIXED at f0a87ecf: a stale close's cancel reads "open" as the runner does, so a cancel no longer names rows a landed fold disposed (session A2, worktree wt-A2, 2026-12-21)
+
+Cluster F265-QUEUED-CLOSE-REOPEN-ROUTE, row CL-1489. The row was logged by session A12 from F20's cancel and joined F265. The note is `research/R-CL1489-cancel-stale-reading.md`.
+
+**The gap.**
+* `tools/close_queue.py` `_cancel_reading` returned the raw register's open rows: `list(fc.open_in(c, rows | set(copies.open_committed)))`.
+* The runner's `stale_reader`, in the same file, subtracts the rows the cluster's committed fold note disposes (CL-1019, check R's own reading, `handoff_check.noted_rows`). The cancel never did.
+* So a cancel recorded and printed folded rows as its `stale` reason: 14 on F20, 13 of them folded. That sent its reader after a fold that had landed.
+* Under R4 clause (a), two owners disagreeing is the finding. The cancel was written for CL-1001 R4 before CL-1019 aligned the other two readers.
+
+**Measured on the live stores** (`research/measure_cl1489_cancel_reading.py`, reads only, 2026-12-21; listing in `research/cl1489_measurement_2026-12-21.txt`):
+* Of 150 QUEUED closes, a cancel would name rows stale on 77 before the fix and on 1 after.
+* The cancel disagreed with the runner on 76 closes before the fix and on 0 after.
+* The one that remains is F249-20261203T124620Z-453, on CL-1079 and CL-1388, which every reader names.
+* F104-20261221T171142Z-558 read 6 rows stale before the fix and none after.
+
+**Built (f0a87ecf).**
+* `_cancel_reading(cluster, read=None, noted=None)` subtracts `noted(cluster, rows)`, which defaults to `_fold_noted`.
+* An unread note subtracts nothing and prints that it could not be read; the raw rows stand, as the dispatcher reads it.
+* The raw read moves unchanged to `_cancel_register`. `cmd_cancel` and `CQ.cancel` are unchanged.
+
+**What the mechanism does that the check does not require.**
+* A cancel of a close the runner reads as unstale (every row noted) is now refused with "starts in its turn", instead of standing.
+* An unread note is named at the cancel, never silently read as folded.
+
+**Simulation:** none owed, because no figure, threshold or policy moves. The leg is a planted run: `tests/test_cl1489_cancel_stale_reading.py`.
+
+**Tests.**
+* `tests/test_cl1489_cancel_stale_reading.py` is a new file: 0 collected before, 6 after.
+  * All 6 were RED on HEAD ac061e63 (the seams are absent).
+  * With the fix: 6 passed, and 33 passed with `tests/test_cl1001_stale_close.py` alongside.
+* Focused: `tools/suite_time.py focused`, test-select-4 direct, 19 files: 389 collected, 389 passed.
+
+**Learn (step 23).** The fault was found by a session (A12) reading a cancel, not by a person, so no benchmark planter class is owed. CL-1019's own learn line named the step skipped, step 3, CHECK WHAT EXISTS: every reader of "is this row open" must read what check R reads. The cancel was the third reader of that question, and CL-1019's sweep did not look for it. Recorded so the next reader-alignment fix greps every caller of `fold_clusters.open_in` before calling the readers aligned.
+
+LEFTOVERS:
+* a stale close's cancel named rows a landed fold disposed: built in f0a87ecf. `FIXED CL-1489`
+
+RULINGS: none. A reader fix in governance tooling, not a parked class.
+
+FILES. `tools/close_queue.py`, `tests/test_cl1489_cancel_stale_reading.py`, `research/R-CL1489-cancel-stale-reading.md`, `research/measure_cl1489_cancel_reading.py`, `research/cl1489_measurement_2026-12-21.txt`, `MILESTONE_LEDGER.md` (this addendum).
