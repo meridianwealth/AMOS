@@ -425,3 +425,23 @@ not scored.
 - R-CL796-1 to R-CL796-3 stand as built and recommended in section 3. RTS 6 Art. 15(6) (S8) is the source against
   R-CL796-3, and it is carried as that reading's stated limit.
 - All four readings stay PROVISIONAL with Hussain under addendum 718.
+
+## 6. Step 4a, round 2 — pre-registration re-registered so the gate is committed alone (committed before the round-2 gate commit)
+
+**Simulation leg:** scripts/mc_rcl796_scoped_readings.py
+
+**Why there is a round 2.** ask_readiness G1 read the round-1 gate commit 8fa305dd as not alone: *"also carries
+adaptive_apex/governance/gate_report.py"*. That file carried the gate's four temp-root write-site declarations, which
+the commit guard requires "in this same commit". The declarations are already landed, so a gate-only commit is now
+possible.
+
+**Nothing in section 4 changes.** The rule (O4d), the interface, M1 to M6 with their predicted counts, the
+materiality, the fixed seeds 796 and 20261221, and the plants all stand as written. That includes the existing gate
+`scripts/mc_cl796_kill_scope.py` pinned at blob `22bc49867c5eecbb406a609b4efc75354b671639` as the gate under test
+for R-CL796-1 to R-CL796-3.
+
+**The procedure:**
+1. The gate is committed again, ALONE, after this section. Its only change is that its docstring names this
+   re-registration. Its logic is not touched.
+2. It is then run once on the build d7b43f8f, on the fixed seeds and a new fresh seed named in the round-2 results.
+3. The round-2 results are reported against this section, and round 1 (section 5) is kept as it stands.
