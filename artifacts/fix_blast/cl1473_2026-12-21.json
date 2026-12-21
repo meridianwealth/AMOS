@@ -1,0 +1,48 @@
+{
+ "after": "d7b43f8f",
+ "after_run": {
+  "rc": 0,
+  "seconds": 3668.3,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 3582.6,
+  "stderr_tail": ""
+ },
+ "after_sha": "d7b43f8f",
+ "appeared": [
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1800",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1801",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1802",
+  "HC.governance.assignments.MOVED_UNHELD.F14-VENDOR-FETCH-AND-TIME",
+  "HC.governance.assignments.RELEASED_OPEN.F20-HEALTH-ESTATE"
+ ],
+ "base": "d7b43f8f^",
+ "base_sha": "1b8e5975",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision d7b43f8f",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4423.9,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/runtime/kill_switch.py",
+  "tests/test_cl1473_vendor_stop_holds_bare_order.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.bg_batch_control.jsonl",
+  "ARCH.append_only.shadow_exit_answers.jsonl",
+  "HC.false_alarms"
+ ],
+ "questions_after": 794,
+ "questions_before": 790,
+ "reading": "READING",
+ "run_on": "2026-12-21",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.ORPHAN.F20-HEALTH-ESTATE"
+ ]
+}
