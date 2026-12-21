@@ -266,3 +266,69 @@ reader knows it was looked for.
   a sizing statement, not the gate's coverage test. That reading reconciles V2 with the code: §46.3
   sizes the register; §46.2/§46.5 test coverage on what was scored. Line 179's 176 is a stale count
   (the register was re-sized to 180 on 2026-08-14 by V2's own bracket).
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation
+
+### 3.1 R-CL1123-1 — RECOMMENDATION: record the finding about the detector; M14 needs a detector that can reach the floor
+
+Measure 4 stays UNMEASURED, and its reading says WHY in §46.7's own words: NOT SATISFIABLE BY THIS
+DETECTOR at the registered point (ceiling 130.4 effective positives at the best measured ICC), not "no
+store". The route to MET is M14 build step 2 with a detector whose positives can reach 300 effective,
+its ground-truth construction registered before any run. **Which detector is Hussain's**; O4 is refused
+by V1, O2 is refused by addendum 37. Reason: it is the only option the governing text allows.
+Provisional build: the reading's detail cites the sizing finding; no criterion moves.
+
+### 3.2 R-CL1125-1 — RECOMMENDATION: the own-fill floor binds as built; the distance reports it
+
+Measure 3 waits on the T2 gate, and the T2 gate's condition (c) applies `FLOOR_N = 30` on the
+strategy's OWN fills, so the honest distance is the leading strategy's own count (9 of 30 today, about
+8 months at its measured 2.54 fills a month). Whether that provisional floor is the intended exit
+requirement stays with addendum 295's own trigger ("when real paper dispersion exists"); this note does
+not pre-empt it. Reason: no option changes the verdict; only O3 makes the wait true. Provisional build:
+the BELOW_FLOOR detail names the binding own count beside the pooled one; no criterion moves.
+
+### 3.3 R-CL1159-1 — RECOMMENDATION: A10's O5 (group-sequential, K = 12 windows), read beside the ruled O0 until he rules
+
+This joins A10's unruled S1-1 read-rule ask rather than raising a second one: one question, one ask.
+O5 holds 5% over 12 looks and reaches about 0.40 power at book IR 1 (A10, D); O0 as ruled leaks to
+0.47 over 12 looks (A10, D; G1's arithmetic). Refinement here: step 4 re-checks O5 on the SHIPPED
+`windows` at the measured sd and at rho 0.2, which A10's run did not cover. **What would change it:**
+O5's false pass at rho 0.2 above 0.10 → the recommendation adds a long-run variance (HAC) plug-in
+before it is put to him. Provisional build: NONE to the verdict. S1-1's ruled criterion stands; the
+reading's detail carries O5's verdict as a second, labelled line.
+
+### 3.4 R-CL1182-1 — RECOMMENDATION: O2, T-R8's rate, read from its owner
+
+S1-6 converts paper excess to pounds at T-R8's rate (0.5) read from `t1_paper.PAPER_WEIGHT`, the
+ruled owner, so a pilot's measured ratio replaces it in one place. Reason: R4 clause (a): two owners
+disagree; the ruled one governs until he says otherwise, and par is the more favourable reading with no
+ruling behind it. Cost: the capital that clears GBP 100 a month doubles. Provisional build: yes, the
+criterion text moves, so CRITERIA_VERSION goes to 4 with its fingerprint pinned.
+
+### 3.5 R-CL1219-1 — RECOMMENDATION: O2, his invoice figure as a dated cost row; until then the reading names what it excludes
+
+Ask him for the agent subscription's monthly invoice figure, appended to `config/s42_running_cost.yaml`
+with its basis (the file's own append rule). O3's notional token price is not a bill. Until he gives
+it, S1-6's detail says the cost is "EODHD only, by his 2026-11-16 statement; agent compute not included".
+The meter itself is engineering and not ruling-bound (row text); it is a separate build, not this ask.
+Provisional build: the detail line only; no figure is invented.
+
+### 3.6 R-CL1227-1 — RECOMMENDATION: O3, a recorded ask carries its own recording day; a back-dated ask counts only on a witness
+
+`record_ask` writes `recorded_on` (passed in at the edge) beside `asked_on`. An ask whose asked_on is
+before its recorded_on counts toward S1-5's median ONLY when it names a witness commit (the git commit
+that first carried the ask, a four-step note or a ledger note), and is reported as witnessed. A witness
+bounds the ask from below, so the time to decide reads LONGER than true, a bias toward NOT_MET (M1
+forbids the other direction). Reason: O2 discards 60 decisions that have evidence; O1 is the back-dating
+M1 describes. Provisional build: the record field, the witness rule, and a caller for CL-1124.
+
+### 3.7 R-CL1253-1 — RECOMMENDATION: O1, the scored count governs; §46.3's sentence is repaired by the §46.3 repair route
+
+§46.3's "the effective count this size yields is 180 / 2.2000 = 81.82" is a SIZING statement (what a
+fully scored register would yield; K3's planned n_eff), and coverage under §46.2/§46.5 is tested on what
+was scored (K2; X07; the code). Line 179's "176 scenarios scored" is stale against V2's 180. The repair
+is a wording note through §46.3's own route, put to him. Reason: O2 would let unscored scenarios count
+toward a floor that exists to measure coverage. Provisional build: none in code; the code already reads
+O1.
