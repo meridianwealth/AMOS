@@ -836,8 +836,13 @@ def _retired_by_note(text: str, n: int) -> bool:
 
     All three patterns are line-local (`[^\\n]`) and each needs the number, so only lines containing it are
     searched: the same answer as searching the ledger, measured identical over the live queue, without one
-    six-megabyte scan per addendum (that scan was 99% of the queue's time, 2026-10-14)."""
-    lines = "\n".join(ln for ln in _ledger_lines(text) if str(n) in ln)
+    six-megabyte scan per addendum (that scan was 99% of the queue's time, 2026-10-14).
+
+    CL-1342 follow-up (F35, session A2, 2026-12-21): the line filter itself still walked every ledger line once
+    per addendum (1,287 calls, 37 s of the queue's 44 on the live ledger, measured 2026-12-21), which put CMD-006's
+    emit past its 120 s limit once L.json read the queue. The lines naming a number are now looked up in an index
+    built once per ledger text (`_lines_naming`), the same lines in the same order."""
+    lines = "\n".join(_lines_naming(text, n))
     return bool(re.search(rf"\bnote\b[^\n]{{0,200}}(?<!\bunder )\baddendum {n}\b[^\n]{{0,600}}\b(RESOLVED|ratif\w*|confirm\w*|taken)\b", lines, re.I)
                 or re.search(rf"\bnote\b[^\n]{{0,60}}\b(RATIFICATION|RESOLUTION)\b[^\n]{{0,60}}\baddendum {n}\b", lines, re.I)
                 or re.search(rf"\bof {n}\b[^\n]{{0,80}}\b(carried as resolved|resolved|ratified)\b", lines, re.I))
@@ -852,6 +857,34 @@ def _ledger_lines(text: str) -> List[str]:
         _LINES_CACHE.clear()
         _LINES_CACHE[key] = text.split("\n")
     return _LINES_CACHE[key]
+
+
+#: the longest number `_lines_naming` indexes; a longer one falls back to the scan (addendum numbers are 4 digits)
+_INDEXED_DIGITS = 6
+_NUMBER_INDEX: Dict[int, Dict[str, List[str]]] = {}
+
+
+def _lines_naming(text: str, n: int) -> List[str]:
+    """The ledger lines with ``str(n)`` in them, in ledger order: exactly ``[ln for ln in lines if str(n) in ln]``.
+    A run of digits contains ``str(n)`` iff one of its substrings is it, so every substring up to
+    `_INDEXED_DIGITS` long of every digit run keys the line once (CL-1342 follow-up, F35, 2026-12-21)."""
+    s = str(n)
+    if not s.isdigit() or len(s) > _INDEXED_DIGITS:
+        return [ln for ln in _ledger_lines(text) if s in ln]
+    key = hash(text)
+    if key not in _NUMBER_INDEX:
+        _NUMBER_INDEX.clear()
+        idx: Dict[str, List[str]] = {}
+        for ln in _ledger_lines(text):
+            subs = set()
+            for run in re.findall(r"\d+", ln):
+                for i in range(len(run)):
+                    for j in range(i + 1, min(len(run), i + _INDEXED_DIGITS) + 1):
+                        subs.add(run[i:j])
+            for sub in subs:
+                idx.setdefault(sub, []).append(ln)
+        _NUMBER_INDEX[key] = idx
+    return _NUMBER_INDEX[key].get(s, [])
 
 
 def _item_retired(text: str, n: int, label: str) -> bool:

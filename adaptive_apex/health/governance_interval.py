@@ -269,22 +269,45 @@ def _governed(window: str, ledger: bool) -> Set[str]:
     return _ids_in(window[a:b])
 
 
+def _sentence_hits(text: str, ledger: bool) -> List[Set[str]]:
+    """The ids each confirm verb of ``text`` governs, one set per verb, in a sentence with no waiting word."""
+    out: List[Set[str]] = []
+    for sentence in re.split(r"(?<=[.;])\s+|\n", text):
+        if _WAITING.search(sentence):
+            continue
+        for v in _CONFIRM.finditer(sentence):
+            ids = _governed(sentence[max(0, v.start() - GOVERN_CHARS):v.start()], ledger)
+            if ids:
+                out.append(ids)
+    return out
+
+
+_HITS_CACHE: Dict[Tuple[int, bool], object] = {}
+
+
+def _confirm_hits(ledger_text: str, ledger: bool):
+    """CL-1342 follow-up (F35, session A2, 2026-12-21): the ledger's confirm hits, derived ONCE per ledger text.
+    ``confirmed_in_ledger`` re-split the whole ledger for every provisional (147 calls, 55 s of 100 on the live
+    ledger, measured 2026-12-21), which put CMD-006's emit past its 120 s limit once L.json read the presentation
+    list. For a ledger provisional the hits are kept per addendum: every body but the first begins after the
+    newline before its `## Addendum` header, so splitting each body alone gives the sentences of their join."""
+    key = (hash(ledger_text), ledger)
+    if key not in _HITS_CACHE:
+        if len(_HITS_CACHE) >= 4:
+            _HITS_CACHE.clear()
+        _HITS_CACHE[key] = ([(k, _sentence_hits(body, True)) for k, body in _addenda(ledger_text)] if ledger
+                            else _sentence_hits(ledger_text, False))
+    return _HITS_CACHE[key]
+
+
 def confirmed_in_ledger(ledger_text: str, p: Provisional) -> bool:
     """A later sentence confirms it: a past-tense confirm verb whose nearest
     preceding reference (within GOVERN_CHARS) is this provisional, in a
     sentence with no waiting word."""
-    after = ledger_text
     if p.source == "ledger":
         n = int(p.id.split("-")[1])
-        after = "".join(body for k, body in _addenda(ledger_text) if k > n)
-    for sentence in re.split(r"(?<=[.;])\s+|\n", after):
-        if _WAITING.search(sentence):
-            continue
-        for v in _CONFIRM.finditer(sentence):
-            window = sentence[max(0, v.start() - GOVERN_CHARS):v.start()]
-            if p.id in _governed(window, p.source == "ledger"):
-                return True
-    return False
+        return any(p.id in ids for k, hits in _confirm_hits(ledger_text, True) if k > n for ids in hits)
+    return any(p.id in ids for ids in _confirm_hits(ledger_text, False))
 
 
 def _ticket_state(tickets: Sequence[dict], pid: str) -> Optional[str]:
