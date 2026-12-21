@@ -5,20 +5,20 @@
   {
    "key": "02ad11151f90ae6f",
    "claim": "Gates: round 1's two (one VOID) and round 2's one, all recorded.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "Gate files exist but VOID status and counts unconfirmed",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Gate count asserted only in note",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "05965193e73c7c57",
    "claim": "O2p bounds a demoted class's chance by construction (S8, S9), at a weight ratio of at most about 1.86x.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "1.86x ratio appears nowhere in scripts",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Bound and 1.86x derived only in the note",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "082faa8fa8c511dc",
@@ -26,17 +26,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "R-CL-30, P-R38, S4 cited; only note states the agreement",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "R-CL-30, P-R38, S4 cited only in note",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "0bdecf8d890fb0d1",
    "claim": "Disposition, by the rule fixed in section 15: ADOPT O2r, the alternative, built PROVISIONAL after this session's clear (CL-692: CL-1458 was built in this window).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "ADOPT O2r in gate record; section-15 rule and provisional build only in note",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1443/gate4_2b.txt",
+   "why": "OUTCOME OF RECORD: ADOPT O2r (the alternative)",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "0e762e4ce6b627cc",
@@ -44,8 +44,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "Passes effect near zero fits; consumer claim unchecked in code",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "near-zero effect holds; consumer claim needs code, unchecked",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "0ef12df718627676",
@@ -53,26 +53,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "W16 OFF tier3 tries 373,364,375 match",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "W16 tier3 373,364,375 equal under O2r",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "11dfde5f166a8ef7",
    "claim": "Gate scripts/mc_r_cl1443_2b_persistent_queue.py (0355ba19).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "scripts/mc_r_cl1443_2b_persistent_queue.py",
-   "why": "Script exists; commit hash 0355ba19 unchecked, git denied",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "Gate script exists; sha 0355ba19 unchecked",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
+  },
+  {
+   "key": "131cf727f4821576",
+   "claim": "(Replaced 2026-12-21, A15: step 3 of round 2 recommended O2p, a proportional draw of capped cells within each R-CL-30 label tier, with O2r as the alternative.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Note text only; no primary source",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "17c47fe9c59baea6",
    "claim": "R-CL-30's tier order is kept, P-R38's no-stamp ranking pin is kept, and P-R40's step is unchanged.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/research/creation_feedback.py",
-   "why": "Pinned-ranking claim unconfirmed; code lacks the built step",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Break-test assertion only in note",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "1e79ea9faa14285b",
@@ -80,8 +89,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "9-34% live deferral cited only in note",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "interpretive; 9-34% range only in script/note",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "1f6c8294977b2d94",
@@ -89,44 +98,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "W15 0.226 FEASIBLE; criteria and ADOPT O2r match",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "W15 lines match exactly",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "21d09a612b3a5561",
    "claim": "That is CL-1137's finding again (too few outcomes per unit), and it is stated, not hidden.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "CL-1137 finding in ledger 1775; equivalence is note's reading",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
-  },
-  {
-   "key": "2ba0539ae8ee4bf8",
-   "claim": "The tiers~~ ~~ keep R-CL-30's order.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "Tier-order claim not settled by any primary source",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
-  },
-  {
-   "key": "2d1b13da52ca7c55",
-   "claim": "Within each R-CL-30 label tier, the capped cells are drawn in proportion to their row's P-R40 class weight.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "Gate script shows O2p proportional draw; tier scoping unconfirmed",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
-  },
-  {
-   "key": "36a133d62642e09a",
-   "claim": "It is inert while every class weight is 1.0.~~ (struck 2026-12-21, A15: superseded by step 4 of round 2, dee0d14d, which dropped O2p on (b) and adopted O2r; see the dated note at the end of this section.)",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "O2p returns queue head when all weights are 1.0",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1733: about four matured outcomes in seven years",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "37e2d1a88181518f",
@@ -134,8 +116,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "Round 1 result claim only in note",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "round-1 result found only in research note",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "3c2ecf6ff562a8df",
@@ -143,26 +125,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "Conditional inference stated only in the note",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "conditional behaviour, only note supports it",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
-   "key": "60630b8c46ef974a",
-   "claim": "creation_feedback.prior_order takes the P-R40 class weights, read whole by its one caller in scripts/loop_background.py from data/prospecting/stamp_weights.json; an absent or unreadable file reads all 1.0, with the reason logged. ~~2.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "adaptive_apex/research/creation_feedback.py",
-   "why": "prior_order takes no class weights; caller reads no stamp_weights",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
-  },
-  {
-   "key": "65b83b08c5b69fd5",
-   "claim": "Dated note, 2026-12-21 (A15, after tools/verify_claims.py read the O2p design STALE against the round-2 results): the recommendation above, items 2-4, is struck as superseded, not refuted.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "key": "42b7de9ad5f26872",
+   "claim": "Step 4 (dee0d14d) dropped O2p on criterion (b) and adopted O2r.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "Dated note text; no primary source records it",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "O2p failed (b), ADOPT O2r; sha unchecked",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "6cf89e6a049ce8be",
@@ -170,17 +143,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "O2r tier3 equals OFF on every seed, both worlds",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "O2r tier3 tries equal OFF's every seed, both worlds",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
-   "key": "70e1b3a2ac06ad1a",
-   "claim": "Once any class weight differs from 1.0, the cells of each R-CL-30 label tier are ordered by the shipped seeded~~ ~~ Gumbel keys (queue_ab.pp_keys: S8's draw, seeded on run_on and arm, so S8-determinism holds).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "Struck design text; only gate arm uses pp_select",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "key": "74b2614d59818eb6",
+   "claim": "Why step 3 preferred O2p, as reasoned on 2026-12-18 before step 4 reversed it: O2r is greedy on an estimated weight, and S10 says greedy fails some fraction of the time unless the contexts carry enough randomness.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Reasoning stated only in the note",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "80b2b293ed4b4459",
@@ -188,8 +161,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "Record file exists with gate 4 output",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "Record file exists with these results",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "8f39fd10a2cf093d",
@@ -197,35 +170,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "O2p criterion b False in W15 and W16",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
-  },
-  {
-   "key": "902002eecf38882e",
-   "claim": "Step 4 of round 2 (dee0d14d, research/data/R-CL1443/gate4_2b.txt) records that O2p failed (b) in both calibrated worlds and that O2r passed (a)-(d), so the decision rule adopted O2r.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "O2p fails (b) both worlds; O2r passes; ADOPT O2r",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
-  },
-  {
-   "key": "953207a44f5c1a80",
-   "claim": "A class with~~ ~~ no record reads 1.0.~~",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "Gate _cw defaults 1.0, but design text unbuilt",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "O2p criterion b False in both worlds",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "9b210eecd08d42f7",
    "claim": "Four-step: step 3 of 4 (round 2)",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "Step label is document-only",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Section heading in note only",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "9c66083c3215409d",
@@ -233,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "Both worlds output ADOPT O2r after O2p fails b",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "O2p fail yields ADOPT O2r outcome",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "a8be6246f13549d0",
@@ -242,8 +197,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "Round 1 fresh-queue exclusion described only in note",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "round-1 result found only in research note",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "a961472d44b3f8cc",
@@ -251,17 +206,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "W16 MIXED triples match; O2r tier3 equals OFF",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "W16 passes and tier3 tries match OFF",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
+  },
+  {
+   "key": "adc0200ce6cd4da8",
+   "claim": "The build carries that rule into creation_feedback.prior_order, which does not read the class weights at dee0d14d.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/creation_feedback.py",
+   "why": "prior_order uses stamp priors, no class weights (at HEAD)",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "b0247b6f7ad7ffc5",
    "claim": "Four-step: step 4 of 4 (round 2)",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "Step 4 of 4 heading exists only in note",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "heading label, no checkable content",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "b905f4b42a0c2bd7",
@@ -269,8 +233,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "MIXED OFF/O2r/O2p passes match W15 triples",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "W15 MIXED pass counts match",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "d0a1b74e1429e10a",
@@ -279,34 +243,16 @@
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
    "why": "O2r minus OFF passes range -3 to +4",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
-  },
-  {
-   "key": "d74dc85f05c7b362",
-   "claim": "While every class weight touching the queue is 1.0 (today, and every day the step defers), the order is the~~ ~~ shipped stable sort, byte for byte: the inert twin.~~ ~~3.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "Struck design text; no built code to check",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
-  },
-  {
-   "key": "dace1ee971ac0325",
-   "claim": "So the class weight moves a cell's CHANCE within its tier, never its label's place, and~~ ~~ never to zero.~~ ~~4.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "Design claim, never built, not in primary source",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "df5f380d10f98abb",
    "claim": "Together with P-R40's own near-stillness (0 to 4 steps in 24 phases), the passing learning loop is wired by this build but carries little information.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1443-1-stamp-weight-reader.md",
-   "why": "Steps 0-4 and 24 phases fit; little-information is interpretation",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
+   "why": "PHASES=24; steps 0-4 in gate output",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
   },
   {
    "key": "e0ed7bf407b4f054",
@@ -314,35 +260,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_r_cl1443_2b_persistent_queue.py",
-   "why": "R24 line matches; loads gate 2 unchanged, W15/W16",
-   "run": "feffbd98-dcfc-4915-bccb-3969007aee14"
+   "why": "script exists, runs gate 3 unchanged, R24 matches",
+   "run": "588f7942-9b95-461b-b119-c558c4f2474f"
+  },
+  {
+   "key": "e53dcec9b18a92c3",
+   "claim": "Dated note, 2026-12-21 (A15): the build adopted by step 4 (dee0d14d, research/data/R-CL1443/gate4_2b.txt, where O2p failed (b) in both calibrated worlds and O2r passed (a)-(d)) is O2r, whose rule is the O2r arm of scripts/mc_r_cl1443_2_pers",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
+   "why": "O2r sorts by -_cw, stable, default 1.0",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "e5da27956cd8c74f",
    "claim": "drop_attention_level is still not consumed, for round 1's reason (no level ladder until CL-1407).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_r_cl1443_2_persistent_queue.py",
-   "why": "drop_attention_level absent from scripts; no primary source",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark.py",
+   "why": "CL-1443 comment: drop_attention_level never applied",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "e82b11bc6c0e08a9",
    "claim": "Round 1 showed the failure in a fresh queue.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/data/R-CL1443/gate2_1b.txt",
-   "why": "Round-1 failure characterization not checked against record",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Round 1 claim only in the note",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "ed67ceb1f246a8e2",
    "claim": "Reused holdout: the shadow slice is untouched (point 4).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "Shadow slice untouched not recorded in primary source",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Break-test assertion only in note",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "eedb46dc10b81cb6",
@@ -350,8 +305,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_r_cl1443_2b_persistent_queue.py",
-   "why": "Docstring: gate 3 c4264524 unchanged, worlds W15 and W16",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "Docstring: gate 3 c4264524 unchanged, W15 and W16",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
+  },
+  {
+   "key": "f8281da9eb574b5d",
+   "claim": "Item 5 above stands for O2r unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Note statement; no primary source",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
    "key": "f8c598f272ddf62f",
@@ -359,17 +323,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1443/gate4_2b.txt",
-   "why": "W16 0.133 FEASIBLE; criteria and ADOPT O2r match",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "why": "W16 lines match exactly",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   },
   {
-   "key": "ffdedb6ae57cadf1",
-   "claim": "What is BUILT is O2r, defined in section 6's O2 and in scripts/mc_r_cl1443_2_persistent_queue.py (its O2r arm, run unchanged by the 2b gate): prior_order multiplies a stamped cell's try-weight by its row's P-R40 class weight and keeps the s",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "adaptive_apex/research/creation_feedback.py",
-   "why": "No class-weight multiplication in prior_order; O2r unbuilt here",
-   "run": "e5462cc4-57f8-4154-9559-037d6f459873"
+   "key": "fd9d0247a5e13554",
+   "claim": "The recommendation's original wording, items 1-4, is kept whole in this file at commit dee0d14d; it is removed here because tools/verify_claims.py reads a superseded recommendation as a current claim.)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1443-1-stamp-weight-reader.md",
+   "why": "Note text; original kept struck, not removed",
+   "run": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f"
   }
  ],
  "runs": [
@@ -408,6 +372,42 @@
    ],
    "claims": 16,
    "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "866b9867-7871-4c85-a7be-36a2d80d4198",
+   "cost_usd": 0.2918718,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "6a7fce8b-9d98-4ca1-a39b-34d0dc7b6638",
+   "cost_usd": 0.28410560000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "e122b09c-74d4-423a-a1aa-4d9ac32b3b1f",
+   "cost_usd": 0.373179,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "588f7942-9b95-461b-b119-c558c4f2474f",
+   "cost_usd": 0.28793949999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-21"
   }
  ]
 }
