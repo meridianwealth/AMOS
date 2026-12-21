@@ -16,7 +16,7 @@ detection cell, infeasible for every arm because the outage starts on a Friday, 
 redesign is recorded (a rename alone is dishonest); and R1/V1 records are owed (standing-approved, addendum
 1809).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -147,3 +147,79 @@ Woodall 2000 (only a third-party copy of unknown authorisation, not fetched).
 ADMIT_RUN 3, PROVISIONAL_FLOOR 6) for an XmR chart of write spacings. They stay as the estate's own
 (three ambers to RED, `amos_health_checker_v10.yaml`:164; Wheeler's trial limits from five or six values as
 already sourced in `alive.py`), and step 4's simulation is the measurement.
+
+## 3. Step 3 — the recommendation, refined from steps 1 and 2
+
+### Recommend EWS: arm E, plus the warm-up judged once (EW), plus a settle after an admitted change (ES). PROVISIONAL
+
+**The recommendation is EWS**, with **EW alone** as the fallback if ES fails a bar. The reasons, from steps 1
+and 2:
+
+1. **EW closes a gap measured on our stores.** On 11 of the 162 live stages that have a limit, E is blind to
+   an outage of 6 to 41 days because it fell among the store's first six spacings (step 1, B-E1). EW judges
+   those spacings once against the limit of the spacings E did judge, using E's own margin. It tightens 11
+   more deadlines than E, loosens none, and changes no verdict at the moment of the replay. The
+   peer-reviewed sources say leftover contamination masks later signals (Morales et al., A-) and that
+   provisional limits are firmed as data arrive (Mohammed et al., A). EW makes one judgement, not repeated
+   passes until clean, which is what Jones-Farmer et al. (A) call unwise. So the second pass (B-EW2) is
+   dropped, at the stated cost of one live stage (`updates_offset.json` 14.53 d against 11.39 d).
+2. **ES addresses E's one bar failure that has nothing to do with outages:** the weekly cadence change at
+   k = 0 (B-E2). It does this without a new number, using PROVISIONAL_FLOOR, the estate's existing floor. It
+   is weaker evidence than EW, because no live store exercises it (B-ES2) and the sources prefer re-basing
+   on post-change data (ER). ER was measured as inert inside the window, so it is not carried as an arm.
+   Hence ES is recommended only alongside EW, and EW stands alone if ES fails.
+3. **Neither refinement touches the panel.** All four options keep the CL-780 panel green (q5 limit
+   4.287 d).
+
+**What the mechanism does that the check does not require (R3):** EW protects every store's deadline from
+an outage in its first week of records, a case no bar in run 3 measured directly. On the live estate that
+is 11 stages today, and any store added from now on. Its effect shows only indirectly, through daily k=2.
+
+### Predictions, recorded before the pre-registration (hypotheses from step 1, not measurements)
+
+- **P1:** EW (and EWS) meets bar (i) at daily k=2 on every seed. E's shortfall there is the warm-up outage
+  (about 10 to 13% of k=2 timelines).
+- **P2:** ES (and EWS) meets bar (iii) at weekly k=0 on every seed, at or below A0's share. Inside the window
+  it holds nothing out after the change, so its limit equals A0's at k=0.
+- **P3:** no arm changes the panel result or the healthy false-amber share materially (step 1's replay:
+  tighter limits only where the first spacings hold an outage).
+
+### Refinements to the test, fixed here (before the pre-registration)
+
+- **The bizday detection cell is redesigned, and the redesign is disclosed.** For a business-day store, bar
+  (i) counts detection at ANY look inside the outage window (the looks before day 70, seven to ten of them),
+  not only by look 3. The reason, measured against the healthy rule only (A0, seed 7, which is not a
+  scoring seed, n = 200): A0's k=0 bizday detection is 0.005 by look 3 and 1.000 inside the window. A
+  business-day store's healthy limit (about 3.8 d) must span a weekend, so no rule that keeps weekends
+  green can detect by look 3 an outage that starts on a Friday.
+  - What this costs: the bizday cell now asks "caught within the outage at all, relative to k = 0", which
+    is weaker than look 3. It is recorded as weaker.
+  - The look-3 bizday figures are still reported for every arm, and decide nothing.
+  - The outage start stays at day 60 (a Friday), as in run 3.
+  - Hourly and daily keep look 3, unchanged.
+- **No bar is loosened.** Bars (i) to (iv) are run 3's, value for value, including (iii)'s "no worse than
+  A0". The near-ties that failed E in run 3 are judged the same way here.
+- **Pooling, fixed now: per cell, per seed.** Every bar is met in every cell on every seed, as in run 3.
+  Nothing is pooled across seeds or cells.
+- **The arms carried into step 4:** A0 (the reference, deciding nothing), E (as shipped), EW, EWS. ES alone
+  is reported but decides nothing, because step 3 recommends it only alongside EW.
+
+### Break-test of the recommendation (the seven items)
+
+- **Reused holdout.** Seeds 1247, 20261210 and 91247 were all used before. Step 4 adds a fresh seed,
+  distinct from them, from 7 (the feasibility seed), and from 58123 and 66407.
+  - The decision is made on the fresh seed together with two fixed seeds.
+  - 91247 is reused as a fixed seed, and this is disclosed.
+- **Hindsight labels.** EW judges a warm-up spacing only once six later judged spacings exist, and that
+  judgement then shapes every later limit. The deadline at any look uses only spacings closed by that look.
+  It is causal.
+- **Small N per cell.** 200 timelines per cell per seed, as before. The bizday k=0 base inside the window is
+  1.000, not 1 or 2 timelines in 200.
+- **Uncounted trials.** This is trial 4, counted. The step-1 exploration of EW2 and ER is disclosed and
+  scored no simulated cell.
+- **Cost differences.** None: this is a health check.
+- **A settled ruling it re-opens.** R-CL1247-2 is open, a PROVISIONAL that Hussain confirms or reverts
+  (addendum 1750). The A1 ruling (1687) was reverted (1730) and is not re-opened: EWS keeps E's margin,
+  which keeps weekends green.
+- **An existing module it duplicates.** None. EW and ES would be lines in `alive.EscalationReplay` and
+  `admitted`; the gate's copies stay in `scripts/` as the simulation's record.
