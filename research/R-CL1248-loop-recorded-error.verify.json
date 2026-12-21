@@ -102,6 +102,15 @@
    "run": "f0a492ed-219e-4819-b87b-c9518b563901"
   },
   {
+   "key": "3b0aa7ed89aead09",
+   "claim": "dated correction 2026-12-21: the V1 checker read 18 in research/data/R-CL1248-1/step2_reset_2026-12-18.json, tester consec_N3_field_pages 16 plus fabric 2; the 16 was the tester's alone), and it is bounded by Ancker (A, by analogy) and SRE ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "tester N3 16, fabric N3 2, so 18",
+   "run": "8b9df160-3120-4bf6-82f5-f97563713379"
+  },
+  {
    "key": "3fa431b41eb08564",
    "claim": "Otherwise M5 would count 0 bytes and M8 (e) would miss.",
    "verdict": "UNVERIFIABLE",
@@ -144,15 +153,6 @@
    "said": "VERIFIED",
    "file": "adaptive_apex/alerts/rules.py",
    "why": "body has length, onset, fields, newest error[:200], ledger",
-   "run": "be45eca6-8316-4615-b4da-614c13517d05"
-  },
-  {
-   "key": "4880ecc172bdb39c",
-   "claim": "It is used only to show that the unit choice changes the count by about 5x (3 against 16).",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
-   "why": "field count is 18 not 16; ratio about 6x",
    "run": "be45eca6-8316-4615-b4da-614c13517d05"
   },
   {
@@ -234,15 +234,6 @@
    "said": "VERIFIED",
    "file": "adaptive_apex/alerts/rules.py",
    "why": "STATION_FAILING_N=3 borrowed by loop_recorded_error",
-   "run": "be45eca6-8316-4615-b4da-614c13517d05"
-  },
-  {
-   "key": "73e5e4d30aabb55c",
-   "claim": "This is measured: 3 pages over history against 16 per field (step 1.2, 2.1), and it is bounded by Ancker (A, by analogy) and SRE ch.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
-   "why": "per-field pages at N=3 total 18 (16 tester + 2 fabric)",
    "run": "be45eca6-8316-4615-b4da-614c13517d05"
   },
   {
@@ -354,6 +345,15 @@
    "run": "f0a492ed-219e-4819-b87b-c9518b563901"
   },
   {
+   "key": "b0caa9ed5b92090e",
+   "claim": "This is measured: 3 pages over history against ~~16~~ 18 per field (16 tester and 2 fabric; step 1.2, 2.1;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "18 confirmed (16+2); the '3 over history' figure unchecked",
+   "run": "8b9df160-3120-4bf6-82f5-f97563713379"
+  },
+  {
    "key": "baff69cd5737086e",
    "claim": "6 says page on symptoms, not causes.",
    "verdict": "LEAD",
@@ -390,6 +390,15 @@
    "run": "f0a492ed-219e-4819-b87b-c9518b563901"
   },
   {
+   "key": "d838577440cb2b3b",
+   "claim": "It is used only to show that the unit choice changes the count by about ~~5x (3 against 16)~~ 6x (3 against 18;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "18/3 is 6x; the '3' figure is unchecked",
+   "run": "8b9df160-3120-4bf6-82f5-f97563713379"
+  },
+  {
    "key": "d9370c0238d63476",
    "claim": "One Candidate per loop whose ledger ends in an open in-error run of N or more.",
    "verdict": "VERIFIED",
@@ -415,6 +424,15 @@
    "file": "MILESTONE_LEDGER.md",
    "why": "Addendum 1787 says 15 collected, 15 passed; test file counts 15",
    "run": "f0a492ed-219e-4819-b87b-c9518b563901"
+  },
+  {
+   "key": "e26c13b3c7076043",
+   "claim": "dated correction 2026-12-21, as above: the per-field count includes fabric's 2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1248-1/step2_reset_2026-12-18.json",
+   "why": "18 is the tester's 16 plus fabric's 2",
+   "run": "8b9df160-3120-4bf6-82f5-f97563713379"
   },
   {
    "key": "ee550707518ca983",
@@ -453,6 +471,15 @@
    ],
    "claims": 23,
    "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "8b9df160-3120-4bf6-82f5-f97563713379",
+   "cost_usd": 0.19952360000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
+   "as_of": "2026-12-21"
   }
  ]
 }
