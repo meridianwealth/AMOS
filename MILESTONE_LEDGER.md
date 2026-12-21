@@ -126160,3 +126160,80 @@ LEFTOVERS:
 - R-CL1440-1, the READY ask (keep the factor dropped, report the fold), put to Hussain `CL-1440` (RULING)
 
 FILES. 7e7461ab, 3a99532b, 74304d27: `adaptive_apex/prospecting/edge_life.py` (new), `adaptive_apex/prospecting/life_remaining.py`, `adaptive_apex/research/readback_census.py`, `scripts/run_prospecting.py`, `tests/test_cl1440_edge_life.py`. Research: `research/R-CL1440-1-edge-life-four-steps.md` with its `.refetch.json` and `.verify.json` (af316b35, 21036ebf, 50c5a813). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1802 — F204 / CL-1473 FIXED at d7b43f8f: a vendor-spelled INSTRUMENT stop now holds the live loop's bare-carried order; the four steps for A9's self-resolved readings R-CL796-1 to R-CL796-4 written; X14 GOV-Q7 closed with its evidence (session A6, worktree wt-A6, 2026-12-21)
+
+Session A6, worktree wt-A6. Hand F204-KILL-SCOPE-UNCONSULTED#3 (batch B-2026-11-30, Hussain "approved"). F204's close F204-20261130T164444Z-368 came back NOT_CLOSED on three checks. T was other sessions' reds, since fixed on the line. The other two were mine, and this addendum answers both. *(The 2026-12-21 report that every red on -368 was PEER was wrong: R and A were OWN.)*
+
+**Check R: GOV-Q7.** X14 read OPEN after its last carrier, CL-796, was folded. Each of its four singletons has a disposition on the record:
+- (i) CL-795, RATIFIED in addendum 1542 item 4;
+- (ii) measured in addendum 405, and graded by X20 CP-BAND-GRADE in addendum 463;
+- (iii) CL-796, built at bb58804b, addendum 1364;
+- (iv) obsolete: GOV-SIGN was closed in addendum 562, and "7 of 136" is stale against 185 specs (retired-items #19).
+
+The split is R-CL771's census (`research/R-CL771-unowned-open-items.md`). The Status cell was closed with that evidence at vault e6ccbc19, and `tools/handoff_check.py --no-tests` now reads R ok.
+
+**Check A: the four readings.** A9's build self-resolved R-CL796-1 to R-CL796-4 before F272 / CL-1043 required four steps. They are now carried by `research/R-CL796-scoped-stop-rulings-four-steps.md`:
+- step 1 at a625314f, with its body correction at 8564b8a2;
+- step 2 at a0cdc1e4, with locators at 5700a9d9;
+- step 3 at c580f383;
+- the pre-registration at f6b073f4;
+- the gate at 8fa305dd, round-1 results at 5492ef9b;
+- re-registration round 2 at 3b307ac2, the gate ALONE at f471d08a, round-2 results at c5611af0.
+
+The store census is `research/data/R-CL796-four-steps/step1_measure.*`:
+- 0 scoped switch files have ever been written in the live tree;
+- 0 live bar-loop orders have been sent;
+- 7 bare keys hold 14 listings in the 1,239-symbol universe, and 0 of them are one-letter share classes;
+- the probe's two legs were 76 to 711 s apart.
+
+The recommendations, each PROVISIONAL:
+- R-CL796-1: keep holding exits (O1a).
+- R-CL796-2: cancel working orders and idle until a person re-arms (O2a).
+- R-CL796-3: the probe lets its unwind SELL through (O3a). RTS 6 Art. 15(6) is the source against it, and is carried.
+- R-CL796-4: BUILD O4d. This is CL-1473.
+
+**CL-1473, found by step 1 and logged through the door** (vault 59477c02, door lines 70a7036b, K14). The defect: `instrument_keys` added the bare form of the ORDER, never of the STOP. So a stop written in the vendor spelling (`BTC-USD.CC`) held the bar loop's orders and never the live loop's `BTC-USD`. This was measured on a temp root through the shipped `order_reading`. It contradicts the docstring's and addendum 1364's "never under-holds".
+
+**What was built, at d7b43f8f.** `kill_switch.instrument_stop_keys(global_path, symbol)`, which `order_reading` uses for the INSTRUMENT scope. For an order carried bare, it adds every stop that EXISTS beside the GLOBAL file under a dotted spelling whose bare form is the order's.
+- A full-spelling stop never holds another listing (`SU.PA` never holds `SU.TO`).
+- It holds an order carried bare, which names no listing. That over-hold is stated.
+- A missing scoped file still never stops (CL-230).
+- CL-268's re-read applies to each found file.
+
+**What the mechanism does that the check does not require.** It closes the under-hold for EVERY bare-carried order and every dotted stop key. It is not limited to the crypto spellings the row names. The gate checks it over the whole 1,239-symbol universe and 900 planted worlds a round.
+
+**Proof.**
+- **Plants:** `tests/test_cl1473_vendor_stop_holds_bare_order.py` has 5 plants, RED on the pre-build export of HEAD, and 3 twins green. On the build, 8 collected and 8 passed. With the CL-796, F132-T2 and CL-267/268 files, 98 collected and 98 passed.
+- **Gate:** `scripts/mc_rcl796_scoped_readings.py` read GREEN in round 1 (seeds 796, 20261221 and 51221; record `artifacts/mc_rcl796_scoped_readings/run_2026-12-21.json`). It read GREEN in round 2 (fresh seed 61221; record `artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json`).
+  - M1: 0 under-holds over 4,960 real pairs, with both over-hold counts at 1,238 as predicted.
+  - M2: the O4a plant shows 1,238 under-holds.
+  - M3: 0 failures.
+  - M5: the CL-796 gate PASS.
+  - M6: 0 live scoped files.
+  - A smoke run before the build read RED exactly as predicted.
+- **Focused:** 5,600 collected, 5,598 passed, 2 skipped (`tools/suite_time.py focused --base f6b073f4 --scanners`). The two failures:
+  - `tests/test_cl1104_scheduled_store_writes.py::test_no_scheduled_process_gains_an_in_place_write` was the peer red A8 fixed at 23ba363d, not yet in the tree that ran.
+  - `tests/test_cl267_cl268_bom_and_reread.py::test_the_gate_holds_on_a_small_run` is B3's real-thread race on the GLOBAL `check_settled`, which this build does not touch. It passed 4 of 4 alone.
+- **Live lane:** 50 collected, 48 passed. Both failures were red before this change too.
+- **fix_blast:** `scripts/fix_blast.py --commit d7b43f8f` is RUNNING, and a dated note under this addendum will cite it.
+
+**Readiness.** `tools/ask_readiness.py` reads the note NOT READY only for R1 (18 source rows) and V1 (36 claims), the paid checker runs. amos-assistant has asked Hussain for that spend (estimate USD 1-2, cap 6), and the runs wait for his word.
+
+**Also this window.**
+- R-CL1248-1's R1/V1 were run on Hussain's approval in addendum 1798, at f4e6f46f and 1fde74ae. Two WRONG claims were corrected: the per-field count is 18, not 16, and the ratio about 6x. That note now reads READY.
+- My vault commit 59477c02 also carried a peer's uncommitted CL-1472 row, unchanged. amos-assistant told its owner.
+
+**Lesson (step 23).**
+- A vault commit from the working copy commits EVERY uncommitted row in it. When the dry-run shows another row, commit HEAD-plus-mine as a `--blob`. Step 20 was followed in form, but its dry-run output was not read.
+- A gate commit must carry nothing but gate scripts even when the commit guard asks for a same-commit NON_RECORD_SITES declaration (ask_readiness G1). Land the declaration first, then the gate alone.
+
+RULINGS: PROVISIONAL R-CL796-1, R-CL796-2, R-CL796-3 and R-CL796-4 (self-resolved by A9 in addendum 1364; four steps now in research/R-CL796-scoped-stop-rulings-four-steps.md; R-CL796-4 now read as O4d and built), awaiting Hussain's confirm under addendum 718, routed to amos-assistant.
+
+FILES. `adaptive_apex/runtime/kill_switch.py`, `tests/test_cl1473_vendor_stop_holds_bare_order.py`, `scripts/mc_rcl796_scoped_readings.py`, `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES), `research/R-CL796-scoped-stop-rulings-four-steps.md`, `research/data/R-CL796-four-steps/step1_measure.py`, `research/data/R-CL796-four-steps/step1_measure.json`, `artifacts/mc_rcl796_scoped_readings/run_2026-12-21.json`, `artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1473's door lines), `research/R-CL1248-loop-recorded-error.md` and its `.refetch.json` and `.verify.json`; the vault's `05-build/open-items.md` (X14 at e6ccbc19, CL-1473's row at 59477c02 and its FIXED cell); `MILESTONE_LEDGER.md` (this addendum). The fold lines (`adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`) follow when A3's claim on them is released.
+
+LEFTOVERS:
+- R-CL796-1 to R-CL796-4 are provisionals under addendum 718, awaiting Hussain's confirm; R-CL796-1 (exits held by a scoped stop) is a policy choice — `RULING CL-796`
+- the note's R1 and V1 checker runs are a paid spend, asked of Hussain by amos-assistant — `LIMIT — the note reads READY once they run`
+- no observer reads `kill_switch.scoped_states`, so a tripped scope or an idle live loop is visible on demand, not by alarm (carried from addendum 1366) — `LIMIT — scoped_states unobserved`
+- a full-spelling stop also holds an order carried bare (O4d's stated over-hold) — `LIMIT — bare order over-held`
