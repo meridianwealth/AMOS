@@ -1,0 +1,66 @@
+{
+ "R24": {
+  "N": 400,
+  "SEEDS": [
+   1302,
+   20261221
+  ],
+  "CYCLES": 60,
+  "ADOPTS": [
+   1,
+   3
+  ],
+  "K_MAX": 5,
+  "RUN_LEN": [
+   3,
+   8
+  ],
+  "P_CROSS": 0.3,
+  "P_INDEP": 0.4
+ },
+ "seeds": [
+  {
+   "seed": 1302,
+   "C1_plants": 399,
+   "C1_attributed": 399,
+   "C2_crossing": 56,
+   "C2_attributed": 35,
+   "C3_second": 67,
+   "C3_attributed": 0,
+   "C4a_indep_first_attributed": 100,
+   "C4b_plants_not_first": 1,
+   "C5_looks": 24000,
+   "C5_agree": 24000,
+   "C6_o5p_missed_plants": 322,
+   "pass": false
+  },
+  {
+   "seed": 20261221,
+   "C1_plants": 400,
+   "C1_attributed": 400,
+   "C2_crossing": 53,
+   "C2_attributed": 32,
+   "C3_second": 64,
+   "C3_attributed": 0,
+   "C4a_indep_first_attributed": 97,
+   "C4b_plants_not_first": 0,
+   "C5_looks": 24000,
+   "C5_agree": 24000,
+   "C6_o5p_missed_plants": 316,
+   "pass": false
+  }
+ ],
+ "live_replay": {
+  "rows": [
+   2395,
+   2410
+  ],
+  "run_open": true,
+  "onset_row": 2403,
+  "onset_release": "r20261207-0ba5bb7",
+  "o5pp": true,
+  "o5p": false,
+  "pass": true
+ },
+ "verdict": "RED"
+}

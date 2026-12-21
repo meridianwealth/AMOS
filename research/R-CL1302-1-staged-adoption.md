@@ -319,3 +319,48 @@ recommendation goes back to step 3, and nothing is built.
 **What a PASS licenses.** The build of O5'' as stated in section 4: the join in `loop_error` and its two
 consumers, and creation's rows gaining `release`. It goes to Hussain as R-CL1302-1, with the ruling asked of
 him being to leave `adopt` unchanged.
+
+## 6. Results of the R-CL1302-1 gate (pre-registration a123b8d8, gate 3541217c, 2026-12-21)
+
+`py -3.14 scripts/mc_cl1302_adopt_attribution.py --out artifacts/cl1302_staged_adoption/gate_run.json`:
+
+| Seed | C1 attributed / plants | C2 crossing attributed | C3 second episodes attributed | C4a independent firsts attributed | C4b plants not first | C5 agree / looks | C6 O5' missed plants | Pass |
+|---|---|---|---|---|---|---|---|---|
+| 1302 | 399 / 399 | **35 of 56** | 0 of 67 | 100 | 1 | 24000 / 24000 | 322 | **no** |
+| 20261221 | 400 / 400 | **32 of 53** | 0 of 64 | 97 | 0 | 24000 / 24000 | 316 | **no** |
+
+Live replay, fabric rows 2395..2410: the run opens at row 2403 on r20261207-0ba5bb7. **O5'' attributes it and
+O5' does not** (pass).
+
+**GATE RED, on C2 alone, on both seeds.** By the pre-registered rule this is a FAIL, the recommendation goes
+back to step 3, and **nothing is built**.
+
+**What the RED shows, read without changing the criterion.**
+- **C2 as registered contradicts C4(a).** A crossing fault opens on the OLD release, before the adopt it
+  crosses. At its first look the old release IS the newest. If it is the loop's first run on that release, it
+  is exactly C4(a)'s independent-first case (B5g), and O5'' attributes it to the release it started on.
+- By O5''s definition the release named is the onset row's, so the attribution names the OLD release and never
+  the adopt the fault crosses. The gate did not record the named release per run, though, so **"never the
+  crossed adopt" is read from the code (`o5pp` returns on `rows[onset]["release"]`), not measured**.
+- The pre-registration's error was mine at step 4: C2 should have been stated against the adopt crossed, not
+  against any attribution. Drill step 14 was skipped again, on the gate's own arms, and that is named here.
+- **What did pass:**
+  - C1: every adoption fault that was the first episode on its release was attributed (799 of 799).
+  - C3: no second episode was attributed.
+  - C5: the built `open_error_run` agreed with the world's truth on all 48,000 looks.
+  - C6: O5' missed 638 plants.
+  - The live replay passed.
+- **The cost B5g is now visible in planted worlds:**
+  - every independent fault that was a release's first episode (100 and 97);
+  - about 60% of crossing faults.
+  - The rates come from the a-priori P_INDEP and P_CROSS, **not from the estate**, and are not read as the
+    estate's rate.
+
+**Next (not in this act):**
+- Step 3 is restated. It must decide whether O5'' should name the release only when the run opens on the
+  release in force at its first look AND the adopt of that release is the newest act in
+  `data/governance/release_acts.jsonl`. That is the same thing in a single-history world, so the real choice is
+  whether B5g's cost is acceptable as wording.
+- If a second gate run follows, it is a SECOND counted trial with its own pre-registration. Its C2 is stated
+  against the adopt crossed, and the per-run named release is recorded.
+- R-CL1302-1 is NOT READY to present.
