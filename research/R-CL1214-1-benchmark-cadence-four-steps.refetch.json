@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+ "rows": [
+  {
+   "key": "03dacda682fd09bf",
+   "url": "https://principlesofchaos.org/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Automation quotes and 2019 March date only via summary",
+   "run": "6361dfa2-2319-448c-a042-749c709c5c45"
+  },
+  {
+   "key": "19f79281a2fc1ed6",
+   "url": "https://sre.google/sre-book/testing-reliability/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "On-change testing quotes seen only through tool summary",
+   "run": "6361dfa2-2319-448c-a042-749c709c5c45"
+  },
+  {
+   "key": "3013595a408b4320",
+   "url": "https://arxiv.org/html/2102.11378v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Content matches via tool summary only; IEEE TSE venue unconfirmed on page",
+   "run": "6361dfa2-2319-448c-a042-749c709c5c45"
+  },
+  {
+   "key": "6ccc2070a7a5e3c4",
+   "url": "https://www.nist.gov/node/433671",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Interval-refinement quotes seen only through tool summary",
+   "run": "6361dfa2-2319-448c-a042-749c709c5c45"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6361dfa2-2319-448c-a042-749c709c5c45",
+   "cost_usd": 0.1064843,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "version": 1,
+ "note": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+ "claims": [
+  {
+   "key": "019752d0979a97c3",
+   "claim": "Step 4 measures whether 2x with supersession is in fact the best of the bounds; if it is not, the gate's winner is recommended in its place.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Step-4 plan text only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "0b25fc4315bad40c",
+   "claim": "The build reads the 1x bound as CADENCE_DAYS + RUN_LANDING_DAYS = 8, the landing day being the model's own RUN_DAYS = 1, not a new figure.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark_cadence.py",
+   "why": "EVIDENCE_BOUND_DAYS = CADENCE_DAYS + RUN_LANDING_DAYS = 8",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "0d5d4f600dbe5d79",
+   "claim": "What is left is a choice among 1x, 2x and 4x the cadence, with supersession on or off, for step 4 to measure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Step-3 framing exists only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "173343939bfbdd80",
+   "claim": "Why 1x wins. With a weekly run that fails 4 times in 10, a broken detector found missing by nothing keeps its PLANTED status for as long as the bound lets the last good run stand: FP 0.27 at 1x against 0.53 at 2x.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "FP .27/.53 match; FU .39/.18 roughly 0.17",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "214a31d10f49b75e",
+   "claim": "R-d. As R-a with the bound at 1 x the cadence (7 days): no tolerance for a failed or late run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Option text only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "2293a73745d3d05f",
+   "claim": "The new runner is about 40 lines and says so. scheduler.is_weekly_boundary, benchmark.on_live_stores and question_proof.planted_flips are reused, not copied.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Runner size claim only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "383c9b42e14977c6",
+   "claim": "The weekly-heavy tier and CL-993's live-store rule are reused unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Reuse claim only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "3abf8f7f2b5a7ead",
+   "claim": "Cadence: C-7 alone survives both steps (C-0 by the record and S3, C-1 and C-chg by cost and by S1's own unit, C-28 against the estate's weekly planted-truth tier, C-7R by cost per class-visit).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Only the research note carries the step-2 elimination",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "416de37bce90a1ae",
+   "claim": "Hindsight labels. The one regression (K03) is known because it was found; the hazard 1/(18 x 78) per class-day may understate (regressions never looked for).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Limitation text only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "4344504e4351d84d",
+   "claim": "What none of the bounds fixes. FP is 0.76-0.79 at P_FAIL 0 under every bound: most broken days fall between the break and the next run, when the last run was genuinely good.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "FP 0.762-0.790 at p_fail 0 with supersession",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "43cc429d2a53bf3a",
+   "claim": "R-b. As R-a with the bound at 4 x the cadence (28 days): fewer UNPROVEN flickers on a failed week, a broken detector hidden up to four weeks if no run lands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Option text only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "4666ecbdd65a2bd4",
+   "claim": "The minimiser is the same arm in all six cells on both seed sets: 1x the cadence, supersession on. Supersession on is never worse than off in any cell.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "1x sup minimal or tied; sup never worse",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "491163af64ecab0c",
+   "claim": "8 copies of the stores at a time on a disk with 1.3 TB free.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Disk free space not recorded in any readable source",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "54c5514b4d4433e4",
+   "claim": "D2, bound: R-a's 2x is NOT ADOPTED. S = FP + FU for C7, fixed seeds (fresh within 0.03 of each):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark_cadence.py",
+   "why": "R-a 2x recorded not adopted; S=FP+FU per records",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "551236838a7b19a2",
+   "claim": "hazard: x5.6; P_FAIL: 0.4; 1x sup: 0.6572; 2x sup (R-a): 0.7088; 4x sup: 0.8408; none sup: 0.9083; 2x no-sup: 0.7594; minimum: 1x sup",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "sums match; 1x sup minimal",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "689dbb16aebb7521",
+   "claim": "D1, cadence: C7. LAG at LAM0, P_FAIL 0, 2x bound with supersession: C7 3.91 / 4.02 days (fixed / fresh), R18 9.40 / 9.78, C28 14.50 / 14.58, HAND 32.12 / 30.95.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "Lag values 3.91, 32.12, 9.4, 14.5 present in both",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "6f7203d5e42b68bb",
+   "claim": "The price is FU: a healthy class reads UNPROVEN on every failed week, 0.39 at 1x against 0.17 at 2x.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "FU ~0.39 at 1x vs ~0.17-0.18 at 2x",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "71a18832f9327180",
+   "claim": "The run writes only temporary copies and one appended row in artifacts/health_benchmark/history.jsonl, a tracked file in the live tree (as every hand run did: the 2026-12-01 row is committed at 12c5d7e4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/health_benchmark/history.jsonl",
+   "why": "2026-12-01 row exists; commit hash unchecked",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "79a48691ad742078",
+   "claim": "So the model's 1x bound is, in run_on terms, the cadence plus the landing day: 7 + 1 = 8 days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_health_benchmark.py",
+   "why": "run_on from launch clock; bound 7+1=8 in code",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "7e38de0155d86077",
+   "claim": "Only C7 is within 8 days, so the cheapest qualifying policy is C7 (74 copies a week).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "C7 lag 3.8 vs R18 9.5, C28 14.8; 74 copies",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "7f97d0c4b2c4c065",
+   "claim": "The weekly-heavy tier already exists (adaptive_apex/health/scheduler.py, is_weekly_boundary: Sundays, ruled 2026-09-07), so \"weekly\" is that tier's period, not a new number; the new numbers are the parallelism and the bound.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/scheduler.py",
+   "why": "is_weekly_boundary true when weekday index is 6 (Sunday)",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "7fa9df864b994a21",
+   "claim": "Cost differences. R-a adds about 74 nightly copies a week, each 1.8-2.3 h on the live stores (1.1): at 8 jobs about a day of wall time from Sunday 02:30-ish, overlapping the Sunday plant run (about 03:40-06:15) and the Sunday nightly.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger cost: 74 copies, a day of wall time, overlaps Sunday",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "89b2153a180fc6d7",
+   "claim": "hazard: x0.5; P_FAIL: 0.4; 1x sup: 0.6302; 2x sup (R-a): 0.6795; 4x sup: 0.8321; none sup: 0.8759; 2x no-sup: 0.7388; minimum: 1x sup",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "all sums match; 1x sup minimal",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "8ee87e2e0ed965ef",
+   "claim": "The FP/FU measures are per class-day over 365 days x 200 seeds, not per class.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Measure definition only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "96e27068621fba88",
+   "claim": "The 14-day bound of R-a is the alternative if he weighs a false UNPROVEN above a false PLANTED: it halves the flicker on a failed week and doubles how long a broken detector hides.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "FU halves 0.39 to 0.17; FP doubles 0.27 to 0.53",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "97a84855f0ac8076",
+   "claim": "8 of 64 logical processors;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger states 8 of 64 logical processors",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "9b274450aa66012a",
+   "claim": "A bound of exactly 7 days from run_on would lapse every Monday night before that week's run landed, a weekly flicker the model cannot see.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark_cadence.py",
+   "why": "docstring: landing day added because run_on is launch day",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "9eecae598dde35eb",
+   "claim": "The refined recommendation, for Hussain (PROVISIONAL R-CL1214-1, built so): the weekly full run at 8 jobs (D1); HC.benchmark.age SHADOW; a planted flip counts only from its class's newest live-store run and only within 8 days of its run_on ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark_cadence.py",
+   "why": "8 jobs, 8-day bound, age SHADOW, provisional R-CL1214-1",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "a3d185098949a299",
+   "claim": "R-a's S exceeds the cell minimum by 0.049, 0.047 and 0.052 (fresh: 0.054, 0.042, 0.044) in the three P_FAIL 0.4 cells, beyond the 0.01 margin, so by 4.5 R-a's bound is not adopted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fresh.json",
+   "why": "fixed 0.049/0.047/0.052, fresh 0.054/0.042/0.044 recomputed",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "a54d42ee35aacd77",
+   "claim": "Records: artifacts/mc_cl1214/fixed.json (seeds 1..200) and artifacts/mc_cl1214/fresh.json (20261221..20261420), every one of the 192 arms printed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "Both records exist, 192 arms each",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "b8c312428970d7ce",
+   "claim": "A settled ruling it re-opens. None ruled.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: no ruling on record for R-CL1214 or R-CL1273",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "bc2a6ff11fcdbb63",
+   "claim": "hazard: x1; P_FAIL: 0.4; 1x sup: 0.6594; 2x sup (R-a): 0.7068; 4x sup: 0.8342; none sup: 0.8893; 2x no-sup: 0.7640; minimum: 1x sup",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "sums match; 1x sup minimal",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "bc41ef87b5fccee6",
+   "claim": "Reason: it is the only cadence that survives steps 1 and 2; the bound tolerates one failed or late run, which the estate's other weekly producer needs about four weeks in ten (1.1); supersession withdraws a flip the next run did not repeat,",
+   "verdict": "STALE",
+   "said": "STALE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "8-day bound replaced 14; failed-week tolerance not kept",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "bea7325d4a6b2709",
+   "claim": "hazard: x1; P_FAIL: 0; 1x sup: 0.7964; 2x sup (R-a): 0.7964; 4x sup: 0.7964; none sup: 0.7964; 2x no-sup: 0.9961; minimum: tie, sup on",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "sums match C7 rows exactly",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "c6f273bcb15d762d",
+   "claim": "Uncounted trials. Counted: 3 hazards x 2 failure rates x 4 cadences x 4 bounds x 2 supersession = 192 arms, every one printed; the decision reads two named arms per sensitivity cell, fixed in 4.5.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fresh.json",
+   "why": "192 policy rows present in the record",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "c9316e9913dafad4",
+   "claim": "hazard: x5.6; P_FAIL: 0; 1x sup: 0.8143; 2x sup (R-a): 0.8143; 4x sup: 0.8143; none sup: 0.8143; 2x no-sup: 0.9990; minimum: tie, sup on",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "sums match C7 rows exactly",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "ce51e53a44769347",
+   "claim": "A new SHADOW question HC.benchmark.age names each class's newest planted run on the live stores and the launch log's last line, AMBER while any class is older than the bound. question_proof counts a flip only from each class's NEWEST judged",
+   "verdict": "STALE",
+   "said": "STALE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Built bound is 8 days, not 14; HC.benchmark.age exists",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "cfeefc03aaad32b3",
+   "claim": "R-a (RECOMMENDED). The nightly launches the full benchmark (scripts/run_health_benchmark.py, every class, seed 1 + the fresh seed, --jobs 8) DETACHED on the weekly-heavy boundary, through a stdlib runner that opens its own log (data/health/",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger describes detached --jobs 8 launch, stdlib runner, run_<day>.log",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "d08b94b093138264",
+   "claim": "Weighed equally (fixed in 4.5) the first gain is larger.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "FP gain ~0.26 exceeds FU cost ~0.22",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "d419bebec613c8f9",
+   "claim": "Covered by the x5.6 arm.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Coverage statement only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "d58cf8de1d7e917a",
+   "claim": "hazard: x0.5; P_FAIL: 0; 1x sup: 0.8025; 2x sup (R-a): 0.8025; 4x sup: 0.8025; none sup: 0.8025; 2x no-sup: 0.9978; minimum: tie, sup on",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "all seven sums match C7 rows",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "d851828bf6d82e63",
+   "claim": "At P_FAIL 0 every bound of at least 1x reads alike, because a run lands every week.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1214/fixed.json",
+   "why": "p_fail 0 sup arms identical across bounds",
+   "run": "49a932a1-e115-492f-921f-d6caf563fd3c"
+  },
+  {
+   "key": "e0caac9ce5c2698e",
+   "claim": "R-a, PROVISIONAL R-CL1214-1: launch the full benchmark weekly on the weekly-heavy boundary at 8 jobs, read its age nightly (SHADOW), and count a planted flip as proof only from each class's newest live-store run and only within 14 days (2 x",
+   "verdict": "STALE",
+   "said": "STALE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Shipped recommendation uses 8-day bound, not 14",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "edcaaa4606bed034",
+   "claim": "It touches PROVISIONAL R-CL812-1 (an UNPROVEN id whose family's newest aimed run is PROVEN is covered \"on arrival\"): R-a keeps that rule and bounds its age, which CL-1214's dated note of 2026-12-09 asked for.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "R-CL812-1 interaction only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  },
+  {
+   "key": "f67b34b1bbbf8220",
+   "claim": "The gate's sensitivity arms (hazard x0.5 and x5.6, the Poisson 95% upper factor for one event; producer failure 0 and 0.4) are there so the choice does not rest on the one point estimate.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1214-1-benchmark-cadence-four-steps.md",
+   "why": "Sensitivity-arm rationale only in the note",
+   "run": "e667926e-8060-43ca-b5f3-980586490b85"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e667926e-8060-43ca-b5f3-980586490b85",
+   "cost_usd": 0.332932,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "49a932a1-e115-492f-921f-d6caf563fd3c",
+   "cost_usd": 0.4323764,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 20,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
