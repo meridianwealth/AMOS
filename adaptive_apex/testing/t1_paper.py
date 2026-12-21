@@ -302,6 +302,45 @@ def _read_state(path, strategy_id, series_tag: Optional[str] = None,
 from adaptive_apex.testing.per_bar_writes import STATE as STATE_SHAPE, repeats_last  # noqa: E402
 
 
+#: F16 / CL-1116: the forward tail guard's fields a state row keeps. The rest of
+#: `ForwardSeries.record()` (basis, data file, note, last kept bar) stays on the period row.
+TAIL_FIELDS = ("state", "trusted", "bars_excluded", "enforced")
+
+
+def step_reading(prior: Optional[Mapping], step_record: Optional[Mapping]) -> dict:
+    """F16 / CL-1116: what a state row records about the STEP, not the strategy. Pure.
+
+    `step_record` is the runner's: `stepped_on` (its reading day), `stepped_at` (the one
+    instant `main` read, S8) and `tail` (`ForwardSeries.record()` for the leg). None gives
+    nothing, so every other caller's row is exactly as before.
+
+    `stepped_on` and `stepped_at` are the row's own stamp, IGNORED by the per-bar
+    comparison (`per_bar_writes.IGNORED[STATE]`): a bar row says when it was stepped, and a
+    new instant alone writes no row. The tail reading IS compared, so a changed reading
+    writes, as the period row does. Because the per-bar rule writes only a changed row, a
+    run of identical non-OK readings would leave one row; so the row also carries
+    `tail_non_ok_days`, the step DAYS read non-OK since `tail_counted_since`, counted once a
+    day (`tail_non_ok_last`). A non-OK day therefore writes at most one row. A prior row
+    without the count starts it at zero on this day: never back-filled."""
+    if not isinstance(step_record, Mapping):
+        return {}
+    day = step_record.get("stepped_on")
+    out = {"stepped_on": day, "stepped_at": step_record.get("stepped_at")}
+    tail = step_record.get("tail")
+    if not isinstance(tail, Mapping):
+        return out
+    reading = {k: tail.get(k) for k in TAIL_FIELDS}
+    counted = isinstance(prior, Mapping) and "tail_counted_since" in prior
+    since = prior["tail_counted_since"] if counted else day
+    n = int(prior.get("tail_non_ok_days") or 0) if counted else 0
+    last = prior.get("tail_non_ok_last") if counted else None
+    if reading["state"] != "OK" and day and last != day:
+        n, last = n + 1, day
+    out.update(tail_reading=reading, tail_non_ok_days=n, tail_non_ok_last=last,
+               tail_counted_since=since)
+    return out
+
+
 def _append(path, row) -> None:
     from adaptive_apex.governance.live_root import stamp_row
     row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id (ruling 3: on the window's own rows)
@@ -372,7 +411,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                start_after: str,
                delay: Optional[FillDelay] = None,
                side_rate: Optional[SideRateFn] = None,
-               series_tag: Optional[str] = None) -> dict:
+               series_tag: Optional[str] = None,
+               step_record: Optional[Mapping] = None) -> dict:
     """Advance one strategy's paper life over any new bars.
 
     `side_rate` (F95 / CL-801, R-CL801-1 option T-prime, RULED by Hussain,
@@ -414,7 +454,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
             state_path, telemetry_path, strategy_id=strategy_id,
             family=family, params=params, series=series,
             cost_side=cost_side, start_after=start_after, delay=delay,
-            side_rate=side_rate, series_tag=series_tag)
+            side_rate=side_rate, series_tag=series_tag,
+            step_record=step_record)
     signals = _rule_signals(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
@@ -572,6 +613,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
         snapshot[_seam.TAG] = series_tag
+    snapshot.update(step_reading(prior, step_record))   # F16 / CL-1116
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
@@ -640,7 +682,8 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                         cost_side: float, start_after: str,
                         delay: FillDelay,
                         side_rate: Optional[SideRateFn] = None,
-                        series_tag: Optional[str] = None) -> dict:
+                        series_tag: Optional[str] = None,
+                        step_record: Optional[Mapping] = None) -> dict:
     """`step_paper` for a SUB-DAY step with a delay (F16 / CL-523).
 
     The three pessimisms, with the first stated in seconds: a decision on
@@ -777,6 +820,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
         snapshot["scale_break"] = scale_break
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
         snapshot[_seam.TAG] = series_tag
+    snapshot.update(step_reading(prior, step_record))   # F16 / CL-1116
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
@@ -788,7 +832,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                         start_after: str,
                         delay: Optional[FillDelay] = None,
                         side_rate: Optional[SideRateFn] = None,
-                        series_tag: Optional[str] = None) -> dict:
+                        series_tag: Optional[str] = None,
+                        step_record: Optional[Mapping] = None) -> dict:
     """Advance one strategy's paper life when its position is FRACTIONAL.
 
     `side_rate` (F95 / CL-801, ledger addendum 1538) as in `step_paper`: each
@@ -837,7 +882,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
             state_path, telemetry_path, strategy_id=strategy_id,
             family=family, params=params, series=series,
             cost_side=cost_side, start_after=start_after, delay=delay,
-            side_rate=side_rate, series_tag=series_tag)
+            side_rate=side_rate, series_tag=series_tag,
+            step_record=step_record)
     targets = position_path(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
@@ -947,6 +993,7 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
         snapshot[_seam.TAG] = series_tag
+    snapshot.update(step_reading(prior, step_record))   # F16 / CL-1116
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
@@ -957,7 +1004,8 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                            cost_side: float, start_after: str,
                            delay: FillDelay,
                            side_rate: Optional[SideRateFn] = None,
-                           series_tag: Optional[str] = None) -> dict:
+                           series_tag: Optional[str] = None,
+                           step_record: Optional[Mapping] = None) -> dict:
     """`step_paper_averaged` for a SUB-DAY step with a delay (F16 / CL-523):
     the same queue and timing rule as `_step_paper_delayed`, on targets. A
     new target is compared with the target the queue will leave; at its due
@@ -1071,6 +1119,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
         snapshot["scale_break"] = scale_break
     if series_tag is not None:      # F57 / CL-813: the leg's scoring series
         snapshot[_seam.TAG] = series_tag
+    snapshot.update(step_reading(prior, step_record))   # F16 / CL-1116
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}

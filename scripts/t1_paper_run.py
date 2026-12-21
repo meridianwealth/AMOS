@@ -266,9 +266,14 @@ def basket_score_record(eq_rows, sid, legs) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched-on", required=True)
+    # F16 / CL-1116: when this run stepped. Read ONCE, here (S8: never inside a
+    # step); every state row this run writes carries it. Overridable for tests.
+    ap.add_argument("--stepped-at", default=None)
     args = ap.parse_args()
     global READING_DAY
     READING_DAY = args.fetched_on
+    import datetime as _dt
+    stepped_at = args.stepped_at or _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
 
     from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
 
@@ -521,6 +526,11 @@ def main() -> None:
                            series=step_series, cost_side=cost_side,
                            side_rate=registry_side_rate(inst),
                            series_tag=series_tag,
+                           # F16 / CL-1116: the row says when it was stepped and
+                           # what the tail guard read (`t1_paper.step_reading`)
+                           step_record={"stepped_on": args.fetched_on,
+                                        "stepped_at": stepped_at,
+                                        "tail": tail_exclusion[key]},
                            start_after=s["verified_on"], delay=delay)
             leg_results.append((key, r))
             leg_status.append((key,) + classify_leg_step(

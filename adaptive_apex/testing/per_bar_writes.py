@@ -47,8 +47,10 @@ BUCKET = "bucket_fields"
 #: row the date it was restated on. Nothing here can change without a bar or a
 #: trade except `release` and `as_of`, which say nothing about the strategy.
 IGNORED = {
+    #: F16 / CL-1116: `stepped_on` and `stepped_at` are the row's own stamp (when the step ran),
+    #: so a new instant alone writes no row; the tail reading beside them IS compared.
     STATE: frozenset({"release", "bars_this_step", "trades_this_step",
-                      "bar_equity", "pending_expired"}),
+                      "bar_equity", "pending_expired", "stepped_on", "stepped_at"}),
     PERIOD: frozenset({"release"}),
     BUCKET: frozenset({"release", "as_of"}),
 }
