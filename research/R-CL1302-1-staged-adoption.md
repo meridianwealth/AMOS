@@ -420,3 +420,50 @@ results.
 
 **Pass:** D1 100%, D2 0 violations, D3 0, D5 100%, D6 as stated, on both seeds. **Anything less is a FAIL.** On
 a FAIL, R-CL1302-1 goes to Hussain with both trials' results and the finding, and nothing is built.
+
+## 9. Results of the R-CL1302-1 gate, run 2 (pre-registration 5b4861f1, gate 128a7d82, 2026-12-21)
+
+`py -3.14 scripts/mc_cl1302_2_named_release.py --out artifacts/cl1302_staged_adoption/gate_run2.json`. It
+imports run 1's gate unchanged (blob 3a2c51fc, as pinned).
+
+| Seed | D1 attributed / plants | D2 attributed runs | D2 named ≠ onset release | D2 crossing named the release crossed into | D3 second episodes attributed | D4 independent firsts / crossing (own release) / plants not first | D5 agree / looks | D6 O5' missed | Pass |
+|---|---|---|---|---|---|---|---|---|---|
+| 1302 | 399 / 399 | 534 | 0 | 0 | 0 of 67 | 100 / 35 / 1 | 24000 / 24000 | 322 | yes |
+| 20261221 | 400 / 400 | 529 | 0 | 0 | 0 of 64 | 97 / 32 / 0 | 24000 / 24000 | 316 | yes |
+
+Live replay, fabric rows 2395..2410: the run opens at row 2403 on r20261207-0ba5bb7. O5'' attributes it and
+names that release; O5' does not.
+
+**GATE GREEN on run 2**, the second counted trial. Every arm passed on both seeds, as pre-registered at 5b4861f1.
+Run 1 (4fa9f2c6) stays RED on the record. Two trials are counted.
+
+**What GREEN licenses** (section 8): the build of O5'', within the limits below.
+- What is built:
+  - the join in `adaptive_apex/health/loop_error.py`, and its wording in `loop_stages.cap_for_recorded_failure`
+    and `alerts.rules.loop_recorded_error`;
+  - creation's progress rows gaining `release`;
+  - a pinned test that fails when a loop in `loop_stages.LOOPS` writes a row without it.
+- The ruling asked of Hussain is to leave `adopt` unchanged: no shadow required, no partial adoption.
+- B5g's cost stands as wording, measured in planted worlds only (D4). It is not an estate rate.
+- O5'' depends on R-CL1248-1, which is PROVISIONAL, and goes with it if that is reverted.
+
+**Simulation leg (drill step 13).**
+- Two pre-registered trials: run 1 RED, run 2 GREEN.
+- Each ran on a fixed seed (1302) and a fresh one (20261221).
+- Plants: adoption faults with k = 0..5 clean cycles before onset.
+- Healthy twins: crossing faults, independent faults and second episodes.
+- The live replay covers the one case on record.
+- Scenarios the research covered and the gate does not:
+  - S3's spatial correlation (one host);
+  - S1's network-message incompatibilities (no messages here);
+  - latent faults that open after a release's first episode (D4's stated cost).
+
+**Agreement:** the three legs agree that partial adoption (O4) and a required shadow (O2) do not fit:
+- the code: one `current` release, the exit-code compare;
+- the stores: M2, M3 and M5;
+- the research: S1, S3, S4 and S6.
+
+They also agree that the fault class on record is cross-loop vocabulary, already guarded narrowly at build time
+by CL-1155's contract (M8). **They disagree on one point:** the literature's attribution (S3) rests on spatial
+evidence that one host lacks. O5'' therefore rests on the temporal leg alone, and its cost (B5g) is carried by
+wording, not removed.
