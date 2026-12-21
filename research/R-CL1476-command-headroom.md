@@ -387,3 +387,37 @@ each plant RED on HEAD before the build (the module does not exist):
 stands as built. If M2 fails on T1 while T2 or XmR passes, the recommendation
 is re-opened in step 3 and not built on T1. If M3 to M5 fail, the build is
 wrong and is fixed before it lands.
+
+## 5. Step 4c — results, against the pre-registration at 10198ac0 (gate committed alone at 4e1d6f84, build 936ab9b7)
+
+**Simulation leg:** scripts/mc_rcl1476_headroom.py, run 2026-12-21 on the build 936ab9b7 with fixed seeds 20261221
+and 1476 and the fresh seed 211476: **GREEN, 0 failures.** Record
+`artifacts/mc_rcl1476_headroom/run_2026-12-21.json`.
+
+- **M1, live, read-only.** `emit_wall` on the live L.json (seq 32339) gives 141.072 s, equal to the gate's own
+  mtime minus `emitted_at`. The live grade, REPORTED and not predicted, is **RED**: "CMD-006 emit: worst 141.072 s
+  of 120 s (N=1, line 40.0 s, margin -21.1 s)". The run store's two timed runs read 3.248 s of 120 s and 2.587 s
+  of 300 s. The nightly's receipt on the live tree today reads GREEN only because no sample has been recorded
+  yet: the sampler is not wired (section 6).
+- **M2, planted histories (recall / precision / median lead in samples; timing-out worlds):**
+
+  | seed | T1 (> 40 s) | T2 (> 60 s) | T3 (at 120 s) | XmR | T1 smooth | XmR smooth |
+  |---|---|---|---|---|---|---|
+  | 20261221 | 0.988 / 0.469 / 29.5 (160) | 0.956 / 0.533 / 25 | 0.0 / 1.0 / 0 | 0.575 / 0.427 / 23 | 1.0 | 0.75 |
+  | 1476 | 0.968 / 0.551 / 26 (188) | 0.883 / 0.635 / 24 | 0.0 / 1.0 / 0 | 0.543 / 0.490 / 18 | 1.0 | 0.778 |
+  | 211476 | 0.989 / 0.497 / 28 (174) | 0.960 / 0.578 / 25 | 0.0 / 1.0 / 0 | 0.523 / 0.458 / 23 | 1.0 | 0.683 |
+
+  T1 passes on every seed: recall >= 0.95, at or above T2, and at or above XmR on smooth worlds.
+  **Stated cost:** T1's precision is about 0.47 to 0.55. About half the worlds it warns on do not time out within
+  60 samples, which is the price of the earlier warning. Precision was reported and not gated, because the
+  receipt files and does not page.
+- **M3 exact** on 312 worlds per seed, the boundaries included. **M4 exact.**
+- **M5:** all four plants caught on every seed: (a) median, (b) all releases, (c) every poll and (d) the line at
+  the limit, whose recall is 0.
+
+**Agreement:** the code (built: the worst sample under the current release, against a third of each limit), the
+ruling (addendum 984's 3x margin, extended) and the research (TFix+: a fixed limit goes stale; Gregg and SRE
+ch. 6: read the burst, not the mean) agree with the replay. T1 warns about 28 samples ahead, where T3 warns at
+the failure and XmR misses about half. They DISAGREE where section 3 said: no external source gives the
+fraction, so T1 rests on our own rule extended (the provisional half of R-CL1476-1), and T1 buys its recall
+with about 0.5 precision.

@@ -1,0 +1,206 @@
+{
+ "r24": {
+  "red": [
+   "emit_wall disagrees with mtime minus emitted_at on the live L.json (M1)",
+   "T1 misses more than 1 timing-out world in 20, or warns on fewer than T2 or than XmR on smooth worlds (M2)",
+   "grade's outcome differs from the pre-registered rule on any world (M3)",
+   "the sampler appends twice for one seq, misses a new seq, or raises on a bad L.json (M4)",
+   "any of the four gate plants passes the invariant it targets (M5)"
+  ],
+  "green": [
+   "emit_wall exact on the live file; the live grade reported with N (M1)",
+   "T1 recall >= 0.95 and >= T2 and >= XmR on smooth worlds (M2)",
+   "grade == reference on every world (M3); the sampler idempotent and silent on bad input (M4)"
+  ],
+  "same_path": "plants and the built grade and sampler run on the same seeded histories, the same boundary worlds and the same planted L.json files; only the statistic, the release filter, the dedupe or the line differs",
+  "seeds": {
+   "fixed": [
+    20261221,
+    1476
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "m1_live": {
+  "seq": 32339,
+  "emitted_at": "2026-12-21T20:44:25",
+  "wall_s_gate": 141.072,
+  "wall_s_build": 141.072,
+  "grade": "RED",
+  "line": "CMD-006 emit under r-current: worst 141.072 s of 120 s (N=1, line 40.0 s, margin -21.1 s); CMD-006 runs: worst 3.248 s of 120 s (N=1, line 40.0 s, margin +116.8 s); CMD-007 runs: worst 2.587 s of 300 s (N=1, line 100.0 s, margin +297.4 s)"
+ },
+ "m1_fails": [],
+ "warn_fraction": 0.3333333333333333,
+ "m2": {
+  "20261221": {
+   "T1": {
+    "timing_out": 160,
+    "recall": 0.9875,
+    "precision": 0.4692,
+    "median_lead": 29.5
+   },
+   "T1_smooth": {
+    "timing_out": 64,
+    "recall": 1.0,
+    "precision": 0.381,
+    "median_lead": 39.5
+   },
+   "T2": {
+    "timing_out": 160,
+    "recall": 0.9563,
+    "precision": 0.5333,
+    "median_lead": 25
+   },
+   "T2_smooth": {
+    "timing_out": 64,
+    "recall": 1.0,
+    "precision": 0.4604,
+    "median_lead": 30.5
+   },
+   "T3": {
+    "timing_out": 160,
+    "recall": 0.0,
+    "precision": 1.0,
+    "median_lead": 0
+   },
+   "T3_smooth": {
+    "timing_out": 64,
+    "recall": 0.0,
+    "precision": 1.0,
+    "median_lead": 0
+   },
+   "XmR": {
+    "timing_out": 160,
+    "recall": 0.575,
+    "precision": 0.4274,
+    "median_lead": 23.0
+   },
+   "XmR_smooth": {
+    "timing_out": 64,
+    "recall": 0.75,
+    "precision": 0.3422,
+    "median_lead": 24.5
+   }
+  },
+  "1476": {
+   "T1": {
+    "timing_out": 188,
+    "recall": 0.9681,
+    "precision": 0.5513,
+    "median_lead": 26.0
+   },
+   "T1_smooth": {
+    "timing_out": 72,
+    "recall": 1.0,
+    "precision": 0.48,
+    "median_lead": 36.0
+   },
+   "T2": {
+    "timing_out": 188,
+    "recall": 0.883,
+    "precision": 0.6351,
+    "median_lead": 24.0
+   },
+   "T2_smooth": {
+    "timing_out": 72,
+    "recall": 0.9861,
+    "precision": 0.5806,
+    "median_lead": 29
+   },
+   "T3": {
+    "timing_out": 188,
+    "recall": 0.0,
+    "precision": 1.0,
+    "median_lead": 0
+   },
+   "T3_smooth": {
+    "timing_out": 72,
+    "recall": 0.0,
+    "precision": 1.0,
+    "median_lead": 0
+   },
+   "XmR": {
+    "timing_out": 188,
+    "recall": 0.5426,
+    "precision": 0.4904,
+    "median_lead": 18.0
+   },
+   "XmR_smooth": {
+    "timing_out": 72,
+    "recall": 0.7778,
+    "precision": 0.4138,
+    "median_lead": 20.0
+   }
+  },
+  "211476": {
+   "T1": {
+    "timing_out": 174,
+    "recall": 0.9885,
+    "precision": 0.4971,
+    "median_lead": 28.0
+   },
+   "T1_smooth": {
+    "timing_out": 63,
+    "recall": 1.0,
+    "precision": 0.3706,
+    "median_lead": 41
+   },
+   "T2": {
+    "timing_out": 174,
+    "recall": 0.9598,
+    "precision": 0.5781,
+    "median_lead": 25
+   },
+   "T2_smooth": {
+    "timing_out": 63,
+    "recall": 1.0,
+    "precision": 0.4345,
+    "median_lead": 29
+   },
+   "T3": {
+    "timing_out": 174,
+    "recall": 0.0,
+    "precision": 1.0,
+    "median_lead": 0
+   },
+   "T3_smooth": {
+    "timing_out": 63,
+    "recall": 0.0,
+    "precision": 1.0,
+    "median_lead": 0
+   },
+   "XmR": {
+    "timing_out": 174,
+    "recall": 0.523,
+    "precision": 0.4578,
+    "median_lead": 23
+   },
+   "XmR_smooth": {
+    "timing_out": 63,
+    "recall": 0.6825,
+    "precision": 0.3388,
+    "median_lead": 29
+   }
+  }
+ },
+ "plants": {
+  "20261221": {
+   "a_median": true,
+   "b_all_releases": true,
+   "d_line_at_limit": true
+  },
+  "1476": {
+   "a_median": true,
+   "b_all_releases": true,
+   "d_line_at_limit": true
+  },
+  "211476": {
+   "a_median": true,
+   "b_all_releases": true,
+   "d_line_at_limit": true
+  },
+  "c_every_poll": true
+ },
+ "verdict": "GREEN",
+ "failures": []
+}
