@@ -3590,6 +3590,10 @@ CL_DISPOSITION: dict = {
     # and the fee writer records the venue's own AoP value (aop_usd) that cross-checks it. Build cd5e0157
     "1454": FOLDED_DONE,
     "1456": FOLDED_DONE,
+    # F204 / CL-1473 (session A6, 2026-12-21, ledger addendum 1802 at a4343abd; vault f2adfd58): a vendor-spelled
+    # INSTRUMENT stop holds the live loop's bare-carried order (kill_switch.instrument_stop_keys), PROVISIONAL
+    # R-CL796-4 as O4d. Build d7b43f8f
+    "1473": FOLDED_DONE,
     # F174 / CL-695 (session A12, 2026-12-18, ledger addendum 1777 at 0fa643f0; vault 2575f85e): CLOSED as studied,
     # as ruled: R-CL695-1 no core-plus-overlay form (addendum 1609), R-CL695-3 (A) close on the per-strategy no
     # (addendum 1630). Re-opens on CL-1070 in the running release AND a repaired pooled test pre-registered;
