@@ -231,3 +231,90 @@ ROP.SW or ROP.US. Step 1's collisions rest on our universe store, and the issuer
   - S15 names the bare ticker as ambiguous, which is the over-hold.
   - S17 and S18 say symbol plus venue identifies the instrument in practice.
   - No source addresses an UNDER-hold. That direction is CL-1473, and it is measured, not sourced.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the options refined, and the recommendation for each reading
+
+All four stay PROVISIONAL and self-resolved under addendum 718, routed to Hussain through amos-assistant.
+
+### 3.1 R-CL796-1: RECOMMEND O1a, keep holding exits
+
+**The recommendation:** a scoped stop holds exits as well as entries, as GLOBAL does.
+
+**The reason:**
+- No A source requires exits to pass. NFA 9046 (S1) permits a block "by kind" and does not require one.
+- Both venue kills read (S4, S5) hold every new order.
+- The estate's own GLOBAL switch holds exits, and a scoped stop weaker than GLOBAL in one direction would make "a
+  stop holds the order" depend on scope (step 1, O1b break 2).
+- O1b also rests on our book agreeing with the venue's (O1b break 3).
+
+**O1c's tell is not dropped. It is already the open LIMIT `scoped_states unobserved`** (addendum 1454) and is not
+built here.
+
+**What would change it:** a ruling that a scoped stop is a "no new risk" stop (S1's by-kind block), which is a
+policy for Hussain.
+
+### 3.2 R-CL796-2: RECOMMEND O2a, cancel working orders and idle until a person re-arms
+
+**The reason:**
+- RTS 6 (S7, S8) and Cboe (S10) make the re-arm a person's act and the stop a latch. Neither requires the process
+  to exit.
+- O2b's exit is answered by a restart that holds again at once.
+- O2c re-opens the CL-64 triangle.
+- S12, which argues for exiting, is a workshop paper about Internet services and was read at abstract level only
+  (NOT USED).
+
+**Carried limit:** an idle loop is told to no one until `scoped_states` has an observer. That is the same LIMIT as in
+3.1.
+
+### 3.3 R-CL796-3: RECOMMEND O3a, the probe holds the BUY and lets the unwind SELL through
+
+**The reason:**
+- The probe's position is a test position bounded by its ruling's notional limit (`PROBE_RULINGS`).
+- A filled BUY left open on a stopped venue is the larger and unbounded-in-time exposure (S14; the section 32 hazard).
+- NFA 9046 (S1) lets a liquidating order through.
+
+**Against it, stated:** RTS 6 Art. 15(6) (S8) releases a held order only on a person's authority. The probe's unwind
+is pre-authorised by the probe ruling that authorised the BUY, so it is not a release of a held order. A VENUE stop
+written because the venue misbehaves still sends that SELL there, and S5 means the venue may refuse it anyway.
+
+**Carried limit:** whether the probe records a refused unwind as a stranded leg is not read here.
+
+### 3.4 R-CL796-4: RECOMMEND O4d, BUILD it (CL-1473)
+
+**The recommendation:** an INSTRUMENT stop holds an order when the stop's key equals the order's symbol, equals the
+order's bare form, or has the order's symbol as its own bare form.
+
+**The reason:**
+- O4a under-holds in the measured direction (CL-1473), the unsafe direction for a stop. O4b under-holds for all 556
+  `.CC` symbols. O4c needs O4a's fallback.
+- O4d keeps O4a's over-hold of a bare stop (S15: a base ticker is *"indistinct"*).
+- O4d adds one more over-hold: a full-spelling stop (`SU.PA`) also holds an order carried bare (`SU`). That order
+  does not say which listing it is, so holding it is the safe direction.
+- O4d never holds an order carried in another full spelling (`SU.TO`).
+
+**The docstring's "never under-holds" becomes true by construction**, and the gate in section 4 checks it over the
+whole universe.
+
+**Mechanism:** `order_reading` adds, for an order whose symbol has no dot, every
+`kill_switch_INSTRUMENT_<symbol>.<suffix>.json` beside the GLOBAL file. That is one directory listing, and only for a
+bare-carried order.
+
+### 3.5 The seven break-test items, against the recommendations
+
+- **Reused holdout:** none. No figure is fitted.
+- **Hindsight labels:** none. Truth is the stop file on disk at decision time.
+- **Small N per cell:** 0 real scoped events (step 1). The gate plants worlds over the real 1,239-symbol universe,
+  every symbol in each spelling.
+- **Uncounted trials:** one design per reading. O4d was raised by step 1's own measurement and recorded there before
+  this step.
+- **Cost differences:** a bare-carried order now costs one directory listing. Today only the live loop's order is
+  bare-carried, and that is one listing per cycle.
+- **A settled ruling it re-opens:**
+  - CL-230 (a missing scoped file never stops): kept, because the glob finds only files that exist.
+  - CL-268's re-read: applied to each found file, as to the others.
+  - F105 (absolute paths under the root): kept, because the glob runs beside the GLOBAL file.
+  - Nothing ruled is re-opened.
+- **An existing module it duplicates:** none. `instrument_keys` and `order_reading` are extended in place, and
+  `scoped_path` stays the one naming rule.
