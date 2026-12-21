@@ -223,3 +223,35 @@ rule still applies nothing small, because condition 3 refuses |e| < NOISE_MIN_LO
 150 small rows applied under that plant). So S4's RED plant never exercises S4's catch. This gate's
 `s4_guess` lifts both. It is a defect in the existing gate and is logged through the door, not changed
 here.
+
+
+## 5. Step 4b: pre-registration 2 (fixed before the gate runs on its seeds)
+
+*Why a second one, before any seed is scored:* the gate's commit, e917e772, also carries
+`adaptive_apex/governance/gate_report.py`. The commit route refuses the gate's planted-cache writes unless
+their `NON_RECORD_SITES` declaration lands in the same commit. That breaks this note's own obligation
+that a gate is committed carrying nothing but gate scripts. The gate is unchanged; it is now the
+existing gate under test, pinned by blob, and a wrapper that loads it at that blob is committed alone.
+No seed has been run against pre-registration 1.
+
+**Gate:** scripts/mc_f70_s4s5_wording_2.py (the wrapper, committed alone after this section)
+**Gate under test:** scripts/mc_f70_s4s5_wording.py
+at blob d233e98409afe814fc12ddabe7bf8d5252040f30
+**Gate under test:** scripts/mc_f70_data_acts.py
+at blob 347cf28c63f46ee3fdfbcef0fe79dc7640712690
+**Seeds:** 20270201 and 20270202, one run each, records artifacts/mc_f70_s4s5/run1.json and run2.json
+(neither run under pre-registration 1).
+**Seeds already seen (design only, never scored):** 20261013.
+
+**Deciding inputs:** C1, C2, C3, C4
+
+**Criteria, restated verbatim from pre-registration 1 (836c0f68), nothing moved:**
+- **C1:** S4-B′ reads GREEN on `s4_on` and on `s4_off`.
+- **C2:** S4-B′ reads RED on `s4_guess` and on `s4_inexact`.
+- **C3:** S5-C reads GREEN on `s5_on` and on `s5_off`.
+- **C4:** S5-C reads RED on `s5_rescale`, on `s5_offrecord` and on `s5_undeclared`.
+- **Starvation:** the run is RED if any arm scores no small S4 row, if `s4_on` has no witness-decided
+  application, or if `s5_on` cuts nothing.
+
+**Outcome rule, reported items and prediction:** as pre-registration 1, unchanged. The wrapper adds one
+check: the gate under test is read at the pinned blob, and the record carries both blobs.
