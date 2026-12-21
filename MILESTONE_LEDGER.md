@@ -126822,3 +126822,37 @@ RULINGS: none. Ten rows within the delegation interval, `Needs a ruling: no`; no
 
 
 FILES. Notes 3176c108 (`research/R-F268-bar-order-lifecycle.md`, `tests/test_f268_bar_order_lifecycle.py`), marks 18f26a14, build 392e9afe (`adaptive_apex/runtime/bar_orders.py`, `scripts/loop_bars.py`, `tests/test_f268_bar_loop_position.py`, `research/R-F268-bar-loop-position.md`); split 133dd1b5 (`tools/fold_clusters.py`). Door CL-1497: vault open-items row (door write 2026-12-21), `adaptive_apex/health/benchmark.py` FAULT_CLASS and `tools/fold_clusters.py` F268 rows, which land in their own commit once A2's claim on both files (F35) is released. Build 487c40f4: `adaptive_apex/runtime/bar_orders.py`, `adaptive_apex/runtime/t2_unknown_orders.py`, `scripts/loop_bars.py`, `tests/test_cl1497_bar_pending_reconcile.py` (new), `research/R-CL1497-bar-pending-reconcile.md` (new), `research/data/R-CL1497/plants_on_head_f0649d10.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum). Vault cells for the ten rows land in their own commit.
+
+## Addendum 1820 — F53-MILESTONE-UNSCORED hand #7 (session A1, worktree wt-A1): eight Stage-1 scorer defects FIXED at 8cb67103, four PROVISIONAL builds, and seven Stage-1 asks READY in one four-step note (2026-12-21)
+
+**Claim.** The hand's claim was refused while CL-1123, CL-1125, CL-1159, CL-1182, CL-1219, CL-1227 and CL-1253 waited on rulings. Their four steps are one note, `research/R-F53-7-stage1-asks.md`, READY on `tools/ask_readiness.py` (steps 698c4bc7, 7a09046c, 5b9f9002; pre-registration ae3331a6, gate 58ab1371, results e8037a95; round 2 pre-registration 5413d001, gate 3e117a8d, results f3665823). The PROVISIONAL claim was then refused on kept-kind WORDS for CL-1122, 1123, 1173, 1182, 1219, 1220 and 1253 ("capital", "sizing", "notional"). amos-assistant read each row (no structural keep, health or gate arithmetic) and CLEARED them on 2026-12-21. The claim was then taken --provisional (ledger 0766b79b).
+
+**FIXED at 8cb67103 (plants 19 RED on 3e117a8d, `tests/test_f53_hand7_stage1_readers.py` 24/24 after):**
+- CL-1220: `MilestoneScore.exit_evidence_complete` is False while the scorer's integrity list is not empty.
+- CL-1221: `_stale` reads a record dated after run_on as UNMEASURED POSTDATES_RUN, and an undated MET as UNMEASURED.
+- CL-1277: an as_of that is not a date makes that reading UNMEASURED with an integrity line, never an ERROR receipt; `read_prl_trail` dates only from dated rows.
+- CL-1275: `_jsonl` counts unparsable rows, and `score` names each store in integrity.
+- CL-1276: `current_milestone(versions, run_on)` reads only versions dated on or before run_on.
+- CL-1174: a non-finite or negative equity reads UNMEASURED in `continuation`.
+- CL-1160: `Window.months` covers n returns (span x n/(n-1)).
+- CL-1126: `_venue_equity` returns None, naming the venues, when any venue book carries no measured equity.
+- 95f4a1f2: `tools/record_ask.py` sets UTF-8 stdio first (the closure set's one red of mine).
+
+**PROVISIONAL (research/R-F53-7-stage1-asks.md, READY; Hussain reviews after):**
+- R-CL1182-1: S1-6 prices paper excess at T-R8's `t1_paper.PAPER_WEIGHT` (0.5). CRITERIA_VERSION 4, fingerprint 2f9d0c0cdbd5cfb9. The capital that clears GBP 100 a month doubles (identity checked in the gate).
+- R-CL1219-1: S1-6's line says "agent compute not included". The ask: his invoice figure for the agent subscription, as a dated row in `config/s42_running_cost.yaml`.
+- R-CL1227-1 with CL-1124: `record_ask` writes `recorded_on`; a back-dated ask needs a witness commit; `read_asks` drops rows without either. `tools/record_ask.py` is the first caller (CL-1124), run when an item is put to him. Simulated: back-filled asks read MET 1.00 at a true 4-day median; the witnessed bound reads 0.00, and at a true 2-day median about 0.01 (its cost).
+- R-CL1123-1: measure 4's reading says §46.7 is NOT SATISFIABLE by the registered breadth-thrust detector (§46.7: "a finding about the detector ... not grounds for amending this section"). The ask: which detector M14 uses.
+
+**Recommended and NOT built:**
+- R-CL1159-1: O5h, a cumulative Pocock rule with K = 12 looks of 63 periods and a Newey-West long-run sd. It holds 5% (6-7% at rho 0.2) where the ruled rule false-passes 0.27 over 12 looks. Power is about 0.30 at book IR 1 by year 3. It joins A10's unruled S1-1 read-rule ask (`research/R-F53-S1-breadth.md`).
+- R-CL1125-1: the own-fill floor binds as built; the distance should name it. Not built this window.
+- R-CL1253-1: the scored count governs (the code already does), and §46.3's sentence and line 179's 176 are repaired by the §46.3 repair route.
+
+**Tests.** Focused: 14 scorer files, 204 passed. Six contemporaneous `record_ask` calls in `tests/test_cl746_s42_instruments.py` pass `recorded_on` (24 collected before and after, edited by function). Closure set, `tools/suite_time.py select --base 3e117a8df --run`: 18,495 passed, 9 failed, 29 skipped, 10 xfailed (18,543 collected). One red was mine, `test_cl853` (fixed 95f4a1f2, 6/6). The other eight are not mine: HC.command.headroom unclaimed or without a class (5), CL-1295 CLAIMED-NOT-VERIFIED (2), governance_interval.py:294 hash (1). Live lane: 179 collected, 176 passed, 3 RED BEFORE THIS CHANGE TOO.
+
+RULINGS: none given. PROVISIONAL, for Hussain through amos-assistant, each READY on research/R-F53-7-stage1-asks.md: R-CL1123-1, R-CL1125-1, R-CL1159-1, R-CL1182-1, R-CL1219-1, R-CL1227-1, R-CL1253-1. The kept-kind clears were given by amos-assistant, 2026-12-21.
+
+LEFTOVERS: CL-1122, CL-1125, CL-1127, CL-1157, CL-1159, CL-1172, CL-1173, CL-1193, CL-1253, CL-1337, CL-1347 still OPEN in this hand — `OPEN — the hand continues after clear`
+
+FILES. `adaptive_apex/health/milestone_score.py`, `adaptive_apex/health/s42_instruments.py`, `tools/record_ask.py` (new), `tests/test_f53_hand7_stage1_readers.py` (new), `tests/test_cl746_s42_instruments.py`, `scripts/mc_f53_7_stage1_asks.py` (new), `scripts/mc_f53_7_round2.py` (new), `research/R-F53-7-stage1-asks.md` (new) with its refetch and verify records, `artifacts/gate/mc_f53_7_stage1_asks_seed{20261221,7731}.json`, `artifacts/gate/mc_f53_7_round2_seed{20261221,7731}.json`, `MILESTONE_LEDGER.md` (this addendum).

@@ -112,6 +112,12 @@ Live stores read-only at `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, code
 
 **Four-step: step 1 of 4**
 
+**Simulation leg:** scripts/mc_f53_7_stage1_asks.py
+
+**Simulation leg:** scripts/mc_f53_7_round2.py
+
+**Agreement:** code, vault and research agree on R-CL1123-1 (46.7's own text refuses an amendment, the sizing script finds no reachable point at the registered detector) and R-CL1253-1 (code, X07 and the design-effect texts read the scored count; only 46.3's sentence disagrees, a sizing statement). They DISAGREE on R-CL1182-1 (T-R8 rules 0.5, the code read par) and R-CL1159-1 (the ruled window leaks to 0.27 over 12 looks in our simulation; A10's 0.47 was measured on a different year length and comparator). Research could not settle R-CL1219-1 or R-CL1125-1: both are his facts.
+
 ## 1. Step 1 — break every option alone, on our stores
 
 ### 1.1 R-CL1123-1 — measure 4's route through §46.7
