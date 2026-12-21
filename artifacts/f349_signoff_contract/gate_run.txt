@@ -1,0 +1,8 @@
+R-F349-1 step 4 gate, pre-registration c03887f7
+R24 = {'AS_OF': '2026-12-21', 'CLASSES': ('spot_equity', 'spot_crypto', 'physical_metal', 'spot_forex'), 'GRID': '4 authority x 5 signed_on x 5 classes_covered x 4 revoked x 5 expires_on'}
+R-CL1169-1 grid: 8000 judgements; disagreements with the contract label: K3' 0, K0 944, probe `in` 6384, admission set() 3184, theme_coverage tuple() 3184
+D2 live record under K3': {'spot_equity': True, 'spot_crypto': True, 'physical_metal': True, 'spot_forex': True}
+R-CL1170-1 grid: 4 records; G3' disagreements 0, raised 0; G0 disagreements 3; unregistrable cells 2: ['expires -5d, assessed +3d: BTC-USD: expiry must follow assessment', 'expires +0d, assessed +3d: BTC-USD: expiry must follow assessment']
+D4 live registry: G3' blockers ['BTC-USD/kraken: EXPIRED (expiry 2026-11-30)']; resolve EXPIRED ['BTC-USD/kraken']; G0 (True, [])
+D1 True  D2 True  D3 True  D4 True
+VERDICT: READY: K3' and G3' hold
