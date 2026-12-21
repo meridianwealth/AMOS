@@ -1139,6 +1139,19 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F204 / CL-1473 (2026-12-21, A6): the gate's temp roots. Each GLOBAL and scoped kill-switch file is written
+    # inside a directory the run made with tempfile.mkdtemp and removed after scoring; the record goes only through
+    # write_record, and the live tree is only read (scoped_states)
+    'scripts/mc_rcl796_scoped_readings.py': {
+        'sp.write_text(json.dumps({"enabled": False}), encoding="utf-8")':
+            "one pair's scoped stop file, inside the run's tempfile.mkdtemp root, unlinked after the read; never a live store, never under artifacts/",
+        '(tmp / "kill_switch.json").write_text(json.dumps({"enabled": True}), encoding="utf-8")':
+            "the temp root's GLOBAL file, inside tempfile.mkdtemp, removed after scoring; never a live store, never under artifacts/",
+        'gp.write_text(json.dumps({"enabled": True}), encoding="utf-8")':
+            "M4's temp GLOBAL file, inside tempfile.mkdtemp, removed after scoring; never a live store, never under artifacts/",
+        'K.scoped_path(gp, "INSTRUMENT", "BTC-USD.CC").write_bytes(b"{not json")':
+            "M4's planted corrupted scoped file, inside tempfile.mkdtemp, removed after scoring; never a live store, never under artifacts/",
+    },
     # F211 / CL-1248 (2026-12-18, A6): the gate's planted progress ledgers. Each world's ledger, the empty
     # ledgers of a planted root, the 50 MB tail-read ledger and the alternating-tail ledger are written inside the
     # run's own tempfile.TemporaryDirectory and removed with it; the record is written only through write_record
