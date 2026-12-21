@@ -126758,4 +126758,4 @@ RULINGS: none yet. CL-1488 is a health-benchmark planter, within the delegation 
 FILES. `adaptive_apex/health/benchmark.py`, `tests/test_cl1488_k13_release_model.py`, `research/R-CL1488-k13-release-model.md` (edd249e6); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (f48f6200, 9e56be07); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
-- no checker reads a store's per-row `release` stamp, so a superseded release's survivor writing after a cutover is seen by nothing; the K13 survivor plant now measures that, and CL-1281 / CL-1354 own the detector `PEER CL-1281`
+- no checker reads a store's per-row `release` stamp, so a superseded release's survivor writing after a cutover is seen by nothing; the K13 survivor plant now measures that, and CL-1281 / CL-1354 own the detector (tag ~~PEER CL-1281~~ corrected the same day by A12: handoff_check reads a bare row id) `CL-1281`
