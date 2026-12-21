@@ -1,0 +1,64 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  3%]
+........................................................................ [  6%]
+......................................s................................. [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+.......................................................                  [100%]
+2358 passed, 1 skipped in 621.23s (0:10:21)
+focused (test-select-4 direct): 141 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/research/creation_feedback.py, scripts/loop_background.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/research/creation_feedback.py, scripts/loop_background.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 41 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 41 collected, 38 passed, 3 failed (sealed, read-only, snapshot 6d79a16e16bd, 84.7 s)
+  RED BEFORE THIS CHANGE TOO (at b8162dd2e295: failed): tests/test_band_bound_is_declared.py::test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE: AssertionError: 267 of 333 resolved widths have their median at an endpoint in the row's declared state unit; if that stops being ALL of them the samples have started to move and the distributional question reopens
+assert 267 == 333
+  RED BEFORE THIS CHANGE TOO (at b8162dd2e295: failed): tests/test_cost_coverage.py::test_the_targeted_and_registered_universes_are_DISJOINT: AssertionError: [('005930.KO', 'ibkr'), ('009150.KO', 'ibkr'), ('1308.HK', 'ibkr'), ('AMD.US', 'ibkr'), ('ASML.AS', 'ibkr'), ('AVGO.US', 'ibkr'), ...]
+assert {('005930.KO'... 'ibkr'), ...} == set()
+  
+  Extra items in the left set:
+  #x1B[0m(#x1B[33m'#x1B[39;49;00m#x1B[33mASML.AS#x1B[39;49;00m#x1B[3
+  RED WITH THIS CHANGE (at b8162dd2e295: passed): tests/test_f47_held_book_series.py::test_no_member_already_in_the_book_moves: AssertionError: HOLD-DPLM.LSE-1d
+assert {'2007-01-11'...19429933, ...} == {'2007-01-12'...87333235, ...}
+  
+  Omitting 5039 identical items, use -vv to show
+  Left contains 1 more item:
+  #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33m2007-01-11#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: -#x1B[94m0.0091111630265
+report these as "live lane: N collected, M passed", beside the other count, never inside it
+
+--- re-read 2026-12-21 18:4xZ (session A15) ---
+The one RED WITH THIS CHANGE (tests/test_f47_held_book_series.py::test_no_member_already_in_the_book_moves, HOLD-DPLM.LSE-1d, one extra date 2007-01-11)
+coincided with the live cache rewrite of data/cache/DPLM_LSE_daily.csv at 2026-12-21 18:33:53Z (mtime), inside the live-lane run.
+Re-run alone in the sealed live lane on this tree (live_lane_check.run, snapshot commit 0bd45437 over head b8162dd2, change included):
+GREEN, 2 collected, 2 passed. Cause: ENV (a live store moved mid-run), not this change.
+The other two reds were RED BEFORE THIS CHANGE TOO at b8162dd2 (test_band_bound_is_declared, test_cost_coverage).

@@ -1,0 +1,9 @@
+{"fault": "**[PROSPECTING]** P-R40's drop_attention_level is written and never applied: two consecutive phases below the shadow slice set the flag on a stamp class's weight, and no allocator or tick moves that class down a level",
+ "where": "`adaptive_apex/prospecting/focus_allocator.py` (the consumer the flag's own docstring names: 'reported; the allocator applies it'); the flag is set in `adaptive_apex/prospecting/return_router.py` passing_vindication_step and stored per class by `adaptive_apex/prospecting/boundary_learning.py` in data/prospecting/stamp_weights.json",
+ "today": "The P-R40 step writes drop_attention_level per class each boundary; nothing reads it, so a class that underperforms the shadow slice twice keeps its attention level. Split from CL-1443 by R-CL1443-1 (section 8 item 4): CL-1443's weight half is now read by the spawner (O2r, F283, built PROVISIONAL 2026-12-21); this half needs a per-patch attention level, which is CL-1407's ladder (unwired), so it is carried here with CL-1407 and not invented.",
+ "evidence": "measured 2026-12-21 on this tree (b8162dd2): grep for drop_attention_level across adaptive_apex/ and scripts/ finds only its writers (return_router.py:234, boundary_learning.py:327 and :394) and benchmark.py's class comment for CL-1443; no reader. Live data/prospecting/stamp_weights.json carries 4 classes, none yet flagged.",
+ "why": "The passing learning loop's demotion half is dead: a stamp class can stay below the shadow slice indefinitely without losing attention, so P-R40's second output decides nothing.",
+ "owner": "eng", "needs_ruling": "no",
+ "fault_class": "K07", "class_comment": "P-R40 drop_attention_level written per class, no allocator applies it (split from CL-1443)",
+ "owner_module": "adaptive_apex/prospecting/focus_allocator.py",
+ "cluster": "F327-ATTENTION-LADDER-UNWIRED"}

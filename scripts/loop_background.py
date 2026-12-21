@@ -3836,9 +3836,16 @@ def main() -> None:
     # stable reorder of each class queue by the stamp prior. NEVER a
     # filter; the judge never sees it. Near-inert while 63 of 64 table
     # rows carry UNMEASURED labels, and that is recorded.
+    # F283 / CL-1443 (R-CL1443-1 O2r, PROVISIONAL): P-R40's class weights
+    # are read whole here and multiply each STAMPED cell's prior; absent or
+    # unreadable reads every class at 1.0, with the reason logged.
+    _cw, _cw_why = cf.read_class_weights(
+        REPO / "data" / "prospecting" / "stamp_weights.json")
+    log(f"stamp class weights (P-R40, CL-1443): {_cw_why}")
     _moved, _labels = 0, {}
     for c in classes:
-        queues[c], _m, _l = cf.prior_order(queues[c], _trows)
+        queues[c], _m, _l = cf.prior_order(queues[c], _trows,
+                                           class_weights=_cw)
         _moved += _m
         for k, v in _l.items():
             _labels[k] = _labels.get(k, 0) + v

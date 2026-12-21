@@ -342,7 +342,38 @@ def simplicity_for_row(*, strategy_id: str, instrument, pool_path, on: str,
 
 # ------------------------------------------------------- C13 stamp priors
 
-def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
+def read_class_weights(path) -> Tuple[Dict[str, Mapping], str]:
+    """F283 / CL-1443 (R-CL1443-1, O2r, PROVISIONAL): P-R40's stamp-class
+    weights, read WHOLE from `stamp_weights.json` (the `weights` map
+    `boundary_learning` steps). Absent or unreadable reads as {} — every
+    class at its initial 1.0 — and the reason is returned for the log;
+    never an error, so a torn or missing store cannot stop a sweep."""
+    p = Path(path)
+    if not p.exists():
+        return {}, f"absent ({p.name}): every class at 1.0"
+    try:
+        w = json.loads(p.read_text(encoding="utf-8")).get("weights")
+    except (OSError, ValueError, AttributeError) as exc:
+        return {}, f"unreadable ({type(exc).__name__}): every class at 1.0"
+    if not isinstance(w, Mapping):
+        return {}, "unreadable (no weights map): every class at 1.0"
+    return dict(w), f"read {len(w)} class weight(s) from {p.name}"
+
+
+def _class_weight(class_weights: Mapping, cls: str) -> Tuple[float, bool]:
+    """(weight, on_record). A class with no numeric weight on record reads
+    its initial 1.0, never 0 (note section 8 item 2). The weight is used as
+    P-R40 sets it: nothing clamps or thresholds it (item 3)."""
+    ent = class_weights.get(cls)
+    w = ent.get("weight") if isinstance(ent, Mapping) else None
+    if isinstance(w, bool) or not isinstance(w, (int, float)) \
+            or not math.isfinite(w) or w <= 0:
+        return 1.0, False
+    return float(w), True
+
+
+def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping],
+                class_weights: Optional[Mapping] = None
                 ) -> Tuple[List[Mapping], int, dict]:
     """R-CL-30: the spawner's try-order weighted by P-R38 stamps. A stable
     sort by prior weight, descending — NEVER a filter (an UNSUITABLE label
@@ -355,9 +386,24 @@ def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
     `creation_universe_sync.row_symbols` and a cell is looked up through
     `spawn_symbols`, exactly. Before, both sides were cut to a base at the
     last ".", so "ASML.US" and "ASML.AS" shared one key and one listing's
-    stamps weighted the other's cells."""
+    stamps weighted the other's cells.
+
+    *(F283 / CL-1443, R-CL1443-1 O2r, built PROVISIONAL 2026-12-21.)*
+    `class_weights` is P-R40's map (`read_class_weights`). A STAMPED cell's
+    try-weight is multiplied by its row's class weight
+    (`vindication_arms.stamp_class`, the key the step writes); an unstamped
+    cell — every shadow-slice instrument — is never weighted, so the arm
+    P-R40 measures against stays outside the weight's reach. Still a stable
+    sort, never a filter. None (the default) is the shipped order exactly;
+    otherwise the labels carry one `class <key> x<w>` count per class, so a
+    demoted class's deferral can be seen in the log. `moved` still counts
+    R-CL-30 labels only. In a queue that drains (the live one, 9-34%
+    deferred) this changes WHEN a cell is tried, not WHETHER (note section
+    17): the loop is wired, and its effect on what passes is near zero at
+    today's sizes, which is CL-1137's finding again."""
     from adaptive_apex.prospecting.creation_universe_sync import (
         lookup, row_symbols)
+    from adaptive_apex.prospecting.vindication_arms import stamp_class
     stamps = {}
     for r in targeting_rows:
         inst = r.get("instrument")
@@ -365,6 +411,7 @@ def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
             for k in row_symbols(str(inst), r.get("venue")):
                 stamps.setdefault(k, r["stamps"])
     weights: List[float] = []
+    base: List[float] = []
     labels: Dict[str, int] = {}
     for c in cells:
         st = lookup(stamps, str(c.get("symbol", "")))
@@ -376,6 +423,14 @@ def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
                 w, basis = family_bar_prior(st, family="", bar=bar)
             except SpawnPriorMisuse as exc:
                 w, basis = 0.5, f"prior refused ({exc}); UNMEASURED weight"
+        base.append(w)
+        if st is not None and class_weights is not None:
+            cls = stamp_class(st)
+            cw, on_record = _class_weight(class_weights, cls)
+            w = w * cw
+            key = f"class {cls} x{cw:.2f}" + (
+                "" if on_record else " (no weight on record)")
+            labels[key] = labels.get(key, 0) + 1
         weights.append(w)
         labels[basis[:40]] = labels.get(basis[:40], 0) + 1
     order = sorted(range(len(cells)), key=lambda i: -weights[i])
@@ -383,7 +438,7 @@ def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
     # from the UNMEASURED 0.5), not positions shifted — the first live
     # sweep logged 206 for one promoted cell, which read as a large
     # reordering it was not.
-    moved = sum(1 for w in weights if w != 0.5)
+    moved = sum(1 for w in base if w != 0.5)
     return [cells[i] for i in order], moved, labels
 
 

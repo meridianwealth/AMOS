@@ -1,0 +1,125 @@
+FFFFFFFF.FFF                                                             [100%]
+================================== FAILURES ===================================
+______________ test_plant_demoted_class_sorts_behind_its_sibling ______________
+
+    def test_plant_demoted_class_sorts_behind_its_sibling():
+>       ordered, _, _ = cf.prior_order(_cells(), _rows(),
+                                       class_weights=_w(**{T3: 0.9, T1: 1.0}))
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:65: TypeError
+_____________ test_plant_never_a_filter_even_far_below_the_range ______________
+
+    def test_plant_never_a_filter_even_far_below_the_range():
+>       ordered, _, _ = cf.prior_order(_cells(), _rows(),
+                                       class_weights=_w(**{T3: 0.01}))
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:71: TypeError
+________________ test_plant_absent_class_reads_its_initial_one ________________
+
+    def test_plant_absent_class_reads_its_initial_one():
+        # T1 has no weight on record: it reads 1.0, so it outranks a 0.9 class
+>       ordered, _, _ = cf.prior_order(_cells(), _rows(),
+                                       class_weights=_w(**{T3: 0.9}))
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:79: TypeError
+_________________ test_plant_unstamped_cell_is_never_weighted _________________
+
+    def test_plant_unstamped_cell_is_never_weighted():
+        # the shadow slice is not a table row: a weight keyed to the class an
+        # unstamped cell would compute ("?|?") must not reach it
+        rows = [{"instrument": "BBB.US", "venue": "ibkr",
+                 "stamps": _stamps(label="UNMEASURED")}]
+        cells = [{"symbol": "ZZZ.US"}, {"symbol": "BBB.US"}]
+>       ordered, _, _ = cf.prior_order(
+            cells, rows, class_weights=_w(**{va.stamp_class(None): 0.01}))
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:90: TypeError
+________________ test_plant_labels_log_the_weighting_per_class ________________
+
+    def test_plant_labels_log_the_weighting_per_class():
+>       _, _, labels = cf.prior_order(_cells(), _rows(),
+                                      class_weights=_w(**{T3: 0.9}))
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:96: TypeError
+___________________ test_plant_loader_reads_the_store_whole ___________________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-85qu_3l5/pth01ry1k7/pytest-of-info/pytest-0/test_plant_loader_reads_the_st0')
+
+    def test_plant_loader_reads_the_store_whole(tmp_path):
+        p = tmp_path / "stamp_weights.json"
+        p.write_text(json.dumps({"stepped_on": "2026-12-20", "report": {},
+                                 "weights": _w(**{T3: 0.9})}), encoding="utf-8")
+>       weights, why = cf.read_class_weights(p)
+                       ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.research.creation_feedback' has no attribute 'read_class_weights'
+
+tests\test_cl1443_class_weight_reader.py:106: AttributeError
+____________ test_plant_loader_absent_or_unreadable_reads_all_one _____________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-85qu_3l5/pth01ry1k7/pytest-of-info/pytest-0/test_plant_loader_absent_or_un0')
+
+    def test_plant_loader_absent_or_unreadable_reads_all_one(tmp_path):
+>       w, why = cf.read_class_weights(tmp_path / "missing.json")
+                 ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.research.creation_feedback' has no attribute 'read_class_weights'
+
+tests\test_cl1443_class_weight_reader.py:112: AttributeError
+__________________ test_plant_the_spawner_passes_the_weights __________________
+
+    def test_plant_the_spawner_passes_the_weights():
+        """The one caller passes `class_weights`, read by `read_class_weights`:
+        a reader nobody calls is CL-1443's defect again."""
+        tree = ast.parse((ROOT / "scripts" / "loop_background.py")
+                         .read_text(encoding="utf-8"))
+        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                 and isinstance(n.func, ast.Attribute)]
+        po = [c for c in calls if c.func.attr == "prior_order"]
+>       assert po and all(any(k.arg == "class_weights" for k in c.keywords)
+                          for c in po)
+E       AssertionError: assert ([Call(func=Attribute(value=Name(id='cf', ctx=Load(...)), attr='prior_order', ctx=Load()), args=[Subscript(value=Name(id='queues', ctx=Load(...)), slice=Name(id='c', ctx=Load(...)), ctx=Load()), Name(id='_trows', ctx=Load())], keywords=[])] and False)
+E        +  where False = all(<generator object test_plant_the_spawner_passes_the_weights.<locals>.<genexpr> at 0x00000139FE2D7920>)
+
+tests\test_cl1443_class_weight_reader.py:132: AssertionError
+__________________ test_twin_none_weights_equals_no_argument __________________
+
+    def test_twin_none_weights_equals_no_argument():
+>       assert (cf.prior_order(_cells(), _rows(), class_weights=None)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                == cf.prior_order(_cells(), _rows()))
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:148: TypeError
+______________ test_twin_all_one_weights_keep_the_shipped_order _______________
+
+    def test_twin_all_one_weights_keep_the_shipped_order():
+>       ordered, moved, _ = cf.prior_order(_cells(), _rows(),
+                                           class_weights=_w(**{T3: 1.0, T1: 1.0}))
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:153: TypeError
+_______________ test_twin_empty_weights_keep_the_shipped_order ________________
+
+    def test_twin_empty_weights_keep_the_shipped_order():
+>       ordered, _, _ = cf.prior_order(_cells(), _rows(), class_weights={})
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: prior_order() got an unexpected keyword argument 'class_weights'
+
+tests\test_cl1443_class_weight_reader.py:160: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_demoted_class_sorts_behind_its_sibling
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_never_a_filter_even_far_below_the_range
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_absent_class_reads_its_initial_one
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_unstamped_cell_is_never_weighted
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_labels_log_the_weighting_per_class
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_loader_reads_the_store_whole
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_loader_absent_or_unreadable_reads_all_one
+FAILED tests/test_cl1443_class_weight_reader.py::test_plant_the_spawner_passes_the_weights
+FAILED tests/test_cl1443_class_weight_reader.py::test_twin_none_weights_equals_no_argument
+FAILED tests/test_cl1443_class_weight_reader.py::test_twin_all_one_weights_keep_the_shipped_order
+FAILED tests/test_cl1443_class_weight_reader.py::test_twin_empty_weights_keep_the_shipped_order
+11 failed, 1 passed in 2.40s
