@@ -1,0 +1,181 @@
+{
+ "rows": 2224,
+ "table": {
+  "stretch_reversion|equity|h0": {
+   "cells": 178,
+   "median_dsharpe": -0.0314,
+   "share_better": 0.253,
+   "median_H": 26.0
+  },
+  "rsi_reversion|equity|h0": {
+   "cells": 177,
+   "median_dsharpe": -0.1819,
+   "share_better": 0.164,
+   "median_H": 19
+  },
+  "stoch_rsi|equity|h0": {
+   "cells": 178,
+   "median_dsharpe": -0.0348,
+   "share_better": 0.309,
+   "median_H": 19.0
+  },
+  "divergence|equity|h0": {
+   "cells": 178,
+   "median_dsharpe": -0.0313,
+   "share_better": 0.247,
+   "median_H": 26.0
+  },
+  "stretch_reversion|equity|h1": {
+   "cells": 178,
+   "median_dsharpe": -0.03,
+   "share_better": 0.281,
+   "median_H": 26.0
+  },
+  "rsi_reversion|equity|h1": {
+   "cells": 178,
+   "median_dsharpe": -0.1557,
+   "share_better": 0.197,
+   "median_H": 19.0
+  },
+  "stoch_rsi|equity|h1": {
+   "cells": 178,
+   "median_dsharpe": -0.029,
+   "share_better": 0.315,
+   "median_H": 19.0
+  },
+  "divergence|equity|h1": {
+   "cells": 178,
+   "median_dsharpe": -0.0265,
+   "share_better": 0.298,
+   "median_H": 26.0
+  },
+  "stretch_reversion|fx|h0": {
+   "cells": 154,
+   "median_dsharpe": -0.0227,
+   "share_better": 0.39,
+   "median_H": 25.0
+  },
+  "rsi_reversion|fx|h0": {
+   "cells": 154,
+   "median_dsharpe": -0.0405,
+   "share_better": 0.409,
+   "median_H": 18.0
+  },
+  "stoch_rsi|fx|h0": {
+   "cells": 154,
+   "median_dsharpe": -0.0024,
+   "share_better": 0.481,
+   "median_H": 18.0
+  },
+  "divergence|fx|h0": {
+   "cells": 154,
+   "median_dsharpe": -0.0201,
+   "share_better": 0.377,
+   "median_H": 25.0
+  },
+  "stretch_reversion|fx|h1": {
+   "cells": 154,
+   "median_dsharpe": -0.0292,
+   "share_better": 0.305,
+   "median_H": 26.0
+  },
+  "rsi_reversion|fx|h1": {
+   "cells": 154,
+   "median_dsharpe": -0.0833,
+   "share_better": 0.299,
+   "median_H": 19.0
+  },
+  "stoch_rsi|fx|h1": {
+   "cells": 154,
+   "median_dsharpe": -0.0338,
+   "share_better": 0.299,
+   "median_H": 19.0
+  },
+  "divergence|fx|h1": {
+   "cells": 154,
+   "median_dsharpe": -0.0347,
+   "share_better": 0.312,
+   "median_H": 26.0
+  },
+  "stretch_reversion|crypto|h0": {
+   "cells": 221,
+   "median_dsharpe": -0.0415,
+   "share_better": 0.348,
+   "median_H": 25
+  },
+  "rsi_reversion|crypto|h0": {
+   "cells": 215,
+   "median_dsharpe": -0.1647,
+   "share_better": 0.33,
+   "median_H": 18
+  },
+  "stoch_rsi|crypto|h0": {
+   "cells": 221,
+   "median_dsharpe": -0.0217,
+   "share_better": 0.385,
+   "median_H": 18
+  },
+  "divergence|crypto|h0": {
+   "cells": 221,
+   "median_dsharpe": -0.057,
+   "share_better": 0.294,
+   "median_H": 25
+  },
+  "stretch_reversion|crypto|h1": {
+   "cells": 221,
+   "median_dsharpe": -0.0234,
+   "share_better": 0.326,
+   "median_H": 29
+  },
+  "rsi_reversion|crypto|h1": {
+   "cells": 213,
+   "median_dsharpe": -0.0141,
+   "share_better": 0.465,
+   "median_H": 20
+  },
+  "stoch_rsi|crypto|h1": {
+   "cells": 221,
+   "median_dsharpe": -0.0094,
+   "share_better": 0.412,
+   "median_H": 20
+  },
+  "divergence|crypto|h1": {
+   "cells": 221,
+   "median_dsharpe": -0.0275,
+   "share_better": 0.344,
+   "median_H": 29
+  }
+ },
+ "pooled": {
+  "equity|h0": {
+   "base": 0.3672,
+   "hl3": 0.3086,
+   "cells": 711
+  },
+  "equity|h1": {
+   "base": 0.3448,
+   "hl3": 0.2833,
+   "cells": 712
+  },
+  "fx|h0": {
+   "base": -0.0385,
+   "hl3": -0.0629,
+   "cells": 616
+  },
+  "fx|h1": {
+   "base": 0.0668,
+   "hl3": 0.0238,
+   "cells": 616
+  },
+  "crypto|h0": {
+   "base": -0.0716,
+   "hl3": -0.1542,
+   "cells": 878
+  },
+  "crypto|h1": {
+   "base": -0.1724,
+   "hl3": -0.2202,
+   "cells": 876
+  }
+ }
+}

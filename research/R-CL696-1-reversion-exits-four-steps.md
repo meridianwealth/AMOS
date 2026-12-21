@@ -105,3 +105,31 @@ search found only student theses, not fetched and not graded.
 - **O1 (close as studied):** the 2026-11-13 note leaned on Kaminski & Lo and Lo & Remorov for *"stops hurt reversion"*.
   Neither was read in full text, so that support is withdrawn here: O1 now rests on our own measurement (step 1, three
   classes, both halves) and on Leung & Li's model.
+
+## 1b. Step 1 (returned to) — O5', Chan's own cap of three half-lives, broken alone on our stores
+
+Step 2 found that Chan's own example is three half-lives, where step 1's O5 read one. O5' is read here on exactly step
+1's universe, cells and cross-fit, H = ceil(3 x the half-life fitted on the OTHER half): `research/cl696/step1b_three_halflives.py`
+(reusing `research/cl696/step1_breaks.py` unchanged), record `research/cl696/step1b_three_halflives_2026-12-21.json`,
+derived from data on the live cache, 2026-12-21. Median change in Sharpe / share of cells better, and the median H in bars:
+
+| Class, family | h0 | h1 | median H |
+|---|---|---|---|
+| equity, stretch | -0.031/0.25 | -0.030/0.28 | 26 |
+| equity, rsi | -0.182/0.16 | -0.156/0.20 | 19 |
+| equity, stoch_rsi | -0.035/0.31 | -0.029/0.32 | 19 |
+| equity, divergence | -0.031/0.25 | -0.027/0.30 | 26 |
+| fx, stretch | -0.023/0.39 | -0.029/0.31 | 25-26 |
+| fx, rsi | -0.041/0.41 | -0.083/0.30 | 18-19 |
+| fx, stoch_rsi | -0.002/0.48 | -0.034/0.30 | 18-19 |
+| fx, divergence | -0.020/0.38 | -0.035/0.31 | 25-26 |
+| crypto, stretch | -0.042/0.35 | -0.023/0.33 | 25-29 |
+| crypto, rsi | -0.165/0.33 | -0.014/0.47 | 18-20 |
+| crypto, stoch_rsi | -0.022/0.39 | -0.009/0.41 | 18-20 |
+| crypto, divergence | -0.057/0.29 | -0.028/0.34 | 25-29 |
+
+Pooled mean Sharpe, base against O5' (h0 / h1): equity 0.367 / 0.345 against 0.309 / 0.283; fx -0.039 / 0.067
+against -0.063 / 0.024; crypto -0.072 / -0.172 against -0.154 / -0.220.
+
+**O5' is refuted.** It is below zero in all 24 cells, in every class and both halves. It is milder than one half-life
+(O5) because its H (18-29 bars) binds less often, but it never crosses zero.
