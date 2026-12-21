@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "note": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+ "rows": [
+  {
+   "key": "02b19eb85fefcb52",
+   "url": "https://www.legislation.gov.uk/eur/2017/589/article/15",
+   "verdict": "VERIFIED",
+   "why": "Para 6 verification/authorisation phrase returned verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "03952ac87a1d2863",
+   "url": "https://www.legislation.gov.uk/eur/2017/589/article/12",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only fragments quoted; full sentence paraphrased by tool",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "0d4c044d09955e08",
+   "url": "https://paradigm.co/blog/watch-your-legs",
+   "verdict": "VERIFIED",
+   "why": "Leg risk definition returned verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "0f9c0e81fcce3cde",
+   "url": "https://www.legislation.gov.uk/eur/2017/589/article/15",
+   "verdict": "VERIFIED",
+   "why": "Para 6 quote verbatim; person-authorised release consistent",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "43a9db2b309f2132",
+   "url": "https://www.legislation.gov.uk/eur/2017/589/article/15",
+   "verdict": "VERIFIED",
+   "why": "Para 5 quote returned verbatim, matches claim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "45d5e43228eb6303",
+   "url": "https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-cboe-futures-exchange-risk-management-specification/risk-controls-summary/kill-switch-control",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote truncated at 'new orders/quotes'; rest paraphrased",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "62e16d5da9e3591e",
+   "url": "https://www.nfa.futures.org/rulebook/rules.aspx?RuleID=9046&Section=9",
+   "verdict": "VERIFIED",
+   "why": "All three quote fragments returned in full; 'should allow' means permits",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "703ede77d2598785",
+   "url": "https://www.nfa.futures.org/rulebook/rules.aspx?RuleID=9046&Section=9",
+   "verdict": "VERIFIED",
+   "why": "NFA liquidation exception quoted verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "714b4bcd6f650cfa",
+   "url": "https://support.kraken.com/articles/360055614211",
+   "verdict": "VERIFIED",
+   "why": "Cancel Only sentence returned verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "72cc98e79a600cb3",
+   "url": "https://support.kraken.com/articles/360055614211",
+   "verdict": "VERIFIED",
+   "why": "'new orders cannot be placed' verbatim in Cancel Only",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "7cc09d46eff8c7f3",
+   "url": "https://www.iso20022.org/market-identifier-codes",
+   "verdict": "VERIFIED",
+   "why": "Quoted fragment returned verbatim from MIC page",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "972794d30aed9563",
+   "url": "https://interactivebrokers.github.io/tws-api/basic_contracts.html",
+   "verdict": "VERIFIED",
+   "why": "Primary exchange sentence returned verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "a067b6fdd183b155",
+   "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
+   "verdict": "VERIFIED",
+   "why": "Sentence returned verbatim from Fowler page",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "a4df01826dc2e582",
+   "url": "https://www.openfigi.com/api/documentation",
+   "verdict": "VERIFIED",
+   "why": "BASE_TICKER description returned verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "da2e2580c2246f4a",
+   "url": "https://interactivebrokers.github.io/tws-api/contracts.html",
+   "verdict": "VERIFIED",
+   "why": "Simplest-way sentence returned verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "e0a3f376007c9bbb",
+   "url": "https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-cboe-futures-exchange-risk-management-specification/risk-controls-summary/kill-switch-control",
+   "verdict": "SUMMARY-ONLY",
+   "why": "First quote truncated; restart also clears switch",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "e833c551de5219ee",
+   "url": "https://www.law.cornell.edu/cfr/text/17/240.15c3-5",
+   "verdict": "VERIFIED",
+   "why": "(c)(1)(ii) quote returned verbatim",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  },
+  {
+   "key": "eee5f98ed53f8670",
+   "url": "https://www.legislation.gov.uk/eur/2017/589/article/15",
+   "verdict": "VERIFIED",
+   "why": "Para 3 text returned in adjacent segments, matches",
+   "run": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "25ff7d34-5b7d-44f1-b9d4-b8b8f1f6d41b",
+   "cost_usd": 0.154797,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 18
+  }
+ ]
+}

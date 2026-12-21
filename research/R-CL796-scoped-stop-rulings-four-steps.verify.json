@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "note": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+ "claims": [
+  {
+   "key": "03fc091694faa84d",
+   "claim": "O4b under-holds for all 556 .CC symbols.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "556 CC count in note only",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "098c25e99ece6b17",
+   "claim": "All four stay PROVISIONAL and self-resolved under addendum 718, routed to Hussain through amos-assistant.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger lists R-CL796-1..4 PROVISIONAL under addendum 718 via amos-assistant",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "0f4b6dd664f5b0ec",
+   "claim": "M2: the O4a plant shows 1,238 under-holds, as predicted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "m2 under=1238",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "139305f92eeac289",
+   "claim": "The run. The gate scripts/mc_rcl796_scoped_readings.py was committed ALONE at f471d08a, after the re-registration 3b307ac2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Commit hashes not checkable; git unavailable",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "17ec44f795c6c8c1",
+   "claim": "They DISAGREE where section 5 says: S17's symbol-plus-venue sufficiency against O4d's one extra over-hold, and RTS 6 Art.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "disagreement text appears only in research note",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "1a9a0e8e079d416c",
+   "claim": "Small N per cell: 0 real scoped events (step 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Zero scoped events only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "25af12f528bfce28",
+   "claim": "Nothing ruled is re-opened.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Assertion in note only",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "289f713288844324",
+   "claim": "O1b also rests on our book agreeing with the venue's (O1b break 3).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Note-only claim about book agreement",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "3028c2f84d3c7f32",
+   "claim": "M6: 0 live scoped files.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "m6_scoped 0",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "31eedf3b67bf2988",
+   "claim": "The plant was RED in 300 of 300 on each of the three seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "plant_red 300 on all three seeds",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "3309459fae5b688e",
+   "claim": "M3: 300 of 300 worlds per seed carried a dotted symbol, with 0 failures.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "dotted_worlds 300/300, m3_fails empty",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "38e261a701224543",
+   "claim": "O4a under-holds in the measured direction (CL-1473), the unsafe direction for a stop.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "CL-1473 cited in note; not confirmed in ledger",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "3fac3f4ad85e30e4",
+   "claim": "M1 (1,239 symbols, 1,238 dotted, 4,960 pairs): under-holds 0, holds outside the rule 0, cross-listing holds 0, full-spelling stop holds the bare order 1,238, and bare stop holds a full spelling 1,238.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "m1 counts match exactly",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "45847a6bf1123216",
+   "claim": "CL-268's re-read: applied to each found file, as to the others.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Only note states it",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "4b1db6c769c51a44",
+   "claim": "15(6) against R-CL796-3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "fragment of same research-note sentence",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "4d8945fc87ba0f6b",
+   "claim": "A filled BUY left open on a stopped venue is the larger and unbounded-in-time exposure (S14; the section 32 hazard).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Ledger R-CL796-3 mentions section 32 stranding hazard; rest note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "4e95cff99be62379",
+   "claim": "NFA 9046 (S1) lets a liquidating order through.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "NFA 9046 claim only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "5e0989f10e50b6f0",
+   "claim": "That is the same LIMIT as in 3.1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Cross-reference within note only",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "63b9f2fe610bfdff",
+   "claim": "M5: scripts/mc_cl796_kill_scope.py at blob 22bc4986 PASS, rc 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "m5_rc 0, PASS; blob hash unchecked",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "6678162f2e5464a9",
+   "claim": "It is already the open LIMIT scoped_states unobserved (addendum 1454) and is not built here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Addendum 1454 not independently checked",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "6922fd80c32d76b6",
+   "claim": "The estate's own GLOBAL switch holds exits, and a scoped stop weaker than GLOBAL in one direction would make \"a stop holds the order\" depend on scope (step 1, O1b break 2).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Only note reasoning; ledger R-CL796-1 mentions GLOBAL holds exits",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "69c9adeb4b48d2b9",
+   "claim": "Agreement: the section 5 Agreement line stands unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "only the research note states this",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "963ab3d4ad6e33e6",
+   "claim": "Against it, stated: RTS 6 Art.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Sentence fragment; only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "996e9414a4fd3500",
+   "claim": "The gate plants worlds over the real 1,239-symbol universe, every symbol in each spelling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "Record shows universe_n 1239, 1238 dotted; spellings unproven",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "9d5aa51b020a9c73",
+   "claim": "It was run once on the build d7b43f8f, on seeds [796, 20261221, 61221] (61221 fresh).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "Seeds match record; build sha only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "9ec26bac3cb5b26d",
+   "claim": "RTS 6 (S7, S8) and Cboe (S10) make the re-arm a person's act and the stop a latch.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Regulation citations only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "b8446ce7d7808303",
+   "claim": "NFA 9046 (S1) permits a block \"by kind\" and does not require one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Only the research note cites NFA 9046",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "bc54758bb40219bf",
+   "claim": "Verdict GREEN, 0 failures.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "verdict GREEN, failures empty",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "c8bde6f86523034a",
+   "claim": "15(6) (S8) releases a held order only on a person's authority.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "RTS 6 text only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "d2c7da0367c720a8",
+   "claim": "F105 (absolute paths under the root): kept, because the glob runs beside the GLOBAL file.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Only note states it",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "dcd06189965ae915",
+   "claim": "Round 1 and round 2 agree to the count. The round-1 record is kept as it stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21.json",
+   "why": "round-1 record identical counts, still kept",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  },
+  {
+   "key": "ea04f9dff73370c2",
+   "claim": "O2c re-opens the CL-64 triangle.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "CL-64 triangle only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "f5effca8d356d2e8",
+   "claim": "The probe's unwind is pre-authorised by the probe ruling that authorised the BUY, so it is not a release of a held order.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Argument present only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "f80bca6f95ed4661",
+   "claim": "Its record is artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json, kept as a new record through gate_report keep because the round-1 record stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_rcl796_scoped_readings/run_2026-12-21_round2.json",
+   "why": "Record file exists; gate_report keep claim only in note",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "f933bb5ccc998ab4",
+   "claim": "CL-230 (a missing scoped file never stops): kept, because the glob finds only files that exist.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL796-scoped-stop-rulings-four-steps.md",
+   "why": "Ruling kept; only note states it",
+   "run": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0"
+  },
+  {
+   "key": "ffc62ca03b2cff60",
+   "claim": "All four readings stay PROVISIONAL with Hussain under addendum 718.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1802 PROVISIONAL; no later ruling found",
+   "run": "a227593f-e9ae-4fa3-ada2-d20c207c24ad"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1bf7c652-c2cb-4868-98cc-74e15c34e0f0",
+   "cost_usd": 0.271566,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "a227593f-e9ae-4fa3-ada2-d20c207c24ad",
+   "cost_usd": 0.29683149999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
