@@ -4024,6 +4024,11 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1487": "K00:measured",
     # a governance route that does not exist: no store to plant in
     "CL-1492": "K00:design",
+    # a spec question (H32 improving, allocator) no code grades
+    "CL-1493": "K09",
+    # P-R40 drop_attention_level written per class, no allocator applies it
+    # (split from CL-1443)
+    "CL-1494": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
