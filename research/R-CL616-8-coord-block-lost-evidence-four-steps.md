@@ -1,0 +1,93 @@
+# R-CL616-8: how is RP-COORD-1's forward block scored now that part of its evidence is lost? The four steps
+
+F149-AGENT-ROLE-REGISTRY / CL-616 (raised by CL-1341's build, addendum 1786), session A13, worktree wt-A13,
+2026-12-21. Asked by amos-assistant 2026-12-21 (four steps before any ask). RP-COORD-1's forward block is RULED
+(Hussain, "yes", dated note under addendum 1185, a8038cde): *"14 days from the day the duties start, S3 labelled
+by a reader other than A1 and amos-assistant"*. Prior notes, read and not repeated:
+`research/R-CL1341-coord-events-kept.md` (the keeper), `research/R-CL616-role-2-coordinator.md` (sections 6,
+10.5, 10.6: the block's design and baseline). Measurement: `research/R-CL616-8-gate/step1_measure.py` and log.
+
+**The block is not scored here.** Nothing below computes S1-S4 on the block or a verdict; the counts are events
+per day and direction only.
+
+**Four-step: step 1 of 4**
+
+## Route (R4, with file and quote)
+
+The claim, with file and quote: `adaptive_apex/governance/coord_speed.py`, `score_block`: the verdict needs *"S3
+is not labelled by the independent reader"* cleared and S1, S2, S4 read over `window(events, day0, BLOCK_DAYS)`;
+`research/R-CL1341-coord-events-kept.md` section 13: *"whether the block can still be scored on what remains ...
+That is not settled here; it is raised."*
+
+1. Our data: step 1 below (`data/governance/coord_events.jsonl`, and every project folder's transcripts).
+2. Docstring: `score_block` reads whatever events the window holds; it has no completeness test.
+3. Provenance: `BLOCK_DAY0` 2026-11-13T20:09Z, `BLOCK_DAYS` 14, `S3_PASS_MAX` 8 ruled; `BASELINE` (S1 median 14
+   min, S2 p75 300 min, S3 25 genuine in 24 days) *"derived from data (2026-10-15 to 2026-11-12)"* and kept in
+   code, so the baseline FIGURES survive though most baseline events do not. Clause (c): the keeper's existence
+   explains why later events survive, never whether the block's are complete.
+4. Consumers: `agent_roles.assign` refuses every model for the coordinator until the block is scored and
+   recorded.
+5. What happened: step 1.
+6. Ledger: addendum 1786 raised it; no disposition (grep R-CL616-8: none).
+
+## Differential
+
+- **G-A, age deletion (the CL-1341 reading):** the oldest block days were swept by the 30-day transcript
+  cleanup. Predicts the EARLIEST days missing.
+- **G-B, one transcript missing:** a single coordinator transcript covering part of the block is absent.
+  Predicts a contiguous gap anywhere, with other sessions' events still present.
+Step 1 separates them.
+
+## Gap
+
+**Missing:** a ruled scoring for a fixed block whose event record is incomplete. **Today:** `score_block` would
+score whatever the window holds, with no mark that half its inbound traffic is absent.
+
+## Classification
+
+How a block HE ruled is scored: his. Not money, order, universe or compliance. No new number in any option
+except where stated.
+
+## Pre-mortem
+
+Assume the ruling failed in a month. (i) The block was scored on the surviving half and passed because the
+missing half held the chases S3 counts. (ii) A fresh block was ordered and its events were lost the same way,
+because `keep` runs only when someone runs it (addendum 1786's LIMIT, "no scheduler"). (iii) The coordinator
+stayed unassigned for weeks while the block waited.
+
+## 1. Step 1: break each option alone, on our stores
+
+### 1.1 What the store shows
+
+`research/R-CL616-8-gate/step1_measure.log` and a direction count (2026-12-21): 13,762 kept events, oldest
+2026-11-06, newest 2026-12-20. Per day of the block, by direction (`in` = messages reaching the coordinator,
+`human` = Hussain's turns):
+
+| Days | in per day | human per day | out per day | reply per day |
+|---|---|---|---|---|
+| 11-13 (DAY 0, part) | 236 | 147 | 316 | 339 |
+| 11-14, 11-15 (weekend) | 2, 0 | 12, 1 | 3, 0 | 14, 1 |
+| 11-16 to 11-20 | 132 to 417 | 59 to 138 | 138 to 433 | 165 to 370 |
+| **11-21 to 11-27** | **0 to 3** | **0** | 1 to 7 | 38 to 43 |
+| 11-29 to 12-04 (after the block) | 72 to 221 | 7 to 147 | 60 to 227 | 96 to 300 |
+
+G-A is refuted: the EARLIEST block days survive in full. G-B fits: from 11-21 to 11-27 (the block's last seven
+days) the coordinator's inbound traffic and Hussain's turns are absent while about 40 replies a day remain (other
+sessions'). A search of every project folder's transcripts for a cross-session message dated 11-22 to 11-26 found
+none. **Half the block (days 8 to 14) has no inbound or human record: S2 (ask to hearing back) and S3 (his status
+chases, read from his turns) cannot be measured there at all.** S1 and S4 can be computed but would read a
+quiet week, not the coordinator's.
+
+### 1.2 The options, each broken alone
+
+- **B1, score the block on what remains, as ruled.** Broken: S3's bar (at most 8 genuine chases in 14 days)
+  applied to 7 days that carry his turns is lenient by construction, and S2 is drawn from the first half only;
+  a PASS would rest on half a block with no mark.
+- **B2, score the first seven days and pro-rate the bars (S3 at most 4 in 7 days).** Broken: 4 is a NEW number in
+  a decision path (8 x 7/14), and a 7-day window was never ruled; it re-opens a8038cde's 14 days.
+- **B3, record the block UNSCORABLE (its evidence incomplete, the missing days named) and run a fresh 14-day
+  block from a new DAY 0, on events kept daily.** Broken: the coordinator stays unassigned 14 more days at
+  least; and the keep runs only when someone runs it, so without a daily keep the new block can lose its
+  evidence the same way (pre-mortem (ii)).
+- **B4, keep the block and look for the missing transcript.** Searched (every project folder): none found.
+  Broken: nothing left to find on this machine.
