@@ -296,3 +296,30 @@ renewal store (`research/cl1296/replay_renewal_alarm.py`, d322fae0, the window v
   it fires the next night (plant g1). Breaks on: a night with no receipt is read as no demand (n3), which is
   `HC.nightly.task_result`'s question; a reworded receipt would read as DUE 0 (pinned by g3); an unreadable
   ledger (it falls back to O1).
+
+## Step 2. Sources for R-CL1296-1, fetched and quoted (research leg, 2026-12-21)
+
+Full pages fetched by the research leg; quotes verbatim. Grades as in the graded table above.
+
+- **B, Google (sells cloud services), SRE Workbook, "Alerting on SLOs"**, sre.google/workbook/alerting-on-slos/,
+  full page: *"Precision is 100% if every alert corresponds to a significant event."* and *"Recall is 100% if
+  every significant event results in an alert."* Bearing: O1 and O2 have precision 0 of 8 here; O4 has recall 0;
+  O5 must keep recall (g1).
+- **B, the same page, arguing the other way**: *"Generate artificial traffic to compensate for the lack of signal
+  from real users."* Bearing: this is O3. Its scope is low request rates on a serving system. For our renewal the
+  artificial signal is an hour-class test run, which is O3's cost.
+- **B, Google, SRE book ch. 6**, sre.google/sre-book/monitoring-distributed-systems/, full page: *"Every page
+  should be actionable."* Bearing: none of the 8 firings had an action, because the renewal was not stopped.
+- **B, prometheus-operator Watchdog runbook (open-source project, no seller), arguing the other way**,
+  runbooks.prometheus-operator.dev/runbooks/general/watchdog/, full page: *"This alert is always firing ... If not
+  firing then it should alert external systems that this alerting system is no longer working."* Bearing: pure
+  time-based liveness is right for the thing that must always run. Here that is the nightly, and
+  `HC.nightly.task_result` already holds it. Under O5 the renewal's own alarm stays demand-conditioned.
+- **B, Healthchecks.io (sells cron monitoring)**, healthchecks.io/docs/, full page: *"works as a dead man's switch
+  for processes that need to run continuously or on a regular, known schedule."* Bearing: the vendor scopes
+  time-window absence alarms to scheduled jobs; the renewal is not one.
+- **B, Prometheus project docs**, prometheus.io/docs/prometheus/latest/querying/functions/, full page:
+  `absent_over_time` is *"useful for alerting on when no time series exist ... for a certain amount of time"*.
+  Bearing: the standard primitive is O1's shape.
+- **E, Cvach 2012 (Biomed Instrum Technol, PMID 22839984), abstract only: NOT USED** to decide; recorded for
+  direction (false alarms desensitise readers).
