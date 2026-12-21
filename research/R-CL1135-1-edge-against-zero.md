@@ -215,3 +215,61 @@ full text (Jensen is an OCR of the JSTOR scan); "fragment" = the fetch returned 
   questions (grade E).
 
 **Four-step: step 2 of 4**
+
+## 3. Step 3: the options refined, and the recommendation
+
+**What steps 1 and 2 leave standing.** E1, E4 and E5 are dropped (step 1 broke them; step 2 confirmed E1 is biased
+against low-beta strategies and an index manufactures alpha). E2 applied to every route breaks the HOLD route
+ruling. Two things stand together: the sizer's FRACTION is right against cash (Kelly's comparator is what the
+unbet capital earns: sources 1 and 2), and a TIMING rule's claim on capital is its intercept over its own
+instrument held (source 3; KC1 already asks this at creation). So the refinement keeps the arithmetic and adds the
+question KC1 asks, forward, for timing routes only.
+
+**E3 refined, in two forms of the intercept.**
+- **E3-OLS:** Jensen's alpha, OLS of r on b over every bar. Exposed to source 3's own caution: a timer's beta is its
+  exposure, which it SHIFTS, so a skilled timer's regression beta is inflated by the up-bars it chose, and its
+  alpha understated.
+- **E3-X (exposure-matched hold):** alpha_x = mean(r) - x̄ · mean(b), where x̄ is the share of bars the strategy held
+  a position (its informative steps over all steps, the counts `evidence_sizing` already records). The benchmark is
+  "hold the same instrument at the strategy's average exposure", which a pure beta carrier matches in expectation
+  (alpha_x = 0) and a skilled timer beats by exactly its timing. No regression, so no estimated beta to be biased
+  by the shift. On the store it reads as E2 does on the legs that matter (`S-BG-0238` non-positive: 0.0015 −
+  0.44 × mean(b); computed by the gate, not asserted here).
+
+**Where it applies (both forms):** the sizing record of every strategy whose route is not the HOLD route (the
+registry's `family` is not `buy_and_hold`). A timing strategy whose intercept is not positive is sized ZERO, with
+a new status beside NON_POSITIVE (say `NO_TIMING_EDGE`), its basis carrying the mean, the intercept, x̄ and the
+benchmark's mean. A positive intercept leaves today's record UNCHANGED, field for field: the fraction is still
+quarter-Kelly x shrink x full Kelly on the total return against cash.
+
+**Refinements considered and dropped.**
+- Shrinking on the intercept's t² instead of the mean's: it would change the shrink R-CL466-1 ruled as built
+  (addendum 1008), a settled ruling re-opened. Dropped.
+- Sizing the alpha alone (Treynor-Black): the weights hedge beta short, which the screened, long-only account
+  cannot hold. Dropped.
+- An intercept bound (lower 95% > 0) as the condition: it would make the sizer stricter than §43 for timers only,
+  and at 30 to 85 bars nothing passes any bound (step 1). The POINT intercept mirrors how the sizer already treats
+  the mean (`m <= 0` is NON_POSITIVE; the shrink sizes the uncertainty). Dropped for sizing; see the scale test.
+
+**What the mechanism does that the check does not require (R3):** it states, on every timing record, how much of
+the measured mean is the instrument's own drift at the strategy's exposure, so a reader sees WHY a timer is or is
+not sized, and the HOLD route is named as the door the premium enters through, rather than a timer collecting it
+part-time at a timer's costs.
+
+**The scale test (G6-2) is a separate ask, R-CL1135-2, by the §51 route, never in this build's act.** §43 says
+the bound on net Sharpe "shall exceed zero". With the sizing change, a timer with a non-positive intercept is
+sized zero and never reaches the scale test, so the remaining case is a timer with a small positive intercept and a
+large beta whose G6-2 bound clears on its beta. Engineering raises whether §43 G6-2 should, for a timing route,
+read its bound on the exposure-matched excess (r - x̄·b). It is not recommended here and not built.
+
+**The ruling this asks for, R-CL1135-1, is a POLICY, stated so it can be refused:** that the instrument's premium
+enters the book only through the HOLD route, judged by its own doors, and a timing rule is sized only on evidence
+that it beats holding its own instrument at its own exposure. A beta carrier DOES grow capital against cash (source
+1), so refusing it capital is a choice of door, not a statistical correction.
+
+**Recommendation.** Adopt **E3-X** for sizing: timing routes sized zero when the exposure-matched intercept is not
+positive, HOLD route unchanged, the fraction otherwise unchanged; **E3-OLS** in its place only if the pre-registered
+gate finds E3-X loses skilled timers that E3-OLS keeps. The gate is scored on planted worlds (no store holds enough
+bars: step 1). Nothing is built before Hussain rules (a kept kind).
+
+**Four-step: step 3 of 4**
