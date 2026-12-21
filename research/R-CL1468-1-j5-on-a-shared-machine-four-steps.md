@@ -301,5 +301,7 @@ Gate bfce56c7, the same gate with only its `prereg` field naming c8de5d45, run o
 - **The finding and the recommendation of section 5 stand unchanged:** CPU load does not move J5, so ADOPT NEITHER
   specified form. Two next-round options go to Hussain: (i) disk-quiet, (ii) a ratio lower bound over N pairs.
 - **Spend for R1 and V1** (`research/cl1468/spend_estimate.py`, derived from the cost_usd of 72 committed refetch and
-  77 verify records): about USD 0.74 at the median and 2.69 at the observed max per run. Queued with Hussain by
-  amos-assistant.
+  77 verify records): about USD 0.74 at the median and 2.69 at the observed max per run. ~~Queued with Hussain by
+  amos-assistant.~~ *(struck 2026-12-21, session A4: the verifier read this STALE. Hussain approved the spend on
+  2026-12-21, "ys for both", in `MILESTONE_LEDGER.md` addendum 1798 (1c5c10c1). The R1 and V1 records were committed at
+  cae3f906.)*
