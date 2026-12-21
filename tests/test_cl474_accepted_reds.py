@@ -20,6 +20,7 @@ GSBE = "scripts/mc_size_by_evidence.py"
 GF59 = "scripts/mc_f59_regime_proposals.py"
 GF183 = "scripts/mc_f183_shadow_comparator.py"
 OTHER = "scripts/mc_unlisted_gate.py"
+GF85 = "scripts/mc_f85_four_steps.py"
 REPO = Path(RG.__file__).resolve().parents[2]
 
 
@@ -86,7 +87,9 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     addendum 1542 item 16, each on exactly the clauses its recorded results run read RED; dated 2026-12-03,
     session A4: fifteen, F59's gate LEFT under R-CL516-1, RATIFIED in addendum 1542 item 8, re-registered
     GREEN at 4abfcd5d; dated 2026-12-14, session A13: two more by hand, F149 / CL-1153, the superseded
-    R-CL616-7 trackers under R-CL616-7 of addendum 1630, v1 on K5 and v2 on K1, K4 and K5, PROVISIONAL R-CL1153-1)"""
+    R-CL616-7 trackers under R-CL616-7 of addendum 1630, v1 on K5 and v2 on K1, K4 and K5, PROVISIONAL R-CL1153-1;
+    dated 2026-12-21, session A14: one more by hand, F85 / CL-797, mc_f85_four_steps under R-CL797-1 of addendum
+    1612 on Q-GREEN alone, the Part Q result the ruled recommendation stands on, curing F219's close red)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
@@ -110,6 +113,7 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         "scripts/mc_r_cl1007_1_cue_and_dispositions.py": ("R-CL958-1", 1542, ["C4"]),     # CL-1451 (F35)
         "scripts/mc_rcl616_7_tracker.py": ("R-CL616-7", 1630, ["K5"]),                    # CL-1153 (F149)
         "scripts/mc_rcl616_7_tracker_v2.py": ("R-CL616-7", 1630, ["K1", "K4", "K5"]),     # CL-1153 (F149)
+        GF85: ("R-CL797-1", 1612, ["Q-GREEN"]),                                         # CL-797 (F85)
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
@@ -462,3 +466,77 @@ def test_rcl1015_an_unreadable_print_or_red_with_nothing_failing_is_unreadable()
 def test_twin_rcl1015_the_heads_red_reads_accepted_under_its_ruling():
     ok, _why = AR.judge(G1015, {"verdict": "RED", "red_clauses": AR.red_clauses(G1015, out_1015())})
     assert ok
+
+
+# ------------------------------------------------------------ F85 / CL-797: mc_f85_four_steps (R-CL797-1, addendum 1612)
+# (2026-12-21, session A14: curing F219's close red F219-20261120T140358Z-330, the gate's honest Part Q result)
+F85_RECORD = REPO / "artifacts" / "mc_f85_four_steps" / "run_85_2026120300.json"
+
+
+def out_f85(mutate=None):
+    rep = json.loads(F85_RECORD.read_text(encoding="utf-8"))
+    if mutate:
+        mutate(rep)
+    return json.dumps(rep, indent=1, sort_keys=True) + "\n"
+
+
+def _set(part, key, val, seed=None):
+    def m(rep):
+        for s, run in rep["runs"].items():
+            if seed is None or s == seed:
+                run[part]["criteria"][key] = val
+    return m
+
+
+def test_twin_f85_the_recorded_run_reads_red_on_q_green_alone_and_is_accepted_under_r_cl797_1():
+    out = out_f85()
+    assert AR.red_clauses(GF85, out) == ["Q-GREEN"]
+    ok, why = AR.judge(GF85, _res(GF85, out))
+    assert ok and "R-CL797-1" in why and "1612" in why
+
+
+def test_f85_reading_criteria_never_become_clauses():
+    def m(rep):
+        _set("Q", "Q-C2 (reading)", False)(rep)
+        _set("P", "P-C3 (reading)", False)(rep)
+    assert AR.red_clauses(GF85, out_f85(m)) == ["Q-GREEN"]
+
+
+def test_plant_f85_a_part_p_clause_or_another_q_exit_clause_red_fails_naming_it():
+    for part, key in (("P", "P-C1"), ("P", "P-C2"), ("P", "P-RED"), ("P", "P-GREEN"),
+                      ("Q", "Q-C1"), ("Q", "Q-C3"), ("Q", "Q-RED")):
+        out = out_f85(_set(part, key, False, seed="85"))
+        assert AR.red_clauses(GF85, out) == sorted(["Q-GREEN", key])
+        ok, why = AR.judge(GF85, _res(GF85, out))
+        assert not ok and key in why
+
+
+def test_plant_f85_a_failed_reproduction_is_its_own_clause_and_fails():
+    def m(rep):
+        rep["reproduces"] = False
+    out = out_f85(m)
+    assert "reproduction" in AR.red_clauses(GF85, out)
+    assert not AR.judge(GF85, _res(GF85, out))[0]
+
+
+def test_plant_f85_unreadable_prints_are_a_clause_no_entry_accepts():
+    def exit0(rep):
+        rep["exit"] = 0
+    def no_key(rep):
+        del rep["runs"]["85"]["Q"]["criteria"]["Q-RED"]
+    def no_runs(rep):
+        rep["runs"] = {}
+    def not_bool(rep):
+        rep["runs"]["85"]["P"]["criteria"]["P-C1"] = "true"
+    for m in (exit0, no_key, no_runs, not_bool):
+        assert AR.red_clauses(GF85, out_f85(m)) == [AR.UNREADABLE], m.__name__
+    assert AR.red_clauses(GF85, "Traceback (most recent call last):\n") == [AR.UNREADABLE]
+    assert not AR.judge(GF85, _res(GF85, out_f85(exit0)))[0]
+
+
+def test_twin_f85_a_green_run_reads_no_clause_and_a_timeout_is_never_accepted():
+    def green(rep):
+        _set("Q", "Q-GREEN", True)(rep)
+        rep["exit"] = 0
+    assert AR.red_clauses(GF85, out_f85(green)) == []
+    assert not AR.judge(GF85, {"verdict": "TIMEOUT"})[0]

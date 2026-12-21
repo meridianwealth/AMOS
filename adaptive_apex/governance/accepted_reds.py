@@ -468,7 +468,33 @@ def _rcl616_7_tracker_json(out: str) -> Set[str]:
     return _verdict_agrees(rep["verdict"] == "GREEN", {k for k, v in crit.items() if v is False})
 
 
+#: `scripts/mc_f85_four_steps.py`'s EXIT_KEYS, as its pre-registration 092d78a0 names them: the criteria that set
+#: its exit. P-C3 and Q-C2 are "(reading)" criteria, recorded whichever way they fall, and never a clause here
+_F85_EXIT = {"P": ("P-C1", "P-C2", "P-RED", "P-GREEN"), "Q": ("Q-C1", "Q-C3", "Q-RED", "Q-GREEN")}
+
+
+def _f85_four_steps_json(out: str) -> Set[str]:
+    """`scripts/mc_f85_four_steps.py` (F85, session A14, gate ee70a192): one JSON object with `exit`, `reproduces`
+    and `runs` {seed: {"P": {"criteria": {...}}, "Q": {"criteria": {...}}}}. Each exit criterion False on any seed
+    is its own name; `reproduces` False is `reproduction`. No seed, a missing exit criterion, a non-bool, or an
+    `exit` that disagrees with the clauses read is unreadable (fail-closed)."""
+    rep = _json_body(out)
+    if rep is None or not isinstance(rep.get("runs"), dict) or not rep["runs"]:
+        return {UNREADABLE}
+    if not isinstance(rep.get("reproduces"), bool) or rep.get("exit") not in (0, 1):
+        return {UNREADABLE}
+    red: Set[str] = set() if rep["reproduces"] else {"reproduction"}
+    for run in rep["runs"].values():
+        for part, keys in _F85_EXIT.items():
+            crit = ((run or {}).get(part) or {}).get("criteria") if isinstance(run, dict) else None
+            if not isinstance(crit, dict) or any(not isinstance(crit.get(k), bool) for k in keys):
+                return {UNREADABLE}
+            red |= {k for k in keys if crit[k] is False}
+    return _verdict_agrees(rep["exit"] == 0, red)
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "f85_four_steps_json": _f85_four_steps_json,
     "rcl616_7_tracker_json": _rcl616_7_tracker_json,
     "rcl1007_1_print": _rcl1007_1_print,
     "rcl995_1_print": _rcl995_1_print,
@@ -546,6 +572,15 @@ ACCEPTED: Dict[str, AcceptedRed] = {
                                                   frozenset({"K5"}), "rcl616_7_tracker_json"),
     "scripts/mc_rcl616_7_tracker_v2.py": AcceptedRed("R-CL616-7", 1630, "2026-12-14",
                                                      frozenset({"K1", "K4", "K5"}), "rcl616_7_tracker_json"),
+    # R-CL797-1, F85 / CL-797 RULED by Hussain in addendum 1612 ("recommendation taken for 1"; entry by session A14,
+    # 2026-12-21, curing F219's close red F219-20261120T140358Z-330). The ruled recommendation stands on this gate's
+    # Part Q result (research/R-F85-four-steps-CL286-3-CL797-1.md section 4.4, results c11bc198): Q-GREEN fails on
+    # both seeds (a delayed record placed by 15 min still reads a FLAT day as shaped at 0.08 to 0.16), so absence 1
+    # is a REALTIME record. Recorded, not repaired (R3). CL-797 stays OPEN by that ruling, so R-CL958-1's class
+    # cannot carry it. Part P is R-CL286-3's, NOT ruled: any P clause, Q-C1, Q-C3, Q-RED or a failed reproduction
+    # still FAILS
+    "scripts/mc_f85_four_steps.py": AcceptedRed("R-CL797-1", 1612, "2026-12-21",
+                                                frozenset({"Q-GREEN"}), "f85_four_steps_json"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the
