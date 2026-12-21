@@ -91,7 +91,8 @@ INVARIANTS
 PLANTS (each must turn its own invariant RED):
   --plant ruled_only       conditions 2 and 3 removed           -> S2
   --plant wide_window      the match window widened to 10 bars  -> S3
-  --plant guess_small      the noise line removed (k = 0)        -> S4
+  --plant guess_small      the noise line removed (k = 0 and its
+                           floor NOISE_MIN_LOG = 0; CL-1485)     -> S4
   --plant raise_on_corrupt the data layer re-raises              -> S5
   --plant overlap_block    the block's end not cut at the boundary -> P1
   --plant raw_witness      the witness built from the raw series    -> S6
@@ -131,6 +132,14 @@ sys.path.insert(0, REPO)
 
 from adaptive_apex.series import seam_repair as sr          # noqa: E402
 from adaptive_apex.series import split_adjust as sa          # noqa: E402
+
+# CL-1485 (F02, session A14, 2026-12-21): the invariants' SCOPES are read at
+# the noise line the rule DECLARES, captured here before any plant runs. A
+# plant changes the rule under test, never which rows an invariant judges:
+# --plant guess_small set sa.NOISE_K = 0, and S4's scope (z < 0.25 * NOISE_K)
+# then selected nothing, so S4 read RED by starvation, not by a guess applied.
+# Unplanted, these equal sa.NOISE_K, and no healthy verdict or digest moves.
+SCOPE_NOISE_K = sa.NOISE_K
 
 R24 = {
     "red": [
@@ -271,7 +280,7 @@ def part_s(seed: int) -> dict:
 def judge_s(res: dict) -> dict:
     rows = res["rows"]
     seen = [r for r in rows if r["state"] == "RAW" and r["off"] <= 3
-            and r["z_nominal"] >= 2 * sa.NOISE_K]
+            and r["z_nominal"] >= 2 * SCOPE_NOISE_K]
     # S1: an application is never wrong, and a refusal of a seen raw split
     # is only ever the ruled match's or the residual line's stated reason.
     s1 = (len(seen) > 0
@@ -286,7 +295,7 @@ def judge_s(res: dict) -> dict:
     # S4: where the NOISE RULE alone decides (daily, or a factor too small
     # for the witness), a raw split under the noise line is never applied.
     small = [r for r in rows if r["state"] == "RAW" and r["off"] <= 3
-             and r["z_nominal"] < 0.25 * sa.NOISE_K
+             and r["z_nominal"] < 0.25 * SCOPE_NOISE_K
              and (r.get("shape") != "intraday"
                   or abs(math.log(r["ratio"])) < sa.WITNESS_MIN_LOG)]
     s4 = len(small) > 0 and all(r["verdict"] != sa.APPLIED and not r["changed"]
@@ -841,7 +850,12 @@ def _apply_plant(name: str) -> None:
     elif name == "wide_window":
         sr.MATCH_WIN = 10
     elif name == "guess_small":
+        # CL-1485: the WHOLE noise line removed: the multiple AND the floor
+        # (condition 3 refuses |e| < NOISE_MIN_LOG on its own, so k = 0 alone
+        # applied 0 of 150 small rows; both at 0 applied 144 of 150, A7,
+        # research/R-F70-S4-S5-check-wording.md section 4, arm s4_guess)
         sa.NOISE_K = 0.0
+        sa.NOISE_MIN_LOG = 0.0
     elif name == "raise_on_corrupt":
         from adaptive_apex.data_vendors import market_data as md
         from adaptive_apex.data_vendors import split_records as srec
