@@ -3983,6 +3983,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1473": "K14",
     # census reach read a budget table (names -> numbers) as launches
     "CL-1475": "K09",
+    # CMD-006's emit duration vs its 120 s runner limit is recorded and never
+    # read
+    "CL-1476": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
