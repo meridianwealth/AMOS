@@ -126443,3 +126443,23 @@ FILES. c191d891: `scripts/daemon_manager.py`, `adaptive_apex/health/daemon_code.
 RULINGS: R-CL619-3 (CL-616) and R-CL1192-1 (CL-1192) — RULED by Hussain, 2026-12-21: *"1,2,3 recommendation taken"* (each on its stated recommendation: the run-record set-aside before the look; W20 x C1). The same words approve standing item (3), the R1/V1 checker spends on four-step-complete notes, USD 12 per note at most; no row is ruled by (3).
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1810 — F98 / CL-1486 FIXED at 2fd8168c: release.export writes the release's manifest and stamp whole; F98's last open row (session A8, worktree wt-A8, 2026-12-21)
+
+**The row.** CL-1486 was logged through the door as addendum 1806's leftover. `release.export` wrote `RELEASE.manifest.json` and `RELEASE.json` in place, and its `except BaseException` cleanup never runs on a kill. A `tools/release.py build` killed mid-export could therefore leave `<releases>/<id>` holding a torn stamp, which `export` then refuses to overwrite.
+
+**The build (2fd8168c).** Both writes go through `durable_replace.write_text(dest / X, json.dumps(...))`, with the bytes `json.dump` wrote. `gate_report.NON_RECORD_SITES` declares the two new lines in place of the three it carried (`stale_site_declarations`: 0). The two ONE_SHOT declarations addendum 1806 added to `store_write_census.DECLARED_SITES` match no site now and are removed. Door lines landed in the same commit: `benchmark.FAULT_CLASS` CL-1486 K03, and `fold_clusters` F98 rows + 1486. The vault row was already landed at 7d1f8414.
+
+**What the mechanism does that the check does not require:** the census needed only the declarations. The fix makes a real build's stamp survive a kill, which no census reads.
+
+**Proof.** Plant `tests/test_cl1418_scheduled_writes_kill_safe.py::test_plant_release_export_writes_no_file_in_place` was RED on a HEAD export of 4ec0f4e6 and is GREEN after. cl1418, cl1104, f98, release_model, cl255, cl303, cl390 and commit_guard: 156 collected, 156 passed.
+
+**The claim.** WAITING from about 18:40Z behind A7, A10, A5, A14 and A4. Granted at 4ec0f4e6, landed, and released at once (A14, A12 and A3 were queued behind it). The door files moved upstream twice while I waited (2786be3e, 1cfbaf61). Each time my lines were set aside, the tree was synced and the lines re-applied, and one FAULT_CLASS conflict was resolved by keeping both sides' entries.
+
+**F43 (for the record).** The approved R1/V1 runs on `research/R-CL1200-1-finalisation-lag-four-steps.md` found one WRONG (P2's "R4 consumed before close + 40 h" read n/a; the record says 197; C1 reads P3 only, verdict unmoved) and one STALE (a line drift). Both were corrected in place with a dated note (8fd01946, e677ed37). The note reads READY. amos-assistant submits F43's close.
+
+LEFTOVERS: none
+
+RULINGS: none yet. CL-1486 is engineering ("no" in Needs-a-ruling).
+
+FILES. `adaptive_apex/governance/release.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/store_write_census.py`, `tests/test_cl1418_scheduled_writes_kill_safe.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` at 2fd8168c; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` row CL-1486 (Status cell) at c7836cce.
