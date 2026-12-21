@@ -1,0 +1,170 @@
+# R-CL1214-1: how often is the fault-class benchmark run, and how old may a planted proof be? The four steps
+
+Cluster F20-HEALTH-ESTATE, rows CL-1214 (the benchmark is run by no schedule and nothing reads its age) and
+CL-1273 (the discrimination question counts a planted flip of ANY age as standing proof). Session A12,
+worktree wt-A12, 2026-12-21. The previous hand (A10, addendum 1725) left both open as "a number each, his":
+its LEFTOVERS read *"the fault-class benchmark's cadence, a number not yet chosen (one class took 8,231 s)"*
+and *"how old a planted proof may be before a question reads UNPROVEN again, a number not yet chosen"*.
+CL-1273's own ruling cell ties the two: *"the bound's length could be taken from CL-1214's cadence ruling"*.
+So this is ONE ask with two linked numbers. Under Hussain's 2026-12-18 word ("it shouldnt be idle waiting for
+me") it is taken to READY and built PROVISIONAL.
+
+**Four-step: step 1 of 4**
+
+## Route (R4, with file and quote)
+
+The defect claims, each with its file and quote.
+
+CL-1214, vault `05-build/open-items.md`: *"The fault-class benchmark ... is run by no loop or schedule and
+nothing asks how old it is: its last run over every class was 2026-10-03"*. Step 2 of the routing, the
+failing thing's own docstring, `scripts/run_health_benchmark.py`: *"py -3.14 scripts/run_health_benchmark.py
+# seed 1 + a fresh seed"* - a command run by hand; the docstring names no schedule and claims none. Step 3,
+provenance and scope: `adaptive_apex/health/benchmark.py` is register `I31 HC-BENCHMARK`, *"does the checker
+catch the NEXT fault of each kind?"*, the ratified substitute for an independent reader (R-F21-1, addendum
+775). A substitute for review that is never re-run answers the question as of its last run only; clause (b),
+silence is not an explanation, so the claim survives. Step 4, consumers: `question_proof.py`,
+`aimed_plants.hunt_list` and `detector_changes.py` read `artifacts/health_benchmark/history.jsonl`; none reads
+its age (grep of `adaptive_apex/health` for `run_on` comparisons against tonight: none in those three).
+
+CL-1273, `adaptive_apex/health/question_proof.py`, `read_questions`: *"if planted.get(q): state = PLANTED"*,
+where `planted_flips` counts *"for h in history_rows"* with no date test. Its own docstring: *"PLANTED flipped
+to RED or AMBER ... under a benchmark plant the benchmark graded CAUGHT, NOTICED or SHADOW. That is a fault
+planted and a verdict changed, which is discrimination evidence"*. The docstring says what a flip proves and
+says nothing about WHEN it proves it of; the code reads "ever". Clause (c): no declared gap bounds the value.
+
+## Differential
+
+- **G1, no producer:** nothing runs the benchmark, so the record ages. Predicts: no scheduled task, loop or
+  nightly step names `run_health_benchmark.py`; history rows only on days a session ran it.
+- **G2, no reader of age:** the record may age without anyone being told. Predicts: no receipt in the harness
+  ledger names the benchmark's age.
+- **G3, the reader treats old evidence as current (CL-1273):** predicts PLANTED questions whose only plants
+  are months old, and a question whose class was later MISSED still reading PLANTED from an earlier CAUGHT.
+- **G4, the benchmark cannot run unattended at all** (too slow, or fails without a person): predicts long or
+  failed live-store runs. If G4 held, a schedule alone would produce only failures.
+
+The measurements (1.1) find G1, G2 and G3, and bound G4 (a live-store run is slow, about two hours a copy, and
+has completed every time it was started on the live stores). G1 and G2 are CL-1214; G3 is CL-1273; G4 decides
+what a schedule can afford.
+
+## Gap
+
+What is missing: (i) a producer that re-runs the benchmark on a cadence, with its own log; (ii) a nightly
+reading of each class's age that says so when it lapses; (iii) a bound on how old a planted flip may be, and
+supersession by a later run of the same class, in the question that grades PLANTED. What the system does
+today in their absence: the benchmark runs when a session types it (the last run over every class
+2026-10-03); its age is printed nowhere; and `HC.discrimination.questions` (SHADOW) grades 19 questions
+PLANTED, 17 of them on plants 78-80 days old, which also keeps those 19 out of the UNPROVEN list the aimed-plant
+hunt (CL-812) works from.
+
+## Classification
+
+Two NEW NUMBERS in a health decision path (the cadence; the plant-age bound), which the drill's step 6 parks
+for the sitting; Hussain's 2026-12-18 word and the standing rule (a ruling never parks a build) take it to
+READY and build it PROVISIONAL, the numbers marked provisional. No money, venue order, universe or compliance;
+no s51 or s46.3 amendment; no append-only rewrite; no external send. The producer writes only a temporary
+directory and one appended row in `artifacts/health_benchmark/history.jsonl` (its existing behaviour), so
+launching it from the nightly is not a new store write; the machine load it adds is named in 1.1 and is part
+of the ruling.
+
+## Pre-mortem
+
+Assume in a month this failed. Likeliest reasons: (1) the launch was wired but every run died at import or on
+the copy, and nothing read the log, so the age question went AMBER and stayed AMBER, read as noise (CL-1175's
+exact history: three weeks of 0-byte logs); (2) the cadence was too slow, so a broken detector was graded
+PLANTED for weeks (the measured K03 case, 1.1); (3) the age bound was shorter than the cadence plus one failed
+run, so every question flickered UNPROVEN on every missed run and the aimed-plant hunt chased its own noise;
+(4) the runs overlapped (a weekly run taking longer than its period), stacking copies until the disk filled.
+
+## 1. Step 1: break each option alone, on our stores
+
+### 1.1 What the stores show
+
+All measured 2026-12-21 on the live tree's stores (`C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`), code
+at 26d5ab34, script `research`-only, read-only.
+
+- **The record.** `artifacts/health_benchmark/history.jsonl`: 28 rows. 19 on 2026-10-02, 3 on 2026-10-03, 2
+  on 2026-10-04, then one each on 2026-11-29 (a worktree run with no live stores, struck by CL-993), 2026-11-30
+  and 2026-12-01 (both K03 only, on the live stores). The newest run over every class taken on the stores:
+  2026-10-03 (16 classes; K17 and K18 were added 2026-10-04).
+- **Per class, newest planted run (any stores), age at 2026-12-21:** K03 20 d; K09 and K18 22 d (the struck
+  worktree run); K17 78 d; the other 14 classes 79 d.
+- **Cost of a run on the live stores (G4).** `control_seconds` of the two live-store rows: 6,590.9 s and
+  8,231.1 s; worktree and pre-split rows read 56-481 s. One nightly copy on the live stores is therefore about
+  1.8-2.3 hours. A full run is `2 + classes x seeds x 2` copies (every class is twinned, `bm.TWINNED` = all 18):
+  18 classes, the fixed seed and the fresh seed, is 74 copies; at the script's default `--jobs 3` that is about
+  25 waves, roughly 45-57 hours of wall time; at 8 jobs about 10 waves plus the two controls, roughly 23-29
+  hours. The machine has 64 logical processors; the live stores are 9.7 GB (`data`) + 4.6 GB (`artifacts`) and
+  the disk has 1.3 TB free.
+- **The nightly itself.** `data/health/nightly_task/task_results.jsonl`: the nightly starts 02:30 and is seen
+  complete 03:46-04:26 local (limit PT3H); one non-zero exit in the last eight nights (2026-12-17).
+- **The other planted-truth producer's record of failure.** `data/plants/`: the weekly sealed-plant harness
+  (launched by the nightly, I23) wrote no verdicts for 2026-11-15, 11-22, 11-29 and 12-06 (CL-1175: an import
+  error and lost output), then verdicts 2026-12-13 and 12-20. Four dark weeks in the last ten: a scheduled
+  producer of this kind on this machine has failed for weeks at a time.
+- **How fast the detectors change.** `git log --since=2026-10-04` over `adaptive_apex/health`,
+  `scripts/run_health_checker.py` and `amos_health_checker_v10.yaml`: 874 commits in 78 days, on 50 of the 78
+  days; weekly counts 7 to 215 (median 68).
+- **What a detector regression looks like.** K03 (BUILT-NOT-CALLED) was CAUGHT on 2026-10-03 and MISSED on
+  the live stores 2026-11-30 ("K03 seed 1: was CAUGHT, now MISSED"), CAUGHT again 2026-12-01 after its fix
+  (CL-993). One class regression found in 78 days, found only because someone ran it.
+- **CL-1273's census today.** The module's own `planted_flips`, per history row, newest `run_on` per question:
+  19 questions PLANTED, ages [20, 22, 78, 78, 78, 78, 79 x 12, 80] days. Still PLANTED under an age bound of 7
+  or 14 days: 0; 21 days: 1; 28 or 56 days: 2; 90 days: 19.
+- **The aimed record** (`artifacts/aimed_plants/history.jsonl`, CL-812): 10 rows, all 2026-11-19..20, two
+  families; ARCH.append_only newest PROVEN 2026-11-20 (31 d). `question_proof.receipt_from` treats a family
+  whose newest aimed run is PROVEN as covering its UNPROVEN ids with no age bound: the same defect as CL-1273,
+  on the second record (CL-1214's dated note of 2026-12-09).
+
+### 1.2 The options, each broken alone
+
+Cadence of the producer (CL-1214):
+
+- **C-0, no schedule; an age reading only.** Breaks on the record: 78 days unrun with a session per day in the
+  estate; an age alarm with no producer is AMBER forever after the first lapse (pre-mortem 1). Detects, never
+  cures.
+- **C-1, a full run nightly.** 74 copies a night at about 2 hours each cannot finish in 24 hours below about 7
+  jobs, and runs would stack. Breaks on G4.
+- **C-7, a full run weekly**, launched by the nightly on one weekday, detached, at 8 jobs: about a day of wall
+  time in each seven; one copy set of 8 x ~14 GB at a time. Fits. Its break: a broken detector waits up to 7
+  days (mean about 3.5) plus the run's own day to be seen, and a failed week (the plant harness's measured
+  4-in-10) doubles it.
+- **C-7R, a rotation**: a third of the classes each night over three nights a week, or one class a night over
+  18 nights. Costs 2 controls per launch (the controls are the noise baseline, `bm.noise_keys`), so a
+  per-night slice of k classes costs `2 + 4k` copies against a weekly full run's `2 + 72` for all 18: at k = 1,
+  18 launches cost 108 copies against 74, and each class is seen every 18 days, not 7. Breaks on cost per
+  class-visit.
+- **C-28, monthly full.** Cheap; a broken detector waits up to 28 days. On the record the one regression (K03)
+  sat unseen for most of 58 days; monthly would have caught it in at most 28. Breaks against the estate's other
+  planted-truth measure, which is weekly (I23 HC-PLANT-WEEKLY).
+- **C-chg, on change**: run a class when its detector's code changes. Breaks: the benchmark plants by CLASS,
+  not by question (question_proof's docstring: *"the benchmark plants by class, not by question"*), so no
+  class-to-file map exists; the coarse proxy (any change under `adaptive_apex/health`) fires on 50 of 78 days,
+  i.e. nearly nightly, which is C-1's cost.
+
+Age bound on a planted flip (CL-1273):
+
+- **B-inf, today's rule (any age).** Broken on the census: 17 of 19 PLANTED on plants 78-80 days old, and the
+  K03 detector was MISSED on 2026-11-30 while every K03 flip of 2026-10-02..03 kept its questions PLANTED.
+- **B-head, same code head only.** 874 health commits in 78 days: every plant would lapse within a day or two;
+  the question would read UNPROVEN almost always, and the aimed-plant hunt would aim at everything. Breaks.
+- **B = cadence (7 d).** No tolerance for one failed or late run: with a producer that has failed four weeks in
+  ten, questions would flicker UNPROVEN about four weeks in ten (pre-mortem 3).
+- **B = 2 x cadence (14 d).** Tolerates one failed run; two in a row (the plant harness's measured spell of
+  four) still lapses, which is then a true statement: nothing has re-proved the detector in two weeks.
+- **B = 4 x cadence (28 d).** Rarely flickers; a broken detector reads PLANTED for up to four weeks after a
+  rerun would have shown it MISSED, UNLESS a later run of the same class supersedes the earlier flip (below).
+- **Supersession, independent of the bound.** A question flipped by class K's plant on day d and NOT flipped
+  by class K's planted run on a later day d' (the class was planted again and the question stayed GREEN, or the
+  class was MISSED) has newer evidence against it. Today `planted_flips` counts the older flip regardless. This
+  is not a number; it is the reading of "newest evidence first", and the census shows it bites (K03).
+
+### 1.3 Found while measuring, not the ruling's question
+
+- `question_proof.receipt_from`'s aimed-family cover has the same unbounded age (1.1, last item). It belongs
+  to the same reading and takes the same bound in the build; it is not a separate number.
+- The struck 2026-11-29 worktree row (30 NOT PLANTED, no stores) is still read by `planted_flips` and by
+  `hunt_list`. Its stores block says `live: None` like the 2026-10 rows (the field post-dates them), so it
+  cannot be dropped by that field alone; `head` d2eb8a15/9343e67e is named in CL-993. Not built here: a reader
+  that drops rows by `stores.live is False` is the honest rule and drops nothing today, since the field was not
+  written as False on that row. Recorded, not acted on.
