@@ -96,7 +96,7 @@ class Window:
     excess_mean: float
     excess_sd: float
     lower: float                 #: P2's lower 95% bound on the mean excess per period
-    months: float                #: calendar months the window spans, (end - start) / 30.4375 days
+    months: float                #: calendar months the window's n returns cover: (end - start) x n / (n - 1) / 30.4375 days
 
     @property
     def met(self) -> bool:
@@ -193,8 +193,11 @@ def windows(series: Sequence[Tuple[str, float, float]], *, size: int = WINDOW) -
         sd = statistics.stdev(ex) if len(ex) > 1 else 0.0
         lower = mean - _z95() * sd / math.sqrt(len(ex))
         span = (date.fromisoformat(blk[-1][0][:10]) - date.fromisoformat(blk[0][0][:10])).days
+        # F53 / CL-1160 (2026-12-21, A1): n returns span n - 1 date intervals, and each return covers one
+        # interval, so the n returns cover span x n / (n - 1) days (was span: periods a month n/(n-1) high).
+        cover = max(span, 1) * len(blk) / max(len(blk) - 1, 1)
         out.append(Window(blk[0][0], blk[-1][0], len(blk), bm, 0.0, hm, better, mean, sd, lower,
-                          max(span, 1) / 30.4375))
+                          cover / 30.4375))
     return out
 
 
@@ -252,13 +255,26 @@ def reliance(decisions: Sequence[Decision], asks: Mapping[str, str], window: Win
                     shares, med, len(days))
 
 
-def record_ask(root: str, *, item: str, klass: str, asked_on: str, by: str) -> dict:
-    """Append one dated ask (an item put to Hussain with a recommendation) to `ASKS_REL`. The day is passed
-    in, never read from a clock. One record per open (F98)."""
+def record_ask(root: str, *, item: str, klass: str, asked_on: str, recorded_on: str, by: str,
+               witness: Optional[str] = None) -> dict:
+    """Append one dated ask (an item put to Hussain with a recommendation) to `ASKS_REL`. Both days are passed
+    in, never read from a clock. One record per open (F98).
+
+    R-CL1227-1 (PROVISIONAL, research/R-F53-7-stage1-asks.md §3.6): the row carries the day it was RECORDED.
+    An ask dated before its recording is a back-filled record; it is refused unless it names a `witness` (the
+    git commit that first carried the ask), which bounds the ask from below, so its time to decide reads long,
+    never short. Callers: `tools/record_ask.py` (CL-1124)."""
     if klass not in CLASSES:
         raise ValueError(f"class {klass!r} is not one of {CLASSES}")
-    date.fromisoformat(asked_on[:10])
-    row = {"item": item, "class": klass, "asked_on": asked_on[:10], "by": by}
+    a, r = date.fromisoformat(asked_on[:10]), date.fromisoformat(recorded_on[:10])
+    if a > r:
+        raise ValueError(f"asked_on {asked_on[:10]} is after recorded_on {recorded_on[:10]}")
+    if a < r and not (witness or "").strip():
+        raise ValueError(f"ask {item} dated {asked_on[:10]} but recorded {recorded_on[:10]}: a back-filled ask "
+                         "needs a witness commit (R-CL1227-1)")
+    row = {"item": item, "class": klass, "asked_on": asked_on[:10], "recorded_on": recorded_on[:10], "by": by}
+    if witness:
+        row["witness"] = witness.strip()
     p = os.path.join(root, ASKS_REL)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open_append(p, "a", encoding="utf-8") as fh:
@@ -283,6 +299,10 @@ def read_asks(root: str, run_on: str) -> Dict[str, str]:
         except (ValueError, TypeError):
             continue
         d = str(row.get("asked_on", ""))[:10]
+        rec = str(row.get("recorded_on", ""))[:10]
+        # R-CL1227-1: a row without its recording day (or recorded after run_on) cannot time a decision.
+        if not rec or rec > run_on[:10] or (d < rec and not row.get("witness")):
+            continue
         if d and d <= run_on[:10] and row.get("item"):
             out[row["item"]] = min(out.get(row["item"], d), d)
     return out
@@ -342,9 +362,17 @@ def continuation(window: Window, *, equity_gbp: Optional[float], cost: Optional[
         return Continuation(UNMEASURED, "the venue book's GBP equity is unmeasured, so the improvement in "
                                         "pounds at the deployed capital is unmeasured", None,
                             cost.gbp_per_month)
+    # F53 / CL-1174 (2026-12-21, A1): an infinite, NaN or negative equity is not a reading.
+    if not math.isfinite(equity_gbp) or equity_gbp < 0:
+        return Continuation(UNMEASURED, f"the venue equity {equity_gbp!r} is not a usable reading", None,
+                            cost.gbp_per_month)
+    from adaptive_apex.testing.t1_paper import PAPER_WEIGHT
     per_month = window.n / window.months
-    low = window.lower * per_month * equity_gbp
+    # R-CL1182-1 (PROVISIONAL, research/R-F53-7-stage1-asks.md §3.4): S1-1's window is PAPER, so its excess is
+    # priced at T-R8's paper-to-live rate, read from its owner, until a pilot measures the ratio.
+    low = window.lower * per_month * equity_gbp * PAPER_WEIGHT
     st = MET if low > cost.gbp_per_month else NOT_MET
     return Continuation(st, f"window {window.start}..{window.end}: improvement LOW GBP {low:,.2f} a month "
-                            f"({per_month:.1f} periods a month at GBP {equity_gbp:,.2f}) against GBP "
-                            f"{cost.gbp_per_month:,.2f} ({cost.basis})", low, cost.gbp_per_month)
+                            f"({per_month:.1f} periods a month at GBP {equity_gbp:,.2f}, paper at "
+                            f"{PAPER_WEIGHT:g} of live, T-R8) against GBP {cost.gbp_per_month:,.2f} "
+                            f"({cost.basis}; agent compute not included, R-CL1219-1)", low, cost.gbp_per_month)

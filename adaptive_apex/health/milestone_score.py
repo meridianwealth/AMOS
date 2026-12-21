@@ -83,6 +83,7 @@ from __future__ import annotations
 
 import glob
 import json
+import math
 import os
 import re
 from dataclasses import asdict, dataclass, field
@@ -111,7 +112,9 @@ HISTORY_REL = os.path.join("data", "health", "milestone_scores.jsonl")
 #: is 2026-11-13, so no row was written under (b) carrying version 1.
 #: ~~CRITERIA_VERSION = 2~~ *(2026-11-17, F53 / CL-746: version 3 = the three ruled §42
 #: criteria for measures 1, 5 and 6, read by `health/s42_instruments.py`.)*
-CRITERIA_VERSION = 3
+#: ~~CRITERIA_VERSION = 3~~ *(2026-12-21, F53 hand #7 / R-CL1182-1, PROVISIONAL, session A1: version 4 = S1-6
+#: prices paper excess at T-R8's paper-to-live rate, research/R-F53-7-stage1-asks.md §3.4.)*
+CRITERIA_VERSION = 4
 
 #: version -> the 16-hex criteria fingerprint it was landed with. Version 1
 #: predates the fingerprint and is not reproducible from this module. A new
@@ -119,6 +122,7 @@ CRITERIA_VERSION = 3
 CRITERIA_FINGERPRINTS: Dict[int, str] = {
     2: "21a3712ab2045d2a",
     3: "25e2d634784f0790",   # CL-746: S1-1, S1-5, S1-6 read as ruled
+    4: "2f9d0c0cdbd5cfb9",   # R-CL1182-1 (PROVISIONAL): S1-6 at T-R8's paper-to-live rate
 }
 
 #: R-F53-2, CHOSEN A PRIORI: one quarter. The DoD guidebook's experts put a
@@ -237,7 +241,9 @@ class MilestoneScore:
     def exit_evidence_complete(self) -> bool:
         """Non-compensatory: every measure MET, and at least one MET resting
         on paper-or-better evidence (the negative clause's mode rule)."""
+        # F53 / CL-1220 (2026-12-21, A1): a scorer out of step with its contract cannot certify an exit.
         return (bool(self.readings)
+                and not self.integrity
                 and all(r.state == MET for r in self.readings)
                 and any(r.mode in PAPER_OR_BETTER for r in self.readings))
 
@@ -252,6 +258,11 @@ class MilestoneScore:
 # Small readers of the records. Dates are ISO strings; comparison is lexical.
 # --------------------------------------------------------------------------
 
+#: F53 / CL-1275 (2026-12-21, A1): path -> rows `_jsonl` could not parse during the current `score`; `score`
+#: resets it and names every entry as an integrity finding, so a torn row never shortens a reading in silence.
+_SKIPPED: Dict[str, int] = {}
+
+
 def _jsonl(path: str) -> List[dict]:
     if not os.path.exists(path):
         return []
@@ -263,6 +274,7 @@ def _jsonl(path: str) -> List[dict]:
                 try:
                     out.append(json.loads(line))
                 except ValueError:
+                    _SKIPPED[path] = _SKIPPED.get(path, 0) + 1
                     continue
     return out
 
@@ -271,12 +283,40 @@ def _age_days(as_of: str, run_on: str) -> int:
     return (date.fromisoformat(run_on[:10]) - date.fromisoformat(as_of[:10])).days
 
 
+def _day(as_of) -> Optional[date]:
+    """The record's day, or None when `as_of` is not an ISO date (CL-1277)."""
+    try:
+        return date.fromisoformat(str(as_of)[:10])
+    except ValueError:
+        return None
+
+
 def _stale(reading: Reading, run_on: str) -> Reading:
     """A reading whose record is past its shelf life is carried as STALE,
-    with the reading it would have been beside it."""
-    if reading.as_of is None or reading.state == UNMEASURED:
+    with the reading it would have been beside it.
+
+    F53 hand #7 (2026-12-21, A1): a record that is not current evidence on `run_on` reads UNMEASURED, never
+    its state: one dated AFTER run_on (CL-1221, POSTDATES_RUN), an undated MET (CL-1221: the one reading the
+    exit verdict could rest on), and an as_of that is not a date (CL-1277: before, `_age_days` raised and the
+    whole receipt read ERROR "goal contract unreadable")."""
+    if reading.state == UNMEASURED:
         return reading
+    if reading.as_of is None:
+        if reading.state != MET:
+            return reading
+        return Reading(reading.measure, UNMEASURED, "NO_RECORD", reading.mode, None, reading.sources,
+                       reading.criterion, "the MET carries no record date, so it cannot be current evidence",
+                       last=f"{reading.state}: {reading.detail}")
+    if _day(reading.as_of) is None:
+        return Reading(reading.measure, UNMEASURED, "NO_RECORD", reading.mode, reading.as_of, reading.sources,
+                       reading.criterion, f"the record's as_of {reading.as_of!r} is not a date",
+                       last=f"{reading.state}: {reading.detail}")
     age = _age_days(reading.as_of, run_on)
+    if age < 0:
+        return Reading(reading.measure, UNMEASURED, "POSTDATES_RUN", reading.mode, reading.as_of,
+                       reading.sources, reading.criterion,
+                       f"record dated {reading.as_of} is after the scoring date {run_on[:10]}",
+                       last=f"{reading.state}: {reading.detail}")
     if age <= SHELF_LIFE_DAYS:
         return reading
     return Reading(reading.measure, UNMEASURED, "STALE", reading.mode,
@@ -327,7 +367,8 @@ _S16 = ("3aba9aa8 + 513b23c6 (RULED): the lower bound of S1-1's monthly "
         "improvement over the better comparator, at the deployed capital, must "
         "exceed the running cost (GBP 100 a month, rate 0, a dated input); a "
         "zero-edge book is NOT_MET at any cost. Capital is the venue book's GBP "
-        "equity (P5, provisional)")
+        "equity (P5, provisional); paper excess is priced at T-R8's paper-to-live "
+        "rate, t1_paper.PAPER_WEIGHT (R-CL1182-1, PROVISIONAL)")
 
 
 def _cache_name(symbol: str) -> str:
@@ -501,21 +542,39 @@ def read_continuation(root: str, run_on: str, measure: str) -> Reading:
     if not ws:
         return _awaiting(measure, n, _S16, "")
     w = ws[-1]
-    equity = None
+    equity, why = None, "no T2 status record"
     st = os.path.join(root, T2_STATUS_REL)
     if os.path.exists(st):
         with open(st, encoding="utf-8") as fh:
             doc = json.load(fh)
         if str(doc.get("as_of", ""))[:10] <= run_on[:10]:
-            vals = [((v or {}).get("reading") or {}).get("equity_gbp")
-                    for v in ((doc.get("framework") or {}).get("book") or {}).values()]
-            vals = [float(x) for x in vals if isinstance(x, (int, float)) and not isinstance(x, bool)]
-            equity = sum(vals) if vals else None
+            equity, why = _venue_equity(doc)
     c = S.continuation(w, equity_gbp=equity, cost=S.cost_on(S.read_costs(root), w.end))
+    if equity is None:
+        c = S.Continuation(c.state, f"{c.detail} ({why})", c.improvement_low_gbp, c.cost_gbp)
     reason = "FAILED" if c.state == NOT_MET else (MET if c.state == MET else "NO_RECORD")
     return Reading(measure, c.state, reason, "PAPER" if c.state != UNMEASURED else None,
                    w.end, (T1_STATE_REL, T2_STATUS_REL, S.COST_REL), _S16,
                    f"{c.detail}; {_witness_note(root)}")
+
+
+def _venue_equity(doc: Mapping) -> Tuple[Optional[float], str]:
+    """S1-6's venue equity: the sum over EVERY venue book in the T2 status, or None with the venues that carry
+    no finite equity named. F53 / CL-1126 (2026-12-21, A1): the sum used to keep only the measured books, so an
+    UNMEASURED IBKR book dropped out and an IBKR-only book was priced at Kraken's equity."""
+    book = (doc.get("framework") or {}).get("book") or {}
+    vals, missing = [], []
+    for venue, v in sorted(book.items()):
+        x = ((v or {}).get("reading") or {}).get("equity_gbp")
+        if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x):
+            vals.append(float(x))
+        else:
+            missing.append(str(venue))
+    if not book:
+        return None, "the T2 status carries no venue book"
+    if missing:
+        return None, f"venue book(s) {', '.join(missing)} carry no measured equity"
+    return sum(vals), ""
 
 
 def _witness_note(root: str) -> str:
@@ -542,7 +601,8 @@ def read_prl_trail(root: str, run_on: str, measure: str) -> Reading:
         return Reading(measure, UNMEASURED, "NO_RECORD", None, None, sources,
                        crit, "no resolved creation prediction on or before "
                        f"{run_on}")
-    as_of = max(str(r.get("run_on")) for r in preds)
+    # CL-1277: only DATED rows date the reading (str(None) sorted above every date and read as 'None').
+    as_of = max((str(r["run_on"]) for r in preds if r.get("run_on")), default=None)
     inadmissible = [r for r in resolved if r.get("registered_before_run") is not True]
     if inadmissible:
         return Reading(measure, NOT_MET, "FAILED", "REPLAY", as_of, sources,
@@ -747,10 +807,12 @@ def read_stage1_gate(root: str, run_on: str, measure: str) -> Reading:
         return Reading(measure, NOT_MET, "FAILED", "SIMULATION", as_of, (rel,),
                        crit, f"gate run {as_of} did not pass: {reasons}")
     if GROUND_TRUTH_INSTRUMENT is None:
+        # R-CL1123-1 (PROVISIONAL, research/R-F53-7-stage1-asks.md §3.1): §46.7's own words, not "no store".
         return Reading(measure, UNMEASURED, "NO_INSTRUMENT", "SIMULATION",
-                       as_of, (rel,), crit, f"gate run {as_of} passed; M14's "
-                       "ground-truth set has no store, so recall is not yet "
-                       "measured against it")
+                       as_of, (rel,), crit, f"gate run {as_of} passed; §46.7 is NOT "
+                       "SATISFIABLE by the registered breadth-thrust detector (no universe "
+                       "reaches 300 effective positives: scripts/size_ground_truth_operating_point.py), "
+                       "a finding about the detector; M14 needs a detector that can reach the floor")
     return Reading(measure, MET, "MET", "SIMULATION", as_of, (rel,), crit,
                    f"gate run {as_of} passed")
 
@@ -1093,11 +1155,17 @@ def measure_key(text: str) -> str:
     return text.split(" (", 1)[0].strip().lower()
 
 
-def current_milestone(versions: Sequence[dict]) -> Tuple[int, Optional[dict]]:
+def current_milestone(versions: Sequence[dict],
+                      run_on: Optional[str] = None) -> Tuple[int, Optional[dict]]:
     """The newest RATIFIED contract version and its current milestone: the
-    stage-scoped milestone line not marked completed."""
+    stage-scoped milestone line not marked completed.
+
+    F53 / CL-1276 (2026-12-21, A1): with `run_on`, only a version dated on or before it is in force, so a
+    re-score of a past date reads the contract as it stood then, not today's."""
     for v in reversed(list(versions)):
         if not v.get("ratified_by") or v.get("provisional") is True:
+            continue
+        if run_on is not None and str(v.get("version_date", ""))[:10] > run_on[:10]:
             continue
         for line in v.get("lines", []):
             if (str(line.get("line_id", "")).startswith("M")
@@ -1114,7 +1182,8 @@ def score(root: str, run_on: str,
     path = os.path.join(root, CONTRACT_REL)
     with open(path, encoding="utf-8") as fh:
         versions = json.load(fh)
-    version, line = current_milestone(versions)
+    version, line = current_milestone(versions, run_on)
+    _SKIPPED.clear()
     if line is None:
         return MilestoneScore(run_on, "(none)", version, (),
                               ("no ratified contract version names a current "
@@ -1137,7 +1206,12 @@ def score(root: str, run_on: str,
             integrity.append(f"reader for '{key}' raised {type(exc).__name__}")
             r = Reading(text, UNMEASURED, "READER_ERROR", None, None, (), "—",
                         f"reader raised {type(exc).__name__}: {exc}")
+        if r.as_of is not None and _day(r.as_of) is None:
+            integrity.append(f"reader for '{key}' gave as_of {r.as_of!r}, not a date (CL-1277)")
         readings.append(_stale(r, run_on))
+    for path, n in sorted(_SKIPPED.items()):
+        integrity.append(f"{n} unparsable row(s) skipped in {os.path.relpath(path, root)} (CL-1275)")
+    _SKIPPED.clear()
     for key in sorted(set(readers) - seen):
         integrity.append(f"reader '{key}' has no measure in contract v{version}")
     if readers is READERS:

@@ -168,7 +168,7 @@ def test_twin_accepted_and_decided_inside_two_days_reads_met(tmp_path, monkeypat
     dec = _decisions([(k, "ACCEPT") for k in S.CLASSES])
     monkeypatch.setattr(M, "s42_decisions", lambda root, run_on: dec)
     for d in dec:
-        S.record_ask(str(tmp_path), item=d.item, klass=d.klass, asked_on="2026-11-19", by="test")
+        S.record_ask(str(tmp_path), item=d.item, klass=d.klass, asked_on="2026-11-19", recorded_on="2026-11-19", by="test")
     r = _read(M.read_reliance, tmp_path, ds[-1], R)
     assert r.state == "MET", r
 
@@ -178,7 +178,7 @@ def test_unread_answers_never_count_as_accepts_for_met(tmp_path, monkeypatch):
     dec = _decisions([("rulings", "ACCEPT")] * 3 + [("rulings", "UNREAD")])
     monkeypatch.setattr(M, "s42_decisions", lambda root, run_on: dec)
     for d in dec:
-        S.record_ask(str(tmp_path), item=d.item, klass=d.klass, asked_on="2026-11-20", by="test")
+        S.record_ask(str(tmp_path), item=d.item, klass=d.klass, asked_on="2026-11-20", recorded_on="2026-11-20", by="test")
     assert _read(M.read_reliance, tmp_path, ds[-1], R).state == "UNMEASURED"
 
 
@@ -193,15 +193,15 @@ def test_a_slow_median_is_a_measured_fail(tmp_path, monkeypatch):
     ds = _with_window(tmp_path)
     dec = _decisions([("rulings", "ACCEPT")], start="2026-11-30")
     monkeypatch.setattr(M, "s42_decisions", lambda root, run_on: dec)
-    S.record_ask(str(tmp_path), item=dec[0].item, klass="rulings", asked_on="2026-11-20", by="test")
+    S.record_ask(str(tmp_path), item=dec[0].item, klass="rulings", asked_on="2026-11-20", recorded_on="2026-11-20", by="test")
     assert _read(M.read_reliance, tmp_path, ds[-1], R).state == "NOT_MET"
 
 
 def test_record_ask_refuses_an_unruled_class_and_reads_the_earliest(tmp_path):
     with pytest.raises(ValueError):
-        S.record_ask(str(tmp_path), item="CL-1", klass="trading", asked_on="2026-11-20", by="t")
-    S.record_ask(str(tmp_path), item="CL-1", klass="rulings", asked_on="2026-11-22", by="t")
-    S.record_ask(str(tmp_path), item="CL-1", klass="rulings", asked_on="2026-11-20", by="t")
+        S.record_ask(str(tmp_path), item="CL-1", klass="trading", asked_on="2026-11-20", recorded_on="2026-11-20", by="t")
+    S.record_ask(str(tmp_path), item="CL-1", klass="rulings", asked_on="2026-11-22", recorded_on="2026-11-22", by="t")
+    S.record_ask(str(tmp_path), item="CL-1", klass="rulings", asked_on="2026-11-20", recorded_on="2026-11-20", by="t")
     assert S.read_asks(str(tmp_path), "2026-11-30") == {"CL-1": "2026-11-20"}
     assert S.read_asks(str(tmp_path), "2026-11-19") == {}
 
