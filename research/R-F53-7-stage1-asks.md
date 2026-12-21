@@ -202,3 +202,67 @@ Live stores read-only at `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, code
   what an effective-N floor exists to prevent. And 46.2 says 176, 46.3 says 180: the "registered size"
   is not even one number.
 - **O3 report both, gate on scored.** Same verdict as O1; the second figure explains the gap.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — research at each break, graded, quoted from full text
+
+External sources were fetched by a research-leg agent on 2026-12-21. Its fetch limits, stated: no PDF
+text could be read (FDA 2018 Q&A, MHRA 2018 guide, Lan-DeMets scan), PMC/SSRN/Wiley returned 403, and
+quotes were capped at 125 characters. Our own governing texts were read in full from the vault and code.
+A source marked ABSTRACT or SECONDARY below is NOT USED to decide anything; it is listed so the next
+reader knows it was looked for.
+
+| # | Source | Grade | Read | Quote | Bears on |
+|---|---|---|---|---|---|
+| V1 | ARCH-06 §46.7, vault `01-architecture/S46-probability-and-stress-assessment.md` | governing text | full | "Where the bound shows a detector cannot reach 300 effective positives at any universe size, the clauses are not satisfiable by that detector. That is a finding about the detector and shall be recorded as one. It is not grounds for amending this section." | 1123 O4 |
+| V2 | ARCH-06 §46.3, same note, line 79 | governing text | full | "The register is sized at 180 scenarios in 46 families, and the gate's effective count is computed from it; a register that falls below that size cannot satisfy 46.5 whatever the verdicts." | 1253 |
+| V3 | same note, line 179 | governing text | full | "The binding costs are coverage - 176 scenarios scored, each requiring the system to expose a channel through which its stressor can be applied" | 1253 (a second size) |
+| V4 | `adaptive_apex/testing/t1_paper.py` `EXCHANGE_RATE_RULING` | ruled (addendum 142) | full | "T-R8 ... paper provisionally 0.5 of live until the first pilot measures the ratio" | 1182 |
+| V5 | `config/s42_running_cost.yaml` basis (ledger note 513b23c6) | his statement | full | "monthly cost we only pay for eodhd which is 100 GBP a month" | 1219 |
+| V6 | `adaptive_apex/testing/containment.py` | provisional by its own text | full | "the ruling that makes containment THE gate is requested when real paper dispersion exists (addendum 295) — until then this result is provisional" | 1125 |
+| T1 | Howard, Ramdas, McAuliffe & Sekhon 2021, *Annals of Statistics* (quoted by A10, `research/R-F53-S1-breadth.md` §7, full text) | A | full | "A confidence sequence is a sequence of confidence intervals that is uniformly valid over an unbounded time horizon." | 1159 O3 |
+| G1 | gsDesign technical manual, keaven.github.io/gsd-tech-manual/testing.html | B-like: open-source manual, nothing sold, not peer-reviewed | full | "Thus, we are testing 5 times at a nominal 0.025 level at five equally spaced analyses." / "At 5 equally-spaced analyses, this increases to 0.071, nearly triple the nominal level used for testing at each analysis." | 1159 O0 leak |
+| G2 | Lan & DeMets 1983, *Biometrika* 70(3) | A | ABSTRACT, NOT USED | "These methods require that the total number of decision times be specified in advance." | 1159 O5 (K fixed) |
+| G3 | Pocock 1977, *Biometrika* 64(2) | A | ABSTRACT, NOT USED | "The design problem of determining the required size and number of groups is also considered." | 1159 O5 |
+| G4 | de Heide & Grünwald, arXiv 1708.08278 (ar5iv) | E: preprint as fetched | full (first 100k chars) | "resilience to optional stopping can break down" | **the other way**: whether looks must be fixed at all (Bayesian view; not a type-I claim) |
+| M1 | MHRA Inspectorate blog, "GMP data integrity: a new look at an old topic, part 2" (2015) | A: the regulator's own inspectorate | full | "removes the need for staff to use loose scraps of paper, / or their memory, to retain information for retrospective completion in the official record." / "may result in an incentive for staff to 'back date' the time / of the check" | 1227 O1 |
+| M2 | FDA Law Blog (Hyman Phelps) 2018, quoting MHRA 2018 | SECONDARY, NOT USED | secondary | "it is accepted that this countersigning step will be retrospective." | **the other way**: one retrospective step is tolerated (1227 O3) |
+| M3 | FDA Data Integrity Q&A 2018 | A | NOT READ (PDF), NOT USED | — | 1227 |
+| K1 | Galili et al., "Design effect", WikiJournal of Science | A-: peer-reviewed, not replicated | full (100k of 130k chars) | "defined by Kish in 1965, is calculated by dividing the original sample size by the design effect." / "Deff may be used when planning a future data collection" | 1253 (both uses exist) |
+| K2 | Sarig et al. (Meta) "balance", arXiv 2307.06024 | B-like: vendor documents its own free tool | full | Kish's deff is "a widely known and commonly used design effect measure for the potential impact that weights might have" (built from each sampled unit's weight: the realised sample) | 1253 O1 |
+| K3 | ESS Round 3 sampling guidelines | A-ish | NOT READ (snippet), NOT USED | "n_net=n_eff*DEFF=1,500*DEFF" | **the other way**: a PLANNED n_eff (1253 O2's reading) |
+| P1 | Perold 1988, JPM, "The implementation shortfall: paper versus reality" | A | NOT REACHED, NOT USED | — | 1182 |
+| P2 | Frazzini, Israel & Moskowitz, "Trading Costs of Asset Pricing Anomalies", AQR | B: AQR runs money in these styles | ABSTRACT, NOT USED | "our trading cost estimates are many times smaller ... than those claimed in the literature" | **the other way** on 1182: the paper-to-live gap may be small at scale |
+| P3 | Arnott, Wu & Kalesnik 2017, Research Affiliates | B: sells factor indices | SECONDARY, NOT USED | "the culprit appears to be the real-world costs of implementation." | 1182 |
+
+### 2.1 What the sources settle at each break
+
+- **R-CL1123-1.** V1 decides it: O4 (amend the measure because the detector cannot reach the floor) is
+  the exact act §46.7 says the finding is "not grounds for". The governing route is to record the
+  finding ABOUT THE DETECTOR and give M14 a detector that can reach 300 effective positives, whose
+  construction method is registered before any run (M14 build step 2, milestone-plan). O2 (a REACHABLE
+  point at lower 0.5) is a different detector in name only (addendum 37). O1's detail text hides V1's
+  finding: the reading should say NOT SATISFIABLE BY THIS DETECTOR, not "no store".
+- **R-CL1125-1.** V6: the own-fill floor is provisional by its own text, awaiting the ruling "that
+  makes containment THE gate". No external source settles which floor an exit uses; it is an owner
+  question. O3 (report the binding count) is engineering's either way.
+- **R-CL1159-1.** G1 (B-like, full text) confirms O0's leak by the arithmetic A10 measured (5 looks
+  at 0.025 one-sided → 0.071; 12 looks at 63 periods → 0.47 measured). G2 and G3 (A, abstract only,
+  NOT USED) say K is fixed in group-sequential designs; T1 (A) offers the anytime-valid alternative.
+  G4 argues looks need not be fixed under a subjective Bayesian reading; it makes no type-I claim, so
+  it does not reach a 5% false-pass criterion. The decision stands on T1 + G1 + A10's D measurement.
+- **R-CL1182-1.** No external source was reached in full text; the decision rests on V4 alone (a
+  ruled owner) and R4 clause (a). P2 (abstract, the other way) is a reason to MEASURE the ratio early,
+  not to assume par.
+- **R-CL1219-1.** V5 is his own statement and scopes the figure to subscriptions "we pay"; whether
+  the agent subscription is in it is his fact. No source can supply the figure.
+- **R-CL1227-1.** M1 (A, full) names back-dating as the failure a retrospective record invites, so O1
+  is out. M2 (secondary, the other way) shows a regulator tolerating one retrospective step, which is
+  O3's shape: a later record admitted on an independent witness. M3 was not read.
+- **R-CL1253-1.** K1 and K2 (full): n_eff divides "the sample size" by deff; K2's construction is on
+  the realised units, which is O1 (the scored count). K3 (not read, the other way) shows a PLANNED
+  n_eff exists as a design target, which is how §46.3's "the effective count this size yields" reads:
+  a sizing statement, not the gate's coverage test. That reading reconciles V2 with the code: §46.3
+  sizes the register; §46.2/§46.5 test coverage on what was scored. Line 179's 176 is a stale count
+  (the register was re-sized to 180 on 2026-08-14 by V2's own bracket).
