@@ -424,3 +424,16 @@ agree with section 9 to within 0.001. Section 9's reported HARD-world cost repro
 
 **Agreement:** as section 9. **BUILT PROVISIONAL:** W20 x C1. **RULINGS:** R-CL1192-1 (W20 x C1),
 PROVISIONAL; Hussain confirms or reverts; W63 the named alternative; the cost stated in section 9.
+
+## 12. Step 4 (second re-run for form) — pre-registration
+
+**Why.** `tools/ask_readiness.py` read section 10's test as having no gate of its own (G1): both gates it
+ran were pinned as under test. This test's own gate is `scripts/mc_cl1192_adv_window_r3.py`, committed
+ALONE after this section: it runs the two existing gates unchanged and refuses to run if either is not at
+its pinned blob. Nothing else changes (bars K1 and K2, plants, twin, worlds).
+
+- `scripts/mc_cl1192_adv_window.py` at blob `38805941af97a159f501263c1759a38b9e848a49`
+- `scripts/mc_cl1192_adv_window_r2.py` at blob `4be85cd3805eadb7ca1c2268799b62a2c3a711f5`
+
+**Seeds never run before:** 71192 and 81192, and one fresh seed passed as `--seed`. 300 timelines.
+**What follows:** as section 10.
