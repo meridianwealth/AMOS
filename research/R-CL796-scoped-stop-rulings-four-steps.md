@@ -150,3 +150,84 @@ Script `research/data/R-CL796-four-steps/step1_measure.py`, output `research/dat
 - whether a stopped process should idle or exit;
 - what the literature says about a stop between two legs;
 - what identifies an instrument across venues.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources at each break, graded
+
+A `research-leg` subagent fetched these sources on 2026-12-21. Its own caveat is carried with them: the fetch tool
+returns a page through a summarising model and splits long sentences into fragments, so "…" marks a join between
+fragments. Two quotes could not be re-fetched in this run and come only from our own store,
+`research/R-F268-live-order-path-four-steps.md` section 2.3. They are marked SECOND-HAND and NOT USED, so no
+decision below rests on them.
+
+### 2.1 R-CL796-1 (exits under a scoped stop)
+
+| Grade | # | Source | Locator | Quote (verbatim, as fetched) | Which way |
+|---|---|---|---|---|---|
+| A | S1 | NFA Interpretive Notice 9046 (SRO rule, US futures order routing), https://www.nfa.futures.org/rulebook/rules.aspx?RuleID=9046&Section=9 | Post-Execution Controls | *"The system should also allow the Member to block subsequent orders, either in their entirety or by kind"* … *"(e.g., to block orders that create a new position or increase an existing position"* … *"but not orders that liquidate some or all of an existing position)."* | Lets exits through. It PERMITS a by-kind block; it does not require one |
+| A | S2 | EU RTS 6, Delegated Reg. 2017/589, Art. 12(1) (UK-onshored text; marked revoked by 2023 c.29), https://www.legislation.gov.uk/eur/2017/589/article/12 | Art. 12(1) | *"An investment firm shall be able to cancel immediately, as an emergency measure, any or all of its unexecuted orders"* … *"('kill functionality')."* | Neutral: orders only, silent on exits and positions |
+| A | S3 | RTS 6 Art. 15(5), https://www.legislation.gov.uk/eur/2017/589/article/15 | Art. 15(5) | block or cancel orders that *"risk compromising the investment firm's own risk thresholds."* | Holds by risk, not by side. That an exit compromises no threshold is our inference |
+| B | S4 | Cboe CFE Risk Management Specification, Kill Switch Control (the exchange's spec of its own tool; Cboe sells exchange services), https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-cboe-futures-exchange-risk-management-specification/risk-controls-summary/kill-switch-control | Risk Controls Summary | *"Activating a Kill Switch for an EFID causes all new orders/quotes on the EFID and product type to be rejected"* | **The other way:** a scoped kill (one EFID, one product type) rejects every new order, exits included |
+| B | S5 | Kraken support, trading modes (the venue we trade on; it sells trading), https://support.kraken.com/articles/360055614211 | "Cancel Only" | *"Pending (open) orders can be cancelled but new orders cannot be placed."* | **The other way**, but this is the venue's own market state and not a firm-side switch |
+| C | S6 | FIA, "Best Practices for Automated Trading Risk Controls and System Safeguards", July 2024 (FIA is the trade body of clearing firms, exchanges and trading firms) | §1.5 | SECOND-HAND, NOT USED: *"It also may allow for risk-reducing orders while preventing risk-increasing orders."* | Lets exits through; the PDF did not decode in this run |
+
+The leg found no paper or regulator note on positions stranded after a kill.
+
+### 2.2 R-CL796-2 (idle until re-armed, or exit)
+
+| Grade | # | Source | Locator | Quote (verbatim, as fetched) | Which way |
+|---|---|---|---|---|---|
+| A | S7 | RTS 6 Art. 15(3), https://www.legislation.gov.uk/eur/2017/589/article/15 | Art. 15(3) | *"the trading system shall be automatically disabled until re-enabled by a designated staff member."* | Disabled, and a person re-arms. Silent on whether the process lives |
+| A | S8 | RTS 6 Art. 15(6), same page | Art. 15(6) | *"subject to verification by the risk management function and authorisation by a designated individual"* | A held order is released only by a named person |
+| A | S9 | SEC Rule 15c3-5, https://www.law.cornell.edu/cfr/text/17/240.15c3-5 | (c)(1)(ii) | *"Prevent the entry of erroneous orders, by rejecting orders that exceed appropriate price or size parameters"* | Prevention at entry implies a gate that is still running |
+| B | S10 | Cboe CFE Kill Switch (as S4) | same | *"Orders and quotes will be rejected until either the associated Kill Switch is reset or the CFE system is restarted"*; *"Kill Switches can only be reset by contacting the CFE Trade Desk."* | The switch latches, and only a person resets it |
+| B | S11 | Fowler, "CircuitBreaker" (Fowler sells consulting through Thoughtworks, and books), https://martinfowler.com/bliki/CircuitBreaker.html | body | *"Operations staff should be able to trip or reset breakers."* | The process stays up, and a person resets it |
+| A | S12 | Candea & Fox, "Crash-Only Software", USENIX HotOS IX (2003; a workshop paper, not replicated), https://www.usenix.org/conference/hotos-ix/crash-only-software | Abstract (abstract-only, NOT USED for a decision) | *"There is only one way to stop such software—by crashing it—and only one way to bring it up—by initiating recovery."* | **The other way:** stop by exiting and recover by restarting. Its scope is Internet services |
+| C | S13 | SEC Rel. 34-70694, Knight Capital (2013) | ¶21 | SECOND-HAND, NOT USED: *"Knight also did not have procedures in place to halt SMARS's operations in response to its own aberrant activity."* | A halt decided in advance; the PDF did not decode |
+
+### 2.3 R-CL796-3 (the unwind leg when a stop lands between legs)
+
+| Grade | # | Source | Locator | Quote (verbatim, as fetched) | Which way |
+|---|---|---|---|---|---|
+| A | S1 | NFA 9046 (as above) | Post-Execution Controls | *"but not orders that liquidate some or all of an existing position)."* | Lets the unwind through |
+| B | S14 | Paradigm, "Watch your legs", Aug 2022 (Paradigm sells atomic multi-leg block execution), https://paradigm.co/blog/watch-your-legs | body | leg risk is *"the risk that the execution of any of the legs of a multi-leg trade fails to achieve its desired objective."* | A first leg left alone is unhedged exposure. Its scope is a spread's partial fill |
+| A | S8 | RTS 6 Art. 15(6) (as above) | Art. 15(6) | *"subject to verification by the risk management function and authorisation by a designated individual"* | **The other way:** a held order goes out only on a person's authorisation, never automatically |
+| B | S5 | Kraken "Cancel Only" (as above) | — | *"new orders cannot be placed."* | **The other way**, at the venue: in that state the venue refuses the unwind whatever we decide |
+
+The leg found no exchange or regulator text on a stop that lands between two legs.
+
+### 2.4 R-CL796-4 (what identifies an instrument)
+
+| Grade | # | Source | Locator | Quote (verbatim, as fetched) | Which way |
+|---|---|---|---|---|---|
+| B | S15 | OpenFIGI API documentation (Bloomberg sells data), https://www.openfigi.com/api/documentation | idType values | BASE_TICKER: *"An indistinct identifier which may be linked to multiple instruments."* | A bare ticker is ambiguous across listings: that is O4a's over-hold, named by the identifier's own issuer |
+| A | S16 | ISO 10383 MIC, registration authority page, https://www.iso20022.org/market-identifier-codes | page body | *"a universal method of identifying exchanges, trading platforms, regulated or non-regulated markets"* | The suffix (the venue) is a separate identifier from the instrument |
+| B | S17 | IBKR TWS API, Contracts (IBKR sells brokerage), https://interactivebrokers.github.io/tws-api/contracts.html | intro | *"The simplest way to define a contract is by providing its symbol, security type, currency and exchange."* | **The other way, in practice:** symbol plus venue is enough to identify an order's instrument |
+| B | S18 | IBKR TWS API, Basic Contracts, https://interactivebrokers.github.io/tws-api/basic_contracts.html | Stocks | *"you would also need to specify the primary exchange attribute to uniquely define the contract."* | Even symbol, currency and exchange can collide |
+
+ISO 6166 (ISIN) could not be fetched (iso.org 403, ANNA 404). No primary listing source was read for SU.PA, SU.TO,
+ROP.SW or ROP.US. Step 1's collisions rest on our universe store, and the issuer of each listing is not on it.
+
+### 2.5 Read across the breaks
+
+- **Exits (R-CL796-1).**
+  - The only A text that lets exits through, S1, permits a block "by kind". It does not require one.
+  - The two venue kill switches read here, S4 and S5, hold every new order, exits included.
+  - RTS 6, S2 and S3, is silent on side.
+  - So no binding text requires O1b. The firm-side precedent in our own code (GLOBAL holds exits) agrees with the
+    venues.
+  - S1's "by kind" is the shape of a later per-kind refinement, if one is ever wanted.
+- **Idle or exit (R-CL796-2).**
+  - S7, S8 and S10 all make the re-arm a person's act, and none requires the process to exit.
+  - S12 argues for exiting. It is a workshop paper about Internet services, and our loop's restart would hold again
+    at once (step 1, O2b).
+- **The unwind (R-CL796-3).**
+  - S1 lets it through. S8 holds a blocked order until a person authorises it.
+  - S5 means the venue may refuse it regardless.
+  - S14 measures the cost of a leg left open.
+  - No source addresses a stop between our two legs, so this rests on our own measurement: the 76-711 s window.
+- **Identity (R-CL796-4).**
+  - S15 names the bare ticker as ambiguous, which is the over-hold.
+  - S17 and S18 say symbol plus venue identifies the instrument in practice.
+  - No source addresses an UNDER-hold. That direction is CL-1473, and it is measured, not sourced.
