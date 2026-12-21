@@ -328,3 +328,45 @@ against 0.866, and 0.8675 against 0.866 again on seed 2's 0.9625), so a C2 RED i
 possibility, which the outcome rule above carries to Hussain. The arm rule does not fire.
 
 **Four-step: step 4 of 4, pre-registration 1**
+
+## 5. Step 4b: results against pre-registration 1 at a104a080
+
+**Gate** scripts/mc_cl1135_edge_benchmark.py committed alone at 74bb01ae, after the pre-registration and before
+these results, not edited since. Records artifacts/mc_cl1135/run1.json (seed 20270301) and run2.json (seed
+20270302). Feasibility read before scoring: F PASS on both seeds (every deciding cell held 190 to 390 E0 decisions).
+
+| criterion | seed 20270301 | seed 20270302 |
+|---|---|---|
+| C1 drift buys no more SHARE than nothing (≤ 0.08) | PASS, -0.0925 to -0.01 | PASS, -0.09 to -0.025 |
+| P1 plant seen (≥ 0.08) | PASS, 0.2575 and 0.33 | PASS, 0.265 and 0.37 |
+| C2 skill kept (≥ 0.90 × E0) | **FAIL in one cell:** MU 0.0008, Q 0.6: 0.8575 against 0.873 (0.90 × 0.970); the other three cells pass | PASS, the tight cell 0.895 against 0.875 |
+| C3 HOLD identity | PASS, 0 breaks | PASS, 0 breaks |
+| Arm rule | does not fire | does not fire |
+
+**Verdict under the outcome rule: RED ON C2 ONLY**, in the cell the prediction named (drift with Q 0.6). By the
+pre-registered rule the recommendation stands, and the loss is a price for Hussain: in a drifting instrument E3X
+sizes 86 to 90% of the skilled timers E0 sizes (W-SKILL, MU 0.0008, Q 0.6).
+
+**Reported, deciding nothing, and it is the finding of this step.** Mean SIZED FRACTION (a fraction of equity, the
+money) at N = 1260:
+
+| cell | E0 share / fraction | E3X share / fraction |
+|---|---|---|
+| W-ZERO Q 0.3 (seed 1 / seed 2) | 0.545 / 0.124, 0.482 / 0.127 | 0.453 / 0.115, 0.403 / 0.124 |
+| W-BETA Q 0.3 | 0.802 / 0.321, 0.748 / 0.273 | 0.535 / 0.279, 0.450 / 0.233 |
+| W-ZERO Q 0.6 | 0.530 / 0.099, 0.530 / 0.099 | 0.370 / 0.084, 0.372 / 0.084 |
+| W-BETA Q 0.6 | 0.860 / 0.336, 0.900 / 0.370 | 0.497 / 0.259, 0.505 / 0.259 |
+| W-NEG Q 0.6 | 0.682 / 0.186, 0.665 / 0.175 | 0.147 / 0.070, 0.135 / 0.062 |
+
+E3X brings a drift-only timer's SHARE sized down to a coin's (C1), but not its CAPITAL: a W-BETA timer still gets a
+mean 0.23 to 0.28 of equity under E3X against 0.08 to 0.13 for a timer with nothing. That is 13 to 30% of the drift
+credit removed, not all of it. Whenever the noisy intercept comes out positive, the fraction is the full
+drift-inflated Kelly fraction `m / variance`. C1 measured the share and was satisfied by a mechanism that leaves
+most of the money where it was. **Under R3, a build that does not move the verdict is itself the finding, and
+E3X as specified is not recommended on this evidence.** The note returns to step 3 (section 6). Nothing changes
+the criteria of pre-registration 1, and its verdict stands as recorded.
+
+**Agreement:** the store (step 1: drift sized as edge, 13 holds and S-BG-0238), the sources (step 2: a timer's
+claim is its intercept, Jensen) and the simulation (P1: E0 credits drift by 0.26 to 0.37 in share and about 0.2 of
+equity in fraction) agree that the defect is real. They DISAGREE on E3X. The share-level gate passes it, and the
+money-level reading shows it removes little of the credit. The disagreement is the finding taken to step 3.
