@@ -247,3 +247,27 @@ the lens stays in shadow, and the next real REGRESSED raises again; nothing is l
 enforcement would be recorded as a false alarm, which the reading contradicts. (2) "caught" before CL-1472
 lands: the lens would raise a false "renewal stopped" on roughly one night in four; so the answer should follow
 the build's landing, not precede it. (3) A settled ruling re-opened: none; R-CL920-1 provides exactly this door.
+
+## Results against the pre-registration at d322fae0 (build 8a404c8c)
+
+- **Plants and twins** (`tests/test_cl1296_ruled_residue.py`, 14 nodes): p1 3 of 3 (R-COV-13 route held, twin
+  off-register, gut plant loses it); p2 2 of 2 declared plants apply and are not refused; g1 a due night with no
+  renewal reads stopped the next night; g2 an unreadable history keeps the window rule; g3 the DUE count reads
+  back from GREEN, AMBER and SHADOW receipts and only this question's; n1, n2, n3 silent; nothing due is never a
+  stop. 11 were RED on d322fae0 before the code. **PASS.**
+- **Population:** the built rule over the 27 live receipts (`due_nights` on the live harness ledger): 0 firings,
+  against the old rule's 8. **PASS.**
+- **p2, the driver** (`scripts/run_ruled_behaviour.py --prereg d322fae0 --commit 8a404c8c --only
+  R-EST-16,R-LAW-2,R-COV-13`, 2026-12-21, recorded to `artifacts/ruled_behaviour/history.jsonl`): baseline 22
+  nodes, 22 passed; 15 plants, ASSERTED 3 (the R-EST-16 and R-LAW-2 declared plants, R-COV-13's
+  `_applicability_kind` gut), CRASHED 2, SURVIVED 10, no FLAKY. **3 of 3 rulings ASSERTED: PASS.**
+- **The lens over this tree and both records** (2026-12-21): ASSERTED 46 (was 43), UNREACHED 0 (was 2:
+  R-EST-16, R-LAW-2), REGRESSED 0 (was 1: R-COV-13), STALE 0, CRASHED 0, READ_NO_BEHAVIOUR 2 (R-GOV-1, R-COV-14,
+  unchanged), NO_NODE 6, NO_SITE 22, UNCITED 34.
+
+**Stated limits.** (1) A night with no receipt is not read as demand: three nights without a nightly then a due
+night reads silent here, by design, because `HC.nightly.task_result` owns the nightly's absence. (2) `due_nights`
+parses this lens's own wording; g3 pins the round trip, so a reworded receipt fails a test rather than silencing
+the alarm. (3) The survivor count (226 of 343 on the row) is unchanged and is not a defect count (R-CL920's A
+rows). (4) R-COV-13's kill now rests on a planted register member; it says the route is enforced for any member,
+not that any member exists.

@@ -125958,3 +125958,48 @@ LEFTOVERS:
 * the build reaches the creation loop only on a release that carries it. `LIMIT — release cadence, CL-244`
 
 FILES. `adaptive_apex/research/regime_weight_test.py`, `scripts/loop_background.py`, `tests/test_cl1469_nested_trial_regime_label.py`, `tests/test_cl782_regime_station_wire.py`, `tests/test_f11_regime_modules.py`, `tests/test_cl994_nested_trial_count.py`, `research/R-CL1469-nested-trial-regime-label.md` (77d75999)
+
+## Addendum 1795 — F256 / CL-1296, CL-1472 BUILT PROVISIONAL (R-CL1296-1): the ruled-behaviour residue routed claim by claim; R-COV-13's lost enforcement restored, R-EST-16 and R-LAW-2 linked, and the "renewal stopped" alarm made to read demand (2026-12-21, session A9, worktree wt-A9)
+
+**The row.** CL-1296 (vault `05-build/open-items.md`): four binding rulings with no kill (R-COV-13, R-COV-14, R-EST-16, R-GOV-1), R-COV-13 REGRESSED, 226 of 343 plants surviving, and the receipt in SHADOW so *"none of it is raised"*. Handed from batch B-2026-12-18. Note: `research/R-CL1296-ruled-behaviour-residue.md`, pre-registered at d322fae0 before any code.
+
+**The route (R4), one claim at a time.**
+- R-GOV-1, R-COV-14: standing V3 readings (A1, `declared_plants.READINGS`); the lens reads them READ_NO_BEHAVIOUR. The row counted the raw store. Not a defect (step 2).
+- R-EST-16: V1. The haircut arithmetic is pinned by `tests/test_forecast_haircut.py`, which does not cite the id in a node. A link was missing, not enforcement.
+- R-COV-13: a real hole. 934635d0 (R-CL794-1, ratified) emptied the live applicability register, and the killing nodes now plant past `apex_harness_m11._applicability_kind`. Since 2026-12-03, deleting the BLOCKED branch failed nothing.
+- The survivor count: a base rate (R-CL920's A rows), not a hole count (step 3). Nothing built on it.
+- "None of it is raised": contradicted by the store (clause (a)). E-B raised the R-COV-13 line to amos-assistant on 2026-12-04 (`tools/shadow_exit.py lines`), and it is still unanswered.
+- Found in the row's own evidence, logged through the door as **CL-1472**: "renewal stopped" fired 8 times in 27 live nights and none was a stop. The renewal is demand-driven, and the rule read it as if it were scheduled.
+
+**Built** (8a404c8c, with the test file first landed in d322fae0):
+- `health/ruled_behaviour.py`: `renewal_stopped` takes `due_before`. A stop is an earlier night within `RENEWAL_WINDOW_DAYS` whose receipt said plants were due, with no renewal recorded on or after it; it is named one night after. `due_nights` reads this question's own `DUE N plant(s)` token back from the harness ledger. An unreadable ledger keeps the old window rule. The receipt is wired to it.
+- `governance/declared_plants.py`: declared plants for R-EST-16 (the haircut line in `regime_forecast`) and R-LAW-2 (`shell_law.mode_on`), each quoting the ruling and naming the uncited enforcing nodes.
+- `tests/test_cl1296_ruled_residue.py`: R-COV-13's route held on a planted register member (with an off-register twin and the gut plant), p2, g1-g3, n1-n3.
+
+What the mechanism does that the check does not require: the R-COV-13 nodes hold the ruled route for ANY future register member, not only some kill. The alarm names a real stop one night sooner than before, and leaves the nightly's own absence to `HC.nightly.task_result`.
+
+**Results** (the note's results section):
+- Plants: 14 of 14. 11 were RED on d322fae0.
+- Live replay: old rule 8 firings, built rule 0.
+- Driver on an export of 8a404c8c (recorded to `artifacts/ruled_behaviour/history.jsonl`, prereg d322fae0): baseline 22/22; R-EST-16, R-LAW-2 and R-COV-13 each ASSERTED; no FLAKY.
+- Lens over this tree: ASSERTED 46 (was 43), UNREACHED 0 (was 2), REGRESSED 0 (was 1), STALE 0, READ_NO_BEHAVIOUR 2.
+
+Tests:
+- `tests/test_cl1296_ruled_residue.py`: 14 collected, 14 passed.
+- Focused (suite_time focused, 5 paths, base d322fae0): 1120 collected, 1120 passed.
+- Correction: d322fae0's message says "Tests: none run". In fact its test file ran 3 collected, 3 passed.
+
+**Classification.** A health lens in shadow, a test, two declared plants. No money, venue, universe or compliance act. No §51 or §46.3 amendment, and no new number (the window stays 2). Self-resolved under Hussain's 2026-10-05 word on health-checker upgrades, as PROVISIONAL **R-CL1296-1**: the demand-conditioned alarm and its fallback. Routed to amos-assistant with its break-test (the note's sections on the reader and on the pre-mortem).
+
+**For the reader.** The note recommends amos-assistant answer **"caught"** on the R-COV-13 shadow-exit line: the lens found a lost enforcement that nothing else named. By R-CL920-1 that takes `HC.arch.ruled_behaviour` out of shadow. It is the reader's act, not this build's.
+
+**Learn (step 23).**
+- No human-found fault.
+- My own correction: d322fae0's message carried a "Tests: none run" line written before the test file joined the commit. I should have re-read the message against the staged paths before the commit route (step 20).
+- The vault row of CL-1472 travelled in A6's vault commit 59477c0, which committed the shared working copy of `open-items.md` whole.
+
+RULINGS: PROVISIONAL R-CL1296-1 (the renewal alarm reads demand; self-resolved, routed to amos-assistant). Not asked: the R-COV-13 shadow-exit answer is amos-assistant's under R-CL920-1, with a recommendation.
+
+FILES. `adaptive_apex/health/ruled_behaviour.py`, `adaptive_apex/governance/declared_plants.py`, `tests/test_cl1296_ruled_residue.py` (new), `research/R-CL1296-ruled-behaviour-residue.md` (new), `research/cl1296/replay_renewal_alarm.py` (new), `artifacts/ruled_behaviour/history.jsonl` (15 rows appended), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1472's door lines, landing separately once A6 releases the units), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: CL-1472 door lines (FAULT_CLASS, CLUSTERS) wait on A6's claim of the units
