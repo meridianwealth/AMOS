@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-F70-S4-S5-check-wording.md",
+ "rows": [
+  {
+   "key": "1226745c9fecdf90",
+   "url": "https://scholars.lib.ntu.edu.tw/bitstreams/c9e51ea8-9894-4182-bdaa-b5d061daa5ab/download",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; quotes unchecked",
+   "run": "f33cedac-5b90-4b73-985e-809332cd835d"
+  },
+  {
+   "key": "3128419e69213925",
+   "url": "https://leiq.bus.umich.edu/docs/crsp_factor_adjustment.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; text unreadable",
+   "run": "f33cedac-5b90-4b73-985e-809332cd835d"
+  },
+  {
+   "key": "7736c33c3223b80a",
+   "url": "https://databento.com/docs/datasets/adjustment-factors",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and context seen only via tool summary",
+   "run": "f33cedac-5b90-4b73-985e-809332cd835d"
+  },
+  {
+   "key": "f4b3ab86b67e6ae3",
+   "url": "https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and dates seen only via tool summary",
+   "run": "f33cedac-5b90-4b73-985e-809332cd835d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "f33cedac-5b90-4b73-985e-809332cd835d",
+   "cost_usd": 0.119064,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

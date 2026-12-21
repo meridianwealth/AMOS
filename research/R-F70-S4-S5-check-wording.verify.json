@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "note": "research/R-F70-S4-S5-check-wording.md",
+ "claims": [
+  {
+   "key": "23c089ddb9532ffd",
+   "claim": "Criterion: C1 S4-B′ GREEN on s4_on, s4_off; Seed 20270201: PASS; Seed 20270202: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "S4-B' true on s4_on and s4_off both seeds",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "23f16f493219aa98",
+   "claim": "S5-A RED on s5_on, GREEN on s5_off;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "S5-A false on s5_on, true on s5_off",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "2cacc83dfb6cf6bb",
+   "claim": "S5-C with R-CL1442-1, which turns CUT_SERVED on).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "recommendation fragment only in research note",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "2f8fa6accabd5aa2",
+   "claim": "Recommendation, unchanged from step 3: adopt S4-B′ and S5-C as §46.3 repairs, each landing with the build ruling it rides on (S4-B′ with R-CL1114-1, S5-C with R-CL1442-1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "recommendation only in research note",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "313542e6f22d5456",
+   "claim": "The store (step 1: 29 live records S4-A bars, 26 live cuts S5-A reds), the sources (step 2: a small stock distribution is a price factor; a price step alone cannot separate it from a dividend, so the noise-only bar stays) and the planted wo",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "agreement paragraph only in research note",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "32bccab087fe8715",
+   "claim": "Criterion: C2 S4-B′ RED on s4_guess, s4_inexact; Seed 20270201: PASS (147 and 54 small applies; 63 and 54 inexact); Seed 20270202: PASS (140 and 54; 68 and 54)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run2.json",
+   "why": "S4-B' false on guess/inexact; counts 147/54/63/54, 140/54/68/54",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "3be15385e420f763",
+   "claim": "W3 is reported, not gated, because its premise (an intraday series that is split-adjusted but not dividend-adjusted) is one the vendor says it never serves (\"does not retroactively adjust historical intraday prices for later stock splits or",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "vendor quote and cache claim only in research notes",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "stage marker only in research note",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "52ff81241eb1554c",
+   "claim": "S5-B GREEN on s5_offrecord and s5_undeclared, the two plants it misses.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "S5-B true on offrecord and undeclared",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "5e49577efbbbf22f",
+   "claim": "Feasibility FEASIBLE on both, read before scoring; nothing starved (150 small S4 rows on every arm, 54 witness-decided applications on s4_on, 100 cuts on s5_on).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "FEASIBLE, 150 small, 54 witness applies, 100 cuts",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "7c7d3547672b60c1",
+   "claim": "Recommendation. Adopt S4-B′ and S5-C, each as its own §46.3 repair, each landing only with the build ruling it rides on (S4-B′ with R-CL1114-1, which turns LOCATED_STEP on;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "recommendation text only in research note",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "93f43b1b1b95fecf",
+   "claim": "S4-C GREEN on s4_inexact, missing the inexact plant at intraday factors;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "S4-C true on s4_inexact, missing plant",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "975385ffdeb0a6e8",
+   "claim": "S4, refined: S4-B′. Step 1 broke S4-A on the live store (it bars 29 of the 34 records the step fixes) and S4-C on its own purpose (it drops the bar on a guess).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "29-of-34 store figure only in research note",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "9a43ec9da04406a8",
+   "claim": "Outcome (by the pre-registered rule): GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "overall GREEN in both runs",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "cb73cf15fa15c83c",
+   "claim": "Criterion: C4 S5-C RED on s5_rescale, s5_offrecord, s5_undeclared; Seed 20270201: PASS; Seed 20270202: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run2.json",
+   "why": "S5-C false on rescale, offrecord, undeclared both seeds",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "cc1a4b7e63313651",
+   "claim": "Wrapper scripts/mc_f70_s4s5_wording_2.py (commit 9c3f065d) over the wording gate at blob d233e984, with mc_f70_data_acts.py read at blob 347cf28c on both runs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f70_s4s5_wording_2.py",
+   "why": "blobs d233e984 and 347cf28c pinned; commit unchecked",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "ccc5227fc44e048d",
+   "claim": "Records: artifacts/mc_f70_s4s5/run1.json, artifacts/mc_f70_s4s5/run2.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "run1 and run2 records exist with stated seeds",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "e9e0ed86cc26a7bc",
+   "claim": "Reported, deciding nothing (as predicted): S4-A RED on s4_on (the 54 exact witness applications) and GREEN on s4_off;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "S4-A false on s4_on, true on s4_off",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "f0e5adbceb737c7e",
+   "claim": "Four-step: READY",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "READY marker only in research note",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "f62090ce99171f67",
+   "claim": "Criterion: C3 S5-C GREEN on s5_on, s5_off; Seed 20270201: PASS (100 cuts, each at the record's bar, declared); Seed 20270202: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "S5-C true on s5_on, s5_off; 100 cuts",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  },
+  {
+   "key": "fe7e03499a3bd9ed",
+   "claim": "Seed 739539's plant (a rescale) stays RED under it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "S5-C false (RED) on s5_rescale both seeds",
+   "run": "06063b56-ec5e-465e-b1ee-728f961a558c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "97b46ebb-cb3d-49a8-9b85-517ff9c957db",
+   "cost_usd": 0.29503850000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "06063b56-ec5e-465e-b1ee-728f961a558c",
+   "cost_usd": 0.15268959999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
