@@ -2201,7 +2201,8 @@ from adaptive_apex.research import regime_weight_test as _rwt  # noqa: E402  F11
 
 def _regime_weight_station(strategy, *, dev_dated, series, dev_end_i,
                            inst_key, interval, pool_rets, median_hold,
-                           run_on, cost, cost_basis, pool_ids):
+                           run_on, cost, cost_basis, pool_ids,
+                           regime_labels=None):
     """F11 / CL-782 (register row L21, CL-52's call site): the nested
     regime-weight station on the JUDGED object's own development stream.
 
@@ -2216,6 +2217,11 @@ def _regime_weight_station(strategy, *, dev_dated, series, dev_end_i,
     re-judge script): the record is NOT_CONSULTED and nothing is written to
     any pool. The seam never raises. An exception becomes a RAISED record,
     so a cell is never ended here.
+
+    F06 / CL-1469: `regime_labels` is the judge's own FILTERED `labels`; the
+    station joins the nested trial's composition from the dates its
+    statistic reads, and refuses with a record (registering nothing) when
+    none are handed in.
     """
     if strategy is None:
         return {"status": "NOT_CONSULTED", "gates": False,
@@ -2241,7 +2247,8 @@ def _regime_weight_station(strategy, *, dev_dated, series, dev_end_i,
             POOL, strategy=strategy, dated_returns=dict(dev_dated),
             benchmark_returns=bench, lag=m, median_hold_bars=median_hold,
             pool_returns=pool_rets, run_on=run_on, seed=rs.KC4_SEED,
-            cost_basis=basis, registered_ids=pool_ids)
+            cost_basis=basis, registered_ids=pool_ids,
+            regime_labels=regime_labels)        # F06 / CL-1469
         return rec.as_record()
     except Exception as exc:                        # noqa: BLE001
         log(f"  regime-weight station RAISED {type(exc).__name__}: {exc}")
@@ -3192,7 +3199,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         pool_rets=pool_rets,
         median_hold=(_sd.median_hold(_sb, _dev_raw) if _sb is not None
                      else (median(episodes) if episodes else None)),
-        run_on=run_on, cost=cost, cost_basis=cost_basis, pool_ids=pool_ids)
+        run_on=run_on, cost=cost, cost_basis=cost_basis, pool_ids=pool_ids,
+        regime_labels=labels)                   # F06 / CL-1469
     # ---- CL-219 (F08): KC4's bar, counted across the rules on this instrument.
     # The candidate's own studentised mean against the bootstrapped maximum
     # over its grid AND every other admitted rule (`cross_rule_door`), at

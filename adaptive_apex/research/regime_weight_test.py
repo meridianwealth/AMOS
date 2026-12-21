@@ -146,6 +146,21 @@ already counted and the w is flat, and one where the w is not flat. The
 registered trial now carries the registry's own `w_form` field, which the
 count reads. That reading rests on `gates` False (pinned by
 `tests/test_cl994_nested_trial_count.py`).
+
+*Dated note, 2026-12-21 (F06 / CL-1469, session A13;
+`research/R-CL1469-nested-trial-regime-label.md`):* the `-NESTED` trial was the
+one registration the creation loop wrote WITHOUT F06's `regime_label`: CL-782
+wired this station on 2026-12-02, two weeks after CL-738 had labelled every
+registration path that existed, and `scripts/mc_f06_trial_slots.py`'s E twin
+has read RED (46 of 48 labelled) since that day. The trial now carries the
+FILTERED composition of the window its statistic reads, `dated_returns`' own
+dates, joined by `trial_registry.join_regime_label` from the caller's
+`regime_labels` BEFORE anything is registered. `run_station` refuses with a
+record when no labels are handed in, and the join refuses a window bar with
+no label, so no caller of the station can register an unlabelled look: that
+is the mechanism, not the gate's count. `run_nested_test` called directly
+without labels still registers as before (a module-level caller states its
+own bookkeeping); every loop caller goes through `run_station`.
 """
 
 from __future__ import annotations
@@ -158,7 +173,8 @@ from adaptive_apex.research.hansen_spa import SPAMisuse, kc4_verdict, spa_test
 from adaptive_apex.research.regime_lag import LagMeasurement, RegimeLagMisuse
 from adaptive_apex.research.spawn import SpawnedStrategy
 from adaptive_apex.research.trial_registry import (
-    Trial, TrialRegistryMisuse, TrialType, read, register, resolve)
+    Trial, TrialRegistryMisuse, TrialType, join_regime_label, read, register,
+    resolve)
 
 #: R-KILL-4's ruled SPA parameters, cited not re-derived.
 SPA_BLOCK_LENGTH = 5.0
@@ -245,8 +261,14 @@ def run_nested_test(pool_path, *, strategy: SpawnedStrategy,
                     seed: int,
                     realised_sigma: Optional[Sequence[float]] = None,
                     target_sigma: Optional[float] = None,
-                    rejected_placebo_count: int = 0) -> NestedTestResult:
-    """The default-case nested test, its controls, and its one trial."""
+                    rejected_placebo_count: int = 0,
+                    regime_labels: Optional[Mapping] = None) -> NestedTestResult:
+    """The default-case nested test, its controls, and its one trial.
+
+    `regime_labels` (F06 / CL-1469) is `{date: (state, "FILTERED")}`; given,
+    the trial's `regime_label` is the composition of `dated_returns`' dates,
+    joined before registration, and a date without a FILTERED label refuses
+    the test with nothing registered."""
     if strategy.w_form not in ("flat", "volatility-scaled"):
         raise RegimeWeightTestRefused(
             f"w_form {strategy.w_form!r}: only the DEFAULT case is authorised "
@@ -285,12 +307,23 @@ def run_nested_test(pool_path, *, strategy: SpawnedStrategy,
         weights = [1.0] * len(values)
     weighted = {d: w * v for d, w, v in zip(dates, weights, values)}
 
+    regime_label = None
+    if regime_labels is not None:
+        try:
+            regime_label = join_regime_label(regime_labels, dates)
+        except TrialRegistryMisuse as exc:
+            raise RegimeWeightTestRefused(
+                f"the nested trial's regime label cannot be joined ({exc}); "
+                "an unlabelled look is the defect F06 closed, so nothing is "
+                "registered") from exc
+
     trial_id = f"{strategy.strategy_id}-NESTED"
     register(pool_path, Trial(
         trial_id=trial_id, date=run_on, trial_type=TrialType.EPISODE,
         strategy_id=strategy.strategy_id, family=strategy.binding.family,
         instrument_bar_size=f"{strategy.instrument} {strategy.bar_size}",
         w_form=strategy.w_form,      # F266 / CL-994: the count reads the field
+        regime_label=regime_label,   # F06 / CL-1469: the window's composition
         basis=(f"nested regime test, default case (w={strategy.w_form}); "
                "ONE trial per R-CL-09 — the cases are nested, not separate; "
                f"controls: buy-and-hold null + SPA at alpha={SPA_ALPHA} "
@@ -467,7 +500,8 @@ def run_station(pool_path, *, strategy: SpawnedStrategy,
                 pool_returns: Mapping, run_on: str, seed: int,
                 cost_basis: str,
                 rejected_placebo_count: int = 0,
-                registered_ids=None) -> StationRecord:
+                registered_ids=None,
+                regime_labels: Optional[Mapping] = None) -> StationRecord:
     """The nested regime-weight station, as a loop calls it.
 
     * Never raises for an envelope refusal: a refused cell carries a REFUSED
@@ -483,6 +517,10 @@ def run_station(pool_path, *, strategy: SpawnedStrategy,
       file is read. The four envelope refusals are checked before
       `run_nested_test` registers anything; a misuse that escapes them is
       returned as REFUSED with its type.
+    * (F06 / CL-1469) `regime_labels` is the causal labeller's
+      `{date: (state, "FILTERED")}` over at least the stream's dates. Absent,
+      the station REFUSES with a record and registers nothing: the pool holds
+      no look without its regime composition.
     """
     if not str(cost_basis).strip():
         raise RegimeWeightTestRefused(
@@ -522,6 +560,10 @@ def run_station(pool_path, *, strategy: SpawnedStrategy,
         benchmark_returns=benchmark_returns, median_hold_bars=median_hold_bars,
         pool_returns=pool_returns, registered_ids=registered_ids,
         pool_path=pool_path)
+    if why is None and regime_labels is None:
+        why = ("no regime labels handed in: the nested trial is registered "
+               "with the FILTERED composition of its window (F06 / CL-1469), "
+               "and a look without one is not registered")
     if why is not None:
         return _refused(why)
     try:
@@ -530,7 +572,8 @@ def run_station(pool_path, *, strategy: SpawnedStrategy,
             benchmark_returns=benchmark_returns, lag=lag,
             median_hold_bars=median_hold_bars, pool_returns=pool_returns,
             run_on=run_on, seed=seed,
-            rejected_placebo_count=rejected_placebo_count, **kw)
+            rejected_placebo_count=rejected_placebo_count,
+            regime_labels=regime_labels, **kw)
     except RegimeWeightTestRefused as refused:
         return _refused(str(refused))
     except _BACKSTOPPED as misuse:

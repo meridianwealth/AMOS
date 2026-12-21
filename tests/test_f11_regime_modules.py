@@ -233,6 +233,9 @@ def _station(tmp_path, strategy, **over):
               median_hold_bars=10.0, pool_returns={"other": [0.0001] * len(r)},
               run_on="2026-08-28", seed=7, cost_basis="net of registry cost")
     kw.update(over)
+    # F06 / CL-1469: the station registers no look without its window's
+    # FILTERED composition, so the helper hands labels over the stream's dates.
+    kw.setdefault("regime_labels", {d: ("LOW_VOLATILITY_RANGE", "FILTERED") for d in kw["dated_returns"]})
     return rw.run_station(tmp_path / "pool.jsonl", **kw)
 
 

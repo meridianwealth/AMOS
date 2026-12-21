@@ -159,4 +159,6 @@ def _station(pool, strategy):
                           lag=measure_lag(calls, truth), median_hold_bars=10.0,
                           pool_returns={"other": [0.0001] * len(rets)},
                           run_on="2026-08-28", seed=7,
-                          cost_basis="net of registry cost")
+                          cost_basis="net of registry cost",
+                          # F06 / CL-1469: no look without its composition
+                          regime_labels={d: ("LOW_VOLATILITY_RANGE", "FILTERED") for d in rets})
