@@ -1,0 +1,216 @@
+{
+ "seed": 20270304,
+ "R24": {
+  "red": [
+   "P2: E0's mean fraction in W-BETA against W-ZERO (drift bought as capital, the planted defect)"
+  ],
+  "green": [
+   "C4: E3XK on the same worlds",
+   "C3: W-HOLD identity",
+   "C6: never above E0"
+  ],
+  "same_path": "the production sizer evidence_sizing on every arm; E3XK only lowers a fraction",
+  "seeds": {
+   "fixed": [],
+   "fresh": "pre-registered: 20270303, 20270304"
+  }
+ },
+ "gate1_blob": "74f055f1811fd704105814ad322797054074b1ad",
+ "N": 1260,
+ "constants": {
+  "C1_TOL": 0.08,
+  "C4_RATIO": 1.5,
+  "P2_RATIO": 2.0,
+  "C5_RATIO": 0.65
+ },
+ "cells": {
+  "W-ZERO|0.3": {
+   "share_E0": 0.5175,
+   "share_E3XK": 0.43,
+   "frac_E0": 0.13481025690114834,
+   "frac_E3XK": 0.09220369579094582,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-BETA|0.3": {
+   "share_E0": 0.79,
+   "share_E3XK": 0.49,
+   "frac_E0": 0.30252821768521254,
+   "frac_E3XK": 0.13022163901944167,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-SKILL|0.0|0.3": {
+   "share_E0": 0.865,
+   "share_E3XK": 0.83,
+   "frac_E0": 0.40301038395068445,
+   "frac_E3XK": 0.36688927353215317,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-SKILL|0.0008|0.3": {
+   "share_E0": 0.9725,
+   "share_E3XK": 0.91,
+   "frac_E0": 0.654080561113036,
+   "frac_E3XK": 0.49319275931691725,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-NEG|0.3": {
+   "share_E0": 0.4025,
+   "share_E3XK": 0.1175,
+   "frac_E0": 0.0916925959746831,
+   "frac_E3XK": 0.018100809456358332,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-ZERO|0.6": {
+   "share_E0": 0.455,
+   "share_E3XK": 0.3225,
+   "frac_E0": 0.07622595994103411,
+   "frac_E3XK": 0.03118504414425836,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-BETA|0.6": {
+   "share_E0": 0.8475,
+   "share_E3XK": 0.4775,
+   "frac_E0": 0.3389545312241461,
+   "frac_E3XK": 0.08075133987351694,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-SKILL|0.0|0.6": {
+   "share_E0": 0.7525,
+   "share_E3XK": 0.71,
+   "frac_E0": 0.2605318247073682,
+   "frac_E3XK": 0.17481173767628402,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-SKILL|0.0008|0.6": {
+   "share_E0": 0.9575,
+   "share_E3XK": 0.865,
+   "frac_E0": 0.5973193747527378,
+   "frac_E3XK": 0.29368693554176906,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-NEG|0.6": {
+   "share_E0": 0.635,
+   "share_E3XK": 0.145,
+   "frac_E0": 0.14915124909838165,
+   "frac_E3XK": 0.013048328315581401,
+   "above_E0": 0,
+   "hold_breaks": 0
+  },
+  "W-HOLD": {
+   "share_E0": 0.9275,
+   "share_E3XK": 0.9275,
+   "frac_E0": 0.38614654543086296,
+   "frac_E3XK": 0.38614654543086296,
+   "above_E0": 0,
+   "hold_breaks": 0
+  }
+ },
+ "verdict": {
+  "C1": {
+   "rows": [
+    [
+     "q=0.3",
+     -0.0275,
+     true
+    ],
+    [
+     "q=0.6",
+     0.0225,
+     true
+    ]
+   ],
+   "pass": true
+  },
+  "C4": {
+   "rows": [
+    [
+     "q=0.3",
+     0.966,
+     true
+    ],
+    [
+     "q=0.6",
+     1.0594,
+     true
+    ]
+   ],
+   "pass": true
+  },
+  "P2_plant_red": {
+   "rows": [
+    [
+     "q=0.3",
+     2.2441,
+     true
+    ],
+    [
+     "q=0.6",
+     4.4467,
+     true
+    ]
+   ],
+   "pass": true
+  },
+  "C5": {
+   "rows": [
+    [
+     "q=0.3",
+     0.9104,
+     true
+    ],
+    [
+     "q=0.6",
+     0.671,
+     true
+    ]
+   ],
+   "pass": true
+  },
+  "C3": {
+   "hold_breaks": 0,
+   "pass": true
+  },
+  "C6": {
+   "worlds_above_E0": 0,
+   "pass": true
+  },
+  "F": {
+   "rows": [
+    [
+     "W-ZERO|0.3",
+     207
+    ],
+    [
+     "W-BETA|0.3",
+     316
+    ],
+    [
+     "W-SKILL|0.0|0.3",
+     346
+    ],
+    [
+     "W-ZERO|0.6",
+     182
+    ],
+    [
+     "W-BETA|0.6",
+     339
+    ],
+    [
+     "W-SKILL|0.0|0.6",
+     301
+    ]
+   ],
+   "pass": true
+  },
+  "GREEN": true
+ }
+}

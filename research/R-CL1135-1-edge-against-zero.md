@@ -455,3 +455,53 @@ the cells named. RED on C1, C4, P2, C3, C6 or F: E3X-K is NOT recommended, and t
 **Prediction:** all pass on both seeds. C5 is the closest at Q 0.6 (design 0.72 to 0.73 against 0.65).
 
 **Four-step: step 4 of 4, pre-registration 2**
+
+## 8. Step 4d: results against pre-registration 2 at a65d43fa
+
+**Gate 2** scripts/mc_cl1135_edge_benchmark_2.py committed alone at 07df03e4, after pre-registration 2 and
+before these results, not edited since; it loaded gate 1 at its pinned blob 74f055f1 on both runs. Records
+artifacts/mc_cl1135/run3.json (seed 20270303) and run4.json (seed 20270304). Feasibility read before scoring: F
+PASS on both (181 to 352 E0 decisions in every deciding cell).
+
+| criterion | seed 20270303 | seed 20270304 |
+|---|---|---|
+| C1 share (≤ 0.08) | PASS, 0.015 and 0.04 | PASS, -0.0275 and 0.0225 |
+| C4 drift money (≤ 1.5 × nothing) | PASS, 1.37 (Q 0.3) and 0.81 (Q 0.6) | PASS, 0.97 and 1.06 |
+| P2 plant seen (E0 ≥ 2 × nothing) | PASS, 2.84 and 3.34 | PASS, 2.24 and 4.45 |
+| C5 skill money at MU 0 (≥ 0.65 of E0) | **FAIL at Q 0.6: 0.633**; Q 0.3 0.888 | PASS, 0.910 and 0.671 |
+| C3 HOLD identity | PASS, 0 breaks | PASS, 0 breaks |
+| C6 never above today | PASS, 0 worlds | PASS, 0 worlds |
+
+**Verdict under the outcome rule: RED ON C5 ONLY**, in the cell the prediction named as closest (Q 0.6). By the
+pre-registered rule the recommendation stands, and the measured price goes to Hussain with the cells named.
+
+**What E3X-K does to the money, mean sized fraction of equity (E0 → E3X-K), seeds 20270303 / 20270304:**
+
+| world | Q 0.3 | Q 0.6 |
+|---|---|---|
+| W-ZERO (nothing) | 0.101 → 0.069, 0.135 → 0.092 | 0.104 → 0.042, 0.076 → 0.031 |
+| W-BETA (drift only: the defect) | **0.287 → 0.139, 0.303 → 0.130** | **0.348 → 0.084, 0.339 → 0.081** |
+| W-SKILL, MU 0 (skill, no drift) | 0.367 → 0.326, 0.403 → 0.367 | 0.227 → 0.143, 0.261 → 0.175 |
+| W-SKILL, MU 0.0008 (skill + drift) | 0.640 → 0.497, 0.654 → 0.493 | 0.585 → 0.290, 0.597 → 0.294 |
+| W-NEG (anti-skill + drift) | 0.075 → 0.007, 0.092 → 0.018 | 0.165 → 0.013, 0.149 → 0.013 |
+| W-HOLD (the HOLD route) | 0.359 → 0.359, 0.386 → 0.386 | |
+
+**The price, stated for the ruling.** The drift credit goes: a drift-only timer drops from 2.2 to 4.5 times the
+capital of a timer with nothing to 0.8 to 1.4 times it. The anti-skilled timer that drift was carrying is cut to
+almost nothing (0.15 to 0.01). In return, a SKILLED timer keeps 0.89 to 0.91 of its capital at 30% exposure, but
+only **0.63 to 0.67 at 60% exposure**, because the window's benchmark mean is a noisy estimate subtracted from the
+signal. A skilled timer in a drifting instrument also loses the drift part of its size (0.59 to 0.29 at Q 0.6): that
+loss is the policy itself (the premium's capital belongs to the HOLD route), not noise.
+
+**Agreement:** the store (step 1: 13 pure holds and S-BG-0238 sized on drift), the sources (step 2: the sizing
+comparator is cash for the FRACTION, skill is the intercept, the benchmark is the own instrument) and the
+simulation (P2: E0 gives drift 2.2 to 4.5 times the capital of nothing; C4: E3X-K brings it to 0.8 to 1.4) agree on
+the defect and that E3X-K removes it. They DISAGREE on its cost. The sources are silent on a window benchmark's own
+noise, and the simulation prices it at a third of a high-exposure skilled timer's capital. That price is the
+decision put to Hussain, together with the policy (section 3: the premium enters through the HOLD route).
+
+**Recommendation, final:** adopt **E3X-K** for sizing (section 6), at the price above. HOLD route unchanged. Nothing
+is built before the ruling (a kept kind). R-CL1135-2 (whether §43 G6-2 reads the exposure-matched excess for timing
+routes, by §51) is raised, not recommended.
+
+**Four-step: READY**
