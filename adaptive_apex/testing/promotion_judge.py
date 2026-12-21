@@ -38,7 +38,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Mapping, Optional, Sequence
+from typing import Mapping, Optional, Sequence, Tuple
 
 DIAL_CHANNELS = ("shortfall_vs_dial", "execution_delay", "regime_lag")
 STAGE_DOWN = {"T3": "T2", "T2": "T1", "T1": "T0", "T0": "T0"}
@@ -99,10 +99,16 @@ class PrecisionResult:
     #: n = 30, so the floor, not the width, binds; "width": it is not, so the width binds.
     #: None below the floor. research/R-CL1086-d-gate-calibration.md.
     regime: Optional[str] = None
+    #: F277 / CL-1086 (R-CL1086-2, K6): the width (d) stopped on: "plug-in" (the normal mixture
+    #: with the sample variance plugged in) where no range is declared, else "PrPl-EB [lo, hi]"
+    #: (`testing/eb_width.py`). None below the floor.
+    stop_basis: Optional[str] = None
 
 
 def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
-                      cost_dial_bps: float) -> PrecisionResult:
+                      cost_dial_bps: float,
+                      shortfall_range_bps: Optional[Tuple[float, float]] = None
+                      ) -> PrecisionResult:
     """T-R3: 95% CI half-width of mean shortfall ≤ 25% of the cost dial,
 
     Named for what it measures (a CI half-width on shortfall), NOT
@@ -112,11 +118,20 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     vocabulary rather than weakening it.
 
     n ≥ 30. Pool observations per family+venue BEFORE calling (T-R12) —
-    pooling is the caller's assembly, the arithmetic is one place."""
+    pooling is the caller's assembly, the arithmetic is one place.
+
+    F277 / CL-1086 (R-CL1086-2, K6, RULED addendum 1654; numbers PROVISIONAL,
+    research/R-CL1086-2-eb-width-build.md): with `shortfall_range_bps` = (lo, hi), the venue's
+    declared per-fill range (`eb_width.declared_ranges`), (d) stops on the predictable plug-in
+    empirical-Bernstein width over the sample scaled by that range, and a sample holding a value
+    outside it is REFUSED by name. Without it, the plug-in stop below is unchanged."""
     n = len(shortfalls_bps)
     limit = 0.25 * cost_dial_bps
     if cost_dial_bps <= 0:
         raise JudgeMisuse("a non-positive cost dial cannot bound a ruler")
+    if shortfall_range_bps is not None and not (
+            float(shortfall_range_bps[1]) > float(shortfall_range_bps[0])):
+        raise JudgeMisuse(f"declared shortfall range {tuple(shortfall_range_bps)} is empty")
     if n < 30:
         return PrecisionResult(False, n, float("inf"), limit,
                                f"n={n} below the 30 floor (T-R3)")
@@ -141,6 +156,9 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     # heavy-tailed data (p. 18). On BTC's spread shape it covered 0.559-0.562 at the
     # floor (C3). ~~"anytime-valid (containment.uniform_half_width)"~~ overstated that.
     regime = "floor" if uniform_half_width(var, FLOOR_N) <= limit else "width"
+    if shortfall_range_bps is not None:
+        return _eb_reading(list(shortfalls_bps), hw, limit,
+                           (float(shortfall_range_bps[0]), float(shortfall_range_bps[1])))
     return PrecisionResult(stop_hw <= limit, n, hw, limit,
                            f"half-width {hw:.3f}bps vs limit "
                            f"{limit:.3f}bps at n={n} (stopping half-width "
@@ -148,7 +166,34 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
                            f"boundary with the sample variance plugged in "
                            f"(containment.uniform_half_width), not a coverage "
                            f"guarantee on skewed fills, R-CL1086-1; re-read "
-                           f"every cycle)", regime=regime)
+                           f"every cycle)", regime=regime, stop_basis="plug-in")
+
+
+def _eb_reading(xs: list, hw: float, limit: float,
+                rng: Tuple[float, float]) -> PrecisionResult:
+    """(d) on a declared range (R-CL1086-2): refuse a value outside it, else stop on PrPl-EB.
+    The regime is read from the same width over the first FLOOR_N values."""
+    from adaptive_apex.testing.containment import FLOOR_N
+    from adaptive_apex.testing.eb_width import BASIS, out_of_range, prpl_eb
+    n = len(xs)
+    lo, hi = rng
+    basis = f"PrPl-EB [{lo:.3f}, {hi:.3f}]"
+    bad = out_of_range(xs, lo, hi)
+    if bad:
+        return PrecisionResult(False, n, hw, limit,
+                               f"{len(bad)} fill(s) outside the declared range "
+                               f"[{lo:.3f}, {hi:.3f}]bps (first {bad[0]:.3f}bps): the "
+                               f"empirical-Bernstein width's premise does not hold, so (d) is "
+                               f"refused, never clipped (R-CL1086-2, X1)",
+                               regime=None, stop_basis=basis)
+    _, stop_hw = prpl_eb(xs, lo, hi)
+    _, floor_hw = prpl_eb(xs[:FLOOR_N], lo, hi)
+    regime = "floor" if floor_hw <= limit else "width"
+    return PrecisionResult(stop_hw <= limit, n, hw, limit,
+                           f"half-width {hw:.3f}bps vs limit {limit:.3f}bps at n={n} "
+                           f"(stopping half-width {stop_hw:.3f}bps, regime {regime}: {BASIS}; "
+                           f"range [{lo:.3f}, {hi:.3f}]bps; re-read every cycle)",
+                           regime=regime, stop_basis=basis)
 
 
 #: THE STOPPING COEFFICIENT (F23, CL-68; self-resolved ruling `R-F23-1`,
@@ -289,6 +334,9 @@ class T2GateResult:
     #: behind condition (c) when the caller supplied its own fills; None
     #: on the legacy point-test path.
     containment: Optional[Mapping] = None
+    #: F277 / CL-1086 (R-CL1086-2): the width condition (d) stopped on ("plug-in" or
+    #: "PrPl-EB [lo, hi]"), None below the floor.
+    d_stop_basis: Optional[str] = None
 
 
 def t2_promotion_gate(*, parity_streak_unbroken: bool,
@@ -304,7 +352,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       measured_delay_absent_reason: Optional[str] = None,
                       measured_spread_absent_reason: Optional[str] = None,
                       horizon_wait_reason: Optional[str] = None,
-                      first_tradable_wait_reason: Optional[str] = None
+                      first_tradable_wait_reason: Optional[str] = None,
+                      shortfall_range_bps: Optional[Tuple[float, float]] = None
                       ) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
     within the spec's expected range; (c) the strategy's paper shortfall
@@ -368,8 +417,12 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     lookup (`research/convention_recheck.wait_reason`); set, it REFUSES the
     gate. None leaves (i) met and every existing caller unchanged."""
     lo, hi = expected_trade_range
+    # F277 / CL-1086 (R-CL1086-2): the venue's declared range, when the caller supplies it,
+    # puts (d) on the empirical-Bernstein width (`shortfall_ci_gate`'s docstring); None keeps the
+    # plug-in stop and every existing caller unchanged.
     ci = shortfall_ci_gate(list(pooled_shortfalls_bps),
-                           cost_dial_bps=cost_dial_bps)
+                           cost_dial_bps=cost_dial_bps,
+                           shortfall_range_bps=shortfall_range_bps)
     conditions = {
         "a_parity_streak_unbroken": bool(parity_streak_unbroken),
         "b_trade_count_in_range": bool(lo <= paper_trade_count <= hi),
@@ -426,7 +479,7 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                 + (f"; {horizon_wait_reason}" if horizon_wait_reason else "")
                 + (f"; {first_tradable_wait_reason}"
                    if first_tradable_wait_reason else "")),
-        containment=containment)
+        containment=containment, d_stop_basis=ci.stop_basis)
 
 
 def exchange_rate_from_measurement(*, paper_shortfalls_bps: Sequence,

@@ -1566,6 +1566,16 @@ def main() -> int:
     _book_es = paper_book_es(_es_state, _es_trades,
                              [s["strategy_id"] for s in priceable if s["strategy_id"] not in _scr_held],
                              judge_day=str(args.as_of)[:10])
+    # F277 / CL-1086 (R-CL1086-2, RULED addendum 1654; numbers PROVISIONAL,
+    # research/R-CL1086-2-eb-width-build.md): each venue's declared per-fill range for (d),
+    # [0, the largest (c) contain limit over the strategies priced on it], read from the
+    # models (the all-in dial the loop below gates on) before any fill is judged.
+    from adaptive_apex.testing.eb_width import declared_ranges as _declared_ranges
+    _d_ranges = _declared_ranges(
+        {s["strategy_id"]: ((deployed_by_sid.get(s["strategy_id"]) or {}).get(
+            "dial_at_deployed") or {}).get("all_in_round_trip_bps")
+         if _in_force else dials[s["strategy_id"]].dial_bps for s in priceable},
+        {s["strategy_id"]: VENUE_BY_CLASS.get(class_of[s["strategy_id"]]) for s in priceable})
     for s in priceable:
         sid = s["strategy_id"]
         if sid in _scr_held:
@@ -1654,6 +1664,7 @@ def main() -> int:
         pool = _pools.get(_keys.get(sid))
         pooled = list(pool.values) if pool is not None else fills
         het = pool.heterogeneity if pool is not None else None
+        _d_range = _d_ranges.get(_keys[sid][1] if sid in _keys else _venue)
         gate = t2_promotion_gate(
             parity_streak_unbroken=_parity_streak_unbroken(sid),
             paper_trade_count=len(fills),
@@ -1694,13 +1705,19 @@ def main() -> int:
             # (i) CL-814, R-CL814-1: a legacy pass re-checked at its first
             # tradable price, or it waits on finer data
             first_tradable_wait_reason=_cr.wait_reason(
-                _cr_passes.get(sid), _cr_rows, owed=_cr_owed.get(sid)))
+                _cr_passes.get(sid), _cr_rows, owed=_cr_owed.get(sid)),
+            # (d) on the venue's declared range (R-CL1086-2); None only where no strategy on
+            # the venue carries an all-in dial, and then (d) keeps the plug-in stop
+            shortfall_range_bps=_d_range)
         pool_report = {
             "pool_key": list(_keys[sid]) if sid in _keys else None,
             "cost_basis": (("ALL-IN at the deployed size, each fill restated "
                             "(addendum 665, decision 3)") if _in_force else
                            "PRE-FRAMEWORK: the rate dial at the pilot"),
             "pooled_n": len(pooled),
+            # F277 / CL-1086 (R-CL1086-2): the range (d) read and the width it stopped on
+            "d_range_bps": list(_d_range) if _d_range is not None else None,
+            "d_stop_basis": gate.d_stop_basis,
             "pool_members": dict(pool.members) if pool is not None else {},
             "heterogeneity": (
                 {"computable": het.computable, "members_used": het.members_used,
