@@ -187,10 +187,33 @@ class ExecutionQualityVerdict:
     alarm_bps: float = DEFAULT_ALARM_BPS
     #: False when any measured execution carried a stale quote.
     all_contemporaneous: bool = True
+    #: CL-1487: how many measured executions were worse than quoted, and the
+    #: pattern minimum the JUDGING monitor used (not the module default).
+    worse_count: int = 0
+    min_for_pattern: int = MIN_EXECUTIONS_FOR_PATTERN
 
     @property
     def event(self) -> Optional[str]:
         return EVENT_EFFECTIVE_SPREAD_DIVERGENCE if self.diverged else None
+
+    @property
+    def no_pattern_reason(self) -> Optional[str]:
+        """CL-1487: WHY a diverged verdict claims no pattern, or None.
+
+        "too_few" — fewer measured executions than the monitor's minimum;
+        "mixed" — the count is met but not every execution was worse;
+        "improvement" — the mean is price improvement, and "consistent" is
+        defined for worse only (E2-4's stressor), so no worse-pattern exists.
+        These are three different findings, and before CL-1487 all three were
+        printed as the first.
+        """
+        if not self.evaluated or not self.diverged or self.consistent:
+            return None
+        if self.measurable < self.min_for_pattern:
+            return "too_few"
+        if not self.worse_than_quoted:
+            return "improvement"
+        return "mixed"
 
     def summary(self) -> str:
         if not self.evaluated:
@@ -207,9 +230,15 @@ class ExecutionQualityVerdict:
             notes.append("WORSE than quoted")
         else:
             notes.append("price improvement, not the E2-4 stressor")
-        if self.diverged and not self.consistent:
-            notes.append(f"fewer than {MIN_EXECUTIONS_FOR_PATTERN} executions, "
+        reason = self.no_pattern_reason
+        if reason == "too_few":
+            notes.append(f"fewer than {self.min_for_pattern} executions, "
                          "so no pattern is claimed")
+        elif reason == "mixed":
+            notes.append(f"{self.worse_count} of {self.measurable} executions "
+                         "worse, so the pattern is MIXED, not consistent")
+        # "improvement": the direction note above already says it is not the
+        # stressor; a count note would name a cause that is not the one.
         if not self.all_contemporaneous:
             notes.append("at least one quote was STALE")
         return f"{head} — {'; '.join(notes)}"
@@ -270,4 +299,6 @@ class ExecutionQualityMonitor:
             / len(measurable),
             mean_divergence_bps=mean_div, alarm_bps=self.alarm_bps,
             all_contemporaneous=all(e.contemporaneous for e in measurable),
+            worse_count=sum(1 for d in divergences if d > 0),
+            min_for_pattern=self.min_for_pattern,
         )
