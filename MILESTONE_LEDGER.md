@@ -126618,3 +126618,62 @@ LEFTOVERS:
 RULINGS: none. A reader fix in governance tooling, not a parked class.
 
 FILES. `tools/close_queue.py`, `tests/test_cl1489_cancel_stale_reading.py`, `research/R-CL1489-cancel-stale-reading.md`, `research/measure_cl1489_cancel_reading.py`, `research/cl1489_measurement_2026-12-21.txt`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1815 — F67 / CL-1131, CL-1132, CL-1133, CL-1295 BUILT PROVISIONAL: rule forms behind a ruled convention version, the forward re-derivation pinned to each row's own date, and a mechanism check written from each family's stated hypothesis (session A11, worktree wt-A11, 2026-12-21)
+
+Session A11, worktree wt-A11. Cluster F67-LIBRARY-RULE-FIDELITY, re-handed by amos-assistant on 2026-12-21. Built PROVISIONAL under ledger 0766b79b on the READY four-step note `research/R-CL1131-library-rule-fidelity.md` (prereg f579c036, amended fd95cbc6 and cb57e510; gate d11b17df, a6f10c97; results 43db7a0e; R1/V1 records 507b64c3 under addendum 1809's standing approval, USD 0.57). R-CL1131-1 is NOT ruled. Build commit 0bf468f3.
+
+**The gap, with its file and quote.**
+- `scripts/run_specifications.py` `r_stoch_rsi` entered on `if not pos and k_val < lo:`, a level. S226 and `KU_HYPS["stoch_rsi"]` both state *"oversold cross-up"*.
+- `r_breakout` entered on `px >= max(...)`. §E15a cites the Turtle rules, which enter on the price *exceeding* the high.
+- `r_macd`'s signal line is an SMA, and nothing said so.
+- Nothing ran a rule against its stated hypothesis.
+- `averaged_position.forward_params` re-derived an admitted row with no `on`. So the FIRST ruled convention version of any family would have switched every live leg admitted before it.
+
+**Refined at build: two break-test items broke the note's 3.6 and 3a (note section 3b).**
+- **A settled ruling.** `config/family_conventions.yaml` and addendum 1075 (iv) make version 1 the book (`GRIDS`), and *"A later version exists ONLY as a hand-written entry ... naming Hussain's ruling"*. So 3.6's edit of `GRIDS` is not built. **CL-1133's strict tie is a convention change too, and joins R-CL1131-1.**
+- **An existing module.** 3a's proposed rule-forms module (never built) duplicated `convention_as_of(on=...)` (CL-663). The pin is built in `forward_params`, its forward caller.
+
+**The build.**
+1. Forms with legacy defaults:
+   - `r_stoch_rsi` `entry`: "level" or "cross_up" (K[i-1] < lower <= K[i]);
+   - `r_breakout` `tie`: "enter" or "strict";
+   - an unknown value raises.
+2. `averaged_position.admitted_on`: `forward_params` re-derives from the version in force on the row's `judged_on`, else `verified_on`, else `run_on`. An intake question (no `strategy_id`) and an undated row read the newest version, as before; CL-663's own plant pins the undated case.
+3. `r_macd` docstring: the signal is an SMA, a platform convention (MetaTrader 5), not the EMA of Chong, Ng & Liew 2014. Behaviour is unchanged.
+4. `FORM_BASIS` owner contradictions for stoch_rsi, breakout and macd (the CL-328 route). `E_FIELDS` is unchanged, because its E9 still describes what runs. §E15a carries a dated note.
+5. `adaptive_apex/research/rule_mechanism.py` and `scripts/run_rule_mechanism.py` → `data/research/rule_mechanism.jsonl`, recorded and never gating.
+   - Covers 5 families: stoch_rsi, breakout, rsi_reversion, ma_cross, ma_crossover.
+   - Each property quotes its words, carries a plant and a vacuity count, and runs through F199's `StepView`.
+   - NOT COVERED, with reasons: macd (a definition, not an entry event) and bollinger_squeeze (gate I4 FAIL).
+   - It runs the convention in force on `--run-on`, so **it records stoch_rsi and breakout as FAIL until the ruling**.
+6. `TURNOVER_TRACE` re-pinned for breakout, macd and stoch_rsi. Each re-measured SAME by `scripts/measure_turnover_table.py` (`artifacts/cl1131_turnover/remeasure_2026-12-21.json`).
+
+**What it does that the check does not require (R3).**
+- The pin holds every DERIVED leg of every family through any future ruled version, not only these two.
+- The check catches the next drift of this class, and flags its own vacuity.
+
+**Evidence.**
+- `tests/test_cl1131_rule_forms.py`: 33 collected, 33 passed. In a `git archive` export of base ba8c79d2: 11 failed (every one a plant), 22 passed, no twin red.
+- The five live legs re-derive their pre-version params under a planted version 2. They were read from `data/tester/registry.jsonl` at evidence@1d26c3a91687 (all BASIS_DERIVED, all `verified_on`), and the test carries them as literals.
+- Break test F67-LIBRARY-RULE-FIDELITY#1: 7 of 7 evidenced. "vary the world size" CAUGHT in test a short series reading VACUOUS; it is fixed (UNEXERCISED first) and pinned. "the obvious fix": editing the book moves 4 of 5 live legs (`research/data/R-CL1131/bt_obvious_fix.txt`).
+- Peer tests edited by function identity:
+  - `tests/test_f92_candidate_basis.py`: stoch_rsi has no candidate-label contradiction and now one entry-form one. Collected before and after: 13 with `test_cl699`.
+  - `tests/test_cl699_hermetic_aux.py`: `mc_f67_rule_forms` declared price-only; it had been red since d11b17df, my own gate.
+- Focused (`tools/suite_time.py focused --paths` the eight changed paths `--run`): 2884 collected, 2882 passed, 1 skipped, 1 failed. The failure is PEER: `tests/test_cl134_salted_hash_seeds.py` names `adaptive_apex/health/governance_interval.py:294` `hash(ledger_text)`, from b4b4d6ee (A2); A2 confirmed it and logged it as CL-1495 (F35).
+- Live lane: 42 collected, 40 passed. Its 2 failures (`test_band_bound_is_declared`, `test_cost_coverage`) were red at ba8c79d2 too.
+
+**LIMITS.**
+- The gate's pre-registered refusal of an undated admitted row (I5) is NOT built, because it would re-open CL-663's pinned behaviour. Every real row carries a date.
+- Closes only.
+- A property shares any misreading of its own words.
+
+**LEARN (drill step 23).** The pre-adoption checklist's last two items, "a settled ruling it re-opens" and "an existing module it duplicates", broke the recommendation only at build. Step 14 had been run against the research, not against `config/` and its loader. Skipped: R4 step 4 (who consumes the value) for `GRIDS` itself.
+
+RULINGS: R-CL1131-1 — not ruled, READY. Since section 3b it covers CL-1131's cross-up entry AND CL-1133's strict tie: each is answered by one hand-written `config/family_conventions.yaml` entry (version 2, `ruling: ADD-n`, `effective` the day after; the drafts are in the note's section 3b). Declining either leaves the book with its contradiction recorded. CL-1131, CL-1133 and CL-1295 are built PROVISIONAL on it (ledger 0766b79b). CL-1132 is eng: stated, behaviour unchanged.
+
+FILES. `scripts/run_specifications.py`, `adaptive_apex/testing/averaged_position.py`, `scripts/loop_background.py` (FORM_BASIS, TURNOVER_TRACE), `Strategy-Intake-Feasibility-Checklist.md`, `adaptive_apex/research/rule_mechanism.py` (new), `scripts/run_rule_mechanism.py` (new), `tests/test_cl1131_rule_forms.py` (new), `tests/test_cl699_hermetic_aux.py`, `tests/test_f92_candidate_basis.py`, `research/R-CL1131-library-rule-fidelity.md` (3b, break test), `research/data/R-CL1131/bt_*` (new), `artifacts/cl1131_turnover/remeasure_2026-12-21.json` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL1131-1 ruling, then the two version-2 entries in config/family_conventions.yaml for stoch_rsi and breakout `RULING CL-1131`
+- the first recorded run of scripts/run_rule_mechanism.py into data/research/rule_mechanism.jsonl, from the live tree after the release carries this build `CL-1295`
