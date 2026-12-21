@@ -151,30 +151,61 @@ class ApprovalLedger:
         #: `PauseLedger` refuses a `references_diagnosis` naming a diagnosis
         #: not on record, and this refuses the same way.
         self._refusals: dict = {}
+        #: Questions the authority could not answer, each refused (CL-1258).
+        self._resolver_failures: list = []
 
     # ------------------------------------------------------ is one required
 
     def requires_approval(self, *, decision_kind: str,
-                          reserved: tuple = ()) -> bool:
+                          reserved: tuple = (), request=None) -> bool:
         """**DELEGATES. DOES NOT DECIDE.**
 
         The reserved set is the registration fact; `AuthorityModel` is asked
         whether the action is permitted at all. This ledger contributes only
         the async part — whether a human has answered — and re-deciding
         permission here would be a second answer to `resolve()`'s question.
+
+        **A resolver that cannot answer is not a permission (F02 / CL-1258).**
+        `AuthorityModel.resolve` takes a structured `AuthorityRequest`; it is
+        passed as `request`. Until 2026-12-21 the bare `decision_kind` string
+        was passed instead, the model raised on it, and the exception read as
+        "no approval required", so with the real model every non-reserved kind
+        needed no approval while that model refused all capital (K01). Now a
+        resolver that raises, a missing `resolve`, or an answer with no
+        `permitted` field REQUIRES approval, and the failure is kept on record
+        (`resolver_failures`). Asked with no `request`, the question put is the
+        bare kind, exactly as before; the real model cannot answer it, so it
+        now fails closed.
+
+        **No authority configured is the reserved set alone, unchanged.** That
+        is how the scenario builders construct the ledger
+        (`family_k3_builders`), and it is a registration choice, not a resolver
+        failure.
         """
         if decision_kind in reserved:
             return True
         if self.authority is None:
             return False
         verdict = getattr(self.authority, "resolve", None)
+        question = request if request is not None else decision_kind
         if verdict is None:
-            return False
+            return self._failed_closed(decision_kind, "the authority has no resolve()")
         try:
-            resolved = verdict(decision_kind)
-        except Exception:
-            return False
-        return not bool(getattr(resolved, "permitted", True))
+            resolved = verdict(question)
+        except Exception as exc:  # noqa: BLE001 - every failure is refused, by name
+            return self._failed_closed(decision_kind, f"{type(exc).__name__}: {exc}")
+        permitted = getattr(resolved, "permitted", None)
+        if permitted is None:
+            return self._failed_closed(decision_kind, "the answer carried no 'permitted'")
+        return not bool(permitted)
+
+    def _failed_closed(self, decision_kind: str, error: str) -> bool:
+        self._resolver_failures.append({"decision_kind": decision_kind, "error": error})
+        return True
+
+    def resolver_failures(self) -> list:
+        """Every question the authority could not answer, in order (CL-1258)."""
+        return [dict(f) for f in self._resolver_failures]
 
     # ------------------------------------------------------------- opening
 
