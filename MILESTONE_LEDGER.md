@@ -126878,3 +126878,37 @@ LEFTOVERS: none
 RULINGS: none yet. CL-1461 is engineering ("no" in Needs-a-ruling).
 
 FILES. `adaptive_apex/execution/cost_registry.py`, `tests/test_cost_coverage.py`, `research/R-CL1461-ruled-meetings-from-the-registry.md` at cf9ff9ac; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` row CL-1461 (Measured cell struck attribution, Status cell) at 9ab7e42b.
+
+## Addendum 1823 — F06 / CL-1479 FIXED: a dated CORRECTED event labels the 91 `-NESTED` trials written without a regime label, each read from its own judged row; and CL-1498 FIXED: the trial registry writes `registered_on` (ec2f8227) (session A13, worktree wt-A13, 2026-12-21)
+
+**The hand.** F06-TRIAL-REGISTRY-BLANK-SLOTS, A13. CL-1479 was logged 2026-12-21 (vault c0b8b9fe, door lines 30f21fad) after amos-assistant dropped the four-step ask on the historical rows: S6's appended dated correction is engineering's route. CL-1498 was found while reading `_append` and logged through the door into F06 the same day; its vault row landed in A11's vault commit f4cdc8f, byte-exact and once (A11's word, checked). Both rows are eng, no ruling.
+
+**Route (R4).**
+- CL-1479, steps 1 then 5: each nested trial's judged row (`data/loop_state/bg_failures.jsonl`, `bg_pending.jsonl`) recorded at the time `regime_weights_in_sample.cells`, the bar count per FILTERED state over the same `dated[:dev_n]` the station read, and `inputs.labels.labeller`. Read on release 0ba5bb7, the code that wrote them: `scripts/loop_background.py` 3106-3107 (station) and 3310-3311 (in-sample record) take one list and one label map, with no reassignment between.
+- CL-1498, clause (a): `trial_registry._append` built the written row from `RECORD_FIELDS_V2` plus `w_form`, so version 4's `registered_on` never reached the file, against CL-1415's FIXED cell *"the trial row records `registered_on`"*. Reproduced on a temp pool. The live store cannot show it yet: the loops run r20261207-0ba5bb7, which predates 043a5ff3.
+
+**Built (ec2f8227).**
+- `trial_registry`: `TrialEvent.CORRECTED` and `correct_slot` (closed `CORRECTABLE_SLOTS`, `regime_label` only). It appends the folded trial restated with ONE blank slot filled, plus `corrected_on`, `correction_slot`, `correction_basis`, `correction_source`. It REFUSES to replace a recorded value (no retraction path), an unregistered trial, a non-canonical label, a short basis, and a missing day or source. The event does not begin with REGISTERED, so no registration counter counts it. `_append` writes `registered_on` where the row carries one (CL-1498).
+- `research/nested_label_correction.py` (new) and `scripts/correct_nested_regime_labels.py` (dry run unless `--write`; idempotent). Each label is the recorded composition, REFUSED unless the cells sum to the station's own `bars`; nothing is re-labelled today, so no revised series and no newer labeller can enter.
+- `health/stage_probers.py` and `health/record_resolvers.py` `kc4_pool_resolver` apply a correction without counting it as a trial event or as the trial's newest event. `research/readback_census.py` declares the new reader RECORD.
+- What the mechanism does that the row does not require: a closed, general correction route that cannot overwrite, provenance on every correction, a per-row proof, idempotent re-runs for the trials still being written unlabelled, and two raw readers made correction-aware.
+- Note `research/R-CL1479-nested-label-correction.md`.
+
+**Run live**, 2026-12-21, from wt-A13 against the live root with `--corrected-on 2026-12-21 --write`: written 91, skipped 0, refused 0. `trial_registry.read` of the live pool then reads 91 `-NESTED` trials, 0 unlabelled; 91 `CORRECTED` rows (evidence@8bdd91c55fa6). Example: S-BG-34715-NESTED, MU.US 1d, `FILTERED-2 6772 bars: LOW_VOLATILITY_RANGE 4691, VOLATILE_ADVANCE 920, VOLATILE_DRAWDOWN 1161`.
+
+Tests:
+- `tests/test_cl1479_nested_label_correction.py`: 24 (21 plants RED on an export of HEAD b6d71064, 3 twins GREEN there); 24/24 built.
+- Neighbours (trial_registry, f06, stage_probers, grounded_live, cl1469, cl994, cl738, cl758, cl766, cl612, cl1415, cl1412, cl1438, cl452, attention handoff): 147 collected, 146 passed, 1 deselected.
+- Focused (scanners): 1942 collected, 1927 passed, 15 failed. 6 were this build's (`tests/test_cl1065_readback_census.py`: the new reader undeclared), fixed: that file plus the plants 40 collected, 40 passed. 9 are `tests/test_cl1481_cl1482_gate_reach.py`, A5's plants committed before their fix (b6d71064): 9 failed, 1 passed on the HEAD export too. Live lane: 7 collected, 7 passed.
+
+CL-1498's door lines (`FAULT_CLASS` "CL-1498": "K16"; F06 rows += "1498") are parked as `research/data/R-CL1479/cl1498_door_lines.patch` (in ec2f8227): their record claim waits on A2/F35-SITTING-RULING-ROUTE. They land alone when it is granted.
+
+RULINGS: none given in this addendum, none needed (both rows eng, no ruling).
+
+LEFTOVERS:
+* the 91 `-NESTED` trials written without a regime label carry it through a dated correction read from their own judged rows: built in ec2f8227 and run live. `FIXED CL-1479`
+* the trial registry's writer dropped `registered_on`: built in ec2f8227. `FIXED CL-1498`
+* the loops write unlabelled `-NESTED` trials until a release carries 77d75999; re-run `scripts/correct_nested_regime_labels.py --write` after that adoption, idempotent. `LIMIT — release cadence, CL-244`
+* pool rows written before ec2f8227 carry no `registered_on`, and no record holds their registration day. `LIMIT — CL-1415's own limit stands`
+
+FILES. `adaptive_apex/research/trial_registry.py`, `adaptive_apex/research/nested_label_correction.py`, `adaptive_apex/research/readback_census.py`, `adaptive_apex/health/stage_probers.py`, `adaptive_apex/health/record_resolvers.py`, `scripts/correct_nested_regime_labels.py`, `tests/test_cl1479_nested_label_correction.py`, `research/R-CL1479-nested-label-correction.md`, `research/data/R-CL1479/cl1498_door_lines.patch` (ec2f8227); `data/trials/kc4_pool.jsonl` (live, appended, evidence@8bdd91c55fa6)

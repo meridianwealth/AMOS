@@ -1,8 +1,10 @@
 {
- "addendum": 1793,
+ "addendum": 1823,
  "cluster": "F06-TRIAL-REGISTRY-BLANK-SLOTS",
  "dispositions": {
-  "1469": "DONE"
+  "1469": "DONE",
+  "1479": "DONE",
+  "1498": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A13"
