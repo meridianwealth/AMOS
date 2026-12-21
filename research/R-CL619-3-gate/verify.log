@@ -1,0 +1,34 @@
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid Gate scripts/mc_cl619_3_block_set_aside.py at 72b8658a, seeds 6193, 20
+LEAD         research/R-CL619-3-runner-failures-in-bl A settled ruling it re-opens: R-CL619-2's block membership, which is e
+LEAD         research/R-CL619-3-runner-failures-in-bl A1 and A3 stand, and both are sound only if fixed BEFORE the block's o
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid T-BAR holds: at p 0.60, A1' qualifies 0.024 / 0.025 / 0.024 (at most 0
+LEAD         research/R-CL619-3-runner-failures-in-bl A1': set the 10 aside by the run-record criterion (no model reached: n
+LEAD         research/R-CL619-3-runner-failures-in-bl A4 has no source and discards 78 completed reads.
+LEAD         research/R-CL619-3-runner-failures-in-bl A2 counts ten non-observations as failures, which neither ICH E9's exc
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid True accuracy p (seed 6193): 0.75; A1' set aside: 0.896; A2 keep as fa
+LEAD         research/R-CL619-3-runner-failures-in-bl A1' (the recommendation's mechanism): a member whose run record shows 
+VERIFIED     adaptive_apex/governance/agent_roles.py  A3' (the alternative): keep 100 slots, score on the 90 completed reads
+LEAD         research/R-CL619-3-runner-failures-in-bl No delay, but the ruled n becomes 90 and the interval widens.
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid Verdict by the pre-registered rule: A1 ADOPTED on every seed.
+LEAD         research/R-CL619-3-runner-failures-in-bl Small N per cell: n stays 100 (A3' would make it 90).
+LEAD         research/R-CL619-3-runner-failures-in-bl 5.2.1 names "the lack of any data post randomisation" as an admissible
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid True accuracy p (seed 6193): 0.70; A1' set aside: 0.552; A2 keep as fa
+LEAD         research/R-CL619-3-runner-failures-in-bl Reused holdout: none; nothing is looked at (the block is FILLING, 88 o
+LEAD         research/R-CL619-3-runner-failures-in-bl Uncounted trials: the 10 stay in the record, named (runner_failures); 
+LEAD         research/R-CL619-3-runner-failures-in-bl Cost differences: about 10 more reads at the close's per-read spend, i
+VERIFIED     adaptive_apex/governance/blind_close.py  CL-1212's build already keeps new non-runs out of the block (NOT RUN),
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid Not void: A1' qualifies a p-0.55 reader in 0.002 of blocks.
+LEAD         research/R-CL619-3-runner-failures-in-bl The cost is about ten reads (about four days at the recent 2.4 a day).
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid True accuracy p (seed 6193): 0.65; A1' set aside: 0.179; A2 keep as fa
+LEAD         research/R-CL619-3-runner-failures-in-bl Change set when ruled: forward_block (skip a member meeting the criter
+LEAD         research/R-CL619-3-runner-failures-in-bl If he has not ruled when the block reaches 100, the recommendation lap
+LEAD         research/R-CL619-3-runner-failures-in-bl It is fixed here, before the look; ruled after the look it would fail 
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid A reader who passes 75% of its reads is qualified nine times in ten un
+LEAD         research/R-CL619-3-runner-failures-in-bl 5.2.1: no-data members are excludable by an objective rule fixed befor
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid True accuracy p (seed 6193): 0.80; A1' set aside: 0.993; A2 keep as fa
+LEAD         research/R-CL619-3-runner-failures-in-bl The recommendation stands: A1', the 10 set aside by the run-record cri
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid A1 ADOPTED)
+VERIFIED     scripts/mc_cl619_3_block_set_aside.py    Simulation leg: scripts/mc_cl619_3_block_set_aside.py (a gate with an 
+LEAD         research/R-CL619-3-runner-failures-in-bl They disagree only with the intention-to-treat reading (keep every all
+VERIFIED     artifacts/gate/mc_cl619_3_block_set_asid A3' sits between, at the price of n 90.
+wrote R-CL619-3-runner-failures-in-block-four-steps.verify.json: commit it with the note

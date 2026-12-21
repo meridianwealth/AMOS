@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+ "rows": [
+  {
+   "key": "ff0dbab0d2c69c06",
+   "url": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable compressed binary; no verbatim text readable",
+   "run": "389dd788-c6f9-4f5d-b23c-94d756634771"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "389dd788-c6f9-4f5d-b23c-94d756634771",
+   "cost_usd": 0.10654060000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
+  }
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "note": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+ "claims": [
+  {
+   "key": "07a323365ba982e0",
+   "claim": "Gate scripts/mc_cl619_3_block_set_aside.py at 72b8658a, seeds 6193, 20261221 and fresh 2026122115, D 20,000 blocks per p; record artifacts/gate/mc_cl619_3_block_set_aside_run1.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "Seeds, D, record match; commit sha unchecked",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "165fe896a7e30377",
+   "claim": "A settled ruling it re-opens: R-CL619-2's block membership, which is exactly the question put to him; its n and bar are not re-opened.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Break-test item only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "2040878207f25bda",
+   "claim": "A1 and A3 stand, and both are sound only if fixed BEFORE the block's one look.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Judgement claim sourced only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "30ebcec6e2c1dea8",
+   "claim": "T-BAR holds: at p 0.60, A1' qualifies 0.024 / 0.025 / 0.024 (at most 0.05).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "A1 at p0.60: 0.02435, 0.025, 0.0243",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "376f5dde5fac51d6",
+   "claim": "A reader who passes 75% of its reads is qualified nine times in ten under A1' and about one time in three under A2: the runner's two outages cost a competent reader about 0.57 of its chance (0.896 - 0.323 at p 0.75), while A1' keeps the bar",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "p0.75 0.896 vs 0.323; p0.60 A1 0.024-0.025",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "3c9bebe83a17ebb0",
+   "claim": "5.2.1: no-data members are excludable by an objective rule fixed before unblinding), our measurement (the 10 never reached a model; they sit in two outage bursts; the block is not yet looked at) and the simulation (keeping them cuts a p-0.7",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Simulation matches; rule and measurement only in note",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "3d1fe66ef534406f",
+   "claim": "True accuracy p (seed 6193): 0.80; A1' set aside: 0.993; A2 keep as failures: 0.751; A3' score on 90: 0.983",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "Seed 6193 p0.80 cell matches 0.993/0.751/0.983",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "48fd13567be431fa",
+   "claim": "The recommendation stands: A1', the 10 set aside by the run-record criterion (non-zero return code, no model id, USD 0.00), the block filled to 100 completed reads, n 100 and bar 0.60 unchanged, ruled BEFORE the block's one look. The block ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Block count and look date only in research note",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "494d4f0ae8ec4e8b",
+   "claim": "A1': set the 10 aside by the run-record criterion (no model reached: non-zero return code, no model id, USD 0.00), ruled BEFORE the block's one look; the block fills to 100 completed reads, n and bar unchanged. Reason: ICH E9 s.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Recommendation text; ICH quote not checkable here",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "4fec4f68d6874c40",
+   "claim": "A4 has no source and discards 78 completed reads.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Option critique; only research note carries it",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "52002fe11047a56b",
+   "claim": "A1 ADOPTED)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "decision field reads A1 ADOPTED",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "5d1a1ceae5602330",
+   "claim": "Simulation leg: scripts/mc_cl619_3_block_set_aside.py (a gate with an R24 literal;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl619_3_block_set_aside.py",
+   "why": "Script defines R24 dict; gate record carries it",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "5fc5defca4e6d161",
+   "claim": "A2 counts ten non-observations as failures, which neither ICH E9's exclusion rule nor its intention-to-treat principle asks (no grade exists for them).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Reasoning claim; only the research note states it",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "716f7fa94b73af15",
+   "claim": "True accuracy p (seed 6193): 0.75; A1' set aside: 0.896; A2 keep as failures: 0.323; A3' score on 90: 0.836",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "Seed 6193 p0.75 cells round to stated",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "8170e7908ac3b92f",
+   "claim": "A1' (the recommendation's mechanism): a member whose run record shows it never reached a model (returncode non-zero, model_ids empty, cost_usd 0.0, all written at run time) is set aside from RP-BLIND-3's block by that criterion alone, for t",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Proposed mechanism; defined only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "85117eb0a5ba5b2b",
+   "claim": "They disagree only with the intention-to-treat reading (keep every allocated member), which protects against outcome-dependent exclusion; there is no outcome for these 10.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Interpretive claim rests on research note only",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "9001ce5cc7c1f244",
+   "claim": "A3' (the alternative): keep 100 slots, score on the 90 completed reads (least passing count 64, 0.711).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/agent_roles.py",
+   "why": "Wilson at bar 0.60: 64/90 least passing, 0.711",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "928dc01c0430c86b",
+   "claim": "No delay, but the ruled n becomes 90 and the interval widens.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Consequence statement only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "9c385fccd0313510",
+   "claim": "Verdict by the pre-registered rule: A1 ADOPTED on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "decision A1 ADOPTED, void false on all seeds",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "9ee6b496b714998d",
+   "claim": "Small N per cell: n stays 100 (A3' would make it 90).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Break-test item only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "a1879fbcb496cd14",
+   "claim": "5.2.1 names \"the lack of any data post randomisation\" as an admissible exclusion when the criterion is objective, applied to every member, and fixed before unblinding, and all three hold here; keeping them (A2) raises the reader's real bar ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "ICH E9 quote external; 0.778 arithmetic fine",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "abd15086bfc7328f",
+   "claim": "A3' sits between, at the price of n 90.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "A3 lies between A1 and A2 in all cells",
+   "run": "fdec88f0-978c-4bd4-85d3-ee09de300016"
+  },
+  {
+   "key": "b4d35385579675a4",
+   "claim": "True accuracy p (seed 6193): 0.70; A1' set aside: 0.552; A2 keep as failures: 0.066; A3' score on 90: 0.456",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "Seed 6193 p0.70 cells round to stated",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "bee643d2a9dd2443",
+   "claim": "Reused holdout: none; nothing is looked at (the block is FILLING, 88 of 100, and this note reads no grade).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "88 of 100 not rederived from store",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "cc0ff707904160c8",
+   "claim": "Uncounted trials: the 10 stay in the record, named (runner_failures); their spend is counted (USD 0.00).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "runner_failures exists; USD 0.00 unchecked in store",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "ccabf4282dc2c594",
+   "claim": "Cost differences: about 10 more reads at the close's per-read spend, inside the day caps already ruled.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Cost projection only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "daeed56a5eaead24",
+   "claim": "CL-1212's build already keeps new non-runs out of the block (NOT RUN), so A1' only makes the first 10 match it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/blind_close.py",
+   "why": "Incomplete runs recorded not_run, kept out of reads",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "dc0391dbb603357d",
+   "claim": "Not void: A1' qualifies a p-0.55 reader in 0.002 of blocks.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "A1 at p0.55 is 0.0016-0.0019",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "e610dee8456f7a28",
+   "claim": "The cost is about ten reads (about four days at the recent 2.4 a day).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Rate projection only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "f15c5ad9879df7a1",
+   "claim": "True accuracy p (seed 6193): 0.65; A1' set aside: 0.179; A2 keep as failures: 0.007; A3' score on 90: 0.135",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gate/mc_cl619_3_block_set_aside_run1.json",
+   "why": "Seed 6193 p0.65 cells round to stated",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "f27b6f7a059b49fc",
+   "claim": "Change set when ruled: forward_block (skip a member meeting the criterion; keep it named), its test.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Proposed change set only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "fd8d58b0ca7ac134",
+   "claim": "If he has not ruled when the block reaches 100, the recommendation lapses: the look must then run on the block as recorded (A2), because a set-aside decided after the look is the hindsight exclusion E9 warns against.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Lapse condition only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  },
+  {
+   "key": "fed5a56a6d10d0c2",
+   "claim": "It is fixed here, before the look; ruled after the look it would fail this item, so its validity has a date (about 2026-12-26).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL619-3-runner-failures-in-block-four-steps.md",
+   "why": "Break-test reasoning only in research note",
+   "run": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b6f9b776-4998-4a18-93eb-2a0ec8b3b944",
+   "cost_usd": 0.323426,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "fdec88f0-978c-4bd4-85d3-ee09de300016",
+   "cost_usd": 0.2483788,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-21"
+  }
+ ]
+}
