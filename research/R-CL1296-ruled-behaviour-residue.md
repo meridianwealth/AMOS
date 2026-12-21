@@ -271,3 +271,28 @@ parses this lens's own wording; g3 pins the round trip, so a reworded receipt fa
 the alarm. (3) The survivor count (226 of 343 on the row) is unchanged and is not a defect count (R-CL920's A
 rows). (4) R-COV-13's kill now rests on a planted register member; it says the route is enforced for any member,
 not that any member exists.
+
+## Step 1. Each option for R-CL1296-1 broken alone on our stores (2026-12-21, A9)
+
+R-CL1296-1 amends the window half of A1's still-provisional R-F256-1 (ledger, F256 addendum: *"PROVISIONAL
+R-F256-1 ... the due rule (new, flaky, site, nodes, age)"*), so it is carried as a self-resolved reading and owes
+the four steps. Each option broken alone against the 27 live `HC.arch.ruled_behaviour` receipts and the live
+renewal store (`research/cl1296/replay_renewal_alarm.py`, d322fae0, the window varied by hand):
+
+- **O1, keep the two-night window.** 8 firings in 27 nights, 0 real (the measurement table above). It names a
+  real stop only on the second night. Breaks on precision: every firing so far was false.
+- **O2, widen the window.** Measured: 3 nights, 3 firings; 4 nights, 3; 5 nights, 2; none real at any width.
+  Every widening also delays a real stop by the same number of nights. Breaks on both precision and recall: no
+  width separates a quiet night from a stopped one, because the rule never reads whether anything was due.
+- **O3, make the renewal run every night (a synthetic signal, the SRE Workbook's answer to sparse demand).**
+  Then O1 is sound. Cost on our store: the smallest run recorded (7 plants on 2026-12-21, `rerun.log`) still
+  runs a baseline of its citing nodes in an export. Each such run re-proves plants whose bytes did not move,
+  which is what the due rule of R-F256-1 exists to avoid (A1's H2: *"most of them re-proving bytes that did not
+  move"*). Breaks on cost, and it re-opens a part of R-F256-1 that this row does not question.
+- **O4, retire the alarm.** 0 false firings. But a renewal that hangs with a live pid is refused every night
+  (`start_due_rerun`: *"a renewal is running"*), records nothing, and nothing would say so: R-CL920's pre-mortem
+  item 4, *"The driver is never re-run, so every proof goes STALE"*. Breaks on recall.
+- **O5, condition on demand (built at 8a404c8c).** 0 firings in 27 nights. A due night with no row on or after
+  it fires the next night (plant g1). Breaks on: a night with no receipt is read as no demand (n3), which is
+  `HC.nightly.task_result`'s question; a reworded receipt would read as DUE 0 (pinned by g3); an unreadable
+  ledger (it falls back to O1).
