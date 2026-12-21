@@ -1,9 +1,10 @@
 {
- "addendum": 1550,
+ "addendum": 1821,
  "cluster": "F128-UNPRICED-T2-REGISTRATIONS",
  "dispositions": {
-  "1020": "DONE"
+  "1020": "DONE",
+  "1461": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A4"
+ "session": "A8"
 }
