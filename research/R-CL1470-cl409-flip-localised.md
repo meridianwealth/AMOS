@@ -68,6 +68,35 @@ scratchpad and runs section B there.
 
 **What step 1 leaves.** O1 or O2. Each is a ruling on a pre-registered gate, not engineering's call.
 
+## 1b. Step 1 (returned to) — how near the margin the seeds sit, and two refined options broken alone
+
+**Measured (derived from data; section B alone through `research/cl1470/b_seed_driver.py`, seeds 1-5, 200 worlds,
+disjoint from every seed any re-registration will declare):** `research/cl1470/seeds1to5_aa0f2359.jsonl` (before
+CL-966) and `research/cl1470/seeds1to5_head.jsonl` (HEAD). B1's k = 4 margin (B-END rate minus B-HOLD rate):
+
+| Seed | before CL-966 (aa0f2359) | HEAD |
+|---|---|---|
+| 1 | 0.0841 | 0.0741 |
+| 2 | 0.0681 | **0.0461 (fails)** |
+| 3 | 0.0762 | 0.0773 |
+| 4 | 0.0651 | 0.0591 |
+| 5 | 0.0792 | 0.0691 |
+
+k = 8 clears the margin on every seed both before and after (0.16-0.21). **Before CL-966, 0 of 5 seeds fail; at HEAD, 1
+of 5, and 2 of the 8 post-CL-966 seeds read in all (4090 and 2).** On that rate, three fresh seeds would all pass about
+0.42 of the time (0.75 cubed, a rough estimate on 8 seeds): **O2 as framed (fresh seeds, every cell) is close to a coin
+toss.** The every-cell reading with about 240 B-HOLD draws a cell now sits at B-END's own post-CL-966 rate (about 0.06).
+
+**Pooled over the eight post-CL-966 seeds** (the gate's three at HEAD from section 1.2 and seeds 1-5): k = 4, B-END
+520 / 7,989 = 0.0651 against B-HOLD 4 / 1,979 = 0.0020, a margin of 0.0631, one-sided two-proportion p about 1e-29;
+k = 8, 0.1724 against 0.0030, margin 0.1695, p about 3e-45. **The advantage B1 exists to establish, HOLD over END, holds
+plainly after CL-966.**
+
+| Option | Broken by | Standing |
+|---|---|---|
+| O5 re-register B1 POOLED over seeds per k, the same 0.05 margin and p < 0.01, on fresh seeds | Pooled, the margin is 0.0631 at k = 4: it clears 0.05 by 0.013, so it is not a knife edge but not wide either. Pooling drops the per-seed requirement, so a seed where HOLD lost would be averaged away; the per-seed rates are reported beside it to keep that visible. A change of the criterion's form, so §46.3 | stands |
+| O6 drop the 0.05 margin; keep only p < 0.01 per cell | Removes the pre-registration's materiality floor; any HOLD advantage, however small, would pass. Weaker than the pre-registration in a way the evidence does not ask for | refuted |
+
 ## 2. Step 2 — the sources, fetched and quoted in full text
 
 Fetched 2026-12-21 by a research leg of this session. Each source is quoted only from the text actually read; a source
