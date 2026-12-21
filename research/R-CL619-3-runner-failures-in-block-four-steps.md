@@ -12,7 +12,6 @@ under addendum 1162), so the set-aside is his. Prior notes, read and not repeate
 1969, already cited by `forward_block`). Nothing in this note reads, counts or prints a block member's grade.
 Every figure below is a count, a date, a return code or arithmetic on the bar.
 
-**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -183,3 +182,40 @@ A2 (no set-aside). A3' is reported beside A1' and not adopted by this gate. 0.10
 
 Nothing about the reader's real accuracy (no grade is read); reads are modelled as independent, which a real
 block of related fault rows need not be.
+
+## 5. Step 4 results, against the pre-registration at 768ebada (gate committed alone at 72b8658a)
+
+Gate `scripts/mc_cl619_3_block_set_aside.py` at 72b8658a, seeds 6193, 20261221 and fresh 2026122115, D 20,000
+blocks per p; record `artifacts/gate/mc_cl619_3_block_set_aside_run1.json`.
+
+**Verdict by the pre-registered rule: A1 ADOPTED** on every seed. Not void: A1' qualifies a p-0.55 reader in
+0.002 of blocks. T-BAR holds: at p 0.60, A1' qualifies 0.024 / 0.025 / 0.024 (at most 0.05). P-PENALTY holds:
+
+| True accuracy p (seed 6193) | A1' set aside | A2 keep as failures | A3' score on 90 |
+|---|---|---|---|
+| 0.65 | 0.179 | 0.007 | 0.135 |
+| 0.70 | 0.552 | 0.066 | 0.456 |
+| 0.75 | 0.896 | **0.323** | 0.836 |
+| 0.80 | 0.993 | 0.751 | 0.983 |
+
+A reader who passes 75% of its reads is qualified nine times in ten under A1' and about one time in three under
+A2: the runner's two outages cost a competent reader about 0.57 of its chance (0.896 - 0.323 at p 0.75), while
+A1' keeps the bar's own error at p 0.60 to 2.5%. A3' sits between, at the price of n 90.
+
+### 5.1 What it does to R-CL619-3
+
+**The recommendation stands: A1', the 10 set aside by the run-record criterion (non-zero return code, no model
+id, USD 0.00), the block filled to 100 completed reads, n 100 and bar 0.60 unchanged, ruled BEFORE the block's
+one look.** The block held 88 of 100 on 2026-12-21 and fills at about 2.4 reads a day, so the look comes about
+2026-12-26; ruled after it, the recommendation lapses and the block is looked at as recorded.
+
+**Simulation leg:** scripts/mc_cl619_3_block_set_aside.py (a gate with an R24 literal; A1 ADOPTED)
+
+**Own measurement:** measured on the live store (`data/governance/blind_reads.jsonl`), derived from data, step 1,
+blind to every grade.
+
+**Agreement:** the source (ICH E9 s. 5.2.1: no-data members are excludable by an objective rule fixed before
+unblinding), our measurement (the 10 never reached a model; they sit in two outage bursts; the block is not yet
+looked at) and the simulation (keeping them cuts a p-0.75 reader's qualification from 0.896 to 0.323 while
+A1' holds the bar's error at 2.5%) agree on A1'. They disagree only with the intention-to-treat reading (keep
+every allocated member), which protects against outcome-dependent exclusion; there is no outcome for these 10.

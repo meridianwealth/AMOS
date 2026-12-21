@@ -1,0 +1,199 @@
+{
+ "gate": "mc_cl619_3_block_set_aside",
+ "R24": {
+  "plants": [
+   "P-PENALTY"
+  ],
+  "twin": "T-BAR",
+  "red": [
+   "P-PENALTY: at some p in {0.70, 0.75, 0.80}, A2 qualifies the reader at least 0.10 less often than A1', on every seed"
+  ],
+  "green": [
+   "T-BAR: A1' qualifies a reader at p 0.60 in at most 5% of blocks, on every seed",
+   "VOID unless A1' qualifies a reader at p 0.55 in at most 5% of blocks, on every seed"
+  ],
+  "same_path": "every arm is scored by the same qualifies() call, RP-BLIND-3's Wilson rule at bar 0.60",
+  "seeds": {
+   "fixed": [
+    6193,
+    20261221
+   ],
+   "fresh": "passed as --seed (pre-registered in the note's section 4.4)"
+  }
+ },
+ "D": 20000,
+ "decision": "A1 ADOPTED",
+ "runs": [
+  {
+   "seed": 6193,
+   "void": false,
+   "penalty_shown": true,
+   "bar_ok": true,
+   "cells": [
+    {
+     "p": 0.55,
+     "A1": 0.0016,
+     "A2": 0.0,
+     "A3": 0.00105,
+     "A1_minus_A2": 0.0016
+    },
+    {
+     "p": 0.6,
+     "A1": 0.02435,
+     "A2": 0.0004,
+     "A3": 0.0186,
+     "A1_minus_A2": 0.0239
+    },
+    {
+     "p": 0.65,
+     "A1": 0.1787,
+     "A2": 0.00655,
+     "A3": 0.13535,
+     "A1_minus_A2": 0.1721
+    },
+    {
+     "p": 0.7,
+     "A1": 0.55185,
+     "A2": 0.0656,
+     "A3": 0.45645,
+     "A1_minus_A2": 0.4862
+    },
+    {
+     "p": 0.75,
+     "A1": 0.89625,
+     "A2": 0.3227,
+     "A3": 0.8357,
+     "A1_minus_A2": 0.5736
+    },
+    {
+     "p": 0.8,
+     "A1": 0.99345,
+     "A2": 0.75055,
+     "A3": 0.98295,
+     "A1_minus_A2": 0.2429
+    },
+    {
+     "p": 0.85,
+     "A1": 0.99995,
+     "A2": 0.9767,
+     "A3": 0.9998,
+     "A1_minus_A2": 0.0232
+    }
+   ]
+  },
+  {
+   "seed": 20261221,
+   "void": false,
+   "penalty_shown": true,
+   "bar_ok": true,
+   "cells": [
+    {
+     "p": 0.55,
+     "A1": 0.00165,
+     "A2": 0.0,
+     "A3": 0.0016,
+     "A1_minus_A2": 0.0016
+    },
+    {
+     "p": 0.6,
+     "A1": 0.025,
+     "A2": 0.0004,
+     "A3": 0.0203,
+     "A1_minus_A2": 0.0246
+    },
+    {
+     "p": 0.65,
+     "A1": 0.17485,
+     "A2": 0.00585,
+     "A3": 0.13405,
+     "A1_minus_A2": 0.169
+    },
+    {
+     "p": 0.7,
+     "A1": 0.5499,
+     "A2": 0.0621,
+     "A3": 0.4598,
+     "A1_minus_A2": 0.4878
+    },
+    {
+     "p": 0.75,
+     "A1": 0.8927,
+     "A2": 0.3151,
+     "A3": 0.8324,
+     "A1_minus_A2": 0.5776
+    },
+    {
+     "p": 0.8,
+     "A1": 0.994,
+     "A2": 0.7518,
+     "A3": 0.98495,
+     "A1_minus_A2": 0.2422
+    },
+    {
+     "p": 0.85,
+     "A1": 1.0,
+     "A2": 0.97515,
+     "A3": 0.99995,
+     "A1_minus_A2": 0.0249
+    }
+   ]
+  },
+  {
+   "seed": 2026122115,
+   "void": false,
+   "penalty_shown": true,
+   "bar_ok": true,
+   "cells": [
+    {
+     "p": 0.55,
+     "A1": 0.0019,
+     "A2": 0.0,
+     "A3": 0.0016,
+     "A1_minus_A2": 0.0019
+    },
+    {
+     "p": 0.6,
+     "A1": 0.0243,
+     "A2": 0.0005,
+     "A3": 0.0174,
+     "A1_minus_A2": 0.0238
+    },
+    {
+     "p": 0.65,
+     "A1": 0.1685,
+     "A2": 0.00675,
+     "A3": 0.13425,
+     "A1_minus_A2": 0.1618
+    },
+    {
+     "p": 0.7,
+     "A1": 0.5503,
+     "A2": 0.06235,
+     "A3": 0.4581,
+     "A1_minus_A2": 0.4879
+    },
+    {
+     "p": 0.75,
+     "A1": 0.8961,
+     "A2": 0.3204,
+     "A3": 0.83685,
+     "A1_minus_A2": 0.5757
+    },
+    {
+     "p": 0.8,
+     "A1": 0.99295,
+     "A2": 0.7465,
+     "A3": 0.9829,
+     "A1_minus_A2": 0.2464
+    },
+    {
+     "p": 0.85,
+     "A1": 0.99995,
+     "A2": 0.9743,
+     "A3": 0.99985,
+     "A1_minus_A2": 0.0256
+    }
+   ]
+  }
+ ]
+}
