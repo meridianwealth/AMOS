@@ -1,0 +1,78 @@
+# R-CL696-1 — whether any exit is added to the mean-reversion rules (four steps)
+
+F175-REVERSION-EXITS, row CL-696. Session A4, worktree wt-A4, 2026-12-21. The self-resolved PROVISIONAL R-CL696-1
+(addendum 1217: *"CL-696 closes with nothing built. No exit variant of the reversion families is admitted"*) rests on
+`research/R-F175-reversion-exits.md`, which carries no step headings, and F175's close F175-20261126T012129Z-355 came
+back NOT_CLOSED on that (check A: *"its note research/R-F175-reversion-exits.md is NOT READY on the ask-readiness
+check"*). This note is the four steps, each in its own commit. The 2026-11-13 note is read, not rewritten.
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — the claim routed, then every option broken alone on our stores
+
+### 1.1 The claim, with its file and its quote (R4)
+
+Vault `05-build/open-items.md`, row CL-696: *"The mean-reversion rules exit only on their own signal, with no stop and no
+time exit, so their payoff is thin and a single trade can lose a quarter of its stake"*. Code:
+`scripts/run_specifications.py` `r_stretch`, `if pos and px >= ma: return 0`; `r_rsi`, `r_stoch_rsi` and `r_divergence`
+likewise close only on reversion. Routed in the 2026-11-13 note (its Route section): step 1, our own data, reproduced the
+row's figures (PSO.US worst trade -25.4%), and step 2, `r_rsi2_trend`'s docstring, says *"No stop and no time exit, as
+published"*. The code does what it says; the row's question is whether an exit improves the out-of-sample record.
+
+### 1.2 Measured (derived from data: the live tree's cache and `data/tester/registry.jsonl`, read 2026-12-21)
+
+`research/cl696/step1_breaks.py` (reusing `scripts/measure_cl696_reversion_exits.py`'s rule replay, variants and
+evaluation unchanged), record `research/cl696/step1_breaks_2026-12-21.json`. Universe: every 4th US equity (178),
+every FX pair (154) and, new against 2026-11-13, every crypto daily series (221) with at least 1,500 clean bars; each
+family at its pre-registered candidate; a cell is read where the base has at least 5 trades in the half. Each entry is
+the median Sharpe change, variant minus base, then the share of cells where the variant is better; h0 and h1 are the
+first and second halves.
+
+| Class, family | time_N h0 | h1 | time_2N h0 | h1 | stop h0 | h1 | half-life h0 | h1 |
+|---|---|---|---|---|---|---|---|---|
+| equity, stretch | -0.068/0.25 | -0.063/0.21 | 0.000/0.16 | -0.002/0.19 | -0.057/0.24 | -0.035/0.33 | -0.138/0.27 | -0.115/0.27 |
+| equity, rsi | -0.198/0.21 | -0.211/0.20 | -0.113/0.24 | -0.135/0.21 | -0.084/0.22 | -0.094/0.25 | -0.183/0.20 | -0.223/0.17 |
+| equity, stoch_rsi | -0.075/0.29 | -0.053/0.31 | -0.009/0.24 | -0.008/0.37 | -0.036/0.30 | **+0.010/0.55** | -0.154/0.26 | -0.079/0.39 |
+| equity, divergence | -0.063/0.22 | -0.056/0.29 | 0.000/0.15 | 0.000/0.15 | -0.055/0.24 | -0.037/0.33 | -0.121/0.27 | -0.116/0.31 |
+| fx, stretch | -0.017/0.42 | -0.050/0.30 | -0.009/0.36 | -0.007/0.27 | -0.012/0.44 | -0.042/0.29 | -0.020/0.46 | -0.126/0.21 |
+| fx, rsi | -0.041/0.38 | -0.116/0.25 | -0.031/0.44 | -0.045/0.42 | -0.027/0.42 | -0.072/0.23 | -0.070/0.40 | -0.162/0.24 |
+| fx, stoch_rsi | -0.008/0.46 | -0.063/0.23 | -0.002/0.44 | -0.005/0.36 | -0.022/0.35 | -0.034/0.25 | -0.048/0.39 | -0.125/0.27 |
+| fx, divergence | -0.019/0.40 | -0.054/0.27 | -0.011/0.31 | -0.008/0.27 | -0.011/0.46 | -0.048/0.29 | -0.013/0.48 | -0.121/0.20 |
+| crypto, stretch | -0.077/0.32 | -0.011/0.43 | 0.000/0.27 | -0.003/0.30 | -0.059/0.24 | -0.064/0.26 | -0.097/0.39 | -0.084/0.38 |
+| crypto, rsi | -0.087/0.40 | **+0.011/0.52** | -0.194/0.24 | -0.032/0.45 | -0.121/0.23 | -0.123/0.24 | -0.157/0.40 | **+0.045/0.53** |
+| crypto, stoch_rsi | -0.052/0.33 | -0.032/0.34 | -0.001/0.25 | -0.001/0.31 | -0.037/0.28 | -0.039/0.28 | -0.244/0.20 | -0.203/0.25 |
+| crypto, divergence | -0.097/0.27 | -0.033/0.38 | 0.000/0.23 | -0.001/0.31 | -0.060/0.24 | -0.063/0.21 | -0.110/0.36 | -0.111/0.34 |
+
+Pooled mean Sharpe, base against each arm (h0 / h1): equity base 0.367 / 0.345, time_N 0.276 / 0.253, time_2N 0.338 /
+0.309, stop 0.312 / 0.300, half-life 0.227 / 0.215; fx base -0.039 / 0.067, every arm lower in both halves; crypto base
+-0.072 / -0.172, every arm lower in both halves.
+
+Half-life fits (OLS of the rule's own deviation, fitted on the OTHER half): median 7.1 bars (equity), 6.8 (fx), 7.2
+(crypto), against lookbacks of 14 and 20; 24 of 4,448 fits did not revert and left the base unchanged.
+
+**Leg O1, the live passes (in-sample; describes, decides nothing).** For each of the six live reversion passes,
+R-CL-16's stop-out limit (`testing/stopout_distance.stopout_for_leg`, the ruled calculator) was computed on the first
+half of its replayed equity, as the forward judge would on a forward record, and the second half walked:
+
+| Pass | Limit (h0) | h1 worst drawdown | Breach | Worst single trade (2026-11-13 note) |
+|---|---|---|---|---|
+| S-BG-7669 stretch CHFSGD | 17.8% | 9.5% | none | -5.9% |
+| S-BG-7685 stretch CHFZAR | 14.8% | 9.9% | none | -7.1% |
+| S-BG-10696 divergence AIQUY | 23.6% | 15.8% | none | -6.7% |
+| S-BG-11265 rsi CHRW | 43.2% | 22.3% | none | -18.0% |
+| S-BG-14325 stoch_rsi MCK | 73.8% | 39.3% | none | -36.7% |
+| S-BG-15164 stretch PSO | 57.2% | 38.8% | none | -25.4% |
+
+### 1.3 The options, each broken alone
+
+| Option | Broken by (measured above) | Standing |
+|---|---|---|
+| O1 close as studied, nothing built; the tail is carried per strategy | **Broken in part.** The stop-out is the strategy's bound, not the trade's: on MCK and PSO the limit is 57-74%, so a single trade losing a quarter to a third of its stake sits well inside it and is never caught. The claim "the row's tail concern is carried by the existing stop-out" (addendum 1217) is true only for the strategy's drawdown, not for the row's single trade. What still stands: every exit tried costs Sharpe (O2-O5) | stands, with its claim narrowed |
+| O2 time exit at N | Lower Sharpe in 22 of 24 family x class x half cells; the one gain (crypto rsi h1, +0.011, 52% better) is not repeated in h0 (-0.087) | refuted |
+| O3 time exit at 2N | Never above zero; rarely binds (0.000 in the stretch and divergence cells) | refuted |
+| O4 2-sigma stop | Lower in 23 of 24; the one gain (equity stoch_rsi h1, +0.010, 55%) is not repeated in h0 (-0.036) | refuted |
+| O5 Chan's half-life cap, cross-fitted | The worst arm pooled in every class; the fitted half-life (about 7 bars) is shorter than the lookback, so it cuts trades earlier than O2. Its one gain (crypto rsi h1, +0.045, 53%) is not repeated in h0 (-0.157) | refuted |
+
+**What step 1 leaves.** No exit raises the median Sharpe in both halves of any cell, on equities, FX or crypto, so no
+exit is admitted (O2-O5). O1 stands, but its tail claim is narrowed: the row's single-trade loss is not bounded by
+anything in the estate; the stop-out bounds the strategy, and sizing bounds the stake.
