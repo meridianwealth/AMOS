@@ -26,7 +26,9 @@ from adaptive_apex.health import s42_instruments as S  # noqa: E402
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
+    ap =argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--item", required=True)
     ap.add_argument("--class", dest="klass", required=True, choices=S.CLASSES)
     ap.add_argument("--asked-on", required=True)
