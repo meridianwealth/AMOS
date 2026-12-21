@@ -365,3 +365,46 @@ priori). The shipped median rule (<= 2 days).
 seeds. A failure is recorded and the recommendation is withdrawn or restated, never the criterion.
 CL-1123, CL-1125, CL-1219 and CL-1253 move no simulable figure (each is a reading of the record), so
 no leg tests them; their evidence is steps 1-3.
+
+## 5. Step 4b — results, round 1, against the pre-registration ae3331a6
+
+Gate `scripts/mc_f53_7_stage1_asks.py` at 58ab1371, committed alone after ae3331a6 and not edited
+since. Records `artifacts/gate/mc_f53_7_stage1_asks_seed20261221.json` and `..._seed7731.json`. 2,000
+worlds a cell; Pocock constant calibrated on seed 1221: 2.7623.
+
+| cell (rho 0) | O0 any of 12 | O0 window 1 | O5 as registered | O6 one look 252 |
+|---|---|---|---|---|
+| IR 0 | 0.284 / 0.276 | 0.025 / 0.028 | 0.049 / 0.043 | 0.020 / 0.025 |
+| IR 1 | 0.553 / 0.548 | 0.068 / 0.059 | 0.138 / 0.133 | 0.119 / 0.125 |
+| IR 2 | 0.829 / 0.827 | 0.123 / 0.142 | 0.308 / 0.323 | 0.371 / 0.406 |
+| IR 0, rho 0.2 | 0.520 / 0.509 | 0.056 / 0.057 | **0.166 / 0.143** | 0.055 / 0.054 |
+
+(seed 20261221 / seed 7731)
+
+**Read in the pre-registered order:**
+
+- **PLANT A is NOT RED by its letter** on either seed: O0 read every window false-passes 0.284 and
+  0.276, below the 0.30 I registered. The leak is real (11 times the 0.025 one-sided per-window rate,
+  and 0.51-0.52 at rho 0.2), but my threshold was taken from A10's 0.47, which was measured at 252
+  periods a year with the better-of-two comparator; on cash alone and independent windows the
+  arithmetic is 1 - 0.975^12 = 0.26. **A mis-set plant threshold: recorded, not re-scored.**
+- **H-A1 HOLDS** on both seeds (0.049, 0.043).
+- **H-A2 FAILS** on both seeds: O5's gain over window 1 alone at IR 1 is 0.07, not 0.20. **The cause
+  is in the gate, and it is mine:** the registered O5 tests EACH WINDOW ALONE against the constant,
+  which is a max-over-independent-windows rule, not a group-sequential test. A group-sequential test
+  reads the CUMULATIVE data at each look (Pocock's "repeated significance tests of the accumulated
+  data", G3's abstract). So round 1 does not test §3.3's recommendation; it tests a weaker rule.
+- **TRIGGER FIRES**: O5's false pass at rho 0.2 is 0.166 and 0.143, above 0.10. Even modest positive
+  autocorrelation breaks an i.i.d. sd plug-in. §3.3 must add a long-run variance plug-in.
+- **H-B HOLDS**: the capital that clears GBP 100 is GBP 1,182.08 at par and 2,364.16 at 0.5, ratio
+  2.000 on the shipped `continuation`.
+- **PLANT C is RED** (back-filled asks read MET 1.000 at a true median of 4) and **H-C1 HOLDS** (the
+  witnessed bound reads MET 0.000 at a true median of 4). **Its cost, reported:** at a true median of
+  1 day the witnessed bound reads MET 0.617 / 0.596, and at a true median of 2 days 0.009 / 0.009. The
+  bound is safe and very conservative: with a witness gap of about 2 days (a priori), an owner who
+  decides in 2 days reads NOT_MET almost always.
+
+**What moves.** R-CL1182-1 stands (identity). R-CL1227-1 stands with its cost stated in the ask: the
+witness rule is for window 1 only, and contemporaneous `record_ask` rows (recorded_on equal to
+asked_on) carry the measure from now. R-CL1159-1 is NOT yet evidenced: round 2 tests the cumulative
+O5 and a long-run-variance variant, registered before its gate.
