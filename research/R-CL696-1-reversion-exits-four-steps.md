@@ -6,7 +6,7 @@ F175-REVERSION-EXITS, row CL-696. Session A4, worktree wt-A4, 2026-12-21. The se
 back NOT_CLOSED on that (check A: *"its note research/R-F175-reversion-exits.md is NOT READY on the ask-readiness
 check"*). This note is the four steps, each in its own commit. The 2026-11-13 note is read, not rewritten.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -133,3 +133,47 @@ against -0.063 / 0.024; crypto -0.072 / -0.172 against -0.154 / -0.220.
 
 **O5' is refuted.** It is below zero in all 24 cells, in every class and both halves. It is milder than one half-life
 (O5) because its H (18-29 bars) binds less often, but it never crosses zero.
+
+## 3. Step 3 — the options refined from the sources, broken again, and the recommendation
+
+### 3.1 The options broken again with the sources
+
+| Option | Steps 1 and 1b (our stores) | Step 2 (sources read in full) | Standing |
+|---|---|---|---|
+| O1 close as studied, nothing built | every exit costs Sharpe; the stop-out bounds the strategy (14.8-73.8% on the live passes), never the single trade | Leung & Li: an imposed stop lowers a reversion trade's value | stands, with its tail claim narrowed |
+| O2 time exit at N | below zero in 22 of 24 cells; no gain in both halves | Chan argues for a time cap, asserted, not measured | refuted |
+| O3 time exit at 2N | never above zero | as O2 | refuted |
+| O4 2-sigma stop | below zero in 23 of 24 cells | Leung & Li and Chan (2016) both against | refuted |
+| O5 one half-life | worst arm pooled in every class | not Chan's rule | refuted |
+| O5' three half-lives (Chan's own) | below zero in all 24 cells | Chan's example, asserted | refuted |
+
+### 3.2 Break-test (addendum 411's seven), on O1
+
+- **Reused holdout:** step 1 read a fixed slice of equities (every 4th name), every FX pair and every crypto series.
+  The 2026-11-13 note read the same equity slice. Step 4 therefore reads equities step 1 never read (the other three
+  quarters of the names), so the verdict does not rest on a slice already seen twice.
+- **Hindsight labels:** none. Every arm's H and width were fixed before its read; O5' is Chan's published multiple,
+  not a tuned one.
+- **Small N per cell:** 154-221 instruments per cell, each with at least 5 trades in the half; the verdict rests on
+  the direction across 72 cells (24 cells for each of O2, O4 and O5'), not on any single cell.
+- **Uncounted trials:** five arms x four families x three classes. Nothing is admitted, so no look reaches the judge.
+- **Cost differences:** the class side cost per leg, including crypto's 80 bps; an exit adds turnover only through the
+  stand-aside. The losses are forgone rebounds, not cost (equities and FX, at about 6 bps a side, lose too).
+- **A settled ruling it re-opens:** none. R-CL577-1 gives variants to engineering, and none is taken.
+- **An existing module it duplicates:** none built; `spec_ensemble`'s triple barrier stays the ensemble's.
+
+What breaks O1 is its 2026-11-13 wording, not its choice: *"The row's tail concern is carried by the existing
+per-strategy stop-out (R-CL-16) and evidence sizing"*. The stop-out does not carry a single trade's loss, and step 1
+shows it never fires on these passes. Fixed by narrowing the claim, not by building: the estate bounds a strategy's
+drawdown and its stake, and has no per-trade bound for any family, by design. Adding one would be a new risk
+mechanism, which is money and Hussain's (drill step 6), not this row's.
+
+### 3.3 Recommendation
+
+**Confirm O1: CL-696 closes with nothing built; no exit variant of the reversion families is admitted.** Reason, from
+steps 1, 1b and 2: every exit tried, including both the practitioner's caps (one and three half-lives), lowers the
+Sharpe ratio on equities, FX and crypto in both halves, and the one model read in full (Leung & Li) explains why. The
+claim is narrowed: the row's single-trade loss (a quarter of a stake) is bounded by nothing per trade in the estate. The
+per-strategy stop-out bounds the strategy's drawdown and evidence sizing bounds the stake, and a per-trade bound
+would be a new risk mechanism for Hussain. Step 4 pre-registers the check on equities step 1 never read, with a plant
+that shows the check can see an exit that does help.
