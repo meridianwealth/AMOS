@@ -176,3 +176,50 @@ R-CL1442-1, which turns `CUT_SERVED` on). The alternative for each is to keep th
 restate what each check is for, as measured in step 1.
 
 **Four-step: step 3 of 4**
+
+
+## 4. Step 4a: pre-registration 1 (fixed before the gate runs on its seeds)
+
+**Gate:** scripts/mc_f70_s4s5_wording.py (committed alone after this section)
+**Gate under test:** scripts/mc_f70_data_acts.py
+at blob 347cf28c63f46ee3fdfbcef0fe79dc7640712690
+**Seeds:** 20270201 and 20270202, one run each, records artifacts/mc_f70_s4s5/run1.json and run2.json.
+**Seeds already seen (design only, never scored):** 20261013.
+
+**What the gate does.** Each wording is a predicate, scored on arms that run the production code in
+their own processes. The S4 arms use `part_s` of the gate under test, with each reading's decider
+captured: `s4_on` (LOCATED_STEP on), `s4_off` (off, the code as it runs), `s4_guess` (on, with the noise
+rule's line and floor removed, NOISE_K = 0 and NOISE_MIN_LOG = 0) and `s4_inexact` (on, every
+witness-step application 1% off the truth). The S5 arms use 100 planted `.US` adjusted dailies a seed.
+Each carries a 4:1 record with the vendor's x4 left before it, plus a clean twin. They are served
+through `market_data._split_adjusted` and declared through `adjusted_source.resolve`: `s5_on`
+(CUT_SERVED on), `s5_off`, `s5_rescale` (the prefix rescaled, seed 739539's shape), `s5_offrecord`
+(the cut served 5 bars late) and `s5_undeclared` (the reader's record carries no break). The
+`feasibility` block (o4e) is computed from the design before any arm runs.
+
+**Deciding inputs:** C1, C2, C3, C4
+
+**Criteria (each must hold on both seeds):**
+- **C1:** S4-B′ reads GREEN on `s4_on` and on `s4_off`.
+- **C2:** S4-B′ reads RED on `s4_guess` and on `s4_inexact`.
+- **C3:** S5-C reads GREEN on `s5_on` and on `s5_off`.
+- **C4:** S5-C reads RED on `s5_rescale`, on `s5_offrecord` and on `s5_undeclared`.
+- **Starvation:** the run is RED if any arm scores no small S4 row, if `s4_on` has no witness-decided
+  application, or if `s5_on` cuts nothing.
+
+**Outcome rule.** GREEN on both seeds: S4-B′ and S5-C are recommended as the §46.3 repairs, as in step 3.
+RED on any criterion: the wording that failed goes back to step 3, with the failing arm named. Nothing
+is moved to make a criterion pass.
+
+**Reported, deciding nothing:** S4-A, S4-C, S5-A and S5-B on every arm, and each arm's counts.
+
+**Prediction:** C1-C4 PASS on both seeds. S4-A RED on `s4_on` and S5-A RED on `s5_on` (step 1's breaks).
+S5-B GREEN on `s5_offrecord` and `s5_undeclared` (the two plants it misses).
+
+**A finding from the design run (seed 20261013, not scored).** The gate under test's own plant
+`--plant guess_small` (NOISE_K = 0) turns S4 RED only by emptying S4's scope. Its scope is
+`z_nominal < 0.25 * NOISE_K`, which selects nothing at 0, and `len(small) > 0` then fails. The noise
+rule still applies nothing small, because condition 3 refuses |e| < NOISE_MIN_LOG on its own (0 of
+150 small rows applied under that plant). So S4's RED plant never exercises S4's catch. This gate's
+`s4_guess` lifts both. It is a defect in the existing gate and is logged through the door, not changed
+here.
