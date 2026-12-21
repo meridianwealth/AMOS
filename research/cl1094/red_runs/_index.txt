@@ -1,0 +1,17 @@
+cl1006_calibration_bytes rc=1 4s
+cl780_regime_stall rc=2 1s
+cl910_fresh_step4 rc=1 10s
+cl910_registration_options rc=1 8s
+cl946_slot_trial rc=1 1s
+cl946_verdict_first rc=1 6s
+cl955_turnover_basis rc=1 87s
+cl964_1_tif_fresh_window rc=1 1s
+cl973_1_extent rc=1 1s
+cl993_reach_two_tiers rc=1 1s
+cl994_nested_count rc=1 103s
+rcl978_1_walk_forward_basis rc=1 2s
+rf193_readings rc=1 64s
+s13_neff rc=1 61s
+r_cl1021_1_s1_break rc=2 1s
+cl780_regime_stall (rerun --recorded-on 2026-12-21) rc=1 0s
+r_cl1021_1_s1_break (rerun --run-on 2026-12-21) rc=2 2s

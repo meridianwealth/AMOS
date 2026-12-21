@@ -1,0 +1,9 @@
+seeds [1, 2, 3, 20261221]; worlds 52; pairs 13
+  C1: 52 -> PASS
+  C2: 52 -> PASS
+  C3: 52 -> PASS
+  C4: 13 -> PASS
+  C5: 52 -> PASS
+  C6: 0 -> FAIL
+  AMBER nights (descriptive): R3 4/13, today's 0/13
+DECISION: REDESIGN THE PLANT (C6)

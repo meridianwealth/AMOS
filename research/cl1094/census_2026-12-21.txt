@@ -1,0 +1,29 @@
+newest promotion: commit 481c7dfe; new_failures 83
+gate | on disk | accepted (ruling) | runs | verdicts | last 3 (on, verdict, s) | in newest promo fails
+scripts/mc_cl1035_parked_release.py | True | - | 45 | {'TIMEOUT': 45} | [('2026-12-21', 'TIMEOUT', 902.4), ('2026-12-21', 'TIMEOUT', 902.3), ('2026-12-21', 'TIMEOUT', 901.9)] | True
+scripts/mc_cl22_fold_screen.py | True | - | 24 | {'TIMEOUT': 20, 'GREEN': 4} | [('2026-12-20', 'TIMEOUT', 901.5), ('2026-12-21', 'TIMEOUT', 902.4), ('2026-12-21', 'TIMEOUT', 902.1)] | True
+scripts/mc_cl490_whole_window.py | True | - | 71 | {'RED': 29, 'TIMEOUT': 42} | [('2026-12-20', 'TIMEOUT', 901.4), ('2026-12-21', 'TIMEOUT', 901.8), ('2026-12-21', 'TIMEOUT', 901.4)] | True
+scripts/mc_cl880_forward_label.py | True | - | 41 | {'TIMEOUT': 37, 'RED': 4} | [('2026-12-20', 'TIMEOUT', 901.3), ('2026-12-21', 'TIMEOUT', 902.0), ('2026-12-21', 'TIMEOUT', 901.5)] | True
+scripts/mc_f12_station_four_step.py | True | - | 65 | {'TIMEOUT': 64, 'RED': 1} | [('2026-12-21', 'TIMEOUT', 902.3), ('2026-12-21', 'TIMEOUT', 901.8), ('2026-12-21', 'TIMEOUT', 901.2)] | True
+scripts/mc_f12_station_refined.py | True | - | 60 | {'TIMEOUT': 59, 'RED': 1} | [('2026-12-21', 'TIMEOUT', 901.2), ('2026-12-21', 'TIMEOUT', 901.3), ('2026-12-21', 'TIMEOUT', 901.3)] | True
+scripts/mc_f12_station_rejudge.py | True | - | 54 | {'TIMEOUT': 47, 'GREEN': 7} | [('2026-12-21', 'TIMEOUT', 901.1), ('2026-12-21', 'TIMEOUT', 901.3), ('2026-12-21', 'TIMEOUT', 901.3)] | True
+scripts/mc_meta_plants_fire.py | True | - | 18 | {'TIMEOUT': 18} | [('2026-12-07', 'TIMEOUT', 901.3), ('2026-12-08', 'TIMEOUT', 901.9), ('2026-12-21', 'TIMEOUT', 901.6)] | False
+scripts/mc_r_cl881_1_lens_record.py | True | - | 24 | {'TIMEOUT': 24} | [('2026-12-20', 'TIMEOUT', 901.4), ('2026-12-21', 'TIMEOUT', 901.2), ('2026-12-21', 'TIMEOUT', 901.1)] | True
+scripts/mc_rcl958_1_result_gate_detection.py | True | - | 52 | {'TIMEOUT': 52} | [('2026-12-21', 'TIMEOUT', 911.7), ('2026-12-21', 'TIMEOUT', 908.4), ('2026-12-21', 'TIMEOUT', 911.7)] | True
+scripts/mc_cl1006_calibration_bytes.py | True | - | 30 | {'RED': 30} | [('2026-12-20', 'RED', 4.8), ('2026-12-21', 'RED', 4.7), ('2026-12-21', 'RED', 5.8)] | True
+scripts/mc_cl780_regime_stall.py | True | - | 42 | {'RED': 42} | [('2026-12-20', 'RED', 1.3), ('2026-12-21', 'RED', 1.6), ('2026-12-21', 'RED', 1.6)] | True
+scripts/mc_cl894_world_inputs.py | True | - | 17 | {'TIMEOUT': 11, 'RED': 6} | [('2026-12-07', 'RED', 7061.8), ('2026-12-07', 'RED', 7029.7), ('2026-12-08', 'RED', 6435.0)] | False
+scripts/mc_cl910_fresh_step4.py | True | - | 40 | {'RED': 40} | [('2026-12-20', 'RED', 10.1), ('2026-12-21', 'RED', 9.8), ('2026-12-21', 'RED', 8.6)] | True
+scripts/mc_cl910_registration_options.py | True | - | 41 | {'RED': 41} | [('2026-12-20', 'RED', 9.3), ('2026-12-21', 'RED', 8.8), ('2026-12-21', 'RED', 8.4)] | True
+scripts/mc_cl946_slot_trial.py | True | - | 42 | {'RED': 41, 'TIMEOUT': 1} | [('2026-12-21', 'RED', 1.4), ('2026-12-21', 'RED', 1.2), ('2026-12-21', 'RED', 1.0)] | True
+scripts/mc_cl946_verdict_first.py | True | - | 42 | {'RED': 42} | [('2026-12-21', 'RED', 5.3), ('2026-12-21', 'RED', 5.2), ('2026-12-21', 'RED', 5.2)] | True
+scripts/mc_cl955_turnover_basis.py | True | - | 50 | {'RED': 49, 'TIMEOUT': 1} | [('2026-12-21', 'RED', 84.9), ('2026-12-21', 'RED', 79.5), ('2026-12-21', 'RED', 84.3)] | True
+scripts/mc_cl964_1_tif_fresh_window.py | True | - | 26 | {'RED': 25, 'TIMEOUT': 1} | [('2026-12-20', 'RED', 1.1), ('2026-12-21', 'RED', 1.3), ('2026-12-21', 'RED', 1.0)] | True
+scripts/mc_cl973_1_extent.py | True | - | 24 | {'RED': 24} | [('2026-12-20', 'RED', 2.0), ('2026-12-21', 'RED', 2.0), ('2026-12-21', 'RED', 1.9)] | True
+scripts/mc_cl993_reach_two_tiers.py | True | - | 29 | {'RED': 29} | [('2026-12-21', 'RED', 2.4), ('2026-12-21', 'RED', 1.8), ('2026-12-21', 'RED', 1.7)] | True
+scripts/mc_cl994_nested_count.py | True | - | 26 | {'RED': 26} | [('2026-12-20', 'RED', 116.7), ('2026-12-21', 'RED', 105.4), ('2026-12-21', 'RED', 113.0)] | True
+scripts/mc_f85_four_steps.py | True | R-CL797-1 | 25 | {'RED': 25} | [('2026-12-20', 'RED', 31.9), ('2026-12-21', 'RED', 27.5), ('2026-12-21', 'RED', 30.9)] | True
+scripts/mc_rcl978_1_walk_forward_basis.py | True | - | 26 | {'RED': 26} | [('2026-12-20', 'RED', 3.1), ('2026-12-21', 'RED', 2.4), ('2026-12-21', 'RED', 3.2)] | True
+scripts/mc_rf193_readings.py | True | - | 22 | {'RED': 22} | [('2026-12-20', 'RED', 80.2), ('2026-12-21', 'RED', 72.8), ('2026-12-21', 'RED', 80.4)] | True
+scripts/mc_s13_neff.py | True | - | 21 | {'RED': 21} | [('2026-12-11', 'RED', 68.5), ('2026-12-13', 'RED', 72.7), ('2026-12-14', 'RED', 77.0)] | False
+scripts/mc_r_cl1021_1_s1_break.py | True | - | 22 | {'RED': 22} | [('2026-12-20', 'RED', 1.6), ('2026-12-21', 'RED', 1.0), ('2026-12-21', 'RED', 1.1)] | True

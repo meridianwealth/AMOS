@@ -45,7 +45,8 @@ def test_no_class_entry_is_in_force_until_r_cl958_1_is_ruled():
 
 
 def test_twin_once_ruled_every_class_entry_carries_the_class_ruling_and_its_clauses():
-    assert set(IN_FORCE) == set(AR.CLASS_ENTRIES) and len(IN_FORCE) == 10     # + CL-1151, CL-1152, CL-1451 (F35)
+    # + CL-1151, CL-1152, CL-1451 (F35); + five of CL-1094's never-GREEN gates (F118, session A4, 2026-12-21)
+    assert set(IN_FORCE) == set(AR.CLASS_ENTRIES) and len(IN_FORCE) == 15
     for g, e in IN_FORCE.items():
         assert (e.ruling, e.addendum, e.clauses, e.reader) == \
             ("R-CL958-1", 99999, AR.CLASS_ENTRIES[g].clauses, AR.CLASS_ENTRIES[g].reader)
@@ -87,6 +88,17 @@ def _recorded(gate: str, e: AR.ClassEntry) -> set:
                 if v is False and k not in ("GATE_SOUND", "PASS")}
     if gate.endswith("mc_cl697_fold_refit.py"):
         return {k.split("_", 1)[0] for k, v in r.items() if re.match(r"G\d+_", k) and v is not True}
+    # F118 / CL-1094 (session A4, 2026-12-21): the five records, each in its own form
+    if gate.endswith("mc_cl1006_calibration_bytes.py"):
+        return {k for k, v in r["invariants"].items() if v is not True}
+    if "mc_cl910_" in gate:
+        return {k for run in r["runs"] for k, v in run["invariants"].items() if v is not True}
+    if gate.endswith("mc_cl955_turnover_basis.py"):
+        return {k for k, v in r["criteria"].items() if v is not True} | \
+            {f"plant {i}" for i, p in enumerate(r["plants_fired"], 1) if p is not True}
+    if gate.endswith("mc_cl973_1_extent.py"):
+        return {j for j in ("J1", "J2", "J3") if r[j]["holds"] is not True} | \
+            {f"plant {k}" for k, p in r["plants"].items() if p.get("fails_as_required") is not True}
     raise AssertionError(gate)
 
 
@@ -163,6 +175,17 @@ PLANTS = {
     "scripts/mc_cl697_fold_refit.py": (lambda o: o.replace('"G1_wfr_in_band": true',
                                                            '"G1_wfr_in_band": true,\n  "G3_new_in_band": false', 1),
                                        "G3"),
+    # F118 / CL-1094 (session A4, 2026-12-21)
+    "scripts/mc_cl1006_calibration_bytes.py": (lambda o: o.replace(
+        "  OK   I1_CS_state_on_every_revision", "  FAIL I1_CS_state_on_every_revision").replace(
+        "4 of 6 invariants hold", "3 of 6 invariants hold"), "I1_CS_state_on_every_revision"),
+    "scripts/mc_cl910_fresh_step4.py": (lambda o: o.replace(
+        '"J2_pooled_level_holds": true', '"J2_pooled_level_holds": false', 1), "J2_pooled_level_holds"),
+    "scripts/mc_cl910_registration_options.py": (lambda o: o.replace(
+        '"I3_recommended_beats_refusing": true', '"I3_recommended_beats_refusing": false', 1),
+        "I3_recommended_beats_refusing"),
+    "scripts/mc_cl955_turnover_basis.py": (lambda o: o.replace("'D1': True}", "'D1': False}", 1), "D1"),
+    "scripts/mc_cl973_1_extent.py": (lambda o: re.sub(r'("J1": \{\n  "holds": )true', r"\1false", o, count=1), "J1"),
 }
 
 

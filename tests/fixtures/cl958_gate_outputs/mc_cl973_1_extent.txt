@@ -1,0 +1,129 @@
+{
+ "r24": "R-CL973-1",
+ "prereg_commit": "43ee9478",
+ "live": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "seeds": [
+  973,
+  20261203,
+  4170489424
+ ],
+ "spy_bars": 8532,
+ "spy_first": "1993-01-29",
+ "spy_last": "2026-12-21",
+ "J1": {
+  "holds": true,
+  "complete_rows": 4005,
+  "first_complete": "2011-01-10",
+  "early_rows": 0,
+  "membership_refuses": true,
+  "no_complete_row_before_2011": true,
+  "first_full_window_bar": "2012-03-19",
+  "first_full_window_is_expected": true
+ },
+ "J2": {
+  "labelled": 8260,
+  "first_label": "1994-02-25",
+  "outside_bars": 7266,
+  "outside_volatile_share": 0.30044040737682354,
+  "E1": {
+   "bars": 638,
+   "volatile_share": 0.4278996865203762,
+   "ratio": 1.4242414669065753,
+   "drawdown_ratio_recorded_not_judged": 1.8998782688022404
+  },
+  "E2": {
+   "bars": 356,
+   "volatile_share": 0.9719101123595506,
+   "ratio": 3.23495138635112,
+   "drawdown_ratio_recorded_not_judged": 4.464120960939696
+  },
+  "holds": false
+ },
+ "J3": {
+  "compared": 3992,
+  "differ": 0,
+  "first_differ": null,
+  "only_in_truncated": 0,
+  "holds": true
+ },
+ "plants": {
+  "PLANT_SURVIVOR_FLOOR": {
+   "membership_refuses": false,
+   "fails_as_required": true
+  },
+  "PLANT_HINDSIGHT": {
+   "compared": 4244,
+   "differ": 248,
+   "first_differ": "1996-03-08",
+   "only_in_truncated": 0,
+   "holds": false,
+   "fails_as_required": true
+  },
+  "PLANT_SHUFFLED": {
+   "by_seed": {
+    "973": {
+     "labelled": 8260,
+     "first_label": "1994-02-25",
+     "outside_bars": 7266,
+     "outside_volatile_share": 0.3129644921552436,
+     "E1": {
+      "bars": 638,
+      "volatile_share": 0.2946708463949843,
+      "ratio": 0.941547216317483,
+      "drawdown_ratio_recorded_not_judged": 1.1845132690420923
+     },
+     "E2": {
+      "bars": 356,
+      "volatile_share": 0.24157303370786518,
+      "ratio": 0.771886395304023,
+      "drawdown_ratio_recorded_not_judged": 0.3310800669011064
+     },
+     "holds": false
+    },
+    "20261203": {
+     "labelled": 8260,
+     "first_label": "1994-02-25",
+     "outside_bars": 7266,
+     "outside_volatile_share": 0.2992017616295073,
+     "E1": {
+      "bars": 638,
+      "volatile_share": 0.3181818181818182,
+      "ratio": 1.063435644392406,
+      "drawdown_ratio_recorded_not_judged": 1.4291720449935459
+     },
+     "E2": {
+      "bars": 356,
+      "volatile_share": 0.2808988764044944,
+      "ratio": 0.9388276154347085,
+      "drawdown_ratio_recorded_not_judged": 0.9204560475875744
+     },
+     "holds": false
+    },
+    "4170489424": {
+     "labelled": 8260,
+     "first_label": "1994-02-25",
+     "outside_bars": 7266,
+     "outside_volatile_share": 0.3088356729975227,
+     "E1": {
+      "bars": 638,
+      "volatile_share": 0.21630094043887146,
+      "ratio": 0.7003755050039395,
+      "drawdown_ratio_recorded_not_judged": 1.0460112876168202
+     },
+     "E2": {
+      "bars": 356,
+      "volatile_share": 0.43820224719101125,
+      "ratio": 1.418884816439344,
+      "drawdown_ratio_recorded_not_judged": 1.6641797331592303
+     },
+     "holds": false
+    }
+   },
+   "fails_as_required": true
+  }
+ },
+ "real_holds": false,
+ "plants_fail": true,
+ "verdict": "RED"
+}
+RED: record C:\dev\AdaptiveApex\wt-A4\research\cl973_1\gate_run_4170489424.json

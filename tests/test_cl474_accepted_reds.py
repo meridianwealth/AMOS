@@ -89,7 +89,9 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     GREEN at 4abfcd5d; dated 2026-12-14, session A13: two more by hand, F149 / CL-1153, the superseded
     R-CL616-7 trackers under R-CL616-7 of addendum 1630, v1 on K5 and v2 on K1, K4 and K5, PROVISIONAL R-CL1153-1;
     dated 2026-12-21, session A14: one more by hand, F85 / CL-797, mc_f85_four_steps under R-CL797-1 of addendum
-    1612 on Q-GREEN alone, the Part Q result the ruled recommendation stands on, curing F219's close red)"""
+    1612 on Q-GREEN alone, the Part Q result the ruled recommendation stands on, curing F219's close red;
+    dated 2026-12-21, session A4: five more class entries, F118 / CL-1094, R-CL958-1 of addendum 1542 item 16, each on
+    exactly the clauses its recorded results run read RED: cl1006, cl910 x2, cl955 and cl973_1)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
@@ -114,6 +116,14 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         "scripts/mc_rcl616_7_tracker.py": ("R-CL616-7", 1630, ["K5"]),                    # CL-1153 (F149)
         "scripts/mc_rcl616_7_tracker_v2.py": ("R-CL616-7", 1630, ["K1", "K4", "K5"]),     # CL-1153 (F149)
         GF85: ("R-CL797-1", 1612, ["Q-GREEN"]),                                         # CL-797 (F85)
+        # F118 / CL-1094 (session A4, 2026-12-21): five never-GREEN step-4 result gates on settled rows
+        "scripts/mc_cl1006_calibration_bytes.py": ("R-CL958-1", 1542, [
+            "I2_CS_fail_on_every_rule_move", "I6_revision_moves_figure_by_observed_order"]),
+        "scripts/mc_cl910_fresh_step4.py": ("R-CL958-1", 1542, ["J3_c6_label_carries_information"]),
+        "scripts/mc_cl910_registration_options.py": ("R-CL958-1", 1542, [
+            "I1_5b_kN_closes_the_book", "I7_bonferroni_z_rejects_true_edges"]),
+        "scripts/mc_cl955_turnover_basis.py": ("R-CL958-1", 1542, ["C1", "C2"]),
+        "scripts/mc_cl973_1_extent.py": ("R-CL958-1", 1542, ["J2"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 

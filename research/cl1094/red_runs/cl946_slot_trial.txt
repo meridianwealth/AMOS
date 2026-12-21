@@ -1,0 +1,1 @@
+trial rows exist: the trial reader is built with the trial's own build (section 12), after R-CL946-2; this gate does not guess its form

@@ -1,0 +1,1 @@
+REFUSED: --sha256 (the fetch's digest) is required to score (G6)

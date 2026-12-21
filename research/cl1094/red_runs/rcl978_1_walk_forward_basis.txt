@@ -1,0 +1,11 @@
+seed 978 MAIN     passes 1282  RMSE/bias/Spearman  D=0.4288/+0.099/0.447  B=0.7567/+0.643/0.408  A=0.4147/+0.018/0.431  DEV3=0.6112/+0.476/0.459  folds differ 1.0000 corr 0.769 mean dev 1.565 wf 1.049
+seed 978 SPARSE   passes  896  RMSE/bias/Spearman  D=0.3769/+0.099/0.336  B=0.7875/+0.704/0.298  A=0.3599/+0.027/0.324  DEV3=0.6071/+0.509/0.349  folds differ 1.0000 corr 0.760 mean dev 1.478 wf 0.973
+seed 978 NOBOUNCE passes  791  RMSE/bias/Spearman  D=0.4287/+0.012/0.451  B=0.7798/+0.664/0.405  A=0.4310/-0.064/0.433  DEV3=0.6098/+0.464/0.468  folds differ 1.0000 corr 0.708 mean dev 1.504 wf 0.986
+seed 978 DECAY    passes 1287  RMSE/bias/Spearman  D=0.3631/+0.273/0.437  B=0.8667/+0.822/0.404  A=0.3051/+0.191/0.423  DEV3=0.6934/+0.651/0.448  folds differ 1.0000 corr 0.740 mean dev 1.540 wf 1.021
+seed 9781 MAIN     passes 1284  RMSE/bias/Spearman  D=0.4249/+0.096/0.484  B=0.7549/+0.645/0.453  A=0.4108/+0.014/0.474  DEV3=0.6095/+0.478/0.494  folds differ 1.0000 corr 0.775 mean dev 1.593 wf 1.079
+seed 9781 SPARSE   passes  985  RMSE/bias/Spearman  D=0.3863/+0.129/0.386  B=0.8201/+0.743/0.361  A=0.3641/+0.054/0.372  DEV3=0.6364/+0.544/0.394  folds differ 1.0000 corr 0.722 mean dev 1.491 wf 0.987
+seed 9781 NOBOUNCE passes  791  RMSE/bias/Spearman  D=0.4266/+0.026/0.434  B=0.7847/+0.674/0.387  A=0.4258/-0.048/0.409  DEV3=0.6166/+0.477/0.449  folds differ 1.0000 corr 0.714 mean dev 1.477 wf 0.998
+seed 9781 DECAY    passes 1321  RMSE/bias/Spearman  D=0.3748/+0.282/0.420  B=0.8792/+0.831/0.386  A=0.3165/+0.200/0.419  DEV3=0.7061/+0.660/0.431  folds differ 1.0000 corr 0.767 mean dev 1.566 wf 1.065
+plants {'P-SAME': True, 'P-DEV3': False, 'P-FOLDS': True} (P-SAME max diff 0.00e+00)
+record sha1 3e4d737f1ca8
+GATE UNSOUND: a plant failed; no verdict is read

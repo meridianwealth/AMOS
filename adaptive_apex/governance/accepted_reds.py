@@ -493,7 +493,75 @@ def _f85_four_steps_json(out: str) -> Set[str]:
     return _verdict_agrees(rep["exit"] == 0, red)
 
 
+# ---- F118 / CL-1094 (session A4, 2026-12-21): the readers of five more step-4 result gates R-CL958-1's class
+# admits (research/R-CL1094-never-green-gates.md). Each reads its gate's print as it stands and is fail-closed.
+def _cl1006_print(out: str) -> Set[str]:
+    """`scripts/mc_cl1006_calibration_bytes.py`: six `  OK   <name>` / `  FAIL <name>` lines, then
+    `CL1006 GATE GREEN|RED: N of 6 invariants hold; ...`. A FAIL line is its own name. Not exactly six
+    invariant lines, or an N that disagrees with them, is unreadable."""
+    lines = re.findall(r"^  (OK|FAIL) {1,3}(I\d\w*)\s*$", out, re.M)
+    v = re.search(r"^CL1006 GATE (GREEN|RED): (\d) of 6 invariants hold;", out, re.M)
+    if len(lines) != 6 or v is None or int(v.group(2)) != sum(s == "OK" for s, _ in lines):
+        return {UNREADABLE}
+    return _verdict_agrees(v.group(1) == "GREEN", {n for s, n in lines if s == "FAIL"})
+
+
+def _cl910_seed_json(out: str, seeds: int = 2) -> Set[str]:
+    """`scripts/mc_cl910_fresh_step4.py` and `scripts/mc_cl910_registration_options.py` without a plant: one
+    JSON line per seed, `{"seed": N, "plant": null, "invariants": {...}, ...}`, then `PASS` or `FAIL`. An
+    invariant that is not `true` (null included, as the gate counts it) is its own name. A planted run, a seed
+    count other than the gate's two fixed seeds, or a non-dict invariants block is unreadable."""
+    rows = []
+    for line in out.splitlines():
+        if line.startswith('{"seed"'):
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                return {UNREADABLE}
+    last = re.findall(r"^(PASS|FAIL)\s*$", out, re.M)
+    if len(rows) != seeds or not last or any(r.get("plant") is not None or not isinstance(r.get("invariants"), dict)
+                                             or not r["invariants"] for r in rows):
+        return {UNREADABLE}
+    red = {k for r in rows for k, val in r["invariants"].items() if val is not True}
+    return _verdict_agrees(last[-1] == "PASS", red)
+
+
+def _cl955_print(out: str) -> Set[str]:
+    """`scripts/mc_cl955_turnover_basis.py`: `VERDICT GREEN|RED|VOID {criteria} plants [b, b, b]`. A False
+    criterion is its own name; a plant that did not fire is `plant N` (1-based). VOID, or a criteria block that is
+    not all bools, is unreadable."""
+    m = re.findall(r"^VERDICT (GREEN|RED|VOID) (\{.*\}) plants (\[.*\])\s*$", out, re.M)
+    if len(m) != 1 or m[0][0] == "VOID":
+        return {UNREADABLE}
+    try:
+        crit, plants = ast.literal_eval(m[0][1]), ast.literal_eval(m[0][2])
+    except (ValueError, SyntaxError):
+        return {UNREADABLE}
+    if not isinstance(crit, dict) or not crit or not all(isinstance(x, bool) for x in crit.values()) \
+            or not isinstance(plants, list) or not plants:
+        return {UNREADABLE}
+    red = {k for k, x in crit.items() if x is False} | {f"plant {i}" for i, p in enumerate(plants, 1) if p is not True}
+    return _verdict_agrees(m[0][0] == "GREEN", red)
+
+
+def _cl973_1_json(out: str) -> Set[str]:
+    """`scripts/mc_cl973_1_extent.py`: the run's JSON record, then `PASS|RED: record <path>`. J1-J3 `holds`
+    False is its own name; a plant whose `fails_as_required` is not True is `plant <NAME>`. An early refusal
+    (`RED: ...` with no record), a missing J, or a verdict the clauses contradict is unreadable."""
+    rep = _json_body(out)
+    if rep is None or not all(isinstance((rep.get(j) or {}).get("holds"), bool) for j in ("J1", "J2", "J3")) \
+            or not isinstance(rep.get("plants"), dict) or not rep["plants"] or rep.get("verdict") not in ("PASS", "RED"):
+        return {UNREADABLE}
+    red = {j for j in ("J1", "J2", "J3") if rep[j]["holds"] is False}
+    red |= {f"plant {k}" for k, p in rep["plants"].items() if not (isinstance(p, dict) and p.get("fails_as_required") is True)}
+    return _verdict_agrees(rep["verdict"] == "PASS", red)
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "cl1006_print": _cl1006_print,
+    "cl910_seed_json": _cl910_seed_json,
+    "cl955_print": _cl955_print,
+    "cl973_1_json": _cl973_1_json,
     "f85_four_steps_json": _f85_four_steps_json,
     "rcl616_7_tracker_json": _rcl616_7_tracker_json,
     "rcl1007_1_print": _rcl1007_1_print,
@@ -661,6 +729,27 @@ CLASS_ENTRIES: Dict[str, ClassEntry] = {
     # on C4 alone (1c092a01, its malformed plant); pinned to its pre-registration ledger (R-CL1451-1 A') it reads C4 again
     "scripts/mc_r_cl1007_1_cue_and_dispositions.py": ClassEntry(
         "CL-1007", "FIXED", 1646, "research/f35_runs/mc_r_cl1007_1_run.txt", frozenset({"C4"}), "rcl1007_1_print"),
+    # F118 / CL-1094 (session A4, 2026-12-21; research/R-CL1094-never-green-gates.md): five of CL-1094's 27
+    # never-GREEN gates are step-4 result gates on settled rows; each read today exactly its record's clauses.
+    # CL-1006 FIXED, addendum 1484 (built b7a0daec; R-CL1006-1 RATIFIED in addendum 1542 item 15): I2 and I6 FAIL
+    "scripts/mc_cl1006_calibration_bytes.py": ClassEntry(
+        "CL-1006", "FIXED", 1484, "artifacts/cl1006_calibration_bytes_2026-11-30/result.json",
+        frozenset({"I2_CS_fail_on_every_rule_move", "I6_revision_moves_figure_by_observed_order"}), "cl1006_print"),
+    # CL-910 FIXED, addendum 1441 (R-CL99-1..5 RULED under 1422): J3 at 0.0988 against 0.10 on seed 1910
+    "scripts/mc_cl910_fresh_step4.py": ClassEntry(
+        "CL-910", "FIXED", 1441, "artifacts/cl910_fresh/gate_fixed_seeds.json",
+        frozenset({"J3_c6_label_carries_information"}), "cl910_seed_json"),
+    # CL-910 FIXED, addendum 1441: the first note's step 4, I1 and I7 FAIL on both seeds (it led to the fresh four steps)
+    "scripts/mc_cl910_registration_options.py": ClassEntry(
+        "CL-910", "FIXED", 1441, "artifacts/cl910_options/gate_fixed_seeds.json",
+        frozenset({"I1_5b_kN_closes_the_book", "I7_bonferroni_z_rejects_true_edges"}), "cl910_seed_json"),
+    # CL-955 FIXED, addendum 1617 (R-CL955-1 RULED in 1609): C1 and C2 FAIL, every plant fired
+    "scripts/mc_cl955_turnover_basis.py": ClassEntry(
+        "CL-955", "FIXED", 1617, "artifacts/mc_cl955_turnover_basis.json", frozenset({"C1", "C2"}), "cl955_print"),
+    # CL-973 FIXED, addendum 1447 (built f782c9ab; R-CL973-1 RULED (a) in addendum 1585): J2 FAILS (E1 ratio 1.43
+    # against 2.0), plants all fail as required
+    "scripts/mc_cl973_1_extent.py": ClassEntry(
+        "CL-973", "FIXED", 1447, "research/cl973_1/gate_run_2902255142.json", frozenset({"J2"}), "cl973_1_json"),
 }
 
 
