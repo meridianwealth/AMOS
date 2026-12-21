@@ -8,8 +8,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Design argument in a research note only",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "design argument only in research note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "0c64fb6137cc2c5d",
@@ -17,8 +17,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Rationale only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "rationale only in note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "17f6afee1735fce5",
@@ -26,8 +26,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "D2 all True, and True means OPEN per script",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "why": "D2 all True; script defines True as OPEN",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "1ee8754ace819036",
@@ -35,8 +35,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "D2: live record OPEN for all four classes",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "D2 live record True for all four classes",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
+  },
+  {
+   "key": "33fa169efb19c776",
+   "claim": "~~Its 6 test call sites and scripts/mc_cl806_universe_reconcile.py pass their date.~~ Its 7 test call lines pass their date (dated correction under 1.1: the script never calls g1_ready).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "correction in note; script mentions g1_ready only in prose",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "34ed95a15c8c9e7e",
@@ -44,26 +53,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Proposal; cited lines exist but not yet routed",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
-  },
-  {
-   "key": "3d103426d3b87483",
-   "claim": "Its 6 test call sites and scripts/mc_cl806_universe_reconcile.py pass their date.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "scripts/mc_cl806_universe_reconcile.py",
-   "why": "Script never calls g1_ready; tests have 7 call lines",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "lines exist but read directly; proposal only",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "402966b2e346aa66",
    "claim": "Nothing is built until he rules.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/testing/t2_live_gate.py",
-   "why": "require_authority unchanged, no as_of; nothing built",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "no ruling in ledger; procedural statement only in note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "4127269f204ef8b5",
@@ -71,26 +71,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Proposed option label only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "option definition only in research note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "43ba349d0faeb9e7",
    "claim": "The step-4 grid is generated from the contract in 3.2, written before it.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Process claim only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "file": "scripts/mc_f349_signoff_contract.py",
+   "why": "pre-registration ordering needs git, unreadable",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "50a4836b393e498e",
    "claim": "py -3.14 scripts/mc_f349_signoff_contract.py <live tree>, record artifacts/f349_signoff_contract/gate_run.txt.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "Script and gate_run record both exist",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "file": "scripts/mc_f349_signoff_contract.py",
+   "why": "script and gate_run.txt exist at stated paths",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "5dc4fec636ca18c4",
@@ -98,8 +98,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Recommendation text exists only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "recommendation recorded only in note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "622db94ddd126e25",
@@ -107,8 +107,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Option assessment appears only in the research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "gate shows G0 3 disagreements; G2 claim only in note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "64189c54a8130953",
@@ -116,8 +116,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Process claim only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "ordering claim only in note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "69a9f37fc967ad97",
@@ -125,8 +125,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Unbuilt proposal; g1_ready still takes no date",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "proposed signature; g1_ready currently takes no as_of",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "7bfddb4ce6f64218",
@@ -134,17 +134,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "Gate line 3 matches all five counts exactly",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "why": "Gate record line 3 states these exact counts",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "7c70d6a8eedd94fc",
    "claim": "Today's door disagrees with the contract on 944 of 8,000 judgements, each an OPEN where the contract closes. The other readers' larger counts include every record that is invalid on a field they never read, because they test membership only",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "K0 944 of 8000 and larger counts for the other readers",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "file": "adaptive_apex/testing/t2_live_gate.py",
+   "why": "Door checks only three fields; matches 944 and reader counts",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "7d731c6d6d763ab7",
@@ -152,8 +152,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "Gate line 6 shows the kraken EXPIRED blocker, G0 (True, [])",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "why": "D4 line matches blockers, EXPIRED, and G0 (True, [])",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "9989406d80edacd6",
@@ -161,8 +161,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Proposed option label, defined only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "option definition only in research note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "9da10b4bb7f6981a",
@@ -170,17 +170,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Recommendation text exists only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "recommendation recorded only in note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "9df77e56be1b9fc4",
    "claim": "Its one caller, scripts/t2_live_run.py:1729, threads the run's own date (S8).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/t2_live_run.py",
-   "why": "Single caller exists but at line 1746 in live tree",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F349-1-rulings-1169-1170.md",
+   "why": "proposal; caller now at line 1746 with no date",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "9eab4eee0468749b",
@@ -188,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "Reports 2 unregistrable cells, scores none",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "gate output counts 2 unregistrable cells, scores none",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "9f173c240f8b7118",
@@ -197,8 +197,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Proposed unbuilt function; no code exists",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "proposed function, not built; note only",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "a1b995d4ed966021",
@@ -206,8 +206,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_f349_signoff_contract.py",
-   "why": "Gate script only; no read_signoff exists in adaptive_apex",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "why": "Docstring says nothing in adaptive_apex changes; code unchanged",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "a49090ad93d115b8",
@@ -215,8 +215,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Design claim; only R-CL-21 quote is in code",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "design argument only in research note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "af9b726221649029",
@@ -224,8 +224,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "Gate line 5: G3' 0 disagreements, G0 3, 2 unregistrable",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "why": "4 records, 2 unregistrable, G3' 0, G0 3",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "b122b930fb3eac3b",
@@ -233,8 +233,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "First-run failure unseen; commits not readable",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "commit e1508a73 unreadable without git; note only",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "ba22496cbf93e4dc",
@@ -242,17 +242,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Only the research note states it; gate VERDICT READY",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "why": "Section 3.4 and READY status only in research note",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "dad0dc7e3d7291e2",
    "claim": "R-CL1169-1: K0 is broken on four records and by S2 to S4.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Only the research note asserts K0 broken; measurement not independently shown",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/f349_signoff_contract/gate_run.txt",
+   "why": "K0 disagrees with contract label on 944 of 8000 cells",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "e2aebaab6ad5d89b",
@@ -260,8 +260,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "G0 3 disagreements vs G3' 0; blockers equal resolve EXPIRED",
-   "run": "3e98a470-2003-47ba-a6ac-70d5044105dc"
+   "why": "G0 3 wrong, G3' 0; live matches resolve",
+   "run": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de"
   },
   {
    "key": "e66eeb7211923167",
@@ -269,8 +269,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "G3' blocks BTC-USD/kraken, expiry 2026-11-30",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "D4 shows BTC-USD/kraken expired 2026-11-30 blocker",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "e7b613472fa842e7",
@@ -278,8 +278,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "Reads VERDICT: READY, D1-D4 True",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "verdict line READY: K3' and G3' hold",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "ec230a3627c28932",
@@ -287,8 +287,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F349-1-rulings-1169-1170.md",
-   "why": "Rationale only in research note",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "rationale only in note",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   },
   {
    "key": "f58781fbfbbf808a",
@@ -296,8 +296,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/f349_signoff_contract/gate_run.txt",
-   "why": "G3' blockers show BTC-USD/kraken EXPIRED 2026-11-30",
-   "run": "2885fb11-ee25-4e5b-84fc-0e57b528b6c9"
+   "why": "G3' blockers list BTC-USD/kraken EXPIRED 2026-11-30",
+   "run": "6b32cbc3-9c8e-4833-a434-7a973796896c"
   }
  ],
  "runs": [
@@ -313,6 +313,24 @@
   {
    "session_id": "3e98a470-2003-47ba-a6ac-70d5044105dc",
    "cost_usd": 0.2397563,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "6b32cbc3-9c8e-4833-a434-7a973796896c",
+   "cost_usd": 0.29821319999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "f0c725e9-fe0d-4cf9-a613-ce7c4ee3c5de",
+   "cost_usd": 0.29159240000000003,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
