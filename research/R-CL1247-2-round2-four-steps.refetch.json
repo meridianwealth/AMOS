@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1247-2-round2-four-steps.md",
+ "rows": [
+  {
+   "key": "072aa5adcd20f439",
+   "url": "https://www.england.nhs.uk/wp-content/uploads/2019/12/making-data-count-strengthening-your-decisions.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "8MB PDF returned as undecodable compressed binary",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  },
+  {
+   "key": "0c19488614ef5617",
+   "url": "https://www.jmp.com/en/blog/quality-and-process-engineering/your-control-chart-might-be-hiding-a-process-shift-right-now",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes, authors and date reported by summarizer only",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  },
+  {
+   "key": "3011e57bb2e29cf3",
+   "url": "https://www.spcforexcel.com/knowledge/control-chart-basics/when-calculate-lock-and-recalculate-control-limits",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Four quotes reported present by summarizer only",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  },
+  {
+   "key": "36cf106d48d1d8d8",
+   "url": "https://qualitydigest.com/node/10006",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Wheeler comment quote reported by summarizer only",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  },
+  {
+   "key": "4a371509cd92895c",
+   "url": "https://www.spcforexcel.com/knowledge/control-chart-basics/impact-of-out-of-control-points-on-baseline-data/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present by summarizer only",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  },
+  {
+   "key": "4ffcc88dcd42fc28",
+   "url": "https://uwaterloo.ca/statistics-and-actuarial-science/sites/default/files/uploads/documents/2014_an-overview-of-phase-i-analysis-for-process-improvement-and-monitoring.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable compressed binary; no text read",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  },
+  {
+   "key": "872e414418e4624c",
+   "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present by summarizer only",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  },
+  {
+   "key": "9c5ff882a4fcaab9",
+   "url": "https://www.mdpi.com/2227-9717/13/5/1381",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported present by summarizer only; no verbatim text",
+   "run": "9703f2c6-0663-4fba-a6dd-630aa1a3da57"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9703f2c6-0663-4fba-a6dd-630aa1a3da57",
+   "cost_usd": 0.18396989999999994,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
