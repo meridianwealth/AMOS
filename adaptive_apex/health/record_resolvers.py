@@ -94,6 +94,16 @@ def kc4_pool_resolver(path: str = "data/trials/kc4_pool.jsonl"):
     for row in got.rows:
         rid = str(row.get("trial_id") or row.get("id")
                   or row.get("strategy_id") or "")
-        if rid:
-            rows[rid] = row
+        if not rid:
+            continue
+        if row.get("event") == "CORRECTED" and rid in rows:
+            # F06 / CL-1479: a dated correction fills one slot of the trial;
+            # it is not the trial's newest EVENT. The newest event row stays
+            # (a RESOLVED cited as RESOLVED still reads RESOLVED), with the
+            # corrected slot filled.
+            slot = row.get("correction_slot")
+            if slot and row.get(slot) is not None:
+                rows[rid] = {**rows[rid], slot: row[slot]}
+            continue
+        rows[rid] = row
     return StoreResolver(path, rows, got)

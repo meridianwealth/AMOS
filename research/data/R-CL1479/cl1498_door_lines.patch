@@ -1,0 +1,27 @@
+diff --git a/adaptive_apex/health/benchmark.py b/adaptive_apex/health/benchmark.py
+index d91ef0933..b755d0d4f 100644
+--- a/adaptive_apex/health/benchmark.py
++++ b/adaptive_apex/health/benchmark.py
+@@ -4038,6 +4038,9 @@ FAULT_CLASS: Dict[str, str] = {
+     # CL-1469's historical rows: a dated correction event labels the 89
+     # unlabelled -NESTED trials
+     "CL-1479": "K12",
++    # the trial registry's writer drops the record V4 `registered_on` field at
++    # the file
++    "CL-1498": "K16",
+ }
+ 
+ #: What the LOGGED instances touched, per class. A planter must stay off
+diff --git a/tools/fold_clusters.py b/tools/fold_clusters.py
+index 18431d119..260ffc8ce 100644
+--- a/tools/fold_clusters.py
++++ b/tools/fold_clusters.py
+@@ -215,7 +215,7 @@ CLUSTERS = (
+         mechanism="`research/trial_registry.py` — two declared slots that no "
+                   "writer has ever filled: `Trial.regime_label` (the spec's "
+                   "own join point, left blank) and `Trial.cluster_id`",
+-        rows=("55", "78", "200", "738", "758", "766", "1469", "1479"),
++        rows=("55", "78", "200", "738", "758", "766", "1469", "1479", "1498"),
+         founded_on=("55", "78"),
+         files=("adaptive_apex/research/trial_registry.py",
+                "adaptive_apex/reporting/scorecard_writer.py"),

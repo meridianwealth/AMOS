@@ -172,6 +172,17 @@ class TrialEvent(str, Enum):
     #: and can never be mistaken for evidence that a question was asked before
     #: its answer was seen.
     REGISTERED_RETROSPECTIVELY = "REGISTERED_RETROSPECTIVELY"
+    #: F06 / CL-1479, 2026-12-21: **a dated correction that fills a slot a
+    #: writer defect left blank.** The record is append-only (S6), so a blank
+    #: written by a defect cannot be rewritten; this row restates the folded
+    #: trial with the one slot filled, and `read` folds it forward like any
+    #: later row. It never replaces a value (`correct_slot` refuses), never
+    #: touches the registration's ordering or result, and carries its own
+    #: provenance (`CORRECTION_FIELDS`). The name does NOT begin with
+    #: "REGISTERED", so every raw reader that counts registrations by that
+    #: prefix (`health.monitors`, `health.learning_health`,
+    #: `health.stage_probers`) does not count a correction as a trial.
+    CORRECTED = "CORRECTED"
 
 
 #: The scorecard's eleven columns, plus the event kind the append-only log
@@ -215,6 +226,18 @@ RECORD_FIELDS_V3 = RECORD_FIELDS_V2 + ("w_form",)
 #: a row written before this version carries no key and reads None, and a
 #: None means "not recorded", never "same as `date`" (`registered_day`).
 RECORD_FIELDS_V4 = RECORD_FIELDS_V3 + ("registered_on",)
+
+#: F06 / CL-1479: the slots a `CORRECTED` row may fill. Closed: a slot is
+#: added here only with a derivation that reads it from a record written at
+#: the time (`research.nested_label_correction` for `regime_label`), never
+#: from a re-run today.
+CORRECTABLE_SLOTS = ("regime_label",)
+
+#: F06 / CL-1479: the provenance a `CORRECTED` row carries beside the folded
+#: trial's fields: the day the correction was written, the slot it fills, why
+#: (R1, at least `MIN_BASIS_LENGTH`), and the record it was read from.
+CORRECTION_FIELDS = ("corrected_on", "correction_slot", "correction_basis",
+                     "correction_source")
 
 #: Shortest `basis` this module will accept.
 #:
@@ -656,6 +679,57 @@ def resolve(path, trial_id: str, *, result_summary: str, date: str,
     return resolved
 
 
+def correct_slot(path, trial_id: str, *, slot: str, value: str,
+                 corrected_on: str, basis: str, source: str) -> Trial:
+    """Append a dated correction filling ONE blank slot of a registered trial.
+
+    F06 / CL-1479. For a slot a writer defect left None (the 89 `-NESTED`
+    trials CL-1469 found, written before its build). The row is the folded
+    trial restated with `slot` set, event `CORRECTED`, and the correction's
+    own provenance; `read` folds it forward, so every folding reader sees the
+    value and the earlier rows stay exactly as written.
+
+    **Refuses rather than overwrites.** A slot that already holds a value is
+    not corrected: replacing a recorded value is a retraction, and this
+    registry has no path for one. Also refused: a slot outside
+    `CORRECTABLE_SLOTS`, an unregistered trial, a value that does not parse in
+    the slot's canonical form, a basis under `MIN_BASIS_LENGTH`, and a
+    correction with no day or no source. No clock: `corrected_on` is threaded
+    in (S8).
+    """
+    if slot not in CORRECTABLE_SLOTS:
+        raise TrialRegistryMisuse(
+            f"{trial_id}: {slot!r} is not a correctable slot "
+            f"{CORRECTABLE_SLOTS}; a slot is made correctable only with a "
+            "derivation read from the record written at the time")
+    if slot == "regime_label":
+        parse_regime_label(value)
+    if len((basis or "").strip()) < MIN_BASIS_LENGTH:
+        raise TrialRegistryMisuse(
+            f"{trial_id}: correction basis is shorter than {MIN_BASIS_LENGTH} "
+            "characters; R1 requires the grounds in the same breath as the act")
+    if not (corrected_on or "").strip() or not (source or "").strip():
+        raise TrialRegistryMisuse(
+            f"{trial_id}: a correction needs the day it was written and the "
+            "record it was read from; without them it cannot be checked")
+    folded = {t.trial_id: t for t in read(path)}
+    if trial_id not in folded:
+        raise TrialRegistryMisuse(
+            f"{trial_id}: corrected but never registered. A correction fills "
+            "a slot of a trial on the record; it cannot create one.")
+    current = getattr(folded[trial_id], slot)
+    if current is not None:
+        raise TrialRegistryMisuse(
+            f"{trial_id}: {slot} already reads {current!r}. A correction fills "
+            "a blank; replacing a recorded value is a retraction, and this "
+            "registry has no path for one.")
+    corrected = replace(folded[trial_id], **{slot: value})
+    _append(path, corrected.as_row(TrialEvent.CORRECTED),
+            extra={"corrected_on": corrected_on, "correction_slot": slot,
+                   "correction_basis": basis, "correction_source": source})
+    return corrected
+
+
 def read(path) -> tuple:
     """Every trial, folded forward. Missing file reads as an empty pool."""
     p = Path(path)
@@ -738,14 +812,26 @@ def unresolved(path) -> tuple:
     return tuple(t for t in read(path) if not t.is_resolved)
 
 
-def _append(path, row: dict) -> None:
+def _append(path, row: dict, *, extra: Optional[Mapping] = None) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
+    out = {**{k: row[k] for k in RECORD_FIELDS_V2}, "w_form": row.get("w_form")}
+    # F06 / CL-1498: version 4's `registered_on` is WRITTEN where the row
+    # carries a value. Until 2026-12-21 this writer built the row from
+    # version 2's fields and `w_form` only, so the key CL-1415 added never
+    # reached the file. A row without a value keeps no key, as every row
+    # before version 4 does, and `read` reads both as None.
+    if row.get("registered_on") is not None:
+        out["registered_on"] = row["registered_on"]
+    if extra:
+        unknown = set(extra) - set(CORRECTION_FIELDS)
+        if unknown:
+            raise TrialRegistryMisuse(
+                f"extra row keys {sorted(unknown)} are not correction fields")
+        out.update({k: extra.get(k) for k in CORRECTION_FIELDS})
     with open_append(p, "a", encoding="utf-8") as fh:
         # version 3's `w_form` is read with `.get`: every row this module
         # builds carries it (`Trial.as_row`); a version-2 row handed in by a
         # gate's planted append (scripts/mc_cl88_pool_witness.py) writes None,
         # which is the field's "not a spawn" value. Version 2's keys stay strict.
-        fh.write(json.dumps({**{k: row[k] for k in RECORD_FIELDS_V2},
-                             "w_form": row.get("w_form")},
-                            ensure_ascii=False) + "\n")
+        fh.write(json.dumps(out, ensure_ascii=False) + "\n")

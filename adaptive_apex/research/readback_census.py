@@ -107,6 +107,11 @@ DECLARED: Dict[str, Dict[str, str]] = {
     # to cut each frozen rule's FRESH window at its verdict of record; it reads forward bars after that
     # day, is reported in the index basis and applied nowhere (R-CL1440-1), and chooses no rule.
     "adaptive_apex/prospecting/edge_life.py": {"strategies_from_stores": "FORWARD"},
+    # F06 / CL-1479 (session A13, 2026-12-21): reads each judged row's regime_weight_station and
+    # regime_weights_in_sample ONLY to append a dated regime_label correction to a -NESTED trial the
+    # pool already counts; it reads no verdict and chooses no rule, parameter or try.
+    _R + "nested_label_correction.py": {"apply": "RECORD", "module::JUDGED_STORES": "RECORD",
+                                         "plan": "RECORD"},
     # run_cell_pipeline and main both screen and judge; the census cannot split their lines (the
     # stated limit): the screen's own read is dated[:dev_n], read at step 1.
     "scripts/loop_background.py": {"_as_of_date": "RECORD", "_intraday_order": "ALLOCATION",

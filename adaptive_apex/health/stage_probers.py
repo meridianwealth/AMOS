@@ -117,6 +117,8 @@ class EstateStageProber:
         #: Rows that carry a VALUE in each slot a stage is judged from,
         #: estate-wide. Zero means the slot is not a measurement.
         self.slot_filled: Dict[str, int] = {f: 0 for f in JUDGED_SLOTS}
+        kept: List[dict] = []
+        corrections: Dict[tuple, object] = {}
         if os.path.exists(kpath):
             with open(kpath, encoding="utf-8") as fh:
                 for line in _jsonl_rows.lines(fh):
@@ -126,17 +128,31 @@ class EstateStageProber:
                         r = json.loads(line)
                     except json.JSONDecodeError:
                         continue
+                    if r.get("event") == "CORRECTED":
+                        # F06 / CL-1479: a dated correction is not a trial
+                        # event; the slot it fills is applied to the trial's
+                        # own rows below, so it is counted once per row as if
+                        # the writer had filled it.
+                        slot = r.get("correction_slot")
+                        if slot in JUDGED_SLOTS and r.get(slot):
+                            corrections[(r.get("trial_id"), slot)] = r[slot]
+                        continue
                     if not str(r.get("event", "")).startswith("REGISTERED") \
                             and r.get("event") != "RESOLVED":
                         continue
                     self.trials_scanned += 1
-                    for slot in JUDGED_SLOTS:
-                        if r.get(slot):
-                            self.slot_filled[slot] += 1
-                    ibs =str(r.get("instrument_bar_size") or "")
-                    inst = ibs.split(".", 1)[0].split(" ", 1)[0]
-                    if inst:
-                        self.trials.setdefault(inst, []).append(r)
+                    kept.append(r)
+        for r in kept:
+            for slot in JUDGED_SLOTS:
+                fill = corrections.get((r.get("trial_id"), slot))
+                if not r.get(slot) and fill:
+                    r[slot] = fill
+                if r.get(slot):
+                    self.slot_filled[slot] += 1
+            ibs = str(r.get("instrument_bar_size") or "")
+            inst = ibs.split(".", 1)[0].split(" ", 1)[0]
+            if inst:
+                self.trials.setdefault(inst, []).append(r)
 
         self.registry: Dict[str, List[dict]] = {}
         rpath = os.path.join(root, "data/tester/registry.jsonl")
