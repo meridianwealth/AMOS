@@ -127415,3 +127415,19 @@ LEFTOVERS:
 RULINGS: R-CL1192-1 RULED (addendum 1809), built here. R-CL1102-1 asked (D1 recommended, D0 the alternative), not built. PROVISIONAL for his confirm: CL-1185 read as not a stop class (a measured, dated rate replaces an a-priori stand-in; the order path is untouched).
 
 FILES. `adaptive_apex/research/forward_edge_check.py`, `adaptive_apex/testing/budget_estimator.py`, `adaptive_apex/testing/promotion_judge.py`, `adaptive_apex/testing/t2_live_gate.py`, `scripts/t2_live_run.py`, `tests/test_t2_live_gate.py`, `tests/test_f68_2_forward_cost_basis.py` (59ef49d2); `research/R-F68-2-forward-cost-basis.md`, `research/measure_f68_2_ceiling.py`, `research/R-CL1102-1-d-limit-units.md`, `research/cl1102/`, `scripts/mc_cl1102_d_limit_units.py`, `artifacts/mc_cl1102_d_limit_units/`; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1840 — F53-MILESTONE-UNSCORED hand #7 part 3 (session A1, worktree wt-A1): R-CL1159-1 BUILT PROVISIONAL behind a switch that is OFF; CL-1253 left OPEN on its §46.3 wording ask; F53 released waiting on R-CL1253-1 (2026-12-22)
+
+**Why now.** amos-assistant, 2026-12-22: under the standing rule that no build waits on a ruling, R-CL1159-1 is built PROVISIONAL behind a default-off switch, as A7 built LOCATED_STEP = False, so no live verdict moves until Hussain rules. No check changes in the same act.
+
+**R-CL1159-1, BUILT PROVISIONAL (OFF).** `adaptive_apex/health/s42_instruments.py`: `S11_GROUP_SEQUENTIAL = False`, `group_sequential` and `nw_sd`. Switched on, S1-1 reads the recommended O5h instead of the ruled window rule (`milestone_score.read_value_proposition`): at each of `GS_LOOKS` = 12 looks (one per complete window), the t of the mean excess on all data so far with a Newey-West long-run sd. MET at the first look whose t exceeds `GS_CRITICAL`; NOT_MET only at look 12; UNMEASURED before that, with the look and t named. A gap anywhere in the data looked at refuses the reading, as CL-1337 refuses a window. Provenance: 12 looks was chosen a priori with the recommendation (A10's O5, K = 12 windows of 63 periods). 2.3863155126879425 is derived from data: `c_O5h` in both round-2 gate records (`artifacts/gate/mc_f53_7_round2_seed20261221.json`, `_seed7731.json`). Off, nothing moves, and the criterion text and fingerprint are unchanged. Switching it on is Hussain's ruling, and the criterion text moves with it then.
+
+**CL-1253 stays OPEN.** R-CL1253-1's recommendation O1 (the scored count governs) is what the code already does. The contradiction is in §46.3's text (vault `01-architecture/S46-probability-and-stress-assessment.md` line 79, "the gate's effective count is computed from it", where "it" is the 180-scenario register; and line 179, "176 scenarios scored"). It closes only when the text is repaired through §46.3's repair route. amos-assistant queues that for Hussain. Marking the row DONE now would be a false done.
+
+**Tests.** `tests/test_f53_hand7_part2.py` gains four R-CL1159-1 tests (20 collected; the four fail on 8aee976c), including one asserting the shipped `nw_sd`, critical value and K equal the simulated ones. Build d33b513b. Closure set over the changed paths: 693 collected, 693 passed; live lane: 4 collected, 4 passed.
+
+RULINGS: none given. PROVISIONAL for Hussain through amos-assistant: R-CL1159-1 (built here, OFF), READY on research/R-F53-7-stage1-asks.md. R-CL1253-1 is queued by amos-assistant as a §46.3 wording ask.
+
+LEFTOVERS: CL-1253 still OPEN in this hand — `OPEN — waits on R-CL1253-1 (the §46.3 wording)`
+
+FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`, `tests/test_f53_hand7_part2.py`, `adaptive_apex/governance/fold_notes/F53-MILESTONE-UNSCORED.json` (CL-1159 DONE), `MILESTONE_LEDGER.md` (this addendum).
