@@ -4179,6 +4179,9 @@ FAULT_CLASS: Dict[str, str] = {
     # measured: witness_step's stale-close skip reads the wide identity
     # CL-1549 narrowed
     "CL-1552": "K00:measured",
+    # bg session name nameSource peer refused as undeclared; launcher sessions
+    # stall at first commit
+    "CL-1553": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
