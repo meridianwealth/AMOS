@@ -128424,3 +128424,70 @@ FILES. `scripts/mc_cl409_g4_intraday.py`, `artifacts/mc_cl409_g4_intraday/prereg
 `research/R-CL1470-cl409-flip-localised.md`, `research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md`,
 `research/R-CL1468-2-j5-moving-level-four-steps.md`, `research/cl1470/`, `research/cl1468/`, `research/cl1094/`,
 vault `05-build/open-items.md` (CL-1470 and CL-1094 status cells).
+
+---
+
+## Addendum 1865 — F04 / CL-1176, CL-1178 BUILT PROVISIONAL at 2efd0f3f: the bucket route sorts the members alive at each rebalance; CL-1177's diagnosis corrected by the park store; three asks (2026-12-22, session A1, worktree wt-A1)
+
+*Session A1, worktree wt-A1, F04-SHAPE-MAP-COVERAGE#5 (batch B-2026-12-21, Hussain "okay approved").*
+Four-step note `research/R-F04-cross-sectional-and-scoped-families.md`: step 1 7894a5b7, step 2
+eb3d39c6, step 3 2b1cb2ca, pre-registration e43fcac4, gate `scripts/mc_f04_cs_bucket.py` 7e880f10,
+results 7eb807da, re-fetch and verify records 7d20f4a9; `tools/ask_readiness.py`: READY.
+
+**Route (R4).** Stores read at evidence@d0ebfa764952. CL-1177's claim, *"has never been offered a cell"*, is contradicted at step 5:
+`data/loop_state/bg_parked.jsonl` holds 13 `vrp_timing` park rows at 1d, every one VARIANT_CAP (newest
+*"58 variants spent on this instrument; MinBTL cap 24 on 1.74 holdout years"*, SPUS.US, 2026-12-07). The
+family is reached; SPUS.US (58 trial keys) and HLAL.US (55) spent their budgets before its first visit.
+CL-41 (ii)'s cap scope ("across families and bar sizes") stands, and the sources (BBLZ 2014, grade A)
+count trials by data set, not bar size. CL-1176 and CL-1178 answered at step 5 and at step 2 of
+`cs_momentum._aligned_closes` (*"Intersect members on shared dates"*).
+
+**Gap (R3).** The one route for a cross-sectional effect (R-CL-28's bucket gate) built its panel by
+intersecting members' dates: 633 bars from 2024-03-27 for the 58 Sharia-PASS peers (432 monthly sorts
+unbalanced, median 51 peers) and 0 bars for today's ebkt-001 (80 `.US`, 84 `.CC`, 18 `.FOREX`, 2
+`.LSE`). Low-vol was forced into a per-instrument cell the 30-trip floor refuses; momentum was judged once
+on a 12-bar convention.
+
+**Built (2efd0f3f), PROVISIONAL on R-CL1176-1 and R-CL1178-1.** `cs_momentum.unbalanced_streams`: the
+three R-CL-28 streams on the union calendar, each rebalance ranking the members alive with a full
+formation, a MIN_PEERS floor per rebalance; `CONVENTIONS` adds `cs_momentum/v2` (252-bar formation, skip
+21, top third, 21-bar rebalance) and `low_vol_bucket/v1` (252-bar volatility, bottom quintile, 21-bar
+rebalance) as frozen records. v1 is untouched. Every figure is an existing ruled one (CL-23's n 252 and
+q 0.2; the 2026-09-04 ratification's top third and 21 bars; MIN_PEERS); the 21-bar skip is chosen a
+priori from AMP 2013's "skip the most recent month". **The two spawns are NOT run**: each spends KC4
+trials and reads a held-out window once, which no ruling can undo.
+
+**What it does that the check does not require.** One sort for any ranking signal and any later
+cross-sectional family, on members that list at different dates; versions are added, never edited.
+
+**Simulation (7eb807da).** GREEN on fixed seeds 20261222, 20261223 and fresh 20261224 (I1-I5); plants
+intersect and lookahead RED on both seeds; shuffle turned I3 RED on one of two seeds (stated, not re-run).
+**Power: at a 252-bar held-out window the ruled test finds a planted 6%/yr low-vol premium in 7% to 33% of
+replications**, so a null spawn is weak evidence; carried into both asks.
+
+Tests: `tests/test_f04_cs_unbalanced.py` 6 collected, 6 passed; on HEAD 7d20f4a9 5 RED (the twin pinning
+v1 passes on both). Focused (with scanners): 1,278 collected, 1,268 passed, 9 xfailed, 1 failed, PEER:
+`tests/test_f268_live_order_path.py::test_neither_planner_is_enabled_or_imported_by_any_order_path`
+reads A9's `scripts/mc_cl1085_wiring.py` (a3263fab), which imports `exit_plan`; no file of this build is
+read by it. Live lane: 4 collected, 4 passed. Blast: `scripts/fix_blast.py --commit 2efd0f3f` PENDING at landing (running since 17:32Z; its result and record land as a dated line under this addendum).
+
+RULINGS: three asks, none ruled, each READY on the note above.
+- R-CL1176-1 (PROVISIONAL, built): evidence the low-volatility effect as a cross-sectional bucket,
+  `low_vol_bucket/v1` over the PASS peers, judged by R-CL-28's gate in ONE counted spawn; the 30-trip
+  floor and the per-instrument `low_vol_rank` cell stay as ruled. Open choice beside it: the held-out
+  length (252 bars, power 7-33%).
+- R-CL1178-1 (PROVISIONAL, built): `cs_momentum/v2` (12-1) on ebkt-001's `.US` members only, ONE counted
+  spawn; not the standing hunt (re-judging re-reads the held-out window). Same power caveat.
+- R-CL1177-1 (NOT built, compliance-class): offer ISUS.LSE (0 trial keys, 3,763 daily bars from 2008)
+  to `vrp_timing` ALONE, VIX read at the prior US date. ISUS's eligibility record reserves *"Not an
+  assertion that ISUS is cleared as a wave-1 backtest candidate"*.
+
+LEFTOVERS:
+- the two spawns, one command each once ruled (a spawn script per convention is owed with the ruling) `CL-1176`
+- CL-1177's register text reads "never offered a cell"; the park store says reached and capped (this addendum) `CL-1177`
+- the low-vol leg's quotes passed through a summariser and the re-fetch checker could read none of the 16 PDFs; each quote is to be checked against its PDF before a ruling cites it `CL-1176`
+
+FILES. `adaptive_apex/research/cs_momentum.py`, `tests/test_f04_cs_unbalanced.py`,
+`scripts/mc_f04_cs_bucket.py`, `research/R-F04-cross-sectional-and-scoped-families.md` (and its
+`.refetch.json`, `.verify.json`), `research/data/R-F04-cs/`, `artifacts/mc_f04_cs_bucket/`,
+`MILESTONE_LEDGER.md` (this addendum).
