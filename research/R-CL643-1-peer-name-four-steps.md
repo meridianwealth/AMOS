@@ -1,6 +1,6 @@
 # R-CL643-1, extended for CL-1553: does a background session's name, recorded by the registry as "peer", hold a hand? The four steps
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3, row CL-1553. Handed by amos-assistant on 2026-12-22 (Hussain fast-tracked CL-1553: "yes").
 
@@ -67,3 +67,23 @@ Read 2026-12-22 through the web-fetch agent. Per addendum 1833: full text or NOT
 - **S2's namesake rule cuts both ways.** Two background sessions given one name are renamed `A12 (2)` by Claude Code itself. `A12 (2)` has no bound tree, so O2 refuses it, and CL-656's namesake refusal still covers two live A12 entries. An interactive A12 next to a background A12 is not renumbered (the rule names background sessions), and CL-656 refuses that pair as it does today.
 - **S4 bounds every option equally.** The route reads the registry at the act, and a session can change between that read and the commit. That limit is R-CL643's, stated there. No option here widens it.
 - **No source explains why A12, A8 and A5 read `"peer"` while A1 and A7 read `"user"`.** It stays UNMEASURED (step 1).
+
+## 3. Step 3 — options refined, and the recommendation
+
+**RECOMMENDATION: O2.** A registry entry whose `nameSource` is `"peer"` counts as DECLARED when, and only when, it is a background session (`kind` `"bg"`) and its recorded `cwd` is the worktree the board binds to that very name (`session_binding.bindings`, compared through `session_binding.canon`). Every other non-`"user"` source stays generated, as R-CL643-1 has it. The change to R-CL643-1's text, for Hussain: ~~a name counts only where the registry says `"user"`~~ → *a name counts where the registry says `"user"`, or says `"peer"` for a background session started in the tree the board binds to that name.*
+
+**Why, in one line each:**
+- It cures F1. The three sessions refused today (A12, A8, A5) each sit in their bound tree. Measured on the live registry and the board.
+- It keeps R-CL643-1's purpose. A generated name (a summary title, a directory name plus two characters, `name (2)`) is never a board name with a bound tree (S1, S2). The vouching adds nothing that a generated name can meet.
+- It keeps CL-656 (addendum 1147). A vouched entry is declared, so it counts as a namesake, and two live sessions under one name are still refused.
+- It reads nothing new. The registry entry's `cwd` and `kind` are already in the store the route reads (`kind` since CL-767), and the binding is the board the route's tree check already reads. O3 was dropped because it reads a store the vendor calls *"not a stable interface"* (S2) and separates no case O2 gets wrong.
+
+**Refinements, each from a break in step 1:**
+- R1. **Fail closed.** If the board cannot be read, nothing is vouched and the reading NAMES that (`unread`). The result is today's rule, not an open door.
+- R2. **Name the basis.** The commit trailer and the refusal text say `peer, vouched by its bound tree`, so a reader can count how often the extension decides.
+- R3. **No other source is widened.** `"derived"`, `None`-with-a-name (the older shape, already declared and named) and any new word stay exactly as they are.
+- R4. **The tree check still runs.** O2 only lets the identity reading through. `session_binding.check` still refuses an act from any tree other than the hand's.
+
+**What could make O2 wrong (for step 4 to test):** (i) a generated name that equals a board name inside that name's bound tree; (ii) a pair of live sessions under one name where O2 lets one act; (iii) a launcher-started session in its bound tree still refused. Step 4's bars are chosen a priori: O2 is GREEN only if (i) and (ii) let through **0** acts and (iii) refuses **0**, on two fixed seeds and one fresh seed. Under the same worlds, O0 must be RED on (iii) and O1 RED on (i).
+
+**The ruled half of the same build, not part of this ask:** `launcher.IDLE_S = 10 * 60` (R-CL935-1 RULED, addendum 1870, *"10 minutes"*) and `NIGHT_CAP = DAY_CAP = 5` (addendum 1881, *"lets jump restarts to 5 per session"*). These are built plainly.
