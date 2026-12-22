@@ -5,7 +5,7 @@ B-2026-12-21 (Hussain, 2026-12-21: "okay approved"). The watch's numbers are new
 ALERTING path (none in a trading decision path), the same kind as R-CL717-1, so the reading is
 self-resolved as **R-CL1467-1, PROVISIONAL**, through the four steps, and routed to amos-assistant.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Research on record read first (per the hand): `research/R-F182-live-disk-watch.md` (A5,
 2026-11-13) and `research/R-CL742-disk-watch-four-step.md` (A5, 2026-11-17). R-CL742-1 (adopt
@@ -157,3 +157,60 @@ by addendum 411's scale; B names what the publisher sells.
   (loops failing to spawn) arrived as two and a half dark days nobody was told of. A cause alert
   is kept, under S13's own condition: it must be ACTIONABLE, so the page names the images whose
   count grew (O4's naming), which is the one fact a person can act on.
+
+## 3. Step 3 — the recommendation, refined from steps 1 and 2
+
+### Recommend R: O2 and O3 together, each on a median-based slope that must persist, with O4 as the NAMING (never the trigger) and O1 as the last line. PROVISIONAL (R-CL1467-1)
+
+A new module `adaptive_apex/health/resource_watch.py`, sampled by the alerts loop beside
+`disk_watch.observe`, read by a new rule `alerts/rules.py` `machine_resources` and one digest line.
+Why each part, from the breaks:
+
+- **Sample** (every 15 min, the disk watch's cadence): one `GetPerformanceInfo` call (commit,
+  the commit limit READ AT EACH SAMPLE because S2/S3 say it moves, processes, threads, handles)
+  and one per-image count (top 25 images). A failed read writes an error row (the disk watch's
+  rule: an absent reading is on the record). Non-Windows: no sample, a diagnostic.
+- **Slope**: Theil–Sen (the median of pairwise slopes) in each of 3 equal parts of a trailing 12 h
+  window, because our own series carries an impossible Processes = 1 row (step 1) and a
+  least-squares line or an envelope reads it as a recovery. The PERSISTENCE (each part rising) is
+  CL-742's B3 fix, carried over because healthy commit swings of 61 GB were measured (step 1).
+- **Commit (C)**: P1 when the sustained rise reaches the limit within 7 days, or commit ≥ 75 % of
+  the limit (S1, Microsoft's only figure, B); P0 within 24 h, or ≥ 90 % (a priori: S7–S9's 90 is
+  physical-memory, C, used only as a round second line; S5 shows the vendor's own detector waits
+  for 99.99 %). The P1/P0 horizons are the disk watch's (7 days, 24 h; same reasons: one
+  responder by Telegram). No percent gate: persistence carries what the gate was for (CL-742 B1
+  showed a gate costs lead on a fast leak).
+- **Processes (P)**: P1 when the count rose in each third faster than 10 /h AND the window rose by
+  at least max(150, 25 % of the BASELINE), the baseline being the 10th percentile of the last
+  7 days' counts (until 7 days exist, of what exists). P0 when the count is ≥ 3 × the baseline and
+  still rising. All a priori: no source gives a process threshold (S4: no fixed cap). The
+  process rule carries the commit-light leak O2 is blind to (S4's 1.2 MB children).
+- **Naming (O4)**: every page and the digest name the images whose count grew most over the
+  window (median of the first third against the last). It never triggers (O4 broke on churny and
+  new images); it makes the page actionable, S13's condition for a cause alert.
+- **Declined: O5** (reading RADAR's 2004): lead zero (S5), and it would add a log-reader
+  subprocess to the alerts loop's cycle for a corroboration the commit floor already gives.
+
+### Predictions, recorded before the pre-registration (hypotheses, not measurements)
+
+- On the measured leak's average (51 /h from ~558, 89 MB each), R pages P1 within about 12–15 h of
+  the start (process rule) and P0 a day or more before exhaustion (commit full-in). O1 alone pages
+  ~6 h before exhaustion; O2 alone (disk form) ~47 h after the start.
+- A commit-light leak (2 MB a process) is paged by P and missed by O2 alone.
+- Healthy worlds page rarely; the likeliest false page is a steady session ramp over 12 h.
+
+### Break-test of the recommendation (the seven items)
+
+- **Reused holdout**: the only real leak series is post-exhaustion and is used for SHAPE (bursty,
+  outlier) only; the gate's worlds are drawn, with fixed seeds and one fresh seed, none tuned on.
+- **Hindsight labels**: the leak start and exhaustion are planted, so lead is measured against
+  known truth, not inferred.
+- **Small N per cell**: each world class is drawn ≥ 40 times on each seed set.
+- **Uncounted trials**: this is trial 1 of R-CL1467; any re-run is counted in the results.
+- **Cost differences**: the watch adds one API call and one process enumeration (0.05 s measured)
+  every 15 min to the alerts loop; no money or trading path.
+- **A settled ruling it re-opens**: none. R-CL742-1 (disk REFINED) stays as it is: this module
+  takes no constant from `disk_watch` and changes none.
+- **An existing module it duplicates**: `disk_watch` is the sibling, not the same thing (bytes per
+  volume, an upper envelope); `runtime/process_identity` identifies processes and counts none.
+  The 15-min cadence, the record-a-failed-read rule and the horizons are carried by reference.
