@@ -566,3 +566,50 @@ above are lifted for what each text says:
 - **Still NOT USED:** P2 (both the AQR URL and SSRN's delivery link returned an HTML page, not the paper).
   P3: the exact Research Affiliates article could not be identified from the secondary quote, so no
   citation could be fetched. G2, G3 and P1 are paywalled and were put to Hussain by amos-assistant.
+
+## 10. Dated note, 2026-12-22 (session A1): G2 and G3 read in full
+
+Hussain supplied both through amos-assistant. Each was read whole, from local copies that are **not
+committed** (text extracted with pdftotext). Each is cited by path and sha256 prefix:
+- **G3**, Pocock (1977), *Biometrika* 64(2), 191-199: `OneDrive/READING LIST FOR EDGE/Statistical and
+  sequential/64-2-191.pdf`, sha256 `b80b274fd874`.
+- **G2**, Lan & DeMets (1983), *Biometrika* 70(3), 659-663: `OneDrive/READING LIST FOR EDGE/Statistical and
+  sequential/70-3-659.pdf`, sha256 `2b7c2e3dda29`.
+
+Their ABSTRACT, NOT USED marks in §3 are lifted, for what each full text says below.
+
+**G2 inverts what its abstract was cited for.** The sentence §3 quoted, *"These methods require that the
+total number of decision times be specified in advance"*, describes the methods Lan and DeMets were
+REPLACING: *"Pocock (1977), O'Brien & Fleming (1979) and Slud & Wei (1982) have proposed different methods
+... These methods require ..."*. Their own method does not need it: *"in contrast to the procedures of
+Pocock and O'Brien & Fleming, we do not need to know the values of K or t_{i+1}, ..., t_K."* Their spending
+function alpha*_2(t) = alpha log{1 + (e - 1)t} *"gives us a discrete boundary somewhat similar to Pocock's
+boundary"* (Table 1; *"We have also compared boundaries for values of K up to 12, with a similar
+conclusion"*). And: *"Clearly, choice of alpha*(t) should be made before the data are monitored."* The
+citation was already struck (§9), so nothing rested on it. The full text corrects the reading behind it:
+**a fixed K is a property of the Pocock design, not of group-sequential testing.**
+
+**G3 supports O5h's shape, within a stated scope.** Pocock's design is *"repeated significance tests of
+the accumulated data after each group is evaluated"*, on *"equal-sized groups"*, with a maximum number of
+groups N fixed by design (*"a maximum number of groups N whereby one claims no evidence of a treatment
+difference if P_i > a' for all i = 1, ..., N"*). That matches O5h: equally spaced 63-period looks, each on
+ALL the excess to date, up to K = 12. The quote struck at §401 (*"repeated significance tests of the
+accumulated data"*) is in the full text's summary, so that passage now stands on G3 as well as G1.
+**Scope:** Pocock's exact results are for *"a normal response with known variance"*, with independent
+observations. Simulation extends them to unknown variance, binomial and exponential responses, never to
+serially correlated data. His Table 1 is two-sided only (alpha 0.05: N = 12, z = 2.585; alpha 0.01:
+z = 3.147). **Neither text gives the one-sided K = 12 constant, so 2.3371 is not confirmed by either.**
+O5h's constant, 2.3863, was calibrated by simulation on our own model, with a Newey-West long-run sd for
+serial correlation. That is derived from data. It is the route Pocock's scope leaves open, not a figure
+he gives.
+
+**R-CL1159-1 (RULED O5h, K = 12, addendum 1845): supported, with one strain.**
+- **Supported:** G3 backs every part of O5h's structure (cumulative data, equal spacing, a constant
+  nominal boundary, K fixed in the design) and its calibration by simulation.
+- **The strain is G2's:** O5h's constant holds only for exactly 12 equally spaced looks. If a look is
+  skipped, added, or the horizon runs past year 3, the 5% is no longer what was calibrated. Lan and
+  DeMets's Pocock-like spending function alpha*_2(t) keeps the overall level at any number of looks,
+  provided it is chosen before monitoring begins.
+- **Nothing in the ruling or the code moves** (R-CL1159-1 is ruled, R2). The alternative is recorded
+  here. A spending-function version would be a new ask, raised only if K or the final date is ever
+  re-ruled.
