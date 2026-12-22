@@ -1,7 +1,10 @@
 """R-CL1468-1 round 2, step 1 (F118 / CL-1468, session A4, 2026-12-22): does a WORKING disk-load reading move, and
 does J5's ratio follow it?
 
-    py -3.14 research/cl1468/disk_j5_sampler.py [CYCLES] > OUT.jsonl
+    py -3.14 research/cl1468/disk_j5_sampler.py [CYCLES] [KINDS, e.g. natural,disk or natural,mem,cpu] > OUT.jsonl
+
+Step 1b (same day): the loads 'mem' (two numpy processes copying 256 MB arrays: memory bandwidth) and 'cpu' (two
+spin loops) are added as KINDS beside 'disk'; each kind's load is two processes.
 
 Each cycle runs two J5 pairs of the shipped arms (15 s each, ABBA order as the gate's): one NATURAL (the machine as
 found) and one with an injected DISK load (2 processes, each rewriting a 64 MB file with fsync in a loop in its own
@@ -37,6 +40,15 @@ while True:
         while fh.read(8 * 1024 * 1024):
             pass
 """
+MEM_BURNER = r"""
+import numpy as np
+a = np.ones(64 * 1024 * 1024 // 8 * 4)      # 256 MB, far beyond any cache
+b = np.empty_like(a)
+while True:
+    np.copyto(b, a); np.copyto(a, b)
+"""
+CPU_BURNER = "while True: pass"
+LOADS = {"disk": DISK_BURNER, "mem": MEM_BURNER, "cpu": CPU_BURNER}
 COUNTERS = [r"\PhysicalDisk(_Total)\% Idle Time", r"\PhysicalDisk(_Total)\Avg. Disk Queue Length"]
 
 
@@ -81,17 +93,18 @@ def pair(m, K, i):
 
 def main():
     cycles = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+    kinds = tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ("natural", "disk")
     m = _cl351()
     from adaptive_apex.runtime import kill_trial as K
     i = 0
     for c in range(cycles):
-        for kind in (("natural", "disk") if c % 2 == 0 else ("disk", "natural")):
+        for kind in (kinds if c % 2 == 0 else tuple(reversed(kinds))):
             procs, dirs = [], []
-            if kind == "disk":
+            if kind != "natural":
                 for _ in range(2):
                     dd = tempfile.mkdtemp(prefix="rcl1468burn-")
                     dirs.append(dd)
-                    procs.append(subprocess.Popen([sys.executable, "-c", DISK_BURNER, dd]))
+                    procs.append(subprocess.Popen([sys.executable, "-c", LOADS[kind], dd]))
                 time.sleep(3)
             try:
                 r = pair(m, K, i)

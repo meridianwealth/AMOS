@@ -82,3 +82,32 @@ not. Google Benchmark's practitioner note (R-CL1468-1 source 5) says the same of
 **Agreement (step 1):** the store and the three earlier rounds agree that the level moves and CPU does not explain it;
 this round adds that disk does not either. They disagree with R-CL1468-1's grade-E hypothesis (disk), which this store
 refutes for the natural level.
+
+## 1b. Step 1 (returned to) — the memory-bandwidth mover, measured (dated addition, 2026-12-22, session A4)
+
+O5 is engineering and was run. The sampler gained two load kinds (`research/cl1468/disk_j5_sampler.py`, KINDS
+argument): `mem`, two numpy processes copying 256 MB arrays back and forth (memory bandwidth, far beyond any cache), and
+`cpu`, two spin loops (the CPU control). 8 cycles of natural, mem and cpu pairs in rotating order; record
+`research/cl1468/mem_j5_samples_2026-12-22.jsonl`. 24 pairs, nothing deferred, no burner left. This session's cl409 run
+(numpy worlds) and other sessions' work ran throughout, so "natural" is the machine as found.
+
+| Pairs | Geometric-mean ratio | Ratios | Median SHARED | Median build | Median CPU busy | Median disk busy |
+|---|---|---|---|---|---|---|
+| natural (8) | 9.59 | 12.9, 11.8, 9.0, 8.1, 6.2, 10.1, 8.8, 11.5 | 112.5 | 12.0 | 0.505 | 0.108 |
+| mem (8) | **7.67** | 10.3, 6.4, 6.0, 7.2, 8.7, 8.1, 8.8, 6.8 | **87.0** | 11.5 | 0.508 | 0.084 |
+| cpu (8) | 9.51 | 13.2, 10.1, 6.9, 8.5, 10.8, 8.9, 9.3, 9.7 | 113.5 | 12.0 | 0.503 | 0.099 |
+
+**Measured:** a memory-bandwidth neighbour lowers SHARED (112.5 to 87.0 publishes, about a quarter) and leaves the build
+arm where it was (12.0 to 11.5); two spin loops at the same CPU busy share move neither. So memory bandwidth is a mover
+of J5's numerator, measured here (no longer grade E), and CPU busy share is blind to it: all three kinds read 0.50.
+**Not shown:** that memory bandwidth is the WHOLE of the natural level's movement. The natural pairs still range
+6.2-12.9 with no injected load, and nothing in this record measures memory traffic directly (Windows has no stock
+per-machine memory-bandwidth counter; this note did not find one).
+
+**What this does to the options:** O2 (disk-quiet) stays broken. O3 (a scheduled window when the estate is idle) gains
+ground: the mover is other work's memory traffic, which a load counter cannot see but a census of the estate's own heavy
+jobs (suites, gates, numpy worlds) can. O1 stays the fallback. O4 still re-opens CL-469 (1).
+
+**Agreement (step 1b):** the CPU rounds of R-CL1468-1, today's cpu pairs and the mem pairs agree that CPU busy share
+cannot see what moves J5; the mem pairs add that memory bandwidth does move it, through SHARED. Disk load moves the
+OTHER arm (step 1.2). The two loads disagree on which arm they move, which is Bulej s.4.5's different-bottleneck case.
