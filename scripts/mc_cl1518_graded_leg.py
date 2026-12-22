@@ -48,6 +48,10 @@ RUN_ON = dt.date(2026, 12, 22)   # a parameter, never the wall clock (S8)
 
 UNREAD_WORDS = ["NOT USED", "UNFETCHABLE", "SUMMARY-ONLY", "abstract only", "paywalled"]
 EMPTY_LEG = "**Graded leg: none read in full**"
+#: C3's list, derived from data (step 1, research/data/R-CL1518/measure_rows.json)
+OLD_UNREAD_ONLY = ["R-CL1007-1-negated-provisional-cue.md", "R-CL1044-1-e2-3-instrument-four-steps.md",
+                   "R-CL1179-weekly-monthly-arms.md", "R-CL1458-router-two-records.md",
+                   "R-CL616-7-deferred-ask-tracker.md"]
 GATE = "scripts/mc_plant_leg.py"
 GATE_SRC = ('R24 = {"red": ["--plant-x: P must fail"], "green": ["no plant: P holds"], '
             '"same_path": "same notes", "seeds": {"fixed": [1], "fresh": "--fresh"}}\n')
@@ -219,8 +223,13 @@ def main():
         ok &= c1 and c4
         print(f"seed {s} reader={a.reader} plant={plant}: C1 {'PASS' if c1 else 'FAIL'} misreads={tot}  "
               f"C4 {'PASS' if c4 else 'FAIL'} (worlds with a wrong age reading: {ages})")
-    if a.real:
-        print("C3 real store:", json.dumps(real_store()))
+    if a.real:   # C3, a bar: no note the cutover lists changes conformance; the old unread-only list is exact
+        import r24_conformance as R
+        got = real_store()
+        regs = [r for r in R.regressions(R.load_ratchet(REPO), R.survey(REPO)) if r.startswith("research note")]
+        c3 = not regs and got["old_unread_only"] == OLD_UNREAD_ONLY
+        ok &= c3
+        print(f"C3 {'PASS' if c3 else 'FAIL'} real store: {json.dumps(got)} note regressions: {regs}")
     print("GREEN" if ok else "RED")
     return 0 if ok else 1
 
