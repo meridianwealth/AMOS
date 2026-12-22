@@ -4176,6 +4176,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a declared landing exception (four-step line) admits a note missing an
     # R-24 (c) leg with no end or reader
     "CL-1551": "K12",
+    # measured: witness_step's stale-close skip reads the wide identity
+    # CL-1549 narrowed
+    "CL-1552": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
