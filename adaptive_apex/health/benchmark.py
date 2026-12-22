@@ -4111,6 +4111,9 @@ FAULT_CLASS: Dict[str, str] = {
     # K09: addendum 1833's full-text rule is ruled and not enforced by the
     # readiness check
     "CL-1505": "K09",
+    # F70 gate exactness paired by position; a drop reads inexact (step on,
+    # seed 20270303)
+    "CL-1522": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
