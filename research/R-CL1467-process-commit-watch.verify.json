@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "note": "research/R-CL1467-process-commit-watch.md",
+ "claims": [
+  {
+   "key": "03631da281d8e898",
+   "claim": "run: R2 seeds 41..80; B1 H: 0; B2 HR: 0; B3 L: 40, 40; B4 LL (paged, ≤24 h): 40, 35 ✗ (bar ≥ 36); B5 LF: 40, 39; B6: 120/120; RED",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "R2/unseen bars match: B4 40,35 fails",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "0c2a85877c6bd3e9",
+   "claim": "The commit trend pages alone on held jobs (16 of 20 healthy first pages).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "16-of-20 diagnosis appears only in the note",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "0f3728bee9b8edb2",
+   "claim": "Trials counted: 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "Only two trial records exist: run1.json and round2_run1.json.",
+   "run": "0b941aa0-1d12-43e9-9aec-1226b2ffc7c0"
+  },
+  {
+   "key": "1c77d51ad456f407",
+   "claim": "Both legs agree on the floors: commit at 75 % / 90 % never paged a healthy world in either trial (P-c: B1 0, B2 0 on every seed set) and paged every fast leak before exhaustion, but gives no first-day page.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "P-c B1/B2 0, B5 40, B3 first-day 0; trial 1 unread",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "24fc5510e35ca20f",
+   "claim": "run: P-b; B1 H: 31; B2 HR: 36; B3 L: 28, 30; B4 LL (paged, ≤24 h): 21, 9; B5 LF: 21, 39; B6: 68/72; RED (as predicted)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "P-b bars match, RED",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "258c295642257f8f",
+   "claim": "Its two real rises of 50 or more were CONCENTRATED, not mixed: python.exe +38..39 with msedge.exe +17, top-two share 0.757 and 0.965.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "python 38-39, msedge 17, shares 0.757 and 0.965",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "2638543b3c7db93f",
+   "claim": "Verdict, by the decision rule as written: NOT ADOPTED. R2 misses B4's first-day count for slow commit-light leaks by one world on seeds 41..80 (35 of 40 against 36); every other bar on both unseen sets is green, no healthy world paged, and ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "Only B4 fixed-seed 35<36 fails; rest green",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "277175f2b4a61a2c",
+   "claim": "A real healthy rise on this machine is dominated by python.exe (the loops, the suites, the gates), so the concentration test that P-d shows load-bearing in the simulation would not hold the real waves back; only the 12 h persistence would.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Inference from two rises; only note states it",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "46a0112aff818fc7",
+   "claim": "R2: the commit trend pages ONLY beside a process leak (then P0 within 24 h, P1 within 7 days).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "Commit trend pages only when leak present; horizons 24h, 7d",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "47d301aa83d14709",
+   "claim": "Gate scripts/mc_cl1467_round2.py (645b970c, committed alone after the pre-registration and after R2's module at d35e81d5), run once, record artifacts/mc_cl1467_resource_watch/round2_run1.json.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "Script and record exist; gate hash not confirmable without git",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "5d02c5108616aff6",
+   "claim": "run: P-d; B1 H: 7; B2 HR: 20; B3 L: 39, 39; B4 LL (paged, ≤24 h): 37, 37; B5 LF: 38, 39; B6: 114/114; RED (as predicted)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "P-d bars match, RED",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "7ff849308520cba6",
+   "claim": "BOTH together gave all six bars green and the plants P-a..P-c RED plus a new P-d (concentration off) RED on B1/B2/B5.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Dev-look result appears only in the note",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "802883fd9693eda9",
+   "claim": "Simulation leg: scripts/mc_cl1467_round2.py (record artifacts/mc_cl1467_resource_watch/round2_run1.json; verdict NOT ADOPTED); trial 1 scripts/mc_cl1467_resource_watch.py (run1.json;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "Both scripts exist; record verdict reads NOT ADOPTED.",
+   "run": "0b941aa0-1d12-43e9-9aec-1226b2ffc7c0"
+  },
+  {
+   "key": "8608ffc6fd56d174",
+   "claim": "run: P-c; B1 H: 0; B2 HR: 0; B3 L: 0, 17; B4 LL (paged, ≤24 h): 0, 0; B5 LF: 40, 36; B6: 80/80; RED (as predicted)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "P-c bars match, RED",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "869454ad892fc25e",
+   "claim": "run: P-a; B1 H: 0; B2 HR: 0; B3 L: 0, 17; B4 LL (paged, ≤24 h): 0, 0; B5 LF: 40, 36; B6: 0/80; RED (as predicted)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "P-a bars match, RED",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "971c189f5fe2ed32",
+   "claim": "Two rises over 20 minutes decide nothing, but they are the only real data, and they point the wrong way.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "Two rises over 0.33 h (about 20 min) recorded",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "979863c8109421d6",
+   "claim": "run: R2 seeds 20261223+; B1 H: 0; B2 HR: 0; B3 L: 39, 40; B4 LL (paged, ≤24 h): 40, 39; B5 LF: 40, 38; B6: 120/120; GREEN",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "R2/fresh2 bars match, green",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "9f8e4d659ebb5f2c",
+   "claim": "Alone, commit is watched by its floors (75 % P1, S1;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "COMMIT_P1_PCT=75 floor applies alone",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "a2fe1f70528080f3",
+   "claim": "Break-test, the seven items, for R2: reused holdout — the dev seeds are retired from judgment and trial 2 is judged on unseen seeds; hindsight labels — none (planted truth); small N — 40 per class per set; uncounted trials — this is trial 2",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Break-test text appears only in the note",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "a5708c0bdff356f1",
+   "claim": "What trial 1 broke, and the refinement at each break (designed on the DEVELOPMENT seeds 1..40 only, disclosed as such; every look is counted under trial 2's design, none is a verdict):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Only the research note carries the trial-1 refinements",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "b297d943309db526",
+   "claim": "It is tested on the machine's own record instead: the healthy sampler (research/data/R-CL1467/healthy_samples_2026-12-22.jsonl) is read for the concentration of its real rises in the results, and the shipped watch keeps every sample, so the",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Healthy sampler file is not in the tree",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "bf198ec0ea455adf",
+   "claim": "90 % P0).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "COMMIT_P0_PCT=90 floor",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "c2473ac4308aa9dd",
+   "claim": "A LEAK in R2 is: the top CONC_TOP (2) grown images hold at least CONC_MIN (0.7) of the window's growth, AND one of them rises ON ITS OWN in every third of the 12 h window faster than 5 /h (Theil–Sen), by at least IMG_MIN_RISE (50).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "CONC_TOP 2, CONC_MIN 0.7, 5/h, IMG_MIN_RISE 50 match",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "c49bd8eaef7b6f3e",
+   "claim": "The measured leg reads AGAINST R2's named assumption. The healthy sampler held 5 rows over 0.33 h at the run (it is still recording).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
+   "why": "measured_leg rows 5, span_h 0.33",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "c9a7c622ce74be1e",
+   "claim": "P0 when the total is ≥ 3 × the baseline beside such a leak.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "P0 when procs >= 3x baseline beside leak",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "ebe98662a195a073",
+   "claim": "Development look, seeds 1..40 (not a verdict): concentration alone (with the total-count rule) gave H 0, HR 0 and L 40 within 24 h, but LL 30 of 40 within 24 h (slow light leaks under the total-count floor); a per-image rule alone false-pag",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Development-look counts appear only in the note",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  },
+  {
+   "key": "fe9460aedbf28d6c",
+   "claim": "The cost, stated: a leak of FEW heavy processes (one process leaking memory) is paged at 75 % of the limit, not by trend; its time to fill is the share of the limit still free, which on today's machine is about 3/4 of 549 GB.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "Alone, commit pages only at the floors; 549 GB is from note",
+   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fd02a8d1-23fb-4280-83b9-fd01280214c8",
+   "cost_usd": 0.3967976,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "0b941aa0-1d12-43e9-9aec-1226b2ffc7c0",
+   "cost_usd": 0.2163388,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
