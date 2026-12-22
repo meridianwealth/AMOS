@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "note": "research/R-CL1085-1-four-steps.md",
+ "rows": [
+  {
+   "key": "0415f1a2503c3581",
+   "url": "https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All six quotes reported present, only via WebFetch extraction",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "04d8a4cbe085b391",
+   "url": "https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present via extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "237d703d6600128c",
+   "url": "https://sre.google/workbook/canarying-releases/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present, extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "3377f5228284e946",
+   "url": "https://docs.kraken.com/api/docs/rest-api/get-open-orders",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported; QueryOrders cl_ord_id wording differs; extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "469c422f8874c3ac",
+   "url": "https://sre.google/sre-book/release-engineering/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Three quotes reported present, extraction only, no verbatim text",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "474fd7f921cb807f",
+   "url": "https://docs.kraken.com/api/docs/websocket-v1/addorder",
+   "verdict": "SUMMARY-ONLY",
+   "why": "validate quote reported present, extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "63f16579dfa4ccc2",
+   "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/develop/freqtrade/freqtradebot.py",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported; docs quote is conditional on stoploss_on_exchange",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "8015b51a46b5e6f7",
+   "url": "https://docs.kraken.com/api/docs/rest-api/add-order",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Four field quotes reported present via extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "83059e6e36ee6616",
+   "url": "https://martinfowler.com/articles/feature-toggles.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Three quotes reported present, extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "c295cefab4209f48",
+   "url": "https://ar5iv.labs.arxiv.org/html/2007.05760",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported; 79/97 counts reported; extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "c7cceabeb7e34e27",
+   "url": "https://ar5iv.labs.arxiv.org/html/1907.06157",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported present via extraction; Knight mention also reported",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  },
+  {
+   "key": "d89ab800656c801d",
+   "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported present via extraction only",
+   "run": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0aa9b7ec-f2e3-4991-ad94-34cf9d565ab4",
+   "cost_usd": 0.1734428,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 12
+  }
+ ]
+}

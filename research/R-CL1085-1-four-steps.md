@@ -401,17 +401,17 @@ every cell of every seed. B1's removal of the stop was read from the shipped cod
 | 0.02, 4, 24 h | 328, 326, 347 / 0 / 163, 169, 182 | 47 / 31 / 33 | 304-324 |
 | 0.05, 1, 6 h | 33, 34, 45 / 0 / 8, 8, 5 | 24 / 24 / 25 | 18-19 |
 | 0.05, 1, 24 h | 70, 88, 73 / 0 / 22, 33, 29 | 29 / 24 / 26 | 55-71 |
-| 0.05, 4, 6 h | 86, 108, 82 / 0 / 38, 54, 33 | 29 / 24 / 27 | 67-90 |
+| 0.05, 4, 6 h | 86, 108, 82 / 0 / 38, 54, 33 | 29 / 24 / ~~27~~ 26 | 67-90 |
 | 0.05, 4, 24 h | 263, 278, 263 / 0 / 124, 139, 113 | 68 / 24 / 30 | 243-266 |
 
 The sequenced door refused 0 sells in every cell; the P-door-unseq plant was refused 90-550
 times a cell.
 
-**Read honestly.** B2 leaves no crossing bare; B1 leaves 1-11% bare, more as halts get longer and
+**Read honestly.** B2 leaves no crossing bare; B1 leaves ~~1-11%~~ 1.3-12.7% bare, more as halts get longer and
 more frequent. **The p95 loss advantage is material only in the frequent-and-long cells** (B1
-47-75 bps against B2's 24-32 at 4 episodes of 24 h); in the rare cells the difference is 0-2 bps,
-because only 1-3% of crossings are bare and the p95 sits in the stop's own overshoot. CB1 held
-(strictly less) in every cell, but at 0-2 bps it would not survive a materiality bar, and none
+47-75 bps against B2's 24-32 at 4 episodes of 24 h); in the ~~rare~~ other cells the difference is ~~0-2~~ 0-5.4 bps,
+because only ~~1-3%~~ 1.3-4.9% of B1's crossings are bare and the p95 sits in the stop's own overshoot. CB1 held
+(strictly less) in every cell, but at ~~0-2~~ 0-5.4 bps it would not survive a materiality bar, and none
 was pre-registered. So the case for B2 rests on the bare count and the worst case, not on the
 p95. **B2's price**, reported not judged: 18-324 stop fills a cell happen while the bot is halted,
 i.e. a sell the halted bot did not decide. Each is a risk-reducing sell at the strategy's own
@@ -443,7 +443,7 @@ booked stop and a restart has no stop state to read; the sources (K7, V3, V4) sa
 the balance and the venue can be asked by our id; the simulation shows B2 and C2 remove the bare
 and refused cases. They **disagree** on how much B matters: the simulation finds the p95 gain
 immaterial unless halts are long and frequent, which no store measures (LiveBot has not run since
-2026-05-01). On A the sources disagree with each other (G1 against a bare flag; G2-G5 for a
+2026-05-01: `data/live_state.json` `saved_ts`, measured in `research/cl1085/measure_step1.out.txt` M1). On A the sources disagree with each other (G1 against a bare flag; G2-G5 for a
 managed switch; G6 finds no measured effect) and no leg measures it.
 
 ### 5.4 Grade index (section 2's B-graded sources, grade first; no source reaches A)
@@ -455,3 +455,18 @@ managed switch; G6 finds no measured effect) and no leg measures it.
 | B | V3 Kraken REST OpenOrders / QueryOrders | Kraken |
 | B | V4 Freqtrade code and stop-loss docs | none directly (open-source project) |
 | B | V6 PostgreSQL WAL documentation | none directly (free software) |
+
+*Dated note, 2026-12-22 (session A9; found by `tools/verify_claims.py`, record
+`research/R-CL1085-1-four-steps.verify.json`):* three figures in §5.1 were wrong and are struck
+above. (1) The B1-minus-B2 p95 gap outside the frequent-and-long cells ranges 0.0-5.4 bps across
+the three seeds (largest: seed 20261222, d = 0.05, 1 episode of 24 h), not 0-2; inside the
+frequent-and-long cells it is 15.4-49.3 bps. Recomputed from the record by reading every
+`arm_b` cell's `p95_beyond_stop_bps`. (2) Seed 20261222's B3 p95 at (0.05, 4, 6 h) is 26.3 bps,
+not 27: a transcription slip. (3) The LiveBot last-run claim now cites its store. **None changes
+a criterion or a recommendation**: CB1 is a strict inequality and held; the reading that the p95
+gain is small outside long, frequent halts stands, at up to 5.4 bps.
+
+*Dated note, 2026-12-22, same day (session A9; the second `tools/verify_claims.py` run):* B1's
+bare share of crossings is 1.3-4.9% outside the frequent-and-long cells and 10.5-12.7% inside
+them (unprotected_crossings.B1 / triggered.B1, every `arm_b` cell of the record), not 1-3% and
+1-11%; both struck above. The reading and the recommendation are unchanged.
