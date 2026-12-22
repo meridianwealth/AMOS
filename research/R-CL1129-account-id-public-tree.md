@@ -408,3 +408,17 @@ pushes that would ADD the value, in a file or a message, passes everything else 
 real history, survives O2 by reading the environment, and never prints the value. It
 does not show the number is sensitive (2, unsourced), does not guard a manual push, and
 recalls nothing already published: those are O1, O2 and the literature ask.
+
+## 6. Build and break test (after the results; the build landed at 0ef6e9b9 under the provisional claim)
+
+Built as 3.1's O3, PROVISIONAL (`tools/fold_claim.py claim --provisional`, the note READY on
+`tools/ask_readiness.py` at baf97224). `config/system.yaml` is untouched.
+
+### Break test F280-ACCOUNT-ID-IN-PUBLIC-TREE#1
+- attack the check's own claim :: "never prints the value": `adaptive_apex/governance/backup.py` `_range_findings` builds the G4 finding from kinds, paths and commit ids only, a `private_id` hit is never acknowledged or registered away (`registered_by` skips `assignment` only), and the gate's criterion (f) found 0 leaks over 900 plants, 60 repositories and the replay (`artifacts/cl1129_private_id_guard/run_20261222.json`). One limit found by the attack and stated: a value inside a BINARY diff is not read (`--no-textconv` prints "Binary files differ"), as for every G4 rule.
+- include files I did not write :: the replay ran the rule over every commit of the trunk, 7,687 commits by every session (`artifacts/cl1129_private_id_guard/run_20261222.json`, `replay`).
+- vary the world size :: 300 plant worlds and 20 repositories per seed on three seeds, and the whole trunk (`scripts/mc_cl1129_private_id_guard.py`, run in 3aad76d6).
+- try the obvious fix and show it is wrong :: the shape rule `\b(D?U)\d{6,9}\b` refuses 14 fixture hits in 7 test and harness files at HEAD (section 1.1, measured in e881b4fa), so a shape rule would refuse ordinary nights; the exact-value rule refuses none of them (criterion (b)).
+- run it where I did not write the tests :: the armed guard over the REAL outgoing range of tonight's push, `B.guard_range('.', 'ef0e478c5', 'HEAD', private=B.private_values('.', env={}))` on 193 commits at 0ef6e9b9: armed 1, no G4 finding; so the build refuses nothing the nightly is about to publish.
+- reproduce on the unchanged code first :: `git archive 0ef6e9b9^` exported, `tests/test_cl1129_private_id_guard.py` run there: 13 collected, 13 failed (12 on the absent API, 1 on the tree still carrying the value).
+- walk it on the AST, not on a string :: NOT PERFORMED: the rule is a substring match on diff text by design (an exact value, CL-727 forbids shapes); no source is parsed.
