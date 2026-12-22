@@ -1,0 +1,19 @@
+(a) series used 35 of 35; short or absent: []
+    real moves n=17500 (decision = previous close, quote = next close)
+    fixed band 5%: refuses 582 (3.326%)
+    fixed band 10%: refuses 66 (0.377%)
+    fixed band 20%: refuses 2 (0.011%)
+    fixed band 50%: refuses 0 (0.000%)
+    4 sigma band: refuses 129 (0.737%) in ['1308.HK', 'AAPL.US', 'ADI.US', 'AI.PA', 'ASML.AS', 'AVGO.US', 'AZO.US', 'BHP.AU', 'BTC-USD.CC', 'CAH.US', 'CAT.US', 'COR.US', 'COST.US', 'CTAS.US', 'DE.US', 'DOL.TO', 'DPLM.LSE', 'EXPD.US', 'FAST.US', 'GWW.US', 'IMO.TO', 'ISUS.LSE', 'LIN.US', 'LRCX.US', 'MSFT.US', 'ORLY.US', 'PME.AU', 'RSG.US', 'SCCO.US', 'STN.TO', 'TIH.TO', 'TJX.US', 'TT.US', 'WM.US']
+    6 sigma band: refuses 32 (0.183%) in ['AI.PA', 'ASML.AS', 'BTC-USD.CC', 'CAH.US', 'CAT.US', 'COR.US', 'DOL.TO', 'DPLM.LSE', 'EXPD.US', 'FAST.US', 'GWW.US', 'LIN.US', 'MSFT.US', 'PME.AU', 'STN.TO', 'TIH.TO', 'TT.US', 'WM.US']
+    8 sigma band: refuses 10 (0.057%) in ['CAH.US', 'COR.US', 'DPLM.LSE', 'EXPD.US', 'GWW.US', 'MSFT.US', 'PME.AU', 'STN.TO', 'TIH.TO', 'TT.US']
+    10 sigma band: refuses 4 (0.023%) in ['COR.US', 'DPLM.LSE', 'EXPD.US', 'PME.AU']
+    largest real moves |ln|: [(0.273, 'PME.AU'), (0.238, '005930.KO'), (0.191, 'AVGO.US'), (0.191, 'COR.US'), (0.191, 'ADI.US')]
+    plant 82pct_low n=17500: fix0.05 100.0%, fix0.1 100.0%, fix0.2 100.0%, fix0.5 100.0%, sig4 100.0%, sig6 100.0%, sig8 100.0%, sig10 100.0%
+    plant unit_x100 n=17500: fix0.05 100.0%, fix0.1 100.0%, fix0.2 100.0%, fix0.5 100.0%, sig4 100.0%, sig6 100.0%, sig8 100.0%, sig10 100.0%
+    plant unit_div100 n=17500: fix0.05 100.0%, fix0.1 100.0%, fix0.2 100.0%, fix0.5 100.0%, sig4 100.0%, sig6 100.0%, sig8 100.0%, sig10 100.0%
+    plant wrong_instrument n=17500: fix0.05 97.6%, fix0.1 94.8%, fix0.2 90.1%, fix0.5 74.7%, sig4 96.3%, sig6 94.4%, sig8 92.6%, sig10 90.9%
+(b) Kraken snapshot_age_s n=257345: median 2.002s p99 5.159s max 268.878s
+    IBKR grade D: samples 123; first (stamp, _updated utc) [('2026-09-30 13:31:50', '2026-09-30 13:31:48'), ('2026-09-30 13:32:05', '2026-09-30 13:32:03')]
+    IBKR grade R: samples 196; first (stamp, _updated utc) [('2026-09-29 11:36:49', '2026-09-29 11:36:50'), ('2026-09-29 11:37:05', '2026-09-29 11:37:05')]
+    IBKR grade absent: samples 42; first (stamp, _updated utc) [('2026-10-20 11:34:55', '2026-10-20 11:34:35'), ('2026-10-20 11:35:15', '2026-10-20 11:34:35')]
