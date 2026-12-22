@@ -1039,3 +1039,76 @@ What loses its support, read in place, never rewritten:
 No verdict of this note is re-scored here. The citations went to amos-assistant for Hussain's request file. Where
 an open-access full text is read, a later dated note restores the row with its path or URL and what the full text
 says.
+
+*Dated note, 2026-12-22, later the same day (session A5; addendum 1833's rule): the section 7 rows, read at FULL
+TEXT where an open copy exists.* Every page was read: by me for L6, and by an agent of this session for the rest,
+from the PDF's extracted text, run under `py -I` in a scratch directory. Copyrighted texts are not committed;
+each is cited by URL and sha256 prefix. Rows below marked **restored** count again, on the reading given here,
+which replaces the section 7 row's wording where they differ.
+
+**L8 is added to the NOT USED list.** Section 7 marks it "SECONDARY, unverified numbers", so its full text was
+never read. Barroso & Santa-Clara 2015, JFE 116(1):111-120, DOI 10.1016/j.jfineco.2014.11.010: no open copy.
+
+- **L6 restored**: Bongaerts, Kang & van Dijk 2020, FAJ 76(4):54-71, DOI 10.1080/0015198X.2020.1790853. Read
+  in full from https://repub.eur.nl/pub/130215/Bongaerts-Kang-van-Dijk-Conditional-volatility-targeting-2020-FAJ.pdf
+  (open access, CC BY-NC-ND), sha256 6c2c838342769da8. Grade E (PR). It is double-blind refereed (Editor's
+  Note), and the authors report no conflicts.
+  - "Plain targeting can lead to markedly greater drawdowns": SUPPORTED. Table 1, 1982-2019, net of 3-5 bps
+    futures costs: the implementable conventional strategy RAISES max drawdown in the UK, Canada, Australia and
+    Hong Kong "by 4.0%-34.4%" and expected shortfall "in 8 out of 10 markets, including the US".
+  - "Acting at the extremes only helped in all markets": PARTLY. Table 3: drawdown fell in every market
+    "except the UK" (average 6.6%) and expected shortfall in 9 of 10. Sharpe rose in all 10 but was
+    "statistically significant only for the US and Hong Kong". Among US factors only momentum improves; size,
+    value, profitability and investment Sharpe all fall.
+  - It independently confirms that the Moreira-Muir / Harvey scaling constant is look-ahead
+    (`k_scaled` "chosen ex post", p.3). That is the point the NOT USED L3 makes. It does not reproduce L3's
+    68-93 % figure.
+- **L10, read where open; the row's claim "regime-switching allocation beats static out-of-sample" is NOT
+  established by what was read:**
+  - Ang & Bekaert 2002, RFS 15(4):1137-1187, DOI 10.1093/rfs/15.4.1137. Published version, from Bekaert's
+    Columbia page, sha256 a3ebba46ea01f0de. **NOT SUPPORTED: it has no out-of-sample test.** Its gains are
+    model-implied certainty equivalents from a full-sample process fitted to 1970-1997. Regimes are assumed
+    known, with no costs (p.1140, p.1182). Ignoring regimes costs "between 0.21 and 0.38 cents per dollar" over
+    one year at gamma 5, and about 2.70 cents with the short-rate model. The i.i.d. weights "may serve as good
+    proxies" (p.1156).
+  - Ang & Bekaert, "How do Regimes Affect Asset Allocation?". **Draft of 30 April 2002**, not the published FAJ
+    60(2) 2004 article (DOI 10.2469/faj.v60.n2.2612, not read); Columbia inquire.pdf, sha256 5ffb32195387214e.
+    **PARTLY.** It runs a genuine expanding-window out-of-sample test, 1985-2000, re-estimated monthly.
+    - All-equity Sharpe: RS 1.07 against non-RS 0.90. US timing at gamma 5: 0.43/0.47 against static 0.32.
+    - In-sample, static wins (0.59 against 0.50).
+    - No costs: "we exaggerate the performance of the models, because we do not take transaction costs into
+      account" (p.16). No significance test.
+    - The gain is driven by the US rising and Japan falling, with a large Japan short. The authors write "we do
+      not want to claim that the success of the RS strategy shown here is a good indicator for future success"
+      (p.10-11).
+  - Bulla et al., **MPRA 21154 working paper of 7 January 2010**, not the published JAM 12(5) 2011 version
+    (DOI 10.1057/jam.2010.27, not read); sha256 22caca8fb8ca53b2. **PARTLY, against BUY-AND-HOLD, not a static
+    allocation.**
+    - The test is a rolling 2000-day HMM, switching between 100 % index and 3 % cash, with 10 bps one-way costs.
+      Out-of-sample Sharpe: S&P 0.390 to 0.577, DJIA 0.417 to 0.646; volatility falls about 41 %.
+    - No significance test. The k=6 filter was chosen with no holdout ("non-negligible impact"). The
+      evaluation dates are not stated.
+  - Nystrup et al. 2015 (JPM 42(1):103-109, DOI 10.3905/jpm.2015.42.1.103) and Nystrup, Madsen & Lindström 2018
+    (Quant. Finance 18(1):83-95, DOI 10.1080/14697688.2017.1342857): NO open full text. Still NOT USED.
+- **L11 stays NOT USED**: Kritzman, Page & Turkington 2012, FAJ 68(3):22-39, DOI 10.2469/faj.v68.n3.3 (a
+  correction is in v68 i5). No open copy. State Street sells regime "Indicators" (its 2023 page), and the
+  authors' 2012 affiliations are unverified.
+- **L12 restored**: Grobys, Kolari, Sandretto, Shahzad & Äijö 2025, "Cryptocurrency momentum has (not) its
+  moments", FMPM 39(4):443-476, DOI 10.1007/s11408-025-00474-9. Published version, CC BY 4.0, Springer PDF,
+  sha256 dc590a2d4acfa9b3. **PARTLY.**
+  - The mean rises: plain 0.71 %/wk (t 0.83) to 1.86 %/wk (t 2.09) at j=8. Top-30 equal-weighted, 404 weeks,
+    April 2016 to December 2023.
+  - "Tail exponents statistically UNCHANGED" is the authors' assertion (p.446), but the only test is each
+    exponent against 3 (Table 6: plain 2.87, managed 2.94 / 3.30 / 3.27; none rejects). There is no equality
+    test. In the value-weighted robustness check, j=4 gives 4.34, significantly above 3 (Table 9).
+  - No out-of-sample test and no costs. One week is 37 % of the compounded return (p.457).
+  - Read as: vol-scaling crypto momentum is NOT shown to reduce tail risk. That is weaker than "tails unchanged".
+
+What moves, read in place:
+- "Fails out-of-sample across the broad universe (L2, L3, L4)" rests on L2. L6's full text adds that conventional
+  targeting fails to improve consistently across 10 markets, net of costs.
+- (c)'s regime-switching support is a no-cost 2002 draft its authors disclaim and a buy-and-hold comparison: weak.
+- "Not crypto: L12" stands on the weaker reading above, plus the cost against L1's break-even.
+
+Still NOT USED, with their citations sent to amos-assistant for Hussain's request file: L3, L4, L8, both Nystrup
+papers, L11, and the published versions of the Ang & Bekaert 2004 and Bulla 2011 articles.

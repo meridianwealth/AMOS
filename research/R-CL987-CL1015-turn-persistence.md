@@ -268,3 +268,59 @@ What loses its support, read in place, never rewritten:
 
 The citations went to amos-assistant for Hussain's request file. Where an open-access full text is read, a later
 dated note restores the row with its path or URL and what the full text says.
+
+*Dated note, 2026-12-22, later the same day (session A5; addendum 1833's rule): these rows, read at FULL TEXT.* An
+agent of this session read every page of each, from the PDF's extracted text, run under `py -I` in a scratch
+directory. They are not committed; each is cited by URL and sha256 prefix. Rows marked **restored** count again, on
+the reading given here.
+
+- **Lam OOPSLA 2020 restored**, SUPPORTED. Lam, Winter, Wei, Xie, Marinov & Bell, PACMPL 4(OOPSLA) Art. 202, DOI
+  10.1145/3428270, CC BY. http://mir.cs.illinois.edu/winglam/publications/2020/LamETAL20OOPSLA.pdf, sha256
+  805d85560577220f. Section 6.1: "208 of 245 (85%) ... it still leaves 15% of flaky tests that become flaky due to
+  changes not being directly in the test class itself but rather elsewhere in the test suite, code under test, or
+  library dependencies". Scope: 55 Maven Java projects. Section 3.1.2 also notes that plain `git bisect` "often
+  gets misled and outputs a wrong commit" on flaky tests.
+- **Lam ISSRE 2020 restored, PARTLY, and it does NOT carry what this note put on it.** Lam, Winter, Astorga,
+  Stodden & Marinov, ISSRE 2020 pp.403-413, DOI 10.1109/ISSRE5003.2020.00045. Author copy at
+  http://mir.cs.illinois.edu/winglam/publications/2020/LamETAL20ISSRE.pdf, sha256 0b88045817f146db.
+  - The guideline reads "53% of flaky tests detected in TSO runs are not DETECTED in ISO runs"; detected means
+    both passing and failing runs. Four of the 57 fail in EVERY isolated run, so "do not fail in ISO" is wrong.
+  - Nothing is tested under load.
+  - Against this note: of the 50 tests both modes detected, 28 fail MORE often in isolation. RQ3 advises "first
+    run the tests in isolation, because tests tend to run faster and fail more often".
+  - Supportable: "isolation did not reproduce the suite's flakiness for about half the tests". Not supportable:
+    "an alone re-run hides load reds".
+- **Shaker restored**, PARTLY. Silva, Teixeira & d'Amorim, "Shake It!", ICSME 2020 pp.301-311, DOI
+  10.1109/ICSME46990.2020.00037. Pre-camera author copy at
+  https://cin.ufpe.br/~damorim/publications/Silva_ETAL_ICSME20.pdf, sha256 339622f7513bbe50.
+  - The baseline is PLAIN re-execution, not isolation. Under stress-ng CPU and memory load, 95 % of the 40-test
+    held-out set was found, against 37.5 %. 61 new flaky tests went undetected in 50 plain re-runs.
+  - Scope: 11 Android GUI apps, concurrency and timing flakiness only.
+  - It supports "re-running without load misses failures that appear under load". It does not support anything
+    about running alone.
+- **Eck et al. 2019 restored**, PARTLY. ESEC/FSE pp.830-840, DOI 10.1145/3338906.3338945, arXiv 1907.01466v1,
+  sha256 1eb761c061cdc504.
+  - Production-code origin is a MINORITY in every category: 34 % of 61 concurrency cases, 15 % of 14
+    resource-leak cases. 24 of 248 responses turned out to be permanent failures.
+  - Scope: Mozilla only.
+  - Read: a flaky-looking red is SOMETIMES a real fault, never "often".
+- **BISCEPTER restored**, SUPPORTED as a PREPRINT; no peer review is indicated, so it is not grade A. Gao, Wüst,
+  Jiang & Su, arXiv:2610.02995v1 (2 October 2026), sha256 07b6dba49c337688.
+  - It selects a weighted-median pivot "while preserving the same good-bad oracle and interface as standard
+    bisection", and falls back to the median (sections IV-A and IV-C).
+  - It ASSUMES a deterministic, monotonic oracle (sections II-A and IV-D). Flaky oracles are never treated, and
+    the evaluation is trace-driven simulation. This estate's gate reds can be flaky, so the S arm inherits an
+    assumption the source does not cover.
+- **Bentley and Yao 1976 stays NOT USED.** IPL 5(3):82-87, DOI 10.1016/0020-0190(76)90071-5; only a garbled 1975
+  OCR preprint is open. It is cited only to name the method.
+
+What moves, read in place:
+- **"Do not build an alone re-run" loses its literature leg.**
+  - Lam ISSRE does not say isolation hides load reds. If anything it recommends isolation first for debugging.
+  - Shaker says that re-running WITHOUT LOAD misses load reds, which bears on any plain re-run, alone or not.
+  - What stands: Parry 2025 (reruns under load are not independent) and the gate-hours cost.
+  - The decision is therefore a cost judgement, not a finding from the literature. The note reported it to
+    amos-assistant in that form.
+- The provisional "keep an unpersisted FOLD turn blocking" stands on Haben 2023 and Lam OOPSLA 2020 (a later
+  change can introduce flakiness), with Eck read as "sometimes".
+- The arms' scores are the gate's own measurement and do not move.
