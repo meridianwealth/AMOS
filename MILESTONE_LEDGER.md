@@ -128814,3 +128814,35 @@ LEFTOVERS:
 * the boundary comparison that writes the flip: built in 303ea795. `PROVISIONAL CL-1416`
 * release adoption before the 2027-01-01 first tick, so 2027-Q1 is readable: Hussain's act. `ACT CL-1416`
 * P1, P2 and P3 confirmed or re-ruled. `RULING CL-1416`
+
+
+## Addendum 1877 — F358 / CL-1441 FIXED at b4454d15: a bare screening-register key speaks for a suffixed listing only where that listing is the one listing of its base the reader sees; built on Hussain's "yes" (addendum 1863), claimed past the ruling check of CL-1205, CL-1206 and CL-1255 (session A8, worktree wt-A8, 2026-12-22)
+
+**The row.** CL-1441: `screening_stage.resolve` tried `sym.split(".")[0]` for any suffixed listing. A bare row written for one listing (ISUS is a London fund, SPY a US one) would therefore have screened every listing that shares the base, across exchanges and issuers: SU.PA is Schneider Electric, SU.TO is Suncor. It was latent: 0 listings resolve through a bare key today (`research/data/R-CL1441/measure_20261222.json`).
+
+**Built (b4454d15).**
+- `resolve(..., listings=)` reads a bare key only when the listing is the ONE listing of its base among `listings` and the register's own suffixed keys.
+- With two or more, the listing's universe string answers, else NO_RECORD (held WAITING ON SCREENING). The detail names the bare key and the namesakes, so the hold says what to screen.
+- `listings_of(root, run_on)` reads the merged universe once a day per root.
+- `creation_gate._gate_instrument`, `family_scope.pass_equities` and `forward_holds.screening_of` / `screening_held` pass their listing set. The T1 and T2 hold reads the same function, which the row did not name: R4 step 4 found it.
+
+**What the mechanism does that the check does not require.** It keeps the read the fallback was written for (one listing of a base, the vendor's own "the .US suffix may be omitted"). It also turns a refused read into a hold that names its candidates, not a silent NO_RECORD.
+
+**Why the claim overrode the ruling check.** F358 holds CL-1205, CL-1206 and CL-1255 (Sharia, unruled), so the cluster is ruling-blocked. This build is CL-1441 alone, on Hussain's "yes" to it in addendum 1863, by amos-assistant's route (a). It touches none of those rows' surfaces: no validity window, no eligibility registry, no sanctions status.
+
+**Proof.**
+- `tests/test_cl1441_bare_key.py`: 7 plants RED on 79915398 (committed at eb2c668d), twins green; 12/12 with the build.
+- Live census on the build: 0 of 1,258 universe listings change status (177 register keys).
+- Focused (test-select-5 direct, 41 files): 748 collected, 748 passed. Live lane: 2 collected, 2 passed (`research/data/R-CL1441/focused_paths.txt`).
+- The closure run of 1,340 files was killed at 71% by the builder's own time cap, not by a test (`research/data/R-CL1441/closure_paths.txt`). By the dated rule of 2026-11-13 the focused set is what a builder owes, and the close runs the full gate.
+
+**Break-test, the seven items.** No holdout, labels or cost. The census is n = all. No trials. A settled ruling it re-opens: none; F03 sub-ruling 2's status table is unchanged. A duplicate module: none; the universe loader is `universe_files.load_universe`, called.
+
+**Learn (step 23), a correction of my own.** The plants for CL-1441 and CL-1483 were committed RED at eb2c668d, ahead of their fixes. They then read red in F128's close (run 1, F128-20261221T234147Z-582) and in other sessions' closes until the builds landed. The plant step (12) asks for a plant RUN on HEAD and seen to fail, not COMMITTED red. A plant goes in the same commit as its fix, and the RED run is kept as a file. F128's close was resubmitted (F128-20261222T202854Z-609) once all 31 of its reds read green at HEAD.
+
+LEFTOVERS:
+* a bare register key read across listings: built in b4454d15. `FIXED CL-1441`
+
+RULINGS: CL-1441's build RULED by Hussain, 2026-12-22, *"yes"* (addendum 1863). No new ruling asked. CL-1205, CL-1206 and CL-1255 stay open in F358 for his rulings.
+
+FILES. `adaptive_apex/research/screening_stage.py`, `adaptive_apex/research/creation_gate.py`, `adaptive_apex/research/family_scope.py`, `adaptive_apex/testing/forward_holds.py`, `tests/test_cl1441_bare_key.py`, `research/data/R-CL1441/` (measure, plants on head, focused and closure output), `MILESTONE_LEDGER.md` (this addendum).
