@@ -124,6 +124,8 @@ McCarley 2007 (403), ISA-18.2 and EEMUA 191 (paywalled). `research/R-CL684-earne
 already cites Parasuraman, Sheridan & Wickens 2000 and Parasuraman & Manzey 2010 on earned
 authority. It was read for P1 and is not restated.
 
+*Dated note, 2026-12-22 (session A14, F247 hand; ledger addendum 1833, Hussain's full-text-only rule):* the Wickens et al. 2009 and Parasuraman & Riley 1997 rows above were read at ABSTRACT depth only (their "Read" cell says so). Under addendum 1833 **both are NOT USED**, as §2.2 below already records for Wickens and Parasuraman & Riley; their full texts were put to Hussain by amos-assistant on 2026-12-22. **What still stands without them:** the false-alarm bar's arithmetic rests on NIST §6.3.2 (primary page, read); the "fail obviously" and "shut down automatically when cheap" readings rest on Bainbridge 1983 (full text); P3 rests on the SRE chapter (B, full chapter). The case "the other way" against a near-zero false-alarm bar (P1) now has Bainbridge's shutdown sentence only, not Wickens; the case FOR a false-alarm bar no longer has Parasuraman & Riley and rests on the B and practitioner rows. `MIN_RUNS_FOR_RED = 60` stays grade E, unchanged.
+
 **Decided on A:** a freeze must be visible where the owner reads (Bainbridge). **Shaped by B:** pages
 only for breaches that need a person, and few (SRE). **Not leaned on:** none at C.
 

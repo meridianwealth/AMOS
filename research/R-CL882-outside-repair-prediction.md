@@ -69,6 +69,8 @@ Read by a research leg on 2026-11-20 at ABSTRACT depth for the peer-reviewed row
 
 Not found: any peer-reviewed measure of drift between a hand-restated policy in a test and the code (searched as above only).
 
+*Dated note, 2026-12-22 (session A14, F247 hand; ledger addendum 1833, Hussain's full-text-only rule, FIX_DRILL.md dated addition of the same day):* the three A rows above (Barr et al. 2015, Tan et al. 2007, Wen et al. 2019) were read at ABSTRACT depth only, as the line above the table says. Under addendum 1833 an abstract is not a reading: **all three are NOT USED.** Their full texts were put to Hussain by amos-assistant on 2026-12-22; none had been read when this note was written. **What still stands without them:** the build rests on the two ledger rulings (2026-08-12, 2026-08-18, 4c15a546) and the measured refusal of addendum 1331, neither of which cites these papers. The claim "restated statements drift" in the Reconciliation and the Agreement line below now rests ONLY on our own simulation's D2 row and the C-grade Oldwood argument, which is weaker than the text there reads: no peer-reviewed source read in full supports it. Every "(Tan et al.; Wen et al.)" and "Wen/Tan" below is to be read as withdrawn, not as support. If the full texts arrive, a later dated note may restore what they are read to say.
+
 ## Reconciliation (drill step 9)
 
 - **Code (what runs):** `ordering_verdict` returns `NOT_APPLICABLE`; the record test refuses it. Two runtime owners disagree.
