@@ -29,6 +29,13 @@ def _root(tmp_path, *, enabled=True, name="root"):
     root = tmp_path / name
     (root / "data").mkdir(parents=True)
     (root / "data" / "kill_switch.json").write_text(json.dumps({"enabled": enabled}))
+    # Dated note, 2026-12-21 (F268 / CL-1168, session A3, research/R-F268-pilot-book.md):
+    # a live entry now reads the ruled pilot envelope under its root, and refuses
+    # when it is absent; the world carries the ruled file, as a real root does.
+    (root / "data" / "tester").mkdir()
+    (root / "data" / "tester" / "t2_envelope_v1.json").write_text(json.dumps(
+        {"pilot_notional_gbp": 25.0, "max_concurrent_pilots": 40,
+         "pilot_capital_ceiling_gbp": 1000.0}))
     return root
 
 

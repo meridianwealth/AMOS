@@ -607,6 +607,21 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                                    f"CL-536 lookup: {_why}",
                             "unknown_orders": [[o.client_order_id, o.verdict, o.basis]
                                                for o in _outs]}
+                # F268 / CL-1187, CL-1168 (research/R-F268-pilot-book.md): the
+                # live pilot book on the ONE journal, both senders' rows. A
+                # strategy that holds or works a pilot gets no second entry, and
+                # the ruled envelope's 40 pilots and GBP 1,000 cap the book. An
+                # unreadable envelope refuses: never an uncapped send.
+                from adaptive_apex.runtime import pilot_book as _pb
+                try:
+                    _book_why = _pb.refusal(_oel.read(_jp).rows, strategy_id,
+                                            caps=_pb.envelope_caps(ENVELOPE),
+                                            notional_gbp=notional_gbp)
+                except _pb.EnvelopeUnreadable as exc:
+                    _book_why = ("CL-1168: the ruled pilot envelope cannot be read, so "
+                                 f"no entry is sent uncapped: {exc}")
+                if _book_why:
+                    return {"state": "REFUSED", "why": _book_why}
             send_epoch = send_time.timestamp() if send_time is not None else None
             bar_day, bar_px, bar_close = _decision_bar(instrument, as_of,
                                                        at_epoch=send_epoch)

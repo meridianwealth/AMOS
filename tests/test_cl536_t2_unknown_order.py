@@ -101,14 +101,20 @@ def test_plant_an_order_that_reached_the_venue_is_adopted_booked_and_not_sent_tw
     assert first["state"] == "REFUSED" and "SUBMIT_UNKNOWN" in first["why"]
     v.now += 3600
     second = _send(v, world, "r1")
-    assert len(v.sent) == 2          # the next decision went out only after adoption
+    # ~~assert len(v.sent) == 2  # the next decision went out only after adoption~~
+    # Dated note, 2026-12-21 (F268 / CL-1187, session A3, research/R-F268-pilot-book.md):
+    # the adopted order FILLED (0.001), so the strategy now HOLDS a pilot and the
+    # second BUY is refused by the live pilot book; sending it was CL-1187's defect.
+    # Every CL-536 assertion stands: adopted, booked once, and never sent twice.
+    assert len(v.sent) == 1
     cid = v.sent[0]["client_order_id"]
     assert oel.RESOLVED_ADOPTED in _kinds(world, cid)
     rows = _booked(world)
     adopted = [r for r in rows if r.get("adopted")]
     assert adopted and adopted[0]["result"]["order_id"] == "OX1"
     assert adopted[0]["fill"]["filled_quantity"] == 0.001
-    assert second["state"] == "LIVE_ORDER_SUBMITTED"
+    # ~~assert second["state"] == "LIVE_ORDER_SUBMITTED"~~ (CL-1187, dated note above)
+    assert second["state"] == "REFUSED" and "CL-1187" in second["why"]
 
 
 def test_twin_an_order_that_never_reached_the_venue_is_proven_absent_by_its_deadline(world):

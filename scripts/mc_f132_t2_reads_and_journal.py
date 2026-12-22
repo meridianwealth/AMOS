@@ -487,8 +487,15 @@ def order_world(rng, tmp, plant, head):
         again, other = None, None
         if outcome == "ambiguous" and not broken:
             real = oel.unanswered_intents
+            from adaptive_apex.runtime import pilot_book as _pb
+            real_book = _pb.refusal
             if plant == "double-send":
                 oel.unanswered_intents = lambda rows: []
+                # Dated note, 2026-12-21 (F268 / CL-1187, session A3,
+                # research/R-F268-pilot-book.md): the live pilot book also counts an
+                # unanswered order as WORKING, so J7 now has two guards; the plant
+                # removes both, or it plants nothing. J7's criterion is unchanged.
+                _pb.refusal = lambda *a, **k: None
             try:
                 v3, v4 = (FakeVenue(rng, jp, "fill-in-submit", send.timestamp()) for _ in "ab")
                 again = (t2._live_order_held(lambda v, c: v3, LiveOrderRouter, VENUE, INSTRUMENT,
@@ -499,6 +506,7 @@ def order_world(rng, tmp, plant, head):
                                              journal=journal), v4)
             finally:
                 oel.unanswered_intents = real
+                _pb.refusal = real_book
     finally:
         t2.LIVE_ORDERS, t2._await_fill, t2._decision_bar, t2._journal_fill = saved
         t2.REPO = saved_repo

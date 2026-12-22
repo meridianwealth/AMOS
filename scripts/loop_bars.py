@@ -177,7 +177,8 @@ def run_firing(firing: bs.Firing, row: Mapping, fetch, clock: Callable[[], _dt.d
 def order_step(root: Path, decisions: Sequence[dict], state: dict, *, live_act: bool,
                t2_status: Mapping, kill_switch: Optional[Mapping],
                live_root_verdict: Optional[Mapping], send=None,
-               save_ahead: Optional[Callable[[dict], None]] = None) -> List[dict]:
+               save_ahead: Optional[Callable[[dict], None]] = None,
+               book: Optional[Callable] = None) -> List[dict]:
     """The ORDER module's turn (`adaptive_apex/runtime/bar_orders.py`): every
     decision change becomes an intent, every intent passes the preflight or is
     HELD with its reasons. Only a passed intent reaches `send`, which takes
@@ -194,6 +195,7 @@ def order_step(root: Path, decisions: Sequence[dict], state: dict, *, live_act: 
     qty = {k: float(v) for k, v in (state.get("live_qty") or {}).items() if v is not None}
     out = []
     passed = []
+    entering: Dict[str, float] = {}
     for it in bo.intents(decisions, held):
         # F204 / CL-796: a callable is read per intent (its scopes); a mapping
         # is one reading for every intent, as the shadow tests pass it
@@ -209,8 +211,17 @@ def order_step(root: Path, decisions: Sequence[dict], state: dict, *, live_act: 
             exit_qty = qty.get(it.strategy_id)
             if not exit_qty or exit_qty <= 0:
                 reasons.append("CL-1180: no filled quantity is on record to sell")
-        ok = not reasons
         sid = it.strategy_id.split("|", 1)[0]
+        _notional = (((t2_status.get("status") or {}).get(sid) or {}).get("dry_order") or {}).get("notional_gbp")
+        if live and it.kind == bo.ENTRY and not reasons:
+            # F268 / CL-1187, CL-1168: the live pilot book both senders read;
+            # this pass's earlier entries count against the caps too
+            if book is None:
+                book = _pilot_book(root)
+            why = book(sid, _notional, dict(entering))
+            if why:
+                reasons.append(why)
+        ok = not reasons
         row = {"module": "order", "strategy_id": it.strategy_id, "venue": it.venue,
                "symbol": it.symbol, "kind": it.kind, "bar_close": it.bar_close.isoformat(),
                "scheduled": it.decided.isoformat(), "started": it.decided.isoformat(),
@@ -223,6 +234,8 @@ def order_step(root: Path, decisions: Sequence[dict], state: dict, *, live_act: 
             # an ENTRY stays (intent, notional); an EXIT adds the filled quantity (CL-1180)
             passed.append((it, dry.get("notional_gbp")) if exit_qty is None
                           else (it, dry.get("notional_gbp"), exit_qty))
+            if live and it.kind == bo.ENTRY:
+                entering[sid] = float(dry.get("notional_gbp") or 0.0)
         if not live:
             # the SHADOW position follows the DECISION, so the next intent is a
             # change from what the strategy decided, not from what it never held
@@ -267,6 +280,23 @@ def _pending_on_record(root: Path, pending: Mapping) -> dict:
     over = {r.get("client_order_id") for r in rows
             if r.get("kind") in (oel.SUBMIT_REFUSED, oel.RESOLVED_ABSENT)}
     return {k: cid for k, cid in pending.items() if cid in intents and cid not in over}
+
+
+def _pilot_book(root: Path) -> Callable:
+    """F268 / CL-1187, CL-1168: the live pilot book check for one ENTRY
+    (`adaptive_apex/runtime/pilot_book.py`) on the ONE order journal under
+    `root` and the ruled envelope beside T2's. An unreadable journal or
+    envelope holds every entry: never an uncapped send."""
+    def check(strategy_id: str, notional_gbp, also_open: Mapping) -> Optional[str]:
+        from adaptive_apex.runtime import money_path, order_event_log as oel, pilot_book as pb
+        try:
+            rows = oel.read(str(money_path.paths("live", root=root).journal)).rows
+            caps = pb.envelope_caps(Path(root) / "data" / "tester" / "t2_envelope_v1.json")
+        except Exception as e:                       # noqa: BLE001
+            return f"CL-1168: the pilot book cannot be read, so no entry is sent: {type(e).__name__}: {str(e)[:120]}"
+        n = float(notional_gbp) if notional_gbp else float(caps["pilot_notional_gbp"])
+        return pb.refusal(rows, strategy_id, caps=caps, notional_gbp=n, also_open=also_open)
+    return check
 
 
 def _apply_reconciled(state: dict, results: Mapping) -> None:
