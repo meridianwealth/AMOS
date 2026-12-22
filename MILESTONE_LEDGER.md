@@ -129507,3 +129507,44 @@ LEFTOVERS:
 FILES. `adaptive_apex/governance/session_identity.py`, `tests/test_cl1558_no_source.py` (new), `research/data/R-CL1553/cl1558_plants_on_head.out`, `research/data/R-CL1553/cl1558_focused.txt` at 31c7713f; the note, its records, `scripts/mc_cl1558_no_source.py` and `artifacts/mc_cl1558/` (the commits above); `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-22 about 23:45Z (session A15): **CL-1558's N0+ guard is WITHDRAWN at 1a16000f, an OWN regression.** Built at 31c7713f (23:08:21Z), it refused amos-assistant moved to the background (pid 81736, no nameSource, cwd the shared tree) at `close_queue.py submit` and `assignments.py report`, because the board binds amos-assistant to wt-amos-assistant as an engineering binding. The four-step note's step 3 wrongly assumed it was not bound (dated correction in `research/R-CL1558-1-no-source-four-steps.md`). Source-less entries are back to N0: declared, named "source unrecorded". Reproduced on the live registry, REFUSED before and ALLOWED after. The regression plant is `tests/test_cl1558_no_source.py::test_plant_a_source_less_board_name_outside_its_bound_tree_holds_nothing`, edited by function identity, 4 collected before and after. Learn (step 23): R4 step 4 (who consumes the board map) was skipped. RULINGS: R-CL1558-1 now recommends N0. Tests: cl1558, cl1553 and cl935, 29 passed; focused re-run (test-select-5, 11 files) 178 collected, 177 passed, 1 failed, the same PEER census test as before (CL-1560, A12's F231, since built at 8dace7b1), in `research/data/R-CL1553/cl1558_withdraw_focused.txt`.*
+
+## Addendum 1896 — F03 / CL-1506 FIXED at d1709e87: F284's benchmark reader reads a vendor unit step as UNMEASURED, as ruling 1834 reads a hole; the row's wider damage claim did not hold on the stores (session A8, worktree wt-A8, 2026-12-22)
+
+**The row.** CL-1506: MXNZAR.FOREX's cached daily changes unit at 2025-05-02 (0.0009 to 0.9459, |log return| 6.96). The row says *"nothing in the cache or its readers marks or corrects the step"* and charges creation fits, the held book and F284's benchmark (*"gives S-BG-7900 an exposure-matched intercept of +38.47 a step"*).
+
+**Route (R4), answered at step 5, our own stores** (`research/R-CL1506-mxnzar-unit-step.md`):
+- **Creation does not read across the step.** `creation_gate._gate_instrument` runs CL-40's repair (`REFUSED:resolution`), and `splice_seam` (GATING) parks the 1d cell. `data/loop_state/bg_parked.jsonl` (evidence@5086026ef60b:data/loop_state/bg_parked.jsonl) shows it parked 7 times, last on 2026-10-20.
+- **The held book does not read across it either.** It drops the seam step and the quantised windows (CL-308), and S-BG-7900 and S-BG-7903 are void (`config/void_evidence.yaml`).
+- **The +38.47 is not the benchmark's.** It is S-BG-7900's own paper path, 0.958 to 959.10 on 2026-10-10, which is CL-1397 (addendum 1728). The benchmark over the same 26 steps is clean (max +0.0074).
+- **Clause (a) twice:** the row disagrees with the store, which makes the row a stale document. What survives is the one unguarded reader. `evidence_sizing.benchmark_over_bars` reads cached closes with no defect reading. The vendor overwrites history with no versioning (EODHD methodology, read in full, grade B), so a step can enter a window later.
+
+**Built (d1709e87).** `benchmark_over_bars` returns None when any leg's step crosses the estate's one seam line. It reads `data_defects.seam_indices` (`SEAM_LOG_RETURN`), and does not restate it. That is the same UNMEASURED ruling 1834 gives a hole.
+
+**What the mechanism does that the check does not require.** It guards every leg of every timing strategy against a step on any instrument, not only MXNZAR. Because it reads the one seam line, a change to that line moves this reader with the rest (F03's ruling: *"a series cannot be bad in one loop and good in the other"*).
+
+**Classification.** Engineering. No new number, and no money, venue, universe or compliance act.
+
+**Proof.**
+- Plants `tests/test_cl1506_benchmark_seam.py`: 9 collected (new file, 0 before). On HEAD 99d3cc2d, 5 plants FAIL and 4 twins PASS (`research/data/R-CL1506/plants_on_head_99d3cc2d.txt`). With the fix, 9/9, and 19/19 with `test_cl1135_edge_benchmark.py`. Committed WITH the fix.
+- Closure set (test-select-5, 732 of 1469 files, base 05782aed): 10777 passed, 3 skipped, 5 failed, 6 errors (`research/data/R-CL1506/closure_05782aed.txt`). The 11 nodes were rerun serially (`rerun_11_nodes.txt`). 10 pass: ENV, git *"Permission denied"* writing objects in temp repos. 1 fails, `test_cl699_hermetic_aux`, on A2's committed `scripts/mc_cl1484_withholding_basis.py` (a8f0222c): PEER, already logged as CL-1556.
+- Live lane: 123 collected, 123 passed.
+- Live census (`research/data/R-CL1506/census_benchmark.py`, HEAD's reader against the fix): 49 T1 strategies, **0 moved**. MXNZAR.FOREX is the one held leg whose cache carries a seam, and the seam is outside every path window.
+- Simulation leg: no figure, threshold or policy moves. The planted run and the census stand in.
+
+**Break-test, the seven items.**
+- No holdout, no hindsight labels, no cell N, no uncounted trials and no cost.
+- A settled ruling it re-opens: none; it applies 1834's UNMEASURED to a step that is not a return.
+- A duplicate module: none; it reads `data_defects`, and `adjusted_breaks` was not widened, because that would have made a second seam implementation.
+
+**Found on the route, logged:** CL-1554 (F284, owner A7). `scripts/t2_live_run.py` says an UNMEASURED benchmark *"sizes zero on a timing route"*. The owner, `evidence_sizing._against_the_hold`, keeps the cash-sized record, as ruled. The code is right and the comment is wrong.
+
+**Provisional, surfaced, not resolved.** Today an upward unit step in a window drives the intercept negative, which gives a spurious NO_TIMING_EDGE (size 0). With this build it is UNMEASURED, so the ruled cash-sized record stands. That restores 1834's outcome, never a size above it. Recommendation: keep. Break-test: the census moves 0 of 49.
+
+LEFTOVERS:
+* F284's benchmark leg read a unit step as a return: built in d1709e87. `FIXED CL-1506`
+* t2_live_run's comment misstates what an UNMEASURED benchmark does: logged to F284. `CL-1554`
+* A step spread over several bars, each under the seam line, passes every defect reader alike. `LIMIT — the one seam line is per bar, shared by every reader (CL-1506)`
+
+RULINGS: none yet. CL-1506 is engineering with no ruling; the provisional above goes to amos-assistant with its recommendation.
+
+FILES. `adaptive_apex/testing/evidence_sizing.py`, `tests/test_cl1506_benchmark_seam.py`, `research/R-CL1506-mxnzar-unit-step.md`, `research/data/R-CL1506/` (census script and output, plants on head, closure, rerun, the CL-1554 draft), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1554's door lines), vault `05-build/open-items.md` (CL-1554 row, CL-1506 FIXED), `MILESTONE_LEDGER.md` (this addendum).
