@@ -325,3 +325,24 @@ Break-test, the seven items, for R2: reused holdout — the dev seeds are retire
 trial 2 is judged on unseen seeds; hindsight labels — none (planted truth); small N — 40 per class
 per set; uncounted trials — this is trial 2, the dev looks named above; cost — unchanged (one more
 pass over at most two images' counts); settled ruling — none re-opened; duplicate module — none.
+
+## 7. Step 4 — pre-registration, trial 2 (committed BEFORE the gate `scripts/mc_cl1467_round2.py` exists and before R2's code is committed)
+
+**The gate.** `scripts/mc_cl1467_round2.py` runs trial 1's gate (`scripts/mc_cl1467_resource_watch.py`,
+blob as committed at 658581a1, unchanged: its worlds, its classes, its scoring and its bars B1–B6,
+word for word) on the SHIPPED R2 `resource_watch.assess`, on UNSEEN seeds only: **41..80** and
+**20261223 + 0..39**, 40 worlds per class per set. No world parameter changes.
+
+**Plants (each must be RED on seeds 41..80):** P-a persistence off (parts = 1); P-b commit rules
+only (use_processes = False, which lets the commit trend page alone, trial 1's form); P-c floors
+only (use_slopes = False); **P-d** concentration off (use_concentration = False), predicted RED on
+B1/B2.
+
+**Decision rule.** ADOPT R2 if B1–B6 pass on BOTH unseen sets and P-a..P-d are each RED. Otherwise
+R2 is NOT adopted as is, the near-miss is recorded and not re-read under a loosened bar, and a
+trial 3 would be pre-registered again. The bars are trial 1's, unchanged.
+
+**The measured leg (no bar; reported whichever way it reads).** The healthy sampler's record is
+read through R2 `assess` hour by hour, and the concentration of each real rise of 50 or more
+processes over the record is reported, so the mixed-wave assumption meets the machine's own
+data.
