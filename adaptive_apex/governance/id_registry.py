@@ -3630,6 +3630,9 @@ CL_DISPOSITION: dict = {
     # (CL-1187), capped at the ruled envelope (CL-1168; residual CL-1501). Build 6c25a946, ledger addendum 1827.
     "1187": FOLDED_DONE,
     "1168": FOLDED_DONE,
+    # F268 / CL-1117 (session A3, 2026-12-22): every real-order sender builds its adapter from the system config;
+    # addendum 1653's hold met by CL-1187 and CL-1168. Build 4bf588ab, ledger addendum 1830.
+    "1117": FOLDED_DONE,
 }
 
 
