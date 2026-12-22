@@ -261,14 +261,23 @@ def mvt_should_leave(*, patch_marginal_yield_per_cost: float,
 
 
 def level_move(*, index_value: float, cost_step: float,
-               current_level: int) -> int:
+               current_level: int, step_into: Optional[float] = None) -> int:
     """One level per tick, with hysteresis (P-R24). Returns the new level.
     Climb only if the index clears the cost step by the margin; descend
-    only if it falls below the step by the same margin; else hold."""
+    only if it falls below the step by the same margin; else hold.
+
+    `step_into` (F327 / CL-1407, R-CL1407-1 PROVISIONAL): the step that
+    ADMITTED the current level, which descent is judged against (two
+    triggers, entry and exit). None keeps the shipped rule exactly: one step
+    for both. Judged against the next level's step, the shipped rule
+    reversed 1,887 of 1,939 replayed moves (research/R-CL1407-1, step 1)."""
     if cost_step <= 0:
         raise AttentionIndexMisuse(f"cost_step {cost_step} must be positive")
+    down = cost_step if step_into is None else step_into
+    if down <= 0:
+        raise AttentionIndexMisuse(f"step_into {down} must be positive")
     if index_value > cost_step * (1.0 + HYSTERESIS):
         return current_level + 1
-    if index_value < cost_step * (1.0 - HYSTERESIS) and current_level > 0:
+    if index_value < down * (1.0 - HYSTERESIS) and current_level > 0:
         return current_level - 1
     return current_level

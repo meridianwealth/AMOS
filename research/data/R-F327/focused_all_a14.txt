@@ -1,0 +1,20 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 84%]
+........................................................................ [ 96%]
+...................                                                      [100%]
+595 passed in 519.54s (0:08:39)
+focused (test-select-5 direct): 56 test file(s) for 11 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/prospecting/attention_index.py, adaptive_apex/prospecting/attention_ladder.py, adaptive_apex/prospecting/change_detector.py, adaptive_apex/prospecting/emission.py, adaptive_apex/prospecting/fabric_ledger.py, adaptive_apex/prospecting/learner_report.py, scripts/run_prospecting.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/prospecting/attention_index.py, adaptive_apex/prospecting/attention_ladder.py, adaptive_apex/prospecting/change_detector.py, adaptive_apex/prospecting/emission.py, adaptive_apex/prospecting/fabric_ledger.py, adaptive_apex/prospecting/learner_report.py, scripts/run_prospecting.py, tools/manual_lane.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 2 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 2 collected, 2 passed (sealed, read-only, snapshot 8a1a2deab908, 4.2 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

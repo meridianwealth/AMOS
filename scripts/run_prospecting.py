@@ -389,6 +389,10 @@ def main() -> int:
             # Each patch basket is built once: C-O10 above and the taxonomy
             # below read the same series (basket_returns({}) is {}, as before).
             _baskets = {p: basket_returns(m) for p, m in patch_series.items()}
+            # F327 / CL-1407 (PROVISIONAL R-CL1407-1): the L0 work each patch
+            # cost this tick, in bars read (C-D4's deterministic unit).
+            _l0_work = {p: sum(len(s) for s in m.values())
+                        for p, m in patch_series.items()}
             _div = {p: patch_diversification(
                         p, _baskets.get(p, {}),
                         held_book=_book)
@@ -462,7 +466,7 @@ def main() -> int:
                          f"(strongest link {_row['strongest_link']}; "
                          f"moved {len(_row['drift']['moved'])})"
                          if _row else "unchanged, no version recorded"))
-            del _baskets, _tx_in
+            del _tx_in  # _baskets stays for the ladder's L1 scans (CL-1407)
             # CL-395 (F74): tester rows through the void list; a voided
             # strategy never passed, so it is no latency sample.
             from adaptive_apex.testing import forward_registry as _FR
@@ -572,6 +576,23 @@ def main() -> int:
                 tick_looks={p: lk for p, (lk, _f) in per_patch.items()},
                 depletion_scale=dscale, depletion_basis=dbasis)
             save_frontier(result.frontier, OUT / "frontier.json")
+            # F327 / CL-1407 and CL-1494, PROVISIONAL on R-CL1407-1 (O2c
+            # refined): the attention ladder after the allocation, under the
+            # same level_moves freeze. L0 and L1 only, every L2 climb held on
+            # the record; P-R40's drop_attention_level read from the last
+            # table and the stamp weights. Focus and the table are unchanged;
+            # the L1 finding feeds nothing.
+            from adaptive_apex.prospecting.attention_ladder import (
+                read_drop_flags, run_ladder)
+            _flags, _fwhy = read_drop_flags(OUT / "targeting_table.json",
+                                            OUT / "stamp_weights.json")
+            print(_fwhy)
+            _ladder = run_ladder(
+                ledger=ledger, on=on, tick_id=tick,
+                index_values=result.index_values, baskets=_baskets,
+                l0_work=_l0_work, governor=gov, spend_so_far=spend,
+                seed=tick_ordinal(ledger.path, tick), flags=_flags)
+            print(_ladder.summary())
             print("focus:", list(result.focus))
             if result.applied:
                 # F170 / CL-687: the allocator applied the last allocating

@@ -1,0 +1,4 @@
+ticks with INDEX_VALUE rows: 131 last three ['2026-12-20', '2026-12-21', '2026-12-22']
+replay of last 30 ticks (every L1 patch assumed scanned): patches at L1 per tick [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19]
+last tick 2026-12-22 patches 43 step 0.6638
+P-R40 drop read: 0 patch(es) with a flagged member, table 2026-12-22
