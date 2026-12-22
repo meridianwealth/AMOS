@@ -211,6 +211,21 @@ def test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE():
 
     Both halves are asserted here so neither can drift: the algebra holds, and
     the data refutes its use.
+
+    *Dated note, 2026-12-21 (F10 / CL-1460, session A10): this tripwire FIRED*
+    *and the question it reopened was answered, so (b) now tests the premise.*
+    ~~(b) asserted every resolved width has its median at an endpoint~~: from
+    release r20261207-0ba5bb7, 66 of 259 resolved rows have three distinct
+    tick states. They are a book at one tick with occasional reads tens of
+    ticks wide (ETH-USD reads 1 tick, then 27 or 104), which puts the median
+    inside the range whenever two wide reads land together while moving
+    FURTHER from uniform. The refusal's own evidence was the TIES ("two of
+    every three reads are IDENTICAL"): 193 of those 259 rows carry a tie
+    against 124.7 expected if reads were uniform on each row's own range,
+    P ~ 7e-34. (b) now asserts `range_shape_census` reads REFUTED, and the
+    tripwire fires when the TIES stop refuting uniformity; a uniform world
+    reads NOT REFUTED (`tests/test_cl1460_range_shape_census.py`, the twin).
+    `research/R-CL1460-range-shape-reopened.md`.
     """
     m, rng = 1.0, random.Random(3)
 
@@ -234,37 +249,26 @@ def test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE():
     store = os.path.join("data", "health", "per_instrument_cost.jsonl")
     if not os.path.exists(store):
         pytest.skip("no per-instrument cost store in this environment")
-    at_endpoint = total = 0
+    from adaptive_apex.execution.per_instrument_cost import range_shape_census
+    rows = []
     for line in open(store, encoding="utf-8"):
         line = line.strip()
         if not line:
             continue
         row = json.loads(line)
-        s = row.get("quoted_spread_bps_samples")
-        if not s or row.get("quoted_spread_width_bps") is None:
+        if row.get("quoted_spread_width_bps") is None:
             continue
-        raw = [float(x) for x in s]
-        tick_sizes = row.get("tick_size_bps_samples")
-        if (isinstance(tick_sizes, list) and len(tick_sizes) == len(raw)
-                and all(float(t) > 0 for t in tick_sizes)):
-            vals = sorted(round(v / float(t))
-                          for v, t in zip(raw, tick_sizes))
-        elif row.get("tick_size_bps") is not None and float(row["tick_size_bps"]) > 0:
-            vals = sorted(round(v / float(row["tick_size_bps"])) for v in raw)
-        else:
-            vals = sorted(raw)
-        if vals[-1] <= vals[0]:
-            continue
-        total += 1
-        pos = (statistics.median(vals) - vals[0]) / (vals[-1] - vals[0])
-        at_endpoint += pos in (0.0, 1.0)
-    if total == 0:
-        pytest.skip("no resolved widths in this environment")
-    assert at_endpoint == total, (
-        f"{at_endpoint} of {total} resolved widths have their median "
-        "at an endpoint in the row's declared state unit; if that stops "
-        "being ALL of them the samples have "
-        "started to move and the distributional question reopens")
+        rows.append(row)
+    census = range_shape_census(rows)
+    if census["verdict"] == "NO EVIDENCE":
+        pytest.skip("no resolved widths in state units in this environment")
+    assert census["verdict"] == "REFUTED", (
+        f"{census['ties_observed']} of {census['resolved_in_state_units']} "
+        f"resolved rows carry a tie against "
+        f"{census['ties_expected_if_uniform']} expected if reads were uniform "
+        f"on each row's own range (P = {census['p_value']:.3g}, alpha "
+        f"{census['alpha']}); the ties no longer refute uniformity, so the "
+        "distributional question (G33 CP-RANGE-BIAS) reopens")
 
 
 def test_the_MeasuredBand_basis_declares_a_LOWER_BOUND_not_a_known_bias():

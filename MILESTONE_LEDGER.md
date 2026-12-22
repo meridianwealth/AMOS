@@ -127172,3 +127172,38 @@ Focused (110 files): 1722 collected, 1711 passed, 1 skipped, 9 xfailed, 1 failed
 RULINGS: none. Three rows within the delegation interval.
 
 FILES. Build 58ae7f36: `adaptive_apex/execution/venue_symbol.py` (new), `scripts/t2_live_run.py`, `adaptive_apex/runtime/bar_orders.py`, `adaptive_apex/scenarios/decline_staleness.py`, `tests/test_f268_venue_symbol_and_price.py` (new), `research/R-F268-venue-symbol-and-price.md` (new), `research/data/R-F268-venue-symbol/` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1832 — F10 / CL-1460 FIXED: the spread-distribution tripwire fired, and the question it reopened is answered on the statistic G33's refusal rests on; the uniform range correction stays refuted (session A10, worktree wt-A10, 2026-12-21)
+
+**The row.** `tests/test_band_bound_is_declared.py` `test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE` has read red in the sealed live lane since release r20261207-0ba5bb7 went live (2026-12-08). Its message: *"if that stops being ALL of them the samples have started to move and the distributional question reopens"*. No open row owned it.
+
+**What the reopened question found** (measured on the live `data/health/per_instrument_cost.jsonl`, read-only, snapshot evidence@35c078846528:data/health/per_instrument_cost.jsonl; `research/R-CL1460-range-shape-reopened.md`):
+- **The sampler did not move.** Every row of both releases has 3 reads at 1.2 s. What r20261207 changed is CL-845's whole-target read, about 53-144 rows a day instead of 3.
+- **Three-state rows are EXCURSIONS.** A book sits at its floor, and an occasional read is tens of ticks wide (ETH-USD reads 1 tick, then 27, 40, 104). ETH and BTC show the same pattern under r20261118. The endpoint figure moved because more instruments were read, not because the regime changed.
+- **G33's premise is the TIES, and they still refute uniformity.** Of 259 resolved tick rows of r20261207, 193 carry a tie, against 124.7 expected if each row's reads were iid uniform on its own [min, max] (exact conditional null, exact Poisson-binomial tail, P ~ 7e-34). The whole store: 229 against 138.9, P ~ 6.5e-52.
+- **Sources** (graded, research leg): A-grade equity and futures literature (Dayri & Rosenbaum 2015; Eisler, Bouchaud & Kockelkoren; Ponzi, Lillo & Mantegna 2009) finds a point mass at one tick, a fat tail and long memory. The (n+1)/(n-1) factor assumes continuous iid uniform draws. The other way: Brauneis et al. 2021 show range estimators work for crypto liquidity, but on trade-price ranges under a diffusion, not on three spread reads. No source covers Kraken at 1.2 s (E, worth pre-registering).
+
+**What was built.** `adaptive_apex/execution/per_instrument_cost.py`:
+- `range_shape_census`, built on `uniform_tie_probability` (exact; 1/k at n = 3) and `poisson_binomial_upper_tail`. It tests the premise. It reports the old endpoint figures beside the premise without deciding on them. It counts raw-bps and unresolved rows rather than testing them. It reads NO EVIDENCE, never a pass, on an empty store. Its alpha is 0.001, `RANGE_SHAPE_ALPHA`, chosen a priori with its basis on the record.
+- `fold_samples`' basis now dates the 2026-10-03 pooled figures, which were stated as present fact and are false of every three-state row since 2026-12-08. It also names the census.
+
+**The tripwire, re-pointed by function identity.** Part (b) now asserts the census reads REFUTED, so it fires when the TIES stop refuting uniformity. A dated note in the test keeps the struck endpoint assertion. Collected 18 before, 18 after: 17 passed and 1 deselected in the worktree. In-process on the live store with this code, it passes.
+
+**Plant and twin.** `tests/test_cl1460_range_shape_census.py`: 15 collected; 15 failed on HEAD 392e9afe; 15 passed with the build.
+- Plant: an excursion world with interior medians, read REFUTED.
+- Twin: a uniform world, read NOT REFUTED at three seeds.
+
+**Simulation** (`research/cl1460/measure_census.py`, R24 20261221, fresh seed 77031):
+- Exact null at the live store's own (n, k): refused in 1 of 400 worlds and 0 of 400.
+- Excursion worlds: REFUTED 400 of 400 at both seeds, while the old endpoint proxy fired in 400 of 400.
+
+**Unmoved.** `quoted_spread_width_bps`, `MeasuredBand.bound_bps` and `second_read`'s band. No cost figure in any decision path moves.
+
+**Closure set:** `tools/suite_time.py select --paths` (test-select-4, 1,309 of 1,421 files for 3 paths), run twice. Run 2: 18,641 collected, 18,597 passed, 10 failed, 5 errors, 29 skipped. The 5 errors are git `Permission denied` writing `.git/objects` (ENV). Run 1's 253 errors did not recur. Of the 10 failures, 4 pass serially (ENV under xdist). 6 are PEER, red on the synced base and naming no file of this build: HC.command.headroom unregistered (A6, F120 / CL-1476: test_cl1054_shadow_exit, test_health_spec_true_up), the capability inlet h35 class (F193 HC.creation.f08_2_reopen), tools/record_ask.py utf8 preamble (test_cl853), `hash(ledger_text)` at adaptive_apex/health/governance_interval.py:294 (test_cl134), and CL-1495 a false DONE (test_done_index). Live lane (run 1): 180 collected, 178 passed. Both reds were RED BEFORE THIS CHANGE TOO at f0649d10 (test_cost_coverage disjoint universes, test_health_loop_stages). This row's own tripwire, run in-process on the live store with this code: passes.
+
+RULINGS: none yet. CL-1460 is eng with needs_ruling no. No number in a decision path moves. G33's refusal stands and is re-tested, not re-opened.
+
+FILES. `adaptive_apex/execution/per_instrument_cost.py`, `tests/test_band_bound_is_declared.py`, `tests/test_cl1460_range_shape_census.py`, `research/R-CL1460-range-shape-reopened.md`, `research/cl1460/measure_census.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- whether Kraken's excursion reads (ETH 104 ticks, BTC 274 ticks inside 2.4 s) are real touches or depleted or stale depth snapshots is not separable from our stores. If they are artefacts, those rows' half-ranges widen CL-439's `second_read` agreement band and the creation cost door's NOT SURE band. Not built here `LIMIT — no second-source quote at the read instants`

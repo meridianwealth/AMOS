@@ -321,10 +321,15 @@ def fold_samples(samples: Sequence[dict], *, interval_s: float) -> dict:
             f"NOT applied.** For a UNIFORM quantity the range has expectation "
             f"m(n-1)/(n+1), so a half-range would be scaled up by (n+1)/(n-1) "
             f"-- 2.00x at n=3 -- but the samples are not uniform and not "
-            f"nearly: across all 103 sampled rows the median sits EXACTLY at an "
-            f"endpoint of the observed range in 38 of 38 resolved cases, "
-            f"against 7.6 expected under uniformity (20,000 simulated worlds, "
-            f"P < 0.0001), because two of every three reads are IDENTICAL. "
+            f"nearly: measured 2026-10-03 on 103 sampled rows, the median sat "
+            f"EXACTLY at an endpoint of the observed range in 38 of 38 resolved "
+            f"cases, against 7.6 expected under uniformity (20,000 simulated "
+            f"worlds, P < 0.0001), because two of three reads were IDENTICAL. "
+            f"Re-measured 2026-12-21 (CL-1460), once reads began to show three "
+            f"distinct states, the endpoint figure no longer holds and the TIES "
+            f"still do: resolved rows carry a tie far more often than reads "
+            f"uniform on each row's own range would. "
+            f"per_instrument_cost.range_shape_census re-tests that on the store. "
             f"A sample with two distinct values has no shape to estimate, so "
             f"importing a distributional factor would be the error of applying "
             f"a formula outside the regime that justifies it. "
@@ -355,6 +360,128 @@ def fold_samples(samples: Sequence[dict], *, interval_s: float) -> dict:
         float(row["fee_tier"]["taker_bps"]) + float(
             row["quoted_spread_bps"]) / 2.0)
     return row
+
+
+#: CL-1460. The census's significance level. R1 — chosen a priori: one-sided,
+#: and stricter than the conventional 0.05 because the census is re-run on a
+#: growing store by a live-lane test every run, so a loose level would fire on
+#: noise; the refutation it re-tests was first reported at P < 0.0001
+#: (G33, 2026-10-03), and 0.001 sits between the two.
+RANGE_SHAPE_ALPHA = 0.001
+RANGE_SHAPE_ALPHA_BASIS = (
+    "chosen a priori (CL-1460): one-sided 0.001, stricter than 0.05 because the "
+    "census is re-run on a growing store every suite run; G33's own refutation "
+    "was reported at P < 0.0001")
+
+
+def uniform_tie_probability(*, n: int, k: int) -> float:
+    """P(at least two of `n` reads are equal | min = a, max = a + k), for `n`
+    iid reads uniform on the integers [a, a + k], `k` >= 1.
+
+    Exact by counting: sequences over k + 1 values whose min and max are both
+    hit number (k+1)^n - 2k^n + (k-1)^n (inclusion-exclusion); those with all
+    values distinct choose the n - 2 middle values from the k - 1 interior
+    ones, C(k-1, n-2) n!. At n = 3 this is 1/k. Pure.
+    """
+    if n < 2 or k < 1:
+        raise PerInstrumentMisuse(f"need n >= 2 and k >= 1, got n={n} k={k}")
+    total = (k + 1) ** n - 2 * k ** n + (k - 1) ** n
+    distinct = math.comb(k - 1, n - 2) * math.factorial(n)
+    return 1.0 - distinct / total
+
+
+def poisson_binomial_upper_tail(ps: Sequence[float], t: int) -> float:
+    """P(T >= t) for T a sum of independent Bernoulli(p_i). Exact, by the
+    standard O(m^2) recursion over the count distribution. Pure."""
+    dist = [1.0]
+    for p in ps:
+        nxt = [0.0] * (len(dist) + 1)
+        for j, q in enumerate(dist):
+            nxt[j] += q * (1.0 - p)
+            nxt[j + 1] += q * p
+        dist = nxt
+    if t <= 0:
+        return 1.0
+    return float(min(1.0, sum(dist[t:]))) if t < len(dist) else 0.0
+
+
+def _state_values(row: dict) -> Tuple[Optional[list], str]:
+    """A stored row's samples in its declared state unit, the way
+    `tests/test_band_bound_is_declared.py` reads them: per-sample ticks, then
+    one tick for the row, else raw bps (no integer state to test)."""
+    s = row.get("quoted_spread_bps_samples")
+    if not s:
+        return None, "none"
+    raw = [float(x) for x in s]
+    ticks = row.get("quoted_spread_tick_samples")
+    if isinstance(ticks, list) and len(ticks) == len(raw):
+        return sorted(int(t) for t in ticks), "tick"
+    sizes = row.get("tick_size_bps_samples")
+    if (isinstance(sizes, list) and len(sizes) == len(raw)
+            and all(float(t) > 0 for t in sizes)):
+        return sorted(round(v / float(t)) for v, t in zip(raw, sizes)), "tick"
+    one = row.get("tick_size_bps")
+    if one is not None and float(one) > 0:
+        return sorted(round(v / float(one)) for v in raw), "tick"
+    return sorted(raw), "raw"
+
+
+def range_shape_census(rows: Sequence[dict], *,
+                       alpha: float = RANGE_SHAPE_ALPHA) -> dict:
+    """CL-1460: does the store still refute the UNIFORM range correction?
+
+    `G33` refused `(n+1)/(n-1)` because the reads are not uniform, and its
+    evidence was that two of three reads were identical. This tests that
+    premise and nothing narrower: for each row whose reads differ, in integer
+    state units, the chance of a tie if the reads were iid uniform on that
+    row's own [min, max] (`uniform_tie_probability`); the number of rows that
+    do carry a tie; and the exact one-sided tail of the observed count under
+    that null (`poisson_binomial_upper_tail`). REFUTED at P <= alpha.
+
+    The endpoint statistic the earlier tripwire read (the median at an end of
+    the range) is reported beside it, never decided on: a book at one tick
+    with occasional wide reads puts the median inside the range whenever two
+    wide reads land together, while moving FURTHER from uniform.
+
+    Raw-bps rows have no integer state and are counted, not tested; rows whose
+    reads are all equal resolve no range and are counted, not tested. With no
+    testable row the verdict is NO EVIDENCE, never a pass. Pure and
+    deterministic; reads no clock and no store.
+    """
+    out = {"rows": 0, "unresolved": 0, "raw_unit_resolved": 0,
+           "resolved_in_state_units": 0, "ties_observed": 0,
+           "ties_expected_if_uniform": 0.0, "three_or_more_states": 0,
+           "interior_medians": 0, "endpoint_medians": 0,
+           "p_value": None, "alpha": float(alpha), "verdict": "NO EVIDENCE",
+           "alpha_basis": RANGE_SHAPE_ALPHA_BASIS}
+    ps = []
+    for row in rows or ():
+        vals, unit = _state_values(row)
+        if vals is None:
+            continue
+        out["rows"] += 1
+        if vals[-1] <= vals[0]:
+            out["unresolved"] += 1
+            continue
+        if unit == "raw":
+            out["raw_unit_resolved"] += 1
+            continue
+        n, k = len(vals), int(vals[-1] - vals[0])
+        out["resolved_in_state_units"] += 1
+        ps.append(uniform_tie_probability(n=n, k=k))
+        out["ties_observed"] += len(set(vals)) < n
+        out["three_or_more_states"] += len(set(vals)) >= 3
+        pos = (statistics.median(vals) - vals[0]) / (vals[-1] - vals[0])
+        if pos in (0.0, 1.0):
+            out["endpoint_medians"] += 1
+        else:
+            out["interior_medians"] += 1
+    if ps:
+        out["ties_expected_if_uniform"] = round(sum(ps), 4)
+        p = poisson_binomial_upper_tail(ps, out["ties_observed"])
+        out["p_value"] = p
+        out["verdict"] = "REFUTED" if p <= alpha else "NOT REFUTED"
+    return out
 
 
 def measure_instrument(*, instrument: str, venue_pair: str,
