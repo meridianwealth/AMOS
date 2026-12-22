@@ -1,11 +1,12 @@
 {
- "addendum": 1822,
+ "addendum": 1852,
  "cluster": "F47-HELD-BOOK-SERIES-KEY",
  "dispositions": {
   "1293": "DONE",
   "1474": "DONE",
   "1480": "DONE",
-  "1499": "DONE"
+  "1499": "DONE",
+  "1508": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A15"
