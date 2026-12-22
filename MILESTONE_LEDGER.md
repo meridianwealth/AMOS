@@ -128955,3 +128955,11 @@ FILES. `adaptive_apex/governance/claim_liveness.py`, `adaptive_apex/governance/f
 
 LEFTOVERS:
 - nothing releases a claim whose session reads SILENT or whose process is gone; amos-assistant still releases by hand, now with the reading on the board `LIMIT — a release on silence needs a bound, a new number in a decision path, which is a ruling not asked by this eng row`
+
+## Addendum 1881 — R-CL935-1's launch caps raised from 2 to 5 per session, by night and by day (2026-12-22)
+
+*Session amos-assistant, worktree wt-amos-assistant. Hussain moved A11 to a background session and scheduled the "AMOS Launcher Tick" (every 10 minutes; schtasks reported SUCCESS). He was told how the launcher clears a background session: stop plus a fresh start on its next hand, at most 2 per session per night window (NIGHT_CAP) and 2 per day window (DAY_CAP, ruled "keep it same as night", addendum 1609). His words, verbatim: "lets jump restarts to 5 per session".*
+
+RULINGS: R-CL935-1 (CL-935) — RULED by Hussain, 2026-12-22: *"lets jump restarts to 5 per session"*. adaptive_apex/governance/launcher.py NIGHT_CAP becomes 5 and DAY_CAP becomes 5, since addendum 1609 keeps the day cap the same as the night cap. Together with addendum 1870's IDLE_S of 10 minutes, these are the launcher constants to build. Every other clause of R-CL935-1 stands.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
