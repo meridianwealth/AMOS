@@ -127246,3 +127246,11 @@ RULINGS: R-CL1169-1 (CL-1169) — RULED by Hussain, 2026-12-22: *"leave it as it
 R-CL1170-1 (CL-1170) — RULED by Hussain, 2026-12-22: *"leave it as it is as well"*. G3' is not adopted, and g1_ready stays undated.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1836 — R-CL1170-1 restated on one RULINGS line; addendum 1835 put it on a second line, which the register does not read (2026-12-22)
+
+*Session amos-assistant, worktree wt-amos-assistant. Nothing new is ruled here. Addendum 1835's RULINGS line ended at its first line break, so CL-1170 was left off it. Hussain's words are from addendum 1834, unchanged.*
+
+RULINGS: R-CL1170-1 (CL-1170) — RULED by Hussain, 2026-12-22: *"leave it as it is as well"*. G3' is not adopted, and g1_ready stays undated.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
