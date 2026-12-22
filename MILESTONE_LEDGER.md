@@ -129292,3 +129292,24 @@ LEFTOVERS:
 FILES. `adaptive_apex/research/phase_ledger.py` (new), `scripts/run_phase_ledger.py` (new), `adaptive_apex/research/fold_refit.py`, `scripts/loop_background.py`, `tests/test_cl77_2_phase_ledger.py` (new), `research/data/R-CL77-2/` (new) (f8b6a69e). `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (64b31a46). Vault `05-build/open-items.md`: the CL-1555 row (99a354f2) and CL-77's status cell (610cbbf5). `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-22 (A9):* the commit that landed this addendum, 25ff2b78, says "Addendum 1889" in its message. The addendum is **1890**: 1889 was issued to A7 (CL-1069), and the number was retaken through `tools/addendum_number.py`. The CL-77 status cell first cited 1889 (vault 610cbbf5), and that citation is struck and corrected at vault 1e84018a. Skipped step: the number was not taken before the text was written (close-out act 1).
+
+## Addendum 1891 — F131-INTRADAY-HORIZON hand #9 (CL-1130, CL-1179): nothing to build, both rows were built under addendum 1769 and its dated note; the hand closes on that record, CL-1179 stays PROVISIONAL on R-CL1179-1, and the live T1 snapshot carries no interval_basis yet because the running release predates both builds (session A2, worktree wt-A2, 2026-12-22)
+
+**The hand.** F131-INTRADAY-HORIZON#9, rows CL-1130 and CL-1179, dispatched 2026-12-22 from batch B-2026-12-22c (Hussain, "do"). Hand #8's close F131-20261214T213322Z-526 (A11) was canceled by amos-assistant at 2026-12-22T19:19:38Z in the stale-close sweep (Hussain, "do"; R-CL1001-1 option A), read from `data/governance/close_queue.jsonl` in the live tree (evidence@18e525940df4).
+
+**What was found.** CL-1130's register Status reads FIXED 2026-12-14 (builds 88e2111a at intake, re-entry and T0, and 5f13c26f at T1; addendum 1769 and its dated note; A11). The T1 edit that hand #8 left waiting on A10's F14 claim of `scripts/t1_paper_run.py` is in the tree: `scripts/t1_paper_run.py` reads `intake.declared_interval` and writes `interval_basis`, landed at 5f13c26f (`git log -S`). No claim holds that file now (`tools/fold_claim.py status`). CL-1179's Status reads BUILT PROVISIONAL 2026-12-14 (88e2111a, R-CL1179-1 O1'). The fold note `adaptive_apex/governance/fold_notes/F131-INTRADAY-HORIZON.json` disposes both rows DONE (addendum 1769). `tools/handoff_check.py F131-INTRADAY-HORIZON --session A2 --no-tests` read R and B ok at 83314948. At HEAD 6e2b9a4d, `tests/test_cl1130_undeclared_interval.py` and `tests/test_cl1179_hunt_interval_exclusion.py` give 16 collected, 16 passed.
+
+**Measured on the live store (R4 clause c: absence of a measurement is not a value).** `data/tester/blocked_snapshot_t1.json` in the live tree, as_of 2026-12-22, carries the keys `as_of`, `blocked` and `station` and no `interval_basis`. That is not the fix failing: the current release is r20261207-0ba5bb7 (`tools/release.py status`), and neither 88e2111a nor 5f13c26f is an ancestor of 0ba5bb7 (`git merge-base --is-ancestor`). Addendum 1769 already names this as a release-cadence limit. Nothing in this hand measures the fix on a live run; that waits on an adoption.
+
+**R-CL1179-1.** Still PROVISIONAL: the ledger carries no ruling on it after addendum 1769, and `tools/rulings_tickets.py` lists CL-1179 as BUILT PROVISIONAL. It is not re-asked here (R2); it stands in amos-assistant's queue as A11 routed it.
+
+**Change.** None. No code, no figure.
+
+RULINGS: none yet; none needed (no code, no figure). R-CL1179-1 remains PROVISIONAL with Hussain, routed under addendum 1769.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* a strategy row with no declared interval was stepped as daily on a guess: built at intake, re-entry and T0 in 88e2111a and at T1 in 5f13c26f, re-verified at 6e2b9a4d. `FIXED CL-1130`
+* the hunt had no evidenced record of the bar sizes longer than a day: built PROVISIONAL in 88e2111a, R-CL1179-1 with Hussain. `RULING CL-1179`
+* the live T1 snapshot shows interval_basis only after a release carrying 88e2111a and 5f13c26f is adopted; whoever adopts reads blocked_snapshot_t1.json for the key. `LIMIT — release cadence, CL-244`
