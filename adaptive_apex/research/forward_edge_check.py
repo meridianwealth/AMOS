@@ -227,7 +227,8 @@ _UNSET = object()
 
 def edge_state(fresh: Sequence[float], *, block: int,
                breakeven=_UNSET, alpha: float = ALPHA,
-               dev_rho: Optional[float] = None, sesoi=_UNSET) -> EdgeReading:
+               dev_rho: Optional[float] = None, sesoi=_UNSET,
+               breakeven_why: Optional[str] = None) -> EdgeReading:
     """THE RULE. Block means m_1..m_n, their mean and sample variance, the
     uniform half-width hw. ABSENT iff mean + hw < SESOI; PRESENT iff
     mean - hw > 0; else UNDECIDED. Both bounds are per bar.
@@ -241,7 +242,15 @@ def edge_state(fresh: Sequence[float], *, block: int,
     direction. Above `RHO_CAP` the reading can never be ABSENT.
 
     `sesoi=` is the legacy keyword for `breakeven=` (F68 / CL-210); passing
-    both is refused, and passing neither is refused."""
+    both is refused, and passing neither is refused.
+
+    F68 / CL-1272 (session A2, 2026-12-21): `breakeven_why` is the caller's
+    CAUSE for a None break-even, and the basis carries it. The basis named
+    the cost registry whenever the break-even was None, while the one store
+    caller passes None for a strategy with NO T2 DEPLOYMENT, whatever the
+    registry can price: 55 of the 165 readings on record named a registry gap
+    that was not their cause. A caller that gives no cause gets a basis that
+    says so and names both candidates, never one as the cause."""
     if breakeven is _UNSET and sesoi is _UNSET:
         raise EdgeCheckMisuse("edge_state needs its break-even threshold")
     if breakeven is not _UNSET and sesoi is not _UNSET:
@@ -250,9 +259,12 @@ def edge_state(fresh: Sequence[float], *, block: int,
     bm = block_means(list(fresh), block)
     n = len(bm)
     if breakeven is None:
+        why = (str(breakeven_why) if breakeven_why else
+               "no cause given by the caller (the registry may not price this "
+               "instrument, or no cost was supplied)")
         return EdgeReading(UNDECIDED, n, block, None, None, None,
-                           "no break-even: the registry cannot price this "
-                           "instrument, so no edge can be called too small")
+                           f"no break-even: {why}; so no edge can be called "
+                           "too small")
     if breakeven <= 0:
         raise EdgeCheckMisuse("a non-positive break-even calls every dead edge "
                               "present-or-undecided and can never retire")
@@ -299,8 +311,12 @@ sesoi_per_bar = breakeven_per_bar
 
 def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
           verdict_on: str, round_trip_bps: Optional[float],
-          alpha: float = ALPHA) -> dict:
-    """One strategy's T-R14 reading from its frozen rule and its series."""
+          alpha: float = ALPHA, cost_why: Optional[str] = None) -> dict:
+    """One strategy's T-R14 reading from its frozen rule and its series.
+
+    F68 / CL-1272: `cost_why` is why `round_trip_bps` is None, from the
+    caller that read the cost; the reading's basis carries it (or, where the
+    cost is present, why no break-even could be formed from the dev trades)."""
     from adaptive_apex.research.held_book import replay_daily_returns
     from adaptive_apex.testing.t0_parity import _rule_signals
     series = list(series)
@@ -336,8 +352,15 @@ def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
             turn += abs(p - prev)
             prev = p
         trades = turn / 2.0
+    if round_trip_bps is None:
+        be_why = cost_why or "no round-trip cost was supplied for this strategy"
+    else:
+        be_why = (f"the round trip {float(round_trip_bps):.2f}bps is known but the "
+                  f"rule's dev history gives {trades} trade(s) over {len(dev)} bar(s) "
+                  "to spread it over")
     reading = edge_state(fresh, block=block, breakeven=breakeven_per_bar(
-        round_trip_bps, trades, len(dev)), alpha=alpha, dev_rho=dev_rho)
+        round_trip_bps, trades, len(dev)), alpha=alpha, dev_rho=dev_rho,
+        breakeven_why=be_why)
     out = reading.as_record()
     out.update(win)
     out.update({"verdict_on": verdict_on, "dev_trades": len(runs),
@@ -421,15 +444,22 @@ def edge_check_from_stores(repo, *, on: str) -> Callable[[Mapping], dict]:
         rs = load_research_series(str(inst), cache)
         dep = (_status.get(sid) or {}).get("deployment") or {}
         rt = (dep.get("dial_at_deployed") or {}).get("all_in_round_trip_bps")
-        out = check(family=fz["family"], params=fz.get("params", {}),
-                    series=rs.rows, verdict_on=vd, round_trip_bps=rt)
-        out["cost_basis"] = (
+        cost_basis = (
             f"all-in round trip {rt:.2f}bps at the deployed GBP "
             f"{dep.get('deployed_gbp')} (addendum 665, decision 3)"
             if rt is not None else
             "no deployed-size cost for this strategy ("
             + str(dep.get("why") or "no deployment row") [:120]
             + "): no break-even, so ABSENT cannot be read")
+        # F68 / CL-1272: the reading's basis names THIS cause (no T2
+        # deployment), never the cost registry it named before.
+        out = check(family=fz["family"], params=fz.get("params", {}),
+                    series=rs.rows, verdict_on=vd, round_trip_bps=rt,
+                    cost_why=None if rt is not None else
+                    "no T2 deployment carries a deployed-size cost for this "
+                    "strategy (" + str(dep.get("why") or "no deployment row")[:120]
+                    + "), whatever the registry can price")
+        out["cost_basis"] = cost_basis
         out["series_symbol"] = rs.symbol
         out["series_declared"] = rs.declared
         return out

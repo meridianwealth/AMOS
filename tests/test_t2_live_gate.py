@@ -109,10 +109,17 @@ class TestShortfall:
                               twin_fill=100.10, fees_bps=5.51,
                               filled_qty=0.5, ordered_qty=1.0,
                               close_after=101.0, side="buy")
-        assert s["delay"] == pytest.approx(10.0)      # twin vs decision
-        assert s["implicit"] == pytest.approx(20.0)   # live vs twin
-        assert s["explicit"] == 5.51
+        # F68 / CL-1197 (2026-12-21): every part is bps of the ORDER's paper
+        # notional, so the four sum to the shortfall; on this half fill the
+        # executed parts are halved. Was delay 10, implicit 20, explicit 5.51
+        # per FILLED unit beside an order-weighted opportunity: mixed bases.
+        assert s["delay"] == pytest.approx(5.0)       # twin vs decision, half filled
+        assert s["implicit"] == pytest.approx(10.0)   # live vs twin, half filled
+        assert s["explicit"] == pytest.approx(2.755)
         assert s["opportunity"] == pytest.approx(50.0)  # half unfilled
+        assert s["per_filled_unit"] == pytest.approx(
+            {"delay": 10.0, "implicit": 20.0, "explicit": 5.51})
+        assert s["total"] == pytest.approx(5.0 + 10.0 + 2.755 + 50.0)
         full = shortfall_vs_twin(decision_price=100.0, live_fill=100.3,
                                  twin_fill=100.1, fees_bps=5.51,
                                  filled_qty=1.0, ordered_qty=1.0,

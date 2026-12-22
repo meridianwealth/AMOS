@@ -233,17 +233,49 @@ def shortfall_vs_twin(*, decision_price: float, live_fill: float,
                       close_after: float, side: str) -> dict:
     """T-R2: live minus twin, in the four Perold parts (bps of decision
     price, adverse positive). The unfilled remainder is marked at the
-    close — an opportunity cost measured, not imagined."""
+    close — an opportunity cost measured, not imagined.
+
+    F68 / CL-1197 (session A2, 2026-12-21): ALL FOUR PARTS ARE ON ONE
+    DENOMINATOR, the ORDER's paper notional (decision price x ordered
+    quantity), so they sum to the implementation shortfall (Perold 1988).
+    Before, delay, implicit and explicit were bps per FILLED unit while
+    opportunity was weighted by the unfilled share of the ORDER: on a half
+    fill the four summed to 460 bps against the Perold figure of 355.1
+    (the register row's own arithmetic). The executed parts are now
+    weighted by the filled fraction; their per-filled-unit figures, which
+    a reader of execution quality wants, are kept under `per_filled_unit`
+    and named so, never summed with the opportunity part. `total` is the
+    sum. `fees_bps` stays bps of the FILLED notional at the fill price, the
+    estate's one fee convention (`exchange_rate_wire.realised_fill_cost`),
+    weighted by the filled fraction like the other executed parts; against
+    a Perold figure that puts the fee on the decision price it differs by
+    fees x (fill / decision - 1), 0.1 bps in the row's example (355.0
+    against 355.1). At a full fill every part is unchanged."""
     if side not in ("buy", "sell"):
         raise LiveGateMisuse("side must be buy or sell")
     sgn = 1.0 if side == "buy" else -1.0
     if ordered_qty <= 0 or filled_qty < 0 or filled_qty > ordered_qty:
         raise LiveGateMisuse("quantities must satisfy 0 <= filled <= "
                              "ordered, ordered > 0")
-    delay = sgn * (twin_fill - decision_price) / decision_price * 1e4
-    implicit = sgn * (live_fill - twin_fill) / decision_price * 1e4
+    delay_u = sgn * (twin_fill - decision_price) / decision_price * 1e4
+    implicit_u = sgn * (live_fill - twin_fill) / decision_price * 1e4
+    explicit_u = fees_bps
+    f = filled_qty / ordered_qty
     unfilled = ordered_qty - filled_qty
     opportunity = (sgn * (close_after - decision_price) / decision_price
                    * 1e4 * (unfilled / ordered_qty)) if unfilled else 0.0
-    return {"delay": delay, "explicit": fees_bps,
-            "implicit": implicit, "opportunity": opportunity}
+    delay, implicit, explicit = delay_u * f, implicit_u * f, explicit_u * f
+    return {"delay": delay, "explicit": explicit,
+            "implicit": implicit, "opportunity": opportunity,
+            "total": delay + explicit + implicit + opportunity,
+            "filled_fraction": f,
+            # nothing filled: no executed unit to state a cost per
+            "per_filled_unit": ({"delay": delay_u, "explicit": fees_bps,
+                                 "implicit": implicit_u} if filled_qty else None),
+            "basis": ("bps of the ORDER's paper notional (decision price x "
+                      "ordered qty): delay, implicit and explicit weighted by "
+                      "the filled fraction, opportunity by the unfilled; the "
+                      "four sum to `total` (Perold 1988). `per_filled_unit` is "
+                      "per executed unit (explicit as passed, on the filled "
+                      "notional) and is never summed with opportunity "
+                      "(F68 / CL-1197)")}

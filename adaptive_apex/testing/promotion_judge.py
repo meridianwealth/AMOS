@@ -103,6 +103,12 @@ class PrecisionResult:
     #: with the sample variance plugged in) where no range is declared, else "PrPl-EB [lo, hi]"
     #: (`testing/eb_width.py`). None below the floor.
     stop_basis: Optional[str] = None
+    #: F68 / CL-1102 (session A2, 2026-12-21): the UNITS of `limit` against the sample, recorded and
+    #: never deciding. (d)'s limit is 25% of the dial read as the ROUND TRIP (the ruled words, spec v3
+    #: T1_exit_up) while its sample is PER-FILL shortfalls and condition (c) halves the same dial
+    #: (`containment.contain_cost`). Whether the words mean the per-fill dial is section 51's question
+    #: (R-CL1102-1), never this build's. None where no gate computed it.
+    units: Optional[str] = None
 
 
 def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
@@ -129,12 +135,21 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     limit = 0.25 * cost_dial_bps
     if cost_dial_bps <= 0:
         raise JudgeMisuse("a non-positive cost dial cannot bound a ruler")
+    # F68 / CL-1102: both units on the record; the decision below is unchanged.
+    from dataclasses import replace as _replace
+    units = (f"limit {limit:.3f}bps = 25% of the cost dial {cost_dial_bps:.3f}bps read as the "
+             f"ROUND TRIP (the ruled words, testing spec v3 T1_exit_up) = 50% of the PER-FILL dial "
+             f"{cost_dial_bps / 2:.3f}bps; the sample is per-fill shortfalls, and condition (c) "
+             f"reads the same dial halved (containment.contain_cost). A per-fill reading of the "
+             f"words, 25% of {cost_dial_bps / 2:.3f}bps = {0.125 * cost_dial_bps:.3f}bps, is "
+             f"section 51's question R-CL1102-1 and is NOT applied (F68 / CL-1102)")
+    _tag = "; limit = 25% of the round-trip dial (CL-1102)"
     if shortfall_range_bps is not None and not (
             float(shortfall_range_bps[1]) > float(shortfall_range_bps[0])):
         raise JudgeMisuse(f"declared shortfall range {tuple(shortfall_range_bps)} is empty")
     if n < 30:
         return PrecisionResult(False, n, float("inf"), limit,
-                               f"n={n} below the 30 floor (T-R3)")
+                               f"n={n} below the 30 floor (T-R3)", units=units)
     m = sum(shortfalls_bps) / n
     var = sum((x - m) ** 2 for x in shortfalls_bps) / (n - 1)
     hw = 1.96 * math.sqrt(var / n)
@@ -157,8 +172,9 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     # floor (C3). ~~"anytime-valid (containment.uniform_half_width)"~~ overstated that.
     regime = "floor" if uniform_half_width(var, FLOOR_N) <= limit else "width"
     if shortfall_range_bps is not None:
-        return _eb_reading(list(shortfalls_bps), hw, limit,
-                           (float(shortfall_range_bps[0]), float(shortfall_range_bps[1])))
+        _r = _eb_reading(list(shortfalls_bps), hw, limit,
+                         (float(shortfall_range_bps[0]), float(shortfall_range_bps[1])))
+        return _replace(_r, reason=_r.reason + _tag, units=units)
     return PrecisionResult(stop_hw <= limit, n, hw, limit,
                            f"half-width {hw:.3f}bps vs limit "
                            f"{limit:.3f}bps at n={n} (stopping half-width "
@@ -166,7 +182,8 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
                            f"boundary with the sample variance plugged in "
                            f"(containment.uniform_half_width), not a coverage "
                            f"guarantee on skewed fills, R-CL1086-1; re-read "
-                           f"every cycle)", regime=regime, stop_basis="plug-in")
+                           f"every cycle){_tag}", regime=regime, stop_basis="plug-in",
+                           units=units)
 
 
 def _eb_reading(xs: list, hw: float, limit: float,

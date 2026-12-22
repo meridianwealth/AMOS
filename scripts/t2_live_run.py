@@ -920,6 +920,29 @@ from adaptive_apex.governance import jsonl_rows as _jsonl_lines_mod  # CL-672 (t
 #: order path below already states. The gate reads the RATE dial, which
 #: this does not touch (see cost_dial's module note).
 GBP_USD_A_PRIORI = 1.0
+#: *(F68 / CL-1185, session A2, 2026-12-21: no longer the rate the status row is
+#: priced at. It priced each deployed GBP notional as a USD order, so every flat
+#: fee at the deployed size read about 30% high (GBPUSD cached at 1.2983 on
+#: 2026-12-08). `_gbp_usd` reads the cached cross on or before the cycle day and
+#: records it, dated, on the status file; this 1:1 stands in ONLY where no cross is
+#: cached, and the record then says so. The live order path's own 1:1 (`qty =
+#: notional_gbp / price` above) is a venue-order line, outside this build.)*
+
+
+def _gbp_usd(as_of) -> tuple:
+    """(USD per GBP, record) on or before `as_of`, from the daily fx cache
+    (`budget_estimator.cached_gbp_rate`); the a-priori 1:1 only where no cross is
+    cached, NAMED on the record (F68 / CL-1185)."""
+    from adaptive_apex.testing.budget_estimator import cached_gbp_rate
+    day = str(as_of or READING_DAY)[:10]
+    fx, why = cached_gbp_rate("USD", on=day, cache_dir=REPO / "data" / "cache")
+    if fx is None:
+        return GBP_USD_A_PRIORI, {"usd_per_gbp": GBP_USD_A_PRIORI, "as_of": None,
+                                  "basis": (f"UNMEASURED: {why}; the a-priori 1:1 stands in "
+                                            "(F68 / CL-1185)")}
+    rate = 1.0 / fx.rate
+    return rate, {"usd_per_gbp": rate, "as_of": fx.as_of,
+                  "basis": f"cached GBPUSD on or before {day}: {why} (F68 / CL-1185)"}
 PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
 
 #: F132 / CL-522 (2026-11-04): the parsed rows of each strict JSONL store,
@@ -1182,14 +1205,22 @@ def _price_of(instrument: str, on) -> "float | None":
     return last * to_account if last and last > 0 else None
 
 
-def _median_dollar_volume(instrument: str) -> "float | None":
+def _median_dollar_volume(instrument: str, as_of: "str | None" = None,
+                          window: "int | None" = None,
+                          basis_out: "list | None" = None) -> "float | None":
     """The median daily close x volume from the stage-8 OHLCV cache, in the
     ACCOUNT's unit; None where the instrument has no OHLCV cache.
 
     F57 / CL-1343 (R-CL1343-1, PROVISIONAL): lifted out of `main` unchanged
     but for the series (the HELD one, `t0_parity.held_series`) and the unit
     (an LSE close is in pence, so x 1/100: read in pence it would floor the
-    capacity ceiling a hundred times too high)."""
+    capacity ceiling a hundred times too high).
+
+    F68 / CL-1192: the median is `budget_estimator.median_daily_notional`, which
+    reads crypto's quote-currency volume as the notional it is (never x price a
+    second time) and, given `as_of` and `window`, only the last `window` bars on
+    or before `as_of`. With neither it is the whole history, as before; the
+    capacity ceiling reads `_adv_gbp`, not this."""
     from adaptive_apex.testing.t0_parity import held_series
     symbol, to_account = held_series(instrument)
     safe = symbol.replace("/", "-").replace(".", "_")
@@ -1198,9 +1229,51 @@ def _median_dollar_volume(instrument: str) -> "float | None":
         return None
     import csv as _csv
     from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
-    dvs = sorted(float(r["close"]) * float(r["volume"]) * to_account for r in
-                 _csv.DictReader(read_shared_text(ohlcv, encoding="utf-8").splitlines()))
-    return dvs[len(dvs) // 2] if dvs else None
+    from adaptive_apex.testing.budget_estimator import median_daily_notional
+    # F68 / CL-1192 (2026-12-22): volume is split-adjusted and the close is raw (EODHD's
+    # methodology), so the close goes into post-split units by the vendor's own split
+    # records; a symbol that carries no splits (fx, crypto) reads none, and an equity whose
+    # records are not cached is read on the raw close with that said on the basis.
+    from adaptive_apex.data_vendors import split_records as _sr
+    if not _sr.applies_to(symbol):
+        splits = []
+    else:
+        _state, _recs = _sr.records_for(symbol)
+        splits = _recs if _state == _sr.PRESENT else None
+    med, _why = median_daily_notional(
+        _csv.DictReader(read_shared_text(ohlcv, encoding="utf-8").splitlines()),
+        symbol=symbol, to_account=to_account, on=as_of, window=window, splits=splits)
+    if basis_out is not None:
+        basis_out.append(_why)
+    return med
+
+
+def _adv_gbp(instrument: str, as_of) -> tuple:
+    """(ADV in GBP or None, basis) for the capacity ceiling: the median daily
+    notional over the last `ADV_WINDOW_BARS` bars on or before `as_of`, on the
+    HELD series, converted to GBP at the cached cross on or before `as_of`.
+    None with the reason where no cache, no usable bar or no cross exists, so
+    the ceiling reads UNMEASURED, never a figure in the wrong currency.
+    F68 / CL-1192, R-CL1192-1 W20 x C1, RULED (addendum 1809)."""
+    from adaptive_apex.testing.budget_estimator import ADV_WINDOW_BARS, cached_gbp_rate
+    from adaptive_apex.testing.t0_parity import held_series
+    from adaptive_apex.research.cell_cost import listing_currency
+    day = str(as_of or READING_DAY)[:10]
+    symbol, to_account = held_series(instrument)
+    _med_basis: list = []
+    med = _median_dollar_volume(instrument, as_of=day, window=ADV_WINDOW_BARS,
+                                basis_out=_med_basis)
+    if med is None:
+        return None, "no OHLCV cache or no usable bar on or before " + day
+    ccy, ccy_basis = (("GBP", "the held series in pence, to pounds") if to_account != 1.0
+                      else listing_currency(symbol))
+    fx, why = cached_gbp_rate(ccy, on=day, cache_dir=REPO / "data" / "cache")
+    if fx is None:
+        return None, f"ADV {med:.6g} {ccy or '?'} not converted: {why}; ceiling UNMEASURED"
+    return med * fx.rate, (f"median daily notional of the last {ADV_WINDOW_BARS} bars to {day} "
+                           f"on {symbol}, {med:.6g} {ccy} ({ccy_basis}) x {fx.rate:.6g} "
+                           f"{fx.pair} as of {fx.as_of} (R-CL1192-1, RULED addendum 1809); "
+                           + (_med_basis[0] if _med_basis else ""))
 
 
 def _budget_for(s: dict, cls: str, dial_bps: float,
@@ -1294,14 +1367,17 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     exposure_now = latest_exposure(tel_rows, sid)
     # ADV from the stage-8 OHLCV cache, if this instrument has one (F57 /
     # CL-1343: on the HELD series, in the account's unit)
-    adv = _median_dollar_volume(inst)
+    # F68 / CL-1192 (R-CL1192-1 W20 x C1, RULED addendum 1809): the last 20 bars to the
+    # cycle day, in GBP; the whole-history median in the quote currency is gone.
+    adv, adv_basis = _adv_gbp(inst, as_of)
+    _usd_per_gbp, _ = _gbp_usd(as_of)
     # F68 / CL-209 (2026-10-13): the floor from the REGISTRY at each size, as
     # of the cycle day (`budget_estimator.registry_cost_floor_gbp`), never the
     # undated flat-fee table, which floored AMD at GBP 33,626 that morning.
     venue = VENUE_BY_CLASS.get(cls, "ibkr")
     from adaptive_apex.testing.budget_estimator import registry_cost_floor_gbp
     floor = (registry_cost_floor_gbp(instrument=inst, on=as_of, venue=venue,
-                                     gbp_usd=GBP_USD_A_PRIORI,
+                                     gbp_usd=_usd_per_gbp,    # F68 / CL-1185
                                      share_price_usd=_price_of(inst, as_of))
              if as_of is not None else None)
     if floor is not None and floor.get("floor_gbp") is None:
@@ -1338,6 +1414,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         framework_notional_gbp=(framework or {}).get("deployed_gbp"),
         book_multiplier=(framework or {}).get("book_multiplier"))
     rec = asdict(est)
+    rec["adv_basis"] = adv_basis    # F68 / CL-1192: which bars, which currency, which rate
     #: the flat per side the sizer netted, bps, as a NUMBER beside the words:
     #: `health.cost_parity` compares it with this row's own restatement
     #: (None where nothing was netted, never 0.0, which would read "no fee").
@@ -1399,6 +1476,8 @@ def main() -> int:
     args = ap.parse_args()
     global READING_DAY
     READING_DAY = args.as_of
+    # F68 / CL-1185: the cycle's GBPUSD, read once and recorded on the status file
+    GBP_USD, _gbp_usd_rec = _gbp_usd(args.as_of)
 
     envelope = json.loads(ENVELOPE.read_text(encoding="utf-8"))
     # CL-395: the registry through its one reader, the ruled void list
@@ -1437,7 +1516,7 @@ def main() -> int:
     # still contributed its fills to its pool's n).
     dials, dial_absent = resolve_book(
         strategies, on=args.as_of,
-        notional_usd=float(envelope["pilot_notional_gbp"]) * GBP_USD_A_PRIORI,
+        notional_usd=float(envelope["pilot_notional_gbp"]) * GBP_USD,   # F68 / CL-1185
         legs_of=legs_of, price_of=_price_of)
     for sid, gap in dial_absent.items():
         status[sid] = {"state": "REFUSED",
@@ -1505,7 +1584,7 @@ def main() -> int:
         priceable, as_of=args.as_of,
         venue_of=lambda s: VENUE_BY_CLASS.get(class_of[s["strategy_id"]]),
         instrument_of=lambda s: legs_of(s)[0], f28_of=_f28_breakeven_bps,
-        price_of=_price_of, gbp_usd=GBP_USD_A_PRIORI)
+        price_of=_price_of, gbp_usd=GBP_USD)    # F68 / CL-1185
     book = {}
     # R-F02-1's band needs the multiplier in force: last cycle's, from the
     # status this run is about to replace (None on a first run).
@@ -1852,6 +1931,7 @@ def main() -> int:
                                              "book_es": {"fraction": _book_es[0],
                                                          "basis": _book_es[1]}},
                                "exchange_rates": exchange_rates,
+                               "gbp_usd": _gbp_usd_rec,    # F68 / CL-1185
                                "live_rows_without_shortfall": _live_without,
                                "live_settlement": _settlement,
                                # F135 / CL-536: what the client-id lookups found

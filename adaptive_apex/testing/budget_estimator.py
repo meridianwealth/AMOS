@@ -448,3 +448,127 @@ def paper_book_es(state_rows, trades, strategy_ids, *, judge_day: str):
              + (f"; left out for an unmarked step of x{UNMARKED_RESCALE:g} or more: {left_out}"
                 if left_out else ""))
     return frac, basis
+
+# ---------------------------------------------------------------------------
+# F68 / CL-1192 and CL-1185 (session A2, 2026-12-21): THE CEILING'S ADV AND THE
+# ACCOUNT'S RATE, READ ON ONE BASIS. Research: research/R-CL1192-1-adv-window-
+# and-currency.md (the four steps; gate scripts/mc_cl1192_adv_window.py).
+#
+# THE GAP (R3). The capacity ceiling read the median close x volume of the WHOLE
+# cached history (back to 1990), in the series' own quote currency, compared it
+# with GBP capital unconverted, and multiplied crypto's quote-currency volume by
+# price a second time; the T2 station priced each deployed GBP notional as USD
+# at an a-priori 1:1. On 2026-12-21 the whole-history median put PME.AU NOT
+# VIABLE (ceiling GBP 604 under floor 883) and would have put the live ISUS
+# pilot at GBP 179.81 under its floor of 487 on the next run.
+#
+# WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE. The window ends at the as-of
+# day (a replay for an earlier day reads no later bar); the rate is the cached
+# cross ON OR BEFORE the as-of day and is returned WITH its date (`FxRate`), so
+# every figure built on it says which rate it stands on; a missing cross is a
+# stated gap (None and why), never a stand-in; crypto goes through
+# `impact_estimate.daily_notional`, which also refuses an implausible notional.
+# ---------------------------------------------------------------------------
+
+#: R-CL1192-1, RULED by Hussain 2026-12-21 (addendum 1809, "1,2,3 recommendation taken"): the ceiling's ADV is the
+#: median over the last 20 bars on or before the as-of day. PRIMARY SOURCES CITED:
+#: SEC Rule 10b-18(a)(1) ("the four calendar weeks preceding the week"), Rule
+#: 144(e)(1)(ii) (four calendar weeks) and the SEC's 2022 Rule 22e-4 proposal
+#: ("the preceding 20 business days"), research note section 3.
+ADV_WINDOW_BARS = 20
+
+
+def cached_gbp_rate(currency: str, *, on: str, cache_dir):
+    """(FxRate or None, why): GBP per ONE unit of `currency`, from the daily fx
+    cache on or before `on` (`{CCY}USD_FOREX_daily.csv`, else `USD{CCY}`
+    inverted, read by `series.seam_repair.cache_usd_leg`, the existing reader).
+    The rate is dated by the OLDER of its two legs. GBP is 1.0 by identity."""
+    from adaptive_apex.runtime.sizing import FxRate
+    from adaptive_apex.series.seam_repair import cache_usd_leg
+    ccy = str(currency or "").upper().strip()
+    day = str(on)[:10]
+    if not ccy:
+        return None, "no currency declared for the series"
+    if ccy == "GBP":
+        return FxRate(pair="GBP/GBP", rate=1.0, as_of=day), "GBP: identity"
+    leg = cache_usd_leg(str(cache_dir))
+
+    def usd_per(c):
+        if c == "USD":
+            return 1.0, day
+        got = leg(c)
+        if not got:
+            return None, None
+        past = [d for d in got[0] if d <= day]
+        if not past:
+            return None, None
+        d = max(past)
+        return got[0][d], d
+
+    u_ccy, d_ccy = usd_per(ccy)
+    u_gbp, d_gbp = usd_per("GBP")
+    if u_ccy is None:
+        return None, f"no {ccy}/USD cross cached on or before {day}"
+    if u_gbp is None:
+        return None, f"no GBP/USD cross cached on or before {day}"
+    as_of = min(d_ccy, d_gbp)
+    return (FxRate(pair=f"{ccy}/GBP", rate=u_ccy / u_gbp, as_of=as_of),
+            f"{ccy}USD {u_ccy:.6g} ({d_ccy}) / GBPUSD {u_gbp:.6g} ({d_gbp})")
+
+
+def median_daily_notional(rows, *, symbol: str, to_account: float = 1.0,
+                          on: Optional[str] = None,
+                          window: Optional[int] = None,
+                          splits=None) -> Tuple[Optional[float], str]:
+    """(median daily traded notional in the series' account-unit currency, basis).
+    `rows` are the OHLCV cache's dict rows. Only bars dated on or before `on`
+    (when given) are read; `window` keeps the last N of them (None: all). A
+    zero-volume bar is KEPT as a zero (a halt lowers the median: the
+    conservative direction, R-CL1192-1 step 3); a crypto row's volume is its
+    quote-currency notional already (`impact_estimate.daily_notional`).
+
+    SPLITS (F68 / CL-1192, 2026-12-22; amos-assistant relaying Hussain's EODHD methodology text,
+    vendor grade B: *"Multiply volume, which is split-adjusted, by a split-adjusted price ... Do not
+    multiply it by raw close or by adjusted_close"*; OHLC is raw, volume is split-adjusted). Each
+    bar's raw close is put in post-split units by the product of the CRSP-form `factor` of every
+    split record (`split_records.records_for`) dated AFTER that bar, so price and volume are in one
+    share unit. `splits=None` means no record was read and the raw close is used: correct only where
+    no split falls after the bar, and the basis says so. A crypto row ignores price (its volume is
+    notional already)."""
+    from adaptive_apex.execution.impact_estimate import ImpactMisuse, daily_notional
+    day = str(on)[:10] if on is not None else None
+    recs = sorted(((str(x.effective_date)[:10], float(x.factor)) for x in (splits or [])))
+    vals = []
+    for r in rows:
+        if day is not None and str(r.get("date") or "")[:10] > day:
+            continue
+        try:
+            c, v = float(r["close"]), float(r["volume"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if c <= 0 or v < 0:
+            continue
+        if v == 0:
+            vals.append(0.0)
+            continue
+        d = str(r.get("date") or "")[:10]
+        for eff, fac in recs:
+            if eff > d:
+                c *= fac
+        try:
+            vals.append(daily_notional(c, v, instrument=symbol) * to_account)
+        except ImpactMisuse as exc:
+            return None, f"volume units refused: {exc}"[:240]
+    if window is not None:
+        vals = vals[-int(window):]
+    if not vals:
+        return None, "no usable bar on or before the as-of day"
+    srt = sorted(vals)
+    return srt[len(srt) // 2], (f"median of {len(vals)} bar(s)"
+                                + (f" (window {window})" if window is not None else
+                                   " (whole history)")
+                                + (f" to {day}" if day else "")
+                                + ("; split records NOT READ: raw close x split-adjusted "
+                                   "volume, right only where no split follows a bar"
+                                   if splits is None else
+                                   f"; close in post-split units by {len(recs)} split record(s)"))
