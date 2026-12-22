@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1484-1-withholding-basis-across-stages.md",
+ "rows": [
+  {
+   "key": "38c5de9720b5ff72",
+   "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/2020_gips_standards_firms.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned only compressed streams; no verbatim text readable",
+   "run": "e069df31-8619-41e3-adfc-a8071d312b7c"
+  },
+  {
+   "key": "7b1d451b417c3187",
+   "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/2020_gips_standards_firms.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Same PDF unreadable; 8.C.4 and sample reports unverified",
+   "run": "e069df31-8619-41e3-adfc-a8071d312b7c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e069df31-8619-41e3-adfc-a8071d312b7c",
+   "cost_usd": 0.1024006,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

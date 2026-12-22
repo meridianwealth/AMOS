@@ -1,0 +1,31 @@
+GIPS 2020 for Firms, https://www.gipsstandards.org/wp-content/uploads/2021/03/2020_gips_standards_firms.pdf
+pdf sha256 9c45d87dfc8b653e22839fac8cb0db6f29e402ecb10a4c65ce30e461231d5532, 146 pages, text extracted with pypdf on 2026-12-22 (session A2).
+Verbatim excerpts, by line of the extracted text:
+
+--- extracted lines 994,997
+2.B.3 Accrual accounting should be used for dividends (as of the ex-dividend date).
+2.B.4 The firm should accrue investment management fees.
+2.B.5 Returns should be calculated net of non-reclaimable withholding taxes on dividends, 
+interest, and capital gains. Reclaimable withholding taxes should be accrued.
+--- extracted lines 1403,1406
+4.C.25 The firm must disclose if composite returns are gross or net of withholding taxes, 
+if material.
+4.C.26 The firm must disclose if benchmark returns are net of withholding taxes if this 
+information is available.
+--- extracted lines 2723,2726
+8.C.4 The firm must present benchmark returns for the same benchmark as presented 
+in the corresponding gips composite report, if the corresponding gips composite 
+report includes benchmark returns. Benchmark returns must be of the same return 
+type (time-weighted returns or money-weighted returns), in the same currency, 
+--- extracted lines 3469,3471
+7. Gross-of-fees returns are presented before management and custodial fees but after all trad-
+ing expenses. Composite and benchmark returns are presented gross of non-reclaimable 
+withholding taxes. Net-of-fees returns are calculated by deducting a model management fee 
+--- extracted lines 3557,3559
+Gross returns are gross of management fees, custodial fees, and withholding taxes but 
+net of all transaction costs. Net returns are net of actual management fees and transac-
+tion costs but gross of custodial fees and withholding taxes.
+--- extracted lines 3997,3999
+5. Composite returns are presented both gross and net of management fees. All composite 
+returns are net of transaction costs and gross of withholding taxes, if any, and reflect the 
+reinvestment of income and other earnings. The composite net-of-fees returns are cal-

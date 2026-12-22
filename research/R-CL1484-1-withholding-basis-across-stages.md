@@ -254,16 +254,38 @@ not the API-first `get_daily`.
 ### 6.1 What the results say, including what they say against the recommendation
 
 * **The harm cannot reach the envelope reader on 24 of 29 legs.** `forward_feedback` skips a leg with no dial by name
-  (*"dial never measured at creation"*). Where the dial exists, the gap is about 1/70 of the closest margin. This
+  (*"dial never measured at creation"*). ~~Where the dial exists, the gap is about 1/70 of the closest margin.~~ (struck 2026-12-22, see the dated note below) This
   supports N0+.
 * **Against N0+:** M1 is not measured where it matters. The rule-driven legs have too few ex-dates. A step-3 bar that
   the stores cannot yet reach is a bar that has not cleared, not one that was passed.
 * **Latent (step 1, 2.1):** W15 is not in the running release, so no harm is live today.
 * **So the recommendation stays N0+, chosen a priori (R1), and is NOT strengthened by data.** N2b is the alternative. A
-  re-measure is owed once the rule-driven `.US` legs reach 30 post-admission ex-dates between them. At about 2 a year
-  per leg over 7 legs, that is roughly 2 years: a dated trigger for the decay record, not a reason to wait.
+  re-measure is owed once the rule-driven `.US` legs reach 30 post-admission ex-dates between them. ~~At about 2 a year
+  per leg over 7 legs, that is roughly 2 years~~ (withdrawn 2026-12-22, section 7): a dated trigger for the decay record, not a reason to wait.
 
 **Agreement:** the three legs AGREE that no harm is live now. Code: W15 is not in the release, and the envelope reader
 skips legs with no dial. Ruled intent: CL-1111 keeps T1 net. Source: GIPS (B) asks only for disclosure. They DISAGREE
 on certainty: the stores cannot yet measure the flip rate the step-3 bar names, so the choice between N0+ and N2b rests
 on a priori reasoning plus GIPS, not on data.
+
+
+## 7. Dated note, 2026-12-22 (A2): two step-4 figures corrected, and the GIPS text read raw
+
+`tools/verify_claims.py` (record `research/R-CL1484-1-withholding-basis-across-stages.verify.json`) read one claim
+WRONG and one UNVERIFIABLE. Both are corrected here from the results record's per-leg rows.
+
+* **"about 1/70 of the closest margin" was WRONG, and is struck above.** It set the largest drag on ANY leg (0.0044,
+  on a leg with no dial) against the closest margin (0.32, S-BG-10924, whose drag is 0, an ADR exception). On the legs
+  that HAVE a dial, the largest drag is 0.00065 (S-BG-11265: dial 0.459, observed drawdown 0.138, margin 0.321). That is
+  **about 1/500 of its own margin.** The conclusion is unchanged, and stronger: the gap cannot move the envelope reader
+  on any measured leg.
+* **"At about 2 a year per leg over 7 legs, that is roughly 2 years" was UNVERIFIABLE, and is withdrawn.** From the
+  record: of the 7 rule-driven legs, 3 are ADR exceptions (credited gross, never taxed), and 2 (S-BG-0238 and
+  S-BG-0239) took no ex-date in 79 bars. Only S-BG-11265 and S-BG-14325 took one each, in 65 and 62 bars, which is
+  quarterly. So about **8 taxed ex-dates a year**, and the re-measure trigger of 30 is about **3.75 years** away at
+  today's legs. It comes sooner as rule-driven `.US` dividend payers are admitted. The trigger is the count, not the date.
+* **GIPS read raw.** `tools/refetch_check.py` read both GIPS rows UNFETCHABLE (*"PDF returned only compressed
+  streams"*). The PDF was downloaded raw and its text extracted with pypdf (146 pages, sha256 9c45d87dfc8b653e). Every
+  quoted provision (2.B.5, 4.C.25, 4.C.26, 8.C.4 and the sample-report disclosures) is kept verbatim, with its line
+  number in the extracted text, in `research/cl1484/gips2020_excerpts.txt`. The rows are read in full, not from a
+  summary (addendum 1833).

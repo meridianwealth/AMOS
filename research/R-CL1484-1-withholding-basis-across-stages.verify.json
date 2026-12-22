@@ -1,0 +1,305 @@
+{
+ "version": 1,
+ "note": "research/R-CL1484-1-withholding-basis-across-stages.md",
+ "claims": [
+  {
+   "key": "017dccd511b5caf0",
+   "claim": "The harm cannot reach the envelope reader on 24 of 29 legs. forward_feedback skips a leg with no dial by name (\"dial never measured at creation\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/forward_feedback.py",
+   "why": "skips with 'dial never measured at creation'",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "1041370bc5ca3ad7",
+   "claim": "0 of 2 cannot show a rate below the 1% bar: the rule-of-three bound on 0 of 2 is about 100%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "2 ex-dates on rule legs; rule-of-three arithmetic holds",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "116defe85e9d81fe",
+   "claim": "scripts/t1_paper_run.py hands _step the series returned by withholding.for_step, so T1's SIGNALS, equity and drawdown are all computed on the net series.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/t1_paper_run.py",
+   "why": "for_step output passed as series; _step derives signals and closes from it",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "17c7479096dbea97",
+   "claim": "Where the dial exists, the gap is about 1/70 of the closest margin.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "dial legs give ~1/490; 1/70 uses COST's drag, which has no dial",
+   "run": "871d7c2b-7f26-4df0-bea2-77817bfeef1e"
+  },
+  {
+   "key": "1b231358ce7a42dc",
+   "claim": "M1, signal flips. Over the stores' .US daily T1 legs, the share of ex-dates on which the gross and net series give a different signal exceeds 1%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1484_withholding_basis.py",
+   "why": "M1_BAR = 0.01, material if M1 exceeds it",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "1d1797b373d06643",
+   "claim": "24 of 29 are UNMEASURED: they have no bad-luck dial, and 22 of those are the HOLD- buy-and-hold legs, which carry no F28 block.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "24 unmeasured_m2, 22 of them HOLD legs",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "242e4db31d42baa3",
+   "claim": "id: N0+; holds: T1 books net (GIPS 2.B.5's \"should\"). Each cross-stage reader (forward feedback, scorecard, decay monitor) writes a return_basis field: \"T1 net of 15% .US withholding against creation gross\", which is GIPS 4.C.25's disclosur",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "N0+ option text only in research note",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "270c94106e3ef7bf",
+   "claim": "M1. Measured on all 29: 0 flips on 18 post-admission ex-dates, and 0 differing signals on all 1,267 post-admission bars.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "18 ex-dates, 1267 bars, zero flips",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "2b9ace4ea306c55f",
+   "claim": "Plants. P-FLIP is RED and T-NODIV is GREEN on all three seeds, so the gate can see a flip.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "P-FLIP_RED and T-NODIV_GREEN true on all seeds",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "step label only in note; commit titles agree",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "4b043ee7cd250d6b",
+   "claim": "The smallest margin, dial minus observed drawdown, is 0.32 (S-BG-10924), against a largest drag of 0.0044 on any leg.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "10924 margin 0.317; max_drag 0.0044",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "4e863ed0fe83c652",
+   "claim": "The record is artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json (sha256 01bab92f60ed94c1).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "file exists; could not compute sha256 without bash",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "511b7389b66f6ef6",
+   "claim": "N2b is recommended instead if step 4 finds the gap MATERIAL. The bar is fixed here, before step 4 runs, and chosen a priori:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "recommendation text only in research note",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "60b074ac111f6dc9",
+   "claim": "N2a, add-back. Record each ex-date's factor and whether the leg was held, and rebuild a gross equity by dividing it back out.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "option text only in research note",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "703674f3b4e51c3a",
+   "claim": "M2. Measured on 5 legs, 0 near.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "M2_measured 5, M2 0",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "709581608d58a92d",
+   "claim": "What this does not do. It does not reopen CL-1111 (T1 stays net), and it does not re-judge the library (N1 is dropped).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "scope statement only in research note",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "747a5116c8a25f1a",
+   "claim": "A step-3 bar that the stores cannot yet reach is a bar that has not cleared, not one that was passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "verdict NOT MEASURED, not_measured true, so bar not cleared",
+   "run": "871d7c2b-7f26-4df0-bea2-77817bfeef1e"
+  },
+  {
+   "key": "859647d48149233c",
+   "claim": "Reasoning: at 1% the trade-count reading moves by more than T1_exit_up's own rounding of the count.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "reasoning appears only in research note",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "8c777aafcfd5d5be",
+   "claim": "Store leg (29 .US T1 strategies):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "us_legs is 29",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "931e0363df877f9f",
+   "claim": "Two corrections made to the gate before it was committed and before any store run, found by reading the rule. The breakout params are N/M, not lookback.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1484_withholding_basis.py",
+   "why": "world returns params N and M, not lookback",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "994e65939b4b26c2",
+   "claim": "Under the pre-registration M1 reads 0 and \"not material\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "M1 0.0, material false",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "99fc50f7ca50bf48",
+   "claim": "Ruled intent: CL-1111 keeps T1 net.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1767: CL-1111 W15 keeps T1 net, built PROVISIONAL",
+   "run": "871d7c2b-7f26-4df0-bea2-77817bfeef1e"
+  },
+  {
+   "key": "9b32ba5d2a37b445",
+   "claim": "The 7 rule-driven legs hold only 2 ex-dates between them (S-BG-11265 rsi_reversion, S-BG-14325 stoch_rsi;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "7 rule legs, 2 ex-dates: 11265 rsi, 14325 stoch_rsi",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "a50855283d58d2d1",
+   "claim": "At about 2 a year per leg over 7 legs, that is roughly 2 years: a dated trigger for the decay record, not a reason to wait.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "7 legs match; 2-a-year rate has no primary source",
+   "run": "871d7c2b-7f26-4df0-bea2-77817bfeef1e"
+  },
+  {
+   "key": "aab3e27b19775547",
+   "claim": "And a close at 1.001x the prior high breaks out on both series, so the plant parks the raw close in [1 − y, 1 − 0.85y) of the high, with no position held the bar before.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1484_withholding_basis.py",
+   "why": "close parked at 0.972 of high within stated range",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "aade3d3178992913",
+   "claim": "Run. Seeds 1484, 20261222 and fresh seed 7731484, on the live tree, read-only, 2026-12-22.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "three seeds present; live-tree claim unchecked",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "b0a96a660d4e8567",
+   "claim": "They DISAGREE on certainty: the stores cannot yet measure the flip rate the step-3 bar names, so the choice between N0+ and N2b rests on a priori reasoning plus GIPS, not on data.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:55088c8bc",
+   "why": "verdict NOT MEASURED; N0+ chosen a priori; GIPS cited",
+   "run": "871d7c2b-7f26-4df0-bea2-77817bfeef1e"
+  },
+  {
+   "key": "c1ce01bf8a730ec6",
+   "claim": "But 22 of the 29 are buy-and-hold, whose signal is 1 on every bar and cannot flip, and 16 of the 18 ex-dates fall on them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "22 buy_and_hold legs holding 16 of 18 ex-dates",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "c5cf9ea2f3d5b5d8",
+   "claim": "The pre-registration's declared deviation stands: the gross series is read through withholding._ohlcv_rows (cache only), not the API-first get_daily.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1484_withholding_basis.py",
+   "why": "reads withholding._ohlcv_rows from cache, declared in docstring",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  },
+  {
+   "key": "d0d20892ab67aafc",
+   "claim": "A re-measure is owed once the rule-driven .US legs reach 30 post-admission ex-dates between them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:55088c8bc",
+   "why": "commit sets re-measure trigger at 30 rule-driven ex-dates",
+   "run": "871d7c2b-7f26-4df0-bea2-77817bfeef1e"
+  },
+  {
+   "key": "f241a113c6712c77",
+   "claim": "3 of the 7 are ADR exceptions credited gross).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
+   "why": "three rule legs in EXCEPTION state",
+   "run": "330409f3-7c01-464b-92da-e30e7e24395c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "330409f3-7c01-464b-92da-e30e7e24395c",
+   "cost_usd": 0.37059029999999993,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "871d7c2b-7f26-4df0-bea2-77817bfeef1e",
+   "cost_usd": 0.2991842,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
