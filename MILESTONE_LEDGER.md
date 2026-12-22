@@ -127644,3 +127644,77 @@ LEFTOVERS:
 - 421 of 807 breadth names have no cached split record, so the door reads nothing for them (CL-1442's reach, unchanged) `CL-1480`
 
 FILES. `adaptive_apex/data_vendors/aux_feeds.py`, `adaptive_apex/data_vendors/breadth_pit_feed.py`, `adaptive_apex/governance/adjusted_reader_census.py`, `adaptive_apex/research/pit_companion.py`, `scripts/build_breadth_series.py`, `tests/test_cl1480_breadth_break_reading.py` (new), `tests/test_cl1474_adjusted_reader_census.py`, `research/R-CL1480-breadth-break-reading.md` (new), `research/data/R-CL1480/` at 19d83335; `adaptive_apex/data_vendors/aux_feeds.py`, `tests/test_cl1480_breadth_break_reading.py` at 36326c14; the note's sources at 181fd0a8; the two blast records under `research/data/R-CL1480/` with this addendum; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1848 — F353 / CL-1477 FIXED at 4f0dec2f + 8de26bc7: cache pairs left below the provenance schema are named and retired losslessly, and the live cache now reads 0 refused sidecars, which meets L04's last clause (session A11, worktree wt-A11, 2026-12-22)
+
+**The gap (R3).** A cache pair gets the provenance schema only when something fetches its series again. Fourteen
+pairs that no loop visits (written 2026-08-30 to 2026-09-25) stayed UNDECLARED for good. They held L04
+`CR-BARCLOSE-OWNER` open on its clause *"`scripts/measure_barclose.py` reads 0 cache sidecars UNDECLARED"*, and a
+reader without `refresh` was served them as a HIT, months stale or, for the delisted names, years stale.
+`research/R-CL1477-legacy-sidecars.md` routes it: R4 step 4 answered, because no refresher reads them and the loops
+moved to the OHLCV door.
+
+**What was built.**
+* `adaptive_apex/data_vendors/legacy_pairs.py` has three parts:
+  * `census` names every pair of a cache ROOT whose sidecar `provenance_from_text` refuses.
+  * `retire` archives those pairs through `governance/store_archive.py` into a new folder and proves the archive
+    restores. It removes nothing.
+  * `remove_retired` proves the archive again. Under each pair's own lock, it then removes only pairs still
+    byte-equal to the archive. A pair re-published since is SKIPPED and a moved one is REFUSED.
+* The module never back-fills a sidecar.
+* `scripts/retire_legacy_pairs.py` invokes it. `scripts/measure_barclose.py` now NAMES the refused pairs.
+* The archive `artifacts/cl1477_legacy_pairs_2026-12-22/` (28 files, 14 pairs) was committed in 4f0dec2f BEFORE
+  the removal, following the CL-702 precedent (addendum 1539).
+
+**What it does that the check does not require.**
+* The retired bytes stay restorable.
+* It refuses to remove a pair that moved after the archive.
+* It never touches a pair the loader accepts.
+* It names the residue of any FUTURE schema bump in `measure_barclose`'s own output.
+
+**On the live cache.** The removal ran after 4f0dec2f: 14 retired, 0 skipped, 0 refused. The re-measure
+(`research/data/R-CL1477/measure_barclose_conformance_after_2026-12-22.json`) reads 3,681 sidecars, all 3,681
+meeting the whole schema, with `pairs_the_loader_refuses` = []. It read 14 of 3,695 on 2026-12-21 (addendum
+1804) and 3,087 of 3,087 on 2026-10-05 (addendum 588). **L04's last clause is met.**
+
+**Break test F353-LEGACY-SIDECARS-NEVER-REFETCHED#1**: 6 items evidenced and 1 skipped (AST: no source is read).
+One catch was made in the test:
+* The cache's subfolder stores keep their own sidecar schemas: `binance_ohlcv`, `splits`, `presample`,
+  `fx_candles` and `minutes`.
+* So the loader "refuses" 1,342 sidecars it never governs, and a census pointed there would have named whole
+  stores as residue.
+* Nothing was removed, because the live run was on the root.
+* Fixed in 8de26bc7 (`_require_store`: a cache root only). Plant: `test_a_subfolder_store_with_its_own_sidecar_schema_is_refused`.
+
+**Two corrections to the row (R4 clause (a)).**
+* Five of the names are delisted, not four: JO's last bar is 2023-07-21.
+* The underscore file naming is `market_data.cache_path`'s CURRENT spelling, not an old one.
+
+**Residual, named.** At the removal, the remote's branch stood at ef0e478c, behind 4f0dec2f. Until the next
+promotion push, the archive lives only in this repository's object store, which a wholesale cache delete cannot
+touch.
+
+**Learn (step 23).** I wrote the census against one folder and tested it on one folder. The world-size item found
+that "the cache" is six stores with five schemas. A census over a store's files has to be scoped to the store
+whose schema it applies. Here that store is named by its writer, `market_data.CACHE`, never by a glob.
+
+**Tests.**
+* `tests/test_cl1477_legacy_pairs.py`: 14 collected, 14 passed. In a `git archive` export of 79915398c with the
+  module absent, 13 failed and 1 passed (the twin).
+* Peers' cache, archiver and loader pins: 173 collected, 173 passed.
+* Focused set (`tools/suite_time.py focused --scanners`): 1,093 collected; 1,082 passed, 2 failed and 9 xfailed.
+  Both failures were OWN and are fixed in 4f0dec2f:
+  * the CL-981 UTF-8 census on the new script;
+  * the scenario-decline control on the new module, re-read with HARVEST NIL in
+    `adaptive_apex/scenarios/decline_staleness.py`.
+* The decline control still reads `execution/key_turn.py` ARRIVED. That is PEER: A9's F28 commit b1cd1006 added
+  the module, and its re-read is owed by that build.
+* Live lane: 4 collected, 4 passed.
+
+LEFTOVERS:
+* the cache door serves a pre-schema pair as a HIT to a reader without refresh (G2 in the note; changing it moves every cached-bars-only replay): `LIMIT CL-1477`
+* the census is not scheduled, so a future schema bump is named only when measure_barclose runs: `LIMIT CL-1477`
+
+RULINGS: none yet. The row is `eng` with no ruling owed. The removal acts on a disposable cache (addendum 132).
+
+FILES. `adaptive_apex/data_vendors/legacy_pairs.py`, `scripts/retire_legacy_pairs.py`, `scripts/measure_barclose.py`, `tests/test_cl1477_legacy_pairs.py`, `adaptive_apex/scenarios/decline_staleness.py`, `artifacts/cl1477_legacy_pairs_2026-12-22/`, `research/R-CL1477-legacy-sidecars.md`, `research/data/R-CL1477/` (4f0dec2f, 8de26bc7); `MILESTONE_LEDGER.md` (this addendum).
