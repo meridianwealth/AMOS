@@ -1,6 +1,5 @@
 # R-CL1416-3: the three readings G3 rests on (unread phase, settle rule, fabric-ledger log): four steps
 
-**Four-step: step 3 of 4**
 
 Session A5, worktree wt-A5, 2026-12-22. Cluster F336-CREATION-OFF-TABLE-SOURCE, row CL-1416. The build is 303ea795
 (ledger addendum 1876, note `research/R-CL1416-g3-comparison.md`). It was built PROVISIONAL on three self-resolved
@@ -14,6 +13,8 @@ re-asked (R2).
   L1).
 - **P3:** where the comparison is logged, given *"The comparison and any cutover are logged as a research-lane
   phase-boundary event in the fabric ledger and this file's directory"*.
+
+**Four-step: step 1 of 4**
 
 ## 1. Step 1 — break EVERY option alone, on our stores
 
@@ -72,6 +73,8 @@ The upper bounds are wider, because snapshots are days apart, up to 14 days.
   `cost_vector` whatever its kind. Measured: 11 modules under `adaptive_apex/` and `scripts/` name `FabricEvent`
   members or `BUDGET_REALLOCATION` (grep, 2026-12-22). This is a mislabelled event in a ledger those modules fold.
 
+**Four-step: step 2 of 4**
+
 ## 2. Step 2 — research at each break, graded, quoted
 
 | Grade | Source | Verbatim | Bears on |
@@ -91,6 +94,8 @@ The upper bounds are wider, because snapshots are days apart, up to 14 days.
   section 2.3 names the two failure modes S1 and S2 trade between. Accumulating mode is the shape S1 already has.
   The other-way passages bound how long S1 should wait: one tick, not a fitted lag.
 - **P3:** no external source. The constraint is the enum's own text (step 1, L2).
+
+**Four-step: step 3 of 4**
 
 ## 3. Step 3 — refine, and the recommendation
 
@@ -112,3 +117,58 @@ The upper bounds are wider, because snapshots are days apart, up to 14 days.
 **Deciding inputs:**
 - `research/data/R-CL1416/r3_step1_pool_lag_2026-12-22.txt`
 - the creation loop's progress days in 2026-Q4 (`data/loop_state/bg_progress.jsonl`)
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate is written or run. The gate, `scripts/mc_r_cl1416_3_settle.py`, is committed
+alone after this, then run, and the results cite this commit. It tests P2 only. P1 and P3 are readings of words,
+with no figure to simulate; their breaks are in step 1.
+
+**Question.** At the scale and lateness our stores show, does S1' settle a closed phase on the same (b) verdict a
+complete read would give, at least as often as S1 and S2?
+
+**Inputs, measured by the gate at run time (derived from data):**
+- the arrival-lag distribution: the lower-bound histogram in
+  `research/data/R-CL1416/r3_step1_pool_lag_2026-12-22.txt`, with the upper-bound histogram run as a sensitivity;
+- the creation loop's down-day rate q: the share of days from 2026-10-13 (the first day `bg_progress.jsonl` rows
+  carry `t`) to 2026-12-21 with no progress row, read from the live store.
+
+**Inputs, fixed now (derived from data, 1807's live measure, window 2026-10-01..2026-12-21, 82 days):**
+- 13,185 incumbent screen episodes, about 161 a day;
+- the table's share is 1,212 of 11,461 sign episodes, 0.106;
+- the incumbent's sign yield is 8,643/11,461, 0.754.
+
+**Simulation (chosen a priori).**
+- One phase is 92 days. Rows dated in its first 84 days have all arrived by the boundary, so only their counts
+  enter. Each row dated in its last 8 days arrives at its date plus a lag drawn from the distribution.
+- An arrival that falls on a down day (probability q, independently per day after the boundary) moves to the
+  next up day.
+- The read at tick k (k = 0 at the boundary) includes arrivals up to day k-1.
+- The table's true rate is 0.754 × (1 + d) and the off-table rate keeps the incumbent's rate at 0.754, for d in
+  {-0.02, -0.01, 0, +0.01, +0.02}. Near a tie is where lateness can decide.
+- Verdict: the table's yield is at least the incumbent's (ties pass), the pre-registration's (b) on one stratum.
+- 2,000 phases per (seed, d). Seeds: fixed 1416 and 1876, plus a fresh seed, the run day as YYYYMMDD.
+- Rules:
+  - S2 = read 0;
+  - S1 = the first k ≥ 1 whose read equals read k-1;
+  - S1' = S1 and day k-1 was an up day.
+  A rule that has not settled by k = 30 is recorded as unsettled and counted as a mismatch.
+
+**Criteria, fixed now (chosen a priori):**
+- **C1:** P(S1' FINAL verdict differs from the complete verdict) ≤ 0.01 at every d, on every seed, on the
+  lower-bound lags. 0.01 is the smallest rate this run can resolve against 2,000 phases, and it is NOT a number
+  the build carries.
+- **C2:** P(mismatch) for S1' ≤ that for S2 at every d, on every seed.
+- **C3, reported with no threshold:** the mean settle delay of each rule; the upper-bound sensitivity; and S1
+  against S1'.
+- **PASS** = C1 and C2 on every seed. The **RED plant** `--plant-coinflip` (S1' replaced by a fair coin) must fail
+  C1 on at least one seed. If it does not, the gate is void.
+
+**What each outcome means, stated before the run.**
+- **PASS:** the recommendation stays S1', and S1' is built (one condition in `cutover_comparison.tick`).
+- **FAIL on C1 alone:** the recommendation stays S1', since no rule without a number does better. The residual
+  mismatch rate goes to Hussain with the ask as the cost, and REFINE records every case.
+- **FAIL on C2:** S2 settles truer than S1', which would mean waiting hurts, so the recommendation is re-opened in
+  a dated note. Nothing is rebuilt on the same reading.
