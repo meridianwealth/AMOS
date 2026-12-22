@@ -8,8 +8,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
-   "why": "Only the research note carries the 30 ex-date trigger",
-   "run": "688bbb9e-621f-44c4-a81a-c2324f59e48b"
+   "why": "Trigger and strike appear only in the research note",
+   "run": "0610d8a8-6526-4f5c-b149-f639c76e75a7"
   },
   {
    "key": "1041370bc5ca3ad7",
@@ -17,8 +17,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "0 flips of 2 ex-dates; 3/2 bound exceeds 100%",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "2 ex-dates, 0 flips; 3/2 capped is about 100%",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "116defe85e9d81fe",
@@ -26,8 +26,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/t1_paper_run.py",
-   "why": "for_step output passed to _step as series",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "for_step output passed to _step as series; docstring says signals read net",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "1794de529064a504",
@@ -35,17 +35,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/research/forward_feedback.py",
-   "why": "skips leg with 'dial never measured at creation'",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "skips no-dial legs with that exact reason string",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "1b231358ce7a42dc",
    "claim": "M1, signal flips. Over the stores' .US daily T1 legs, the share of ex-dates on which the gross and net series give a different signal exceeds 1%.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1484_withholding_basis.py",
-   "why": "M1_BAR = 0.01 flip-share bar in gate",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "M1 bar only in research note",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "1d1797b373d06643",
@@ -53,8 +53,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "5 dials of 29; 22 HOLD legs lack them",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "24 unmeasured_m2, 22 of them HOLD legs",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "242e4db31d42baa3",
@@ -62,8 +62,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
-   "why": "N0+ option text only in research note",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "N0+ text only in research note",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "270c94106e3ef7bf",
@@ -71,8 +71,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "ex_dates 18, flips 0, bars 1267",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "18 ex-dates, 1267 bars, flips_ex and flips_all 0",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "2b9ace4ea306c55f",
@@ -80,17 +80,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "P-FLIP_RED and T-NODIV_GREEN true all seeds",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "P-FLIP_RED and T-NODIV_GREEN true on all three seeds",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "3cb4bc3490a4073d",
    "claim": "Four-step: step 4 of 4",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "ledger says steps 2-4 owed; step 4 only in note",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "step label only in research note",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "4b043ee7cd250d6b",
@@ -98,8 +98,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "ATEYY 0.7392-0.4225=0.317; max drag 0.00442",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "S-BG-10924 margin 0.3167; max_drag 0.0044",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "4e863ed0fe83c652",
@@ -107,8 +107,8 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "file exists; sha256 not computable without shell",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "file exists; sha256 not computable without Bash",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "511b7389b66f6ef6",
@@ -116,8 +116,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
-   "why": "pre-registered bar text only in research note",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "pre-registration only in research note",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "60b074ac111f6dc9",
@@ -125,8 +125,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
-   "why": "option design appears only in research note",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "plan text only in research note",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "703674f3b4e51c3a",
@@ -134,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "M2_measured 5, M2 0",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "M2_measured 5, M2 near count 0",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "709581608d58a92d",
@@ -144,7 +144,7 @@
    "said": "LEAD",
    "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
    "why": "scope statement only in research note",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "747a5116c8a25f1a",
@@ -152,8 +152,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
-   "why": "Only the research note states it; no ledger or store source",
-   "run": "688bbb9e-621f-44c4-a81a-c2324f59e48b"
+   "why": "Only the research note states this; no ledger or gate record",
+   "run": "0610d8a8-6526-4f5c-b149-f639c76e75a7"
+  },
+  {
+   "key": "7fa15c1aa4955621",
+   "claim": "They DISAGREE on certainty: the stores cannot yet measure the flip rate the step-3 bar names, so the choice between N0+ and N2b rests on a priori reasoning plus GIPS, not on data.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "Disagreement-on-certainty wording only in the research note",
+   "run": "0610d8a8-6526-4f5c-b149-f639c76e75a7"
   },
   {
    "key": "859647d48149233c",
@@ -161,8 +170,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
-   "why": "reasoning text only in research note",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "reasoning only in research note",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "8c777aafcfd5d5be",
@@ -170,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "29 legs in store results",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "us_legs is 29",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "931e0363df877f9f",
@@ -179,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1484_withholding_basis.py",
-   "why": "params {N:20, M:10}, not lookback",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "params {N:20,M:10}; plant raw close band 1-y to 1-0.85y",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "994e65939b4b26c2",
@@ -188,17 +197,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "store M1 is 0.0, below 1% bar",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
-  },
-  {
-   "key": "99fc50f7ca50bf48",
-   "claim": "Ruled intent: CL-1111 keeps T1 net.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1767 records CL-1111 W15 as PROVISIONAL, not ruled",
-   "run": "688bbb9e-621f-44c4-a81a-c2324f59e48b"
+   "why": "M1 0.0, material false, verdict NOT MEASURED",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "9b32ba5d2a37b445",
@@ -206,8 +206,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "7 rule legs, 2 ex-dates in 11265, 14325",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "7 rule legs, 2 ex-dates: rsi_reversion CHRW, stoch_rsi MCK",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "aab3e27b19775547",
@@ -215,8 +215,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1484_withholding_basis.py",
-   "why": "raw close parked in [1-y,1-0.85y) band",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "plant parks raw close in [1-y,1-0.85y) of high",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "aade3d3178992913",
@@ -224,17 +224,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "seeds 1484, 20261222, 7731484 present",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
-  },
-  {
-   "key": "b0a96a660d4e8567",
-   "claim": "They DISAGREE on certainty: the stores cannot yet measure the flip rate the step-3 bar names, so the choice between N0+ and N2b rests on a priori reasoning plus GIPS, not on data.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
-   "why": "Only the research note states the disagreement; no primary source",
-   "run": "688bbb9e-621f-44c4-a81a-c2324f59e48b"
+   "why": "seeds 1484, 20261222, 7731484 present in planted results",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "c1ce01bf8a730ec6",
@@ -242,8 +233,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "22 buy_and_hold; 16 of 18 ex-dates",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "22 buy_and_hold legs carry 16 of 18 ex-dates",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   },
   {
    "key": "c5cf9ea2f3d5b5d8",
@@ -251,8 +242,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1484_withholding_basis.py",
-   "why": "docstring declares _ohlcv_rows cache deviation",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "gross read via withholding._ohlcv_rows cache door, not get_daily",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
+  },
+  {
+   "key": "da34179888acd42e",
+   "claim": "Code: W15 is not in the release, and the envelope reader skips legs with no dial. ~~Ruled intent: CL-1111 keeps T1 net.~~ (struck 2026-12-22, section 8) Source: GIPS (B) asks only for disclosure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1484-1-withholding-basis-across-stages.md",
+   "why": "Release contents unchecked; ledger shows W15 built provisional only",
+   "run": "0610d8a8-6526-4f5c-b149-f639c76e75a7"
   },
   {
    "key": "f241a113c6712c77",
@@ -260,8 +260,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json",
-   "why": "3 EXCEPTION states among the 7",
-   "run": "1912297f-b999-4e8b-9a7d-b44f5bec27aa"
+   "why": "three rule-driven legs have state EXCEPTION",
+   "run": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236"
   }
  ],
  "runs": [
@@ -295,6 +295,24 @@
   {
    "session_id": "688bbb9e-621f-44c4-a81a-c2324f59e48b",
    "cost_usd": 0.28575010000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "a76ad6f3-dc38-4ac4-ae62-6e76b427b236",
+   "cost_usd": 0.3634038,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "0610d8a8-6526-4f5c-b149-f639c76e75a7",
+   "cost_usd": 0.23118070000000002,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
