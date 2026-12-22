@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1558-1-no-source-four-steps.md",
+ "rows": [
+  {
+   "key": "28f776c90eede1ee",
+   "url": "https://code.claude.com/docs/en/agent-view",
+   "verdict": "VERIFIED",
+   "why": "Both quotes verbatim: v2.1.246 table row; jobs files not stable",
+   "run": "a0217467-375b-4852-a3fe-8217a76e3b52"
+  },
+  {
+   "key": "38eddc21af8f6bd5",
+   "url": "https://code.claude.com/docs/en/sessions",
+   "verdict": "VERIFIED",
+   "why": "Exact sentence found under 'Name your sessions'; claim consistent",
+   "run": "a0217467-375b-4852-a3fe-8217a76e3b52"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a0217467-375b-4852-a3fe-8217a76e3b52",
+   "cost_usd": 0.2020283,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
