@@ -1,5 +1,7 @@
 # Break test F43-TRUSTED-PREFIX-UNENFORCED#1 (CL-1500), performed 2026-12-22, session A10
 
+### Break test F43-TRUSTED-PREFIX-UNENFORCED#1
+
 Claim: `holder_restatement.leg_drift` names each T1 leg's drift from the vendor's closes exactly (re-marked equals
 final on exposed bars), and charges no bar it cannot attribute; `REMARK_BOOKED` is off.
 

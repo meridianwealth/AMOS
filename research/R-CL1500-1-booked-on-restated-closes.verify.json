@@ -3,13 +3,22 @@
  "note": "research/R-CL1500-1-booked-on-restated-closes.md",
  "claims": [
   {
+   "key": "0ba9e7c013652002",
+   "claim": "Dated addition, 2026-12-22 (A10): the simulation leg, declared on one line for verify_citations (CL-888).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1500-1-booked-on-restated-closes.md",
+   "why": "Line 461 in research note only",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
+  },
+  {
    "key": "13deb9cf51d9c032",
    "claim": "Verdict GREEN; trials counted: 4 (RED, GREEN, GREEN, GREEN). Trials 3 and 4 differ from trial 2 only in their pre-registration wording (ask_readiness G1 and F2), never in a criterion or a bar.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1500_remark_t4.json",
-   "why": "Verdict GREEN; R24 lists four trials; wording claim note-only",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1861: four trials, 3 and 4 wording-only",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "1daf00001642f0f8",
@@ -18,25 +27,25 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1500_remark_t4.json",
    "why": "FEASIBLE, c1_steps 41, c3_scored_paths 200",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "4d9f4766a8bfe3a5",
    "claim": "RULINGS: Q1 answered PROVISIONALLY (section 8): keep the decision record as booked; read the re-marked figure as the performance record once ruled; REMARK_BOOKED False until then.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1500-1-booked-on-restated-closes.md",
-   "why": "Provisional ruling only in note; switch not found",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1861 RULINGS line matches; REMARK_BOOKED False",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "7404cf39ff5c322f",
    "claim": "Run of record, py -3.14 scripts/mc_cl1500_remark.py <live root> --out artifacts/mc_cl1500_remark_t4.json, exit 0.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1500-1-booked-on-restated-closes.md",
-   "why": "Command and exit 0 stated only in note",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1500_remark_t4.json",
+   "why": "Artifact exists with GREEN; exit code unchecked",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "8794bb53a783891e",
@@ -44,17 +53,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1500_remark.py",
-   "why": "TOL = 1e-9 in the gate script",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "why": "TOL = 1e-9",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "99106cdbf02da953",
    "claim": "Trial 1 shows it is exact wherever it is scored: 41 live steps, five plants, and the one simulated path that was scorable.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1500-1-booked-on-restated-closes.md",
-   "why": "Trial 1 results only in note; t1 artifact unchecked",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1500_remark.json",
+   "why": "41 steps, P1-P5 true, one path scored",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "9daf84fbcfe39104",
@@ -62,8 +71,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1500_remark.py",
-   "why": "Fills only on one-bar steps; 200/200 scored in artifact",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "why": "Fills only on one-bar steps; t4 shows 200/200 scored",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "9fa8998bd936d64e",
@@ -71,8 +80,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1500-1-booked-on-restated-closes.md",
-   "why": "Heading appears only in research note",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "why": "Heading only in research note line 317",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   },
   {
    "key": "de5dc426f7156411",
@@ -80,8 +89,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1500_remark_t4.json",
-   "why": "41 steps 2.2e-16; P1-P5; 200/200, 1.6e-15, 1.1e-15",
-   "run": "42d4630b-0c8e-4fa9-a958-1961ded2440e"
+   "why": "2.2e-16, P1-P5, 200/200, 1.55e-15 and 1.11e-15",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
+  },
+  {
+   "key": "e14ab29e126a36af",
+   "claim": "Simulation leg: scripts/mc_cl1500_remark.py",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1500-1-booked-on-restated-closes.md",
+   "why": "Line 463 in research note only",
+   "run": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d"
   }
  ],
  "runs": [
@@ -92,6 +110,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 9,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "6a48cd51-427f-45a1-8ee6-ef3a2d1dd81d",
+   "cost_usd": 0.3041613,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
    "as_of": "2026-12-22"
   }
  ]
