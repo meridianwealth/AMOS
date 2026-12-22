@@ -127467,3 +127467,55 @@ RULINGS: R-CL1135-1 RULED in addendum 1834 (4), built here as ruled. R-CL1135-2 
 LEFTOVERS: MXNZAR held-series x1000 break — `OPEN — to be logged through the door`
 
 FILES. `adaptive_apex/testing/evidence_sizing.py`, `adaptive_apex/testing/budget_estimator.py`, `scripts/t2_live_run.py`, `tests/test_cl1135_edge_benchmark.py`, `research/cl1135/measure_built.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1843 — F28 / CL-1109 FIXED at b1cd1006: one nonce sequence per Kraken API key across every process on the machine, held across sign-and-send; my own F193 regression (an HC question with no H35 class) fixed in the same commit; addendum 1833's full-text pass on four of my notes (session A9, worktree wt-A9, 2026-12-22)
+
+**The hand.** F28-LIVE-PATH-RESIDUE, rows CL-1085 and CL-1109 (batch B-2026-12-21, Hussain "okay approved"). CL-1109 reads `Needs a ruling: no`, owner eng. `scripts/fix_loop.py take CL-1109` refused it ("not a live row in the queue"), so the diagnosis and the contract are in the note, `research/R-CL1109-one-nonce-per-key.md`.
+
+**The route (R4).** Step 2 answered: the failing thing's own docstring. `venue_errors.NonceSource` says *"Strictly increasing nonces, one per process, under a lock"*. Its scope is one process. The capture (`venue_telemetry.fetch_kraken_fills`) and the fee measure (`venue_fee_measure.kraken_trade_volume`) both read `int(time.time() * 1000)` in other processes, and all three sign with `KRAKEN_API_KEY`. Step 5, the store: `data/forward/fill_capture_runs.jsonl` (evidence@285374051f4c), read 2026-12-22, has 0 nonce errors in 1,612 kraken rows. The fault is latent.
+
+**The gap (R3) and the build.** The missing piece was a nonce sequence owned by the KEY, not by the process, and an order of SENDS across processes. `adaptive_apex/execution/key_turn.py` (new) works like this:
+- `KeyTurn(api_key).turn()` takes an OS lock for the key and issues `max(last + 1, clock_ms, process last + 1)`.
+- It writes the last nonce whole before yielding it, then holds the lock until the caller's sign-and-send returns.
+- The adapter, the capture and the fee measure each take the turn whenever no nonce is injected.
+
+**What it does that the check does not require:**
+- Arrival order equals issue order. Kraken, read in full: *"Problems can arise from requests arriving out of order due to API keys being shared across processes"*.
+- The state is keyed by a digest, never the key (S11), so two keys get two sequences.
+- The state lives per machine user (`~/.amos/key_turn`, or `AMOS_KEY_TURN_DIR`), not per code tree, because the release, the main tree and a worktree all sign with the one key.
+- A turn not had in `ACQUIRE_TIMEOUT_S` is never signed. The adapter reports it as `KEYTURN:Busy`, TRANSIENT, `order_may_exist` False.
+
+**Classification.** Transport only: no order created, changed or suppressed, no money, universe or compliance rule. The one new number, `ACQUIRE_TIMEOUT_S = 30.0`, is chosen a priori: above the callers' longest per-request transport timeout, 20 s, and not a decision input. Kraken's own first remedy, a separate key per bot, is an operator act on the account and is recorded as the stronger option, not taken.
+
+**Research.** The sources are Kraken's authentication guide, errors guide and two support articles (B; Kraken sells exchange services), and two krakenex issue threads (C; one argues for a nonce window instead). Each was re-read IN FULL from the raw file under addendum 1833's rule. Every quote was found verbatim, and each source is cited by sha256 prefix in the note.
+
+**Proof.**
+- `tests/test_cl1109_key_turn.py`: 9 collected, 9 passed. On HEAD 62616e1b's code the 4 wiring plants are RED (`research/data/R-CL1109/plants_on_head_62616e1b.txt`).
+- The two-process plants issue 120 nonces from two processes, one clock 60 s ahead: all are unique and rise in send order, and two 0.3 s sends never overlap inside one turn.
+- Focused: 747 collected, 747 passed.
+- Closure set (`tools/suite_time.py select --paths <the five changed files> --run -n 4`): 18,768 collected, 18,721 passed, 5 failed, 4 errors, 29 skipped, 9 xfailed. Each red was re-run alone and read by its message (note §12):
+  - 2 pass alone.
+  - `test_cl832...survival_leg...`, `test_cl1481...twin_t1...` and the 4 errors are ENV (git "Permission denied" writing objects in a pytest temp repo).
+  - `tests/test_cl1382_capability_inlet.py::test_p2_every_hc_question_stamped_on_the_capability_checker_has_an_h35_class` is OWN: my F193 build 4fef6345 added `HC.creation.f08_2_reopen` with no H35 class. It is fixed in b1cd1006: `receipt_findings.HC_CAPABILITY_CLASSES` gains it (G11, escalate). The test's other name, `HC.command.headroom`, is A6's (PEER, named in addendum 1828).
+- No figure moves, so no `scripts/mc_` gate is owed. **Simulation leg (planted run):** the test file.
+
+**A side effect found and removed.** The existing adapter tests drive `_private_request` with a made-up key, so the first focused run wrote `kraken-8254c329a92850f6.*` (the digest of the test key "k") into `~/.amos/key_turn`. Under pytest with no override, the default is now a per-process temp directory. The stray files were removed by hand, and none was written on the later runs (checked).
+
+**Addendum 1833's full-text pass (amos-assistant's word, 2026-12-22).** Dated notes were appended in b1cd1006 to `research/R-CL1139-1-R-CL1210-1-four-steps.md`, `research/R-CL1087-machine-speed-baseline.md` and `research/R-CL880-rejected-cell-outcomes.md`. Of 21 cited sources, 14 are now read in full, and every checked quote is in its full text.
+- R-CL1139-1's five used sources are all read in full, so the R1 checker's SUMMARY-ONLY reading is superseded and nothing it recommends moves.
+- R-CL1087 is corrected: three public clouds plus a bare-metal comparison, not "four clouds".
+- R-CL880 is corrected: Efron's "not by N" overstated.
+- Seven sources stay NOT USED until Hussain supplies them; amos-assistant holds the list.
+
+**Learn (drill step 23).** The F193 regression came from step 18. F193 landed on a focused set that did not include `test_cl1382`, and no closure set was run. A new HC question needs an H35 class, beside `_steps.mark` and `shadow_exit.REGISTERED_ON` (the traps already recorded).
+
+**CL-1085, not built.** Wiring E3's exits and venue-held stops and the operator flatten into LiveBot makes the bot place venue orders. Drill step 6 parks that for the sitting, and a provisional build may not cover a live-order row (ledger 0766b79b). R-CL809-1 and R-CL809-3 (addendum 1629) ruled the planners only, with the wiring "a later build". It goes to Hussain as a four-step ask through amos-assistant.
+
+RULINGS: none yet. CL-1085's wiring ask is to come; it is not presented until its four steps read READY.
+
+LEFTOVERS:
+* CL-1085 wiring into LiveBot — `OPEN — a venue-order act, the sitting's: four-step ask to Hussain through amos-assistant`
+* separate Kraken keys per process — `LIMIT — the venue's own first remedy is an operator act on the account; the key turn makes one shared key safe for every process that takes it`
+* seven sources NOT USED — `LIMIT — paywalled or browser-only; requested of Hussain through amos-assistant, restored by dated note when read in full`
+
+FILES. Build b1cd1006: `adaptive_apex/execution/key_turn.py` (new), `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/connectors/venue_telemetry.py`, `adaptive_apex/execution/venue_fee_measure.py`, `adaptive_apex/health/receipt_findings.py`, `tests/test_cl1109_key_turn.py` (new), `research/R-CL1109-one-nonce-per-key.md` (new), `research/data/R-CL1109/plants_on_head_62616e1b.txt` (new), and the three notes named above. This commit: `MILESTONE_LEDGER.md` (this addendum).
