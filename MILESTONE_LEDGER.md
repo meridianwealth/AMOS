@@ -129235,8 +129235,10 @@ FILES. Build e9742667: `adaptive_apex/execution/live_kraken_adapter.py`, `tests/
 RULINGS: none new. R-CL779-1, PROVISIONAL and built in ba1df8c3, waits for Hussain's confirm in the provisionals queue (amos-assistant, 2026-12-02). Its four items stand as written in addendum 1501.
 
 LEFTOVERS:
-* the creation loop stated no priced span: built in ba1df8c3 and running live since 2026-12-09 (95 of 95 rows). `FIXED CL-779`
+* the creation loop stated no priced span: built in ba1df8c3 and running live since 2026-12-09 (95 of 95 rows). ~~FIXED CL-779~~ `CL-779`
 * R-CL779-1 (no backward registration; the decision date is the priced span research needs) is PROVISIONAL and waits for Hussain. `RULING CL-779`
 * the 35 judged rows of 2026-12-03..08 predate the release and carry no span block; the store is append-only. `LIMIT — pre-adoption rows are left as written`
 
 FILES. `research/R-CL779-priceable-span.md` (section 6), `research/cl779/break_test_f213_1.py`, `MILESTONE_LEDGER.md` (this addendum). Live store: `data/research/break_tests.jsonl` (F213-PRICEABLE-SPAN#1, through the tool). The build cited is ba1df8c3 (A13).
+
+*Dated correction, 2026-12-22 (session A12): one LEFTOVERS tag above is struck. `tools/handoff_check.py` check L read it, under FIX_DRILL's 2026-10-13 rule 1(a). CL-779's Where cell names `adaptive_apex/execution/cost_registry.py` and `adaptive_apex/research/backtest_costs.py`. Build ba1df8c3 changed `adaptive_apex/research/cell_cost.py`, `scripts/loop_background.py` and its test, and left both named files untouched on purpose (R-CL779-1 item 1: no backward registration). So the fix cannot be shown inside the build's own diff, and its tag is the bare id, as in addendum 1869's correction. Nothing else moves.*
