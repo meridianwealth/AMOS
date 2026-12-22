@@ -139,3 +139,41 @@ a configuration the live code no longer runs.
   tolerance, because every criterion is a boolean.
 
 **Four-step: step 4 of 4 (pre-registered; results to follow)**
+
+
+## 5. Step 4b: results against the pre-registration at 57793e8a
+
+Records: `artifacts/mc_cl1520_s9/run1.json` (seed 20270301) and `artifacts/mc_cl1520_s9/run2.json`
+(seed 20270302). Each carries the gate and split_adjust blobs it read.
+
+| Criterion | Seed 20270301 | Seed 20270302 |
+|---|---|---|
+| C1 `none` S9 True | PASS (238 young rows, all held) | PASS (217, all held) |
+| C2 `both` S9 False, red by the fault | PASS (238 read ALREADY_ADJUSTED, 238 raw jumps served) | PASS (210 and 210) |
+| C4 whole gate under `both`, S9 False | PASS | PASS |
+
+Outcome, by the pre-registered rule: **GREEN**.
+
+**Reported, deciding nothing.**
+- The single-defence arms read S9 True on both seeds, as predicted: the series is doubly defended.
+- One prediction MISSED. Under `both`, S7 also reads False on both fresh seeds; it read True on 20261013.
+  Turning off the young-seam consult removes the step's CL-1437 cure, so S7's young-seam rows read
+  ALREADY_ADJUSTED again. Seed 20261013 holds no such rows (`tests/test_cl1437_young_seam.py`'s header).
+  So the O1 plant is not S9-specific: it also reds S7 wherever young-seam rows exist. C2 shows S9 is red
+  by its own fault. The extra red is the CL-1437 regression showing, and S7 is the invariant that should
+  see it.
+- No other invariant moves.
+
+**Recommendation, unchanged from step 3:** adopt O1 as a §46.3 repair to the plant.
+- `trust_witness` plants both defences off.
+- Its R24 line is reworded to match.
+- The single-defence GREEN is reported.
+- It lands as its own commit, then the parked switch, which turns the plant test green again.
+
+**Agreement:** the store leg (steps 1 and 4: only both defences off reds S9, on four seeds) and the
+planted runs agree on O1. The sources disagree. Papadakis et al. and Madeyski et al. call higher-order
+plants weaker and able to hide their parts, and Jia & Harman's score would simply exclude the equivalent
+plant. We do not follow the sources there, because our gate is scored per invariant: excluding the plant
+leaves S9 with none. The hiding concern is answered by each defence's own unit plants, not by this gate.
+
+**Four-step: READY**
