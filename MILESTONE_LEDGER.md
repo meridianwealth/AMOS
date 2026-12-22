@@ -129158,3 +129158,19 @@ LEFTOVERS:
 - R-3, a per-arm pooled held-out wear reading, carried from addendum 1761. It is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED. A3's replay of 2026-12-11 found neither — `LIMIT — trigger-gated, not replayed in this hand`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1885 — F199 hand #5 (CL-1070): nothing to build, the row was FIXED at 22cef8eb under addendum 1723; the hand closes on that record, and the live ledger still reads null timing because the running release predates the fix (session A1, worktree wt-A1, 2026-12-22)
+
+**The hand.** F199-PIT-REPLAY-PROOFS#5, row CL-1070, handed 2026-12-22 by the dispatcher at A1's close submit F05-20261222T201815Z-605. Hand #4's close F199-20261221T171232Z-560 was canceled by amos-assistant at 2026-12-22T19:20:32Z in the stale-close sweep (Hussain, "do"; R-CL1001-1 option A).
+
+**What was found.** CL-1070's register Status reads FIXED 2026-12-11 (build 22cef8eb, addendum 1723, A5). At HEAD 4ad0a185, `tests/test_cl1070_replay_ledger_timing.py` gives 8 collected, 8 passed. The fold note `adaptive_apex/governance/fold_notes/F199-PIT-REPLAY-PROOFS.json` already disposes only this hand's row (`{"1070": "DONE"}`, addendum 1723), and `tools/handoff_check.py F199-PIT-REPLAY-PROOFS --no-tests` reads R and B ok.
+
+**Measured on the live store (R4 clause c: absence of a measurement is not a value).** `data/trials/pit_replays.jsonl` (evidence@b903974a4e7b) holds 356 rows and `timing` is null on 356 of 356, including the 47 rows written on or after 2026-12-11. That is not the fix failing: the current release is r20261207-0ba5bb7 (`tools/release.py status`), and 22cef8eb is not an ancestor of 0ba5bb7e (`git merge-base --is-ancestor`). The register Status already says the fix "reaches the live ledger at the next release adoption". Nothing in this hand measures the fix on live rows; that waits on an adoption.
+
+**Change.** None. No code, no figure.
+
+RULINGS: none yet; none needed (no code, no figure).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: CL-1070 live-ledger confirmation waits on the next release adoption (owner: whoever adopts, read pit_replays.jsonl timing on rows after adoption)
