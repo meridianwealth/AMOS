@@ -411,3 +411,11 @@ fixed seeds, so trial 3 is expected to reproduce trial 2. It is counted all the 
 deciding inputs, minima and bar are those of section 7.
 
 **Deciding inputs:** c1_steps, c3_scored_paths
+
+## 10. Step 4 — results, trial 3, against pre-registration e9e72fc7, gate 52f0fd0e (2026-12-22): GREEN
+
+Run of record, `py -3.14 scripts/mc_cl1500_remark.py <live root> --out artifacts/mc_cl1500_remark_t3.json`, exit 0.
+Feasibility FEASIBLE, read before scoring: `c1_steps` 41, `c3_scored_paths` 200. C1 holds (41 steps, worst
+2.2e-16), C2 holds (P1-P5), and C3 holds (200 of 200 per seed, worst 1.6e-15 and 1.1e-15). This reproduces trial 2
+exactly, as a deterministic replay must. **Verdict GREEN; trials counted: 3 (RED, GREEN, GREEN).** Section 8's
+scenario check, break-test, Agreement line and RULINGS stand unchanged.
