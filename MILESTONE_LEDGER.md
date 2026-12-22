@@ -129048,3 +129048,44 @@ RULINGS: none yet. CL-1549 needs none. The build is PROVISIONAL only because F70
 LEFTOVERS: CL-1114 (the ruled switch, parked at `research/data/R-CL1520/switch_unlanded.patch`, lands after R-CL1520-1 is ruled), CL-1520 (R-CL1520-1 with Hussain), CL-1522 (R-CL1522-1 E0 provisional with amos-assistant), CL-1552 (logged this addendum, OPEN): all in F70 and owned by A7.
 
 FILES. 93fb4eea: `adaptive_apex/series/split_adjust.py`, `tests/test_cl1549_misplaced_identity.py`, `research/R-CL1549-misplaced-prints-real-bars.md`, `research/cl1549/` (proto.py, tick_world.py, measure_live_all.py, the gate_*, live_* and fresh/ records), `artifacts/mc_cl1549/`. 11513540: `scripts/mc_cl1549_misplaced_identity.py`. 03587342: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 1882 — F117 / CL-1507 FIXED at d5e36dc9: the stage census places a store family (one directory, one runtime name, one file), and decision_quality's tester telemetry is one joined path (the CL-855 seam) (session A2, worktree wt-A2, 2026-12-22)
+
+Cluster F117-STAGE-CENSUS-RECEIPTS #2, dispatched from batch B-1 (Hussain, 2026-11-12: "approved and keep f85"). CL-1507 was logged by A11 (vault 5c52e498) and joined F117, and amos-assistant cancelled the F117 close -549 for it. The drill note is `research/R-CL1507-loop-stages-store-shapes.md`. Needs-a-ruling: no (the row's own cell).
+
+**Built at d5e36dc9:**
+* **Shape 2, the resolver.** `adaptive_apex/health/loop_stages.py` gains `runtime_joined(path)`: the store names a file joins onto a RUNTIME part (`d / "index.jsonl"`, `os.path.join(d, NAME)`). In `stores_named_by`, a runtime-joined bare name that no single chain resolves names the stores lying exactly ONE level under a directory chain of the same file. This is `register_shape`'s `register_snapshots/<register>/index.jsonl` and `shared_watch`'s `shared_watch/<file>/index.jsonl`.
+* **Shape 1, the seam.** In `adaptive_apex/health/decision_quality.py`, ~~`TELEMETRY = ("data", "tester", "telemetry.jsonl")`~~ is now `os.path.join("data", "tester", "telemetry.jsonl")`, and its one reader is `os.path.join(repo_root, TELEMETRY)`. This is the fix CL-855 made for `forward_expectation`.
+
+**The gap (R3).** The census had no reading for a store family. Every night it wrote those 9 stores UNATTRIBUTED for creation and tester, and the live test guarding the derivation was red, so a new unplaceable store would have been lost in that red. What the mechanism does that the check does not require:
+* it places every FUTURE register's or watched file's index with no edit;
+* it refuses the family reading to a lone constant, a constant-joined name and a directory two levels up (three twins);
+* it keeps CL-855's tuple plant green.
+
+**A first version broke two tests, and both were answered by changing the build, never the tests (S1, R3).**
+* Reading tuples in `path_literals` turned `tests/test_cl855_gate_seams.py::test_plant_the_splatted_tuple_reads_an_ambiguous_basename` RED. That plant pins the parser's tuple blindness, so tuple reading was reverted and shape 1 went to the seam.
+* An unrestricted family rule turned `tests/test_health_loop_stages.py::test_cl472_an_ambiguous_name_is_named_on_every_receipt_and_the_line` RED. It resolved a lone `Z = "twin.jsonl"`, which is CL-472's misattribution. The rule was narrowed to runtime-joined names.
+
+**Measured** (live root's stores, `research/cl1507/measure_cl1507_live_derive.py`, read-only). For creation and tester, ambiguous names go from 3 to 1 with this resolver, and to 0 once `decision_quality.py` lands, because `derive` parses the live tree's code. Shared attributions go from 135 to 144: the 4 `register_snapshots` and 5 `shared_watch` indexes. No attribution is lost on any loop. Fabric is unchanged.
+
+**Tests.**
+* `tests/test_cl1507_loop_stages_store_shapes.py`, 9 nodes. On a `git archive` export of HEAD 2d88059c, the 4 plants are RED and 3 twins are green. The twin `a_lone_store_name_is_not_runtime_joined` fails there only because `runtime_joined` does not exist yet.
+* The new file with its neighbours (`tests/test_health_loop_stages.py`, `tests/test_cl855_gate_seams.py`): before, 18 + 2 collected and passed; after, 29 collected, 29 passed.
+* CL-472 gate (`scripts/mc_cl472_store_name_resolution.py`, seed 472, 2000 worlds, 1114 knowable): GREEN. Shipped WRONG 0, knowable-not-CORRECT 0, unknowable-not-AMBIGUOUS 0. V5 live: ambiguous none, attributions lost vs pre-fold none. V6 misses 0. V7 live component links 165 -> 167, lost none. Plants P1-P5 each fire RED.
+* Focused (`tools/suite_time.py focused --paths`, 3 paths): focused: 152 collected, 152 passed (12 files, loop and store-write censuses added). Live lane: 1 collected, 0 passed: `test_live_the_three_loops_derive_and_read_each_other` reads `KeyError: 'creation'` in the sealed snapshot, RED at 2d88059c too. That test derives on its OWN repo, so only the live root can show it green after adoption; the gate's V5 (this resolver on the live stores) reads ambiguous none.
+* `fix_loop.py prove` is not run: CL-1507 is not a live row in the queue (only the checker opens rows), as for CL-1102 under addendum 1864.
+
+**Break-test (drill step 14).** No holdout, labels, trials, N or cost are involved. The build re-opens no settled ruling and keeps CL-855's and CL-472's pinned readings. It duplicates no module: the resolver stays in one place, and the seam fix is CL-855's own route.
+
+**Learn (step 23).** The row read both shapes as one parser gap. The ledger had already answered the tuple shape at the seam (CL-855), and the live test's output cannot tell a pinned limit from a missing mechanism. R4 step 6 (the ledger) is what separated them.
+
+**Follow-up, not built.** Whether `path_literals` should read tuples is a check change, CL-855's plant. It is left to that plant's owner.
+
+**Dated line owed elsewhere:** the fix_blast on e2fbe9d1 (addendum 1864) is still running and will be appended under 1864.
+
+LEFTOVERS:
+* the stage census could not place a store family or a tuple-spelled store: resolver and seam built in d5e36dc9. `FIXED CL-1507`
+
+RULINGS: none yet. CL-1507 needs no ruling (its cell reads no). No PROVISIONAL.
+
+FILES. `adaptive_apex/health/loop_stages.py`, `adaptive_apex/health/decision_quality.py`, `tests/test_cl1507_loop_stages_store_shapes.py`, `research/R-CL1507-loop-stages-store-shapes.md`, `research/cl1507/measure_cl1507_live_derive.py` (d5e36dc9); `MILESTONE_LEDGER.md` (this addendum).
