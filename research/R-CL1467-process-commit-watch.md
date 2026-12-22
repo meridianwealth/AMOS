@@ -395,3 +395,10 @@ missing input is a real record of healthy days, which nothing kept until this mo
 - `COMMIT_P0_PCT` 90 is CHOSEN A PRIORI alone. The vendor 90s (S7 is still VERIFIED; S8 and S9 are not) are no longer cited beside it.
 - The median slope rests only on this note's own impossible Processes = 1 row.
 - Step 2's "the other way" source (S13) is NOT USED, so the note no longer holds a full-text source that argues the other way. That requirement is OPEN until the SRE book's full text is read.
+
+*(Dated note, 2026-12-22, session A12: the healthy sampler finished.)* `research/data/R-CL1467/healthy_samples_2026-12-22.jsonl` holds 48 rows over 3.92 h, measured while about 15 builder sessions ran:
+- Processes ranged 519 to 709.
+- Commit ranged 88.5 to 146.4 GB, a 58 GB swing within four hours.
+- Ten real rises of 50 or more processes appeared. Their top-two share was 0.57, 0.59, 0.70, 0.71, 0.76, 0.80, 0.87, 0.91, 0.96 and 0.96, so **8 of 10 meet R2's `CONC_MIN` 0.7**.
+
+On this machine's own data the concentration test does not separate a work burst from a leak. Only the 12 h persistence would, and four hours of record cannot test that. This supports section 8's finding. It does not move either verdict: both trials stand NOT ADOPTED.
