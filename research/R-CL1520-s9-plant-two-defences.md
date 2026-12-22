@@ -196,3 +196,27 @@ section 2 was found verbatim in the extracted text (pypdf; one Madeyski quote is
 - Madeyski et al. (2014): sha256 bad1b681b1d6d6ce, 1,126,684 bytes, 22 pp.
 
 The copies are copyrighted and are not committed. No source row changes, and no quote moves.
+
+
+## 7. Step 3, restated: the recommendation
+
+Steps 1 and 2 are unchanged since section 3, so the recommendation is restated after them, not changed.
+
+**Recommendation: O1 with O3's reporting.**
+- `trust_witness` plants BOTH defences off: `witness_unrescaled` False and `split_adjust._young_seam`
+  False. Its R24 line reads *"neither the witness's rescale check nor the step's young hold stands: a
+  young raw split reads ALREADY_ADJUSTED (S9)"*.
+- The single-defence result is reported, deciding nothing.
+- No invariant, threshold or scope moves.
+
+**Reason.** The gate is scored per invariant, so excluding the equivalent plant (the sources' O3) would
+leave S9 with no RED plant, which R24 forbids. The sources' objection to combined plants (they are weaker,
+and they hide their parts) is answered by each defence's own unit plants, which stay in the suite. O2 is
+rejected because it plants a configuration the live code no longer runs. O4 is rejected because it would
+judge mechanism, not outcome.
+
+**What the first round showed, carried as design evidence only:** both off reds S9 on seeds 20270301 and
+20270302, and also reds S7 wherever young-seam rows exist (the CL-1437 cure removed). Pre-registration 2
+predicts this, and scores S9 only.
+
+**Four-step: step 3 of 4**
