@@ -350,12 +350,31 @@ def gate_index(root: Path) -> Dict[str, Set[str]]:
     `gate_closure.SELECTION = "legacy"` reverts it to the reader below."""
     from adaptive_apex.governance import gate_closure as GC
     if GC.SELECTION == "imports":
-        return GC.gate_indices(root)["imports"]
+        return _with_boot(root, GC.gate_indices(root)["imports"])
     graph = module_graph(root)
     idx = {}
     for p in sorted((root / "scripts").glob(GATE_GLOB)):
         idx[f"scripts/{p.name}"] = closure(gate_modules(root, p.read_text(encoding="utf-8", errors="replace")), graph)
-    return idx
+    return _with_boot(root, idx)
+
+
+#: F139 / CL-1504: the package's root marker, which `gate_modules` drops from every closure.
+ROOT_INIT = "adaptive_apex/__init__.py"
+
+
+def _with_boot(root: Path, idx: Dict[str, Set[str]]) -> Dict[str, Set[str]]:
+    """F139 / CL-1504: a gate whose closure holds any `adaptive_apex/` file imports the package, so its process
+    runs the root `__init__` and what that imports at import (`test_select.boot`, seeded with the root marker
+    alone): both join its closure. Before this, a change to `token_owner.py` or to the root `__init__` selected
+    0 of 795 gates, while 725 import the package. A gate that never imports the package is left as it was."""
+    if not (Path(root) / ROOT_INIT).is_file():
+        return idx
+    from adaptive_apex.governance import test_select as TS
+    boot = TS.boot(Path(root), {}, seeds=[ROOT_INIT])
+    out: Dict[str, Set[str]] = {}
+    for g, reach in idx.items():
+        out[g] = set(reach) | boot if any(m.startswith("adaptive_apex/") for m in reach) else reach
+    return out
 
 
 # ------------------------------------------------------------ selection

@@ -224,3 +224,27 @@ which holds on HEAD too). After the build: `tests/test_cl1251_boot_reach.py` 4/4
 `tests/test_cl1252_bare_below_root.py` 5/5, `tests/test_cl1329_t_reads_the_fold.py` 4/4; with the seven
 verify-world test files, 199 passed. Blind read (step 16): required for the fix-loop queue's top quarter; these
 register rows are not queue rows, and none was requested.
+
+## 13. CL-1504: the gate selector's leg (added 2026-12-22, same session)
+
+**Route.** Claim: `adaptive_apex/governance/import_graph.py` `gate_modules` ends `return {m for m in out if m != "adaptive_apex/__init__.py"}`, so no gate's closure holds the root `__init__` or what it runs at import. Step 5 (the store, this tree at e98dbba5): of 795 gates, 725 reach an `adaptive_apex/` file. A change to `token_owner.py` selects 0 gates, and so does a change to `adaptive_apex/__init__.py` itself, a second miss found while measuring. `git_env.py` selects 289. **Answered at step 5.**
+
+**Differential.** (A) the gate index lacks the boot set. (B) every gate should be selected (whole-gates, like the test selector's whole suite). What separates them: a gate is its own process, and 70 of 795 never import the package, so they never run its `__init__`. (A) is exact; (B) over-selects 70. **A.**
+
+**Gap.** Missing: the gate index has no notion of what the package runs at import. Today a change to the root `__init__` or `token_owner.py` is re-proven by no gate at check G or at the release gate. **Beyond the check:** the boot set is followed onward (anything the root `__init__` comes to import at import), the root marker itself becomes a selecting change, and a gate that never imports the package is left alone.
+
+**Classification.** No money, order, universe, compliance, amendment, append-only rewrite, external send, or new number. Eng, no ruling, as logged.
+
+**Pre-mortem.** A token_owner or root-`__init__` change now selects 725 gates, hours at a close. That is the honest cost of a change every gate process runs. Such changes are rare (token_owner landed once, F274 / CL-1049).
+
+**Sources.** The Python Language Reference ch. 5 (§6, read in full): a submodule import runs its package's `__init__`. Nothing else is used.
+
+**Measured** (`cl1504_after_build.txt`): token_owner 0 -> 725, root `__init__` 0 -> 725, git_env 289 -> 289 (unmoved). gate_index 37.1 s, one run.
+
+**Plants** (`cl1504_plants_on_head.txt`): `tests/test_cl1504_gate_boot_reach.py`, 2 RED on HEAD and the twin green; 3/3 after.
+
+**Simulation leg:** scripts/mc_f139_select_scope.py, with the new I5 (every boot module selects exactly the gates that import the package) and plant `--plant-no-gate-boot` (I5 only RED, 102 breaches at seed 5, 40 worlds; the other three plants still isolate theirs, `cl1504_gate_first.txt`). GREEN at seeds 139 and 20261222 and fresh 88117, 150 worlds each (`artifacts/mc_f139_select_scope_cl1504.json`, `artifacts/mc_f139_select_scope_cl1504_fresh88117.json`).
+
+**Break-test.** Reused holdout, hindsight labels: none, as in §10. N: 361-393 I5 checks per seed. Uncounted trials: the first I5 run crashed on my own plant lambda (no `seeds` argument), fixed before any recorded run. Cost: above. Ruling re-opened: none. Duplicate: none (reuses `test_select.boot` with a `seeds` argument).
+
+**Agreement:** code, our measurement and the one source agree. A gate that imports the package runs its `__init__`, and the index now says so. Nothing disagrees.

@@ -20,11 +20,14 @@ INVARIANTS (every world):
   I3  T SCOPE: every changed path outside the claim and outside the bookkeeping set is in T's closure input, so
       a test importing it is selected; a bookkeeping path is not in the closure input (one step only).
   I4  NON-REGRESSION: for every plain module (not boot, not a hook), the selection equals HEAD's selector's.
+  I5  (CL-1504) GATE BOOT: every boot module selects exactly the gates that import the package
+      (`release_gates.gate_index`/`select`); a gate that never imports it is never selected by one.
 
 PLANTS (each must turn its invariant RED):
   --plant-no-boot         `test_select.boot` returns the markers only (HEAD's reach). I1 RED.
   --plant-no-below        `test_select.deep_names` returns nothing (HEAD's bare()). I2 RED.
   --plant-declared-only   T's closure input is the declared files alone (HEAD's T). I3 RED.
+  --plant-no-gate-boot    `release_gates._with_boot` adds nothing (HEAD's gate index). I5 RED.
 
 Seeds: fixed [139, 20261222]; fresh with --seed N (figures repeat exactly).
 Run: py -3.14 scripts/mc_f139_select_scope.py [--worlds N] [--seed N] [--plant-...] [--out PATH]
@@ -49,6 +52,7 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 from adaptive_apex.governance import handoff_check as HC  # noqa: E402
+from adaptive_apex.governance import release_gates as RG  # noqa: E402
 from adaptive_apex.governance import test_select as TS  # noqa: E402
 
 R24 = {
@@ -59,6 +63,7 @@ R24 = {
         "imports bare selects nothing.",
         "--plant-declared-only: T selects from the declared claim alone (HEAD's T). I3 RED - a changed module "
         "outside the claim is never in T's input.",
+        "--plant-no-gate-boot: the gate index adds no boot set (HEAD's). I5 RED - a boot module selects no gate.",
     ],
     "green": "the shipped selector and t_scope on every world: I1-I4 hold, at the fixed seeds and a fresh one",
     "same_path": ("Every world, healthy or planted, is one random tree written to a temporary folder and read by "
@@ -72,6 +77,7 @@ R24 = {
              "LIMITS paragraph; the oracle is the rule's words, not the code",
 }
 SEEDS = (139, 20261222)
+PLANTS = ("no-boot", "no-below", "declared-only", "no-gate-boot")
 BOOK = ("adaptive_apex/governance/id_registry.py",)
 
 
@@ -106,6 +112,14 @@ def _world(rng: random.Random, root: Path) -> dict:
     files[BOOK[0]] = "ROWS = {}\n"
     imported_hooks = set()
     tests = []
+    pkg_gates = []
+    for g in range(rng.randint(2, 4)):
+        name = f"scripts/mc_w{g}.py"
+        if rng.random() < 0.7:
+            files[name] = f"from adaptive_apex import {rng.choice(plain)}\n\n\ndef main():\n    return 0\n"
+            pkg_gates.append(name)
+        else:
+            files[name] = "import json\n\n\ndef main():\n    return 0\n"
     for t in range(rng.randint(3, 7)):
         body = []
         if rng.random() < 0.7:
@@ -132,17 +146,20 @@ def _world(rng: random.Random, root: Path) -> dict:
     changed = sorted(set(declared + outside + list(BOOK)))
     return {"boot": [f"adaptive_apex/{b}.py" for b in boot], "lazy": [f"adaptive_apex/{m}.py" for m in lazy],
             "plain": [f"adaptive_apex/{m}.py" for m in plain], "hooks": hooks, "imported_hooks": imported_hooks,
-            "tests": tests, "files": files, "declared": declared, "outside": outside, "changed": changed}
+            "tests": tests, "files": files, "pkg_gates": pkg_gates, "declared": declared, "outside": outside, "changed": changed}
 
 
 def run(seed: int, worlds: int, plants: set, head_ts) -> dict:
     rng = random.Random(seed)
-    breaches = {"I1": 0, "I2": 0, "I3": 0, "I4": 0}
+    breaches = {"I1": 0, "I2": 0, "I3": 0, "I4": 0, "I5": 0}
     counts = {"worlds": 0, "boot_checked": 0, "lazy_checked": 0, "hooks_checked": 0, "outside_checked": 0,
-              "plain_checked": 0}
-    real_boot, real_deep, real_scope = TS.boot, TS.deep_names, HC.t_scope
+              "plain_checked": 0, "gate_boot_checked": 0}
+    real_boot, real_deep, real_scope, real_wb = TS.boot, TS.deep_names, HC.t_scope, RG._with_boot
+    if "no-gate-boot" in plants:
+        RG._with_boot = lambda root, idx: idx
     if "no-boot" in plants:
-        TS.boot = lambda root, text, below=None: {f for f in TS.WHOLE_SUITE_FILES if f in text}
+        TS.boot = lambda root, text, below=None, seeds=None: (real_boot(root, text, below, seeds) if seeds is not None
+                                                              else {f for f in TS.WHOLE_SUITE_FILES if f in text})
     if "no-below" in plants:
         TS.deep_names = lambda root: {}
     if "declared-only" in plants:
@@ -182,6 +199,11 @@ def run(seed: int, worlds: int, plants: set, head_ts) -> dict:
                         breaches["I3"] += 1
                 if set(BOOK) & set(scope["closure"]) or scope["bookkeeping"] != list(BOOK):
                     breaches["I3"] += 1
+                gidx = RG.gate_index(d)
+                for b in w["boot"]:
+                    counts["gate_boot_checked"] += 1
+                    if set(RG.select([b], gidx)["gates"]) != set(w["pkg_gates"]):
+                        breaches["I5"] += 1
                 for m in w["plain"]:
                     counts["plain_checked"] += 1
                     a, b = TS.select([m], index=idx), head_ts.select([m], index=head)
@@ -190,7 +212,7 @@ def run(seed: int, worlds: int, plants: set, head_ts) -> dict:
             finally:
                 shutil.rmtree(d, ignore_errors=True)
     finally:
-        TS.boot, TS.deep_names, HC.t_scope = real_boot, real_deep, real_scope
+        TS.boot, TS.deep_names, HC.t_scope, RG._with_boot = real_boot, real_deep, real_scope, real_wb
     return {"seed": seed, "counts": counts, "breaches": breaches,
             "verdict": "GREEN" if not any(breaches.values()) else "RED"}
 
@@ -199,11 +221,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--worlds", type=int, default=150)
     ap.add_argument("--seed", type=int, default=None)
-    for p in ("no-boot", "no-below", "declared-only"):
+    for p in PLANTS:
         ap.add_argument(f"--plant-{p}", action="store_true")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    plants = {p for p in ("no-boot", "no-below", "declared-only") if getattr(a, f"plant_{p.replace('-', '_')}")}
+    plants = {p for p in PLANTS if getattr(a, f"plant_{p.replace('-', '_')}")}
     head_ts, tmp = _head_selector()
     try:
         seeds = (a.seed,) if a.seed is not None else SEEDS

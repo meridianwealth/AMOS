@@ -1,0 +1,3 @@
+seed 88117: plants none counts {'worlds': 150, 'boot_checked': 393, 'lazy_checked': 316, 'hooks_checked': 372, 'outside_checked': 251, 'plain_checked': 600, 'gate_boot_checked': 393} breaches {'I1': 0, 'I2': 0, 'I3': 0, 'I4': 0, 'I5': 0} -> GREEN
+VERDICT GREEN
+record: C:\dev\AdaptiveApex\wt-A8\artifacts\mc_f139_select_scope_cl1504_fresh88117.json

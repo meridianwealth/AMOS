@@ -1,0 +1,19 @@
+VERDICT GREEN
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A8\scripts\mc_f139_select_scope.py", line 249, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A8\scripts\mc_f139_select_scope.py", line 231, in main
+    results = [run(s, a.worlds, plants, head_ts) for s in seeds]
+               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A8\scripts\mc_f139_select_scope.py", line 201, in run
+    gidx = RG.gate_index(d)
+  File "C:\dev\AdaptiveApex\wt-A8\adaptive_apex\governance\release_gates.py", line 353, in gate_index
+    return _with_boot(root, GC.gate_indices(root)["imports"])
+  File "C:\dev\AdaptiveApex\wt-A8\adaptive_apex\governance\release_gates.py", line 373, in _with_boot
+    boot = TS.boot(Path(root), {}, seeds=[ROOT_INIT])
+TypeError: run.<locals>.<lambda>() got an unexpected keyword argument 'seeds'
+seed 5: plants ['no-below'] counts {'worlds': 40, 'boot_checked': 102, 'lazy_checked': 72, 'hooks_checked': 96, 'outside_checked': 51, 'plain_checked': 147, 'gate_boot_checked': 102} breaches {'I1': 0, 'I2': 59, 'I3': 0, 'I4': 0, 'I5': 0} -> RED
+seed 5: plants ['declared-only'] counts {'worlds': 40, 'boot_checked': 102, 'lazy_checked': 72, 'hooks_checked': 96, 'outside_checked': 51, 'plain_checked': 147, 'gate_boot_checked': 102} breaches {'I1': 0, 'I2': 0, 'I3': 51, 'I4': 0, 'I5': 0} -> RED
+seed 5: plants ['no-gate-boot'] counts {'worlds': 40, 'boot_checked': 102, 'lazy_checked': 72, 'hooks_checked': 96, 'outside_checked': 51, 'plain_checked': 147, 'gate_boot_checked': 102} breaches {'I1': 0, 'I2': 0, 'I3': 0, 'I4': 0, 'I5': 102} -> RED
+seed 5: plants ['no-boot'] counts {'worlds': 40, 'boot_checked': 102, 'lazy_checked': 72, 'hooks_checked': 96, 'outside_checked': 51, 'plain_checked': 147, 'gate_boot_checked': 102} breaches {'I1': 102, 'I2': 0, 'I3': 0, 'I4': 0, 'I5': 0} -> RED

@@ -281,12 +281,14 @@ def import_time_edges(root: Path, rel: str, src: str, below: Optional[Dict[str, 
     return direct_edges(root, rel, stripped, _names(root, "tools"), _names(root, "scripts"), helpers, below)[0]
 
 
-def boot(root: Path, text: Dict[str, str], below: Optional[Dict[str, Set[str]]] = None) -> Set[str]:
+def boot(root: Path, text: Dict[str, str], below: Optional[Dict[str, Set[str]]] = None,
+         seeds: Optional[Iterable[str]] = None) -> Set[str]:
     """CL-1251: what every process that imports the package runs: the package markers in `WHOLE_SUITE_FILES`
     and, onward, every repo file they import AT IMPORT (`import_time_edges`, so an import inside a function body
     is not followed). `import_graph._parents` leaves the root `__init__` out of every closure, so without this a
-    module the root package runs at import (`token_owner.py`) reached only the tests that name it."""
-    seeds = sorted(f for f in WHOLE_SUITE_FILES if f.endswith(".py") and f != "conftest.py"
+    module the root package runs at import (`token_owner.py`) reached only the tests that name it. `seeds`
+    (CL-1504: the gate selector passes the root `__init__` alone) replaces the markers."""
+    seeds = sorted(seeds) if seeds is not None else sorted(f for f in WHOLE_SUITE_FILES if f.endswith(".py") and f != "conftest.py"
                    and f != "tests/conftest.py" and (f in text or (root / f).is_file()))
     seen, stack = set(seeds), list(seeds)
     while stack:

@@ -1,0 +1,4 @@
+seed 139: plants none counts {'worlds': 150, 'boot_checked': 361, 'lazy_checked': 301, 'hooks_checked': 376, 'outside_checked': 226, 'plain_checked': 609, 'gate_boot_checked': 361} breaches {'I1': 0, 'I2': 0, 'I3': 0, 'I4': 0, 'I5': 0} -> GREEN
+seed 20261222: plants none counts {'worlds': 150, 'boot_checked': 378, 'lazy_checked': 303, 'hooks_checked': 371, 'outside_checked': 218, 'plain_checked': 590, 'gate_boot_checked': 378} breaches {'I1': 0, 'I2': 0, 'I3': 0, 'I4': 0, 'I5': 0} -> GREEN
+VERDICT GREEN
+record: C:\dev\AdaptiveApex\wt-A8\artifacts\mc_f139_select_scope_cl1504.json

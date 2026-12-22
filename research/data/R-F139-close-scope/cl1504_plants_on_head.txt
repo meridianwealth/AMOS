@@ -1,0 +1,6 @@
+
+tests\test_cl1504_gate_boot_reach.py:54: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1504_gate_boot_reach.py::test_plant_boot_code_selects_every_gate_that_imports_the_package
+FAILED tests/test_cl1504_gate_boot_reach.py::test_plant_token_owner_selects_the_gates_that_import_the_package_on_this_tree
+2 failed, 1 passed in 44.47s
