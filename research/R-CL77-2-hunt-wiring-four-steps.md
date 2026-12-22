@@ -305,3 +305,16 @@ Liu 2015 (10.3905/jpm.2015.42.1.013), Heller, Bogomolov & Benjamini 2014 (PNAS 1
 **What this changes against step 1:** nothing in step 1's breaks moves. W2's literature is not empty (section 5's
 correction, now raw-verified); W2 still breaks on the quarter's delay and on double control of the set the weekly
 judge BHY already controls.
+
+## 7. Step 3 (restated after the raw-byte step 2) — the recommendation (2026-12-22, A9)
+
+The recommendation does not change: **W1b, record-only.** The sweep's look snapshots its stream and frame when its
+999-draw p ≤ 0.010, and its 5% verdict is unchanged. A nightly job of its own continues each snapshot toward
+`draws_needed(1.5 × m̂)` under a CPU budget it reports. At each calendar-quarter boundary, keyed by RUN date, the
+job tops every capped look up to `draws_needed(m)` and writes the phase-end BHY record beside the per-look 5%
+spawns and the weekly judge BHY's promotions. No spawn and no promotion changes.
+
+**Reason in one line:** it is the only option that lets the ruled control discover at the real m (W0 cannot:
+section 5, power 0.000) without putting 1-3 CPU-hours a day on the loop that decides spawns (section 3), and it
+moves nothing ruled or held. **What overturns it in the replication (section 8):** any mismatch between W1b and O2c
+(C1, C2), or W1b not out-discovering W0 at the stated level (C3), at a seed this note has not yet run.
