@@ -37,7 +37,7 @@ All re-fetched raw with curl on 2026-12-22. HTML was stripped and each quote che
 
 ## 3. Step 3 — refined, and the recommendation
 
-**RECOMMENDATION: N0+.** Keep a source-less entry declared, as today, and add one guard on the claim, commit and close routes: **a source-less entry whose name is a BOARD name (an engineering binding) is declared there only when its cwd is that name's bound worktree.** It is the same vouching rule as R-CL643-1's O2, applied to the no-source case. Correct the docstring's reason: the measured source-less entries are daemon spares and NAMED sessions moved to the background (S2; 81736), not "an older registry shape".
+~~**RECOMMENDATION: N0+.** Keep a source-less entry declared, as today, and add one guard on the claim, commit and close routes: **a source-less entry whose name is a BOARD name (an engineering binding) is declared there only when its cwd is that name's bound worktree.** It is the same vouching rule as R-CL643-1's O2, applied to the no-source case.~~ **RECOMMENDATION, corrected 2026-12-22 about 23:45Z: N0.** A source-less entry stays declared, and no guard is added. The guard struck here was built at 31c7713f and WITHDRAWN at 1a16000f (see the dated correction at the end). Correct the docstring's reason: the measured source-less entries are daemon spares and NAMED sessions moved to the background (S2; 81736), not "an older registry shape".
 
 **Why:**
 - N1 and N2 refuse amos-assistant in the background (measured), so the cure would be worse than a hole that has never been seen.
