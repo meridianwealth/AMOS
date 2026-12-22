@@ -52,6 +52,10 @@ WHAT THIS DOES THAT NO CHECK REQUIRES
   the replaced rows KEPT under `data/aux/_replaced/`, and the restatement is a
   row of `constituent_volume.restated.jsonl`. No new number: the overlap and
   the policy are the sibling producer's, the start is the seed's own.
+* **F47 / CL-1508 (2026-12-22): and its HEAD is re-read too**
+  (`breadth_pit_feed.head_reading`): an event the vendor publishes late, dated
+  before the overlap, re-bases only the rows before it, so only the head sees
+  it. One more call per asked symbol per pass.
 * **F47 / CL-1480: the TRIN builder reads each symbol through the CL-1442
   break door** (`split_records.cut_adjusted`, served only while
   `adjusted_breaks.CUT_SERVED` is on; whole, as before, until then).
@@ -331,12 +335,23 @@ def produce_breadth(root: str, now: datetime) -> dict:
             h = held.get(sym, {})
             both = [d for d, _v, _p in served if d in h]
             differs = [d for d, v, px in served if d in h and (v, px) != h[d]]
+            kind = "differs" if differs else "uncompared"
             if both and not differs:
-                added += [(sym, d, v, px) for d, v, px in served if d > last[sym]]
-                continue
+                # F47 / CL-1508: an event the vendor publishes late, dated
+                # before the overlap, re-bases only the rows before it, so the
+                # overlap cannot see it; the head (the first rows held) can.
+                try:
+                    both, differs = _bp.head_reading(adapter, h, _ask_constituent, sym)
+                except Exception as exc:                # noqa: BLE001
+                    failed[sym] = str(exc)
+                    continue
+                if both and not differs:
+                    added += [(sym, d, v, px) for d, v, px in served if d > last[sym]]
+                    continue
+                kind = "head_differs" if differs else "head_uncompared"
             # A re-read close differs from the held one, or nothing could be
             # compared: the vendor restated (or it cannot be shown it did not).
-            why[sym] = {"why": "differs" if differs else "uncompared",
+            why[sym] = {"why": kind,
                         "first_differing": differs[0] if differs else None,
                         "compared": len(both)}
         else:

@@ -29,6 +29,16 @@ WHAT THIS DOES THAT NO CHECK REQUIRES
   replaced file is KEPT, and the restatement is a row of the vintage record.
   Appending a post-split bar to a pre-split history would read as a real
   halving of the price.
+* **F47 / CL-1508 (2026-12-22): a late event before the overlap is seen too.**
+  The vendor re-bases only the history BEFORE an event, so one it adds or
+  corrects late, dated before the overlap, leaves the overlap unchanged. Each
+  ask therefore also re-reads the HEAD (the first `OVERLAP_DAYS` held), which
+  lies before every event in the held span; a differing or uncompared head is
+  a restatement like any other (`head_reading`). Measured on the live store
+  2026-12-22: 33 of 807 names (25 alive) differed at the head only
+  (`research/R-CL1508-late-event-head.md`). Not reached, stated: a departed
+  name is never asked again, and an event inside the vendor's 4-decimal
+  rounding at the head.
 * **Readers see a pass only when it is complete.** One marker row is written
   LAST per pass with the day the pass reached (`through`); the reader's
   "how far does the cache reach" is that row, never the newest bar of
@@ -306,6 +316,26 @@ def vendor_symbol(ticker: str) -> str:
     return ticker.replace(".", "-").replace("_", "-") + ".US"
 
 
+def head_reading(adapter, held: Dict[str, object], ask, code: str) -> Tuple[List[str], List[str]]:
+    """F47 / CL-1508: re-read the HEAD of a held history, its first
+    `OVERLAP_DAYS` (the overlap's own number, not a new one), and compare it
+    with what is held. Returns (dates compared, dates that differ), in order.
+
+    Why the head: the vendor re-bases only the history BEFORE an event (EODHD:
+    "on a new event all adjusted prices BEFORE it change, those after stay the
+    same"), so an event it adds or corrects late, dated before the overlap,
+    leaves the overlap unchanged. The head is before every event in the held
+    span, so any such re-base moves it. `ask(adapter, code, start, end)` answers
+    {date: value} or [(date, *values)]; `held` is {date: value-or-tuple}.
+    Raises what the vendor raised."""
+    first = date.fromisoformat(min(held))
+    served = ask(adapter, code, first, first + timedelta(days=OVERLAP_DAYS))
+    if not isinstance(served, dict):
+        served = {r[0]: tuple(r[1:]) for r in served}
+    both = sorted(d for d in served if d in held)
+    return both, [d for d in both if served[d] != held[d]]
+
+
 def _dump(data: Dict[str, float]) -> str:
     return json.dumps({d: data[d] for d in sorted(data)})
 
@@ -331,12 +361,21 @@ def refresh_name(root: str, ticker: str, end: date, adapter, *, run_on: str) -> 
     served = _ask(adapter, ticker, date.fromisoformat(last) - timedelta(days=OVERLAP_DAYS), end)
     both = sorted(d for d in served if d in held)
     differs = [d for d in both if served[d] != held[d]]
+    why = "differs" if differs else "uncompared"
     if both and not differs:
-        added = {d: v for d, v in served.items() if d > last}
-        if not added:
-            return "current"
-        _write(path, _dump({**held, **added}))
-        return "extended"
+        # F47 / CL-1508: the overlap cannot see an event the vendor adds or
+        # corrects LATE, dated before it (only the history BEFORE an event is
+        # re-based). The head lies before every event in the held span, so it
+        # is re-based by any of them: re-read it too.
+        h_both, h_differs = head_reading(adapter, held, _ask, ticker)
+        if h_both and not h_differs:
+            added = {d: v for d, v in served.items() if d > last}
+            if not added:
+                return "current"
+            _write(path, _dump({**held, **added}))
+            return "extended"
+        why = "head_differs" if h_differs else "head_uncompared"
+        both, differs = h_both, h_differs
     # A re-read close differs from the held one, or nothing could be compared:
     # the history was restated (or cannot be shown not to have been). Fetch it
     # whole, and keep what it replaces.
@@ -347,7 +386,7 @@ def refresh_name(root: str, ticker: str, end: date, adapter, *, run_on: str) -> 
     after = _dump(fresh)
     _write(os.path.join(live, REPLACED, f"{_name_file(ticker)[:-5]}.{run_on}.json"), before)
     _write(path, after)
-    _record(root, {"kind": "restated", "on": run_on, "ticker": ticker,
+    _record(root, {"kind": "restated", "on": run_on, "ticker": ticker, "why": why,
                    "first_differing": differs[0] if differs else None,
                    "compared": len(both), "digest_before": _digest(before),
                    "digest_after": _digest(after), "bars_before": len(held),

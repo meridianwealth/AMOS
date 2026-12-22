@@ -169,7 +169,12 @@ def test_restatement_is_recorded_and_what_it_replaced_is_kept(tmp_path, monkeypa
     assert kept, "the replaced rows are kept"
 
 
-def test_a_certified_symbol_is_asked_over_the_overlap_only(tmp_path, monkeypatch):
+def test_a_certified_symbol_is_never_read_whole_when_nothing_moved(tmp_path, monkeypatch):
+    """Replaced by function identity 2026-12-22 (F47 / CL-1508): this pin said a
+    certified symbol is asked over its overlap ONLY; CL-1508 adds the head, whose
+    pin is tests/test_cl1508_late_event_head.py
+    ::test_a_certified_symbol_is_asked_over_its_head_and_its_overlap. What still
+    holds here: once certified, nothing unmoved is asked from the seed's start."""
     root, book = _world(tmp_path, "2026-06-09", spl_held=_true_closes())
     _run(monkeypatch, root, book)                      # first pass: certifies
     later = datetime(2026, 6, 23, 22, 0, tzinfo=timezone.utc)
@@ -177,7 +182,8 @@ def test_a_certified_symbol_is_asked_over_the_overlap_only(tmp_path, monkeypatch
     monkeypatch.setattr(AF, "_eodhd", lambda: v)
     AF.produce_breadth(root, later)
     starts = {c[1] for c in v.calls if c[0] == "SPL"}
-    assert starts == {(date(2026, 6, 19) - timedelta(days=B.OVERLAP_DAYS)).isoformat()}
+    assert AF.CONSTITUENT_START.isoformat() not in starts
+    assert (date(2026, 6, 19) - timedelta(days=B.OVERLAP_DAYS)).isoformat() in starts
 
 
 def _store_volume(root, sym):
