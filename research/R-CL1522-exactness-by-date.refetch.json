@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1522-exactness-by-date.md",
+ "rows": [
+  {
+   "key": "6aeca84140ff21f7",
+   "url": "https://databento.com/blog/data-cleaning",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes returned only by summarizer, no verbatim page text",
+   "run": "063748fa-e123-464f-b4cf-4d95386cb0d4"
+  },
+  {
+   "key": "8e890949a85559d4",
+   "url": "https://doi.org/10.1093/rfs/4.3.389",
+   "verdict": "UNFETCHABLE",
+   "why": "OUP page paywalled; abstract/text never reached, no verbatim text",
+   "run": "063748fa-e123-464f-b4cf-4d95386cb0d4"
+  },
+  {
+   "key": "a09c987f4739c0b4",
+   "url": "https://arxiv.org/pdf/2602.19732v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Three phrases seen only via summary; read partial, 100k of 171k",
+   "run": "063748fa-e123-464f-b4cf-4d95386cb0d4"
+  },
+  {
+   "key": "c032b13745f1226f",
+   "url": "https://arxiv.org/pdf/2102.12112v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both phrases seen only via tool summary; PDF binary",
+   "run": "063748fa-e123-464f-b4cf-4d95386cb0d4"
+  },
+  {
+   "key": "f877c5914a812642",
+   "url": "https://arxiv.org/pdf/1707.02587",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Truncated fragment via summary; tail of sentence not seen",
+   "run": "063748fa-e123-464f-b4cf-4d95386cb0d4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "063748fa-e123-464f-b4cf-4d95386cb0d4",
+   "cost_usd": 0.1658324,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

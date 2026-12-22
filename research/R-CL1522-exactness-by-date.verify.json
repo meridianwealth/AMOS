@@ -1,0 +1,296 @@
+{
+ "version": 1,
+ "note": "research/R-CL1522-exactness-by-date.md",
+ "claims": [
+  {
+   "key": "02b983a43174d3c8",
+   "claim": "CL-1522 is closed as re-diagnosed: the gate's RED is CL-1549's, and CL-1522's cells are corrected by dated note.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No ledger disposition closing CL-1522 found",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "122b9f1aef9bffc6",
+   "claim": "Criterion: C3 off_silent: E1 reads S1 False; Seed 20270307: PASS (1,273); Seed 20270308: PASS (1,345)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "off_silent S1 False; 1273 and 1345 rows",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "1437154699d559a1",
+   "claim": "The limit is stated: a world that plants a true stale print inside part_s or part_s9 would need part_s7's form for that bar.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Limit stated in note; code shows part_s7 by date, part_s9 positional",
+   "run": "98945c02-69c0-4a06-bebe-8b7b425b95b2"
+  },
+  {
+   "key": "196d966d76463c8d",
+   "claim": "Records: artifacts/mc_cl1522/run1.json (seed 20270307) and artifacts/mc_cl1522/run2.json (seed 20270308).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "run1 seed 20270307 and run2 seed 20270308 both exist",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "1c923c180834ca25",
+   "claim": "Criterion: C4 on_none: E4 equals E1 on every row; Seed 20270307: PASS (1,736 rows, 0 differ); Seed 20270308: PASS (1,792 rows, 0 differ)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "on_none 1736 and 1792 rows, e4_ne_e1 zero",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "23af9b0b015861e9",
+   "claim": "E0 stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:4afbc1a8f",
+   "why": "Results commit states E0: change no check",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "252b719147e56856",
+   "claim": "On 739972, 11 S9 rows have a bar missing; both readings agree on each.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1522/s1_739972_on.json",
+   "why": "Record shows 12 S9 applications with drops, not 11 rows",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "29a94295a2fc0a10",
+   "claim": "The positional pairing's one weakness is stated as a limit: in a world that plants a true stale print inside part_s or part_s9, it would red a correct deletion (a false alarm, failing safe).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Limit statement appears only in research note",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "2fd2faa81dd68037",
+   "claim": "Why restated: designing step 4's gate (scripts/mc_cl1522_exactness.py, not yet committed) showed that section 3's E4 moves no verdict.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d6e32eed9",
+   "why": "Restating commit says E4 moves no verdict; gate uncommitted then",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "387ddf878a88e1d2",
+   "claim": "Criterion: C1 off_none: E1 GREEN on S1, S4, S6, S9; E4 equals E1 on every row; Seed 20270307: PASS (1,323 rows, 0 differ); Seed 20270308: PASS (1,396 rows, 0 differ)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "off_none E1 all True; 1323 and 1396 rows, 0 differ",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "3c2b4a45727af636",
+   "claim": "The switch waits on R-CL1520-1's re-plant and on CL-1549's fix, not on this row.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Switch dependency stated only in research note",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "43a8c37b50e252b3",
+   "claim": "Outcome, by the pre-registered rule: GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "Both runs record outcome GREEN, C1-C4 true",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "4a19f5b3e322017a",
+   "claim": "It gives the wrong REASON: it reports k=377 as 1,031 bars off, where by date the truth is two real bars missing.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1522/s1_20270303_on.json",
+   "why": "Two real bars missing confirmed; 1,031 figure unrecorded",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "4a5e37dcef1a5bb5",
+   "claim": "If one is ever added, E3's form is needed for that bar alone, as part_s7 already does.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Recommendation text only in research note",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d6e32eed9",
+   "why": "Step 3 restated commit, four-step label step 3 of 4",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "4fca510868d970a7",
+   "claim": "Criterion: C2 off_declared: E1 reads S1 False; Seed 20270307: PASS (1,273 rows with the planted bar missing); Seed 20270308: PASS (1,345)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "off_declared S1 False; 1273 and 1345 bar-missing rows",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "5664ccb682e26967",
+   "claim": "CL-1522 closes as re-diagnosed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Recommendation only in research note; no ledger close found",
+   "run": "98945c02-69c0-4a06-bebe-8b7b425b95b2"
+  },
+  {
+   "key": "5e1b278886dfc698",
+   "claim": "The 20270303 RED with the step on is TRUE, and it is CL-1549's.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "CL-1549 attribution only in note; no primary record read",
+   "run": "98945c02-69c0-4a06-bebe-8b7b425b95b2"
+  },
+  {
+   "key": "746d9677cdb0a8e6",
+   "claim": "Each carries both pinned blobs and a feasibility block declared before scoring: 553 and 610 decision times per input (S1's applied seen rows), against a floor of 1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "Blobs pinned; feasibility 553 and 610 against floor 1",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "9024b60a42e4f92e",
+   "claim": "seed 20270303, all four arms (off_none, on_none, off_declared, off_silent): E4's exact equals E1's on every judged row (1,397 to 1,764 rows per arm), and every invariant reads the same under both;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Seen-seed design run counts not recorded in any committed record",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "942690daa7161812",
+   "claim": "This re-diagnoses CL-1522 (R3: a build that moves no verdict means the gap was misidentified). The 20270303 RED with the step on is TRUE: it is CL-1549 (real bars deleted), seen through a measurement that names the wrong cause.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d6e32eed9",
+   "why": "Commit re-diagnoses CL-1522; record shows by-date exact, two bars missing",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "995382ef4578a87b",
+   "claim": "the on_none arm on 20261013, 71, 739972 and 20270301 to 20270306: the same, on every row.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Seen-seed design run only in research note; no record",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "a51b96db7e849afb",
+   "claim": "CL-1522's claim that the gate reds \"on a measuring defect\" is withdrawn: the measurement's verdict is right and its stated magnitude is wrong.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "Withdrawal stated only in research note and commit message",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "befb66857db91e59",
+   "claim": "The gate as it stands judges its worlds correctly: it reds a lost real bar, declared or not, and E4 would not move one verdict.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run1.json",
+   "why": "E1 reds declared and silent loss; E4 differs from E1 on 0 rows",
+   "run": "98945c02-69c0-4a06-bebe-8b7b425b95b2"
+  },
+  {
+   "key": "ce2650fc72ac1816",
+   "claim": "on_none deleted no bar on either fresh seed, so the gate read GREEN with the step on.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1522/run2.json",
+   "why": "on_none rows_with_bar_missing 0 on both fresh seeds",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "cf909fa5dad4a7e0",
+   "claim": "CL-1549's exposure in the gate's worlds is seed-dependent: 20270303 and 739972 of the seen seeds, none of the fresh two.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1522/s1_739972_on.json",
+   "why": "739972 drops, 20270303 drops, fresh seeds none",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "d4bda7930b9a9de7",
+   "claim": "The gate loads the F70 gate three times — as it is (E1), with the two positional exact expressions replaced by E4, and by E3 — over the same worlds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1522_exactness.py",
+   "why": "Script loads F70 gate in modes E1, E4, E3 over same worlds",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "da3934e017f5265f",
+   "claim": "Gate 282956a1 (committed alone).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:282956a18",
+   "why": "Commit adds the gate script alone after pre-registration",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  },
+  {
+   "key": "f0e5adbceb737c7e",
+   "claim": "Four-step: READY",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1522-exactness-by-date.md",
+   "why": "READY marker appears only in research note",
+   "run": "98945c02-69c0-4a06-bebe-8b7b425b95b2"
+  },
+  {
+   "key": "fc0c29f34d86d948",
+   "claim": "Its live exposure (three series) stands as measured in step 1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1522/live_drops.out.json",
+   "why": "Live three-series exposure measured only in research record",
+   "run": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "204dc6d7-c8f1-43f1-80a3-1e5a2b4a513e",
+   "cost_usd": 0.36363910000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "98945c02-69c0-4a06-bebe-8b7b425b95b2",
+   "cost_usd": 0.304463,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
