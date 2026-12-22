@@ -325,3 +325,62 @@ its own breaks in steps 1 and 2.
 
 **Pooling, fixed here before any prediction:** each criterion is judged per cell and per seed,
 never pooled.
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+**Gate:** `scripts/mc_cl1085_wiring.py`, committed ALONE after this section, then run once for
+the record: `py -3.14 scripts/mc_cl1085_wiring.py` (no `--quick`; a quick run is never of
+record). Read-only over the live tree's stores, the same three `mc_f268_live_order_path.py`
+reads: `data/cache/BTC-USD_CC_1h.csv` (hourly returns, 24-hour block bootstrap),
+`data/cache/minutes/BTC-USD_CC_1m.csv` (a venue stop's minute overshoot past its level),
+`data/loop_state/bar_ticks.jsonl` (heartbeat gaps: our host's blind windows). **Seeds:** fixed
+20261222 and 20261223, and fresh = the run day's ordinal. Worlds: 4,000 per cell per seed.
+
+**Parameters, each with its basis (R1):**
+* Stop distances 0.02 and 0.05, a 720-hour world, the strategy exit at hour 240: **F268's own
+  a priori values** (`scripts/mc_f268_live_order_path.py`), kept so the two gates compare.
+* Halt episodes per 720 h, 1 and 4; episode length 6 and 24 h; each episode a kill or a
+  suspension with probability 0.5: **chosen a priori**. No store records kill-switch or
+  suspension episodes for a live LiveBot (it has not run since 2026-05-01), so a grid spans a
+  rare-and-short to a frequent-and-long regime rather than a fitted rate.
+* The operator reaches the H3 door 2 h after a kill starts: **chosen a priori** (a working-hours
+  response); it only bounds B1's and B3's bare time on a kill.
+* The chance a stop is removed at the venue during one downtime, 0.01 and 0.05; the chance the
+  venue cannot answer at a restart, 0.02: **chosen a priori**, no store measures either.
+* B1's removal of the stop is READ from the shipped code at run time
+  (`tradeability.orders_to_cancel` on a WORKING sell stop; `venue_guard.DeadMan.plan` with a
+  booked order resting), and the door's sequence from `exit_plan.plan_strategy_exit`, so a change
+  to any of them moves the gate.
+
+**Arm B — cancel paths.** Per world, the first crossing of the stop level before hour 240. B1:
+the stop is absent at the crossing if a halt episode or a host blind hour covers it (generous to
+B1: the stop is assumed re-sent when both end); the position then goes out at the first hour the
+stop is back, or at the door on a kill after the 2 h lag, at that hour's close. B2: the stop
+rests; it fills at the level less a minute overshoot drawn from the minute file. B3: absent only
+under a suspension. Plant P-door-unseq: on each kill before the crossing, the door's first act
+over the resting stop is a sell (refused, K7) against the shipped sequenced plan.
+
+* **CB1 (green):** B2's unprotected crossings = 0; B2's p95 loss beyond the stop < B1's; the
+  sequenced door's refused sells = 0. Every cell, every seed.
+* **CB2 (plants red):** B1's unprotected crossings > 0, B3's > 0, P-door-unseq refused > 0.
+  Every cell, every seed.
+
+**Arm C — restart.** Per world, each host blind window while the stop rests (up to hour 240) is
+a restart. At the venue during the window: FILLED if the price crossed the level, else GONE with
+the stated chance, else RESTING. C1 (snapshot RESTING): FILLED gives one refused sell (a cancel
+the venue does not know, then a sell with no balance); GONE gives the hours from the restart
+until the price crosses the level or hour 240, counted as believed protected while bare. C2 (the
+venue by client id): reads the true state; refused 0; bare-believed 0; a blocked hour with the
+stated chance.
+
+* **CC1 (green):** C2's refused sells = 0 and bare-believed hours = 0. Every cell, every seed.
+* **CC2 (plant red):** C1's refused sells > 0 and bare-believed hours > 0. Every cell, every seed.
+
+**Verdict:** GREEN when CB1, CB2, CC1 and CC2 all hold on every cell of every seed; otherwise RED,
+and §3.3 is applied as written (B falls to B1 with re-send, C falls to C1). **Reported, not
+judged:** B2's fills during a halt (the price B2 pays: a sell the halted bot did not decide), and
+C2's blocked hours.
+
+**What this gate cannot show:** that Kraken's stop holds the balance, triggers on our chosen
+`trigger`, or survives maintenance (K9); these stay E-grade. The B and C arms are policy logic on
+our price and outage data, not a replay of the venue.
