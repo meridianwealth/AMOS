@@ -60,12 +60,25 @@ never as a pass.
 
 | Grade | Source | Finding | Use |
 |---|---|---|---|
-| A | Claude Code settings documentation, `cleanupPeriodDays` (vendor; cited as grade A in `instruction_loads.py`) | transcripts older than the period are deleted; default 30 days | decides: evidence on transcripts must be kept elsewhere |
-| A | Nosek et al., *The preregistration revolution*, PNAS 115(11), 2018 | a pre-registered analysis must be reproducible from the data it was registered on | decides: keep the block's data before it is gone |
-| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 26 "Data Integrity" | retention is a property you build, not one you assume | shapes: mirror the estate's one existing keeper |
+| ~~A~~ | ~~Claude Code settings documentation, `cleanupPeriodDays` (vendor; cited as grade A in `instruction_loads.py`)~~ | ~~transcripts older than the period are deleted; default 30 days~~ | ~~decides: evidence on transcripts must be kept elsewhere~~ |
+| ~~A~~ | ~~Nosek et al., *The preregistration revolution*, PNAS 115(11), 2018~~ | ~~a pre-registered analysis must be reproducible from the data it was registered on~~ | ~~decides: keep the block's data before it is gone~~ |
+| ~~B~~ | ~~Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 26 "Data Integrity"~~ | ~~retention is a property you build, not one you assume~~ | ~~shapes: mirror the estate's one existing keeper~~ |
 | C | "the transcripts are there when you need them" (practitioner assumption) | **ARGUES THE OTHER WAY** | refuted by the row's own measurement (S2 n 67 of 333) |
 
-Cited from prior knowledge at abstract depth; not re-fetched this session.
+~~Cited from prior knowledge at abstract depth; not re-fetched this session.~~
+
+### Dated correction, 2026-12-22: the literature rows above re-graded on their FULL text (Hussain's standing rule, addendum 1833: *"can we make sure if you need access to literature you ask instead of reading abstracts"*)
+
+The rows above were cited at abstract depth and are struck. A source now counts only where its full text was read (fetched in full, or extracted locally from the author's PDF; nothing committed). Each NOT USED row was sent to amos-assistant on 2026-12-22 (msg 533b4d19) for Hussain to supply, and no claim, option or recommendation rests on it.
+
+| Grade | Source | Full text? Passage | Use |
+|---|---|---|---|
+| A (vendor primary documentation) | Claude Code settings reference, `cleanupPeriodDays`, https://code.claude.com/docs/en/settings-reference.md (read 2026-12-22, sha256 4f566b6ea6aa) | FULL TEXT. *"Set how many days Claude Code keeps session transcripts and other application data ... before deleting them"*; *"The sweep deletes transcripts without showing a message"*; **Default**: `30` | decides: evidence on transcripts must be kept elsewhere |
+| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 26, https://sre.google/sre-book/data-integrity/ | FIRST HALF verbatim (the fetch returned 39,948 of 83,303 characters; the rest is not relied on). "Backups Versus Archives": *"No one really wants to make backups; what people really want are restores."* "Challenges of Maintaining Data Integrity Deep and Wide": *"replication and redundancy are not recoverability."* | shapes: mirror the estate's one existing keeper |
+| NOT USED | Nosek B.A., Ebersole C.R., DeHaven A.C. and Mellor D.T., *The preregistration revolution*, PNAS 115(11) 2018, https://doi.org/10.1073/pnas.1708274114 (PMC5856500) | not read (PNAS and Europe PMC 403, PMC reCAPTCHA) | none |
+
+**What carries the decision the struck Nosek row carried** (keep the block's data before it is gone): the vendor row above (it is deleted, silently, after 30 days) and the ruled forward block it serves. The build is unchanged.
+
 
 ## 8. Reconciliation
 

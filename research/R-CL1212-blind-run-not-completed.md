@@ -64,12 +64,25 @@ moved the block. The field is `informational: True` and the test pins `n` unchan
 
 | Grade | Source | Finding | Use |
 |---|---|---|---|
-| A | Little and Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley 2019, ch. 1 and 3 | scoring a missing outcome as a failure biases the estimate unless the missingness is unrelated to the outcome, and it shifts the estimate toward failure | decides: a run with no answer is missing, not wrong |
-| A | Armitage, McPherson and Rowe, *Repeated significance tests on accumulating data*, JRSS A 132(2), 1969 (already cited by `forward_block`) | changing a pre-registered sample after looking inflates error | decides: do not re-label the block's existing members in code |
-| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 4 | availability and correctness are separate indicators | shapes: NOT RUN is an availability record; the grade is correctness |
+| ~~A~~ | ~~Little and Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley 2019, ch. 1 and 3~~ | ~~scoring a missing outcome as a failure biases the estimate unless the missingness is unrelated to the outcome, and it shifts the estimate toward failure~~ | ~~decides: a run with no answer is missing, not wrong~~ |
+| ~~A~~ | ~~Armitage, McPherson and Rowe, *Repeated significance tests on accumulating data*, JRSS A 132(2), 1969 (already cited by `forward_block`)~~ | ~~changing a pre-registered sample after looking inflates error~~ | ~~decides: do not re-label the block's existing members in code~~ |
+| ~~B~~ | ~~Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 4~~ | ~~availability and correctness are separate indicators~~ | ~~shapes: NOT RUN is an availability record; the grade is correctness~~ |
 | C | "if the role cannot run, it cannot serve: count it" (operational practice) | **ARGUES THE OTHER WAY** | taken as a constraint: the outage is recorded with its reason and spend, never dropped |
 
-Cited from prior knowledge at abstract depth; not re-fetched this session.
+~~Cited from prior knowledge at abstract depth; not re-fetched this session.~~
+
+### Dated correction, 2026-12-22: the literature rows above re-graded on their FULL text (Hussain's standing rule, addendum 1833: *"can we make sure if you need access to literature you ask instead of reading abstracts"*)
+
+The rows above were cited at abstract depth and are struck. A source now counts only where its full text was read (fetched in full, or extracted locally from the author's PDF; nothing committed). Each NOT USED row was sent to amos-assistant on 2026-12-22 (msg 533b4d19) for Hussain to supply, and no claim, option or recommendation rests on it.
+
+| Grade | Source | Full text? Passage | Use |
+|---|---|---|---|
+| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 4, https://sre.google/sre-book/service-level-objectives/ | FULL TEXT. "Indicators": *"availability, or the fraction of the time that a service is usable"*; "What Do You and Your Users Care About?": *"All systems should care about correctness: was the right answer returned"* | shapes: NOT RUN is an availability record, and the grade is correctness |
+| NOT USED | Little R.J.A. and Rubin D.B., *Statistical Analysis with Missing Data*, 3rd ed., Wiley 2019 (book; no full text) | not read | none |
+| NOT USED | Armitage P., McPherson C.K. and Rowe B.C., *Repeated significance tests on accumulating data*, JRSS A 132(2) 1969, https://doi.org/10.2307/2343787 | not read (JSTOR) | none |
+
+**What carries the two decisions the struck A rows carried:** Hussain's ruling R-CL619-3 (addendum 1809, governing, full text in the ledger): the runner failures are SET ASIDE by the run-record criterion, not graded. That is both "a run with no answer is missing, not wrong" and "changing the block's members is his act, not code's". The build is unchanged.
+
 
 ## 8. Reconciliation
 

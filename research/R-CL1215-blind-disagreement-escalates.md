@@ -63,12 +63,25 @@ relays; whether they reach Hussain's sitting while the role is unheld is his que
 
 | Grade | Source | Finding | Use |
 |---|---|---|---|
-| A | Graber, Franklin and Gordon, *Diagnostic error in internal medicine*, Arch Intern Med 165(13), 2005 (cited by FIX_DRILL step 4) | premature closure is the commonest cognitive error; a second opinion on disagreement catches it | decides: a disagreement takes a second reader |
-| A | Basili et al., *The empirical investigation of perspective-based reading*, EMSE 1(2), 1996 (cited at `MAX_READS_PER_CLOSE`) | readers from different perspectives find different defects | decides: the second read takes another perspective |
-| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 6 | an alert must lead to an action | shapes: a DISAGREES with no next step is an alert with no action |
+| ~~A~~ | ~~Graber, Franklin and Gordon, *Diagnostic error in internal medicine*, Arch Intern Med 165(13), 2005 (cited by FIX_DRILL step 4)~~ | ~~premature closure is the commonest cognitive error; a second opinion on disagreement catches it~~ | ~~decides: a disagreement takes a second reader~~ |
+| ~~A~~ | ~~Basili et al., *The empirical investigation of perspective-based reading*, EMSE 1(2), 1996 (cited at `MAX_READS_PER_CLOSE`)~~ | ~~readers from different perspectives find different defects~~ | ~~decides: the second read takes another perspective~~ |
+| ~~B~~ | ~~Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 6~~ | ~~an alert must lead to an action~~ | ~~shapes: a DISAGREES with no next step is an alert with no action~~ |
 | C | "advisory output nobody reads costs nothing" (practitioner view) | **ARGUES THE OTHER WAY**: do nothing | refuted by the row: USD 16.51 already spent on reads whose disagreements reached no one |
 
-Cited from prior knowledge at abstract depth; not re-fetched this session.
+~~Cited from prior knowledge at abstract depth; not re-fetched this session.~~
+
+### Dated correction, 2026-12-22: the literature rows above re-graded on their FULL text (Hussain's standing rule, addendum 1833: *"can we make sure if you need access to literature you ask instead of reading abstracts"*)
+
+The rows above were cited at abstract depth and are struck. A source now counts only where its full text was read (fetched in full, or extracted locally from the author's PDF; nothing committed). Each NOT USED row was sent to amos-assistant on 2026-12-22 (msg 533b4d19) for Hussain to supply, and no claim, option or recommendation rests on it.
+
+| Grade | Source | Full text? Passage | Use |
+|---|---|---|---|
+| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 6, https://sre.google/sre-book/monitoring-distributed-systems/ | FULL TEXT. "Tying These Principles Together": *"Every page should be actionable."* | shapes: a DISAGREES with no next step is an alert with no action |
+| NOT USED | Graber M.L., Franklin N. and Gordon R., *Diagnostic error in internal medicine*, Arch Intern Med 165(13) 2005, https://doi.org/10.1001/archinte.165.13.1493 | not read (paywall) | none |
+| NOT USED | Basili V.R. et al., *The empirical investigation of perspective-based reading*, Empirical Software Engineering 1(2) 1996, https://doi.org/10.1007/BF00368702 | not read (paywall) | none |
+
+**What carries the two decisions the struck A rows carried:** FIX_DRILL.md step 16 (governing, ruled text): *"a disagreement takes a second reader; two disagreements send the row to the sitting"*, with readers assigned *"from one assigned perspective — `consumer`, `store` or `ruling`"*. The build is unchanged.
+
 
 ## 8. Reconciliation
 

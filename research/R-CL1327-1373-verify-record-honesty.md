@@ -74,13 +74,26 @@ it moved from the draft's 2026-12-15 to 2026-12-19 once the landing date was kno
 
 | Grade | Source | Finding | Use |
 |---|---|---|---|
-| A | Schneier and Kelsey, *Secure Audit Logs to Support Computer Forensics*, ACM TISSEC 2(2), 1999 | a log a reader trusts must make an edit after the fact detectable by the reader, not assumed absent | decides: V1 checks the record it reads (run membership, `said` vs `verdict`) |
-| A | Buneman, Khanna and Tan, *Why and Where: A Characterization of Data Provenance*, ICDT 2001 | a derived value is judged by WHERE it came from, at the granularity of the source item | decides: classify the cited FILE (a note vs primary evidence), not the folder it sits in |
-| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 6 | an alert path that silently drops a true signal is worse than a noisy one | shapes: the 7 honest WRONG/STALE are the true signals dropped |
+| ~~A~~ | ~~Schneier and Kelsey, *Secure Audit Logs to Support Computer Forensics*, ACM TISSEC 2(2), 1999~~ | ~~a log a reader trusts must make an edit after the fact detectable by the reader, not assumed absent~~ | ~~decides: V1 checks the record it reads (run membership, `said` vs `verdict`)~~ |
+| ~~A~~ | ~~Buneman, Khanna and Tan, *Why and Where: A Characterization of Data Provenance*, ICDT 2001~~ | ~~a derived value is judged by WHERE it came from, at the granularity of the source item~~ | ~~decides: classify the cited FILE (a note vs primary evidence), not the folder it sits in~~ |
+| ~~B~~ | ~~Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 6~~ | ~~an alert path that silently drops a true signal is worse than a noisy one~~ | ~~shapes: the 7 honest WRONG/STALE are the true signals dropped~~ |
 | C | "trust the tool's own output field" (common practice in CI pipelines) | **ARGUES THE OTHER WAY:** re-deriving at read time duplicates logic and can drift from the writer | taken as a constraint: one function (`apply_source_rule`) serves writer and reader, so the two cannot drift |
 
-These were cited from prior knowledge at abstract depth and not re-fetched this session. Decide on A, let B shape,
+~~These were cited from prior knowledge at abstract depth and not re-fetched this session.~~ Decide on A, let B shape,
 never lean on C.
+
+### Dated correction, 2026-12-22: the literature rows above re-graded on their FULL text (Hussain's standing rule, addendum 1833: *"can we make sure if you need access to literature you ask instead of reading abstracts"*)
+
+The rows above were cited at abstract depth and are struck. A source now counts only where its full text was read (fetched in full, or extracted locally from the author's PDF; nothing committed). Each NOT USED row was sent to amos-assistant on 2026-12-22 (msg 533b4d19) for Hussain to supply, and no claim, option or recommendation rests on it.
+
+| Grade | Source | Full text? Passage | Use |
+|---|---|---|---|
+| A | Schneier B. and Kelsey J., *Secure Audit Logs to Support Computer Forensics*, ACM TISSEC 2(2) 1999; author's PDF https://www.schneier.com/wp-content/uploads/2016/02/paper-auditlogs.pdf (12 pp., sha256 f5ef6023f630) | FULL TEXT. Abstract: *"impossible to undetectably modify or destroy"*; Introduction: the protocols *"guarantee detection"* of deletion, not its prevention | decides: V1 checks the record it reads, so an edit is detected by the reader |
+| A | Buneman P., Khanna S. and Tan W.-C., *Why and Where: A Characterization of Data Provenance*, ICDT 2001; author's PDF https://homepages.inf.ed.ac.uk/opb/papers/ICDT2001.pdf (15 pp., sha256 cdf5161cc9d4) | FULL TEXT. Introduction: *"where-provenance requires us to identify locations in the source data. Where-provenance is important for understanding the source of errors in data"* | decides: classify the cited FILE, the location, not the folder |
+| B | Beyer et al. (eds.), *Site Reliability Engineering*, O'Reilly 2016 (Google, which sells cloud operations), ch. 6, https://sre.google/sre-book/monitoring-distributed-systems/ | FULL TEXT. "Bigtable SRE: A Tale of Over-Alerting": *"we often missed the problems that actually affected users"*; "Alerting": *"Effective alerting systems have good signal and very low noise."* | shapes: the 7 honest WRONG/STALE are true signals dropped. The struck row's "worse than a noisy one" is NOT in the text and is withdrawn |
+
+The build is unchanged: both decisions stand on the full-text A rows.
+
 
 ## 8. Reconciliation
 
