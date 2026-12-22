@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1463-close-t-base-reading-four-steps.md",
+ "rows": [
+  {
+   "key": "5bbff814a9af3b18",
+   "url": "https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; pass/fail asymmetry quote, unverified verbatim",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  },
+  {
+   "key": "9b90ab813b343a4a",
+   "url": "https://ar5iv.labs.arxiv.org/html/1810.05286",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; known-green rebase quote, unverified verbatim",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  },
+  {
+   "key": "d85864d23170220b",
+   "url": "https://hackthology.com/flake-aware-culprit-finding.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; supports claim, no verbatim page text",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  },
+  {
+   "key": "d9cef34247e27873",
+   "url": "https://chromium.googlesource.com/chromium/tools/build/+/HEAD/recipes/recipe_modules/chromium_tests/steps.py",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; without-patch passages, no verbatim text seen",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  },
+  {
+   "key": "eca04e22b9ae9b53",
+   "url": "https://ar5iv.labs.arxiv.org/html/2112.04919",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; quotes match claim, unverified verbatim",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  },
+  {
+   "key": "f2e5a6be89d88818",
+   "url": "https://about.gitlab.com/blog/how-to-avoid-broken-master-with-pipelines-for-merge-requests",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; outdated-master quote, unverified verbatim",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  },
+  {
+   "key": "fc6b7704caee072a",
+   "url": "https://docs.gitlab.com/ci/testing/unit_test_reports/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; four categories listed, unverified verbatim",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  },
+  {
+   "key": "fca28d3cc7924d4b",
+   "url": "https://ar5iv.labs.arxiv.org/html/2302.10594",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; figures match claim, unverified verbatim",
+   "run": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "585ff7e8-b3ac-45d2-a5da-b3a57524fe57",
+   "cost_usd": 0.14236300000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}

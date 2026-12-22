@@ -1,0 +1,675 @@
+{
+ "version": 1,
+ "note": "research/R-CL1463-close-t-base-reading-four-steps.md",
+ "claims": [
+  {
+   "key": "0381412cf4f8138c",
+   "claim": "A second question for him, apart from this one: G's ruled base reading assumed a close runs at the fold's head.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "G's base-reading premise only in note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "03937162a7131ce7",
+   "claim": "H3 holds (≤ W's 0.103 and 0.102).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "H3 true; W3 below W on both ranges",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "0696ad78d6775e81",
+   "claim": "0 of 28 folds revert cleanly on the tip their close read. The first conflict comes after 0 to 13 of the fold's commits.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1463/revert_on_tip_since_2026-12-14.txt",
+   "why": "Output shows 0 clean, 28 conflicts, 0-13; not re-run",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "09b7210e3977464f",
+   "claim": "It also bears on CL-706's terms, and on G's ruled base reading, whose premise CL-861 moved (step 2, Reconciliation).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Bearing on CL-706 and G only asserted in note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "09eed4d955334c55",
+   "claim": "Cost differences: two to three extra probes per red, measured at 156 s median per probe (p90 4,327 s; research/cl1463/probe_cost_since_2026-11-25.txt).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1463/probe_cost_since_2026-11-25.txt",
+   "why": "Probe median 155.8s, p90 4327.4s match",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "0a2730ddacd0f3c1",
+   "claim": "Every named red is carried on the verdict and passed to CL-1457's draft route.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Proposal; CL-1457 draft route not checked in code",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "0b898ca80d4216b8",
+   "claim": "The flaky own red is where W3's false passes come from: a red that fails a fraction q of runs and reads green twice at the submitted head, (1-q)^2 per red.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1463_t_three_point.py",
+   "why": "FLAKY_OWN fails with probability q; W3 re-reads twice at head",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "10c6a04e77bd729c",
+   "claim": "Green twice means it is named as arrived after the submit, never blocking.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "W3 proposal, not built",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "17f98de040bf51b0",
+   "claim": "If it is green there, it is re-run there once more.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "W3 proposal, not built",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "1811b497a5f30c6a",
+   "claim": "Uncounted trials: policies tried in development: K, K325, B, W, W2, W3, O, plus X on the stores.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Policy list only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "1947436562a7e762",
+   "claim": "The record has 3 OWN reds in 93 closes, too few to measure them.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "3 OWN in 93 closes only asserted in note",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "1e568b5f6c4efa55",
+   "claim": "Today (K325) blocks every close that carries a red it did not cause: 0 of 40 CLOSED since 12-14.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "0 of 40 CLOSED since 12-14 not confirmed from store",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "2136093cd9c1f6bd",
+   "claim": "Policy: K; false pass (a close with an own red that passes): 0.000; false block (a close with no own red that blocks): 1.000",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev-run figures only in note; not rerun",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "24e221e681413690",
+   "claim": "The model is scripts/mc_cl1463_t_three_point.py, which is committed alone after the pre-registration.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:be78e56d9",
+   "why": "Gate script committed after pre-registration 28d8d348d",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "2754c19501458a30",
+   "claim": "Policy: B (the row's own); false pass, 101-140: 0.018; false block, 101-140: 0.764; false pass, 201-240: 0.019; false block, 201-240: 0.763",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "B .0184/.7644, .0185/.7628 round correctly",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "2d97579e5df755fb",
+   "claim": "B blocks a post-submit red and W3 names it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/plants.json",
+   "why": "P2 plant holds; script defines B blocks, W3 passes POST",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "2f0da9e9c0d100aa",
+   "claim": "Policy: W2; false pass, 101-140: 0.133; false block, 101-140: 0.000; false pass, 201-240: 0.134; false block, 201-240: 0.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "W2 .1326/.1338 matches",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "2facd9fbc898fe25",
+   "claim": "B passes F142's vault-turned red and W3 blocks it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/plants.json",
+   "why": "P1 OWN_VAULT (F142) holds: B passes, W3 blocks",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "32e7e3e87295ea7e",
+   "claim": "Policy: W; false pass, 101-140: 0.103; false block, 101-140: 0.000; false pass, 201-240: 0.102; false block, 201-240: 0.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "W .1034/.1018, block 0 matches",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "34d46d39b44dc4a8",
+   "claim": "Policy: K325 (today); false pass, 101-140: 0.008; false block, 101-140: 1.000; false pass, 201-240: 0.009; false block, 201-240: 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "K325 .0081/.009, block 1.0 matches",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "38aa145656621a39",
+   "claim": "H2 holds (0.049 and 0.052 ≤ 0.08).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "H2 true; W3 false pass .049/.052 under .08",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "3c67e87d8355ac9c",
+   "claim": "Hindsight labels: a record red's origin is not known.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Break-test text only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "3d5767c4a6000d96",
+   "claim": "Criteria: H1 holds on both ranges (0.260 ≤ 0.40, and 0.74 below K325).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_101_140.json",
+   "why": "H1 true; 1.0-0.26=0.74 below K325",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "402966b2e346aa66",
+   "claim": "Nothing is built until he rules.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Nothing-built statement only in research note",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "476be331c454adea",
+   "claim": "Rates are over seeded closes with a known origin per red:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Method description; script draws origin per red",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "4917fb71c9f494e1",
+   "claim": "It already excuses a red on one green re-run, which Habchi et al. warn against.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Habchi citation is external; code does excuse on one re-run",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "4dfe608fb7ae24e5",
+   "claim": "Red on that re-run blocks.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "W3 proposal, not built",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "4e44c2ab02c7c8e9",
+   "claim": "W3 re-opens R-F91-7 (RATIFIED, addendum 785) and bears on CL-706's terms.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-F91-7 RATIFIED in ledger; addendum 785 and CL-706 not confirmed",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "55be6491b604349d",
+   "claim": "The false-pass rate is a MODEL figure, and the model's flaky share (5%) is chosen a priori, not measured.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1463_t_three_point.py",
+   "why": "BASE_SHARES sets FLAKY_OWN 0.05 as a literal a priori",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "576c8c580b96486a",
+   "claim": "Step 1 named K (as ratified) as today's policy.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Step-1 framing only in research note",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "5bd858220fa6d0df",
+   "claim": "~~Four-step: step 2 of 4~~ (struck 2026-12-22: step 3 landed) Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Step 2 struck, step 3 heading present, dated 2026-12-22",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6114d61fc2b460cd",
+   "claim": "A settled ruling it re-opens: YES. It re-opens R-F91-7 (a red no row names still fails).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "R-F91-7 exists in ledger; re-opens judgement only in note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "6f88c0743461df3f",
+   "claim": "Seeds 1-3, declared dev and not counted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev seeds declared only in note; script defaults 101-140",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "70d964b9aaf654a7",
+   "claim": "CL-861 moved runs to the tip.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-861 BUILT: close runs start at working-line tip",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "743e54d5c56cb19c",
+   "claim": "W3 reads two points the close already has (the hand and the submitted head), with Chromium's same-failure rule and a second re-run where K325 does one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Policy description only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "7946271df38fbb54",
+   "claim": "What W3 does that the check does not require: it names WHEN each red began (before the hand, inside the fold, after the submit) on the close's verdict.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Proposal rationale only in research note",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "7b016312a0fc6878",
+   "claim": "Output: research/cl1463/revert_on_tip_since_2026-12-14.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1463/revert_on_tip_since_2026-12-14.txt",
+   "why": "Output file exists at the stated path",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "8207a6b8c348f9a1",
+   "claim": "Policy: O; false pass, 101-140: 0.244; false block, 101-140: 0.000; false pass, 201-240: 0.245; false block, 201-240: 0.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "O .2443/.2445, block 0 matches",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "8a22c15d90be23f0",
+   "claim": "Every option below is compared with K325, not with a K that never runs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Methodological statement only in research note",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "974477f1e175f780",
+   "claim": "Policy: W3; false pass (a close with an own red that passes): 0.045; false block (a close with no own red that blocks): 0.277",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev-run table only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "9ce7e87405305fa1",
+   "claim": "W3 blocks 28% of such closes, all at the cap, and passes about 4.5% of closes that carry a flaky red of their own.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev figures 28%, 4.5%; gate shows 26%, about 5%",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "a6db3ea9d3358424",
+   "claim": "VERDICT GREEN on both ranges. Trials counted: seven policies, two seed ranges and the plants.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_101_140.json",
+   "why": "Verdict GREEN both ranges; seven policies, two ranges, plants",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "a91cc40e00bbd0a0",
+   "claim": "Policy: W3; false pass, 101-140: 0.049; false block, 101-140: 0.260; false pass, 201-240: 0.052; false block, 201-240: 0.260",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_201_240.json",
+   "why": "W3 .0492/.2599/.0517/.2601 matches",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "aacd4684fafafba7",
+   "claim": "Red there blocks.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "W3 proposal, not built",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "af70e0646eacb4e2",
+   "claim": "A close with more reds than red_cause's existing cap (MAX_REDS = 4, reused so that no new number enters) blocks: it fails closed, as today.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/red_cause.py",
+   "why": "MAX_REDS = 4 exists at line 90; W3 cap modelled",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "b96a652dae960f17",
+   "claim": "Policy: K; false pass, 101-140: 0.000; false block, 101-140: 1.000; false pass, 201-240: 0.000; false block, 201-240: 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_101_140.json",
+   "why": "K 0/1.0 on both ranges",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "c01bb37d35beadcb",
+   "claim": "It costs about one close in twenty, among those carrying a flaky red of their own, passing that red.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/seeds_101_140.json",
+   "why": "W3 false block .26, false pass ~.05 on own closes",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "c131f82ee22d679d",
+   "claim": "Policy: O; false pass (a close with an own red that passes): 0.237; false block (a close with no own red that blocks): 0.000",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev-run table only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "c7d1193f3fcb3e37",
+   "claim": "The gate is scripts/mc_cl1463_t_three_point.py at be78e56d, committed alone after the pre-registration 28d8d348 and not edited since.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:be78e56d9",
+   "why": "Gate committed alone after pre-registration 28d8d348",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "ca2601c2f038d076",
+   "claim": "Its records are in artifacts/mc_cl1463_t_three_point/: plants.json, seeds_101_140.json, seeds_201_240.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/plants.json",
+   "why": "All three named record files exist",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "cb230496638094a6",
+   "claim": "That is GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/plants.json",
+   "why": "P1-P6 all hold; verdict GREEN",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "ccc38d5057d2f341",
+   "claim": "The ask, READY for amos-assistant (R-CL1463-1): adopt W3 for the close's T check, or keep K325.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Ask text only in note; ledger has no R-CL1463-1",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "ce261202f0854686",
+   "claim": "Measured with research/measure_cl1463_revert_on_tip.py (read-only: git merge-tree --write-tree and dangling commit-tree objects, no ref, index or file touched), over the 28 T-only NOT_CLOSED closes since 2026-12-14.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/measure_cl1463_revert_on_tip.py",
+   "why": "Script is read-only merge-tree/commit-tree over T-only NOT_CLOSED closes",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "d042d1f5dc3a4c36",
+   "claim": "Every policy blocks an own code red.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/plants.json",
+   "why": "P4 OWN_CODE holds for ALL policies",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "d1fc21de4634f080",
+   "claim": "Otherwise it is re-run at the submitted head (the at_head the session submitted, vault at the submit), clean and unlinked.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "W3 proposal, not built",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "d4813415a343d56b",
+   "claim": "Reused holdout: the 28 and 60 closes are the description; the gate is judged on fresh seeds, and its world shares are frozen from step 1's counts before any scored run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Break-test text only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "d4b45047e91d120b",
+   "claim": "Call that K325.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Naming definition, only in research note",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "d7b42ce3ab666fcf",
+   "claim": "With at most 4 reds (the cap), that is at most 12 probes, about 31 minutes at the median per close.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1463_t_three_point.py",
+   "why": "MAX_REDS=4; 12 probes x 156s is about 31 minutes",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "d8c770077af9d326",
+   "claim": "By handoff_check.fold_commits' own rule (the session's Commit-Session commits since the hand), a fold is 29 to 375 commits, because one session builds many hands between a hand and its close.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1463/revert_on_tip_since_2026-12-14.txt",
+   "why": "Output fold sizes span 29 to 375; research file only",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "e184d50736c8cd0b",
+   "claim": "Small N per cell: OWN reds are 3 of 93 closes in the record.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "3 of 93 count only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "e1f726947eae3ad0",
+   "claim": "Today's code is K plus CL-325: each red is re-run once at HEAD, and a red green there is dropped as LIVE_ONLY with no row.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/handoff_check.py",
+   "why": "Rerun at HEAD; green there becomes LIVE_ONLY, dropped",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "e2d9c16501a20bd8",
+   "claim": "Policy: W; false pass (a close with an own red that passes): 0.115; false block (a close with no own red that blocks): 0.000",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev-run table only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "e3fb4386cbb4d370",
+   "claim": "~~Four-step: step 3 of 4~~ (struck 2026-12-22: step 4 results landed)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Strike marker appears only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "e6b19281cc292181",
+   "claim": "The flaky share (5%) and q's range are chosen a priori and are not measured.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "A-priori parameters stated only in research note",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "ec1aeed27ec3254c",
+   "claim": "If he declines W3, the fallback is K325 kept, with CL-1457's drafts as the only route.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Fallback statement only in research note",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "ef756c2380fb6240",
+   "claim": "Each unexcused red (R-F91-7 is applied first and unchanged) is re-run at the base: the code at the fold's hand, with the vault at that commit (F142), in a clean UNLINKED worktree.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "W3 proposal, not built in code",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "f06ab1a5a209c9d7",
+   "claim": "If it is red there with the same failure reason, it is named as older than the fold, never blocking.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "W3 proposal, modelled in script only",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  },
+  {
+   "key": "f0b8a3d3468edc60",
+   "claim": "K325 blocks a pre-existing red and an ENV red, and W3 names both.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1463_t_three_point/plants.json",
+   "why": "P3 and P6 hold; K325 blocks, W3 passes",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "f2dfc798ad0fd443",
+   "claim": "Policy: B (the row's own); false pass (a close with an own red that passes): 0.020; false block (a close with no own red that blocks): 0.787",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev-run table only in research note; seeds 1-3 not in artifacts",
+   "run": "0ea26085-cdbc-482c-8e3f-f7b83799756c"
+  },
+  {
+   "key": "f6da7faa9453127a",
+   "claim": "The dev seeds 1-3 were not counted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Only the research note says seeds 1-3 uncounted",
+   "run": "7abb0ebf-17c9-4940-bd5e-0cedae41f269"
+  },
+  {
+   "key": "fa18b9135f9361dd",
+   "claim": "Policy: K325 (today); false pass (a close with an own red that passes): 0.006; false block (a close with no own red that blocks): 1.000",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1463-close-t-base-reading-four-steps.md",
+   "why": "Dev-run figures only in note; not rerun",
+   "run": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "cf9b86a8-094b-4dbb-a096-e01b7b0a0179",
+   "cost_usd": 0.34085250000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "0ea26085-cdbc-482c-8e3f-f7b83799756c",
+   "cost_usd": 0.3395651,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "7abb0ebf-17c9-4940-bd5e-0cedae41f269",
+   "cost_usd": 0.35265290000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-22"
+  }
+ ]
+}

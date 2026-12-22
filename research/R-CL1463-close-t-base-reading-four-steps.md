@@ -168,13 +168,13 @@ The question put to the sources: when a gate runs a change's tests on a moving t
 | Grade | Source | Read | Bears on |
 |---|---|---|---|
 | A | Henderson, Dorward, Nickell, Johnston, Kondareddy, "Flake Aware Culprit Finding", ICST 2023 Industry Track (Google), https://hackthology.com/flake-aware-culprit-finding.html | full text, sections 1-7 | attribution as a search; flakes |
-| A | Habchi, Haben, Papadakis, Cordy, Le Traon, "A Qualitative Study on the Sources, Impacts, and Mitigation Strategies of Flaky Tests", arXiv 2112.04919 (interviews) | full text | AGAINST: reruns and quarantine hide faults |
-| E | Haben, Habchi, Papadakis, Cordy, Le Traon, "The Importance of Discerning Flaky from Fault-triggering Test Failures: A Case Study on the Chromium CI", arXiv 2302.10594 | full text | AGAINST: excusing by history drops real regressions |
-| B | Machalica, Samylkin, Porth, Chandra, "Predictive Test Selection", arXiv 1810.05286 (Meta measuring its own CI; Meta sells no CI product, its interest is its own engineering cost) | full text | known-green base |
-| B | Machalica et al., "Probabilistic flakiness", Engineering at Meta, 2020-12-10 (self-published; same interest) | full text | a pass is evidence, a fail a hint |
-| C | Chromium `recipes/recipe_modules/chromium_tests/steps.py`, HEAD (the vendor's own tool specification; measures nothing) | first 100,000 of 120,152 characters | the closest real practice: with and without the patch at the same tip |
-| C | GitLab Docs, "Unit test reports" (GitLab sells the feature) | full text | baseline categories |
-| C | Maeda, GitLab blog, 2019-09-11 (marketing for a GitLab feature) | full text | stale-base failure mode |
+| A | Habchi, Haben, Papadakis, Cordy, Le Traon, "A Qualitative Study on the Sources, Impacts, and Mitigation Strategies of Flaky Tests", arXiv 2112.04919 (interviews), https://ar5iv.labs.arxiv.org/html/2112.04919 | full text | AGAINST: reruns and quarantine hide faults |
+| E | Haben, Habchi, Papadakis, Cordy, Le Traon, "The Importance of Discerning Flaky from Fault-triggering Test Failures: A Case Study on the Chromium CI", arXiv 2302.10594, https://ar5iv.labs.arxiv.org/html/2302.10594 | full text | AGAINST: excusing by history drops real regressions |
+| B | Machalica, Samylkin, Porth, Chandra, "Predictive Test Selection", arXiv 1810.05286, https://ar5iv.labs.arxiv.org/html/1810.05286 (Meta measuring its own CI; Meta sells no CI product, its interest is its own engineering cost) | full text | known-green base |
+| B | Machalica et al., "Probabilistic flakiness", Engineering at Meta, 2020-12-10, https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/ (self-published; same interest) | full text | a pass is evidence, a fail a hint |
+| C | Chromium `recipes/recipe_modules/chromium_tests/steps.py`, HEAD, https://chromium.googlesource.com/chromium/tools/build/+/HEAD/recipes/recipe_modules/chromium_tests/steps.py (the vendor's own tool specification; measures nothing) | first 100,000 of 120,152 characters | the closest real practice: with and without the patch at the same tip |
+| C | GitLab Docs, "Unit test reports", https://docs.gitlab.com/ci/testing/unit_test_reports/ (GitLab sells the feature) | full text | baseline categories |
+| C | Maeda, GitLab blog, 2019-09-11, https://about.gitlab.com/blog/how-to-avoid-broken-master-with-pipelines-for-merge-requests (marketing for a GitLab feature) | full text | stale-base failure mode |
 
 NOT USED: no full text could be read this run (abstract or metadata only, or the fetch failed). Memon et al. 2017 ICSE-SEIP (doi 10.1109/ICSE-SEIP.2017.16); Parry et al. TOSEM 31(1) (doi 10.1145/3476105); Luo et al. FSE 2014; Lam et al. ICSE 2020; Ananthanarayanan et al. EuroSys 2019 (doi 10.1145/3302424.3303970); Najafi, Rigby, Shang FSE 2019; Ziftci and Reardon ICSE-SEIP 2017; Lampel et al. FSE 2021; Micco 2016 (Google Testing Blog); the GitLab handbook's broken-master section. Each is abstract only — NOT USED. If any is wanted, it is asked of amos-assistant (addendum 1833).
 
