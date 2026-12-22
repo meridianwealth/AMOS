@@ -1403,12 +1403,13 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
             _f = REPO / "data" / "cache" / f"{_sym.replace('/', '-').replace('.', '_')}_daily.csv"
             _cl = {}
             if _f.exists():
-                with open(_f, encoding="utf-8", newline="") as _h:
-                    for _r in _csv.DictReader(_h):
-                        try:
-                            _cl[str(_r.get("date"))[:10]] = float(_r.get("value") or _r.get("close"))
-                        except (TypeError, ValueError):
-                            pass
+                # CL-351: through the shared-read door `_price_of` uses on this same file, never a plain open
+                from adaptive_apex.runtime.durable_replace import read_shared_text
+                for _r in _csv.DictReader(read_shared_text(_f, encoding="utf-8").splitlines()):
+                    try:
+                        _cl[str(_r.get("date"))[:10]] = float(_r.get("value") or _r.get("close"))
+                    except (TypeError, ValueError):
+                        pass
             _closes[_leg] = _cl
         _all = benchmark_over_bars([d for d, _ in path], _closes)
         if _all is not None:
