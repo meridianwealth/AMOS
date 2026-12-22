@@ -128691,3 +128691,23 @@ RULINGS: none yet; none needed (a fold-note correction, no code, no figure).
 FILES. `adaptive_apex/governance/fold_notes/F05-SPAWN-ROUTE-AND-EDGE-MAP.json`; `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1872 — F16 hand #10 closed without a build: CL-1116 still FIXED at de7a5f43 (addendum 1805), its own 12 tests pass at aa45eeb9; the hand exists only because the stale-close sweep cancelled A12's close (session A15, worktree wt-A15, 2026-12-22)
+
+*Session A15, worktree wt-A15, F16-PAPER-AND-FORWARD-EVIDENCE #10, self-dispatched from batch B-2026-12-22b (Hussain, 2026-12-22: "do").* No code changes in this hand.
+
+**Why the hand exists.** A12 built CL-1116 (de7a5f43, addendum 1805, vault fd44e220 with Residual: none, fold note fb9bdb7e) and submitted the close as F16-20261221T181823Z-573. amos-assistant cancelled that close on 2026-12-22 at 19:15:58Z in the stale-close sweep. The recorded reason (`data/governance/close_queue.jsonl`, evidence@472f9dcc5c7d) was *"the cluster has open rows, so this queued close is certain to fail R"*. The hand was then released to the pool, and the dispatcher handed it to A15 with rows `['CL-1116']` only. CL-1199 had already moved out to F351-SIZER-FLOOR-UNIT under addendum 1798.
+
+**What was checked, on this tree at aa45eeb9:**
+- `tools/handoff_check.py F16-PAPER-AND-FORWARD-EVIDENCE --session A15 --no-tests`: R (every row folded) ok, B (board DONE) ok. A, L and H were BAD only because this hand had no addendum and no hand-off record yet; this addendum and the W6 that follows are those.
+- `tests/test_cl1116_step_time_and_reading.py`: 12 collected, 12 passed (`research/data/R-CL1116/own_tests_at_aa45eeb9.out`), among them `test_plant_a_week_of_identical_non_ok_readings_counts_seven_days_not_one`.
+- The vault carries CL-1116 FIXED (fd44e220).
+
+No new number, no new mechanism, nothing re-opened.
+
+RULINGS: none yet. None is needed: this hand builds nothing.
+
+LEFTOVERS:
+- CL-1199 waits for Hussain's ruling R-CL1199-1 in F351-SIZER-FLOOR-UNIT, parked, as addendum 1805 recorded `RULING CL-1199`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL1116/own_tests_at_aa45eeb9.out` (new).
