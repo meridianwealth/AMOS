@@ -710,3 +710,65 @@ the FCA final notices and the NYDFS consent order (PDFs did not decode).
 * **Nothing measured compares stop-market with stop-limit, or last with index triggers**, peer-reviewed or
   practitioner (searched; vendor mark-price pages refused fetch). Index vs last is grade E: worth
   pre-registering once a Kraken index series is cached.
+
+## 9. Step 3 RETURNED — the recommendation restated, with the trigger and the level (2026-12-22, A9)
+
+*Dated return, 2026-12-22.* **Four-step: step 3 of 4 (returned).** Sections 3.1-3.3 stand except where this section
+says otherwise.
+
+**FIRST, IN PLAIN WORDS.** Other traders cannot see a stop we rest at Kraken (§7.1, Kraken's own pages). Every
+documented case of stop hunting was done by someone who COULD see the stops: dealers holding their clients'
+orders (§8, NYDFS 2017, FCA 2014). So the real threat to a resting stop is the venue itself, or a market-wide
+sweep that hits every holder. No resting-stop option (trigger signal, order type, level) changes what the venue
+sees. The only way to hide the stop from the venue is not to rest it there (a bot-held stop), and that removes
+the protection exactly when the bot is down, which is the gap E3 was ruled to close. On our data the stops that
+reversed were mostly hit by market-wide moves (§7.2), and a pierce is followed by continuation more often than
+chance, which is the cascade Osler measured, not a planted reversal (§8).
+
+### 9.1 Two new parts, added to A-F
+
+* **Part G — the trigger signal.** G1 `last` (Kraken's default): the stop triggers on a Kraken-only move,
+  including a venue-local cascade like GDAX's 2017 ETH crash (§8, grade C). G2 `index`: a Kraken-only move does
+  not trigger it (Kraken's own example, §7.1); it falls back to last during an index-feed outage; the index's
+  composition is not stated on the pages read.
+* **Part H — the level.** H1 the strategy's declared `stop_bps`, unchanged (E3's "no stop rule, no live entry").
+  H2 shift a level that falls just below a coarse round number. H3 a volatility-scaled level. H4 a wider floor.
+  H5 a bot-held confirmation (close beyond the level) in place of, or behind, a wider resting stop.
+
+### 9.2 The recommendation, A to H, each with its reason
+
+* **A — A3 + A1, unchanged** (§3.2): the switch OFF refuses every live entry; ON is Hussain's act.
+* **B — B2, unchanged** (§3.2; step 4's arm B GREEN, §5.1): a halt, a suspension and the dead-man spare the
+  resting stop.
+* **C — C2, unchanged**: a restart reads the stop's state from the venue.
+* **D — D1, unchanged**, with the signal strategies' missing venue stop as its own row.
+* **E — E1, unchanged**; **F — F1, unchanged.**
+* **G — G2, `index`, with the stop-loss (market) order type.** **Reason:** it removes the one hunting route
+  a venue-local actor controls (a Kraken-only wick) at no cost measurable on our data, because a market-wide
+  pierce triggers it either way. Stop-limit is NOT recommended: a limit tight enough to cap the fill goes
+  unfilled in the fast moves the stop exists for (§7.2: 1h overshoot p95 157-208 bps at 113 bps; F268 §6.1
+  minute p95 247-352). **Kept breaks:** the index's composition is undocumented in what we read; it falls back
+  to `last` during an index outage; and an index can lag, triggering later and further through the level.
+  What the index spares on Kraken is measured in step 4 (arm G), not assumed.
+* **H — H1, the strategy's own level, unchanged by this wiring.** **Reason:** nothing in §7 that is a wiring
+  choice lowers the pierce rate. Round-number avoidance (H2) and volatility scaling (H3) did no better on our
+  data. Only a wider level (H4) does, and it trades frequency for size (818 bps per hunted stop at 500 bps,
+  BTC). The level is a strategy's declared rule, so choosing it is a strategy act. H5 re-opens the dead-bot
+  gap. **Logged as its own row, not decided here:** the live strategies' declared levels (75-113 bps) are
+  pierced on 85-95% of entries within 240 h on the proxy (§7.2), which their owners should see.
+
+### 9.3 What step 4 must be able to overturn (a FRESH test; step 1's assets and readings are not reused)
+
+* **R1, the cascade reading.** On assets step 1 never looked at (ETH-USD and SOL-USD, Binance 15m OHLC, 2023 on,
+  the same entries, level and null as §7), the hunted rate must be BELOW the shuffled-bar null's on both. If it
+  is not, "a pierce continues more than chance" falls, and H must be re-asked with the confirmation (H5) and
+  the wider level (H4) as live options.
+* **R2, round numbers.** On ETH (round 100) and SOL (round 10), the in-band hunted rate is not above the
+  out-of-band rate. If it is above on either, H2 is re-opened.
+* **R3, market-wide.** Of ETH's and SOL's hunted pierces, at least 70% fall in a 15m bar where BTC also dropped
+  at least half the stop distance. If under 70% on either, G2's "costs nothing measurable" is re-examined.
+* **G, venue-local pierces, measured on Kraken's own prices.** Over the last 720 Kraken hourly bars (Kraken's
+  public OHLC, about 30 days, fetched once and saved) against Binance's 1h bars for the same hours: of the
+  hourly entries whose stop at 75 and 113 bps is pierced on Kraken, the share NOT pierced on Binance in the same
+  hour (what an index of several venues would likely have spared). Descriptive, with its N stated; a share
+  above 20% makes G2 material; at or below, G2 stands as a free guard.
