@@ -1,0 +1,3 @@
+R-CL696-1 V1 re-run record after d34d5df6 (session A4, worktree wt-A4), under the standing approval in addendum 1809. Records only. Tests: none run.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

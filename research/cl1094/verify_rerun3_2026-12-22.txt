@@ -1,0 +1,1 @@
+wrote R-CL696-1-reversion-exits-four-steps.verify.json: commit it with the note
