@@ -193,3 +193,55 @@ quotes are not verified as verbatim; they are marked and nothing below rests on 
   per leg, not per system.
 - **Nobody measured crypto first-print versus final** in a source read in full. Our own measurement (section
   1, D) is the only figure, and that is stated.
+
+## 3. Step 3 — the recommendation, stated before any pre-registration (2026-12-22)
+
+**Four-step: step 3 of 4**
+
+**Recommended: O2+O3 as ONE mechanism, two figures kept side by side, the switch OFF.**
+- **Keep the booked figure as booked** (S1: the decision is judged on what it saw). `t1_state.jsonl` is never
+  rewritten (O4 dropped).
+- **Compute, record and show the RE-MARKED figure per leg** (S3: a material error in a performance record is
+  corrected). The definition is one: `drift = sum over the leg's EXPOSED bars of (consumed log return - today's
+  log return)`, each return taken by `holder_restatement.compare_consumed` (returns, never levels, so a uniform
+  back-adjustment of history is not drift; its own rounding bound decides "differs"). `re-marked equity =
+  booked equity x exp(-drift)`.
+- **Exposure:** a bar is exposed when the leg was held at the END of the step before it (entry fills at the bar's
+  close, so the entry bar is not exposed; an exit fills at the bar's close, so the exit bar is). A step over more
+  than one bar that also traded cannot be attributed bar by bar. Its bars are counted UNATTRIBUTED and not
+  charged; the count is shown.
+- **The newest consumed bar is named provisional**, since today's close of it may still move (pre-mortem 1).
+- **The switch** `REMARK_BOOKED = False`: when Hussain rules Q1 "restate", the re-marked figure becomes the one
+  consumers read. Until then it decides nothing. One definition serves both positions, so switching on cannot
+  double-count (pre-mortem 3).
+- **Shown** on the CL-1266 activity line: the line gains the largest per-leg drift and the count of legs with any
+  drift. No threshold is introduced; the legs are ranked by size, and the size itself is the materiality S3
+  asks for.
+
+**What the mechanism does that the check does not require (R3):** it names the leg and the size, not a count. It
+separates what the decision saw from what the account could have had, and keeps both. It refuses to charge a bar it
+cannot attribute, and shows that it did. It carries the Q1 answer built and switched off, so the ruling is a
+switch, not a build.
+
+**Q1, the provisional answer:** restate the PERFORMANCE record when material, and keep the DECISION record as
+booked. Both figures are kept. The switch stays off until Hussain rules. Asked through amos-assistant with this note.
+
+**Not recommended:** O1 alone (the size stays invisible), O4 (destroys the record), O5 (CL-1200's own route,
+WAITING to 2026-12-31; it prevents new drift and cannot remove drift already booked).
+
+### 3.1 What the gate must answer (designed here, pre-registered next, committed alone)
+
+`scripts/mc_cl1500_remark.py`, over the shipped function, never a copy:
+- **C1 (live reproduction):** on the live store, HOLD-BTC-USD.CC-1d's re-marked equity from the 2026-11-10 base
+  equals the base times today's cache ratio over the same span, to a relative 1e-9. It must, if the definition
+  is right, because HOLD is exposed on every bar.
+- **C2 (plants, each RED where it must be and each twin GREEN):**
+  - P1: a close restated between two steps: drift equals the injected log gap.
+  - P2: no restatement: drift is exactly 0.
+  - P3: a uniform back-adjustment of all history before an ex-date: drift is 0 on every bar but the ex-date.
+  - P4: a timing leg flat over the restated bar: not charged.
+  - P5: a multi-bar step that traded: counted UNATTRIBUTED, not charged.
+- **C3 (simulation, fixed seed and fresh seed):** many random-walk legs whose first print of each close is a stale
+  price (the close of an earlier fraction of the day), with random flat spells. The re-marked equity must equal
+  the final-close equity on exposed bars to a relative 1e-9 on every path. Booked drift is reported, never
+  scored.
