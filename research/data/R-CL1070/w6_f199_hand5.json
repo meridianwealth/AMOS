@@ -1,0 +1,10 @@
+{
+ "landed": "CL-1070 FIXED at 22cef8eb (addendum 1723, A5); hand #5 closes on that record, addendum 1885 at 79078462 (nothing to build, fold note already {1070: DONE})",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none in this cluster. LEFTOVERS: the live pit_replays.jsonl reads timing null 356 of 356 (evidence@b903974a4e7b) because release r20261207-0ba5bb7 predates 22cef8eb; confirm non-null timing on rows written after the next adoption",
+ "suite": "tests/test_cl1070_replay_ledger_timing.py 8 collected, 8 passed at 4ad0a185; no code moved, so no closure set owed",
+ "tests": [
+  "tests/test_cl1070_replay_ledger_timing.py"
+ ]
+}
