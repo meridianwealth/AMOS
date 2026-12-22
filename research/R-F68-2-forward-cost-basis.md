@@ -338,3 +338,10 @@ The test file now has 16 nodes (it had 14). With `tests/test_t2_live_gate.py` an
 **Measured on the stores** (`research/measure_f68_2_ceiling.py`, re-run 2026-12-22 with the split records from the
 live cache's `splits/`, 2,478 files): **0 of 451 caches have a split inside their 20-bar window today**, so no
 figure in section "Measured on this tree's stores" moves. The fix guards the next split and every replay.
+
+figure in section "Measured on this tree's stores" moves. The fix guards the next split and every replay.
+
+*Dated note, 2026-12-22 (A2): the two EODHD pages cited in the note above moved, by amos-assistant's word. They now sit at
+`C:\Users\info\OneDrive\READING LIST FOR EDGE\Vendor\eodhd_methodology_2026-12-22.txt` and
+`C:\Users\info\OneDrive\READING LIST FOR EDGE\Vendor\eodhd_adjusted_close_vs_close_2026-12-22.txt`, out of `PRICE HISTORY`.
+The old path above is struck here: ~~`...\PRICE HISTORY\Vendor\`~~. Checked with a directory listing on 2026-12-22.*
