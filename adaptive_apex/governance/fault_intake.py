@@ -71,7 +71,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import cluster_numbers as _CN  # CL-939
 from adaptive_apex.governance import protocol_class as _PC  # CL-834
@@ -173,6 +173,12 @@ class FaultDraft:
     #: `governance/external_intake/`. The door writes them into the Evidence cell and marks a PENDING entry
     #: `ROW CL-n` inside its lock.
     sources: Optional[list] = None
+    #: F231 / CL-1557 (2026-12-22): one answer per break-tested cluster whose `files` hold this row's owner
+    #: module ({cluster key: answer}). An answer is either {"test_id": "<key>#n", "caught_by": "<what
+    #: caught it, or the lens item that would have>"} — the test MISSED this fault, and the door writes a
+    #: CAUGHT row found `later` into the lens record — or "unrelated: <why>" (>= NOT_JOINED_MIN_CHARS).
+    #: The door ASKS (`breaktest_candidates`) and refuses an unanswered candidate; it never guesses which.
+    break_tests: Optional[dict] = None
 
     @classmethod
     def from_dict(cls, d: dict) -> "FaultDraft":
@@ -514,6 +520,104 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
                     f"no intake list under {_EI.LISTS_REL.as_posix()}/ holds {', '.join(map(str, unk))}: a source is "
                     "a QUALIFIED id <REPORT>:<ID> of a list seeded on the report's receipt (tools/external_intake.py)"))
     return out
+
+
+# ------------------------------------------------- the break-test lens, asked at the door (F231 / CL-1557)
+#
+# THE GAP (R3). X24's misclassification rate (the 20% limit kept by R-CL881-1 choice (1), addendum 1542)
+# counts only CAUGHT rows found `later` (`breaktest_record.rates`), and a later find arrives HERE, at the
+# door. Before this, the door logged a fault on a module a performed break test covered and asked nothing,
+# so the only writer (`tools/breaktest_register.py caught --found later`) ran when a finder remembered it:
+# 0 later catches in the 20 days after CL-881's build, over 521 door rows (research/cl881_h3/).
+# The door now names every such test from the record and refuses until each is answered; it never decides
+# whether the test missed the fault, which is the finder's knowledge.
+
+UNRELATED_PREFIX = "unrelated:"
+
+
+def cluster_files(src: str) -> Dict[str, Tuple[str, ...]]:
+    """{cluster key: its `files`} from `fold_clusters.py` source (literal-evaluated, never imported)."""
+    out: Dict[str, Tuple[str, ...]] = {}
+    for call in _clusters_node(src).elts:
+        kw = {k.arg: k.value for k in call.keywords}
+        try:
+            out[ast.literal_eval(kw["key"])] = tuple(ast.literal_eval(kw["files"])) if "files" in kw else ()
+        except (KeyError, ValueError):
+            continue
+    return out
+
+
+def draft_owner_module(d: FaultDraft) -> str:
+    """The module the fix changes: `owner_module`, else the Where cell's first path (the door's own rule)."""
+    if str(d.owner_module or "").strip():
+        return str(d.owner_module).strip()
+    paths = where_paths(d.where)
+    return paths[0] if paths else ""
+
+
+def performed_tests(lens_rows: Sequence[Mapping]) -> Dict[str, dict]:
+    """{test id: its PRESCRIBED row} for every test the record shows prescribed AND performed."""
+    from adaptive_apex.research import breaktest_record as BR
+    done = {r.get("test_id") for r in lens_rows if r.get("kind") == BR.PERFORMED}
+    return {str(r["test_id"]): dict(r) for r in lens_rows
+            if r.get("kind") == BR.PRESCRIBED and r.get("test_id") in done}
+
+
+def breaktest_candidates(owner_module: str, lens_rows: Sequence[Mapping],
+                         files_of: Mapping[str, Sequence[str]]) -> Dict[str, List[str]]:
+    """{cluster: [performed test ids]} for each cluster whose `files` hold `owner_module`. Pure."""
+    om = str(owner_module or "").replace("\\", "/").strip()
+    if not om:
+        return {}
+    out: Dict[str, List[str]] = {}
+    for tid in sorted(performed_tests(lens_rows)):
+        key = tid.split("#", 1)[0]
+        if om in {str(f).replace("\\", "/") for f in files_of.get(key, ())}:
+            out.setdefault(key, []).append(tid)
+    return out
+
+
+def breaktest_problems(d: FaultDraft, candidates: Mapping[str, Sequence[str]],
+                       lens_rows: Sequence[Mapping]) -> List[Problem]:
+    """Every candidate cluster unanswered, and every answer the lens could not record. Pure."""
+    out: List[Problem] = []
+    answers = d.break_tests or {}
+    if not isinstance(answers, dict):
+        return [Problem("BREAKTEST_ANSWER", "`break_tests` must be {cluster key: answer}")]
+    tests = performed_tests(lens_rows)
+    for key in sorted(set(candidates) - set(answers)):
+        lines = "; ".join(f"{t} ({tests[t].get('claim_type')}: {str(tests[t].get('claim', ''))[:90]}; "
+                          f"items: {', '.join(tests[t].get('items') or ())})" for t in candidates[key])
+        out.append(Problem("BREAKTEST_UNANSWERED", (
+            f"the owner module is in {key}'s files and {key} performed break test(s) {lines}. Did one MISS this "
+            f"fault? Answer in `break_tests`: {{\"{key}\": {{\"test_id\": \"{candidates[key][-1]}\", "
+            f"\"caught_by\": \"<what caught it, or the lens item that would have>\"}}}} or "
+            f"{{\"{key}\": \"{UNRELATED_PREFIX} <why, >= {NOT_JOINED_MIN_CHARS} chars>\"}}")))
+    for key, ans in sorted(answers.items()):
+        if isinstance(ans, str):
+            why = ans.strip()[len(UNRELATED_PREFIX):].strip() if ans.strip().lower().startswith(UNRELATED_PREFIX) else None
+            if why is None or len(why) < NOT_JOINED_MIN_CHARS:
+                out.append(Problem("BREAKTEST_ANSWER", (
+                    f"{key}: a string answer reads \"{UNRELATED_PREFIX} <why>\" with a reason of at least "
+                    f"{NOT_JOINED_MIN_CHARS} chars; got {ans!r}")))
+            continue
+        if not isinstance(ans, dict):
+            out.append(Problem("BREAKTEST_ANSWER", f"{key}: an answer is a string or a {{test_id, caught_by}} object"))
+            continue
+        tid, by = str(ans.get("test_id") or ""), str(ans.get("caught_by") or "").strip()
+        if tid.split("#", 1)[0] != key or tid not in tests:
+            out.append(Problem("BREAKTEST_ANSWER", (
+                f"{key}: test_id {tid!r} is not a performed break test of {key} in the lens record "
+                f"(performed: {', '.join(t for t in sorted(tests) if t.startswith(key + '#')) or 'none'})")))
+        if not by:
+            out.append(Problem("BREAKTEST_ANSWER", f"{key}: `caught_by` is empty"))
+    return out
+
+
+def breaktest_catches(d: FaultDraft) -> List[Tuple[str, str]]:
+    """[(test id, caught_by)] the door writes as CAUGHT found `later` once the row's id is issued."""
+    return [(str(a["test_id"]), str(a["caught_by"]).strip())
+            for _k, a in sorted((d.break_tests or {}).items()) if isinstance(a, dict)]
 
 
 #: CL-834: K17 membership is read by `protocol_class` (the door's replay gate may not import the door, HC-39d);

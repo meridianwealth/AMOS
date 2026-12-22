@@ -145,11 +145,13 @@ def _hand_line(clusters: Path):
 def run(draft_path: Path, write: bool, *, vault: Path = None,
         benchmark: Path = BENCHMARK, clusters: Path = CLUSTERS,
         lock: Path = LOCK, quiet: bool = False, on: str = None,
-        assign_root=None, session: str = None, lists_root: Path = None) -> int:
+        assign_root=None, session: str = None, lists_root: Path = None,
+        lens_store=None) -> int:
     # R-F91-7's closure: the LOGGER is stamped beside the owner - the declared
     # session (--session, else AMOS_SESSION) and the harness's own session id
     logged_by = (session or os.environ.get("AMOS_SESSION") or "").strip()
     logger_id = os.environ.get("CLAUDE_CODE_SESSION_ID", "").strip()
+    vault_given = vault is not None
     vault = vault or vault_log()
     say = (lambda *a: None) if quiet else print
     try:
@@ -176,6 +178,13 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
                         taken_numbers=_taken(clusters, assign_root), cl_id=preview_id,
                         rows=RR.parse_rows(vault.read_text(encoding="utf-8")), lists=lists)
     probs += owner_problems(d, assign_root=assign_root)
+    # F231 / CL-1557: the break-test lens, asked at the door. A live invocation (no planted `vault`) reads the
+    # live lens record; a planted estate reads only the store it names, so no door test reads live state.
+    lens_path = lens_store if lens_store is not None else (None if vault_given else _lens_store())
+    lens_rows = _lens_rows(lens_path)
+    bt_cands = FI.breaktest_candidates(FI.draft_owner_module(d), lens_rows,
+                                       FI.cluster_files(clusters.read_text(encoding="utf-8")))
+    probs += FI.breaktest_problems(d, bt_cands, lens_rows)
     # CL-642: the tree the door's hand will record, resolved BEFORE any write
     hand_tree, tree_why = "", ""
     if d.assign_to:
@@ -270,10 +279,35 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
             raise
     if d.assign_to:
         say(f"HAND (28.F(i), CL-642): tree {hand_tree or '-'} ({tree_why})")
+    # F231 / CL-1557: each test the finder says MISSED this fault, a CAUGHT row found `later`, after the row
+    # exists (the row is the fault the catch names). A failure here leaves the row logged and says how to finish.
+    lens_failed = []
+    for tid, by in FI.breaktest_catches(d):
+        try:
+            import breaktest_register as _BTR
+            _BTR.caught(lens_path, tid, by, "later", cl_id, logged_by or "tools/log_fault.py", on)
+            say(f"LENS: CAUGHT {tid} found later by {by!r}, fault {cl_id}")
+        except Exception as exc:                                   # noqa: BLE001 - reported, never swallowed
+            lens_failed.append(tid)
+            say(f"LENS NOT WRITTEN for {tid} ({exc}); finish it: py -3.14 tools/breaktest_register.py caught "
+                f"{tid} --by \"{by}\" --found later --fault {cl_id} --session {logged_by or '<you>'}")
     say(f"LOGGED {cl_id} at {vault.name}:{at + 1}; FAULT_CLASS {d.fault_class}; "
         f"cluster {key}, owned by {owner}. OPEN, no disposition. "
         f"Stage the {3 + len(list_files)} files by explicit path after `git diff` on each.")
-    return 0
+    return 3 if lens_failed else 0
+
+
+def _lens_store():
+    """The live lens record (F231 / CL-1557), named through the one writer's own path."""
+    import breaktest_register as _BTR
+    return _BTR.store_path()
+
+
+def _lens_rows(path) -> list:
+    if path is None:
+        return []
+    from adaptive_apex.research import breaktest_record as BR
+    return BR._read(path)
 
 
 def _today() -> str:

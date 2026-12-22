@@ -1,0 +1,4 @@
+py -3.14 -m pytest tests/test_fault_intake.py tests/test_cl1420_door_refusal_prints.py tests/test_external_intake.py tests/test_f27_door_and_views.py tests/test_cl834_k17_at_the_door.py tests/test_cl912_bench_duplicate_door.py tests/test_cl881_lens_registration.py tests/test_cl1557_door_asks_the_lens.py tests/test_breaktest_record.py -q  (A12, 2026-12-22, fix in working tree over 8b7896ec0): 167 collected, 167 passed
+167 passed in 619.63s (0:10:19)
+
+[exited with code 0]
