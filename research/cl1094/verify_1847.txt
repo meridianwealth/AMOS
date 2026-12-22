@@ -1,0 +1,26 @@
+
+Addendum 1847 — VERIFIED
+  ## Addendum 1847 — F118 / CL-1094 PARTLY BUILT at 7c03809a: five of the 27 never-GREEN release gates
+  code files named (4):
+      adaptive_apex/governance/accepted_reds.py
+      tests/test_cl1094_class_entries.py
+      tests/test_cl958_class_accepted_reds.py
+      tests/test_cl474_accepted_reds.py
+  quoted spans considered: 18
+  VERIFIED (8):
+      adaptive_apex/governance/accepted_reds.py
+        research/R-CL1094-never-green-gates.md
+      adaptive_apex/governance/accepted_reds.py
+        _cl1006_print
+      adaptive_apex/governance/accepted_reds.py
+        _cl910_seed_json
+      adaptive_apex/governance/accepted_reds.py
+        _cl955_print
+      adaptive_apex/governance/accepted_reds.py
+        _cl973_1_json
+      adaptive_apex/governance/accepted_reds.py
+        CLASS_ENTRIES
+      tests/test_cl1094_class_entries.py
+        tests/fixtures/cl958_gate_outputs/
+      tests/test_cl958_class_accepted_reds.py
+        MILESTONE_LEDGER.md

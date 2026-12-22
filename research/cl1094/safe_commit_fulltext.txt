@@ -1,0 +1,25 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 668381b13
+  research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md  +31 -0  from worktree
+    bytes 25,372 -> 28,457, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1470-cl409-flip-localised.md  +19 -0  from worktree
+    bytes 21,029 -> 23,041, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL246-1-week-anchor-four-steps.md  +23 -0  from worktree
+    bytes 21,332 -> 23,751, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL696-1-reversion-exits-four-steps.md  +24 -0  from worktree
+    bytes 21,594 -> 24,041, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/commit_msg_fulltext.txt  +3 -0  from worktree
+    bytes 0 -> 971, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 7c44799d202f29ac989cc5c4a34bcde3c6b85f55 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 7c44799d2
+  shared tree research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md: MERGED
+  shared tree research/R-CL1470-cl409-flip-localised.md: MERGED
+  shared tree research/R-CL246-1-week-anchor-four-steps.md: MERGED
+  shared tree research/R-CL696-1-reversion-exits-four-steps.md: MERGED
+  shared tree research/cl1094/commit_msg_fulltext.txt: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

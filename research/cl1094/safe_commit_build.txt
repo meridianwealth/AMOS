@@ -1,0 +1,110 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ec2f82279
+  adaptive_apex/governance/accepted_reds.py  +89 -0  from worktree  touches _cl1006_print, _cl910_seed_json, _cl955_print, _cl973_1_json, module::CLASS_ENTRIES, module::READERS  [new: _cl1006_print, _cl910_seed_json, _cl955_print, _cl973_1_json]
+    bytes 40,220 -> 46,141, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1094-never-green-gates.md  +145 -0  from worktree
+    bytes 0 -> 10,457, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/census.py  +51 -0  from worktree  touches <docstring>, <imports>, main, module::GATES, module::__main__  [new: <docstring>, <imports>, main, module::GATES, module::__main__]
+    bytes 0 -> 2,374, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/census_2026-12-21.txt  +29 -0  from worktree
+    bytes 0 -> 4,804, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/commit_msg_build.txt  +5 -0  from worktree
+    bytes 0 -> 1,514, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/dossiers_A_B.md  +36 -0  from worktree
+    bytes 0 -> 5,477, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/focused_build.txt  +10 -0  from worktree
+    bytes 0 -> 665, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/measure_solo.py  +36 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::ROOT, module::a, module::ap, module::head  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::ROOT, module::a, module::ap, module::head]
+    bytes 0 -> 1,777, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/_index.txt  +17 -0  from worktree
+    bytes 0 -> 542, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/_started.txt  +2 -0  from worktree
+    bytes 0 -> 42, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl1006_calibration_bytes.txt  +8 -0  from worktree
+    bytes 0 -> 387, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl780_regime_stall.txt  +29 -0  from worktree
+    bytes 0 -> 1,740, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl910_fresh_step4.txt  +3 -0  from worktree
+    bytes 0 -> 2,183, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl910_registration_options.txt  +3 -0  from worktree
+    bytes 0 -> 2,210, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl946_slot_trial.txt  +1 -0  from worktree
+    bytes 0 -> 136, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl946_verdict_first.txt  +12 -0  from worktree
+    bytes 0 -> 901, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl955_turnover_basis.txt  +6 -0  from worktree
+    bytes 0 -> 1,453, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl964_1_tif_fresh_window.txt  +1 -0  from worktree
+    bytes 0 -> 65, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl973_1_extent.txt  +129 -0  from worktree
+    bytes 0 -> 3,223, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl993_reach_two_tiers.txt  +9 -0  from worktree
+    bytes 0 -> 234, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/cl994_nested_count.txt  +229 -0  from worktree
+    bytes 0 -> 3,388, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/r_cl1021_1_s1_break.txt  +1 -0  from worktree
+    bytes 0 -> 146, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/rcl978_1_walk_forward_basis.txt  +11 -0  from worktree
+    bytes 0 -> 1,771, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/rf193_readings.txt  +80 -0  from worktree
+    bytes 0 -> 1,849, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/red_runs/s13_neff.txt  +105 -0  from worktree
+    bytes 0 -> 6,733, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_cl1006_calibration_bytes.txt  +8 -0  from worktree
+    bytes 0 -> 387, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_cl910_fresh_step4.txt  +3 -0  from worktree
+    bytes 0 -> 2,183, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_cl910_registration_options.txt  +3 -0  from worktree
+    bytes 0 -> 2,210, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_cl955_turnover_basis.txt  +6 -0  from worktree
+    bytes 0 -> 1,453, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/cl958_gate_outputs/mc_cl973_1_extent.txt  +129 -0  from worktree
+    bytes 0 -> 3,223, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1094_class_entries.py  +128 -0  from worktree  touches <docstring>, <imports>, _judge, _recorded_red, _today, module::GATES, module::ROOT, module::RUNS, test_each_entry_carries_exactly_its_recorded_runs_red_clauses, test_plant_todays_red_of_a_settled_result_gate_reads_accepted, test_twin_a_timeout_or_green_is_never_accepted, test_twin_cl1006_a_count_that_disagrees_with_the_lines_is_unreadable, test_twin_cl1006_a_third_failed_invariant_fails_naming_it, test_twin_cl910_a_planted_run_or_a_missing_seed_is_unreadable, test_twin_cl910_another_invariant_false_fails_naming_it, test_twin_cl955_a_failed_plant_or_a_third_criterion_fails, test_twin_cl973_a_plant_that_did_not_fail_is_outside_the_set, test_twin_cl973_an_early_refusal_with_no_record_is_unreadable  [new: <docstring>, <imports>, _judge, _recorded_red, _today, module::GATES, module::ROOT, module::RUNS, test_each_entry_carries_exactly_its_recorded_runs_red_clauses, test_plant_todays_red_of_a_settled_result_gate_reads_accepted, test_twin_a_timeout_or_green_is_never_accepted, test_twin_cl1006_a_count_that_disagrees_with_the_lines_is_unreadable, test_twin_cl1006_a_third_failed_invariant_fails_naming_it, test_twin_cl910_a_planted_run_or_a_missing_seed_is_unreadable, test_twin_cl910_another_invariant_false_fails_naming_it, test_twin_cl955_a_failed_plant_or_a_third_criterion_fails, test_twin_cl973_a_plant_that_did_not_fail_is_outside_the_set, test_twin_cl973_an_early_refusal_with_no_record_is_unreadable]
+    bytes 0 -> 5,895, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl474_accepted_reds.py  +11 -1  from worktree  touches test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept
+    bytes 28,379 -> 29,268, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl958_class_accepted_reds.py  +24 -1  from worktree  touches _recorded, module::PLANTS, test_twin_once_ruled_every_class_entry_carries_the_class_ruling_and_its_clauses
+    bytes 9,977 -> 11,727, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 3 module(s), 25.4 s
+COMMITTED 7c03809a62f055f26688185a30b3909ec064bbbe on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 7c03809a6
+  shared tree adaptive_apex/governance/accepted_reds.py: MERGED
+  shared tree research/R-CL1094-never-green-gates.md: CREATED
+  shared tree research/cl1094/census.py: CREATED
+  shared tree research/cl1094/census_2026-12-21.txt: CREATED
+  shared tree research/cl1094/commit_msg_build.txt: CREATED
+  shared tree research/cl1094/dossiers_A_B.md: CREATED
+  shared tree research/cl1094/focused_build.txt: CREATED
+  shared tree research/cl1094/measure_solo.py: CREATED
+  shared tree research/cl1094/red_runs/_index.txt: CREATED
+  shared tree research/cl1094/red_runs/_started.txt: CREATED
+  shared tree research/cl1094/red_runs/cl1006_calibration_bytes.txt: CREATED
+  shared tree research/cl1094/red_runs/cl780_regime_stall.txt: CREATED
+  shared tree research/cl1094/red_runs/cl910_fresh_step4.txt: CREATED
+  shared tree research/cl1094/red_runs/cl910_registration_options.txt: CREATED
+  shared tree research/cl1094/red_runs/cl946_slot_trial.txt: CREATED
+  shared tree research/cl1094/red_runs/cl946_verdict_first.txt: CREATED
+  shared tree research/cl1094/red_runs/cl955_turnover_basis.txt: CREATED
+  shared tree research/cl1094/red_runs/cl964_1_tif_fresh_window.txt: CREATED
+  shared tree research/cl1094/red_runs/cl973_1_extent.txt: CREATED
+  shared tree research/cl1094/red_runs/cl993_reach_two_tiers.txt: CREATED
+  shared tree research/cl1094/red_runs/cl994_nested_count.txt: CREATED
+  shared tree research/cl1094/red_runs/r_cl1021_1_s1_break.txt: CREATED
+  shared tree research/cl1094/red_runs/rcl978_1_walk_forward_basis.txt: CREATED
+  shared tree research/cl1094/red_runs/rf193_readings.txt: CREATED
+  shared tree research/cl1094/red_runs/s13_neff.txt: CREATED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_cl1006_calibration_bytes.txt: CREATED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_cl910_fresh_step4.txt: CREATED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_cl910_registration_options.txt: CREATED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_cl955_turnover_basis.txt: CREATED
+  shared tree tests/fixtures/cl958_gate_outputs/mc_cl973_1_extent.txt: CREATED
+  shared tree tests/test_cl1094_class_entries.py: CREATED
+  shared tree tests/test_cl474_accepted_reds.py: MERGED
+  shared tree tests/test_cl958_class_accepted_reds.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

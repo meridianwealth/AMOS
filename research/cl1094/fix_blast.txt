@@ -1,0 +1,4 @@
+FIX BLAST ec2f82279 -> 7c03809a6, run day 2026-12-21: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 5883.4s, after rc=0 5222.9s)
+  noise (flaps run to run): ARCH.append_only.bg_batch_control.jsonl, ARCH.append_only.bg_rejudge.jsonl, ARCH.append_only.emit_times.jsonl, ARCH.append_only.shadow_exit_answers.jsonl, HC.false_alarms
+  code differing from ec2f82279: adaptive_apex/governance/accepted_reds.py, tests/fixtures/cl958_gate_outputs/mc_cl1006_calibration_bytes.txt, tests/fixtures/cl958_gate_outputs/mc_cl910_fresh_step4.txt, tests/fixtures/cl958_gate_outputs/mc_cl910_registration_options.txt, tests/fixtures/cl958_gate_outputs/mc_cl955_turnover_basis.txt, tests/fixtures/cl958_gate_outputs/mc_cl973_1_extent.txt, tests/test_cl1094_class_entries.py, tests/test_cl474_accepted_reds.py, tests/test_cl958_class_accepted_reds.py
+written: artifacts/fix_blast/cl1094_2026-12-21.json

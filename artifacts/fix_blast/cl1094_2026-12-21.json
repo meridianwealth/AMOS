@@ -1,0 +1,49 @@
+{
+ "after": "7c03809a",
+ "after_run": {
+  "rc": 0,
+  "seconds": 5222.9,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 3832.3,
+  "stderr_tail": ""
+ },
+ "after_sha": "7c03809a6",
+ "appeared": [],
+ "base": "7c03809a^",
+ "base_sha": "ec2f82279",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 7c03809a6",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5883.4,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/accepted_reds.py",
+  "tests/fixtures/cl958_gate_outputs/mc_cl1006_calibration_bytes.txt",
+  "tests/fixtures/cl958_gate_outputs/mc_cl910_fresh_step4.txt",
+  "tests/fixtures/cl958_gate_outputs/mc_cl910_registration_options.txt",
+  "tests/fixtures/cl958_gate_outputs/mc_cl955_turnover_basis.txt",
+  "tests/fixtures/cl958_gate_outputs/mc_cl973_1_extent.txt",
+  "tests/test_cl1094_class_entries.py",
+  "tests/test_cl474_accepted_reds.py",
+  "tests/test_cl958_class_accepted_reds.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.bg_batch_control.jsonl",
+  "ARCH.append_only.bg_rejudge.jsonl",
+  "ARCH.append_only.emit_times.jsonl",
+  "ARCH.append_only.shadow_exit_answers.jsonl",
+  "HC.false_alarms"
+ ],
+ "questions_after": 807,
+ "questions_before": 807,
+ "reading": "READING",
+ "run_on": "2026-12-21",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
