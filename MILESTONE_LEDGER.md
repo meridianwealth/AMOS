@@ -129091,6 +129091,7 @@ Cluster F117-STAGE-CENSUS-RECEIPTS #2, dispatched from batch B-1 (Hussain, 2026-
 
 LEFTOVERS:
 * the stage census could not place a store family or a tuple-spelled store: resolver and seam built in d5e36dc9. `FIXED CL-1507`
+* *(dated 2026-12-22, A2, on amos-assistant's ask)* the loop-stage parser reads a tuple of path parts as a bare name. A future tuple-spelled store therefore reads ambiguous: UNATTRIBUTED on the H32 receipt and a red live test, loud and never silent. This is the reading CL-855's plant pins (`tests/test_cl855_gate_seams.py::test_plant_the_splatted_tuple_reads_an_ambiguous_basename`). The plant is owned by A6 (F74 / CL-855, 2026-11-19), and changing it is a check change for its owner, never a build. `LIMIT — by design, CL-855's pinned plant, owner A6 / F74`
 
 RULINGS: none yet. CL-1507 needs no ruling (its cell reads no). No PROVISIONAL.
 
