@@ -10,7 +10,7 @@ them and does not pick them"*. Dispatched RULING-HELD from batch B-2026-12-21.
 written here as U****9019 (the live-review masking rule) and measured by scripts that
 read it from `config/system.yaml` and print only counts and hashes.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -135,3 +135,78 @@ saying whether the number is confidential could be read (section 2: every IBKR p
 refused the fetch), so the claim that it is harmless is unsourced; and the estate's
 own push module already treats the shape as not-for-publication (1.0, step 2). Doing
 nothing leaves that contradiction standing.
+
+## 2. Step 2 — the sources at each break, graded, and the stores re-read
+
+Grades on addendum 411's scale. Each quote below was read in the page's own source
+text: the GitHub Docs article from its markdown source in the `github/docs` repository
+(`content/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository.md`,
+19,768 bytes, fetched 2026-12-22), the two tool READMEs from their repositories' raw
+files. A research leg found them first; its quotes came back through a summarising
+fetch, so each one used here was re-read byte for byte in those files before use.
+
+| # | Source | Grade | Full text | Bears on |
+|---|---|---|---|---|
+| S1 | GitHub Docs, "Removing sensitive data from a repository" | B (GitHub sells Advanced Security / Secret Protection, which includes push protection) | yes, markdown source | O1, O4 |
+| S2 | gitleaks README (`gitleaks/gitleaks`) | B (open source; commercial ties not verified) | yes, raw README | O3 |
+| S3 | git-secrets README (`awslabs/git-secrets`) | B (AWS sells cloud services; the tool is free) | yes, raw README | O3 |
+| S4 | Alameda County, "Where can I find the routing number and the account number on my check?" | C | yes (via the leg) | O5, the other way |
+| S5 | Experian, "What can someone do with your bank account and routing numbers" | C (Experian sells identity-theft monitoring) | yes (via the leg) | O5, both ways |
+| S6 | IBKR security, phishing and privacy pages (.com, .ca and mirrors) | — | **no: every fetch answered HTTP 403. Search snippets only: abstract-only, NOT USED** | O5 |
+| S7 | IBKR UK privacy notice PDF (reseller-hosted) | — | **no: body not extractable, NOT USED** | O5 |
+| S8 | GH Archive and Software Heritage home pages | C (own descriptions, nothing measured) | yes (via the leg) | O1 |
+
+**At O4 (history rewrite) and O1 (what privacy can and cannot undo).** S1, verbatim:
+
+> If you only rewrite your history and force push it, the commits with sensitive data may still be accessible elsewhere:
+
+followed by the list *"In any clones or forks of your repository"* and *"Directly via
+their commit hashes in cached views on"* GitHub; and:
+
+> If the commit that introduced the sensitive data exists in any forks, it will continue to be accessible there.
+
+> After you use `git-filter-repo` to remove the sensitive data and push your changes to {% data variables.product.github %}, commits are still reachable to users who know the commit SHA.
+
+On the cost of a rewrite, S1: *"It is unfortunately easy to re-push the sensitive data
+to the repository and make a bigger mess."* So O4 does not undo the disclosure and
+carries its own recontamination risk: the break of 1.2 stands, from the seller's own
+text (a B source writing against its own convenience, which strengthens it here).
+The same text bounds O1: making the mirror private stops new readers, it does not
+recall clones, forks or archives. S8 says public GitHub activity is archived
+independently; it is C and event metadata only, so it is not leaned on.
+
+**At O5 (is it a secret at all).** S1 scopes its own remedy: *"If the sensitive data is
+a secret, such as a password, token, or credential, first revoke or rotate the secret.
+Once the secret has been revoked or rotated and can no longer be used for access, you
+generally don't need to rewrite repository history."* An account number is not a
+credential and cannot be rotated by us, so S1's main remedy does not apply, and S1
+also says support *"won't remove non-sensitive data"*. **The other way:** S4 and S5
+say a bank account number is printed on every cheque (S5: *"the account and routing
+numbers are listed at the bottom of the check"*), and S5 says that with the account
+number alone *"the financial harm they can inflict is somewhat limited."* Both are C
+and about US bank accounts with routing numbers; neither covers a broker id. **IBKR's
+own position could not be read (S6, S7: NOT USED).** So whether the number is
+sensitive is UNSOURCED either way; it is asked for through amos-assistant as
+literature (addendum 1833), and the recommendation in step 3 does not rest on it.
+
+**At O3 (a push-time rule).** S2: *"Gitleaks offers a configuration format you can
+follow to write your own secret detection rules:"*, and its hook is skipped by
+prepending `SKIP=gitleaks`. S3: *"``git-secrets`` scans commits, commit messages, and
+``--no-ff`` merges to"* prevent adding secrets, and its README says to *"Use the
+``--no-verify`` option in the event of a false positive match"*. Two things follow.
+No shipped rule set knows a broker account id: each tool needs a custom pattern,
+which is what O3's value-keyed rule is. And S3 scans **commit messages** as well as
+patches: G4 today reads patches only (`scan_range` runs `git log -p` with a format
+that prints the commit id alone), so a value written in a commit message would pass.
+Both tools are bypassable by the person committing; the estate's guard runs at the
+nightly push, where no flag skips it, but a manual push passes it (1.2, O3).
+
+### 2.1 The stores, re-read at the breaks (2026-12-22, read-only)
+
+- **The commit messages.** `git log --format=%B` over the trunk, searched for the
+  value by a script printing counts only: section 4's gate records the figure; a
+  message hit would mean O3 without a message scan misses a live occurrence.
+- **The fixtures.** The six synthetic account-shaped strings of 1.1 are the false
+  positive a shape rule would raise; a value-keyed rule cannot raise them. S2 and S3
+  both take custom patterns; neither says how to avoid such fixtures, so that choice
+  is ours and rests on 1.1's measurement.
