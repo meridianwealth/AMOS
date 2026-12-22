@@ -113,10 +113,12 @@ def _universe(root: str) -> Dict[str, dict]:
 
 def screening_of(instrument: str, root: str = "."):
     from adaptive_apex.research import screening_stage as ss
-    spec = _universe(root).get(instrument, {})
+    uni = _universe(root)
+    spec = uni.get(instrument, {})
     return ss.resolve(instrument, spec,
                       register=ss.read_register(os.path.join(root, ss.REGISTER)),
-                      research_only=spec.get("_class") == "research_only")
+                      research_only=spec.get("_class") == "research_only",
+                      listings=uni.keys())                  # CL-1441
 
 
 def file_request(*, instrument: str, status: str, strategy_id: str, on: str,
@@ -189,7 +191,8 @@ def screening_held(rows, *, root: str = ".") -> Dict[str, str]:
         for m in _members(row):
             spec = uni.get(m, {})
             scr = ss.resolve(m, spec, register=register,
-                             research_only=spec.get("_class") == "research_only")
+                             research_only=spec.get("_class") == "research_only",
+                             listings=uni.keys())           # CL-1441
             if scr.testing_allowed:
                 continue
             word = (f"{WAITING_ON_SCREENING_WORD} ({scr.status}, {scr.source})"

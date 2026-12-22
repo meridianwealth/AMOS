@@ -1,0 +1,22 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 48%]
+........................................................................ [ 57%]
+........................................................................ [ 67%]
+........................................................................ [ 77%]
+........................................................................ [ 86%]
+........................................................................ [ 96%]
+............................                                             [100%]
+748 passed in 572.60s (0:09:32)
+focused (test-select-5 direct): 41 test file(s) for 5 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/research/creation_gate.py, adaptive_apex/research/family_scope.py, adaptive_apex/research/screening_stage.py, adaptive_apex/testing/forward_holds.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/research/creation_gate.py, adaptive_apex/research/family_scope.py, adaptive_apex/research/screening_stage.py, adaptive_apex/testing/forward_holds.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 2 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 2 collected, 2 passed (sealed, read-only, snapshot da26214e9aeb, 7.5 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

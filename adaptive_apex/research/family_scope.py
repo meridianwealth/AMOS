@@ -441,12 +441,17 @@ def pass_equities(universe: Mapping[str, list], register: Mapping) -> Tuple[str,
     lowest on most dates and turns the rule into "hold gold"."""
     from adaptive_apex.research import screening_stage as ss
     out = []
+    # CL-1441: a bare register key speaks for a listing only where it is the one
+    # listing of its base in this universe
+    listings = {str(s.get("symbol") or "").strip() for specs in universe.values()
+                for s in (specs or ()) if isinstance(s, dict)}
     for specs in universe.values():
         for spec in specs or ():
             sym = str(spec.get("symbol") or "").strip()
             if not sym or asset_class_of(sym) != EQUITY or "sector" not in spec:
                 continue
-            if ss.resolve(sym, spec, register=register).status == ss.PASS:
+            if ss.resolve(sym, spec, register=register,
+                          listings=listings).status == ss.PASS:
                 out.append(sym)
     return tuple(sorted(set(out)))
 

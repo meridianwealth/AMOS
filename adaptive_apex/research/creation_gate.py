@@ -250,7 +250,8 @@ def _gate_instrument(*, run_on: str, iv_key: str, symbol: str, spec: dict,
         return InstrumentGate(series, None, None, None, None, ("close",),
                               error=f"{type(exc).__name__}: {exc}"[:200])
     scr = ss.resolve(symbol, spec, register=ctx.register,
-                     research_only=research_only)
+                     research_only=research_only,
+                     listings=ss.listings_of(root, run_on))   # CL-1441
     ctx.screening_of[symbol] = scr.status
     closes = [float(p) for _, p in series]
     repair_result = None
