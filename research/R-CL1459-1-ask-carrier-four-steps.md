@@ -69,3 +69,18 @@ Refinements:
 4. **Re-reading keeps its basis** (Tagra, step 2). Each declaration names its class and the reads file's line, and a class found wrong is corrected by a struck, dated note (S6).
 
 What this does NOT decide: whether `none` may mean "carried by the presentation list". That is the provisional reading in refinement 1, routed to amos-assistant with this note.
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1459_ask_carrier.py`, committed ALONE after this section and before its results. It reads the live ledger, the live vault register and `research/data/R-CL1459/slice_cl1514_reads.tsv`, and changes nothing.
+
+It tests the recommendation's load-bearing claim: that O5 (i) becomes a carrier once the provisionals reader sees the ledger's current wording. The candidate reader is `made_provisional` OR a PROVISIONAL within 80 characters of an R-id in the RULINGS paragraph. It lives in the gate only and is not the build (that is the door row's).
+
+- **P1 (plant, the defect):** the RULINGS line `none yet. PROVISIONAL R-CL9-1, option (a), built for Hussain's review.` reads NOT made by today's `made_provisional` (RED) and made by the candidate.
+- **P2 (plant):** `R-CL9-1 PROVISIONAL (above), for Hussain's confirm.` Same expectation.
+- **T1 (twin):** `CL-9 RATIFIED by Hussain, "yes" (R-CL9-1 accepted as built).` reads NOT made by both readers.
+- **T2 (twin):** `none yet. R-CL1223-1's grammar (PROVISIONAL, addendum 1782) is used as it stands.` The candidate reads it made. This is a KNOWN over-count, reported and not failed: the gate's job is the reach, and over-count costs a presentation, not a miss.
+- **K1 (reach):** of the 44 NEEDS-CARRIER rows, every row whose basis names an addendum whose RULINGS paragraph the candidate reads as made appears unsettled in the presentation list rebuilt with the candidate (`governance_interval.assess` with `_MADE` patched in the gate only). Count reported, rows named. PASS when every such row is listed.
+- **K2 (residue):** the rows not carried by the candidate list are counted and named. Each must be one of: an act (O5 (ii)), an unrecommended ask (O5 (iii)), or a ruling whose RULINGS line carries no R-id PROVISIONAL. Any other is a miss and FAILS the gate.
+- **Seeds:** the census is deterministic. A bootstrap over the 44 rows reports K1's share with a 95% interval on the fixed seeds 1459 and 14591 and one fresh `--seed`. It decides nothing.
+- **Materiality:** K1 or K2 failing on any one row sends the recommendation back to step 3.
