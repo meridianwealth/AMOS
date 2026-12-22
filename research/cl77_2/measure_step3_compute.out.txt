@@ -1,0 +1,6 @@
+calibrated looks by p bin: {'>0.05': 1442, '<=0.001': 73, '<=0.05': 225, '<=0.010': 123}
+days with calibrated looks: 15; looks 1863; continuing (p<=0.010) 196; per day 13.1
+cap at draws_needed(1.5 x 14,500) = 4,595,604 draws; at R-CL77-1's 166 us/draw = 12.7 min per look run to cap
+upper bound, every continuing look to cap: 166 min/day
+floor looks only (the ones a real edge makes) to cap: 4.9/day, 62 min/day
+registration-key fields seen: ['str']

@@ -3,7 +3,7 @@
 Session A9, worktree wt-A9, 2026-12-22. F08-HUNT-BY-SHAPE, row CL-77 (with CL-190 / benchmark L22.a),
 dispatched from batch B-2026-12-22 (Hussain, "batch approved"). Step 1 is in progress.
 
-**Four-step: step 1 of 4**
+**Four-step: step 3 of 4**
 
 **Why this is a ruling.** R-CL77-1 was ruled "yes" as built, with the continuation OPT-IN and *"its
 default is decided at the hunt's wiring act"* (ledger addendum 1631, note of 2026-12-04; addendum 1642
@@ -119,3 +119,74 @@ labels — none; small N per cell — the first calibrated quarter is 2027Q1, so
 quarter; uncounted trials — none added (continuation is the same trial's stream, not a new look); cost
 differences — compute only, bounded above; a settled ruling it re-opens — none (5% verdict, weekly judge BHY
 and spawns untouched); an existing module it duplicates — none (it CALLS `look_ledger`, `screen_core`).
+
+## 2b. Step 2 — what the full texts change against step 1 (2026-12-22)
+
+The graded table is section 2 above (six A-grade full texts, four NOT USED by DOI, to be asked of
+amos-assistant). Against step 1: (i) **W2 loses its literature**: no source read runs a second FDR control
+at a screening stage for a claim on the final set; Zehetmayer, Bauer & Posch tune the screen for power and
+control at the end, which is the estate's present shape (5% screen, weekly judge BHY). (ii) **The end-only
+control's validity rests on independence** (Bogomolov & Heller's proof; Benjamini & Bogomolov's §1), which
+step 1 found is R-CL22-1's held question, not this note's. (iii) **Gandy & Hahn: a fixed-draw p near a BH
+threshold is Monte Carlo noise**, so W0's 999-draw record is not merely powerless but uninformative near the
+bar; W1's sequential continuation is what MMCTest-style guarantees need. (iv) Phipson & Smyth: the floor costs
+power, not validity, so W0 is honest but empty. **The raw-byte quote check (FIX_DRILL 2026-12-22) is owed
+before step 4's ask.**
+
+## 3. Step 3 — refine, and the recommendation (2026-12-22)
+
+### What W1 really costs, measured (contradicts R-CL77-1's bound)
+
+`research/cl77_2/measure_step3_compute.py` (output beside it), derived from the live pool's 1,863 calibrated
+Q4 looks over 15 days: by 999-draw p, 73 at the floor (≤ 0.001), 123 in (0.001, 0.010], 225 in (0.010, 0.05],
+1,442 above. A continued stream stops at its 10th exceedance, so only looks with p ≤ 0.010 continue: **13.1 a
+day**, of which **4.9 a day at the floor** (the looks a real edge makes, which run to the cap). The cap at
+1.5 × the forecast quarter m (14,500, Q4's 13,324 looks in 83 days carried to 91; derived from data) is
+`draws_needed` = 4,595,604 draws, **12.7 min a look** at R-CL77-1's 166 µs a draw. **Floor looks alone: about
+62 min a day; every continuing look to its cap: 166 min a day (the upper bound).**
+
+**R4 (a), a contradiction between two owners, recorded as the finding:** R-CL77-1 (ruled "yes", addendum
+1642) states *"about 34 minutes a day"* as an upper bound from its E1, which assumed 2.3% of looks at small
+p. The live calibrated screen puts 10.5% at p ≤ 0.010 and 3.9% at the floor. Its bound is exceeded 1.8-4.9×.
+Its verdict (O2c) does not depend on the figure; where the compute runs does.
+
+### Refined options
+
+* **W1a — continuation inside the sweep's look** (R-CL77-1 as built, `run_screen(phase_cap=...)`): 62-166 min a
+  day of CPU inside the standing creation loop, on the same thread that decides spawns. **Broken**: it slows
+  the loop by the amount above, unmeasured against the loop's own cycle budget.
+* **W1b — the sweep SNAPSHOTS, a separate nightly job CONTINUES.** The sweep's look is unchanged except that a
+  look with p ≤ 0.010 saves its frame snapshot and seed (the state `screen_core.top_up` resumes from; ~17 MB a
+  quarter by R-CL77-1's step 3); a nightly job of its own continues each snapshot toward the cap under a CPU
+  budget it reports, and at the quarter boundary tops up to `draws_needed(m_final)` and writes the phase-end
+  control. The phase key is the look's RUN date (step 1). **Breaks:** a lost snapshot (counted at its capped
+  p, never dropped, as `close_phase` already does); a job that falls behind (its record names the looks still
+  capped at phase end, which then enter at their capped p, the conservative direction).
+* **W1c — top up only at phase end.** All compute in one day: about 1,200 looks × up to 12.7 min ≈ 250
+  CPU-hours on the boundary day. **Broken** on the day.
+
+### The recommendation
+
+**Recommend W1b, record-only.** Snapshot in the sweep at p ≤ 0.010 (the 999-draw p and its 5% verdict bit for
+bit unchanged); continuation in its own nightly job; at each quarter boundary (RUN-date key) the phase-end BHY
+written to its own record beside what the per-look 5% spawned and what the judge's weekly BHY promoted. **It
+changes no spawn and no promotion.** Whether BHY ever GATES anything is a later ruling, on the evidence this
+record makes; on the research it should not gate spawns (W2's break). The reason in one line: it is the only
+option that makes the ruled control able to discover at the real m without putting 1-3 CPU-hours a day on the
+loop that decides spawns, and it moves nothing ruled or held.
+
+**What it does that no check requires:** it writes, every quarter, the comparison nobody can make today:
+which spawns a phase-wide control would have kept, against the judge's weekly BHY, which is the before-and-after
+a later gating ruling needs.
+
+**Pre-adoption checks on W1b:** reused holdout, none; hindsight labels, none (the record is written at the
+boundary from what was looked at); small N per cell, one phase a quarter, so the first readable record is
+2027Q1 (stated); uncounted trials, none (continuation is the same trial's stream); cost differences, CPU off
+the loop and reported against a budget; a settled ruling it re-opens, none (R-CL77-1's O2c is carried; only
+WHERE it runs changes, which R-CL77-1 left to this act); an existing module it duplicates, none (it calls
+`screen_core.continued_p` / `top_up` and `look_ledger.phase_end_control`).
+
+**What step 4 must be able to overturn:** (C1) the sweep's verdicts are bit-identical with and without the
+snapshot; (C2) on planted worlds at the real m, W1b's phase-end BHY holds FDR ≤ q and discovers planted edges
+that W0 cannot; (C3) a lost snapshot or a lagging job never raises a discovery (capped p only); (C4) a plant
+keyed by DATA date (two phases mixed) reads RED.
