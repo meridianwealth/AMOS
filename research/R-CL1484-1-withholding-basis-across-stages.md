@@ -81,3 +81,48 @@ Read on 2026-12-22, on the live tree, read-only.
     their own scales, to be read at the source.
   * Do the sources say a performance comparison across stages must share a tax basis? (GIPS treatment of withholding
     taxes; the attribution literature; read in full under addendum 1833.)
+
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2: graded sources, at each break
+
+Read on 2026-12-22 under addendum 1833's rule. Each text was downloaded raw and read in the passages quoted, and its
+sha256 is given. The index providers' methodologies could not be fetched, so they are NOT USED and are asked of Hussain.
+
+| grade | source | what it says, verbatim | which break it bears on |
+|---|---|---|---|
+| B (CFA Institute, which owns GIPS and sells GIPS verification-related education and the CFA designation) | GIPS 2020 for Firms, https://www.gipsstandards.org/wp-content/uploads/2021/03/2020_gips_standards_firms.pdf (146 pages, pdf sha256 9c45d87dfc8b653e, text extracted with pypdf) | 2.B.5: *"Returns should be calculated net of non-reclaimable withholding taxes on dividends, interest, and capital gains."* 4.C.25: *"The firm must disclose if composite returns are gross or net of withholding taxes, if material."* 4.C.26: *"The firm must disclose if benchmark returns are net of withholding taxes if this information is available."* | **For booking T1 net** (CL-1111, kept by N0 and N2): net is the standard's RECOMMENDATION, a "should" and not a "must". |
+| B, AGAINST a must-match rule (same document) | GIPS 2020, 8.C.4 | *"Benchmark returns must be of the same return type (time-weighted returns or money-weighted returns), in the same currency, and for the same periods for which the composite returns are presented."* Its sample reports also set composite and benchmark side by side, both *"gross of non-reclaimable withholding taxes"*, as one disclosed choice. | **Argues against N1 and N2 being REQUIRED.** The industry standard binds return type, currency and period when a return is compared with its reference, but not the withholding basis. A mismatch is allowed and must be DISCLOSED, which is N0's form. |
+| NOT USED (refused automated fetch, asked of Hussain) | S&P DJI "Index Mathematics Methodology"; FTSE Russell "Guide to Calculation Methods"; MSCI "Index Calculation Methodology" (net versus gross total-return variants) | none read | Would say how a provider defines a net return, and at which treaty rate. That would shape the size in section 2.3, not the choice between options. |
+
+No A source was found. The question is not one the peer-reviewed literature asks: academic return series such as CRSP
+are pre-tax, and no paper read addresses comparing two stages of one strategy on different tax bases. So step 2 decides
+nothing on a source. GIPS (B) shapes the decision in two ways: net booking is recommended, and the basis must be
+disclosed rather than matched.
+
+### 3.1 The scale of each reader, read at the source (our code, 2026-12-22)
+
+* **Bad-luck envelope** (`research/forward_feedback.py`: `envelope_breached = observed_drawdown >= bad_luck_dial_drawdown`).
+  The dial is creation's p95 drawdown, a fraction. `scripts/run_decay_monitor.py:52` stands in 0.25 where none is
+  recorded. The withholding gap is 0.05% to 0.5% of return a year (section 2.3), so against a 25% envelope it is 1/50 to
+  1/500 of the bar in a full year. It moves the envelope test only for a strategy already within half a percent of its
+  envelope.
+* **Cost dial** (`forward_feedback`, "both per round trip"). This reads costs, not dividend returns, so the gap is not in
+  it.
+* **Trade count against expectation** (T1_exit_up). A net ex-date bar can flip a signal only when the signal sits within
+  0.15 x the quarterly dividend of its threshold. Its size is unmeasured here; step 4 measures it.
+* **Forward feedback and scorecard means.** These are where the gap lands whole: a one-sided 0.05% to 0.5% a year on
+  every `.US` hold.
+
+### 3.2 What step 2 settles
+
+* **N1 is not owed by any source.** GIPS does not require one basis across a comparison, so N1's re-judging of the whole
+  library buys conformance that nothing asks for. It is dropped on step 1's blast and step 2's silence.
+* **N3 goes against the one recommendation read** (2.B.5, net), and re-opens CL-1111. It is dropped.
+* **N0 meets the standard's floor**: the basis is disclosed, and every cross-stage reader states it.
+* **N2 meets the standard's recommendation and also removes the spurious signal.** It does more than the standard
+  requires.
+* So the choice is N0 or N2, and it turns on step 1's harm: a one-sided bias toward a false decay or bad-luck alarm. That
+  harm is small against the envelope (3.1) and whole in the means. Step 3 recommends between N0 and N2. Step 4 measures
+  the ex-date signal flips and the share of strategies within 0.5% of their envelope on the stores.
