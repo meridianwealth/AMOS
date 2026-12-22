@@ -128673,3 +128673,21 @@ FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/mileston
 RULINGS: R-CL935-1 (CL-935) — RULED by Hussain, 2026-12-22: *"10 minutes"*. adaptive_apex/governance/launcher.py IDLE_S becomes 10 * 60. Every other clause of R-CL935-1 stands: the night and day caps, a failed start held for his morning, CL-692's switch as the fail-safe, never --worktree, never claude rm. The tick (schtasks running tools/launcher.py --run) and the move to background sessions remain his acts.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1871 — F05 hand #3 (CL-1090): nothing to build, the row was FIXED at f6a316a8 under addendum 1640; the cluster's fold note is corrected to this hand's rows so the close can count it (session A1, worktree wt-A1, 2026-12-22)
+
+**The hand.** Self-dispatched 2026-12-22 from batch B-2026-12-22b (Hussain, "do"): F05-SPAWN-ROUTE-AND-EDGE-MAP, row CL-1090.
+
+**What was found.** CL-1090's register Status already reads FIXED 2026-12-05 (build f6a316a8, addendum 1640). At HEAD 1383e5b3, `tests/test_spawn_provenance_gate.py` gives 6 collected, 6 passed. The close was never submitted after hand #1's close (F05-20261204T113319Z-462) was canceled. `tools/handoff_check.py F05-SPAWN-ROUTE-AND-EDGE-MAP --no-tests` read BAD R on CL-1090 because `fold_note.check` refused the cluster's note: *"CL-80 is not a row of F05-SPAWN-ROUTE-AND-EDGE-MAP's current hand"*. CL-80 was hand #1's row, folded as CR-SPAWN-PROVENANCE, and its register Status reads FIXED (77daa03b, addendum 1603). A refused note counts no row as folded (`handoff_check.noted_rows`).
+
+**Change.** `adaptive_apex/governance/fold_notes/F05-SPAWN-ROUTE-AND-EDGE-MAP.json` now disposes only this hand's row: `{"1090": "DONE"}`, addendum 1640. `fold_note.check` returns no refusals and `noted_rows` returns {'1090'}. No code moves. CL-80's FIXED Status and its fold are unchanged.
+
+**Tests.** `tests/test_spawn_provenance_gate.py`, `tests/test_cl676_fold_note.py`, `tests/test_cl1002_released_open_fold_note.py`: 22 collected, 22 passed, before and after (the note is data that these tests do not read).
+
+**Learn (step 23).** A cluster's fold note outlives its hand. When a later hand of the same cluster carries different rows, the note must be rewritten to that hand's rows before the close, or check R reads every row open with only the fold-note refusal to explain it.
+
+RULINGS: none yet; none needed (a fold-note correction, no code, no figure).
+
+FILES. `adaptive_apex/governance/fold_notes/F05-SPAWN-ROUTE-AND-EDGE-MAP.json`; `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none

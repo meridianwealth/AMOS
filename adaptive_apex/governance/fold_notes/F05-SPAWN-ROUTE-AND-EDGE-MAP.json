@@ -2,8 +2,7 @@
  "addendum": 1640,
  "cluster": "F05-SPAWN-ROUTE-AND-EDGE-MAP",
  "dispositions": {
-  "1090": "DONE",
-  "80": "CR-SPAWN-PROVENANCE"
+  "1090": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A1"
