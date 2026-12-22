@@ -87,3 +87,32 @@ Read 2026-12-22 through the web-fetch agent. Per addendum 1833: full text or NOT
 **What could make O2 wrong (for step 4 to test):** (i) a generated name that equals a board name inside that name's bound tree; (ii) a pair of live sessions under one name where O2 lets one act; (iii) a launcher-started session in its bound tree still refused. Step 4's bars are chosen a priori: O2 is GREEN only if (i) and (ii) let through **0** acts and (iii) refuses **0**, on two fixed seeds and one fresh seed. Under the same worlds, O0 must be RED on (iii) and O1 RED on (i).
 
 **The ruled half of the same build, not part of this ask:** `launcher.IDLE_S = 10 * 60` (R-CL935-1 RULED, addendum 1870, *"10 minutes"*) and `NIGHT_CAP = DAY_CAP = 5` (addendum 1881, *"lets jump restarts to 5 per session"*). These are built plainly.
+
+## 4. Step 4 — pre-registration (committed before the gate exists)
+
+**Gate:** `scripts/mc_cl1553_peer_name.py`, committed ALONE after this section, with an `R24` literal at its head. Research only: it imports no estate module that this ask would change. Each arm is a pure function written inside the gate:
+- `o0`: `"user"` or no source → declared;
+- `o1`: also `"peer"`;
+- `o2`: also `"peer"` when `kind == "bg"` and `canon(cwd) == canon(bound[name])`.
+
+The route outcome for an act is: REFUSED when the acting entry is not declared, or when another live declared entry shares its name (CL-656); otherwise ALLOWED.
+
+**Worlds.** 400 worlds per seed. Each world holds 15 board names `A1..A15`, each bound to `C:/dev/wt-A<k>`, plus `amos-assistant` bound to the shared tree. It draws 12 to 20 live registry entries from these generators, each a priori, with probabilities stated in the gate:
+- G1, a board-named background session in its bound tree (source `"user"` or `"peer"`, half each, as measured: 4 user and 3 peer of 7);
+- G2, a board-named interactive session in its bound tree (`"user"`);
+- G3, a background session with a generated title (summary words, S1/S2), in a bound tree or the shared tree, source `"peer"`, `"derived"` or none;
+- G4, a default name, `<dir>-<2 hex>` (S1), source `"derived"` or `"peer"`;
+- G5, a namesake: a second live entry under a board name that is already live, either renumbered `A<k> (2)` (S2, background) or the same name (interactive beside background);
+- G6, a board-named background session started outside its bound tree (shared tree or another worktree), source `"peer"`;
+- G7, the R-CL643 incident shape: a generated name that equals a board name, in the shared tree, source `"derived"` or `"peer"`.
+
+Every entry acts once.
+
+**Questions, read per arm, with bars chosen a priori (step 3):**
+- **Q1 (iii)** acts by G1 entries refused. O2 must refuse **0**. O0 must refuse **> 0** (RED).
+- **Q2 (i)** acts by G3, G4 and G7 entries ALLOWED. O2 must allow **0**. O1 must allow **> 0** (RED).
+- **Q3 (ii)** acts under a name two live declared entries share, ALLOWED. O2 must allow **0**.
+- **Q4** acts by G6 entries ALLOWED by the identity reading. Reported, not a bar: the tree check refuses them one step later (R4).
+- **Q5, the store leg**, read-only: the live registry (`~/.claude/sessions`) and the live board (`data/governance/assignments/assignments.jsonl` through `session_binding.bindings`), read by the gate's own arms. Reported: which live entries each arm vouches. Expected under O2: exactly the board-named `"peer"` background entries in their bound trees (A12, A8 and A5 at step 1). A vouched entry that is not board-named in its bound tree is a FAIL.
+
+**Seeds:** 1553, 20261222, and one fresh seed drawn from `secrets.randbits(32)` at run time and printed. **GREEN** for O2 means Q1, Q2 and Q3 all meet their bars on all three seeds and Q5 shows no FAIL. **Material** (the recommendation falls): any O2 bar missed on any seed. **Plant check:** O0 must be RED on Q1 and O1 RED on Q2 on every seed, or the gate cannot see the fault and is itself void.
