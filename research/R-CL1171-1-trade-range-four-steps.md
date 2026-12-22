@@ -182,3 +182,46 @@ the unit, and it carries the departure evidence where the owner can read it. Tod
 **What this asks Hussain.** Whether (b) may read NOT CHECKED and gate nothing until a spec's in-sample
 rate is stored (O4r, recommended), or whether he wants a family-plan band now (O1, with a band and a span
 floor he would set).
+
+## 4. Step 4a — pre-registration (2026-12-22; committed before the gate script exists)
+
+**Gate:** `scripts/mc_cl1171_b_not_checked.py`. It is committed alone, after this section and before any
+results. It simulates the O4r rule as written in step 3 and does not import any build of it: there is
+none yet.
+
+**Worlds.**
+- **(W-live)** The live census, read-only through the shared-read door: `data/tester/t2_status.json` and
+  `data/forward/telemetry.jsonl`, exactly as `research/measure_cl1171_trade_rate.py` reads them.
+- **(W-sim)** 2,000 random strategies per seed:
+  - expected rate N uniform in [0.1, 12] round trips a year;
+  - paper span uniform in [3, 180] days;
+  - an in-sample rate present for half of them;
+  - fill counts drawn from a Poisson at 2N x span for half, and from a negative binomial with the same
+    mean and dispersion k = 1 for the other half (Bacry et al.: clustered events are over-dispersed; k =
+    1 chosen a priori as strong clustering);
+  - every other T2 condition drawn true or false at random, independently.
+
+**Invariants (each exact: one violation in any world fails it; materiality is categorical, because the
+claim is that (b) never MISREPORTS, not that it is right on average).**
+- **I1.** (b) reads MET only where an expected in-sample rate is supplied. With none, it reads NOT
+  CHECKED.
+- **I2.** `promote` is identical whether (b) reads NOT CHECKED or is removed: an unchecked (b) neither
+  passes nor refuses a strategy.
+- **I3.** On W-live, the information fields reproduce the census to rounding: S-BG-0239 ratio 4.23 with
+  P(X >= 9) = 0.00037, S-BG-15164 ratio 17.88, and the measurable count of 10 of 49.
+- **I4 (report, not pass/fail).** The share of W-sim strategies a family-plan 99% Poisson band (O1)
+  would refuse, split by Poisson and negative binomial worlds, and among spans under 30 days.
+
+**Plants (each must turn its invariant RED).**
+- `--plant-head-range`: (b) is `lo <= count <= hi` with (1, 10 ** 6), today's call. Turns I1 RED.
+- `--plant-refuse-unchecked`: an unchecked (b) refuses. Turns I2 RED.
+- `--plant-o1-band`: (b) is O1's 99% band on the family plan, counted toward promote. Turns I2 RED.
+
+**Seeds:** fixed 1171 and 20261222; fresh by `--seed`. Figures reproduce exactly on a repeat.
+
+**The results record** goes to `artifacts/mc_cl1171_b_not_checked/`. The results section cites this
+pre-registration's commit.
+
+**Scenario check after results:** the sources' scenarios are short spans (Wiecki: 6 months), clustering
+(Bacry) and small-count power (Krishnamoorthy & Thomson). Each one maps to a W-sim axis above, and the
+results say whether any is missed.
