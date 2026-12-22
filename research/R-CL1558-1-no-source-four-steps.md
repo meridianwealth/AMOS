@@ -1,6 +1,6 @@
 # R-CL1558-1 — is a session registry entry that records no nameSource a declared name? The four steps
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3, row CL-1558 (logged this hand from R-CL643-1 section 5). amos-assistant, 2026-12-22: four-step it and build the step-3 recommendation PROVISIONAL; a ruling never parks a build.
 
@@ -24,3 +24,15 @@ At 22:05Z a second spare, `76164.json` `ab7af9ff`, was in wt-A14 (R-CL643-1 sect
 - **N3 — source-less is declared only when the board binds that name to the entry's cwd** (O2's vouching, widened to the roles' shared-tree bindings). Tried: 81736 (amos-assistant, shared tree, bound there by role) passes; the spares do not, and they never act. BROKEN on reach: the start hooks read `Entry.declared` without the board (`declared()`, `shell_law`), so a backgrounded, source-less named session would lose its name at its next start, unless every hook reader also read the board. That widens the change to five hooks for no measured case.
 
 Left for step 3: N0 (keep, with the meaning corrected) and N3. N1 and N2 are broken by a measured false refusal.
+
+## 2. Step 2 — sources, raw, quoted verbatim, graded
+
+All re-fetched raw with curl on 2026-12-22. HTML was stripped and each quote checked as a verbatim substring (method and hashes as in R-CL643-1's dated note of 22:25Z). No abstract is used.
+
+| Grade | # | Source | Verbatim, as used |
+|---|---|---|---|
+| B | S1 | Claude Code Sessions, https://code.claude.com/docs/en/sessions, raw sha256 061131efb02dc854 (grade B: the vendor documenting its own product; it sells Claude Code). **Argues the other way:** generated names are ordinary and documented, so a source-less entry COULD carry one | *"Generated title: if you don't name a session, Claude Code generates a session title for it."* |
+| B | S2 | Claude Code Agent view, https://code.claude.com/docs/en/agent-view, raw sha256 61f38512669b7cb2 (grade B, same interest) | *"When you background a named session, Claude Code lists it once."* (version history, v2.1.246). On the job record: *"are not a stable interface."* |
+| — | S3 | any document of `nameSource` | **none found**: not on S1, S2 or the CLI reference (R-CL643-1 step 2). The registry field and the reason it is sometimes absent are undocumented. |
+
+**What they settle.** S2 confirms the measured case: a named session moved to the background keeps its name, and the registry entry 81736 shows that entry recording no source. S1 keeps the opposite open: a generated title is a normal thing, and nothing documented says it always carries a source. Neither settles whether the registry ever writes a GENERATED name with no source. That stays UNMEASURED. The job record would settle it for background sessions (it says `user` for 81736), but S2 says it is *"not a stable interface"*.
