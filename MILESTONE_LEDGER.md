@@ -127139,3 +127139,36 @@ Live lane: 5 collected, 5 passed. **Simulation leg (planted run):** the test fil
 RULINGS: none. One row within the delegation interval; addendum 1653's sequencing ruling is followed.
 
 FILES. Build 4bf588ab: `adaptive_apex/execution/live_factory.py`, `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `tests/test_cl1117_adapter_config.py` (new), `research/R-CL1117-adapter-config.md` (new), `research/data/R-CL1117/` (new), `adaptive_apex/scenarios/decline_staleness.py`. This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1831 — F268 / CL-1166, CL-1330, CL-1375 FIXED at 58ae7f36: T2 and the bar loop ask the venue in the venue's own name, and a T2 pilot is sized from the last trade under any adapter key, else the quote's mid (session A3, worktree wt-A3, 2026-12-22)
+
+**The hand.** F268-LIVE-ORDER-PATH-RESIDUE (batch B-2026-12-18, Hussain "approved"). All three rows read `Needs a ruling: no`, owner eng. amos-assistant flagged them as urgent. CL-1117's fix (4bf588ab, addendum 1830) let the senders build an adapter, so until these landed a release would have refused every T2 order at the adapter, and no release was to be adopted in that window. That window is closed at 58ae7f36, and amos-assistant was told at once.
+
+**The route (R4).** Step 4, who consumes. The adapter consumes the name and the event's keys, and the senders had restated both wrongly.
+- **CL-1166:** `event = adapter.get_latest_market_event(instrument)` passed the vendor name (`legs_of(s)[0]`). Kraken's `_ALLOWED_SYMBOLS = {"BTC-USD", "BTC-GBP"}` refuses it, and IBKR's conid map carries `CHFZAR`, `ISUS` and `SGLN`. The bar loop's `order_request` did the same.
+- **CL-1330:** `price = float(event.get("last") or event.get("close") or 0)`, while Kraken names its last trade `"price"`.
+- **CL-1375:** a two-sided IBKR quote with no last trade had `close` None and was refused.
+
+Clause (a) applies: two owners disagree.
+
+**The gap (R3) and the build.** `adaptive_apex/execution/venue_symbol.py` (new) gives the venue's name at the adapter edge. Kraken accepts only a `BASE-QUOTE.CC` pair (`BTC-USD.CC` becomes `BTC-USD`); IBKR drops the listing suffix (`SGLN.LSE` becomes `SGLN`). Any other name raises `VenueSymbolAbsent`, refused by name before any connection.
+- T2 asks the adapter in that name and submits `dict(order, symbol=venue name)`. `live_orders.jsonl` and the journal keep the vendor name they are joined on, so `scripts/mc_f132_t2_reads_and_journal.py` J6's comparison with a frozen T2 row still holds, unchanged.
+- `_sizing_price` reads the last trade under `last`, `close` or `price`; failing all three, it uses `_reference_quote`'s uncrossed mid, with the basis named.
+- The bar loop's `order_request` uses the venue name.
+- `adaptive_apex/scenarios/decline_staleness.py` records this arrival's re-read: harvest NIL, with the word search and its one hit (D5-4's "venue", order-gated #54).
+
+**What it does that the check does not require:** one name translation serves both senders, while every record keeps the vendor name, and an underivable name is refused by name, never as a transport error.
+
+**Classification.** No venue, instrument or number is added: the adapters' allowlists and conid maps are unchanged and still decide what trades. The mid is the midpoint the estate already computes, used only when no last trade exists. No money figure, universe, compliance, §51/§46.3 or append-only change. **Still OPEN in this cluster:** CL-1202 (quote grade and age) and CL-1372 (a collar against the decision price).
+
+**Proof.** `tests/test_f268_venue_symbol_and_price.py`: 7 collected. On HEAD 62616e1b, with every file this build added removed for the run (this addendum's lesson from 1830), 4 plants RED and 3 twins GREEN (`research/data/R-F268-venue-symbol/`). After the build, 7 passed. T2 and bar-loop neighbours: 78 and 206 passed. `tests/test_decline_staleness.py`: 8 passed.
+
+Focused (110 files): 1722 collected, 1711 passed, 1 skipped, 9 xfailed, 1 failed. The failure is PEER: `tests/test_cl1481_cl1482_gate_reach.py::test_twin_t1_with_nothing_enforced_breadth_writes_its_rows`, red on HEAD and routed to A5. Live lane: 5 collected, 5 passed.
+
+**Simulation leg (planted run):** the test file, with a fake venue that knows only its own names. No figure moves, so no `scripts/mc_` gate is owed.
+
+**Break-test.** No fitted figure, holdout, label, trial or cost difference. No ruling re-opened. No module duplicated: `quote_coverage._key` is a join key, a different question. Research note: `research/R-F268-venue-symbol-and-price.md` (B: the venues' own API schemas, not fetched this session and carried from the adapters' code; C argued the other way).
+
+RULINGS: none. Three rows within the delegation interval.
+
+FILES. Build 58ae7f36: `adaptive_apex/execution/venue_symbol.py` (new), `scripts/t2_live_run.py`, `adaptive_apex/runtime/bar_orders.py`, `adaptive_apex/scenarios/decline_staleness.py`, `tests/test_f268_venue_symbol_and_price.py` (new), `research/R-F268-venue-symbol-and-price.md` (new), `research/data/R-F268-venue-symbol/` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
