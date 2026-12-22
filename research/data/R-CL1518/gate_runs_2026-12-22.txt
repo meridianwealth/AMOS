@@ -1,0 +1,26 @@
+# head 996149a8d, gate uncommitted at write time, committed with this file
+## --reader spec
+seed 1518 reader=spec plant=None: C1 PASS misreads={}  C4 PASS (worlds with a wrong age reading: 0)
+seed 1551 reader=spec plant=None: C1 PASS misreads={}  C4 PASS (worlds with a wrong age reading: 0)
+GREEN
+## --reader spec --plant-presence
+seed 1518 reader=spec plant=presence: C1 FAIL misreads={'K2': 11628, 'K3': 11280, 'K6': 11412}  C4 PASS (worlds with a wrong age reading: 0)
+seed 1551 reader=spec plant=presence: C1 FAIL misreads={'K6': 11365, 'K2': 11381, 'K3': 11499}  C4 PASS (worlds with a wrong age reading: 0)
+RED
+## --reader spec --plant-no-anchor
+seed 1518 reader=spec plant=no_anchor: C1 FAIL misreads={'K4': 11431}  C4 PASS (worlds with a wrong age reading: 0)
+seed 1551 reader=spec plant=no_anchor: C1 FAIL misreads={'K4': 11524}  C4 PASS (worlds with a wrong age reading: 0)
+RED
+## --reader spec --plant-no-age
+seed 1518 reader=spec plant=no_age: C1 PASS misreads={}  C4 FAIL (worlds with a wrong age reading: 1944)
+seed 1551 reader=spec plant=no_age: C1 PASS misreads={}  C4 FAIL (worlds with a wrong age reading: 1953)
+RED
+## --reader spec --fresh
+seed 1518 reader=spec plant=None: C1 PASS misreads={}  C4 PASS (worlds with a wrong age reading: 0)
+seed 1551 reader=spec plant=None: C1 PASS misreads={}  C4 PASS (worlds with a wrong age reading: 0)
+seed 1970868468 reader=spec plant=None: C1 PASS misreads={}  C4 PASS (worlds with a wrong age reading: 0)
+GREEN
+## --reader built
+seed 1518 reader=built plant=None: C1 FAIL misreads={'K2': 11628, 'K4': 11431, 'K7': 11430, 'K3': 11280, 'K6': 11412}  C4 FAIL (worlds with a wrong age reading: 2000)
+seed 1551 reader=built plant=None: C1 FAIL misreads={'K7': 11344, 'K4': 11524, 'K6': 11365, 'K2': 11381, 'K3': 11499}  C4 FAIL (worlds with a wrong age reading: 2000)
+RED

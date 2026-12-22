@@ -1,6 +1,6 @@
 # R-CL1518: R-24 (c) admits a note on any A/B row, while addendum 1833 admits a source only on its full text (F236-R24-SIM-LEG-FROM-WORDS)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4** (4c below; build owed)
 
 - **Session:** A6, worktree wt-A6, 2026-12-22.
 - **Row:** CL-1518 (F236, joined by mechanism), logged 2026-12-22 by A3 (door lines 90405cca, vault ed2d8e7b). Needs a ruling: R-CL1518-1, *which rule governs a build note whose external leg is honestly empty: R-24 (c)'s three-leg admission or addendum 1833's full-text rule, and whether a NOT USED row may count as a leg.*
@@ -173,3 +173,25 @@ The gate generates synthetic research notes from a seed. Each note is one of sev
 - C1 failing on a kind that cannot be repaired without reading the row's prose beyond the five unread phrases;
 - C3 moving any old note.
 Either sends the row back to step 3.
+
+## 5. Step 4c — results, against the pre-registration at 996149a8
+
+The runs are recorded in `research/data/R-CL1518/gate_runs_2026-12-22.txt` (gate `scripts/mc_cl1518_graded_leg.py`, 2,000 worlds × 40 notes per seed).
+
+**Declared addition, which moves no bar.** The gate scores two readers. `spec` is O3′ exactly as §3.1 states it, so the option can be scored before any build. `built` is `tools/r24_conformance.py` as landed. The pre-registration named only the second. The first is added so that this step scores the POLICY, and the build is then scored against the same criteria.
+
+| Criterion | spec (O3′), seeds 1518, 1551 and fresh 1970868468 | built, on HEAD before the build |
+|---|---|---|
+| C1 | **PASS**, 0 misreads on every seed | FAIL on K2, K3, K4, K6 and K7, as expected: the reader reads presence, and the functions do not exist yet |
+| C2 | `--plant-presence` fails C1 on K2, K6 (and K3); `--plant-no-anchor` fails on K4; `--plant-no-age` fails C4 (1,944 and 1,953 of 2,000 worlds wrong). **PASS**: every plant is RED where pre-registered | old reading RED on K2, K4 and K6, as pre-registered. **PASS** |
+| C3 | not applicable (no real notes are read) | owed on the build: the run with `--real` at the build commit |
+| C4 | **PASS**, 0 wrong worlds on every seed | FAIL: no age reader exists |
+
+**Verdict.** O3′ meets C1, C2 and C4 as a policy on fixed and fresh seeds, and is not refuted. The build is owed to the same gate: `--reader built` must turn GREEN, and C3 is read on the real store at the build commit. The build lands PROVISIONAL (R-CL1518-1, with the 30-day line as the one new number).
+
+**Agreement:** the three legs agree that a row recording an unread source is not evidence:
+- the own-store leg measured 5 notes admitted on such rows;
+- the A-graded source warns that a visible, uncorrected violation spreads;
+- the simulation shows O3′ reads every planted kind correctly while the presence reading misreads three.
+They also agree that a declared exception needs an end: the own store measured 24 stale four-step declarations, and the age plant shows the reader is what catches them.
+**Where they do not reach:** no source read in full measures whether a declared, named exception becomes routine (§2.3). The 30-day line rests on a choice made a priori, not on evidence. Banja and Koppel are asked and NOT USED.
