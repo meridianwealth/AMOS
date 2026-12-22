@@ -4094,6 +4094,9 @@ FAULT_CLASS: Dict[str, str] = {
     # R-24 (c) admits a note on any A/B row (NOT USED counts) and refuses one
     # honestly empty under addendum 1833
     "CL-1518": "K05",
+    # F70 gate S9 plant trust_witness cannot red once LOCATED_STEP is on (two
+    # defences)
+    "CL-1520": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
