@@ -1,0 +1,51 @@
+G1 file G1wb_34_70694.pdf bytes 98373 sha256 40e89727336e4adc
+G1 file G1wb_d613486dex101.htm bytes 92804 sha256 1793afe4c9982eda
+  VERBATIM in ['G1wb_34_70694.pdf', 'G1wb_d613486dex101.htm']: The new RLP code also repurposed a flag that was formerly used to activate the Power Peg c
+  VERBATIM in ['G1wb_34_70694.pdf', 'G1wb_d613486dex101.htm']: Despite the lack of use, the Power Peg functionality remained present and callable at the 
+  VERBATIM in ['G1wb_34_70694.pdf', 'G1wb_d613486dex101.htm']: one of Knight's technicians did not copy the new code to one of the eight SMARS computer s
+  VERBATIM in ['G1wb_34_70694.pdf', 'G1wb_d613486dex101.htm']: Knight had no written procedures that required such a review.
+  VERBATIM in ['G1wb_34_70694.pdf', 'G1wb_d613486dex101.htm']: This action worsened the problem, causing additional incoming parent orders to activate th
+  VERBATIM in ['G1wb_34_70694.pdf', 'G1wb_d613486dex101.htm']: sufficient to ensure the orderly deployment of new code or to prevent the activation of co
+G2 file G2 bytes 409104 sha256 175c64a0a2983c4b
+  VERBATIM in ['G2']: system operators can disable the feature quickly if it performs unexpectedly
+  VERBATIM in ['G2']: permission to change values of feature toggles is granted to team members
+  VERBATIM in ['G2']: the information of who changes which toggle and when is recorded
+  VERBATIM in ['G2']: When a toggle is always on or always off, it should be removed.
+  VERBATIM in ['G2']: using feature toggles inappropriately may cause problems which can have a severe impact
+G3 file G3 bytes 64388 sha256 0b537c19afa5255d
+  VERBATIM in ['G3']: a change that implements a new feature can be released with a flag setting that configures
+  VERBATIM in ['G3']: binary releases and configuration changes are decoupled.
+  VERBATIM in ['G3']: configuration changes are a potential source of instability.
+G4 file G4 bytes 80800 sha256 2129ec6fefdb7807
+  VERBATIM in ['G4']: to separate feature launches from binary releases.
+  VERBATIM in ['G4']: you can selectively disable those features until the next build/release cycle can deploy a
+G5 file G5 bytes 79854 sha256 d4e1a56d2d8c96cd
+  VERBATIM in ['G5']: It's most important to test the toggle configuration which you expect to become live in pr
+  VERBATIM in ['G5']: It's also wise to test the fall-back configuration where those toggles you intend to relea
+  VERBATIM in ['G5']: Managing toggle configuration via source control and re-deployments is preferable
+G6 file G6 bytes 337098 sha256 625def4e6e55de3e
+  VERBATIM in ['G6']: could not observe a statistically significant difference
+V1 file V1 bytes 404678 sha256 3a87bd7c7d59577d
+V1 file V1md bytes 21406 sha256 42a0c28be861c7d4
+  VERBATIM in ['V1', 'V1md']: Trigger price for stop-loss, stop-loss-limit, take-profit, take-profit-limit
+  VERBATIM in ['V1', 'V1md']: Price signal used to trigger stop-loss
+  VERBATIM in ['V1', 'V1md']: Adds an alphanumeric client order identifier which uniquely identifies an open order for e
+  VERBATIM in ['V1', 'V1md']: If set to true the order will be validated only, it will not trade in the matching engine.
+V2 file V2 bytes 295974 sha256 4ff5b1837a1a1ee1
+  VERBATIM in ['V2']: Validate inputs only; do not submit order.
+V3 file V3a bytes 383596 sha256 85774c2d802d20e0
+V3 file V3b bytes 382240 sha256 b6487a069a36c4bc
+  VERBATIM in ['V3a', 'V3b']: Restrict results to given client order id
+  VERBATIM in ['V3a', 'V3b']: Stop price (quote currency)
+  VERBATIM in ['V3a', 'V3b']: triggered by stop price
+V4 file V4 bytes 123399 sha256 c1b31595d47dde3a
+V4 file V4d bytes 68619 sha256 71d7be50af42c76e
+  VERBATIM in ['V4']: Updates open orders based on order list kept in the database.
+  VERBATIM in ['V4']: self.exchange.fetch_order_or_stoploss_order(
+  VERBATIM in ['V4d']: the stoploss is cancelled manually on the exchange, then the bot will create a new stoplos
+V5 file V5 bytes 36923 sha256 66a6553d3e6e178d
+  VERBATIM in ['V5']: If the system is back up, OrderMassStatusRequest would be available again.
+  VERBATIM in ['V5']: The issue is obviously the gap between the system being up and running again
+V6 file V6 bytes 16633 sha256 f2d0e356a5b6e2f0
+  VERBATIM in ['V6']: in the event of a crash we will be able to recover the database using the log
+  VERBATIM in ['V6']: any changes that have not been applied to the data pages can be redone from the WAL record

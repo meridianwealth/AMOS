@@ -200,7 +200,7 @@ order carries no grade. **No source on this question reaches A.**
 | G3 | Google SRE book ch. 8 "Release Engineering" (McNutt), https://sre.google/sre-book/release-engineering/ | C (practitioner account, nothing measured; Google sells cloud services) | *"a change that implements a new feature can be released with a flag setting that configures that feature."*; *"binary releases and configuration changes are decoupled."*; *"configuration changes are a potential source of instability."* | For decoupling release from enablement; the enabling act is itself a change with its own risk |
 | G4 | Google SRE Workbook ch. 16 "Canarying Releases" (Warner, Davidović et al.), https://sre.google/workbook/canarying-releases/ | C (same seller) | feature flags allow you *"to separate feature launches from binary releases."*; *"you can selectively disable those features until the next build/release cycle can deploy a new binary."* | For A3: off is reachable without a rebuild. Canarying needs a population to split; one venue account has none (our reading) |
 | G5 | Hodgson, "Feature Toggles (aka Feature Flags)", martinfowler.com, 2016, rev. 2017, https://martinfowler.com/articles/feature-toggles.html | C (essay; author a consultant, site of Thoughtworks, which sells consulting) | *"It's most important to test the toggle configuration which you expect to become live in production"*; *"It's also wise to test the fall-back configuration where those toggles you intend to release are also flipped Off."*; *"Managing toggle configuration via source control and re-deployments is preferable"* | A3's switch must be tested ON and OFF, and its state kept under version control |
-| G6 | Prutchi, Campos Junior & Murta, "How the adoption of feature toggles correlates with branch merges and defects in open-source projects?", DOI 10.1002/spe.3034; https://ar5iv.labs.arxiv.org/html/2007.05760 (first 100k of 135k chars read: threats section NOT read) | peer-reviewed, not replicated; sells nothing | §4.3.1: the authors *"could not observe a statistically significant difference"* in normalised defects | **Argues against both sides' claims**: no measured defect effect of adopting toggles (open source, n = 79 against 97) |
+| G6 | Prutchi, Campos Junior & Murta, "How the adoption of feature toggles correlates with branch merges and defects in open-source projects?", DOI 10.1002/spe.3034; https://ar5iv.labs.arxiv.org/html/2007.05760 (first 100k of 135k chars read: threats section NOT read) | peer-reviewed, not replicated; sells nothing | ~~§4.3.1: the authors *"could not observe a statistically significant difference"* in normalised defects~~ (struck 2026-12-22: verbatim, but in the paper it is about branch-merge frequency; see §6) | ~~**Argues against both sides' claims**: no measured defect effect of adopting toggles (open source, n = 79 against 97)~~ (struck 2026-12-22, see §6: it leans AGAINST toggles) |
 
 ### 2.2 Part C — where a restart reads the stop's state; and the venue's order fields
 
@@ -240,7 +240,7 @@ superseded by G1. Already in our stores and not re-read: Kraken K1 (dead-man) an
   no longer holds. The source arguing the other way (V6) holds only where one system owns the
   state, which a venue stop is not.
 * **No source measures** deploy-off-enable-later against enable-at-deploy for a money path
-  (G6 finds no defect effect either way in open source). Part A is decided on controls and
+  (~~G6 finds no defect effect either way in open source~~ G6: defects up over 400% after adopting toggles, not significant, on a weak defect classifier; struck and corrected 2026-12-22, §6). Part A is decided on controls and
   authority, not on a measured rate.
 
 ## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
@@ -444,7 +444,7 @@ the balance and the venue can be asked by our id; the simulation shows B2 and C2
 and refused cases. They **disagree** on how much B matters: the simulation finds the p95 gain
 immaterial unless halts are long and frequent, which no store measures (LiveBot has not run since
 2026-05-01: `data/live_state.json` `saved_ts`, measured in `research/cl1085/measure_step1.out.txt` M1). On A the sources disagree with each other (G1 against a bare flag; G2-G5 for a
-managed switch; G6 finds no measured effect) and no leg measures it.
+managed switch; ~~G6 finds no measured effect~~ G6 a non-significant 400%+ rise in defects, §6) and no leg measures it.
 
 ### 5.4 Grade index (section 2's B-graded sources, grade first; no source reaches A)
 
@@ -470,3 +470,70 @@ gain is small outside long, frequent halts stands, at up to 5.4 bps.
 bare share of crossings is 1.3-4.9% outside the frequent-and-long cells and 10.5-12.7% inside
 them (unprotected_crossings.B1 / triggered.B1, every `arm_b` cell of the record), not 1-3% and
 1-11%; both struck above. The reading and the recommendation are unchanged.
+
+## 6. Step 2, raw-byte pass — every quote compared with the source's own bytes (2026-12-22)
+
+*Dated addition, 2026-12-22 (session A9; asked by amos-assistant under FIX_DRILL's 2026-12-22
+addition, addendum 1833):* §2 said every quote was "as it returned it and is not yet compared
+with the raw bytes", and the R1 record read all 12 rows SUMMARY-ONLY. This pass closes that.
+
+**Method.** Each source was fetched raw with curl into a scratch folder of its own (never
+committed: untrusted bytes). HTML was stripped with Python's `html.parser` (the raw text was also
+searched, for pages that carry their content in a script bundle); the PDF was read with pypdf.
+Each quote and its source were normalised the same way (case, runs of whitespace, curly quotes
+and dashes, backticks) and the quote looked for as a substring.
+Script: `research/cl1085/check_quotes_raw.py`; output: `research/cl1085/check_quotes_raw.out.txt`.
+**Result: 30 of 30 quotes VERBATIM.** The paragraph locators of G1 (¶13, ¶15, ¶27, ¶9(D)) were
+checked in the PDF's text: each quote follows its paragraph number.
+
+| # | URL fetched raw | bytes | sha256 (16) |
+|---|---|---|---|
+| G1 | https://web.archive.org/web/2022id_/https://www.sec.gov/litigation/admin/2013/34-70694.pdf (sec.gov refuses an undeclared client; declaring one needs a contact email, not sent) | 98,373 | 40e89727336e4adc |
+| G1 | https://web.archive.org/web/2022id_/https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm | 92,804 | 1793afe4c9982eda |
+| G2 | https://ar5iv.labs.arxiv.org/html/1907.06157 | 409,104 | 175c64a0a2983c4b |
+| G3 | https://sre.google/sre-book/release-engineering/ | 64,388 | 0b537c19afa5255d |
+| G4 | https://sre.google/workbook/canarying-releases/ | 80,800 | 2129ec6fefdb7807 |
+| G5 | https://martinfowler.com/articles/feature-toggles.html | 79,854 | d4e1a56d2d8c96cd |
+| G6 | https://ar5iv.labs.arxiv.org/html/2007.05760 | 337,098 | 625def4e6e55de3e |
+| V1 | https://docs.kraken.com/api/docs/rest-api/add-order | 404,678 | 3a87bd7c7d59577d |
+| V1 | https://docs.kraken.com/api-reference/trading/add-order.md | 21,406 | 42a0c28be861c7d4 |
+| V2 | https://docs.kraken.com/api/docs/websocket-v1/addorder | 295,974 | 4ff5b1837a1a1ee1 |
+| V3 | https://docs.kraken.com/api/docs/rest-api/get-open-orders | 383,596 | 85774c2d802d20e0 |
+| V3 | https://docs.kraken.com/api/docs/rest-api/get-orders-info | 382,240 | b6487a069a36c4bc |
+| V4 | https://raw.githubusercontent.com/freqtrade/freqtrade/develop/freqtrade/freqtradebot.py | 123,399 | c1b31595d47dde3a |
+| V4 | https://www.freqtrade.io/en/stable/stoploss/ | 68,619 | 71d7be50af42c76e |
+| V5 | https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097 | 36,923 | 66a6553d3e6e178d |
+| V6 | https://www.postgresql.org/docs/current/wal-intro.html | 16,633 | f2d0e356a5b6e2f0 |
+
+**One quote was verbatim but MISATTRIBUTED, and is struck in §2.1 and §2's last list (G6).** In
+the paper, *"could not observe a statistically significant difference"* is said of the
+**frequency of branch merges**, not of defects. What G6 says of defects, read in full this pass
+(the threats section included, which §2 had not read):
+* Finding 5: *"We could not observe a statistically significant difference in the normalized
+  number of defects after adopting feature toggles. However, the mean and median normalized
+  number of defects have increased by more than 400%."*
+* Finding 7: *"We could not observe a statistically significant increase in the normalized time
+  needed to fix defects after adopting feature toggles. However, we could observe a medium effect
+  size and an increase of 381% in the median."*
+* Threats to validity: the keyword defect classifier, checked on 100 hand-labelled issues, had
+  *"an accuracy of 77%"*, *"a precision of 68% and a recall of 53%. These numbers show that our
+  conclusions should be considered with care."*
+* Related work links the rise to *"inappropriate control of toggle debt"*.
+
+**What this changes.** G6 is no longer neutral: it **argues against toggles**, as a large
+point estimate that is not significant, measured with a weak defect classifier, in open source.
+It does not overturn Part A's recommendation, which already carries the control G6's authors
+name (a single switch, **removed once settled**, §3.1 from G2 C2). It strengthens the kept
+break: the one quantitative source leans against shipping behind a switch, and the removal step
+is not optional.
+
+**Read in full this pass, as asked.** V4's last 23,399 characters (functions `_notify_exit` to
+`get_valid_price`). They add one passage that bears on E3: before an exit Freqtrade runs
+`# First cancelling stoploss on exchange ...` then `self.cancel_stoploss_on_exchange(trade, ...)`,
+the same cancel-before-sell order E3 rules; and `# Don't cancel stoploss in recovery modes
+immediately`. The V4 docs quote holds only when its condition holds: the full sentence begins
+*"If stoploss_on_exchange is enabled and the stoploss is cancelled manually on the exchange"*.
+
+**Still NOT USED** (full text not reached; DOIs on Hussain's request file per amos-assistant):
+ARIES (10.1145/128765.128770), Rahman et al. MSR 2016 (10.1145/2901739.2901745), Rahman et al.
+EMSE 2019 (10.1007/s10664-018-9639-0).
