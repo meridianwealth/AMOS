@@ -1,6 +1,6 @@
 # R-CL1416-3: the three readings G3 rests on (unread phase, settle rule, fabric-ledger log): four steps
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session A5, worktree wt-A5, 2026-12-22. Cluster F336-CREATION-OFF-TABLE-SOURCE, row CL-1416. The build is 303ea795
 (ledger addendum 1876, note `research/R-CL1416-g3-comparison.md`). It was built PROVISIONAL on three self-resolved
@@ -71,3 +71,23 @@ The upper bounds are wider, because snapshots are days apart, up to 14 days.
   every reader of those kinds would count it as that act. `budget_governor.spend_from_ledger` sums every entry's
   `cost_vector` whatever its kind. Measured: 11 modules under `adaptive_apex/` and `scripts/` name `FabricEvent`
   members or `BUDGET_REALLOCATION` (grep, 2026-12-22). This is a mislabelled event in a ledger those modules fold.
+
+## 2. Step 2 — research at each break, graded, quoted
+
+| Grade | Source | Verbatim | Bears on |
+|---|---|---|---|
+| A | Akidau, Bradshaw, Chambers, Chernyak, Fernández-Moctezuma, Lax, McVeety, Mills, Perry, Schmidt, Whittle, "The Dataflow Model", PVLDB 8(12), 2015, https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf (Google; full text extracted with pypdf, 12 pages; read 1.3, 2.3, 3.2, 3.3.3, 3.3.4) | section 1.3, footnote 6: *"For most real-world distributed data sets, the system lacks sufficient knowledge to establish a 100% correct watermark."* | S2, S3, S4: no rule can know a phase is complete. Each is a heuristic, and S3 and S4 put a number on one |
+| A | the same paper, section 2.3 | *"They are sometimes too fast , meaning there may be late data that arrives behind the watermark."* | S1's break (a quiet day settles early) and S2's break (the boundary read is early) |
+| A | the same paper, section 2.3, Accumulating mode | *"later results become a reﬁnement of previous results."* | S1 keeps late rows as REFINE beside the FINAL, never overwriting it |
+| A, argues the other way | the same paper, sections 2.3 and 3.3.4 | *"They are sometimes too slow ."*; *"processing a majority of the data quickly is much more useful than processing 100% of the data more slowly."* | against waiting at all (S3, S4). S1 waits one quiet tick. The cost of a delay here is a phase of shadow, not a wrong flip |
+| A | the same paper, section 3.2 | *"Never rely on any notion of completeness."* | the design stance: decide on a settled read, and record what arrives after it |
+| NOT USED | Nosek, Ebersole, DeHaven, Mellor, "The preregistration revolution", PNAS 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/ | (not read: the fetch returned a browser-check page, 2026-12-22; addendum 1833, full text or not used) | P1, how a deviation from a pre-registered plan is reported. Asked for through amos-assistant |
+
+**At each break, what the research says.**
+- **P1, O2's break:** no external source is leaned on. The governing text is the estate's own R4 clause (c),
+  ratified in ledger addendum 408: *"a declared gap explains the ABSENCE of a measurement, NEVER THE VALUE of
+  one."* Counting UNREAD as a miss gives a recording gap the value of a verdict.
+- **P2:** the paper's footnote 6 rules out S4's premise that a write-time watermark makes the read complete. Its
+  section 2.3 names the two failure modes S1 and S2 trade between. Accumulating mode is the shape S1 already has.
+  The other-way passages bound how long S1 should wait: one tick, not a fitted lag.
+- **P3:** no external source. The constraint is the enum's own text (step 1, L2).
